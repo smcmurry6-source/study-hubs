@@ -379,30 +379,30 @@ D. Two cartridges (0.8 mg)
 
 **Keyed answer:** B
 
-**Explanation:** At 7 years old and 25 kg, she clears the OraVerse label's age-6 and 15 kg (33 lb) minimums, so reversal is permitted. However, for pediatric patients weighing 15 to 30 kg, the labeled maximum is one-half cartridge (0.2 mg), regardless of the number of local anesthetic cartridges given. The tempting wrong answer is two cartridges (0.8 mg), which applies the cartridge-matching adult dosing rule without checking the pediatric weight cap.
+**Explanation:** At 7 years old and 25 kg, she clears the OraVerse label's age-3 and 15 kg (33 lb) minimums, so reversal is permitted. However, for pediatric patients weighing 15 to 30 kg, the labeled maximum is one-half cartridge (0.2 mg), regardless of the number of local anesthetic cartridges given. The tempting wrong answer is two cartridges (0.8 mg), which applies the cartridge-matching adult dosing rule without checking the pediatric weight cap.
 
 **Why each option:**
-- A: OraVerse is not recommended under age 6 or under 15 kg (33 lb); at 7 years and 25 kg, this child is eligible.
+- A: OraVerse is not recommended under age 3 or under 15 kg (33 lb); at 7 years and 25 kg, this child is eligible.
 - B: Correct. For children weighing 15 to 30 kg, the OraVerse label caps the maximum recommended dose at one-half cartridge (0.2 mg).
-- C: Exceeds the 15 to 30 kg weight limit; the label notes only that more than one cartridge (0.4 mg) has not been studied below age 12.
+- C: Exceeds the 15 to 30 kg weight limit; the label notes only that more than one cartridge (0.4 mg) has not been studied below age 4.
 - D: Matches the two cartridges of local anesthetic given, which reflects the adult dosing scheme and ignores the 15 to 30 kg pediatric cap.
 
-**Memory cue:** OraVerse kids: under 6 yr or 15 kg = no; 15-30 kg = max 1/2 cartridge (0.2 mg).
+**Memory cue:** OraVerse kids: under 3 yr or 15 kg = no; 15-30 kg = max 1/2 cartridge (0.2 mg).
 
 **Tags:** cc CC27; fk FK8; cognitive level 3; difficulty 2; phase -
 
 **Cited facts:**
-- LA-44 [verified]: OraVerse is not recommended below age 6 or below 15 kg (33 lb); for children weighing 15–30 kg, the labeled maximum is one-half cartridge (0.2 mg), and more than one cartridge has not been studied below age 12. (Conditions: This is label-specific pediatric evidence; it does not set a dose for other populations.)
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (1 Indications and Usage): "OraVerse is not recommended for use in children less than 6 years of age or weighing less than 15 kg (33 lbs)"
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (2.2 Dosing in Special Populations): "In pediatric patients weighing 15-30 kg, the maximum dose of OraVerse recommended is 1/2 cartridge (0.2 mg)"
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (2.2 Dosing in Special Populations): "A dose of more than 1 cartridge [0.4 mg] of OraVerse has not been studied in children less than 12 years of age"
+- LA-44 [verified]: OraVerse safety and efficacy are not established under age 3, and use under age 3 or under 15 kg (33 lb) is not recommended; for children weighing 15 to under 30 kg the labeled maximum is one-half cartridge (0.2 mg), and more than one cartridge has not been studied below age 4. (Conditions: This is label-specific pediatric evidence; it does not set a dose for other populations.)
+  - OraVerse (phentolamine mesylate) injection, Septodont (8.4 Pediatric Use): "The safety and efficacy of OraVerse has not been established in patients younger than 3 years."
+  - OraVerse (phentolamine mesylate) injection, Septodont (2.2 Dosing in Special Populations): "Use in pediatric patients under 3years of age or weighing less than15 kg (33 lbs) is not recommended."
+  - OraVerse (phentolamine mesylate) injection, Septodont (2.2 Dosing in Special Populations): "A dose of more than 1 cartridge [0.4 mg] of OraVerse has not been studied in children less than 4 years of age."
 - LA-43 [verified]: The OraVerse label bases the recommended dose on the number of vasoconstrictor-containing local-anesthetic cartridges given and directs administration after the procedure at the same location and by the same technique. (Conditions: This is the product-label dosing for 1/2, 1 and 2 cartridges of local anesthetic (0.2, 0.4 and 0.8 mg); it does not authorize use outside the label population (see LA-44 for children).)
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (2.1 General Dosing Information): "The recommended dose of OraVerse is based on the number of cartridges of local anesthetic with vasoconstrictor administered"
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (2.1 General Dosing Information): "OraVerse should be administered following the dental procedure using the same location(s) and technique(s) (infiltration or block injection) employed for the administration of the local anesthetic"
-- LA-42 [verified]: OraVerse (phentolamine mesylate, a non-specific alpha-adrenergic blocker) is labeled to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor. (Conditions: The label indication is soft-tissue anesthesia; it does not claim reversal of pulpal or tooth anesthesia.)
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (1 Indications and Usage): "OraVerse is indicated for reversal of the soft-tissue anesthesia, i.e., anesthesia of the lip and tongue, and the associated functional deficits resulting from an intraoral submucosal injection of a local anesthetic containing a vasoconstrictor"
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (11 Description): "OraVerse (phentolamine mesylate) Injection is a clear, colorless, sterile, non pyrogenic, isotonic, preservative free solution"
-  - OraVerse (phentolamine mesylate) injection, solution for submucosal use (11 Description): "a non-specific alpha adrenergic blocker"
+  - OraVerse (phentolamine mesylate) injection, Septodont (2.1 General Dosing Information): "The recommended dose of OraVerse is based on the number of cartridges of local anesthetic with vasoconstrictor administered"
+  - OraVerse (phentolamine mesylate) injection, Septodont (2.1 General Dosing Information): "OraVerse should be administered following the dental procedure using the same location(s) and technique(s) (infiltration or block injection) employed for the administration of the local anesthetic"
+- LA-42 [verified]: OraVerse (phentolamine mesylate, a non-specific alpha-adrenergic blocker) is labeled, for adults and children 3 years and older, to reverse lip and tongue soft-tissue anesthesia and associated functional deficits after an intraoral submucosal injection of local anesthetic containing a vasoconstrictor. (Conditions: The label indication is soft-tissue anesthesia; it does not claim reversal of pulpal or tooth anesthesia.)
+  - OraVerse (phentolamine mesylate) injection, Septodont (1 Indications and Usage): "is indicated for adult and pediatric patients ages 3 years and older for the reversal of soft-tissue anesthesia"
+  - OraVerse (phentolamine mesylate) injection, Septodont (11 Description): "OraVerse (phentolamine mesylate) Injection is a clear, colorless, sterile, non pyrogenic, isotonic, preservative free solution"
+  - OraVerse (phentolamine mesylate) injection, Septodont (11 Description): "a non-specific alpha adrenergic blocker"
 
 ### R09
 

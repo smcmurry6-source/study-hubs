@@ -2047,7 +2047,7 @@ const items = [
    ],
    answer: 2,
    fixed: false,
-   ex: "HIPAA's right-of-access fee rule limits a practice to a reasonable, cost-based fee drawn from a closed list: copying labor, supplies for paper (or requested portable media), postage if mailed, and preparing an agreed-upon summary or explanation. Search and retrieval time is not on that permitted list, so charging for it violates federal HIPAA rules. The tempting wrong answer is copying labor, which sounds like general staff time, yet labor strictly for copying is permitted whereas searching and retrieving the chart is not. Separately, HIPAA's text does not address unpaid bills; the obligation to release copies regardless of an unpaid balance stems from the American Dental Association Code, not federal HIPAA.",
+   ex: "HIPAA's right-of-access fee rule limits a practice to a reasonable, cost-based fee drawn from a closed list: copying labor, supplies for paper (or requested portable media), postage if mailed, and preparing an agreed-upon summary or explanation. Search and retrieval time is not on that permitted list, so charging for it violates federal HIPAA rules. The tempting wrong answer is copying labor, which sounds like general staff time, yet labor strictly for copying is permitted whereas searching and retrieving the chart is not. Her unpaid balance is no reason to refuse the copies: non-payment is not among HIPAA's grounds for denying access.",
    why: [
      "Copying labor for requested paper or electronic records is explicitly allowed in HIPAA's reasonable, cost-based fee.",
      "Paper supplies used to create requested paper copies are explicitly allowed under HIPAA's fee rule.",
@@ -2075,7 +2075,7 @@ const items = [
    id: 'b-prof-0190',
    lec: 'prof',
    type: 'mcq',
-   stem: "On April 1, an office receives a patient's written request for a copy of her dental record. On April 28, it sends her a written reason for delay and an expected completion date. On May 25, staff propose a second 15-day extension. Under federal HIPAA, what is the latest date allowed to act?",
+   stem: "On April 1, 2026, an office receives a patient's written request for a copy of her dental record. On April 28, it sends her a written reason for delay and an expected completion date. On May 25, staff propose a second 15-day extension. Under federal HIPAA, what is the latest date allowed to act?",
    choices: [
      'May 1',
      'May 31',
@@ -2084,7 +2084,7 @@ const items = [
    ],
    answer: 1,
    fixed: true,
-   ex: 'Under federal HIPAA, a practice must act on a right-of-access request within 30 days—here, May 1 (April has 30 days, so April 1 plus 30 days is May 1). Because the office sent a timely written reason and expected date on April 28 (day 27), it validly invoked the single allowed extension of up to 30 more days, setting a final deadline of May 31. The tempting wrong answer is June 15, which wrongly adds the proposed second 15-day extension; HIPAA permits only one extension on an access request. State laws may require a shorter turnaround.',
+   ex: 'Under federal HIPAA, a practice must act on a right-of-access request within 30 days—here, May 1 (April has 30 days, so April 1 plus 30 days is May 1). Because the office sent a timely written reason and expected date on April 28 (day 27), it validly invoked the single allowed extension of up to 30 more days, setting a final deadline of May 31. The tempting wrong answer is June 15, which wrongly adds the proposed second 15-day extension; HIPAA permits only one extension on an access request. State laws may require a shorter turnaround. A 2026 final rule cuts the first period to 15 days, with compliance required from July 19, 2027.',
    why: [
      'Uses only the initial 30-day deadline and ignores the valid April 28 written extension sent within those first 30 days.',
      'Correct. April 1 plus 30 days is May 1, and one timely written 30-day extension pushes the federal ceiling to May 31, with no second extension allowed.',

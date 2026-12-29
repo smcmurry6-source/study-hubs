@@ -1725,13 +1725,13 @@ const items = [
    stem: 'Given two discordant incisional biopsies and the ADA 2026 living guideline, which step is most appropriate?',
    choices: [
      'Excisional biopsy removing the entire lesion',
-     'Brush cytology of superficial epithelial cells',
+     'Brush cytology of the red and white areas',
      'Toluidine blue stain with six-month follow-up',
      'Reassurance from two benign biopsy results'
    ],
    answer: 0,
    fixed: false,
-   ex: 'Incisional biopsy is usually chosen first for possibly malignant lesions to preserve borders, yet repeated incisional biopsies that are nondiagnostic or conflict with clinical suspicion call for considering excision to sample the whole lesion and cut sampling error. The most tempting wrong answer is brush cytology, but the ADA 2026 living guideline conditionally advises against cytology adjuncts, and brushes gather only superficial cells without architecture to grade dysplasia or invasion. Vital staining is similarly not advised as a biopsy substitute.',
+   ex: 'Incisional biopsy is usually chosen first for possibly malignant lesions to preserve borders, yet repeated incisional biopsies that are nondiagnostic or conflict with clinical suspicion call for considering excision to sample the whole lesion and cut sampling error. The most tempting wrong answer is brush cytology, but the ADA 2026 living guideline conditionally advises against cytology adjuncts, and a brush collects cells without the tissue architecture needed to grade dysplasia or show invasion. Vital staining is similarly not advised as a biopsy substitute.',
    why: [
      'Correct. When multiple incisional biopsies fail to reach a diagnosis or disagree with a suspicious clinical picture, excisional biopsy should be considered to minimize sampling error.',
      'Seeking a noninvasive tie-breaker leads here, yet ADA 2026 conditionally advises against cytology adjuncts, and brush samples lack the tissue architecture needed to diagnose invasion or grade dysplasia.',
@@ -2165,14 +2165,14 @@ const items = [
    ],
    answer: 1,
    fixed: false,
-   ex: "A 6 mm opening exceeds Khandelwal 2017's 4 mm threshold at which spontaneous closure is put at risk, so prompt surgical flap closure is indicated within 24 hours to prevent sinusitis and a chronic oroantral fistula. The most tempting wrong answer is deferring closure for 2 to 3 weeks, which increases the chance of sinus infection and fistula formation instead of preventing them. Observation suits uninfected defects under 2 mm, and the panoramic radiograph shows no displaced root requiring a lateral antrostomy.",
+   ex: "A 6 mm opening exceeds Khandelwal 2017's 4 mm threshold at which spontaneous closure is put at risk, and nothing suggests sinus infection, so prompt surgical flap closure is indicated within 24 hours to prevent sinusitis and a chronic oroantral fistula. The most tempting wrong answer is deferring closure for 2 to 3 weeks, which increases the chance of sinus infection and fistula formation instead of preventing them. Observation suits uninfected defects under 2 mm, and the panoramic radiograph shows no displaced root requiring a lateral antrostomy.",
    why: [
      'Applying the rule for small defects leads here, but healing via clot organization applies to uninfected communications under 2 mm, not a 6 mm opening.',
      'Correct. Because a 6 mm defect puts spontaneous closure at risk under Khandelwal 2017, surgical flap closure is recommended within 24 hours.',
      'Waiting weeks to let soft tissue thicken is tempting, yet delaying closure past 24 hours raises the risk of sinusitis and a chronic oroantral fistula.',
      'A lateral antrostomy (Caldwell-Luc) serves to retrieve a displaced sinus fragment, yet the panoramic radiograph shows no root inside the antrum.'
    ],
-   cue: "Over 4 mm: don't wait on the clot; close it within a day.",
+   cue: "Over 4 mm and no sinus infection: don't wait on the clot; close it within a day.",
    refs: [
      'OAC-3',
      'OAC-6'

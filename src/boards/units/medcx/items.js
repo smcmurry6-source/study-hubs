@@ -2916,23 +2916,13 @@ const items = [
        'Scaling and root planing done today'
      ]
    },
-   stem: 'When discussing follow-up after scaling and root planing, which A1C pattern should be expected?',
-   choices: [
-     'Unchanged at 3 months; lower only at 6 months',
-     'Lower at 3 months; rebounds to baseline by 6 months',
-     'Lower at 3 months; greater drop by 6 months',
-     'Higher at 3 months; lower than baseline by 6 months'
-   ],
+   stem: 'Which is the best answer to her question about what to expect on her A1C after scaling and root planing?',
+   choices: ["A drop of about 2 points, seen by 3 to 4 months","A drop of about 0.4 points, seen within 2 weeks","A drop of about 0.4 points, seen by 3 to 4 months","A drop of about 2 points, seen within 2 weeks"],
    answer: 2,
    fixed: false,
-   ex: 'Diabetes and periodontitis influence each other in type 2 diabetes: periodontal therapy reduces A1C within 3 months, followed by an even larger decrease by 6 months. Since A1C reflects roughly 3 months of average glucose, a 3-month test can already capture improvement. The tempting wrong answer postpones any measurable decrease until 6 months, overlooking the earlier 3-month improvement.',
-   why: [
-     'Evidence shows a significant A1C drop is already seen at 3 months, not delayed until 6 months.',
-     'Rather than rebounding, the decrease becomes larger by 6 months after therapy.',
-     'Correct. Nonsurgical periodontal therapy decreases A1C at 3 months, with further reduction at 6 months.',
-     'Nonsurgical periodontal therapy reduces A1C instead of raising it at 3 months.'
-   ],
-   cue: 'SRP in type 2 diabetes: A1C drops at 3 months, drops further at 6.',
+   ex: 'Scaling and root planing modestly lowers A1C in type 2 diabetes: a 2022 Cochrane review pooled a drop of about 0.4 percentage points at 3 to 4 months, with a reduction still seen at 6 months. A1C reflects about 3 months of average glucose, so a test 2 weeks after treatment would mostly show her glucose from before it. The tempting wrong answer promises a 2-point drop, which overstates what periodontal treatment adds to her medical care.',
+   why: ["The pooled drop is about 0.4 points, far smaller than 2.","A1C reflects about 3 months of average glucose, so 2 weeks is too soon to show the change.","Correct. A 2022 Cochrane review found about a 0.4-point drop at 3 to 4 months, with a reduction still seen at 6 months.","Both the size and the timing are wrong: the drop is modest and takes months to show in A1C."],
+   cue: 'SRP in type 2 diabetes: A1C about 0.4 points lower by 3 to 4 months.',
    refs: [
      'DM-7',
      'DM-2'
@@ -3507,23 +3497,13 @@ const items = [
        'Scaling and root planing completed 3 months ago'
      ]
    },
-   stem: 'Which ADA summary statement describes his 6-month A1C outlook and disease relationship?',
-   choices: [
-     'Gum disease directly causes diabetes; SRP replaces metformin',
-     'A1C gains peak at 3 months, reversing by 6 months',
-     'High A1C occurs apart from shared tobacco risk factors',
-     'A1C drops more by 6 months; causality stays unproven'
-   ],
+   stem: 'He asks, "Did my gum disease give me diabetes?" Which reply is most accurate?',
+   choices: ["They are linked both ways, and gum disease is a proven cause","Diabetes affects the gums, but no effect the other way is seen","They are tied only by shared habits, such as smoking and diet","The two are linked both ways, but direct cause is not proven"],
    answer: 3,
    fixed: false,
-   ex: 'ADA summaries report that nonsurgical periodontal therapy drops A1C by 3 months, with larger declines after 6 months. They also emphasize shared contributors like tobacco use and diet, cautioning that direct causation has not been demonstrated. The tempting wrong answer claims the A1C drop peaks at 3 months and rebounds, conflicting with the 6-month evidence.',
-   why: [
-     'Direct causation has not been shown, and periodontal treatment complements rather than replaces prescribed diabetes medication.',
-     'Evidence documents larger A1C declines after 6 months than at 3 months, not a rebound by 6 months.',
-     'Periodontal disease and systemic conditions share several contributors, such as tobacco use and suboptimal diet, rather than acting independently.',
-     'Correct. Larger A1C reductions appear after 6 months post-SRP, yet direct causation remains unestablished.'
-   ],
-   cue: 'Lower A1C at 3 months, more at 6—still linked, not proven causal.',
+   ex: 'Diabetes and periodontitis are linked in both directions, and scaling and root planing lowers A1C. They also share risk factors, such as smoking and poor diet, and direct causation has not been shown, so he should not be told that his gums caused his diabetes. The tempting wrong answer keeps the two-way link and adds a proof of cause that the evidence does not give.',
+   why: ["Right about the two-way link, but direct causation has not been shown.","Periodontitis is linked to higher A1C, and treating it lowers A1C, so the link runs both ways.","Smoking and diet are shared risk factors, but the link is more than that: periodontitis is tied to higher A1C, and treating it lowers A1C.","Correct. Periodontitis and diabetes are associated in both directions, they share risk factors, and direct causation has not been shown."],
+   cue: 'Gums and diabetes: linked both ways, shared risks, cause not proven.',
    refs: [
      'DM-7',
      'PSY-2'

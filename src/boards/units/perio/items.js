@@ -2404,23 +2404,13 @@ const items = [
        'Generalized supragingival and subgingival calculus'
      ]
    },
-   stem: 'Per ADA guidance, how is scaling and root planing expected to affect her A1C?',
-   choices: [
-     'No change, because the link is strictly one-way',
-     'A temporary rise in A1C lasting roughly 6 months',
-     'Normalization of A1C replacing diabetes medications',
-     'Lower A1C at 3 months, with further drop at 6 months'
-   ],
+   stem: 'She asks whether her gum treatment should wait until her diabetes is better controlled. Which answer is best?',
+   choices: ["Yes, wait until her A1C is below 7% before any scaling","Yes, wait until her next A1C shows that it has fallen","No, and treating her gums can then replace her metformin","No, and treating her gums now may help to lower her A1C"],
    answer: 3,
    fixed: false,
-   ex: 'Diabetes and periodontitis have a bidirectional relationship: periodontitis is linked to higher A1C in type 2 diabetes, and scaling and root planing lowers A1C at 3 months, with even greater reduction at 6 months. The tempting wrong answer claims no change because periodontal disease only results from diabetes rather than also worsening glycemic control.',
-   why: [
-     'The relationship is bidirectional, so treating periodontitis helps lower A1C rather than leaving it unchanged.',
-     'Scaling and root planing reduces A1C rather than raising it.',
-     'Periodontal therapy lowers A1C as an adjunct to medical care; it does not cure diabetes or replace medications.',
-     'Correct. ADA guidance notes scaling and root planing lowers A1C at 3 months, with even more reduction by 6 months.'
-   ],
-   cue: 'SRP and type 2 diabetes: A1C drops at 3 months, and drops even more at 6 months.',
+   ex: 'Diabetes and periodontitis affect each other: periodontitis is linked to higher A1C, and scaling and root planing lowers it, by about 0.4 percentage points at 3 to 4 months. Nonsurgical treatment is therefore part of the answer to her poor control, not something to put off until control improves. The tempting wrong answer waits for an A1C under 7%, a common care goal, which would delay a treatment that can help her get closer to it.',
+   why: ["Treatment itself helps lower A1C, so waiting for the goal first gets the order backward.","Waiting for A1C to fall on its own withholds a treatment that helps lower it.","Periodontal treatment adds to diabetes care; it does not replace her medication.","Correct. Scaling and root planing lowers A1C in type 2 diabetes, about 0.4 points at 3 to 4 months, so it can go ahead now."],
+   cue: 'At an A1C of 8.4%, treat the gums now; treatment helps lower it.',
    refs: [
      'DM-7'
    ],

@@ -1,12 +1,12 @@
 ---
 type: task
-status: open
+status: in-progress
 hub: boards
 created: 2026-12-29
 requested-by: Sam
 due: 
 waiting-on: 
-agent: 
+agent: Claude Code
 pr: 
 ---
 
@@ -39,5 +39,7 @@ do this next: "yes, check the drafts after this PR".
 ## Log
 
 - 2026-12-29: written.
+- 2026-12-29: started. Fixed eight drafts the audit had flagged, then prepared the batches again (93 batches, 766 item
+  checks) in `docs/boards/verify/<unit>-second-r1/`.
 
 ## Outcome

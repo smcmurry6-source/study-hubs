@@ -3860,7 +3860,7 @@ const items = [
      'Correct. Biopsy remains the reference standard for definitive diagnosis, and a negative autofluorescence result never clears a persistent suspicious mucosal lesion.',
      'Relying on a negative light-based adjunct risks a missed malignancy and delayed care; a lesion lasting past 2 weeks warrants biopsy evaluation.',
      'The 2026 ADA living guideline summary states that salivary adjunct tests belong only in research settings, not routine triage for biopsy or referral.',
-     'The 2026 ADA living guideline advises against brush cytology when a biopsy is possible; it gathers only surface cells without architecture needed to grade dysplasia or invasion.'
+     'The 2026 ADA living guideline advises against brush cytology when a biopsy is possible; it collects cells without the tissue architecture needed to grade dysplasia or invasion.'
    ],
    cue: 'Negative light never clears a lingering lesion: biopsy stays the gold standard.',
    refs: [
