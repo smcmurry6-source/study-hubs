@@ -729,22 +729,12 @@ const items = [
    id: 'b-physio-0138',
    lec: 'physio',
    type: 'mcq',
-   stem: 'During sustained chewing in a skeletal muscle cell, what does hydrolyzing bound ATP to ADP and phosphate do to a detached myosin head?',
-   choices: [
-     'It breaks the attachment between myosin and actin',
-     'It pulls the actin filament toward the center',
-     'It resets the myosin head to the cocked position',
-     "It refills the muscle's long-term ATP storage pool"
-   ],
+   stem: 'During sustained chewing, what is the immediate effect of ATP hydrolysis on a skeletal muscle myosin head?',
+   choices: ["It releases the myosin head from actin","It drives the power stroke on the actin filament","It moves the head into the cocked position","It exposes the myosin-binding sites on actin"],
    answer: 2,
    fixed: false,
-   ex: 'In the skeletal muscle cross-bridge cycle, ATP binding detaches myosin from actin, whereas ATP hydrolysis to ADP and phosphate returns the myosin head to its cocked position for the next pull. Stored ATP in muscle is very low and supports only a few seconds of contraction. The tempting wrong answer is detaching myosin from actin, which happens on ATP binding before hydrolysis.',
-   why: [
-     'Binding fresh ATP causes detachment from actin; hydrolysis occurs after the head releases.',
-     'The power stroke happens while myosin is bound to actin, not during hydrolysis of a detached head.',
-     'Correct. Hydrolyzing ATP to ADP and phosphate returns the myosin head to its cocked position.',
-     "Hydrolysis spends ATP rather than replenishing it; muscles store only seconds' worth of ATP."
-   ],
+   ex: 'In the cross-bridge cycle, binding of ATP frees myosin from actin, and splitting that ATP then returns the head to its cocked position for the next pull. Muscle stores only enough ATP for a few seconds, so fibers must replenish it quickly. The tempting wrong answer is release from actin, which happens on ATP binding, before hydrolysis.',
+   why: ["Binding of ATP, which comes before hydrolysis, is what releases the head from actin.","The power stroke is the pull on actin; hydrolysis readies the head for that pull rather than producing it.","Correct. Splitting ATP into ADP and phosphate resets the head, ready for another pull.","Hydrolysis changes the myosin head; it is not the step that uncovers sites on actin."],
    cue: 'ATP binding releases myosin; ATP hydrolysis re-cocks it.',
    refs: [
      'ATP-3'
@@ -779,21 +769,11 @@ const items = [
      ]
    },
    stem: 'What happens to mitochondrial electron flow and ATP synthase activity once oxygen is removed?',
-   choices: [
-     'Electron flow accelerates to compensate without oxygen',
-     'Electron flow stops, halting proton pumping and ATP synthase',
-     'Proton pumping continues, driving normal ATP synthase output',
-     'ATP synthase runs directly from NADH without a proton gradient'
-   ],
-   answer: 1,
+   choices: ["Electron flow stops, and ATP synthase stops making ATP","Electron flow stops, but ATP synthase keeps making ATP","Electron flow continues, but ATP synthase stops making ATP","Electron flow continues, and ATP synthase keeps making ATP"],
+   answer: 0,
    fixed: false,
-   ex: 'Molecular oxygen acts as the terminal electron acceptor at the end of the electron transport chain. Without oxygen, electron flow stops, removing the energy used to pump protons across the inner membrane and halting the proton-driven rotation of ATP synthase. The tempting wrong answer keeps proton pumping active because NADH and FADH2 remain abundant, overlooking that electron transfer requires oxygen at the end of the chain.',
-   why: [
-     'Without oxygen as the terminal electron acceptor, electron transfer ceases rather than accelerating.',
-     'Correct. Absence of oxygen halts electron flow, ending proton pumping and ATP synthase activity.',
-     'Proton pumping relies on energy released by ongoing electron transfer, which stops without oxygen.',
-     'ATP synthase is powered by proton movement down a gradient, not directly by electrons from NADH.'
-   ],
+   ex: 'Oxygen is the final electron acceptor of the transport chain. Without it, electron flow stops, so protons are no longer pumped across the inner membrane and ATP synthase loses the gradient that drives it. The tempting wrong answer keeps ATP synthase working because NADH and FADH2 remain abundant, overlooking that electrons cannot move without oxygen.',
+   why: ["Correct. Without oxygen as the final acceptor, electron flow stops, proton pumping ends, and ATP synthase loses its driving force.","ATP synthase depends on protons flowing down a gradient built by electron transfer, which has stopped.","Oxygen is the final electron acceptor, so the chain cannot keep passing electrons without it.","Supplying NADH and FADH2 is not enough, because the chain still needs oxygen at its end."],
    cue: 'No O2 -> ETC stops -> no H+ pumping -> no gradient -> ATP synthase stops.',
    refs: [
      'ATP-8',
@@ -971,22 +951,12 @@ const items = [
    lec: 'physio',
    type: 'mcq',
    fmt: 'except',
-   stem: 'After a carbohydrate-rich meal when blood glucose and insulin rise, insulin promotes each hepatic process EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Stimulating glycolysis to generate ATP',
-     'Storing excess glucose as hepatic glycogen',
-     'Inhibiting enzymes that break down glycogen',
-     'Converting amino acids like alanine into glucose'
-   ],
+   stem: 'After a carbohydrate-rich meal, insulin has each of these effects in the liver EXCEPT one. Which is the EXCEPTION?',
+   choices: ["Stimulation of glycolysis for ATP production","Storage of excess glucose as liver glycogen","Inhibition of the enzymes that break down glycogen","Conversion of amino acids such as alanine to glucose"],
    answer: 3,
    fixed: false,
-   ex: 'In the fed state, insulin lowers blood glucose by favoring glycolysis, promoting glycogen storage in the liver and muscle, and inhibiting enzymes for glycogenolysis and gluconeogenesis. Making new glucose from amino acids such as alanine is gluconeogenesis, which glucagon stimulates during fasting. The tempting wrong answer confuses inhibiting glycogen breakdown with stimulating amino acid conversion.',
-   why: [
-     'Insulin stimulates glycolysis to consume glucose for ATP production.',
-     'Insulin directs excess glucose into glycogen storage in the liver and muscle.',
-     'Insulin inhibits glycogenolysis enzymes to prevent releasing stored glucose in the fed state.',
-     'Correct. Converting amino acids like alanine into glucose is gluconeogenesis, which insulin inhibits and glucagon promotes.'
-   ],
+   ex: 'In the fed state, insulin favors glycolysis, promotes glycogen storage in liver and muscle, and holds back both glycogen breakdown and the making of new glucose. Making glucose from amino acids such as alanine is gluconeogenesis, which glucagon promotes during fasting. The tempting wrong answer is inhibition of glycogen breakdown, which sounds like a blocking action but is a true insulin effect.',
+   why: ["Insulin favors glycolysis, which uses glucose to make ATP.","Insulin promotes storage of glucose as glycogen in liver and muscle.","Insulin inhibits glycogen breakdown, so stored glucose is held back in the fed state.","Correct. Making glucose from amino acids is gluconeogenesis, which insulin inhibits and glucagon promotes in fasting."],
    cue: 'Insulin (fed): burn glucose (glycolysis) and store it (glycogen). Glucagon (fasted): release and make glucose.',
    refs: [
      'GLU-4',
@@ -1023,21 +993,11 @@ const items = [
      ]
    },
    stem: 'Which cellular change best explains why skeletal muscle and fat fail to clear glucose after meals?',
-   choices: [
-     'Fewer glucose transporter vesicles fuse with cell membranes',
-     'Facilitated diffusion flips to pump glucose out of cells',
-     'Beta cells keep releasing insulin despite falling glucose',
-     'Urinary glucose drags excess water back into the bloodstream'
-   ],
+   choices: ["Fewer glucose transporter vesicles fuse with the membrane","Muscle and fat cells become resistant to insulin signaling","The glucose gradient into muscle and fat cells reverses","Sodium-coupled glucose uptake across the membrane stops"],
    answer: 0,
    fixed: false,
-   ex: 'Autoimmune beta-cell damage in type 1 diabetes prevents insulin production. Without insulin, skeletal muscle and adipose cells do not trigger glucose transporter vesicles to fuse with the plasma membrane, blocking facilitated diffusion into cells. Glucose then stays elevated in blood and spills into urine, drawing water with it and causing thirst. The tempting wrong answer reverses the gradient of facilitated diffusion.',
-   why: [
-     'Correct. Without insulin, transporter vesicles fail to fuse with muscle and fat membranes, limiting glucose uptake.',
-     'Facilitated diffusion moves glucose passively down its gradient from higher blood levels into cells, not outward against it.',
-     'Very low insulin reflects beta-cell loss in type 1 diabetes, not persistent secretion.',
-     'Glucose in urine draws water into urine, causing dehydration and thirst rather than returning water to blood.'
-   ],
+   ex: 'Autoimmune beta-cell damage in type 1 diabetes limits insulin production. Insulin prompts glucose transporter vesicles to fuse with muscle and fat membranes for facilitated diffusion, so without it glucose stays in the blood and spills into urine, drawing water with it. The tempting wrong answer is insulin resistance, which is the usual type 2 problem rather than a lack of insulin.',
+   why: ["Correct. Insulin makes transporter-carrying vesicles fuse with muscle and fat membranes; with very little insulin, fewer do and uptake falls.","Reduced response to insulin is the typical type 2 mechanism; here the problem is that very little insulin is present.","With blood glucose high, the gradient still favors entry; what is lacking is enough transporters at the surface.","Glucose enters these cells by facilitated diffusion through inserted transporters, not by sodium-coupled uptake."],
    cue: 'Type 1 diabetes: beta cells lost -> no insulin -> transporter vesicles stay inside -> high glucose -> osmotic urine.',
    refs: [
      'GLU-2',
@@ -1062,34 +1022,13 @@ const items = [
    id: 'b-physio-0145',
    lec: 'physio',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 51 years old',
-     cc: '"My wisdom tooth hurts." (3 days)',
-     hx: [
-       'Scheduled for outpatient extraction',
-       'Drug under study is completely absorbed in the small intestine'
-     ],
-     findings: [
-       'Hepatocytes break down nearly all oral drug in liver sinusoids',
-       'Very little active drug enters systemic blood after oral dosing'
-     ]
-   },
-   stem: 'Which statement accurately compares intravenous (IV) and oral dosing of this drug?',
-   choices: [
-     'Oral dosing is 100% bioavailable because absorption is complete',
-     'IV dosing reaches 100% bioavailability without initial liver pass',
-     'IV drug traverses liver sinusoids before reaching systemic blood',
-     'First-pass inactivation never prevents oral drug administration'
-   ],
-   answer: 1,
+   pbox: {"patient":"Female, 51 years old","cc":"\"My wisdom tooth hurts.\" (3 days)","hx":["Scheduled for outpatient extraction","Drug under study is completely absorbed in the small intestine"],"findings":["Drug under study is extensively metabolized by hepatocytes","Tooth 32: partly erupted, with tender overlying gingiva"]},
+   stem: 'How does the bioavailability of an oral dose of this drug compare with that of an intravenous (IV) dose?',
+   choices: ["Oral is very low; IV is 100%","Oral is 100%; IV is 100%","Oral is very low; IV is very low","Oral is 100%; IV is very low"],
+   answer: 0,
    fixed: false,
-   ex: 'Bioavailability measures the unaltered active fraction reaching systemic circulation. IV drugs enter systemic blood immediately at 100% bioavailability, bypassing hepatic first-pass metabolism. Oral drugs enter portal blood and pass hepatocytes in liver sinusoids first, which can drastically reduce—or completely eliminate—oral bioavailability. The tempting wrong answer equates complete intestinal absorption with 100% bioavailability.',
-   why: [
-     'Absorption does not equal bioavailability; hepatic first-pass metabolism can destroy drug after it is absorbed.',
-     'Correct. IV administration delivers drug directly into systemic circulation at 100% bioavailability, bypassing first-pass metabolism.',
-     'Intestinal portal blood, not systemic IV dosing, passes hepatocytes in liver sinusoids before entering systemic veins.',
-     'Complete inactivation by hepatic first-pass metabolism can make a drug unusable by the oral route.'
-   ],
+   ex: 'Bioavailability is the unaltered fraction of drug that reaches the systemic circulation, so an IV dose is immediately 100%. An oral dose absorbed from the small intestine travels by portal blood to the liver, where extensive metabolism removes much of it before it reaches systemic blood. The tempting wrong answer gives both routes 100% because absorption is complete.',
+   why: ["Correct. IV drug is immediately 100% bioavailable, while oral drug travels through portal blood to the liver, where much of it is metabolized first.","Complete absorption does not guarantee bioavailability; the liver can metabolize an absorbed drug before it reaches systemic blood.","IV drug enters systemic blood directly, so it counts as 100% bioavailable even if the liver metabolizes it later.","This reverses the routes: the oral dose crosses the liver first, and the IV dose does not."],
    cue: 'IV = 100% bioavailable (skips first pass). Complete oral absorption can still give low bioavailability.',
    refs: [
      'PK-4',
@@ -1267,19 +1206,7 @@ const items = [
    id: 'b-physio-0149',
    lec: 'physio',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 29 years old',
-     cc: '"I need a broken filling repaired." (2 days)',
-     hx: [
-       'Family history of autosomal recessive cystic fibrosis',
-       'Couple 1: both partners have genotype Aa',
-       'Couple 2: one partner has Aa and the other has AA',
-       'Each couple already has two unaffected children'
-     ],
-     findings: [
-       'Fractured mesial composite on tooth 12'
-     ]
-   },
+   pbox: {"patient":"Female, 29 years old","cc":"\"I need a broken filling repaired.\" (2 days)","hx":["Family history of autosomal recessive cystic fibrosis","Couple 1, her brother and his partner: both genotype Aa","Couple 2, her cousin and his partner: one Aa, the other AA","Each couple already has two unaffected children"],"findings":["Fractured mesial composite on tooth 12"]},
    stem: "Assuming complete penetrance in aa and no disease in heterozygotes, what is the chance each couple's next child is an unaffected carrier (Aa), listing Couple 1 first?",
    choices: [
      '25% and 25%',
@@ -1340,12 +1267,7 @@ const items = [
    answer: 3,
    fixed: true,
    ex: 'A father passes his sole X chromosome to every daughter and his Y chromosome to every son. With genotype X^D Y and an unaffected partner (X^d X^d), every daughter receives X^D (100%) and every son receives Y from him (0%). The tempting wrong answer is 50% and 0%, mistakenly halving transmission from a male who has only one X chromosome.',
-   why: [
-     "Reverses the pattern and assigns 50% to sons, who receive the father's Y chromosome rather than his X.",
-     'A father transmits his only X chromosome to all daughters (100%), not half of them.',
-     "A 50% rate applies to a heterozygous mother's transmission, not an affected father's single X chromosome.",
-     'Correct. An affected father passes his X^D chromosome to 100% of daughters and his Y chromosome to 0% transmission of X^D to sons.'
-   ],
+   why: ["Reverses the pattern and assigns 50% to sons, who receive the father's Y chromosome rather than his X.","A father transmits his only X chromosome to all daughters (100%), not half of them.","A 50% rate applies to a heterozygous mother's transmission, not an affected father's single X chromosome.","Correct. An affected father passes X^D to 100% of daughters; sons receive his Y chromosome, so 0% of sons receive X^D."],
    cue: 'Father with X-linked dominant trait: 100% of daughters, 0% of sons.',
    refs: [
      'GEN-6'
