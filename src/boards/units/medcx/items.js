@@ -594,7 +594,7 @@ const items = [
         'One simple extraction is planned'] },
     stem: 'What is the most appropriate plan for warfarin?',
     choices: ["Continue warfarin, extract today and use local hemostatic measures","Continue warfarin, extract once INR is below 2.5 and use local measures","Continue warfarin, give vitamin K first and use local measures","Hold warfarin for 3 days, then extract and use local measures"], answer: 0,
-    ex: 'An INR of 2.6 is within the therapeutic range of 3.0 or less that the ADA cites for continuing warfarin. For a simple extraction, continue warfarin and manage bleeding with local measures. The tempting wrong answer is a 3-day hold, which the evidence does not support: continuing warfarin did not raise bleeding risk compared with stopping it.',
+    ex: 'An INR of 2.6 is under both common limits: the ADA cites a therapeutic range of 3.0 or less, and the American Academy of Oral Medicine found uncomplicated extraction safe at 3.5. For a simple extraction, continue warfarin and manage bleeding with local measures. The tempting wrong answer is a 3-day hold, which the evidence does not support: continuing warfarin did not raise bleeding risk compared with stopping it.',
     why: ["Correct. With an INR of 2.6, continue warfarin and control bleeding with local measures.","An INR of 2.6 is already in range to proceed, so waiting for a lower value only delays care.","Vitamin K would alter his anticoagulation, which is not needed for a simple extraction at this INR.","A multi-day interruption is not the routine plan for a simple extraction at this INR."],
     cue: 'Simple extraction with INR 3.5 or less: continue warfarin and control bleeding locally.',
     refs: ['AC-1'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
