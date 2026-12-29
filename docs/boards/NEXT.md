@@ -129,7 +129,7 @@ The third case uses 0137 in place of retired 0111. Second questions drafted (202
   0126 requires level 3 reasoning and check the clinical context for 0107 (FAD) and 0114 (proton leak).
 
 **Anat Parts A and B complete** (U1, 2026-12-22), the last of the 19 units. All 60 checked, 18 in five cases, levels 6/39/15, eight
-negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Next free ID is `b-anat-0162`.
+negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Second questions drafted (2026-12-27): 40 new standalones (`b-anat-0162` to `b-anat-0201`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anat-second-r1/`). Next free ID is `b-anat-0202`.
 - **For Sam's spot check:** `node tools/boards/item-sheet.js anat --sample 10`. Look at 0147 (that electric testing stimulates A-delta fibers
   directly is standard physiology, but no record says it in so many words), 0145 (EMB-10's quotes don't tie the 22q11.2 deletion to the
   thymus and low calcium) and 0153 (the implant half rests largely on animal and histological studies, PDL-4).
