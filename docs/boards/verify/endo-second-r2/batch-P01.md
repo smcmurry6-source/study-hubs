@@ -75,7 +75,7 @@ D. Begin a revitalization procedure when the splint is removed
 
 A. Composite and dentin insulate intact A-delta fibers from cold
 B. A-beta fibers take over pain signals once the pulp is injured
-C. C fibers tolerate pulpal hypoxia longer than A-delta fibers
+C. Pulpal C fibers tolerate hypoxia longer than A-delta fibers do
 D. Periapical nerves, not pulpal fibers, produce the deeper pain
 
 **Keyed answer:** C
@@ -278,7 +278,7 @@ D. Bacteria causing apical abscesses are usually resistant to oral amoxicillin
 
 A. Hospital referral for IV antibiotics, delaying drainage until swelling localizes
 B. Office extraction of tooth 18 today, then oral amoxicillin/clavulanate at home
-C. Emergency hospital transfer for airway care, drainage, and IV antibiotics
+C. Emergency hospital transfer for airway protection, surgical drainage, and IV antibiotics
 D. Office incision and drainage today, then oral clindamycin and review tomorrow
 
 **Keyed answer:** C

@@ -118,7 +118,7 @@ D. Selective removal, restoration, and follow-up reassessment
 **Stem:** Which explanation best accounts for the pain despite the negative cold test?
 
 A. Composite and dentin insulate intact A-delta fibers from cold
-B. C fibers tolerate pulpal hypoxia longer than A-delta fibers
+B. Pulpal C fibers tolerate hypoxia longer than A-delta fibers do
 C. A-beta fibers take over pain signals once the pulp is injured
 D. Periapical nerves, not pulpal fibers, produce the deeper pain
 
@@ -436,7 +436,7 @@ D. Percussion and palpation assess the apical tissues, not pulp sensibility
 **Stem:** Which immediate management plan is most appropriate?
 
 A. Hospital referral for IV antibiotics, delaying drainage until swelling localizes
-B. Emergency hospital transfer for airway care, drainage, and IV antibiotics
+B. Emergency hospital transfer for airway protection, surgical drainage, and IV antibiotics
 C. Office incision and drainage today, then oral clindamycin and review tomorrow
 D. Office extraction of tooth 18 today, then oral amoxicillin/clavulanate at home
 
