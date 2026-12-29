@@ -3,6 +3,15 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · Audit of the published questions
+
+Sam: "Audit all boards hub questions, answer options, and explanations for quality and correctness". All 1,203
+published questions were read against their facts and 222 changed: wrong or outdated teaching points, second defensible
+answers and choices guessable without the material. None was added, removed or renumbered. The changed questions went to
+fresh checkers in five rounds. The [report](reviews/audit-2026-12-29.md) lists what was fixed and what is left for Sam
+(ten questions still guessable, and the answer-length and answer-position patterns). The 547 unpublished drafts are next
+([task](../../vault/tasks/2026-12-29-boards-check-drafts.md)).
+
 ### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
 
 Sam asked for the dialogue boxes and the sounds of talking and actions. The [second cut](../../tools/pocket/showcase/README.md#dialogue-edition)
