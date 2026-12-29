@@ -77,7 +77,7 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**Opath Parts A and B complete** (U5, 2026-12-22). All 87 checked, 42 in ten cases, nothing dropped ([history](HISTORY.md)). Figures are on.
+**Opath Parts A and B complete** (U5, 2026-12-22). All 87 checked, 42 in ten cases, nothing dropped ([history](HISTORY.md)). Figures are on. Second questions drafted (2026-12-28): 57 new text-only standalones (`b-opath-0188` to `b-opath-0244`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/opath-second-r1/`). Next free ID is `b-opath-0245`.
 - **For Sam's sample,** look at: 0157 (Addison disease: it doesn't warn of adrenal crisis, because no record the unit may cite
   covers it), 0163 (multiple endocrine neoplasia type 2B: pheochromocytoma is mentioned only for before surgery), 0172 (tobacco with
   alcohol, on one National Cancer Institute sentence), 0174 (what the radiograph shows) and 0137 (antifungals with warfarin; the
