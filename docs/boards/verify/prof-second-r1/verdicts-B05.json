@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The stem says every statement is factually true, so only an omission can violate the Code, and B is the only option that names one ('without further context'). A, C and D carry no red flag at all, so the item can be answered without knowing AO 5.F.5.", "suggestion": "Delete 'without further context' and soften the stem: 'which advertisement content could violate the Code?' Key: 'A statement that the dentist recently tested negative for HIV'. Make all four options pieces of ad content of similar weight."},
+      {"check": "ambiguity", "severity": "medium", "detail": "B says 'Posting a negative HIV test result' without saying whose. It can be read as publishing a patient's result, which is a privacy breach and not the advertising rule being tested.", "suggestion": "Say that it is the dentist's own HIV-negative result, used as an advertising claim."},
+      {"check": "style", "severity": "medium", "detail": "The stem is about magazine ads and asks which 'proposed advertisement' violates the Code, but A is a direct mailing and C ('Listing exam fees despite a stricter component society code') describes a situation rather than an advertisement. The flat-fee detail is not tested by any option.", "suggestion": "Make every option content for the magazine ad, move the component-society restriction into wording such as 'Exam fees, which the local component society says should not be listed', and drop the flat-fee clause."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "current", "severity": "medium", "detail": "The stem frames a U.S. liability question under FDI World Dental Federation policy, an international statement with no legal force in the United States and an unlikely INBDE basis. Supervision here is defined by the state practice act, which the stem already mentions.", "suggestion": "Ask 'Under general supervision and the doctrine of respondeat superior, which statement describes the dentist-owner?' and keep FDI in the explanation only, if at all."},
+      {"check": "giveaway", "severity": "medium", "detail": "The stem supplies 'negligently' and 'within her job duties', which is the definition of respondeat superior, and the 2x2 options pit a hedged 'can face' against an absolute 'cannot face'. The intuitive 'keeps responsibility, can be liable' is reached without content knowledge.", "suggestion": "Make the student apply the doctrines, for example ask why the owner can be liable although off site, with options: respondeat superior (key), res ipsa loquitur, direct negligence for lack of physical presence, shared fault of the patient."},
+      {"check": "ambiguity", "severity": "low", "detail": "The stem never says the hygienist is the dentist-owner's employee, on which vicarious liability depends.", "suggestion": "Write 'the hygienist, an employee of the dentist-owner'."}
+    ]
+  }
+]

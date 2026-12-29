@@ -498,6 +498,5 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Boards: two audit leftovers** (2026-12-29): confirm 3M's 14-day pour time for polyether from its own guide
   (its site refused the fetch; fact `IMR-3` says one study advises 24 hours), and rerun
   `node tools/boards/check-quotes.mjs --fact MFX-1` (one source returned HTTP 503).
-- [ ] **Boards: ten audited questions are still guessable, Sam's call** (2026-12-29): `b-infect-0136`, `0115`, `0114`,
-  `b-perio-0108`, `b-oms-0104`, `b-prof-0113`, `0174`, `b-pros-0135`, `b-pubh-0114`, `b-anes-0138`. The keys are right;
-  why each gives itself away is in `docs/boards/reviews/audit-2026-12-29.md` on `claude/boards-hub`.
+- [x] **Boards: the ten audited questions that were still guessable are rewritten** (2026-12-29, Sam: "yes, rewrite the ten
+  and fix the answer lengths too") (#776)

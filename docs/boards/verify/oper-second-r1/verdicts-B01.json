@@ -1,0 +1,38 @@
+[
+ {"id":"R01","verdict":"fix","issues":[
+  {"check":"citation","severity":"medium","detail":"The stem says 'Under ADA selective removal terms', but the ADA definition (RST-2) only says removal continues until soft or firm dentin and says nothing about margins. Read strictly by ADA terms, both walls are already firm, so A (restore now) is defensible. The hard-margin/peripheral-seal rule that makes D correct comes from the ICCC/ESE guidance summarized in RST-7.","suggestion":"Reword the stem to 'Following current selective caries removal principles for a moderately deep lesion, what is the best next step?' and keep ADA only for the B and C why lines."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"B is the only option that ties intake to a meal and the only single exposure, so it is very easy for difficulty 2.","suggestion":"Lower difficulty to 1, or make one distractor a single non-meal exposure such as 'Drink both together midafternoon' and adjust the stem to test the meal effect."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"The stem asserts that phosphoric acid etching was used and failed, but the box never says which adhesive strategy was used. It only says no surface roughening. Loss at 14 months can also come from flexure or contamination, so the stem's premise is unsupported.","suggestion":"Add 'bonded with an etch-and-rinse adhesive' to the history and ask 'Which feature of this dentin most likely limited the effect of phosphoric acid etching?'"},
+  {"check":"distractor","severity":"low","detail":"B refers to cutting-debris smear plugs although the box says the surface was not roughened, and it carries the absolute word 'completely', so it is easy to discard.","suggestion":"Reword B to 'A thick salivary pellicle that acid cannot remove' or 'Residual smear plugs block the etchant'."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"Student-facing text uses authoring jargon: 'the sourced 1-to-3-week recovery window' (explanation) and 'the sourced deferral' (why B).","suggestion":"Delete 'sourced' or say 'the recommended'."},
+  {"check":"distractor","severity":"low","detail":"A 'Same day (no delay)' contradicts the stem's 'be deferred', so it is not a live option.","suggestion":"Replace A with '24 hours'."}
+ ]},
+ {"id":"R05","verdict":"fix","issues":[
+  {"check":"style","severity":"medium","detail":"The stem tells students to use '2021 Dent J paper reduction values' and 'manufacturer recommendations'. No examinee can know a particular journal paper; this is authoring scaffolding, repeated in the explanation and why C.","suggestion":"Stem: 'Tooth 31 allows only 0.8 mm of occlusal reduction. Which ceramic crown is most appropriate?' Remove the journal name from the explanation and why lines."},
+  {"check":"current","severity":"low","detail":"1.5 to 2 mm is presented for monolithic lithium disilicate, while current manufacturer minimums for that material are about 1.0 mm. The key still holds at 0.8 mm.","suggestion":"Say that lithium disilicate needs at least about 1 mm (traditionally 1.5 to 2 mm), which exceeds 0.8 mm, after adding a supporting fact."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"The patient box is not needed to answer; the item is pure recall of the ADA form. The chief complaint mentions only lower teeth while the findings include tooth 5.","suggestion":"Change the complaint to 'My teeth feel rough near the gums', or drop the box."}
+ ]},
+ {"id":"R07","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"high","detail":"A, B and C all keep 'the layer' of cement, and D is the only option that removes it. A (hydrofluoric acid on dentin) and C (keeping residue for sedation) are absurd. The item can be answered with no knowledge of eugenol or bonding.","suggestion":"Make all four options plausible preparation steps, e.g. 'Clean the dentin with pumice slurry, then rinse' (key), 'Rinse with water spray and air-dry only', 'Apply the adhesive and scrub it through the film', 'Wipe the dentin with a dry cotton pellet only'. Support the pumice wording with a fact."},
+  {"check":"ambiguity","severity":"medium","detail":"Findings say 'Provisional removed cleanly' and then that a layer of cement remains on dentin, which contradicts itself.","suggestion":"Write 'Provisional crown removed intact; a thin film of eugenol-free cement remains on dentin'."}
+ ]},
+ {"id":"R08","verdict":"fix","issues":[
+  {"check":"rationale","severity":"high","detail":"Why D states mantle dentin is a layer 'lacking tubules'. This is false, since mantle dentin contains tubules, and the cited record EDP-5 explicitly says never to key that claim.","suggestion":"Why D: 'Mantle dentin is the first-formed outer layer of coronal primary dentin, laid down during tooth development, not in response to pulp capping.'"},
+  {"check":"style","severity":"low","detail":"'This seal' has no antecedent in the stem, and difficulty 3 is high for a definitional recall item.","suggestion":"'...this procedure aims to maintain vitality and promote formation of which dentin?' and set difficulty 2."}
+ ]},
+ {"id":"R09","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The explanation calls the keyed statement 'the most tempting error', which is muddled in an EXCEPT item where the student is meant to choose it.","suggestion":"End with 'D is the exception; it is easy to accept because lactobacilli are classically labeled cariogenic.'"}
+ ]},
+ {"id":"R10","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"high","detail":"The keyed tooth 18 has the smallest remaining dentin thickness of the four. A student who knows only that thinner dentin is riskier picks it without knowing the 1 mm threshold.","suggestion":"Ask for the threshold itself, or list five teeth (e.g. 0.6, 0.9, 1.4, 1.8, 2.2 mm) and ask how many are at or below the critical thickness, with options 1, 2, 3, 4."},
+  {"check":"ambiguity","severity":"low","detail":"The stem says 'radiographic estimates' but the box mentions no radiograph, and radiographs cannot reliably resolve remaining dentin to 0.1 mm.","suggestion":"Say 'estimated remaining dentin thickness' and use rounder values."}
+ ]}
+]

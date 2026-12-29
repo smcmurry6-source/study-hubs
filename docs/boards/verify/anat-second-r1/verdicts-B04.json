@@ -1,0 +1,81 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The stem calls the junctional epithelium around teeth 19 and 20 'healthy', but the box gives plaque and interdental bleeding there, which is gingival inflammation.", "suggestion": "Make teeth 19 and 20 healthy (no bleeding, routine recall), or ask about 'healthy junctional epithelium' without tying it to the inflamed teeth."},
+      {"check": "style", "severity": "medium", "detail": "D, 'Formation includes reduced enamel and oral cells', is garbled: it reads as less enamel plus oral cells, so a student may pick it as the false statement.", "suggestion": "D: 'Arises from reduced enamel and oral epithelia'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "Each option carries its own definition and the box gives severe crowding, so B ('abnormal mechanical forces') is a simple match without knowing what malformation, disruption or deformation mean. C (hypodontia in a tooth that is present) is no rival.", "suggestion": "Use bare terms: A Malformation, B Deformation, C Disruption, D Dysplasia."},
+      {"check": "ambiguity", "severity": "low", "detail": "Trauma to a primary predecessor is a common cause of dilaceration and would point to disruption; the box does not rule it out.", "suggestion": "Add 'No dental trauma in early childhood'."},
+      {"check": "rationale", "severity": "low", "detail": "The tooth tests nonvital with a periapical lesion and no cause is given or discussed.", "suggestion": "Drop the pulp and periapical findings, or add a sentence that the tooth needs endodontic evaluation."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "The patient asks about a prescribed vasodilator and the key implies moving it under the tongue, but the box does not say whether the product is made for buccal or sublingual use. Changing the site of a vasodilator can change how fast it acts, and nothing tells the student to follow the label or ask the prescriber.", "suggestion": "Make it a pure design question (which site and size favor uptake for a new drug), or add a sentence that placement must follow the product label and prescriber."},
+      {"check": "style", "severity": "low", "detail": "No condition in the history explains a vasodilator, and the probing depths are irrelevant.", "suggestion": "Add the indication or remove the drug story."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "'Protein-retentive' enamel is a laboratory property, not something seen on clinical examination, and B is the only calcium option beside a gene named NCKX4.", "suggestion": "Remove 'protein-retentive' from the findings and consider a second calcium-handling distractor (for example, calcium export during the secretory stage)."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {"check": "style", "severity": "low", "detail": "The explanation's aside naming Raghoebar's 26-molar study is clumsy and of no use to a student.", "suggestion": "'often involves small areas of interradicular ankylosis that radiographs miss'."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "A crown in early apposition has no roots yet, so 'incomplete roots' misleads; 'mineralized dentin secretion' is also loose, since odontoblasts secrete predentin that then mineralizes.", "suggestion": "Finding: 'crowns forming, no roots yet'; C: 'Deposition of the first dentin by odontoblasts'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "The chief complaint says her back baby teeth (primary molars) are loose. Loose primary molars mean premolars are about to erupt, which makes C ('first premolar' in both arches) defensible and contradicts the keyed mandibular canine.", "suggestion": "Change to 'Her baby teeth are starting to loosen; which adult teeth come next?' and do not say which ones are loose."},
+      {"check": "style", "severity": "low", "detail": "The complaint is a parent's voice without attribution.", "suggestion": "'Mother asks, ...'."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The findings already say the lower ridge is severely resorbed and the upper much less, which answers the second half of the stem. Only 'alveolar versus basal' is left, which is very easy.", "suggestion": "Remove the arch comparison from the findings and complaint (for example, 'My dentures feel loose'; 'both ridges resorbed')."},
+      {"check": "rationale", "severity": "low", "detail": "Why D says resorption 'typically exceeds maxillary loss in the mandible', which is garbled.", "suggestion": "'mandibular resorption typically exceeds maxillary resorption'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The history says tooth 5 had two canals and D is the only option with two canals, so copying the other side gives the answer.", "suggestion": "Add a second two-canal rival (for example, two canals joining before the apex) or remove the tooth 5 history."},
+      {"check": "key", "severity": "medium", "detail": "Vertucci Type IV names the whole 2-2 configuration of a root, so 'two Vertucci Type IV canals' is wrong usage. The cited prevalence also pools one- and two-rooted teeth and does not show Type IV predominates within single-rooted premolars.", "suggestion": "D: 'Search for two canals despite the single root outline'; mention the configuration only in the explanation, as the commonest across all maxillary first premolars."},
+      {"check": "citation", "severity": "low", "detail": "No quoted passage supports the 80% bilateral symmetry figure.", "suggestion": "Add the quote or drop the number."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {"check": "giveaway", "severity": "low", "detail": "Only C and D say 'collagen' while A and B say 'dentin', which cues the hybrid-layer half.", "suggestion": "Use 'Peritubular dentin' and 'Intertubular dentin'."},
+      {"check": "tags", "severity": "low", "detail": "Cognitive level 3 is high for two recall facts.", "suggestion": "Level 2."}
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A (collagen transseptal fibers carrying pain impulses from tooth 31) and D (Sharpey's fibers turning into pain receptors) are obviously false, leaving only B against C.",
+    "suggestion": "Use plausible neural options, e.g. central sensitization of the trigeminal nucleus, or recruitment of additional pulpal C fibers."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box describes a 29-year-old woman and then 'Couple 1' and 'Couple 2' with no stated link to her; whose family history it is and whether she belongs to a couple is unclear. The couples are not her history, and her findings (broken composite) play no part.",
+    "suggestion": "Drop the patient box and put the two crosses in the stem, or tie them to her (e.g. her brother and his partner, her cousin and his partner)."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The why line for keyed D is garbled: 'and his Y chromosome to 0% transmission of X^D to sons.'",
+    "suggestion": "'An affected father passes X^D to 100% of daughters; sons receive his Y chromosome, so 0% receive X^D.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The chief complaint of bleeding gums pulls toward vitamin K and plays no part in the answer; findings describe essentially healthy gingiva.",
+    "suggestion": "Use a neutral complaint."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "One-step recall of the fat-soluble vitamins is level 1, not level 2.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ }
+]

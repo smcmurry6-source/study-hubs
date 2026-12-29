@@ -1,0 +1,82 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "The key is the only helpful, lawful-sounding option. C ('Skip providing an aid because private offices are exempt') and D ('Limit interpreter access only to emergencies or surgery') are strawmen, and B restates the office's action with 'Require'. A student can pick A without knowing Title III.", "suggestion": "Use real misconceptions, for example: 'Use written notes for the whole history in place of an interpreter'; 'Provide an interpreter and add the fee to her bill'; 'Let her husband interpret because he is an adult family member'."},
+      {"check": "style", "severity": "low", "detail": "'(2 months)' after 'Need a new dentist' is meaningless, and 'When scheduling her new-patient medical history' is awkward.", "suggestion": "Drop the duration and write 'When scheduling her new-patient visit'."},
+      {"check": "tags", "severity": "low", "detail": "Difficulty 2 is high for this item.", "suggestion": "Tag difficulty 1 unless the distractors are strengthened."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "medium", "detail": "B, C and D call prescriptions 'orders'. In DEA usage a Schedule II 'order' points to the DEA Form 222 order form used to obtain stock, so 'Delivering a written Schedule II order 5 days after an emergency oral order' can be read as a different rule.", "suggestion": "Say 'prescription' in all three: 'written Schedule II prescription ... after an emergency oral prescription', 'three 28-day Schedule II prescriptions', 'a Schedule III prescription issued January 5'."},
+      {"check": "ambiguity", "severity": "low", "detail": "C's 'if allowed' does not say by whom.", "suggestion": "Write 'where state law permits'."},
+      {"check": "citation", "severity": "low", "detail": "The RM-19 quote for the five-refill limit is cut to 'IV authorized to be refilled may be refilled more than five times', which reads as the opposite of the rule.", "suggestion": "Quote the whole sentence, starting 'No prescription for a controlled substance listed in Schedule III or IV authorized to be refilled ...'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "The stem asks 'what might get in the way of quitting' and the key is 'Roadblocks'. The plain meaning of the word answers the item without any knowledge of the 5 R's.", "suggestion": "Test something that needs the framework. For example, ask which question the dentist would use to address 'Relevance' or 'Rewards', with four patient-facing questions that avoid the R words and their synonyms, or ask which approach (5 R's) fits a smoker who is not ready to quit against plausible alternatives."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "A ('sign a refusal form before giving care options') and C ('routine recall once she buys reliable transit') are not choices anyone would make, so this is in effect a two-option item (B against D).", "suggestion": "Use plausible alternatives, for example: 'Apply silver diamine fluoride and recall in 6 months without further discussion'; 'Hand her a pediatric referral and report if the visit is missed'."},
+      {"check": "style", "severity": "low", "detail": "'Rampant decay' is an older term for this presentation.", "suggestion": "Use 'severe decay' or 'severe early childhood caries'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "key", "severity": "high", "detail": "There is no dependable 'usual framework' under which a minor's dental malpractice clock starts at adulthood. Many states run a special period for minors from the date of the act; in California and Virginia, for example, a 10-year-old's claim generally runs from the act, which makes D defensible. The cited RM-6 says its age-18 rule is one state's example and must not be keyed as what most states do. The memory cue 'minors wait until adulthood' teaches it as universal.", "suggestion": "Test the concept without a national rule, for example: 'Which doctrine may extend the time this patient has to file?' Key: 'Tolling of the period during minority'; distractors: discovery rule, res ipsa loquitur, continuing treatment rule. Change the explanation and cue to 'some states delay or lengthen the period for minors'."},
+      {"check": "distractor", "severity": "medium", "detail": "A ('When a parent first complains aloud') is a strawman and B ('Only if hidden damage appears later') does not answer 'when does it begin' in a parallel way.", "suggestion": "Use real limitation triggers such as date of discovery or end of treatment."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "The box says she is 'unable to converse' but not that she is still in recovery under monitoring; a reader may wonder whether she is being discharged in that state.", "suggestion": "Add 'still in the recovery area' to the findings."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B (a federal statute) and C ('bad outcome alone') are weak; only A really competes with the key.", "suggestion": "Consider 'The patient's own testimony about what usual care is' or 'The treating dentist's informed consent form'."},
+      {"check": "tags", "severity": "low", "detail": "This is straight recall with the discriminating cue ('not obvious') stated in the stem.", "suggestion": "Tag difficulty 1."}
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "B is the only respectful, sensible option. A (nickname and cutting him off), C (shouting while charting) and D (speaking from behind the chair) can all be rejected on common sense.", "suggestion": "Use near-misses, for example: 'Face him and speak loudly with exaggerated lip movements'; 'Speak in a raised voice close to one ear'; 'Hand him written notes and stop speaking'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem puts 'waiving the unpaid balance' up front and D is the only option about waiving, so the stem echo points to the key. C ('no right to dispute') is also a strawman.", "suggestion": "Recast as 'Which is reportable to the NPDB?' with: the insurer's settlement payment to the patient (key); the dentist waiving the unpaid balance; a filed lawsuit with no payment; a written complaint to the office."},
+      {"check": "style", "severity": "low", "detail": "The stem frames waiving the balance against an insurer settlement with no mention of notifying the liability carrier first.", "suggestion": "If the scenario is kept, state that the insurer has been notified."}
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The stem says the dentist already reports to adult protective services, yet B ('before reporting') and D ('before notifying any agency') describe conditions before a report. Both fall on logic alone, leaving A against C.", "suggestion": "Make all four options about notifying after the report, for example: tell the son promptly as proxy; get the son's permission before telling anyone he was reported; notify the son in writing within 30 days; withhold notice from the son (key)."},
+      {"check": "rationale", "severity": "low", "detail": "C drops the second condition of the exception (notice would not be in the patient's best interest) and says 'may be the abuser' where the rule requires a reasonable belief.", "suggestion": "Write 'Withhold notice if telling him is not in the patient's best interest' with the suspicion stated in the stem."},
+      {"check": "style", "severity": "low", "detail": "'Under HIPAA, what about telling the son?' is too casual to define what is being asked.", "suggestion": "'Under HIPAA, how should the dentist handle notifying the son?'"}
+    ]
+  }
+]

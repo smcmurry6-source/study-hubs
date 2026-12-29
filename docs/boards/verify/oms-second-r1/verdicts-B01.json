@@ -1,0 +1,176 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D repeats the box almost word for word (firm biting, moist gauze, 20 minutes), and A and C are weak distractors.",
+        "suggestion": "Shorten D to 'Repeat the same pressure once more', and replace C with a tempting step such as 'Bite on a dry tea bag for 2 hours'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The rule the key turns on (repeat once if not on antithrombotics, otherwise seek emergency care) appears only in the record's conditions note; none of the three quotes states it.",
+        "suggestion": "Add the SDCEP sentence about repeating the pressure to the record."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box says there is no retained root on the radiograph, which removes C outright. D (normal healing) cannot survive pus and fever. Only A and B are live.",
+        "suggestion": "Replace C with 'Acute osteomyelitis of the mandible' and D with 'Expected day-3 inflammatory swelling', with matching why lines."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Implant 19 moves inside loose bone' reads as the implant moving within its socket, which means lost integration and contradicts the key. 'Threads flush to bone' is unclear. The finding that defines en bloc failure is that implant and bone move together.",
+        "suggestion": "Write 'Implant 19 and the surrounding bone move together as one block; bone remains tight against the threads'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The implant is 8 years old, so A (early failure) is removed by the box. D is a weak dismissal. The choice is mostly B against C.",
+        "suggestion": "Replace A with a late alternative such as 'Fracture of an implant still fused to healthy bone' or 'Osteoradionecrosis around a late implant'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The history uses a brand name with a registered mark, 'alendronate (Fosamax®)'.",
+        "suggestion": "Write 'alendronate 70 mg weekly'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "high",
+        "detail": "At 3 months with persisting hypoesthesia, B says only to monitor and never mentions specialist evaluation. The item's own cited review says to refer for specialist neurosensory evaluation when altered sensation lasts beyond 4 to 6 weeks. A general dentist could learn to follow a nerve injury alone.",
+        "suggestion": "State in History that an oral surgeon evaluated her at 6 weeks and is following her, or change B to 'Continue specialist follow-up with periodic neurosensory testing'. Say in the explanation that a persisting deficit should have been referred."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "'Much better now', 'steadily improving and well tolerated' and 'improved since baseline' announce the answer. A and D are both surgery and drop out together, and C (end follow-up) is absurd.",
+        "suggestion": "Show improvement through two dated test results instead of saying it, and replace A with a nonsurgical choice such as 'Start a 3-week corticosteroid course now'."
+      },
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "The stem asks 'According to Tank 2025 and Sarikov 2014'. No board item cites review authors, and students cannot be expected to know them.",
+        "suggestion": "Ask simply 'What is the best management now?' and keep the sources in the references."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "medium",
+        "detail": "'According to the 2022 Biology review' turns the item into recall of one review's table (the record says the list is partly one institution's experience). Students cannot know the source, and 'Biology' reads like a textbook subject.",
+        "suggestion": "Ask 'Each of the following genera is commonly predominant in severe odontogenic infections EXCEPT one. Which is the EXCEPTION?' and support it with the microbiology of odontogenic infections."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for A, C and D are the same sentence, and the explanation does not say why Staphylococcus is unusual here.",
+        "suggestion": "Explain that these infections are mainly oral streptococci and anaerobes, and that staphylococci are not a usual part of that mix. Give each anaerobe a distinct note."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Ramus space fits entire crown' can be read as the crown fitting inside the ramus, which is class III. The options also do not say which part of tooth 32 is below the line.",
+        "suggestion": "Write A as 'Highest point below the cervical line; whole crown fits in front of the ramus', and word B, C and D the same way."
+      },
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "'Below cervical line' appears in A and C and 'fits entire crown' in A and D. The key is the only option joining the two repeated halves.",
+        "suggestion": "Balance the set two by two, for example C-I (key), C-III, A-I and A-III."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and D are all 'sub-' spaces in the floor of the mouth and C is the only name of another form, so the odd one out shows from the words.",
+        "suggestion": "Make the exception 'Submasseteric space' and update the why line, explanation and memory cue."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation calls the correct answer 'the most tempting wrong choice to overlook', which contradicts the key and is unreadable. It also calls the five spaces a 'triad'.",
+        "suggestion": "Write 'It can be confused with them because mandibular molar infections also spread there, but it is not part of the classic definition'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The complaint asks for teeth to be 'cleared' and the history says a delay is approved; D is the only option that extracts before therapy. The other three all postpone or avoid removal.",
+        "suggestion": "Change the complaint to 'My oncologist sent me before I start a bone medicine', and use 'Extract tooth 31 and start zoledronic acid the same day' and 'Remove the crown, keep the roots, then start zoledronic acid' as distractors."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Fever of 39.7 °C, pulse 116, BP 102/68 in a man with hypertension, lethargy and a closing eye point to possible sepsis. 'Refer urgently to a hospital specialist' can read as booking an appointment. The cited SDCEP text says to call emergency services for sepsis.",
+        "suggestion": "Change A to 'Send him to a hospital emergency department now', and use both sources in the explanation."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that leaves the office.",
+        "suggestion": "Change D to 'Book the next routine oral surgery consultation'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (clarithromycin 1,200 mg) is above the 500 mg adult dose, so it is easy to discard.",
+        "suggestion": "Use 'Clarithromycin 500 mg' or 'Doxycycline 100 mg', and drop one azithromycin option in favor of a different weight-based error."
+      }
+    ]
+  }
+]

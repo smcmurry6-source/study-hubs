@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "B's reason clause ('smoking changes coffee's apparent effect size') is literally true of these data, since adjustment moves 2.0 to 1.1; only the label is wrong.", "suggestion": "B: 'Effect modification, because coffee's effect differs by smoking status'."},
+      {"check": "giveaway", "severity": "low", "detail": "The stem states the textbook definition of a confounder, which also rules out C outright.", "suggestion": "Optionally give the smoking facts as data (share of smokers by coffee use and periodontitis rate by smoking)."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {"check": "distractor", "severity": "medium", "detail": "The stem asks which critique is best, but B ('proves equivalence') and D ('76% chance the cement works') are not critiques, and A contradicts itself (a type I error by failing to reject). C is the only option that reads as a coherent criticism.", "suggestion": "Make all four criticisms of the conclusion, e.g. 'P above 0.05 shows the authors made a type I error' / 'The authors should have concluded the new cement is superior, since the difference was 8 points' / 'With so few patients a real difference could easily have been missed' / 'P = 0.24 means a 24% chance the cements differ, so they are not identical'."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "high", "detail": "B is the only option reporting fewer deaths, and it names a randomized trial. A ('without any change in death age') and D ('never causing harm') announce that they show no benefit. The item can be answered without knowing lead-time bias, length bias or overdiagnosis.", "suggestion": "Ask which finding BEST shows that screening saves lives, with neutral options: 'Longer 5-year survival in screen-detected patients' / 'A shift to earlier stage at diagnosis' / 'More cancers found in the screened group' / 'Lower oral cancer mortality in the group assigned to screening'."},
+      {"check": "ambiguity", "severity": "low", "detail": "The stem describes a county community program, yet B refers to a randomized-trial arm the program would not have.", "suggestion": "Ask about evidence the county might cite from published studies."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "ambiguity", "severity": "high", "detail": "The trial data are impossible. 4.0% of 1,000 versus 3.0% of 1,000 (40 vs 30 cases) gives P of about 0.22, not 0.02. The stem and explanation teach that this difference is statistically significant, which it is not.", "suggestion": "Use 3,700 adults per group (148 vs 111 cases, P about 0.02), or remove the P value from the stem and explanation."},
+      {"check": "rationale", "severity": "medium", "detail": "D's why line ('misplaces a decimal ... treating 0.01 as 0.0025 or misreading the 25% relative change') is incoherent; 0.0025 is not a decimal slip.", "suggestion": "'400 divides 1 by ARR times RRR (0.01 x 0.25), applying the relative reduction a second time', or replace D with 33 (1/0.03, the treated-group risk)."},
+      {"check": "style", "severity": "low", "detail": "The patient box plays no part in the calculation; a recession complaint and 'no active root caries' are padding.", "suggestion": "Drop the box, or tie the question to whether to advise this patient."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only option with randomization or masked examiners. B, C and D are obviously poor (skip concealment, assign by arrival day, let patients choose), so the concealment-versus-blinding distinction is never tested.", "suggestion": "Offer near misses, e.g. 'Use central randomization and have the operating surgeons score pockets' / 'Post the random list at reception and use masked examiners' / 'Alternate assignments and use masked examiners' / 'Use central randomization and have masked examiners score pockets'."},
+      {"check": "style", "severity": "low", "detail": "'Unaware examiners' does not say unaware of what.", "suggestion": "'examiners masked to treatment assignment'."}
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A does not answer the reviewer's proposal, and subtracting an arbitrary 'flat 20%' is visibly unsound. D is the only option that simply rejects it, so common sense is enough.", "suggestion": "Offer four positions on how to handle the effect, e.g. 'Subtract it from the program arm only' / 'Subtract it from both arms as a known size' / 'Assume monthly checks cause no such effect' / 'Make no fixed correction; compare arms observed alike'."},
+      {"check": "rationale", "severity": "medium", "detail": "The explanation misses the main point: both arms are checked alike, and subtracting the same amount from both leaves the between-arm difference (4 points) unchanged. The concurrent control, not a deduction, is what handles shared participation effects.", "suggestion": "Add this to the explanation and to D's why line."},
+      {"check": "ambiguity", "severity": "low", "detail": "'Subtracting a flat 20%' could mean 20 percentage points or 20% of each result.", "suggestion": "Say '20 percentage points'."}
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only option without a 'because' clause and the only one stating two separate findings, so it stands out by form. B also clashes visibly with the stem's 'largest square'.", "suggestion": "Use a 2x2 set: 'Significant; heterogeneity is low' / 'Significant; heterogeneity is high' / 'Not significant; heterogeneity is low' / 'Not significant; heterogeneity is high'."},
+      {"check": "ambiguity", "severity": "low", "detail": "A pooled interval wider than the heaviest study's interval is expected only under a random-effects model, which the stem does not state.", "suggestion": "Add 'random-effects'."}
+    ]
+  }
+]
