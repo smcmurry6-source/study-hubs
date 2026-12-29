@@ -1,0 +1,35 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "D is the only option that names a 'primary tooth', which points straight at the key. The item is very easy.", "suggestion": "Make D 'Leave the tooth out and examine the socket'."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B is the only thorough option ('full', 'documented with a witness'). C is labeled 'brief' and D says 'alone', so the wording gives away which are inadequate.", "suggestion": "Make the distractors look equally diligent, e.g. 'Have the grandmother sign and mail the mother a copy', 'Record the mother's verbal approval by phone and proceed', 'Obtain the adolescent's written assent with the grandmother as witness'."},
+    {"check": "style", "severity": "low", "detail": "A painful tooth with deep caries is not really an 'elective' restoration.", "suggestion": "Say 'non-emergency restoration planned'."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "D follows the IADT 2020 avulsion guideline (more rigid splint, about 4 weeks), but the IADT 2020 fractures and luxations guideline treats an alveolar fracture with a passive, flexible splint for 4 weeks, which is option B. The stem says only 'IADT 2020 guidance', so B is defensible, and the B rationale and explanation teach that it is plainly wrong.", "suggestion": "Say 'Under the IADT 2020 avulsion guideline' in the stem, replace B with a non-defensible option (for example 'More rigid splint for about 8 weeks' with the others adjusted), and note in the explanation that the fracture guideline differs for an alveolar fracture without avulsion."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The complaint 'New rooms upset her a lot' hands over A. B (change rooms) contradicts it directly, C (omit caregiver input) is absurd, and D is plainly rushed, so no knowledge is needed.", "suggestion": "Change the complaint so it does not mention rooms, and use plausible plans, e.g. 'Schedule one longer visit to finish care under nitrous oxide', 'Use tell-show-do with whichever team is free at a quiet hour', 'Plan care under protective stabilization with parental consent'."},
+    {"check": "style", "severity": "low", "detail": "'Another clinic with rotating chairs' is unclear and 'enjoys swimming lessons' is filler.", "suggestion": "Write 'a clinic where operatories changed each visit' or remove it."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (a promise to brush) and C (primary rather than permanent teeth) are weak, and the box's transport and surprise details point clearly to D.", "suggestion": "Replace A with a plausible factor such as 'Fewer than all primary teeth being carious' or 'No prior child protective services involvement'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The item depends on memorized milligram estimates and arithmetic with no clinical decision, which is of limited INBDE value.", "suggestion": "Consider giving the per-portion estimates in the stem, or follow the calculation with the counseling action (switch to a rice-grain smear)."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A and B each pair two signs while C is a single test result, which hints that C is the weakest evidence.", "suggestion": "Use one sign per option, e.g. 'Apical radiolucency', 'Crown discoloration', 'Negative cold test', 'Sinus tract'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Nonviability cutoff' is firmer than the guideline, which says periodontal ligament cells are likely nonviable after 60 minutes.", "suggestion": "Write 'the 60-minute threshold after which ligament cells are likely nonviable'."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "A and D delay the report and C says parental authority is 'absolute'. All three fall to basic reporting knowledge, so B is chosen without knowing the personal representative exception.", "suggestion": "Make the distractors about record access, e.g. 'Give the father the notes but withhold them from the mother', 'Release the full record within 30 days because he is the legal parent', 'Deny all parents access to any minor's record once a report is filed'."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "C is the only coherent consequence. A ('delayed awareness of anxiety-related pain sensitivity') and B ('invalidation of behavioral cues') read as nonsense, and D ('permanent inability') is absurdly absolute.", "suggestion": "Use believable effects, e.g. 'Frequent signaling used mainly to postpone the exam', 'Less willingness to describe pain in words later', 'Reduced attention to later tell-show-do explanations'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The guidance warns of premature use and practices the signal before treatment. Rehearsing before an examination is not clearly premature.", "suggestion": "State that no procedure is planned at this visit."}
+  ]}
+]
