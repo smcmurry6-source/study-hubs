@@ -18,6 +18,8 @@ reserved both legs of room visits, and gave Simple graphics per-pixel clinic dep
 reused the scrolling hand on short phones. [Screenshots and checks](verify/dp-21/README.md#motion-and-clipping).
 The real phone week remains open.
 
+**2026-12-27 · Prof second questions drafted (b-prof-0176 to b-prof-0217).** Drafted 42 standalone second questions covering every singleton concept in `prof` (0 skipped), with `checked: null`: 2 at `cog` 1, 24 at `cog` 2, 16 at `cog` 3; 6 negatives (3 `except`, 2 `not`, 1 `least`; 14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/prof-second-r1/`. Next free ID is `b-prof-0218`.
+
 **2026-12-24 · Gpath second questions drafted (b-gpath-0140 to b-gpath-0153).** Wrote 14 standalone draft items (`checked: null`) covering every single-question concept in `gpath` (0 skipped; cog 1/9/4, two `except` negatives). Lint, build, syntax and vault checks pass with zero errors; stage 4 checker batches are prepared in `docs/boards/verify/gpath-second-r1/`.
 
 **2026-12-26 · Pharm second questions drafted (b-pharm-0181 to b-pharm-0187).** Drafted 7 standalone second questions covering every singleton concept in `pharm` (0 skipped), with `checked: null`: 0 at `cog` 1, 5 at `cog` 2, 2 at `cog` 3; 1 `except` (14.3%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/pharm-second-r1/` (2 batches: `B01`, `P01`). Next free ID is `b-pharm-0188`.
