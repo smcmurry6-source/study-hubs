@@ -77,7 +77,7 @@ prompt (it pushes its own branch).
 
 ## Open lists for the next unit sessions
 
-**Opath Parts A and B complete** (U5, 2026-12-22). All 87 checked, 42 in ten cases, nothing dropped ([history](HISTORY.md)). Figures are on.
+**Opath Parts A and B complete** (U5, 2026-12-22). All 87 checked, 42 in ten cases, nothing dropped ([history](HISTORY.md)). Figures are on. Second questions drafted (2026-12-28): 57 new text-only standalones (`b-opath-0188` to `b-opath-0244`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/opath-second-r1/`). Next free ID is `b-opath-0245`.
 - **For Sam's sample,** look at: 0157 (Addison disease: it doesn't warn of adrenal crisis, because no record the unit may cite
   covers it), 0163 (multiple endocrine neoplasia type 2B: pheochromocytoma is mentioned only for before surgery), 0172 (tobacco with
   alcohol, on one National Cancer Institute sentence), 0174 (what the radiograph shows) and 0137 (antifungals with warfarin; the
@@ -129,7 +129,7 @@ The third case uses 0137 in place of retired 0111. Second questions drafted (202
   0126 requires level 3 reasoning and check the clinical context for 0107 (FAD) and 0114 (proton leak).
 
 **Anat Parts A and B complete** (U1, 2026-12-22), the last of the 19 units. All 60 checked, 18 in five cases, levels 6/39/15, eight
-negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Next free ID is `b-anat-0162`.
+negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Second questions drafted (2026-12-27): 40 new standalones (`b-anat-0162` to `b-anat-0201`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anat-second-r1/`). Next free ID is `b-anat-0202`.
 - **For Sam's spot check:** `node tools/boards/item-sheet.js anat --sample 10`. Look at 0147 (that electric testing stimulates A-delta fibers
   directly is standard physiology, but no record says it in so many words), 0145 (EMB-10's quotes don't tie the 22q11.2 deletion to the
   thymus and low calcium) and 0153 (the implant half rests largely on animal and histological studies, PDL-4).
@@ -247,7 +247,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-Next ID is `b-prof-0176`. For Sam's sample, review 0103 on assent, the cognitive level of
+Second questions drafted (2026-12-27): 42 new standalones (`b-prof-0176` to `b-prof-0217`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/prof-second-r1/`). Next ID is `b-prof-0218`. For Sam's sample, review 0103 on assent, the cognitive level of
 0112, the distinction between capacity and competence in 0113 and access to care in 0175.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
