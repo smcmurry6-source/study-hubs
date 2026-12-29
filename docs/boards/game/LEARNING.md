@@ -42,8 +42,8 @@ questions, 20 cases and a whole new unit, retires 30, edits 50 in the middle of 
 simulated nights and days. No crash, no repeat in a night, no lost progress, the new ones turn up. It runs again with 5,000
 questions, where choosing the next one must take under 5 ms.
 
-**What to add first.** 543 of 845 concepts have only one question. A second one for each lets a miss come back as a *different*
-question, which teaches the idea and not the wording.
+**Adding coverage.** The [bank plan](../bank/README.md) tracks review of the drafted second questions and new
+decisions and cases. Use its [next available brief](../bank/BUILD.md) for content work.
 
 ## Which question comes next
 

@@ -155,3 +155,6 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 ## 2026-12-29
 
 - Sam requested the game’s dialogue boxes, character sounds and action effects in the private Crown Harbor showcase.
+
+- Sam asked for the [question bank plan](bank/README.md) to follow Crown Harbor's format so any agent can work
+  through it. The proposed counts are planning estimates. The launch remains a separate decision.

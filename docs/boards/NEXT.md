@@ -6,12 +6,19 @@ next steps. What each session did is in `HISTORY.md` (this folder; grep it, don'
 **Not Claude?** (ChatGPT, Codex, Gemini...) Read `ANY_AGENT.md` (this folder) next: it says how the Claude-specific steps
 below (checker agents, helper agents, effort, usage windows, branch names) work in any agent. The quality bar is the same.
 
+## Question bank expansion (2026-12-29)
+
+For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
+The 19 original units are built. The second questions are already drafted. [PR #776](https://github.com/smcmurry6-source/study-hubs/pull/776)
+tracks their review. Check its status before using any old unit prompts. The [coverage table](bank/COVERAGE.md)
+separates checked questions from projections. The original launch checklist still applies.
+
 ## The game is Crown Harbor now (2026-12-28)
 
 Sam replaced Chairside and wants the hub to launch **with** the new game, all eight regions finished. The plan and its briefs are
 in [game/](game/README.md); a game session does the next unticked one in [game/BUILD.md](game/BUILD.md). Where anything here,
 in `BUILD_SPEC.md` 6, `design/` or briefs T-15 to T-17 says Chairside, that plan wins: its code came out in DP-01 (2026-12-23). Unit work, the hub's art, Sam's spot
-checks and the backup don't wait for it. **Most useful content now:** a second question for the 543 concepts that have one.
+checks and the backup don't wait for it. Follow the [bank briefs](bank/BUILD.md) for second questions and new cases.
 
 After the [clinic performance tests](verify/dp-21/README.md#rendering-performance), [short screen tests](verify/dp-21/README.md#short-screen-stress-test) and [motion and clipping pass](verify/dp-21/README.md#motion-and-clipping), DP-21 awaits the [phone week](verify/dp-21/README.md) and fixes. Sam requested the [showcase](../../tools/pocket/showcase/README.md) during testing. Both cuts are private and include the ending. The second adds dialogue boxes and character sounds. See the [review and listening list](verify/dp-20/README.md). Keep `migration_v112.sql` pending until the launch serves the Crown Harbor
 drawings on main. Applying it earlier would give people pieces the live site cannot draw.
