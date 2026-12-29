@@ -35,7 +35,7 @@ module.exports = function gumwood(w) {
     const kept = Math.min(FLOWERS.length, level * 22 + grown * 4);
     FLOWERS.forEach((f, i) => { const k = i < kept ? 1 : clamp((heal - f.d) * 3, 0, 1); if (k > 0) E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + (w.calm ? 0 : Math.sin(w.time + f.r) * .1), f.c, 1, false); });
     if (wrap) { twist(X(57), Y(30), 8 - water.far(), 1.15, .35 + (w.calm ? 0 : Math.sin(w.time * 1.7) * .16)); const k = Math.max(0, Math.sin(w.time * .9)) ** 18; if (k > .05) E.fx(2, X(61), Y(33), 10, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
-    if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; w.E.spr('pool', f, X(R.x + 6), Y(-14), 0); w.E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); w.E.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, .13); water.shade(tim, X, Y); }
+    if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; w.E.spr('pool', f, X(R.x + 6), Y(-14), 0); w.E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); for (const e of [w.E, E]) e.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, e === E ? 0 : .13); /* on who's aboard, and on the house behind */ water.shade(tim, X, Y); }
     return well;
   }
   const tilt = a => { lean = a; };
@@ -72,7 +72,7 @@ module.exports = function gumwood(w) {
       },
     };
   }
-  const place = { draw, env: water.fog, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { if (!place.oil) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); } twist(x + .5, y + 5, -8, .9, a - .2); }, tilt, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
+  const place = { draw, back: water.E, env: water.fog, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { if (!place.oil) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); } twist(x + .5, y + 5, -8, .9, a - .2); }, tilt, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
     /* how well it is for good; and whether this stop bleeds. oil: the lantern nobody lights has been lit (film 5) */
     well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } }; return place;
 };
