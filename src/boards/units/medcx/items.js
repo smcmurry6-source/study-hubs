@@ -350,7 +350,7 @@ const items = [
     stem: 'What infection-control approach is appropriate for her chronic hepatitis B?',
     choices: ['Double gloving and a dedicated operatory for her visits',
       'Postponing care until her viral load is undetectable',
-      'Standard precautions, with no added isolation measures',
+      'Standard precautions, with no added isolation measures needed',
       'Contact precautions with a gown for the whole visit'], answer: 2,
     ex: 'Standard precautions apply to every patient, and they are what a patient with hepatitis B needs. The tempting wrong answer adds measures such as double gloving or a dedicated operatory, which are not part of routine dental infection control for hepatitis B.',
     why: ['Double gloving and a dedicated operatory are not required for hepatitis B.',
@@ -486,7 +486,7 @@ const items = [
     stem: 'Which added finding would place him in an AHA risk group for dental antibiotic prophylaxis?',
     choices: ['A femoral artery bypass with a synthetic graft',
       'A bicuspid aortic valve with mild stenosis',
-      'A prior episode of infective endocarditis',
+      'A prior episode of treated infective endocarditis',
       'Mitral valve prolapse with mild regurgitation'], answer: 2,
     ex: 'A prior episode of infective endocarditis is an AHA high-risk category. A peripheral vascular graft, a bicuspid aortic valve and mitral valve prolapse do not qualify, and neither do the coronary stent and pacemaker already in his history.',
     why: ['A peripheral vascular graft does not qualify for IE prophylaxis by itself.',
@@ -610,7 +610,7 @@ const items = [
         'Tooth 30 has a fractured crown and is mobile',
         'One simple extraction is planned'] },
     stem: 'What is the most appropriate plan for warfarin?',
-    choices: ['Continue warfarin at INR 2.6 and use local hemostatic measures',
+    choices: ['Continue warfarin at an INR of 2.6 and use local hemostatic measures',
       'Hold warfarin for 3 days and restart when the socket has closed',
       'Switch warfarin to apixaban for the week of the extraction',
       'Halve the warfarin dose for the week of the extraction'], answer: 0,
@@ -870,7 +870,7 @@ const items = [
     choices: ['Checking the radiation dose to the site, referring if in doubt',
       'A conservative extraction in the irradiated bone',
       'Lifelong daily fluoride gel to protect his remaining teeth',
-      'Prophylactic hyperbaric oxygen sessions before the extraction'], answer: 3, fmt: 'not',
+      'Prophylactic sessions of hyperbaric oxygen before the extraction'], answer: 3, fmt: 'not',
     ex: 'In irradiated bone, an unavoidable extraction is planned with the radiation dose to the site in mind, referred when in doubt and kept conservative, and daily fluoride protects the remaining teeth. Prophylactic hyperbaric oxygen is the NOT option: the HOPON randomized trial found no reduction in osteoradionecrosis with it, and the 2024 ISOO-MASCC-ASCO guideline does not recommend it routinely, though selective use may be considered. It is tempting because older guides still list it.',
     why: ['Checking the dose to the site, and referring to a hospital setting when in doubt, guides surgery in irradiated bone.',
       'When an extraction in irradiated bone cannot be avoided, it is kept conservative.',
@@ -1324,7 +1324,7 @@ const items = [
     choices: [
       'By increasing platelet aggregation',
       'By accelerating thrombin formation',
-      'By limiting fibrin breakdown',
+      'By limiting the breakdown of fibrin',
       'By promoting fibrin cross-linking'
     ],
     answer: 2,
@@ -2179,7 +2179,7 @@ const items = [
     stem: 'Under the 2025 international consensus definition, which additional finding is essential before diagnosing osteoradionecrosis?',
     choices: [
       'Bone exposure lasting at least three months',
-      'Exclusion of active cancer at the site',
+      'Exclusion of active cancer at the affected site',
       'A pathologic fracture through the lesion',
       'Prior surgical trauma to the involved bone'
     ],
