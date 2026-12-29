@@ -1,0 +1,273 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box already says the tongue erosions are edged by fine white lines, that the change is bilateral, does not rub off and does not fade, so the key can be reached without reading the photograph.",
+          "suggestion": "Drop 'each edged by fine white lines' from the tongue finding, or show the tongue in an image."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph was not available to this review. Also, lisinopril can cause a lichenoid drug reaction and the explanation never addresses it.",
+          "suggestion": "Confirm the image shows a clear lace-like network, and add a sentence on why a drug reaction is less likely (7 years on lisinopril, no new medicines)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D states its own reasoning ('with no restoration next to it') and is the only option about distribution.",
+          "suggestion": "Shorten D to 'The left cheek shows the same changes'; the box already says there are no left-side restorations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited source gives first-line care as a topical corticosteroid with an antifungal; key A is the steroid alone and the explanation says an antifungal is only 'often added'.",
+          "suggestion": "Keep the key but state in the explanation that some protocols start both together."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem opens 'The corticosteroid gel worked', which hands over the key to R04 (A, topical corticosteroid gel) within the same case set.",
+          "suggestion": "Write 'The treatment worked' and word the options as 'Stop the medicine' / 'Continue the medicine daily', or place this item outside the set."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Every year' is a minimum; a clinician examining her every 6 months would not be wrong.",
+          "suggestion": "Use 'at least once a year'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box states a negative for each distractor (no fading, nothing touching the area, negative smear and no response to nystatin), so the photograph adds little. The photograph was not available to this review.",
+          "suggestion": "Acceptable for a diagnosis of exclusion; confirm the image shows a homogeneous flat white patch with no red."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says 'The working clinical name for this patch is leukoplakia', which is the key to R06 in the same case set.",
+          "suggestion": "Ask 'What does the working clinical name for this patch tell you about its microscopic findings?' without naming it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key A is the only unconditional action, and the stem's note that he accepts testing and a surgeon is next door points straight to it.",
+          "suggestion": "Trim A to 'Biopsy the patch or refer him for biopsy' and keep the access detail shorter."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only complete and supported cessation option; A and C are weak distractors. 'Trouble from the patch' is also vague.",
+          "suggestion": "Say 'lower his chance of mouth cancer', and consider a stronger distractor such as 'Cut down to half a pack a day with nicotine gum'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Suppose a biopsy finds...' hints at the key of R08 earlier in the set.",
+          "suggestion": "Open with 'Suppose further testing shows no dysplasia or cancer.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0115",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option with a biopsy and the only one done 'now'; the box already rules out C (tooth 19 smooth and not touching) and B and C both delay 4 weeks.",
+          "suggestion": "Make one distractor another prompt action, such as brush cytology today, and level the 'review in 4 weeks' wording."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'The tumor is removed... squamous cell carcinoma' confirms after the fact that R01 called for a biopsy.",
+          "suggestion": "Acceptable for a sequential case; no change needed if students cannot return to earlier items."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D are easy to discard (absolute-sounding claims), leaving a choice between A and B.",
+          "suggestion": "Make D more tempting, e.g. 'Spread to the neck nodes often first appears more than 5 years later'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

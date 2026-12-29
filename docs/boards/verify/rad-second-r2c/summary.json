@@ -1,0 +1,104 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Neither the patient box nor the stem mentions a radiograph or a radiolucency, yet the item asks how the roots sit relative to 'the radiolucency'. Unless an image is attached and labeled, it cannot be answered. No image was available to this review.",
+          "suggestion": "Add 'Periapical radiograph of the lower incisors: see image' to Current Findings and begin the stem 'On the periapical radiograph...'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'My front teeth have moved' plus a lesion between roots lets a student guess 'diverge' without reading the image.",
+          "suggestion": "Acceptable if the image is shown; otherwise make the complaint less directional."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem refers to 'the findings at the mandibular central incisor apices', but the box gives only pulp and tenderness tests; the apical radiolucency that separates D from C is never stated.",
+          "suggestion": "Name the radiograph in the box (for example 'see image' or 'radiolucency at the apices of the lower central incisors')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "For a large lesion that is moving teeth, many clinicians would also take cone-beam CT to map its extent before surgery, so A has some pull; 'first periapical view' is what rules it out.",
+          "suggestion": "Say in the A why line that surgical planning for a large lesion is a separate indication not described here."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says 'heat-tolerant' and only key D mentions heat (and it is the longest option), so it can be answered by word matching.",
+          "suggestion": "Drop 'heat-tolerant' from the stem, say the holder's instructions allow any of the four methods, and shorten D to 'Clean it and then heat sterilize it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

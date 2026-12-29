@@ -1,0 +1,26 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem's mention of FDA's amalgam advice removes A, and D (interim material) and C are weak, so B is reached easily.", "suggestion": "Replace D with 'Compomer' so that more than one direct restorative material competes."},
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says 'FDA says go non-amalgam', which reads as a rule; the advice is 'strongly encouraged when appropriate'.", "suggestion": "Write 'FDA encourages non-amalgam'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Macrofilled composite is obsolete for anterior work, so it is a weak distractor.", "suggestion": "Use 'Resin-modified glass ionomer', which is not ranked for anterior Class III and is more tempting."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation is one long, winding sentence that mixes the Class V and root caries lists and caries risk.", "suggestion": "Split it: lesion class, the three ranked materials, then why poor isolation favors the glass ionomer."},
+    {"check": "giveaway", "severity": "low", "detail": "The box narrates the conclusion ('so isolation is limited to cord and cotton rolls').", "suggestion": "Give the bleeding and retainer findings and drop the 'so isolation is limited' clause."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Some texts also advise a longer etch for sclerotic dentin, usually together with roughening; A and D are easy to discard, leaving B against C.", "suggestion": "Keep 'best improves survival' and have the B why line say a longer etch alone lacks the clinical survival evidence that roughening has."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation jumps from 'about 3.3%' to 'roughly 3.5%' with no reason.", "suggestion": "Add that the figure by molecular weight is about 3.6%, so it is usually quoted as about 3.5%."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem asks for a course, but A gives a diagnosis, and D's 'usually resolves only with' is self-contradictory.", "suggestion": "A: 'It usually progresses to irreversible pulpitis'; D: 'It resolves only if potassium nitrate is applied'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only option that adds a qualifier ('with bonding delayed for a time'), and 'for a time' is vague.", "suggestion": "Use 'A week or more after whitening ends', or give D a parallel qualifier."}
+  ]}
+]

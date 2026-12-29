@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A (she arranges and pays) and D (a 12-year-old) are easy to discard.", "suggestion": "Use 'Her adult daughter by phone, since family knows her best' as one distractor."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'Through the interpreter' supports the R01 key (an interpreter is arranged) if items can be revisited.", "suggestion": "No change needed if R01 is locked; otherwise say 'With language help in place'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Whether she can make this decision herself' follows a sentence about the daughter, so 'she' can be misread.", "suggestion": "Ask 'What determines whether the patient can make this decision for herself?'"}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem says a full discussion has already happened (and R02 says the risks of leaving the tooth were explained), which makes A's signed form look like the next step and B's 'explain what declining may lead to' look already done.", "suggestion": "Say 'She hears the options through the interpreter and says she does not want the extraction or any alternative', without 'after a full discussion'."},
+    {"check": "giveaway", "severity": "medium", "detail": "A states its own flaw ('without going over the risks of waiting'), and C and D are implausible, so B needs no knowledge.", "suggestion": "Replace A with 'Have her sign a refusal form and end the visit' and C with 'Prescribe an antibiotic and raise extraction again at recall without recording a refusal'."}
+  ]}
+]

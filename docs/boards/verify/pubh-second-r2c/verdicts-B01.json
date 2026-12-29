@@ -1,0 +1,43 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A and B are weak, so the item is really a before-or-after eruption choice that the stem's wording ('only if he swallows it') already tilts toward C.",
+        "suggestion": "Replace B with a more tempting option, such as 'Mainly by coating enamel with a film that keeps plaque acids off it'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The ADA 2010 schedule is named and the explanation covers the 2025 FDA action, but the stem says nothing about other water sources (preschool), which a prescriber would check.",
+        "suggestion": "Add to the box that preschool water comes from the same utility."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (home use) does not fit 'at today's visit' and B is weak, leaving C against D.",
+        "suggestion": "Replace B with a second in-office or gel option, such as '1.1% sodium fluoride gel in a tray'."
+      }
+    ]
+  }
+]
