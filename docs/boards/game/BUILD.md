@@ -406,7 +406,7 @@ is being built.
   connection, a full device. **▲ Sam and a few friends play it on their own phones** for a week, on a preview.
   [Phone week and browser checks](../verify/dp-21/README.md). Simple graphics works without WebGL. Check sound on the next tap and retry after storage fills.
   Keep this open through seven days on the fixture preview and fixes for what players find. Wait for Sam before filming.
-- [ ] **DP-21b The showcase video.** Sam, 2026-12-24: "When deep pocket is done, make a roughly 5-10 minute video showcasing the game, art, and vibes". It comes here because the game is
+- [x] **DP-21b The showcase video.** [Shot list and tools](../../../tools/pocket/showcase/README.md). Eight minutes including the new title screen, made at Sam’s request during DP-21. Sam, 2026-12-24: "When deep pocket is done, make a roughly 5-10 minute video showcasing the game, art, and vibes". It comes here because the game is
   finished once what DP-21's players found is fixed, and the video is then ready for launch day. **Don't film it sooner:** a cut without all eight regions isn't what Sam asked for.
   *Must show:* the game (a night from the path to the pay, a day at the practice), the art (all eight regions, the germs and bosses, the practice from wreck to finished, the seasons and hours) and the vibes
   (its own music and sounds, the town and its people, quiet shots left long enough to enjoy).

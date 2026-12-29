@@ -3,7 +3,24 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
+
+Sam asked for the dialogue boxes and the sounds of talking and actions. The [second cut](../../tools/pocket/showcase/README.md#dialogue-edition)
+keeps the title, all eight regions and the ending. It uses the game’s film panels, original sound cues and new
+nonverbal replies made with its creature voice model. Only the offline tools and shot list changed. The film stays private.
+
+### 2026-12-28 · Crown Harbor title screen
+
+The live camera tours the eight arenas behind the title. It loads the next arena halfway through each pan and crossfades once the first new frame renders. A gold-crowned molar sits above the title and the arena tour runs without a selector. New game and Continue go straight into play with sound enabled by default. The speaker remembers a mute. Buttons darken while held and rebound on activation. Gold sparks mark primary actions. Reduced motion keeps only the pressed color. Check the [title captures](verify/dp-21/README.md) during phone week.
+
 **2026-12-28 · Opath second questions drafted (b-opath-0188 to b-opath-0244).** Drafted 57 text-only standalone second questions (no images) covering every singleton concept in `opath` (0 skipped), with `checked: null`: 3 at `cog` 1, 32 at `cog` 2, 22 at `cog` 3; 9 negatives (5 `except`, 4 `least`, 0 `not`; 15.8%). Lint, build, syntax, vault and boards-plan checks passed; stage 4 not run, prompts written to `docs/boards/verify/opath-second-r1/`. Next free ID is `b-opath-0245`.
+
+### 2026-12-29 · Crown Harbor showcase (DP-21b)
+
+Sam asked to make the film now. [Shot list and tools](../../tools/pocket/showcase/README.md) for a private eight-minute cut
+with all eight regions and the ending. The new title shot includes the crowned molar and first arena transition. Menus use fictional saves. The camera runs the game's scenes with its own clock.
+The closing scene still draws the old name in the game. The video replaces that title in the edit. No player code,
+recordings or movie files in this change. DP-21 still needs the phone week.
 
 ### 2026-12-28 · Deep Pocket follow-up
 

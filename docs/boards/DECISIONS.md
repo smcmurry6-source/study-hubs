@@ -151,3 +151,7 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 
 - Sam approved DP-19b, asked for a closer match to Timmy’s existing collections after the first contact sheets,
   and held v112 for the Boards launch. The PR goes only to `claude/boards-hub`.
+
+## 2026-12-29
+
+- Sam requested the game’s dialogue boxes, character sounds and action effects in the private Crown Harbor showcase.
