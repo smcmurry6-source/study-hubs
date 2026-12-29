@@ -106,6 +106,9 @@ formation; the new one can be narrowed to two choices), `b-medcx-0114` (the olde
 blood thinners; in the new one all four choices continue clopidogrel) and `b-medcx-0139` (one explanation sentence on
 the 3.0 and 3.5 INR limits was added after the last check and compared with fact `AC-1` by this session only).
 
+**Changed after the last check:** `b-oper-0211`'s four choices gained "per day" so Learn doesn't ask for it typed
+(BUG-218). The answer is the same.
+
 **Unchanged and flagged as guessable:** `b-anes-0112`, `b-infect-0107`, `b-oper-0106`.
 
 **Worth a look:** `b-physio-0130` now keys a different point; `b-peds-0121` keys a parent's written proxy or telephone
