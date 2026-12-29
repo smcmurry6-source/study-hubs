@@ -298,7 +298,7 @@ if (!b || reduced.matches || !b.animate || b.matches(':disabled,[aria-disabled=t
 const r = b.getBoundingClientRect();
 if (!r.width || !r.height) return;
 rebounds.get(b)?.cancel();
-const art = b.querySelector(':scope > svg, :scope > img, :scope > .dp-ico');
+const art = b.id !== 'dp-mute' && b.querySelector(':scope > svg, :scope > img, :scope > .dp-ico');
 rebounds.set(b, (art || b).animate(art ? [
 { scale: '.96 .91', translate: '0 2px' },
 { scale: '1.015 1.045', translate: '0 -1px', offset: .52 },
