@@ -3,19 +3,19 @@
    places have ever been cleared). While a pocket is being cleared the rest of it brightens too, for as long as Timmy is there. */
 'use strict';
 const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js');
-const { HEALED } = require('./looks.js'), { candy } = require('./candy.js'), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
+const { HEALED } = require('./looks.js'), { candy } = require('./candy.js'), afloat = require('./afloat.js'), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
 module.exports = function gumwood(w) {
   const FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + (i * 37 % 96) * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(COLORS), d: rand(0, .55), r: rand(0, 6) }));
   const SPOTS = [[-26, -5], [22, -9], [66, -6], [104, -10], [140, -5]], LINES = [[-118, 128, 2], [70, 136, 2], [236, 126, 3], [-268, 122, 3]];
   const FOLK = [[-150, 1, 0], [96, -1, 1], [196, -1, 0], [-10, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4];
-  let level = 0, grown = 0, sore = 0, open = 0, lean = 0, wrap = false;
+  let level = 0, grown = 0, sore = 0, open = 0, lean = 0, wrap = false, tim = null; const water = afloat(w, 78);
   /* a wrapper in the fence, until it's found (ui/notice.js); and what's tied round the lantern nobody lights, whose glass is dark */
   const twist = candy(w);
   const rise = x => 3 * Math.sin(x * .021 + 1) + 1.6 * Math.sin(x * .06 - 1.6);
   /* the water moves it, all the time, and rock() a lot */
   const ride = x => w.calm ? 0 : Math.sin(w.time * 1.35) * 1.4 - (x - 60) * Math.sin(lean + Math.sin(w.time * .9) * .006);
   function draw({ X, Y, dt, heal, fl }) {
-    const E = w.E, V = w.V, well = Math.max(heal, level * .24);
+    water.set(w.raft); const E = water.E, V = w.V, well = Math.max(heal, level * .24);
     const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, o); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
     { const r = E.SPR.far.f[0], yy = Math.round(Y(34, .5)); layer('far', 3, X(0, .35), yy, -560); if (yy - r[5] > 0) E.spr('far', 0, X(0, .35), yy - r[5] * 2 + 1, -561, { sy: -1, map: level > 2 ? HEALED : null }); }
     layer('village', 2, X(0, .8), Y(0, .95), 0); layer('ground', 1, X(0), Y(0), 0); layer('ceil', 3, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); layer('fore', 1, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
@@ -34,13 +34,14 @@ module.exports = function gumwood(w) {
     });
     const kept = Math.min(FLOWERS.length, level * 22 + grown * 4);
     FLOWERS.forEach((f, i) => { const k = i < kept ? 1 : clamp((heal - f.d) * 3, 0, 1); if (k > 0) E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + (w.calm ? 0 : Math.sin(w.time + f.r) * .1), f.c, 1, false); });
-    if (wrap) { twist(X(57), Y(30), 8, 1.15, .35 + (w.calm ? 0 : Math.sin(w.time * 1.7) * .16)); const k = Math.max(0, Math.sin(w.time * .9)) ** 18; if (k > .05) E.fx(2, X(61), Y(33), 10, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
-    if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; E.spr('pool', f, X(R.x + 6), Y(-14), 0); E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); E.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, .13); }
+    if (wrap) { twist(X(57), Y(30), 8 - water.far(), 1.15, .35 + (w.calm ? 0 : Math.sin(w.time * 1.7) * .16)); const k = Math.max(0, Math.sin(w.time * .9)) ** 18; if (k > .05) E.fx(2, X(61), Y(33), 10, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
+    if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; w.E.spr('pool', f, X(R.x + 6), Y(-14), 0); w.E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); w.E.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, .13); water.shade(tim, X, Y); }
     return well;
   }
   const tilt = a => { lean = a; };
   /* ways of doing things (burrow.js WAYS) that are only its own germs' */
   function ways({ T, on, pose, setA, frames, near, back, rest, setPlates, sparkle, falling, WAYS }) {
+    tim = T;
     const { wait, tween, bit, burst, ring, puffs, shake, slash, sfx } = w;
     return {
       /* Fuso stretches out both arms, and whoever is beside it takes hold: the tartar runs from hand to hand */
@@ -71,7 +72,7 @@ module.exports = function gumwood(w) {
       },
     };
   }
-  const place = { draw, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { if (!place.oil) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); } twist(x + .5, y + 5, -8, .9, a - .2); }, tilt, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
+  const place = { draw, env: water.fog, ride, ways, picture: n => ['mappic', HEALED.slice(0, n)], wrapper(on) { wrap = on; }, ribbon(x, y, a) { if (!place.oil) { w.E.fx(0, x + .5, y + 15.5, 6, 3, 3.6, a, 0, [.17, .12, .24], 1, false); w.E.fx(0, x - 1, y + 14.5, 7, .5, 1.5, a, 0, [.42, .36, .52], 1, false); } twist(x + .5, y + 5, -8, .9, a - .2); }, tilt, reset() { sore = open = lean = 0; }, cleared() { if (sore) sore = 2; },
     /* how well it is for good; and whether this stop bleeds. oil: the lantern nobody lights has been lit (film 5) */
     well(l, n) { level = clamp(l | 0, 0, 3); grown = n || 0; }, bleed(on) { sore = on ? 1 : 0; open = 0; } }; return place;
 };

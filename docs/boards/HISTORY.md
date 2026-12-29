@@ -7,8 +7,14 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 Sam: "In the canals scene, the boat is half clipped through the walk way." The quay was drawn in front of the boat's
 floor, in the Canals' ending film and in the Raft fight, and a mooring pole cut through a rafter. While there's a boat,
-`world/canals.js` now draws the rest of the place further back (`FAR`), so Timmy, the crew and the effects keep their depths.
-The showcase video was cut before this: shoot its Canals shots again if it's shared again.
+the rest of the place is now drawn further back (`world/afloat.js`), so Timmy, the crew and the effects keep their depths.
+
+Then: "look for other similar issues that need to be fixed." Looked at every region's visitors, quiet picture, boss and
+ending, and the opening, finale, rides, camp and last night, on a laptop. Two more:
+- Gumwood's Red Complex fight: the raft was buried in the bank. `world/gumwood.js` uses `afloat.js` too.
+- Bridgeworks' quiet picture (the tea room): a cable car, its cable and a bollard passed in front. It has its own depth now.
+
+The showcase video was cut before this: shoot its Canals and Red Complex shots again if it's shared again.
 
 ### 2026-12-29 · Crown Harbor dialogue edition (DP-21b)
 

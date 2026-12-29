@@ -2,16 +2,14 @@
    It heals from the front to the back, a layer for each story night: the water clears, the houses across it are lit and lived in, and the far towers come out of the mist. In the region's own script (regions/canals.js).
      glare, env, props    as enamel.js's (and no lanterns on cords: there's nothing up there to hang them from)         ways  how its germs attack (burrow.js WAYS): the ones only they have
      wet       what splashes here                             ride  how far up a boat is, at x
-   w.crew is the boat a Raft comes in ({ x, dx, away }): burrow.js puts them in it, and it's drawn here, half behind them and half in front.
-   A boat is in the water, in front of the quay and its poles, but who's in it stands as deep as anyone on the paving. So while there's one, everything else here is drawn FAR further back (film()'s boat: there's one in the film). */
+   w.crew is the boat a Raft comes in ({ x, dx, away }): burrow.js puts them in it, and it's drawn here, half behind them and half in front. The quay and its poles go back while it's there (afloat.js), and film()'s boat says there's one in the film. */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js'), afloat = require('./afloat.js');
 /* baked in stone, water and brick; sore, and well */
 const SORE = [[34, 114], [13, 115]], HEALED = [[34, 116], [13, 117], [43, 118]];
 const MOON = hex('#f3efd2'), PALE = hex('#cfe6f2'), MURK = ['#6f8a5e', '#8fa66b', '#53704f'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), BOLT = ['#ffffff', '#ffe98a', '#a9ecff'].map(hex), WORDS = ['#3c3357', '#5d4f7e', '#8a7bb0'].map(hex), PAPER = hex('#f6f1e2'), FOLD = hex('#c9c6d6'), CUT = [.7, .72, .9], POLE = ['#2e7d74', '#cfd6e6', '#d98f3f'].map(hex);
 /* the arrow and the two sets of initials, a pixel to a letter: ending.js holds a lamp to them */
 const CARVING = ['..............#', '...............#', '#################', '...............#', '..............#', '', '', '.###......#', '#...#.....#', '#...#.....#', '#####.....#..........##', '#...#.....#.........#', '#...#.....#..........#', '#...#..#..####..#.....#', '....................##'];
-const FAR = 82;
 const mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
 module.exports = function canals(w) {
   const twist = candy(w), STARS = Array.from({ length: 80 }, () => ({ x: rand(-330, 330), y: rand(80, 330), p: rand(0, TAU), s: Math.random() < .2 ? 1 : .5 }));
@@ -19,11 +17,10 @@ module.exports = function canals(w) {
   const GLINTS = Array.from({ length: 74 }, (_, i) => ({ x: -330 + i * 9 + rand(-4, 4), y: i % 4 ? -rand(44, 86) : rand(6, 15), back: !(i % 4), p: rand(0, TAU), n: rand(3, 9) }));
   const LILIES = Array.from({ length: 46 }, (_, i) => ({ x: -300 + (i * 17 % 46) * 13.2 + rand(-5, 5), y: -rand(48, 80), s: rand(3, 5), c: pick(PETALS), d: rand(0, .55), r: rand(0, 6), p: rand(0, TAU) }));
   const LINES = [[-60, 122, 2], [186, 128, 2], [-258, 124, 3], [300, 120, 3]], FOLK = [[-150, 1, 0], [118, -1, 1], [226, -1, 0], [-20, 1, 1]].map(([x, dir, kind]) => ({ x, dir, kind, wait: 0, f: rand(0, 4) })), SEEN = [0, 1, 2, 4], BELOW = [[-150, -62], [30, -60], [236, -61]], BOATS = [[66, -26, 0], [-92, -50, 2], [196, -46, 4]];
-  let level = 0, wrap = false, asleep = false, afloat = false, far = 0, tim = null;
-  const back = f => (...a) => { a[f === 'spr' ? 4 : f === 'fx' ? 3 : 2] -= far; w.E[f](...a); }, BACK = { spr: back('spr'), fx: back('fx'), light: back('light'), shadow: back('shadow') };
+  let level = 0, wrap = false, asleep = false, filmed = false, tim = null; const water = afloat(w, 82);
   const rise = x => 1.4 * Math.sin(x * .019 + 2) + .8 * Math.sin(x * .053), ride = x => w.calm ? 0 : Math.sin(w.time * 1.3) * 1.5 + (x - 65) * .012 * Math.sin(w.time * .9), pure = heal => level ? 1 : clamp(heal * 1.4, 0, 1);
   function draw({ X, Y, dt, heal, fl }) {
-    far = w.crew || afloat ? FAR : 0; const E = BACK, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = pure(heal);
+    water.set(w.crew || filmed); const E = water.E, far = water.far(), V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = pure(heal);
     const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
     // the stars, and the moon that does most of the lighting
     for (const s of STARS) E.fx(0, X(s.x, .1), Y(s.y, .12), -600, s.s, s.s, 0, 0, PALE, .3 + .45 * Math.max(0, Math.sin(t * 1.2 + s.p)), true);
@@ -49,14 +46,13 @@ module.exports = function canals(w) {
     // at the very end of it, where no patient could reach: an arrow, and whoever cut it
     if (level > 2) { const x0 = X(-36), y0 = Y(-17); CARVING.forEach((row, y) => { for (let x = 0; x < row.length; x++) if (row[x] === '#') E.fx(0, x0 + x, y0 + y, 66, .5, .5, 0, 0, CUT, 1, false); }); }
     // the boat a Raft comes in: the far side of it and its mast, then, in front of whoever's in it, the near side
-    if (w.crew) { const R = w.crew; if (R.away) R.dx += dt * (30 + R.dx * .8); if (R.dx < 400) { const f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = X(R.x + R.dx), y = Y(ride(65) - 12), rot = w.calm ? 0 : Math.sin(w.time * .9) * .012; w.E.spr('crewb', f, x, y, 2, { rot, free: true }); w.E.spr('crew', f, x, y, 92, { rot, free: true }); w.E.light(x + 34, y - 78, 60, 120, .45 * fl(31), C.warm, .12); }
-      if (tim) E.shadow(X(tim.x), Y(-3) + 2, 16, Math.max(8, 25 - tim.y * .2)); }
+    if (w.crew) { const R = w.crew; if (R.away) R.dx += dt * (30 + R.dx * .8); if (R.dx < 400) { const f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = X(R.x + R.dx), y = Y(ride(65) - 12), rot = w.calm ? 0 : Math.sin(w.time * .9) * .012; w.E.spr('crewb', f, x, y, 2, { rot, free: true }); w.E.spr('crew', f, x, y, 92, { rot, free: true }); w.E.light(x + 34, y - 78, 60, 120, .45 * fl(31), C.warm, .12); } water.shade(tim, X, Y); }
     for (let y = -34, i = 0; y < 38; y += 4, i++) { const x = X(118) + (y + 34) * .03, d = i % 4; E.fx(0, x, Y(y), 70, 2.5, 2, 0, 0, POLE[d < 2 ? 0 : 1], 1, false); E.fx(0, x + (d % 2 ? 1.2 : -1.2), Y(y), 70.2, 1.3, 2, 0, 0, POLE[d < 1 || d > 2 ? 0 : 1], 1, false); if (y > 33) E.fx(7, x, Y(y + 5), 70.3, 4, 4, 0, 0, POLE[2], 1, false); }
     if (wrap) { twist(X(118), Y(26), 74 - far, 1.15, .5 + Math.sin(t * 1.7) * .1); const k = Math.max(0, Math.sin(t * .9)) ** 18; if (k > .05) E.fx(2, X(122), Y(29), 76, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
     return well;
   }
   /* moonlight, and green water while it's sore: blue, and warmer, as it heals */
-  function env(e, well, mad) { return { ...e, amb: [.23 + well * .08, .12, 0, 0], moon: [.2, .8, -.56, .34 + well * .1], moonC: [.72, .95, 1.4, 1], fog: [-60 - far, 560, .6, 0], fogC: [...(mad ? [.36, .16, .3] : mix([.14, .23, .27], [.2, .36, .54], well)), 1], bg0: mix([.035, .06, .10], [.04, .08, .2], well), bg1: mix([.08, .15, .18], [.11, .22, .38], well), ray: [.1 + well * .08, e.ray[1], e.ray[2], e.ray[3]], vig: .46 - well * .2 }; }
+  function env(e, well, mad) { return water.fog({ ...e, amb: [.23 + well * .08, .12, 0, 0], moon: [.2, .8, -.56, .34 + well * .1], moonC: [.72, .95, 1.4, 1], fog: [-60, 560, .6, 0], fogC: [...(mad ? [.36, .16, .3] : mix([.14, .23, .27], [.2, .36, .54], well)), 1], bg0: mix([.035, .06, .10], [.04, .08, .2], well), bg1: mix([.08, .15, .18], [.11, .22, .38], well), ray: [.1 + well * .08, e.ray[1], e.ray[2], e.ray[3]], vig: .46 - well * .2 }); }
   /* its germs' own ways of doing things. g: what burrow.js lends */
   function ways({ T, pose, setA, frames, near, back, goo }) {
     tim = T;
@@ -88,5 +84,5 @@ module.exports = function canals(w) {
     };
   }
   return { draw, env, ways, wet: SPRAY, ride, lamps: [], dark: -1, glare: .45, props: { rowers: { x: 42, light: [0, 28], w: 60 }, hopeful3: { x: 42, light: [4, 48], w: 34 }, box3: { x: 46, light: [-4, 24], w: 46 }, troll: { x: 48, light: [-20, 30], w: 44 }, swan: { x: 48, light: [-16, 40], w: 50 } }, picture: n => ['cmappic', [...HEALED.slice(0, n), ...SORE.slice(Math.min(n, 2))]],
-    wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* the boat sees to itself */ }, reset() { asleep = afloat = false; }, film(a, night, boat) { asleep = night; afloat = !!boat; }, cleared() { if (w.crew) w.crew.away = true; }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
+    wrapper(v) { wrap = v; }, ribbon() { /* none */ }, tilt() { /* the boat sees to itself */ }, reset() { asleep = filmed = false; }, film(a, night, boat) { asleep = night; filmed = !!boat; }, cleared() { if (w.crew) w.crew.away = true; }, well(l) { level = clamp(l | 0, 0, 3); }, bleed() { /* only in Gumwood */ } };
 };

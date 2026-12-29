@@ -252,4 +252,5 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - [ ] Replace the old title drawn at the end of the fifth film in `world/every-film.js` with Crown Harbor before launch. The private showcase handles it in the edit.
 - [x] The Canals' boat no longer has the quay and a pole showing through it, in the film and the Raft fight (Sam, 2026-12-29)
-- [ ] The showcase video still has the old Canals boat: shoot those shots again (`tools/pocket/showcase/`) if Sam wants a new cut
+- [x] Looked through the game for the same fault: the Red Complex's raft no longer sinks into the bank, and no cable car crosses the Bridgeworks tea room (Sam, 2026-12-29)
+- [ ] The showcase video still has the old Canals boat, and maybe the old Red Complex raft: shoot those shots again (`tools/pocket/showcase/`) if Sam wants a new cut
