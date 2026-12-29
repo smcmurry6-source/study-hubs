@@ -1,0 +1,22 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B is an inhaled drug for a patient the box says cannot inhale, so it eliminates itself, and A ('given initially') and D ('as initial rescue') carry qualifiers that mark them as the wrong ones. Epinephrine is left with little competition.", "suggestion": "Use parallel, unqualified options: epinephrine 0.3 mg IM (key), methylprednisolone IM, diphenhydramine 50 mg IM, epinephrine 1:10,000 IV push."},
+    {"check": "rationale", "severity": "low", "detail": "Why C says epinephrine bridges 'until EMS delivers oxygen', but the box says oxygen is already running. The memory cue ('Cannot use the inhaler? Give adult epinephrine') drops the severity condition and the spacer step.", "suggestion": "Cue: 'Severe attack and cannot inhale even with a spacer: adult epinephrine 0.3 mg IM.' Remove 'oxygen' from why C."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "A (naproxen because polyps lower risk) and B (give aspirin with extra albuterol) are absurd, and D is the only option that is not an NSAID. Only C tests anything.", "suggestion": "Replace A and B with tempting plans, e.g. 'Give one ibuprofen test dose in the office and observe for 30 minutes' and 'Avoid all analgesics, including acetaminophen, and prescribe an opioid'."},
+    {"check": "ambiguity", "severity": "low", "detail": "No acetaminophen dose limit is given; cross-reactions in aspirin-exacerbated respiratory disease are dose related, mostly at about 1,000 mg.", "suggestion": "Say in the explanation to use no more than 650 mg per dose."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "All three distractors are absolute ('strictly contraindicate', 'Routine ... is required', 'alone reliably predicts') and C is the only hedged, common-sense statement. It can be answered with no knowledge of cirrhosis or platelets.", "suggestion": "Ask for a concrete plan with specific, plausible options, e.g. transfuse to 100,000/µL first; give vitamin K until INR is below 1.4 then extract; defer extraction until platelets exceed 50,000/µL; confer with the hepatologist and extract with local hemostatic measures (key)."},
+    {"check": "rationale", "severity": "low", "detail": "'Helps rebalance primary hemostasis in cirrhosis, leaving balance unstable' is garbled.", "suggestion": "'High von Willebrand factor partly offsets the low platelet count, but the balance is unstable.'"}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "high", "detail": "The item teaches a '4-year oral drug holiday' from 2014. No such holiday existed: the 2014 AAOMS paper suggested a 2-month holiday for patients on oral bisphosphonates for more than 4 years (or with certain risk factors). Option B, the explanation and why B garble this.", "suggestion": "B: 'A 2-month holiday is now required after 4 years of use'. Explanation: '4 years of use was the 2014 trigger for considering a 2-month holiday; the 2022 paper does not carry it forward as a recommendation.'"},
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only two-part statement and the only cautious one ('lack consensus').", "suggestion": "Give every option a risk figure plus a holiday claim in the same pattern."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "B and C tell her to stop daily controller therapy, which nobody would offer as counseling, and D is the mirror image of the key's 'rinse without swallowing'. The key is evident without knowing much.", "suggestion": "Use plausible counseling distractors, e.g. 'Brush right before each puff', 'Use a daily nystatin rinse as prevention', 'Use a spacer, so no rinsing is needed'."},
+    {"check": "style", "severity": "low", "detail": "'Rinse without swallowing' reads better as 'rinse with water and spit'.", "suggestion": "A: 'Use a spacer, then rinse with water and spit'."}
+  ]}
+]

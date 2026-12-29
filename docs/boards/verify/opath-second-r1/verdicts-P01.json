@@ -1,0 +1,44 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The item only tests memory of one journal's pooled figure ('Front Oncol 2021'). The patient box plays no part. Widely taught recurrence after curettage of multicystic ameloblastoma is 50% or more, so D (60%) looks right to a student who has not memorized this paper.", "suggestion": "Ask a counseling question that uses the box, e.g. 'What should he be told about the smaller surgery?' Key: it recurs considerably more often than resection (about 30% vs 12% pooled) and needs long-term follow-up. Put the numbers in the explanation and drop the journal from the stem."},
+    {"check": "style", "severity": "low", "detail": "Chief complaint 'I want the smaller surgery if it works well. (1 month)' has an odd duration, and the box does not give the tumor type (unicystic or conventional), which matters for counseling.", "suggestion": "State 'conventional ameloblastoma' and reword the complaint."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "C (root canal on tooth 14) is removed by 'teeth 13 to 15 sound and vital' and B is weak, leaving mainly A versus D.", "suggestion": "Consider 'Observe and remeasure in 3 months' in place of C."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "A, B and C are all 'do nothing' options with implausible reasons built in ('Discharge because...', 'Reassure because...full cure', 'harmless healed'). D is the only action, so the item is answerable with no knowledge. The box ('no sharp teeth, dentures') also removes C.", "suggestion": "Use plausible actions without reasons: 'Give a second, longer antifungal course and reassess', 'Repeat the smear in 3 months', 'Ablate the plaque with a laser', 'Biopsy the plaque'."},
+    {"check": "style", "severity": "medium", "detail": "'According to Lu 2021 and NIDCR guidance' is an author-year attribution; the action is standard practice and needs no source in the stem.", "suggestion": "'What is the most appropriate next step?'"},
+    {"check": "rationale", "severity": "low", "detail": "The 9-40% transformation range comes from older series for speckled lesions and is stated without that caveat, while the lesion is now uniformly white.", "suggestion": "Say that a persistent plaque is managed as leukoplakia and biopsied; give the range as 'reported in older series' or leave it out."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "The stem asks for 'the recommended' regimen with no source. IDSA 2016 recommends fluconazole 100-200 mg daily for 7-14 days for moderate to severe oropharyngeal candidiasis (topicals first for mild disease), so C (100 mg daily, at least 7 days) and A (200 mg daily, at least 14 days) can be defended. B is uniquely right only under FDA labeling.", "suggestion": "Stem: 'According to FDA labeling, which fluconazole regimen is used for oropharyngeal candidiasis?' and change A to a dose clearly outside any guidance (e.g. 400 mg then 400 mg daily)."},
+    {"check": "giveaway", "severity": "medium", "detail": "Convergence cue: B is the only option built from the most frequent value of each part (200 mg load in A-C, 100 mg daily in B-C, 14 days in A, B, D).", "suggestion": "Balance the parts so no option is the majority combination, e.g. include two options with a 100 mg load and two with 7 days."},
+    {"check": "rationale", "severity": "low", "detail": "No mention that topical therapy is usual first line or that she should rinse after fluticasone, the cause of this infection.", "suggestion": "Add one sentence on topical first line and inhaler rinsing."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "Explanation says 'About 20% is the most tempting wrong choice because it overstates the population lymphoma risk fourfold.' This is wrong: 20% overstates the risk in Sjogren patients (about 5%) fourfold, not the population risk.", "suggestion": "'About 20% is tempting but is roughly four times the reported 5% in patients with Sjogren disease.'"},
+    {"check": "style", "severity": "medium", "detail": "'According to a Medicine 2016 review' names a journal and year. A student cannot use it, it reads as 'a medicine review', and 5% is standard teaching.", "suggestion": "'About what percentage of patients with Sjogren disease develop non-Hodgkin lymphoma?'"},
+    {"check": "ambiguity", "severity": "low", "detail": "The stem says 'Sjogren syndrome' while the box says 'Sjogren disease' (the current term).", "suggestion": "Use 'Sjogren disease' throughout; mention persistent gland enlargement as the warning sign in the explanation."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The 'four adults' framing adds nothing, and 'increases inversely with gland size' in the explanation is awkward.", "suggestion": "'The smaller the gland, the more likely a tumor is malignant.'"}
+  ]},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "medium", "detail": "The key stacks two separate pooled results (site and sex) that the meta-analysis never combined, as the explanation admits. Many textbooks still teach floor of mouth as the highest-risk site, and the tongue (95% CI 8.09-18.07) and floor of mouth (2.81-8.34) intervals overlap slightly, so D is defensible for anyone who has not memorized this paper.", "suggestion": "Test a feature every source agrees on: four leukoplakias at the same site, keyed to the non-homogeneous (speckled) one, or to dysplasia."},
+    {"check": "style", "severity": "medium", "detail": "'According to the 2025 Pimenta-Barros meta-analysis' makes the item recall of one author's numbers.", "suggestion": "Drop the attribution once the tested feature is uncontroversial."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "B 'Work up for an occult underlying condition' is vaguer than the real step.", "suggestion": "'Refer for HIV testing and evaluation of immune status'."},
+    {"check": "rationale", "severity": "low", "detail": "Why-line D 'Prolonged antifungals evaluate suspected chronic hyperplastic candidiasis' is garbled.", "suggestion": "'An antifungal trial is used for suspected candidal leukoplakia; this lesion is EBV-driven and will not clear with it.'"}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem asks about a 'pigmented oral finding', but B is an 'amelanotic mass', which is by definition not pigmented. 'Amelanotic' also presupposes melanoma, so it is not a clinical finding.", "suggestion": "Replace B with a pigmented high-concern finding, e.g. 'Enlarging blue-black nodule on the maxillary alveolar ridge'."},
+    {"check": "giveaway", "severity": "medium", "detail": "A-C each carry alarm words (unexplained, persistent, contiguous) on palate or maxillary gingiva, while D is the textbook phrase for physiologic pigmentation ('sparing marginal gingiva').", "suggestion": "Make D less formulaic and the others less alarm-laden, e.g. describe D as 'Symmetric brown bands on both arches, unchanged since childhood'."},
+    {"check": "rationale", "severity": "low", "detail": "Physiologic gingival pigmentation is usually a continuous ribbon-like band; calling 'non-contiguous brown bands' classic is confusing.", "suggestion": "Describe it as symmetric, long-standing bands on attached gingiva."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'Ulceration over intact teeth 18 and 19' is not a sensible finding.", "suggestion": "'Ulcerated gingiva at teeth 18 and 19; the teeth are intact'."},
+    {"check": "distractor", "severity": "low", "detail": "C specifies a carious root apex although the box says the teeth are intact, so it is removed at a glance.", "suggestion": "'Poorly marginated periapical sclerosis'."}
+  ]}
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks about the 'healthy junctional epithelium sealing teeth 19 and 20', but the box gives plaque and interdental bleeding around those very teeth, which is gingival inflammation, not health.",
+        "suggestion": "Make the findings healthy (no plaque-related bleeding, probing 2-3 mm) and change the chief complaint, or ask about 'junctional epithelium in periodontal health' without tying it to the bleeding teeth."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option B 'reduced enamel and oral cells' is cryptic.",
+        "suggestion": "'Forms from reduced enamel and oral epithelial cells'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box states the full Robin triad and then gives a pertinent negative that removes each distractor (zygomas and ears, lip pits), so the level 3 tag is generous.",
+        "suggestion": "Drop one or two of the negatives, or tag cognitive level 2."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation discusses 22q11.2 deletion, which is not an option, and normal calcium with no murmur does not exclude it.",
+        "suggestion": "Delete that sentence."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The chief complaint is a dry inner right cheek, and D is the only option whose saliva exits into the cheek (opposite the maxillary second molar). A student can pick D without localizing the otic ganglion.",
+        "suggestion": "Neutral complaint such as 'My mouth feels drier on the right when I eat', and name glands or secretions in the options without duct locations (parotid, submandibular, sublingual, lacrimal)."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The landmark 'anterior to medial pterygoid' is not the standard description of the otic ganglion (usual landmarks: below foramen ovale, medial to V3, in front of the middle meningeal artery, lateral to tensor veli palatini and the auditory tube).",
+        "suggestion": "Use 'anterior to the middle meningeal artery' or drop the third landmark."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Fixed on swallowing' is unclear, and a complete branchial fistula opening can tug inward on swallowing.",
+        "suggestion": "'Mass does not rise with swallowing or tongue protrusion'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and D share the intercarotid corridor and CN VII wording, while A and C are easy to discard for a lateral neck mass.",
+        "suggestion": "Make A or C also run between the carotids with a different endpoint."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The box places the nodule 'near the hyoid greater horn', and only keyed option A says 'Parahyoid'. Matching the word answers the item without any knowledge of lingual nodes; the other options sit nowhere near the hyoid.",
+        "suggestion": "Describe the site without 'hyoid' (e.g. 'deep to the posterior floor of mouth on the lateral surface of hyoglossus, above mylohyoid') and drop 'Parahyoid' from the option ('Lingual node on the route above mylohyoid to level II'), or ask why a level I-III dissection could miss it."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option wording has a node 'running' or 'passing through' the mylohyoid; it is the lymphatic route that does so.",
+        "suggestion": "'... lingual node on a route that passes ...'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "In every slot the key holds the only value that appears twice (raphe in A and D, lateral parotid in C and D, true retropharyngeal in B and D), so D can be assembled by counting. The box also states that the fluid halts at T4 behind the buccopharyngeal fascia.",
+        "suggestion": "Ask one thing only, or use a balanced 2x2 (two anterior/lateral pairs crossed with two midline spaces)."
+      },
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Why B, the explanation and the cue teach that medial pterygoid is anterior and that listing it laterally 'reverses' the walls. Many standard texts list medial pterygoid and the mandibular ramus as part of the lateral wall of the parapharyngeal space, with the parotid.",
+        "suggestion": "Do not offer 'lateral: medial pterygoid' as wrong. In the why and cue, say anterior = pterygomandibular raphe, lateral = medial pterygoid/mandibular ramus and deep parotid."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation carries author-facing detail ('Raghoebar et al.'s 26-molar histologic study, though not a universal clinical rate') and a CSF-1/OPG parenthesis that reads as if it mediates primary retention.",
+        "suggestion": "Delete both; say 'secondary retention is commonly linked to small areas of interradicular ankylosis'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "'Extraoral transcervical drainage' is shared by A and D and 'behind the mylohyoid' by C and D, while B is a throwaway, so D is found by overlap.",
+        "suggestion": "Complete the 2x2: replace B with 'Intraoral mucosal drainage; spaces connect beneath the frenulum'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The options never say which 'spaces connect', and 'non-enhancing collections' omits the rim enhancement students associate with abscess.",
+        "suggestion": "Options: 'sublingual and submandibular spaces connect ...'. Finding: 'rim-enhancing collections with non-enhancing centers, low ADC'."
+      }
+    ]
+  }
+]

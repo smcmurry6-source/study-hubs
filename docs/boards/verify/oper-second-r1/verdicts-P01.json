@@ -1,0 +1,41 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "'How long after the final session should the restoration be deferred?' is slightly garbled.", "suggestion": "'For how long after the final bleaching session should the acid-etch composite restoration be delayed?'"}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The box line 'Fluoride, sealants, and infiltration all accessible' echoes only D ('against if alternatives exist'), and the other options are weak (safety ban; wait for cavitation).", "suggestion": "Delete that box line and end D at 'Conditionally suggests against it', with parallel options such as 'Conditionally suggests it with varnish' and 'Strongly recommends it as first line'; keep the accessibility condition in the explanation."},
+    {"check": "style", "severity": "low", "detail": "'Conditional suggestion against if alternatives exist' and its siblings are awkward fragments.", "suggestion": "Write each as a short sentence."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "current", "severity": "medium", "detail": "The item has students judge inhaled elemental mercury vapor against the EPA oral methylmercury reference dose, which is not a valid comparison (vapor has its own inhalation limits). The explanation concedes this, yet the keyed statement teaches it.", "suggestion": "Ask only 'About how much mercury vapor do her 8 amalgam surfaces release per day?' with 0.2-0.4, 1.6-3.2 (key), 16-32 and 160-320 ug, and drop the reference-dose comparison."},
+    {"check": "ambiguity", "severity": "medium", "detail": "'Which statement best describes her exposure?' includes her occupational exposure as a dentist, but the key counts only her own fillings.", "suggestion": "Ask specifically about release from her 8 restored surfaces, and remove 'Using the ADA summary (...)'."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem 'Unlike ADA 2023 guidance for deep caries without pulp therapy, which step...' makes no sense, and the box gives 'remaining dentin thickness 0.8 mm with pinpoint vital exposure', which contradicts itself (no dentin remains at an exposure).", "suggestion": "Box: 'Pinpoint vital exposure during caries removal; bleeding stops with light pressure'. Stem: 'What is the most appropriate management of the exposure?'"},
+    {"check": "giveaway", "severity": "medium", "detail": "D is the only option that caps the pulp and is the longest, listing three materials.", "suggestion": "Make all four pulp caps of one material each: MTA (key), dentin bonding agent, resin-modified glass ionomer, zinc oxide-eugenol."},
+    {"check": "current", "severity": "low", "detail": "Calcium hydroxide is listed as equal to calcium silicate cements; current vital pulp therapy guidance favors MTA or Biodentine.", "suggestion": "Key a calcium silicate cement and mention calcium hydroxide as the older alternative."}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The box supplies the 11 mg and the stem supplies 5 mg/kg, so this is plain arithmetic that needs no dental knowledge.", "suggestion": "Remove '(about 11 mg fluoride ion)' and the 5 mg/kg figure, so the student must know the probably toxic dose and that 0.5 mL of 2.26% varnish holds about 11 mg."},
+    {"check": "current", "severity": "low", "detail": "0.5 mL is the usual permanent-dentition dose; 0.25 mL is usual for a 3-year-old.", "suggestion": "Say 'if the whole 0.5 mL unit were swallowed' and note that 0.25 mL is usual for primary teeth."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "current", "severity": "medium", "detail": "Option C, its why-line and the explanation present APF gel for '1 to 4 minutes' as the ADA recommendation. The ADA 2013 topical fluoride recommendation specifies 4 minutes; '1 to 4' is only the general practice line in the cited record, so C can be argued to be unsupported.", "suggestion": "C: '1.23% APF gel applied for 4 minutes'; correct the why-line and explanation."},
+    {"check": "style", "severity": "low", "detail": "Chief complaint 'Here for his regular cleaning' is not in the patient's or parent's words.", "suggestion": "'Mother: \"He's here for his cleaning.\"'"}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The complaint is about lower teeth, but the findings include tooth 5 (maxillary).", "suggestion": "Use teeth 21 and 28."},
+    {"check": "style", "severity": "low", "detail": "Why-line D ends 'so it cannot be the NOT answer', which is test-taking talk.", "suggestion": "'Listed as high risk on the over-6 form.'"}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "C is the only option that does not remove fillings.", "suggestion": "Replace B with 'Leave them now and replace all three after delivery'."}
+  ]},
+  {"id": "R09", "verdict": "fix", "issues": [
+    {"check": "key", "severity": "high", "detail": "A patient with a likely nickel allergy asks if her nickel-alloy crown is safe, and the item answers with a manufacturer labeling rule. Neither options nor explanation says not to place this alloy, which is the safety point a dentist must know.", "suggestion": "Ask 'What is the most appropriate action?' and key 'Select a nickel-free material' against 'Cement it, since nickel is biocompatible', 'Cement it and watch the gingiva' and 'Premedicate with an antihistamine'. Mention the >1% labeling threshold in the explanation."},
+    {"check": "rationale", "severity": "medium", "detail": "Why-line D says '5% approximates the low-copper amalgam boundary', which has nothing to do with nickel thresholds and is not supported by the cited record.", "suggestion": "Delete it."}
+  ]},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The stem mentions 'manufacturer recommendations for posterior zirconia', pointing to zirconia; with 'strong crown' and clenching, monolithic zirconia is then obvious.", "suggestion": "'Which ceramic crown is most appropriate for tooth 31?' or ask for the minimum occlusal clearance needed."},
+    {"check": "style", "severity": "medium", "detail": "'2021 Dent J paper reduction values' names a journal paper no student can know.", "suggestion": "Remove the attribution from the stem; keep sources in the explanation."}
+  ]}
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B contradicts itself (acidification lowers the uncharged fraction), and A and D describe epinephrine and the anesthetic, so only C is about an NSAID. The item is plain recall.",
+        "suggestion": "Use NSAID-adjacent distractors, e.g. 'Raises the pain threshold by activating central opioid receptors', 'Raises tissue pH to increase the uncharged anesthetic fraction', 'Inhibits lipoxygenase to lower leukotriene synthesis'; tag cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "'According to the AAPD, what should the dentist do' implies an AAPD instruction; the cited fact only says nitrous oxide leaves pulpal sensitivity unaffected.",
+        "suggestion": "'The AAPD reports that nitrous oxide does not change pulpal sensitivity. What should the dentist do before preparation?' or drop the attribution."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B (wait 20 minutes) is implausible.",
+        "suggestion": "'Wait 5 more minutes for the gas to produce pulpal analgesia'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The 14-year-old's 24-hour numbness is decorative; the item is a statement-recall question (cognitive level 1).",
+        "suggestion": "Tag level 1, or ask what the dentist should tell or document for this patient."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'After bilateral mandibular blocks ... the dentist considers bupivacaine' reads as if a second injection is being added after the blocks.",
+        "suggestion": "'For the bilateral mandibular blocks to extract teeth 19 and 30, the dentist considers ...'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A's reason about adults has no bearing on this child and is easy to discard.",
+        "suggestion": "'Avoid bupivacaine; it is not recommended below age 16'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C is implausible, and D is the only option that describes gas diffusing, matching the word 'diffusion' in the stem.",
+        "suggestion": "Replace C with 'Gas leaves alveoli into blood, carrying oxygen with it' (the second gas effect direction)."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "high",
+        "detail": "The stem asks for a 'maximum-dose and documentation plan', but keyed D ('Lower below 110 mg; no fixed % cut') says nothing about documentation. Only C mentions a time-based log, so D does not answer the question asked.",
+        "suggestion": "D: 'Set the limit below 110 mg before treatment; time-log every drug'. Give every option the same two parts (dose; record)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The options are telegraphic and hard to parse: 'fixed 30% sedation rule', 'Set at 175 mg after care; table value', 'no fixed % cut'.",
+        "suggestion": "A: 'Limit to 77 mg (30% reduction); time-log every drug'. B: 'Limit to 175 mg; record doses after treatment'. C: 'Limit to 110 mg; time-log midazolam only'. D: 'Limit to less than 110 mg; time-log every drug'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Per a 2025 review ... in large studies' frames a general clinical point around one article's wording.",
+        "suggestion": "'Which supplemental technique has the highest reported success in this situation?' and keep the review in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and C each inject or apply a drug and attach a doubtful reason; D is the only option with no re-exposure and no reason clause. With a history of hives and wheezing, it is picked without knowing anything about testing, parabens or sulfites.",
+        "suggestion": "Make options parallel and include other non-injecting or plausible cautious choices, e.g. 'Give an antihistamine, then inject lidocaine', 'Use plain 3% mepivacaine, since sulfites explain the reaction', 'Record an allergy to all local anesthetics and refer for general anesthesia', 'Refer for allergy testing before any local anesthetic'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which factor best explains this finding while the needle tip stays inside a vessel?' is awkward, and A (topical gel sealing a deep vessel) is implausible.",
+        "suggestion": "'The needle tip is in fact inside a vessel. Which best explains the negative aspiration?' Replace A with 'Blood pressure inside the vessel exceeding the aspiration force'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Keyed D is the only option hedged as 'mild, well-controlled', while the others are active or current conditions. The qualifiers alone mark it as the exception.",
+        "suggestion": "D: 'History of asthma' (the AAPD says nitrous oxide is not contraindicated in asthma)."
+      }
+    ]
+  }
+]

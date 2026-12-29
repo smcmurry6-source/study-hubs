@@ -1,0 +1,34 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "citation", "severity": "low", "detail": "No verbatim quote shows the point the key turns on (no follow-up when the source is anti-HCV positive but HCV RNA negative); only the fact record's condition line states it.", "suggestion": "Add the CDC 2020 sentence on RNA-negative source patients to BE-4."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The box says 'empty-chamber spore test 1', and C is the only option that says 'empty-chamber'; B and D say 'full loads'. The '1' also signals that more tests are coming. The key can be matched from the box.", "suggestion": "Give two options the same chamber wording, e.g. D: 'One more negative empty-chamber spore test', and label the finding 'Post-repair spore test (empty chamber): negative' without the '1'."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "All three distractors are described as clean ('without visible dust or soil', 'clean beneath an intact barrier', 'unsoiled'), while the key alone is described as contaminated ('uncovered', 'touched by gloved hands'). The item is answered without knowing the CDC categories.", "suggestion": "State in the stem that nothing is visibly soiled and word the options neutrally: 'Operatory wall beside the chair', 'Light handle under an intact barrier', 'Chairside keyboard used without a barrier', 'Blood pressure cuff used on the patient's arm'."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "B is the only option that discards the vial; A, C and D all keep it. A test-wise student picks the discard option without knowing the operatory rule.", "suggestion": "Add a competing discard option, e.g. replace A with 'Discard it only if it was punctured with a used needle' or 'Discard it on day 28, wherever it has been kept'."}
+ ]},
+ {"id": "R05", "verdict": "fix", "issues": [
+  {"check": "distractor", "severity": "medium", "detail": "C is disproved by the box itself (60 CFU/mL from an independent bottle), and D ('flushed each morning to sterilize water') is nonsense, leaving only A and B as live choices.", "suggestion": "Use plausible misconceptions, e.g. 'Surgical water must test below 10 CFU/mL before use' and 'Anti-retraction valves contaminate water during surgery'."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The memory cue 'never store criticals' can be read as never storing critical instruments at all.", "suggestion": "'never store critical items unwrapped, never flash implants'."}
+ ]},
+ {"id": "R07", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "A (wait until the visit ends), C (bleach in the eye) and D (soap in the eye) are all rejected by common sense; no knowledge of CDC exposure management is needed.", "suggestion": "Rewrite around a real decision the box already supports, e.g. ask what HBV management is needed with anti-HBs 74 mIU/mL, or use credible distractors such as 'Instill an antiseptic eye solution', 'Apply antibiotic eye drops and observe', 'Start HIV prophylaxis before irrigating'."}
+ ]},
+ {"id": "R08", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "D is the only option that uses tap water during a boil-water advisory, so the exception is obvious from the stem alone.", "suggestion": "Make the key a subtler trap, e.g. 'Supplying the dental unit with filtered municipal water', and keep the isolated-source, bottled-rinse and hand-rub options."},
+  {"check": "ambiguity", "severity": "low", "detail": "CDC's general public advice on boil-water advisories usually allows handwashing with soap and tap water; only the dental infection-control guideline forbids it.", "suggestion": "Write 'Under CDC dental infection-control guidance'."}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "citation", "severity": "low", "detail": "The 90-day retention rule appears only in BE-5's condition line; none of the quotes shows 1910.1030(f)(3)(iii)(B).", "suggestion": "Add that regulation sentence as a quote."}
+ ]},
+ {"id": "R10", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "D is the longest and only fully cautious option; A, B and C are all lax.", "suggestion": "Optional: add an over-reaction distractor, e.g. 'Discard every pack and instrument run since that test'."},
+  {"check": "style", "severity": "low", "detail": "'Unlike steam autoclaves, CDC always handles...' is a dangling comparison, and the steam exception is stated without noting that implantable items are still recalled.", "suggestion": "'Unlike a first positive in a steam autoclave with normal indicators (non-implant loads), a positive in any non-steam sterilizer...'."}
+ ]}
+]

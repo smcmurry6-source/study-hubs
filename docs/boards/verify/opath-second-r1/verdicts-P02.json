@@ -1,0 +1,34 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The why-line for C states that MEN2B includes pheochromocytoma, which is the key of R02.", "suggestion": "Drop 'pheochromocytoma' from R01's why-line C, or keep the two items out of the same set."}
+  ]},
+  {"id": "R02", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The box denies each distractor's hallmark in turn (no abdominal pain for A; no fatigue, skin darkening or brown macules for B; no nosebleeds for C), leaving D by elimination.", "suggestion": "Delete the tailored negatives; keep height, weight, habitus and the oral and eyelid findings."},
+    {"check": "current", "severity": "medium", "detail": "MEN2B thyroidectomy is advised in the first year of life (ATA highest risk). Calling surgery at age 8, after 3 years of signs, 'early prophylactic thyroidectomy' misteaches the timing: medullary carcinoma would likely already be present.", "suggestion": "Write 'thyroidectomy planned', and note in the explanation that it is ideally done in infancy."}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "high", "detail": "The stem names the diagnosis and says the mother fears an aggressive tumor. C is the only reassuring, non-tumor description; B says 'recurs often', D says 'malignant', and A describes an erupted root although the box says the tooth is unerupted. No knowledge is needed.", "suggestion": "Ask about management, e.g. 'What is the most appropriate treatment?' with A. conservative surgical removal of the lesion and follow-up of tooth 8 eruption (key), B. resection with 1 cm margins, C. observation until tooth 8 erupts, D. removal of the lesion together with tooth 8. Add a fact record that supports conservative removal of compound odontoma (the cited one covers only complex)."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "Tooth 22 is the mandibular LEFT canine, but the lesion is on the RIGHT ventral tongue, so smoothing it could not have removed the irritant.", "suggestion": "Use 'Sharp tooth 27 smoothed 4 weeks ago'."},
+    {"check": "citation", "severity": "low", "detail": "The explanation credits 'NIDCR and ADA guidance' with the point that autofluorescence depends on operator skill; the record takes that from the AHNS review. It also omits that the ADA recommends against light-based adjuncts.", "suggestion": "'The ADA living guideline recommends against light-based adjuncts, and a negative scan never clears a persistent lesion.'"}
+  ]},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "The wrong options carry their own flaw ('since no ulcer exists', 'without sampling lip tissue'), and 'without sampling' points straight at C. D has no support in the box.", "suggestion": "Use bare actions: 'Sunscreen lip balm and yearly recheck', 'Topical fluorouracil', 'Biopsy of the lower lip', 'Topical corticosteroid and recheck in 1 month'."},
+    {"check": "rationale", "severity": "low", "detail": "'Most clinically diagnosed actinic cheilitis already harbors dysplasia' generalizes from one series of biopsied cases, and sun protection is never mentioned.", "suggestion": "Say 'in one biopsy series' in why-line C and the cue, and add lip sun protection to the explanation."}
+  ]},
+  {"id": "R06", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "D 'Congested blood trapped within dilated submucosal veins' reads as a thrombosed varix, which does not blanch, so D can be argued. The why-line assumes the blood can be pushed out.", "suggestion": "D: 'Blood flowing freely through a dilated submucosal vein'."},
+    {"check": "giveaway", "severity": "medium", "detail": "A, C and D all place blood inside vessels; B is the only odd one out and is also a two-part catch-all, so it can be picked on structure.", "suggestion": "Include a second extravascular but wrong option, e.g. 'Keratin thickening that masks the vessels', or ask which finding on this lesion calls for biopsy."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'No electric-shock pain' and 'no swelling or pus' are there mainly to remove D and B.", "suggestion": "Drop 'No electric-shock pain'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Numbness alone signals malignancy, so C can be chosen without knowing the sublingual figure.", "suggestion": "Remove the numbness if the item is meant to test the site-based risk."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The cue says PVL turns malignant on the gingiva 'first'; the source says most often, not earliest.", "suggestion": "'...PVL turns malignant most often on the gingiva.'"},
+    {"check": "distractor", "severity": "low", "detail": "D (floor of the mouth) is not among her involved sites, so it is easy to drop.", "suggestion": "Use 'Hard palate' only if the box lists a palatal lesion (and check the record's caution), or add a floor-of-mouth plaque to the findings."}
+  ]}
+]

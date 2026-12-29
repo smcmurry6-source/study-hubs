@@ -1,0 +1,17 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "distractor", "severity": "low", "detail": "A ('vasodilation from immune mediators') also describes septic shock, which can follow gastrointestinal illness with a vigorous heart and clear lungs; its why line argues only against anaphylaxis. No fever or infection status is given.", "suggestion": "Add 'afebrile, no evidence of infection' to the record, or word A as anaphylaxis."},
+  {"check": "tags", "severity": "low", "detail": "The history states shock after severe vomiting and diarrhea, so the item is closer to level 2 and difficulty 1 than level 3.", "suggestion": "Retag, or move the trigger out of the history into less direct findings."}
+ ]},
+ {"id": "R02", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "Three of four options say 'hypoxia and anaerobic metabolism', and the one that differs (B, shock with preserved aerobic oxygen delivery) is self-contradictory. The metabolic half of the question is answered by convergence, and the history already says 'anaphylactic shock'.", "suggestion": "Use a balanced 2 x 2 set (distributive or obstructive, each with a plausible metabolic pair such as 'increased anaerobic glycolysis with lactate' or 'increased fatty acid oxidation with ketones'), and describe the episode in the box without naming the shock."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "B and C simply restate the box findings (gingival bleeding on gentle contact; slow healing of the mucosal abrasion) in a patient with confirmed scurvy, so they cannot be the exception. 'INR within the reference range' also rules out A directly. The key falls out of the box.", "suggestion": "Remove the INR line, and use scurvy features not already listed, e.g. 'Perifollicular skin hemorrhages', 'Loosening of teeth from weakened periodontal fibers', 'Impaired hydroxylation of collagen', with A worded 'Prolonged PT from low factor VII'."},
+  {"check": "ambiguity", "severity": "low", "detail": "A mucosal injury still unhealed after a month needs follow-up to exclude other disease, which the item never mentions.", "suggestion": "Shorten to 'healed slowly' with resolution on follow-up, or add a sentence on re-evaluating lesions persisting beyond 2 weeks."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "high", "detail": "The stem asks how poor LEFT ventricular pumping caused the edema, and only A names a left-sided mechanism. B is nonsense (lower pressure drawing fluid out) and the mirror of A, C is unrelated and incoherent, and D is excluded outright by 'normal liver function' and normal albumin. No content knowledge is needed.", "suggestion": "Use mechanisms that could plausibly follow ventricular failure, e.g. 'Lung capillary permeability rises from inflammatory injury', 'Pulmonary lymphatics fail from low systemic arterial pressure', 'Renal water retention lowers plasma oncotic pressure enough to flood alveoli', and do not say 'Left-sided' in the key ('Blood backing up raises pulmonary capillary hydrostatic pressure')."},
+  {"check": "ambiguity", "severity": "low", "detail": "The patient is short of breath today with documented pulmonary edema, and nothing signals that this needs prompt medical assessment before dental care.", "suggestion": "Make the edema a past, treated episode, or note urgent referral in the explanation."}
+ ]}
+]

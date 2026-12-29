@@ -1,0 +1,48 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {"check": "distractor", "severity": "low", "detail": "A's 'consensus AAOMS drug holiday' is an unnatural phrase built to be false.", "suggestion": "'Hold zoledronate for 2 months, then extract the tooth'."},
+      {"check": "giveaway", "severity": "low", "detail": "D is the only hedged option ('Consider') and echoes the source table's wording.", "suggestion": "'Treat the root canals and retain the root at bone level'."}
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "The box puts her on an insulin pump, but neither the explanation nor the why lines say to suspend or disconnect it during severe hypoglycemia.", "suggestion": "Add one sentence to the explanation: suspend or disconnect the pump while treating (and add a source for it)."}
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {"check": "ambiguity", "severity": "low", "detail": "Nothing tells the student to confirm the stress dose with her endocrinologist or prescriber, or that guidance varies.", "suggestion": "Add a short sentence to the explanation saying the plan is coordinated with her physician."}
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {"check": "rationale", "severity": "medium", "detail": "The explanation and memory cue give methamphetamine's mechanism as 'monoamine reuptake block'. From reviewer pharmacology knowledge, amphetamines act mainly by releasing monoamines (reversing the transporters); reuptake block is the classic cocaine mechanism, so the cue teaches the contrast backward even though the cited ADA page mentions reuptake.", "suggestion": "'Increases release and blocks reuptake of dopamine, norepinephrine and serotonin', and cue 'monoamine release'."},
+      {"check": "giveaway", "severity": "medium", "detail": "A is the only option that defers; B and D use epinephrine right after stimulant use and C's 2-hour wait is token. Choosing the cautious option answers it without knowing the 24-hour interval or the duration.", "suggestion": "Include rival deferrals and a safer-sounding 'today' plan, e.g. 'Proceed today with 3% mepivacaine without vasoconstrictor', 'Proceed once 12 hours have passed since last use', 'Proceed when BP and pulse normalize'."}
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {"check": "style", "severity": "medium", "detail": "'Tetracyclines are avoided for permanent tooth discoloration' is garbled; it reads as if the drugs are avoided as a treatment for discoloration. For A, the teeth at risk are the fetus's, not the patient's.", "suggestion": "'Because of the risk of permanent tooth discoloration, a tetracycline should be avoided, unless benefits outweigh risks in a severe infection, in each of the following EXCEPT one.'"},
+      {"check": "giveaway", "severity": "medium", "detail": "The exception is simply the oldest option (12-year-old 'adolescent'), so the student need not know that the window ends at age 8.", "suggestion": "Change D to 'A 9-year-old child' so the cutoff is what decides it."},
+      {"check": "current", "severity": "low", "detail": "From reviewer knowledge, CDC and AAP now accept short courses of doxycycline at any age; the item states the label's class warning without saying so.", "suggestion": "Add a sentence to the explanation noting the short-course doxycycline exception."}
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {"check": "giveaway", "severity": "medium", "detail": "The box says 'After surgeon consult, prophylaxis is elected' for a prosthetic joint, so the surgeon is pointed to before the student reads the options.", "suggestion": "'After shared decision making, prophylaxis is elected', without naming who was consulted."}
+    ]
+  }
+]

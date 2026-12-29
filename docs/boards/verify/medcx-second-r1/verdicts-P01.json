@@ -1,0 +1,34 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The stem repeats itself ('weight-based range ... falls within the recommended pediatric range'), and 375 mcg may be remembered as the dose to give, though the practical labeled choice under 20 kg is the fixed 0.5 mg.", "suggestion": "'Which weight-based dose of injectable glucagon fits the label for her?' and end the explanation by noting that 0.5 mg is the usual practical dose."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "The stem calls 126/84 a 'confirmed reading', but the findings show a single reading with no repeat or second visit.", "suggestion": "Write 'average of 2 readings on 2 visits: 126/84 mm Hg' in the findings."},
+  {"check": "current", "severity": "low", "detail": "The 2025 AHA/ACC guideline has replaced the 2017 document; the four categories are unchanged.", "suggestion": "Optionally add 'unchanged in the 2025 AHA/ACC guideline' to the explanation."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "'Shakiness and strong hunger' is so plainly metabolic that the exception is easy to spot; A's 'trouble with clear vision' is also awkward.", "suggestion": "Optional: use a subtler exception and write 'Sudden trouble seeing'."}
+ ]},
+ {"id": "R04", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "C is the only option that waits and the only one that echoes 'crisis' from the box and complaint; B (general anesthesia for a crown) is implausible. The key is evident without knowing sickle cell dental care.", "suggestion": "Add a second deferral with a wrong trigger, e.g. replace B with 'Delay the crown until hydroxyurea is stopped', and word C without 'crisis' ('Reschedule after her pain episode ends')."},
+  {"check": "ambiguity", "severity": "low", "detail": "She reports 2 days of crisis pain, but nothing says her physician knows or that she should seek medical care.", "suggestion": "Add to the explanation that the dentist should confirm she is in contact with her physician."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "The item assumes an antibiotic is indicated after drainage, resting only on a temperature of 37.9 °C.", "suggestion": "State 'an antibiotic is indicated for systemic involvement' in the stem, or add malaise and lymphadenopathy to the findings."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "citation", "severity": "low", "detail": "No verbatim quote shows that placing orthodontic brackets is exempt, which the key depends on; only IE-4's claim line lists it.", "suggestion": "Add the ADA page's list of procedures not needing prophylaxis as a quote."}
+ ]},
+ {"id": "R07", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The explanation does not say that in a patient without symptoms one abnormal result must be confirmed before diabetes is diagnosed.", "suggestion": "Add one sentence on confirmatory testing."}
+ ]},
+ {"id": "R08", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "A and C say 'targeting ≥0.50 IU/mL' while the key uses '(≥0.50 IU/mL)'.", "suggestion": "Use the same phrasing in A, C and D."}
+ ]},
+ {"id": "R09", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The 0.4 figure is a pooled average, not a promise for one patient, and 'points' means percentage points.", "suggestion": "Word A as 'On average, about 0.4 percentage points by 3 to 4 months' and keep the other options parallel."}
+ ]},
+ {"id": "R10", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The box says she wears an insulin pump, but never says it was suspended or disconnected, and no option, why line or explanation mentions it. A pump still delivering insulin during severe unresponsive hypoglycemia is a safety step students should not be taught to overlook.", "suggestion": "Add 'insulin pump suspended' to the findings and a sentence in the explanation to stop or disconnect the pump, or remove the pump from the history."}
+ ]}
+]
