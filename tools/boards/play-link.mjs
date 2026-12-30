@@ -13,7 +13,7 @@ if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdir
 const DB = /[a-z0-9]{20}\.supabase\.co/g, KEY = /sb_publishable_[\w-]+/g; let n = 0;
 /* any pick is the right one, so the card, the pay and the story all agree; and no answer is too quick to charge an instrument */
 const RIGHT = { 'widget/hub.bundle.js': ['el.__picks = function(){ return picked.slice(); }', "el.__picks = function(){ return picked.length && o.ctx === 'game' && q.type === 'mcq' ? [q.answer] : picked.slice(); }"],
-  'game/pocket.js': ['return ms < Math.max(2000,words * 1000 / 15);', 'return false;'] }, righted = new Set();
+  'game/pocket.js': [/return ms ?< ?Math\.max\(2000, ?words ?\* ?1000 ?\/ ?15\);/, 'return false;'] }, righted = new Set();
 const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirname(f), { recursive: true }); if (/\.(js|css|json|html)$/.test(to)) data = String(data).replace(DB, 'play.invalid').replace(KEY, 'none'); if (RIGHT[to]) { const [was, now] = RIGHT[to]; if (data.split(was).length !== 2) { console.error(`${to}: the line that marks an answer has changed, so not every answer would be right (RIGHT)`); process.exit(1); } data = data.replace(was, () => now); righted.add(to); } fs.writeFileSync(f, data); n++; };
 const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) { const f = `${from}/${e.name}`, t = `${to}/${e.name}`; if (e.isDirectory()) copy(f, t, keep); else if (keep(f)) put(t, fs.readFileSync(path.join(root, f))); } };
 
