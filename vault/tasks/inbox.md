@@ -494,7 +494,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [x] **Boards: the longest choice is almost never the answer and the shortest often is** (2026-12-29 audit): choices
   rewritten; picking the shortest or longest is now near chance (#776)
 - [x] **Boards: fixed-order questions key B or C far more than A or D** (2026-12-29 audit): Sam agreed to reorder where the order means
-  nothing (22 questions). Number scales are fixed as each unit is written (`docs/boards/bank/reports/near-repeats.md` on `claude/boards-hub`). (PRLINK)
+  nothing (22 questions). Number scales are fixed as each unit is written (`docs/boards/bank/reports/near-repeats.md` on `claude/boards-hub`). ([#788](https://github.com/smcmurry6-source/study-hubs/pull/788))
 - [ ] **Boards: confirm 3M's 14-day pour time for polyether** from its own guide (2026-12-29; its site refused the fetch again on
   2026-12-30). Fact `IMR-3` says one study advises 24 hours. No question asks it. Someone with the PDF can settle it.
 - [x] **Boards: rerun the quote check for `MFX-1`** (2026-12-29): 5 of 5 exact (#787)

@@ -61,7 +61,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code built the topic map in [#786](https://github.com/smcmurry6-source/study-hubs/pull/786) ([report](../../docs/boards/bank/reports/QB-04.md)) and moved 31 planned
   additions out of general pathology. Next is QB-05.
 - 2026-12-30. Claude Code closed the audit's leftovers in [#787](https://github.com/smcmurry6-source/study-hubs/pull/787) ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
-- 2026-12-30. Claude Code retired 17 near-repeats in PRLINK on Sam's OK. 1,731 published.
+- 2026-12-30. Claude Code retired 17 near-repeats in [#788](https://github.com/smcmurry6-source/study-hubs/pull/788) on Sam's OK. 1,731 published.
 
 ## Outcome
 

@@ -1,7 +1,7 @@
 # Near-repeats out, answer order settled
 
 Sam answered QB-05's two open calls on December 29, 2026 (evening, Central): "Go with your recommendation on answer order. Near repeats can be removed". The session that
-built the topic map did both. PRLINK
+built the topic map did both. [#788](https://github.com/smcmurry6-source/study-hubs/pull/788)
 
 ## 17 near-repeats came out
 
