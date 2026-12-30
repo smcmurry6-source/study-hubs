@@ -82,7 +82,7 @@ const CSS = `
 .dp-game .dp-band p{font:400 31px/1.06 var(--pix);text-wrap:balance}.dp-game .dp-band p b{display:block;margin-bottom:4px;font:400 22px/1 var(--pix);color:var(--amber)}.dp-game .dp-band p.dp-told{color:#f3d9c0}
 .dp-game .dp-band p:not(:empty){animation:dp-line .24s steps(4)}@keyframes dp-line{0%{transform:translateY(9px);opacity:0}}
 .dp-game .dp-band div{display:flex;gap:12px}.dp-game .dp-band button{min-width:48px;height:48px;padding:0 15px 4px;background:#3a2350;color:#fff7e6;font:400 25px/1 var(--pix);box-shadow:-3px 0 0 #0d0615,3px 0 0 #0d0615,0 -3px 0 #0d0615,0 3px 0 #0d0615}
-.dp-game .dp-band #dp-on{color:var(--amber);animation:dp-nudge 1.2s steps(2) infinite}
+.dp-game .dp-band #dp-on{color:var(--amber);animation:dp-on 1.2s steps(2) infinite}@keyframes dp-on{50%{color:#fff7e6}}
 .dp-game .dp-dip{position:absolute;inset:0;background:#0d0615;pointer-events:none!important;opacity:0;animation:dp-dip .7s linear}@keyframes dp-dip{0%,20%{opacity:1}100%{opacity:0}}
 @media(max-aspect-ratio:1/1){.dp-game .dp-band{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px 16px 14px}.dp-game .dp-band p{font-size:29px}.dp-game .dp-band div{justify-content:space-between}}
 @media(max-width:379px){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band{padding:10px 13px 12px}}
@@ -98,7 +98,7 @@ const CSS = `
 .dp-game .dp-fix{grid-template-columns:1fr auto!important;padding:9px 13px 11px!important}.dp-game .dp-fix:disabled{opacity:1}.dp-game .dp-fix:disabled .dp-price{color:var(--teal);font-size:24px}
 .dp-game .dp-know{justify-self:center;font-size:15px}.dp-game .dp-foot.dp-solo{padding-top:2px}
 .dp-game[data-phase=opening] #dp-panel{max-height:68%}@media(min-aspect-ratio:1/1){.dp-game[data-phase=opening] #dp-panel{max-height:none}}
-.dp-game #dp-home button.dp-lit{outline:4px solid var(--amber);outline-offset:4px;animation:dp-nudge 1s steps(2) infinite}`;
+.dp-game #dp-home button.dp-lit{outline:4px solid var(--amber);outline-offset:-4px;animation:dp-ask 1.2s steps(2) infinite}`;
 
 /* Capture clicks before an action replaces the menu. Native buttons handle touch,
    mouse and keyboard activation. Never wait for the feedback to finish. */

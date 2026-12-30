@@ -267,4 +267,8 @@ at the first unticked brief, on `claude/boards-hub`.
   - *The break room* gives 2, 4 and 6 more health for $600, $1,200 and $2,100 ([RULES.md](../../docs/boards/game/RULES.md)).
   - *Undo:* the last purchase can be given back at full price until Build is left.
   - *Said on the screen:* what the story is waiting for, how to aim when there's more than one germ, and that a second Crown adds nothing.
+- [x] 2026-12-30. **What you get from people on the way down, and the box that jumped** (Sam: "I dont understand what you get from the tooth fairy interaction or the mushroom picker. Also, the red box that goes around a button when its
+  indicating you to click it kind of bugs out and makes some pixels float up and down with it"). Every trade says what it's for, says so when a rest would do nothing, and leaves a line at the top of the path with what came of it
+  (`ui/gave.js`). End turn, Build and the path's stops brighten in place instead of hopping or growing; the loose pixels were End turn's yellow background at its frame's round corners. Hairlines in the cards' and sheets' frames at
+  125% and 150% zoom are gone too. New part `game-play.js --only trades`, and every screen is checked for a button that moves while it's pointed out.
 - [x] Sam's call: after a losing night, "End this night" from the practice drops it without counting as a loss. **Left as it is** (Sam, 2026-12-30)

@@ -58,6 +58,12 @@ counts every bleeding place ever cleared, and each one leaves a flower for good.
 
 **Meeting people.** Each of the five can make three of the trades in `data/encounters.js` and offers two of them that night. The trade's numbers never change with
 the person; only its name and wording do (a test compares them). Each has one parting line for every way it can end. One joke each, never about being ill.
+The plain wording in `encounters.js` says what the trade is for (one instrument fewer means the others turn up more often), and once it's made `ui/gave.js` says what came of it at the top of
+the path, until the next stop: what you got, and what that leaves you with. A charm, or an instrument traded for, is picked on a sheet of its own. It stays put while the map scrolls under it, so the next stops are always in view (`inView` in `ui/lamp.js`). `game-play.js --only trades` makes every trade.
+
+**What's asked for next.** The button to press has a gold ring that brightens where it is (`dp-ask`, `dp-beckon` in `ui/pocket.css`). It never hops, and its ring never grows: that sheared against
+whatever was next to it, and left loose pixels at the corners. `wrong()` in `game-play.js` fails on any button that moves while it's pointed out. Paper goes under every ivory frame, inside its gold,
+because at 125% or 150% zoom the nine pieces of a frame leave hairlines between them.
 
 **The story.** Two to six short lines before a story night and after it's won, 110 words at most a scene, always skippable, told once. A scene missed because the game was
 closed is told the next time it opens. Real disease is never the joke.

@@ -148,7 +148,7 @@ no flash over three a second · reduced motion turns off shake, zoom and weather
 | `game-data.test.js` | Every entry complete, its picture and sound exist, spelling, no text over its box; every day of four years against the site's seasons | Every PR on the game |
 | `game-story.test.js` | Every callback, line of the Molar and thing to notice is played into being on a real save, none comes up before it's true, and two players with different nights hear different things | Every PR on the game |
 | `game-people.test.js` | Every path the people walk is clear, every line can come up and none before it's true, each member of staff's night perk, keepsakes | Every PR on the game |
-| `game-play.js` | A scripted player: a story night, a case, a purchase, somebody hired, reload mid-fight, the practice looked around in every season, a room built and made better, a section read, a charm kept, on a phone and a laptop | Every PR on the game |
+| `game-play.js` | A scripted player: a story night, a case, a purchase, somebody hired, reload mid-fight, the practice looked around in every season, a room built and made better, a section read, a charm kept, on a phone and a laptop, and (`--only trades`) every trade an encounter can offer | Every PR on the game |
 | `game-music.js` | The music's own player on plain tones, through a scripted night down every row of the table in [ART_AND_SOUND.md](ART_AND_SOUND.md), a day at the practice and the stories: every change on a bar, none over a question | Every PR on the game, under a minute |
 | `tools/pocket/sim.js` | 2,000 nights at each setting, for balance (`--rate`, `--fit`, `--pairs`; the student is `player.js`) | By hand, after changing numbers |
 

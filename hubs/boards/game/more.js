@@ -1219,11 +1219,29 @@ else{const on=which===7?13:16;glow(65,13,on,.4);for(let y=-5;y<=5;y++){const w=M
 }
 return c.toDataURL();
 }
-function lamp(sheet,has,list,day){
+function inView(sheet){const b=sheet&&sheet.querySelector('.dp-mapbody'),s=b&&b.querySelector('.dp-stop[aria-pressed=true]');if(s)b.scrollTop += Math.max(0,s.getBoundingClientRect().bottom + 12 - b.getBoundingClientRect().bottom);}
+function lamp(sheet,has,list,day){over(sheet,has,list,day);inView(sheet);}
+function over(sheet,has,list,day){
 if(!has('home1')||!sheet)return;const on=has('lamps'),f=document.createElement('figure'),i=new Image();f.className='dp-lamp';i.src=draw(on?day:7);i.alt=on?ALT[day]:ATTIC;i.width=W*2;i.height=H*2;f.append(i);
 if(on&&list){const t=document.createElement('figcaption');t.textContent=list[day];f.append(t);}else f.style.justifyContent='center';sheet.querySelector('.dp-map').before(f);
 }
 module.exports={lamp,CSS};
+});
+def("ui/gave.js",function(module,require){
+'use strict';
+const{esc}=require("ui/kit.js"),{DEF}=require("data/instruments.js"),{scene}=require("data/scenes.js"),nights=require("rules/night.js");
+const CSS='.dp-game #dp-gave{position:sticky;top:0;z-index:1}';
+const SAYS={
+tip:n=>`You got $40. That makes $${nights.money(n)} so far tonight.`,
+rest:(n,up)=>up?`You got ${up} health back. Timmy has ${n.hp} of ${n.max}.`:'You sat a while. Timmy was at full health already.',
+drawer:(n,up,c)=>`You left this behind: ${DEF[c.id][c.up?1:0].name}. Your other ${n.bag.length} turn up more often tonight.`,
+polish:(n,up,c)=>`You paid $40. Better for the rest of tonight: ${DEF[c.id][c.up?1:0].name}.`,
+};
+function gave(n,k,up,c,pop){
+if(up)pop(up>0?`+${up}`:`−${-up}`,up>0?'heal':'me');else if(k==='tip')pop('+$40','note');
+return SAYS[k]&&(c||k==='tip'||k==='rest')?`<p class="dp-new" id="dp-gave"><b>${esc(scene(n.met.at(-1)).name)}</b>${esc(SAYS[k](n,up,c))}</p>`:'';
+}
+module.exports={gave,CSS};
 });
 def("data/fund.js",function(module,require){
 'use strict';
@@ -1470,9 +1488,9 @@ module.exports=town;
 });
 def("more.js",function(module,require){
 'use strict';
-const paper=require("rules/molar.js"),molar=require("ui/molar.js"),notice=require("ui/notice.js"),packing=require("ui/pack.js"),board=require("ui/board.js"),books=require("ui/library.js"),decorate=require("ui/decorate.js"),rooms=require("ui/rooms.js"),people=require("ui/people.js"),build=require("ui/tabs.js"),placing=require("ui/place.js"),{wear,face}=require("world/wear.js"),{weather}=require("world/weather.js"),tale=require("data/story.js"),light=require("ui/lamp.js"),endings=require("world/ending.js"),{town,pic:townPic}=require("world/town.js"),{TOWN}=require("data/fund.js"),harbor=require("ui/fund.js");
-{const s=document.createElement('style');s.textContent=molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS + light.CSS + build.CSS + people.CSS + harbor.CSS;document.head.append(s);}
-module.exports={classmates:require("ui/classmates.js"),classTown:require("ui/town.js"),issue:paper.issue,placing,print:molar.print,notice,packing,board,books,rooms,people,shop:decorate.shop,wear,face,weather,tale,endings,town,townPic,TOWN,fund:harbor.fund,lamp:light.lamp};
+const paper=require("rules/molar.js"),molar=require("ui/molar.js"),notice=require("ui/notice.js"),packing=require("ui/pack.js"),board=require("ui/board.js"),books=require("ui/library.js"),decorate=require("ui/decorate.js"),rooms=require("ui/rooms.js"),people=require("ui/people.js"),build=require("ui/tabs.js"),placing=require("ui/place.js"),{wear,face}=require("world/wear.js"),{weather}=require("world/weather.js"),tale=require("data/story.js"),light=require("ui/lamp.js"),given=require("ui/gave.js"),endings=require("world/ending.js"),{town,pic:townPic}=require("world/town.js"),{TOWN}=require("data/fund.js"),harbor=require("ui/fund.js");
+{const s=document.createElement('style');s.textContent=molar.CSS + packing.CSS + board.CSS + books.CSS + decorate.CSS + light.CSS + build.CSS + people.CSS + harbor.CSS + given.CSS;document.head.append(s);}
+module.exports={classmates:require("ui/classmates.js"),classTown:require("ui/town.js"),issue:paper.issue,placing,print:molar.print,notice,packing,board,books,rooms,people,shop:decorate.shop,wear,face,weather,tale,endings,town,townPic,TOWN,fund:harbor.fund,lamp:light.lamp,gave:given.gave};
 });
 window.BoardsPocketMore=require("more.js");
 })();

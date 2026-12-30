@@ -14,6 +14,6 @@ module.exports = [
     as: { rest: { name: 'Hear all nine verses' }, tip: { name: 'Pass the hat', text: 'There’s $40 in it. He says you’ve earned that.' }, bargain: { name: 'Join in' } },
     bye: { rest: 'Nobody’s ever stayed for the goat.', tip: 'They paid me to stop. Same money!', bargain: 'You were flat. I was moved.', no: 'I’ll sing it after you, then.' } },
   { id: 'swan', sprite: 'swan', name: 'A swan, number seven', says: '“I’m a swan,” it says. It has pedals. Nobody’s said anything.', offers: ['drawer', 'swap', 'polish'], keep: ['drawer'],
-    as: { drawer: { name: 'Say what a fine swan', text: 'It would like something to remember you by. Leave one instrument behind for the rest of tonight.' }, swap: { name: 'Look under the seat' }, polish: { name: 'Oil its “feet”' } },
+    as: { drawer: { name: 'Say what a fine swan', text: 'It wants something to remember you by. Leave one instrument, and your others turn up more often tonight.' }, swap: { name: 'Look under the seat' }, polish: { name: 'Oil its “feet”' } },
     bye: { drawer: 'Thank you. It’s the neck.', swap: 'Swans have one of those. Look it up.', polish: 'Ooh. I shall glide.', no: 'Honk. Is it honk?' } },
 ];

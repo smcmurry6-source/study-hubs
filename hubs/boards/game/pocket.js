@@ -2624,12 +2624,12 @@ def("data/encounters.js",function(module,require){
 'use strict';
 module.exports={
 rest:{pic:'mittens',name:'Sit a while',text:'Heal 12.',win:{heal:12}},
-tip:{pic:'change',name:'Take the envelope',text:'It has $40 in it.',win:{money:40}},
+tip:{pic:'change',name:'Take the envelope',text:'It has $40 in it, for the peddler or to take home.',win:{money:40}},
 swap:{pic:'twin',after:'camp',name:'Trade an instrument',text:'Hand one over, then pick 1 of 3 upgraded ones.',win:{remove:1,instrument:'up'}},
-bargain:{pic:'glass',after:'charm',name:'Strike a bargain',text:'Lose 8 health. Get a charm.',cost:{health:8},win:{charm:1}},
-polish:{pic:'polisher',after:'camp',name:'Have one polished',text:'Pay $40. Upgrade an instrument.',cost:{money:40},win:{upgrade:1}},
-riddle:{pic:'textbook',after:'charm',name:'Answer a riddle',text:'Right: a charm. Wrong: $15 for trying.',ask:1,win:{charm:1},lose:{money:15}},
-drawer:{pic:'lunchbox',name:'Lighten your bag',text:'Leave one instrument behind for the rest of tonight.',win:{remove:1}},
+bargain:{pic:'glass',after:'charm',name:'Strike a bargain',text:'Lose 8 health, then pick one of two charms. A charm helps all night.',cost:{health:8},win:{charm:1}},
+polish:{pic:'polisher',after:'camp',name:'Have one polished',text:'Pay $40, and one instrument is better for the rest of tonight.',cost:{money:40},win:{upgrade:1}},
+riddle:{pic:'textbook',after:'charm',name:'Answer a riddle',text:'Right: pick one of two charms. Wrong: $15 for trying.',ask:1,win:{charm:1},lose:{money:15}},
+drawer:{pic:'lunchbox',name:'Lighten your bag',text:'Leave one instrument here tonight, and your others turn up more often.',win:{remove:1}},
 };
 });
 def("data/lessons.js",function(module,require){
@@ -2904,13 +2904,13 @@ page.$('carry').onclick=()=>{onCarry();};twice(page.$('give'),'Click again to en
 }
 const STOPS={
 germ:['Germs','One, two or three of them. Clear them out and take an instrument.'],tough:['A tough germ','Harder than the others, but it drops a charm.'],camp:['Camp','Sleep to heal, or make an instrument better.'],
-peddler:['The peddler','Instruments and charms, for what you’ve earned tonight.'],encounter:['Someone to meet','They’ll have something to offer.'],boss:['The end of the path','Clear this one and the night is won.'],
+peddler:['The peddler','Instruments and charms, for what you’ve earned tonight.'],encounter:['Someone to meet','They’ll offer money, a rest or a trade, and you pick one.'],boss:['The end of the path','Clear this one and the night is won.'],
 };
 const names=who=>{const l=[...new Set(who)].map(id=>{const k=who.filter(x=>x===id).length,n=GERM.of(id).name;return k>1?`${n} ×${k}`:n;});return l.length>1?l.slice(0,-1).join(', ')+ ' and ' + l.at(-1):l[0];};
 const YOUR={germ:'Fight the germs',tough:'Fight the tough germ',camp:'Go to the camp',peddler:'Visit the peddler',encounter:'Go and say hello',boss:'Face it'};
 const CAR=' No path goes there, but the cable car does, once a night.';
 const BEND=['Round the bend','You can’t see from here what it is.'],RIPPLES=' Ripples! There’s a side canal here.';
-function map(page,n,{text,art,sky,onGo,onPolish,onTrim,onStalls}){
+function map(page,n,{text,gave,art,sky,onGo,onPolish,onTrim,onStalls}){
 const stops=n.path.stops,ways=nights.ways(n),next=n.at + 1,H=stops.length,cars=nights.cable(n)?stops[next].map((_,k)=>k).filter(k=>!ways.includes(k)):[],all=[...ways,...cars].sort((a,b)=>a - b),x=(i,k)=>(k + .5)/ stops[i].length*100,y=i=>(i + .5)/ H*100;let pickAt=null;
 const line=(i,a,b,cls)=>`<line x1="${x(i,a)}" y1="${y(i)}" x2="${x(i + 1,b)}" y2="${y(i + 1)}" class="${cls}"/>`,been=i=>i>=0&&i<=n.at?n.trail[i]:-1;
 const lines=stops.flatMap((st,i)=>st.flatMap((s,a)=>s.to.map(b=>line(i,a,b,been(i)===a&&been(i + 1)===b?'dp-been':i===n.at&&a===n.way?'dp-can':i<n.at?'dp-past':''))));
@@ -2918,7 +2918,7 @@ if(cars.length)lines.push(...cars.map(k=>line(n.at,n.way,k,'dp-wire')));
 const tale=n.story===1||n.story===2,boss=GERM.GERMS[tale?GERM.byRegion(n.region,'tough')[0]:GERM.byRegion(n.region,'boss')[0]].name;
 const bent=(s,i)=>n.region==='canals'&&i>next + 1&&s.kind!=='boss',known=(s,i)=>bent(s,i)?BEND:STOPS[s.kind];
 const stop=(s,i,k)=>`<button type="button" class="dp-stop dp-${bent(s,i)?'bend':s.kind} ${s.side?'dp-ripple ':''}${i===next&&ways.includes(k)?'dp-can':i===next&&cars.includes(k)?'dp-car':i<=n.at?k===been(i)?'dp-been':'dp-past':''}" data-stop="${i}:${k}" style="left:${x(i,k)}%;top:${y(i)}%" aria-label="${known(s,i)[0]}, stop ${i + 1} of ${H}${i===next&&ways.includes(k)?', you can go here next':i===next&&cars.includes(k)?', by cable car':i<=n.at?k===been(i)?', you were here':', behind you':''}${s.bleeding?', bleeding':''}${s.side?', ripples by it':''}" aria-pressed="false">${bent(s,i)?'<b aria-hidden="true">?</b>':pic(s.kind==='boss'&&tale?'tough':s.kind)}${s.side?'<s></s><s></s>':''}${s.bleeding?'<u></u>':''}</button>`;
-const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at<0?'The way down':next===H - 1?'The last stop':'Which way?'}</h2>${sky?`<p class="dp-sky">${esc(sky)}</p>`:''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art?`<img src="${art}" alt="">`:''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st,i)=>st.map((s,k)=>stop(s,i,k))).join('')}</div></div>
+const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at<0?'The way down':next===H - 1?'The last stop':'Which way?'}</h2>${sky?`<p class="dp-sky">${esc(sky)}</p>`:''}${gave||''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art?`<img src="${art}" alt="">`:''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st,i)=>st.map((s,k)=>stop(s,i,k))).join('')}</div></div>
 <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere','Go')}${onPolish?plain('freePol','Polish an instrument, on the house'):''}${onTrim?plain('trim','Leave one at home with Theo'):''}${onStalls?plain('stalls','Try a stall'):''}</div>`,'The way down');if(onStalls)page.$('stalls').onclick=onStalls;if(onTrim)page.$('trim').onclick=onTrim;if(onPolish)page.$('freePol').onclick=onPolish;
 function show(i,k){
 const s=stops[i][k],can=i===next&&ways.includes(k),car=i===next&&cars.includes(k),[name,says]=known(s,i);pickAt=can||car?k:null;p.querySelectorAll('.dp-stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop===`${i}:${k}`));
@@ -2960,7 +2960,7 @@ row({at:'data-sell',art:'lunchbox',name:'Take one off my hands',text:s.gone?'Don
 each(p,'buy',k=>onBuy(+k));p.querySelector('[data-sell]').onclick=onSell;page.$('leaveShop').onclick=onLeave;
 }
 function encounter(page,n,{onMeet,onLeave}){
-const s=scene(n.meeting.scene),p=page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id,k)=>{const t={...TRADES[id],...s.as[id]},can=nights.fair(n,id);return row({at:`data-meet="${k}"`,art:t.pic,name:t.name,text:can?t.text:t.text + ' You can’t spare that right now.',cls:can?'':'dp-poor',off:!can});}))}</div>${foot(plain('walkOn','Wave and walk on'))}`,'Someone to meet');
+const s=scene(n.meeting.scene),p=page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id,k)=>{const t={...TRADES[id],...s.as[id]},can=nights.fair(n,id);return row({at:`data-meet="${k}"`,art:t.pic,name:t.name,text:t.text +(!can?' You can’t spare that right now.':id==='rest'&&n.hp>=n.max?' Timmy’s at full health already.':''),cls:can?'':'dp-poor',off:!can});}))}</div>${foot(plain('walkOn','Wave and walk on'))}`,'Someone to meet');
 each(p,'meet',k=>onMeet(+k));page.$('walkOn').onclick=onLeave;
 }
 function talk(page,{name,lines,face,still,onLine,onDone}){
@@ -3794,7 +3794,7 @@ const again=()=>STAGE[n.stage]();
 async function off(){setPhase('act');$('panel').hidden=true;page.layout();await W.goOn();}
 const next=()=>{$('panel').hidden=true;page.layout();stop();};
 async function bye(k){const s=sceneOf(met);page.hold(true);setPhase('act');if(s.bye[k])await page.bubble(()=>W.propPos(3.4),s.bye[k],1500);}
-let met=null;
+let met=null,gave=null;
 async function got(){setPhase('act');$('panel').hidden=true;page.layout();sound.play('built');await W.got();stop();}
 const polish1=(to,off)=>{now=null;screens.choose(page,n,{title:'Polish which one?',line:'Your hygiene bay does one a night. It stays better until morning.',act:'Polish it',better:true,back:to,onBack:off,onTake:u=>{if(phase!=='path')return;nights.polish(n,u);did('card');got();}});};
 const trim1=(to,off)=>{now=null;screens.choose(page,n,{title:'Leave which one at home?',line:'Theo looks after it till morning. The others turn up more often.',act:'Leave it with Theo',back:to,onBack:off,onTake:u=>{if(phase!=='path')return;nights.trim(n,u);did('card');again();}});};
@@ -3804,7 +3804,7 @@ if(n.at<0&&polishes())return polish1('Not tonight',()=>{if(phase!=='path')return
 nights.go(n,0);settle();await off();stop({came:true});
 }
 const STAGE={
-path(){if(R===LAST)return straight();now=screens.map(page,n,{sky:more2()?more2().packing.tonight(n):n.mood?MOODS[n.mood].name:'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path')||(n.path.stops.flat().some(s=>s.kind==='tough')?lesson('tough'):''),onGo:async k=>{if(phase!=='path')return;const by=n.swapped;nights.go(n,k);did();await off();if(n.swapped&&!by)rode();stop({came:true});},
+path(){if(R===LAST)return straight();now=screens.map(page,n,{gave,sky:more2()?more2().packing.tonight(n):n.mood?MOODS[n.mood].name:'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path')||(n.path.stops.flat().some(s=>s.kind==='tough')?lesson('tough'):''),onGo:async k=>{if(phase!=='path')return;const by=n.swapped;gave=null;nights.go(n,k);did();await off();if(n.swapped&&!by)rode();stop({came:true});},
 onPolish:polishes()?()=>{if(phase!=='path')return;sound.play('tap');polish1('Back to the path',again);}:null,
 onTrim:trims()?()=>{if(phase!=='path')return;sound.play('tap');trim1('Back to the path',again);}:null,
 onStalls:R==='fair'&&n.betAt!==n.at&&nights.money(n)>=10?()=>{now=null;window.BoardsPocket_fair.stalls({page,n,sound,phase:()=>phase,did,again});}:null});if(more2()&&chat.words)more2().lamp($('panel'),k=>save.has(k),chat.words.lamps,new Date().getDay());},
@@ -3826,9 +3826,9 @@ onSell:()=>{sound.play('tap');screens.choose(page,n,{title:'Take which one?',lin
 onLeave:()=>{if(phase!=='peddler')return;nights.leave(n);did();next();}});
 },
 encounter(){
-const m=n.meeting,done=async(before,k)=>{did('card');if(n.meeting&&(n.meeting.owes||n.meeting.asked))return again();if(!weekly)memory.chose(save,met,k,Date.now());if(n.hp>before)page.popup(W.timPos(2.2),`+${n.hp - before}`,'heal');sound.play(n.hp>before?'heal':'set');W.got();await bye(k);if(!closed)stop();};met=m.scene;
+const m=n.meeting,done=async(before,k,c)=>{did('card');if(n.meeting&&(n.meeting.owes||n.meeting.asked))return again();if(!weekly)memory.chose(save,met,k,Date.now());gave=more2()&&more2().gave(n,k,n.hp - before,c,(t,how)=>page.popup(W.timPos(2.2),t,how));sound.play(n.hp>before?'heal':k==='tip'?'spend':'set');W.got();await bye(k);if(!closed)stop();};met=m.scene;
 const walk=async()=>{did();await bye('no');if(!closed)stop();};
-if(m.owes)return screens.choose(page,n,{title:m.owes.remove?'Leave which one?':'Which one?',line:m.owes.remove?m.owes.instrument?'Hand one over, and pick a better one.':'It stays behind for the rest of tonight.':'It stays better for the rest of tonight.',act:m.owes.remove?'Hand it over':'Polish it',better:!m.owes.remove,back:'Never mind',onBack:()=>{if(phase!=='encounter')return;nights.offer(n,null);walk();},onTake:u=>{if(phase!=='encounter')return;nights.offer(n,u);done(n.hp,m.took);}});
+if(m.owes)return screens.choose(page,n,{title:m.owes.remove?'Leave which one?':'Which one?',line:m.owes.remove?m.owes.instrument?'Hand one over, and pick a better one.':'It stays behind for the rest of tonight.':'It stays better for the rest of tonight.',act:m.owes.remove?'Hand it over':'Polish it',better:!m.owes.remove,back:'Never mind',onBack:()=>{if(phase!=='encounter')return;nights.offer(n,null);walk();},onTake:u=>{if(phase!=='encounter')return;const c=n.bag.find(c=>c.u===u);nights.offer(n,u);done(n.hp,m.took,c);}});
 if(m.asked)return riddle();
 screens.encounter(page,n,{onMeet:k=>{if(phase!=='encounter')return;const hp=n.hp,id=m.from[k];nights.meet(n,k);done(hp,id);},onLeave:()=>{if(phase!=='encounter')return;nights.leave(n);walk();}});
 },

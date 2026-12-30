@@ -53,7 +53,7 @@ function resume(page, night, number, given, { onCarry, onEnd, onBack }) {
 /* ---------- the way down ---------- */
 const STOPS = {
   germ: ['Germs', 'One, two or three of them. Clear them out and take an instrument.'], tough: ['A tough germ', 'Harder than the others, but it drops a charm.'], camp: ['Camp', 'Sleep to heal, or make an instrument better.'],
-  peddler: ['The peddler', 'Instruments and charms, for what you’ve earned tonight.'], encounter: ['Someone to meet', 'They’ll have something to offer.'], boss: ['The end of the path', 'Clear this one and the night is won.'],
+  peddler: ['The peddler', 'Instruments and charms, for what you’ve earned tonight.'], encounter: ['Someone to meet', 'They’ll offer money, a rest or a trade, and you pick one.'], boss: ['The end of the path', 'Clear this one and the night is won.'],
 };
 /* two Gingis and a Trep: what Amara's picture shows */
 const names = who => { const l = [...new Set(who)].map(id => { const k = who.filter(x => x === id).length, n = GERM.of(id).name; return k > 1 ? `${n} ×${k}` : n; }); return l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0]; };
@@ -62,7 +62,7 @@ const YOUR = { germ: 'Fight the germs', tough: 'Fight the tough germ', camp: 'Go
 const CAR = ' No path goes there, but the cable car does, once a night.';
 /* the Canals (WORLD.md): the way bends, so what's past the next bend isn't known until he's round it. Ripples show from anywhere */
 const BEND = ['Round the bend', 'You can’t see from here what it is.'], RIPPLES = ' Ripples! There’s a side canal here.';
-function map(page, n, { text, art, sky, onGo, onPolish, onTrim, onStalls }) {
+function map(page, n, { text, gave, art, sky, onGo, onPolish, onTrim, onStalls }) {
   const stops = n.path.stops, ways = nights.ways(n), next = n.at + 1, H = stops.length, cars = nights.cable(n) ? stops[next].map((_, k) => k).filter(k => !ways.includes(k)) : [], all = [...ways, ...cars].sort((a, b) => a - b), x = (i, k) => (k + .5) / stops[i].length * 100, y = i => (i + .5) / H * 100; let pickAt = null;
   const line = (i, a, b, cls) => `<line x1="${x(i, a)}" y1="${y(i)}" x2="${x(i + 1, b)}" y2="${y(i + 1)}" class="${cls}"/>`, been = i => i >= 0 && i <= n.at ? n.trail[i] : -1;
   const lines = stops.flatMap((st, i) => st.flatMap((s, a) => s.to.map(b => line(i, a, b, been(i) === a && been(i + 1) === b ? 'dp-been' : i === n.at && a === n.way ? 'dp-can' : i < n.at ? 'dp-past' : ''))));
@@ -70,7 +70,7 @@ function map(page, n, { text, art, sky, onGo, onPolish, onTrim, onStalls }) {
   const tale = n.story === 1 || n.story === 2, boss = GERM.GERMS[tale ? GERM.byRegion(n.region, 'tough')[0] : GERM.byRegion(n.region, 'boss')[0]].name;
   const bent = (s, i) => n.region === 'canals' && i > next + 1 && s.kind !== 'boss', known = (s, i) => bent(s, i) ? BEND : STOPS[s.kind];
   const stop = (s, i, k) => `<button type="button" class="dp-stop dp-${bent(s, i) ? 'bend' : s.kind} ${s.side ? 'dp-ripple ' : ''}${i === next && ways.includes(k) ? 'dp-can' : i === next && cars.includes(k) ? 'dp-car' : i <= n.at ? k === been(i) ? 'dp-been' : 'dp-past' : ''}" data-stop="${i}:${k}" style="left:${x(i, k)}%;top:${y(i)}%" aria-label="${known(s, i)[0]}, stop ${i + 1} of ${H}${i === next && ways.includes(k) ? ', you can go here next' : i === next && cars.includes(k) ? ', by cable car' : i <= n.at ? k === been(i) ? ', you were here' : ', behind you' : ''}${s.bleeding ? ', bleeding' : ''}${s.side ? ', ripples by it' : ''}" aria-pressed="false">${bent(s, i) ? '<b aria-hidden="true">?</b>' : pic(s.kind === 'boss' && tale ? 'tough' : s.kind)}${s.side ? '<s></s><s></s>' : ''}${s.bleeding ? '<u></u>' : ''}</button>`;
-  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Which way?'}</h2>${sky ? `<p class="dp-sky">${esc(sky)}</p>` : ''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art ? `<img src="${art}" alt="">` : ''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st, i) => st.map((s, k) => stop(s, i, k))).join('')}</div></div>
+  const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Which way?'}</h2>${sky ? `<p class="dp-sky">${esc(sky)}</p>` : ''}${gave || ''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art ? `<img src="${art}" alt="">` : ''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st, i) => st.map((s, k) => stop(s, i, k))).join('')}</div></div>
     <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere', 'Go')}${onPolish ? plain('freePol', 'Polish an instrument, on the house') : ''}${onTrim ? plain('trim', 'Leave one at home with Theo') : ''}${onStalls ? plain('stalls', 'Try a stall') : ''}</div>`, 'The way down'); if (onStalls) page.$('stalls').onclick = onStalls; if (onTrim) page.$('trim').onclick = onTrim; if (onPolish) page.$('freePol').onclick = onPolish;
   function show(i, k) {
     const s = stops[i][k], can = i === next && ways.includes(k), car = i === next && cars.includes(k), [name, says] = known(s, i); pickAt = can || car ? k : null; p.querySelectorAll('.dp-stop').forEach(b => b.setAttribute('aria-pressed', b.dataset.stop === `${i}:${k}`));
@@ -118,7 +118,7 @@ function peddler(page, n, { text, money, onBuy, onSell, onLeave }) {
   each(p, 'buy', k => onBuy(+k)); p.querySelector('[data-sell]').onclick = onSell; page.$('leaveShop').onclick = onLeave;
 }
 function encounter(page, n, { onMeet, onLeave }) {
-  const s = scene(n.meeting.scene), p = page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = { ...TRADES[id], ...s.as[id] }, can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: can ? t.text : t.text + ' You can’t spare that right now.', cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
+  const s = scene(n.meeting.scene), p = page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = { ...TRADES[id], ...s.as[id] }, can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: t.text + (!can ? ' You can’t spare that right now.' : id === 'rest' && n.hp >= n.max ? ' Timmy’s at full health already.' : ''), cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
   each(p, 'meet', k => onMeet(+k)); page.$('walkOn').onclick = onLeave;
 }
 

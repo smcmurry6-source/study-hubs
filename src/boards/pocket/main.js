@@ -196,7 +196,7 @@ module.exports = function open(root, engine, url) {
   const next = () => { $('panel').hidden = true; page.layout(); stop(); };
   /* a last word from whoever it was */
   async function bye(k) { const s = sceneOf(met); page.hold(true); setPhase('act'); if (s.bye[k]) await page.bubble(() => W.propPos(3.4), s.bye[k], 1500); }
-  let met = null;
+  let met = null, gave = null;      // who was last met, and what came of it, until the next stop
   /* something new in the bag, or on Timmy: he holds it up */
   async function got() { setPhase('act'); $('panel').hidden = true; page.layout(); sound.play('built'); await W.got(); stop(); }
   /* the Hygiene bay's one, and Theo's, before the first stop. to: what the button back says; off: what it does */
@@ -209,7 +209,7 @@ module.exports = function open(root, engine, url) {
     nights.go(n, 0); settle(); await off(); stop({ came: true });
   }
   const STAGE = {
-    path() { if (R === LAST) return straight(); now = screens.map(page, n, { sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; const by = n.swapped; nights.go(n, k); did(); await off(); if (n.swapped && !by) rode(); stop({ came: true }); },
+    path() { if (R === LAST) return straight(); now = screens.map(page, n, { gave, sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; const by = n.swapped; gave = null; nights.go(n, k); did(); await off(); if (n.swapped && !by) rode(); stop({ came: true }); },
       onPolish: polishes() ? () => { if (phase !== 'path') return; sound.play('tap'); polish1('Back to the path', again); } : null,
       onTrim: trims() ? () => { if (phase !== 'path') return; sound.play('tap'); trim1('Back to the path', again); } : null,
       onStalls: R === 'fair' && n.betAt !== n.at && nights.money(n) >= 10 ? () => { now = null; window.BoardsPocket_fair.stalls({ page, n, sound, phase: () => phase, did, again }); } : null }); if (more2() && chat.words) more2().lamp($('panel'), k => save.has(k), chat.words.lamps, new Date().getDay()); },
@@ -231,9 +231,9 @@ module.exports = function open(root, engine, url) {
         onLeave: () => { if (phase !== 'peddler') return; nights.leave(n); did(); next(); } });
     },
     encounter() {
-      const m = n.meeting, done = async (before, k) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (!weekly) memory.chose(save, met, k, Date.now()); if (n.hp > before) page.popup(W.timPos(2.2), `+${n.hp - before}`, 'heal'); sound.play(n.hp > before ? 'heal' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
+      const m = n.meeting, done = async (before, k, c) => { did('card'); if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again(); if (!weekly) memory.chose(save, met, k, Date.now()); gave = more2() && more2().gave(n, k, n.hp - before, c, (t, how) => page.popup(W.timPos(2.2), t, how)); sound.play(n.hp > before ? 'heal' : k === 'tip' ? 'spend' : 'set'); W.got(); await bye(k); if (!closed) stop(); }; met = m.scene;
       const walk = async () => { did(); await bye('no'); if (!closed) stop(); };
-      if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { if (phase !== 'encounter') return; nights.offer(n, null); walk(); }, onTake: u => { if (phase !== 'encounter') return; nights.offer(n, u); done(n.hp, m.took); } });
+      if (m.owes) return screens.choose(page, n, { title: m.owes.remove ? 'Leave which one?' : 'Which one?', line: m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' : 'It stays behind for the rest of tonight.' : 'It stays better for the rest of tonight.', act: m.owes.remove ? 'Hand it over' : 'Polish it', better: !m.owes.remove, back: 'Never mind', onBack: () => { if (phase !== 'encounter') return; nights.offer(n, null); walk(); }, onTake: u => { if (phase !== 'encounter') return; const c = n.bag.find(c => c.u === u); nights.offer(n, u); done(n.hp, m.took, c); } });
       if (m.asked) return riddle();
       screens.encounter(page, n, { onMeet: k => { if (phase !== 'encounter') return; const hp = n.hp, id = m.from[k]; nights.meet(n, k); done(hp, id); }, onLeave: () => { if (phase !== 'encounter') return; nights.leave(n); walk(); } });
     },
