@@ -43,7 +43,7 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
   The estimate is counted in 5-hour usage windows since 2026-12-09 (`BUILD_SPEC.md` 8.3).
 - **The pipeline** (`PLAN_V2.md`'s note at the top; any agent since 2026-12-15, `ANY_AGENT.md`): the session drafts; a fresh-context checker agent that never saw the drafting checks each batch of about 10
   with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
-  first; Sam spot-checks 10 items a unit. Give each agent its own scratch folder and forbid it everything else
+  first. **Sam's spot check is dropped** (2026-12-30): no person reads the questions, so nothing may say one did; the "spot check" notes below are history. Give each agent its own scratch folder and forbid it everything else
   (Session 3's lesson). **Bank batches use fewer rounds** (2026-12-30): [the bank's review](bank/REVIEW.md#independent-checks).
 - **INBDE formats only:** `core.json`'s `"itemStyle": "inbde"` (the converter writes it); `tools/ci/smoke.js`'s
   `inbdeProblems()` on `main` fails a true/false, two-statement, numbered, "which is false" or non-multiple-choice item and
@@ -305,7 +305,7 @@ The [history](HISTORY.md) links all rounds.
 4. **T-12, T-14 blocks, T-16 and T-17 built** (2026-12-14, #95 and #101 included). Apply migration v110 at launch.
    **The full-length exam is built** (2026-12-23, `HISTORY.md`). See `vault/hubs/boards.md` for the game checks. Every engine
    piece is in: what is left is 5, 6 and 7.
-5. **Sam's spot check** of 10 items a unit (190), from #94's review sheets: `node tools/boards/item-sheet.js <unit> --sample 10`.
+5. ~~Sam's spot check~~ dropped (Sam, 2026-12-30).
 6. **T-15, the wiring**, last (the art shown to Sam first): `hubs.js`, `sw.js` (with `facts.json`), `widget/ranks.js`,
    `review/`, `tools/publish-recap.js`, the budgets, Ask Timmy's exam note, the About page (the hub, Crown Harbor, its source
    chips, EXCEPT / NOT / LEAST, and the line that the hub isn't affiliated with the ADA or the JCNDE and is written with AI
@@ -323,7 +323,7 @@ The [history](HISTORY.md) links all rounds.
   their sources (a `.local.pdf` in `.cache/boards-sources/` wins).
 - `node tools/boards/check-items.mjs --unit <unit> --passes 2` (or `--ids <changed>` for stage 4b) writes the checker
   batches and prompts; `--collect <dir>` merges the verdicts into `summary.json`, kept under `docs/boards/verify/`.
-- `node tools/boards/item-sheet.js <unit> --sample 10`, the review sheet for Sam's spot check (the same 10 every time).
+- `node tools/boards/item-sheet.js <unit> --sample 10`, a review sheet (the same 10 every time). Nobody is due to read one.
 
 ## Still open (ask Sam when it matters, don't block on it)
 
