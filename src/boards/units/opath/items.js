@@ -11,7 +11,7 @@ const QB2001 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 
 const QB2002 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 const QB2003 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 const QB2004 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
-const QB2005 = { ...BASE, added: '2026-12-30', checked: null };
+const QB2005 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -4789,7 +4789,7 @@ const items = [
     stem: 'Tissue is taken from the edge of the sore in the photograph. What will the microscope most likely show?',
     choices: ['Dead gland lobules that keep their outlines', 'Swollen surface cells with several nuclei', 'A clean split between the surface layer and the tissue below', 'Fungal threads growing in the surface layer'],
     answer: 0,
-    ex: "One deep crater on the hard palate soon after an injection there fits necrotizing sialometaplasia. The blood supply to small salivary glands is thought to be cut off, so the gland tissue dies but its lobules keep their shape. It can look like a cancer, so tissue settles it, and the site is watched until it heals by itself, usually within 2 to 3 months. Herpes is tempting because it can flare on the palate after dental work, but it makes a cluster of small, shallow sores.",
+    ex: "One deep crater on the hard palate soon after an injection there fits necrotizing sialometaplasia. The blood supply to small salivary glands is thought to be cut off, so the gland tissue dies but its lobules keep their shape. It can look like a cancer in the mouth and, because the ducts fill with flat surface-type cells, on the slide too. The site is watched until it heals by itself, usually within 2 to 3 months. Herpes is tempting because it can flare on the palate after dental work, but it makes a cluster of small, shallow sores.",
     why: ['Correct. Gland tissue has died where it stood, so the outlines of the lobules remain. This lesion heals without surgery.', 'Herpes can come back on the hard palate, but as a group of small, shallow sores, not one deep crater.', 'This is mucous membrane pemphigoid. It is mainly a disease of older adults, and its broken blisters leave shallow raw areas.', 'Thrush leaves a white coating or a red surface. It does not dig a crater into the palate.'],
     cue: 'Deep palate crater after a shot: dead gland, outlines kept.',
     refs: ['ULV-29', 'ULV-19', 'ULV-9', 'ULV-14'], cc: 'CC23', fk: 'FK6', cog: 3, diff: 2, concept: 'necrotizing-sialometaplasia-slide', sec: 'opath-ulcer' },
@@ -4826,7 +4826,7 @@ const items = [
     stem: 'He describes how he looks after his lip. Which of his habits should change?',
     choices: ['He uses an SPF 30 lip balm, not SPF 50', 'He wears the balm and a wide-brimmed hat all winter too', 'He puts the balm on before work and again at lunch', 'He comes in for lip checks although nothing is wrong'],
     answer: 2,
-    ex: "The laser removed the damaged surface, but he is still in the sun all day. Balm protects for about two hours, so two coats leave most of his workday uncovered. He should put it on again about every two hours outdoors. The balm needs an SPF of at least 30, which his has. A normal-looking lip is a tempting reason to ease off in winter or skip the checks, but the sun protection is for life, and the lip checks continue long term.",
+    ex: "The laser removed the damaged surface, but he is still in the sun all day. Balm protects for about two hours, so two coats leave long stretches of his workday uncovered. He should put it on again about every two hours outdoors. The balm needs an SPF of at least 30, which his has. A normal-looking lip is a tempting reason to ease off in winter or skip the checks, but the sun protection is for life, and the lip checks continue long term.",
     why: ['SPF 30 or higher is what is advised for the lips, so his balm is strong enough.', 'Sun damage adds up all year. Daily protection in every season, with a wide brim, is what he needs.', 'Correct. Twice sounds careful, but balm must go on again about every two hours outdoors. Two coats leave long gaps.', 'Actinic cheilitis can come back or turn into cancer, so checks continue even when the lip looks normal.'],
     cue: 'Lip balm SPF 30+: again every two hours outside.',
     refs: ['OPM-22', 'OPM-14', 'OPM-15'], cc: 'CC52', fk: 'FK6', cog: 2, diff: 2, concept: 'actinic-cheilitis-aftercare', sec: 'opath-cancer' },
@@ -4892,18 +4892,6 @@ const items = [
     cue: 'Facial weakness that keeps worsening: feel the parotid.',
     refs: ['SGL-18', 'SGL-13', 'FAC-7'], cc: 'CC4', fk: 'FK6', cog: 3, diff: 2, concept: 'salivary-malignancy-signs', sec: 'opath-salivary',
     unnamed: { 'SGL-13': 'Every source agrees that facial weakness with a parotid lump suggests cancer; the percentages are not used.', 'FAC-7': 'Every source agrees on the signs of Bell palsy; the drug timing that differs between guidelines is not used.' } },
-
-  { ...QB2005, id: 'b-opath-0299', phase: 'dx',
-    pbox: { patient: 'Female, 71 years old', cc: '"I\'m so tired, and my back aches all the time."',
-      hx: ['Three months of back pain; no fall', 'Two chest infections this winter', 'Takes acetaminophen for the pain'],
-      findings: ['Hemoglobin 9.4 g/dL last week (normal 12 to 16)', 'Panoramic radiograph: several small, round dark spots in the lower jaw, none with a white rim and none at a root tip; the rest of the bone and the white lines around the roots look normal', 'All lower teeth respond normally to cold'] },
-    stem: 'Her physician orders more blood tests. Which result is most likely?',
-    choices: ['One abnormal antibody protein in a large amount', 'Parathyroid hormone far above normal', 'Very low iron stores from slow blood loss', 'Bone turnover markers far above normal'],
-    answer: 0,
-    ex: "Punched-out dark spots with no rim, bone pain, anemia and repeated infections in an older adult fit multiple myeloma. The cancer is a clone of plasma cells, and all of them make the same antibody protein. It usually shows up on serum protein electrophoresis, and a bone marrow biopsy confirms the diagnosis. High parathyroid hormone is tempting because it can also cause several dark areas in the jaws, but her bone would look washed out overall, and hers looks normal.",
-    why: ['Correct. A clone of plasma cells floods the blood with one protein, which electrophoresis picks up.', 'Hyperparathyroidism thins the jawbone overall and wipes out the white lines around the roots. Hers look normal, and it would not explain the infections.', 'Low iron could explain the tiredness and the low hemoglobin. It does not make holes in bone or cause back pain.', 'This points to Paget disease, which is better known for cotton wool patches of dense bone. It would not explain her anemia.'],
-    cue: 'Punched-out spots + back pain + anemia: test for myeloma.',
-    refs: ['FOB-19', 'FOB-14', 'FOB-7', 'FOB-9'], cc: 'CC6', fk: 'FK6', cog: 3, diff: 2, concept: 'myeloma-jaw-workup', sec: 'opath-bone' },
 
   { ...QB2005, id: 'b-opath-0300', phase: 'dx',
     pbox: { patient: 'Female, 34 years old', cc: '"My cheeks burn, and it came out of nowhere."',

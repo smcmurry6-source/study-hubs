@@ -1,0 +1,156 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option B is the strongest rival: the cited case report says a lesion that is 'large or associated with bleeding' is treated in the second trimester, and she does bleed. The box limits the bleeding and rules out a cosmetic reason, but never says the lump stays out of the way of eating or brushing. Its size is only visible in the photograph (about as wide as the lateral incisor).",
+    "suggestion": "Add to the last finding that it does not get in the way when she eats, so every reason to operate in pregnancy is closed off."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three of the four options do not name a lump, but 'decide on surgery' and 'plan surgery' together with 'she does not mind how it looks' hint at one before the image is opened.",
+    "suggestion": "Acceptable, since the photograph is still needed to separate A from C. No change required."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the lesion can look like a cancer but never gives the microscopic reason, squamous metaplasia of the ducts, although ULV-19 supports it and the question is about histology.",
+    "suggestion": "Add a clause: the ducts also fill with flat surface-type cells, which is why it can be misread as carcinoma."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The sample is taken from 'the edge of the sore'. The dead lobules lie deep, and ULV-19 warns that a small or shallow sample can mislead, so a superficial edge biopsy might miss the keyed finding.",
+    "suggestion": "Say 'A deep sample is taken from the edge of the sore in the photograph.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and C are the only two options about speed of onset and they contradict each other, which narrows a test-wise student to those two.",
+    "suggestion": "Optional: change B to another feature that fits Bell palsy, such as an ache behind the ear on the first day."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Two coats leave most of his workday uncovered' overstates the arithmetic: two coats at about two hours each cover about four hours of an ordinary eight-hour day.",
+    "suggestion": "Write 'leave long stretches of his workday uncovered', which also matches the why line for A."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B can be partly defended: some clinicians prefer SPF 50 or higher for a roofer with treated actinic damage. The cited AAD advice (at least 30) and the clear gap in A still make A the best answer.",
+    "suggestion": "Optional: have the why line for B say that a higher SPF is fine but does not replace reapplying."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation relies on the sharp edge of tooth 30 rubbing the tongue, but the box does not say the edge was on the tongue side. A student could reasonably picture a cheek-side edge.",
+    "suggestion": "Write 'a sharp tongue-side edge on tooth 30 was smoothed'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for B (chewing on a bare ridge causes a frictional white patch) is a sound application of WRL-1, but no cited quote names the edentulous ridge.",
+    "suggestion": "Add a source for ridge keratosis if one is available."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Three products were started together, and a patient told to stop one may stop all of them. Healing would then not single out the gum.",
+    "suggestion": "Make the parallel options explicit: 'after she stops only the gum', 'only the mouthwash', 'only the toothpaste'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The asthma line carries much more detail than the thyroid and finger lines, which draws the eye to it. The detail is needed because only uncontrolled asthma is a contraindication.",
+    "suggestion": "No change required."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "There are no earlier films, and the explanation goes straight to no surgery without saying how to confirm the reading when a panoramic view leaves doubt.",
+    "suggestion": "Add that a cone beam scan showing a hollow open on the tongue side, or a later film showing no change, settles any doubt."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C, 'Bone turnover markers far above normal', can be defended. Myeloma bone disease is driven by osteoclasts, and bone resorption markers such as CTX and NTX are often raised in it. The why line says the result 'points to Paget disease', which is not true of turnover markers as a group. A stays the best answer, but the contrast being taught is wrong as worded.",
+    "suggestion": "Use the marker that does separate the two: 'Alkaline phosphatase far above normal', with a why line saying it points to Paget disease and is usually normal in myeloma. FOB-9 does not support naming it, so add a source; otherwise replace C with a different blood result."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box does not say how long the tongue has looked this way or whether it differs from the last visit, yet the explanation relies on a 'change in a known patch'.",
+    "suggestion": "Add a neutral finding, such as 'the tongue was flat with lacy lines at last year's visit', only if it does not give the photograph away; otherwise leave it."
+   }
+  ]
+ }
+]
