@@ -1725,7 +1725,7 @@ b-opath-0191
 b-opath-0192
 b-opath-0193
 b-opath-0194
-b-opath-0195
+b-opath-0195 retired
 b-opath-0196
 b-opath-0197
 b-opath-0198
@@ -1771,7 +1771,7 @@ b-opath-0239
 b-opath-0240
 b-opath-0241
 b-opath-0242
-b-opath-0243
+b-opath-0243 retired
 b-opath-0244
 b-medcx-0214
 b-medcx-0228
@@ -1840,7 +1840,7 @@ b-physio-0145
 b-micro-0187
 b-rad-0172
 b-rad-0167
-b-opath-0208
+b-opath-0208 retired
 b-opath-0189
 b-opath-0205
 b-rad-0212
@@ -1892,3 +1892,14 @@ b-opath-0251
 b-opath-0252
 b-opath-0246
 b-opath-0254
+b-opath-0260
+b-opath-0261
+b-opath-0262
+b-opath-0258
+b-opath-0256
+b-opath-0257
+b-opath-0255
+b-opath-0259
+b-opath-0263
+b-opath-0265
+b-opath-0264

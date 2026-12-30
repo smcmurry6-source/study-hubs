@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0255",
+  "key": "B",
+  "sure": [
+   58,
+   54
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "'Leaving his jewelry out for good' is an oddly specific choice that suggests the image shows an oral piercing, while non-sore jaw muscles argue against bruxism and once-a-week basketball reads like a decoy.",
+   "\"His jewelry\" presumes he wears some (likely an oral piercing in the image), while once-a-week basketball reads as a distractor and the non-sore jaw muscles argue against bruxism; nail biting is the main rival."
+  ]
+ },
+ {
+  "id": "b-opath-0258",
+  "key": "B",
+  "sure": [
+   66,
+   60
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "A lip lesion that is painless to touch, has lasted a month and has no injury behind it suggests a syphilitic chancre, with the new lip balm reading like a distractor toward contact cheilitis.",
+   "A painless lip lesion lasting a month in a healthy young adult with no injury suggests a syphilitic chancre, and the new lip balm reads as a planted distractor toward contact cheilitis."
+  ]
+ }
+]

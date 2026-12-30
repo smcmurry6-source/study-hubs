@@ -45,7 +45,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
   retired and 22 questions shuffle ([report](../../docs/boards/bank/reports/near-repeats.md)).
-- [ ] The other 63 near-repeats, and answers in the middle of number scales: each writing brief settles its unit's. (Radiology's four pairs stay.)
+- [ ] The other 57 near-repeats, and answers in the middle of number scales: each writing brief settles its unit's. (Radiology's four pairs stay.)
 - [x] Sam's calls: the size limit is 2.2 MB (2026-12-29), and no dentist or faculty reader is available, so the work goes on without one (2026-12-30).
 - [ ] The pilot's [small notes](../../docs/boards/bank/reports/QB-07.md#the-review), with QB-24.
 - [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
@@ -77,6 +77,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. The pause is over: the new review is in (#797) and the chain restarts at QB-19-06.
 - 2026-12-30. Claude Code did QB-19-06 in [#798](https://github.com/smcmurry6-source/study-hubs/pull/798) ([report](../../docs/boards/bank/reports/QB-19.md#qb-19-06)): eight radiology questions, 1,792 in all. QB-19 is done. Next is QB-20-01.
 - 2026-12-30. Claude Code did QB-20-01 in [#800](https://github.com/smcmurry6-source/study-hubs/pull/800) ([report](../../docs/boards/bank/reports/QB-20.md)): ten oral pathology questions, 1,802 in all. Next is QB-20-02.
+- 2026-12-30. Claude Code did QB-20-02 in [#804](https://github.com/smcmurry6-source/study-hubs/pull/804) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-02)): eleven oral pathology questions and three repeats retired, 1,810 in all. Next is QB-20-03.
 
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per agent](../../docs/boards/bank/BUILD.md#one-chain-per-agent)).
 

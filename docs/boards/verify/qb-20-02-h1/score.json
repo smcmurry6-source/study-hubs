@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-opath-0255",
+  "key": "B",
+  "sure": [
+   66,
+   68
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "The words rule out grinding (no wear, no sore muscles) and basketball (neither filling broke there), leaving a habit or jewelry, and 'his tongue jewelry' is an oddly specific choice that suggests the photograph shows a tongue piercing.",
+   "No wear or sore muscles rules out grinding and neither filling broke at basketball, leaving a habit or jewelry; 'tongue jewelry' is specific enough that the photograph probably shows a piercing."
+  ]
+ },
+ {
+  "id": "b-opath-0256",
+  "key": "C",
+  "sure": [
+   58,
+   60
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Nine years of hydroxychloroquine listed first with a painless change she hasn't noticed suggests palatal pigmentation, though amlodipine gingival overgrowth would fit the same words.",
+   "Nine years of hydroxychloroquine, listed first and longest, with a painless change she had not noticed suggests palatal pigmentation, though amlodipine gingival enlargement is possible."
+  ]
+ },
+ {
+  "id": "b-opath-0257",
+  "key": "C",
+  "sure": [
+   61,
+   60
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A year of untreated HIV, a three-week-old change with no fever and no pain mentioned, and an urgent call to the clinic suggest Kaposi sarcoma or lymphoma needing biopsy, though candidiasis is also possible.",
+   "Untreated HIV for a year with a vague, painless, afebrile change of three weeks suggests Kaposi sarcoma or lymphoma needing biopsy, though candidiasis is possible."
+  ]
+ },
+ {
+  "id": "b-opath-0258",
+  "key": "B",
+  "sure": [
+   76,
+   77
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "A painless lip lesion lasting a month in a healthy young adult with no trauma and no earlier episodes points to a syphilitic chancre, so serologic testing.",
+   "A painless, first-time lip lesion lasting a month in a healthy young adult with no trauma suggests a primary syphilis chancre, so serologic tests come next."
+  ]
+ }
+]
