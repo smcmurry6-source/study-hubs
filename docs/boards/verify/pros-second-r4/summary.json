@@ -1,0 +1,121 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A: a longer wall does add some retention even when the 4 mm minimum is already met, so the why line should say it is the lesser gain as well as not addressing the taper. B is still the single best answer: 5.0 mm height and a 0.50 ratio pass, and only the 24-degree convergence is out of range.",
+          "suggestion": "Reword why A: 'More height would add a little, but at 5.0 mm the walls already pass the 4 mm molar minimum, and the excess taper would remain.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation's 'should not outsource any work without the dentist's expressed consent' follows the ACP sentence almost word for word. It is attributed, so this is polish only.",
+          "suggestion": "Paraphrase: 'The ACP says a laboratory needs the dentist's clear consent before it sends work to another laboratory.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation",
+        "ambiguity",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'So both options last well over 5 years'. This reads naturally as 'last much longer than 5 years', which 5-year survival figures cannot show. The item tests what survival figures do and do not say, so the rationale makes an overreach of the kind it warns against. The intended sense (they do well during the 5 years) is not the obvious one.",
+          "suggestion": "Replace with: 'So most restorations of both types were still in place at 5 years, but these figures, which come from separate reviews, don't show which type has fewer problems.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key rests on the definition of survival (in place, not complication-free). In PDX-16 that appears only in the Conditions note; none of the verbatim quotes states it. The definition itself is correct.",
+          "suggestion": "Add a quote that defines survival, from the same paper or one of the reviews it cites."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'one systematic review' and 'another' without naming them or saying the implant figure is for metal-ceramic crowns, although the fact record says a stem must name its source. The key does not depend on this.",
+          "suggestion": "Say 'about 98% for metal-ceramic implant crowns (2018 review)' and 'about 94% for tooth-supported bridges (2015 review)'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D's hedge, 'with or without problems', makes it the safest-sounding choice and is the only option that cannot overstate the data.",
+          "suggestion": "Shorten D to 'Most of both types were still in place at 5 years' and leave the complications point to the explanation."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests how to read survival statistics from systematic reviews. In the INBDE domain list, as I recall it (the batch file does not define the codes), FK1 is structure and function of the body and FK10 is research methodology and analysis, so FK1 looks like a misfile.",
+          "suggestion": "Check the code list and retag to FK10 if it matches; keep the CC tag if CC29 is the tooth-replacement area."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'both options last well over 5 years'. This can be read as 'last much longer than 5 years', which the 5-year figures do not show; the intended meaning is that both do well during the 5 years.",
+          "suggestion": "Write 'So most of both types are still in place at 5 years, and these figures, ...'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The chief complaint asks about 'each replacement', but the box never says which replacements she is considering, and '(4 months)' after a question about longevity does not say what has lasted 4 months.",
+          "suggestion": "Add to the history 'Mandibular left first molar extracted 4 months ago for fracture; considering an implant crown or a bridge' and drop or clarify the '(4 months)'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The point being keyed, that survival means still in place and not complication-free, appears only in PDX-16's Conditions note. None of the verbatim quotes states that definition; they support only the 98.3% and 94.4% figures. The definition itself is standard and correct.",
+          "suggestion": "Add a verbatim quote that defines survival (prosthesis in situ, with or without modification or complications) to the fact record."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D share the opening 'Most of both types' and are near opposites on repairs, which hints that the key is one of the two. Option lengths are otherwise balanced and there is no grammatical cue.",
+          "suggestion": "Optional: reword A, for example 'About 95% of restorations needed no repair during the 5 years'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -1,6 +1,7 @@
 // Oral radiology and imaging (U6).
 const BASE = { lec: 'rad', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-20' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/rad-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r3)', round: 3 };
@@ -1190,7 +1191,7 @@ const items = [
    sec: "rad-reading",
    phase: "dx",
    added: "2026-12-26",
-   checked: null,
+   checked: QB03R6,
    unnamed: {"NRT-4":"Cited only for noncavitated contact lesions being managed without a filling; no product, ranking or interval is keyed."}
  },
  {
@@ -1398,7 +1399,7 @@ const items = [
    sec: "rad-pano",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-rad-0173',

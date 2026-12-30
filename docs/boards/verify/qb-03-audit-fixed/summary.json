@@ -1,0 +1,704 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 8,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key and why D attribute the resistance to the dry core, cortex and coat. The cited facts give the structure (SPO-5), the dehydrated state (SPO-4) and the resistance (SPO-6) separately, but none states that the structure causes the resistance. The teaching is correct; the link is just not quoted.",
+          "suggestion": "Add a quote or fact record that ties the dehydrated core and its layers to heat and chemical resistance."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history states a physician's limit for dental care, and B simply matches the repeat reading to it, so B looks sensible even to a student who doesn't know the ADA pathway. C keeps the item from being free, because it raises the real cutoff as an override.",
+          "suggestion": "Optional: end B with the action and a less direct reason, for example 'Prepare the crown today, as written guidance on file applies'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says care goes ahead if the reading 'comes down below 160/100'. The ADA table says only 'If lowered or within written guidance'. The reading given is the sensible one, but this repeat (164/92) is literally lower than the first (168/94).",
+          "suggestion": "No change to the key. Record in the fact that 'lowered' is read as no longer over 160/100."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0159",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0149",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense answers this. The stem says blood came back, and B is the only choice that both moves the needle and checks again, so it is plainly the most careful one. A and D leave the needle where blood was just drawn, and C skips the check. No knowledge of the technique is needed.",
+          "suggestion": "Test the less obvious point in LA-37. For example: the needle was repositioned and the second aspiration is clear; what does that show? Key: 'The tip is probably outside a vessel, but a false negative is possible, so inject slowly'. Wrong choices could be that a clear aspiration rules out intravascular injection, that a small-gauge needle makes a clear result more reliable, and that a bevel against the vessel wall would still draw blood. Keep the choices equal in length and care."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls D (inject slowly in the same spot) the most tempting wrong answer. It is the least tempting, since blood has just been drawn there. C, which moves the needle but skips the second check, is the likelier error.",
+          "suggestion": "Name C as the most tempting wrong answer: moving the needle is right, but the new position could also be in a vessel."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0179",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Two why lines go beyond the cited facts: C says amoxicillin is a usual first choice, and D says useful levels come within hours. Both are true, but EN-20, EN-59 and ODI-3 support neither.",
+          "suggestion": "Cite the antibiotic-choice record (ODI-3 points to AB-3, AB-4 and AB-6) for C and a pharmacokinetic source for D, or trim both lines to the route problem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "Choice D says 'her drug and symptoms can leave food in her stomach'. Symptoms don't leave food in the stomach; they are a sign that it may still be there.",
+          "suggestion": "Reword D: 'Hold it; her drug and symptoms suggest food may still be in her stomach'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Nausea and early fullness in the history point toward D, the only choice that mentions symptoms. The student still has to weigh this against fasting times that were met.",
+          "suggestion": "Optional: reword D to 'Hold it; her drug can slow stomach emptying despite the fast' and leave the symptoms for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0228",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only hedged choice ('case by case', 'no one count settles his risk'). The others are absolute: A 'ruled out', B 'Skip extra precautions', D 'the INR predicts'. A test-wise student picks C without knowing anything about cirrhosis, and B is unsafe on its face with platelets of 42,000/µL and decompensated disease.",
+          "suggestion": "Make every choice an equally firm and plausible claim, and test the actual finding. For example, ask how to read his INR of 1.8, with choices such as: 'It overstates how well he clots, so plan for more bleeding than it suggests', 'It reflects low clotting factors but does not predict his bleeding' (key), 'It predicts his bleeding as it would in a patient on warfarin', 'It predicts his bleeding only when platelets are also low'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem has the physician asking the dentist how to manage bleeding risk in cirrhosis. The usual direction, and the one LIV-1 supports, is the dentist consulting the physician.",
+          "suggestion": "Reword: 'The dentist calls his physician to plan the extraction. Which approach to his bleeding risk best fits current evidence?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0158",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The choices can be solved by comparing them. A and C say a cartridge with a vasoconstrictor could set off her wheezing, and D says one without a vasoconstrictor suits her. B alone says a cartridge with a vasoconstrictor suits her, and it conflicts directly with C, since both contain epinephrine. B is the odd one out without knowing where the sulfite is.",
+          "suggestion": "Ask for the reason instead. For example: 'Why is 4% articaine with epinephrine 1:200,000 a poor choice for her?' Key: 'It contains a sulfite that protects the epinephrine'. Wrong choices: 'The sulfur in its thiophene ring cross-reacts with sulfites', 'It contains methylparaben, which cross-reacts with sulfites', 'Its ester side chain is broken down to a sulfite'. Keep the plain 3% mepivacaine point in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0205",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem is hard to parse: 'which best describes the most ridge width that may be lost, and where?' asks for a maximum, a description and a site at once, and every choice then repeats 'Loss of up to'.",
+          "suggestion": "Ask: 'If the socket were left ungrafted instead, up to how much of the ridge width could be lost, and on which side would the loss be greater?' and shorten the choices to 'About half; facial side', and so on."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 2 is generous: the tooth and the grafting plan don't affect the answer, which is one recalled fact (amount and side).",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Choice D can be picked by logic alone. The stem already says the tooth lies in the fracture line, and D ('firm and sound, but its socket opens into the fracture') only restates that, while A, B and C each add a separate problem (blocks reduction, loose, periapical radiolucency). If D were a reason, every tooth in the line would be removed and the question would have no point. A student who knows nothing about these fractures can choose the one healthy tooth that causes no trouble.",
+          "suggestion": "Test the decision directly instead of using a NOT stem: 'A mandibular fracture runs through the socket of tooth 30. The tooth is firm and intact, has no periapical radiolucency or drainage, and does not block reduction. How should it be managed?' Key: keep it while the fracture is reduced and fixed. Wrong choices: extract it before fixation to prevent infection; extract it once the fracture has united; keep it only if root canal treatment is done first."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0162",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks whether the gel is 'better', and A is the most cautious choice ('neither has proved better'), so a test-wise student may lean toward it. No choice says that both work but rinsing has proved better, which leaves the set lopsided.",
+          "suggestion": "Replace B or D with 'Both probably lower his risk, but rinsing has proved better'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says rinsing 'after it' lowers the risk with no timing. The cited regimen starts 24 hours after extraction, and a student could read this as rinsing right after surgery.",
+          "suggestion": "Write: 'Rinsing before the extraction, from 24 hours after it, or both also probably lowers the risk.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK1 (structure and function) doesn't fit an item about what trial evidence supports for an antiseptic.",
+          "suggestion": "Retag to FK10 (research methodology and evidence) or FK8 (pharmacology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says letting the soft tissue 'thicken' is tempting, a reason the stem never raises and the cited facts don't mention.",
+          "suggestion": "Write: 'Waiting for the socket to settle is tempting, yet delaying closure raises the risk of sinusitis and a chronic oroantral fistula.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'(12.71% across all the leukoplakias studied)' can be read as the rate for all leukoplakias rather than for those on the tongue, with or without dysplasia.",
+          "suggestion": "Write: 'about 12.7% of tongue leukoplakias became malignant, a figure that includes lesions with and without dysplasia'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Early molar contacts on both sides' echoes 'Bilateral' in C and D, so A and B drop out by matching words. The student must still choose condyle over angle.",
+          "suggestion": "Write 'Molars touch first on closing; anterior open bite' and leave the student to infer that both sides are broken."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A doesn't say what a single condylar fracture would look like, and the explanation never names the fracture already evident (step between teeth 24 and 25 with sublingual bruising).",
+          "suggestion": "Open the explanation with 'The step and sublingual bruising point to a fracture at the front of the mandible', and add to A that a one-sided fracture typically gives early contact on that side with deviation toward it, once a fact record supports it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A student who has never studied orofacial pain can reach B by elimination. D asks for something the record already gives (tough foods worsen it), A is about relatives rather than the patient, and C is about a long-past treatment. B is the only choice that asks about his own current symptoms and isn't already answered. B is also the odd one out in wording: A, C and D all say 'ache' or 'aching'.",
+          "suggestion": "Replace A and C with questions about his current health that sound just as useful, such as 'Have you noticed your bite feels uneven?' (the malocclusion belief TMD-2 rejects) and a more specific version of a point already charted, such as 'Does the ache ever travel to your ear or temple?'. Word B to match, such as 'Do other parts of you ache, like your head or back?', and rewrite the why lines."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says other pain conditions matter 'when TMD is suspected', but neither the record nor the stem tells the student that TMD is suspected.",
+          "suggestion": "Say it outright: 'Cheek pain that worsens with chewing, with no dental cause, raises the question of TMD, so other pain conditions matter.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C both leave a visible layer of temporary cement under a bonded crown, which many students will rule out by common sense, so the real choice is B or D. B is also flat ('keeps the resin from setting') while the key is hedged ('can still weaken').",
+          "suggestion": "Match the wording of B and D, such as B 'Remove it, since its residue can still stop the resin setting'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Cited fact OBR-2 says red-and-white lesions are treated as suspicious from the start, with biopsy or referral when recognized. The explanation and cue teach biopsy only after antifungals fail, so a student could conclude that treating first is the required order.",
+          "suggestion": "Add one sentence: 'A red-and-white plaque in a smoker is suspicious from the start, so a biopsy at the first visit would also have been reasonable; antifungal treatment never replaces it.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Finding hyphae doesn't explain a plaque that stays after antifungal treatment' is a little absolute. The cited fact says only that the presence of Candida does not prove infection, and hyperplastic candidosis is one of its listed forms.",
+          "suggestion": "Write 'finding hyphae doesn't by itself explain a plaque that stays after antifungal treatment'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0159",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B can be picked without knowing anything about Class III growth or reading the findings. A and D promise that surgery 'can be ruled out' for a 9-year-old, which test sense rejects, and C says early care rarely helps, an unlikely thing to tell parents who are asking about early care. B is the cautious, common-sense counseling line ('may still be needed... hard to forecast').",
+          "suggestion": "Make the choice turn on how Class III growth behaves, with every choice equally hedged. For example: A 'Surgery is unlikely, since this growth pattern tends to finish early'; B 'Surgery may still be needed, since this growth pattern tends to run long'; C 'Surgery may still be needed, since early care rarely lessens this bite'; D 'Surgery is unlikely, since this growth pattern tends to be predictable'. Update the why lines to match."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Mesiobuccal cusps distal to lower grooves' does not say which groove; lower first molars have more than one buccal groove.",
+          "suggestion": "Write 'Upper first-molar mesiobuccal cusps distal to the lower first-molar mesiobuccal grooves bilaterally'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK7 in the INBDE foundation knowledge list is the biology of microorganisms, as best I recall (the batch file has no tag key). A fluoride dose and toxicity calculation fits pharmacology, FK8.",
+          "suggestion": "Check the tag key and change fk to FK8."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives 11.3 mg without showing how the percentage becomes milligrams, the step a student is most likely to miss.",
+          "suggestion": "Add '2.26% is 22.6 mg of fluoride per mL, so 0.5 mL holds about 11.3 mg'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line says taking the pulpal wall to hard dentin 'raises the risk of pulp exposure' without limits. The cited quote ties that risk particularly to deeper cavities, and this lesion is moderately deep.",
+          "suggestion": "Write 'and it can raise the risk of pulp exposure, particularly as the cavity gets deeper'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK3 covers the physics and chemistry of technologies and materials, as best I recall (the batch file has no tag key). This item is about how far to excavate carious dentin, not a material.",
+          "suggestion": "Check the tag key and consider FK6 (disease-specific pathology) or FK1 (structure and function)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0172",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The finding 'Tooth 17 crown, apices, and canal borders traceable; roots clear of the canal' hands over the judgment being tested: it says the image is readable and already reports the answer the image was taken to give. With that line, B is reading comprehension, and A, C and D all fail because each repeats or adds an exposure for something already stated.",
+          "suggestion": "Give only the observation and let the student infer that the image is diagnostic, e.g. 'Tooth 17 root tips end above the upper border of the mandibular canal', with the ghost and noise lines kept as they are. Drop 'traceable' and 'clear of the canal'; keep those conclusions for the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Digital noise confined to 'one upper corner' is unusual, because noise usually affects the image broadly, and the side isn't given.",
+          "suggestion": "Say 'Mild grainy noise in the upper right corner', or replace it with another fault away from tooth 17."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A can be picked by logic alone. It only restates the percentages and hedges with 'with or without problems', so it is true however 'survival' is defined, and C being true would make A true as well. B is an unsupported forecast, and C ('any repair') and D add claims the stem never mentions. A student who has never met survival versus success can still get it.",
+          "suggestion": "Make the student apply the definition, e.g. 'Which crown or bridge would these reviews still count as surviving at 5 years?' with four outcomes: one recemented and still in use (key), one replaced after a fracture, one removed after its abutment or implant was lost, one remade for appearance. Or replace A with an unhedged claim and give the others equal plausibility."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('expected to fail soon after the first 5 years') is not a reading anyone would take from a 94% five-year figure, so it does little work.",
+          "suggestion": "Use a real misreading, such as 'About 6% of bridges had a complication within 5 years'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 90% removed makes the oral figure a subtraction, and three of the four choices give IV as 100%, which points to the IV half of the answer.",
+          "suggestion": "Balance the IV values (for example, change A to 'Oral is about 90%; IV is about 10%'), so the IV half has to be known."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem doesn't exclude loss in the gut wall, which would also lower oral bioavailability; the cited fact covers hepatic first pass only.",
+          "suggestion": "Add 'and reaches the liver unchanged' after 'small intestine'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Bioavailability and first-pass metabolism are pharmacology, but the foundation tag is FK1.",
+          "suggestion": "Consider FK8 (pharmacology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A buccolingual diameter of 10.0 mm is large for a prepared mandibular first molar: the intact crown is only about 10.5 mm. The case also reports a fractured distolingual cusp but no core buildup, while treating the 5.0 mm height as if it applied all around.",
+          "suggestion": "Use about 9.0 mm (ratio about 0.56, and update the explanation), and add 'after a bonded core buildup' or state that 5.0 mm is the shortest wall."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense and by the pattern of the choices. The stem calls it 'a dentist's' order, so asking that dentist first is the obvious courtesy. The choices also converge on D: A and D name the dentist, B and D name consent, and D is where the two overlap. A (tell the dentist only on the day) and B (the laboratory asking a patient it never meets) are weak.",
+          "suggestion": "Use positions a laboratory might really take: 'Nothing more, if the second laboratory follows the same written order'; 'List the second laboratory on the materials certificate returned with the crown'; 'Confirm that the second laboratory is certified'; and the key 'Get the dentist's consent before sending the work'. Drop the patient-consent choice so the overlap goes."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A and D say the dentist 'has to agree', which reads as a legal requirement. The source is a 2015 professional position statement ('should not'), and state laws set their own rules.",
+          "suggestion": "Say 'The ACP says the dentist should agree before the work is sent'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the most cautious choice ('watched', 'may be') beside two choices that clear teeth and one that drills on a faint shadow, so a test-wise student leans to it.",
+          "suggestion": "Soften C (for example, 'Tooth 3 likely has a lesion that needs a filling, since bitewings read contact areas well') and hedge B in the same way."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue's 'follow it, don't fill it' and D's 'watched' leave out nonrestorative care. The cited ADA guidance suggests 5% sodium fluoride varnish first for a noncavitated approximal lesion, so if the shadow is real, watching alone falls short. D's why also says to follow it 'with the clinical findings', although A's why says the contact surface can't be seen directly.",
+          "suggestion": "Add to the explanation 'such as with 5% sodium fluoride varnish', and in D's why say it is followed with risk assessment and later bitewings when justified."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK1 (normal structure and function) doesn't fit an item on false positives, prevalence and image overlap.",
+          "suggestion": "Consider FK10 (evaluating test results) or FK3 (imaging technology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint has no period inside the quotation marks, unlike the other cases.",
+          "suggestion": "Write \"My gums are still sore.\" (2 weeks)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

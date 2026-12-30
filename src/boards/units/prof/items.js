@@ -7,6 +7,7 @@
 // 0150 (docs/boards/verify/prof-r3).
 const ADDED = '2026-12-11';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/prof-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/prof-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/prof-second-r3)', round: 3 };
@@ -2982,7 +2983,7 @@ const items = [
    concept: "supervision-levels",
    sec: "prof-practice",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-prof-0217',

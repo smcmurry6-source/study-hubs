@@ -6,6 +6,7 @@
 // Five new items (0185–0189) complete the blueprint. See verify/oper-r5 onward.
 const ADDED = '2026-12-12';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/oper-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oper-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oper-second-r3)', round: 3 };
@@ -1859,7 +1860,7 @@ const items = [
    concept: "peripheral-seal",
    sec: "oper-restore",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-oper-0194',
@@ -1959,7 +1960,7 @@ const items = [
    concept: "eugenol-provisional-cement",
    sec: "oper-indirect",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-oper-0197',
@@ -2356,7 +2357,7 @@ const items = [
    concept: "fluoride-toxicity",
    sec: "oper-prevention",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-oper-0207',

@@ -1,6 +1,8 @@
 // Physiology, biochemistry, nutrition and genetics (U2).
 const BASE = { lec: 'physio', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/physio-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/physio-second-r2)', round: 2 };
 
@@ -775,7 +777,7 @@ const items = [
    concept: "oxidative-phosphorylation",
    sec: "physio-energy",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-physio-0140',
@@ -1022,7 +1024,7 @@ const items = [
    concept: "first-pass",
    sec: "physio-handling",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-physio-0146',

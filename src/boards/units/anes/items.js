@@ -3,6 +3,8 @@
 // and nitrous oxide best practices (named in the stem) and the cited reviews; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-10';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/anes-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r3)', round: 3 };
@@ -178,7 +180,7 @@ const items = [
 
   // ---------- c-anes-0003: an older adult's "Novocaine allergy" on nortriptyline ----------
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0137", checked: { on: '2026-12-22', by: 'verify', round: 3 },
+    id: "b-anes-0137", checked: QB03R7,
     case: "c-anes-0003",
     phase: "dx",
     stem: "What most likely caused her symptoms at the 1998 visit?",
@@ -204,7 +206,7 @@ const items = [
     sec: "anes-complications",
     hy: "True amide allergy is exceedingly rare; most reactions are psychogenic or to another cartridge component." },
 
-  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: { on: '2026-12-22', by: 'verify', round: 3 },
+  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: QB03R7,
     stem: "Compared with a patient who takes no medications, how does her risk of an exaggerated blood pressure response to each vasoconstrictor differ?",
     choices: [
       "Increased for epinephrine, unchanged for levonordefrin",
@@ -222,7 +224,7 @@ const items = [
     refs: ["VC-5", "VC-3"], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'tca-vasoconstrictor-choice', sec: 'anes-vasoconstrictors', hy: 'TCAs and SNRIs can amplify vasoconstrictor effects.' },
 
-  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 3 },
+  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: QB03R7,
     stem: "After a posterior superior alveolar block alone, where in tooth 14 is pulpal sensation most likely to remain?",
     choices: ["In the mesiobuccal root","In the distobuccal root","In the palatal root","In all three of the roots"],
     answer: 0,
@@ -234,7 +236,7 @@ const items = [
 
 
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0138", checked: { on: '2026-12-22', by: 'verify', round: 3 },
+    id: "b-anes-0138", checked: QB03R7,
     case: "c-anes-0003",
     phase: "tx",
     stem: "During her nerve block, the needle tip enters a vessel, but aspiration draws no blood. Which setup makes this false-negative result most likely?",
@@ -1015,7 +1017,7 @@ const items = [
    concept: "allergy-versus-psychogenic-reaction",
    sec: "anes-complications",
    added: "2026-12-26",
-   checked: {"on":"2026-12-29","by":"claude checker x2, stage 4b (verify/anes-second-r2)","round":2}
+   checked: QB03R7
  },
  {
    id: 'b-anes-0148',
@@ -1471,7 +1473,7 @@ const items = [
    concept: "sulfite-sensitivity-plain-anesthetic",
    sec: "anes-vasoconstrictors",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-anes-0159',
@@ -1494,7 +1496,7 @@ const items = [
    concept: "recent-stimulant-use",
    sec: "anes-vasoconstrictors",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-anes-0160',
@@ -1893,7 +1895,7 @@ const items = [
    concept: "moderate-sedation-fasting-and-preparation",
    sec: "anes-nitrous-sedation",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-anes-0169',
@@ -2012,7 +2014,7 @@ const cases = [
         'Retired bookkeeper; never smoked'],
       findings: ['BP 128/78, pulse 76',
         'Tooth 14: mesiopalatal cusp fractured under a large MOD amalgam; brief response to cold; not tender to percussion; crown preparation planned'] },
-    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 3 } },
+    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: QB03R7 },
 
 ];
 

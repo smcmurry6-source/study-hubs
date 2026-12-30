@@ -1,5 +1,6 @@
 const ADDED = '2026-10-13';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/medcx-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/medcx-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/medcx-second-r3)', round: 3 };
@@ -3396,7 +3397,7 @@ const items = [
    type: "mcq",
    ov: {"inbde":"DoD2018/CG2026"},
    added: "2026-12-27",
-   checked: null,
+   checked: QB03R6,
    pbox: {"patient":"Female, 64 years old","cc":"\"Here for my crown prep.\" (scheduled visit)","hx":["Hypertension; amlodipine 5 mg, hydrochlorothiazide 25 mg daily","Physician's written guidance on file for dental care: BP limit 170/98","Osteoarthritis; no drug allergies"],"findings":["Asymptomatic; no headache or chest pain","Initial BP 168/94 mm Hg; pulse 76","Repeat BP (5 min): 164/92 mm Hg"]},
    stem: "According to the ADA's blood pressure guidance for dental care, what is the best action?",
    choices: ["Prepare the crown, as the repeat is within her physician's limit","Defer the crown, as over 160/100 overrides her physician's limit","Defer the crown until a repeat reading is below 140/90 mm Hg","Prepare the crown only if a third reading falls below 160/100"],
@@ -4014,7 +4015,7 @@ const items = [
    concept: "cirrhosis-hemostasis-and-labs",
    sec: "medcx-kidney-liver-endocrine",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    lec: 'medcx',

@@ -3,6 +3,7 @@
 // guidance (2017) and the ADA's antibiotic (2019) and analgesic guidelines; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-09';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/endo-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/endo-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/endo-second-r3)', round: 3 };
@@ -1302,7 +1303,7 @@ const items = [
    sec: "endo-emergency",
    phase: "tx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-endo-0180',

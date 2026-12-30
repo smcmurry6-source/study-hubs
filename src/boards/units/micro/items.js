@@ -1,6 +1,7 @@
 // Microbiology and immunology (U3).
 const BASE = { lec: 'micro', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/micro-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r3)', round: 3 };
@@ -2090,7 +2091,7 @@ const items = [
    sec: "micro-sterility",
    phase: "prev",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-micro-0188',

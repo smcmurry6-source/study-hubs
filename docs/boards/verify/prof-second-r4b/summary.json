@@ -1,0 +1,51 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "key",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C is the strongest distractor: negligent training is a recognized direct claim against an employer, so 'held liable as the hygienist's employer' does not fully separate it from vicarious liability. D is still the single best answer, because the stem says the hygienist (not the owner) was found negligent and scope of employment is the controlling test, but the wording leaves room for a challenge.",
+          "suggestion": "Tie the stem to the employee's fault: 'Which question matters most to whether the owner can also be held liable for the hygienist's negligence?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Neither the box nor the stem says what the negligent act was or links it to the laceration near tooth 30, so 'it' in option B and 'the act' in option D have no stated antecedent. The reader has to infer that the hygienist caused the laceration at the recall visit 2 weeks ago.",
+          "suggestion": "State it in the History, e.g. 'Gingiva lacerated during scaling at a recall visit 2 weeks ago with the practice's employed hygienist, authorized while the dentist-owner was off site'."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "'Assigned work' in option D is slightly narrower than the legal test. Scope of employment covers acts of the kind the employee is hired to do, including ones not specifically assigned or done carelessly.",
+          "suggestion": "Change D to 'Whether the act fell within the hygienist's job duties', which matches the explanation's 'scope of employment' without using the term of art."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support D, A and B. The why line for C (careless training is the owner's own fault, a separate basis from vicarious liability) is correct general tort law but is not stated in RM-7 or PM-2. RM-7's only source is a review of psilocybin malpractice risk, with the dental application made by analogy, and its claim text ends with a stray ',.'.",
+          "suggestion": "Add a source on direct versus vicarious employer liability, ideally dental or general tort law, and fix the punctuation in RM-7."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

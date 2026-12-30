@@ -1,6 +1,11 @@
 // Orthodontics, occlusion and TMD (U11). See blueprint.json and docs/boards/verify/ortho-r1.
 const ADDED = '2026-12-15';
 const BASE = { lec: 'ortho', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: ADDED };
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/ortho-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/ortho-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/ortho-second-r3)', round: 3 };
 const R1x1 = {"on": "2026-12-15", "by": "Codex checker x1, stage 4 (verify/ortho-r1)", "round": 1};
 const R2x2 = {"on": "2026-12-15", "by": "Codex checker x2, stage 4b (verify/ortho-r2)", "round": 2};
 const R3x2 = {"on": "2026-12-15", "by": "Codex checker x2, stage 4b (verify/ortho-r3)", "round": 3};
@@ -959,7 +964,7 @@ const items = [
    sec: "ortho-development",
    phase: "prev",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-ortho-0151',
@@ -983,7 +988,7 @@ const items = [
    sec: "ortho-movement",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0152',
@@ -1007,7 +1012,7 @@ const items = [
    sec: "ortho-screen",
    phase: "fu",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0153',
@@ -1031,7 +1036,7 @@ const items = [
    sec: "ortho-screen",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0154',
@@ -1084,7 +1089,7 @@ const items = [
    sec: 'ortho-space',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-ortho-0155',
@@ -1108,7 +1113,7 @@ const items = [
    sec: "ortho-space",
    phase: "tx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0156',
@@ -1132,7 +1137,7 @@ const items = [
    sec: "ortho-space",
    phase: "fu",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0157',
@@ -1185,7 +1190,7 @@ const items = [
    sec: 'ortho-class',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-ortho-0158',
@@ -1209,7 +1214,7 @@ const items = [
    sec: "ortho-class",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0159',
@@ -1233,7 +1238,7 @@ const items = [
    sec: "ortho-growth",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0160',
@@ -1257,7 +1262,7 @@ const items = [
    sec: "ortho-pain",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-ortho-0161',
@@ -1281,7 +1286,7 @@ const items = [
    sec: "ortho-pain",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
   {
     id: 'b-ortho-0163',
@@ -1305,7 +1310,7 @@ const items = [
     sec: "ortho-development",
     phase: "dx",
     added: "2026-12-26",
-    checked: null
+    checked: QB03R6
  },
  {
    id: 'b-ortho-0164',
@@ -1329,7 +1334,7 @@ const items = [
    sec: "ortho-development",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0165',
@@ -1358,7 +1363,7 @@ const items = [
    sec: 'ortho-development',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-ortho-0166',
@@ -1397,7 +1402,7 @@ const items = [
    sec: 'ortho-class',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-ortho-0167',
@@ -1421,7 +1426,7 @@ const items = [
    sec: "ortho-screen",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-ortho-0168',
@@ -1445,7 +1450,7 @@ const items = [
    sec: "ortho-screen",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0169',
@@ -1469,7 +1474,7 @@ const items = [
    sec: "ortho-screen",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-ortho-0170',
@@ -1492,7 +1497,7 @@ const items = [
    sec: "ortho-movement",
    phase: "tx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0171',
@@ -1516,7 +1521,7 @@ const items = [
    sec: "ortho-movement",
    phase: "tx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0172',
@@ -1540,7 +1545,7 @@ const items = [
    sec: "ortho-movement",
    phase: "prev",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0173',
@@ -1592,7 +1597,7 @@ const items = [
    sec: 'ortho-joint',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-ortho-0174',
@@ -1644,7 +1649,7 @@ const items = [
    sec: 'ortho-joint',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-ortho-0175',
@@ -1685,7 +1690,7 @@ const items = [
    sec: 'ortho-joint',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-ortho-0176',
@@ -1724,7 +1729,7 @@ const items = [
    sec: 'ortho-tmd',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-ortho-0177',
@@ -1768,7 +1773,7 @@ const items = [
    sec: 'ortho-tmd',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-ortho-0178',
@@ -1792,7 +1797,7 @@ const items = [
    sec: "ortho-tmd",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-ortho-0179',
@@ -1816,7 +1821,7 @@ const items = [
    sec: "ortho-pain",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
 ];
 

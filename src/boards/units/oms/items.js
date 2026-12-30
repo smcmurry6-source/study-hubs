@@ -3,6 +3,8 @@
 // (docs/boards/verify/oms-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-16';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/oms-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r3)', round: 3 };
@@ -1358,7 +1360,7 @@ const items = [
    concept: "dry-socket-prevention",
    sec: "oms-complications",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-oms-0163',
@@ -1428,7 +1430,7 @@ const items = [
    concept: "mandible-fracture-second-site",
    sec: "oms-trauma",
    added: "2026-12-27",
-   checked: null,
+   checked: QB03R6,
    unnamed: {"MFX-18":"The item uses only that the condyle is the commonest site in children, which both reviews in the record support; no share is asked."}
  },
  {
@@ -1478,7 +1480,7 @@ const items = [
    concept: "tooth-in-fracture-line",
    sec: "oms-trauma",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-oms-0167',
@@ -1501,7 +1503,7 @@ const items = [
    concept: "incisional-vs-excisional",
    sec: "oms-biopsy",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-oms-0168',
@@ -1857,7 +1859,7 @@ const items = [
    concept: "oac-size-management",
    sec: "oms-complications",
    added: "2026-12-27",
-   checked: null,
+   checked: QB03R6,
    unnamed: {"OAC-3":"An 8 mm opening with no infection is well past every cutoff in the record (about 3 to 5 mm), and both reviews close it promptly."}
  },
  {
@@ -2025,7 +2027,7 @@ const items = [
    concept: "ridge-preservation",
    sec: "oms-preprosthetic",
    added: "2026-12-27",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-oms-0182',

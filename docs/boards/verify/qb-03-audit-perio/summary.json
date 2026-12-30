@@ -1,0 +1,403 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 7,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-perio-0189",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests drug recognition, but FK5 is immune and non-immune host defense.",
+          "suggestion": "Retag to FK8 (pharmacology)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls two choices (B and C) 'the tempting wrong answer', so it does not say which one a student is most likely to pick.",
+          "suggestion": "Name one, or write 'The tempting wrong answers are B and C, which students overlook compared with phenytoin.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0187",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Choice A is the only broad principle, while B, C and D each add a rigid trigger or wait, and A names the exact condition the findings describe. It also answers a general question rather than what to do for this patient.",
+          "suggestion": "Ask what the guide supports for him and make all four choices patient-level decisions, e.g. A 'No periodontal images on the basis of these findings'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Generalized gingival redness' sits beside bleeding at 28% of sites, which is localized gingivitis under the 2018 classification (10% to 30% of sites). It does not change the key but may distract a careful student.",
+          "suggestion": "Change bleeding to 38% of sites, or drop 'Generalized'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK1 (normal development, structure and function) does not fit a radiograph-selection item.",
+          "suggestion": "Retag to FK6 (disease-specific pathology) or FK3 (technologies)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0191",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The findings announce the answer: 'Overcontoured crown blocks brush and submarginal instrument access; screw accessible'. The stem then asks how the crown should be managed, so D ('Remove or modify the crown') follows from common sense. A and B both open with 'Keep the crown' and leave the stated obstruction in place, so they fall together, leaving only the timing in C to reject.",
+          "suggestion": "Give raw findings instead of the conclusion (e.g. 'Screw-retained crown with a wide convex contour; interdental brush and probe reach the sulcus only at the distal') and drop 'screw accessible'. Replace A or B with a plausible crown-related choice, such as removing the crown only if surgery becomes necessary, so the item turns on when prosthesis modification belongs."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the most tempting wrong answer 'keeps the crown and tries to work around it', which describes both A and B.",
+          "suggestion": "Name one choice, e.g. keeping the crown and using submarginal air polishing."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK5 (host defense) does not fit a prosthesis-management item.",
+          "suggestion": "Retag to FK6 (disease-specific pathology) or FK3 (technologies and materials)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The reassuring findings stack up (comfortable, acceptable crown, no mobility, no suppuration, stable bone, adequate hygiene), so a student can lean toward maintenance without knowing the endpoints. The 5 mm depth and one bleeding point still keep B and C in play.",
+          "suggestion": "Replace the chief complaint 'My implant feels comfortable now' with a neutral one (e.g. 'I'm here to have my implant rechecked') so the choice rests on the depth and bleeding numbers."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK5 (host defense) does not fit an item on treatment endpoints.",
+          "suggestion": "Retag to FK6 (disease-specific pathology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The findings say 'Heavy generalized plaque; poor self-performed oral hygiene', nearly the guideline's own wording, and D is the only choice that corrects that finding before anything else. A ('drop further active treatment') is plainly wrong with 6 mm and 3 bleeding sites, and B undercuts itself by saying hygiene instruction only starts that week. A student who knows neither the endpoints nor the surgery rule can still choose D.",
+          "suggestion": "Report the finding without the verdict (e.g. 'Plaque on most tooth surfaces and around implant 3; does not clean between teeth') and make the wrong choices more defensible: B 'Perform access flap surgery at implant 3', A 'Begin supportive peri-implant care every 3 months'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says only that antibiotics do not meet the hygiene prerequisite. It leaves open whether adding them would be right once hygiene improves.",
+          "suggestion": "Add that endpoints still missed once hygiene is adequate lead to surgical therapy under the cited recommendation."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK5 (host defense) does not fit an item on sequencing treatment.",
+          "suggestion": "Retag to FK6 (disease-specific pathology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0188",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are defined by what they lack ('without surgery', 'without regenerative materials'), which points to A, the choice that has both.",
+          "suggestion": "Shorten them to 'Repeat subgingival instrumentation' and 'Open flap debridement'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for B, C and D all give the same reason, that the guideline names regenerative surgery. A student does not learn why each alternative falls short for this defect.",
+          "suggestion": "Tie each line to the case, e.g. for C, the 6 mm bleeding pocket persists even though step 2 already included instrumentation; for D, the recommendation for mandibular Class II furcations is specifically regenerative, so access alone falls short."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue ends with '(EFP S3 R3.11)'; the recommendation number is not worth memorizing.",
+          "suggestion": "End the cue at 'regenerative surgery (EFP S3)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Choice C is stated as a general truth, but it rests on older studies in which a hopeless rating wrongly predicted loss in only 19.6%-38% of cases. The cohort the explanation leans on found that most hopeless teeth were retained. C's why line says 'older studies'; the explanation never says that most hopeless teeth survived, which is the most useful clinical point in PR-2.",
+          "suggestion": "Add to the explanation: 'In that cohort most teeth rated hopeless were still present after 5 years.' Optionally start C with 'In older studies, '."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item turns on sensitivity and predictive value as much as on periodontal pathology, so FK6 alone is only a partial fit.",
+          "suggestion": "Consider FK10 (research methods and analysis) as the foundation tag or a secondary one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The findings read as contradictory: 'No interdental CAL' is followed by 'Tooth 31 distal: CAL 4 mm'. A distal site is a proximal site, and PS-2 lists the distal of a second molar as an exclusion precisely because it would otherwise count as attachment loss. The key (C) survives, but a student has to guess whether the chart is wrong.",
+          "suggestion": "Change the first finding to 'No interdental CAL except at tooth 31 distal'. Start the explanation with 'The only proximal loss, distal to tooth 31, is explained by the extraction of tooth 32, so a case needs buccal or oral attachment loss...'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'the most tempting wrong answer uses tooth 6', but both A and D use tooth 6, and it never says why tooth 31 is out. Teeth 8 and 11 are charted as exclusions, yet no choice uses them and no text explains them.",
+          "suggestion": "Name the pair ('teeth 6 and 22'), and add one sentence: tooth 31 (third-molar extraction), tooth 8 (vertical root fracture) and tooth 11 (toothbrush trauma) are excluded as non-periodontal."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chart mixes 'labial' (tooth 8) with 'facial' (all other teeth), and the cue uses typed '>=' signs.",
+          "suggestion": "Use 'facial' throughout, and write 'at least 3 mm' and 'at 2 or more teeth' in the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense without knowing the guideline. The chart labels tooth 15 'hopeless' and gives tooth 30 mobility 0, so 'extract the hopeless tooth, keep the other' (A) is the natural pick. D is implausible (it removes the better tooth and keeps the hopeless one), and C gives itself away with the weak reason 'to simplify later therapy'. Only B tests the rule that extraction may be considered at any step.",
+          "suggestion": "Make every choice turn on timing or on the furcation rule. For example, replace D with 'Keep both teeth through step 2, then consider extracting tooth 15 at re-evaluation', and change C to 'Consider extracting tooth 15 now and tooth 30 if its pocket persists after step 2'. Rewrite their why lines to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation applies the recommendation for furcated molars with 'residual pockets' (R3.10), but the patient is still in step 2, so her 6 mm pocket has not been shown to be residual.",
+          "suggestion": "Say 'Class II furcation involvement is no reason to extract tooth 30; if a pocket remains after step 2, the molar should receive further periodontal therapy.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'EFP' is never spelled out, and many US students will not know it.",
+          "suggestion": "Write 'European Federation of Periodontology (EFP) S3 guideline' in the stem or the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem is awkward: 'the structure renamed in 2017 from biologic width'.",
+          "suggestion": "'Which two tissues make up the supracrestal tissue attachment, formerly called biologic width?'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "This is a recall item on normal tissue structure, not on disease pathology, so FK6 is a weak fit.",
+          "suggestion": "Use FK1 (structure and function)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0198",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by elimination. A and D are the same answer (wait for a better A1C), so neither can be the single best choice; B (gum treatment replaces metformin) is absurd. That leaves C, which is also the only cautiously worded choice ('may help').",
+          "suggestion": "Keep one 'wait' choice (A) and replace B and D with believable errors, such as 'No, but treating her gums will not affect her A1C' and 'No, but only supragingival scaling until her A1C is below 7%'. Rewrite their why lines to match."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The chief complaint 'My gums swell when I chew' is not a realistic periodontitis symptom. No attachment or bone loss is given either, though the explanation treats the patient as having periodontitis.",
+          "suggestion": "Use 'My gums are swollen and bleed when I brush.' and add a finding such as 'Generalized interdental CAL 3-4 mm'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation calls an A1C under 7% 'a common care goal'. That is true, but the cited record (DM-7) does not support it.",
+          "suggestion": "Cite a fact record for the A1C goal, or drop the phrase."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK5 (host defense) does not match what is tested: the effect of periodontal treatment on a systemic disease.",
+          "suggestion": "Use FK6."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The complaint of soreness when chewing can hint at masticatory dysfunction, a stage IV complexity factor, and the findings do not rule out a need for complex rehabilitation. The remaining findings still point to stage III.",
+          "suggestion": "Change the complaint to something neutral ('My gums bleed when I floss.') or add 'no need for complex rehabilitation' to the findings."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue '<=4 = III, >=5 = IV' reads as if tooth loss alone settles the stage. A patient with 4 or fewer teeth lost can still be stage IV through complexity factors, as D's why line says.",
+          "suggestion": "'Middle-third bone loss = stage III or IV. Stage IV needs 5 or more teeth lost to periodontitis or a stage IV complexity factor.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'no bite collapse or mobility >=2' uses a typed sign and leaves out the unit.",
+          "suggestion": "'no bite collapse; no tooth with degree 2 or greater mobility'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK1 (normal structure and function) does not fit a disease-staging item; R02, the other periodontitis classification item here, uses FK6.",
+          "suggestion": "Use FK6."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

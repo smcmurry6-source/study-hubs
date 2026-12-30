@@ -6,6 +6,7 @@
 // round and four after a second (docs/boards/verify/pubh-r2, pubh-r3).
 const ADDED = '2026-12-11';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pubh-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r3)', round: 3 };
@@ -2220,7 +2221,7 @@ const items = [
    concept: "cutoff-and-roc",
    sec: "pubh-tests",
    added: "2026-12-27",
-   checked: null,
+   checked: QB03R6,
    unnamed: {"SCR-10":"The item rests on the definition of AUC (0.5 chance, 1.0 perfect, a global measure), which both sources share; the author's grade labels aren't used."}
  },
  {

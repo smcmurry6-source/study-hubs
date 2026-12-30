@@ -1,0 +1,234 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks which change 'could follow'. Read literally, option A (up to about a quarter, facial) could also follow, since a smaller loss sits inside 'up to about half'. B is still clearly the best answer because the options are framed as upper limits.",
+          "suggestion": "Ask for the limit: 'Which best describes how much ridge width can be lost, and where the loss is greater?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem names tooth 7, but EXO-12 says incisor regions resorb less than molar regions, and its 'up to about half' figure is for single-tooth extractions in general. A student who knows the regional difference could lean toward A. Human data do not make B wrong for an anterior site, so the key stands.",
+          "suggestion": "Use a molar or premolar site, or say 'after a single-tooth extraction' without a tooth number."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0162",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends with 'Trials of the gel recorded no adverse effects.' This matches Cochrane, but the DSO-4 conditions note rare fatal hypersensitivity reactions linked to intra-alveolar chlorhexidine. On its own the sentence can read as 'the gel is risk free.'",
+          "suggestion": "Add: 'but rare serious allergic reactions to chlorhexidine in a socket have been reported, so ask about chlorhexidine allergy.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 'why' for D gives moderate certainty for each product but does not say that the direct gel-versus-rinse comparison is low certainty (RR 0.74, 95% CI 0.46 to 1.20). That is the reason 'neither has proved better' is not the same as 'they are equal.'",
+          "suggestion": "Add to D or the explanation: 'the head-to-head evidence is low certainty and showed no clear difference.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation ends 'Trials of the gel recorded no adverse effects' with no qualifier. The item's own fact record (DSO-4 conditions) cautions that intra-alveolar chlorhexidine has been linked to rare fatal hypersensitivity reactions. An unqualified safety statement about placing it in a socket is incomplete, potentially unsafe teaching, and the answer doesn't need it.",
+          "suggestion": "Delete the sentence, or write: 'Trials of the gel recorded no adverse effects, but rare severe allergic reactions to chlorhexidine placed in sockets have been reported, so ask about chlorhexidine allergy first' and cite DSO-5."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D puts 'Moderate-certainty evidence supports each one' and 'the gel was not superior to rinsing' in one sentence, so the comparison reads as moderate certainty too. The record says gel versus rinse is low-certainty evidence from 2 trials.",
+          "suggestion": "Reword: 'Moderate-certainty evidence supports each one; low-certainty evidence from two trials did not show the gel to be better than rinsing.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says rinsing lowers risk 'both before and after the extraction', which can be read as each timing proven separately. The record gives the regimen as before and/or from 24 hours after extraction.",
+          "suggestion": "Reword: 'Rinsing before the extraction and/or starting 24 hours after it also probably lowers the risk.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives the gel's strength (0.2%) but not the rinse's.",
+          "suggestion": "Write 'than rinsing with 0.12% chlorhexidine', the strength used in the cited head-to-head comparison."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is the strongest alternative: the lesion is stable, soft, movable and not suspicious, and OBR-2 allows short-interval observation of innocuous lesions. The why line rules it out by persistence and lack of a diagnosis, which is adequate, but it does not say that observation would leave the two nondiagnostic biopsies unresolved.",
+          "suggestion": "Add to B: 'Two nondiagnostic biopsies call for a better sample, not more waiting.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says the papule is 'unchanged since the biopsies' but never says when the last biopsy was. A reader defending B (a short recheck of an innocuous, stable lesion with two benign reads) can't tell how long it has already been watched. C is still best because the lesion has persisted 5 months with no diagnosis.",
+          "suggestion": "Date the biopsies, e.g. 'Two prior incisional biopsies (3 months and 6 weeks ago): nonspecific changes, no diagnosis'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C says 'Excisional biopsy of the whole lesion'. 'Of the whole lesion' is redundant and defines the term for the student, which hints at why it solves the sampling problem.",
+          "suggestion": "Shorten C to 'Excisional biopsy of the lesion', parallel with D."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option phrased as a possibility ('could let') while A, B and D state a present finding, so the exception stands out by its wording.",
+          "suggestion": "State it as a condition too, e.g. 'It is sound but exposes the fracture to mouth bacteria.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C does not say the tooth is healthy, but the explanation and MFX-8 support keeping only a healthy tooth. Involvement in an already infected fracture is a reason for removal, so the missing qualifier matters slightly.",
+          "suggestion": "Put 'sound' or 'healthy' in option C, as in the rewording above."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0176",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "style",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Socket defect measures 6 mm' does not plainly say that the 6 mm is the opening into the sinus; a molar socket itself is wider than that. The size decides the answer, though the stem's 'this opening' lets the reader infer it.",
+          "suggestion": "Write 'Opening into the sinus at the socket base: about 6 mm across.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint 'Air rushed through when I rinsed' is an unusual description; patients typically report fluid coming out of the nose on rinsing, or air passing when they blow the nose.",
+          "suggestion": "Use 'Water came out of my nose when I rinsed.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "6 mm sits on the edge of a widely taught US oral surgery scheme: about 2 mm or less, no treatment beyond precautions; 2 to 6 mm, support the clot (figure-of-eight suture, with or without a hemostatic material) plus sinus precautions; 7 mm or more, flap closure. A student taught that scheme would not choose a flap for 6 mm and would find C (let the clot organize) the nearest option. B is supported by the cited reviews (over about 3 to 5 mm), but the measurement makes the item depend on which source was learned, and the cited record itself warns that thresholds differ.",
+          "suggestion": "Change the defect to 8 mm in the box, explanation and why lines for B and C, so it is past every commonly taught cutoff."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C jumps from 'under about 2 mm' to 6 mm and the explanation cites only '3 to 5 mm', so the student never learns that mid-size openings are often managed with a clot-supporting suture and sinus precautions.",
+          "suggestion": "Add a clause that cutoffs vary by source and that mid-size openings may be managed by supporting the clot, if a fact record supports it."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The why line for D implies that a lateral antrostomy is only for retrieving a displaced fragment. It is also used to clear sinus disease, which the box excludes too.",
+          "suggestion": "Reword: 'A lateral antrostomy gives access to retrieve a displaced root or treat sinus disease; neither is present here.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Early molar contacts' does not say whether they are on both sides, and nothing is said about deviation on opening. A unilateral condylar fracture (A) typically gives early contact on the injured side with deviation toward it, so this is the finding that best separates A from B. The anterior open bite still makes B the best answer.",
+          "suggestion": "Write 'Early molar contacts on both sides; anterior open bite; no deviation on opening.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Clear retromolar trigones bilaterally' is vague. The reasoning depends on the absence of bruising there.",
+          "suggestion": "Write 'No retromolar bruising on either side.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The deciding sign (premature posterior contacts with an anterior open bite in bilateral angle or condyle fractures) is in the MFX-6 claim, but none of the quotes printed under it contains that statement.",
+          "suggestion": "Add the supporting quote from the 2021 review to MFX-6."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says only that the pattern is 'described for bilateral breaks' and does not teach what a unilateral condylar fracture would look like.",
+          "suggestion": "Add: 'One broken condyle usually gives early contact on that side and deviation toward it on opening.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

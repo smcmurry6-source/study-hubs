@@ -1,0 +1,57 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "micro",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-micro-0187",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B labels itself as fungal ('like the one around fungal spores') while the stem asks about Bacillus and Geobacillus, so a student can discard it without knowing that chitin is absent from bacteria. The explanation calls it the most tempting wrong answer, which this wording weakens.",
+          "suggestion": "Shorten B to a plain structural claim, such as 'A thick outer wall built mostly of rigid chitin fibers', and leave the fungal link to the why line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes support the structure (dehydrated, cortex, protein coat) and the resistance (chemicals, extreme temperatures) separately, but none states that the structure causes the resistance, which is what the stem asks. The why lines for A (mycolic acid in mycobacteria) and B (chitin in fungi) have no cited fact either. All of these statements are correct from general microbiology knowledge.",
+          "suggestion": "Add a quote linking core dehydration and the spore layers to heat and chemical resistance, and, if the bank requires support for why lines, one each for mycolic acid and chitin."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Killing these spores therefore shows directly that a sterilizer cycle works' and the cue 'Kill it and the cycle works' slightly overstate a spore test: a negative result means something only if the matching unprocessed control grows (SM-2), and it checks the tested cycle, not every later load.",
+          "suggestion": "Soften to 'so killing them is direct evidence that the tested cycle can sterilize', and the cue to 'Kill it and the cycle passes'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key is correct, but the printed facts only partly document the rationale. SPO-4, SPO-5 and SPO-6 state separately that endospores are dehydrated, have a cortex and coat, and resist heat and chemicals; none says the dry core causes the resistance, which is what the stem asks and what why B asserts ('their resistance comes from being dry and dormant'). No printed fact supports the chitin (why A) or mycolic acid (why C) statements either. All of these are standard, accurate microbiology.",
+          "suggestion": "Add a fact record linking core dehydration (with the cortex and coat) to heat and chemical resistance, and one each for chitin in fungal cell walls and mycolic acid in mycobacterial walls."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Kill it and the cycle works' and the explanation's 'shows directly that a sterilizer cycle works' are slightly absolute: a spore test directly checks killing in the cycle tested, and does not vouch for other loads.",
+          "suggestion": "Say 'Killing these spores is direct evidence that the tested cycle worked', and end the cue with 'Spores killed = that cycle worked.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -3,6 +3,8 @@
 // (docs/boards/verify/pros-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-15';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pros-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r3)', round: 3 };
@@ -1777,7 +1779,7 @@ const items = [
    concept: "implant-vs-fpd-single-tooth",
    sec: "pros-planning",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-pros-0192',
@@ -1956,7 +1958,7 @@ const items = [
    concept: "lab-prescription",
    sec: "pros-lab",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-pros-0198',
@@ -2446,7 +2448,7 @@ const items = [
    concept: "auxiliary-features-limits",
    sec: "pros-fixed-prep",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-pros-0211',

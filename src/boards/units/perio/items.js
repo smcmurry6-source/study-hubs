@@ -8,6 +8,11 @@ const BASE = {
 };
 
 const CHECKED_ON = '2026-12-08';
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
+const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/perio-second-r1; twice if high-risk)', round: 1 };
+const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/perio-second-r2)', round: 2 };
+const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/perio-second-r3)', round: 3 };
 const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/perio-r1; not high-risk)', round: 1 };
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/perio-r1)', round: 1 };
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/perio-r2)', round: 2 };
@@ -1855,7 +1860,7 @@ const items = [
    sec: 'perio-radiographs',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND3
  },
  {
    id: 'b-perio-0188',
@@ -1900,7 +1905,7 @@ const items = [
    sec: 'perio-surgery',
    phase: 'plan',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-perio-0189',
@@ -1938,7 +1943,7 @@ const items = [
    sec: 'perio-systemic',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-perio-0190',
@@ -1971,7 +1976,7 @@ const items = [
    sec: 'perio-peri-implant',
    phase: 'fu',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-perio-0191',
@@ -1996,7 +2001,7 @@ const items = [
    sec: "perio-peri-implant",
    phase: "tx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-perio-0192',
@@ -2021,7 +2026,7 @@ const items = [
    sec: "perio-peri-implant",
    phase: "fu",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-perio-0193',
@@ -2071,7 +2076,7 @@ const items = [
    sec: 'perio-mucogingival',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND1
  },
  {
    id: 'b-perio-0194',
@@ -2095,7 +2100,7 @@ const items = [
    sec: "perio-exam",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-perio-0195',
@@ -2119,7 +2124,7 @@ const items = [
    sec: "perio-radiographs",
    phase: "dx",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-perio-0196',
@@ -2146,7 +2151,7 @@ const items = [
    sec: 'perio-staging-grading',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
  {
    id: 'b-perio-0197',
@@ -2171,7 +2176,7 @@ const items = [
    sec: "perio-prognosis",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R6
  },
  {
    id: 'b-perio-0198',
@@ -2195,7 +2200,7 @@ const items = [
    sec: "perio-systemic",
    phase: "plan",
    added: "2026-12-26",
-   checked: null
+   checked: QB03R7
  },
  {
    id: 'b-perio-0199',
@@ -2226,7 +2231,7 @@ const items = [
    sec: 'perio-prognosis',
    phase: 'dx',
    added: '2026-12-26',
-   checked: null
+   checked: SECOND2
  },
 ];
 

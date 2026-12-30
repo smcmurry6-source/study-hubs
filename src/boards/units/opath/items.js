@@ -1,6 +1,7 @@
 // Oral pathology and oral medicine (U5).
 const BASE = { lec: 'opath', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-22' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/opath-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r3)', round: 3 };
@@ -1673,7 +1674,7 @@ const items = [
    diff: 2,
    concept: "leukoplakia-risk-features",
    sec: "opath-cancer",
-   checked: null,
+   checked: QB03R6,
    unnamed: {"OPM-6":"The tongue, above all its lateral border, is a high-risk site in the meta-analysis and in older teaching; the disputed floor of mouth and lips are not options."}
  },
  {
@@ -2351,7 +2352,7 @@ const items = [
    concept: "sjogren-lymphoma",
    sec: "opath-salivary",
    added: "2026-12-27",
-   checked: null,
+   checked: QB03R6,
    unnamed: {"SGL-6":"The options are 0.5, 5, 20 and 50 percent, so every published estimate near 5 to 10 percent points to the same option."}
  },
  {
@@ -2457,7 +2458,7 @@ const items = [
    type: "mcq",
    ov: {"inbde":"DoD2018/CG2026"},
    added: "2026-12-28",
-   checked: null,
+   checked: QB03R6,
    pbox: {"patient":"Female, 58 years old","cc":"\"This corner spot won't go away.\" (3 months)","hx":["Hypertension; lisinopril 10 mg daily","Smokes half a pack of cigarettes daily","No drug allergies"],"findings":["Left commissure at the first visit: red-and-white plaque that did not wipe off","PAS smear at the first visit: Candida hyphae","Now, 3 weeks after completing antifungal treatment: a uniform white plaque remains","No sharp tooth or denture near it; no cervical lymphadenopathy"]},
    stem: "What is the most appropriate next step?",
    choices: ["Obtain a biopsy of the remaining plaque","Prescribe a second antifungal course","Remove the plaque by laser ablation","Advise quitting and recheck in 6 months"],

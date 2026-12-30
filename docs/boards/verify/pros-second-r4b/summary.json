@@ -1,0 +1,63 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says only that added height doesn't address the taper. Longer walls would still add some retention, so a student who chose C could feel the option was dismissed rather than answered; it loses because the height is already adequate and the taper is the parameter out of range.",
+          "suggestion": "Reword C's why: 'Longer walls would add some retention, but at 5.0 mm they already pass the 4 mm molar minimum; the taper is what is out of range, and a subgingival margin is harder to finish and keep clean.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Fractured distolingual cusp on an existing amalgam restoration' reads as if the cusp belongs to the restoration, and it doesn't name the tooth.",
+          "suggestion": "Use 'Distolingual cusp of tooth 19 fractured next to an existing amalgam restoration'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D are word-for-word twins except for 'patient's' and 'dentist's', which points test-takers to that pair, and B is easy to rule out because it acts only after the crown is delivered. The item can largely be answered by common sense.",
+          "suggestion": "Make B a closer near miss, such as 'Notify the dentist on the day the work is sent out', and change its why line to say that notice is not consent."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK3 (physics and chemistry of materials and technologies) doesn't fit well: the item tests a professional duty between laboratory and dentist, not a material property.",
+          "suggestion": "Consider FK9 (behavioral sciences, ethics and jurisprudence)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
