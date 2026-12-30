@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · General pathology, first batch (QB-10-01)
 
-Thirteen new general pathology questions, 1,881 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
+Thirteen new general pathology questions, 1,894 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
 No key was wrong. Two that the setup gave away were rewritten after the audit. 5 helpers. The first batch of the gpath chain; next is QB-10-02. [Report](bank/reports/QB-10.md).
+
+### 2026-12-30 · Pharmacology, first batch (QB-08-01)
+
+Thirteen new pharmacology questions, 1,881 in all, which takes pharmacology to 65 of the 149 planned: pain relievers, quitting smoking, drugs to avoid in older adults, an old penicillin label and diarrhea after clindamycin.
+None was dropped and no answer key was wrong. 6 helpers. Next in the pharm chain is QB-08-02. [Report](bank/reports/QB-08.md).
 
 ### 2026-12-30 · Linked case B (QB-23-B)
 

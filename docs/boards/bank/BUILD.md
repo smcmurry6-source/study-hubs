@@ -213,6 +213,7 @@ and move answers off the middle of its number scales.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
   histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
+  *December 30, 2026 (QB-08-01).* [Thirteen added](reports/QB-08.md): 65 of 149. **Next: QB-08-02**, [from here](reports/QB-08.md#for-the-next-session-qb-08-02).
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
