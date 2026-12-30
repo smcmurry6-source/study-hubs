@@ -24,17 +24,17 @@ TIPS: [
 ],
 };
 WORDS.RIDES = {
-gumwood: ['Headlamp on, and very small', 'Past the gumline', 'Lanterns below'],
-enamel: ['Headlamp on, and very small', 'Through the ice', 'Snow on the chimneys'],
-canals: ['Headlamp on, and very small', 'Down behind the brickwork', 'You can hear the water'],
-bridgeworks: ['Headlamp on, and very small', 'Down through the girders', 'Something’s ticking'],
-papilla: ['Headlamp on, and very small', 'Into the soft ground', 'Mind the mushrooms'],
-echo: ['Headlamp on, and very small', 'Down where it’s dark', 'Say hello, and wait'],
-redline: ['Headlamp on, and very small', 'Mind the gap', 'The platform’s warm'],
-fair: ['Headlamp on, and very small', 'Under the big top', 'You can smell the popcorn'],
-finale: ['Headlamp on, and very small', 'Down through the dust', 'It’s very quiet'],
+gumwood: ['Headlamp on, and very small', 'Past the gumline', 'Lanterns below', 'Up past the gumline'],
+enamel: ['Headlamp on, and very small', 'Through the ice', 'Snow on the chimneys', 'Up through the ice'],
+canals: ['Headlamp on, and very small', 'Down behind the brickwork', 'You can hear the water', 'Up behind the brickwork'],
+bridgeworks: ['Headlamp on, and very small', 'Down through the girders', 'Something’s ticking', 'Up through the girders'],
+papilla: ['Headlamp on, and very small', 'Into the soft ground', 'Mind the mushrooms', 'Out of the soft ground'],
+echo: ['Headlamp on, and very small', 'Down where it’s dark', 'Say hello, and wait', 'Up out of the dark'],
+redline: ['Headlamp on, and very small', 'Mind the gap', 'The platform’s warm', 'All change, going up'],
+fair: ['Headlamp on, and very small', 'Under the big top', 'You can smell the popcorn', 'Out from the big top'],
+finale: ['Headlamp on, and very small', 'Down through the dust', 'It’s very quiet', 'Up through the dust'],
 };
-WORDS.UP = { won: ['Everyone’s waving', 'Up past the lanterns', 'Somebody left a light on'], lost: ['Up you come', 'There’s always tomorrow', 'Somebody left a light on'] };
+WORDS.UP = { won: ['Everyone’s waving', 'Somebody left a light on'], lost: ['There’s always tomorrow', 'Somebody left a light on'] };
 module.exports = WORDS;
 });
 def("data/seasons.js", function(module, require){
@@ -166,7 +166,7 @@ const news = ({ who, story }) => [who.rule, story && who.nights[story - 1] && ['
 const back = ({ who, name, clear, home: e }) => [[name, clear && who.clear || (!e.won ? 'They’re still down there. They’ll keep.' : who.better ? who.better + '.' : 'It’s quieter down there tonight.')], ['Tonight', `You earned $${e.pay.total}${e.won ? '.' : ' for trying, and it’s yours to keep.'}`]];
 const been = new Set();
 module.exports = function trip(el, url, o) {
-let said = 0, hidden; const covered = new Promise(f => { hidden = f; }), box = document.createElement('div'), way1 = o.id + !!o.home, there = o.name.replace(/^The /, 'the '), id = LANDS[o.id] ? o.id : 'gumwood', lines = o.home ? UP[o.home.won ? 'won' : 'lost'] : RIDES[id]; el.append(box);
+let said = 0, hidden; const covered = new Promise(f => { hidden = f; }), box = document.createElement('div'), way1 = o.id + !!o.home, there = o.name.replace(/^The /, 'the '), id = LANDS[o.id] ? o.id : 'gumwood', [wave, light] = UP[o.home && o.home.won ? 'won' : 'lost'], lines = o.home ? [wave, RIDES[id][3], light] : RIDES[id]; el.append(box);
 const words = { STEPS: { start: [.05, lines[0]], script: [.3], in: [.9] }, HERE: o.home ? 'Home' : 'Here we are', TIPS: (o.home ? back : news)(o) };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, t = window.BoardsPocketLoad(box, url, { cls: `is-trip ${o.home ? 'is-home' : ''}`, name: (o.home ? 'The Practice' : o.name).split(' '), over: o.home ? `Home from ${there}` : o.back ? 'Back down to' : 'Down to', say: o.home ? `Going home from ${there}` : `Going down to ${there}`, words, fade: o.home,
 scene: async cv => { const place = picture(url(`trip-${id}.webp`)), tim = await picture(url('trip.webp')), img = o.home || calm ? await place : place; let once = 0; const s = scene(cv, calm, id, !!o.home, img, tim, (now, way, up) => {

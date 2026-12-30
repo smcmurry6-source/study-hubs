@@ -117,7 +117,7 @@ const been = new Set();
 
 module.exports = function trip(el, url, o) {
   /* said: which of its lines is up, by how far he is */
-  let said = 0, hidden; const covered = new Promise(f => { hidden = f; }), box = document.createElement('div'), way1 = o.id + !!o.home, there = o.name.replace(/^The /, 'the '), id = LANDS[o.id] ? o.id : 'gumwood', lines = o.home ? UP[o.home.won ? 'won' : 'lost'] : RIDES[id]; el.append(box);
+  let said = 0, hidden; const covered = new Promise(f => { hidden = f; }), box = document.createElement('div'), way1 = o.id + !!o.home, there = o.name.replace(/^The /, 'the '), id = LANDS[o.id] ? o.id : 'gumwood', [wave, light] = UP[o.home && o.home.won ? 'won' : 'lost'], lines = o.home ? [wave, RIDES[id][3], light] : RIDES[id]; el.append(box);
   const words = { STEPS: { start: [.05, lines[0]], script: [.3], in: [.9] }, HERE: o.home ? 'Home' : 'Here we are', TIPS: (o.home ? back : news)(o) };
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, t = window.BoardsPocketLoad(box, url, { cls: `is-trip ${o.home ? 'is-home' : ''}`, name: (o.home ? 'The Practice' : o.name).split(' '), over: o.home ? `Home from ${there}` : o.back ? 'Back down to' : 'Down to', say: o.home ? `Going home from ${there}` : `Going down to ${there}`, words, fade: o.home,
     scene: async cv => { const place = picture(url(`trip-${id}.webp`)), tim = await picture(url('trip.webp')), img = o.home || calm ? await place : place; let once = 0; const s = scene(cv, calm, id, !!o.home, img, tim, (now, way, up) => {

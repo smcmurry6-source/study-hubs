@@ -258,6 +258,6 @@ test('a friend always has something to say by the fire, whatever the night\u2019
 test('every region, and the last night, has a ride of its own: its walls, its words and its picture', () => {
   const { LANDS } = require(path.join(root, 'src/boards/pocket/trip.js')), { RIDES, UP } = data('loading.js'), ids = [...REGIONS.map(r => r.id), 'finale'];
   eq(keys(LANDS).sort(), [...ids].sort()); eq(keys(RIDES).sort(), [...ids].sort());
-  for (const id of ids) { eq(RIDES[id].length, 3); RIDES[id].forEach(t => ok(t.length > 5 && t.length < 30, t)); ok(fs.statSync(path.join(root, `hubs/boards/game/trip-${id}.webp`)).size < 120e3, id); }
-  eq(new Set(ids.map(id => RIDES[id][2])).size, ids.length); for (const l of Object.values(UP)) eq(l.length, 3);
+  for (const id of ids) { eq(RIDES[id].length, 4); RIDES[id].forEach(t => ok(t.length > 5 && t.length < 30, t)); ok(fs.statSync(path.join(root, `hubs/boards/game/trip-${id}.webp`)).size < 120e3, id); }
+  for (const k of [2, 3]) eq(new Set(ids.map(id => RIDES[id][k])).size, ids.length); for (const l of Object.values(UP)) eq(l.length, 2);
 });
