@@ -1543,6 +1543,11 @@
    "cites": [
     {
      "src": "dm-narcan",
+     "loc": "Quick Start Guide, Step 3",
+     "quote": "CALL 911 immediately after giving the"
+    },
+    {
+     "src": "dm-narcan",
      "loc": "Quick Start Guide, Steps 3-4",
      "quote": "WAIT 2-3 minutes after the"
     },

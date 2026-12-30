@@ -3244,6 +3244,508 @@
    ],
    "topic": "c-difficile",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "TOB-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An e-cigarette that FDA has authorized may be sold to adults as a tobacco product. That is not FDA approval, and it does not mean the product is safe. A product marketed to help people quit smoking would be reviewed by FDA's drug center. Long periods of using both cigarettes and e-cigarettes can harm health as much as, or more than, cigarettes alone; the health benefit needs a complete switch.",
+   "conditions": "Some e-cigarettes have been authorized for sale since 2021: do not say none may be sold.",
+   "cites": [
+    {
+     "src": "fda-juul-authorization",
+     "loc": "Announcement",
+     "quote": "it does not mean these tobacco products are safe, nor are they “FDA approved.”"
+    },
+    {
+     "src": "fda-relative-risks",
+     "loc": "E-cigarettes",
+     "quote": "it is important that they switch completely from cigarettes to e-cigarettes to get the full health benefit"
+    },
+    {
+     "src": "fda-relative-risks",
+     "loc": "E-cigarettes",
+     "quote": "Long periods of dual use of cigarettes and e-cigarettes can result in harms to health similar to, or in addition to, the harms from exclusive use of cigarettes"
+    },
+    {
+     "src": "fda-ends",
+     "loc": "Regulation",
+     "quote": "marketed as a product to help people quit smoking) are regulated by FDA’s Center for Drug Evaluation and Research (CDER)"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "tobacco-cessation",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "TOB-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "USPSTF (2021): the evidence is insufficient to weigh the benefits and harms of e-cigarettes for quitting; direct patients to interventions with proven effectiveness and established safety, meaning behavioral counseling and FDA-approved medicine (nicotine replacement, bupropion SR, varenicline). A 2025 Cochrane review found high-certainty evidence that nicotine e-cigarettes raise quit rates more than nicotine replacement.",
+   "conditions": "The two sources point different ways on effectiveness: never key that e-cigarettes do not help people quit. Key only their approval status, dual use, or what the USPSTF recommends.",
+   "cites": [
+    {
+     "src": "uspstf-tobacco-2021",
+     "loc": "Recommendation",
+     "quote": "The USPSTF recommends that clinicians direct patients who use tobacco to other tobacco cessation interventions with proven effectiveness and established safety"
+    },
+    {
+     "src": "uspstf-tobacco-2021",
+     "loc": "Pharmacotherapy",
+     "quote": "FDA-approved pharmacotherapy for cessation includes nicotine replacement therapy, bupropion sustained-release, and varenicline"
+    },
+    {
+     "src": "cochrane-ecig-2025",
+     "loc": "Conclusions",
+     "quote": "There is high-certainty evidence that ECs with nicotine increase quit rates compared to NRT"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "tobacco-cessation",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "TOB-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Varenicline's boxed warning on psychiatric effects was removed on December 16, 2016, after the EAGLES trial (8,144 smokers, half with a psychiatric disorder) found no significant increase in neuropsychiatric events against placebo or nicotine patch. The label still carries a warning: watch for changes in mood or behavior, and stop the drug and call if they appear. Varenicline did better than placebo, patch and bupropion for abstinence.",
+   "conditions": "EAGLES enrolled people whose psychiatric illness was stable. Events were more frequent in the psychiatric cohort in every treatment group.",
+   "cites": [
+    {
+     "src": "varenicline-boxed-2019",
+     "loc": "Introduction",
+     "quote": "Varenicline’s boxed warning was removed on December 16, 2016"
+    },
+    {
+     "src": "eagles-2016",
+     "loc": "Interpretation",
+     "quote": "The study did not show a significant increase in neuropsychiatric adverse events attributable to varenicline or bupropion relative to nicotine patch or placebo"
+    },
+    {
+     "src": "eagles-2016",
+     "loc": "Interpretation",
+     "quote": "Varenicline was more effective than placebo, nicotine patch, and bupropion in helping smokers achieve abstinence"
+    },
+    {
+     "src": "dm-varenicline",
+     "loc": "5.1",
+     "quote": "Observe patients for the occurrence of neuropsychiatric adverse events"
+    },
+    {
+     "src": "dm-varenicline",
+     "loc": "5.1",
+     "quote": "the patient should stop taking varenicline tablets and contact a healthcare provider immediately if agitation, depressed mood, or changes in behavi"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "tobacco-cessation",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SU-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA on a patient who is intoxicated with cannabis: signs include tachycardia, anxiety and paranoia. Epinephrine can be dangerous, and the ability to give informed consent may be diminished, so the dentist may postpone nonemergency treatment for at least 24 hours. The acute effects are reported to fade within 2 to 3 hours.",
+   "conditions": "The ADA page says \"may consider\". Use only for nonemergency care, and name the ADA in a stem that turns on 24 hours.",
+   "cites": [
+    {
+     "src": "ada-cannabis",
+     "loc": "Dental care implications",
+     "quote": "diminished ability to provide informed consent, the dentist may consider refusing to treat a cannabis-intoxicated patient 98 or postponing non-emergency treatment for at least 24 hours"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Dental care implications",
+     "quote": "Effects of acute intoxication effects are reported to subside within 2 to 3 hours"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Dental care implications",
+     "quote": "there may be legal implications regarding validity of informed consent with intoxicated patients, especially with irreversible procedures like extractions"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SU-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA on suspected methamphetamine use: take a thorough dental and medical history, express concern about the dental findings, be cautious with vasoconstrictors, sedatives, nitrous oxide and opioids, and be ready to refer a receptive patient for help. CDC (2022): ask patients about drug and alcohol use, and discuss it in a nonjudgmental manner, avoiding stigmatizing language.",
+   "conditions": "CDC's \"nonjudgmental\" line is about discussing unexpected drug-test results; the principle is the same.",
+   "cites": [
+    {
+     "src": "ada-meth",
+     "loc": "Dental care",
+     "quote": "Express concern regarding the dental findings"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Dental care",
+     "quote": "Be cautious when administering local anesthetics with a vasoconstrictor, sedatives or general anesthesia, nitrous oxide, or when prescribing narcotics"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 8",
+     "quote": "Clinicians should ask patients about their drug and alcohol use"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 10",
+     "quote": "in a nonjudgmental manner, avoiding use of potentially stigmatizing language"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Disposing of leftover medicine (FDA): a take-back site or a prepaid mail-back envelope is best. When neither is available, flush a medicine that is on FDA's flush list; it holds drugs sought for misuse that can kill with one dose, including any product with hydrocodone, oxycodone, morphine, methadone, fentanyl or buprenorphine. Medicines not on the list go in the household trash, mixed with something unappealing such as used coffee grounds, in a closed container.",
+   "conditions": "Flush only when a take-back option is not readily available: the stem must say so.",
+   "cites": [
+    {
+     "src": "fda-flush-list",
+     "loc": "Take-back first",
+     "quote": "The best way to dispose of most types* of unused or expired medicines (both prescription and over-the-counter) is to immediately use a take-back option"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "If you don’t have a drug take-back location near you or if drug mail-back envelopes are not available to you, check the FDA’s Flush List to see if your medicine is on the list"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "Any drug that contains the word “hydrocodone” or “benzhydrocodone”"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "Any drug that contains the word “oxycodone”"
+    },
+    {
+     "src": "fda-dispose-unused",
+     "loc": "Household trash",
+     "quote": "almost all medicines, except those on the FDA flush list, can be thrown into your household trash"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioids",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-25",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Naloxone 4 mg nasal spray was approved for sale without a prescription in March 2023. Naloxone rapidly reverses an opioid overdose. CDC advises discussing safe storage, disposal and having naloxone available with anyone taking opioids, and teaching household members about overdose.",
+   "conditions": "Giving the spray and calling 911 is EM-3.",
+   "cites": [
+    {
+     "src": "fda-otc-naloxone-2023",
+     "loc": "Announcement",
+     "quote": "the first naloxone product approved for use without a prescription"
+    },
+    {
+     "src": "fda-otc-naloxone-2023",
+     "loc": "Announcement",
+     "quote": "Naloxone is a medication that rapidly reverses the effects of opioid overdose"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 1",
+     "quote": "Discuss storage of opioids in a secure and preferably locked location, options for safe disposal of unused opioids"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 4",
+     "quote": "offer naloxone and overdose prevention education to both the patient and the patient’s household members"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioids",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "CDC (2022): don't dismiss a patient because of opioid use disorder. A clinician who can't provide medication treatment should arrange for a specialist who does, and offer naloxone for overdose reversal.",
+   "conditions": "Use with OPI-8 (detoxification alone is not recommended).",
+   "cites": [
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 12",
+     "quote": "Clinicians should not dismiss patients from their practice because of opioid use"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 12",
+     "quote": "Clinicians unable to provide treatment themselves should arrange for patients with opioid use disorder to receive care from a substance use disorder treatment specialist"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 5",
+     "quote": "offered evidence-based medication treatment (see Recommendation 12) and naloxone for opioid overdose reversal"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioids",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AB-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Changing dentists' antibiotic prescribing (2025 systematic review, three randomized trials): audit with personalized feedback and an individual behavior-change message works (high-certainty evidence). Sending out a guideline alone was ineffective, and the evidence for in-person education was low-certainty. CDC's Core Elements of Outpatient Antibiotic Stewardship include tracking and reporting.",
+   "cites": [
+    {
+     "src": "dental-stewardship-sr-2025",
+     "loc": "Results",
+     "quote": "There was high‐certainty evidence that audit and personalised feedback with individualised behaviour change messages can be effective"
+    },
+    {
+     "src": "dental-stewardship-sr-2025",
+     "loc": "Results",
+     "quote": "Guideline dissemination alone was ineffective"
+    },
+    {
+     "src": "dental-stewardship-sr-2025",
+     "loc": "Results",
+     "quote": "Evidence for in‐person education was low‐certainty"
+    },
+    {
+     "src": "cdc-core-elements-2026",
+     "loc": "Introduction",
+     "quote": "The 2016 guidance outlined four elements: Commitment , Action for Policy and Practice , Tracking and Reporting , and Education and Expertise"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-stewardship",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-11",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Ibuprofen with low-dose aspirin (81 mg, immediate release): ibuprofen 400 mg taken 2 hours before aspirin weakened aspirin's effect on platelets. Taken once a day 2 hours after aspirin, it did not; taken with it, or 15 or 30 minutes after, it did. With enteric-coated aspirin the effect was weakened even when ibuprofen came 2 hours later (three doses a day). Ibuprofen blocks aspirin's irreversible platelet inhibition; acetaminophen does not.",
+   "conditions": "Key a gap of 2 hours, not 30 minutes: an older FDA notice says 30 minutes, and the label says that isn't enough. One dose a day only: the label reports some loss in some people with three doses a day. Don't use someone with a stent or recent heart attack, who should avoid NSAIDs (RX-7).",
+   "cites": [
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacodynamics",
+     "quote": "administered 2 hours prior to immediate- release aspirin (81 mg) for 6 days, showed an interaction with the antiplatelet activity of aspirin"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacodynamics",
+     "quote": "was administered 2 hours after (but not concomitantly, 15 min, or 30 min after) the immediate-release aspirin dose"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacodynamics",
+     "quote": "healthy subjects were administered enteric-coated aspirin 81 mg once daily for 6 days and ibuprofen 400 mg three times daily (2, 7 and 12 h post-aspirin dose) for 6 days, there was an interaction with the antiplatelet activity"
+    },
+    {
+     "src": "ibuprofen-aspirin-2001",
+     "loc": "Conclusions",
+     "quote": "The concomitant administration of ibuprofen but not rofecoxib, acetaminophen, or diclofenac antagonizes the irreversible platelet inhibition induced by aspirin"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Ibuprofen for mild to moderate pain: 400 mg every 4 to 6 hours. In controlled analgesic trials, doses above 400 mg were no more effective than 400 mg, although absorption stays proportional to dose up to 800 mg.",
+   "conditions": "For pain relief only: higher daily doses are used for inflammation in arthritis.",
+   "cites": [
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Dosage",
+     "quote": "In controlled analgesic clinical trials, doses of ibuprofen tablets greater than 400 mg were no more effective than the 400 mg dose"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacokinetics",
+     "quote": "With single doses up to 800 mg, a linear relationship exists between amount of drug administered and the integrated area under the serum drug concentration vs time curve"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Lithium with NSAIDs: ibuprofen and other NSAIDs, COX-2 inhibitors included, raise lithium levels by lowering its renal clearance, and lithium toxicity has resulted. Toxic levels (1.5 mEq/L and up) sit close to the therapeutic range (0.8 to 1.2). Early signs are diarrhea, vomiting, drowsiness, muscle weakness and lack of coordination, then ataxia, blurred vision and giddiness; a fine hand tremor and mild thirst are common side effects early in treatment. A coarse tremor, ataxia and confusion are signs of intoxication. A patient with early toxic signs stops lithium and the physician is told, because stopping it suddenly can bring back mania or depression.",
+   "conditions": "The label says to monitor lithium closely with an NSAID, not that the pair is contraindicated. Don't key a serum level by itself.",
+   "cites": [
+    {
+     "src": "dm-lithium-er",
+     "loc": "Drug interactions",
+     "quote": "In some cases, lithium toxicity has resulted from interactions between a NSAID and lithium"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Drug interactions",
+     "quote": "including the selective cyclooxygenase-2 (COX-2) inhibitors, have the same effect"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Drug interactions",
+     "quote": "Ibuprofen produced an elevation of plasma lithium levels and a reduction in renal lithium clearance"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Warnings",
+     "quote": "The toxic concentrations for lithium (≥1.5 mEq/L) are close to the therapeutic range (0.8 to 1.2 mEq/L)"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Adverse reactions",
+     "quote": "Diarrhea, vomiting, drowsiness, muscular weakness, and lack of coordination may be early signs of lithium intoxication"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Overdosage",
+     "quote": "to watch for early toxic symptoms and to discontinue the drug and inform the physician should they occur"
+    },
+    {
+     "src": "lithium-kidney-2026",
+     "loc": "Clinical use",
+     "quote": "symptoms of intoxication—including coarse tremor, ataxia, confusion"
+    },
+    {
+     "src": "lithium-kidney-2026",
+     "loc": "Stopping lithium",
+     "quote": "abrupt lithium withdrawal may precipitate mania, mixed affective relapse, depressive relapse"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GER-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "2023 AGS Beers Criteria: NSAIDs raise the risk of gastrointestinal bleeding, peptic ulcer and acute kidney injury in older adults, and are listed to avoid when creatinine clearance is under 30 mL/min.",
+   "conditions": "The kidney-injury wording sits in the indomethacin and ketorolac row.",
+   "cites": [
+    {
+     "src": "ags-beers-2023",
+     "loc": "Table 2, Pain medications",
+     "quote": "Increased risk of GI bleeding/peptic ulcer disease and acute kidney injury in older adults"
+    },
+    {
+     "src": "ags-beers-2023",
+     "loc": "What changed",
+     "quote": "the use of NSAIDs by patients with a CrCl <30 mL/min was moved from Table 3 to Table 6"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "older-adults",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EV-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dietary supplements (US): FDA does not approve them, or generally their claims, before sale. A structure or function claim (\"supports healthy gums\") needs the disclaimer that FDA has not evaluated it, and the maker must notify FDA within 30 days after first marketing it. A label may not claim to diagnose, treat, cure or prevent a disease; only drugs may.",
+   "conditions": "A new dietary ingredient (not sold before 1994) does need safety data sent to FDA first: use a long-sold ingredient such as vitamin C in a stem.",
+   "cites": [
+    {
+     "src": "fda-supplements-qa",
+     "loc": "Approval",
+     "quote": "FDA does not have the authority to approve dietary supplements before they are marketed"
+    },
+    {
+     "src": "fda-supplements-qa",
+     "loc": "Claims",
+     "quote": "FDA generally does not approve dietary supplement claims or other labeling before use"
+    },
+    {
+     "src": "cfr-21-101-93",
+     "loc": "(a)(1)",
+     "quote": "No later than 30 days after the first marketing of a dietary supplement that bears one of the statements"
+    },
+    {
+     "src": "cfr-21-101-93",
+     "loc": "(c)(1)",
+     "quote": "This statement has not been evaluated by the Food and Drug Administration"
+    },
+    {
+     "src": "nccih-supplements",
+     "loc": "Claims",
+     "quote": "cannot claim that the product can diagnose, treat, cure, mitigate, or prevent any disease; claims like these are only permitted for drugs"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-claims",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ACE inhibitors with NSAIDs: in patients who are elderly, volume-depleted (including those on a diuretic) or have reduced kidney function, the pair can worsen kidney function and cause acute kidney failure, usually reversible. NSAIDs can also weaken the blood pressure effect.",
+   "conditions": "The label says to monitor kidney function, not that the pair is contraindicated.",
+   "cites": [
+    {
+     "src": "dm-lisinopril",
+     "loc": "7.3",
+     "quote": "coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "7.3",
+     "quote": "The antihypertensive effect of ACE inhibitors, including lisinopril, may be attenuated by NSAIDs"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
   }
  ]
 }
