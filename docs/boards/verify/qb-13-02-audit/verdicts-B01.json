@@ -1,0 +1,100 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem specifies 'every digital impression' and 'her own compliance.' Only A includes both all scans and this dentist. B drops most scans, C changes the measure, and D changes the dentist. A reader can match the quantifiers without understanding an audit.",
+        "suggestion": "Give counts of complete and incomplete scans among accepted and remade crowns. Ask for the compliance rate and use alternative denominators and the remake rate as distractors."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks for the 'minimum' after describing an accepted coverage arrangement. B alone preserves that arrangement. A, C and D all add personal work for the traveling dentist, including in-person examinations during the trip.",
+        "suggestion": "Ask which plan meets Code 4.B before any arrangements have been made. Offer comparable plans that vary whether a colleague has accepted coverage and whether the plan covers all patients of record."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem names the one assessed procedure and asks for a match. The choices form a two-by-two grid in which 'delayed' rules out both fresh sockets and 'without augmentation' rules out both grafts. C follows from paraphrasing the stem without judging the dentist's professional limits.",
+        "suggestion": "Give one proposed immediate placement and ask which additional evidence would best support undertaking it independently. Compare evidence of operative competence with plausible alternatives such as restorative experience, surgical observation and simulated training."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and B imply that the dentist restored implants in fresh sockets. The stem says only that the implants were placed at extraction. Restoration could have occurred after healing.",
+        "suggestion": "Use 'restoring implants that were placed at extraction' in the explanation and describe B as experience restoring immediately placed implants."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for C predicts that other assistants will remain reluctant. The case gives no observation of their response to the new arrangement.",
+        "suggestion": "Say that routing questions through one assistant does little to address the dentist's response to direct questions from the rest of the team."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D effectively says that the relevant authority permits this exact person to do this exact task under these conditions. A substitutes another profession, B substitutes another state and C says nothing about the task. The answer is built into the wording even without knowing Code 2.C.",
+        "suggestion": "Provide the current state's scope and supervision rule in the stem and ask which of four work arrangements complies. Keep the same worker and jurisdiction throughout and vary qualification, prescription and supervision."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem explicitly rules out safe treatment with coaching, eliminating C and making D's opinion insufficient. B asks the patient to accept that danger. A is the only option offering safe hands-on care, so the student need not know the ADA referral standard.",
+        "suggestion": "Describe a dentist who can perform the procedure but whose patient could benefit from a specialist's experience. Ask when consultation is indicated under 2.B, contrasting the expected benefit to the patient with thresholds such as a failed attempt or inability to proceed."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

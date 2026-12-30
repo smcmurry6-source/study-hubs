@@ -208,7 +208,8 @@ and move answers off the middle of its number scales.
 - [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
   - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
-    QB-13-02 starts at `b-prof-0228`. Rerun the prof map and reserve at least 39 of the remaining 45 for Practice and Profession.
+  - [x] 2026-12-30 · [QB-13-02](reports/QB-13.md). 9 added (7 CC39–56). Now 107/143 standalones.
+    QB-13-03 starts at `b-prof-0238`. Rerun the prof map and reserve at least 32 of the remaining 36 for Practice and Profession.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
@@ -235,6 +236,7 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
+  *December 30, 2026 (QB-15-01).* [Twelve added](reports/QB-15.md), text only: 70 of 151. **Next in this chain: QB-15-02**, [from here](reports/QB-15.md#for-the-next-session-qb-15-02).
 - [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or

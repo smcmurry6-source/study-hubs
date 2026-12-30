@@ -1,0 +1,192 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "All four options open with the same sentence, 'I can see you're hurting.' It adds reading time and separates nothing.",
+    "suggestion": "Move the acknowledgment into the stem ('After acknowledging his pain, which explanation is best?') and leave only the differing sentence in each option."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation applies the masking figures to 'sore teeth' two hours after the dose. The trial (EN-127) measured one hour only, in vital teeth with symptomatic irreversible pulpitis and symptomatic apical periodontitis. This patient's teeth have a normal, brief cold response.",
+    "suggestion": "Write: 'In one small blinded trial, one hour after that dose, tenderness to percussion was hidden in about a quarter of affected vital teeth and tenderness to palpation in 40%.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Today's normal results can't be trusted yet' also takes in the painless cotton-roll bite test, but the fact record says trials disagree on whether bite tests are masked.",
+    "suggestion": "Limit the claim to percussion and palpation, and add that the retest should include biting on one cusp at a time, since a crack is still possible."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C gives only the untreated canal as the reason the dark area stays. Even after good treatment, a 5 mm area would not fill in on a radiograph within three weeks, so the student misses the timing point.",
+    "suggestion": "Add to why C: 'Even then, it takes months to show on a radiograph.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The item sets a 6 mm spongy-bone area against a 3 mm cortical one, but the cited record compares location only, not size against location, and notes that some spongy-bone lesions do show. A 6 mm area nearly fills the space between the plates at a lower molar, so it would often touch them.",
+    "suggestion": "Make option C 5 mm and option D 6 mm (the key is still larger than B), or say in C 'not reaching either cortical plate'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Tongue-side' and 'cheek-side cortical plate' are lay terms in a question for dental students; the exam uses lingual and buccal.",
+    "suggestion": "Use 'lingual cortical plate' and 'buccal cortical plate' in the options and why lines."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK10 (research methods) is the main tag, but the item tests how a radiograph forms an image of dense and spongy bone. No study data has to be interpreted.",
+    "suggestion": "Make FK3 the main tag and drop FK10 or make it secondary."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "This is an informed-consent item, but the explanation and why D leave out the main trade-off in the item's own fact record: root canal treatment is still the reference treatment, the similar results came from 'carefully selected' teeth, and the cost model found root canal treatment keeps the tooth somewhat longer. A student could learn that the two are interchangeable for any tooth with irreversible pulpitis.",
+    "suggestion": "Add to the explanation: 'These were carefully selected teeth, and a root canal is still the reference treatment, so he should hear that too and know he may need one later.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Options A, B and C all speak against the treatment the dentist is already offering. D is the only favorable option and the only hedged one ('In trials so far'), so a test-wise student can pick it without knowing the evidence.",
+    "suggestion": "Replace one distractor with an overly favorable claim, such as 'It lasts longer than a root canal, because the roots stay alive.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and why D rely on '93% of root-filled teeth' surviving at four to five years. It is in the EN-109 claim, but the quotes printed under that record cover only success rates, so the figure can't be checked from the quotes.",
+    "suggestion": "Add the survival row of the source's Table 3 as a quote on EN-109."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The memory cue turns one Scottish guideline into a general rule: 'On apixaban, a flap changes the morning dose.' It names neither SDCEP nor the physician. It also conflicts with the item's other cited record (AC-3): the ADA page advises no change for most dental procedures, and the European list it cites puts periodontal surgery and implant placement among those not necessarily needing interruption. A US student who remembers the cue could change a dose without the physician or miss a US-style question.",
+    "suggestion": "Reword the cue: 'SDCEP: only the higher-risk (flap) procedure misses the morning apixaban. In the US, ask the physician first.' Add to the explanation that the ADA expects no change for most dental procedures."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says to miss the morning dose but not that the drug is restarted the same day. For a patient with atrial fibrillation, leaving that out could suggest a longer stop.",
+    "suggestion": "Add that only that one dose is missed and the evening dose is taken as advised once bleeding is controlled, with a cited SDCEP quote for the restart."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK6 (pathology) doesn't fit; the item tests managing an anticoagulant.",
+    "suggestion": "Use FK8 (pharmacology) as the main tag."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem doesn't say the patient is a healthy (immunocompetent) adult, but the ADA recommendation behind the key is limited to immunocompetent adults.",
+    "suggestion": "Start the stem 'A healthy adult with irreversible pulpitis...'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "R10 repeats R01's scenario (irreversible pulpitis, two-day wait, no swelling or fever) and decision. Seen together, either item gives away 'don't prescribe' for the other.",
+    "suggestion": "Keep them apart in any drill or mock, or change the clinical setting of one."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box is not consistent on timing: the complaint is a broken tooth with '(4 days)', but gum has already grown over the broken edge, which takes weeks.",
+    "suggestion": "Change the complaint to 'My tooth broke a while back, and now cold makes it ache.' (4 days)."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation cites one bench study in which the current stopped pacing. The EN-128 record notes a 2010 bench study that found no change with its electrosurgical unit, and the explanation doesn't say results differ.",
+    "suggestion": "Add: 'Bench results vary by device, but the ADA lists electrosurgery as having the highest potential for interference.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK1 (normal structure and function) doesn't fit an item about electromagnetic interference from dental devices.",
+    "suggestion": "Use FK3 (physics and chemistry of technologies and materials) as the main tag."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option C says 'Straight roots, each about 28 mm long.' A lower first molar is about 21 mm long in all, with roots of about 14 mm. Roots of 28 mm would make the tooth about 35 mm long, beyond the reach of standard 21 to 31 mm files. Read as written, C is an extreme finding and a defensible reason to refer, not a middle-grade one.",
+    "suggestion": "Give a crown-to-tip length: 'Straight canals, about 26 mm from cusp to root tip.' Check in the source whether its 25 to 30 mm band is canal (working) length or root length, and match why C and the EN-129 claim to it."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says only 'a 2024 expert consensus'. US students are likely to take this for the AAE difficulty form, but it is a consensus of Chinese experts and the AAE form was not read.",
+    "suggestion": "Say 'A 2024 consensus of Chinese experts' in the explanation."
+   }
+  ]
+ }
+]

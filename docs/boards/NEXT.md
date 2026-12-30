@@ -214,7 +214,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-p
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
-Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0201`. Case 0007 again includes 0129 with two new decisions. For Sam's
+Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0217` (0201 to 0204 went to the pilot, 0205 to 0216 to [QB-15-01](bank/reports/QB-15.md)). Case 0007 again includes 0129 with two new decisions. For Sam's
 spot check, look at 0173 (EN-28 supports localization only), 0174 (EN-49 is a case report)
 and 0176 (hemostasis, no fixed cutoff). Review the bite-test wording in 0173, the distinction
 between seal and coverage in 0136 and the material tag on 0177. Keep EN-37 and EN-89 out
@@ -263,9 +263,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-[QB-13-01](bank/reports/QB-13.md) supersedes the second-question draft count. Prof has 98 standalones and 21 case questions, none pending.
-For Sam's sample, review 0103 on assent, the cognitive level of
-0112, the distinction between capacity and competence in 0113 and access to care in 0175.
+[QB-13-02](bank/reports/QB-13.md) brings prof to 107 standalones and 21 case questions, none pending. See the report for QB-13-03.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
 
