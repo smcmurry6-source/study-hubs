@@ -74,7 +74,7 @@ Every change is checked against these. If a feature breaks one, the feature goes
 **The start.** Timmy graduates, gets a letter with a key in it, and opens the door of his own practice: a boarded-up wreck.
 You learn by spending his last dollar to get it working, then the headlamp lights by itself, and it is your first night.
 
-**Night (10 to 15 minutes, 14 to 18 questions).** Pick a patient. Follow a branching path of six stops down through their
+**Night (10 to 15 minutes, 14 to 18 questions).** Pick a patient. Follow a lantern-lit path of six stops down through their
 mouth: small fights, a tough one, a camp, a peddler, a strange encounter, then a boss. After each fight, pick one of three new
 instruments. Tough germs drop charms. By the boss you have a build that never existed before. Then the pay, and home.
 

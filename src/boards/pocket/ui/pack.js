@@ -54,7 +54,7 @@ const tonight = n => [n.mood && MOODS[n.mood].name + (n.family ? `: ${FAMILIES[n
 /* and in the bag: who's along, and what the Depth adds */
 const along = n => `${n.helper ? `<h3>Along with you</h3><p class="dp-lead"><b>${esc(GERM.of(n.helper.id).name)}.</b> ${esc(does(n.helper.id, n.helper.nights))}${n.mood === 'friends' ? ' Double that tonight.' : ''}</p>` : ''}${n.depth ? `<h3>Depth ${n.depth}</h3><ol class="dp-all">${lines(n.depth)}</ol>` : ''}`;
 /* what it says by the fire: the last one once you've had ten nights */
-function fireside(n) { const { id, nights } = n.helper, l = PALS[id] || EVERYONE; return nights >= 10 ? l[3 - (n.seed + nights) % 2] : l[(n.seed + nights) % 3]; }
+function fireside(n) { const { id, nights } = n.helper, l = PALS[id] || EVERYONE; return nights >= 10 ? l[3 - ((n.seed >>> 0) + nights) % 2] : l[((n.seed >>> 0) + nights) % 3]; }
 
 /* what the night did for them: before and after are { id: nights together }, from the save. deep: the hardest Depth cleared there with this kit, before tonight */
 function grew(W, n, before, after, deep) {

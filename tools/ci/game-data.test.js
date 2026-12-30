@@ -252,3 +252,6 @@ test('the harbor fund: everything has somewhere to stand, a picture, and words f
   for (const k in TOWN) { const [name, who, ask, thanks] = WORDS[k], t = TOWN[k]; ok(/^[A-Z]/.test(name) && name.length <= 30, name); ok(who === 'rosa' || REGULARS[who] || (STAFF || {})[who], who); line(ask, k, 90); line(thanks, k, 90); ok(t.at.length === 3 && t.put.length, k); for (const [n, x, z] of t.put) { ok(['tree', 'bush'].includes(n) || sprites.has(n) || sets.includes(n), `${k}: ${n}`); ok(x > -300 && x < 900 && z > 40 && z < 600, `${k}: ${n} is in the picture`); } }
   ok(MENDS.length >= 12 && new Set(MENDS).size === MENDS.length); MENDS.forEach(t => line(t, 'a repair', 80));
 });
+test('a friend always has something to say by the fire, whatever the night\u2019s seed: it goes below zero about half the time', () => {
+  const { fireside } = require(path.join(root, 'src/boards/pocket/ui/pack.js')); for (const id of ['gingi', 'nobody']) for (let seed = -40; seed < 40; seed++) for (let nights = 0; nights < 13; nights++) assert.ok(fireside({ seed, helper: { id, nights } }).length > 3, `${id}, night ${nights}, seed ${seed}`);
+});
