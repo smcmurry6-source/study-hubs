@@ -3794,7 +3794,8 @@ async function quiet(){save.mark('q:' + R);setPhase('act');const said=await W.qu
 const NEXT={camp:'A place to rest',peddler:'The peddler',encounter:'Someone to meet'};
 async function onward(k){
 const go=window.BoardsPocketTrip&&window.BoardsPocketTrip.onward;if(!go||W.calm)return null;const s=n.path.stops[n.at][n.way],id=n.fight&&n.fight.foes[0]?n.fight.foes[0].id:'',G=id&&GERM.of(id),still=(name,f,o)=>{try{return W.still(name,f,{...o,canvas:true,tag:'on' +(o&&o.map||'')});}catch(e){return null;}},r=W.sprite('timA'),foe=G?foes(id,s.kind):null;
-const T1=go(page.el,url,{id:R,name:NAME(),say:G?s.kind==='boss'?`${G.name}, at the bottom`:G.name +(n.fight.foes.length>1?', and not alone':''):NEXT[s.kind]||'Further down',at:n.at,of:n.path.stops.length,run:r?[9,10,11,12,13,14].map(f=>still('timA',f)):[],foot:r?r.f[9].slice(4):[0,0],foe,car:!!k,pace:W.pace});page.say(`Walking on through ${NAME()}.`);await T1.walked;return T1;
+const T1=go(page.el,url,{id:R,name:NAME(),say:G?s.kind==='boss'?`${G.name}, at the bottom`:G.name +(n.fight.foes.length>1?', and not alone':''):NEXT[s.kind]||'Further down',at:n.at,of:n.path.stops.length,run:r?[9,10,11,12,13,14].map(f=>still('timA',f)):[],foot:r?r.f[9].slice(4):[0,0],foe,car:!!k,pace:W.pace});page.say(`Walking on through ${NAME()}.`);
+const cover=setTimeout(()=>W.veil(true),300);await T1.walked;clearTimeout(cover);W.veil(false);return T1;
 function foes(id,kind){const L=W.look(id),big=kind!=='germ',f=still(big?L.sheet||'gerS':L.small||'baby',0,{map:L.map});if(!f)return null;const c=document.createElement('canvas'),q=c.getContext('2d');c.width=f.width;c.height=f.height;q.drawImage(f,0,0);q.globalCompositeOperation='source-atop';q.globalAlpha=.5;q.fillStyle='#0a0720';q.fillRect(0,0,c.width,c.height);return c;}
 }
 function did(name='tap',i){sound.play(name,i);settle();if(n.flowers&&!['fight','camp','peddler','encounter'].includes(n.stage)){W.bloom();sound.play('bloom',0,.15);}}

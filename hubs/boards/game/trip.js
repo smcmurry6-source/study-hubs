@@ -34,7 +34,7 @@ low = big(6, 31, false); near = big(5, 77, true); return true;
 }
 const strip = (pic, x, y) => { x = ((x % 700) + 700) % 700; for (let a = -x; a < W; a += 700) ctx.drawImage(pic, Math.round(a), Math.round(y)); };
 function draw(now) {
-if (!size()) return; const dt = last ? Math.min(.1, (now - last) / 1000) * fast * (o.pace || 1) : 0; last = now; t += dt; const q = clamp(t / long, 0, 1), k = q < .8 ? q * 1.12 : lerp(.896, 1, 1 - (1 - (q - .8) / .2) ** 2), walk = k * FAR;
+if (!size()) return; const dt = last ? Math.min(.6, (now - last) / 1000) * fast * (o.pace || 1) : 0; last = now; t += dt; const q = clamp(t / long, 0, 1), k = q < .8 ? q * 1.12 : lerp(.896, 1, 1 - (1 - (q - .8) / .2) ** 2), walk = k * FAR;
 const room = Math.max(0, WIDE - W - FAR), from = room * clamp((o.at - 1) / Math.max(1, o.of - 1), 0, 1), cam = from + walk, top = H > W ? Math.round((H - HIGH) * .46) : Math.round(H * .68) - GROUND, foot = top + GROUND + 9, me = Math.round(W * .42 - 20 + k * 26);
 ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.fillStyle = '#0a0720'; ctx.fillRect(0, 0, W, H); if (img) ctx.drawImage(img, -Math.round(cam), top);
 for (const [a, b, up] of [[top - 1, 60, 1], [top + HIGH - 70, 71, 0]]) { const g = ctx.createLinearGradient(0, a, 0, a + b); g.addColorStop(up ? 0 : 1, '#0a0720'); g.addColorStop(up ? 1 : 0, '#0a072000'); ctx.fillStyle = g; ctx.fillRect(0, a, W, b); }
