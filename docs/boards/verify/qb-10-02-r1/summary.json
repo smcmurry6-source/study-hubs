@@ -1,0 +1,386 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0170",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (vessels in spasm) and C (blood moves too slowly through the skin) are both peripheral cyanosis mechanisms, and spasm causes slow flow, so a student can drop both at once without weighing the tongue.",
+          "suggestion": "Optional: replace A with a different kind of mechanism, for example 'A pigment is staining his skin and gums'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (slow flow through the skin) and D (spasm of the finger vessels) are two versions of the same peripheral mechanism, so a student can drop both together, which leaves two options.",
+          "suggestion": "Replace one with a different idea, e.g. 'A dye or stain has colored his skin and tongue'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that brings in the prescriber, which test-wise students pick by habit; A, B and D are all solo decisions by the patient.",
+          "suggestion": "Optional: end one distractor with a prescriber step, for example D 'Stop it tonight, and call the prescriber this week: it can cause a cleft'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only the key brings in the prescriber, so a test-wise student can pick A as the usual 'ask the prescriber' answer without knowing about clefts or withdrawal seizures.",
+          "suggestion": "Add the prescriber to a wrong option, e.g. C: 'Stop it tonight, and tell the prescriber at her next visit.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's advice that he be seen before he goes on with basketball is sound, but nothing in GGD-7 as printed mentions exercise or sports.",
+          "suggestion": "Add a quote on activity limits to the fact record, or leave the sentence as uncited clinical advice."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem 'Which test should his physician be asked about first?' is awkward and leaves unclear who is asking.",
+          "suggestion": "Use 'Which test is most important to request first through his physician?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The why line for D, 'a stretched aorta is what could kill him,' is blunt for a 14-year-old's case.",
+          "suggestion": "Use 'and the most dangerous complication is a stretched aorta that tears.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0168",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A says 'the valve was covered at the cleaning'. 'Covered' is clinic slang for antibiotic prophylaxis and may confuse a reader.",
+          "suggestion": "'Recheck her in one week, since she took amoxicillin before the cleaning'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B says a dose before the cleaning does not guarantee protection, and the explanation says it lowers the risk. Neither printed record states either point: IE-2 only lists who gets prophylaxis. The clinical content is right.",
+          "suggestion": "Cite a record that covers how well prophylaxis works, or limit the line to 'three weeks of fever with this valve cannot wait.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why-line C states as fact that 'His inherited enzyme is slow', but NEO-17's own condition says not everyone who flushes has the variant. His ancestry and both parents flushing make it very likely, not proven.",
+          "suggestion": "'He very likely inherited the slow enzyme, so acetaldehyde builds up each time he drinks.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-13 (a general list of carcinogens) adds nothing to the key or any why line.",
+          "suggestion": "Drop NEO-13 from this item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0167",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'these two HIV results', but the CD4 count is an immune cell count, and the box lists four results, so the reader has to work out which two are meant.",
+          "suggestion": "'What do his viral load and CD4 count mean when read together?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0173",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'She needs an ECG before her next visit', which reads as if today's treatment can go ahead. She is frightened of needles, and GGD-8 lists strong emotion as a trigger of the rhythm problem being suspected. It also says nothing about swimming, the setting in which another faint could drown her.",
+          "suggestion": "Replace the sentence with: 'Put off today's elective treatment, have a physician see her promptly for an ECG, and have her stay out of the pool until then.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation's only action is 'She needs an ECG before her next visit.' That sets no urgency and can be read as going ahead with today's treatment, needle included, in a frightened girl with fainting while swimming, fainting at a loud noise and a sudden death in the family. Strong emotion is itself a trigger in the cited record (GGD-8), so the wording is unsafe.",
+          "suggestion": "Say 'Put off today's elective treatment and have her seen by a physician promptly for an ECG; she should not swim until she has been checked.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0171",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why-line D says herpes 'starts as a cluster of small blisters and heals', and the explanation dismisses infection because he has no blisters. In a patient on tacrolimus and mycophenolate, herpes can be atypical: one crusted sore or ulcer that lasts weeks to months with no blisters seen. The line teaches the healthy-patient pattern for exactly the patient it does not fit. B is still the best answer, because tissue separates the two.",
+          "suggestion": "Why D: 'On transplant drugs, herpes can linger and look unusual, so it is possible. But treating it by guesswork could delay finding a cancer; the tissue sample can show either one.' Adjust the explanation's last sentence to match."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports the why lines about yeast at the corners of the mouth (A) or the course of herpes (D).",
+          "suggestion": "Cite a candidiasis and a herpes record."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D rejects herpes because it 'starts as a cluster of small blisters and heals.' That holds in a healthy person but not in this patient: with tacrolimus and mycophenolate, herpes simplex can be a chronic, crusted or ulcerated lesion that lasts for weeks to months with no blisters seen. The line teaches the wrong rule for transplant patients. The key still stands, because only tissue can separate the two.",
+          "suggestion": "Rewrite D's line, e.g. 'Herpes usually starts as a cluster of small blisters. In a transplant patient it can linger and look unusual, so treating on a guess could delay a cancer diagnosis; the biopsy would show either one.' Adjust the explanation's sentence on infection to match."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The box has a child still on amoxicillin on day 9 although the tooth was taken out on day 1. ADA guidance favors short courses (3 to 7 days, stopping soon after symptoms resolve) and definitive treatment over antibiotics, so the box shows overuse without comment.",
+          "suggestion": "Add to the explanation: 'With the tooth out, he probably did not need nine days of it.' Or make it 'Finished seven days of amoxicillin two days ago' and drop 'Stop the drug'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "HYS-9 describes immune complex serum sickness, while GIM-6 says not to tie this drug reaction to immune complexes. The item rightly does not, so HYS-9 supports nothing here.",
+          "suggestion": "Drop HYS-9."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The box has a child on day 9 of amoxicillin after the infected tooth was removed on day 1, with no comment. ADA guidance favors short courses (3 to 7 days, stopped soon after symptoms resolve), so the long course may read as normal practice.",
+          "suggestion": "Add a clause to the explanation that the course was longer than he needed once the tooth was out, or give a non-dental reason for the 10-day course."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B says 'early' anaphylactic reaction, which clashes with day 9 on its face and makes the option easy to discard.",
+          "suggestion": "Use 'An anaphylactic reaction'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "HYS-9 describes classic immune complex serum sickness, while GIM-6 says not to tie this drug reaction to immune complexes. The item does not use the mechanism, so HYS-9 supports nothing here.",
+          "suggestion": "Drop HYS-9 from the item's citations."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Which specialist should see her first?' implies a fixed order. In practice her pediatrician, or an endocrinologist for her height, might come first; neither is offered, so A is still the best choice.",
+          "suggestion": "'Which of these referrals matters most now?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The ferritin value undercuts the item. GBC-7 says that in active inflammation iron deficiency may be considered when transferrin saturation is under 20% OR ferritin is under 100 ng/mL. Her ferritin is 62, so by the cited guideline it already points to iron deficiency. The item instead teaches that 62 tells you nothing until a second test is done, and the explanation never mentions the 100 cutoff.",
+          "suggestion": "Raise the ferritin to about 130 ng/mL, still 'reported as normal', so transferrin saturation is truly needed. Or keep 62 and add to the explanation that with active inflammation a ferritin under 100 already raises suspicion, and that the guideline suggests both tests together."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation presents transferrin saturation as the test that settles iron deficiency ('shows how much iron is really in circulation'). It is also low in anemia of inflammation alone, which active Crohn disease can cause, sometimes with small cells. The explanation never names that competing cause, so a student may take a low result as proof of iron deficiency.",
+          "suggestion": "Add: 'Inflammation alone can also lower it, so her physician reads it together with the ferritin and her history.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (methylmalonic acid) and C (vitamin B12) both test for B12 deficiency and fall to the same fact, small red cells, so the item works as a two-option choice between B and D.",
+          "suggestion": "Replace A with a test for another cause, for example 'Reticulocyte count' with a why line that it shows how hard the marrow is working, not why the cells are small."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports the thalassemia reasoning (small cells, normal ferritin, lifelong) that rules out B, the option called most tempting.",
+          "suggestion": "Add a thalassemia record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0178",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item asks for triage and referral before any dental treatment, but its phase tag is 'tx'. R01, a similar send-to-a-physician item, is tagged 'plan'.",
+          "suggestion": "Tag both the same way."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0177",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says outbreaks 'have started this way even when staff changed the lancet every time'. The printed quotes say only that barrel contamination 'can result in blood exposure' despite a new lancet; none reports an outbreak in which every lancet was changed.",
+          "suggestion": "'Hepatitis B can spread this way even when the lancet is changed every time', or add a quote that reports such an outbreak."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not say how the glucose meter is handled, although GIM-10 says it can carry blood too. The key alone would not make the booth safe.",
+          "suggestion": "Add to the stem: 'The meter is cleaned and disinfected between people, as its maker directs.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation states as fact that outbreaks of hepatitis B 'have started this way even when staff changed the lancet every time.' The printed quotes say only that barrel contamination 'can result in blood exposure' after a lancet change; none says the lancets were changed every time in an outbreak.",
+          "suggestion": "Use 'Hepatitis B can spread this way even when the lancet is changed every time, and shared devices have been linked to outbreaks.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

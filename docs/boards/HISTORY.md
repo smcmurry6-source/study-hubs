@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · General pathology, second batch (QB-10-02)
+
+Thirteen new general pathology questions, 1,952 in all: a blue tongue against blue fingers, a "fainter" who passed out while swimming, a crusted lip years after a transplant, a shared fingerstick pen, and topiramate in early pregnancy.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. The last read passed all nine it saw. 4 helpers. Next in this chain is QB-10-03. [Report](bank/reports/QB-10.md#qb-10-02).
+
 ### 2026-12-30 · Pharmacology, second batch (QB-08-02)
 
 Fourteen new pharmacology questions and two repeats out, 1,939 in all with the batches merged before it, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.

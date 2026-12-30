@@ -1,0 +1,25 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"A (vessels in spasm) and C (blood moves too slowly through the skin) are both peripheral cyanosis mechanisms, and spasm causes slow flow, so a student can drop both at once without weighing the tongue.","suggestion":"Optional: replace A with a different kind of mechanism, for example 'A pigment is staining his skin and gums'."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"C is the only option that brings in the prescriber, which test-wise students pick by habit; A, B and D are all solo decisions by the patient.","suggestion":"Optional: end one distractor with a prescriber step, for example D 'Stop it tonight, and call the prescriber this week: it can cause a cleft'."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The explanation's advice that he be seen before he goes on with basketball is sound, but nothing in GGD-7 as printed mentions exercise or sports.","suggestion":"Add a quote on activity limits to the fact record, or leave the sentence as uncited clinical advice."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"Option A says 'the valve was covered at the cleaning'. 'Covered' is clinic slang for antibiotic prophylaxis and may confuse a reader.","suggestion":"'Recheck her in one week, since she took amoxicillin before the cleaning'."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why-line C states as fact that 'His inherited enzyme is slow', but NEO-17's own condition says not everyone who flushes has the variant. His ancestry and both parents flushing make it very likely, not proven.","suggestion":"'He very likely inherited the slow enzyme, so acetaldehyde builds up each time he drinks.'"},
+ {"check":"citation","severity":"low","detail":"NEO-13 (a general list of carcinogens) adds nothing to the key or any why line.","suggestion":"Drop NEO-13 from this item."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The stem says 'these two HIV results', but the CD4 count is an immune cell count, and the box lists four results, so the reader has to work out which two are meant.","suggestion":"'What do his viral load and CD4 count mean when read together?'"}]},
+{"id":"R07","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"The explanation says 'She needs an ECG before her next visit', which reads as if today's treatment can go ahead. She is frightened of needles, and GGD-8 lists strong emotion as a trigger of the rhythm problem being suspected. It also says nothing about swimming, the setting in which another faint could drown her.","suggestion":"Replace the sentence with: 'Put off today's elective treatment, have a physician see her promptly for an ECG, and have her stay out of the pool until then.'"}]},
+{"id":"R08","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"Why-line D says herpes 'starts as a cluster of small blisters and heals', and the explanation dismisses infection because he has no blisters. In a patient on tacrolimus and mycophenolate, herpes can be atypical: one crusted sore or ulcer that lasts weeks to months with no blisters seen. The line teaches the healthy-patient pattern for exactly the patient it does not fit. B is still the best answer, because tissue separates the two.","suggestion":"Why D: 'On transplant drugs, herpes can linger and look unusual, so it is possible. But treating it by guesswork could delay finding a cancer; the tissue sample can show either one.' Adjust the explanation's last sentence to match."},
+ {"check":"citation","severity":"low","detail":"No cited fact supports the why lines about yeast at the corners of the mouth (A) or the course of herpes (D).","suggestion":"Cite a candidiasis and a herpes record."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"current","severity":"low","detail":"The box has a child still on amoxicillin on day 9 although the tooth was taken out on day 1. ADA guidance favors short courses (3 to 7 days, stopping soon after symptoms resolve) and definitive treatment over antibiotics, so the box shows overuse without comment.","suggestion":"Add to the explanation: 'With the tooth out, he probably did not need nine days of it.' Or make it 'Finished seven days of amoxicillin two days ago' and drop 'Stop the drug'."},
+ {"check":"citation","severity":"low","detail":"HYS-9 describes immune complex serum sickness, while GIM-6 says not to tie this drug reaction to immune complexes. The item rightly does not, so HYS-9 supports nothing here.","suggestion":"Drop HYS-9."}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Which specialist should see her first?' implies a fixed order. In practice her pediatrician, or an endocrinologist for her height, might come first; neither is offered, so A is still the best choice.","suggestion":"'Which of these referrals matters most now?'"}]}
+]
