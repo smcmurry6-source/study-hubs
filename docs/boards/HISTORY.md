@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Pharmacology, first batch (QB-08-01)
+
+Thirteen new pharmacology questions, 1,877 in all, which takes pharmacology to 65 of the 149 planned: pain relievers, quitting smoking, drugs to avoid in older adults, an old penicillin label and diarrhea after clindamycin.
+None was dropped and no answer key was wrong. 6 helpers. Next in the pharm chain is QB-08-02. [Report](bank/reports/QB-08.md).
+
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118

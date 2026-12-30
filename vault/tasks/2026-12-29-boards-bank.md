@@ -39,7 +39,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-13-02 onward. Add 45 more prof standalones, at least 39 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: case A of QB-23.)
-- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
+- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [13 of 97](../../docs/boards/bank/reports/QB-08.md).)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
@@ -87,6 +87,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-20-06 in [#809](https://github.com/smcmurry6-source/study-hubs/pull/809) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-06)): twelve oral pathology questions, 1,856 in all. QB-20 is done. Next is QB-23, case B.
 
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per subject](../../docs/boards/bank/BUILD.md#one-chain-per-subject)).
+- 2026-12-30. The pharm chain did QB-08-01 in PRLINK ([report](../../docs/boards/bank/reports/QB-08.md)): thirteen pharmacology questions, 1,877 in all. Next in its row is QB-08-02.
 
 ## Outcome
 
