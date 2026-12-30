@@ -1,0 +1,28 @@
+{
+  "kind": "unit",
+  "unit": "rad",
+  "itemsFile": "src/boards/units/rad/items.js",
+  "highRisk": [
+    "b-rad-0214",
+    "b-rad-0215",
+    "b-rad-0216",
+    "b-rad-0217",
+    "b-rad-0220",
+    "b-rad-0221"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-30"
+}

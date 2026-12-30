@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0032",
+  "file": "img-rad-0032.webp",
+  "kind": "radiograph",
+  "label": "Part of a panoramic radiograph, left side",
+  "alt": "Left side of a panoramic image. The lower first molar has fillings in its root canals. A round, mostly white area with a thin dark rim covers the ends of the roots of the lower second molar.",
+  "shows": "A cementoblastoma: a round, dense, sharply outlined mass with a thin dark rim, fused to the roots of the lower left second molar (tooth 18). The first molar in front of it (tooth 19) is root filled. The source report describes a sclerotic lesion with a low-attenuation halo, fused with the root of tooth 18 (FDI 37), and the tooth was removed with the tumor.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8171136/",
+  "figure": "Fig. 1, panel a: panoramic radiograph of the lesion at the lower left second molar",
+  "title": "Contribution of three-dimensional images in the planning of cementoblastoma resection",
+  "author": "Van Hoe S, Shaheen E, de Faria Vasconcelos K, Schoenaers J, Politis C, Jacobs R",
+  "date": "2021",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the full-size copy of the same CC BY figure; cropped to the left jaws in panel a without its letter; converted to WebP. Not enlarged.",
+  "credit": "Van Hoe S et al., CC BY 4.0",
+  "sha256": "3373d22d8674b299531a0ca464439eae61faa87b44066f180c790ba3a49219d5",
+  "width": 367,
+  "height": 253
+}

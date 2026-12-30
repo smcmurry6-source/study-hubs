@@ -9103,5 +9103,78 @@
     "url": "https://www.epa.gov/sites/default/files/2015-05/documents/fgr14-2014.pdf",
     "kind": "pdf",
     "date": "2014-11"
+  },
+  "ada-aaomr-imaging-2026": {
+    "title": "American Dental Association and American Academy of Oral and Maxillofacial Radiology patient selection for dental radiography and cone-beam computed tomography: Clinical recommendations",
+    "org": "ADA and AAOMR",
+    "citation": "J Am Dent Assoc. 2026;157(1):20-35. doi:10.1016/j.adaj.2025.10.013",
+    "url": "https://health.ri.gov/sites/g/files/xkgbur1006/files/2026-01/ADA-AAOMR-patient-selection.pdf",
+    "kind": "pdf",
+    "date": "2026-01"
+  },
+  "aaomr-shielding-2023": {
+    "title": "Patient shielding during dentomaxillofacial radiography: Recommendations from the American Academy of Oral and Maxillofacial Radiology",
+    "org": "AAOMR",
+    "citation": "Benavides E, Bhula A, Gohel A, et al. J Am Dent Assoc. 2023;154(9):826-835.e2.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37530694/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37530694&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023-09"
+  },
+  "oregon-intraoral-xray-rule": {
+    "title": "OAR 333-106-0325: Additional Requirements for Radiographic Machines: Intraoral Dental Radiographic Systems",
+    "org": "Oregon Health Authority",
+    "url": "https://oregon.public.law/rules/oar_333-106-0325",
+    "kind": "html",
+    "date": "2026"
+  },
+  "nomad-user-manual": {
+    "title": "NOMAD handheld dental x-ray unit: user manual (safety section)",
+    "org": "Aribex; hosted by Oregon State University Environmental Health and Safety",
+    "url": "https://ehs.oregonstate.edu/sites/ehs.oregonstate.edu/files/pdf/rso/vetmed-dental-nomad_manual-safety.pdf",
+    "kind": "pdf",
+    "date": "2013"
+  },
+  "opg-magnification-2017": {
+    "title": "Comparison of digital panoramic radiography versus cone beam computerized tomography for measuring alveolar bone",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Tang Z, Liu X, Chen K, et al. Head Face Med. 2017;13(1):2.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322610/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5322610&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "opg-metal-balls-2013": {
+    "title": "Accuracy of vertical height measurements on direct digital panoramic radiographs using posterior mandibular implants and metal balls as reference objects",
+    "org": "Peer-reviewed article (abstract)",
+    "citation": "Vazquez L, Nizamaldin Y, Combescure C, et al. Dentomaxillofac Radiol. 2013;42(2):20110429.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3699017/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23360688&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "sequence-tests-2024": {
+    "title": "A review of methods for the analysis of diagnostic tests performed in sequence",
+    "org": "Peer-reviewed article (Diagnostic and Prognostic Research)",
+    "citation": "Fanshawe TR, Nicholson BD, Perera R, Oke JL. Diagn Progn Res. 2024;8.",
+    "url": "https://diagnprognres.biomedcentral.com/articles/10.1186/s41512-024-00175-3",
+    "kind": "html",
+    "date": "2024-09-03"
+  },
+  "parallel-testing-osu": {
+    "title": "Diagnostic Testing in Parallel (Epidemiology and Public Health Resources)",
+    "org": "The Ohio State University College of Veterinary Medicine",
+    "url": "https://vet.osu.edu/departments-offices/extension/epidemiology-and-public-health-resources/diagnostic-testing/diagnostic-testing-parallel",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cementoblastoma-3d-2021": {
+    "title": "Contribution of three-dimensional images in the planning of cementoblastoma resection",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Van Hoe S, Shaheen E, de Faria Vasconcelos K, et al. BJR Case Rep. 2021;7(3):20200156.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8171136/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8171136&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
   }
 }
