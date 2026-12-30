@@ -1,0 +1,121 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem sends the reader to the exact spot on the second molar and stresses that it 'has never hurt', which signals hidden damage there. That makes C and D ('looks sound') easy to drop before opening the image. The image is still needed to choose between A (deep) and B (small).",
+    "suggestion": "Point less: 'Look at both teeth. What should the dentist tell the patient before the surgery is planned?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The parts disagree on how much root is lost. The explanation says 'the upper part of the back root'; D's why says 'a large part of its back root is gone'. On the image only the top of the back root is missing, and most of its length is still there.",
+    "suggestion": "In D's why, write 'Here the top of its back root is gone.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The finding tested is pressure resorption of a tooth and how deep it goes, which is pathology more than a developmental disease (FK4).",
+    "suggestion": "Consider FK6."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem gives the answer without the image. A broken tooth 9, 'nobody has found the missing part' and a cut lower lip is the standard setup for a fragment in the lip, and B is the only choice that completes that story ('One large piece of tooth; take it out and fit it to tooth 9'). A and D both say the piece isn't in the lip, and C says only chips. A student who never opens the image picks B.",
+    "suggestion": "Take out 'and nobody has found the missing part' and let the image supply it. For example: 'A 16-year-old fell off a bike an hour ago. Tooth 9 lost about a third of its crown and the lower lip is cut. This image shows only the soft tissue of the lower lip. What should be done before the lip is closed?' Then reword A and D so they don't mention looking for the piece elsewhere (for example, A: 'Scrub out the scattered gravel'; D: 'Nothing more; the lip is clear')."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A's why says gravel 'usually shows as several small, rounded bits'. No cited fact supports this, and road gravel can be angular. The size, the single piece and the match with the missing part are what decide it.",
+    "suggestion": "'Gravel would more likely show as several small bits. This is one large piece, about the size of the missing part of the tooth.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says 'Many extra teeth near the midline lie on the palate side.' It is true, but neither RXI-27 nor OSC-4 says it.",
+    "suggestion": "Add a fact record for it, or cut to 'Work out the shift instead of guessing the usual side.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'A tract that starts there points to an opening in the side of the root' leaves out the other causes in RXD-41's conditions (a side canal, resorption or a crack). A student could learn that every mid-root tract is a hole to seal, and a cracked root would not be sealed. The explanation mentions only a deep pocket.",
+    "suggestion": "Add a short line: 'Resorption, a side canal or a crack can start a tract here too, so look at the root directly before sealing.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'But bitewings miss some decay and overcall some' carries the argument against B and C, but RXQ-47 supports only the general point that agreement between imperfect tests isn't accuracy.",
+    "suggestion": "Cite a record on how accurate bitewings are for decay between teeth."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Opening the tooth is given as the reference standard with no limit. Teeth that look sound can't be opened in ordinary patients, so a student may wonder how this could be done.",
+    "suggestion": "Add 'in teeth that are already going to be opened or extracted' to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Beside the right root, bone still covers about the lower half' is true only on that root's outer side. On the side facing the furcation the dark area runs well below the halfway point, toward the tip. A careful student who follows both sides will see the mismatch, and it makes A look a little better than it should. A's why and C's why repeat the claim.",
+    "suggestion": "Say 'On the outer side of the right root, bone still covers about the lower half, and there is bone around its tip.' Match A's and C's whys and the image description."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D's 'Around the tip of one root' could be read as a separate dark area at the tip, while the stem asks how far the loss runs. It leaves out the open furcation and the loss down the side of the root.",
+    "suggestion": "'All the way around the tip of one root; test the pulp with cold'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Send the files through a secure system, not by text' is good advice, but neither cited record supports it.",
+    "suggestion": "Cite a privacy record, or drop the sentence."
+   }
+  ]
+ }
+]
