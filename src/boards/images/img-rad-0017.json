@@ -2,8 +2,8 @@
   "id": "img-rad-0017",
   "file": "img-rad-0017.webp",
   "kind": "radiograph",
-  "label": "Radiograph of the back teeth",
-  "alt": "Close view of two upper and two lower molars. A thin white line follows the chewing surfaces and the back edge of the crowns, over grayer tooth structure; bright bands show where neighboring teeth overlap, and the pulp spaces are of ordinary size.",
+  "label": "Radiograph of the right posterior teeth",
+  "alt": "Close view of upper and lower back teeth. A thin, bright white line follows the edges of each crown, over grayer tooth structure; the chewing surfaces look uneven, and the pulp spaces are of ordinary size.",
   "shows": "Hypoplastic amelogenesis imperfecta: a thin layer of enamel that is clearly more radiopaque than the dentin. Heterozygous AMBN c.76G>A, p.(Ala26Thr); family with a clear history of dominant disease.",
   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10734210/",
   "figure": "Fig. 3, panel ix: group 3 (white hypoplastic AI), G3-1, detail from a radiograph",
@@ -14,9 +14,9 @@
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "changes": "Cropped to four molars in panel ix, leaving out the panel label and the other teeth; converted to WebP.",
+  "changes": "Cropped to panel ix, leaving out the panel label; converted to WebP.",
   "credit": "Hany U et al., CC BY 4.0",
-  "sha256": "97f22f29d98e0b7542af3513db13b45e30b1de0a7ab13d1dd2339860959ce039",
-  "width": 285,
+  "sha256": "0732febb2d444cb729a4e3c3647b52f2a34ccf610117c4ebc05acecc38a69019",
+  "width": 535,
   "height": 325
 }

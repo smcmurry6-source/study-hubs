@@ -9028,15 +9028,6 @@
     "kind": "xml",
     "date": "2008"
   },
-  "radi-0017-ai-2023": {
-    "title": "Novel Ameloblastin Variants, Contrasting Amelogenesis Imperfecta Phenotypes",
-    "org": "Peer-reviewed article (PMC)",
-    "citation": "Hany U, Watson CM, Liu L, et al. J Dent Res. 2024;103(1):22-30.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10734210/",
-    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10734210&rettype=xml",
-    "kind": "xml",
-    "date": "2023"
-  },
   "amelogenesis-imperfecta-2007": {
     "title": "Amelogenesis imperfecta",
     "org": "Peer-reviewed article (PMC)",

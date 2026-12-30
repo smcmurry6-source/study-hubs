@@ -2680,25 +2680,6 @@
    "recorded": "2026-12-30"
   },
   {
-   "id": "RXI-21",
-   "topic": "img-rad-0017",
-   "claim": "These back teeth have a thin layer of enamel that is still clearly whiter than the dentin: hypoplastic amelogenesis imperfecta.",
-   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Say the teeth have looked this way since they erupted. Bright strips between teeth are overlaps: say so in the stem. The thin line is easiest to see on the two lower molars.",
-   "risk": "medium",
-   "cites": [
-    {
-     "src": "radi-0017-ai-2023",
-     "loc": "Figure 3",
-     "quote": "White hypoplastic AI reflects the presence of a thin layer of enamel on dental radiography"
-    }
-   ],
-   "units": [
-    "rad"
-   ],
-   "status": "verified",
-   "recorded": "2026-12-30"
-  },
-  {
    "id": "RXI-22",
    "topic": "img-rad-0022",
    "claim": "This child's panoramic image shows a gap in the bone of the upper left front jaw, no upper left lateral incisor, and an unerupted canine beside the gap.",

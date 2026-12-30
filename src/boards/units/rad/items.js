@@ -2267,7 +2267,7 @@ const items = [
     cue: 'Follow the outline of the root. A scooped-out edge suggests decay; a smooth edge beside a dark gap is usually just the gap.',
     refs: ['RXI-17', 'CDX-10'], unnamed: { 'CDX-10': 'No figure is used. Every source has the dentist look at and gently feel the root before treating.' }, cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
 
-  // ---------- QB-19-02: five questions that need their image, then five in words ----------
+  // ---------- QB-19-02: four questions that need their image, then five in words ----------
   { ...QB1902, id: 'b-rad-0201', img: 'img-rad-0012', phase: 'dx',
     stem: "An adult has no symptoms, and the upper central incisors respond normally to cold. This cone beam CT slice was taken to plan an implant farther back. On it, the two canine roots are about 32 mm apart, center to center. Look at the midline just behind the central incisors. What is there, and what comes next?",
     choices: [
@@ -2301,23 +2301,6 @@ const items = [
       'That fits a molar whose roots part close to the crown, like the one in front. This one shows no split that high.'],
     cue: 'Tall chamber, no waist, late split: the canal openings are deep.',
     refs: ['RXI-19', 'RXD-31'], cc: 'CC28', fk: 'FK4', cog: 3, diff: 2, concept: 'taurodont-access', sec: 'rad-lesions' },
-
-  { ...QB1902, id: 'b-rad-0204', img: 'img-rad-0017', phase: 'dx',
-    stem: "An adult's teeth have all looked this way since they erupted. Look at the outermost layer of the two lower molars and compare it with the tooth beneath. The bright bands between teeth are only overlap. How did the enamel form?",
-    choices: [
-      'A full layer formed, but it stayed soft',
-      'Too little formed, but it did harden',
-      'Too little formed, and it stayed soft',
-      'A full layer formed and hardened, over weak dentin'],
-    answer: 1,
-    ex: "The enamel is only a thin line over the chewing surfaces and down the back of the last molar, so too little was laid down. That line is still whiter than the dentin, so it holds plenty of mineral. Together these fit the hypoplastic type of amelogenesis imperfecta. If the enamel had stayed soft, it would be about as gray as the dentin. The pulp spaces look ordinary, so the dentin is not the problem.",
-    why: [
-      'A full layer would be a thick cap over the chewing surfaces. Soft enamel would also look about as gray as dentin.',
-      'Correct. The line is thin, so little enamel formed, and it is whiter than dentin, so it hardened.',
-      'The amount is right, but enamel that lacked mineral would look about as gray as the dentin, with no white line.',
-      'The line on the chewing surfaces is far too thin to be a full layer. The wide bright bands are neighboring crowns that overlap.'],
-    cue: 'Two questions for enamel on a radiograph: how thick, and how white?',
-    refs: ['RXI-21', 'RXD-33'], cc: 'CC7', fk: 'FK4', cog: 3, diff: 3, concept: 'enamel-thickness-contrast', sec: 'rad-lesions' },
 
   { ...QB1902, id: 'b-rad-0205', img: 'img-rad-0022', phase: 'plan',
     stem: "A child has a cleft through one side of the upper jawbone that has never been grafted. The unerupted canine beside it has about half of its root. The image is shown the usual way, facing the patient. What should the cleft team plan?",

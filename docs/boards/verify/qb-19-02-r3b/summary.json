@@ -1,0 +1,127 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives the 6 mm threshold as if it applied to this CBCT slice. The cited quote is about intraoral radiographs, and the same source says normal width varies a lot. The key is safe: the opening measures about 48 px against about 398 px between the canines, so about 4 mm.",
+          "suggestion": "Say 'traditionally suspected when wider than about 6 mm, though normal width varies'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option that contains the word 'normal', and the stem already says no symptoms and a normal cold response, so a test-wise student leans to C before looking.",
+          "suggestion": "Drop 'normal' from C: 'The opening of the nerve canal: no treatment is needed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem sends the student to 'the outermost layer of the two lower molars', but on the image the outermost thing over much of both chewing surfaces is a set of gray humps lying above the white line (clearest over the front half of the last molar and the front half of the molar ahead of it). They are as gray as the dentin or grayer (about 110-120 against about 140) and fairly thick. They are most likely cusps on the other side of the crown, but nothing says so. A student who follows the stem literally can read them as a soft enamel cap, which supports D (or A). The stem explains only the bright overlap bands, and the explanation never mentions the humps.",
+          "suggestion": "Add to the stem, beside the overlap note: 'The gray humps above the chewing surfaces are cusps on the far side of the tooth.' Say the same in the explanation and in the why line for D, and ask about the layer covering the dentin rather than 'the outermost layer'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The contrast is modest: the line reads about 140-154 against dentin at about 130-140, and it is fainter still down the back edge of the last molar. At phone size the back edge is hard to use as evidence that the enamel is whiter.",
+          "suggestion": "Rest the explanation on the chewing-surface line, and let students enlarge the image or show a tighter crop of the two lower molars."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The finding says 'brown groove' without saying which surface. A lower first molar also has a buccal groove, and the bitewing and sealant reasoning assumes the chewing surface.",
+          "suggestion": "Write 'brown groove on the chewing surface'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation states the duty flatly. The source is a 2008 AAOMR opinion statement that says it does not set a legal standard of care.",
+          "suggestion": "Optional: attribute it, for example 'The oral radiology academy says whoever takes the scan...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The dark space starts well below the filling, with a thick band of solid gray crown between them. A student could read that as a pulp chamber that has partly filled in and defend C. The why line for C says only that this one is a tall dark space. C is still not the best answer, because the open space below is wide and long.",
+          "suggestion": "Add to the why line for C that the space is wide and open from its roof far down the root, so there is no blockage to remove."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The late root division is very faint on the image, as the explanation admits. The answer rests on the tall chamber and the missing split, both of which are visible.",
+          "suggestion": "No change needed; keep the 'faint here' wording."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
