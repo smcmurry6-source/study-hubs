@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0041",
+  "file": "img-rad-0041.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower left first molar",
+  "alt": "Lower molar with two roots and a large white filling in the crown. Where the roots meet, just under the pulp chamber, is one smooth, round, dense white spot. Bone fills the space between the roots below it.",
+  "shows": "A smooth, round, enamel-white spot at the furcation of the lower left first molar, read as an enamel pearl. The article is about the tooth behind it and does not mention the spot, so nothing confirms it beyond the image.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13692537/",
+  "figure": "Figure 2: periapical radiograph before treatment, the first molar only",
+  "title": "Combined Endodontic Retreatment and Intentional Replantation for External Cervical Resorption: A Four-Year Follow-Up Case Report",
+  "author": "Abulhamael AM",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the first molar. Converted to grayscale WebP. Not enlarged.",
+  "credit": "Abulhamael AM, CC BY 4.0",
+  "sha256": "96245f0370d3609aaa123d2080cfabf51c5b67c752dbc09d9b4e03796114724f",
+  "width": 580,
+  "height": 940
+}

@@ -3959,6 +3959,232 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-41",
+   "topic": "A traced tract that ends partway up the root",
+   "claim": "Trace a draining tract with a gutta-percha point and take an image. A point that stops partway up a root, short of the tip, points to an opening in the side of the root there, such as a perforation. Find that opening and seal it as well as treating the canal.",
+   "conditions": "The image shows where the tract starts. A side canal, resorption or a crack can start one in the same place, so look at the root directly before sealing. In the source case the canal was treated and the opening sealed in the same course of care.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "perf-facial-2015",
+     "loc": "Case presentation",
+     "quote": "tracing the sinus tract demonstrated the origin of the coronal sinus being a large buccal midroot perforation"
+    },
+    {
+     "src": "perf-facial-2015",
+     "loc": "Case presentation",
+     "quote": "Upon direct examination of the root defect, the diagnosis of buccal root perforation was confirmed"
+    },
+    {
+     "src": "perf-post-2017",
+     "loc": "Introduction",
+     "quote": "cause formation of a sinus tract or periodontal pocket"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-42",
+   "topic": "A missing piece of tooth in the lip",
+   "claim": "When a piece of a broken tooth is missing and the lip or cheek is injured, take an image of the soft tissue to look for it. Remove a piece found there and check that it fits the broken tooth. A piece in good condition may be bonded back.",
+   "conditions": "In the source case the piece had stayed in the lip for 8 months.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table: uncomplicated crown fracture",
+     "quote": "If fragment is missing and there are soft tissue injuries, radiographs of the lip and/or cheek are indicated to search for tooth fragments and/or foreign materials"
+    },
+    {
+     "src": "lip-fragment-2019",
+     "loc": "Case presentation",
+     "quote": "The retrieved fragment was checked for approximation with the fractured tooth"
+    },
+    {
+     "src": "lip-fragment-2019",
+     "loc": "Case presentation",
+     "quote": "A nontender mass was palpable underneath the scar"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-43",
+   "topic": "Enamel pearl at a furcation",
+   "claim": "A smooth, round, very white spot on the root near a molar furcation fits an enamel pearl. It is part of the tooth, so scaling will not remove it, and it can be mistaken for calculus. Most need no treatment, but fibers do not attach to enamel, so the site is prone to attachment loss and is worth watching.",
+   "conditions": "A second image from another angle helps tell a pearl from a pulp stone. A pearl in a site that is already losing attachment may be reshaped or removed.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "enamel-pearl-2013",
+     "loc": "Discussion",
+     "quote": "may be mistaken as dental calculus"
+    },
+    {
+     "src": "enamel-pearl-2013",
+     "loc": "Discussion",
+     "quote": "The identification of enamel pearls is an incidental finding and usually requires no intervention"
+    },
+    {
+     "src": "enamel-pearl-2013",
+     "loc": "Discussion",
+     "quote": "Both enamel pearls and cervical enamel projections in furcations predispose to attachment loss"
+    },
+    {
+     "src": "enamel-pearl-2012",
+     "loc": "Introduction",
+     "quote": "radiopaque round masses"
+    }
+   ],
+   "units": [
+    "rad",
+    "perio"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-44",
+   "topic": "Bone loss that reaches a root tip",
+   "claim": "When bone loss from the gum side reaches the tip of a root, test the pulp before planning periodontal treatment, because the pulp and the periodontium may both be diseased.",
+   "conditions": "One image cannot say which disease came first.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "wws-herrera-2018",
+     "loc": "Endo-periodontal lesions",
+     "quote": "deep periodontal pockets reaching or close to the apex and negative or altered response to pulp vitality tests"
+    }
+   ],
+   "units": [
+    "rad",
+    "perio",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-27",
+   "topic": "Same lingual, opposite buccal",
+   "claim": "Take two views with the tube at different horizontal angles. An object that shifts the same way as the tube is on the tongue or palate side of the reference teeth. One that shifts against the tube is on the cheek or lip side.",
+   "conditions": "The shift is judged against teeth that show on both views.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "extra-tooth-parallax-2025",
+     "loc": "Introduction",
+     "quote": "The interpretation principle “SLOB” (Same Lingual Opposite Buccal) rule is the most commonly used one when applying the concept of parallax"
+    },
+    {
+     "src": "extra-tooth-cbct-2016",
+     "loc": "Discussion",
+     "quote": "the object is lingual if the object movement on the second radiograph is on the \"same\" direction as the source of the X-ray beam"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-28",
+   "topic": "What a cone beam DICOM file holds",
+   "claim": "The DICOM files of a cone beam scan hold the whole scanned volume, so viewer software can slice it in any direction. A picture of the screen holds one view. An STL file holds only the outer surface of what was modeled.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "cbct-files-2025",
+     "loc": "Introduction",
+     "quote": "creates a multiplanar reconstruction of the entire scanned volume allowing the visualization of data in multiple orientations"
+    },
+    {
+     "src": "adanews-dicom-2023",
+     "loc": "Article",
+     "quote": "files that can be exchanged with verifiable metadata indicating all parties are viewing the original, unaltered image"
+    },
+    {
+     "src": "stl-implant-2026",
+     "loc": "STL file format",
+     "quote": "The STL file is a representation of boundary surfaces"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-46",
+   "topic": "Checking only the positive results",
+   "claim": "If only the teeth a test marks get the reference test, the disease it missed is never counted. Sensitivity then looks too high. Checking a sample of the unmarked teeth the same way shows the misses.",
+   "conditions": "The Catalogue says the size and direction of the bias are hard to predict in general. The direction is certain only for this design, where unmarked teeth are recorded as sound.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "bias-catalog-verification",
+     "loc": "Background",
+     "quote": "partial verification , where only those with a positive test receive the reference standard"
+    },
+    {
+     "src": "bias-catalog-verification",
+     "loc": "Impact",
+     "quote": "the pooled sensitivity of FOBT without verification bias was significantly lower"
+    },
+    {
+     "src": "bias-catalog-verification",
+     "loc": "Preventive steps",
+     "quote": "perform the reference test in a random sample of study participants"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-47",
+   "topic": "Framing a question about a test",
+   "claim": "Frame a question about how well a test works as the patients, the test, the reference standard and the condition being looked for. The reference standard is the best available way to tell who has the condition. It takes the place of a comparison treatment.",
+   "conditions": "Agreement between two imperfect tests is not accuracy.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "periapical-ai-pird-2026",
+     "loc": "2.2. Eligibility Criteria",
+     "quote": "PIRD framework (Population, Index test, Reference standard, Diagnosis of interest) recommended for diagnostic test accuracy reviews"
+    },
+    {
+     "src": "reference-standard-2019",
+     "loc": "Glossary",
+     "quote": "the best available method of categorizing participants in a study of diagnostic test accuracy as having or not having a target condition"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

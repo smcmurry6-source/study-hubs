@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0042",
+  "file": "img-rad-0042.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower molars",
+  "alt": "Lower molar in the center with two roots. The space between the roots is dark. Around the left root the dark area runs all the way down and surrounds the tip. Beside the right root, bone still covers about the lower half. The tooth at the left edge has also lost bone down to its root tip.",
+  "shows": "A lower molar with bone lost through the furcation and around the tip of one root. The other root keeps bone over about its lower half.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11004587/",
+  "figure": "Figure 1: periapical radiograph of lower molars with furcation involvement",
+  "title": "Furcation Involvement in Periodontal Disease: A Narrative Review",
+  "author": "Peeran SW, Ramalingam K, Sethuraman S, Thiruneervannan M",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped at the lower edge. Converted to grayscale WebP. Not enlarged.",
+  "credit": "Peeran SW, Ramalingam K, Sethuraman S, Thiruneervannan M, CC BY 4.0",
+  "sha256": "5ff49038ce85eb1194c5f9e7894356857a6c3aad5fc83e2439c569c3379f5496",
+  "width": 750,
+  "height": 970
+}

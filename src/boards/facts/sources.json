@@ -9417,5 +9417,128 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6761787",
     "kind": "xml",
     "date": "2019"
+  },
+  "perf-facial-2015": {
+    "title": "Conservative Treatment of a Large Facial Midroot Perforation",
+    "org": "PubMed Central",
+    "citation": "Kerner S, Bronnec F. Case Rep Dent. 2015;2015:326302.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4369948/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4369948",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "perf-post-2017": {
+    "title": "Failure of Cone-Beam Computed Tomography in Detection of Fiber Post Perforation",
+    "org": "PubMed Central",
+    "citation": "Fazlyab M, Asgary S. Iran Endod J. 2017;12(3):396-400.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5527222/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5527222",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "lip-fragment-2019": {
+    "title": "Lost and found! Tooth fragment reattachment after 8 Mo of trauma",
+    "org": "PubMed Central",
+    "citation": "Mani Kakkunath S, Katta NK, Shankar Yelamanchi R, Mandava D. Clin Case Rep. 2019;7(11):2271-2273.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6878077/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6878077",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "enamel-pearl-2013": {
+    "title": "Enamel pearl on an unusual location associated with localized periodontal disease: A clinical report",
+    "org": "PubMed Central",
+    "citation": "Sharma S, Malhotra S, Baliga V, Hans M. J Indian Soc Periodontol. 2013;17(6):796-800.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3917214/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3917214",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "enamel-pearl-2012": {
+    "title": "Ectopic enamel pearl",
+    "org": "PubMed Central",
+    "citation": "Rathva VJ. Clin Pract. 2012;2(2):e46.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3981278/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3981278",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "extra-tooth-parallax-2025": {
+    "title": "Radiographic localization of supernumerary teeth: a narrative review",
+    "org": "PubMed Central",
+    "citation": "Mallineni SK, Anthonappa RP, Jayaraman J, King NM. Front Dent Med. 2025;6:1495025.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11847821/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11847821",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "extra-tooth-cbct-2016": {
+    "title": "Cone-beam computed tomography as a surgical guide to impacted anterior teeth",
+    "org": "PubMed Central",
+    "citation": "Jeremias F, Fragelli CMB, Mastrantonio SDS, dos Santos-Pinto L, et al. Dent Res J. 2016;13(1):85-89.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4770477/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4770477",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "cbct-files-2025": {
+    "title": "Knowledge and responsibility in CBCT practice among general and specialized Israeli dentists: a questionnaire based study",
+    "org": "PubMed Central",
+    "citation": "Abdalla-Aslan R, Almoznino G, Moskovich L, et al. BMC Oral Health. 2025;25:291.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11847327/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11847327",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "stl-implant-2026": {
+    "title": "A review of 3D printed medical implant design",
+    "org": "PubMed Central",
+    "citation": "Madan J, Witherell P, Rosen DW. 3D Print Med. 2026;12:3.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12829162/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12829162",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "periapical-ai-pird-2026": {
+    "title": "Diagnostic Performance of Artificial Intelligence for the Detection and Segmentation of Periapical Lesions on Cone-Beam Computed Tomography: A Systematic Review and Meta-Analysis",
+    "org": "PubMed Central",
+    "citation": "Howait M, Al-Habib MA. Diagnostics. 2026;16(21):3606.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13761569/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13761569",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "reference-standard-2019": {
+    "title": "Laboratory Medicine Best Practices review of nucleic acid tests for Clostridioides difficile (glossary of test accuracy terms)",
+    "org": "PubMed Central",
+    "citation": "Kraft CS, Parrott JS, Cornish NE, et al. Clin Microbiol Rev. 2019;32(3):e00032-18.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6589859/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6589859",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "iadt-fractures-ms-2020": {
+    "title": "IADT Guidelines: Fractures and Luxations of Permanent Teeth (accepted manuscript, with the treatment tables)",
+    "org": "International Association of Dental Traumatology; White Rose Research Online",
+    "citation": "Bourguignon C, Cohenca N, Lauridsen E, et al. Dent Traumatol. 2020;36(4):314-330.",
+    "url": "https://eprints.whiterose.ac.uk/id/eprint/161684/1/IADT%252520guidelines%252520-%252520Fractures%252520and%252520luxations.pdf",
+    "kind": "pdf",
+    "date": "2020"
+  },
+  "adanews-dicom-2023": {
+    "title": "Standards support capture, exchange of high-quality digital radiographs",
+    "org": "American Dental Association (ADA News)",
+    "citation": "ADA News, December 19, 2023",
+    "url": "https://adanews.ada.org/ada-news/2023/december/standards-support-capture-exchange-of-high-quality-digital-radiographs/",
+    "kind": "html",
+    "date": "2023"
+  },
+  "bias-catalog-verification": {
+    "title": "Verification bias",
+    "org": "Catalogue of Bias, University of Oxford",
+    "citation": "Catalogue of Bias Collaboration. Pluddemann A, McCall M, O'Sullivan J, Banerjee A. Verification bias. 2019.",
+    "url": "https://catalogofbias.org/biases/verification-bias/",
+    "kind": "html",
+    "date": "2019"
   }
 }
