@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Oral pathology, fourth batch (QB-20-04)
+
+Twelve new oral pathology questions, 1,833 in all: three that need their image (a lip vein, shingles on the palate, a bone cyst in a teenager) and nine in words, from reading a screening trial to a high INR after a thrush drug.
+The audit found four that common sense could answer, and all were rewritten. 15 helpers. [Report](bank/reports/QB-20.md#qb-20-04).
+
 ### 2026-12-30 · Oral pathology, third batch (QB-20-03)
 
 Eleven new oral pathology questions, 1,821 in all: two that need their photo and nine in words, on what a finding means and what to do next, from red patches and repeat biopsies to weekly methotrexate taken daily.

@@ -65,7 +65,10 @@
 "b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure, after the audit replaced the wrong choices"},
 "b-opath-0258":{"image":"img-opath-0019","reads":"helps","why":"The text says painless, a month and no injury; the ulcer itself is only in the photo","hidden":"2 of 2 right without the image, at most 66% sure, after one rewrite (77% before)"},
 "b-opath-0266":{"image":"img-opath-0020","reads":"decides","why":"That the palate has red-dotted bumps is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (78% before). Saying spots in the stem raised it to 67%, so that word came out"},
-"b-opath-0268":{"image":"img-opath-0022","reads":"decides","why":"That the patch is red is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"}
+"b-opath-0268":{"image":"img-opath-0022","reads":"decides","why":"That the patch is red is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"},
+"b-opath-0277":{"image":"img-opath-0023","reads":"decides","why":"That the bump is dark purple is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure"},
+"b-opath-0278":{"image":"img-opath-0024","reads":"decides","why":"That the sores are clustered and stop at the midline is only in the photo","hidden":"2 of 2 right without the image, at most 57% sure"},
+"b-opath-0279":{"image":"img-opath-0025","reads":"decides","why":"The dark space rising between the roots is only on the image","hidden":"2 of 2 right without the image, at most 43% sure"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
@@ -96,7 +99,6 @@
 {"row":"t-opath-112","slots":1,"brief":"QB-20","kind":"photo","instead":"A lip or palate lesion with radiating white lines"},
 {"row":"t-opath-113","slots":1,"brief":"QB-20","kind":"photo","instead":"Strawberry gums; severe leukemia gums are not a safe swap"},
 {"row":"t-opath-127","slots":1,"brief":"QB-20","kind":"photo","instead":"Biopsy-proven palatal ulcer"},
-{"row":"t-opath-106","slots":1,"brief":"QB-20","kind":"radiograph","instead":"A film with round calcifications in soft tissue, away from the salivary ducts"},
 {"row":"t-opath-118","slots":1,"brief":"QB-20","kind":"radiograph","instead":"A periapical series with even widening"},
 {"row":"t-medcx-129","slots":1,"brief":"QB-23","kind":"photo","instead":"Case B. A lesion with a drug cause the article names; gum overgrowth or a lichenoid patch both work"},
 {"row":"t-opath-134","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E. One photo has to carry both decisions; no oral cancer or red patch photo has passed yet, so a mixed red and white patch is the fallback"},
@@ -367,6 +369,13 @@
 {"row":"t-opath-122","source":"PMC10892696 f003","why":"Blurry: a blind reader was 68% sure, with bleeding or a deep infection next; caption letters look swapped"},
 {"row":"t-opath-119","source":"PMC10177791 f003","why":"Tiny panels"},
 {"row":"t-opath-096","source":"PMC13450576 fig1, PMC11551572 fig0002 and PMC12107773 Fig3","why":"The pebbly bumps can't be read at 300 px, or the panels show faces"},
-{"row":"t-opath-097","source":"PMC9952746 f001","why":"Small lettered panels"}
+{"row":"t-opath-097","source":"PMC9952746 f001","why":"Small lettered panels"},
+{"row":"t-opath-097","source":"PMC9848695 FIG1","why":"White sponge nevus, but a fresh reader called it lichen planus (65%)"},
+{"row":"t-opath-092","source":"PMC1891285 F1","why":"The enamel defect is clear; what caused it is not"},
+{"row":"t-opath-107","source":"PMC6317399 f0001; PMC5968165 F1","why":"Eruption cysts, not clearly bluish"},
+{"row":"t-opath-072","source":"PMC12152507 FIG1; PMC8760967 F2","why":"Lateral periodontal cysts beside implants or no teeth"},
+{"row":"t-opath-127","source":"PMC12664130 Fig1","why":"The coated tongue stands out more than the palate"},
+{"row":"t-opath-052","source":"PMC13659055 fig-0008","why":"Pyogenic granuloma with a good part of the face in view"},
+{"row":"t-opath-003","source":"PMC4164887 F3","why":"Snuff patch, colors too strong"}
 ]
 }
