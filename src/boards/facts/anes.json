@@ -428,7 +428,7 @@
    "id": "LA-10",
    "status": "verified",
    "risk": "high",
-   "claim": "Sulfite: dental LA cartridges with epinephrine contain a bisulfite/metabisulfite antioxidant that can cause allergic-type reactions and asthma attacks in sulfite-sensitive people. Plain mepivacaine 3% and plain prilocaine 4% contain no vasoconstrictor.",
+   "claim": "Sulfite: dental LA cartridges with epinephrine or levonordefrin contain a bisulfite/metabisulfite antioxidant that can cause allergic-type reactions and asthma attacks in sulfite-sensitive people; sulfite sensitivity is seen more often in people with asthma. Plain mepivacaine 3% is labeled sulfite free. Plain mepivacaine 3% and plain prilocaine 4% contain no vasoconstrictor.",
    "cites": [
     {
      "src": "dm-septocaine",
@@ -439,6 +439,21 @@
      "src": "dm-carbocaine",
      "loc": "Description",
      "quote": "CARBOCAINE 3% (30 mg/mL) is SULFITE FREE."
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "4 Contraindications",
+     "quote": "Products containing sulfites may cause allergic-type reactions including anaphylactic symptoms and life-threatening or less severe asthmatic episodes in certain susceptible people."
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "4 Contraindications",
+     "quote": "Sulfite sensitivity is seen more frequently in asthmatic than in non-asthmatic people"
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Warnings",
+     "quote": "also contains potassium bisulfite, a sulfite that may cause allergic-type reactions"
     }
    ],
    "units": [
@@ -716,6 +731,11 @@
      "src": "perio2000-illegal-drugs",
      "loc": "Section 6.3",
      "quote": "The average duration of action of methamphetamines is 8‐12 hours."
+    },
+    {
+     "src": "perio2000-illegal-drugs",
+     "loc": "Section 5 (cocaine), dental management",
+     "quote": "administration of peripheral vasoconstrictors (that increase blood pressure and heart rate, and/or increased rate but decreased depth of respiration), epinephrine‐containing local anesthetics or nitrous oxide analgesia may be contraindicated"
     }
    ],
    "units": [
@@ -1305,10 +1325,10 @@
   },
   {
    "id": "LA-37",
-   "status": "partial",
+   "status": "verified",
    "risk": "high",
-   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel. A negative aspiration can be a false negative, so it does not rule out an intravascular injection.",
-   "conditions": "Supported by one narrative review (Decloux and Ouanounou, Int Dent J 2021). Key only: aspirate at the injection site, visible blood suggests a vessel, and false negatives occur (a bevel against the vessel wall or a small-gauge needle). Do not key what to do after a positive aspiration (abort, reposition, reaspirate): no readable source states it. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record.",
+   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel: reposition the needle until aspiration draws no blood, and only then inject. A negative aspiration can be a false negative, so it does not rule out an intravascular injection.",
+   "conditions": "Two sources: a narrative review (Decloux and Ouanounou, Int Dent J 2021) for aspirating and for false negatives (a bevel against the vessel wall or a small-gauge needle), and the articaine label for what to do when blood returns (reposition until none returns). The label does not say how far to move the needle or whether to change a bloody cartridge: do not key either. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record.",
    "cites": [
     {
      "src": "local-anesthesia-review",
@@ -1324,6 +1344,16 @@
      "src": "local-anesthesia-review",
      "loc": "Complications / Intravascular injections",
      "quote": "there is a false negative aspiration (that is, no blood is visualised in the cartridge)"
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "5.1 Accidental intravascular injection",
+     "quote": "The needle must be repositioned until no return of blood can be elicited by aspiration."
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "5.1 Accidental intravascular injection",
+     "quote": "the absence of blood in the syringe does not guarantee that intravascular injection has been avoided"
     }
    ],
    "units": [
@@ -1331,7 +1361,7 @@
    ],
    "topic": "injection-techniques",
    "recorded": "2026-10-13",
-   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source."
+   "errata": "2026-12-06: facts round 2 verifier pass, before any item used it: claim corrected to match the source. 2026-12-06: facts round 2 re-check, before any item used it: claim corrected to match the source. 2026-12-30: the articaine label states what to do after a positive aspiration, so the record now supports it (partial to verified)."
   },
   {
    "id": "LA-38",

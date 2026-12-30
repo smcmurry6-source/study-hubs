@@ -1654,31 +1654,27 @@ const items = [
    checked: SECOND2
  },
  {
-   lec: 'opath',
-   type: 'mcq',
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   added: '2026-12-27',
+   lec: "opath",
+   type: "mcq",
+   ov: {"inbde":"DoD2018/CG2026"},
+   added: "2026-12-27",
    id: 'b-opath-0189',
-   stem: 'An evenly white leukoplakia shows no dysplasia on biopsy. In Pimenta-Barros\'s data, at which of these sites would it carry the highest risk of malignant transformation?',
+   stem: "An evenly white leukoplakia shows no dysplasia on biopsy. At which of these sites would it carry the highest risk of malignant transformation?",
    choices: ["Buccal mucosa along the occlusal plane","Lateral border of the tongue","Attached gingiva of the mandible","Midline of the hard palate"],
    answer: 1,
    fixed: false,
-   ex: 'In the 2025 Pimenta-Barros meta-analysis, leukoplakia on the tongue had the highest malignant transformation proportion of any site (12.71%), and the lateral border carried about twice the risk (RR 2.09). A plaque without dysplasia can still sit at a higher-risk site. The cheek is a tempting wrong choice, but it was not among the sites singled out for high figures.',
+   ex: "In a 2025 meta-analysis, leukoplakia on the tongue had the highest malignant transformation proportion of any site (12.71%), and the lateral border carried about twice the risk (RR 2.09). A plaque without dysplasia can still sit at a higher-risk site. The cheek is a tempting wrong choice, but it was not among the sites singled out for high figures.",
    why: ["A cheek plaque still needs follow-up, but the tongue had the highest transformation proportion of any site.","Correct. The tongue had the highest transformation proportion (12.71%), and its lateral border about doubled the risk (RR 2.09).","Gingival plaques were not the high-risk group; the tongue ranked first among sites in the pooled analysis.","The hard palate was not singled out for high risk; the tongue led, ahead of the lips and floor of the mouth."],
-   cue: 'Leukoplakia sites: the tongue, above all its lateral border, carries the most risk.',
-   refs: [
-     'OPM-6',
-     'OPM-4'
-   ],
-   cc: 'CC4',
-   fk: 'FK6',
-   cog: 3,
-   diff: 3,
-   concept: 'leukoplakia-risk-features',
-   sec: 'opath-cancer',
-   checked: null
+   cue: "Leukoplakia sites: the tongue, above all its lateral border, carries the most risk.",
+   refs: ["OPM-6","OPM-4"],
+   cc: "CC4",
+   fk: "FK6",
+   cog: 1,
+   diff: 2,
+   concept: "leukoplakia-risk-features",
+   sec: "opath-cancer",
+   checked: null,
+   unnamed: {"OPM-6":"The tongue, above all its lateral border, is a high-risk site in the meta-analysis and in older teaching; the disputed floor of mouth and lips are not options."}
  },
  {
    lec: 'opath',
@@ -2337,50 +2333,27 @@ const items = [
  },
  {
    id: 'b-opath-0205',
-   lec: 'opath',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 52 years old',
-     cc: '"How likely am I to get lymphoma?" (newly diagnosed)',
-     hx: [
-       'Sjogren disease; knee osteoarthritis',
-       'Acetaminophen as needed',
-       'No prior radiation; never smoked',
-       'No known drug allergies'
-     ],
-     findings: [
-       'BP 118/72 mmHg, pulse 68/min',
-       'Dry oral mucosa and eyes',
-       'No parotid or submandibular swelling',
-       'No palpable cervical lymph nodes'
-     ]
-   },
-   stem: 'According to a 2016 report (Medicine 2016), about what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?',
-   choices: [
-     'About 0.5%',
-     'About 5%',
-     'About 20%',
-     'About 50%'
-   ],
+   lec: "opath",
+   type: "mcq",
+   pbox: {"patient":"Female, 52 years old","cc":"\"How likely am I to get lymphoma?\" (newly diagnosed)","hx":["Sjogren disease; knee osteoarthritis","Acetaminophen as needed","No prior radiation; never smoked","No known drug allergies"],"findings":["BP 118/72 mmHg, pulse 68/min","Dry oral mucosa and eyes","No parotid or submandibular swelling","No palpable cervical lymph nodes"]},
+   stem: "About what percentage of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma?",
+   choices: ["About 0.5%","About 5%","About 20%","About 50%"],
    answer: 1,
    fixed: true,
-   ex: 'About 5% of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands. Their risk has been estimated at 7 to 19 times that of the general population, the highest among systemic autoimmune diseases. About 20% is the most tempting wrong choice, but it is roughly four times the actual share of patients.',
-   why: ["Too low; the risk is about ten times higher than this.","Correct. About 5% develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands.","Too high; this is about four times the risk in Sjogren disease.","Too high; this is about ten times the risk in Sjogren disease."],
-   cue: 'Sjogren and lymphoma: about 5% of patients; risk 7 to 19 times that of the general population.',
-   refs: [
-     'SGL-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC4',
-   fk: 'FK6',
-   cog: 2,
+   ex: "About 5% of patients with Sjogren disease develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands. Their risk has been estimated at 7 to 19 times that of the general population, the highest among systemic autoimmune diseases. About 20% is the most tempting wrong choice, but it is roughly four times the actual share of patients.",
+   why: ["Too low: the actual share of patients is about ten times this.","Correct. About 5% develop B-cell non-Hodgkin lymphoma, mostly MALT lymphoma of the salivary glands.","Too high: this is about four times the actual share of patients.","Too high: this is about ten times the actual share of patients."],
+   cue: "Sjogren and lymphoma: about 5% of patients; risk 7 to 19 times that of the general population.",
+   refs: ["SGL-6"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC4",
+   fk: "FK6",
+   cog: 1,
    diff: 2,
-   concept: 'sjogren-lymphoma',
-   sec: 'opath-salivary',
-   added: '2026-12-27',
-   checked: null
+   concept: "sjogren-lymphoma",
+   sec: "opath-salivary",
+   added: "2026-12-27",
+   checked: null,
+   unnamed: {"SGL-6":"The options are 0.5, 5, 20 and 50 percent, so every published estimate near 5 to 10 percent points to the same option."}
  },
  {
    id: 'b-opath-0206',
@@ -2481,49 +2454,26 @@ const items = [
  },
  {
    id: 'b-opath-0208',
-   lec: 'opath',
-   type: 'mcq',
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   added: '2026-12-28',
+   lec: "opath",
+   type: "mcq",
+   ov: {"inbde":"DoD2018/CG2026"},
+   added: "2026-12-28",
    checked: null,
-   pbox: {
-     patient: 'Female, 58 years old',
-     cc: `"This corner spot won't go away." (3 months)`,
-     hx: [
-       'Hypertension; takes lisinopril',
-       'Smokes half a pack daily',
-       'No sharp teeth, dentures, or drug allergies'
-     ],
-     findings: [
-       'Left commissure: adherent red-and-white plaque, non-scrapable',
-       'PAS smear positive for Candida hyphae',
-       '3 weeks post-antifungal: uniform white plaque remains',
-       'No cervical lymphadenopathy'
-     ]
-   },
-   stem: 'Based on Lu 2021, what is the most appropriate next step?',
+   pbox: {"patient":"Female, 58 years old","cc":"\"This corner spot won't go away.\" (3 months)","hx":["Hypertension; lisinopril 10 mg daily","Smokes half a pack of cigarettes daily","No drug allergies"],"findings":["Left commissure at the first visit: red-and-white plaque that did not wipe off","PAS smear at the first visit: Candida hyphae","Now, 3 weeks after antifungal treatment: a uniform white plaque remains","No sharp tooth or denture near it; no cervical lymphadenopathy"]},
+   stem: "What is the most appropriate next step?",
    choices: ["Obtain a biopsy of the remaining plaque","Repeat the Candida smear in 3 months","Remove the plaque by laser ablation","Stop smoking and reassess in 6 months"],
    answer: 0,
    fixed: false,
-   ex: 'Chronic hyperplastic candidiasis is confirmed only when hyphae are present and the plaque resolves completely with antifungals, so a remaining plaque is unexplained. A red-and-white lesion that turns uniformly white after treatment may still be a Candida-colonized potentially malignant lesion, and it needs biopsy. Stopping smoking and rechecking later is the most tempting wrong choice, but suspicious lesions are biopsied when recognized.',
-   why: ["Correct. A plaque that persists after antifungal therapy is not confirmed as candidiasis and needs histology.","Candida is a commensal, and another smear cannot show what the epithelium is doing; waiting delays diagnosis.","Ablation destroys the tissue without showing what it is, and a leukoplakia's meaning depends on the biopsy.","Stopping smoking is worthwhile, but a suspicious plaque is biopsied when recognized, not watched for months."],
+   ex: "Candida is a common commensal and can colonize a potentially malignant plaque, so finding hyphae doesn't explain a plaque that stays after antifungal treatment. A red-and-white lesion that turns uniformly white after treatment is still unexplained, and it needs a biopsy. Stopping smoking and rechecking later is the most tempting wrong choice, but suspicious lesions are biopsied when recognized.",
+   why: ["Correct. A plaque that persists after antifungal treatment is not explained by candidiasis alone and needs histology.","Candida is a commensal, and another smear cannot show what the epithelium is doing; waiting delays diagnosis.","Ablation destroys the tissue without showing what it is, and a leukoplakia's meaning depends on the biopsy.","Stopping smoking is worthwhile, but a suspicious plaque is biopsied when recognized, not watched for months."],
    cue: "Plaque still there after antifungals: biopsy it.",
-   refs: [
-     'WRL-9',
-     'WRL-8',
-     'OPM-12',
-     'OPM-3',
-     'WRL-1',
-     'OBR-2'
-   ],
-   cc: 'CC4',
-   fk: 'FK6',
+   refs: ["WRL-8","OPM-12","OPM-3","OBR-2"],
+   cc: "CC4",
+   fk: "FK6",
    cog: 3,
    diff: 3,
-   concept: 'hyperplastic-candidiasis',
-   sec: 'opath-white-red'
+   concept: "hyperplastic-candidiasis",
+   sec: "opath-white-red"
  },
  {
    id: 'b-opath-0209',

@@ -412,8 +412,8 @@
    "id": "DEV-6",
    "status": "verified",
    "risk": "medium",
-   "claim": "Lower incisor crowding often eased in longitudinal observations but sometimes increased. Removing lower primary canines can improve incisor alignment at the cost of arch length.",
-   "conditions": "No extraction recommendation or individual forecast.",
+   "claim": "Lower incisor crowding often eased in longitudinal observations from the early mixed to the permanent dentition (children first seen at ages 7 to 9, followed 4 to 6 years) but sometimes increased. In the aging skeleton, crowding and incisor rotations increase further. Removing lower primary canines can improve incisor alignment at the cost of arch length.",
+   "conditions": "No extraction recommendation or individual forecast. Name the period: the easing is for the mixed to the permanent dentition, not for adult life.",
    "cites": [
     {
      "src": "ortho-aapd",
@@ -434,6 +434,16 @@
      "src": "ortho-aapd",
      "loc": "p. 505, Tooth size/arch length discrepancy",
      "quote": "this comes at the expense of a statistically significant loss in arch length"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Tooth size/arch length discrepancy",
+     "quote": "from the early mixed to the permanent dentition in children beginning between ages 7 and 9 over a 4-to-6-year period demonstrated mandibular incisor crowding tended to decrease over time"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "p. 505, Tooth size/arch length discrepancy",
+     "quote": "Growth of the aging skeleton causes further crowding and incisor rotations."
     }
    ],
    "units": [

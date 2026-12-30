@@ -38,6 +38,11 @@ drug-influenced enlargement. Pharmacokinetics basics are `PK-3` onward in `pharm
 | `errata` | Corrections made after recording, with the date. |
 | `recorded` | Date first recorded. |
 
+**When a stem needn't name the paper.** The reviewers fail a stem that quotes an author ("Based on Pickrell's review"), because students can't know the paper.
+Name a body students know (ADA, CDC, AAPD, Cochrane) when the answer depends on it. For a paper, keep the name out of the stem only when every source in the
+record gives the same key, and say why in the item: `unnamed: { "OAC-3": "6 mm is past every cutoff in the record." }`. The lint then warns instead of
+failing. If the sources would give different keys, change the numbers or drop the item (QB-03, 2026-12-30).
+
 ## Rules
 
 - **Quotes are exact.** Copy them from the source text (`node tools/boards/check-quotes.mjs --grep <src> '<regex>'`

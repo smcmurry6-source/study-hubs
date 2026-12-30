@@ -1758,40 +1758,25 @@ const items = [
  },
  {
    id: 'b-pros-0191',
-   lec: 'pros',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 47 years old',
-     cc: '"How long will each replacement last?" (4 months)',
-     hx: [
-       'Mild asthma; albuterol inhaler as needed',
-       'Mandibular left first molar extracted for fracture'
-     ],
-     findings: [
-       'BP 120/74 mm Hg; healed molar site',
-       'Adjacent teeth carry small occlusal amalgams'
-     ]
-   },
-   stem: 'Based on the systematic review by Pjetursson and Sailer, what should she be told about 5-year survival of an implant crown compared with a tooth-supported bridge?',
-   choices: ["It is similar or higher for the implant crown, though problems can still occur","It is similar or higher for the implant crown, and surviving means problem-free","It is clearly higher for the bridge, though problems can still occur","It is clearly higher for the bridge, and surviving means problem-free"],
+   lec: "pros",
+   type: "mcq",
+   pbox: {"patient":"Female, 47 years old","cc":"\"How long will each replacement last?\" (4 months)","hx":["Mild asthma; albuterol inhaler as needed","Mandibular left first molar extracted for fracture"],"findings":["BP 120/74 mm Hg; healed molar site","Adjacent teeth carry small occlusal amalgams"]},
+   stem: "She reads that one systematic review put 5-year survival of implant crowns at about 98%, and another put tooth-supported bridges at about 94%. What do these figures tell her?",
+   choices: ["Most of both types were still in place, with or without problems","Most of both types went the 5 years without needing any repair","Implant crowns had fewer complications than bridges over 5 years","Bridges should be expected to fail soon after the first 5 years"],
    answer: 0,
    fixed: false,
-   ex: 'Systematic reviews report 5-year survival of 98.3% for metal-ceramic implant single crowns and 94.4% for multiple-unit tooth-supported FDPs. Survival means the prosthesis is still in place, not that it has been free of complications. The most tempting wrong answer reads survival as problem-free service.',
-   why: ["Correct. Five-year survival is at least as high for implant crowns, and a surviving restoration may still have had complications.","The comparison is right, but survival counts restorations still in place, not ones free of problems.","The reviews do not show the tooth-supported bridge clearly outperforming the implant crown.","Both parts are wrong: the bridge does not clearly do better, and survival is not freedom from complications."],
-   cue: 'Five years: implant crown at least matches a tooth-supported bridge; survival is not complication-free.',
-   refs: [
-     'PDX-16'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC29',
-   fk: 'FK1',
+   ex: "Survival means the restoration is still in place, not that it has been free of complications. So both options last well over 5 years, and these figures, which come from separate reviews, don't show that one has fewer problems. The most tempting wrong answer reads the higher survival of implant crowns as fewer complications.",
+   why: ["Correct. Survival counts restorations still in place; some of them may have had complications along the way.","This reads survival as success. A crown or bridge that needed repair but stayed in place still counts as surviving.","Survival figures don't count complications, so a higher survival figure can't show that there were fewer of them.","The figure says about 94% were in place at 5 years. It gives no sign of a sudden drop after that."],
+   cue: "Survival = still in the mouth, not problem-free.",
+   refs: ["PDX-16"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC29",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'implant-vs-fpd-single-tooth',
-   sec: 'pros-planning',
-   added: '2026-12-26',
+   concept: "implant-vs-fpd-single-tooth",
+   sec: "pros-planning",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -1953,29 +1938,24 @@ const items = [
  },
  {
    id: 'b-pros-0197',
-   lec: 'pros',
-   type: 'mcq',
-   pbox: {"patient":"Male, 54 years old","cc":"\"I need my back crown replaced.\" (3 weeks)","hx":["Hypercholesterolemia; atorvastatin 20 mg daily","Practice in Florida; maxillary left molar crown fractured"],"findings":["BP 124/78 mm Hg; tooth prepared for zirconia crown","Final impression ready for the laboratory"]},
-   stem: 'Under Florida\'s dental laboratory statute, how must the written prescription for the new crown be kept?',
-   choices: ["The dentist keeps the original and the laboratory keeps a copy","The dentist keeps the original and the patient receives a copy","The laboratory keeps the original and the dentist keeps a copy","The laboratory keeps the original and the patient receives a copy"],
-   answer: 2,
-   fixed: true,
-   ex: 'In Florida, a dentist using a dental laboratory gives it a written prescription that the dentist has dated and signed; the dentist keeps a copy, and the laboratory keeps the original for 4 years. The most tempting wrong answer has the dentist keeping the original.',
-   why: ["This reverses the arrangement: the laboratory holds the original and the dentist holds a copy.","The statute has the laboratory keep the original and the dentist keep a copy; it does not send a copy to the patient.","Correct. Florida has the dentist keep a copy while the laboratory keeps the original for 4 years.","The laboratory does keep the original, but the copy the statute names stays with the dentist, not the patient."],
-   cue: 'Florida lab order: the lab keeps the signed original, the dentist keeps a copy.',
-   refs: [
-     'LAB-3'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC56',
-   fk: 'FK3',
+   lec: "pros",
+   type: "mcq",
+   stem: "A dental laboratory is behind schedule and wants to send a dentist's zirconia crown order to a second laboratory. According to the American College of Prosthodontists, what should it do first?",
+   choices: ["Get the dentist's consent to send the work out","Get the patient's consent to send the work out","Check that the second laboratory is certified","Tell the dentist when the crown is delivered"],
+   answer: 0,
+   fixed: false,
+   ex: "The laboratory works from the dentist's signed written order, and the dentist stays responsible for the materials and the patient's needs. The American College of Prosthodontists says a laboratory should not outsource any work without the dentist's expressed consent. The most tempting wrong answer checks the second laboratory's certification, which doesn't replace asking the dentist.",
+   why: ["Correct. Work should not be outsourced without the expressed consent of the dentist who ordered it.","The laboratory works for the dentist, under the dentist's written order, so it is the dentist it has to ask.","Certification may be good to know, but it doesn't give the laboratory permission to send the work out.","Telling the dentist afterward is too late; consent comes before the work is sent."],
+   cue: "The lab works from the dentist's order: no outsourcing without the dentist's consent.",
+   refs: ["LAB-2","LAB-1"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC56",
+   fk: "FK3",
    cog: 1,
    diff: 1,
-   concept: 'lab-prescription',
-   sec: 'pros-lab',
-   added: '2026-12-26',
+   concept: "lab-prescription",
+   sec: "pros-lab",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -2447,43 +2427,25 @@ const items = [
  },
  {
    id: 'b-pros-0210',
-   lec: 'pros',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 54 years old',
-     cc: '"My cracked lower molar needs a crown." (1 month)',
-     hx: [
-       'Hyperlipidemia treated with atorvastatin 20 mg daily',
-       'Fractured distolingual cusp on an existing amalgam restoration'
-     ],
-     findings: [
-       'Tooth 19 prepared for a single crown; supragingival margins on sound dentin',
-       'Occlusocervical height: 5.0 mm; buccolingual diameter: 10.0 mm',
-       'Total occlusal convergence: 24 degrees; no axial undercuts'
-     ]
-   },
-   stem: 'Which modification best improves retention of the tooth 19 preparation?',
-   choices: ["Reduce total occlusal convergence to 10-20 degrees","Add mesial and distal grooves to the axial walls","Extend the finish line below the gingival crest","Widen the finish line to a broader shoulder all around"],
+   lec: "pros",
+   type: "mcq",
+   pbox: {"patient":"Male, 54 years old","cc":"\"My cracked lower molar needs a crown.\" (1 month)","hx":["Hyperlipidemia treated with atorvastatin 20 mg daily","Fractured distolingual cusp on an existing amalgam restoration"],"findings":["Tooth 19 prepared for a single crown; supragingival margins on sound dentin","Occlusocervical height: 5.0 mm; buccolingual diameter: 10.0 mm","Total occlusal convergence: 24 degrees; no axial undercuts"]},
+   stem: "Which change would best improve the retention of this preparation?",
+   choices: ["Make the opposing axial walls more nearly parallel","Gain wall height by placing the margin subgingivally","Reduce the occlusal surface by another millimeter","Widen the finish line to a broad shoulder all around"],
    answer: 0,
    fixed: false,
-   ex: 'Tooth 19 meets the 4 mm molar height minimum and has a height-to-diameter ratio of 0.50, above 0.4, but its 24 degrees of convergence exceeds the recommended 10-20 degrees. Bringing the walls into that range addresses the actual deficit. The most tempting wrong answer adds grooves: they are listed for over-tapered preparations, but at 20 degrees or more they gave no significant retention gain.',
-   why: ["Correct. Height (5.0 mm) and height-to-diameter ratio (0.50) are adequate, so the 24-degree convergence is the fault to fix.","Grooves are listed as aids past 20 degrees, but added to preparations that tapered they gave no significant retention gain, so correct the taper itself.","Height is already adequate, so moving the margin subgingivally does not address the excess taper.","A different finish line design leaves the axial wall convergence, which is the deficit, unchanged."],
-   cue: 'Over-tapered molar prep: correct the taper to 10-20 degrees first; added grooves did not significantly improve retention.',
-   refs: [
-     'TPR-6',
-     'TPR-7',
-     'TPR-16'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC31',
-   fk: 'FK3',
+   ex: "The preparation meets the 4 mm molar height minimum, and its height-to-diameter ratio is 0.50, above 0.4. Its 24 degrees of convergence is outside the recommended 10 to 20 degrees, so the taper is the fault to correct. The most tempting wrong answer gains height, which this preparation doesn't lack. Grooves or boxes are listed as aids past 20 degrees, but in laboratory studies they added no significant retention at that taper, so they don't replace correcting it.",
+   why: ["Correct. Height and height-to-diameter ratio are adequate, so the 24-degree convergence is the fault to fix.","At 5.0 mm the walls already pass the 4 mm minimum for molars, so more height doesn't address the excess taper.","This shortens the axial walls, which lowers retention, and leaves the taper as it is.","A different finish line leaves the convergence of the axial walls, the actual fault, unchanged."],
+   cue: "Check height (4 mm molar), ratio (over 0.4), then taper (10 to 20 degrees). Fix the one that fails.",
+   refs: ["TPR-6","TPR-7"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC31",
+   fk: "FK3",
    cog: 3,
    diff: 2,
-   concept: 'auxiliary-features-limits',
-   sec: 'pros-fixed-prep',
-   added: '2026-12-26',
+   concept: "auxiliary-features-limits",
+   sec: "pros-fixed-prep",
+   added: "2026-12-26",
    checked: null
  },
  {

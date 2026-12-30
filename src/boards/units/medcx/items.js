@@ -3392,34 +3392,27 @@ const items = [
  },
  {
    id: 'b-medcx-0214',
-   lec: 'medcx',
-   type: 'mcq',
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   added: '2026-12-27',
+   lec: "medcx",
+   type: "mcq",
+   ov: {"inbde":"DoD2018/CG2026"},
+   added: "2026-12-27",
    checked: null,
    pbox: {"patient":"Female, 64 years old","cc":"\"Here for my crown prep.\" (3 weeks)","hx":["Hypertension; amlodipine 5 mg, hydrochlorothiazide 25 mg daily","Physician's written guidance on file: BP limit 170/98","Osteoarthritis; no drug allergies"],"findings":["Asymptomatic; no headache or chest pain","Initial BP 168/94 mm Hg; pulse 76","Repeat BP (5 min): 164/92 mm Hg"]},
-   stem: 'According to the ADA outpatient hypertension guide, what is the best action?',
-   choices: ["Prepare the crown, as the repeat is within her written guidance","Defer the crown, as a repeat over 160/100 overrides that guidance","Defer the crown until a repeat reading is below 140/90 mm Hg","Prepare the crown only if a third reading falls below 160/100"],
+   stem: "According to the ADA outpatient hypertension guide, what is the best action?",
+   choices: ["Prepare the crown, as the repeat is within her physician's limit","Defer the crown, as over 160/100 overrides her physician's limit","Defer the crown until a repeat reading is below 140/90 mm Hg","Prepare the crown only if a third reading falls below 160/100"],
    answer: 0,
    fixed: false,
    ex: "Under the ADA guide, a reading over 160/100 is repeated, and elective care goes ahead if it comes down below 160/100 or fits a physician's written guidance. Her repeat of 164/92 mm Hg is still over 160/100 but within the 170/98 mm Hg limit on file. The most tempting wrong answer defers on the 160/100 cutoff alone and misses the written-guidance route.",
    why: ["Correct. Elective care can proceed when a reading over 160/100 is within a physician's written guidance, and 164/92 is within 170/98.","Written guidance is a stated route to proceed despite a reading over 160/100, so the number alone does not override it.","A level of 140/90 marks stage 2 hypertension, not the ADA cutoff for deferring elective dental care.","A fall to under 160/100 is one route to proceed, but it is not needed when the reading is already within written guidance."],
-   cue: 'Over 160/100: repeat; proceed if it drops below 160/100 or sits within written physician guidance.',
-   refs: [
-     'BP-3',
-     'BP-1'
-   ],
-   cc: 'CC8',
-   cc2: [
-     'CC9'
-   ],
-   fk: 'FK6',
+   cue: "Over 160/100: repeat; proceed if it drops below 160/100 or sits within written physician guidance.",
+   refs: ["BP-3","BP-1"],
+   cc: "CC8",
+   cc2: ["CC9"],
+   fk: "FK6",
    cog: 3,
    diff: 2,
-   concept: 'bp-elective-deferral',
-   sec: 'medcx-vitals-bp'
+   concept: "bp-elective-deferral",
+   sec: "medcx-vitals-bp"
  },
  {
    id: 'b-medcx-0215',
@@ -4002,45 +3995,25 @@ const items = [
  },
  {
    id: 'b-medcx-0228',
-   lec: 'medcx',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 58 years old',
-     cc: '"My lower left tooth broke." (1 week)',
-     hx: [
-       'Decompensated cirrhosis',
-       'Spironolactone daily',
-       'No anticoagulant therapy',
-       'No prior bleeding after dental work'
-     ],
-     findings: [
-       'Platelet count 42,000/µL; INR 1.8',
-       'BP 122/78 mm Hg',
-       'Nonrestorable tooth 19, no spontaneous oozing'
-     ]
-   },
-   stem: 'Which extraction plan best fits current evidence, given his platelet count of 42,000/µL?',
-   choices: ["Consult his physician, then extract with local hemostatic measures","Consult his physician, give vitamin K for the INR, then extract","Consult his physician, then routinely transfuse to 50,000/µL and extract","Consult his physician, then defer surgery until the count tops 50,000/µL"],
+   lec: "medcx",
+   type: "mcq",
+   pbox: {"patient":"Male, 58 years old","cc":"\"My lower left tooth broke.\" (1 week)","hx":["Decompensated cirrhosis","Spironolactone daily","No anticoagulant therapy","No prior bleeding after dental work"],"findings":["Platelet count 42,000/µL; INR 1.8","BP 122/78 mm Hg","Nonrestorable tooth 19, no spontaneous oozing"]},
+   stem: "While planning the extraction, his physician asks the dentist for a view on managing his bleeding risk. Which reply best fits current evidence?",
+   choices: ["Weigh blood products case by case, as no one count settles his risk","Give vitamin K or plasma first, as the INR predicts his bleeding","Give platelets first, as extraction is ruled out below 50,000/µL","Skip extra precautions, as cirrhosis rebalances his clotting"],
    answer: 0,
    fixed: false,
-   ex: 'A platelet count below 50,000/µL is linked to more postoperative bleeding but is not by itself a contraindication, so his risk is weighed with his physician and local hemostatic measures are used. In cirrhosis, hemostasis is rebalanced but unstable, and routine correction before procedures is not recommended. The most tempting wrong answer is an automatic transfusion to 50,000/µL.',
-   why: ["Correct. A count below 50,000/µL raises bleeding risk without ruling out care, so risk is judged individually and bleeding is controlled locally.","The INR does not predict bleeding in cirrhosis, and routine correction of hemostatic factors before procedures is not recommended.","A 50,000/µL target is the traditional advice, but routine correction is not recommended in cirrhosis; decisions are case by case.","A review found more bleeding below 50,000/µL but no evidence that such a count is itself a contraindication."],
-   cue: 'Cirrhosis with low platelets: no automatic transfusion or ban; decide case by case and control bleeding locally.',
-   refs: [
-     'LIV-1',
-     'LIV-2',
-     'LIV-3'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC8',
-   fk: 'FK6',
+   ex: "Bleeding after oral surgery is more common below 50,000/µL, but such a count isn't by itself a contraindication, and in cirrhosis the INR doesn't predict bleeding. Routine correction before procedures isn't recommended, so he and his physician weigh blood products case by case. His risk is still real: plan atraumatic technique, local hemostatic measures and close follow-up, and consider a hospital or oral surgery setting. The most tempting wrong answer treats 50,000/µL as a fixed rule.",
+   why: ["Correct. Decisions are made case by case with his physician, and local hemostatic measures are planned either way.","The INR does not describe hemostasis well in cirrhosis and should not be used to predict bleeding, so correcting it routinely is not recommended.","A 50,000/µL target is the traditional advice, but there is no evidence that a lower count is itself a contraindication. Platelets may still be chosen for him case by case.","The balance in cirrhosis is unstable and can tip toward bleeding, and bleeding after extractions is well documented, so precautions still matter."],
+   cue: "Cirrhosis: the INR doesn't predict bleeding and no count is an automatic ban. Decide case by case, and control bleeding locally.",
+   refs: ["LIV-1","LIV-2","LIV-3"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC8",
+   fk: "FK6",
    cog: 3,
    diff: 3,
-   concept: 'cirrhosis-hemostasis-and-labs',
-   sec: 'medcx-kidney-liver-endocrine',
-   added: '2026-12-27',
+   concept: "cirrhosis-hemostasis-and-labs",
+   sec: "medcx-kidney-liver-endocrine",
+   added: "2026-12-27",
    checked: null
  },
  {

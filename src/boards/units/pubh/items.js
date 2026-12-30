@@ -2202,31 +2202,27 @@ const items = [
  },
  {
    id: 'b-pubh-0198',
-   lec: 'pubh',
-   type: 'mcq',
-   fmt: 'not',
-   stem: "Two diagnostic assays for periodontitis each have an area under the receiver operating characteristic (ROC) curve of 0.84. In Nahm's account of ROC curves, which statement is NOT supported by that finding?",
+   lec: "pubh",
+   type: "mcq",
+   fmt: "not",
+   stem: "Two diagnostic assays for periodontitis each have an area under the receiver operating characteristic (ROC) curve of 0.84. Which statement is NOT supported by that finding?",
    choices: ["Both assays discriminate better than chance would","Both assays have the same sensitivity at a given cutoff","Both assays have equal global discrimination across cutoffs","Both assays fall short of perfect discrimination"],
    answer: 1,
    fixed: false,
    ex: "AUC summarizes discrimination across all cutoffs, so equal AUCs do not mean equal sensitivity or specificity at any one cutoff; one assay may be more sensitive and the other more specific. An AUC of 0.84 is above the 0.5 of chance and below the 1.0 of a perfect test. The most tempting wrong pick is equal global discrimination, which is exactly what equal AUCs do show.",
    why: ["Supported: an AUC of 0.5 marks no discrimination, so 0.84 indicates performance above chance.","Correct. This is not supported: AUC says nothing about sensitivity at a particular cutoff, and tests with similar AUCs can differ.","Supported: the AUC is a global measure of discriminating power, and both assays have the same value.","Supported: a perfect test has an AUC of 1.0, which 0.84 does not reach."],
-   cue: 'Same AUC = same global score, NOT same sensitivity and specificity at a cutoff.',
-   refs: [
-     'SCR-10',
-     'SCR-9'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC43',
-   fk: 'FK10',
+   cue: "Same AUC = same global score, NOT same sensitivity and specificity at a cutoff.",
+   refs: ["SCR-10","SCR-9"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC43",
+   fk: "FK10",
    cog: 2,
    diff: 2,
-   concept: 'cutoff-and-roc',
-   sec: 'pubh-tests',
-   added: '2026-12-27',
-   checked: null
+   concept: "cutoff-and-roc",
+   sec: "pubh-tests",
+   added: "2026-12-27",
+   checked: null,
+   unnamed: {"SCR-10":"The item rests on the definition of AUC (0.5 chance, 1.0 perfect, a global measure), which both sources share; the author's grade labels aren't used."}
  },
  {
    id: 'b-pubh-0199',

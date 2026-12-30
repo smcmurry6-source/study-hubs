@@ -757,43 +757,24 @@ const items = [
  },
  {
    id: 'b-physio-0139',
-   lec: 'physio',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 34 years old',
-     cc: '"My jaw aches after chewing tough bread." (3 weeks)',
-     hx: [
-       'Volunteered in a skeletal muscle lab study',
-       'No medications; nonsmoker'
-     ],
-     findings: [
-       'Isolated mitochondria have intact inner membranes (no proton leak)',
-       'Abundant NADH and FADH2 supplied; oxygen removed from the chamber'
-     ]
-   },
-   stem: 'Which describes mitochondrial electron flow and ATP synthase activity several minutes after oxygen is removed?',
+   lec: "physio",
+   type: "mcq",
+   stem: "Isolated mitochondria with intact inner membranes are given pyruvate, malate, ADP and phosphate, and then all of the oxygen is removed. Several minutes later, which describes their electron transport and ATP synthase?",
    choices: ["Electron flow stops, and ATP synthase stops making ATP","Electron flow stops, but ATP synthase keeps making ATP","Electron flow continues, but ATP synthase stops making ATP","Electron flow continues, and ATP synthase keeps making ATP"],
    answer: 0,
    fixed: false,
-   ex: 'Oxygen is the final electron acceptor of the transport chain. Without it, electron flow stops, so protons are no longer pumped across the inner membrane and ATP synthase loses the gradient that drives it. The tempting wrong answer keeps ATP synthase working because NADH and FADH2 remain abundant, overlooking that electrons cannot move without oxygen.',
-   why: ["Correct. Without oxygen as the final acceptor, electron flow stops, proton pumping ends, and ATP synthase loses its driving force.","ATP synthase depends on protons flowing down a gradient built by electron transfer, which has stopped.","Oxygen is the final electron acceptor, so the chain cannot keep passing electrons without it.","Supplying NADH and FADH2 is not enough, because the chain still needs oxygen at its end."],
-   cue: 'No O2 -> ETC stops -> no H+ pumping -> no gradient -> ATP synthase stops.',
-   refs: [
-     'ATP-8',
-     'ATP-9',
-     'ATP-10'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC5',
-   fk: 'FK1',
+   ex: "Oxygen is the final electron acceptor of the transport chain. Without it, electron flow stops, so protons are no longer pumped across the inner membrane and ATP synthase loses the gradient that drives it. The tempting wrong answer keeps ATP synthase working because ADP and phosphate are still there, overlooking that it runs on the proton gradient.",
+   why: ["Correct. Without oxygen as the final acceptor, electron flow stops, proton pumping ends, and ATP synthase loses its driving force.","ATP synthase depends on protons flowing down a gradient built by electron transfer, which has stopped.","Oxygen is the final electron acceptor, so the chain cannot keep passing electrons without it.","Supplying fuel is not enough, because the chain still needs oxygen at its end to keep electrons moving."],
+   cue: "No O2 -> ETC stops -> no H+ pumping -> no gradient -> ATP synthase stops.",
+   refs: ["ATP-8","ATP-9","ATP-10"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC5",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'oxidative-phosphorylation',
-   sec: 'physio-energy',
-   phase: 'dx',
-   added: '2026-12-26',
+   concept: "oxidative-phosphorylation",
+   sec: "physio-energy",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -1023,31 +1004,24 @@ const items = [
  },
  {
    id: 'b-physio-0145',
-   lec: 'physio',
-   type: 'mcq',
-   pbox: {"patient":"Female, 51 years old","cc":"\"My wisdom tooth hurts.\" (3 days)","hx":["Scheduled for outpatient extraction","Drug under study is completely absorbed in the small intestine"],"findings":["The liver removes about 90% of the drug under study on its first pass","Tooth 32: partly erupted, with tender overlying gingiva"]},
-   stem: 'How does the bioavailability of an oral dose of this drug compare with that of an intravenous (IV) dose?',
+   lec: "physio",
+   type: "mcq",
+   stem: "A drug taken by mouth is completely absorbed from the small intestine, and the liver removes about 90% of it on the first pass. How does its bioavailability compare with that of an intravenous (IV) dose?",
    choices: ["Oral is about 10%; IV is 100%","Oral is 100%; IV is 100%","Oral is about 90%; IV is 100%","Oral is about 10%; IV is about 10%"],
    answer: 0,
    fixed: false,
-   ex: 'Bioavailability is the unaltered fraction of drug that reaches the systemic circulation, so an IV dose is immediately 100%. An oral dose absorbed from the small intestine travels by portal blood to the liver, which here removes about 90% before it reaches systemic blood. The tempting wrong answer gives both routes 100% because absorption is complete.',
+   ex: "Bioavailability is the unaltered fraction of drug that reaches the systemic circulation, so an IV dose is immediately 100%. An oral dose absorbed from the small intestine travels by portal blood to the liver, which here removes about 90% before it reaches systemic blood. The tempting wrong answer gives both routes 100% because absorption is complete.",
    why: ["Correct. IV drug is 100% bioavailable, and with about 90% removed on the first pass, only about 10% of the oral dose reaches systemic blood.","Complete absorption does not guarantee bioavailability; the liver can metabolize an absorbed drug before it reaches systemic blood.","About 90% is the share the liver removes on the first pass, not the share that gets through.","IV drug enters systemic blood directly, so it counts as 100% bioavailable even if the liver metabolizes it later."],
-   cue: 'IV = 100% bioavailable (skips first pass). Complete oral absorption can still give low bioavailability.',
-   refs: [
-     'PK-4',
-     'RCL-8'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC8',
-   fk: 'FK1',
+   cue: "IV = 100% bioavailable (skips first pass). Complete oral absorption can still give low bioavailability.",
+   refs: ["PK-4","RCL-8"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC8",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'first-pass',
-   sec: 'physio-handling',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "first-pass",
+   sec: "physio-handling",
+   added: "2026-12-26",
    checked: null
  },
  {

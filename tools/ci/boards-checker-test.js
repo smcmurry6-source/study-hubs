@@ -38,6 +38,23 @@ async function main() {
   assert.equal(says('In 2021, HPV-16 was found beside tooth 30.'), false);
   assert.equal(usesFigureOf({ stem: 'Which is likely?', choices: ['A'], why: ['Up to 9% changed.'] }, fact), true);
 
+  // An item can say why its stem needn't name the paper (`unnamed`): a full reason turns the stem-names error into a warning.
+  const { lintItems, createLinter } = require(path.join(root, 'tools', 'boards', 'lint-core.cjs'));
+  const named = { id: 'AB-1', status: 'verified', claim: 'One in three.', stem_names: ['Smith'], cites: [] };
+  const facts = new Map([['AB-1', named], ['AB-2', { ...named, id: 'AB-2', stem_names: undefined }]]);
+  const lint = (stem, unnamed, refs = ['AB-1']) => {
+    const L = createLinter();
+    lintItems(L, { all: [{ id: 'b-x-0001', lec: 'x', stem, choices: ['One', 'Two'], why: [], refs, unnamed }], cases: [] }, { facts, sources: {} });
+    return L.findings.filter(f => f.check === 'stem-names' || f.check === 'unnamed').map(f => `${f.sev} ${f.check}`);
+  };
+  const reason = 'Every guideline in the record gives the same answer, so the paper changes nothing.';
+  assert.deepEqual(lint('Which is likely?'), ['error stem-names']);
+  assert.deepEqual(lint('In the Smith trial, which is likely?'), []);
+  assert.deepEqual(lint('Which is likely?', { 'AB-1': reason }), ['warn stem-names']);
+  assert.deepEqual(lint('Which is likely?', { 'AB-1': 'Same.' }), ['error unnamed', 'warn stem-names']);
+  assert.deepEqual(lint('Which is likely?', { 'AB-2': reason }, ['AB-1', 'AB-2']), ['error unnamed', 'error stem-names']);
+  assert.deepEqual(lint('Which is likely?', { 'AB-9': reason }), ['error unnamed', 'error stem-names']);
+
   // Planted defects: flagging the item is not catching the defect.
   const key = {
     S1: { item: 'a', seeded: true, type: 'wrong-key' },

@@ -18,6 +18,8 @@ Use the current INBDE-only formats and Crown Harbor rules where old briefs refer
    full quote check for Part A. Trace a correction to every affected note, item and draft. Document blocked sources.
    Keep unsupported items out of the build. Write original questions. Never copy prep material, recalled exam items or coursework.
 4. Use one best answer, 3–5 choices, a reason for every choice, a short cue and fact IDs.
+   Don't put a paper's authors in a stem: students can't know them. When a cited fact has `stem_names` and every source gives
+   the same answer, say why in the item's `unnamed` ([fact records](../../../src/boards/facts/README.md)).
    Use EXCEPT, NOT or LEAST for negatives. Check each unit after changes for at most 20% level 1 and at least
    20% level 3. Inspect near duplicates, answer giveaways and implausible distractors. Keep new items and cases
    `checked: null` until the independent checks pass.

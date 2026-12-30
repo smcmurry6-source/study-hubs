@@ -2963,42 +2963,25 @@ const items = [
  },
  {
    id: 'b-prof-0216',
-   lec: 'prof',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 48 years old',
-     cc: '"My gums are still sore" (2 weeks)',
-     hx: [
-       'Controlled hypertension (lisinopril 10 mg daily)',
-       'Hygienist recall visit authorized while dentist-owner was off site'
-     ],
-     findings: [
-       'Healing gingival laceration near tooth 30',
-       'Probing depths 2–3 mm'
-     ]
-   },
-   stem: 'The state permits this preventive service under general supervision. Using FDI supervision terms, if the hygienist was negligent, which statement about the off-site dentist-owner is accurate?',
-   choices: ["The owner may be liable as employer for negligence in assigned work","General supervision shifts responsibility for the visit to the hygienist","The owner is not liable unless personally involved in the negligent act","Employer liability requires proof that the owner trained staff carelessly"],
+   lec: "prof",
+   type: "mcq",
+   pbox: {"patient":"Female, 48 years old","cc":"\"My gums are still sore\" (2 weeks)","hx":["Controlled hypertension (lisinopril 10 mg daily)","Recall visit with the practice's employed hygienist, authorized while the dentist-owner was off site"],"findings":["Healing gingival laceration near tooth 30","Probing depths 2–3 mm"]},
+   stem: "State rules allowed this visit under general supervision, and the hygienist was found negligent. Which question matters most to whether the owner can be held liable as the hygienist's employer?",
+   choices: ["Whether the act fell within the hygienist's assigned work","Whether the owner was in the office when it happened","Whether the owner had been careless in training the hygienist","Whether the owner had taken part in the patient's treatment"],
    answer: 0,
    fixed: false,
-   ex: "Under general supervision, as FDI policy defines it, the dentist authorizes care without needing to be present, and delegating it does not transfer responsibility for the patient. Respondeat superior also lets an employer be held liable for an employee's negligence within the scope of employment. The most tempting wrong answer moves responsibility to the hygienist because the dentist was away.",
-   why: ["Correct. An employer can be held liable for an employee's negligence within the scope of employment.","The dentist stays responsible for care at every supervision level, even after handing off a task.","Vicarious liability does not require the employer to take part; it follows work done within the job.","Respondeat superior turns on a negligent act within the job, not on proof that the employer trained badly."],
-   cue: 'Delegation moves the task, not the responsibility; job-scope negligence can reach the employer.',
-   refs: [
-     'PM-1',
-     'PM-2',
-     'RM-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC47',
-   fk: 'FK9',
+   ex: "Under respondeat superior, an employer can be held liable for an employee's negligence done within the scope of employment. Authorizing the visit and being off site doesn't hand off responsibility for the patient. The most tempting wrong answer turns on being off site, but the owner's absence neither creates nor removes this liability.",
+   why: ["Correct. An employer can be held liable for an employee's negligence when the act was within the scope of employment.","The visit was allowed without the owner on site, and the dentist keeps responsibility for the patient's care at every level of supervision.","Careless training would be the owner's own fault. Liability as an employer follows the employee's negligent act within the job.","Liability as an employer does not require the owner to take part; it follows work done within the job."],
+   cue: "Delegation moves the task, not the responsibility; negligence within the job can reach the employer.",
+   refs: ["RM-7","PM-2"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC47",
+   fk: "FK9",
    cog: 3,
    diff: 2,
-   concept: 'supervision-levels',
-   sec: 'prof-practice',
-   added: '2026-12-27',
+   concept: "supervision-levels",
+   sec: "prof-practice",
+   added: "2026-12-27",
    checked: null
  },
  {

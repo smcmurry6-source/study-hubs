@@ -1840,53 +1840,25 @@ const items = [
  },
  {
    id: 'b-oper-0193',
-   lec: 'oper',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 41 years old',
-     cc: '"Food packs into my upper back tooth." (2 months)',
-     hx: [
-       'Hypertension; lisinopril 10 mg daily',
-       'No drug allergies; nonsmoker'
-     ],
-     findings: [
-       'BP 126/78 mm Hg; pulse 74/min',
-       'Tooth 14: moderately deep mesio-occlusal cavity; brief cold response; percussion negative',
-       'Excavation check: both pulpal wall and mesial gingival margin are slightly tacky without deforming'
-     ]
-   },
-   stem: 'Following current ADA principles of selective caries removal for a moderately deep lesion, what is the best next step?',
-   choices: [
-     'Restore now over both tacky walls',
-     'Excavate the pulpal wall until hard',
-     'Place a temporary for stepwise removal',
-     'Excavate the mesial margin until hard'
-   ],
+   lec: "oper",
+   type: "mcq",
+   pbox: {"patient":"Male, 41 years old","cc":"\"Food packs into my upper back tooth.\" (2 months)","hx":["Hypertension; lisinopril 10 mg daily","No drug allergies; nonsmoker"],"findings":["BP 126/78 mm Hg; pulse 74/min","Tooth 14: moderately deep mesio-occlusal cavity; brief cold response; percussion negative","Excavation check: both pulpal wall and mesial gingival margin are slightly tacky without deforming"]},
+   stem: "Following current consensus on selective caries removal in a moderately deep lesion, what is the best next step?",
+   choices: ["Restore now over both tacky walls","Excavate the pulpal wall until hard","Place a temporary for stepwise removal","Excavate the mesial margin until hard"],
    answer: 3,
    fixed: false,
-   ex: 'Slightly tacky dentin that resists deformation under pressure describes firm (leathery) dentin. Consensus guidance for a moderately deep lesion lets firm dentin remain on the pulpal wall but takes the cavity margins and peripheral dentin to sound, hard dentin, creating a peripheral seal zone. The most tempting wrong answer is restoring immediately over both walls, which mistakes the pulpal-wall endpoint for an acceptable marginal endpoint.',
-   why: [
-     'This assumes firm dentin works everywhere; cavity margins and peripheral dentin require sound, hard dentin to form the peripheral seal zone before restoring.',
-     'Under ADA definitions, excavating the pulpal wall to hard dentin represents non-selective (complete) removal, which is regarded as overtreatment and raises pulp exposure risk.',
-     'Under ADA definitions, stepwise removal is a two-step approach that starts by leaving soft dentin beneath a temporary restoration before re-entering months later, rather than stopping with firm margins.',
-     'Correct. Leaving firm (leathery) dentin on the pulpal wall while clearing the peripheral mesial gingival margin to sound, hard dentin achieves the peripheral seal zone.'
-   ],
-   cue: 'Firm pulpal wall stays; tacky periphery must be cleared to hard dentin.',
-   refs: [
-     'RST-7',
-     'RST-2',
-     'RST-8'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC30',
-   fk: 'FK3',
+   ex: "Slightly tacky dentin that resists deformation under pressure describes firm (leathery) dentin. Consensus guidance for a moderately deep lesion lets firm dentin remain on the pulpal wall but takes the cavity margins and peripheral dentin to sound, hard dentin, creating a peripheral seal zone. The most tempting wrong answer is restoring immediately over both walls, which mistakes the pulpal-wall endpoint for an acceptable marginal endpoint.",
+   why: ["This assumes firm dentin works everywhere; cavity margins and peripheral dentin are taken to sound, hard dentin to form the peripheral seal zone before restoring.","Taking the pulpal wall to hard dentin is nonselective removal, now regarded as overtreatment, and it raises the risk of pulp exposure.","Stepwise removal starts by leaving soft dentin under a temporary restoration in a deep lesion. This pulpal wall is already firm, so the tooth can be restored once the margin is sound.","Correct. The pulpal wall can stay firm, but the mesial margin is taken to sound, hard dentin to form the peripheral seal zone."],
+   cue: "Firm pulpal wall stays; tacky periphery must be cleared to hard dentin.",
+   refs: ["RST-7","RST-8"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC30",
+   fk: "FK3",
    cog: 3,
    diff: 2,
-   concept: 'peripheral-seal',
-   sec: 'oper-restore',
-   added: '2026-12-27',
+   concept: "peripheral-seal",
+   sec: "oper-restore",
+   added: "2026-12-27",
    checked: null
  },
  {
@@ -1968,30 +1940,25 @@ const items = [
  },
  {
    id: 'b-oper-0196',
-   lec: 'oper',
-   type: 'mcq',
+   lec: "oper",
+   type: "mcq",
    pbox: {"patient":"Male, 52 years old","cc":"\"I'm back to get my permanent molar crown bonded.\" (2 weeks)","hx":["Hyperlipidemia; atorvastatin 20 mg daily","Tooth 19 prepared 2 weeks ago; eugenol-free provisional placed","No drug allergies; nonsmoker"],"findings":["BP 124/76 mm Hg; pulse 70/min","Provisional crown removed intact; a thin layer of eugenol-free cement remains on dentin","Gingiva healthy; ceramic crown seats with closed margins"]},
-   stem: "Before tooth 19's ceramic crown is cemented with resin, how should the layer on the dentin be handled?",
-   choices: ["Leave it in place, since eugenol-free cement spares the bond","Rinse it with air-water spray and then apply the adhesive","Clean it off the preparation until no residue remains","Dissolve it away with the phosphoric acid etching step"],
+   stem: "Before the ceramic crown is bonded with resin cement, what should be done about the layer on the dentin, and why?",
+   choices: ["Leave it, since eugenol-free cement does not affect the resin bond","Leave it, since the acid etching step will dissolve what remains","Remove it, since its residue can still weaken the resin bond","Remove it, since its residue still keeps the resin from setting"],
    answer: 2,
    fixed: false,
-   ex: "Eugenol-free provisional cement avoids the polymerization block that eugenol causes, but its residue can still lower the bond of resin cement to dentin. The preparation is therefore cleaned before any bonding step. The most tempting wrong answer leaves the layer in place because the cement is eugenol-free.",
-   why: ["Eugenol-free cement avoids the polymerization block that eugenol causes, but its residue can still lower the bond of resin cement.","Rinsing does not ensure the cement is cleaned off, and even eugenol-free residue can lower the bond.","Correct. Even eugenol-free provisional cement residue can lower the resin bond, so the preparation is cleaned before cementation.","Etching is a bonding step and not a substitute for cleaning the provisional cement off the preparation."],
-   cue: 'Eugenol-free spares the polymerization, not the cleanup: remove all temporary cement.',
-   refs: [
-     'IND-16',
-     'IND-8'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC30',
-   fk: 'FK3',
-   cog: 3,
+   ex: "Eugenol is what keeps resin cement from polymerizing, so a eugenol-free provisional cement avoids that problem. Its residue on dentin can still lower the bond strength, so the preparation is cleaned thoroughly before any bonding step. The most tempting wrong answer leaves the layer in place because the cement is eugenol-free.",
+   why: ["Eugenol-free cement avoids the block on polymerization, but its residue on dentin can still lower the bond of resin cement.","The cement has to be cleaned off thoroughly before bonding begins; etching is a bonding step, not a way to clean off cement.","Correct. Residue of a eugenol-free provisional cement can still lower the bond of resin cement to dentin.","Removing it is right, but the reason is wrong: eugenol is what blocks polymerization, and this cement has none."],
+   cue: "Eugenol-free spares the setting, not the bond: clean off all temporary cement.",
+   refs: ["IND-16"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC30",
+   fk: "FK3",
+   cog: 2,
    diff: 2,
-   concept: 'eugenol-provisional-cement',
-   sec: 'oper-indirect',
-   added: '2026-12-27',
+   concept: "eugenol-provisional-cement",
+   sec: "oper-indirect",
+   added: "2026-12-27",
    checked: null
  },
  {
@@ -2370,30 +2337,25 @@ const items = [
  },
  {
    id: 'b-oper-0206',
-   lec: 'oper',
-   type: 'mcq',
+   lec: "oper",
+   type: "mcq",
    pbox: {"patient":"Male, 3 years old","cc":"Mother: \"Will varnish poison him if he swallows it?\" (today)","hx":["No medical conditions or drug allergies","Attends preschool three days weekly","Spits toothpaste inconsistently"],"findings":["Weight 14 kg; active and cooperative","Elevated caries risk","Planned dose: 0.5 mL of 2.26% fluoride varnish"]},
-   stem: 'Using the ADA figure for a probably toxic dose of fluoride: if the child swallowed all of the planned varnish, about what percentage of that dose for his weight would he receive?',
+   stem: "The planned varnish is within the ADA's typical application of 0.2 to 0.5 mL. If the child swallowed all of it, about what percentage of the usual probably toxic dose of fluoride for his weight would he receive?",
    choices: ["5%","16%","32%","79%"],
    answer: 1,
    fixed: true,
-   ex: 'A 0.5 mL application of 2.26% fluoride varnish delivers about 11 mg of fluoride ion. The probably toxic dose is 5 mg/kg, or 70 mg for a 14 kg child, so swallowing it all would be about 16% of that. The most tempting wrong answer reads 0.79 mg/kg as 79%.',
+   ex: "A 0.5 mL application of 2.26% fluoride varnish delivers about 11 mg of fluoride ion. The probably toxic dose is 5 mg/kg, or 70 mg for a 14 kg child, so swallowing it all would be about 16% of that. The most tempting wrong answer reads 0.79 mg/kg as 79%.",
    why: ["This compares the dose with 15 mg/kg (210 mg), the level for immediate admission, not the 5 mg/kg probably toxic dose.","Correct. The varnish holds about 11 mg fluoride; 14 kg × 5 mg/kg is 70 mg, and 11 / 70 is about 16%.","This counts about 22.6 mg, the fluoride in a full 1 mL, although only 0.5 mL is planned.","11 mg / 14 kg is 0.79 mg/kg, not a percentage; it still has to be compared with 5 mg/kg."],
-   cue: 'Probably toxic dose 5 mg F/kg; 0.5 mL of 2.26% varnish is about 11 mg.',
-   refs: [
-     'NRT-15',
-     'NRT-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC52',
-   fk: 'FK7',
+   cue: "Probably toxic dose 5 mg F/kg; 0.5 mL of 2.26% varnish is about 11 mg.",
+   refs: ["NRT-15","NRT-7"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC52",
+   fk: "FK7",
    cog: 3,
    diff: 3,
-   concept: 'fluoride-toxicity',
-   sec: 'oper-prevention',
-   added: '2026-12-27',
+   concept: "fluoride-toxicity",
+   sec: "oper-prevention",
+   added: "2026-12-27",
    checked: null
  },
  {

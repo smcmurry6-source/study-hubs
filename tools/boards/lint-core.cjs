@@ -186,6 +186,12 @@ function lintItems(L, { all, cases }, { facts, sources }, opts = {}) {
     const refs = it.refs || [];
     if (!refs.length) err(id, 'refs', 'at least one ref');
     let risk = 'low';
+    const unnamed = it.unnamed || {};
+    for (const r of Object.keys(unnamed)) {
+      const f = facts.get(r);
+      if (!refs.includes(r) || !f || !f.stem_names) err(id, 'unnamed', `unnamed.${r}: the item doesn't cite that fact, or the fact has no stem_names`);
+      else if (String(unnamed[r] || '').trim().length < 40) err(id, 'unnamed', `unnamed.${r} needs a sentence saying why every source gives the same answer`);
+    }
     for (const r of refs) {
       if (/^https?:/.test(r)) { if (!/^https:\/\//.test(r)) err(id, 'refs', `URL refs must be https: ${r}`); continue; }
       const f = facts.get(r);
@@ -194,7 +200,8 @@ function lintItems(L, { all, cases }, { facts, sources }, opts = {}) {
       if (f.status === 'proposal' || f.status === 'convention') warn(id, 'refs', `fact ${r} is a ${f.status}: make sure the key does not rest on it`);
       if (f.status === 'partial') warn(id, 'refs', `fact ${r} is partial: ${String(f.conditions || '').slice(0, 140)}`);
       if (!f.cites.some(c => c.quote)) warn(id, 'refs', `fact ${r} has no checked quote yet`);
-      if (f.stem_names && (f.stem_names_for !== 'figures' || usesFigureOf(it, f)) && !f.stem_names.some(n => new RegExp('\\b' + n + '\\b', 'i').test(it.stem || ''))) err(id, 'stem-names', `fact ${r} needs the stem to name its source (${f.stem_names.join(' / ')}): other sources give different numbers`);
+      // An item can say why a stem needn't name a paper (`unnamed`): the reviewers fail a stem that quotes an author students can't know
+      if (f.stem_names && (f.stem_names_for !== 'figures' || usesFigureOf(it, f)) && !f.stem_names.some(n => new RegExp('\\b' + n + '\\b', 'i').test(it.stem || ''))) (unnamed[r] ? warn : err)(id, 'stem-names', `fact ${r} needs the stem to name its source (${f.stem_names.join(' / ')}): other sources give different numbers`);
       if (f.risk === 'high' || (f.risk === 'medium' && risk === 'low')) risk = f.risk;
       for (const c of f.cites) { const s = sources[c.src]; if (s && s.date && +s.date.slice(0, 4) < new Date().getFullYear() - SOURCE_MAX_AGE_Y) warn(id, 'source-date', `${r} rests on ${c.src} dated ${s.date}`); }
     }

@@ -1368,85 +1368,50 @@ const items = [
  },
  {
    id: 'b-ortho-0159',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 9 years old',
-     cc: '“Her bottom teeth sit ahead of her top ones.” (parent, 1 year)',
-     hx: [
-       'Healthy; no jaw pain',
-       'No prior orthodontics'
-     ],
-     findings: [
-       'Upper first-molar mesiobuccal cusps distal to lower grooves bilaterally',
-       'Negative overjet; no functional shift on closure',
-       'Cephalogram shows mandibular prognathism and maxillary retrognathism'
-     ]
-   },
-   stem: 'Her parents ask if early treatment prevents jaw surgery. Which counseling statement is most accurate?',
-   choices: ["Surgery may still be needed, since growth is hard to forecast","Surgery will likely be needed, since early care rarely helps","Surgery is usually avoidable if her overjet turns positive now","Surgery risk can usually be read from her baseline tracing"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Female, 9 years old","cc":"“Her bottom teeth sit ahead of her top ones.” (parent, 1 year)","hx":["Healthy; no jaw pain","No prior orthodontics"],"findings":["Upper first-molar mesiobuccal cusps distal to lower grooves bilaterally","Negative overjet; no functional shift on closure","Cephalogram shows mandibular prognathism and maxillary retrognathism"]},
+   stem: "Her parents ask if treatment now will spare her jaw surgery later. Which counseling statement is most accurate?",
+   choices: ["Surgery may still be needed, since her growth is hard to forecast","Surgery may still be needed, since early care rarely helps the bite","Surgery can be ruled out once her overjet turns positive","Surgery can be ruled out once she is past her growth spurt"],
    answer: 0,
    fixed: false,
-   ex: 'Her molar relationship, negative overjet without a shift and cephalogram point to a skeletal Class III pattern. In Class III, jaw growth can run on longer and is difficult to forecast, so care started now cannot guarantee that she will avoid surgery. The most tempting wrong answer treats early correction of the overjet as settling the outcome.',
-   why: ["Correct. Class III growth may run longer and is hard to predict, so early care cannot guarantee that surgery is avoided.","Unpredictable growth means surgery cannot be called likely either, and nothing here shows early care is futile.","Turning the overjet positive now does not settle the outcome, because Class III growth may continue for longer.","Class III growth is hard to predict, so a baseline tracing cannot reliably sort out who will need surgery."],
-   cue: 'Class III growth may run long and is hard to predict: never promise no surgery.',
-   refs: [
-     'FGR-8',
-     'MAL-3',
-     'MAL-6',
-     'MAL-8',
-     'OSC-11'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "Her molar relationship, negative overjet without a shift and cephalogram point to a skeletal Class III pattern. In Class III, the jaws tend to grow longer and less predictably, so treatment now can lessen the problem and may spare her surgery, but it can't promise that. The most tempting wrong answer treats early correction of the overjet as settling the outcome.",
+   why: ["Correct. Class III growth tends to run longer and is hard to predict, so early care cannot guarantee that surgery is avoided.","Surgery may still be needed, but the reason is wrong: early treatment can lessen the malocclusion and sometimes avoids surgery.","A positive overjet now does not settle the outcome, because Class III growth may continue for longer.","Class III growth tends to continue longer and less predictably, so passing the growth spurt does not settle it."],
+   cue: "Class III growth may run long and is hard to predict: never promise no surgery.",
+   refs: ["FGR-8","MAL-3","MAL-6","MAL-8","OSC-11"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 3,
-   diff: 3,
-   concept: 'growth-prognosis',
-   sec: 'ortho-growth',
-   phase: 'plan',
-   added: '2026-12-26',
+   diff: 2,
+   concept: "growth-prognosis",
+   sec: "ortho-growth",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0160',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 44 years old',
-     cc: '“My right cheek aches every afternoon.” (6 weeks)',
-     hx: [
-       'Localized to cheek without spreading',
-       'Worse after tough foods; easing with rest',
-       'No trauma; takes atorvastatin 20 mg daily'
-     ],
-     findings: [
-       'BP 122/76 mm Hg',
-       'Full opening; no swelling',
-       'Exam and radiographs exclude dental cause'
-     ]
-   },
-   stem: 'Which further question would best complete his pain history?',
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 44 years old","cc":"“My right cheek aches every afternoon.” (6 weeks)","hx":["Localized to cheek without spreading","Worse after tough foods; easing with rest","No trauma; takes loratadine as needed for hay fever"],"findings":["BP 122/76 mm Hg","Full opening; no swelling","Exam and radiographs exclude dental cause"]},
+   stem: "Of these questions, which would add the most to his pain history?",
    choices: ["“Do you also get headaches or backaches?”","“Did braces ever make your jaw ache?”","“Does anyone in your family have aching jaws?”","“Which foods tend to set off your cheek ache?”"],
    answer: 0,
    fixed: false,
-   ex: 'A facial pain history covers site, timing, modifying factors, spread and any other pain conditions. His record already covers site, timing, triggers, relief and spread, so other pains are the gap. The most tempting wrong answer returns to foods, a point the record has already addressed.',
-   why: ["Correct. A facial pain history also asks about other pain conditions, which nothing in the record covers.","Braces are not a core pain-history item, and research does not support blaming them for TMD.","Family history is not among the core items: site, timing, what changes the pain, spread and other pain conditions.","The record already shows that tough foods worsen the ache, so this adds little to what changes it."],
-   cue: 'Check all five pain-history items: site, time, triggers, spread, and other pains.',
+   ex: "His record already covers where and when it hurts, what makes it better or worse, and whether it spreads. Other pain conditions, such as headaches or back pain, haven't been asked about, and they matter when TMD is suspected. The most tempting wrong answer returns to foods, a point the record already covers.",
+   why: ["Correct. Asking about other pain conditions is part of evaluating possible TMD, and nothing in the record covers it.","Research does not support the belief that braces cause TMD, so this answer would change little.","A relative's jaw pain says less about his ache than his own other pain conditions, which no one has asked about.","The record already shows that tough foods worsen the ache, so this adds little to what is known."],
+   cue: "Facial pain history: where, when, what changes it, whether it spreads, and any other pain conditions.",
    refs: ["OFP-7","TMD-2"],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC35',
-   fk: 'FK1',
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC35",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'pain-history',
-   sec: 'ortho-pain',
-   phase: 'dx',
-   added: '2026-12-26',
+   concept: "pain-history",
+   sec: "ortho-pain",
+   phase: "dx",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -1534,42 +1499,26 @@ const items = [
  },
  {
    id: 'b-ortho-0164',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 7 years old',
-     cc: '“His new lower front teeth look squeezed.” (mother, 4 months)',
-     hx: [
-       'Regular preventive visits; plays soccer',
-       'No dental pain or trauma'
-     ],
-     findings: [
-       'Early mixed dentition with mild mandibular incisor crowding',
-       'Both lower primary canines intact and nonmobile'
-     ]
-   },
-   stem: 'His mother asks what to expect from the crowding. Which counseling statement matches longitudinal observations?',
-   choices: ["It often lessens with time, though in some children it increases","It often holds steady with time, though in some children it eases","It often worsens with time, though in some children it holds steady","It often clears fully as the jaws grow, though in some it remains"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 7 years old","cc":"“His new lower front teeth look squeezed.” (mother, 4 months)","hx":["Regular preventive visits; plays soccer","No dental pain or trauma"],"findings":["Early mixed dentition with mild mandibular incisor crowding","Both lower primary canines intact and nonmobile"]},
+   stem: "His mother asks what usually happens to this crowding by the time the permanent teeth are in. Which answer matches studies that followed children over those years?",
+   choices: ["It often lessens, though in some children it increases","It often holds steady, though in some children it eases","It often worsens, though in some children it holds steady","It often clears fully, though in some children it remains"],
    answer: 0,
    fixed: false,
-   ex: 'Incisor crowding is common in the early mixed dentition. Longitudinal observations found that lower incisor crowding often eased but sometimes increased, so no outcome can be promised for one child. The most tempting wrong answer expects it to clear fully with growth, which overstates how far it eases.',
-   why: ["Correct. Longitudinal observations found that lower incisor crowding often eased but sometimes increased.","Easing was the frequent course in those observations, not an occasional exception to a steady state.","This overstates worsening: crowding often eased and only sometimes increased.","The observations do not show full clearing as the usual course, and some cases increased."],
-   cue: 'Early lower crowding often eases but can increase, so promise neither.',
-   refs: [
-     'DEV-5',
-     'DEV-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "Studies that followed children from the early mixed to the permanent dentition found that lower incisor crowding tended to decrease, though several children had more. So no outcome can be promised for one child, and crowding can increase again later in adult life. The most tempting wrong answer expects it to worsen, which fits the aging adult better than these years.",
+   why: ["Correct. From the early mixed to the permanent dentition, lower incisor crowding tended to decrease but sometimes increased.","Easing was the usual course over these years, not an occasional exception to a steady state.","Crowding does tend to increase in later adult life, but over these years it eased more often than it worsened.","The studies found less crowding over time, not full clearing as the usual course."],
+   cue: "Mixed-dentition lower crowding often eases by the permanent dentition but can increase, so promise neither.",
+   refs: ["DEV-5","DEV-6"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'incisor-crowding-tradeoff',
-   sec: 'ortho-development',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "incisor-crowding-tradeoff",
+   sec: "ortho-development",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
