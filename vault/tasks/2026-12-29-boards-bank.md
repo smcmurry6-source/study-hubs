@@ -61,7 +61,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code finished the drafts in [#784](https://github.com/smcmurry6-source/study-hubs/pull/784) ([report](../../docs/boards/bank/reports/QB-03.md)): 70 more published, 1,748 in all. Next is QB-04.
 - 2026-12-30. Claude Code built the topic map in [#786](https://github.com/smcmurry6-source/study-hubs/pull/786) ([report](../../docs/boards/bank/reports/QB-04.md)) and moved 31 planned
   additions out of general pathology. Next is QB-05.
-- 2026-12-30. Claude Code closed the audit's leftovers in @@PR2@@ ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
+- 2026-12-30. Claude Code closed the audit's leftovers in [#787](https://github.com/smcmurry6-source/study-hubs/pull/787) ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
 
 ## Outcome
 
