@@ -7,6 +7,6 @@
 .dp-game .dp-study summary{cursor:pointer;text-decoration:underline;font-weight:700;padding:6px 0}
 .dp-game .dp-study small{display:block;margin-top:4px}
 .dp-game .dp-study .src-chips{background:var(--paper);color:var(--plum);padding:6px}
-html:has(.dp-game){overflow:hidden}
-html:has(.dp-game) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:none!important}
+html:has(.dp-stage){overflow:hidden}
+html:has(.dp-stage) :is(.ska-fab,.shpet-home,.shpet-say,.sh-egg-parade){display:none!important}
 #panel-arcade.arcade-stage.dp-stage{position:fixed;inset:0;z-index:9900;margin:0;padding:0;max-width:none;overflow:hidden;background:#1f1130}
