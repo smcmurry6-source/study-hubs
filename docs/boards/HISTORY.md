@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · Endodontics, third batch (QB-15-03)
 
-Eleven new endodontics questions, 1,950 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.
+Eleven new endodontics questions, 1,963 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.
 A twelfth, on a stubborn bacterium, was dropped because the last read found a second answer that could be defended. 4 helpers. Next in this chain is QB-15-04. [Report](bank/reports/QB-15.md#qb-15-03).
+
+### 2026-12-30 · General pathology, second batch (QB-10-02)
+
+Thirteen new general pathology questions, 1,952 in all: a blue tongue against blue fingers, a "fainter" who passed out while swimming, a crusted lip years after a transplant, a shared fingerstick pen, and topiramate in early pregnancy.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. The last read passed all nine it saw. 4 helpers. Next in this chain is QB-10-03. [Report](bank/reports/QB-10.md#qb-10-02).
 
 ### 2026-12-30 · Pharmacology, second batch (QB-08-02)
 
@@ -26,6 +31,10 @@ No key was wrong. Two that the setup gave away were rewritten after the audit. 5
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
+
+### 2026-12-30 · Crown Harbor: night pay back to what it was
+
+The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
 
 ### 2026-12-30 · Endodontics, first batch (QB-15-01)
 
