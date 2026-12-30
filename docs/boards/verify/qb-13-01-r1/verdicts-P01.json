@@ -1,0 +1,24 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "D is correct, but the explanation gives “last use” as the second date. A practice may last distribute a notice months before it ceases to be in effect. Using the distribution date could lead to premature disposal under 45 CFR 164.530(j)(2).",
+        "suggestion": "Replace the second sentence with “Count six years from the date the notice was created or the date it was last in effect, whichever is later.”"
+      }
+    ]
+  }
+]

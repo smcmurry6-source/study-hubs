@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · Linked case B (QB-23-B)
 
-One new patient with four questions, 1,860 in all: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.
+One new patient with four questions, 1,868 in all with QB-13-01: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.
 The audit and the last read found two places where one question contradicted or gave help to another, and both were fixed. 11 helpers. No next session was launched: the bank now runs in one chain per subject, and cases C to H wait at the end of the general pathology chain. [Report](bank/reports/QB-23.md).
+
+### 2026-12-30 · Professionalism, first batch (QB-13-01)
+
+Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118
+and revised the privacy notice dates in 0204. [Review and remaining work](bank/reports/QB-13.md).
 
 ### 2026-12-30 · Oral pathology, sixth batch (QB-20-06), and QB-20 is done
 

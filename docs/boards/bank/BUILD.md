@@ -6,7 +6,7 @@
    Look for an open PR, a handoff here and a [vault task](../../../vault/tasks/2026-12-29-boards-bank.md).
    Resume your own open batch. Leave another session's work alone. Start a fresh branch from the Boards tip for new work.
 2. Take the first unticked brief **in the order below** whose inputs are ready. The numbers are names, not the order. If a
-   decision, review or PR is pending, record the dependency and continue independent work. Follow [one chain per agent](#one-chain-per-agent).
+   decision, review or PR is pending, record the dependency and continue independent work. Follow [one chain per subject](#one-chain-per-subject).
 3. One session and PR per **batch**. For large briefs work one unit at a time. Start with its rows on the
    [topic map](TOPICS.md) and its fact pass, then take about ten items or one complete case per writing batch. Follow [REVIEW](REVIEW.md).
    Track batches in `reports/QB-NN.md`. Give each a stable suffix such as `QB-08-01`. Leave the parent open
@@ -19,11 +19,11 @@
 
 ### The hand-off
 
-Sam, 2026-12-29: "have each session launch the next ... upon merge". This is standing permission for one next session at a time in the Claude chain.
+Sam, 2026-12-29: "have each session launch the next ... upon merge". This is standing permission for one next session at a time in your own chain.
 
 - **When:** your PR is merged into `claude/boards-hub`, its write-back is in, and no other session or PR **of your own
-  chain** is open. Codex's QB-13 session or PR doesn't count. Never before the merge.
-- **What:** the next batch of your brief, or the next ready brief in [the order](#the-order). One session, one batch.
+  chain** is open. Another chain's session or PR doesn't count. Never before the merge.
+- **What:** the next batch of your brief, or the next brief in [your chain's row](#one-chain-per-subject). One session, one batch.
 - **How (Claude Code):** `create_session` with `source_url` this repo, `source_revision` `claude/boards-hub`, `effort` `high`, and
   the model Sam named, which the prompt that started you gives. Pass that model on by name and repeat it in the prompt.
   Keep model names out of the repo. The prompt is the [starter prompt](README.md#start-a-session) with the brief and
@@ -35,24 +35,29 @@ Sam, 2026-12-29: "have each session launch the next ... upon merge". This is sta
 - **Other agents** that can't start a session give Sam the prompt.
 - Tell Sam in a line what you launched, with its link.
 
-### One chain per agent
+### One chain per subject
 
-Sam, 2026-12-30: Claude and Codex may write bank questions at the same time, each on its own subject.
+Sam, 2026-12-30: three Claude chains and Codex write bank questions at the same time, each on its own subjects ("The
+sessions are taking forever"; "Yes, set up both").
 
-| Chain | Takes | Leaves alone |
-|---|---|---|
-| Claude | [The order](#the-order), from QB-23 | QB-13 and the `prof` unit, until QB-13 is ticked |
-| Codex | QB-13 only, one batch and one PR at a time | Every other unit and brief |
+| Chain | Takes, in this order | About |
+|---|---|---:|
+| Claude, pharm | QB-08, QB-09, QB-12, QB-14, QB-11 | 176 |
+| Claude, endo | QB-15, QB-16, QB-17, QB-18 | 224 |
+| Claude, gpath | QB-10, QB-21, QB-22, then QB-23's cases and QB-24 | 175 and QB-24 |
+| Codex | QB-13 only, one batch and one PR at a time | 45 |
 
-- **Your unit's files are yours:** its items, facts, notes, IDs and report. The topic map, sources, ID list, built hub files,
-  this file and the vault notes are shared, so add only your own rows and lines there.
-- **`NEXT.md`'s "Next is" line is the Claude chain's.** Codex leaves its next step in `reports/QB-13.md` and under the QB-13 brief.
-- **Before you merge,** fetch `claude/boards-hub`. If the other chain merged since you branched, merge it in and keep both sides' rows. Never
-  merge the built files by hand: rebuild them with `node tools/build-boards.js`. Then rerun the
+- **This table replaces [the order](#the-order)** for who takes what. A chain's "next brief" is the next one in its own
+  row. When its row is done it stops and tells Sam; it never takes another chain's.
+- **Your unit's files are yours:** its items, facts, notes, IDs and report. IDs are numbered by unit, so they don't collide.
+  The topic map, sources, ID list, built hub files, this file and the vault notes are shared, so add only your own rows and lines.
+- **`NEXT.md` has no single "Next is" line.** Leave your next step in your report and under your brief.
+- **Before you merge,** fetch `claude/boards-hub`. If another chain merged since you branched, merge it in and keep both
+  sides' rows. Never merge the built files by hand: rebuild them with `node tools/build-boards.js`. Then rerun the
   [finishing checks](REVIEW.md#finish-a-batch), push, and wait for CI.
-- **QB-24 edits questions across subjects.** Skip `prof` in it until QB-13 is ticked.
-- **QB-28's checkpoint counts both chains.** When the total passes 2,000, neither starts another batch until it's done.
-- A third writer, or either chain moving to another subject, needs Sam's OK.
+- **Helpers and scratch folders are per chain.** Name verify folders after your batch.
+- **QB-24 and QB-23's cases touch other chains' units.** Skip a unit whose chain has a batch open on it.
+- Another writer, or a chain moving to another row, needs Sam's OK.
 
 **Handoff format** (one row per batch in the report, including blocked batches)
 
@@ -76,7 +81,6 @@ taken out, today's outline, and the best questions we can write.
 | 3. Pilot | QB-07 | 1,745 |
 | 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,880 |
 | 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,090 |
-| 6. **Checkpoint at 2,000** | QB-28 | |
 | 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | about 2,480 |
 | 8. Test the whole bank | QB-25, QB-26 | |
 | 9. Each year, and after launch | QB-27 | |
@@ -203,6 +207,8 @@ and move answers off the middle of its number scales.
   adrenal crisis, thyroid storm, very high blood pressure with symptoms. Then sleep apnea, heart failure, cancer care and HIV. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
 - [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
+  - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
+    QB-13-02 starts at `b-prof-0228`. Rerun the prof map and reserve at least 39 of the remaining 45 for Practice and Profession.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
@@ -210,10 +216,8 @@ and move answers off the middle of its number scales.
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
-- [ ] **QB-28 · Checkpoint at 2,000.** When the passed count crosses 2,000, stop and look before writing on. This checks
-  quality. It isn't a place to end: the goal stays about 2,500.
-  *Done when* the report gives the batch audits' error rate and its trend, answer patterns, component and FK shares, image totals,
-  build size and measured usage, and Sam has read 20 new questions. If errors aren't falling, fix the process first.
+**QB-28, a checkpoint at 2,000, is dropped** (Sam, December 30, 2026: "Lets take out the checkpoint. Im not going to read the
+questions"). Nothing stops at 2,000.
 
 ### Foundations and evidence
 

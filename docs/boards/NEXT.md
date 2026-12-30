@@ -9,10 +9,10 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 1,860 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 1,868 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md) and [professionalism](bank/reports/QB-13.md) in). The original launch checklist still applies.
 
-**Radiology and oral pathology are done. Next is QB-23, case B,** [from here](bank/reports/QB-20.md#for-the-next-session-qb-23-case-b). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
+**Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
 lists the saved images and what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
 [QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Sam settled its two open calls ([what changed](bank/reports/near-repeats.md)). The [topic map](bank/TOPICS.md#using-it) is built:
@@ -59,7 +59,7 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 
 1. **Default effort.** Don't start a boards session at extra-high or max. Anes part A at extra-high used 2.4 times what
    endo part A used at default effort, for half the items, and its first check found no fewer problems.
-2. **One boards session at a time** (for the bank, [one chain per agent](bank/BUILD.md#one-chain-per-agent): Codex may do QB-13 alongside Claude), started soon after a usage reset, so a part fits in one 5-hour window. A stop leaves the
+2. **One boards session at a time** (for the bank, [one chain per subject](bank/BUILD.md#one-chain-per-subject): three Claude chains and Codex, each on its own subjects), started soon after a usage reset, so a part fits in one 5-hour window. A stop leaves the
    session idle until the reset, its cache expires, and the resume writes the whole context again.
 3. **The session merges its own PR** into `claude/boards-hub` when CI is green (the standing OK, 2026-12-05), with a merge
    commit when it brought `claude/boards-hub` or `main` in. No orchestrating session. `main` and PR #70 still wait for
@@ -263,7 +263,8 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-Second questions drafted (2026-12-27): 42 new standalones (`b-prof-0176` to `b-prof-0217`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/prof-second-r1/`). Next ID is `b-prof-0218`. For Sam's sample, review 0103 on assent, the cognitive level of
+[QB-13-01](bank/reports/QB-13.md) supersedes the second-question draft count. Prof has 98 standalones and 21 case questions, none pending.
+For Sam's sample, review 0103 on assent, the cognitive level of
 0112, the distinction between capacity and competence in 0113 and access to care in 0175.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.

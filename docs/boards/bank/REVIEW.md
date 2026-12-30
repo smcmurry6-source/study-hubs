@@ -79,7 +79,7 @@ one more read after its check and before it is published:
   Choices in test terms ("higher sensitivity and lower specificity") give less away than choices in plain effects.
 - Fix every finding about the key, a source or a second defensible answer. Fix a guessability or wording finding when
   the fix is plain, or note it. Changed questions get the one fresh read above. Never audit a batch a second time.
-- Record findings per ten questions in the batch report. QB-28 reads the trend.
+- Record findings per ten questions in the batch report.
 
 ## Images and cases
 
