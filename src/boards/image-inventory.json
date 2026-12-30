@@ -52,7 +52,11 @@
 "b-rad-0223": {"image":"img-rad-0035","reads":"decides","why":"Where the calcified band runs is only on the image","hidden":"0 of 2 right without the image, at most 30% sure"},
 "b-rad-0232": {"image":"img-rad-0036","reads":"decides","why":"What holds the canine back is only on the image","hidden":"2 of 2 right without the image, at most 60% sure"},
 "b-rad-0233": {"image":"img-rad-0037","reads":"decides","why":"Where the spot lies is only on the image","hidden":"2 of 2 right without the image, at most 49% sure"},
-"b-rad-0234": {"image":"img-rad-0038","reads":"decides","why":"What lies beside the third molar is only on the image","hidden":"2 of 2 right without the image, at most 61% sure"}
+"b-rad-0234": {"image":"img-rad-0038","reads":"decides","why":"What lies beside the third molar is only on the image","hidden":"2 of 2 right without the image, at most 61% sure"},
+"b-rad-0246":{"image":"img-rad-0039","reads":"decides","why":"Where the point ends is only on the image","hidden":"1 of 2 right on the first test, neither on the second, at most 39% sure"},
+"b-rad-0247":{"image":"img-rad-0040","reads":"decides","why":"What the lip holds is only on the image","hidden":"2 of 2 right without the image, at most 49% sure, before the audit reworded the stem and two choices"},
+"b-rad-0249":{"image":"img-rad-0042","reads":"decides","why":"Which root has lost its bone, and how far, is only on the image","hidden":"0 of 2 right without the image, at most 21% sure, before a small rewording of the right answer"},
+"b-rad-0250":{"image":"img-rad-0041","reads":"decides","why":"The damage to the second molar is only on the image","hidden":"2 of 2 right without the image, at most 62% sure, before the audit took a hint out of the stem"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
@@ -317,6 +321,13 @@
 {"row":"t-rad-110","source":"PMC4496474 Fig. 2; PMC10670178 Figs. 3 and 5","why":"Blurred, small or subtle"},
 {"row":"t-rad-111","source":"PMC9532655 Fig. 1","why":"A giant stone read as a bone lesion on a panoramic image, 370 px wide. It could carry a question on which view comes next if a larger copy is found"},
 {"row":"t-rad-108","source":"PMC4894991 Fig. 2","why":"Too close to b-rad-0222"},
-{"row":"t-rad-109","source":"PMC12385527 Figs. 3 and 4; PMC10522404 Figs. 3 to 5; PMC11530578 Fig. 3","why":"Arrows or circles at the finding, noisy or hard to read"}
+{"row":"t-rad-109","source":"PMC12385527 Figs. 3 and 4; PMC10522404 Figs. 3 to 5; PMC11530578 Fig. 3","why":"Arrows or circles at the finding, noisy or hard to read"},
+{"row":"t-rad-071","source":"PMC13692537 Fig 2","why":"Looks like a pearl at 300 px, but enlarged it is most likely the normal dentin of the furcation floor, and the article never mentions it. The one check of QB-19-06 caught it (b-rad-0248, retired)."},
+{"row":"t-rad-071","source":"PMC3981278 Fig 1","why":"Arrow and label on the pearl; CC BY-NC."},
+{"row":"t-rad-112","source":"PMC12834549","why":"Simulated radiographs."},
+{"row":"t-rad-112","source":"PMC3399346 Fig 3","why":"A staple near a canal; one view cannot prove it is inside."},
+{"row":"t-rad-113","source":"PMC11155080 Fig 5","why":"Only 220 px wide."},
+{"row":"t-rad-114","source":"PMC7806358","why":"Blurry at 300 px."},
+{"row":"t-rad-114","source":"PMC13137756","why":"Shows an implant in the sinus, not this finding."}
 ]
 }

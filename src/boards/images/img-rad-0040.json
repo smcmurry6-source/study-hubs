@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0040",
+  "file": "img-rad-0040.webp",
+  "kind": "radiograph",
+  "label": "Radiograph of the lower lip",
+  "alt": "Soft tissue of the lower lip with no teeth or jaw in view. Near the middle is one solid, sharp-cornered white piece, whiter along one side. A few tiny white marks are scattered far from it, and pale corners of a holder show at the edges.",
+  "shows": "A piece of a broken upper front tooth inside the lower lip of a 16-year-old. It was removed and fitted the broken tooth.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6878077/",
+  "figure": "Figure 3: radiograph of the lower lip",
+  "title": "Lost and found! Tooth fragment reattachment after 8 Mo of trauma",
+  "author": "Mani Kakkunath S, Katta NK, Shankar Yelamanchi R, Mandava D",
+  "date": "2019",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the lip. Converted to grayscale WebP. Not enlarged.",
+  "credit": "Mani Kakkunath S, Katta NK, Shankar Yelamanchi R, Mandava D, CC BY 4.0",
+  "sha256": "37cef96240216b4d090081d0a7661aa450bfe719d770efb15ac8ca802f0a5bff",
+  "width": 605,
+  "height": 410
+}

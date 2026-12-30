@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0039",
+  "file": "img-rad-0039.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, upper front teeth",
+  "alt": "Upper front teeth. A thin white gutta-percha point runs up beside the crown of the front tooth on the right of the image. Its tip lies over that root, about halfway up, at the top of a dark oval area above a white filling. The root goes on well above the tip. There is also a dark area around the end of that root.",
+  "shows": "A gutta-percha point in the draining tract of tooth 9. Its tip stops at a hole in the facial side of the middle of the root, which the authors confirmed under a microscope. Tooth 9 also has a dark area at its root tip, with a second tract of its own.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4369948/",
+  "figure": "Figure 2, panel b: gutta-percha point in the tract",
+  "title": "Conservative Treatment of a Large Facial Midroot Perforation",
+  "author": "Kerner S, Bronnec F",
+  "date": "2015",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped to panel b. Converted to grayscale WebP. Not enlarged.",
+  "credit": "Kerner S, Bronnec F, CC BY 3.0",
+  "sha256": "b70a2a56032fe08c54f8f8aff8c5f2b28399118673beb4da68bef3fdb0bcca91",
+  "width": 314,
+  "height": 413
+}

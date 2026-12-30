@@ -17,6 +17,7 @@ const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 
 const QB1903 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 const QB1904 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
 const QB1905 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
+const QB1906 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -2923,6 +2924,142 @@ const items = [
       'Pockets raise a question about the bone. The camera doesn\'t show bone. A radiograph does.'],
     cue: 'Can\'t get a bitewing? Near-infrared light can stand in when the question is decay between unfilled teeth, away from the pulp.',
     refs: ['CDX-8', 'RXQ-45'], cc: 'CC39', fk: 'FK3', cog: 3, diff: 2, concept: 'near-infrared-role', sec: 'rad-intraoral' },
+
+  { ...QB1906, id: 'b-rad-0242', phase: 'plan',
+    stem: "On a periapical image, an unerupted extra tooth overlaps the root of tooth 8. For a second image, the tube is moved toward the patient's left and aimed back at the same teeth. The extra tooth now overlaps the root of tooth 7. From which side should the surgeon open the gum to reach it?",
+    choices: [
+      'Facial, because it moved the same way as the tube',
+      'Facial, because it moved against the tube',
+      'Palatal, because it moved the same way as the tube',
+      'Palatal, because it moved against the tube'],
+    answer: 1,
+    ex: "Tooth 7 is on the patient's right of tooth 8, so the extra tooth shifted right while the tube went left. An object that shifts against the tube lies on the cheek or lip side of the other teeth: same lingual, opposite buccal. So this one is reached from the facial side. Work out the shift each time instead of guessing the usual side.",
+    why: [
+      'The side is right but the shift is wrong. The tube went to the patient\'s left, and the extra tooth went from 8 to 7, which is to the right.',
+      'Correct. Left for the tube and right for the tooth means opposite, and opposite is on the facial side.',
+      'An object that moves with the tube is on the palate side. This one went the other way.',
+      'The shift is right but the side is wrong. Moving against the tube puts it on the facial side.'],
+    cue: 'Same lingual, opposite buccal: first name the direction of the tube, then of the object.',
+    refs: ['RXI-27', 'OSC-4'], cc: 'CC10', fk: 'FK3', cog: 3, diff: 3, concept: 'localization', sec: 'rad-intraoral' },
+
+  { ...QB1906, id: 'b-rad-0243', phase: 'prof',
+    stem: "A dentist refers a patient for an implant at tooth 30 and texts the surgeon a phone photo of one cone beam slice. The slice isn't lined up with the planned implant. The surgeon wants to turn the slice to match and then measure down to the nerve. What should the surgeon ask the dentist for?",
+    choices: [
+      'The STL model of the jaw made from the scan',
+      'A PDF of slices 1 mm apart with rulers',
+      'A new cone beam scan of the area',
+      'The DICOM files from the scan'],
+    answer: 3,
+    ex: "The DICOM files hold the whole scanned volume. With them, the surgeon's software can cut a slice at any angle and measure on it. The PDF is the tempting choice because it covers the whole site at true size, but its slices are fixed at the angle someone else picked.",
+    why: [
+      'An STL file holds only the outer surface of the jaw. It can help make a surgical guide, but the nerve canal doesn\'t show.',
+      'It shows more of the site, but none of the slices can be turned.',
+      'It would work, but it exposes the patient again when the scan already exists.',
+      'Correct. The whole volume is there, so the slice can be turned to the implant and measured.'],
+    cue: 'DICOM files hold the whole volume. A picture holds one slice, and an STL file holds only a surface.',
+    refs: ['RXI-28', 'RXS-7'], cc: 'CC46', fk: 'FK10', cog: 2, diff: 2, concept: 'dicom-referral', sec: 'rad-cbct' },
+
+  { ...QB1906, id: 'b-rad-0244', phase: 'prof',
+    stem: "A study tests a decay-finding camera on 300 molars that are about to be extracted. After extraction, only the molars the camera marked are cut open and checked. The rest are recorded as sound. The authors report a sensitivity of 100% and a specificity of 90%. What should the next study change, and what would that most likely do?",
+    choices: [
+      'Cut open the unmarked molars too; specificity would rise',
+      'Have two people check each cut molar; sensitivity would fall',
+      'Cut open the unmarked molars too; sensitivity would fall',
+      'Test twice as many molars the same way; specificity would rise'],
+    answer: 2,
+    ex: "Sensitivity is the share of decayed teeth that the camera marks. Here a decayed tooth it missed was written down as sound, so no miss could ever be counted and 100% was guaranteed. Cutting open the unmarked molars would turn up some misses, and sensitivity would fall. This is verification bias. Two examiners make the check itself more reliable, but they would still see only marked teeth.",
+    why: [
+      'The change is right but the effect is wrong. Some teeth now counted as sound would turn out to be decayed, so the count of sound teeth called sound would shrink and specificity would not rise.',
+      'It could change which marked teeth count as decayed. But with no unmarked tooth checked, there are still no misses, so sensitivity stays at 100%.',
+      'Correct. Decay found in unmarked molars would be counted as missed, which lowers sensitivity.',
+      'A bigger sample narrows the margin of error, but every miss would still be recorded as sound.'],
+    cue: 'If only the marked teeth are checked, the misses are never counted and sensitivity looks too high.',
+    refs: ['RXQ-46', 'SCR-2'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 3, concept: 'verification-bias', sec: 'rad-reading' },
+
+  { ...QB1906, id: 'b-rad-0245', phase: 'prof',
+    stem: "A dentist wonders how well a near-infrared camera finds decay into dentin between back teeth. Before searching for studies, the dentist wants to write the question clearly. The patients and the camera are written down. Which comparison should the question name?",
+    choices: [
+      'Opening the tooth; count misses and false alarms',
+      'Bitewings; count how often the camera and the x-ray agree',
+      'Bitewings; count how many teeth in each group get filled',
+      'No camera exam; count new cavities after two years'],
+    answer: 0,
+    ex: "This question is about a test, not a treatment. So it names the patients, the test, the reference standard and the condition. The reference standard is the best way to tell whether the decay is really there, such as opening teeth that already need it. Bitewings are the tempting choice, because a dentist would compare the two in practice. But bitewings miss some decay and overcall some, so agreeing with them isn't the same as being right.",
+    why: [
+      'Correct. It measures the camera against the best evidence of whether the decay is there.',
+      'Two tests can agree and both be wrong. This shows agreement, not how well either one finds decay.',
+      'This compares what dentists do after each test. More fillings could mean more decay found or more false alarms.',
+      'This asks whether using the camera improves health over time. It is a good question, but a different one.'],
+    cue: 'For a question about a test, name the patients, the test, the reference standard and the condition.',
+    refs: ['RXQ-47', 'CDX-3'], cc: 'CC41', fk: 'FK10', cog: 2, diff: 2, concept: 'test-question-frame', sec: 'rad-reading' },
+
+  { ...QB1906, id: 'b-rad-0246', img: 'img-rad-0039', phase: 'plan',
+    stem: "Pus has drained from the gum near teeth 8 and 9 for several months. Before this image was taken, a thin gutta-percha point was slid into the opening in the gum until it stopped. Follow the point to its tip. Where does this drainage start, and what has to be done to close it?",
+    choices: [
+      'The tip of tooth 9\'s root; clean and fill that canal',
+      'The tip of tooth 8\'s root; clean and fill that canal',
+      'Partway up tooth 9\'s root; find and seal an opening there',
+      'The gum pocket between teeth 8 and 9; clean the roots'],
+    answer: 2,
+    ex: "Tooth 9 is on the right of the image. The point crosses its crown and the edge of the white filling, then stops over the root about halfway up, well short of the root tip. A tract that starts there points to an opening in the side of the root, and here the authors found a perforation when they looked with a microscope. The dark area at the root tip is the tempting answer, and it is real: this canal needs treatment too. But filling the canal alone would leave the hole that feeds this tract. Probe the front of the root first, since a deep, narrow pocket there could lead a point to the same place. A side canal, resorption or a crack can start a tract here too, so look at the root directly before sealing anything.",
+    why: [
+      'There is a dark area at that root tip, and the canal does need treatment. But the point stops well short of it, so this tract starts lower down.',
+      'The point never crosses the midline to tooth 8.',
+      'Correct. The point stops at the middle of the root, so look for an opening there and seal it.',
+      'A pocket between the teeth would lead the point to the bone between them. This one ends over the middle of tooth 9\'s root.'],
+    cue: 'A traced tract that stops partway up a root means looking for an opening in its side.',
+    refs: ['RXD-41', 'EN-107'], cc: 'CC20', fk: 'FK6', cog: 3, diff: 3, concept: 'tract-to-side-of-root', sec: 'rad-reading' },
+
+  { ...QB1906, id: 'b-rad-0247', img: 'img-rad-0040', phase: 'plan',
+    stem: "A 16-year-old fell off a bike an hour ago. Tooth 9 lost about a third of its crown, and the lower lip is cut. This image shows only the soft tissue of the lower lip. What does it show in the lip, and what should be done before the cut is closed?",
+    choices: [
+      'One large piece of tooth; take it out and fit it to tooth 9',
+      'Several small chips of tooth; flush them out and image the lip again',
+      'Scattered bits of road gravel; scrub them out and image the lip again',
+      'Nothing but soft tissue; the cut needs only cleaning'],
+    answer: 0,
+    ex: "Near the middle of the lip is one solid, sharp-cornered piece, far denser than the lip around it and large enough to be the missing part of tooth 9. Take it out before closing the cut, and hold it against the tooth to see whether any part is still missing. If it is in good shape, it may be bonded back. The tiny marks scattered around it are flaws in the image. A chest image is for a part that can't be accounted for, or a patient who is coughing or short of breath.",
+    why: [
+      'Correct. One large piece is in the lip, and fitting it to the tooth shows whether all of it was found.',
+      'The tiny scattered marks are flaws in the image, and most lie outside the lip. The piece to find is the single large one.',
+      'Gravel would more likely show as several small bits. This is one large piece, about the size of the missing part of the tooth.',
+      'This would do for a lip with nothing in it. Here a large, dense piece sits near the middle of the image.'],
+    cue: 'Broken tooth, missing piece, cut lip: image the lip, take out the piece and fit it to the tooth.',
+    refs: ['RXD-42'], cc: 'CC17', fk: 'FK6', cog: 3, diff: 2, concept: 'fragment-in-lip', sec: 'rad-reading' },
+
+  { ...QB1906, id: 'b-rad-0249', img: 'img-rad-0042', phase: 'dx',
+    stem: "A patient with periodontitis has a loose lower molar, the one in the center of this image. Follow the edge of the bone down both of its roots. How far does the bone loss go, and what should the dentist do next?",
+    choices: [
+      'About halfway down both roots; scale, then probe again in 6 weeks',
+      'All the way around one root tip; test the pulp with cold',
+      'Around the tips of both roots; plan to extract the tooth',
+      'Only between the roots; probe the furcation from both sides'],
+    answer: 1,
+    ex: "Follow the left root first. The dark area runs all the way down and surrounds its tip. On the outer side of the right root, bone still covers about the lower half, and there is bone around its tip. When bone loss reaches a root tip, the pulp may be diseased too, and that changes the treatment and the outlook. So test the pulp before planning any gum treatment. One image can't say which disease came first.",
+    why: [
+      'That fits the outer side of the right root, but the left one has lost bone all the way around its tip.',
+      'Correct. Bone is gone around one root tip, so find out whether the pulp is alive before planning.',
+      'The right root still has bone around its tip. The tooth may be lost in the end, but the image alone doesn\'t settle it.',
+      'The furcation is open, and it should be probed. But the loss also runs down the outside of the left root to its tip.'],
+    cue: 'Bone loss that reaches a root tip: test the pulp before planning gum treatment.',
+    refs: ['RXD-44', 'PA-3'], cc: 'CC20', fk: 'FK6', cog: 3, diff: 2, concept: 'bone-loss-to-root-tip', sec: 'rad-reading' },
+
+  { ...QB1906, id: 'b-rad-0250', img: 'img-rad-0041', phase: 'plan',
+    stem: "A patient wants this impacted lower right third molar taken out. The second molar in front of it has never hurt. Look at both teeth. What should the dentist tell the patient before the surgery is planned?",
+    choices: [
+      'The second molar looks sound, so only the third molar needs to come out',
+      'The second molar has a small cavity, which can be filled after the surgery',
+      'The second molar has deep root damage, so it may have to come out too',
+      'The second molar looks sound, but the third molar has a cyst around its crown'],
+    answer: 2,
+    ex: "Where the third molar presses on it, the second molar has a dark hollow. It takes away the back of the crown and the upper part of the back root, and it seems to reach the pulp chamber. An impacted tooth can wear away its neighbor by pressure, often with no pain until late. When that happens, one of the two teeth is removed, and sometimes both. So test the second molar and work out whether it can be saved before planning the surgery. Decay in the same spot can look much the same, but the depth still decides the plan.",
+    why: [
+      'This is the plan when the second molar is whole. Here the top of its back root is gone.',
+      'A small cavity would stay in the outer part of the tooth. This one takes in the top of the back root and seems to reach the pulp chamber.',
+      'Correct. The damage is deep enough that the patient should hear about losing the second molar before surgery.',
+      'A cyst would be a dark area around the third molar\'s crown, in the bone. The dark hollow here is inside the second molar.'],
+    cue: 'Impacted third molar against the second: check the second molar\'s root before deciding which tooth comes out.',
+    refs: ['RXD-45'], cc: 'CC32', fk: 'FK4', cog: 3, diff: 2, concept: 'second-molar-pressure-damage', sec: 'rad-reading' },
 ];
 
 const cases = [

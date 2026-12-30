@@ -105,6 +105,7 @@ In QB-07 only 4 of 13 first drafts passed, and 13 of 13 did after rewriting. Wha
 - Make every wrong choice something the patient could have. One choice nobody would pick makes the others easier, and so does a 3-to-1 split where the odd one out is right.
 - When size decides the answer, give a scale to measure against ("the canine roots are about 32 mm apart"), never the size. Stating the size took one question from 55% to 87% (`b-rad-0201`).
 - Drop an image that needs a second warning about what else is on it (`b-rad-0204`).
+- **Use an image only when its article names the finding.** A normal spot can look like the finding even to a blind reader who names it unprompted (`b-rad-0248`, dropped).
 - **Drop the image the first time a reader doubts what it shows.** Better wording can't fix a picture. QB-07 kept `b-rad-0195` for four rounds and dropped it anyway.
 
 Then record the result under `inUse` in `src/boards/image-inventory.json`, take the image off `reserved`, and run `node tools/boards/image-inventory.mjs`: CI fails otherwise.
