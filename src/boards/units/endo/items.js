@@ -202,7 +202,7 @@ const items = [
       "The radiolucency at the apex does not imply loss of blood flow to the bone along the root. Circulating drug can reach that bone.",
       "The swelling over the apex may contain pus that limits drug delivery there. The marginal gingiva lies outside the swelling and retains its blood supply."],
     cue: "Systemic antibiotics depend on blood flow. Necrotic pulp lacks that supply.",
-    refs: ["EN-20", "EN-94", "EN-34", "EN-40", "EN-14"], cc: 'CC18', cc2: ['CC20'], fk: 'FK7', cog: 2, diff: 2,
+    refs: ["EN-20", "EN-94", "EN-34", "EN-40", "EN-14"], cc: 'CC18', cc2: ['CC20'], fk: "FK8", cog: 2, diff: 2,
     concept: 'canal-infection-and-source-control', sec: 'endo-biology', hy: HY.infection },
 
   // ---------- c-endo-0003: spreading abscess with systemic signs, penicillin allergy ----------
@@ -335,7 +335,7 @@ const items = [
     ex: "Tooth 14 has lost both marginal ridges, and clenching adds to the load on the cusps. An onlay covers the cusps while preserving the sound axial walls, and it should go on without a long wait, since prolonged use of temporary restorations is associated with more failures. The tempting wrong answer is a bonded ceramic inlay, which looks conservative but leaves the cusps uncovered.",
     why: ["A bonded composite inside the walls leaves the cusps uncovered, with both marginal ridges gone.","Amalgam over a base is still an intracoronal restoration, so the cusps stay uncovered.","An inlay sits between the cusps and does not cover them, however well it is bonded.","Correct. With both marginal ridges lost in a root-filled posterior tooth, the cusps need coverage, and an onlay gives it while keeping the sound walls."],
     cue: 'Root-filled posterior tooth, marginal ridges lost: cover the cusps, and do not wait.',
-    refs: ['EN-115', 'EN-114'], cc: 'CC28', fk: 'FK1', cog: 3, diff: 2,
+    refs: ['EN-115', 'EN-114'], cc: "CC30", fk: "FK2", cog: 3, diff: 2,
     concept: 'cuspal-coverage-decision', sec: 'endo-restoration' },
 
   // ---------- c-endo-0005: previously treated tooth 3 with a persistent lesion ----------
@@ -613,7 +613,7 @@ const items = [
     cue: "File MTA under calcium silicates.",
     refs: ["EN-57"],
     cc: "CC28",
-    fk: "FK6",
+    fk: "FK3",
     cog: 1,
     diff: 1,
     concept: "vpt-terms-and-material",
@@ -630,7 +630,7 @@ const items = [
       'Correct. Restore as soon as possible, with cuspal coverage for a root-filled molar that has lost both marginal ridges.',
       'Sealing the access in the composite leaves the cusps uncovered; a root-filled molar that has lost both marginal ridges needs coverage.'],
     cue: 'Seal it soon and cover the cusps: delay and missing cuspal coverage both cost root-filled teeth.',
-    refs: ['EN-114', 'EN-115', 'EN-116'], cc: 'CC28', fk: 'FK1', cog: 3, diff: 2,
+    refs: ['EN-114', 'EN-115', 'EN-116'], cc: "CC30", fk: 'FK1', cog: 3, diff: 2,
     concept: 'coronal-seal-and-timing', sec: 'endo-restoration', hy: HY.coronal },
 
   // ---------- standalone items ----------
@@ -722,7 +722,7 @@ const items = [
       'A panoramic radiograph is not the routine image for suspected apical periodontitis; the ESE strongly recommends periapical radiography.',
       'CBCT is not added routinely, even for a molar; it is considered only when the diagnosis is still in doubt.'],
     cue: 'Periapical first; CBCT only when still in doubt.',
-    refs: ['EN-97', 'EN-29', 'EN-27'], cc: 'CC20', cc2: ['CC6'], fk: 'FK1', cog: 2, diff: 1,
+    refs: ['EN-97', 'EN-29', 'EN-27'], cc: 'CC20', cc2: ['CC6'], fk: "FK3", cog: 2, diff: 1,
     concept: 'apical-tests-and-imaging', sec: 'endo-tests' },
 
   { ...BASE, id: 'b-endo-0143', phase: 'dx', checked: R3,
@@ -1063,7 +1063,7 @@ const items = [
       'Chlorhexidine is antimicrobial but cannot remove the smear layer.',
       'Saline flushes loose debris but does not remove the smear layer.'],
     cue: 'Hypochlorite for tissue and bacteria, EDTA for the smear layer.',
-    refs: ['EN-75', 'EN-74', 'EN-76'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 1,
+    refs: ['EN-75', 'EN-74', 'EN-76'], cc: 'CC28', fk: "FK3", cog: 2, diff: 1,
     concept: 'irrigant-roles', sec: 'endo-access', hy: HY.irrigants },
 
   { ...BASE, id: 'b-endo-0162', phase: 'tx', checked: R2, fmt: 'except',
@@ -1077,7 +1077,7 @@ const items = [
       'Correct. Chlorhexidine is antimicrobial but cannot dissolve tissue or remove the smear layer, so it cannot stand in for sodium hypochlorite.',
       'Sodium hypochlorite and chlorhexidine form a brown precipitate, so the canal is rinsed between them.'],
     cue: 'Chlorhexidine kills bacteria but dissolves nothing: it cannot stand in for hypochlorite.',
-    refs: ['EN-76', 'EN-106', 'EN-74'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['EN-76', 'EN-106', 'EN-74'], cc: 'CC28', fk: "FK3", cog: 2, diff: 2,
     concept: 'irrigant-roles', sec: 'endo-access', hy: HY.irrigants },
 
   { ...BASE, id: 'b-endo-0163', phase: 'tx', checked: R3,
@@ -1091,7 +1091,7 @@ const items = [
       'At working length and with firm pressure, irrigant is driven straight at the apex; the needle stays short and the pressure gentle.',
       'A bound needle and firm pressure both build pressure behind the irrigant, even short of working length.'],
     cue: 'Loose needle, short of length, gentle pressure: keep the hypochlorite in the canal.',
-    refs: ['EN-77', 'EN-74'], cc: 'CC28', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['EN-77', 'EN-74'], cc: 'CC28', fk: "FK3", cog: 2, diff: 2,
     concept: 'hypochlorite-extrusion-prevention', sec: 'endo-access' },
 
   // endo-errors
@@ -1154,7 +1154,7 @@ const items = [
       'By loose criteria, radiographic success is resolution or reduction of the lesion.',
       'Correct. Survival is retention of the tooth, whatever its disease status; healing is not required.'],
     cue: 'Survival counts teeth kept, healed or not; success counts healing.',
-    refs: ['EN-110'], cc: 'CC28', fk: 'FK6', cog: 2, diff: 2,
+    refs: ['EN-110'], cc: "CC37", fk: "FK10", cog: 2, diff: 2,
     concept: 'outcome-measures-and-rates', sec: 'endo-outcomes' },
 
   { ...BASE, id: 'b-endo-0168', phase: 'fu', checked: R1x1,
@@ -1207,7 +1207,7 @@ const items = [
       'Losing one marginal ridge weakens a tooth less than losing both.',
       'Heavy forces count, but with both ridges intact the indication is weaker than the loss of both ridges.'],
     cue: 'Lost marginal ridges are the strong call for cuspal coverage; heavy forces add to it.',
-    refs: ['EN-115'], cc: 'CC28', fk: 'FK1', cog: 3, diff: 2,
+    refs: ['EN-115'], cc: "CC30", fk: "FK2", cog: 3, diff: 2,
     concept: 'cuspal-coverage-decision', sec: 'endo-restoration' },
 
   { ...BASE, id: 'b-endo-0171', phase: 'tx', checked: R2, fmt: 'except',
@@ -1221,7 +1221,7 @@ const items = [
       'Remaining coronal tooth structure correlates significantly with prognosis.',
       'Correct. A post does not reinforce the root, even when it is bonded with adhesive.'],
     cue: 'Posts hold cores; they do not strengthen roots.',
-    refs: ['EN-116'], cc: 'CC28', fk: 'FK1', cog: 1, diff: 1,
+    refs: ['EN-116'], cc: "CC30", fk: "FK3", cog: 1, diff: 1,
     concept: 'posts-do-not-reinforce', sec: 'endo-restoration' },
  {
    id: 'b-endo-0178',
@@ -1296,7 +1296,7 @@ const items = [
    ov: {"inbde":"DoD2018/CG2026"},
    cc: "CC17",
    cc2: ["CC20"],
-   fk: "FK7",
+   fk: "FK8",
    cog: 2,
    diff: 2,
    concept: "abscess-drainage-first",
@@ -1615,7 +1615,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC28',
-   fk: 'FK1',
+   fk: "FK7",
    cog: 2,
    diff: 2,
    concept: 'coronal-seal-and-timing',
@@ -1628,26 +1628,13 @@ const items = [
    id: 'b-endo-0187',
    lec: 'endo',
    type: 'mcq',
-   pbox: {
-     patient: 'Female, 36 years old',
-     cc: '"My lower back tooth aches deeply when chewing." (1 week)',
-     hx: [
-       'Seasonal allergies; cetirizine 10 mg as needed',
-       'Deep composite on tooth 30, 6 years ago',
-       'No drug allergies; bus driver; never smoked'
-     ],
-     findings: [
-       'BP 122/78, pulse 72; no swelling or sinus tract',
-       'Tooth 30: cold-negative; percussion-tender; probing 2-3 mm',
-       'Accessing deeper pulp evokes intense dull, aching pain'
-     ]
-   },
+   pbox: {"patient":"Female, 36 years old","cc":"\"My lower back tooth aches deeply when chewing.\" (1 week)","hx":["Seasonal allergies; cetirizine 10 mg as needed","Deep composite on tooth 30, 6 years ago","No drug allergies; bus driver; never smoked"],"findings":["BP 122/78, pulse 72; no swelling or sinus tract","Tooth 30: cold-negative; percussion-tender; probing 2-3 mm","Test cavity, no anesthetic: drilling dentin painless; entering the deeper pulp brings an intense dull ache"]},
    stem: "Which explanation best accounts for the pain on entering the deeper pulp despite the negative cold test?",
    choices: ["Pulpal C fibers tolerate hypoxia longer than A-delta fibers do","Composite and dentin insulate intact A-delta fibers from cold","A-beta fibers take over pain signals once the pulp is injured","Periapical nerves, not pulpal fibers, produce the deeper pain"],
    answer: 0,
    fixed: false,
-   ex: 'Cold testing depends on superficial, myelinated A-delta fibers and does not measure blood flow. These fibers have a high oxygen demand and fail early in a hypoxic pulp, while deeper unmyelinated C fibers survive and cause dull, aching pain during access. The tempting wrong answer is insulation by the composite, but intact A-delta fibers would give brief, sharp pain rather than this ache.',
-   why: ["Correct. C fibers in the central pulp outlast A-delta fibers when oxygen is scarce, so cold is silent while deeper instrumentation still hurts.","Intact A-delta fibers give brief, sharp pain; a dull ache on deeper access points to C fibers instead.","A-beta fibers lie superficially near A-delta fibers and do not explain a deep, dull ache on access.","Pain evoked on entering the deeper pulp is explained by C fibers that are still viable within it."],
+   ex: "Cold and dentin drilling both act on superficial, myelinated A-delta fibers, and neither got a response here. These fibers have a high oxygen demand and fail early in a hypoxic pulp, while deeper unmyelinated C fibers survive and cause dull, aching pain when an instrument reaches them. The tempting wrong answer is insulation by the composite, but insulated A-delta fibers would still have given sharp pain once the dentin was drilled.",
+   why: ["Correct. C fibers in the central pulp outlast A-delta fibers when oxygen is scarce, so cold is silent while deeper instrumentation still hurts.","Healthy A-delta fibers shielded from cold would still have fired, with sharp pain, when the dentin was drilled. That was painless.","A-beta fibers lie superficially near A-delta fibers and do not explain a deep, dull ache on access.","The ache came as the instrument entered pulp tissue, not when anything reached the nerves around the root tip."],
    cue: 'Cold test silent, deep pulp hurts: A-delta quits first in hypoxia; C fibers hold on.',
    refs: [
      'EDP-9',
@@ -1790,7 +1777,7 @@ const items = [
    cc2: [
      'CC6'
    ],
-   fk: 'FK1',
+   fk: "FK6",
    cog: 2,
    diff: 2,
    concept: 'apical-tests-and-imaging',
@@ -1935,7 +1922,7 @@ const items = [
    cc2: [
      'CC20'
    ],
-   fk: 'FK6',
+   fk: "FK10",
    cog: 2,
    diff: 2,
    concept: 'keep-restorable-tooth',
@@ -2057,7 +2044,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC28',
-   fk: 'FK1',
+   fk: "FK3",
    cog: 1,
    diff: 2,
    concept: 'hypochlorite-extrusion-prevention',
@@ -2131,12 +2118,12 @@ const items = [
        'Tooth 30: intact crown; probing 2-3 mm'
      ]
    },
-   stem: 'In the pooled figures from the systematic reviews by Ng et al., how does success of nonsurgical retreatment compare with that of primary root canal treatment?',
-   choices: ["Retreatment success is well below strict primary success","Retreatment success is close to strict primary success","Retreatment success is well above strict primary success","Retreatment success matches loose primary success"],
+   stem: "In the pooled figures from the systematic reviews by Ng et al., how does success of nonsurgical retreatment compare with that of primary root canal treatment, both by strict criteria?",
+   choices: ["Retreatment success is well below primary success","Retreatment success is close to primary success","Retreatment success is well above primary success","Retreatment success was too low to be pooled"],
    answer: 1,
    fixed: false,
-   ex: 'In the Ng et al. reviews, primary root canal treatment succeeds in about 75% of cases under strict criteria, rising to about 85% under loose ones, and nonsurgical retreatment in about 77%. These pooled figures are not a prediction for either tooth, but they put retreatment close to the strict primary figure. The tempting wrong answer is that retreatment does well below primary treatment, which these figures do not support.',
-   why: ["Quoted retreatment success is about 77%, roughly level with the 75% strict primary figure, not well below it.","Correct. Ng et al. put nonsurgical retreatment at about 77% and primary treatment at about 75% by strict criteria.","At about 77% against 75%, retreatment is not well above the strict primary figure.","Loose primary success is about 85%, which is higher than the retreatment figure of about 77%."],
+   ex: "In the Ng et al. reviews, primary root canal treatment succeeds in about 75% of cases under strict criteria and nonsurgical retreatment in about 77%. Under loose criteria primary treatment rises to about 85% while the quoted retreatment figure stays at about 77%, so the criterion matters. These pooled figures are not a prediction for either tooth. The tempting wrong answer is that retreatment does well below primary treatment, which the strict figures do not support.",
+   why: ["Retreatment success is about 77%, roughly level with the 75% strict primary figure, not well below it.","Correct. Ng et al. put nonsurgical retreatment at about 77% and primary treatment at about 75% by strict criteria.","At about 77% against 75%, retreatment is not well above the strict primary figure.","A pooled figure exists for retreatment: about 77%."],
    cue: 'Strict (~75%) and retreatment (~77%) sit close; loose (~85%) and survival sit higher.',
    refs: [
      'EN-109',
@@ -2146,7 +2133,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC28',
-   fk: 'FK6',
+   fk: "FK10",
    cog: 2,
    diff: 2,
    concept: 'outcome-measures-and-rates',
@@ -2223,8 +2210,8 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC28',
-   fk: 'FK1',
+   cc: "CC30",
+   fk: "FK3",
    cog: 3,
    diff: 2,
    concept: 'posts-do-not-reinforce',

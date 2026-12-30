@@ -8725,5 +8725,14 @@
     "kind": "pdf",
     "date": "2017",
     "citation": "Litch CS. Litch's law log: levels of supervision in a dental home. Pediatric Dentistry Today. Chicago, IL: American Academy of Pediatric Dentistry; 2017."
+  },
+  "implant-diabetes-ma-2022": {
+    "title": "Diabetes Mellitus and Dental Implants: A Systematic Review and Meta-Analysis",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Al Ansari Y, Shahwan H, Chrcanovic BR. Materials (Basel). 2022;15(9):3227.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9105616/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35591561&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
   }
 }

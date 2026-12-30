@@ -63,7 +63,7 @@ const items = [
       'The better anesthetic success the review cites is for an NSAID taken beforehand; the ADA guideline also makes an NSAID, alone or with acetaminophen, first-line for toothache and keeps opioids for when that is insufficient or contraindicated.',
       'Correct. Systematic reviews suggest that an NSAID such as ibuprofen taken before the procedure improves local anesthetic success in symptomatic irreversible pulpitis; the review suggests it an hour before the appointment for a patient in pain, when it is safe.'],
     cue: 'Painful pulpitis, next visit: an NSAID such as ibuprofen an hour before improves the anesthetic\'s success.',
-    refs: ['LA-72', 'RX-1', 'RX-2', 'AB-1', 'EN-99'], cc: 'CC15', fk: 'FK8', cog: 2, diff: 2,
+    refs: ['LA-72', 'RX-1', 'RX-2', 'AB-1', 'EN-99'], cc: "CC19", fk: 'FK8', cog: 2, diff: 2,
     concept: 'preemptive-nsaid-in-pulpitis', sec: 'anes-anxiety-pain' },
 
 
@@ -736,7 +736,7 @@ const items = [
    why: ["Correct. Ibuprofen cuts prostaglandin production, so inflammation and sensitization after treatment can be lower.","The effect described for a preoperative NSAID is on prostaglandins, not leukotrienes.","This describes an antihistamine; the NSAID benefit comes from lower prostaglandin production.","This describes an opioid; ibuprofen's benefit here comes from lower prostaglandin production."],
    cue: 'Preop NSAID in pulpitis: better anesthesia, fewer prostaglandins afterward.',
    refs: ["LA-72"],
-   cc: 'CC15',
+   cc: "CC19",
    fk: 'FK8',
    fk2: [
      'FK1'
@@ -1040,11 +1040,11 @@ const items = [
      ]
    },
    stem: "A posterior superior alveolar block has been given to restore teeth 3 and 4. Assume all three superior alveolar nerves are present on this side. Which additional injection best completes pulpal anesthesia of both teeth?",
-   choices: ["Anterior superior alveolar injection","Second posterior superior alveolar injection","Middle superior alveolar injection","Inferior alveolar nerve block"],
+   choices: ["Infiltration at the apex of the maxillary canine","Second posterior superior alveolar injection","Middle superior alveolar injection","Greater palatine nerve block"],
    answer: 2,
    fixed: false,
-   ex: "A posterior superior alveolar block numbs the maxillary molars except the mesiobuccal part of the first molar. The middle superior alveolar injection covers that part and both premolars, so together they numb teeth 3 and 4. The tempting wrong answer is the anterior superior alveolar injection, which is aimed at the canine and incisors. In many people the middle superior alveolar nerve is absent, so test both teeth before starting.",
-   why: ["Its listed coverage runs from the canine to the midline. Here the middle superior alveolar nerve is present and supplies the premolars.","The first one already covers most of tooth 3. A second would still miss tooth 4 and the mesiobuccal part of tooth 3.","Correct. It covers both premolars and the mesiobuccal part of the first molar, the areas a posterior superior alveolar block leaves out.","That block numbs mandibular teeth. Teeth 3 and 4 are maxillary."],
+   ex: "A posterior superior alveolar block numbs the maxillary molars except the mesiobuccal part of the first molar. The middle superior alveolar injection covers that part and both premolars, so together they numb teeth 3 and 4. The tempting wrong answer is a second posterior superior alveolar injection, which would repeat the same coverage. In many people the middle superior alveolar nerve is absent, so test both teeth before starting.",
+   why: ["That injection numbs the canine and the teeth in front of it. Here the middle superior alveolar nerve is present and supplies the premolars.","The first one already covers most of tooth 3. A second would still miss tooth 4 and the mesiobuccal part of tooth 3.","Correct. It covers both premolars and the mesiobuccal part of the first molar, the areas a posterior superior alveolar block leaves out.","That block numbs palatal soft tissue and bone, not the pulps of teeth 3 and 4."],
    cue: "PSA for the molars; MSA for the premolars and the first molar's mesiobuccal part.",
    refs: ["LA-29","LA-30"],
    cc: 'CC19',
@@ -1970,7 +1970,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC15',
+   cc: "CC19",
    fk: 'FK9',
    cog: 3,
    diff: 2,

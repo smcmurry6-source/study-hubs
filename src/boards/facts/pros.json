@@ -7546,8 +7546,8 @@
    "id": "IMP-17",
    "status": "verified",
    "risk": "high",
-   "claim": "Smoking raises implant failure: a 2021 meta-analysis found odds of failure about 2.4 times those of nonsmokers (the authors: a 140.2% higher risk), significant in both the maxilla and the mandible; a 2013 meta-analysis found relative risks of 1.92 for smoking and 2.28 for radiotherapy, with no significant effect of diabetes (RR 0.90, 5 studies) or osteoporosis (RR 1.09, 4 studies), calling for more study of both.",
-   "conditions": "Pooled observational data. Neither source ranks smoking against other risk factors: don't key it as 'the best-supported' or the largest risk (the 2013 radiotherapy RR is higher). 'Uncontrolled' diabetes as a relative contraindication is common teaching but not shown by these pooled data (they did not separate glycemic control): don't key diabetes as a proven failure risk. Radiotherapy and osteoradionecrosis: medcx ORN-*. For peri-implantitis risk factors see perio PI-5.",
+   "claim": "Smoking raises implant failure: a 2021 meta-analysis found odds of failure about 2.4 times those of nonsmokers (the authors: a 140.2% higher risk), significant in both the maxilla and the mandible; a 2013 meta-analysis found relative risks of 1.92 for smoking and 2.28 for radiotherapy, with no significant effect of diabetes (RR 0.90, 5 studies) or osteoporosis (RR 1.09, 4 studies), calling for more study of both. Pooled results on diabetes disagree: a 2022 meta-analysis of a much larger literature found higher odds of implant failure in diabetic than in nondiabetic patients (OR 1.777), and in type 1 than in type 2.",
+   "conditions": "Pooled observational data. Neither source ranks smoking against other risk factors: don't key it as 'the best-supported' or the largest risk (the 2013 radiotherapy RR is higher). Diabetes: the 2013 and 2022 meta-analyses disagree, so don't key it either way, and don't offer it as a wrong answer to 'which factor raises implant failure'. Radiotherapy and osteoradionecrosis: medcx ORN-*. For peri-implantitis risk factors see perio PI-5.",
    "stem_names": [
     "meta-analysis"
    ],
@@ -7556,7 +7556,8 @@
     "smoking_RR_2013": 1.92,
     "radiotherapy_RR_2013": 2.28,
     "diabetes_RR_2013": 0.9,
-    "osteoporosis_RR_2013": 1.09
+    "osteoporosis_RR_2013": 1.09,
+    "diabetes_OR_2022": 1.777
    },
    "cites": [
     {
@@ -7588,6 +7589,16 @@
      "src": "implant-risk-factors-ma-2013",
      "loc": "Abstract: conclusions",
      "quote": "The relationship between diabetes and osteoporosis and the risk of implant failure warrant further study."
+    },
+    {
+     "src": "implant-diabetes-ma-2022",
+     "loc": "Abstract: results",
+     "quote": "Pairwise meta-analysis showed that implants in diabetic patients had a higher failure risk in comparison to non-diabetic patients (OR 1.777"
+    },
+    {
+     "src": "implant-diabetes-ma-2022",
+     "loc": "Abstract: results",
+     "quote": "Implant failures were more likely to occur in type 1 diabetes patients than in type 2 (OR 4.477"
     }
    ],
    "see": [
@@ -7603,7 +7614,10 @@
     "oms"
    ],
    "topic": "implant-risk-factors",
-   "recorded": "2026-12-13"
+   "recorded": "2026-12-13",
+   "errata": [
+    "2026-12-30: a 2022 meta-analysis that found more implant failure in diabetic patients is added; the 2013 result no longer stands alone."
+   ]
   },
   {
    "id": "IMP-18",

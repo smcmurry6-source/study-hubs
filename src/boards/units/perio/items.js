@@ -184,7 +184,7 @@ const items = [
       'Correct. The label does not recommend the chip in an acutely abscessed pocket, where it has not been studied.',
       'The chip is an adjunct to scaling and root planing, but the label does not recommend it in an acutely abscessed pocket.'],
     cue: 'Chlorhexidine chip: pockets of 5 mm or more, one a pocket, no floss there for 10 days, never into an acute abscess.',
-    refs: ['LD-2'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
+    refs: ['LD-2'], cc: "CC26", cc2: ['CC36'], fk: "FK8", fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'local-delivery-labels', sec: 'perio-therapy' },
 
   // ---------- c-perio-0004: gingivitis, calculus, return to health ----------
@@ -295,15 +295,15 @@ const items = [
       'Correct. The guide sets no fixed interval, such as every 3 years, for periodontal recall radiographs; the need is judged from the exam each time.',
       'Consistent: the images are meant to show supporting bone, including bone loss in furcations.'],
     cue: 'ADA/FDA periodontal images: chosen from the exam, no fixed interval.',
-    refs: ['RAD-1'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['RAD-1'], cc: 'CC22', fk: "FK3", cog: 2, diff: 2,
     concept: 'periodontal-radiograph-selection', sec: 'perio-radiographs', hy: HY.radSelect },
 
   { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: R4,
-    stem: "She asks whether tooth 3 is \"a lost cause\" because of its furcation. Which answer is best supported?",
-    choices: ["The furcation decides it, so extraction is the sounder plan","The tooth's findings decide it; her smoking counts only toward grade","The tooth's findings and her smoking both count, but the rating is fixed","The tooth's findings and her smoking both count, and the rating can change"],
+    stem: "She asks whether tooth 3 is \"a lost cause\" because of its furcation. Which statement about the prognosis of the tooth is best supported?",
+    choices: ["The furcation decides it, so extraction is the sounder plan","The tooth's findings decide it; her smoking affects only her grade","The tooth's findings and her smoking set it once, at diagnosis","The tooth's findings and her smoking both count, and it can change"],
     answer: 3,
     ex: 'Prognosis systems weigh tooth-level findings (furcation, depth, bone loss, mobility), and some add patient factors such as smoking, diabetes and plaque control; smoking is one of the patient factors most clearly linked to tooth loss in maintenance. A tooth can also move between categories as its periodontal status and the patient\'s risk factors change. Nor does the furcation settle it: EFP S3 says furcation involvement is no reason to extract, and treated furcation-involved molars have survived reasonably well for years. The tempting wrong answer leaves her smoking out of the prognosis.',
-    why: ["A furcation is no reason to extract: EFP S3 says so, and treated furcation-involved molars have survived reasonably well for years.","Smoking counts for prognosis too: it is one of the patient factors most clearly linked to tooth loss in maintenance.","The first half is right, but a prognosis is not fixed: teeth move between categories as periodontal status and patient factors change.","Correct. Tooth and patient factors, smoking among them, shape a prognosis that can move between categories as treatment and risk control take effect."],
+    why: ["A furcation is no reason to extract: EFP S3 says so, and treated furcation-involved molars have survived reasonably well for years.","Smoking counts for prognosis too: it is one of the patient factors most clearly linked to tooth loss in maintenance.","Both do count, but a prognosis is not set once: teeth move between categories as periodontal status and patient factors change.","Correct. Tooth and patient factors, smoking among them, shape a prognosis that can move between categories as treatment and risk control take effect."],
     cue: 'Prognosis = tooth + patient factors, and it can change. A furcation is a reason to treat, not to extract.',
     refs: ['PR-1', 'PR-4', 'PR-7', 'PR-6'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'tooth-and-patient-prognosis-factors', sec: 'perio-prognosis', hy: HY.prognosis },
@@ -322,7 +322,7 @@ const items = [
       'Periodontitis is associated with cardiovascular disease as well as with diabetes.',
       'Periodontitis has not been shown to cause heart disease, so no claim that treating it prevents heart attacks is supported.'],
     cue: 'Periodontitis and heart disease or diabetes: linked, not proven causal.',
-    refs: ['PSY-2'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 2,
+    refs: ['PSY-2'], cc: 'CC22', fk: "FK10", cog: 2, diff: 2,
     concept: 'periodontitis-systemic-association', sec: 'perio-systemic' },
 
   { ...BASE, id: 'b-perio-0124', case: 'c-perio-0007', phase: 'dx', checked: R3,
@@ -433,7 +433,7 @@ const items = [
       'Omeprazole is not among the drugs linked to gingival enlargement.',
       'Loratadine is not among the drugs linked to gingival enlargement.'],
     cue: 'Gingival overgrowth drugs: phenytoin (and valproate), calcium channel blockers, cyclosporine.',
-    refs: ['GE-1'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 1,
+    refs: ['GE-1'], cc: 'CC22', fk: "FK8", cog: 2, diff: 1,
     concept: 'drug-influenced-gingival-enlargement', sec: 'perio-systemic' },
 
   { ...BASE, id: 'b-perio-0131', case: 'c-perio-0009', phase: 'dx', checked: R2,
@@ -486,7 +486,7 @@ const items = [
          'The periapical view already shows the mesial bone loss; measuring it again duplicates information available for staging.' ],
       cue: 'Ask how a clearer view of the furcation would change treatment.',
       refs: [ 'RAD-2' ],
-      fk: 'FK1',
+      fk: "FK3",
       cog: 2,
       diff: 2,
       concept: 'radiographic-assessment-limits',
@@ -1191,7 +1191,7 @@ const items = [
       'EFP S3 suggests not using probiotics as an adjunct.',
       'EFP S3 recommends not using local statin gels as an adjunct.'],
     cue: 'EFP adjuncts: local sustained-release chlorhexidine or local antibiotics "may be considered"; systemic sub-antimicrobial-dose doxycycline, probiotics, lasers, statin gels, NSAIDs: no.',
-    refs: ['PT-6', 'PT-9'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
+    refs: ['PT-6', 'PT-9'], cc: 'CC22', cc2: ['CC36'], fk: "FK8", fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'adjuncts-and-antibiotics', sec: 'perio-therapy' },
 
   { ...BASE, id: 'b-perio-0157', phase: 'tx', checked: R1x1,
@@ -1211,7 +1211,7 @@ const items = [
       'Correct. The label says not to use it in pregnant women unless the potential benefits outweigh the potential risks.',
       'The tooth-discoloration warning covers the last half of pregnancy, so the concern is not confined to the first trimester.'],
     cue: 'Minocycline microspheres in pregnancy: a warning (avoid unless benefit outweighs risk), not a contraindication.',
-    refs: ['LD-1'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 3,
+    refs: ['LD-1'], cc: "CC26", cc2: ['CC36'], fk: "FK8", fk2: ['FK6'], cog: 2, diff: 3,
     concept: 'local-delivery-labels', sec: 'perio-therapy' },
 
   { ...BASE, id: 'b-perio-0158', phase: 'plan', checked: R1x2,
@@ -1355,7 +1355,7 @@ const items = [
          'The discrepancy alone gives little basis for a scan. The potential diagnostic benefit must be weighed against risks and costs for the individual.' ],
       cue: 'A small radiographic change can hide a larger furcation defect.',
       refs: [ 'RAD-2' ],
-      fk: 'FK1',
+      fk: "FK3",
       cog: 3,
       diff: 2,
       concept: 'radiographic-assessment-limits',
@@ -1543,7 +1543,7 @@ const items = [
          'The observed difference in cardiovascular disease frequency demonstrates an association in these records.' ],
       cue: 'Look for shared risk factors before inferring a cause.',
       refs: [ 'PSY-2' ],
-      fk: 'FK5',
+      fk: "FK10",
       cog: 3,
       diff: 2,
       concept: 'periodontitis-systemic-association',
@@ -1847,7 +1847,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC22',
-   fk: 'FK1',
+   fk: "FK3",
    cog: 2,
    diff: 2,
    concept: 'periodontal-radiograph-selection',
@@ -1930,7 +1930,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC22',
-   fk: 'FK5',
+   fk: "FK8",
    cog: 1,
    diff: 2,
    concept: 'drug-influenced-gingival-enlargement',
@@ -2138,7 +2138,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC22',
-   fk: 'FK6',
+   fk: "FK1",
    cog: 1,
    diff: 1,
    concept: 'supracrestal-tissue-attachment',
@@ -2218,7 +2218,7 @@ const items = [
    cc2: [
      'CC37'
    ],
-   fk: 'FK6',
+   fk: "FK10",
    cog: 2,
    diff: 2,
    concept: 'prognosis-prediction-limits',
