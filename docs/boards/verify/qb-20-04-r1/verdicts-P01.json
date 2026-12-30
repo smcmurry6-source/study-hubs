@@ -1,0 +1,98 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says a positive HPV test 'would show one type'. Most clinical HPV tests report a pooled high-risk result (sometimes with 16/18 separately), so a positive result often does not say which type, or how many, she has. No cited record says that no test is needed first, either.",
+    "suggestion": "Reword: 'No test is needed first. Even with a positive result, the vaccine can still protect her from the types she hasn't met.' Add a CDC line that HPV testing is not recommended before vaccination."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The key rests on the catch-up age of 26. Both cited records (OCA-18, OCA-13) say to recheck the age before keying it, and the CDC page cited is dated 2024-09-17. The key matches the recommendation as I know it, but I could not check the current CDC schedule.",
+    "suggestion": "Confirm the adult catch-up age on the current CDC schedule before release and record the date checked."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'most throat cancers'. The cited fact is about oropharyngeal cancer (tonsils and base of tongue); OCA-11 says HPV is not known to cause cancer of the larynx, which students also call throat cancer.",
+    "suggestion": "Say 'most cancers of the tonsils and base of the tongue (the oropharynx)'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'What can you tell her' is loose: it asks what may be said, not which statement is best.",
+    "suggestion": "Use 'Which advice about the vaccine matches the CDC recommendation?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C makes a specific claim about the buccal tablet. CDN-23 supports it only as a class statement (azoles, with miconazole listed, potentiate warfarin); no cited record covers the buccal tablet. 'Nystatin rinse is the usual swap' is also uncited: AF-1 gives only its dose.",
+    "suggestion": "Cite the warfarin interaction in the miconazole buccal tablet label, and a source for nystatin as the alternative in patients on warfarin."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say what to do if the INR cannot be checked today or the bleeding gets worse, which is the safety net for a patient who is already bleeding on warfarin.",
+    "suggestion": "Add one sentence: 'If it can't be done today, or she has heavy bleeding, black stools or a head injury, send her to the emergency department.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key has two parts, and the cited facts directly support only the needle sample (BX-10). The scope exam of the throat is reasonable from OCA-11 and OCA-19 (hidden tonsil or tongue-base primary), but no cited quote recommends it.",
+    "suggestion": "Add a record from the AAO-HNS 2017 adult neck mass guideline: targeted exam including the larynx and base of tongue, FNA rather than open biopsy, and no routine antibiotics without signs of infection."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Contrast imaging of the neck is also part of the standard workup of a suspicious neck mass and is not mentioned, so a student could think that scope plus needle is the whole workup.",
+    "suggestion": "Add to the explanation: 'The specialist will usually order a contrast CT or MRI of the neck too.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Valacyclovir is cleared by the kidneys and its dose is lowered in kidney disease. The box gives type 2 diabetes on metformin but nothing about kidney function. The key stays the best answer, but the drug is prescribed without that check.",
+    "suggestion": "Add 'normal kidney function' to the history, or add to the explanation that the dose is lowered in kidney disease."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "ULV-28 supports 'an antiviral pill', but no cited record names valacyclovir for shingles. The why lines about a pizza burn (one patch near the middle) and a toothpaste reaction (both sides) have no cited support.",
+    "suggestion": "Cite the valacyclovir label's herpes zoster indication, and a source for thermal burns and contact reactions of the palate."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A says a steroid 'does nothing against a virus'. That understates the reason to avoid it: a steroid used alone may let a herpes-family infection worsen.",
+    "suggestion": "Say 'a steroid without an antiviral does not treat the virus and may let it spread'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'started today' appears only in the key and hints at the urgency that the item tests. 'Look at the whole palate' also nudges students to notice that only one side is involved.",
+    "suggestion": "Drop 'started today' from D (the explanation covers the timing), and shorten the stem to 'What is the best treatment for the condition in the photograph?'"
+   }
+  ]
+ }
+]

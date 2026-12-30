@@ -3,6 +3,16 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Oral pathology, fifth batch (QB-20-05)
+
+Eleven new oral pathology questions, 1,844 in all: four that need their image (a Stafne defect, a palate sore after an injection, cancer in lichen planus, a pregnancy gum lump) and seven in words, from a doughy lump under the tongue to weakness that isn't Bell palsy.
+The audit found six that common sense or a word match could answer, and all were rewritten. A myeloma question was dropped at the last read. 9 helpers. [Report](bank/reports/QB-20.md#qb-20-05).
+
+### 2026-12-30 · Oral pathology, fourth batch (QB-20-04)
+
+Twelve new oral pathology questions, 1,833 in all: three that need their image (a lip vein, shingles on the palate, a bone cyst in a teenager) and nine in words, from reading a screening trial to a high INR after a thrush drug.
+The audit found four that common sense could answer, and all were rewritten. 15 helpers. [Report](bank/reports/QB-20.md#qb-20-04).
+
 ### 2026-12-30 · Crown Harbor: loading screens, the supply bag, and Timmy's own face
 
 Three asks from Sam. Opening the game is a night crossing to the harbor, with its name in lights. Every trip has a loading screen of its own (`trip.js`): the ground rises over your practice and Timmy rides a lantern lift

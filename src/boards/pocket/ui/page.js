@@ -87,7 +87,7 @@ module.exports = function page(root, icons, timmy) {
   let lifted = Promise.resolve(); el.addEventListener('pointerdown', () => { lifted = new Promise(r => { const up = () => { removeEventListener('pointerup', up, true); removeEventListener('pointercancel', up, true); setTimeout(r, 60); }; addEventListener('pointerup', up, true); addEventListener('pointercancel', up, true); }); }, true);
   function settle(p) {
     const n = ++held; let seen = 0; p.style.pointerEvents = 'none';
-    const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else p.style.pointerEvents = ''; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
+    const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else if (p.getAnimations().length) requestAnimationFrame(look); else p.style.pointerEvents = ''; }; /* and not while it's still sliding in, on a machine that stopped drawing: the button would go from under the finger (BUG-221) */ requestAnimationFrame(() => { seen = performance.now(); look(); });
   }
   /* the same for what isn't a sheet (the practice's buttons, the hand, the title's): glass over all of it until the taps have stopped. Keys go through */
   let glass = 0;

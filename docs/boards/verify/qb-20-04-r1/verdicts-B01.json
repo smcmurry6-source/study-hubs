@@ -1,0 +1,188 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says he 'rarely drinks', but option C says 'You do neither'. He does drink a little, so C can be struck out on that mismatch instead of on the subgroup reasoning.",
+    "suggestion": "Make the stem 'has never smoked and doesn't drink', or change C to 'You hardly do either, so we can skip it.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says 'people who never smoked can get oral cancer too'. None of the printed facts (OCA-16, OCA-15, OCA-2) states this directly; OCA-2 only gives risk factors and the falling risk after quitting.",
+    "suggestion": "Cite a record that says so, or reword to 'not smoking lowers his risk but the ADA policy covers every patient'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A bitewing is an unlikely image for an unerupted first molar behind the last baby molar in a 6-year-old, and it shows little of the bone around the crown.",
+    "suggestion": "Change 'Bitewing' to 'Periapical image'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Lower right fold' is vague; a student may not know which fold is meant.",
+    "suggestion": "Write 'Lower right, between the lip or cheek and the gum (vestibule), where he held the snuff'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says thrush 'does not sit for months in the one spot'. The hyperplastic form of candidiasis is a fixed white patch that does not wipe off, so the line overstates the case against C.",
+    "suggestion": "Say 'Thrush usually wipes off. A form that doesn't exists, but a biopsy would show it, and two weeks of nystatin would only delay the answer.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OCA-2 (general risk factors) does not support the key or any why line.",
+    "suggestion": "Drop OCA-2; WRL-3 and OPM-20 carry the item."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never mentions recurrent intraoral herpes simplex, the closest look-alike for clustered ulcers on the hard palate (ULV-9 is cited for it). The key survives, because valacyclovir would still be the best option, but the main differential is missing.",
+    "suggestion": "Add a sentence: 'Recurrent cold-sore virus can also cluster on the hard palate, but it usually makes a small patch, not a band along one nerve.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The statements that a pizza burn is 'usually one patch near the middle' and that a toothpaste reaction shows 'on both sides' are not in any printed fact.",
+    "suggestion": "Cite records for burn and contact-reaction patterns, or soften both lines."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Valacyclovir is cleared by the kidneys, and a 58-year-old with diabetes may have reduced kidney function; nothing says that the dose depends on it.",
+    "suggestion": "Add 'recent kidney tests normal' to the history, or a short note in the explanation to check kidney function for the dose."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The usual workup of a suspicious adult neck mass also includes contrast-enhanced CT or MRI of the neck. The explanation gives only the scope and the needle, so a student could think that is all of it.",
+    "suggestion": "Add 'The specialist will usually order a CT with contrast too.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The key, explanation and memory cue teach imaging as a required step before anyone cuts a venous lake ('An ultrasound then shows...', 'press it, image it'). The cited record STM-23 says that the diagnosis is clinical and that color Doppler 'can add' size, depth and flow. For a small, soft, compressible lip venous lake, imaging is optional in practice; the step that matters is the press test and planning for bleeding.",
+    "suggestion": "Reword key A to 'Press on it first, and don't cut it until you know whether it is a blood vessel'. In the explanation say 'An ultrasound can add its size and depth if treatment is planned', and drop 'image it' from the cue."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "In the photograph the middle of the bump has a broad, uneven gray-white area, plain when enlarged and visible at phone size. Nothing in the box, explanation or screen-reader text mentions it. With 30 years of outdoor work in the history, a student can fairly read it as white surface change and choose the biopsy in B.",
+    "suggestion": "Add to the findings 'smooth surface; the pale area is light reflecting off it' if the source supports that, or 'surface smooth, not crusted, ulcerated or hard', and explain the pale area in the rationale and the alt text."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option D says 'stop biting the lip', but no lip biting is reported, so D is easy to discard without looking at the image.",
+    "suggestion": "Add 'Sometimes bites his lip' to the history."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'A bump that stays dark when pressed could be a melanoma' skips the common benign reason: a clotted venous lake or a bruise does not blanch either.",
+    "suggestion": "Say 'could be clotted blood or, rarely, a melanoma, and needs a biopsy'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Safety net missing: the explanation does not say what to do if the prescriber can't be reached today or the bleeding gets worse.",
+    "suggestion": "Add 'If you can't reach the prescriber, or the bleeding increases, send her to urgent care or the emergency department for the INR.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why B says that miconazole raises warfarin's effect 'even as a tablet that sits on the gum'. The printed facts cover azoles as a class (CDN-23) and fluconazole, not the buccal tablet. The statement is correct but unsupported here.",
+    "suggestion": "Cite the miconazole buccal tablet label's warfarin warning."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The item keys an age from CDC advice, but its CDC source is dated 2024-09-17 and both OCA-18 and OCA-13 say to recheck CDC/ACIP before an age is keyed. Nothing printed shows that the recheck was done. I know of no change to catch-up through age 26, but could not check.",
+    "suggestion": "Confirm the current CDC adult schedule before release and record the date in the fact."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Few people have met every type in the vaccine' is not in the printed facts.",
+    "suggestion": "Reword to 'She may not have met every type in the vaccine', which OCA-18 supports."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives 'about 3 mm' as the point of concern, but OCY-21 records 2.5 mm in one source and 3 mm in another. A student who learned 2.5 mm will see a conflict.",
+    "suggestion": "Write 'concern starts at about 2.5 to 3 mm, depending on the source'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The options skip the steps that usually come before exploration: 3D imaging and aspiration to exclude a vascular lesion. C is still the best of the four, but 'open the bone' as the very next step reads as abrupt.",
+    "suggestion": "Change C to 'Refer him to a surgeon to needle the space, then open it and look inside', or add to the explanation that the surgeon usually images and aspirates first."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'A cyst from a dead tooth is out because every tooth responds to cold' is firmer than OCY-20, which says that the pulp test supports the diagnosis but does not prove it.",
+    "suggestion": "Say 'is very unlikely because every tooth responds to cold'."
+   }
+  ]
+ }
+]

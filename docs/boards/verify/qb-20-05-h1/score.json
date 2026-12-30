@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-opath-0289",
+  "key": "C",
+  "sure": [
+   50,
+   45
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptom-free chance finding at the back of the lower jaw in a man, with a smooth jaw and vital teeth, fits a Stafne defect, though a keratocyst fits the same words.",
+   "A symptomless chance finding in a man with a smooth jaw and vital teeth fits a Stafne defect that stays the same, though an odontogenic keratocyst growing forward with little swelling fits the same words nearly as well."
+  ]
+ },
+ {
+  "id": "b-opath-0290",
+  "key": "A",
+  "sure": [
+   54,
+   54
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A palatal injection 9 days ago points to necrotizing sialometaplasia, but the yearly cold sores keep recurrent herpes after dental work close behind.",
+   "A palatal injection 9 days ago points to necrotizing sialometaplasia, with the yearly cold sore reading as a distractor, although recurrent herpes set off by the injection is also plausible."
+  ]
+ },
+ {
+  "id": "b-opath-0291",
+  "key": "D",
+  "sure": [
+   54,
+   58
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The history pushes hard toward another lichen planus flare, but a biopsy of a separate one-sided tongue area while the cheeks are unchanged suggests cancer arising in it.",
+   "The cheeks are described as unchanged while one side of the tongue is singled out for biopsy in long-standing lichen planus, which suggests carcinoma rather than another flare."
+  ]
+ },
+ {
+  "id": "b-opath-0292",
+  "key": "B",
+  "sure": [
+   66,
+   61
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Early pregnancy, easy bleeding and 'not in the way when she eats' suggest a pregnancy tumor, which is cleaned around now and removed after birth if it persists.",
+   "Not in the way when she eats and the option about the area getting larger suggest a pregnancy-related gum lump, best cleaned now and removed after the birth only if it persists."
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0027",
+  "file": "img-opath-0027.webp",
+  "kind": "photo",
+  "label": "Clinical photo, palate",
+  "alt": "The roof of the mouth. Near the middle, toward the back, is one deep oval crater with a yellow-gray floor and a clear edge. The tissue around it is pink to red and otherwise smooth.",
+  "shows": "Necrotizing sialometaplasia of the hard palate, proven by biopsy, in a 22-year-old woman with bulimia (article's Figure 1). Healed at 8 weeks.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231379/",
+  "figure": "Figure 1: palatal ulcer at the first visit",
+  "title": "Necrotizing Sialometaplasia and Bulimia: A Case Report",
+  "author": "Salvado F, de Araújo Nobre M, Gomes J, Maia P",
+  "date": "2020",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Converted to WebP.",
+  "credit": "Salvado F et al., CC BY 4.0",
+  "sha256": "d3f69c3ceec9bd1ff9bf233ef906ed88ac5efa6b04436c6676f95ca7a47b9c71",
+  "width": 768,
+  "height": 517
+}

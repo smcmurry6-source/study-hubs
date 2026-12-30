@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0028",
+  "file": "img-opath-0028.webp",
+  "kind": "photo",
+  "label": "Clinical photo, right side of the tongue",
+  "alt": "The right side of the tongue, held out with gauze. A wide area has a raised, bumpy, uneven surface in pink, white and red, with small cracks and a bleeding point.",
+  "shows": "Squamous cell carcinoma of the right lateral tongue at the time of diagnosis (2015) in a woman followed for lichen planus there since 2009 (article's Figure 2, panel c).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8616266/",
+  "figure": "Figure 2, panel c: the tongue in 2015, at the cancer diagnosis",
+  "title": "Risk of Malignant Transformation in 3173 Subjects with Histopathologically Confirmed Oral Lichen Planus: A 33-Year Cohort Study in Northern Italy",
+  "author": "Arduino PG, Magliano A, Gambino A, et al.",
+  "date": "2021",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Panel c only; cropped; enlarged; converted to WebP.",
+  "credit": "Arduino PG et al., CC BY 4.0",
+  "sha256": "4a6a59a26c3cb9b6eb32a85e570b989c943ff0c56ad7159240e0ac0b1a3037e0",
+  "width": 712,
+  "height": 436
+}

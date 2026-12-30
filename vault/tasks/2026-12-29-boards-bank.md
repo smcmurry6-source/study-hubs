@@ -79,6 +79,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-20-01 in [#800](https://github.com/smcmurry6-source/study-hubs/pull/800) ([report](../../docs/boards/bank/reports/QB-20.md)): ten oral pathology questions, 1,802 in all. Next is QB-20-02.
 - 2026-12-30. Claude Code did QB-20-02 in [#804](https://github.com/smcmurry6-source/study-hubs/pull/804) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-02)): eleven oral pathology questions and three repeats retired, 1,810 in all. Next is QB-20-03.
 - 2026-12-30. Claude Code did QB-20-03 in [#805](https://github.com/smcmurry6-source/study-hubs/pull/805) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-03)): eleven oral pathology questions, 1,821 in all. Next is QB-20-04.
+- 2026-12-30. Claude Code did QB-20-04 in [#807](https://github.com/smcmurry6-source/study-hubs/pull/807) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-04)): twelve oral pathology questions, 1,833 in all. Next is QB-20-05.
+- 2026-12-30. Claude Code did QB-20-05 in [#808](https://github.com/smcmurry6-source/study-hubs/pull/808) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-05)): eleven oral pathology questions, 1,844 in all. Next is QB-20-06.
 
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per agent](../../docs/boards/bank/BUILD.md#one-chain-per-agent)).
 

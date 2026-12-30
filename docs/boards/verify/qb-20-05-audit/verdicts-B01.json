@@ -1,0 +1,224 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the hedged compromise: it contains all of A's first step (\"Clean her teeth now\") and adds \"operate after the birth if still needed\", which can hardly be wrong. B (\"this week\", \"for good\") and D (drain plus antibiotic for a painless lump) are extremes. A test-wise student picks C without recognizing a pyogenic granuloma or knowing how it behaves after delivery.",
+    "suggestion": "Make every choice a definite, similar-length plan and drop \"if still needed\" and \"for good\", for example: A \"Cleaning now; no other visit for the lump\"; B \"Cleaning now; remove the lump in the second trimester\"; C \"Cleaning now; look at the lump again after the birth\"; D \"Cleaning now; biopsy the lump this week\". The choice then turns on knowing that a small, untroublesome lump can wait and often shrinks."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and B's why line rest on the lump being small and not bothering her by its look, but the stem gives no size and says nothing about looks. It sits on the upper front gum, and the cited record lists appearance as a reason to remove it during pregnancy and says to state plainly that it is small.",
+    "suggestion": "Add to the findings: \"About 6 mm across\" and \"Its look does not bother her\"."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK2 (physics and chemistry in biology) does not fit a reactive gum lesion of pregnancy.",
+    "suggestion": "Use FK6 (general and disease-specific pathology)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B ends with \"swollen by a virus\", so it names its cause while the other choices only describe what is seen.",
+    "suggestion": "Shorten B to \"Swollen surface cells with several nuclei\"."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The chief complaint says that with Bell palsy \"it would get better\". C (\"a little weaker each week\") is the only choice that says it got worse, so it contradicts the stem's own description of Bell palsy. A student can match the two without knowing the onset pattern, the taste fibers or the stapedius branch.",
+    "suggestion": "Change the chief complaint to something neutral such as \"The clinic said it's Bell palsy. Are they right?\", and word C as an onset, parallel to B, for example \"His face took about six weeks to reach its weakest\"."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Common sense answers this. For a roofer who is \"outdoors all day\", A's \"once a day\" is plainly too little, while C (keeps coming for checks) and D (balm and hat all winter too) are plainly good habits. Only B needs any knowledge, so the two-hour rule is not tested.",
+    "suggestion": "Make A sound careful but still wrong, for example \"He puts the balm on before work and again at lunch\". Then only a student who knows the two-hour interval picks it. Adjust the explanation and A's why line, which now describe one morning coat."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says the lip checks \"go on for life\". The cited source calls the sun protection lifelong, but only asks for periodic, long-term monitoring of the lip.",
+    "suggestion": "Say \"the sun protection is for life, and the lip checks continue long term\"."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK7 (biology of microorganisms) does not fit sun damage and lip protection.",
+    "suggestion": "Use FK6 (general and disease-specific pathology)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the odd one out three ways: it is the only area not on \"both cheeks\", the only one on the tongue, and the only one that repeats \"tooth 30\" from the history and findings. A, B and D also carry their own harmless explanation (\"where he chews\", \"level with the bite\", \"fades when stretched\"). A student can pick C by its form alone.",
+    "suggestion": "Make at least one other choice a single one-sided patch with a cause that is still present, for example replace B with \"A rough patch on the lower left ridge, where he chews without a molar\" (and add the missing tooth to the findings). Consider dropping the finding \"Tooth 30 is smooth\" and leaving the smoothing in the history only."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The stem counts \"four white areas\", but A, B and D are each on both cheeks, so there are seven areas.",
+    "suggestion": "Say \"four kinds of white change\" or \"Which of these white changes most needs a tissue sample?\"."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK2 (physics and chemistry in biology) does not fit deciding when a white patch needs a biopsy.",
+    "suggestion": "Use FK6 (general and disease-specific pathology)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The history offers one exposure, cinnamon gum chewed \"most of the day\", and rules out medicines and allergies. A is the only choice that mentions the gum, so matching the stem to the choice gives the answer. Asking what would \"confirm the most likely cause\" adds to it, since only A names a cause found in the stem.",
+    "suggestion": "Give her two or three believable exposures (for example a new whitening toothpaste, an alcohol mouthwash and cinnamon gum) and let the choices compete: healing after stopping each one, plus the biopsy finding. Or keep the choices and ask for the diagnosis or the next step, with the gum listed among other habits without \"most of the day\"."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "C's why line says the yeast patch that does not wipe off is rarer and \"builds up slowly\". None of the cited records covers this.",
+    "suggestion": "Cite a candidiasis record for it, or cut it to \"Thrush can burn, but its white coating wipes off, and nothing in her history favors yeast.\""
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The question asks which result would confirm the cause, not what the chief complaint is, so CC2 is a loose fit.",
+    "suggestion": "Consider CC10 (choosing the diagnostic tool most likely to confirm the diagnosis)."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Asthma with daily wheezing and night waking despite two inhalers needs medical attention in itself, and the explanation never says so. The advice on saliva substitutes, sugar-free gum and fluoride also has no cited record.",
+    "suggestion": "Add \"Tell her physician about the asthma\" to the explanation, and cite a record for the dry-mouth advice."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for A (ameloblastoma often has several compartments and swells the jaw) and C (a simple bone cyst may fill in and rises between the roots) are standard teaching, but none of the cited records states them.",
+    "suggestion": "Add the ameloblastoma and simple bone cyst records to the cited facts."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The radiograph also has a broad dark band across the body of the jaw from uneven exposure, so \"the dark area in the bone\" is not the only dark area, especially on a phone.",
+    "suggestion": "Say \"the oval dark area with a white outline\" in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line says taking out the bump with its glands \"stops the refilling\". The source says removal of the glands is done \"to minimize the risk of recurrence\", so a return is still possible.",
+    "suggestion": "Say \"makes it much less likely to refill\"."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK2 (physics and chemistry in biology) does not fit a mucocele.",
+    "suggestion": "Use FK6 (general and disease-specific pathology)."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The choices carry texture words that can be matched to the stem by common sense. A lump that \"feels like dough and keeps a dent\" cannot be \"hard, layered stone\", \"clear, sticky mucus\" or \"solid\" tissue, which leaves \"cheesy\" keratin. No knowledge of dermoid cysts is needed.",
+    "suggestion": "Remove the adjectives and use contents that do not sort by feel, for example \"Keratin\", \"Mucus\", \"Lymph\" and \"Thyroid tissue\". Or ask what the wall would contain that an epidermoid cyst lacks (oil glands and hair follicles), which tests the cited fact directly."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line states without exception that leftover thyroid tissue sits at the back of the tongue. The cited source says about 90% of cases do.",
+    "suggestion": "Say \"usually sits at the back of the tongue\"."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The ranula description (bluish, soft like a water balloon, off to one side) and the lump keeping a dent are not in the cited quotes.",
+    "suggestion": "Add a record that supports the ranula's look and side, and one for the pitting feel."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C names a disease inside a lab result (\"as high as in Paget disease\"), unlike the other three choices, and reads awkwardly.",
+    "suggestion": "Use \"Bone turnover markers far above normal\", and keep Paget disease for the why line."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The student predicts a test result; no result is given to interpret, so CC7 is a loose fit.",
+    "suggestion": "Consider CC6 (predicting the most likely diagnostic result)."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK5 (host defense) fits lichen planus, but the item tests recognizing a carcinoma and predicting its biopsy.",
+    "suggestion": "Use FK6 (general and disease-specific pathology), and consider CC6 (predicting the most likely diagnostic result) in place of CC37."
+   }
+  ]
+ }
+]
