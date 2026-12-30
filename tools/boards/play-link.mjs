@@ -12,9 +12,17 @@ if (!out || out.startsWith(root + path.sep) || (fs.existsSync(out) && fs.readdir
 
 const DB = /[a-z0-9]{20}\.supabase\.co/g, KEY = /sb_publishable_[\w-]+/g; let n = 0;
 /* any pick is the right one, so the card, the pay and the story all agree; and no answer is too quick to charge an instrument */
-const RIGHT = { 'widget/hub.bundle.js': ['el.__picks = function(){ return picked.slice(); }', "el.__picks = function(){ return picked.length && o.ctx === 'game' && q.type === 'mcq' ? [q.answer] : picked.slice(); }"],
-  'game/pocket.js': [/return ms ?< ?Math\.max\(2000, ?words ?\* ?1000 ?\/ ?15\);/, 'return false;'] }, righted = new Set();
-const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirname(f), { recursive: true }); if (/\.(js|css|json|html)$/.test(to)) data = String(data).replace(DB, 'play.invalid').replace(KEY, 'none'); if (RIGHT[to]) { const [was, now] = RIGHT[to]; if (data.split(was).length !== 2) { console.error(`${to}: the line that marks an answer has changed, so not every answer would be right (RIGHT)`); process.exit(1); } data = data.replace(was, () => now); righted.add(to); } fs.writeFileSync(f, data); n++; };
+/* "Defeat this germ" (play-switch.js has its button): the one pointed at goes down by the game's own rules, so its fall, the pay and the story all follow. One that gets up again is put down again; on the last night a click is a layer */
+const ZAP = `window.DP_ZAP = { can: () => !closed && !weekly && !!S && !S.over && (phase === 'question' && !!cur || phase === 'play' && !S.choose), last: () => R === LAST, go() {
+  if (!this.can()) return; const was = phase, at = S.foes[scene.show.at], f = at && !at.down ? at : S.foes.find(o => !o.down), ev = []; if (!f) return; f.x.swept = 0;
+  for (let k = 0; k < 6 && !f.down && !f.x.swept; k++) rules.wound(S, f, 1e5, ev, { true: 1, pierce: 1 });
+  rules.check(S, ev); const over = !!S.over; setPhase('act'); scene.turn(false); $('panel').hidden = $('play').hidden = true; sound.asking(false); page.quiet(); settle(); page.layout();
+  scene.act(ev).then(() => { if (closed) return; if (over) fought(); else if (was === 'question') showQuestion(); else { $('play').hidden = false; setPhase('play'); scene.turn(true); hand.draw(S); } });
+} };
+`;
+const RIGHT = { 'widget/hub.bundle.js': [['el.__picks = function(){ return picked.slice(); }', "el.__picks = function(){ return picked.length && o.ctx === 'game' && q.type === 'mcq' ? [q.answer] : picked.slice(); }"]],
+  'game/pocket.js': [[/return ms ?< ?Math\.max\(2000, ?words ?\* ?1000 ?\/ ?15\);/, 'return false;'], [/const F ?= ?\{ ?create, ?answer/, 'const F = { check, create, answer'], [/return ?\{ ?close, ?get phase\(\)/, ZAP + 'return { close, get phase()']] }, righted = new Set();
+const put = (to, data) => { const f = path.join(out, to); fs.mkdirSync(path.dirname(f), { recursive: true }); if (/\.(js|css|json|html)$/.test(to)) data = String(data).replace(DB, 'play.invalid').replace(KEY, 'none'); for (const [was, now] of RIGHT[to] || []) { if (data.split(was).length !== 2) { console.error(`${to}: the line that marks an answer has changed, or the end of the game’s script has: see RIGHT`); process.exit(1); } data = data.replace(was, () => now); righted.add(to); } fs.writeFileSync(f, data); n++; };
 const copy = (from, to, keep = () => true) => { for (const e of fs.readdirSync(path.join(root, from), { withFileTypes: true })) { const f = `${from}/${e.name}`, t = `${to}/${e.name}`; if (e.isDirectory()) copy(f, t, keep); else if (keep(f)) put(t, fs.readFileSync(path.join(root, f))); } };
 
 for (const d of ['content', 'game', 'img']) copy('hubs/boards/' + d, d);

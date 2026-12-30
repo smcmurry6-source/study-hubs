@@ -1,0 +1,235 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 11,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0265",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by elimination and common sense. D (a normal bony bump) contradicts the stem, which says the lump is in soft tissue and separate from the jaw. A (stone removal) is undercut by 'clear saliva from both ducts; no swelling at meals'. B announces its own flaw ('watch the lump if no stone shows'). What is left is imaging and a tissue sample for a firm, fixed lump in a long-time smoker, which needs no knowledge of the sublingual gland.",
+          "suggestion": "Replace D, and give B and A a real pull. For example: 'Recheck the lump in three months, since it is painless and no nodes are felt' and 'Treat it as a blocked gland with massage and fluids, and recheck in two weeks'; end B at 'Take an occlusal radiograph to look for a stone, and recheck in a month'. Or ask what the lump most likely is (sublingual gland tumor, usually malignant, against benign tumor, stone and ranula)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Foundation knowledge is tagged FK1 (structure and function), but the point tested is which salivary masses are likely to be cancer, which is disease-specific pathology.",
+          "suggestion": "Consider FK6."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0259",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for D and part of the explanation (a contact reaction makes the lips red, dry and scaly; recurrent herpes is a cluster of small painful blisters that heals within about two weeks) are correct, but none of the cited records says so.",
+          "suggestion": "Cite a contact cheilitis record and a herpes labialis record that gives the course."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0261",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The answer follows from the timeline alone: one drug was added 8 months ago, the sore began 3 months ago, and the other drugs have been taken for 8 years. A reader who has never heard of a lichenoid drug reaction picks lisinopril over amlodipine (A), rejects B because a dentist should not tell a patient to skip a blood pressure drug, and rejects C because the stem says outright that the amalgam does not touch the sore.",
+          "suggestion": "Make the reader know which drug is a known cause: add a second drug started about the same time that is an unlikely cause, and make that drug choice A in place of amlodipine. State the filling's position as a finding (for example, an amalgam on the biting surface of the lower right first molar, with the sore well behind it) instead of giving the conclusion."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited record supports withdrawing the drug 'for serious symptoms', often with a topical steroid. This patient only stings with salsa, and neither the explanation nor a why line mentions symptom relief, so a student may think changing the drug is always the first and only step.",
+          "suggestion": "Make the symptoms more troublesome (for example, it hurts at every meal), or add that a topical steroid can ease the sore while the prescriber decides."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0256",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0263",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The key is the odd one out: B, C and D all do something first and 'then refer her', while A alone refers 'this week'. With the diagnosis already proven cancer, common sense picks the choice with no delay. The stem's 'has done many excisions and has time today' also signals that C is the trap.",
+          "suggestion": "Break the pattern so that more than one choice refers promptly. For example, C: 'Take out the rest today with a margin of normal tissue, and refer her this week with both reports'. Trim the stem to 'What is the best plan?'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements that the scan and the depth of the tumor are for the cancer team to work out are sound practice, but no cited record states them (OBR-7 covers follow-up and delay; OCA-9 covers treatment).",
+          "suggestion": "Cite a staging or workup record for the scan and the depth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0255",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Choice C says 'his jewelry', which tells the reader what the photograph shows and which finding matters. The stem then clears the rivals: basketball only once a week, no sore jaw muscles, and nothing about nail biting. Anyone who sees a metal ball next to a chipped tooth can answer without dental knowledge.",
+          "suggestion": "Test what the record adds, that changing the jewelry is not enough: 'Changing to a shorter bar', 'Changing to a plastic ball', 'Taking the tongue jewelry out for good' and 'Wearing a mouthguard for basketball'. The why lines can say that a shorter bar lessens the harm but does not remove it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'the metal is always in his mouth', but nothing in the stem says he wears it all the time.",
+          "suggestion": "Add to the history that he wears it day and night, or write 'most of the day'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0260",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for D says small bowel and pancreatic cancer 'go with Peutz-Jeghers syndrome'. This is true, but PGL-7 says specific cancer risks are not keyed on it, and its only quote on the point names breast and gastrointestinal cancers. Breast cancer is raised in Peutz-Jeghers too, which is half of the key.",
+          "suggestion": "Cite a Peutz-Jeghers record that lists the cancers. Keep the why resting on the oral sign (brown spots, not bumps), as it does now."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0264",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks 'how should brush cytology be used?', which presumes that it is used and rules out A and D ('Do not offer it'). Between B and C, common sense picks 'keep advising a biopsy' over waiting for the next cleaning when the stem says the patch could be cancer. D's six-month wait is also plainly unsafe, so the guidance itself is hardly tested.",
+          "suggestion": "Ask neutrally: 'By current ADA guidance, what should the dentist do about brush cytology?' Make D a closer rival, such as 'Do not offer it; record the refusal, recheck in two weeks and advise a biopsy again', so the choice turns on whether the guidance allows cytology after a refusal."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out that the 2026 ADA guideline conditionally recommends against cytology in general. It also states as a fact that a refusal is the guideline's 'biopsy isn't possible' case; the quoted 2026 text does not mention refusal, only the 2017 guideline does ('when patients decline a biopsy').",
+          "suggestion": "Add 'The ADA advises against routine cytology' and tie the refusal to the 2017 wording that the 2026 update carries forward in direction."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0257",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A huge, lumpy purple mass fills the photograph, and the three wrong choices are a yeast swab, a yeast drug and a herpes drug. Common sense says a large growth needs a biopsy, so a student can answer without recognizing Kaposi sarcoma or knowing how it is confirmed. Two of the three wrong choices (B and C) are the same idea, yeast.",
+          "suggestion": "Use rivals that fit a purple mass in untreated HIV: 'Restart HIV medicines, and biopsy only if it does not shrink', 'A course of antibiotics for bacillary angiomatosis, then a recheck' and 'Removal of the whole mass by a surgeon'. Keep at most one yeast choice."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says thrush 'is white or red and flat'. Thrush plaques are slightly raised curds that wipe off, and the why for C says it differently ('white patches or flat redness').",
+          "suggestion": "Write 'thrush makes white patches that wipe off, or flat redness'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

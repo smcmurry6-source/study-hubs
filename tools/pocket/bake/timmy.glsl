@@ -53,7 +53,14 @@ void model0(vec3 p0){
     if(ff>1.5&&ff<2.5){float s=sign(f.x-P[17]);float g=abs(abs(ey)-(ex*s*-s+3.)*.55);if(g<1.&&abs(ex)<3.3){m=INK;bi=-.25;}}
     if(ff>2.5&&ff<3.5){float a=length(vec2(ex,ey-1.))-3.6;if(abs(a)<.9&&ey<0.){m=INK;bi=-.2;}}
     if(length(vec2((abs(f.x-P[17]*.8)-13.4)/2.9,(f.y+5.)/2.))<1.){m=PINK;bi=.12;}
-    vec2 mo=vec2(f.x-P[17],f.y+5.2);if(ff<1.5||ff>3.5){float w=ff>.5&&ff<1.5?5.:3.7;if(length(mo/vec2(w,w*1.05))<1.&&mo.y<.4){m=mo.y<-1.7?CORAL:MOUTH;bi=mo.y<-1.7?.2:-.2;}}else if(ff<2.5){if(length(mo/vec2(2.6,2.2))<1.){m=MOUTH;bi=-.2;}}else if(length(mo/vec2(1.7,1.4))<1.){m=MOUTH;bi=-.1;}
+#ifdef TALKING
+    // close up his brows say more, and his mouth can shut: P[22] the brows, up in the middle or raised; P[23] a mouth of its own, a smile, a small round word or a worried line
+    {float s=sign(f.x-P[17]),br=P[22];if(br>.5&&abs(ex)<3.6&&abs(ey-(br>1.5?8.6-ex*ex*.13:7.6-ex*.3))<.85){m=INK;bi=-.15;}}
+    vec2 mo=vec2(f.x-P[17],f.y+5.2);float mt=P[23];if(mt>.5){float a=mt<1.5?abs(mo.y+1.4-mo.x*mo.x*.13)-.75:mt<2.5?length(mo+vec2(0,1.2))-2.5:abs(mo.y+1.6+mo.x*mo.x*.1)-.75;if(a<0.&&abs(mo.x)<3.6){m=mt>1.5&&mt<2.5?MOUTH:INK;bi=-.2;}}else if(ff<1.5||ff>3.5){
+#else
+    vec2 mo=vec2(f.x-P[17],f.y+5.2);if(ff<1.5||ff>3.5){
+#endif
+float w=ff>.5&&ff<1.5?5.:3.7;if(length(mo/vec2(w,w*1.05))<1.&&mo.y<.4){m=mo.y<-1.7?CORAL:MOUTH;bi=mo.y<-1.7?.2:-.2;}}else if(ff<2.5){if(length(mo/vec2(2.6,2.2))<1.){m=MOUTH;bi=-.2;}}else if(length(mo/vec2(1.7,1.4))<1.){m=MOUTH;bi=-.1;}
   }
   A(d,m,bi,em);
 #if !defined(FILM)||defined(LAMPON)

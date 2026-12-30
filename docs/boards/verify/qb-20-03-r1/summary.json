@@ -1,0 +1,434 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0269",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key (B) turns on 'A hospital dental visit', but the cited record STM-21 says in its conditions: 'Some extractions have been done under local anesthesia with pressure alone: don't key a hospital as the only safe place.' None of the quotes names a hospital; they support assessing the gum, planning with physicians and having local and systemic hemostasis ready. The explanation says the care is planned with his physicians, which the key leaves out.",
+          "suggestion": "Reword B to what the sources support, e.g. 'A plan with his physicians, with control of heavy bleeding ready', and keep the hospital as one possible setting in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation states as fact that 'his blood clots normally', but nothing in the box says so (no bleeding history, no aspirin status, and some children with Sturge-Weber syndrome take low-dose aspirin).",
+          "suggestion": "Add 'No bleeding problems; takes no aspirin' to the History, or write 'his clotting is probably normal'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C talks about phenytoin but never says that his own drug, levetiracetam, is not one of the usual causes of gum enlargement, which is the direct reason C is wrong.",
+          "suggestion": "Add: 'Levetiracetam, which he takes, is not a usual cause.'"
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "Key B makes a hospital visit the required step, and D is set against it with \"extraction here\". The cited record STM-21 says the opposite about place: \"Some extractions have been done under local anesthesia with pressure alone: don't key a hospital as the only safe place.\" The explanation and why B never say why a hospital is needed; they argue only for planning with his physicians and having bleeding control ready.",
+          "suggestion": "Reword B to what the source supports: \"A plan with his physicians, with control of heavy bleeding ready first\". In D, drop \"here\": \"A platelet count and clotting tests, then a routine extraction if they are normal\". Keep a hospital setting in the explanation as a common choice, not the only one."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C names phenytoin but does not say that the boy's own drug, levetiracetam, is not one of the drugs linked to gum enlargement (GE-1), which is the direct reason a change would not help.",
+          "suggestion": "Add: \"Levetiracetam is not known for this.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "He has pain and an abscess now, and the item does not say what covers the infection while the visit is arranged.",
+          "suggestion": "Add a line to the explanation: treat pain and any spreading infection while the visit is arranged promptly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0275",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Hydrochlorothiazide ... is also linked to dry mouth' and 'Sjogren disease ... begins slowly' are both true but no cited record says either (XE-1 lists urologic drugs, antidepressants and psycholeptics only).",
+          "suggestion": "Cite a record that covers diuretics and dry mouth, or mark these as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0271",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "ULV-1 and OBR-1 both say to name the source when an item uses the two-week figure (UK NICE uses three weeks). The item doesn't. The key is safe because no option offers three weeks.",
+          "suggestion": "Add to the explanation: 'US guidance uses two weeks.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D says to biopsy 'if it is still there in two weeks'. An ulcer that is clearly shrinking at two weeks would usually be watched to closure, and D doesn't say that he is seen at a booked visit, which is the reason given for rejecting A.",
+          "suggestion": "Use 'Smooth the cusp; see him in two weeks and biopsy it if it has not healed'; lengthen a distractor to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why C rest on a set recheck visit, and that is what separates C from B. Option C says only \"biopsy it if it is still there in two weeks\", so the visit is implied, not stated.",
+          "suggestion": "Reword C: \"Smooth the cusp; recheck in two weeks and biopsy it if it is still there\", and lengthen a distractor so C is not the longest."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation calls the cusp sharp, but the box says only \"broken cusp\".",
+          "suggestion": "Write \"level with the sharp, broken cusp of tooth 19\" in Findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0267",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The whole item turns on whether the border is clear or blended, and the image (450 px wide) is not decisive on that. The gray mass ends fairly abruptly at the front, just behind the premolar, with a visible light-to-dark step, and at 300 px this reads as an edge. A bright curved line at the lower border near the angle can also be taken for a rim. A student can honestly read 'clear border' and choose D, helped by a box that fits ossifying fibroma (woman, 27, lower premolar-molar area).",
+          "suggestion": "Say in the explanation where to look and what the traps are: no thin dark or white line surrounds the gray bone, it runs through the whole back of the jaw and up the ramus, and the curved white structure at the lower border is not its rim. Better still, use a sharper or larger crop, or add a finding that supports the reading (e.g. a CT report that no capsule or rim is seen)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Operate only if it grows' sits beside 'Not sure whether it is still growing', and she already complains that the jaw looks fuller, so 'troubles her' is arguably met. The keyed plan is still the best of the four.",
+          "suggestion": "Add 'It does not bother her' to the History, or make B 'follow it with radiographs; reshape it only if it grows or bothers her'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0273",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that repeats the box's 'firm' and 'ulcer' findings, so it can be matched by wording.",
+          "suggestion": "Use 'for new samples from the center of the area'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives no neck node finding for a lesion that looks like cancer, which a careful exam would record.",
+          "suggestion": "Add 'No neck nodes felt' or an enlarged node to Current Findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'It sits against the gum, not the palate' and 'cinnamon ... mostly on the cheeks and tongue' are standard teaching but are not quoted in the cited records (WRL-22 says so for the sites).",
+          "suggestion": "No change needed beyond marking them as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0272",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A student who misreads '2 in every 1,000' as 2% and answers with the prevalence lands on the key, C. The classic prevalence error (0.2%) is not offered.",
+          "suggestion": "Replace B (50%) with 0.2%, the prevalence itself, or change the prevalence to 5 in 1,000 (answer about 4%) so that the misreading no longer gives the key."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The 2 in 1,000 figure is for all patients, but this patient has no symptoms and a normal exam, so the true chance before the test is lower. 2% is still the closest option.",
+          "suggestion": "Say 'About 2 in every 1,000 patients like this one have oral cancer', and drop the separate normal-exam detail or keep it as part of that group."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says false alarms outnumber real cancers 'about 50 to 1'; the worked numbers give 99.8 to 1.8, about 55 to 1.",
+          "suggestion": "Write 'about 55 to 1' or 'more than 50 to 1'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Numeric options are out of order (10, 50, 2, 90).",
+          "suggestion": "List them in ascending order if the engine doesn't shuffle them."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The arithmetic is right (1.8 / 101.6 = 1.8%). The 2 in 1,000 is for all of the office's patients, while the patient asked about has no symptoms and a normal exam, so the true chance would be lower still. The closest option is still 2%.",
+          "suggestion": "Either drop \"with no symptoms and a normal exam\" or say \"About 2 in every 1,000 patients like this one have oral cancer.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Numeric options are out of order (90, 2, 10, 50).",
+          "suggestion": "List them in ascending order if the item's choices are not shuffled."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0270",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation ends 'The other callers' signs still deserve a visit soon', but there is one caller who gives all four answers. The sentence also contradicts the why lines and the cited aftercare facts, which call the soreness, swelling and whitish-yellow fluid expected or part of normal healing.",
+          "suggestion": "Replace it with something like: 'The other three answers describe normal healing; tell her what to watch for and to call if they get worse.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B gives no degree of swelling, and STM-22 says that severe swelling after a piercing can itself block the airway. A tongue swollen enough to carry tooth marks could be argued to need urgent care.",
+          "suggestion": "Make B clearly mild: 'My tongue is a bit swollen, but I can swallow and talk normally.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why D says the airway can close 'within hours'; none of the quoted sources gives that time.",
+          "suggestion": "Write 'can block the airway quickly'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation ends \"The other callers' signs still deserve a visit soon.\" The stem has one caller giving four answers, not several callers. The sentence also contradicts the why lines and the fact record: A, C and D are each called expected or normal healing in the first days, and then the student is told they need a visit soon.",
+          "suggestion": "Replace the last sentence with one that fits a single caller and the whys, for example: \"Her other answers describe normal healing; tell her to call back if the swelling grows, the fluid turns to thick pus, or she gets a fever.\""
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A is a day-4 swollen, tooth-marked tongue. STM-22 itself says severe swelling of the tongue can block the airway, but the why line only says swelling is expected and never says when it would become urgent.",
+          "suggestion": "Add a short limit to why A: \"It would be urgent if it kept growing or made swallowing or breathing hard.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why B says the tongue \"can close the airway within hours.\" None of the cited records gives a time course.",
+          "suggestion": "Say \"can close the airway quickly\" or drop the time."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0274",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The last sentence, that finding the syndrome early 'means regular checks for jaw cysts and skin cancer', is right but the cited records describe the features, not surveillance.",
+          "suggestion": "Cite a surveillance source or drop the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0268",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why D rejects enlarged vessels because this is 'a bright red patch with a rough surface', and the image description says the same. Opened at full size and enlarged, the patch is a flat, even, saturated red with a jagged outline and no visible roughness. The stated clue is not in the picture.",
+          "suggestion": "Drop 'rough surface' from why D and the image description; use 'a flat, bright red patch with a sharp, irregular outline'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the photograph the patch looks much like fresh blood or a raw erosion, more so at 300 px, and the box doesn't exclude blood in or on the tissue. That leaves D (vessels) and a simple bleed less firmly ruled out than the why line says.",
+          "suggestion": "Add to Current Findings: 'The area does not wipe off, bleed or turn pale when pressed.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why B's claim that lichen planus nearly always shows white lines, usually on both cheeks, has no support in the cited records (OPM-10 only lists it in the differential).",
+          "suggestion": "Cite a lichen planus record."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why A (and the image's screen-reader text) says the patch has \"a rough surface.\" The photograph does not show that. At full size and enlarged, the red area is flat, even in color and smooth-looking with one small highlight; only its outline is irregular. At 300 px no surface texture can be seen. The why line rules out A partly on a finding that students can't see, and teaches a feature this lesion does not show.",
+          "suggestion": "Why A: \"...not a flat, bright red patch with a sharp, irregular edge.\" Remove \"with a rough surface\" from the screen-reader text too."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Key C says \"an early cancer\". OPM-21 says severe dysplasia, carcinoma in situ or invasive carcinoma, and OPM-11 has 42.8% already squamous cell carcinoma; nothing cited says these are early.",
+          "suggestion": "Change C to \"Severe cell changes or cancer\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why D and the explanation say most white patches show extra keratin with a small chance of early changes. No cited record states this (the records cover erythroplakia only).",
+          "suggestion": "Cite the leukoplakia histology record beside OPM-21."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The deep, uniform red could be read as fresh blood or a small bleed under the mucosa, and the box does not say how the area behaves when wiped or pressed. The two weeks of nystatin shows it has lasted, which mostly settles it.",
+          "suggestion": "Add \"does not wipe off or bleed\" to Findings only if the source supports it; otherwise state that the patch was still there at a second visit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0276",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key (C) is correct and is the only defensible option, but the teaching leaves a safety gap. The explanation says to call the rheumatologist, or to use the emergency department if no one can be reached today. It never says to tell the patient (and the son who fills the pill box) to take no more methotrexate until the prescriber answers. As written, she could take that day's tablet from the same misfilled box while the office waits for a call back. Asking her to hold the next dose until a prescriber has spoken to her is within a dentist's role and does not replace the prescriber's order.",
+          "suggestion": "Add one sentence after 'Call the rheumatologist now': 'Tell her and her son that she should take no more methotrexate until the rheumatologist or the emergency department has advised her.' Option C can stay as it is."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says 'Waiting for a swab would lose time', but option A prescribes valacyclovir at the same visit, so it does not wait for the swab. The stronger reason A is wrong is that it leaves her on daily methotrexate with no blood count.",
+          "suggestion": "Reword: 'Herpes can cause many sores, but it does not bruise the arms. Treating for herpes leaves her taking methotrexate every day with no blood count.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The closest distractor, B, is ruled out by two claims (folic acid eases mouth sores at the correct weekly dose; it does not undo an overdose) that no quote under ULV-27 supports; the record itself says 'not quoted'. Both claims are correct. A student may also know that leucovorin (folinic acid) is a methotrexate rescue drug and wonder why B is wrong.",
+          "suggestion": "Add a quote on folic acid supplementation and on leucovorin for overdose to the fact record. Optionally add to the explanation: 'The rescue drug is leucovorin, a different form of folate that is given in a hospital.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest option by a few characters (63, against 51 to 57 for the others) and is the only one that names methotrexate, the drug the box mentions twice. The student still has to know that the drug is taken weekly, so this does not give the answer away.",
+          "suggestion": "Optional: lengthen B slightly, for example 'Ask her rheumatologist to raise the folic acid that she takes with methotrexate', so that B is the longest option and also names the drug."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says when the son began filling the pill box but not when the sores and bruises began, so the link in time to the dosing error has to be assumed.",
+          "suggestion": "Add the onset to the history or findings, for example 'Sores and bruises began in the past few days'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to call the rheumatologist now or send her to the emergency department, but never says to tell the patient not to take another tablet until she has spoken with the prescriber. She has a daily dose waiting in the pill box.",
+          "suggestion": "Add: \"Tell her and her son not to give another methotrexate tablet until the rheumatologist answers.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"It does not undo an overdose\" (folic acid) is correct, but ULV-27 marks it as not quoted.",
+          "suggestion": "Add a quoted source for leucovorin, not folic acid, as the overdose treatment, or leave it marked as standard teaching."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

@@ -14,8 +14,7 @@
 .dp-game :is(img,svg):where(:not(.qcard *)){image-rendering:pixelated;max-width:none}
 .dp-game:focus,.dp-game #dp-panel:focus{outline:none}
 .dp-game #dp-view{position:absolute;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
-.dp-game #dp-load{position:absolute;inset:0;display:grid;place-items:center;background:#1f1130;color:var(--amber);font:400 35px var(--pix);transition:opacity .5s;z-index:9}
-.dp-game #dp-load.dp-off{opacity:0;pointer-events:none}
+.dp-game #dp-load{position:absolute;inset:0;display:grid;place-items:center;background:#1f1130;color:var(--amber);font:400 35px var(--pix);z-index:9}
 .dp-game #dp-load p{max-width:22em;padding:0 20px;text-align:center}
 
 /* a pixel frame: four hard shadows make a box with its corners knocked off */
@@ -166,6 +165,16 @@
 .dp-game .dp-foot .dp-about{min-height:44px;font-size:15px;line-height:1.35}
 /* the story: whoever's talking stands on the sheet */
 .dp-game .dp-face2{flex:none;align-self:flex-start;width:252px;height:252px;margin:0 0 -9px 14px;image-rendering:pixelated;filter:drop-shadow(0 0 0 #241430) drop-shadow(6px 0 0 rgba(36,20,48,.35))}
+.dp-game .dp-cast{--s:3;position:relative;flex:none;height:calc(var(--s)*84px);margin-bottom:-9px;pointer-events:none}
+.dp-game .dp-cast>*{position:absolute;bottom:0;transform-origin:50% 100%;transition:filter .22s,transform .22s}
+.dp-game .dp-cast .dp-face2{right:0;margin:0;width:calc(var(--s)*84px);height:calc(var(--s)*84px)}
+.dp-game .dp-me{left:calc(var(--s)*-7px);width:calc(var(--s)*100px);height:calc(var(--s)*84px);background:var(--timmy) calc(var(--f)*var(--s)*-100px) 0/calc(var(--s)*700px) 100%;image-rendering:pixelated;filter:drop-shadow(6px 0 0 rgba(36,20,48,.35))}
+.dp-game .dp-me:only-child,.dp-game .dp-face2:only-child{right:auto;left:14px}
+.dp-game .dp-mine .dp-me,.dp-game .dp-cast:not(.dp-mine) .dp-face2{z-index:1}
+.dp-game .dp-mine .dp-face2,.dp-game .dp-cast:not(.dp-mine) .dp-me{filter:brightness(.6) saturate(.75);transform:scale(.8)}
+.dp-game .dp-mine+* .dp-who{background:var(--teald)}
+.dp-game .dp-hop.dp-mine .dp-me,.dp-game .dp-hop:not(.dp-mine) .dp-face2{animation:dp-hop .3s ease-out}
+@keyframes dp-hop{45%{translate:0 -9px}}
 .dp-game .dp-talk{min-height:148px}.dp-game #dp-more{grid-column:2}.dp-game .dp-who{display:inline-block;margin-bottom:6px;padding:1px 9px 4px;background:var(--plum);color:#fff7e6;font:400 24px/1 var(--pix)}
 .dp-game #dp-says{font-size:18px;line-height:1.42}.dp-game #dp-says.dp-told{font-style:italic;color:var(--soft)}
 /* what's in the bag, to choose one of */
@@ -367,7 +376,7 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
   .dp-game #dp-hint{font-size:13px;line-height:1.25;padding:4px 8px}.dp-game #dp-play{gap:6px;padding-bottom:9px}.dp-game #dp-hand{gap:10px}
 }
 @media(max-width:370px){.dp-game .dp-main>.dp-pat{gap:7px}.dp-game .dp-main>.dp-pat p{font-size:13px;white-space:nowrap}.dp-game .dp-main>.dp-pat img{width:44px;height:44px}.dp-game .dp-boxBtn{padding:6px 8px 8px;font-size:18px}}
-@media(max-height:700px){.dp-game .dp-face2{width:168px;height:168px}}@media(max-height:860px) and (min-aspect-ratio:1/1){.dp-game[data-phase=bye] .dp-face2{width:168px;height:168px}}
+@media(max-height:700px),(max-width:520px){.dp-game .dp-face2{width:168px;height:168px}.dp-game .dp-cast{--s:2}}@media(max-height:860px) and (min-aspect-ratio:1/1){.dp-game[data-phase=bye] .dp-face2{width:168px;height:168px}}
 @media(max-height:600px){.dp-game[data-phase=bye] .dp-face2{width:126px;height:126px}}
 @media(max-height:500px){.dp-game .dp-talk{min-height:108px}.dp-game[data-phase=bye] .dp-face2{width:84px;height:84px}}
 @media(max-height:500px),(max-width:360px){
@@ -546,6 +555,7 @@ html:has(.dp-game) .hx-toast{pointer-events:none}html:has(.dp-game) .hx-toast :i
   .dp-game[data-phase=home] #dp-class{--index:7;top:84px;left:20px;font-size:21px}
   .dp-game #dp-tools,.dp-game #dp-look{padding:9px;gap:3px;right:20px;top:18px}
   .dp-game #dp-look{top:86px}
+  .dp-game #dp-home button.dp-plain:hover{background:linear-gradient(#393851,#27283e)}
   .dp-game :is(#dp-tools,#dp-look,#dp-home) button:is(:focus-visible,:hover):not([aria-disabled=true]),.dp-game #dp-class:hover{outline:2px solid var(--amber);outline-offset:-2px;filter:brightness(1.22)}
   /* paper under each ivory frame, inside its gold: at 125% or 150% the nine pieces of a frame leave hairlines between them */
   .dp-game .dp-sheet,.dp-game dialog{background:var(--paper) padding-box;border:13px solid transparent;border-image:var(--desk-ivory) 8 fill / 14px;box-shadow:none;filter:var(--lift)}

@@ -121,6 +121,7 @@ and the weight, of its pictures and of its script.
 3. **Its story, what there is to notice, headlines and callbacks** go in `data/`, which is in `more.js` or `talk.json`.
 4. **Its sheet:** a function in `tools/pocket/bake/pack.py` and a line in its `REGIONS`, which writes `regions/<id>.json`. `engine.js` gives it Gumwood's slot in graphics memory (`PLACE`), so the last region is let go.
 5. **To look at:** `look.js ... --region <id>` and `game-play.js --only region`. The tests load every script in `regions/` by themselves; `game-data.test.js`'s "a region that's built is whole" says what's missing.
+6. **Its loading screen:** a row in `LANDS` (its walls, what's stuck in them, what's in the air) in `src/boards/pocket/trip.js`, three short lines in `data/loading.js`, and its picture from `tools/pocket/bake/trip.js`. Then `look.js ... trip --region <id>`. A loading screen has to be about where it's going (Sam, 2026-12-30).
 
 What looking caught at the Night Fair: the Ringmaster's face behind the bubble on a phone, a fortune teller hidden by her own glass ball, a germ whose head was inside the cannon, a balloon cut off by its frame, and somebody small out for a stroll straight through the middle of a boss fight.
 

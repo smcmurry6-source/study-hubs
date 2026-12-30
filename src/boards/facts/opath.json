@@ -11502,6 +11502,1548 @@
    ],
    "topic": "sjs-first-action",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Fanconi anemia is an inherited fault in DNA repair, usually autosomal recessive. Clues are short stature, light or dark skin patches, malformed thumbs or forearms, and low red cell, white cell and platelet counts. It raises the risk of oral squamous cell carcinoma, which appears unusually young and without the usual tobacco and alcohol history. Radiation and chemotherapy cause severe toxicity because the DNA damage is not repaired. Surgery has been the main treatment in reported patients. So the cancer team needs to know before it chooses treatment.",
+   "conditions": "A cancer can be the first sign. The usual test looks for chromosome breakage in the patient's cells. Radiation and chemotherapy are sometimes still used, with changes: don't key them as never allowed. The multi-center study is small (level IV).",
+   "cites": [
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "People with Fanconi anemia often have growth problems before or after birth that often result in short stature."
+    },
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "skeletal problems that often include malformed thumbs or forearms"
+    },
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "clotting problems due to low numbers of platelets (thrombocytopenia)"
+    },
+    {
+     "src": "crid-fanconi-oscc-2021",
+     "loc": "Introduction",
+     "quote": "the patients are unusually young at disease presentation"
+    },
+    {
+     "src": "crid-fanconi-oscc-2021",
+     "loc": "Discussion",
+     "quote": "chemotherapy (CTx) and radiation therapy (XRT) are complicated due to their high toxicity, driven by the defective DNA repair in FA"
+    },
+    {
+     "src": "earo-fanconi-hnscc-2025",
+     "loc": "Introduction",
+     "quote": "FA patients often experience severe adverse effects from these treatments, mainly from radiotherapy"
+    },
+    {
+     "src": "earo-fanconi-hnscc-2025",
+     "loc": "Abstract",
+     "quote": "Tailoring treatment strategies to minimize radiotherapy exposure"
+    },
+    {
+     "src": "earo-fanconi-hnscc-2025",
+     "loc": "Abstract",
+     "quote": "Surgical treatment was the primary treatment modality; however adjunct radiotherapy resulted in severe complications"
+    },
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "Affected individuals can also have irregular skin coloring"
+    }
+   ],
+   "see": [
+    "DVC-16",
+    "OCA-9"
+   ],
+   "units": [
+    "opath",
+    "gpath",
+    "medcx"
+   ],
+   "topic": "fanconi-anemia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cowden syndrome (PTEN hamartoma tumor syndrome) is an inherited, autosomal dominant tendency to form benign growths called hamartomas. Many small papules on the gingiva, tongue and lips, with papules on the face, are typical, and biopsies of them come back benign. Benign thyroid nodules and a large head are other clues. The risk of breast, thyroid and uterine (endometrial) cancer is raised, and so is that of kidney and colorectal cancer. Finding it early lets the patient join cancer screening.",
+   "conditions": "About 25% of Cowden syndrome comes from a PTEN variant per MedlinePlus; case reports call PTEN testing the way to confirm it. Don't key the percentage. The thyroid cancer here is follicular or papillary, not the medullary type of MEN2B (STM-15).",
+   "cites": [
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "multiple noncancerous, tumor-like growths called hamartomas and an increased risk of developing certain cancers"
+    },
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "These growths are most commonly found on the skin and mucous membranes"
+    },
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "Other cancers that have been identified in people with Cowden syndrome include kidney cancer"
+    },
+    {
+     "src": "crid-cowden-oral-2026",
+     "loc": "Introduction",
+     "quote": "facial papules, acral keratoses, and characteristic oral papillomatous lesions that may involve multiple intraoral sites such as the gingiva, lips, and tongue"
+    },
+    {
+     "src": "crid-cowden-oral-2026",
+     "loc": "Introduction",
+     "quote": "most notably breast, thyroid, endometrial, and renal malignancies"
+    },
+    {
+     "src": "crid-cowden-oral-2026",
+     "loc": "Conclusion",
+     "quote": "Persistent multifocal oral papillomatosis associated with systemic findings should raise suspicion for Cowden syndrome."
+    },
+    {
+     "src": "medicina-cowden-2024",
+     "loc": "Thyroid",
+     "quote": "Thyroid nodules are a common occurrence in CS patients"
+    },
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "Additional signs and symptoms can include an enlarged head"
+    }
+   ],
+   "see": [
+    "STM-15",
+    "STM-8"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "cowden-syndrome",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Jewelry in the tongue chips and cracks teeth and strips gingiva away from the lower front teeth. In one study 22% of people with oral piercings had a tooth broken by theirs, mostly from playing with it so that it kept hitting the teeth. The ADA advises against oral piercing because of these risks and discourages wearing oral jewelry long term.",
+   "conditions": "A shorter bar is advised once early swelling settles, to lessen damage; no source says a shorter or plastic bar removes the risk. ADA page: 44% of people with a tongue piercing had recession and 26% tooth damage in one systematic review.",
+   "cites": [
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "Piercings of the tongue and other oral sites are associated with increased risk of tooth fracture, chipping or wear/abrasion, gingival recession and potentially traumatic lacerations."
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "are the main cause of damage to the dentition"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "long-term wearing of oral jewelry is discouraged"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "ADA policy",
+     "quote": "advises against the practices of cosmetic intraoral/perioral piercing"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "which will help minimize damage or irritation to oral tissues"
+    },
+    {
+     "src": "covello-piercing-2020",
+     "loc": "Results",
+     "quote": "caused by continuous playing with the piercing, which led to dental elements being repeatedly hit"
+    }
+   ],
+   "see": [],
+   "units": [
+    "opath",
+    "oper",
+    "perio"
+   ],
+   "topic": "oral-piercing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Primary syphilis is classically one painless ulcer (chancre) where the infection entered, and it can be on the lip. A diagnosis needs two kinds of blood test, a nontreponemal one (RPR or VDRL) and a treponemal one. One kind alone can be falsely negative in primary syphilis. A firm lip ulcer can look just like squamous cell carcinoma, so syphilis tests belong in the workup even in a healthy young patient.",
+   "conditions": "Chancres can also be several, atypical or painful. An ulcer that the tests don't explain, or that stays, still needs a biopsy (ULV-1). A suspected or confirmed case goes to the patient's physician or a sexual health clinic, and it is reportable.",
+   "cites": [
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Syphilis",
+     "quote": "Primary syphilis classically presents as a single painless ulcer or chancre at the site of infection but can also present with multiple, atypical, or painful lesions"
+    },
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Diagnostic considerations",
+     "quote": "A presumptive diagnosis of syphilis requires use of two laboratory serologic tests"
+    },
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Diagnostic considerations",
+     "quote": "can result in false-negative results among persons tested during primary syphilis"
+    },
+    {
+     "src": "jmcr-lip-syphilis-2020",
+     "loc": "Conclusion",
+     "quote": "This case highlights the need for prompt examinations for possible underlying infective causes, such as syphilis, when seeing a painless induration with ulcer in the lip."
+    }
+   ],
+   "see": [
+    "ULV-20",
+    "ULV-1"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "syphilis-testing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "PGL-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A lasting dark or purple patch or nodule on the palate, tongue or gingiva is biopsied, because it may be Kaposi sarcoma, and it raises the question of HIV. In a patient with HIV, the HIV physician needs to know as well: antiretroviral treatment is part of treating the tumor, and early disease often shrinks with it alone. Kaposi sarcoma can still appear while HIV is well controlled.",
+   "conditions": "Look-alikes are purpura, bacillary angiomatosis and pyogenic granuloma, so the diagnosis is made under the microscope.",
+   "cites": [
+    {
+     "src": "jced-oral-kaposi-2022",
+     "loc": "Discussion",
+     "quote": "especially on palate, tongue or gingiva must be biopsied and raise suspicion of underlying HIV infection"
+    },
+    {
+     "src": "nci-pdq-kaposi",
+     "loc": "AIDS-associated KS treatment",
+     "quote": "close collaboration between oncologists and HIV specialists is vital"
+    },
+    {
+     "src": "nci-pdq-kaposi",
+     "loc": "AIDS-associated KS treatment",
+     "quote": "show tumor regression with antiretroviral therapy alone"
+    },
+    {
+     "src": "nci-pdq-kaposi",
+     "loc": "General information",
+     "quote": "KS can still appear during antiretroviral therapy with complete suppression of HIV"
+    }
+   ],
+   "see": [
+    "PGL-10",
+    "PGL-12"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "kaposi-next-step",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "PGL-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Long use of hydroxychloroquine or its relative chloroquine can color the mouth, most often the hard palate, and most often bluish gray. In the reported cases it appeared after years of treatment. Clinical assessment with the drug history usually settles it; an unusual case needs a biopsy to tell it from melanoma.",
+   "conditions": "44 reported cases (scoping review); the average time to appear was 4.9 years. Color may fade after the drug is stopped or lowered, but not always. The drug is not stopped by the dentist: the prescriber decides.",
+   "cites": [
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Abstract",
+     "quote": "The hard palate was the anatomic region most affected with pigmentation (66%)."
+    },
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Abstract",
+     "quote": "most of the lesions (44%) were bluish-gray"
+    },
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Abstract",
+     "quote": "Hyperpigmentation was detected after a long period of treatment with chloroquine or hydroxychloroquine."
+    },
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Discussion",
+     "quote": "Atypical cases of hyperpigmentation may rely on the biopsy to distinguish"
+    },
+    {
+     "src": "medlineplus-methotrexate",
+     "loc": "Side effects",
+     "quote": "If you experience any of the following symptoms, call your doctor right away: mouth sores"
+    }
+   ],
+   "see": [
+    "PGL-5",
+    "PGL-9"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "antimalarial-pigment",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a donor stem cell transplant, white lacy lines in the mouth like those of lichen planus are enough by themselves to diagnose chronic graft-versus-host disease; a biopsy helps only when the features are less clear. The mouth can be the only site. Topical steroid rinses are the usual first treatment for the mouth. The risk of oral squamous cell carcinoma is raised, so the mouth is checked regularly.",
+   "conditions": "The rule that the lines are sufficient comes from the 2014 NIH consensus criteria as reported in this review. Telling the transplant team is our practice point: this is a systemic diagnosis that they treat. Topical steroids can bring on candidiasis.",
+   "cites": [
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "3.4 Diagnosis",
+     "quote": "lichen planus-like changes characterized by white lines and lacy-appearing lesions are considered sufficient to make a systemic diagnosis of cGVHD"
+    },
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "3.4 Diagnosis",
+     "quote": "When diagnostic features are not prominent, a biopsy of the oral mucosa may be helpful to establish the diagnosis"
+    },
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "3.4 Diagnosis",
+     "quote": "these may present in isolation or all at the same time"
+    },
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "4.5 Oral cancer risk",
+     "quote": "Patients with oral cGVHD have an increased risk of developing oral squamous cell carcinoma"
+    }
+   ],
+   "see": [
+    "WRL-17",
+    "OPM-1",
+    "TX-2"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "oral-gvhd",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Lisinopril is not stopped without the prescriber's advice, even when the patient feels well.",
+   "conditions": "Use it with WRL-16: the dentist who suspects a drug-induced lichenoid reaction contacts the prescriber rather than stopping the drug.",
+   "cites": [
+    {
+     "src": "medlineplus-lisinopril",
+     "loc": "How to use",
+     "quote": "Do not stop taking lisinopril without talking to your doctor."
+    }
+   ],
+   "see": [
+    "WRL-16"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "lisinopril-stopping",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Tumors of the sublingual gland are uncommon, but most of them are malignant, unlike parotid tumors, which are mostly benign. The smaller the salivary gland, the more likely its tumor is malignant. So a firm lump in the floor of the mouth beside the tongue is treated as possible cancer until tissue shows otherwise.",
+   "conditions": "The plain-words version of SGL-7, for questions that don't quote a percentage. 'Treated as possible cancer until tissue shows otherwise' is our practice point.",
+   "cites": [
+    {
+     "src": "nci-pdq-salivary-hp",
+     "loc": "General Information: Anatomy",
+     "quote": "Approximately 20% to 25% of parotid tumors, 35% to 40% of submandibular tumors, 50% of palate tumors, and more than 90% of sublingual gland tumors are malignant."
+    }
+   ],
+   "see": [
+    "SGL-7",
+    "OCA-15"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "sublingual-tumor",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In Sturge-Weber syndrome the enlarged purple gum is made of blood vessels, so an extraction beside it can bleed heavily during and after the procedure. Plan it with the child's physicians and have local and general bleeding control ready before starting.",
+   "conditions": "One 2025 case report with discussion. Some extractions have been done under local anesthesia with pressure alone: don't key a hospital as the only safe place. Clotting tests are normal in a vessel malformation: standard reasoning, not quoted.",
+   "cites": [
+    {
+     "src": "ijcpd-sws-2025",
+     "loc": "Discussion",
+     "quote": "Patients with SWS present a significant risk of intra- and postoperative hemorrhage, particularly following dental extractions due to the potential for profuse bleeding from adjacent angiomatous soft tissues."
+    },
+    {
+     "src": "ijcpd-sws-2025",
+     "loc": "Discussion",
+     "quote": "Prior to tooth extraction in SWS patients, meticulous assessment of the surrounding gingiva for angiomatous involvement is paramount."
+    },
+    {
+     "src": "ijcpd-sws-2025",
+     "loc": "Discussion",
+     "quote": "Meticulous hemostatic measures, both systemic and local, should be readily available during and after dental procedures"
+    }
+   ],
+   "see": [
+    "STM-17",
+    "GE-1"
+   ],
+   "units": [
+    "opath",
+    "peds",
+    "perio",
+    "oms"
+   ],
+   "topic": "sturge-weber-bleeding",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-22",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a tongue piercing, whitish-yellow fluid, tenderness and local swelling are expected. Severe swelling can block the airway, and Ludwig's angina has followed within four days: a firm, raised floor of the mouth that pushes the tongue up needs the emergency department at once.",
+   "conditions": "The ADA page reports one patient with Ludwig's angina four days after the piercing who needed intubation. Expected signs are from the piercers' association. The signs of Ludwig's angina are ODI-9, the emergency referral ODI-11.",
+   "cites": [
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Complications of Oral Piercing",
+     "quote": "Airway obstruction due to pronounced edema"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Complications of Oral Piercing",
+     "quote": "four days after receiving a tongue piercing"
+    },
+    {
+     "src": "app-piercing-aftercare",
+     "loc": "What is normal?",
+     "quote": "some bleeding, localized swelling, tenderness, or bruising"
+    },
+    {
+     "src": "app-piercing-aftercare",
+     "loc": "What is normal?",
+     "quote": "secretion of a whitish-yellow fluid that will form some crust on the jewelry"
+    }
+   ],
+   "see": [
+    "STM-20",
+    "ODI-9",
+    "ODI-11"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "tongue-piercing-airway",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Low-dose methotrexate for rheumatoid arthritis is taken once a week. Taking it every day by mistake has caused deaths. Mouth ulcers with bruising or low blood counts are signs of too much: call the prescriber the same day. Leucovorin, a related form of folate, counters an overdose.",
+   "conditions": "FDA label. The label tells the prescriber to withhold or stop the drug as appropriate. The same-day call is our practice point, from the deaths named in the label. The dentist asks the prescriber; the prescriber orders the count and stops the drug. That folic acid does not treat an overdose is standard teaching, not quoted.",
+   "cites": [
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "2.3 Recommended Dosage for Rheumatoid Arthritis",
+     "quote": "The recommended starting dosage of methotrexate tablets is 7.5 mg orally once weekly"
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "Boxed warning",
+     "quote": "Methotrexate tablets when inadvertently administered once daily have resulted in death"
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "5.9",
+     "quote": "Most commonly, these errors occurred in patients who were taking methotrexate daily when a weekly dosing regimen was prescribed."
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "10 Overdosage",
+     "quote": "leukopenia, thrombocytopenia, anemia, pancytopenia, myelosuppression, mucositis, stomatitis, oral ulceration"
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "2.3 Recommended Dosage for Rheumatoid Arthritis",
+     "quote": "Administer folic acid or folinic acid supplementation to reduce the risk of methotrexate adverse reactions"
+    },
+    {
+     "src": "dm-leucovorin-tablets",
+     "loc": "Indications and Usage",
+     "quote": "Administer leucovorin calcium tablets as soon as possible after a folic acid antagonist or DHFR inhibitor overdose"
+    }
+   ],
+   "see": [],
+   "units": [
+    "opath",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "methotrexate-daily-error",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The federal Genetic Information Nondiscrimination Act (GINA) stops health insurers and employers from using a genetic test result against a person. It does not cover life, disability or long-term care insurance, or employers with fewer than 15 workers.",
+   "conditions": "Some states add protection for other insurance. GINA covers the risk of disease, not disease a person already has (standard reading, not quoted). The employment part does not apply to the US military.",
+   "cites": [
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "Title I makes it illegal for health insurance providers to use or require genetic information to make decisions about a person's insurance eligibility or coverage."
+    },
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "Title II makes it illegal for employers to use a person's genetic information when making decisions about hiring, promotion, and several other terms of employment."
+    },
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "GINA does not apply when an employer has fewer than 15 employees."
+    },
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "GINA also does not protect against genetic discrimination in forms of insurance other than health insurance, such as life, disability, or long-term care insurance."
+    },
+    {
+     "src": "genome-gina",
+     "loc": "Health Insurance (Title I)",
+     "quote": "some states have state laws that offer additional protections against genetic discrimination in these lines of insurance"
+    }
+   ],
+   "see": [
+    "OCY-17"
+   ],
+   "units": [
+    "opath",
+    "prof",
+    "pubh"
+   ],
+   "topic": "genetic-discrimination",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "FOB-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Fibro-osseous jaw lesions can look alike under the microscope, so the radiograph helps decide. Fibrous dysplasia blends into normal bone; ossifying fibroma is clearly separate from it. Stable fibrous dysplasia is watched. Surgery to reshape the bone is for looks or function, best once growth has ended. Radiation is not used, because it raises the risk of sarcoma. Cancer arises in few cases (0.4% to 4%).",
+   "conditions": "2023 review. It says the trend is toward watching stable cases. A 2016 case report (PMC4906182) had regrowth after reshaping and questions conservative surgery, so don't key reshaping as a cure. Growing or painful lesions need a new look and often a biopsy.",
+   "cites": [
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Differential Diagnosis",
+     "quote": "The differential diagnosis between fibro-osseous lesions is difficult due to overlapping clinical, radiological and histopathological characteristics"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Imaging",
+     "quote": "FD lesions have poorly defined and blended borders"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Differential Diagnosis",
+     "quote": "Differentiation between FD and ossifying fibroma can be carried out by the clear separation of the lesion from the normal bone in ossifying fibroma"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Treatment",
+     "quote": "the latest studies lean towards watchful waiting for stable cases"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Treatment",
+     "quote": "Radiotherapy leads to a higher risk of developing sarcoma and should, therefore, not be used in the treatment of FD"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Malignant Transformation",
+     "quote": "Malignant transformation is relatively rare, occurring in 0.4% to 4% of cases"
+    }
+   ],
+   "see": [
+    "FOB-3",
+    "FOB-4"
+   ],
+   "units": [
+    "opath",
+    "rad",
+    "oms"
+   ],
+   "topic": "fibrous-dysplasia-management",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The bumps and red dots of smoker's palate come mainly from heat, not from nicotine, so they can appear in people who don't smoke, such as those who drink a lot of very hot drinks.",
+   "conditions": "A 2023 case report's discussion, citing one 75-year-old woman, plus the statement in WRL-4's source.",
+   "cites": [
+    {
+     "src": "cureus-smokers-palate-2023",
+     "loc": "Discussion",
+     "quote": "Because the lesion is associated mainly with heat, it can occur in occasional and non-smokers as well."
+    },
+    {
+     "src": "cureus-smokers-palate-2023",
+     "loc": "Discussion",
+     "quote": "the cause of the lesion was her consumption of a lot of hot beverages"
+    },
+    {
+     "src": "cureus-smokers-palate-2023",
+     "loc": "Introduction",
+     "quote": "there is no role of nicotine in it"
+    }
+   ],
+   "see": [
+    "WRL-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "nicotine-stomatitis-heat",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-22",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Cinnamon flavoring in gum, mints and toothpaste can cause a contact reaction where it touches the lining of the mouth. It is uncommon and clears when the product is stopped.",
+   "conditions": "A 2015 case report with a short review. Typical sites and look (red and white patches of the inner cheeks and tongue edges) are standard teaching, not quoted.",
+   "cites": [
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Discussion",
+     "quote": "Cinnamon-induced contact stomatitis is a relatively uncommon reaction"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Discussion",
+     "quote": "which are used as flavoring agents in oral hygiene products, foods, chewing gums and other products"
+    }
+   ],
+   "see": [
+    "WRL-16"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "cinnamon-contact",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPM-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Most erythroplakias already show severe dysplasia, carcinoma in situ or invasive cancer at the first biopsy, so an unexplained red patch that stays in one place is biopsied without delay, however small or painless.",
+   "conditions": "2026 review. Shares differ among studies (OPM-11 has 42.8% already invasive cancer in one review): don't key a number. The advice not to delay rests on OBR-2.",
+   "cites": [
+    {
+     "src": "medoral-erythroplakia-2026",
+     "loc": "Abstract",
+     "quote": "with most lesions demonstrating severe epithelial dysplasia, carcinoma in situ, or invasive carcinoma at initial biopsy"
+    }
+   ],
+   "see": [
+    "OPM-10",
+    "OPM-11",
+    "OBR-2"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "erythroplakia-first-biopsy",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A venous lake is a common benign widened vein, seen as a soft, compressible, dark blue to purple bump on the head and neck, most often on the lower lip of older adults. It usually causes no symptoms but can bleed after minor injury. It can be mistaken for a pigmented lesion, melanoma included. The diagnosis is clinical, and color Doppler ultrasound can add the size, depth and flow before treatment.",
+   "conditions": "Treatment is optional and mostly for looks (laser, sclerosing injection or excision). That a small one bleeds heavily when cut is not quoted: say that it can bleed.",
+   "cites": [
+    {
+     "src": "plosone-venous-lake-2018",
+     "loc": "Introduction",
+     "quote": "VL typically presents as soft, compressible, dark-blue to violaceous papules or nodules on the head and neck, especially on the lower lips of elderly people"
+    },
+    {
+     "src": "plosone-venous-lake-2018",
+     "loc": "Introduction",
+     "quote": "VL on the lips can be confused with pigmented lesions such as labial melanotic macule (LMM) or oral malignant melanoma (OMM)"
+    },
+    {
+     "src": "ijscr-venous-lake-2021",
+     "loc": "Introduction",
+     "quote": "sometimes they can bleed in case of any minor trauma or injure"
+    },
+    {
+     "src": "ijerph-lip-vascular-2020",
+     "loc": "2. Material and Methods",
+     "quote": "color Doppler ultrasonography was used to obtain additional information related to the vascularization"
+    }
+   ],
+   "see": [
+    "STM-16",
+    "PGL-12"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "venous-lake",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCY-20",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Teeth beside a simple (traumatic) bone cyst usually respond normally to pulp tests and are not loose, moved or resorbed. Most give no symptoms and are found on routine films. Treatment is surgery to open the cavity and scrape its bone walls, which also confirms the diagnosis.",
+   "conditions": "A case report with review (2006) and a series of 26 (2012). Exceptions happen, so the pulp test supports the diagnosis but does not prove it.",
+   "cites": [
+    {
+     "src": "headface-bone-cyst-2006",
+     "loc": "Discussion",
+     "quote": "usually vital and there is no mobility, displacement or resorption of their roots"
+    },
+    {
+     "src": "bjorl-bone-cyst-2012",
+     "loc": "Discussion",
+     "quote": "The treatment of choice for traumatic bone cysts is surgery for curettage of the bone walls"
+    },
+    {
+     "src": "bjorl-bone-cyst-2012",
+     "loc": "Results",
+     "quote": "The treatment in all cases consisted of surgery to explore the cavity and curettage of the bone walls"
+    }
+   ],
+   "see": [
+    "OCY-15",
+    "RXD-8"
+   ],
+   "units": [
+    "opath",
+    "rad"
+   ],
+   "topic": "simple-bone-cyst-vital",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCY-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Around an unerupted crown, an even dark space narrower than about 2.5 to 3 mm is read as a normal follicle. A wider space, 2.5 to 3 mm or more depending on the source, is read as possible disease such as a dentigerous cyst.",
+   "conditions": "Cutoffs differ: 2.5 mm in one paper, 3 mm in another. Keep a question well away from them (2 mm or less against 5 mm or more). Tissue changes can exist even around a normal-looking follicle, so it still needs routine follow-up.",
+   "cites": [
+    {
+     "src": "ams-follicle-2018",
+     "loc": "Discussion",
+     "quote": "pericoronal radiolucency of smaller than 2.5 mm in width is nonpathologic"
+    },
+    {
+     "src": "bmcoh-follicle-2022",
+     "loc": "Methods",
+     "quote": "an area larger than that is regarded as a radiographically pathologic state"
+    }
+   ],
+   "see": [
+    "OCY-4",
+    "RXD-5"
+   ],
+   "units": [
+    "opath",
+    "rad"
+   ],
+   "topic": "normal-follicle",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-30",
+   "status": "verified",
+   "risk": "low",
+   "claim": "An eruption cyst (eruption hematoma) is a soft tissue swelling over the crown of an erupting tooth, normal in color to blue-black or brown depending on the blood in it. The tooth erupts through it, so no treatment is needed. If it keeps growing and causes discomfort, its roof can be removed.",
+   "conditions": "AAPD 2025 best practice. Most often over first permanent molars and maxillary incisors.",
+   "cites": [
+    {
+     "src": "aapd-oral-pathology-2025",
+     "loc": "Eruption cyst",
+     "quote": "range from normal to blue-black or brown, depending on the amount of blood in the cystic fluid"
+    },
+    {
+     "src": "aapd-oral-pathology-2025",
+     "loc": "Eruption cyst",
+     "quote": "the tooth erupts through the lesion, no treatment is necessary"
+    },
+    {
+     "src": "aapd-oral-pathology-2025",
+     "loc": "Eruption cyst",
+     "quote": "the roof of the cyst may be removed surgically"
+    }
+   ],
+   "see": [
+    "OCY-5"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "eruption-cyst-care",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-31",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In Gorlin (nevoid basal cell carcinoma) syndrome from a PTCH1 variant, jaw keratocysts are looked for with a panoramic radiograph from age 8, and every year after the first keratocyst. Radiation is otherwise kept low because the skin is prone to cancer: images that will not change treatment are avoided. Cone-beam CT is kept for planning surgery.",
+   "conditions": "European 2022 guideline (every 2 years before the first keratocyst, yearly after it, until about 22) and a US 2017 consensus (yearly dental exam with a jaw film from age 8). Both are graded weak or consensus. MRI is an option where available. Harm from low-dose dental films is unproven. SUFU carriers do not need jaw screening.",
+   "cites": [
+    {
+     "src": "bjd-bcns-guideline-2022",
+     "loc": "Table 3",
+     "quote": "After the first OKC, follow‐up with an OPG is recommended annually"
+    },
+    {
+     "src": "bjd-bcns-guideline-2022",
+     "loc": "7.1.1",
+     "quote": "Radiological examination for diagnostic criteria without therapeutic consequences should be avoided as much as possible"
+    },
+    {
+     "src": "bjd-bcns-guideline-2022",
+     "loc": "Odontogenic keratocysts",
+     "quote": "For preoperative planning of the OKC, a cone‐beam computed tomography (CT) scan"
+    },
+    {
+     "src": "ccr-gorlin-surveillance-2017",
+     "loc": "Recommendations",
+     "quote": "annual dental exams with jaw X-ray starting at age 8"
+    }
+   ],
+   "see": [
+    "OCY-17",
+    "OCY-7"
+   ],
+   "units": [
+    "opath",
+    "rad"
+   ],
+   "topic": "gorlin-jaw-imaging",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-32",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The ADA says that genetic tests for caries or periodontitis risk have limited use now, because many genes, habits and surroundings act together. Clinical measurements remain the best way to assess both diseases.",
+   "conditions": "ADA Oral Health Topic, October 2023. A gene test for a single-gene disease is a different matter.",
+   "cites": [
+    {
+     "src": "ada-genetics-oral-health",
+     "loc": "Key points",
+     "quote": "clinical measurements remain the best approach for assessment of caries and periodontal disease at this time"
+    },
+    {
+     "src": "ada-genetics-oral-health",
+     "loc": "Periodontitis",
+     "quote": "found no evidence that the tests provides any benefit outside of standard dental care"
+    }
+   ],
+   "see": [
+    "DVC-29"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "gene-test-risk",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCA-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "HPV vaccination is recommended for everyone through age 26 who was not fully vaccinated earlier. Someone who may already have HPV should still get it at those ages, because it can protect against types not yet met. It does not treat an existing infection. Protection is greatest before any sexual contact. From 27 through 45 it is not routine, but a choice made with a clinician.",
+   "conditions": "NCI fact sheet, which gives the CDC recommendation. Check it again before an age is keyed: vaccine advice changes. The sentence about people already infected is written about women with abnormal Pap results.",
+   "cites": [
+    {
+     "src": "nci-hpv-vaccine",
+     "loc": "Who should get HPV vaccination?",
+     "quote": "HPV vaccination is recommended for all persons through age 26 for those who were not adequately vaccinated earlier"
+    },
+    {
+     "src": "nci-hpv-vaccine",
+     "loc": "Already infected",
+     "quote": "because the vaccine may protect them against high-risk HPV types that they have not yet acquired"
+    },
+    {
+     "src": "nci-hpv-vaccine",
+     "loc": "Already infected",
+     "quote": "will not cure them of current HPV infections"
+    }
+   ],
+   "see": [
+    "OCA-13",
+    "OCA-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "hpv-catch-up",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCA-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A neck mass is the most common first sign of HPV-positive throat (oropharyngeal) cancer. Antibiotics given before the diagnosis of head and neck cancer went with a longer time to diagnosis.",
+   "conditions": "US cohort of 7,811 patients (time to diagnosis 21% longer with an antibiotic) and one US center (neck mass in 85% of p16-positive cancers). An association, not proof of cause. An antibiotic is reasonable when there are signs of infection. A normal mouth does not clear the tonsils and tongue base.",
+   "cites": [
+    {
+     "src": "iao-hpv-opc-delay-2024",
+     "loc": "Results",
+     "quote": "presented more often with neck mass (85.1 versus 57.3%"
+    },
+    {
+     "src": "jamaoto-antibiotics-hnc-2023",
+     "loc": "Key Points",
+     "quote": "received an antibiotic within 3 months of HNC diagnosis, resulting in a statistically significant 21.1% longer time to HNC diagnosis"
+    }
+   ],
+   "see": [
+    "OCA-11",
+    "OCA-12",
+    "BX-11",
+    "BX-10"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "neck-mass-antibiotic",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCA-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "An adult neck lump that has been there for 2 weeks or more with no history of infection, or that is firm or wider than 1.5 cm, is at increased risk of being cancer. The next steps are an exam that shows the throat, base of tongue and larynx, a contrast CT or MRI of the neck, and a needle sample instead of open biopsy. Antibiotics are not given routinely without signs of infection.",
+   "conditions": "US ear, nose and throat guideline (2017), for ages 18 and up; written for dentists too. Read from the abstract. Not for lumps known to come from the teeth, jaw, thyroid or salivary glands.",
+   "cites": [
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract, action statement 1",
+     "quote": "the mass has been present for ≥2 weeks without significant fluctuation"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract, action statement 6",
+     "quote": "a targeted physical examination (including visualizing the mucosa of the larynx, base of tongue, and pharynx)"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract, action statement 7",
+     "quote": "Clinicians should perform fine-needle aspiration (FNA) instead of open biopsy"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract",
+     "quote": "unless there are signs and symptoms of bacterial infection"
+    }
+   ],
+   "see": [
+    "OCA-19",
+    "BX-10",
+    "BX-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "adult-neck-mass-workup",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-23",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When someone on warfarin has already been given fluconazole, the clotting time (INR) can rise and bleeding has been reported. It has to be checked closely, and the warfarin dose may need to change. Miconazole raises the effect of warfarin too, buccal tablets included.",
+   "conditions": "FDA labels for fluconazole and for miconazole buccal tablets (Oravig). They ask for careful monitoring, not for stopping either drug: the prescriber decides.",
+   "cites": [
+    {
+     "src": "dm-fluconazole",
+     "loc": "Precautions, drug interactions",
+     "quote": "Careful monitoring of prothrombin time in patients receiving fluconazole and coumarin-type anticoagulants is recommended"
+    },
+    {
+     "src": "dm-fluconazole",
+     "loc": "Precautions, drug interactions",
+     "quote": "Dose adjustment of warfarin may be necessary"
+    },
+    {
+     "src": "dm-miconazole-buccal",
+     "loc": "7.1 Warfarin",
+     "quote": "Concomitant administration of miconazole and warfarin has resulted in enhancement of anticoagulant effect"
+    }
+   ],
+   "see": [
+    "DI-2",
+    "CDN-23",
+    "AF-2"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "fluconazole-warfarin-inr",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Amlodipine, a blood pressure drug, does not change how warfarin affects the clotting test.",
+   "conditions": "FDA label for amlodipine. Used beside WRL-23 to tell a drug that raises the INR from one that does not.",
+   "cites": [
+    {
+     "src": "dm-amlodipine",
+     "loc": "12.3 Pharmacokinetics, Drug interactions",
+     "quote": "Co-administered amlodipine does not affect the exposure to atorvastatin, digoxin, ethanol and the warfarin prothrombin response time"
+    }
+   ],
+   "see": [
+    "WRL-23",
+    "DI-2"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "amlodipine-warfarin",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-25",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Almost no nystatin is absorbed when it is swallowed, so it acts on the surface of the mouth and not through the blood.",
+   "conditions": "FDA label for nystatin oral suspension. That it therefore spares warfarin is our reading: the label does not name warfarin.",
+   "cites": [
+    {
+     "src": "dm-nystatin",
+     "loc": "Clinical Pharmacology, Pharmacokinetics",
+     "quote": "Gastrointestinal absorption of nystatin is insignificant"
+    }
+   ],
+   "see": [
+    "AF-1",
+    "WRL-23"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "nystatin-not-absorbed",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-28",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Shingles is treated with an antiviral pill, which works best when started within 72 hours of the first pain or burning. It eases pain and shortens the illness. Shingles that reaches the eye can cause permanent blindness without emergency care.",
+   "conditions": "MedlinePlus counts the 72 hours from the first pain or burning; the valacyclovir label says it is most effective within 48 hours of the rash. The dose is lowered in kidney disease. The oral picture (one-sided, stopping at the midline) is ULV-11.",
+   "cites": [
+    {
+     "src": "medlineplus-shingles",
+     "loc": "Treatment",
+     "quote": "The medicines are most effective when started within 72 hours of when you first feel pain or burning"
+    },
+    {
+     "src": "medlineplus-shingles",
+     "loc": "When to Contact a Medical Professional",
+     "quote": "Shingles that affects the eye may lead to permanent blindness if you do not receive emergency medical care"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Indications and Usage, Herpes Zoster",
+     "quote": "indicated for the treatment of herpes zoster (shingles) in immunocompetent adults"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Warnings and Precautions",
+     "quote": "reduce dosage in patients with renal impairment"
+    }
+   ],
+   "see": [
+    "ULV-11",
+    "VRL-3"
+   ],
+   "units": [
+    "opath",
+    "endo"
+   ],
+   "topic": "zoster-antiviral",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCY-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A Stafne defect usually holds salivary gland tissue. It lies between the angle of the jaw and the third molar, below the canal, usually causes no symptoms, stays the same on follow-up and needs no surgery.",
+   "conditions": "Two-case report with a short review; both men were followed for a year with no change. It is a hollow in the lingual surface of the bone, not a cyst (OCY-16).",
+   "cites": [
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Abstract",
+     "quote": "They usually contain ectopic salivary gland tissue and do not require surgery"
+    },
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Introduction",
+     "quote": "between the mandibular angle and the third molar, below the inferior dental canal"
+    },
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Discussion",
+     "quote": "patients do not usually present clinical symptoms"
+    },
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Discussion",
+     "quote": "No remarkable changes of the defects were seen during the follow-up period"
+    }
+   ],
+   "see": [
+    "OCY-16",
+    "OCY-1"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "stafne-contents",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-29",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Necrotizing sialometaplasia can follow a local anesthetic injection, intubation or an extraction. It heals by itself over weeks to about 3 months with comfort care, and the dead gland keeps the outline of its lobules under the microscope.",
+   "conditions": "Two case reports with reviews. It can look like a cancer in the mouth and under the microscope, so tissue is what settles it (ULV-19). Healing time varies: 8 weeks in one patient, 2 to 3 months as a rule in the other report.",
+   "cites": [
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Discussion",
+     "quote": "Some iatrogenic forms, secondary to local anesthesia, endotracheal intubation and dental extractions, have also been described in the literature"
+    },
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Discussion",
+     "quote": "NS has a limited self-evolution, not requiring aggressive therapeutic measures"
+    },
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Case Report",
+     "quote": "at the end of 8 weeks, the lesion was completely healed"
+    },
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Discussion, histology",
+     "quote": "conservation of the lobular aspect"
+    },
+    {
+     "src": "bjorl-nsm-2024",
+     "loc": "Discussion",
+     "quote": "This self-limiting lesion resolves in 2 or 3 months with supportive measures."
+    }
+   ],
+   "see": [
+    "ULV-19"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "nsm-after-injection",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-26",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Cancer can develop in oral lichen planus years after the diagnosis: in one center's 33-year record it was found in about 2.6% of patients, half of them more than 8 years on. A suspicious change in a known patch gets an incisional biopsy.",
+   "conditions": "One Italian center, 3,173 patients whose lichen planus was confirmed by biopsy. Other studies give lower shares (WRL-14): name the study when keying a number.",
+   "cites": [
+    {
+     "src": "cancers-olp-2021",
+     "loc": "Results",
+     "quote": "32 men and 50 women developed an oral squamous cell carcinoma (2.58%)"
+    },
+    {
+     "src": "cancers-olp-2021",
+     "loc": "Results",
+     "quote": "with a median time of 96 months after the initial diagnosis of OLP"
+    },
+    {
+     "src": "cancers-olp-2021",
+     "loc": "Methods",
+     "quote": "Whenever a malignant evolution was suspected, an incisional biopsy was performed"
+    }
+   ],
+   "see": [
+    "WRL-14",
+    "OBR-5",
+    "OCA-5"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "olp-cancer-change",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-24",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A pyogenic granuloma in pregnancy is usually left until after delivery: many shrink then. It is removed during pregnancy when it interferes with function or looks, or when it is large or bleeding. Plaque control helps stop it coming back.",
+   "conditions": "A 41-case series and a case report with review. The second trimester is the preferred time when it can't wait. Bleeding on brushing alone is common; how much bleeding calls for removal isn't defined, so say plainly in a stem that it is small and stops by itself.",
+   "cites": [
+    {
+     "src": "jaos-gravidarum-2013",
+     "loc": "Discussion",
+     "quote": "In general, treatment during pregnancy is necessary if the lesion causes functional or aesthetic harm. On the other hand, its surgical excision is indicated after pregnancy"
+    },
+    {
+     "src": "jaos-gravidarum-2013",
+     "loc": "Discussion",
+     "quote": "The control of the bacterial biofilm is of great importance to prevent recurrence after treatment"
+    },
+    {
+     "src": "cureus-pg-2023",
+     "loc": "Discussion",
+     "quote": "Most of the PGs appearing during pregnancy subside after delivery. If the lesion is large or associated with bleeding, treatment during pregnancy is recommended in the second trimester"
+    }
+   ],
+   "see": [
+    "STM-3",
+    "STM-2"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "pregnancy-granuloma-timing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPM-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After actinic cheilitis is treated, sun protection is daily, year-round and lifelong: a lip balm of SPF 30 or more, put on again about every two hours outdoors, and a wide-brimmed hat. The lips are still checked at intervals, and a sore, lump or ulcer is biopsied.",
+   "conditions": "DermNet, the AAD's sunscreen page and a 161-case Brazilian series. No source here sets the recheck interval: don't key one. The two-hour interval is the AAD's advice for sunscreen as a whole; using it for the lip balm is our reading of the page.",
+   "cites": [
+    {
+     "src": "dermnet-actinic-cheilitis",
+     "loc": "Treatment, general measures",
+     "quote": "Smoking cessation and lifelong, year-round, daily sun protection are essential."
+    },
+    {
+     "src": "dermnet-actinic-cheilitis",
+     "loc": "Treatment, general measures",
+     "quote": "Wear a hat with a wide brim"
+    },
+    {
+     "src": "aad-lip-sunscreen",
+     "loc": "How to apply",
+     "quote": "To protect your lips, apply a lip balm with an SPF of at least 30."
+    },
+    {
+     "src": "aad-lip-sunscreen",
+     "loc": "How to apply",
+     "quote": "reapply sunscreen every two hours"
+    },
+    {
+     "src": "abd-ac-2015",
+     "loc": "Discussion",
+     "quote": "It is important to monitor periodically AC patients"
+    },
+    {
+     "src": "abd-ac-2015",
+     "loc": "Discussion",
+     "quote": "Solar protection needs to be associated with continuous, long-term monitoring"
+    }
+   ],
+   "see": [
+    "OPM-14",
+    "OPM-15",
+    "OCA-10"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "actinic-cheilitis-aftercare",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Pilocarpine and cevimeline, the two pills that make salivary glands work harder, are both contraindicated in uncontrolled asthma and in narrow-angle glaucoma. They act on muscarinic receptors, so they can tighten the airways and narrow the pupils.",
+   "conditions": "FDA labels. Controlled asthma is a precaution, not a contraindication: a stem must say the asthma is uncontrolled. Known allergy to the drug is the other contraindication.",
+   "cites": [
+    {
+     "src": "dm-salagen",
+     "loc": "Contraindications",
+     "quote": "contraindicated in patients with uncontrolled asthma, known hypersensitivity to pilocarpine, and when miosis is undesirable, e.g., in acute iritis and in narrow-angle (angle closure) glaucoma"
+    },
+    {
+     "src": "dm-salagen",
+     "loc": "Warnings, Pulmonary Disease",
+     "quote": "Pilocarpine has been reported to increase airway resistance, bronchial smooth muscle tone, and bronchial secretions"
+    },
+    {
+     "src": "dm-evoxac",
+     "loc": "Contraindications",
+     "quote": "with uncontrolled asthma"
+    },
+    {
+     "src": "dm-evoxac",
+     "loc": "Contraindications",
+     "quote": "when miosis is undesirable, e.g., in acute iritis and in narrow-angle (angle-closure) glaucoma"
+    }
+   ],
+   "see": [
+    "XE-1",
+    "SGL-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "sialogogue-contraindications",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "To keep a lip mucocele from coming back, the minor salivary glands that feed it are taken out with it. The usual kind has no cyst lining: the spilled mucus is walled off by granulation tissue.",
+   "conditions": "A 2025 case report of a recurrent lower lip mucocele. Lasers and micro-marsupialization are also used: don't call them wrong. Repeated drainage leaves the torn duct and gland in place (our inference from SGL-1).",
+   "cites": [
+    {
+     "src": "cureus-mucocele-2025",
+     "loc": "Discussion",
+     "quote": "To minimize the risk of recurrence, it is imperative that the excisional procedure includes the removal of any associated minor salivary glands contributing to the lesion"
+    },
+    {
+     "src": "cureus-mucocele-2025",
+     "loc": "Introduction",
+     "quote": "encapsulated by granulation tissue rather than a true epithelial lining"
+    }
+   ],
+   "see": [
+    "SGL-1",
+    "LSN-8"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "mucocele-recurrence",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Facial weakness that keeps getting worse is not typical Bell palsy, which comes on rapidly: suspect a hidden tumor on the facial nerve's path, the parotid included. Bell palsy is a diagnosis of exclusion, and a patient with new or worsening signs is examined again or referred.",
+   "conditions": "A 9-patient series of missed tumors (3 had parotid cancer) and the 2013 US ear, nose and throat guideline. The guideline also says to look again when the face hasn't recovered by 3 months.",
+   "cites": [
+    {
+     "src": "johns-occult-facial-2022",
+     "loc": "Conclusions",
+     "quote": "Occult facial nerve neoplasm should be suspected in patients with progressive and irreversible facial paralysis"
+    },
+    {
+     "src": "johns-occult-facial-2022",
+     "loc": "Results",
+     "quote": "3 patients (33.3%) had parotid cancer"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract, recommendations",
+     "quote": "clinicians should assess the patient using history and physical examination to exclude identifiable causes of facial paresis or paralysis"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract, recommendations",
+     "quote": "new or worsening neurologic findings at any point"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract",
+     "quote": "Bell's palsy is a rapid unilateral facial nerve paresis (weakness) or paralysis"
+    }
+   ],
+   "see": [
+    "SGL-13",
+    "FAC-7"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "facial-palsy-tumor",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-33",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A dermoid cyst in the floor of the mouth is painless, slow-growing and doughy to the touch. Its contents are often keratin, with skin parts such as hair and oil glands. A ranula is one of the lumps it is told apart from.",
+   "conditions": "A 14-case Nigerian series and one case report. A doughy feel comes from the thick contents; an infected cyst can be tender.",
+   "cites": [
+    {
+     "src": "ams-dermoid-2020",
+     "loc": "Discussion",
+     "quote": "The cyst is a painless, slow-growing lesion with doughy consistency"
+    },
+    {
+     "src": "ams-dermoid-2020",
+     "loc": "Discussion",
+     "quote": "the contents of the cyst often contain keratin, sebaceous glands, hairs"
+    },
+    {
+     "src": "jced-dermoid-2018",
+     "loc": "Case Report",
+     "quote": "it was non-tender, freely mobile and doughy in consistency"
+    }
+   ],
+   "see": [
+    "DVC-13",
+    "SGL-2"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "dermoid-floor-of-mouth",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "FOB-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Multiple myeloma mainly affects older adults. It causes anemia with fatigue, infections, bone pain (most often in the ribs or back), high calcium and kidney trouble, and a protein made by the cancer cells usually shows in the blood on serum protein electrophoresis. A bone marrow biopsy confirms it.",
+   "conditions": "MedlinePlus and a 2018 review of jaw signs. In that review's cases jaw swelling was the most common oral sign, then bone pain and numbness. Myeloma that makes only light chains can be missed on serum electrophoresis (standard teaching, not quoted).",
+   "cites": [
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "Low red blood cell count ( anemia ), which can lead to fatigue"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "you may have bone pain, most often in the ribs or back"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Causes",
+     "quote": "Multiple myeloma mainly affects older adults"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Exams and Tests",
+     "quote": "Serum protein electrophoresis"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Exams and Tests",
+     "quote": "a bone marrow biopsy will be performed"
+    },
+    {
+     "src": "htct-myeloma-2018",
+     "loc": "Introduction",
+     "quote": "hyper C alcemia, R enal insufficiency, A nemia, and B one lesions (CRAB)"
+    },
+    {
+     "src": "htct-myeloma-2018",
+     "loc": "Results",
+     "quote": "swelling (65.4%), bone pain (33.3%), paresthesia (27.1%)"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "which makes you more likely to get infections"
+    }
+   ],
+   "see": [
+    "FOB-14"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "myeloma-workup",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-27",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A cinnamon contact reaction starts fairly suddenly, with red and white patches together and a burning feeling. Cinnamon gum and toothpaste are the usual sources. In one patient the patches healed 3 weeks after the product was stopped and came back within a week of using it again.",
+   "conditions": "One case report with a short review. Biopsy findings are not specific, so the product history and the healing carry the diagnosis; what has not healed is biopsied (our inference).",
+   "cites": [
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Abstract",
+     "quote": "a combination of white and erythematous patches of abrupt onset, accompanied by a burning sensation"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Introduction",
+     "quote": "associated with the use of toothpaste and chewing gum containing cinnamon"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Case Report",
+     "quote": "with complete healing of the lesions after 3 weeks"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Case Report",
+     "quote": "after a week the lesions recurred"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Abstract",
+     "quote": "the histopathologic findings of this condition are nonspecific"
+    }
+   ],
+   "see": [
+    "WRL-22"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "cinnamon-stomatitis-look",
+   "recorded": "2026-12-30"
   }
  ]
 }

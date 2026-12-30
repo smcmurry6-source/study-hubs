@@ -132,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone, game, game 2]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in two jobs of its own, half in each
+        part: [desktop, phone, game, game 2, game 3, game 4]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in four jobs of its own, a quarter in each
     steps:
       - uses: actions/checkout@v7
         with:
@@ -158,7 +158,7 @@ jobs:
         run: node tools/ci/smoke.js
       - name: Deep Pocket, played by a script in the hub on a laptop and two phones
         if: ${{ !cancelled() && startsWith(matrix.part, 'game') }}
-        run: node tools/ci/game-play.js --half ${{ matrix.part == 'game' && 1 || 2 }}
+        run: node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || 4 }}/4
       - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
         if: ${{ !cancelled() && matrix.part == 'game' }}
         run: node tools/ci/game-music.js

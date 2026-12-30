@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-opath-0289",
+  "key": "C",
+  "sure": [
+   57,
+   60
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptom-free oval radiolucency at the back of the lower jaw in a man, with no swelling and vital teeth, fits a Stafne defect, though a keratocyst is possible without seeing where it sits relative to the canal.",
+   "A symptom-free man with a smooth, even jaw, vital teeth and a chance oval dark area at the back of the lower jaw sounds like a Stafne defect, though a keratocyst growing forward without swelling also fits the words."
+  ]
+ },
+ {
+  "id": "b-opath-0290",
+  "key": "A",
+  "sure": [
+   54,
+   54
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A palatal injection 9 days ago followed by a palatal sore suggests necrotizing sialometaplasia, but the yearly cold sores make recurrent herpes a close rival.",
+   "A palatal injection 9 days ago followed by a single palatal sore suggests necrotizing sialometaplasia, but the yearly cold sores keep recurrent herpes set off by the injection close behind."
+  ]
+ },
+ {
+  "id": "b-opath-0291",
+  "key": "D",
+  "sure": [
+   48,
+   54
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The cheeks are unchanged while one side of the tongue is singled out for biopsy in long-standing lichen planus, which hints at carcinoma, although running out of the steroid gel fits a simple flare.",
+   "The cheeks are described as unchanged while the side of the tongue is singled out for a photograph and biopsy, which hints at cancer arising in long-standing lichen planus, though a simple flare after running out of the gel also fits."
+  ]
+ },
+ {
+  "id": "b-opath-0292",
+  "key": "B",
+  "sure": [
+   61,
+   61
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Pregnancy, easy bleeding, one upper front site and not minding how it looks suggest a pregnancy tumor, for which surgery is reconsidered after delivery, though plain pregnancy gingivitis would fit cleaning alone.",
+   "Pregnancy, one spot on the upper front gum, easy bleeding and her not minding how it looks suggest a pregnancy tumor, which is cleaned around now and reassessed for removal after the birth."
+  ]
+ }
+]

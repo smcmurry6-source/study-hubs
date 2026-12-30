@@ -1,0 +1,24 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"Option C (key) is slightly the longest option and the only one that asks for two steps (scan and tissue sample).","suggestion":"Trim C, e.g. 'Tumors of this gland are usually cancer: he needs a scan and biopsy soon'."},
+  {"check":"rationale","severity":"low","detail":"Why D says trapped saliva 'shows on the surface'. That is true of an ordinary ranula, but a plunging (deep) ranula can leave the floor of the mouth looking normal (SGL-2). It would still be soft, not firm and fixed.","suggestion":"Rest the line on softness: 'Trapped saliva makes a soft swelling, usually bluish and dome-shaped, not a firm lump that does not move.'"}
+ ]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"Options A and B both say 'his jewelry', but the box never mentions any. With 'Front teeth and tongue: see the photograph', the options tell the student there is an oral piercing, so the image finding is given away and B can be chosen without opening the photograph.","suggestion":"Make the options depend on the photograph without naming the finding, e.g. A 'Switching to a smaller, plastic version of the item in the photograph' and B 'No longer wearing the item in the photograph'; or keep only one jewelry option and replace the other with a different plausible change (e.g. a stronger filling material or a crown)."},
+  {"check":"ambiguity","severity":"low","detail":"Nothing in the box says he plays with the barbell, and the bite is not described, so a heavy or edge-to-edge bite remains a possible reason for two failed bondings. B is still the best option because no choice addresses the bite.","suggestion":"Add a finding such as 'Front teeth do not hit when he bites or slides his jaw'."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"Option A's 'with a normal margin' is unclear: it could mean a standard-width margin or a rim of normal tissue.","suggestion":"Write 'with a rim of normal tissue'."},
+  {"check":"citation","severity":"low","detail":"The why line for C ('The team orders the scans it needs') is sound practice, but none of the cited records says who orders staging scans. OBR-7 supports only the harm of delay.","suggestion":"Cite a staging/imaging record, or rest the line on the delay alone."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"Only the lower right first molar's filling is described. The upper right molars, which also rest against this cheek, are not mentioned, so a contact reaction is excluded only by assuming there are no other fillings.","suggestion":"Add 'no other fillings on the right side'."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"current","severity":"low","detail":"The stem asks for current ADA guidance, but the explicit 'patient declines a biopsy' exception comes from the 2017 guideline (BX-1), which the 2026 living guideline replaced. The 2026 wording is 'when a biopsy is not possible or indicated' and clinician and patient agree (BX-2). A repeatedly refused biopsy fits 'not possible', so A holds and the explanation dates the 2017 text, but the why lines for A and B present the declined-biopsy exception as the present ADA wording.","suggestion":"In the why lines for A and B say: 'The ADA keeps cytology for when a biopsy is not possible and the patient agrees; a refusal he has repeated fits that.'"}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"citation","severity":"low","detail":"'Because the mass may bleed, a surgeon takes the sample' is reasonable, but no cited record covers bleeding risk or who should take the biopsy.","suggestion":"Add a supporting record or mark it as a practice point."},
+  {"check":"rationale","severity":"low","detail":"The explanation describes only the palate; the photograph also shows large purple swellings of the upper front gingiva, another typical Kaposi sarcoma site.","suggestion":"Mention the gingival swellings: 'covers the palate and the gingiva behind and above the front teeth'."}
+ ]}
+]

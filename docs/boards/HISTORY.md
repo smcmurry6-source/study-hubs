@@ -8,6 +8,32 @@ session adds its entry at the top. Grep it; don't read it whole.
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118
 and revised the privacy notice dates in 0204. [Review and remaining work](bank/reports/QB-13.md).
 
+### 2026-12-30 · Oral pathology, fifth batch (QB-20-05)
+
+Eleven new oral pathology questions, 1,844 in all: four that need their image (a Stafne defect, a palate sore after an injection, cancer in lichen planus, a pregnancy gum lump) and seven in words, from a doughy lump under the tongue to weakness that isn't Bell palsy.
+The audit found six that common sense or a word match could answer, and all were rewritten. A myeloma question was dropped at the last read. 9 helpers. [Report](bank/reports/QB-20.md#qb-20-05).
+
+### 2026-12-30 · Oral pathology, fourth batch (QB-20-04)
+
+Twelve new oral pathology questions, 1,833 in all: three that need their image (a lip vein, shingles on the palate, a bone cyst in a teenager) and nine in words, from reading a screening trial to a high INR after a thrush drug.
+The audit found four that common sense could answer, and all were rewritten. 15 helpers. [Report](bank/reports/QB-20.md#qb-20-04).
+
+### 2026-12-30 · Crown Harbor: loading screens, the supply bag, and Timmy's own face
+
+Three asks from Sam. Opening the game is a night crossing to the harbor, with its name in lights. Every trip has a loading screen of its own (`trip.js`): the ground rises over your practice and Timmy rides a lantern lift
+down past that region's own walls until the place itself comes up under him, and coming home runs the other way, from there up to your practice as it is. The supply bag bursts open and packs itself into a roll
+(`ui/bag.js`). Timmy's face shows whenever he's the one talking. New limits: `load.js` 16 KB, `trip.js` 14 KB, `more.js` from 70 to 78 KB.
+
+### 2026-12-30 · Oral pathology, third batch (QB-20-03)
+
+Eleven new oral pathology questions, 1,821 in all: two that need their photo and nine in words, on what a finding means and what to do next, from red patches and repeat biopsies to weekly methotrexate taken daily.
+The audit found five that common sense could answer, and all were rewritten. A jaw radiograph was dropped over one reviewer's honest doubt. 13 helpers. [Report](bank/reports/QB-20.md#qb-20-03).
+
+### 2026-12-30 · Oral pathology, second batch (QB-20-02)
+
+Eleven new oral pathology questions and three repeats retired, 1,810 in all: two that need their photo, two with a photo that helps, and seven in words, on inherited disease, drug reactions, transplant patients and possible cancer.
+The audit found six that common sense could answer, and all six were rewritten. Oral pathology's leftover near-repeats are settled, and the hidden-image test now shows its readers the patient box. 11 helpers. [Report](bank/reports/QB-20.md#qb-20-02).
+
 ### 2026-12-30 · Oral pathology, first batch (QB-20-01)
 
 Ten new oral pathology questions, 1,802 in all: three that need their photo, all new images, and seven in words, on inherited disease, immune disease and when to refer.

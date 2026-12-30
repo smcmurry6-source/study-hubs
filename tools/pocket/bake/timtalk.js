@@ -1,0 +1,5 @@
+/* Timmy close up, for when he's the one talking (ui/screens.js talk): three moods, each with his mouth shut and open, and a blink. Then timtalk.py lights them into hubs/boards/game/timmy.webp */
+const T = (o = {}) => { const d = { sq: 0, lean: 0, hr: [23, 17, 11], hl: [-20, 15, 11], face: 0, blink: 0, sc: 1, y: 0, look: 1.6, brow: 0, mouth: 1, ...o }; return [d.sq, d.lean, 0, 0, ...d.hr, 0, -1, ...d.hl, d.face, d.blink, d.sc, 0, d.y, d.look, 0, 0, 0, 0, d.brow, d.mouth]; };
+const job = { name: 'timtalk', src: ['timmy.glsl'], def: '#define SMALL 1.5\n#define TALKING', w: 100, h: 84, ox: 50, oy: 95, yaw: -.42, pitch: .1, step: .7, neps: .6, aos: .6, frames: [
+  T(), T({ mouth: 0, sq: -.05 }), T({ face: 1, brow: 2, sq: .05, hr: [24, 22, 12] }), T({ face: 1, brow: 2, mouth: 0, sq: -.12, hr: [25, 27, 12] }), T({ brow: 1, mouth: 3, sq: .12, hr: [12, 19, 20], hl: [-10, 19, 19] }), T({ brow: 1, mouth: 2, sq: .04, hr: [12, 20, 20], hl: [-10, 20, 19] }), T({ blink: 1 })] };
+module.exports = job; if (require.main === module) require('./bake.js')([job]);

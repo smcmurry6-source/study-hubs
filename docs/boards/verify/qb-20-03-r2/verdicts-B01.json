@@ -1,0 +1,140 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The bleeding-plan claim (STM-21) rests on one case report, and 'his blood most likely clots normally' is marked in the record as standard reasoning, not quoted. The key itself is sound: gum that blanches, on the same side as a V1/V2 port-wine stain with seizures, is vascular.",
+    "suggestion": "No change needed to the key; add a second source for the bleeding risk if one is available (STM-17 already partly does this)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line B says the ulcers and bruises 'suggest that her bone marrow is failing', which is stronger than the explanation ('her platelets are already low') and than what the box can show before a count.",
+    "suggestion": "Say 'suggest that the drug is harming her bone marrow'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The numeric options are out of order (2%, 0.2%, 10%, 90%), and the keyed '2%' shares its digit with the stem's '2 in every 1,000', so a student who misconverts the prevalence to 2% lands on the key for the wrong reason. The arithmetic is right (1.8 / 101.6 = 1.8%).",
+    "suggestion": "List the options in ascending order. Optionally use 5 in 1,000 (PPV about 4%; options 0.5%, 4%, 10%, 90%), which removes the overlap; the explanation's counts would need to change with it."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never mentions checking for disease in other bones, which is part of following newly found fibrous dysplasia in a patient whose other bones have not been imaged. It does not affect the key.",
+    "suggestion": "Optional: add one clause, 'her physician may check for the same change in other bones'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why line A says that the law bars using the result for her 'price', but the quoted Title I text covers only 'eligibility or coverage'. The statement is true (GINA bars premium setting on genetic information), just not quoted.",
+    "suggestion": "Add a quote to DVC-29 that names premiums."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The photograph also shows an even, flat red zone behind the bumps (toward the soft palate). The why line for B says thrush can be 'a flat red area', so a student could point to that zone to defend the inhaler, most easily at phone size where the bumps look flatter. The stem asks about 'the spots', and the red dots are still readable at 300 px, so the key holds.",
+    "suggestion": "Add to the explanation that the question is about the dotted bumps, and that the even red tissue behind them is the soft palate, not thrush."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'From the firm tissue beside the ulcer, not the dead tissue in its middle' is only half quoted: BX-6 supports avoiding necrotic areas, and its conditions warn that the advice about adjacent tissue is not in the sources. The advice is standard and here means firm lesional tissue, not normal margin.",
+    "suggestion": "Say 'from the firm part of the lesion, not the dead tissue in the middle of the ulcer', and match the memory cue."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Two weeks, the usual limit in US guidance' is backed by a quote about white or red lesions (OBR-1), not ulcers; the ulcer figure comes from a case report (ULV-1).",
+    "suggestion": "Keep the number; optionally say 'the usual limit for a mouth lesion in US guidance'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options converge on A: three of four smooth the cusp, and A shares its wording with B and its first step with D. Each distractor still tests a real decision (interval, biopsy now, no set visit).",
+    "suggestion": "Optional: change D or B so that it does not repeat A's first clause."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Hydrochlorothiazide is in the box and can add to a dry mouth, but no option, why line or explanation says why it isn't the target. A student who suspects the diuretic gets no answer.",
+    "suggestion": "Add to the explanation: 'She took hydrochlorothiazide for 8 years without this problem, so it is not the likely cause.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Dry mouth is not one of its usual effects' (atorvastatin) has no cited record.",
+    "suggestion": "Cite the atorvastatin label's adverse reactions, or mark it as standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Why line D rules out a vascular lesion because enlarged vessels 'usually look blue-purple and soft'. A superficial capillary lesion can be bright red, and the box gives neither the feel nor whether the patch blanches, the simplest test that separates D. C is still clearly the most probable result for a lone, lasting red patch on the floor of the mouth, so the key is safe.",
+    "suggestion": "Add 'stays red when pressed' to the findings and use it in why line D: 'Enlarged vessels turn pale when pressed; this patch did not.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Extra keratin ... is what most white patches show' has no supporting quote; OPM-5 covers later malignant change, not the first biopsy result.",
+    "suggestion": "Cite a record on the histology of leukoplakia at first biopsy, or mark it as standard teaching."
+   }
+  ]
+ }
+]

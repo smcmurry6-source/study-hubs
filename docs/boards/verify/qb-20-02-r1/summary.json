@@ -1,0 +1,380 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says 'The rest of the mouth looks healthy', but the photograph also shows red lower front gingiva and a red patch in the mucosa below the lower incisors. A student could read red gingiva plus a lip sore as herpes and lean to C.",
+          "suggestion": "Change the line to something the photo doesn't contradict, e.g. 'No other sores in the mouth; no fever'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says what to do if the tests are negative, but not if they are positive. ULV-26's own conditions say a suspected or confirmed case goes to the physician or a sexual health clinic and is reportable.",
+          "suggestion": "Add a short clause: 'A suspected or positive case goes to the physician or a sexual health clinic, and it is reportable.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (canker sores hurt), C (herpes vesicles, about two weeks) and D (contact cheilitis is red, dry, scaly) are correct but none of the cited facts covers them.",
+          "suggestion": "Add the fact records for recurrent herpes, major aphthae and contact cheilitis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0264",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'By the ADA guideline' doesn't say which one. The 2017 guideline names a patient who declines biopsy; the 2026 living guideline that replaced it says 'not possible or indicated' and that clinician and patient agree. Both support A.",
+          "suggestion": "Say 'By the ADA's 2026 living guideline' in the stem or explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem says 'the ADA guideline' without a version. A patient declining a biopsy is named as the exception only in the 2017 text (BX-1), while the 2026 version quoted in BX-2 says 'when a biopsy is not possible or indicated'. The explanation bridges the two by inference. The key holds under both.",
+          "suggestion": "Say 'By current ADA guidance' and note in the explanation that the 2017 guideline named refusal as an example and the 2026 update keeps cytology for when a biopsy is not possible."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'set an early recheck' without a time, although the timing of the recheck is part of what makes A and D wrong.",
+          "suggestion": "Give an interval, such as 'recheck in about two weeks', marked as a practice point."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0260",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option A offers 'adrenal cancer' and its why line says 'These go with MEN 2B'. The adrenal tumor of MEN 2B is pheochromocytoma, which is usually not malignant, so the why line teaches something inaccurate. STM-15 says pheochromocytoma, never adrenal cancer.",
+          "suggestion": "Change A to 'Medullary thyroid cancer and pheochromocytoma' with the stem asking 'Which tumors does it make more likely?', or keep the stem and have the why say MEN 2B gives medullary thyroid cancer and an adrenal tumor (pheochromocytoma) that is usually benign."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option that lists three sites; every distractor lists two. 'Thyroid' in the box also narrows the choice to A and B.",
+          "suggestion": "Give another option three sites (e.g. D 'Small bowel, colon and pancreatic cancer') or trim the key to 'Breast and uterine cancer' and adjust the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports the why lines for C (Gorlin) or D (Peutz-Jeghers).",
+          "suggestion": "Cite the bank's Gorlin and Peutz-Jeghers records."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option D says 'adrenal cancer' and its why line says 'These go with MEN 2B'. The adrenal tumor of MEN 2B is pheochromocytoma, which is usually benign; 'adrenal cancer' normally means adrenocortical carcinoma, which is not a MEN 2B tumor. STM-15 supports pheochromocytoma only, so the why line teaches something wrong.",
+          "suggestion": "Ask 'Which tumors does it make more likely?' and change D to 'Medullary thyroid cancer and pheochromocytoma', with the other options worded to match; or keep the stem and correct the why line to say the adrenal tumor is a pheochromocytoma, usually benign."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key lists three cancers and every distractor lists two, so it stands out by its form.",
+          "suggestion": "Use the same number in each option, for example key 'Breast and uterine cancer', which also removes the echo of 'thyroid' from the history."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited record supports why lines B (Gorlin syndrome) and C (Peutz-Jeghers syndrome). In DVC-28, the benign thyroid nodules and large head are in the claim but in none of the printed quotes.",
+          "suggestion": "Add the Gorlin and Peutz-Jeghers records and a DVC-28 quote covering thyroid nodules and macrocephaly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0256",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a 'changing' dark patch would still need a biopsy, yet the box says this change is new within two years. A student could fairly ask why this one is exempt.",
+          "suggestion": "Reword: 'A single, uneven or fast-changing patch, or one that no drug explains, would need a biopsy to rule out melanoma.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for B ('not known for coloring the palate') is an unsupported negative: GE-1 covers only gingival enlargement, and rare reports of oral pigment with amlodipine exist.",
+          "suggestion": "Soften to 'Amlodipine is known for making the gingiva grow; it is a far less likely cause of palate color.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0262",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Option A, 'They suggest graft-versus-host disease if the skin is also affected', is literally true: with skin involvement they do suggest it. The why line rebuts a different claim, that the skin must be involved ('the mouth can be the only site').",
+          "suggestion": "Change A to 'They suggest graft-versus-host disease only if the skin is also affected'."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option D as worded is a true statement: when the skin is also affected, the lines do suggest graft-versus-host disease. It is meant to be wrong because it makes skin involvement a requirement, but the word 'only' is missing, so a student can defend D and rule out A as too strong.",
+          "suggestion": "Make the requirement explicit: 'They count as graft-versus-host disease only if the skin is also affected'. The why line for D then answers the option directly."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key rests on a clipped quote ('are considered sufficient to make a systemic diagnosis of cGVHD') that does not show its subject, the lichen planus-like lines. The claim is right (2014 NIH criteria), but the printed quote does not prove it alone.",
+          "suggestion": "Extend the WRL-19 quote to include the feature named as sufficient."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue uses 'GVHD' although the stem, options and explanation never introduce the abbreviation.",
+          "suggestion": "Write 'chronic graft-versus-host disease (GVHD)' once in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0255",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The metal ball hits the front teeth all day' (why C) and 'meets his teeth every day' (why A) overstate it. STM-20 blames playing with the jewelry, and the ball shown is on the underside of the tongue, well away from the upper incisor.",
+          "suggestion": "Say 'He can knock the metal against his front teeth at any hour, so taking it out removes the likely cause.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Neither the box nor the stem mentions the photograph, although the key depends on it, and 'jewelry' first appears in option C. A student may answer from the text alone and miss the barbell.",
+          "suggestion": "Add a finding such as 'The mouth today is shown in the photograph'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0261",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "WRL-16 ties drug withdrawal to serious symptoms, usually with a topical steroid. This patient only stings with salsa, and the explanation doesn't mention symptom relief or a recheck after the change.",
+          "suggestion": "Add to the explanation: 'A topical steroid can ease the sore meanwhile; recheck the cheek after the change.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0259",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says a clotting factor deficiency 'leaves all three blood counts normal'. Bleeding from a factor deficiency can cause anemia; what it doesn't do is lower the white cells or platelets.",
+          "suggestion": "Change to 'A clotting factor deficiency does not lower the white cells or platelets.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "DVC-27's claim that surgery is tolerated about as well as in other patients, which backs 'surgery may need to do more of the work', and its skin-patch clue have no quote under them.",
+          "suggestion": "Add the supporting quotes to DVC-27."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line C says a clotting factor deficiency 'leaves all three blood counts normal'. Bleeding from a factor deficiency can cause anemia, so this is too absolute.",
+          "suggestion": "Say 'does not lower platelets or white cells'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B (lead poisoning) is weak: nothing in the box suggests exposure, and lead does not explain low white cells and platelets.",
+          "suggestion": "Consider a closer rival, such as testing for leukemia or for HIV before chemotherapy, with its why line resting on the thumb, height and skin patches."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0263",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0257",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says he noticed the change three weeks ago, but the photograph shows a mass filling the palate and burying the front gingiva, which is hard to believe as a three-week history.",
+          "suggestion": "Use 'He first noticed the change in the photograph four months ago'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only diagnostic step; the other three are all treatments. Seeing any large mass is enough to pick it without thinking of Kaposi sarcoma.",
+          "suggestion": "Replace one treatment with a tempting diagnostic or referral step, e.g. 'A swab of the surface for yeast'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (herpes), B (thrush) and C (plaque) have no cited fact.",
+          "suggestion": "Cite the bank's herpes and candidiasis records."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0265",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "style",
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements that clear saliva makes a stone unlikely and that an infected gland gives cloudy saliva are reasonable, but none of the cited facts covers them. A stone that doesn't block the duct can also leave the saliva clear.",
+          "suggestion": "Cite the bank's sialolithiasis and sialadenitis records, and say 'less likely' instead of 'unlikely'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'No pain is not reassuring either' is a double negative that is easy to misread.",
+          "suggestion": "Change to 'The lack of pain does not make it safe.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box never says the lump is in soft tissue and separate from the jaw. A lump on the left that is firm, painless and 'does not move' also describes a mandibular torus, so option C can be defended. Why line C relies on a fact ('This lump is in the soft floor of the mouth') and a contrast (rock hard versus firm) that the box does not state.",
+          "suggestion": "Change the finding to 'one firm lump, about 12 mm, in the soft tissue beside the tongue, separate from the jawbone; it does not move or hurt'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'likely malignant gland tumor', stronger than the explanation ('may be a tumor of the sublingual gland') and why line D ('possible'). SGL-15 supports only that most sublingual gland tumors are malignant, not that most firm lumps here are.",
+          "suggestion": "Reword the cue: 'Firm, fixed floor-of-mouth lump: possible cancer until tissue shows otherwise; image and sample it.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C each end in watching or feeling the lump again, and D is the only one that acts. A student can pick D by choosing the only option without a delay.",
+          "suggestion": "Give one distractor a definite action, such as 'Refer him to have a salivary stone removed'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited record supports the reasoning against A and B (clear saliva makes a stone unlikely; an infected gland is sore with cloudy saliva). A stone that does not block the duct can leave the saliva clear.",
+          "suggestion": "Cite a salivary stone and sialadenitis record, and say clear flow makes a blocking stone less likely."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

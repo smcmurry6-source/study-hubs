@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0266",
+  "key": "C",
+  "sure": [
+   67,
+   65
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "Painless 'spots' on the hard palate of someone who no longer smokes but drinks several very hot teas a day suggest nicotinic stomatitis from heat, though the unrinsed steroid inhaler keeps palatal candidiasis possible.",
+   "Painless 'spots' on the hard palate of someone who quit smoking years ago but drinks several cups of very hot tea a day suggests nicotinic stomatitis from heat, though the unrinsed steroid inhaler keeps candidiasis possible."
+  ]
+ },
+ {
+  "id": "b-opath-0268",
+  "key": "D",
+  "sure": [
+   55,
+   60
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless floor-of-mouth patch that does not wipe off, did not respond to nystatin and has no local cause is high risk, and the swollen-blood-vessels choice hints that the patch is red (erythroplakia), but a uniform white patch would make extra keratin the answer.",
+   "A painless floor-of-mouth patch that doesn't wipe off, has no local cause and didn't respond to nystatin is a high-risk site, and the 'swollen blood vessels' distractor hints at a red patch (erythroplakia), though a white patch would favor keratin."
+  ]
+ }
+]

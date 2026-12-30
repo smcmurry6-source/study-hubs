@@ -1,7 +1,6 @@
 /* The sheets of a night that aren't a question: who's at the door, the way down, what you pick up on it, the quiet stops and the pay;
    and the practice by day. Each one is drawn from the night as it is and only says what was tapped. */
 'use strict';
-const back = require('./back.js');
 const { esc, pic, count } = require('./kit.js'), { DEF, FAMILIES, say } = require('../data/instruments.js'), STAFF = require('../data/staff.js'), THINGS = require('../data/things.js'), CHARMS = require('../data/charms.js'), ROOMS = require('../data/rooms.js'), WORDS = require('../data/words.js');
 const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { scene } = require('../data/scenes.js'), nights = require('../rules/night.js'), NIGHT = require('../data/night-rooms.js');
 
@@ -125,13 +124,17 @@ function encounter(page, n, { onMeet, onLeave }) {
 }
 
 /* ---------- the story ---------- */
-/* one scene, a line at a time. name: the patient's, or everybody's who speaks, each under their own; face(kind, talking): their picture; me: Timmy's; onDone: read to the end, or skipped */
+/* one scene, a line at a time. name: the patient's, or everybody's who speaks, each under their own; face(kind, talking): their picture; onDone: read to the end, or skipped.
+   The player is Timmy, so a line of 'you' is his: he's there across from whoever it is for the whole of it, and the one who isn't talking stands back (game/timmy.webp, tools/pocket/bake/timtalk.js) */
+const MOOD = kind => /glad|laugh/.test(kind) ? 2 : /worried|sorry|sad/.test(kind) ? 4 : 0;
 function talk(page, { name, lines, face, still, onLine, onDone }) {
-  let at = -1, turn = 0; const one = who => typeof name === 'string' ? name : name[who], p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk', 'Skip')}${go('more', 'Go on')}</div>`, one(lines[0][0])), pic = document.createElement('img'); pic.className = 'dp-face2'; pic.alt = ''; p.prepend(pic);
+  let at = -1, turn = 0, spoke; const one = who => who === 'you' ? 'Timmy' : typeof name === 'string' ? name : name[who], p = page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk', 'Skip')}${go('more', 'Go on')}</div>`, one(lines[0][0])), cast = document.createElement('div'); cast.className = 'dp-cast'; cast.innerHTML = '<i class="dp-me"></i><img class="dp-face2" alt="">'; p.prepend(cast); const [me, pic] = cast.children;
+  if (!lines.some(l => l[0] === 'you' || /Timmy/.test(l[2]))) me.remove();
   function next() {
-    if (++at >= lines.length) return onDone(); const [who, kind, words] = lines[at], mine = who && who !== 'you', n = ++turn; onLine(at);
-    page.$('who').textContent = mine ? one(who) : who ? 'You' : ''; page.$('who').hidden = !who; page.$('says').textContent = words; page.$('says').classList.toggle('dp-told', !who); if (at === lines.length - 1) { page.$('more').textContent = 'Carry on'; page.$('skipTalk').hidden = true; }
-    pic.src = face(kind, false); if (mine && !still) for (let i = 1, k = Math.min(16, 4 + words.length / 9); i <= k; i++) setTimeout(() => { if (n === turn && pic.isConnected) pic.src = face(kind, i < k - 1 && i % 2 === 1); }, i * 135);
+    if (++at >= lines.length) return onDone(); const [who, kind, words] = lines[at], mine = who === 'you', n = ++turn, mood = MOOD(kind), say = on => { if (mine) me.style.setProperty('--f', mood + on); else pic.src = face(kind, !!on); }; onLine(at);
+    page.$('who').textContent = who ? one(who) : ''; page.$('who').hidden = !who; page.$('says').textContent = words; page.$('says').classList.toggle('dp-told', !who); if (at === lines.length - 1) { page.$('more').textContent = 'Carry on'; page.$('skipTalk').hidden = true; }
+    cast.classList.toggle('dp-mine', mine); cast.classList.toggle('dp-hop', !!who && who !== spoke); spoke = who || spoke; pic.src = face(kind, false); me.style.setProperty('--f', mood);
+    if (who && !still) for (let i = 1, k = Math.min(16, 4 + words.length / 9); i <= k; i++) setTimeout(() => { if (n === turn && pic.isConnected) say(+(i < k - 1 && i % 2 === 1)); }, i * 135);
   }
   page.$('more').onclick = next; page.$('skipTalk').onclick = onDone; next(); page.layout();
 }
@@ -154,11 +157,7 @@ function pay(page, sound, { e, n, missed, to, at, still, onDone, onKeep }) {
   (function tick() { if (!el.isConnected) return; const f = Math.min(1, ++k / 16); el.textContent = '$' + Math.round(e.pay.total * f); if (k % 2) sound.play('coin', k >> 1); if (f < 1) setTimeout(tick, 45); })();
 }
 
-/* ---------- two things to look at, any time ---------- */
-/* what's in the bag tonight */
-const bag = (n, number, money, along = '', refsHTML, words) => `<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood ? `<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}${n.family ? ` Tonight it’s ${FAMILIES[n.family].toLowerCase()}.` : ''}</p>` : ''}
-  ${along}${n.charms.length ? `<h3>Charms</h3><ul class="dp-lines">${n.charms.map(id => `<li>${pic(id)}<div><b>${esc(CHARMS[id].name)}</b> ${esc(CHARMS[id].text)}</div></li>`).join('')}</ul>` : ''}
-  <h3>${count(n.bag.length, 'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({ c, n }) => `<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n > 1 ? ` ×${n}` : ''}</b> ${esc(say(c.id, c.up))} <i>${FAMILIES[def(c).family]}, costs ${def(c).cost}.</i>${back(c.id, refsHTML, words)}</div></li>`).join('')}</ul>`;
+/* ---------- to look at, any time (the bag is ui/bag.js) ---------- */
 /* a germ: its habit and its moves, which come round in order. sees: whether the next one can be seen */
 function about(f, sees) {
   const g = GERM.of(f.id), habit = g.habit || GERM.of(g.of).habit, moves = f.moves || g.moves;
@@ -175,4 +174,4 @@ function waiting(page, people, { onCall, onCarry, onMore, onBack, onPaper }) {
   const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper', 'Read The Harbor Molar')}</div></div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
   each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('paper').onclick = onPaper; page.$('toPrac').onclick = onBack;
 }
-module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, bag, about, waiting, foot, plain, lesson, twice, each, lead, list, price };
+module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, about, waiting, foot, plain, lesson, twice, each, lead, list, price };
