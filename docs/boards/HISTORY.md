@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · General pathology, second batch (QB-10-02)
+
+Thirteen new general pathology questions, 1,940 in all: a blue tongue against blue fingers, a "fainter" who passed out while swimming, a crusted lip years after a transplant, a shared fingerstick pen, and topiramate in early pregnancy.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. The last read passed all nine it saw. 4 helpers. Next in this chain is QB-10-03. [Report](bank/reports/QB-10.md#qb-10-02).
+
 ### 2026-12-30 · Endodontics, second batch (QB-15-02)
 
 Twelve new endodontics questions, 1,927 in all: a patient who can't stand the dental dam, telling a patient about a broken file, a plan that pays only for extraction, a radiograph of a premolar that lost an extra cusp, and three on numbers.
