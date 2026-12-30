@@ -750,7 +750,9 @@ function lintBoards(A){
   const core = require('../boards/lint-core.cjs'), cfg = require('../../src/boards/config.js');
   const box = rows => { if (!Array.isArray(rows)) return rows; const b = {}, f = { Patient: 'patient', 'Chief complaint': 'cc', History: 'hx', Findings: 'findings' };
     rows.forEach(([k, v]) => { const n = f[k] || k; b[n] = n === 'hx' || n === 'findings' ? String(v).split('; ') : v; }); return b; };
-  const Q = (A.QUESTIONS || []).map(q => q.pbox ? Object.assign({}, q, { pbox: box(q.pbox) }) : q);
+  /* why a stem doesn't name a paper (`unnamed`) is an authoring note the build checks and doesn't publish: read it from the unit's source */
+  const why = {}; (A.LECTURES || []).forEach(l => { const f = path.join(root, 'src/boards/units', l.id, 'items.js'); if (fs.existsSync(f)) require(f).items.forEach(i => { if (i.unnamed) why[i.id] = { unnamed: i.unnamed }; }); });
+  const Q = (A.QUESTIONS || []).map(q => Object.assign({}, q, q.pbox ? { pbox: box(q.pbox) } : null, why[q.id]));
   const C = ((A.CORE || {}).cases || []).map(c => Object.assign({}, c, { box: box(c.box) })), L = A.LECTURES || [], N = A.NOTES || {};
   const R = {}, D = {};
   Object.keys(N.full || {}).forEach(u => { if ((N.plain || {})[u]) { R[u] = N.plain[u]; D[u] = N.full[u]; } else R[u] = N.full[u]; });
