@@ -779,7 +779,7 @@ const items = [
   cue: 'Child prophylaxis: amoxicillin 50 mg/kg (adult 2 g), once, 30-60 minutes before.',
   refs: ['IE-5', 'IE-2'], cc: 'CC26', cc2: ['CC24'], cog: 2, diff: 2, hy: HY.ahaRegimen,
   concept: 'aha-prophylaxis-regimen-and-timing', sec: 'pharm-prophylaxis', phase: 'prev',
-  checked: null },
+  checked: QB08_1 },
 
 { ...base, id: 'b-pharm-0147', fmt: 'except',
   pbox: { patient: 'Male, 60 years old', cc: '"My back tooth cracked and it hurts to chew." (1 week)',
@@ -1287,7 +1287,7 @@ const items = [
   concept: 'pk-basics',
   sec: 'pharm-interactions',
   phase: 'plan',
-  checked: null },
+  checked: QB08_1 },
 
 { ...base, id: 'b-pharm-0168', added: '2026-12-21',
   stem: 'Of a 100 mg oral dose, 80 mg reaches the liver unchanged through the portal vein. The liver metabolizes 20 mg on the first pass, and the rest enters the systemic circulation unchanged. What is the oral bioavailability?',
@@ -1308,7 +1308,7 @@ const items = [
   concept: 'pk-basics',
   sec: 'pharm-interactions',
   phase: 'plan',
-  checked: null },
+  checked: QB08_1 },
 
 { ...base, id: 'b-pharm-0169', added: '2026-12-21',
   stem: 'Two blood samples taken during sedation show a fall in total plasma drug concentration from 10 to 8 µg/mL. Over the same period, protein binding falls from 90% to 75%. How does the concentration available to act at receptors change?',
@@ -1404,7 +1404,7 @@ const items = [
   concept: 'opioid-use-disorder-medication-continuity',
   sec: 'pharm-opioids',
   phase: 'prev',
-  checked: null },
+  checked: QB08_1 },
 
 { ...base, id: 'b-pharm-0173', added: '2026-12-21',
   pbox: { patient: 'Female, 47 years old',
@@ -1726,10 +1726,10 @@ const items = [
    why: [
      'This dose is well below the recommended 0.5 mg (or 20-30 mcg/kg) injectable dose for an 18 kg child.',
      'Correct. Injectable glucagon for a child under 20 kg is 0.5 mg subcutaneously, intramuscularly, or intravenously (20-30 mcg/kg = 0.36-0.54 mg at 18 kg).',
-     'One milligram is the injectable dose for adults and children weighing 20 kg or more, not an 18 kg child.',
+     'On this label, 1 mg is the injectable dose for adults and children weighing 20 kg or more, not an 18 kg child.',
      'Three milligrams is the intranasal glucagon device dose, not an intramuscular injection dose.'
    ],
-   cue: 'Injectable glucagon: 1 mg at 20 kg or more, 0.5 mg under 20 kg. Intranasal is 3 mg.',
+   cue: 'Injectable glucagon on this label: 1 mg at 20 kg or more, 0.5 mg under 20 kg. Intranasal is 3 mg.',
    refs: [
      'DM-5'
    ],
@@ -1745,7 +1745,7 @@ const items = [
    sec: 'pharm-drugs-change-care',
    phase: 'tx',
    added: '2026-12-26',
-   checked: null
+   checked: QB08_2
  },
  {
    id: 'b-pharm-0185',
@@ -2047,7 +2047,7 @@ const items = [
     'Correct. It is authorized for sale only, and she should give up cigarettes completely with treatment that is approved for quitting.',
     'The patch and counseling are good advice, but FDA has not approved her e-cigarette for quitting. It only allows it to be sold.'],
   cue: 'FDA "authorized" means it may be sold, not that it is approved for quitting. Long-term use of both can be as harmful as smoking alone.',
-  refs: ['TOB-5', 'TOB-6', 'TOB-1'], cc: 'CC25', fk: 'FK8', cog: 2, diff: 2, concept: 'e-cigarette-authorization', sec: 'pharm-substance-tobacco', phase: 'prev', checked: null },
+  refs: ['TOB-5', 'TOB-6', 'TOB-1'], cc: 'CC25', fk: 'FK8', cog: 2, diff: 2, concept: 'e-cigarette-authorization', sec: 'pharm-substance-tobacco', phase: 'prev', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0202',
   pbox: { patient: 'Male, 29 years old', cc: 'As he leaves: "I\'ve been buying pain pills since my back surgery, and I can\'t stop. Can you help me?"',
@@ -2059,13 +2059,13 @@ const items = [
     'Counseling and a support group this week, naloxone at home, and medicine added only if those fail',
     'A 2-week oxycodone prescription that steps down to zero, with weekly checks at the office'],
   answer: 1,
-  ex: 'Opioid use disorder is treated with medicine, and the office\'s job is to arrange it and keep him as a patient. Naloxone at home lets someone with him reverse an overdose in the meantime. The most tempting wrong answer, detoxification alone, sounds like the first step, but it lowers his tolerance and raises the risk of going back to use, overdose and death.',
+  ex: 'Opioid use disorder is treated with medicine, and the office\'s job is to arrange it and keep him as a patient. Naloxone at home lets someone with him reverse an overdose in the meantime. The most tempting wrong answer, detoxification alone, sounds like the first step, but it raises the risk of going back to use, overdose and death.',
   why: ['Detoxification without medicine for the disorder raises the risk of resumed use, overdose and overdose death.',
     'Correct. Medicine is the evidence-based treatment, a dentist can arrange it, and someone at home can use naloxone if he overdoses.',
     'He needs medicine now. Waiting for counseling to fail leaves him at risk of an overdose.',
     'A taper to zero is detoxification by another name. It leaves the disorder untreated.'],
   cue: 'Opioid use disorder: arrange buprenorphine or methadone and give naloxone. Detox alone raises overdose deaths.',
-  refs: ['OPI-8', 'OPI-26'], cc: 'CC25', fk: 'FK9', cog: 2, diff: 2, concept: 'untreated-opioid-use-disorder', sec: 'pharm-opioids', phase: 'plan', checked: null },
+  refs: ['OPI-8', 'OPI-26'], cc: 'CC25', fk: 'FK9', cog: 2, diff: 2, concept: 'untreated-opioid-use-disorder', sec: 'pharm-opioids', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0203',
   pbox: { patient: 'Male, 26 years old', cc: '"Let\'s just get it over with."',
@@ -2077,13 +2077,13 @@ const items = [
     'Go ahead now if his sister reads the form and signs it with him',
     'Rebook him at least 24 hours from now, and go over consent again then'],
   answer: 3,
-  ex: 'Two things are wrong today: a fast pulse, and doubt that he can understand what he is agreeing to. The tooth doesn\'t hurt, so the extraction can safely wait. The ADA says a dentist may postpone nonemergency care for at least 24 hours. The most tempting wrong answer is 3 hours: the effects are reported to fade within 2 to 3 hours, but the ADA\'s advice for elective care is at least 24.',
-  why: ['The effects are reported to fade within 2 to 3 hours, but the ADA\'s advice is to postpone nonemergency care for at least 24 hours.',
+  ex: 'Two things are wrong today: a fast pulse, and doubt that he can understand what he is agreeing to. The tooth doesn\'t hurt, so the extraction can safely wait. The ADA says a dentist may postpone nonemergency care for at least 24 hours. The most tempting wrong answer is 3 hours: the effects are reported to fade within 2 to 3 hours, but for elective care the ADA suggests at least 24.',
+  why: ['The effects are reported to fade within 2 to 3 hours, but for nonemergency care the ADA suggests waiting at least 24 hours.',
     'Leaving out epinephrine avoids adding to his fast pulse, but his consent for an extraction that can\'t be undone is still doubtful.',
     'His sister can\'t consent for an adult who will be able to decide for himself once he is no longer intoxicated.',
     'Correct. Elective care can wait at least 24 hours, until his consent and his vital signs can be trusted.'],
   cue: 'High on cannabis: fast pulse and shaky consent. Postpone elective care at least 24 hours.',
-  refs: ['SU-2'], cc: 'CC25', fk: 'FK9', cog: 3, diff: 2, concept: 'cannabis-intoxication-consent', sec: 'pharm-substance-tobacco', phase: 'plan', checked: null },
+  refs: ['SU-2'], cc: 'CC25', fk: 'FK9', cog: 3, diff: 2, concept: 'cannabis-intoxication-consent', sec: 'pharm-substance-tobacco', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0204',
   stem: 'After a dentist\'s talk at a senior center, a woman says her husband takes prescribed oxycodone every day for back pain. She has heard of naloxone nasal spray and asks if she should have it. Which answer is correct?',
@@ -2098,7 +2098,7 @@ const items = [
     'She can buy it, but he can stop breathing again when the naloxone wears off.',
     'The call to 911 is right, but it is sold over the counter. Waiting for his physician leaves the home without it.'],
   cue: 'Naloxone spray needs no prescription. Keep it within easy reach at home, and call 911 after any dose.',
-  refs: ['OPI-25', 'EM-3', 'OPI-18'], cc: 'CC53', fk: 'FK9', cog: 2, diff: 1, concept: 'naloxone-at-home', sec: 'pharm-opioids', phase: 'prev', checked: null },
+  refs: ['OPI-25', 'EM-3', 'OPI-18'], cc: 'CC53', fk: 'FK9', cog: 2, diff: 1, concept: 'naloxone-at-home', sec: 'pharm-opioids', phase: 'prev', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0205',
   stem: 'Charts from a four-dentist practice show antibiotics prescribed in about a third of visits for irreversible pulpitis with no swelling or fever. Which next step has the strongest evidence for changing what the dentists prescribe?',
@@ -2110,10 +2110,10 @@ const items = [
   ex: 'In trials with dentists, audit with personal feedback and a message about what to change can reduce antibiotic prescribing, with high-certainty evidence. The most tempting wrong answer is the guideline summary: sending out a guideline by itself did not change prescribing. Tracking and reporting is also one of the CDC\'s core elements of antibiotic stewardship.',
   why: ['Sending out a guideline alone was ineffective in the trials with dentists.',
     'The evidence that in-person teaching changes prescribing is only low-certainty.',
-    'The strong evidence is for feedback to the dentist, who decides whether to prescribe, not for handouts to patients.',
+    'The review\'s strong evidence is for feedback to the dentist, who decides whether to prescribe, not for handouts to patients.',
     'Correct. Audit and personal feedback with a behavior-change message has high-certainty evidence.'],
   cue: 'To change prescribing, track it and show each dentist their own numbers. A guideline alone doesn\'t do it.',
-  refs: ['AB-10'], cc: 'CC55', fk: 'FK10', cog: 2, diff: 2, concept: 'antibiotic-audit-feedback', sec: 'pharm-antibiotics', phase: 'plan', checked: null },
+  refs: ['AB-10'], cc: 'CC55', fk: 'FK10', cog: 2, diff: 2, concept: 'antibiotic-audit-feedback', sec: 'pharm-antibiotics', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0206',
   pbox: { patient: 'Male, 31 years old', cc: '"Just pull this one. I don\'t need the lecture."',
@@ -2131,7 +2131,7 @@ const items = [
     'It names the right drugs, but a "yes" could mean eleven months ago or this morning.',
     'He may not count a street drug as medicine, and use last night would still matter.'],
   cue: 'Suspected stimulant use: ask everyone, name the drugs, and ask when they last used. Under 24 hours, elective care waits.',
-  refs: ['SU-3', 'VC-7', 'SU-1'], cc: 'CC15', fk: 'FK9', cog: 3, diff: 2, concept: 'asking-about-stimulants', sec: 'pharm-substance-tobacco', phase: 'dx', checked: null },
+  refs: ['SU-3', 'VC-7', 'SU-1'], cc: 'CC15', fk: 'FK9', cog: 3, diff: 2, concept: 'asking-about-stimulants', sec: 'pharm-substance-tobacco', phase: 'dx', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0207',
   pbox: { patient: 'Female, 46 years old', cc: '"I have nine hydrocodone tablets left. What do I do with them?"',
@@ -2149,7 +2149,7 @@ const items = [
     'Correct. With no take-back option at hand, a drug on the flush list is flushed at once.',
     'Cat litter works like coffee grounds: it is for medicines that aren\'t on the flush list.'],
   cue: 'Leftover hydrocodone or oxycodone: take-back first. None available? Both are on FDA\'s flush list, so flush them. Drugs not on the list go in the trash.',
-  refs: ['OPI-24'], cc: 'CC52', fk: 'FK8', cog: 2, diff: 2, concept: 'opioid-disposal', sec: 'pharm-opioids', phase: 'fu', checked: null },
+  refs: ['OPI-24'], cc: 'CC52', fk: 'FK8', cog: 2, diff: 2, concept: 'opioid-disposal', sec: 'pharm-opioids', phase: 'fu', checked: QB08_1 },
 
 { ...base08, id: 'b-pharm-0208',
   pbox: { patient: 'Male, 63 years old', cc: '"Can I take an ibuprofen tomorrow for the soreness?"',
@@ -2167,7 +2167,7 @@ const items = [
     'Thirty minutes is too short even for plain aspirin. Coating doesn\'t help: ibuprofen three times a day interfered even when the first dose came 2 hours after coated aspirin.',
     'Correct. Two hours is long enough for plain aspirin to do its work before ibuprofen arrives.'],
   cue: 'Plain aspirin first, then a single daily ibuprofen dose 2 hours later. The reverse order blocks the aspirin.',
-  refs: ['RX-11'], cc: 'CC13', fk: 'FK6', cog: 3, diff: 2, concept: 'ibuprofen-aspirin-timing', sec: 'pharm-interactions', phase: 'plan', checked: null },
+  refs: ['RX-11'], cc: 'CC13', fk: 'FK6', cog: 3, diff: 2, concept: 'ibuprofen-aspirin-timing', sec: 'pharm-interactions', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0209',
   pbox: { patient: 'Female, 38 years old', cc: '"What can I take when the numbness wears off?"',
@@ -2179,13 +2179,13 @@ const items = [
     'Celecoxib 200 mg twice a day',
     'Ibuprofen 400 mg every 6 hours for 3 days, with her lithium held until then'],
   answer: 1,
-  ex: 'Ibuprofen and its relatives lower the kidneys\' clearance of lithium, and a toxic level sits just above a therapeutic one. Acetaminophen isn\'t an NSAID, and four 1,000-mg doses reach its daily limit of 4,000 mg. The most tempting wrong answer is celecoxib, which is easier on the stomach but raises lithium in the same way. If an NSAID were ever needed, her physician would have to watch the lithium level.',
+  ex: 'Ibuprofen and its relatives lower the kidneys\' clearance of lithium, and a toxic level sits just above a therapeutic one. Acetaminophen isn\'t an NSAID, and four 1,000-mg doses reach its daily limit of 4,000 mg, so she should take nothing else that contains it. The most tempting wrong answer is celecoxib, which is easier on the stomach but raises lithium in the same way. If an NSAID were ever needed, her physician would have to watch the lithium level.',
   why: ['It avoids the lithium problem, but the ADA guideline advises against an opioid after a simple extraction.',
     'Correct. When an NSAID is a poor fit, acetaminophen alone at full dose is the guideline\'s choice.',
     'COX-2 inhibitors raise lithium levels as other NSAIDs do.',
     'Stopping lithium suddenly can bring back mania or depression, and only her physician should change it.'],
   cue: 'Lithium: NSAIDs, celecoxib included, can push the level up. Use acetaminophen.',
-  refs: ['DI-8', 'RX-2', 'RX-3', 'RX-4'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2, concept: 'lithium-nsaid-interaction', sec: 'pharm-interactions', phase: 'plan', checked: null },
+  refs: ['DI-8', 'RX-2', 'RX-3', 'RX-4'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2, concept: 'lithium-nsaid-interaction', sec: 'pharm-interactions', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0210',
   pbox: { patient: 'Male, 52 years old', cc: '"My hands shake so much I spilled my coffee, and I\'ve thrown up twice today."',
@@ -2203,7 +2203,7 @@ const items = [
     'The cause is right. Signs like these can go on to severe toxicity, so another dose and a day\'s wait are unsafe.',
     'Correct. He has signs of lithium toxicity after an NSAID, and he needs a level and care today.'],
   cue: 'Lithium plus an NSAID, then vomiting, coarse tremor and unsteadiness: toxicity. Stop both and get a level now.',
-  refs: ['DI-8'], cc: 'CC27', cc2: ['CC16'], fk: 'FK8', cog: 3, diff: 2, concept: 'lithium-toxicity', sec: 'pharm-interactions', phase: 'dx', checked: null },
+  refs: ['DI-8'], cc: 'CC27', cc2: ['CC16'], fk: 'FK8', cog: 3, diff: 2, concept: 'lithium-toxicity', sec: 'pharm-interactions', phase: 'dx', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0211',
   pbox: { patient: 'Male, 28 years old', cc: '"It still aches. Could I just double the ibuprofen?"',
@@ -2215,13 +2215,13 @@ const items = [
     'Ibuprofen has reached its maximum potency. A smaller dose of a more potent NSAID would give more relief.',
     'Ibuprofen has reached its maximum absorption. Taking 800 mg as two doses an hour apart would give more relief.'],
   answer: 0,
-  ex: 'The top of a dose-response curve is the drug\'s efficacy, the most it can do. For pain, more than 400 mg of ibuprofen did no better than 400 mg, so the extra dose brings only more risk. Doubling every dose would also take him to 3,200 mg a day, over the 2,400-mg limit for dental pain. Acetaminophen works differently and adds to the relief. The most tempting wrong answer is about potency, which says how much drug is needed, not how much relief it can reach.',
+  ex: 'The top of a dose-response curve is the drug\'s efficacy, the most it can do. For pain, more than 400 mg of ibuprofen did no better than 400 mg, so a bigger dose adds risk without more relief. Doubling every dose would also take him to 3,200 mg a day, over the 2,400-mg limit for dental pain. Acetaminophen works differently and adds to the relief. The most tempting wrong answer is about potency, which says how much drug is needed, not how much relief it can reach.',
   why: ['Correct. The plateau is the ceiling for relief, and a second drug that works differently can add to it.',
     'One day of ibuprofen doesn\'t cause tolerance, and the graph shows single doses, not relief fading over time.',
     'Potency is how far left the curve sits, not how high it goes. A more potent drug needs fewer milligrams but doesn\'t have to relieve more pain.',
     'Absorption keeps rising in step with the dose up to 800 mg. The relief levels off, not the amount absorbed.'],
   cue: 'Height of the curve is efficacy; position is potency. Ibuprofen for pain tops out at 400 mg: add acetaminophen.',
-  refs: ['RX-12', 'RX-10', 'RX-2', 'RX-4'], cc: 'CC26', fk: 'FK10', cog: 2, diff: 2, concept: 'ibuprofen-dose-response', sec: 'pharm-analgesics', phase: 'plan', checked: null },
+  refs: ['RX-12', 'RX-10', 'RX-2', 'RX-4'], cc: 'CC26', fk: 'FK10', cog: 2, diff: 2, concept: 'ibuprofen-dose-response', sec: 'pharm-analgesics', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0212',
   stem: 'A patient shows the dentist a bottle of vitamin C chews. The label says "Supports healthy gums" above the standard FDA disclaimer. The patient says, "They couldn\'t print that if it didn\'t work." What did FDA do before the chews went on sale?',
@@ -2230,13 +2230,13 @@ const items = [
     'It reviewed neither the chews nor the claim; notice of the claim can come after sales begin',
     'It approved the claim for general gum health, but not for treating gum disease'],
   answer: 2,
-  ex: 'FDA doesn\'t approve dietary supplements before they are sold. A claim about supporting the body\'s structure or function needs the disclaimer and a notice to FDA within 30 days after sales begin. So the claim says nothing about whether the chews work. The most tempting wrong answer is a safety review. Drugs are reviewed for safety and effectiveness before sale. Supplements aren\'t.',
+  ex: 'FDA doesn\'t approve dietary supplements before they are sold. A claim about supporting the body\'s structure or function needs the disclaimer and a notice to FDA within 30 days after sales begin. So the claim says nothing about whether the chews work. The most tempting wrong answer is a safety review. New drugs are reviewed for safety and effectiveness before sale. Supplements aren\'t.',
   why: ['The disclaimer says that FDA has not evaluated the statement at all, not that it found the evidence limited.',
     'An established ingredient such as vitamin C needs no safety review by FDA before sale.',
     'Correct. The maker is responsible for both, and the notice can come after the product is already on sale.',
     'FDA doesn\'t approve these claims. A claim to treat gum disease would make the product a drug.'],
   cue: '"Supports healthy gums": no FDA review, only a notice and a disclaimer. Only a drug may claim to treat disease.',
-  refs: ['EV-1'], cc: 'CC41', fk: 'FK8', cog: 2, diff: 2, concept: 'supplement-label-claims', sec: 'pharm-drugs-change-care', phase: 'plan', checked: null },
+  refs: ['EV-1'], cc: 'CC41', fk: 'FK8', cog: 2, diff: 2, concept: 'supplement-label-claims', sec: 'pharm-drugs-change-care', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0213',
   pbox: { patient: 'Male, 50 years old', cc: '"Is there a pill that would help me quit?"',
@@ -2254,7 +2254,7 @@ const items = [
     'An ordinary warning remains on the label, so mood changes still have to be reported.',
     'Correct. Stable depression doesn\'t rule out varenicline, and he stops it and calls if his mood changes.'],
   cue: 'Varenicline lost its boxed warning in 2016. Stable depression is fine; still watch for mood changes.',
-  refs: ['TOB-7', 'TOB-1'], cc: 'CC41', fk: 'FK8', cog: 2, diff: 2, concept: 'varenicline-and-depression', sec: 'pharm-substance-tobacco', phase: 'plan', checked: null },
+  refs: ['TOB-7', 'TOB-1'], cc: 'CC41', fk: 'FK8', cog: 2, diff: 2, concept: 'varenicline-and-depression', sec: 'pharm-substance-tobacco', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0214',
   pbox: { patient: 'Female, 78 years old', cc: '"My jaw aches where you took the tooth out."',
@@ -2272,7 +2272,7 @@ const items = [
     'Correct. The result is valid for the people studied, but not for an older patient with kidney disease.',
     'Randomization protects the comparison inside the trial. It doesn\'t make the result fit people unlike those enrolled.'],
   cue: 'Check who was in the trial. If your patient isn\'t like them, its safety result isn\'t about your patient.',
-  refs: ['BIA-16', 'CKD-3', 'GER-2', 'DI-9'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'trial-applicability', sec: 'pharm-analgesics', phase: 'plan', checked: null },
+  refs: ['BIA-16', 'CKD-3', 'GER-2', 'DI-9'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'trial-applicability', sec: 'pharm-analgesics', phase: 'plan', checked: QB08_2 },
 ];
 
 const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: null };
