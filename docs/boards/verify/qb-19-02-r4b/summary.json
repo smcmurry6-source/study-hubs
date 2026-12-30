@@ -1,0 +1,145 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C's reason ('clear bitewings make groove decay unlikely') is softly worded. A clear bitewing does count somewhat against deep decay in dentin, as the explanation itself concedes ('the clear bitewings fit this plan'), so a careful student could call C partly true. A is still clearly the better reason, because it accounts for the high laser number.",
+          "suggestion": "Make C's reason plainly wrong: 'Don't fill it, because clear bitewings rule out decay in a groove'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The screen-reader text says the gap is in the 'upper left front of the jaw', which hands over the patient's side that sighted students have to work out from the image orientation.",
+          "suggestion": "Describe the position as seen: 'a dark gap on the right side of the image, between the incisor and the back teeth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D (a solid patch of dense bone) is a weak distractor: the finding is plainly dark, so D is ruled out at a glance, and C nearly so. The real choice is between A and B.",
+          "suggestion": "Optional: replace D with another dark midline finding, such as an abscess from a central incisor (ruled out by the normal cold response)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The scan runs from the chin to the skull base for one lower implant site. The explanation doesn't say that this field is larger than the task usually needs, so a student may take it as routine.",
+          "suggestion": "Optional: add one sentence: 'A smaller field aimed at the site would usually do, and leaves less to read.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0206",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A broad, pale horizontal band crosses the ramus just above the cluster and is easy to notice at phone size. 'Find the white marks' doesn't say which finding is meant, and a student could take the band for the single solid shape in option A. The brighter lumpy cluster is still the most obvious finding.",
+          "suggestion": "Say 'Find the cluster of white marks' only if that isn't too much help; otherwise add to the explanation that the smooth pale band above the cluster is not the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The image is soft and the split near the tip is barely visible, so a student could read this as a fused, cone-shaped root with one wide canal. The explanation admits the split is faint, and no option offers that reading, so D remains the best answer.",
+          "suggestion": "No change needed; keep the wording 'seems to divide only near its tip, though that is faint here'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0205",
+  "key": "C",
+  "sure": [
+   49,
+   57
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An ungrafted cleft with the canine root about half formed points to grafting before eruption, but the words don't give the side, so I lean left only because left clefts are more common.",
+   "A canine with about half its root means grafting before it erupts; the side can't be told from the words, so I leaned left only because one-sided clefts are more common there."
+  ]
+ },
+ {
+  "id": "b-rad-0206",
+  "key": "B",
+  "sure": [
+   62,
+   51
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Several white marks over the back of the lower jaw in an adult with no symptoms fit tonsil stones over the ramus better than a neck artery, which would sit lower and behind the jaw.",
+   "Several white marks on a view of the back of the lower jaw in an adult with no symptoms fit tonsil stones over the ramus, though a calcified neck artery is the classic incidental panoramic finding."
+  ]
+ }
+]

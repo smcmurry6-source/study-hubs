@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option C can be partly defended: a clear bitewing does lower the chance of a deep dentin lesion under a groove, and the cited CDX-3 says radiographs have greater value for dentin lesions. Its why line only says bitewings are 'much better between teeth than in grooves', which does not say what a clear film misses. A stays the best answer because C claims groove decay in general is unlikely.", "suggestion": "Make the why for C say it directly: 'The choice is right but the reason isn't. Bitewings often miss early decay in a groove, so a clear one can't make it unlikely.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "The box says only that the reading is above the maker's dentin cutoff. The cited source puts the stain effect at 5 to 7 units (median), so a reading far above the cutoff would be less easily explained by stain.", "suggestion": "Optional: 'a little above the maker's cutoff for decay in dentin'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "current", "severity": "low", "detail": "The history calls the hypertension 'controlled', but the reading is 132/78 mm Hg, just above the 2017 ACC/AHA treatment goal of under 130/80. It does not affect the key.", "suggestion": "Change the reading to 126/76 mm Hg, or write 'Hypertension, takes lisinopril'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The memory cue says 'live incisors', while the stem gives a normal response to cold and boards use 'vital'.", "suggestion": "Use 'vital incisors' in the memory cue."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "A chin-to-skull-base volume for a single implant at tooth 19 is larger than the site needs. The item uses it without comment, so a student could take it as routine.", "suggestion": "Optional: add one sentence to the explanation, such as 'A smaller scan limited to the site would have been enough, but once an area is scanned it must be read.' Add a cited fact on field of view if so."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The image also has a small separate bright spot far to the left of the cluster and a pale horizontal band just above it. 'Find the white marks' does not say which finding is meant, although the main cluster is by far the most obvious one.", "suggestion": "Optional: 'Find the brightest white marks.'"}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation does not say that the apron is for the helper only. The ADA no longer advises aprons for patients (the condition on RXS-20 says so), and a student may carry the apron over to the patient.", "suggestion": "Optional: add 'The apron is for the helper; the ADA no longer advises one for the patient.' and cite RXS-6."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []}
+]
