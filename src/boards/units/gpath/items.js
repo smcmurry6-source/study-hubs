@@ -11,7 +11,7 @@ const R4 = { on: '2026-12-19', by: 'verify', round: 4 };
 const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
 const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
 const QB1001 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'claude checker, batch audit and fresh read (verify/qb-10-01-r1, audit, r2)', round: 2 } };
-const QB1002 = { ...BASE, added: '2026-12-30', checked: null };
+const QB1002 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'claude checker, batch audit and fresh read (verify/qb-10-02-r1, audit, r2)', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -1197,7 +1197,7 @@ const items = [
     choices: ['Ear, nose and throat specialist', 'Geneticist', 'Oral surgeon', 'Orthodontist'],
     answer: 1,
     ex: "A single, symmetrical incisor exactly on the midline is not a simple missing tooth. With nasal trouble at birth and short height, it suggests a syndrome that affects midline structures of the head. A genetics evaluation can look for the other parts, such as too little growth hormone, which can be treated. An orthodontist is the most tempting wrong answer, but the tooth is mainly a cosmetic problem and can wait.",
-    why: ['Her nose was narrow at birth, but she breathes well now. Her nose is only one part of the pattern.', 'Correct. The midline tooth, the nasal trouble at birth and her short height belong together and need one explanation.', 'There is nothing to uncover: the panoramic image shows no buried incisor.', 'Tooth position can be planned later. Her growth is the part that should not wait.'],
+    why: ['She needed help breathing at birth, but she breathes well now. Her nose is only one part of the pattern.', 'Correct. The midline tooth, the nasal trouble at birth and her short height belong together and need one explanation.', 'There is nothing to uncover: the panoramic image shows no buried incisor.', 'Tooth position can be planned later. Her growth is the part that should not wait.'],
     cue: 'One incisor exactly on the midline + short child: think midline syndrome, refer to genetics.',
     refs: ['GGD-5', 'GGD-6'], cc: 'CC42', fk: 'FK4', cog: 3, diff: 3, concept: 'single-midline-incisor', sec: 'gpath-systemic' },
 
@@ -1244,7 +1244,7 @@ const items = [
     stem: 'Which finding argues most strongly against a simple faint?',
     choices: ['Her arms jerked for a few seconds', 'She looks pale before treatment', 'She recovered within a minute', 'She passed out while swimming'],
     answer: 3,
-    ex: "A simple faint comes from fear, pain or standing too long. Passing out during exercise is a warning sign for a heart rhythm problem, and swimming is a known trigger of long QT syndrome. The fire alarm and her uncle's death at 26 fit it too. Put off today's elective care, have a physician see her promptly for an ECG, and tell her to avoid swimming and other hard exercise until then. The jerking is the most tempting wrong answer because it looks like a seizure, but a few seconds of twitching is common in an ordinary faint.",
+    ex: "A simple faint comes from fear, pain or standing too long. Passing out during exercise is a warning sign for a heart rhythm problem, and swimming is a known trigger of long QT syndrome. The fire alarm and her uncle's death at 26 fit it too. Put off elective care, have a physician see her promptly for an ECG, and tell her to avoid swimming and other hard exercise until then. The jerking is the most tempting wrong answer because it looks like a seizure, but a few seconds of twitching is common in an ordinary faint.",
     why: ['Brief twitching happens in simple faints, when the brain is short of blood for a few seconds.', 'Looking pale and nervous fits a simple faint. It does not argue against one.', 'A fast, clear recovery is typical of a simple faint.', 'Correct. Fainting during exercise, above all swimming, points to a heart rhythm problem such as long QT syndrome.'],
     cue: 'Fainting while swimming or at a loud noise, or a young sudden death in the family: get an ECG.',
     refs: ['GGD-8', 'SYN-1', 'SYN-3', 'SYN-6'], cc: 'CC9', fk: 'FK4', cog: 3, diff: 3, concept: 'long-qt-faint', sec: 'gpath-flow' },

@@ -1,0 +1,137 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 9,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0177",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0175",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0170",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B states \"Her nose was narrow at birth\" as a fact, but the box only says she needed help breathing through her nose as a newborn. Narrowing is an inference from the syndrome, so the line adds a finding the student was not given.",
+          "suggestion": "Reword B's why line: \"She needed help breathing as a newborn, probably from a narrow nose, but she breathes well now. Her nose is only one part of the pattern.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option A's reason is that his body clears alcohol faster. Regular drinking can in fact speed the clearing of alcohol, and the why line answers only the lost flush (\"Tolerating the flush does not change the enzyme\"), not that claim. The option is still wrong: the slow step is acetaldehyde, and his risk is not lower.",
+          "suggestion": "Extend A's why line: \"Even if he clears alcohol itself a little faster, the inherited enzyme that clears acetaldehyde is still slow.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0173",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says to put off \"today's elective care\" and option A says \"before treatment\", but neither the box nor the stem says why she is here or what is planned. The key does not depend on it.",
+          "suggestion": "Add the planned care to the box, for example \"Here for a filling with local anesthetic\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"Here for a cleaning\" is the reason for the visit, not a finding, yet it is listed under Current Findings.",
+          "suggestion": "Move it to Background and/or Patient History and leave the gum finding under Current Findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
