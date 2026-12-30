@@ -175,3 +175,5 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   sound good"). This replaces the 1.5 MB budget of 2026-12-18.
 - **Bank sessions launch each other** (Sam: "From 03 onward, lets have each session launch the next", at the same model and high
   effort, "upon merge"). How, and when to stop: [the hand-off](bank/BUILD.md#the-hand-off).
+- **Near-repeats may come out, and choices may be reordered where their order means nothing** (Sam: "Go with your recommendation on
+  answer order. Near repeats can be removed"). [What was done](bank/reports/near-repeats.md).

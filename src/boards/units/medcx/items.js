@@ -738,26 +738,6 @@ const items = [
     hy: 'Distinguishing a controller from albuterol rescue treatment can change an emergency response.',
     checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
 
-  { ...BASE, id: 'b-medcx-0147', phase: 'tx',
-    pbox: { patient: 'Female, 69 years old', cc: '"I am more short of breath than usual." (today)',
-      hx: ['COPD with a prior episode of hypercapnic respiratory failure',
-        'Uses home oxygen at night',
-        'No medication allergies; retired seamstress'],
-      findings: ['SpO2 86% on room air',
-        'Awake and breathing spontaneously',
-        'BP 128/78 mm Hg'] },
-    stem: 'According to British Thoracic Society guidance, what oxygen saturation target is used initially for a patient at risk of hypercapnic respiratory failure?',
-    choices: ['88-92%', '94-98%', '100% for all patients', 'Withhold oxygen until blood gas results return'], answer: 0,
-    ex: 'The BTS recommends an initial target of 88–92% for patients at risk of hypercapnic respiratory failure, with later adjustment when blood gas results are available. The tempting wrong answer is 94–98%, the target for most other acutely ill patients.',
-    why: ['Correct. BTS uses an initial target of 88–92% for patients at risk of hypercapnic respiratory failure.',
-      'This is the usual target for most acutely ill patients who are not in the hypercapnia-risk group.',
-      'Uncontrolled oxygen is not the recommended approach for a patient at risk of hypercapnia.',
-      'Oxygen is titrated to a target; it should not be withheld from a hypoxemic patient.'],
-    cue: 'BTS: 88–92% initially for hypercapnia risk; titrate rather than withhold oxygen.',
-    refs: ['RES-14', 'RES-15', 'RES-16'], cc: "CC16", fk: 'FK6', cog: 2, diff: 2,
-    concept: 'copd-oxygen-titration', sec: 'medcx-asthma-copd',
-    checked: { on: '2026-10-14', by: 'claude checker x2, stage 4a (verify/medcx-r1)', round: 1 } },
-
   { ...BASE, id: 'b-medcx-0149', phase: 'plan',
     pbox: { patient: 'Female, 48 years old', cc: '"I need a small filling." (2 weeks)',
       hx: ['Prednisone 7.5 mg daily for 6 weeks for autoimmune disease',
@@ -3124,63 +3104,6 @@ const items = [
    diff: 3,
    concept: 'mronj-definition',
    sec: 'medcx-cancer-mronj',
-   added: '2026-12-27',
-   checked: SECOND1
- },
- {
-   id: 'b-medcx-0209',
-   lec: 'medcx',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 54 years old',
-     cc: '"My upper tooth throbbed all night." (1 day)',
-     hx: [
-       'Hypertension on losartan 50 mg daily',
-       'Mild asthma; carries albuterol inhaler',
-       'No allergies; postal carrier'
-     ],
-     findings: [
-       'BP 188/96 on arrival; 186/94 after 5 minutes',
-       'No headache, chest pain, dyspnea, or vision changes',
-       'Tooth 12: deep caries; lingering cold pain; tender'
-     ]
-   },
-   stem: 'According to the ADA guide for adult outpatient hypertension, which next step is most appropriate?',
-   choices: [
-     'Start emergency care; recheck BP every 10-15 minutes',
-     'Consult physician before proceeding; refer promptly',
-     'Give sublingual nitroglycerin to drop systolic <160',
-     'Proceed routinely because diastolic is below 100'
-   ],
-   answer: 1,
-   fixed: false,
-   ex: 'Per the ADA guide, confirmed systolic readings above 180 mm Hg and/or diastolic readings above 109 mm Hg require physician consultation before care, plus prompt referral (or urgent medical evaluation if symptomatic). A systolic pressure of 186 mm Hg crosses that threshold even though diastolic pressure is 94 mm Hg. The tempting wrong answer initiates emergency care with 10-to-15-minute cuff checks, which fits the lower confirmed systolic 160-180 and/or diastolic 100-109 mm Hg band.',
-   why: [
-     'Initiating emergency care with 10-to-15-minute BP checks and anxiety reduction applies to confirmed 160-180/100-109 readings, not systolic above 180.',
-     'Correct. Confirmed systolic pressure above 180 mm Hg triggers physician consultation before proceeding and prompt referral when asymptomatic, even with diastolic under 100.',
-     'Sublingual nitroglycerin is indicated for angina, not for acutely lowering outpatient blood pressure before dental care.',
-     'The ADA cutoff uses an and/or rule, so systolic pressure above 180 mm Hg activates it regardless of diastolic pressure.'
-   ],
-   cue: 'ADA >180 systolic (even DBP <100): consult MD before dental care, refer ASAP.',
-   refs: [
-     'BP-3',
-     'EM-2'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC8',
-   cc2: [
-     'CC16'
-   ],
-   fk: 'FK6',
-   fk2: [
-     'FK8'
-   ],
-   cog: 2,
-   diff: 2,
-   concept: 'bp-emergency-care-threshold',
-   sec: 'medcx-vitals-bp',
    added: '2026-12-27',
    checked: SECOND1
  },

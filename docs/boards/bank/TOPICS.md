@@ -59,26 +59,26 @@ node tools/boards/topic-map.mjs --id t-endo-012
 
 ## Where the holes are
 
-Counted on December 30, 2026 by reading all 1,748 passed questions and placing each on a decision. This replaces the first pass, which counted keywords.
+Counted on December 30, 2026 by reading every passed question and placing it on a decision (1,731 since the near-repeats came out). This replaces the first pass, which counted keywords.
 Bold means five questions or fewer.
 
 | Subtopic | In short | Decisions | Questions | Not tested yet | Open slots |
 |---|---|---:|---:|---:|---:|
-| 1.1 | Cells, tissues, teeth and mouth structures | 123 | 165 | 9 | 25 |
-| 1.2 | Membranes and nerve signals, how local anesthetics work | 60 | 79 | 10 | 17 |
+| 1.1 | Cells, tissues, teeth and mouth structures | 123 | 164 | 9 | 25 |
+| 1.2 | Membranes and nerve signals, how local anesthetics work | 59 | 78 | 10 | 17 |
 | 1.3 | Signals between cells | 6 | 11 | 0 | 0 |
 | 1.4 | Energy metabolism, insulin | 6 | 12 | 0 | 0 |
 | 1.5 | DNA, RNA and enzymes | 5 | **0** | 5 | 3 |
 | 1.6 | Cell growth and death, cancer biology | 14 | **2** | 12 | 9 |
 | 1.7 | Nutrition, reflux, osteoporosis | 9 | 12 | 1 | 4 |
 | 1.8 | Fluid balance and feedback control | 24 | 19 | 8 | 13 |
-| 2.1 | Blood gases and blood chemistry | 34 | 16 | 24 | 29 |
+| 2.1 | Blood gases and blood chemistry | 34 | 15 | 24 | 29 |
 | 2.2 | Pressure change: altitude and diving | 6 | **4** | 5 | 6 |
 | 2.3 | Enamel and dentin: pH, erosion, wear | 27 | 21 | 12 | 16 |
-| 2.4 | Force and trauma | 45 | 45 | 16 | 27 |
+| 2.4 | Force and trauma | 45 | 44 | 16 | 28 |
 | 2.5 | Ergonomics and injury to the dentist | 8 | **0** | 8 | 8 |
-| 3.1 | Radiation | 53 | 69 | 14 | 19 |
-| 3.2 | Dental materials | 106 | 134 | 11 | 22 |
+| 3.1 | Radiation | 53 | 68 | 14 | 19 |
+| 3.2 | Dental materials | 106 | 132 | 11 | 22 |
 | 3.3 | Lasers | 7 | **0** | 7 | 8 |
 | 4.1 | Inherited disease | 71 | 23 | 54 | 47 |
 | 4.2 | Congenital and developmental conditions | 100 | 74 | 49 | 56 |
@@ -88,23 +88,23 @@ Bold means five questions or fewer.
 | 6.1 | Cell injury | 128 | 183 | 18 | 37 |
 | 6.2 | Inflammation and its mediators | 35 | 54 | 2 | 8 |
 | 6.3 | Platelets, clotting, atherosclerosis | 33 | 33 | 11 | 22 |
-| 6.4 | Systemic disease and dental care | 44 | 64 | 8 | 14 |
+| 6.4 | Systemic disease and dental care | 44 | 63 | 8 | 14 |
 | 6.5 | Diabetes, thyroid and other metabolic disease | 14 | 14 | 6 | 8 |
 | 7.1 | Pathogens and resistance | 85 | 90 | 24 | 35 |
-| 7.2 | Prevention and precautions | 93 | 111 | 18 | 24 |
+| 7.2 | Prevention and precautions | 93 | 108 | 18 | 24 |
 | 7.3 | Normal mouth flora and what disturbs it | 9 | 9 | 3 | 5 |
-| 8.1 | How drugs act and move through the body | 135 | 139 | 50 | 69 |
+| 8.1 | How drugs act and move through the body | 135 | 137 | 50 | 69 |
 | 8.2 | Evidence and approval of drugs | 17 | **4** | 14 | 14 |
 | 9.1 | Culture and beliefs | 10 | **4** | 8 | 9 |
 | 9.2 | Communicating across ages and needs | 27 | 26 | 13 | 14 |
 | 9.3 | Fear, anxiety and pain | 18 | 10 | 10 | 11 |
 | 9.4 | Health behavior and communities | 18 | 11 | 10 | 12 |
-| 9.5 | Ethics in choosing care | 126 | 106 | 56 | 71 |
+| 9.5 | Ethics in choosing care | 126 | 103 | 56 | 71 |
 | 10.1 | Graphs and calculations | 33 | 17 | 23 | 26 |
 | 10.2 | Risk and test statistics | 49 | 50 | 14 | 17 |
 | 10.3 | Searching evidence, PICO, health records | 16 | **5** | 12 | 14 |
 | 10.4 | Health informatics | 28 | 8 | 21 | 22 |
-| 10.5 | Study design and causation | 56 | 37 | 33 | 35 |
+| 10.5 | Study design and causation | 56 | 36 | 33 | 35 |
 
 - **Nothing yet:** gene and enzyme basics (1.5), ergonomics (2.5) and lasers (3.3). Each has open decisions now.
 - **Heavy already:** cell injury (6.1), dental materials (3.2), drugs (8.1) and teeth and mouth structures (1.1).
