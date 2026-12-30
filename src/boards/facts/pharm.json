@@ -3732,7 +3732,7 @@
     {
      "src": "dm-lisinopril",
      "loc": "7.3",
-     "quote": "coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
+     "quote": "In patients who are elderly, volume-depleted (including those on diuretic therapy), or with compromised renal function, coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
     },
     {
      "src": "dm-lisinopril",
@@ -3828,7 +3828,7 @@
    "id": "OPI-27",
    "status": "verified",
    "risk": "high",
-   "claim": "Gabapentin with an opioid or another CNS depressant, or in someone with breathing disease, has been linked to serious, life-threatening or fatal respiratory depression. If the two are prescribed together, the label says to watch for respiratory depression and sedation.",
+   "claim": "Gabapentin with an opioid or another CNS depressant, or in someone with breathing disease, has been linked to serious, life-threatening or fatal respiratory depression. If the two are prescribed together, the label says to watch for respiratory depression and sedation. Gabapentin doesn't raise the hydrocodone level: it lowers it, by about 21% to 22% at a 500 mg dose.",
    "conditions": "The pair isn't contraindicated on the label.",
    "cites": [
     {
@@ -3845,6 +3845,11 @@
      "src": "dm-neurontin",
      "loc": "12.3 Pharmacokinetics",
      "quote": "Gabapentin is not appreciably metabolized in humans"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "decreases hydrocodone (10 mg; N=50) C max and AUC values in a dose-dependent manner relative to administration of hydrocodone alone"
     }
    ],
    "see": [
@@ -4000,7 +4005,7 @@
     {
      "src": "dm-journavx",
      "loc": "5.1",
-     "quote": "dosage with moderate CYP3A inhibitors"
+     "quote": "Reduce the JOURNAVX dosage with moderate CYP3A inhibitors"
     },
     {
      "src": "dm-journavx",
@@ -4200,6 +4205,33 @@
    "units": [
     "pharm",
     "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Propranolol slows the clearance of lidocaine and raises its level (by about 25% in the label's study). Lidocaine toxicity has been reported with the pair.",
+   "cites": [
+    {
+     "src": "dm-propranolol",
+     "loc": "7 Drug interactions",
+     "quote": "The clearance of lidocaine is reduced with administration of propranolol."
+    },
+    {
+     "src": "dm-propranolol",
+     "loc": "12.3 Pharmacokinetics, drug interactions",
+     "quote": "The metabolism of lidocaine is inhibited by co-administration of propranolol, resulting in a 25% increase in lidocaine concentrations."
+    }
+   ],
+   "see": [
+    "DI-10",
+    "VC-3"
+   ],
+   "units": [
+    "pharm"
    ],
    "topic": "interactions",
    "recorded": "2026-12-30"

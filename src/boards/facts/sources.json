@@ -11414,5 +11414,13 @@
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2d6675e4-5859-4be2-8037-a20ce9f707aa.xml",
     "kind": "spl",
     "date": "2025-12-18"
+  },
+  "dm-propranolol": {
+    "title": "Propranolol hydrochloride tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9852f558-2b40-4640-813e-9b69ca0dcec1",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9852f558-2b40-4640-813e-9b69ca0dcec1.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
   }
 }
