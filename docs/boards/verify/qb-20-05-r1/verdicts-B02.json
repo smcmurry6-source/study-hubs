@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The why line for B says she has 'no dryness', but the box never mentions dry mouth or saliva. 'No medicines' covers the inhaler and a current antibiotic, not dryness. The non-wiping white patches already rule B down, so the key is safe.",
+        "suggestion": "Add 'Mouth moist' to Current Findings, or cut 'dryness' from the why line."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B says of thrush that 'its white coating wipes off'. That is true of the pseudomembranous form, but chronic hyperplastic candidiasis is a white patch that does not wipe off, and a careful student could defend B on that ground. The abrupt onset, burning and heavy cinnamon exposure still make C best.",
+        "suggestion": "Add a few words, e.g. 'The rarer candida patch that does not wipe off builds up slowly, usually just inside the corners of the mouth.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that names something from the box (the gum), and the cinnamon gum is the only exposure given apart from vaping, which she has stopped. A test-wise student can link the two without knowing the reaction.",
+        "suggestion": "Optional: add a second plausible exposure to the history, such as a new whitening toothpaste or a sharp filling edge that touches only one site, so the gum has to be picked out."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'Biopsy first is tempting', but no option is about doing a biopsy first; A is a biopsy result offered as proof.",
+        "suggestion": "Reword to 'A biopsy is tempting because red and white patches can be precancer, but...'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Option A is rejected in its why line only because hyperparathyroidism 'thins the jawbone overall and wipes out the white line around the tooth roots', and the explanation says the bone 'would look washed out overall'. The box never says the rest of the bone looks normal or that the lamina dura is intact, so the student cannot use the reason given. Several rimless dark areas, bone pain and fatigue in a 71-year-old woman also fit brown tumors, which leaves the two chest infections as the main fact in the box against A.",
+        "suggestion": "Add to the radiograph finding: 'the bone between them looks normal, and the white line around each root is intact'. Also add to why A that it would not explain her chest infections."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C, 'Low iron stores, with nothing else wrong', is not a single test result, and 'nothing else wrong' contradicts the back pain and jaw findings in the box. The absolute wording lets a student strike it without any knowledge.",
+        "suggestion": "Use 'Very low iron stores from slow blood loss', and keep the why line as it is."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options are not parallel: B names its disease (Paget disease) while A and D give only the laboratory finding. It tells the student which diagnosis B tests and takes away that step.",
+        "suggestion": "Change B to 'Markers of bone turnover far above normal' and leave Paget disease to the why line."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation uses repeated infections as a sign of myeloma and as the reason against hyperparathyroidism, but none of the cited records (FOB-19, FOB-14) mentions infection. The claim is correct standard teaching; it is just not sourced here.",
+        "suggestion": "Add a verified quote on infections in myeloma to FOB-19, or mark the point as standard teaching in its conditions."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the protein 'shows up on serum protein electrophoresis' without a qualifier. Some myelomas make only light chains, which serum electrophoresis can miss, so a clean result does not rule the disease out.",
+        "suggestion": "Say 'It usually shows up on serum protein electrophoresis'."
+      }
+    ]
+  }
+]

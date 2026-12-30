@@ -12607,6 +12607,443 @@
    ],
    "topic": "zoster-antiviral",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCY-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A Stafne defect usually holds salivary gland tissue. It lies between the angle of the jaw and the third molar, below the canal, usually causes no symptoms, stays the same on follow-up and needs no surgery.",
+   "conditions": "Two-case report with a short review; both men were followed for a year with no change. It is a hollow in the lingual surface of the bone, not a cyst (OCY-16).",
+   "cites": [
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Abstract",
+     "quote": "They usually contain ectopic salivary gland tissue and do not require surgery"
+    },
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Introduction",
+     "quote": "between the mandibular angle and the third molar, below the inferior dental canal"
+    },
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Discussion",
+     "quote": "patients do not usually present clinical symptoms"
+    },
+    {
+     "src": "crid-stafne-2012",
+     "loc": "Discussion",
+     "quote": "No remarkable changes of the defects were seen during the follow-up period"
+    }
+   ],
+   "see": [
+    "OCY-16",
+    "OCY-1"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "stafne-contents",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-29",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Necrotizing sialometaplasia can follow a local anesthetic injection, intubation or an extraction. It heals by itself over weeks to about 3 months with comfort care, and the dead gland keeps the outline of its lobules under the microscope.",
+   "conditions": "Two case reports with reviews. It can look like a cancer in the mouth and under the microscope, so tissue is what settles it (ULV-19). Healing time varies: 8 weeks in one patient, 2 to 3 months as a rule in the other report.",
+   "cites": [
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Discussion",
+     "quote": "Some iatrogenic forms, secondary to local anesthesia, endotracheal intubation and dental extractions, have also been described in the literature"
+    },
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Discussion",
+     "quote": "NS has a limited self-evolution, not requiring aggressive therapeutic measures"
+    },
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Case Report",
+     "quote": "at the end of 8 weeks, the lesion was completely healed"
+    },
+    {
+     "src": "medicina-nsm-2020",
+     "loc": "Discussion, histology",
+     "quote": "conservation of the lobular aspect"
+    },
+    {
+     "src": "bjorl-nsm-2024",
+     "loc": "Discussion",
+     "quote": "This self-limiting lesion resolves in 2 or 3 months with supportive measures."
+    }
+   ],
+   "see": [
+    "ULV-19"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "nsm-after-injection",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-26",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Cancer can develop in oral lichen planus years after the diagnosis: in one center's 33-year record it was found in about 2.6% of patients, half of them more than 8 years on. A suspicious change in a known patch gets an incisional biopsy.",
+   "conditions": "One Italian center, 3,173 patients whose lichen planus was confirmed by biopsy. Other studies give lower shares (WRL-14): name the study when keying a number.",
+   "cites": [
+    {
+     "src": "cancers-olp-2021",
+     "loc": "Results",
+     "quote": "32 men and 50 women developed an oral squamous cell carcinoma (2.58%)"
+    },
+    {
+     "src": "cancers-olp-2021",
+     "loc": "Results",
+     "quote": "with a median time of 96 months after the initial diagnosis of OLP"
+    },
+    {
+     "src": "cancers-olp-2021",
+     "loc": "Methods",
+     "quote": "Whenever a malignant evolution was suspected, an incisional biopsy was performed"
+    }
+   ],
+   "see": [
+    "WRL-14",
+    "OBR-5",
+    "OCA-5"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "olp-cancer-change",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-24",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A pyogenic granuloma in pregnancy is usually left until after delivery: many shrink then. It is removed during pregnancy when it interferes with function or looks, or when it is large or bleeding. Plaque control helps stop it coming back.",
+   "conditions": "A 41-case series and a case report with review. The second trimester is the preferred time when it can't wait. Bleeding on brushing alone is common; how much bleeding calls for removal isn't defined, so say plainly in a stem that it is small and stops by itself.",
+   "cites": [
+    {
+     "src": "jaos-gravidarum-2013",
+     "loc": "Discussion",
+     "quote": "In general, treatment during pregnancy is necessary if the lesion causes functional or aesthetic harm. On the other hand, its surgical excision is indicated after pregnancy"
+    },
+    {
+     "src": "jaos-gravidarum-2013",
+     "loc": "Discussion",
+     "quote": "The control of the bacterial biofilm is of great importance to prevent recurrence after treatment"
+    },
+    {
+     "src": "cureus-pg-2023",
+     "loc": "Discussion",
+     "quote": "Most of the PGs appearing during pregnancy subside after delivery. If the lesion is large or associated with bleeding, treatment during pregnancy is recommended in the second trimester"
+    }
+   ],
+   "see": [
+    "STM-3",
+    "STM-2"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "pregnancy-granuloma-timing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPM-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After actinic cheilitis is treated, sun protection is daily, year-round and lifelong: a lip balm of SPF 30 or more, put on again about every two hours outdoors, and a wide-brimmed hat. The lips are still checked at intervals, and a sore, lump or ulcer is biopsied.",
+   "conditions": "DermNet, the AAD's sunscreen page and a 161-case Brazilian series. No source here sets the recheck interval: don't key one. The two-hour interval is the AAD's advice for sunscreen as a whole; using it for the lip balm is our reading of the page.",
+   "cites": [
+    {
+     "src": "dermnet-actinic-cheilitis",
+     "loc": "Treatment, general measures",
+     "quote": "Smoking cessation and lifelong, year-round, daily sun protection are essential."
+    },
+    {
+     "src": "dermnet-actinic-cheilitis",
+     "loc": "Treatment, general measures",
+     "quote": "Wear a hat with a wide brim"
+    },
+    {
+     "src": "aad-lip-sunscreen",
+     "loc": "How to apply",
+     "quote": "To protect your lips, apply a lip balm with an SPF of at least 30."
+    },
+    {
+     "src": "aad-lip-sunscreen",
+     "loc": "How to apply",
+     "quote": "reapply sunscreen every two hours"
+    },
+    {
+     "src": "abd-ac-2015",
+     "loc": "Discussion",
+     "quote": "It is important to monitor periodically AC patients"
+    },
+    {
+     "src": "abd-ac-2015",
+     "loc": "Discussion",
+     "quote": "Solar protection needs to be associated with continuous, long-term monitoring"
+    }
+   ],
+   "see": [
+    "OPM-14",
+    "OPM-15",
+    "OCA-10"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "actinic-cheilitis-aftercare",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Pilocarpine and cevimeline, the two pills that make salivary glands work harder, are both contraindicated in uncontrolled asthma and in narrow-angle glaucoma. They act on muscarinic receptors, so they can tighten the airways and narrow the pupils.",
+   "conditions": "FDA labels. Controlled asthma is a precaution, not a contraindication: a stem must say the asthma is uncontrolled. Known allergy to the drug is the other contraindication.",
+   "cites": [
+    {
+     "src": "dm-salagen",
+     "loc": "Contraindications",
+     "quote": "contraindicated in patients with uncontrolled asthma, known hypersensitivity to pilocarpine, and when miosis is undesirable, e.g., in acute iritis and in narrow-angle (angle closure) glaucoma"
+    },
+    {
+     "src": "dm-salagen",
+     "loc": "Warnings, Pulmonary Disease",
+     "quote": "Pilocarpine has been reported to increase airway resistance, bronchial smooth muscle tone, and bronchial secretions"
+    },
+    {
+     "src": "dm-evoxac",
+     "loc": "Contraindications",
+     "quote": "with uncontrolled asthma"
+    },
+    {
+     "src": "dm-evoxac",
+     "loc": "Contraindications",
+     "quote": "when miosis is undesirable, e.g., in acute iritis and in narrow-angle (angle-closure) glaucoma"
+    }
+   ],
+   "see": [
+    "XE-1",
+    "SGL-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "sialogogue-contraindications",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "To keep a lip mucocele from coming back, the minor salivary glands that feed it are taken out with it. The usual kind has no cyst lining: the spilled mucus is walled off by granulation tissue.",
+   "conditions": "A 2025 case report of a recurrent lower lip mucocele. Lasers and micro-marsupialization are also used: don't call them wrong. Repeated drainage leaves the torn duct and gland in place (our inference from SGL-1).",
+   "cites": [
+    {
+     "src": "cureus-mucocele-2025",
+     "loc": "Discussion",
+     "quote": "To minimize the risk of recurrence, it is imperative that the excisional procedure includes the removal of any associated minor salivary glands contributing to the lesion"
+    },
+    {
+     "src": "cureus-mucocele-2025",
+     "loc": "Introduction",
+     "quote": "encapsulated by granulation tissue rather than a true epithelial lining"
+    }
+   ],
+   "see": [
+    "SGL-1",
+    "LSN-8"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "mucocele-recurrence",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Facial weakness that keeps getting worse is not typical Bell palsy, which comes on rapidly: suspect a hidden tumor on the facial nerve's path, the parotid included. Bell palsy is a diagnosis of exclusion, and a patient with new or worsening signs is examined again or referred.",
+   "conditions": "A 9-patient series of missed tumors (3 had parotid cancer) and the 2013 US ear, nose and throat guideline. The guideline also says to look again when the face hasn't recovered by 3 months.",
+   "cites": [
+    {
+     "src": "johns-occult-facial-2022",
+     "loc": "Conclusions",
+     "quote": "Occult facial nerve neoplasm should be suspected in patients with progressive and irreversible facial paralysis"
+    },
+    {
+     "src": "johns-occult-facial-2022",
+     "loc": "Results",
+     "quote": "3 patients (33.3%) had parotid cancer"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract, recommendations",
+     "quote": "clinicians should assess the patient using history and physical examination to exclude identifiable causes of facial paresis or paralysis"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract, recommendations",
+     "quote": "new or worsening neurologic findings at any point"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract",
+     "quote": "Bell's palsy is a rapid unilateral facial nerve paresis (weakness) or paralysis"
+    }
+   ],
+   "see": [
+    "SGL-13",
+    "FAC-7"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "facial-palsy-tumor",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-33",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A dermoid cyst in the floor of the mouth is painless, slow-growing and doughy to the touch. Its contents are often keratin, with skin parts such as hair and oil glands. A ranula is one of the lumps it is told apart from.",
+   "conditions": "A 14-case Nigerian series and one case report. A doughy feel comes from the thick contents; an infected cyst can be tender.",
+   "cites": [
+    {
+     "src": "ams-dermoid-2020",
+     "loc": "Discussion",
+     "quote": "The cyst is a painless, slow-growing lesion with doughy consistency"
+    },
+    {
+     "src": "ams-dermoid-2020",
+     "loc": "Discussion",
+     "quote": "the contents of the cyst often contain keratin, sebaceous glands, hairs"
+    },
+    {
+     "src": "jced-dermoid-2018",
+     "loc": "Case Report",
+     "quote": "it was non-tender, freely mobile and doughy in consistency"
+    }
+   ],
+   "see": [
+    "DVC-13",
+    "SGL-2"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "dermoid-floor-of-mouth",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "FOB-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Multiple myeloma mainly affects older adults. It causes anemia with fatigue, infections, bone pain (most often in the ribs or back), high calcium and kidney trouble, and a protein made by the cancer cells usually shows in the blood on serum protein electrophoresis. A bone marrow biopsy confirms it.",
+   "conditions": "MedlinePlus and a 2018 review of jaw signs. In that review's cases jaw swelling was the most common oral sign, then bone pain and numbness. Myeloma that makes only light chains can be missed on serum electrophoresis (standard teaching, not quoted).",
+   "cites": [
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "Low red blood cell count ( anemia ), which can lead to fatigue"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "you may have bone pain, most often in the ribs or back"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Causes",
+     "quote": "Multiple myeloma mainly affects older adults"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Exams and Tests",
+     "quote": "Serum protein electrophoresis"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Exams and Tests",
+     "quote": "a bone marrow biopsy will be performed"
+    },
+    {
+     "src": "htct-myeloma-2018",
+     "loc": "Introduction",
+     "quote": "hyper C alcemia, R enal insufficiency, A nemia, and B one lesions (CRAB)"
+    },
+    {
+     "src": "htct-myeloma-2018",
+     "loc": "Results",
+     "quote": "swelling (65.4%), bone pain (33.3%), paresthesia (27.1%)"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "which makes you more likely to get infections"
+    }
+   ],
+   "see": [
+    "FOB-14"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "myeloma-workup",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-27",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A cinnamon contact reaction starts fairly suddenly, with red and white patches together and a burning feeling. Cinnamon gum and toothpaste are the usual sources. In one patient the patches healed 3 weeks after the product was stopped and came back within a week of using it again.",
+   "conditions": "One case report with a short review. Biopsy findings are not specific, so the product history and the healing carry the diagnosis; what has not healed is biopsied (our inference).",
+   "cites": [
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Abstract",
+     "quote": "a combination of white and erythematous patches of abrupt onset, accompanied by a burning sensation"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Introduction",
+     "quote": "associated with the use of toothpaste and chewing gum containing cinnamon"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Case Report",
+     "quote": "with complete healing of the lesions after 3 weeks"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Case Report",
+     "quote": "after a week the lesions recurred"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Abstract",
+     "quote": "the histopathologic findings of this condition are nonspecific"
+    }
+   ],
+   "see": [
+    "WRL-22"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "cinnamon-stomatitis-look",
+   "recorded": "2026-12-30"
   }
  ]
 }
