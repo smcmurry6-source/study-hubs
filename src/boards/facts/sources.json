@@ -10790,5 +10790,142 @@
     "kind": "html",
     "date": "2018-02",
     "citation": "McDonald LC, et al. Clin Infect Dis 2018;66(7):e1-e48"
+  },
+  "fda-juul-authorization": {
+    "title": "FDA Authorizes Marketing of Tobacco- and Menthol-Flavored JUUL E-Cigarette Products",
+    "org": "FDA",
+    "url": "https://www.fda.gov/tobacco-products/ctp-newsroom/fda-authorizes-marketing-tobacco-and-menthol-flavored-juul-e-cigarette-products",
+    "kind": "html",
+    "date": "2025-07"
+  },
+  "fda-relative-risks": {
+    "title": "Relative Risks of Tobacco Products",
+    "org": "FDA",
+    "url": "https://www.fda.gov/tobacco-products/health-effects-tobacco-use/relative-risks-tobacco-products",
+    "kind": "html",
+    "date": "2025"
+  },
+  "fda-ends": {
+    "title": "E-Cigarettes, Vapes, and other Electronic Nicotine Delivery Systems (ENDS)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/tobacco-products/products-ingredients-components/e-cigarettes-vapes-and-other-electronic-nicotine-delivery-systems-ends",
+    "kind": "html",
+    "date": "2025"
+  },
+  "cochrane-ecig-2025": {
+    "title": "Electronic cigarettes for smoking cessation",
+    "org": "Cochrane",
+    "citation": "Lindson N, et al. Cochrane Database Syst Rev 2025;1:CD010216",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39878158/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39878158&retmode=xml",
+    "kind": "xml",
+    "date": "2025-01-29",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "dm-varenicline": {
+    "title": "Varenicline tablets (Apotex)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=86b60a17-26eb-f61d-1b59-5f8313270b53",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/86b60a17-26eb-f61d-1b59-5f8313270b53.xml",
+    "kind": "spl",
+    "date": "2026-11-17"
+  },
+  "eagles-2016": {
+    "title": "Neuropsychiatric safety and efficacy of varenicline, bupropion, and nicotine patch in smokers with and without psychiatric disorders (EAGLES)",
+    "org": "Lancet",
+    "citation": "Anthenelli RM, et al. Lancet 2016;387(10037):2507-20",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27116918/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27116918&retmode=xml",
+    "kind": "xml",
+    "date": "2016-06-18",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "varenicline-boxed-2019": {
+    "title": "Varenicline and Nicotine Replacement Use Associated With US Food and Drug Administration Drug Safety Communications",
+    "org": "JAMA Network Open",
+    "citation": "JAMA Netw Open 2019;2(9). PMC6754175",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6754175/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6754175&rettype=xml",
+    "kind": "xml",
+    "date": "2019-09-04"
+  },
+  "dm-lithium-er": {
+    "title": "Lithium carbonate extended-release tablets (Glenmark)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1b65d27e-5086-4a87-8387-c49f3d060978",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1b65d27e-5086-4a87-8387-c49f3d060978.xml",
+    "kind": "spl",
+    "date": "2026-11-30"
+  },
+  "ibuprofen-aspirin-2001": {
+    "title": "Cyclooxygenase inhibitors and the antiplatelet effects of aspirin",
+    "org": "New England Journal of Medicine",
+    "citation": "Catella-Lawson F, et al. N Engl J Med 2001;345(25):1809-17",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11752357/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11752357&retmode=xml",
+    "kind": "xml",
+    "date": "2001-12-20",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "fda-flush-list": {
+    "title": "Drug Disposal: FDA's Flush List for Certain Medicines",
+    "org": "FDA",
+    "url": "https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-fdas-flush-list-certain-medicines",
+    "kind": "html",
+    "date": "2024"
+  },
+  "fda-dispose-unused": {
+    "title": "Where and How to Dispose of Unused Medicines",
+    "org": "FDA",
+    "url": "https://www.fda.gov/consumers/consumer-updates/where-and-how-dispose-unused-medicines",
+    "kind": "html",
+    "date": "2024"
+  },
+  "fda-otc-naloxone-2023": {
+    "title": "FDA Approves First Over-the-Counter Naloxone Nasal Spray",
+    "org": "FDA",
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-over-counter-naloxone-nasal-spray",
+    "kind": "html",
+    "date": "2023-03-29"
+  },
+  "nccih-supplements": {
+    "title": "Using Dietary Supplements Wisely",
+    "org": "NIH (NCCIH)",
+    "url": "https://www.nccih.nih.gov/health/using-dietary-supplements-wisely",
+    "kind": "html",
+    "date": "2026"
+  },
+  "fda-supplements-qa": {
+    "title": "Questions and Answers on Dietary Supplements",
+    "org": "FDA",
+    "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements",
+    "kind": "html",
+    "date": "2024"
+  },
+  "cfr-21-101-93": {
+    "title": "21 CFR 101.93, Certain types of statements for dietary supplements",
+    "org": "Code of Federal Regulations",
+    "url": "https://www.law.cornell.edu/cfr/text/21/101.93",
+    "kind": "html",
+    "date": "2026",
+    "citation": "21 CFR 101.93"
+  },
+  "dental-stewardship-sr-2025": {
+    "title": "A Systematic Review of Dental Antibiotic Stewardship Interventions",
+    "org": "Community Dentistry and Oral Epidemiology",
+    "citation": "Community Dent Oral Epidemiol 2025. PMC12064870",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12064870/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12064870&rettype=xml",
+    "kind": "xml",
+    "date": "2025-06"
+  },
+  "cdc-core-elements-2026": {
+    "title": "CDC's Core Elements: advancing outpatient antibiotic stewardship through health system-led programs",
+    "org": "Antimicrobial Stewardship & Healthcare Epidemiology",
+    "citation": "Antimicrob Steward Healthc Epidemiol 2026. PMC13870440",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870440/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13870440&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
   }
 }

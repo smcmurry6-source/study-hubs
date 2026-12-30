@@ -1076,10 +1076,10 @@ b-pharm-0171
 b-pharm-0172
 b-pharm-0173
 b-pharm-0174
-b-pharm-0175
+b-pharm-0175 retired
 b-pharm-0176
 b-pharm-0177
-b-pharm-0178
+b-pharm-0178 retired
 b-pharm-0179
 b-pharm-0180
 b-perio-0161
