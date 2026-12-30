@@ -11882,6 +11882,297 @@
    ],
    "topic": "sublingual-tumor",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In Sturge-Weber syndrome the enlarged purple gum is made of blood vessels, so an extraction beside it can bleed heavily during and after the procedure. Plan it with the child's physicians and have local and general bleeding control ready before starting.",
+   "conditions": "One 2025 case report with discussion. Some extractions have been done under local anesthesia with pressure alone: don't key a hospital as the only safe place. Clotting tests are normal in a vessel malformation: standard reasoning, not quoted.",
+   "cites": [
+    {
+     "src": "ijcpd-sws-2025",
+     "loc": "Discussion",
+     "quote": "Patients with SWS present a significant risk of intra- and postoperative hemorrhage, particularly following dental extractions due to the potential for profuse bleeding from adjacent angiomatous soft tissues."
+    },
+    {
+     "src": "ijcpd-sws-2025",
+     "loc": "Discussion",
+     "quote": "Prior to tooth extraction in SWS patients, meticulous assessment of the surrounding gingiva for angiomatous involvement is paramount."
+    },
+    {
+     "src": "ijcpd-sws-2025",
+     "loc": "Discussion",
+     "quote": "Meticulous hemostatic measures, both systemic and local, should be readily available during and after dental procedures"
+    }
+   ],
+   "see": [
+    "STM-17",
+    "GE-1"
+   ],
+   "units": [
+    "opath",
+    "peds",
+    "perio",
+    "oms"
+   ],
+   "topic": "sturge-weber-bleeding",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-22",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a tongue piercing, whitish-yellow fluid, tenderness and local swelling are expected. Severe swelling can block the airway, and Ludwig's angina has followed within four days: a firm, raised floor of the mouth that pushes the tongue up needs the emergency department at once.",
+   "conditions": "The ADA page reports one patient with Ludwig's angina four days after the piercing who needed intubation. Expected signs are from the piercers' association. The signs of Ludwig's angina are ODI-9, the emergency referral ODI-11.",
+   "cites": [
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Complications of Oral Piercing",
+     "quote": "Airway obstruction due to pronounced edema"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Complications of Oral Piercing",
+     "quote": "four days after receiving a tongue piercing"
+    },
+    {
+     "src": "app-piercing-aftercare",
+     "loc": "What is normal?",
+     "quote": "some bleeding, localized swelling, tenderness, or bruising"
+    },
+    {
+     "src": "app-piercing-aftercare",
+     "loc": "What is normal?",
+     "quote": "secretion of a whitish-yellow fluid that will form some crust on the jewelry"
+    }
+   ],
+   "see": [
+    "STM-20",
+    "ODI-9",
+    "ODI-11"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "tongue-piercing-airway",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Low-dose methotrexate for rheumatoid arthritis is taken once a week. Taking it every day by mistake has caused deaths. Mouth ulcers with bruising or low blood counts are signs of too much: call the prescriber the same day.",
+   "conditions": "FDA label. The label tells the prescriber to withhold or stop the drug as appropriate. The same-day call is our practice point, from the deaths named in the label. The dentist asks the prescriber; the prescriber orders the count and stops the drug. Folic acid lowers side effects of a correct dose; it is not a treatment for an overdose (not quoted).",
+   "cites": [
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "2.3 Recommended Dosage for Rheumatoid Arthritis",
+     "quote": "The recommended starting dosage of methotrexate tablets is 7.5 mg orally once weekly"
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "Boxed warning",
+     "quote": "Methotrexate tablets when inadvertently administered once daily have resulted in death"
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "5.9",
+     "quote": "Most commonly, these errors occurred in patients who were taking methotrexate daily when a weekly dosing regimen was prescribed."
+    },
+    {
+     "src": "dm-methotrexate-tablets",
+     "loc": "10 Overdosage",
+     "quote": "leukopenia, thrombocytopenia, anemia, pancytopenia, myelosuppression, mucositis, stomatitis, oral ulceration"
+    }
+   ],
+   "see": [],
+   "units": [
+    "opath",
+    "medcx",
+    "pharm"
+   ],
+   "topic": "methotrexate-daily-error",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The federal Genetic Information Nondiscrimination Act (GINA) stops health insurers and employers from using a genetic test result against a person. It does not cover life, disability or long-term care insurance, or employers with fewer than 15 workers.",
+   "conditions": "Some states add protection for other insurance. GINA covers the risk of disease, not disease a person already has (standard reading, not quoted). The employment part does not apply to the US military.",
+   "cites": [
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "Title I makes it illegal for health insurance providers to use or require genetic information to make decisions about a person's insurance eligibility or coverage."
+    },
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "Title II makes it illegal for employers to use a person's genetic information when making decisions about hiring, promotion, and several other terms of employment."
+    },
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "GINA does not apply when an employer has fewer than 15 employees."
+    },
+    {
+     "src": "medlineplus-genetic-discrimination",
+     "loc": "GINA",
+     "quote": "GINA also does not protect against genetic discrimination in forms of insurance other than health insurance, such as life, disability, or long-term care insurance."
+    },
+    {
+     "src": "genome-gina",
+     "loc": "Health Insurance (Title I)",
+     "quote": "some states have state laws that offer additional protections against genetic discrimination in these lines of insurance"
+    }
+   ],
+   "see": [
+    "OCY-17"
+   ],
+   "units": [
+    "opath",
+    "prof",
+    "pubh"
+   ],
+   "topic": "genetic-discrimination",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "FOB-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Fibro-osseous jaw lesions can look alike under the microscope, so the radiograph helps decide. Fibrous dysplasia blends into normal bone; ossifying fibroma is clearly separate from it. Stable fibrous dysplasia is watched. Surgery to reshape the bone is for looks or function, best once growth has ended. Radiation is not used, because it raises the risk of sarcoma. Cancer arises in few cases (0.4% to 4%).",
+   "conditions": "2023 review. It says the trend is toward watching stable cases. A 2016 case report (PMC4906182) had regrowth after reshaping and questions conservative surgery, so don't key reshaping as a cure. Growing or painful lesions need a new look and often a biopsy.",
+   "cites": [
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Differential Diagnosis",
+     "quote": "The differential diagnosis between fibro-osseous lesions is difficult due to overlapping clinical, radiological and histopathological characteristics"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Imaging",
+     "quote": "FD lesions have poorly defined and blended borders"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Differential Diagnosis",
+     "quote": "Differentiation between FD and ossifying fibroma can be carried out by the clear separation of the lesion from the normal bone in ossifying fibroma"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Treatment",
+     "quote": "the latest studies lean towards watchful waiting for stable cases"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Treatment",
+     "quote": "Radiotherapy leads to a higher risk of developing sarcoma and should, therefore, not be used in the treatment of FD"
+    },
+    {
+     "src": "jcm-fd-jaw-2023",
+     "loc": "Malignant Transformation",
+     "quote": "Malignant transformation is relatively rare, occurring in 0.4% to 4% of cases"
+    }
+   ],
+   "see": [
+    "FOB-3",
+    "FOB-4"
+   ],
+   "units": [
+    "opath",
+    "rad",
+    "oms"
+   ],
+   "topic": "fibrous-dysplasia-management",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The bumps and red dots of smoker's palate come mainly from heat, not from nicotine, so they can appear in people who don't smoke, such as those who drink a lot of very hot drinks.",
+   "conditions": "A 2023 case report's discussion, citing one 75-year-old woman, plus the statement in WRL-4's source.",
+   "cites": [
+    {
+     "src": "cureus-smokers-palate-2023",
+     "loc": "Discussion",
+     "quote": "Because the lesion is associated mainly with heat, it can occur in occasional and non-smokers as well."
+    },
+    {
+     "src": "cureus-smokers-palate-2023",
+     "loc": "Discussion",
+     "quote": "the cause of the lesion was her consumption of a lot of hot beverages"
+    },
+    {
+     "src": "cureus-smokers-palate-2023",
+     "loc": "Introduction",
+     "quote": "there is no role of nicotine in it"
+    }
+   ],
+   "see": [
+    "WRL-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "nicotine-stomatitis-heat",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-22",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Cinnamon flavoring in gum, mints and toothpaste can cause a contact reaction where it touches the lining of the mouth. It is uncommon and clears when the product is stopped.",
+   "conditions": "A 2015 case report with a short review. Typical sites and look (red and white patches of the inner cheeks and tongue edges) are standard teaching, not quoted.",
+   "cites": [
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Discussion",
+     "quote": "Cinnamon-induced contact stomatitis is a relatively uncommon reaction"
+    },
+    {
+     "src": "todentj-cinnamon-2015",
+     "loc": "Discussion",
+     "quote": "which are used as flavoring agents in oral hygiene products, foods, chewing gums and other products"
+    }
+   ],
+   "see": [
+    "WRL-16"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "cinnamon-contact",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPM-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Most erythroplakias already show severe dysplasia, carcinoma in situ or invasive cancer at the first biopsy, so an unexplained red patch that stays in one place is biopsied without delay, however small or painless.",
+   "conditions": "2026 review. Shares differ among studies (OPM-11 has 42.8% already invasive cancer in one review): don't key a number. The advice not to delay rests on OBR-2.",
+   "cites": [
+    {
+     "src": "medoral-erythroplakia-2026",
+     "loc": "Abstract",
+     "quote": "with most lesions demonstrating severe epithelial dysplasia, carcinoma in situ, or invasive carcinoma at initial biopsy"
+    }
+   ],
+   "see": [
+    "OPM-10",
+    "OPM-11",
+    "OBR-2"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "erythroplakia-first-biopsy",
+   "recorded": "2026-12-30"
   }
  ]
 }
