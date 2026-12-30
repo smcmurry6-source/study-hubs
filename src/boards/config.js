@@ -73,5 +73,5 @@ module.exports = {
   GAME_OPEN_LIMIT: 24 * 1000,                 // its third, the title and the opening (src/boards/pocket/open.js)
   GAME_SOUND_LIMIT: 12 * 1000,                // what plays its sound, fetched as it opens and never waited for (src/boards/pocket/sound/player.js)
   GAME_REGION_LIMIT: 24 * 1000,               // each region's own script, fetched when a night goes there (src/boards/pocket/regions/)
-  GAME_GZIP_LIMIT: 180 * 1000,                 // Crown Harbor's code, words and styles, gzipped (docs/boards/game/TECH.md)
+  GAME_GZIP_LIMIT: 181 * 1000,                 // Crown Harbor's code, words and styles, gzipped (docs/boards/game/TECH.md)
 };

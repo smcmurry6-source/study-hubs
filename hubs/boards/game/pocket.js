@@ -143,7 +143,7 @@ const NI=27,NF=13,ib=new Float32Array(640*NI),fb=new Float32Array(1400*NF);let n
 const inst=(n,spec)=>{const v=g.createVertexArray(),b=g.createBuffer();g.bindVertexArray(v);g.bindBuffer(g.ARRAY_BUFFER,b);let o=0;spec.forEach((s,i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,s,g.FLOAT,false,n*4,o*4);g.vertexAttribDivisor(i,1);o += s;});return{v,b};};
 const vs=g&&inst(NI,[3,4,2,4,2,4,4,4]),vf=g&&inst(NF,[4,4,4,1]),v0=g&&g.createVertexArray();
 let W=0,H=0,R=null;const fbo=(ts,d)=>{const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);ts.forEach((t,i)=>g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0 + i,g.TEXTURE_2D,t,0));if(d)g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,d);g.drawBuffers(ts.map((_,i)=>g.COLOR_ATTACHMENT0 + i));return f;};
-function alloc(w,h){if(R){R.t.forEach(t=>g.deleteTexture(t));R.f.forEach(f=>g.deleteFramebuffer(f));g.deleteRenderbuffer(R.d);}W=Math.ceil(w / 32)*32;H=Math.ceil(h / 32)*32;const d=g.createRenderbuffer();g.bindRenderbuffer(g.RENDERBUFFER,d);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,W,H);const a=tex(g.NEAREST,W,H),b=tex(g.NEAREST,W,H),l=tex(g.LINEAR,W,H),m=[1,2,3,4].map(k=>tex(g.LINEAR,W >> k,H >> k));R={t:[a,b,l,...m],d,a,b,l,m,gf:fbo([a,b],d),lf:fbo([l],d),mf:m.map(t=>fbo([t]))};R.f=[R.gf,R.lf,...R.mf];}
+function alloc(w,h){if(R){R.t.forEach(t=>g.deleteTexture(t));R.f.forEach(f=>g.deleteFramebuffer(f));g.deleteRenderbuffer(R.d);}const by=R?256:32;W=Math.ceil(w / by)*by;H=Math.ceil(h / by)*by;const d=g.createRenderbuffer();g.bindRenderbuffer(g.RENDERBUFFER,d);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,W,H);const a=tex(g.NEAREST,W,H),b=tex(g.NEAREST,W,H),l=tex(g.LINEAR,W,H),m=[1,2,3,4].map(k=>tex(g.LINEAR,W >> k,H >> k));R={t:[a,b,l,...m],d,a,b,l,m,gf:fbo([a,b],d),lf:fbo([l],d),mf:m.map(t=>fbo([t]))};R.f=[R.gf,R.lf,...R.mf];}
 const bind=(i,t)=>{g.activeTexture(g.TEXTURE0 + i);g.bindTexture(g.TEXTURE_2D,t);};
 const li=new Float32Array(160),ld=new Float32Array(160),lh=new Float32Array(40),sh=new Float32Array(96);let nl=0,ns=0,VH=0;
 let economy=false;
@@ -1251,7 +1251,7 @@ if(mode==='fight'&&!w.film)B.advance(dt);
 for(let i=0;i<tweens.length;i++){const t=tweens[i];t.t += dt*1000;const k=t.d?Math.min(1,t.t / t.d):1;if(t.f)t.f(k);if(k>=1){t.done=true;t.r();}}
 tweens=tweens.filter(t=>!t.done);w.moveBits(dt);
 frameUp(V.snap||calm);V.snap=false;
-if(!calm)follow(V,1 - Math.exp(-7*real*Math.max(1,w.pace*.6)));
+if(!calm)follow(V,1 - Math.exp(-(V.quick>0?18:7)*real*Math.max(1,w.pace*.6)));V.quick -= real;
 w.shakeK=Math.max(0,w.shakeK - real*26*Math.max(1,w.pace));w.flash=Math.max(0,w.flash - real*2.6*w.pace);w.ab=Math.max(0,w.ab - real*9);w.punch=lerp(w.punch,0,1 - Math.exp(-7*real));
 V.jx=w.shakeK>.3?rand(-1,1)*w.shakeK*.6:0;V.jy=w.shakeK>.3?rand(-1,1)*w.shakeK*.6:0;
 const left=w.E.waiting(now);
@@ -1275,19 +1275,19 @@ cpu +=(Math.min(80,performance.now()- started)- cpu)*.25;
 const B=burrow(w),K=clinic(w);w.sky=K.sky;w.land=B.land;w.practice=K.drawPractice;
 let dressing=null,glance=0;
 function season(){const n=K.sky().s.name;if(dressing!==n){dressing=n;w.E.use(n);}return Promise.all(['yard',n].map(x=>w.E.load(x))).then(()=>{if(dressing===n)w.E.use(n);},()=>{dressing=null;});}
-function grab(){
+function grab(step){
 glance=0;
-if(!V.snap){V.tx=V.x;V.ty=V.y;V.near=V.s / base;}
+if(step)V.quick=.4;else if(!V.snap){V.tx=V.x;V.ty=V.y;V.near=V.s / base;}
 }
 const api={
 season,get sky(){return K.sky();},get film0(){return w.film;},art,...B.api,
 showRooms:K.showRooms,build:K.build,wreck:K.wreck,mended:K.mended,dress:K.dress,things:K.things,land:K.land,seat:K.seat,unseat:K.unseat,out:K.out,sprite:n=>w.E.SPR[n],wait:w.wait,later:w.later,onresize:null,onsound:null,
 at:(x,y,back=1)=>({page:view({x:x + V.x*(1 - back),y:y - V.y*(1 - back)})}),
 project:p=>p.page||view(p),settle:p=>view(p,true),free(r){const[x,y]=middle(),still=mode!=='fight'&&V.near===1&&(V.tx===x&&V.ty===y||!box().home&&starter(r,K.reach()));w.area=r;if(still)home();},
-pan(dx,dy){grab();const s=base*V.near;lookAt(V.tx - dx / s,V.ty - dy / s,s);V.x=V.tx;V.y=V.ty;},
-zoom(k,x,y){
-if(x!==undefined)grab();glance=0;const was=base*V.near,s=clamp(was*k,FAR(),Math.max(CLOSE,base)),a=box(),held=x!==undefined,d=held?1 / was - 1 / s:0;V.near=s / base;
-lookAt(V.tx +(held?x - a.x - a.w / 2:0)*d,V.ty +(held?y - a.y - a.h / 2:0)*d,s);if(held||calm)V.snap=true;
+pan(dx,dy,step){grab(step);const s=base*V.near;lookAt(V.tx - dx / s,V.ty - dy / s,s);if(!step){V.x=V.tx;V.y=V.ty;}},
+zoom(k,x,y,step){
+if(x!==undefined)grab(step);glance=0;const was=base*V.near,s=clamp(was*k,FAR(),Math.max(CLOSE,base)),a=box(),held=x!==undefined,d=held?1 / was - 1 / s:0;V.near=s / base;
+lookAt(V.tx +(held?x - a.x - a.w / 2:0)*d,V.ty +(held?y - a.y - a.h / 2:0)*d,s);if(held&&!step||calm)V.snap=true;
 },
 rest(){glance=0;home();if(calm)V.snap=true;},get looked(){const[x,y]=middle(),s=base*V.near;return{closer:s<Math.max(CLOSE,base)- .01,further:s>FAR()+ .01,moved:V.near!==1||V.tx!==x||V.ty!==y};},
 hold:K.hold,near(pts,x,y){let i=-1,far=Infinity;pts.forEach((p,k)=>{const[a,b]=onPage(p),d=Math.hypot(a - x,b - y);if(d<far){far=d;i=k;}});return{i,far};},
@@ -3087,12 +3087,12 @@ if(down.size===2){const g=gap();const[a,b]=[...down.values()];world().pan(dx / 2
 show();
 };
 const end=e=>{const p=down.get(e.pointerId);if(!p)return;down.delete(e.pointerId);if(e.type==='pointerup'&&!down.size&&moved<=6&&on())onTap(p.x,p.y);};
-const wheel=e=>{if(!on())return;e.preventDefault();const p=at(e);world().zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),p.x,p.y);show();};
+const wheel=e=>{if(!on())return;e.preventDefault();const p=at(e);world().zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:e.deltaMode?.05:.0015)),p.x,p.y,true);show();};
 const show=()=>{if(!world())return;const l=world().looked,[closer,further,back]=buttons;closer.setAttribute('aria-disabled',!l.closer);further.setAttribute('aria-disabled',!l.further);back.style.visibility=l.moved?'':'hidden';};
 const DO=[()=>world().zoom(1.5),()=>world().zoom(1 / 1.5),()=>world().rest()];buttons.forEach((b,i)=>{b.onclick=()=>{if(!on())return;onButton();DO[i]();show();if(i===2)buttons[0].focus({preventScroll:true});};});
 canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointermove',move);for(const t of['pointerup','pointercancel'])canvas.addEventListener(t,end);canvas.addEventListener('wheel',wheel,{passive:false});
 const KEYS={arrowleft:[60,0],arrowright:[-60,0],arrowup:[0,60],arrowdown:[0,-60]};
-return{show,key(k){if(KEYS[k])world().pan(...KEYS[k]);else if(k==='+'||k==='=')world().zoom(1.2);else if(k==='-')world().zoom(1 / 1.2);else if(k==='0')world().rest();else return false;show();return true;}};
+return{show,key(k){if(KEYS[k])world().pan(...KEYS[k],true);else if(k==='+'||k==='=')world().zoom(1.2);else if(k==='-')world().zoom(1 / 1.2);else if(k==='0')world().rest();else return false;show();return true;}};
 };
 });
 def("ui/things.js",function(module,require){
