@@ -7,6 +7,10 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
 
+### 2026-12-30 · Professionalism, second batch (QB-13-02)
+
+Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
+
 ### 2026-12-30 · Endodontics, first batch (QB-15-01)
 
 Twelve new endodontics questions in words, 1,893 in all: conflicting pulp tests, a normal radiograph over a dead tooth, a patient on apixaban, one with a pacemaker, one with dementia, and two on reading studies.
