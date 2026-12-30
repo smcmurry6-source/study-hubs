@@ -74,7 +74,11 @@
 "b-opath-0291":{"image":"img-opath-0028","reads":"decides","why":"That the tongue has a raised, bumpy growth is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure"},
 "b-opath-0292":{"image":"img-opath-0029","reads":"decides","why":"That there is a lump, not only puffy gums, is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (66% before)"},
 "b-opath-0308":{"image":"img-opath-0030","reads":"decides","why":"The thick, yellow soles are only in the photo","hidden":"1 of 2 right without the image, at most 48% sure of the right answer, after rewrites (82% at first)"},
-"b-opath-0313":{"image":"img-opath-0032","reads":"decides","why":"That the coat is black and matted is only in the photo","hidden":"2 of 2 right without the image, at most 50% sure, after rewrites (87% at first)"}
+"b-opath-0313":{"image":"img-opath-0032","reads":"decides","why":"That the coat is black and matted is only in the photo","hidden":"2 of 2 right without the image, at most 50% sure, after rewrites (87% at first)"},
+"b-medcx-0230": {"image":"img-medcx-0001","reads":"no","why":"Asks what a blood test can show; the text gives all of it","hidden":"2 of 2 right without the image, at most 90% sure"},
+"b-medcx-0231": {"image":"img-medcx-0001","reads":"decides","why":"That the gums have grown over the teeth is only in the photo","hidden":"2 of 2 right without the image, at most 58% sure, after one rewrite (67% before)"},
+"b-medcx-0232": {"image":"img-medcx-0001","reads":"no","why":"Asks what to write to the clinic","hidden":"2 of 2 right without the image, at most 93% sure, on the first draft"},
+"b-medcx-0233": {"image":"img-medcx-0001","reads":"no","why":"Asks whether to go ahead, from the lists, the INR and the clinic's reply","hidden":"2 of 2 right without the image, at most 92% sure, on the first draft"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
@@ -99,7 +103,6 @@
 {"row":"t-oper-090","slots":1,"brief":"QB-17","kind":"photo","instead":"Cupped cusps without the raised filling"},
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
-{"row":"t-medcx-129","slots":1,"brief":"QB-23","kind":"photo","instead":"Case B. A lesion with a drug cause the article names; gum overgrowth or a lichenoid patch both work"},
 {"row":"t-opath-134","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E. One photo has to carry both decisions; no oral cancer or red patch photo has passed yet, so a mixed red and white patch is the fallback"},
 {"row":"t-opath-135","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E, the same photo"},
 {"row":"t-pros-155","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case C. A periapical of an abutment tooth with bone loss, and a chart written to match"},
@@ -398,6 +401,7 @@
 {"row":"t-opath-118","source":"PMC10472016 FIG2","why":"A circle is drawn on it, and it shows medication-related bone death"},
 {"row":"t-opath-114","source":"PMC9420175 FIG2; PMC4690344 Fig1 and Fig3","why":"Coated tongue; small photos with faces"},
 {"row":"t-opath-097","source":"PMC13408192 f002; PMC2913535 fig1","why":"Printed arrows and small panels"},
-{"row":"t-opath-114","source":"PMC13559775 FIG2","why":"Read as a fissured tongue (92%), but the surface also looks pebbly, which suggests Crohn disease. Its question was dropped"}
+{"row":"t-opath-114","source":"PMC13559775 FIG2","why":"Read as a fissured tongue (92%), but the surface also looks pebbly, which suggests Crohn disease. Its question was dropped"},
+{"row":"t-medcx-129","source":"PMC10859659 FIG1","why":"Amlodipine gum overgrowth, CC BY 4.0 and clear, but a fresh reader said the swollen red gums could also mean leukemia. The photo in use was read more surely"}
 ]
 }

@@ -6,6 +6,10 @@ session adds its entry at the top. Grep it; don't read it whole.
 ### 2026-12-30 · Crown Harbor: Sam's playtest
 
 Everything on Sam's two lists: the lamp menu and the night's results as drawn scenes, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+### 2026-12-30 · Linked case B (QB-23-B)
+
+One new patient with four questions, 1,868 in all with QB-13-01: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.
+The audit and the last read found two places where one question contradicted or gave help to another, and both were fixed. 11 helpers. No next session was launched: the bank now runs in one chain per subject, and cases C to H wait at the end of the general pathology chain. [Report](bank/reports/QB-23.md).
 
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 

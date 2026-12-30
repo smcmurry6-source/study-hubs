@@ -262,7 +262,7 @@ handover page.
    - ~~Measure the Chairside exit gate after four study weeks outside exam eves.~~ Dropped 2026-12-23: Deep Pocket replaced it.
    - [ ] The question bank through QB-26, about 2,500 ([the bank task](2026-12-29-boards-bank.md)). Sam, 2026-12-29: "I want to launch once
      like all the questions are ready".
-9. [ ] Sam's spot check: 10 random items a unit, from the review sheets (#94).
+9. Sam's spot check: **dropped** (Sam, 2026-12-30: "Drop it too"). No person reads the questions.
 10. [ ] T-15, trimmed: the art (emblem, masthead, medals, tint; shown to Sam), `hubs.js` (`"exams": []` and the note),
     `sw.js` (with `facts.json`), `widget/ranks.js`'s names and medal, `review/`, `tools/publish-recap.js`, the budgets, Ask
     Timmy's exam note (the inbox line), the About page (the hub, its source chips, EXCEPT / NOT / LEAST, Deep Pocket, and

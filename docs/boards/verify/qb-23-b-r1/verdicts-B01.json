@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option A is partly defensible. The pharmacy's list has no warfarin, so a clearly raised INR would point to a drug missing from it: the same result that supports B would also show that the pharmacy's list is NOT complete. The why line for A half concedes this ('It cannot show what else is missing').",
+        "suggestion": "Replace A with something no INR result can answer, e.g. 'Whether she takes every drug on the pharmacy's list', with the why 'An INR follows warfarin, which is not on that list. It says nothing about the drugs that are.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The key's why and the explanation leave out the limit printed in AC-7: a raised INR points to warfarin but does not prove it (liver disease and other drugs raise it too). They also don't say what a normal result would mean, though the key is a 'whether'.",
+        "suggestion": "Add a short clause: 'It is a strong clue, not proof: liver disease and some drugs raise it too. A normal result would suggest little or no warfarin effect.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'The change in the image' is not pinned to one finding. Enlarged, the photo also shows brown-gray patches on the mucosa above the upper front teeth, and the brown upper front tooth. Slow gray or brown mouth pigmentation is what option A (hydroxychloroquine) causes, and its own why line says so. The overgrowth dominates, so C is still best, but a student who points at the pigment has a real argument, and the explanation never mentions the patches.",
+        "suggestion": "Point the stem at the site without naming the finding, e.g. 'She says the change along the gum line in the image came on slowly', or crop out the top of the photo. Otherwise add a line to the explanation or to A's why on the brown-gray patches."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "'She keeps taking amlodipine until the prescriber decides' assumes that she takes it. In the box, amlodipine is only on the pharmacy's list and she says her own card (metoprolol, warfarin) is right. The explanation contradicts that and misses the point of the case: the gums are evidence that her card is incomplete.",
+        "suggestion": "Reword: 'Her card leaves amlodipine out, but the gums suggest she takes it, so ask her and settle it with the prescriber. If she takes it, she should not stop until the prescriber decides.'"
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "'The brown front tooth is old decay' is a diagnosis from a photo that no printed fact supports. The image description says only 'a rough brown surface', which could equally be stain, calculus or plaque on worn or defective enamel.",
+        "suggestion": "Say 'The rough brown surface on one front tooth is a separate finding and does not come from the drug', or cite the article if it diagnoses that tooth."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PGL-14 carries a methotrexate 'mouth sores' quote that has nothing to do with hydroxychloroquine pigmentation. No printed record directly states B's why (gum bleeding on apixaban); AC-8 covers only bleeding risk in general.",
+        "suggestion": "Remove the methotrexate quote from the record and cite an apixaban label line on gum bleeding for B."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The quoted request asks two things: which blood thinner she should take, and whether it needs to change. The key helps only with the second. The most useful information for the first, that her card says warfarin while the pharmacy lists apixaban, appears nowhere in the letter or the options. As written, the model letter leaves out the safety-critical discrepancy, and the explanation and cue ('what only you know: how much it will bleed') teach that the bleeding line is enough.",
+        "suggestion": "Put the discrepancy in the stem: 'The dentist sends the clot clinic both drug lists and asks: ...'. Then the bleeding line is clearly the missing piece. Add to the explanation that the letter also has to report the mismatch and the INR."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Only the dentist can say that the wound is small' does not separate the options, because all four open with 'It is one simple extraction'. The only thing that sets A apart is the plan for local bleeding control.",
+        "suggestion": "Move 'It is one simple extraction' into the stem's letter, shorten the options to the second half, and center the explanation on bleeding control."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation ('the pharmacy has been filling the apixaban') and C's why ('the pharmacy fills apixaban') state a fact that is not given. The box says only that apixaban is on the pharmacy's list, and the clinic says only that it was ordered. A prescription on file may never have been picked up, and she says her card (warfarin, no apixaban) is right. That also strengthens option A: a student can argue that she takes warfarin alone, with an INR in range.",
+        "suggestion": "Give the fill in the box or the stem, e.g. 'apixaban (last picked up 2 weeks ago)', or 'The pharmacy says she has picked it up'. Otherwise reword both lines to 'apixaban is on her pharmacy's list, so she may have it at home and be taking it too', and add to A's why that her word alone does not rule apixaban out."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The tooth can wait' leaves a patient with two weeks of pain on chewing and possible double anticoagulation with no pain plan. A student may reach for ibuprofen, which adds bleeding risk.",
+        "suggestion": "Add one sentence, supported by a cited fact: manage the pain meanwhile without an NSAID (acetaminophen at the label dose), and book the extraction as soon as the clinic answers."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Shared box: tooth 19 is 'broken below the gum, cannot be restored', yet every 'simple extraction' rule in the set depends on a small wound. A molar broken below the gum often needs a surgical removal.",
+        "suggestion": "Make the box support it, e.g. 'one wall broken below the gum, enough crown left to grip with forceps'."
+      }
+    ]
+  }
+]

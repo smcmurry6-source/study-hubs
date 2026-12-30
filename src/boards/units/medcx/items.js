@@ -3967,6 +3967,68 @@ const items = [
    concept: 'antiresorptive-risk-and-drug-holiday',
    sec: 'medcx-cancer-mronj'
  },
+
+  // ---------- c-medcx-0012: QB-23, case B (her own list has warfarin, the pharmacy's has apixaban) ----------
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 3 }, id: 'b-medcx-0230', case: 'c-medcx-0012', phase: 'clear',
+    stem: 'The dentist can check her INR at the chair before calling anyone. What could the result best show?',
+    choices: ['Whether she has missed doses of apixaban',
+      'Whether warfarin is still working in her body',
+      'Whether the extraction is safe to do today',
+      'Whether she has started taking the apixaban'],
+    answer: 1,
+    ex: 'The INR is the test used to follow warfarin. A clearly raised result would suggest that warfarin is still working, though liver disease and some other drugs can raise it too. Apixaban moves the INR only a little and unpredictably, so no result can show whether she takes it. That is why "safe to do today" is the tempting mistake: the INR limits for an extraction assume that warfarin is the only blood thinner. Her prescriber still has to settle which list is right.',
+    why: ['The INR isn\'t used to follow apixaban, so it can\'t show missed doses.',
+      'Correct. The INR follows warfarin. A clearly raised result would point to it, and a normal one would argue against it.',
+      'The INR limits for an extraction are for a patient on warfarin alone. A very high result would be a reason to wait, but no result can show that it is safe while she may also take apixaban.',
+      'Apixaban changes the INR only slightly and unpredictably. Neither a normal nor a raised result could show that she takes it.'],
+    cue: 'An INR follows warfarin. It can\'t speak for apixaban.',
+    refs: ['AC-7', 'AC-1', 'AC-8', 'MCR-2'],
+    cc: 'CC11', fk: 'FK6', fk2: ['FK8'], cog: 2, diff: 2, concept: 'inr-and-two-lists', sec: 'medcx-bleeding' },
+
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 3 }, id: 'b-medcx-0231', case: 'c-medcx-0012', phase: 'dx',
+    stem: 'She says the change in the image came on slowly. Which drug that is only on the pharmacy\'s list is its most likely cause?',
+    choices: ['Amlodipine', 'Apixaban', 'Hydroxychloroquine', 'Lisinopril'],
+    answer: 0,
+    ex: 'The gums are thick and lobed in both arches and cover part of the crowns. Calcium channel blockers such as amlodipine can do this. So the gums suggest that she takes amlodipine, though her card leaves it out. Ask her about it. Once her blood thinners are settled, clean the teeth and gums, and ask the prescriber whether another blood pressure drug would suit her. She shouldn\'t stop it on her own. Lisinopril is tempting because it can swell the mouth too, but that swelling is sudden and affects the lips, tongue or face. The brown surface on one front tooth is a separate finding.',
+    why: ['Correct. Amlodipine is a calcium channel blocker, a group known to make gums overgrow.',
+      'Apixaban raises the risk of bleeding. It isn\'t known to make gums grow.',
+      'Long use can leave a blue-gray stain, most often on the hard palate. It doesn\'t add gum tissue.',
+      'ACE inhibitors can cause sudden swelling of the lips, tongue or face, and sometimes white or sore patches. They aren\'t known to make gums grow slowly.'],
+    cue: 'Gums growing over the teeth: look for a calcium channel blocker.',
+    refs: ['GE-1', 'GE-2', 'PGL-14', 'WRL-16', 'ACE-1', 'AC-8'],
+    cc: 'CC27', fk: 'FK8', fk2: ['FK6'], cog: 2, diff: 2, concept: 'drug-left-off-list-gums', sec: 'medcx-history-asa' },
+
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 3 }, id: 'b-medcx-0232', case: 'c-medcx-0012', phase: 'plan',
+    stem: 'The dentist sends the clot clinic both lists and writes: "Which blood thinner should she be taking? I plan one simple extraction. Does that drug need to change beforehand?" Which added line would best help the clinic answer the second question?',
+    choices: ['"Her complete blood count last month was normal."',
+      '"She has had two clots, the last one 3 years ago."',
+      '"The local anesthetic will contain epinephrine."',
+      '"I can pack and stitch the socket if it bleeds."'],
+    answer: 3,
+    ex: 'The clinic has to weigh bleeding from the extraction against the risk of another clot. It knows her clots better than the dentist does. It may not know that a dentist can control the bleeding from one simple extraction at the chair. Without that line, it may ask for a pause that a patient on one blood thinner at its usual dose usually doesn\'t need, and a pause raises the risk of a clot. The blood count is tempting because it is about bleeding too, but a normal one says nothing about what this extraction involves.',
+    why: ['A normal count helps rule out a low platelet count. It doesn\'t tell the clinic how much this extraction bleeds or who can control it.',
+      'This matters a great deal, but the clinic treats her for those clots and already knows it.',
+      'Epinephrine narrows the vessels only while the anesthetic lasts. The clinic needs to know how bleeding will be controlled after that.',
+      'Correct. Once it is clear that she takes a single blood thinner, this tells the clinic that a simple extraction usually doesn\'t call for a pause.'],
+    cue: 'Tell the physician what only you know: how you will control the bleeding.',
+    refs: ['MCR-1', 'AC-9', 'AC-5', 'AC-3', 'PXB-1'],
+    cc: 'CC53', fk: 'FK10', fk2: ['FK9'], cog: 3, diff: 2, concept: 'consult-request-bleeding', sec: 'medcx-history-asa' },
+
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 3 }, id: 'b-medcx-0233', case: 'c-medcx-0012', phase: 'plan',
+    stem: 'Her INR at the chair today is 2.4. The clinic replies, "Five weeks ago we told her to stop warfarin and start apixaban." What does this mean for the extraction today?',
+    choices: ['Go ahead: an INR of 2.4 is low enough for one simple extraction.',
+      'Go ahead: one simple extraction does not call for a change in apixaban.',
+      'Wait: the INR points to warfarin, so she could be on two blood thinners.',
+      'Wait: the INR points to too much apixaban, so the dose has to come down.'],
+    answer: 2,
+    ex: 'The effect of warfarin is gone about 5 days after the last dose. An INR of 2.4 five weeks later suggests that she still takes it, as her card says, and she picked up apixaban this month. Two blood thinners together raise the risk of serious bleeding. Call the clinic with the INR before she leaves, so it knows she may still be taking warfarin and can tell her what to do about both drugs. Don\'t tell her to stop either one yourself. Going ahead is tempting because an INR of 2.4 and one simple extraction are each fine on a single blood thinner. Neither rule covers two at once. She has no swelling or fever, so the tooth can wait for the answer. Until then, use acetaminophen for the pain, not an NSAID, which would add to the bleeding risk. Ask the clinic about the dose, because regular acetaminophen can raise the INR in a patient on warfarin.',
+    why: ['That limit is for a patient whose only blood thinner is warfarin. She also picked up apixaban this month.',
+      'That is true for a patient who takes apixaban alone. Her INR suggests that warfarin is still working too.',
+      'Correct. The INR follows warfarin, which she was told to stop, and she picked up apixaban this month. The clinic needs to hear this today.',
+      'Apixaban moves the INR only a little and unpredictably, so the INR can\'t show that the dose is too high. Changing the dose isn\'t the dentist\'s call either.'],
+    cue: 'Each "safe to extract" rule is for one blood thinner. Check that it is only one.',
+    refs: ['AC-10', 'AC-6', 'AC-7', 'AC-8', 'AC-1', 'AC-3', 'DI-4'],
+    cc: 'CC8', cc2: ['CC11'], fk: 'FK6', fk2: ['FK8'], cog: 3, diff: 3, concept: 'two-anticoagulants-by-mistake', sec: 'medcx-bleeding' },
 ];
 
 const cases = [
@@ -4131,7 +4193,22 @@ const cases = [
     beats: {},
     added: '2026-12-20',
     checked: { on: '2026-12-20', by: 'verify', round: 2 }
-  }
+  },
+
+  { id: 'c-medcx-0012', units: ['medcx'],
+    box: { patient: 'Female, 54 years old',
+      cc: '"My bottom back tooth broke, and it hurts to chew." (2 weeks)',
+      hx: ['High blood pressure; rheumatoid arthritis for 12 years; two blood clots in her leg, the last one 3 years ago, followed by a clot clinic',
+        'Her own list, on a card in her purse: metoprolol, warfarin',
+        'Her pharmacy\'s list, all picked up this month: amlodipine, apixaban, hydroxychloroquine, lisinopril, metoprolol',
+        'She says her card is right; no known drug allergies',
+        'Drives a school bus; quit smoking 10 years ago'],
+      findings: ['BP 134/82, pulse 68; no fever',
+        'Tooth 19: cannot be restored, but enough crown is left to grip; no swelling',
+        'Planned today: simple extraction of tooth 19',
+        'Complete blood count last month: normal'] },
+    stim: ['img-medcx-0001'], items: ['b-medcx-0230', 'b-medcx-0231', 'b-medcx-0232', 'b-medcx-0233'],
+    beats: {}, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 3 } }
 ];
 
 module.exports = { items, cases };
