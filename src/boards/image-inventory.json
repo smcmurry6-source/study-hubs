@@ -72,7 +72,10 @@
 "b-opath-0289":{"image":"img-opath-0026","reads":"decides","why":"The spot's place below the canal and its white rim are only on the image","hidden":"2 of 2 right without the image, at most 60% sure"},
 "b-opath-0290":{"image":"img-opath-0027","reads":"decides","why":"That the sore is one deep crater, not a cluster, is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure"},
 "b-opath-0291":{"image":"img-opath-0028","reads":"decides","why":"That the tongue has a raised, bumpy growth is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure"},
-"b-opath-0292":{"image":"img-opath-0029","reads":"decides","why":"That there is a lump, not only puffy gums, is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (66% before)"}
+"b-opath-0292":{"image":"img-opath-0029","reads":"decides","why":"That there is a lump, not only puffy gums, is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (66% before)"},
+"b-opath-0307":{"image":"img-opath-0031","reads":"decides","why":"That the tongue is grooved is only in the photo","hidden":"2 of 2 right without the image, at most 62% sure"},
+"b-opath-0308":{"image":"img-opath-0030","reads":"decides","why":"The thick, yellow soles are only in the photo","hidden":"2 of 2 right without the image, at most 54% sure, after two rewrites (82% at first)"},
+"b-opath-0313":{"image":"img-opath-0032","reads":"decides","why":"That the coat is black and matted is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after two rewrites (87% at first)"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
@@ -97,12 +100,6 @@
 {"row":"t-oper-090","slots":1,"brief":"QB-17","kind":"photo","instead":"Cupped cusps without the raised filling"},
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
-{"row":"t-opath-092","slots":1,"brief":"QB-20","kind":"photo","instead":"A band at one level on incisors and first molars; or whole-mouth inherited enamel defects as the contrast"},
-{"row":"t-opath-097","slots":1,"brief":"QB-20","kind":"photo","instead":"White sponge nevus on either cheek"},
-{"row":"t-opath-098","slots":1,"brief":"QB-20","kind":"photo","instead":"Scaly palms, or the film of bone loss around primary teeth"},
-{"row":"t-opath-112","slots":1,"brief":"QB-20","kind":"photo","instead":"A lip or palate lesion with radiating white lines"},
-{"row":"t-opath-113","slots":1,"brief":"QB-20","kind":"photo","instead":"Strawberry gums; severe leukemia gums are not a safe swap"},
-{"row":"t-opath-118","slots":1,"brief":"QB-20","kind":"radiograph","instead":"A periapical series with even widening"},
 {"row":"t-medcx-129","slots":1,"brief":"QB-23","kind":"photo","instead":"Case B. A lesion with a drug cause the article names; gum overgrowth or a lichenoid patch both work"},
 {"row":"t-opath-134","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E. One photo has to carry both decisions; no oral cancer or red patch photo has passed yet, so a mixed red and white patch is the fallback"},
 {"row":"t-opath-135","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E, the same photo"},
@@ -390,6 +387,17 @@
 {"row":"t-opath-112","source":"PMC8002330 f010; PMC4292833 Fig2","why":"Small lettered panels, on the cheek or tongue"},
 {"row":"t-opath-078","source":"PMC5933576 FIG2 and FIG3; PMC5822537 F1","why":"Printed arrows, or tiny"},
 {"row":"t-opath-080","source":"PMC10864043 fig1; PMC7709066 F1; PMC2864448 fig1; PMC5899802 F1","why":"Small, or a printed arrow"},
-{"row":"t-opath-014","source":"PMC10859883 FIG3","why":"Printed arrow; brown pigment stands out"}
+{"row":"t-opath-014","source":"PMC10859883 FIG3","why":"Printed arrow; brown pigment stands out"},
+{"row":"t-opath-097","source":"PMC11106848 Fig1","why":"White sponge nevus, but small lettered panels of the floor of the mouth"},
+{"row":"t-opath-098","source":"PMC3518962 fig1","why":"Palms: the yellow patches read as xanthoma or warts to a blind reader; the soles are clearer"},
+{"row":"t-opath-138","source":"PMC10289492 F1","why":"Brown, not black; reads partly as stain. The spare if the current photo has to go"},
+{"row":"t-opath-114","source":"PMC2807152 F0001; PMC3908815 F1 and F2","why":"Faces; one pair is a photographed print"},
+{"row":"t-opath-112","source":"PMC10669425 f001; PMC13595316 FIG1; PMC8691999 fig1","why":"Small lettered panels, or dark"},
+{"row":"t-opath-113","source":"PMC4684603 Fig2; PMC8189811 fig2","why":"Red is too strong, or overexposed"},
+{"row":"t-opath-113","source":"PMC9306443 FIG2; PMC7737923 g002","why":"Subtle, or dark"},
+{"row":"t-opath-118","source":"PMC5034476 Fig3","why":"Panoramic only 358 px wide"},
+{"row":"t-opath-118","source":"PMC10472016 FIG2","why":"A circle is drawn on it, and it shows medication-related bone death"},
+{"row":"t-opath-114","source":"PMC9420175 FIG2; PMC4690344 Fig1 and Fig3","why":"Coated tongue; small photos with faces"},
+{"row":"t-opath-097","source":"PMC13408192 f002; PMC2913535 fig1","why":"Printed arrows and small panels"}
 ]
 }

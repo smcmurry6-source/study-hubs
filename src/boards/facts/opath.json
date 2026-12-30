@@ -13044,6 +13044,511 @@
    ],
    "topic": "cinnamon-stomatitis-look",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sarcoidosis can swell the parotid glands, usually without pain. Heerfordt syndrome is parotid swelling with eye inflammation (uveitis), facial palsy and low fever. Enlarged lymph nodes at the lung roots on a chest X-ray or CT strongly support sarcoidosis, and a biopsy showing granulomas without caseation confirms it. Unlike Sjogren disease, it has no specific autoantibody.",
+   "conditions": "A 2025 review of case reports, a 2016 two-case report and MedlinePlus. The full Heerfordt set is rare. An ACE blood level is not sensitive enough to rule sarcoidosis out.",
+   "cites": [
+    {
+     "src": "cro-heerfordt-2016",
+     "loc": "Abstract",
+     "quote": "characterized by the presence of facial nerve palsy, parotid gland enlargement, anterior uveitis, and low grade fever"
+    },
+    {
+     "src": "jcm-salivary-sarcoid-2025",
+     "loc": "Discussion",
+     "quote": "A chest X-ray or CT scan is crucial to identify concomitant hilar lymphadenopathy or pulmonary infiltrates, which strongly support the diagnosis of sarcoidosis"
+    },
+    {
+     "src": "jcm-salivary-sarcoid-2025",
+     "loc": "Abstract",
+     "quote": "glandular swelling that is usually painless, xerostomia, and facial palsy"
+    },
+    {
+     "src": "jcm-salivary-sarcoid-2025",
+     "loc": "Discussion",
+     "quote": "SS is typically seropositive for anti-SSA/Ro and anti-SSB/La antibodies"
+    },
+    {
+     "src": "medlineplus-sarcoidosis",
+     "loc": "Exams and Tests",
+     "quote": "Chest x-ray to see if the lungs are involved or lymph nodes are enlarged"
+    }
+   ],
+   "see": [
+    "SGL-5",
+    "SGL-3"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "sarcoid-parotid",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-25",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Granulomatosis with polyangiitis (formerly Wegener) inflames small blood vessels, mainly in the nose, sinuses, lungs and kidneys. Its gum sign is \"strawberry gingivitis\": red, grainy, crumbly overgrowth that bleeds at a touch. Most people with active disease have PR3-ANCA in the blood. Urine is tested for blood and protein, because kidney damage can worsen fast and may not recover.",
+   "conditions": "Case report, a 2020 systematic review of mouth signs, and MedlinePlus. A negative ANCA does not rule it out. Leukemia can also give swollen, bleeding gums, so a blood count belongs in the workup.",
+   "cites": [
+    {
+     "src": "jomfp-strawberry-2020",
+     "loc": "Case report",
+     "quote": "The gingiva was very friable and easily bled on touch"
+    },
+    {
+     "src": "medlineplus-gpa",
+     "loc": "Causes",
+     "quote": "GPA mainly causes inflammation of blood vessels in the lungs, kidneys, nose, sinuses, and ears"
+    },
+    {
+     "src": "medlineplus-gpa",
+     "loc": "Symptoms",
+     "quote": "Frequent sinusitis and bloody noses are the most common symptoms"
+    },
+    {
+     "src": "medlineplus-gpa",
+     "loc": "Exams and Tests",
+     "quote": "Most people with active GPA will have positive results for c-ANCA and PR3-ANCA"
+    },
+    {
+     "src": "medlineplus-gpa",
+     "loc": "Exams and Tests",
+     "quote": "Urinalysis is done to look for signs of kidney disease, such as protein and blood in the urine"
+    },
+    {
+     "src": "medlineplus-gpa",
+     "loc": "Possible Complications",
+     "quote": "Kidney disease can quickly get worse"
+    },
+    {
+     "src": "ohpd-gpa-2020",
+     "loc": "Introduction",
+     "quote": "It especially affects the upper (paranasal sinuses, nose and trachea) and lower respiratory tract (lungs) and kidneys"
+    }
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "gpa-gums",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-30",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Behcet disease inflames small blood vessels. Mouth ulcers usually come first; about 75% of patients also get ulcers on the genitals (often the scrotum or labia), and more than half get uveitis, which can blind if untreated. A small red bump or pustule 24 to 48 hours after a clean needle prick (pathergy) is characteristic of it.",
+   "conditions": "MedlinePlus Genetics and a 2021 review. Pathergy also occurs in a few other diseases and is missing in many patients, so a negative test does not rule Behcet disease out.",
+   "cites": [
+    {
+     "src": "medlineplus-behcet",
+     "loc": "Description",
+     "quote": "About 75 percent of all people with Behçet disease develop similar ulcers on the genitals"
+    },
+    {
+     "src": "medlineplus-behcet",
+     "loc": "Description",
+     "quote": "An inflammation of the eye called uveitis is found in more than half of people with Behçet disease"
+    },
+    {
+     "src": "medlineplus-behcet",
+     "loc": "Description",
+     "quote": "If untreated, the eye problems associated with Behçet disease can lead to blindness"
+    },
+    {
+     "src": "fmed-pathergy-2021",
+     "loc": "Abstract",
+     "quote": "characterized by a papule or pustule formation, 24–48 h after sterile-needle prick"
+    },
+    {
+     "src": "fmed-pathergy-2021",
+     "loc": "Introduction",
+     "quote": "Although such response can be seen in several other diseases, it is a characteristic feature of Behçet's disease"
+    }
+   ],
+   "see": [
+    "ULV-6"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "behcet-pathergy",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-31",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In a healthy person, herpes that comes back inside the mouth stays on mucosa bound to bone, most often the hard palate, as a tight cluster on one side. The virus waits in the trigeminal ganglion and can be set off by stress, sunlight, a cold, or injury to the lip or mouth. The sores heal by themselves.",
+   "conditions": "A 2016 review. Dental treatment as a trigger follows from its \"lip/mouth trauma\"; it does not name injections or scaling.",
+   "cites": [
+    {
+     "src": "ijd-oral-ulcer-tree-2016",
+     "loc": "Recurrent Herpes Stomatitis",
+     "quote": "Herpes simplex virus can establish latency in the trigeminal ganglia and periodically reactivate"
+    },
+    {
+     "src": "ijd-oral-ulcer-tree-2016",
+     "loc": "Recurrent Herpes Stomatitis",
+     "quote": "RIH in immune competent patients is limited to the keratinized mucosa, especially on the hard palate usually as clustered and unilateral vesicles"
+    },
+    {
+     "src": "ijd-oral-ulcer-tree-2016",
+     "loc": "Recurrent Herpes Stomatitis",
+     "quote": "Common triggers of RHS are physical/emotional stress, UV light, cold weather, hormonal changes, upper respiratory tract illness, and lip/mouth trauma"
+    },
+    {
+     "src": "ijd-oral-ulcer-tree-2016",
+     "loc": "Recurrent Herpes Stomatitis",
+     "quote": "Although the lesions are self-limiting"
+    }
+   ],
+   "see": [
+    "ULV-9",
+    "ULV-5"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "rih-trigger",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The most common side effect of a topical steroid for oral lichen planus is Candida infection, usually thrush. It can bring the pain back and hide what the lichen planus looks like.",
+   "conditions": "A 2025 study and a 2023 systematic review.",
+   "cites": [
+    {
+     "src": "bmcoh-olp-iron-2025",
+     "loc": "Background",
+     "quote": "The most common adverse event in oral lichen planus (OLP) patients undergoing topical corticosteroid therapy is opportunistic infection with oral Candida"
+    },
+    {
+     "src": "bmcoh-olp-iron-2025",
+     "loc": "Background",
+     "quote": "Oral candidiasis superimposed on OLP can worsen the patient’s symptoms and obscure the true clinical appearance"
+    },
+    {
+     "src": "ijerph-olp-topical-2023",
+     "loc": "Discussion",
+     "quote": "The most common adverse effect of the prolonged use of corticosteroids is an increased risk of acute pseudomembranous candidiasis"
+    }
+   ],
+   "see": [
+    "WRL-14",
+    "WRL-7"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "olp-steroid-thrush",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Systemic lupus often brings joint pain, mouth sores and a rash that sunlight makes worse. Nearly everyone with it has a positive antinuclear antibody (ANA) test, but a positive ANA alone does not prove lupus.",
+   "conditions": "MedlinePlus.",
+   "cites": [
+    {
+     "src": "medlineplus-sle",
+     "loc": "Exams and Tests",
+     "quote": "Nearly all people with SLE have a positive test for an antinuclear antibody (ANA)"
+    },
+    {
+     "src": "medlineplus-sle",
+     "loc": "Exams and Tests",
+     "quote": "having a positive ANA alone does not mean you have SLE"
+    },
+    {
+     "src": "medlineplus-sle",
+     "loc": "Symptoms",
+     "quote": "Everyone with SLE has joint pain and swelling at some time"
+    },
+    {
+     "src": "medlineplus-sle",
+     "loc": "Symptoms",
+     "quote": "It gets worse in sunlight"
+    }
+   ],
+   "see": [
+    "WRL-18"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "lupus-ana",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-30",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Black hairy tongue is harmless: the filiform papillae grow long and trap dark color. Smoking, poor tongue cleaning, a lot of coffee or tea, dry mouth and some antibiotics favor it. Treatment is to stop the trigger, reassure the patient and brush or gently scrape the tongue; it usually clears.",
+   "conditions": "A 2014 review and a 2024 case report after amoxicillin with clavulanate. It is usually symptom-free. It is not a yeast infection, although yeast can grow there too (our note, not quoted).",
+   "cites": [
+    {
+     "src": "wjg-bht-2014",
+     "loc": "Abstract",
+     "quote": "a benign medical condition characterized by elongated filiform lingual papillae"
+    },
+    {
+     "src": "wjg-bht-2014",
+     "loc": "Abstract",
+     "quote": "Known predisposing factors include smoking, excessive coffee/black tea consumption, poor oral hygiene"
+    },
+    {
+     "src": "wjg-bht-2014",
+     "loc": "Abstract",
+     "quote": "maintenance of adequate oral hygiene with gentle debridement to promote desquamation"
+    },
+    {
+     "src": "wjg-bht-2014",
+     "loc": "Abstract",
+     "quote": "Treatment involves identification and discontinuation of the offending agent"
+    },
+    {
+     "src": "cureus-bht-2024",
+     "loc": "Discussion",
+     "quote": "with good oral hygiene and conservative management"
+    }
+   ],
+   "see": [
+    "WRL-5"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "hairy-tongue-care",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "FOB-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Systemic sclerosis (scleroderma) can widen the periodontal ligament space evenly around many teeth, most at the back. It also tightens the skin of the fingers and face, shrinks the mouth opening, and often causes heartburn and fingers that turn white or blue in the cold.",
+   "conditions": "A 163-patient comparison (2015), a 2012 case series and MedlinePlus. The widening is common, not constant. The sources do not say the teeth are always firm.",
+   "cites": [
+    {
+     "src": "oooo-ssc-radiograph-2015",
+     "loc": "Conclusion",
+     "quote": "Patients with SSc had more teeth with PLS widening and erosions of the mandible compared with controls"
+    },
+    {
+     "src": "jisp-ssc-2012",
+     "loc": "Discussion",
+     "quote": "uniform widening of the periodontal ligament space, especially around the posterior teeth"
+    },
+    {
+     "src": "medlineplus-scleroderma",
+     "loc": "Symptoms",
+     "quote": "Stiffness and tightness of skin of fingers, hands, forearm, and face"
+    },
+    {
+     "src": "medlineplus-scleroderma",
+     "loc": "Symptoms",
+     "quote": "Fingers or toes that turn blue or white in response to cold temperatures"
+    },
+    {
+     "src": "medlineplus-scleroderma",
+     "loc": "Symptoms",
+     "quote": "Esophageal reflux or heartburn"
+    }
+   ],
+   "see": [
+    "FOB-12"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "ssc-pdl",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-34",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Papillon-Lefevre syndrome is a recessive disease: faults in the cathepsin C gene leave neutrophils with enzymes that cannot be switched on. The palms and soles turn thick and scaly in the first years of life, and severe gum disease loosens the primary teeth soon after they erupt, often all lost by age 4 or 5. The gums settle, then it repeats in the permanent teeth.",
+   "conditions": "Case reports with review (2013, 2026).",
+   "cites": [
+    {
+     "src": "crid-pls-2013",
+     "loc": "Introduction",
+     "quote": "well-demarcated erythematous hyperkeratotic lesions on the palms, soles, dorsum of the hands"
+    },
+    {
+     "src": "crid-pls-2013",
+     "loc": "Introduction",
+     "quote": "By the age of 4 or 5 years, all the primary teeth may have exfoliated"
+    },
+    {
+     "src": "crid-pls-2013",
+     "loc": "Introduction",
+     "quote": "with the eruption of the permanent dentition, the process of gingivitis and periodontitis is usually repeated"
+    },
+    {
+     "src": "fi-pls-2026",
+     "loc": "Introduction",
+     "quote": "is required to proteolytically activate the pro-forms of neutrophil serine proteases"
+    },
+    {
+     "src": "fi-pls-2026",
+     "loc": "Introduction",
+     "quote": "the onset of keratosis between the first and fourth years of life frequently coincides with the eruption of primary teeth"
+    }
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "papillon-lefevre",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-35",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Amelogenesis imperfecta is inherited defective enamel. It can affect both the primary and the permanent teeth, and it runs in families in several patterns.",
+   "conditions": "MedlinePlus Genetics. A dominant form shows in a parent; a recessive or new one may not.",
+   "cites": [
+    {
+     "src": "medlineplus-ai",
+     "loc": "Description",
+     "quote": "These problems can affect both primary (baby) teeth and permanent (adult) teeth"
+    },
+    {
+     "src": "medlineplus-ai",
+     "loc": "Inheritance",
+     "quote": "Amelogenesis imperfecta can have different inheritance patterns depending on the specific gene that is altered"
+    }
+   ],
+   "see": [
+    "ULV-23",
+    "FLU-9"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "ai-both-dentitions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-36",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Under the microscope, white sponge nevus shows a thick surface layer of pale, empty-looking cells with pink keratin condensed around the nucleus. There is no yeast, so antifungals do nothing. It is easily mistaken for thrush in a child.",
+   "conditions": "A 2020 case report with review. The perinuclear change is characteristic but not proof by itself.",
+   "cites": [
+    {
+     "src": "crdm-wsn-2020",
+     "loc": "Discussion",
+     "quote": "vacuolization of keratinocytes with a characteristic perinuclear eosinophilic condensation which is not necessarily pathognomonic"
+    },
+    {
+     "src": "crdm-wsn-2020",
+     "loc": "Case Report",
+     "quote": "She was treated as mucosal candidiasis for more than 3 years without any result"
+    },
+    {
+     "src": "crdm-wsn-2020",
+     "loc": "Case Report",
+     "quote": "PAS coloration was negative"
+    }
+   ],
+   "see": [
+    "DVC-15"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "wsn-slide",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-37",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Melkersson-Rosenthal syndrome is repeated or lasting swelling of the lips or face, facial palsy that comes and goes, and a fissured tongue. Most patients don't have all three. The swelling comes from granulomas, so it is often mistaken for an allergy at first.",
+   "conditions": "A 2026 case report and a 2020 review. The palsy and the swelling may be months or years apart. Crohn disease and sarcoidosis can also swell a lip with granulomas and have to be ruled out (standard teaching; the case report did so).",
+   "cites": [
+    {
+     "src": "cureus-mrs-2026",
+     "loc": "Introduction",
+     "quote": "recurrent or persistent orofacial swelling, recurrent peripheral facial nerve palsy, and fissured tongue (lingua plicata)"
+    },
+    {
+     "src": "cureus-mrs-2026",
+     "loc": "Introduction",
+     "quote": "may initially be mistaken for allergic angioedema or infection"
+    },
+    {
+     "src": "ijgm-mrs-2020",
+     "loc": "Clinical features",
+     "quote": "precedes oro-facial edema by months to years"
+    }
+   ],
+   "see": [
+    "DVC-4"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "melkersson-rosenthal",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-38",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Periodontal Ehlers-Danlos syndrome causes severe gum disease early in life, a lack of attached gum, and brown, bruise-like stains on the shins from easy bruising.",
+   "conditions": "A 2021 case report with review. Tooth loss usually starts in the teens or later.",
+   "cites": [
+    {
+     "src": "biomolecules-peds-2021",
+     "loc": "Introduction",
+     "quote": "severe periodontitis of early-onset, lack of attached gingiva, pretibial hemosiderin depositions"
+    },
+    {
+     "src": "biomolecules-peds-2021",
+     "loc": "Introduction",
+     "quote": "Easy bruising and unresolving hematomas result in characteristic haemosiderin depositions on the shins"
+    }
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "periodontal-eds",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-31",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Too little vitamin B12 can turn the tongue red and swollen. Taking metformin for a long time is one cause.",
+   "conditions": "MedlinePlus. It does not darken or thicken the tongue's surface (our note, not quoted).",
+   "cites": [
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Symptoms",
+     "quote": "Swollen, red tongue or bleeding gums"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Causes",
+     "quote": "Long term use of the medicine metformin"
+    }
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "b12-tongue",
+   "recorded": "2026-12-30"
   }
  ]
 }
