@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0013",
+  "file": "img-opath-0013.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Close view of the lips. Many small, separate and merging red to dark red spots lie across the pink part of the lower lip.",
+  "shows": "Telangiectases of the lower lip in hereditary hemorrhagic telangiectasia (article's caption for Figure 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13223339/",
+  "figure": "Figure 1: Telangiectasias of the lower lip appearing as multiple red-to-violaceous punctate lesions consistent with mucocutaneous involvement of hereditary hemorrhagic telangiectasia (HHT). These fragile, superficial dilated vessels are characteristic of HHT and are a major source of recurrent bleeding.",
+  "title": "Images in Medicine: Recognizing Hereditary Hemorrhagic Telangiectasia Through Mucocutaneous Findings and Its Management Challenges",
+  "author": "Khodzandi S, Hossain MR, Moritz E, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the lips, taking out most of the background; not resized; converted to WebP.",
+  "credit": "Khodzandi S et al., CC BY 4.0",
+  "sha256": "3cc97d6b0b185f9f289eb3909efb8ac29d81c6d4ee3a82885e39ef2d4c69e02d",
+  "width": 550,
+  "height": 300
+}

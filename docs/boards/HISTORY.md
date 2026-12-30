@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Oral pathology, first batch (QB-20-01)
+
+Ten new oral pathology questions, 1,802 in all: three that need their photo, all new images, and seven in words, on inherited disease, immune disease and when to refer.
+One answer that let a patient stop gluten too early was reworded before publishing. Second batch with fewer review rounds: 9 helpers. [Report](bank/reports/QB-20.md).
+
 ### 2026-12-30 · Radiology, last batch (QB-19-06)
 
 Eight new radiology questions, 1,792 in all: four that need their image, all new images, and four in words. Radiology's bank work (QB-19) is done.

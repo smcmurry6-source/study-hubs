@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0014",
+  "file": "img-opath-0014.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "The upper lip is folded back by two fingers. About a dozen small, flat brown spots are scattered over the pink inner surface.",
+  "shows": "Brown macules (lentigines) on the inner upper lip in Peutz-Jeghers syndrome (article's caption for Figure 2).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13831750/",
+  "figure": "Figure 2: Characteristic dark brown mucocutaneous lentigines on the upper lip of the patient; a hallmark clinical finding of Peutz-Jeghers syndrome.",
+  "title": "Peutz-Jeghers Syndrome in Children: A Case Series",
+  "author": "Zitan H, Benomar I, Aqqaoui L, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the lip; resized to 1000 px wide; converted to WebP.",
+  "credit": "Zitan H et al., CC BY 4.0",
+  "sha256": "3ff9efbd2a9a947385418e9b60372acad9c82b1274a1775f26d79db0f68f00dc",
+  "width": 1000,
+  "height": 478
+}
