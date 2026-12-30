@@ -30,7 +30,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-01. [Reproducible inventory](../../docs/boards/bank/reports/QB-01.md) and tests.
 - [x] QB-02. [Tested size solution](../../docs/boards/bank/reports/QB-02.md) and growth estimate through 2,500 questions (#783).
 - [x] QB-03. The 39 waiting questions published and the 32 that did not pass resolved: 31 fixed, one dropped ([report](../../docs/boards/bank/reports/QB-03.md)).
-- [ ] QB-04–07. Topic map, audit leftovers, image inventory, verified pilot with its cost measured.
+- [x] QB-04. The [topic map](../../docs/boards/bank/reports/QB-04.md): 1,804 decisions, 674 of them not tested yet.
+- [ ] QB-05–07. Audit leftovers, image inventory, verified pilot with its cost measured.
 - [ ] QB-19, QB-20, QB-23, QB-24. Images and cases.
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [ ] QB-28. The quality checkpoint at 2,000.
@@ -38,6 +39,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
+- [ ] Sam's call: may an agent remove or merge any of the [85 near-repeats](../../docs/boards/bank/reports/QB-04-notes.md)? Until then they are only reworded.
 - [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): a dentist or faculty reader. (The size limit is settled:
   2.2 MB, 2026-12-29.)
 - [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
@@ -53,7 +55,9 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-29. Claude Code did QB-02's room and growth test in [#783](https://github.com/smcmurry6-source/study-hubs/pull/783) ([report](../../docs/boards/bank/reports/QB-02.md)). Nothing was taken out and
   the 39 fit. Sam raised the size limit to 2.2 MB for 2,500. Next is QB-03.
 - 2026-12-30. Claude Code finished the drafts in [#784](https://github.com/smcmurry6-source/study-hubs/pull/784) ([report](../../docs/boards/bank/reports/QB-03.md)): 70 more published, 1,748 in all. Next is QB-04.
+- 2026-12-30. Claude Code built the topic map in PRLINK ([report](../../docs/boards/bank/reports/QB-04.md)) and moved 31 planned
+  additions out of general pathology. Next is QB-05.
 
 ## Outcome
 
-The plan, inventory, room and drafts are done. Follow BUILD for the rest.
+The plan, inventory, room, drafts and topic map are done. Follow BUILD for the rest.

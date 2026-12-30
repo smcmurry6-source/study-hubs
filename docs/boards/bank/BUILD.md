@@ -52,7 +52,7 @@ taken out, today's outline, and the best questions we can write.
 | 2. Choose the content | QB-04, QB-05, QB-06 | 1,748 |
 | 3. Pilot | QB-07 | about 1,762 |
 | 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,900 |
-| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,090 |
+| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,110 |
 | 6. **Checkpoint at 2,000** | QB-28 | |
 | 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | 2,500 |
 | 8. Test the whole bank | QB-25, QB-26 | |
@@ -101,7 +101,7 @@ their first check, and 33 never passed. No one has measured what a batch costs y
 
 ## Part 2 · Decide what each new question should teach
 
-- [ ] **QB-04 · Build the topic map.** Follow [TOPICS](TOPICS.md). Read the passed questions and place each on a decision.
+- [x] **QB-04 · Build the topic map.** Follow [TOPICS](TOPICS.md). Read the passed questions and place each on a decision.
   Then add the decisions the sources name and we lack. Cover all 41 foundation subtopics, all 56 clinical tasks and the 59
   ADA topics, whose status column needs refreshing. Look across units for prevention, developmental disease, occlusion, TMD
   and practice management before calling anything missing.
@@ -109,6 +109,8 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   passed question left off), every subtopic and CC has evidence or a named gap, each unit has a ranked list long enough
   for its [additions](COVERAGE.md#by-unit), and Sam has seen the top 30 decisions. Correct the splits in COVERAGE if
   the map shows they can't be met with good questions.
+  *December 30, 2026.* [The report](reports/QB-04.md): 1,804 decisions, every passed question on one, 674 decisions with no question yet. COVERAGE's splits moved 31
+  additions out of general pathology. Sam gets the top 30 in chat. Next is QB-05.
 - [ ] **QB-05 · Close the audit's leftovers.** The ten guessable questions and the answer lengths are done (#776). Left:
   the eleven published questions that are still guessable or awkward, the audit's
   [left to check](../reviews/audit-2026-12-29.md#left-to-check) list, and fixed-order questions that key B or C far more than A or D.
@@ -150,8 +152,8 @@ decisions, IDs and remaining gaps, and the count meets the goal or has a quality
 
 ### The practice, patients and drugs
 
-- [ ] **QB-12 · Complex patients (+9).** Medical emergencies (CC16): recognize, act, and what changes the next step. Read the six
-  questions that touch CC16 by a second tag first. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
+- [ ] **QB-12 · Complex patients (+29).** 43 questions already manage an emergency, so write only the untested ones the map lists:
+  adrenal crisis, thyroid storm, very high blood pressure with symptoms. Then sleep apnea, heart failure, cancer care and HIV. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
 - [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
@@ -168,13 +170,13 @@ decisions, IDs and remaining gaps, and the count meets the goal or has a quality
 
 ### Foundations and evidence
 
-- [ ] **QB-10 · General pathology (+121).** Genetic and developmental disease, host defense, cancer biology (1.6) and
+- [ ] **QB-10 · General pathology (+90).** Genetic and developmental disease, host defense, cancer biology (1.6) and
   blood chemistry (2.1). The bank already has more plain pathology than the exam, so check FK6 coverage in other units first.
-- [ ] **QB-11 · Microbiology and immunity (+14).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
+- [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
-- [ ] **QB-22 · Research (+2).** Health informatics (10.4). Other research decisions (FK10) are written in clinical units,
+- [ ] **QB-22 · Research (+8).** Health informatics (10.4), searching (10.3) and misleading charts. Other research decisions (FK10) are written in clinical units,
   where the evidence is about a treatment. Verify all calculations.
 
 ### Clinical dentistry
@@ -185,7 +187,7 @@ decisions, IDs and remaining gaps, and the count meets the goal or has a quality
   materials, lab communication (CC56), failures and patient preferences.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
-- [ ] **QB-18 · Smaller gaps (+14).** Separate batches for surgery (+7), ortho (+2, TMD or growth), perio (+3, charting)
+- [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
 
 ## Part 5 · Test, hand off, keep it current

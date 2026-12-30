@@ -138,6 +138,9 @@ node tools/ci/vault.js
 node tools/ci/smoke.js
 ```
 
+Put each published question's ID on its row of the [topic map](TOPICS.md#using-it), and take a retired one off, or CI fails:
+`node --test tools/boards/topic-map.test.mjs`.
+
 Write back to [BUILD](BUILD.md), the batch report, [HISTORY](../HISTORY.md), [NEXT](../NEXT.md) and the
 [hub note](../../../vault/hubs/boards.md). Update the [vault task](../../../vault/tasks/2026-12-29-boards-bank.md)
 and relevant open lists, record Sam's decisions and leave unresolved work visible. Attach screenshots when students
