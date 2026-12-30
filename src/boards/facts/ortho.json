@@ -2218,6 +2218,35 @@
    ],
    "topic": "ortho-pain",
    "recorded": "2026-12-15"
+  },
+  {
+   "id": "OFP-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In a patient with trigeminal neuralgia, a sensory deficit in the trigeminal area or pain on both sides makes a secondary (symptomatic) cause likely, such as multiple sclerosis, a tumor or a skull-base abnormality. Classic trigeminal neuralgia requires no clinically evident neurologic deficit.",
+   "conditions": "AAN and EFNS guideline (2008), as summarized in American Family Physician (2009). A lead that calls for investigation, not proof of a cause: later reviews report mild sensory changes in some patients with classic disease. Do not key an imaging percentage.",
+   "cites": [
+    {
+     "src": "ortho-tn-aan",
+     "loc": "Diagnostic Methods",
+     "quote": "The presence of trigeminal sensory deficits or bilateral involvement of the trigeminal nerves likely indicates symptomatic trigeminal neuralgia."
+    },
+    {
+     "src": "ortho-tn-aan",
+     "loc": "Introduction",
+     "quote": "The diagnosis of classic trigeminal neuralgia requires the absence of any clinically evident neurologic deficit"
+    },
+    {
+     "src": "ortho-tn-aan",
+     "loc": "Introduction",
+     "quote": "Possible abnormalities include multiple sclerosis (MS) plaques, tumors, and abnormalities of the skull base."
+    }
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-pain",
+   "recorded": "2026-12-30"
   }
  ]
 }
