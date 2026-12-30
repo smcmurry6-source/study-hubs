@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Suppose 2 of every 100 teeth like this have a dead pulp' follows a sentence saying this tooth did not respond to cold. Read literally, 'teeth like this' includes the failed test, which would make the answer 2%. The arithmetic (1.74 true against 15.7 false, about 10%) needs 2% to be the chance before the test. No option is 2%, so the key still stands.",
+    "suggestion": "Write 'Suppose that, before any test, 2 of every 100 teeth with no caries, filling, injury or symptoms have a dead pulp', and match it in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue 'When a disease is rare, most positive tests are false alarms' is too general: a very specific test can still be mostly right in a rare disease.",
+    "suggestion": "'When a disease is rare, a positive result is often a false alarm, unless the test is very specific.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and D all say 'keep both layers as they were', and C is the only option that changes a thickness. With the stem giving both thicknesses, the odd one out is the key, and a student can pick it without knowing how thick this material has to be.",
+    "suggestion": "Make thickness a real choice: e.g. replace B with 'Use a 3 mm cotton layer and a 3 mm filling' (still under the 3.5 mm needed), and drop the repeated phrase from A and D ('Soak the 4 mm cotton layer in chlorhexidine', 'Coat the 2 mm filling with varnish')."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The claims that a 2 mm filling 'can leak well within a week' (why B) and that varnish 'wears off when she chews' (why D) are not in the cited facts.",
+    "suggestion": "Add a source, or word them from EN-143: 'The filling would still be thinner than the 3.5 mm needed to stop leakage.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option B says 'see her', but the stem never says the patient is a woman.",
+    "suggestion": "Write 'see the patient in one week' or 'a woman's molar' in the stem."
+   }
+  ]
+ }
+]

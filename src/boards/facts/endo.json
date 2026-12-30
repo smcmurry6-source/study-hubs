@@ -2965,7 +2965,7 @@
   {
    "id": "EN-129",
    "topic": "endo-planning",
-   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C- or S-shaped canal, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
+   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C-shaped canal system, a canal that curves in a C or an S, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
    "conditions": "A consensus of Chinese experts; the AAE's own difficulty form (minimal, moderate, high) could not be opened, so do not quote it. The final call depends on the dentist's own skill and experience.",
    "risk": "medium",
    "cites": [
@@ -2973,6 +2973,11 @@
      "src": "endo-difficulty-consensus-2024",
      "loc": "Difficulty table, items 15 and 16",
      "quote": "C/S-shaped curve canal"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Difficulty table, item 15, hardest column",
+     "quote": "C-shaped canal system"
     },
     {
      "src": "endo-difficulty-consensus-2024",
@@ -3153,8 +3158,8 @@
   {
    "id": "EN-135",
    "topic": "endo-planning",
-   "claim": "Skill with one rotary nickel-titanium file system does not carry over by itself to another. In a small 2022 bench study, 15 operators new to a system (students, general dentists and endodontists) each prepared three curved plastic canals. General dentists made about as many errors as students, and nobody was clearly better by the third canal. The authors advise focused training before the system is first used on a patient.",
-   "conditions": "Bench study in plastic blocks, five operators a group, so do not key an error rate or a number of practice canals that is enough. Key only that a learning period is needed whatever the experience.",
+   "claim": "Skill with one rotary nickel-titanium file system does not carry over by itself to another. In a small 2022 bench study, 15 operators new to a system (students, general dentists and endodontists) each prepared three curved plastic canals. General dentists made no fewer errors than students, and nobody was clearly better by the third canal. The authors advise focused training before the system is first used on a patient.",
+   "conditions": "Bench study in plastic blocks, five operators a group, so do not key an error rate or a number of practice canals that is enough. Key only that a learning period is needed whatever the experience. The paper does not say how much rotary experience the general dentists had.",
    "risk": "medium",
    "cites": [
     {
@@ -3166,6 +3171,11 @@
      "src": "niti-new-system-experience-2022",
      "loc": "Discussion",
      "quote": "invest in some form of focused training before employing the system for the first time on patients"
+    },
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "Competence in using certain NiTi instrumentation systems does not automatically translate into using others."
     }
    ],
    "units": [
@@ -3182,7 +3192,7 @@
    "id": "EN-136",
    "topic": "endo-access-anatomy",
    "claim": "A C-shaped canal system is most often found in mandibular second molars, and more often in East Asian groups (up to about 45% in Korean studies). Fused roots or a single wide root on the radiograph is a clue. A thin web joins the canals, and files may not reach all of it, so irrigation, helped by ultrasonics, matters more.",
-   "conditions": "A 2014 narrative review; its sources disagree on how well a plain radiograph shows a C-shape, and two separate-looking roots do not rule one out. Prevalence varies widely between studies: key no percentage. EN-129 puts C-shaped canals in its hardest grade.",
+   "conditions": "A 2014 narrative review; its sources disagree on how well a plain radiograph shows a C-shape, and two separate-looking roots do not rule one out. Prevalence varies widely between studies: key no percentage. The consensus in EN-129 lists the C-shaped canal system in its hardest grade.",
    "risk": "medium",
    "cites": [
     {
