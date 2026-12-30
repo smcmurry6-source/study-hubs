@@ -56,7 +56,10 @@
 "b-rad-0246":{"image":"img-rad-0039","reads":"decides","why":"Where the point ends is only on the image","hidden":"1 of 2 right on the first test, neither on the second, at most 39% sure"},
 "b-rad-0247":{"image":"img-rad-0040","reads":"decides","why":"What the lip holds is only on the image","hidden":"2 of 2 right without the image, at most 49% sure, before the audit reworded the stem and two choices"},
 "b-rad-0249":{"image":"img-rad-0042","reads":"decides","why":"Which root has lost its bone, and how far, is only on the image","hidden":"0 of 2 right without the image, at most 21% sure, before a small rewording of the right answer"},
-"b-rad-0250":{"image":"img-rad-0041","reads":"decides","why":"The damage to the second molar is only on the image","hidden":"2 of 2 right without the image, at most 62% sure, before the audit took a hint out of the stem"}
+"b-rad-0250":{"image":"img-rad-0041","reads":"decides","why":"The damage to the second molar is only on the image","hidden":"2 of 2 right without the image, at most 62% sure, before the audit took a hint out of the stem"},
+"b-opath-0245":{"image":"img-opath-0013","reads":"decides","why":"Whether the spots are red vessels or brown pigment is only in the photo","hidden":"1 of 2 right without the image, at most 46% sure"},
+"b-opath-0246":{"image":"img-opath-0014","reads":"decides","why":"Whether the lip has brown spots, red spots or normal color is only in the photo","hidden":"2 of 2 right without the image, at most 63% sure, after one rewrite (77% before)"},
+"b-opath-0247":{"image":"img-opath-0015","reads":"decides","why":"That the teeth are amber, see-through and worn is only in the photo","hidden":"0 of 2 right without the image, at most 28% sure"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
@@ -81,10 +84,7 @@
 {"row":"t-oper-090","slots":1,"brief":"QB-17","kind":"photo","instead":"Cupped cusps without the raised filling"},
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
-{"row":"t-opath-091","slots":1,"brief":"QB-20","kind":"photo","instead":"Opalescent teeth in either dentition; the film can come from img-rad-0016"},
 {"row":"t-opath-092","slots":1,"brief":"QB-20","kind":"photo","instead":"A band at one level on incisors and first molars; or whole-mouth inherited enamel defects as the contrast"},
-{"row":"t-opath-093","slots":1,"brief":"QB-20","kind":"photo","instead":"Dark macules on the lips of any age, with the bowel history in the text"},
-{"row":"t-opath-094","slots":1,"brief":"QB-20","kind":"photo","instead":"Red spots on lips and tongue in an adult"},
 {"row":"t-opath-097","slots":1,"brief":"QB-20","kind":"photo","instead":"White sponge nevus on either cheek"},
 {"row":"t-opath-098","slots":1,"brief":"QB-20","kind":"photo","instead":"Scaly palms, or the film of bone loss around primary teeth"},
 {"row":"t-opath-103","slots":1,"brief":"QB-20","kind":"photo","instead":"Vascular gum overgrowth close up: no face"},
@@ -328,6 +328,26 @@
 {"row":"t-rad-112","source":"PMC3399346 Fig 3","why":"A staple near a canal; one view cannot prove it is inside."},
 {"row":"t-rad-113","source":"PMC11155080 Fig 5","why":"Only 220 px wide."},
 {"row":"t-rad-114","source":"PMC7806358","why":"Blurry at 300 px."},
-{"row":"t-rad-114","source":"PMC13137756","why":"Shows an implant in the sinus, not this finding."}
+{"row":"t-rad-114","source":"PMC13137756","why":"Shows an implant in the sinus, not this finding."},
+{"row":"t-opath-094","source":"PMC12714544 FIG1 and FIG2","why":"Printed arrows"},
+{"row":"t-opath-094","source":"PMC10467641 FIG4 to FIG6","why":"Faint or endoscopic views"},
+{"row":"t-opath-094","source":"PMC13223339 FIG2","why":"Tongue spots too subtle at 300 px"},
+{"row":"t-opath-093","source":"PMC12723430 FIG2","why":"Printed arrow"},
+{"row":"t-opath-093","source":"PMC9067348 FIG1","why":"Printed arrows"},
+{"row":"t-opath-091","source":"PMC2600777 F1; PMC4158459 fig2; PMC7579056 f003","why":"Small panels"},
+{"row":"t-opath-091","source":"PMC13222090 FIG4","why":"Dark and small"},
+{"row":"t-opath-091","source":"PMC13331105 FIG1","why":"Teeth look normal"},
+{"row":"t-opath-103","source":"PMC11290702 FIG3","why":"Printed arrows"},
+{"row":"t-opath-103","source":"PMC10809882 FIG3","why":"Heavy plaque and overgrowth on both sides"},
+{"row":"t-opath-103","source":"PMC3681312 fig2","why":"Dark"},
+{"row":"t-opath-103","source":"PMC4890069 F4","why":"Not clearly one-sided"},
+{"row":"t-opath-098","source":"PMC8427699 f2","why":"Lettered and small"},
+{"row":"t-opath-098","source":"PMC13447139 f2","why":"Shows a face; small panels"},
+{"row":"t-opath-113","source":"PMC12009540 FIG1 and FIG2","why":"Arrows and faces"},
+{"row":"t-opath-118","source":"PMC9408550 f003","why":"The widened ligament space can't be seen at 300 px"},
+{"row":"t-opath-092","source":"PMC3606756 fig1","why":"Small panels"},
+{"row":"t-opath-089","source":"PMC11143263 Fig1","why":"Small panels"},
+{"row":"t-opath-088","source":"PMC3442425","why":"Faces with bars over the eyes"},
+{"row":"t-opath-071","source":"PMC13428193 FIG1 and FIG2","why":"Periapical cemento-osseous dysplasia: small lettered panels with red arrows"}
 ]
 }
