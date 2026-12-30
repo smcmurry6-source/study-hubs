@@ -65,7 +65,7 @@ const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(w
 
 /* what slides in has slid in, however slow the machine (two animation frames, so one just added has started) */
 // and until the glass that catches the end of a double click is gone (ui/page.js shield)
-const settled = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return (!g || g.hidden) && !document.querySelector('.dpl.is-trip'); /* a ride has opened on it */ }).then(() => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0)));
+const settled = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return (!g || g.hidden) && !document.querySelector('.dpl'); /* a ride, or the boat in after a reload, has opened on it */ }).then(() => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0)));
 
 /* what's on screen, whole and on top: null when it's fine. Everything outside a list that scrolls has to be in reach as it is */
 const wrong = p => p.evaluate(() => {
