@@ -65,7 +65,6 @@
 "b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure, after the audit replaced the wrong choices"},
 "b-opath-0258":{"image":"img-opath-0019","reads":"helps","why":"The text says painless, a month and no injury; the ulcer itself is only in the photo","hidden":"2 of 2 right without the image, at most 66% sure, after one rewrite (77% before)"},
 "b-opath-0266":{"image":"img-opath-0020","reads":"decides","why":"That the palate has red-dotted bumps is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (78% before)"},
-"b-opath-0267":{"image":"img-opath-0021","reads":"helps","why":"The border is only on the radiograph, but the story leans toward following it","hidden":"2 of 2 right without the image, at most 66% sure, after one rewrite (75% before)"},
 "b-opath-0268":{"image":"img-opath-0022","reads":"decides","why":"That the patch is red is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"}
 },
 "reserved": [
@@ -338,7 +337,8 @@
 {"row":"t-opath-093","source":"PMC9067348 FIG1","why":"Printed arrows"},
 {"row":"t-opath-103","source":"PMC12425270","why":"CC BY-NC-SA: can't be used. The row was asked in words (b-opath-0269)"},
 {"row":"t-opath-089","source":"PMC2654544 Fig. 3","why":"The article says the root is intact, but the fresh reader saw a ragged, possibly resorbed tip at 300 px"},
-{"row":"t-opath-083","source":"PMC2779176 Fig. 3; PMC10299264 Fig. 1","why":"Fibrous dysplasia, usable but noisier than PMC4906182 Fig. 2, which was used"},
+{"row":"t-opath-083","source":"PMC4906182 Fig. 2","why":"Fibrous dysplasia of the right mandible. Two readings called it right (50% whole, 80% cropped), but a checker could honestly read its front edge as a border. The question was asked in words (b-opath-0267)"},
+{"row":"t-opath-083","source":"PMC2779176 Fig. 3; PMC10299264 Fig. 1","why":"Fibrous dysplasia, noisier than PMC4906182 Fig. 2"},
 {"row":"t-opath-104","source":"PMC4324814 Fig. 1","why":"Epidermoid cyst of the floor of the mouth (CC BY 3.0), clear at 300 px, but the fresh reader could not rule out a ranula from the photo. Usable only if the words settle it"},
 {"row":"t-opath-106","source":"PMC10030065 Fig. 4; PMC10538577 Fig. 8","why":"Phleboliths with printed arrows"},
 {"row":"t-opath-106","source":"PMC11366263 Fig. 3","why":"Phleboliths, too subtle at 300 px"},

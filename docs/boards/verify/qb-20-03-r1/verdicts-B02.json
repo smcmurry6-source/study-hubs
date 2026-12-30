@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The key (C) is correct and is the only defensible option, but the teaching leaves a safety gap. The explanation says to call the rheumatologist, or to use the emergency department if no one can be reached today. It never says to tell the patient (and the son who fills the pill box) to take no more methotrexate until the prescriber answers. As written, she could take that day's tablet from the same misfilled box while the office waits for a call back. Asking her to hold the next dose until a prescriber has spoken to her is within a dentist's role and does not replace the prescriber's order.",
+        "suggestion": "Add one sentence after 'Call the rheumatologist now': 'Tell her and her son that she should take no more methotrexate until the rheumatologist or the emergency department has advised her.' Option C can stay as it is."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A says 'Waiting for a swab would lose time', but option A prescribes valacyclovir at the same visit, so it does not wait for the swab. The stronger reason A is wrong is that it leaves her on daily methotrexate with no blood count.",
+        "suggestion": "Reword: 'Herpes can cause many sores, but it does not bruise the arms. Treating for herpes leaves her taking methotrexate every day with no blood count.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The closest distractor, B, is ruled out by two claims (folic acid eases mouth sores at the correct weekly dose; it does not undo an overdose) that no quote under ULV-27 supports; the record itself says 'not quoted'. Both claims are correct. A student may also know that leucovorin (folinic acid) is a methotrexate rescue drug and wonder why B is wrong.",
+        "suggestion": "Add a quote on folic acid supplementation and on leucovorin for overdose to the fact record. Optionally add to the explanation: 'The rescue drug is leucovorin, a different form of folate that is given in a hospital.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the longest option by a few characters (63, against 51 to 57 for the others) and is the only one that names methotrexate, the drug the box mentions twice. The student still has to know that the drug is taken weekly, so this does not give the answer away.",
+        "suggestion": "Optional: lengthen B slightly, for example 'Ask her rheumatologist to raise the folic acid that she takes with methotrexate', so that B is the longest option and also names the drug."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says when the son began filling the pill box but not when the sores and bruises began, so the link in time to the dosing error has to be assumed.",
+        "suggestion": "Add the onset to the history or findings, for example 'Sores and bruises began in the past few days'."
+      }
+    ]
+  }
+]
