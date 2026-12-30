@@ -7,7 +7,7 @@ const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opa
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r3)', round: 3 };
 const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
 const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
-const QB2001 = { ...BASE, added: '2026-12-30', checked: null };
+const QB2001 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -4072,7 +4072,7 @@ const items = [
     ex: "The lip has many small red spots, some running together. They are widened surface vessels (telangiectases). Years of these spots with frequent nosebleeds point to hereditary hemorrhagic telangiectasia, so also ask whether a parent has the same problem. The diagnosis matters because abnormal vessels can also form in the lungs and brain. Belly cramps would fit if the spots were brown, as in Peutz-Jeghers syndrome.",
     why: [
       'This fits Peutz-Jeghers syndrome, where bowel polyps cause blockages. Its lip spots are brown, not red.',
-      'This fits sun damage, which leaves the lip pale, dry and scaly, with a blurred border. It does not make separate red spots.',
+      'This fits sun damage, which leaves the lip dry and scaly, with pale or red patches and a blurred border. It does not make many separate red spots.',
       'Correct. Lasting red spots on the lip and frequent nosebleeds are two main signs of hereditary hemorrhagic telangiectasia.',
       'This fits Addison disease, which darkens the skin and mouth with brown pigment. These spots are red.'],
     cue: 'Lasting red lip spots plus frequent nosebleeds: think hereditary hemorrhagic telangiectasia.',
@@ -4139,13 +4139,13 @@ const items = [
       'Keep him cool in hot weather and during active play',
       'Pad his play area, because his bones may break easily'],
     answer: 2,
-    ex: "Few teeth, pointed front teeth, sparse hair and dry skin fit hypohidrotic ectodermal dysplasia. He has too few working sweat glands, so he can't cool himself. His temperature can climb to a life-threatening level in hot weather, so the family needs shade, water and cooling advice today. The referral confirms the diagnosis. Vitamin D is tempting because rickets also delays teeth, but it doesn't make them pointed or thin the hair.",
+    ex: "Few teeth, pointed front teeth, sparse hair and dry skin fit hypohidrotic ectodermal dysplasia. He has too few working sweat glands, so he can't cool himself well. His temperature can climb to a life-threatening level in hot weather, so the family needs shade, water and cooling advice today. The referral confirms the diagnosis. Vitamin D is tempting because rickets also delays teeth, but it doesn't make them pointed or thin the hair.",
     why: [
       'A slow thyroid can delay teeth and dry the skin, but it also slows growth, and it does not make teeth pointed.',
       'Rickets can delay teeth, but it does not explain pointed teeth, sparse hair and skin that stays dry.',
       'Correct. He barely sweats, so heat or exercise can raise his temperature to a dangerous level.',
       'This suits osteogenesis imperfecta, where teeth may be amber and worn. It does not cause pointed teeth or thin hair.'],
-    cue: 'Few pointed teeth, sparse hair and no sweat: ectodermal dysplasia, so warn about heat.',
+    cue: 'Few pointed teeth, sparse hair and little sweat: ectodermal dysplasia, so warn about heat.',
     refs: ['DVC-23', 'RXD-25', 'DVC-22'], cc: 'CC9', fk: 'FK4', cog: 2, diff: 2, concept: 'ectodermal-dysplasia-heat', sec: 'opath-developmental' },
   { ...QB2001, id: 'b-opath-0250', phase: 'plan',
     pbox: { patient: 'Female, 24 years old', cc: '"I keep getting canker sores, so I\'m going gluten-free on Monday."',
@@ -4165,7 +4165,7 @@ const items = [
       'Enamel defects can be the only sign of celiac disease, so a quiet bowel is no reason to skip testing.',
       'Correct. The blood test and any biopsy need her to be eating gluten, so testing is finished before the diet changes.'],
     cue: 'Suspected celiac disease: keep eating gluten until testing is finished.',
-    refs: ['ULV-22', 'ULV-23', 'ULV-6'], cc: 'CC10', fk: 'FK5', cog: 3, diff: 2, concept: 'celiac-test-before-diet', sec: 'opath-ulcer' },
+    refs: ['ULV-22', 'ULV-23', 'ULV-6'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'celiac-test-before-diet', sec: 'opath-ulcer' },
   { ...QB2001, id: 'b-opath-0251', phase: 'plan',
     pbox: { patient: 'Female, 63 years old', cc: '"The gel is helping my gums."',
       hx: ['Gums peeling for 8 months', 'Biopsy last week: a line of IgG and C3 along the basement membrane', 'Clobetasol gel in trays for 5 days', 'No eye, throat or skin complaints'],
