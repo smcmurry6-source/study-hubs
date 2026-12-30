@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-medcx-0230",
+  "key": "A",
+  "sure": [
+   89,
+   90
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "INR measures warfarin's effect and does not reliably detect apixaban, so it can only speak to whether warfarin is still active; the other choices claim too much.",
+   "INR measures warfarin's effect and does not reliably show apixaban, so it can only show whether warfarin is still active, not which list is right."
+  ]
+ },
+ {
+  "id": "b-medcx-0231",
+  "key": "A",
+  "sure": [
+   67,
+   62
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "A visible change noticed over months with a calcium channel blocker on the pharmacy-only list suggests gingival enlargement, though hydroxychloroquine pigmentation is the real rival without the image.",
+   "A change noticed over months fits amlodipine gingival overgrowth, and the note about old decay on tooth 9 suggests a front-teeth photo; hydroxychloroquine palate pigmentation is the main rival."
+  ]
+ },
+ {
+  "id": "b-medcx-0232",
+  "key": "A",
+  "sure": [
+   91,
+   93
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "The clinic needs the bleeding risk of the procedure and whether bleeding can be controlled locally, which only this line gives.",
+   "The clinic needs the bleeding risk of the procedure and whether bleeding can be controlled locally, and this line gives both without presuming to stop the drug."
+  ]
+ },
+ {
+  "id": "b-medcx-0233",
+  "key": "C",
+  "sure": [
+   90,
+   92
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "An INR of 2.4 five weeks after apixaban was ordered to replace warfarin, plus her insisting on her card, means warfarin is still being taken and possibly both drugs.",
+   "An INR of 2.4 five weeks after a switch to apixaban shows she is still taking warfarin while the pharmacy lists apixaban, so she may be on both."
+  ]
+ }
+]

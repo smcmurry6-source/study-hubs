@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · Endodontics, first batch (QB-15-01)
 
-Twelve new endodontics questions in words, 1,876 in all: conflicting pulp tests, a normal radiograph over a dead tooth, a patient on apixaban, one with a pacemaker, one with dementia, and two on reading studies.
+Twelve new endodontics questions in words, 1,880 in all: conflicting pulp tests, a normal radiograph over a dead tooth, a patient on apixaban, one with a pacemaker, one with dementia, and two on reading studies.
 The audit found three that could be guessed, and all were rewritten. 4 helpers. Next in this chain is QB-15-02. [Report](bank/reports/QB-15.md).
+
+### 2026-12-30 · Linked case B (QB-23-B)
+
+One new patient with four questions, 1,868 in all with QB-13-01: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.
+The audit and the last read found two places where one question contradicted or gave help to another, and both were fixed. 11 helpers. No next session was launched: the bank now runs in one chain per subject, and cases C to H wait at the end of the general pathology chain. [Report](bank/reports/QB-23.md).
 
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 
