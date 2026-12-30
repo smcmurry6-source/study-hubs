@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The explanation switches between 'positive', 'catches', 'fail to respond' and 'fail the test' for the same result, which is hard to follow because a positive test here is no response.",
+        "suggestion": "Use 'no response' throughout: 'only about 2 of the 18 teeth that give no response are dead'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem says an unbroken 2 mm filling let saliva in, and C is simply the choice with the thickest filling (2, 3, 4 and 2 mm). A student who has never heard the 3.5 mm figure picks 'thickest' by common sense; B is beaten by C on any threshold, so the fact is never tested.",
+        "suggestion": "Add a reason not to go to the extreme, so that the threshold decides. For example: 'She wants as much cotton over the canals as possible while the filling still seals. How should the 6 mm be divided?' with 1 mm cotton and 5 mm filling, 2 and 4 (key), 3 and 3, and 4 and 2."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'The filling failed because it was too thin, not because it broke' is stated as certain. The figure comes from a small dye-leakage study in extracted teeth, and an unbroken surface does not rule out a gap at the margin.",
+        "suggestion": "Say 'The filling most likely leaked because it was too thin.'"
+      }
+    ]
+  }
+]
