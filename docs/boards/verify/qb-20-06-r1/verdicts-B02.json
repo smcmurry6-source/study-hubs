@@ -1,0 +1,15 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"Option B's why says the dark, matted coat \"brushes away\". Read literally, that suggests it comes off at the chair like a wipeable plaque. Hairy tongue is elongated, retained papillae that shed over days to weeks of brushing (the image's own source case took about three weeks).","suggestion":"Change to: \"A dark, matted coat on top of the tongue is overgrown papillae, and it clears over a few weeks of brushing.\""},
+  {"check":"ambiguity","severity":"low","detail":"The box says \"The rest of the mouth looks normal\", but the photograph shows a dark area beside the molar at the left edge of the picture that could be read as a cavity or a gap. It does not affect the key.","suggestion":"Say \"The cheeks, gums and palate look normal\", or crop the photograph closer to the tongue."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The strongest defense of option B is chronic hyperplastic candidiasis, which is white, does NOT wipe off and shows yeast threads in the surface keratin. The why for B rules out only thrush by wiping. The item is still safe because three nystatin courses, the toddler onset and the soft folds on both cheeks argue against it.","suggestion":"Add to B's why: \"One long-standing form of yeast infection doesn't wipe off, but it would not start in the toddler years as soft folds on both cheeks and ignore three courses of nystatin.\""},
+  {"check":"citation","severity":"low","detail":"No cited fact supports option D's why (severe dysplasia: its microscopic look and its rarity in children).","suggestion":"Attach an epithelial dysplasia or leukoplakia fact record."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The explanation says arthritis limiting the jaw \"would come with pain or noise in the joint\". That is too absolute: degenerative joint disease of the jaw can be painless. The firm reason to reject A is that arthritis does not widen the ligament space.","suggestion":"Change to \"but that usually comes with pain or noise in the joint, and it does not widen the space around the teeth.\""},
+  {"check":"giveaway","severity":"low","detail":"\"Tight\" in option B is the only option wording that pairs directly with a mouth that is \"harder to open wide\", so a student could guess it by word association without using the radiographic finding.","suggestion":"Optional: reword B as \"Smooth, shiny skin that can't be pinched up\"."},
+  {"check":"citation","severity":"low","detail":"FOB-12 (osteosarcoma) is cited but nothing in the options, whys or explanation uses it, while the whys for A (osteoarthritis) and C (psoriasis with pitted nails) have no cited support.","suggestion":"Drop FOB-12, or use it in one line (osteosarcoma widens the space around one or a few teeth, not nearly all), and add sources for the osteoarthritis and psoriasis lines."}
+ ]}
+]

@@ -1,0 +1,247 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says \"she needs an antifungal, not more steroid\". This can read as an order to stop the clobetasol. WRL-14 says the steroid is used together with an antifungal, and the white lines are still there.",
+    "suggestion": "Say \"she needs an antifungal; more steroid alone won't help\"."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item tests a yeast infection caused by a drug. FK5 (immune and host defense) is a loose fit.",
+    "suggestion": "Consider FK7 (microorganisms) or FK8 (drugs)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "\"Which other answer from him would fit it best?\" is awkward: no earlier answer has been given, so \"other\" has nothing to refer to.",
+    "suggestion": "\"Which of these, if he reports it, would fit that disease best?\""
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation leans on genital ulcers that scar, but none of the cited quotes mentions scarring; ULV-30 only supports the genital ulcers.",
+    "suggestion": "Add a quote for scarring genital ulcers in Behcet disease to ULV-30."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choice D is the longest and most detailed one (the event, the timing and the place).",
+    "suggestion": "Trim it: \"A red bump rose where blood was drawn the day before\"."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The printed label \"Clinical photo, soles of the feet\" names the site. With loose teeth in a child, the soles alone point to C, the only choice that involves them, before the photo is read.",
+    "suggestion": "Shorten the label to \"Clinical photo\"."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "At 300 px the soles look yellow with dark creases, but the thickness and roughness that the explanation relies on are hard to see; it can pass for stained or dirty skin.",
+    "suggestion": "Crop to the heel and ball of one foot, or add \"rough to the touch\" to the skin line."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation says that the syndrome usually loosens the baby teeth first, but the history says nothing about the baby teeth or how long the skin has looked like this, and the mother would know both.",
+    "suggestion": "Add one history line, such as \"The skin has looked like this since she was a toddler\"."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue \"No drug, no biopsy\" is absolute, and the plan gives no recheck for a 68-year-old smoker. The why for C itself depends on the coat clearing within a few weeks.",
+    "suggestion": "Add \"recheck in a few weeks\" to the explanation, and soften the cue: \"brush it, then recheck\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for A says that low vitamin B12 \"turns the tongue red and swollen\"; WRL-31 supports only \"can turn\".",
+    "suggestion": "\"can turn the tongue red and swollen\"."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks for a treatment, but choice C (a biopsy) is a test.",
+    "suggestion": "Ask \"What is the best next step for the tongue in the photograph?\""
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why for B (liver disease makes gums and noses bleed) and the claims for C (diabetes swells the gums, with tiredness and weight loss) have no cited fact.",
+    "suggestion": "Attach fact records for both."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choice D is the only one that names two findings, so it is a little more specific than the rest.",
+    "suggestion": "Trim it to \"A urine test for kidney damage\", which matches B and C in form."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem announces the diagnosis (\"an inherited enamel disease\") and then asks what points to it. Common sense gives C: a defect that was there from the first set of teeth sounds inborn. The wrong choices don't compete: B only restates that some permanent teeth come in first, D is about timing and not enamel, and A, the only family clue, rules itself out because \"white flecks on two teeth\" plainly doesn't match her thin, yellow, pitted enamel. No knowledge of amelogenesis imperfecta is needed.",
+    "suggestion": "Turn it around: put \"Her baby teeth looked just the same\" in the history and ask for the most likely cause, with amelogenesis imperfecta, severe fluorosis, celiac disease and a high fever in infancy as the choices (FLU-9 and ULV-23 already support two of them)."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The why for B says that this \"says nothing about the cause\". A choice with no wrong idea behind it is filler.",
+    "suggestion": "Replace B with a choice that points to a real rival cause, such as an illness in infancy or swallowed toothpaste."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for B says that lost blood flow \"makes one deep crater on the palate\" as if always. ULV-19 describes an ulcer or a swelling, and says only \"usually\".",
+    "suggestion": "\"This usually makes one larger, deeper ulcer or a swelling, not ten tiny, shallow sores.\""
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why for A (a delayed allergy starts a day or two later and leaves a wider red area) has no cited fact.",
+    "suggestion": "Attach a fact record on delayed contact allergy in the mouth."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "\"Surface layer\" stands for the whole epithelium in A and C, while B and D use \"surface keratin\" and \"surface cells\" for the top of it. \"Through the whole surface layer\" can be read as only the top cells, which is not what severe dysplasia means.",
+    "suggestion": "Use \"lining (epithelium)\" in A and C: \"A band of lymphocytes just under the epithelium\", \"Dark, crowded cells through the full thickness of the epithelium\"."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"Lichen planus shows on both sides\" and the cue \"Lichen planus comes in pairs\" are stated as absolutes. WRL-11 says \"typically bilateral\", and WRL-13 gives it as a criterion for the diagnosis.",
+    "suggestion": "\"Lichen planus is typically on both sides\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A single red and white patch that has lasted four months also needs a biopsy to rule out dysplasia or cancer. The explanation and cue mention only lupus.",
+    "suggestion": "Add \"The biopsy also rules out precancer and cancer\"."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "CC10 is about choosing diagnostic tools; this item asks the student to weigh a clinical finding.",
+    "suggestion": "CC4 or CC23 fits better."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Choice A can be defended. Crohn disease causes lasting lip swelling and a grooved tongue (STM-26: \"lip swelling, and glossitis with fissuring\"), and the record warns that neither sign alone rules it in or out. Belly cramps and loose stools with those two signs are a real reason to suspect it, and the item's own explanation admits that it \"can even groove the tongue\". Only the lack of other mouth signs, which are not always present, separates A from the key.",
+    "suggestion": "Replace A with a clue to a disease that doesn't groove the tongue, such as \"Itchy hives come up with each swelling\" (allergy), and keep the Crohn point in the explanation. Or add \"Colonoscopy and bowel tests normal last year\" to the history and drop A."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for A doesn't say that Crohn disease can also groove the tongue, although the explanation does.",
+    "suggestion": "Make the two agree if A is kept."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "At 300 px the middle of the tongue looks pebbly and the grooves are short and scattered, so \"many deep grooves, with no lumps\" is not obvious; a student may read it as a cobblestone surface, which also leads to A.",
+    "suggestion": "Use a photo with clearer grooves, or say \"many grooves\" and describe the pebbly surface as normal papillae."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Common sense helps here: a mouth that opens less each year pairs with skin that is \"hard to pinch\", and \"no jaw pain, clicking\" already removes the joint choice. The widened ligament space, the real teaching point, isn't needed.",
+    "suggestion": "Make the radiograph carry the question: ask which disease best explains the even widening around firm teeth, or replace \"hard to pinch\" with \"Shiny, puffy fingers\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"So the mouth can't open\" is overstated; she opens 28 mm.",
+    "suggestion": "\"so the mouth can't open as wide\"."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for B says that Sjogren disease \"does not explain\" light-sensitive eyes. Its dry eyes can be red and light-sensitive, and SGL-4 says that it can affect nerves. The explanation's wording (it doesn't explain them all \"together\") is right; the why line goes further. It also says \"painful\" eyes, while the patient reports only that bright light hurts.",
+    "suggestion": "\"It can swell the parotids and dry the mouth and eyes, but it would rarely cause the weak face, the inflamed eyes and the fever together.\""
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and B are both signs of the same disease (Sjogren), so a student who sees that can cross out both at once.",
+    "suggestion": "Replace one with a result for another disease, such as a positive Lyme antibody test (facial palsy) or a very high white blood cell count."
+   }
+  ]
+ }
+]

@@ -1,0 +1,441 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0304",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C says only 'Swollen lymph nodes on a chest X-ray', while the explanation and its C why depend on nodes at the lung roots (hilar). Without the location, the result is less specific (lymphoma, infection).",
+          "suggestion": "C: 'Swollen lymph nodes at both lung roots on a chest X-ray', and lengthen one distractor so C is not the longest."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why leans on 'she was vaccinated', but the cited SGL-3 says most US cases and outbreaks are in fully vaccinated people. Two painless months is what rules mumps out.",
+          "suggestion": "End B's why at 'two months', or say vaccination makes mumps less likely but does not rule it out."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0310",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key 'It is the only one, on one side' is the only option written as a clause; A, B and D are noun phrases. It also reads awkwardly after 'Which feature of the patch'.",
+          "suggestion": "C: 'Its place on one side only'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box lists ibuprofen. NSAIDs can cause an oral lichenoid drug reaction, which is often on one side, but the explanation goes straight to lupus and never mentions it. The key still holds, since that is not lichen planus either.",
+          "suggestion": "Add one sentence saying a lichen-planus-like drug reaction is also possible and is another reason to biopsy, or replace ibuprofen with acetaminophen."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and memory cue use the white lines fanning out as a clue for lupus, while D's why treats the lines only as a sign of lichen planus. A student who picked D because of the radiating pattern gets no answer.",
+          "suggestion": "Add to D's why: 'Lines that fan out from a red center hint at lupus, but lines alone can't tell the two apart.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0306",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (thyroid ultrasound) has no link to the nose, gums or a vasculitis, so few students will pick it.",
+          "suggestion": "Swap A for a test tied to a real rival diagnosis or another organ, such as an ultrasound scan of the heart."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The Crohn disease statements (explanation and C's why) have no cited record; STM-25 does not mention Crohn disease.",
+          "suggestion": "Cite a Crohn disease record."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (thyroid ultrasound) and D (liver blood test) have almost the same why line ('not one of the usual targets of this disease'), and neither says why a student might pick it. Only C is a real competitor.",
+          "suggestion": "Give each its own reason, e.g. A: 'Weight loss and tiredness can suggest a thyroid problem, but that would not explain the nose or gums'; D: 'Liver disease can make gums bleed, but it does not make them grainy or crust the nose.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue uses 'Strawberry gums', but the explanation never uses or defines that term; it only says 'red, grainy gums'.",
+          "suggestion": "Add to the explanation: 'often called strawberry gingivitis'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "STM-25 supports the key, but no cited fact supports the statement in the explanation and in C's why line that Crohn disease can swell the gums. The statement is correct.",
+          "suggestion": "Cite a fact record on oral Crohn disease if one exists."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A gives no timing. Pathergy is a papule or pustule 24 to 48 hours after the needle (ULV-30); a bump that came up at once could be a small bruise or skin irritation.",
+          "suggestion": "A: 'A red bump came up a day after a blood draw, at that spot'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The three-week cycle of cyclic neutropenia, which B's why and the explanation rest on, is not in any cited record. ULV-6 only lists the disease.",
+          "suggestion": "Cite a record that states the roughly 21-day cycle with fever and mouth ulcers."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0308",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why (repeated low counts, fevers, mouth ulcers) and C's 'Its skin sign is a rash' are not supported by the cited records. ULV-7 is about PFAPA and only names cyclic neutropenia as an exclusion; FOB-13 says nothing about skin.",
+          "suggestion": "Cite a cyclic neutropenia record in place of ULV-7, and add a source for the skin signs of Langerhans cell histiocytosis."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photo is small (about 500 px wide). The yellow color over the heels and balls of the feet is clear, but the thickness and roughness are subtle at phone size and the dark creases can look like dirt.",
+          "suggestion": "Add a neutral finding such as 'The skin in the photograph has been like this since she was a toddler'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0301",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why (too much thyroid hormone thins bone but does not make round holes) has no cited record.",
+          "suggestion": "Add a source or leave as standard teaching, marked so."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and C's why line treat washed-out bone and lost lamina dura as constant in hyperparathyroidism ('her bone would look washed out overall', 'wipes out the white lines'). These changes are common clues but can be absent, and FOB-7 says only that they 'may also be seen'. C is still the weaker answer because it does not explain the infections and fits the anemia less well.",
+          "suggestion": "Use 'usually' or 'often' in both places, and lean on the infections and anemia as well."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A (overactive thyroid) is weak: nothing in the box points to it, and it repeats C's wording ('An overactive ... gland').",
+          "suggestion": "Replace A with a closer lab result, e.g. 'A high level of rheumatoid factor' or 'A very high white blood cell count', with a matching why line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0307",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the photo the grooves are real but moderate, and the enlarged papillae and side edges look pebbly. A student could read that as the cobblestone look of Crohn disease and pick A.",
+          "suggestion": "Add to A's why that the small bumps in the photo are normal tongue papillae and that Crohn lumps are found on the cheeks and in the folds beside the gums."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The mouth signs of Crohn disease (A) and the course of hereditary angioedema (B) are not in the cited records; DVC-37 only says Crohn disease can swell a lip.",
+          "suggestion": "Cite a record for each."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0305",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'She needs an antifungal, not a stronger steroid': clobetasol is already in the most potent class of topical steroids, so there is no real step up.",
+          "suggestion": "Change to 'not more steroid'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Type 2 diabetes also favors Candida, and the stem asks for proof that the gel is the cause. The explanation never mentions the diabetes.",
+          "suggestion": "Add: 'Her diabetes adds to the risk, but the timing points to the gel.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C, 'A raw spot where one was before', assumes earlier raw spots that the box never mentions.",
+          "suggestion": "Add earlier raw spots to the history, or change C to 'A raw spot among the white lines'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Option D says 'A raw spot where one was before', but the box never records a raw spot. It gives only burning, and white lines 'as before'. The option refers to a finding the student was never given, and 'where one was before' also labels it as the old disease returning, so it is easier to rule out than it should be.",
+          "suggestion": "Add the earlier finding to the history, e.g. 'Raw spots on both cheeks healed by week two', and keep D; or change D to 'A new raw spot on one cheek' and adjust its why line."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Type 2 diabetes is also a risk factor for oral candidiasis, and the box doesn't say how well it is controlled. The stem asks for proof that 'the gel itself' is to blame, and neither the explanation nor the why lines deal with the diabetes. The timing still makes B the best answer.",
+          "suggestion": "Add 'well controlled' (or a recent A1C) to the diabetes line, or add a sentence saying diabetes can add to the risk but the timing points to the gel."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'She needs an antifungal, not a stronger steroid' as if thrush had been found. The flecks are hypothetical in the stem, and her recorded findings are only white lines. Clobetasol is also already in the most potent class, so 'a stronger steroid' is not a realistic alternative.",
+          "suggestion": "Reword: 'If they are there, she needs an antifungal, not more steroid.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0309",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Has lived in the same town all her life' raises lifelong high-fluoride water, which could pit all the permanent teeth, but no fluoride level is given. The explanation's 'not to one event' does not answer a lifelong exposure. B is still the best answer.",
+          "suggestion": "Add 'Town water has 0.7 mg/L fluoride' to the history, or say in the explanation that fluorosis affects baby teeth far less than permanent teeth."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The chief complaint 'They always have been' already half says that the baby teeth were the same, which hints at B.",
+          "suggestion": "Change it to 'My teeth are yellow and rough, and I hate it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0303",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C's why rules out allergy partly because the sores started two days later on one side. That reasoning is wrong: a delayed (type IV) contact reaction to a topical anesthetic typically starts one to three days later and stays where the gel touched. The key still holds because of the look (separate pinhead ulcers in a cluster), not the timing.",
+          "suggestion": "C's why: 'An allergy to a numbing gel can start a day or two later, but it leaves a wider red, sore area where the gel touched, not a tight cluster of pinhead ulcers.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "About ten pinhead ulcers, some joined, is also the textbook look of herpetiform canker sores. The explanation and A's why rely on site alone and never name this look-alike.",
+          "suggestion": "Add to A's why: 'One kind of canker sore also comes as many tiny ulcers, but it too favors loose lining.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D all blame the needle or the numbing medicine; the key is the only option that does not, so it stands out.",
+          "suggestion": "Reword A to 'Canker sores set off by stress'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0313",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B's why says the dark, matted coat \"brushes away\". Read literally, that suggests it comes off at the chair like a wipeable plaque. Hairy tongue is elongated, retained papillae that shed over days to weeks of brushing (the image's own source case took about three weeks).",
+          "suggestion": "Change to: \"A dark, matted coat on top of the tongue is overgrown papillae, and it clears over a few weeks of brushing.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says \"The rest of the mouth looks normal\", but the photograph shows a dark area beside the molar at the left edge of the picture that could be read as a cavity or a gap. It does not affect the key.",
+          "suggestion": "Say \"The cheeks, gums and palate look normal\", or crop the photograph closer to the tongue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0312",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The strongest defense of option B is chronic hyperplastic candidiasis, which is white, does NOT wipe off and shows yeast threads in the surface keratin. The why for B rules out only thrush by wiping. The item is still safe because three nystatin courses, the toddler onset and the soft folds on both cheeks argue against it.",
+          "suggestion": "Add to B's why: \"One long-standing form of yeast infection doesn't wipe off, but it would not start in the toddler years as soft folds on both cheeks and ignore three courses of nystatin.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports option D's why (severe dysplasia: its microscopic look and its rarity in children).",
+          "suggestion": "Attach an epithelial dysplasia or leukoplakia fact record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0311",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says arthritis limiting the jaw \"would come with pain or noise in the joint\". That is too absolute: degenerative joint disease of the jaw can be painless. The firm reason to reject A is that arthritis does not widen the ligament space.",
+          "suggestion": "Change to \"but that usually comes with pain or noise in the joint, and it does not widen the space around the teeth.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Tight\" in option B is the only option wording that pairs directly with a mouth that is \"harder to open wide\", so a student could guess it by word association without using the radiographic finding.",
+          "suggestion": "Optional: reword B as \"Smooth, shiny skin that can't be pinched up\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "FOB-12 (osteosarcoma) is cited but nothing in the options, whys or explanation uses it, while the whys for A (osteoarthritis) and C (psoriasis with pitted nails) have no cited support.",
+          "suggestion": "Drop FOB-12, or use it in one line (osteosarcoma widens the space around one or a few teeth, not nearly all), and add sources for the osteoarthritis and psoriasis lines."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says arthritis limiting the jaw 'would come with pain or noise in the joint'. That is too absolute, because joint disease can limit opening with little pain or noise. The ligament-space finding is what rules B out.",
+          "suggestion": "Change to 'would usually come with pain or noise in the joint'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C's why line says only that psoriasis does not widen the ligament space. Psoriatic arthritis can affect the jaw joint and limit opening, which is the best case for C, and the line doesn't mention it.",
+          "suggestion": "Add: 'Its arthritis can stiffen the jaw joint, but it does not widen the ligament space.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "FOB-12 (osteosarcoma) is cited, but nothing in the options, explanation or why lines uses it. The claims about osteoarthritis and psoriasis have no cited fact.",
+          "suggestion": "Drop FOB-12, or use it in one sentence: widening around one or two teeth raises concern for osteosarcoma, while even widening around many teeth fits systemic sclerosis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
