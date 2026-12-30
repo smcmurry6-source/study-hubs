@@ -5208,7 +5208,7 @@
    "id": "RM-7",
    "status": "verified",
    "risk": "medium",
-   "claim": "Respondeat superior (\"let the master answer\") is a form of vicarious liability: an employer, or a supervising practitioner, can be held liable for the negligent acts of employees or subordinates done within the scope of their employment. A dentist-employer can therefore be liable for a hygienist's or assistant's negligence in the course of their work,.",
+   "claim": "Respondeat superior (\"let the master answer\") is a form of vicarious liability: an employer, or a supervising practitioner, can be held liable for the negligent acts of employees or subordinates done within the scope of their employment. A dentist-employer can therefore be liable for a hygienist's or assistant's negligence in the course of their work.",
    "conditions": "J Law Med Ethics 2025 (a U.S./Canadian review; the doctrine is general tort law). The dental application is ours by direct analogy. Acts outside the scope of employment are not covered. The employee remains personally liable too: not stated by this source, so don't key \"only the employer is liable\" either way from it.",
    "cites": [
     {
@@ -5229,7 +5229,10 @@
     "prof"
    ],
    "topic": "malpractice",
-   "recorded": "2026-12-11"
+   "recorded": "2026-12-11",
+   "errata": [
+    "2026-12-30: stray comma removed."
+   ]
   },
   {
    "id": "RM-8",
@@ -5801,8 +5804,8 @@
    "id": "PM-1",
    "status": "verified",
    "risk": "medium",
-   "claim": "Supervision levels for allied dental personnel: direct supervision means the dentist is present throughout the procedure (and may evaluate the patient before, during and after it); indirect supervision means the dentist is on site and available during the procedure; general supervision means the dentist has authorized the procedure but need not be present. The 2025 statement also defines remote supervision (certain tasks without direct or indirect supervision, using video links, telehealth or similar) and public health supervision (community programs with general oversight from a dentist who need not be on site). Which duties may be delegated, and at which level, is set by each state's dental practice act and board rules.",
-   "conditions": "FDI World Dental Federation policy statement (2025), an international professional body; U.S. state practice acts define these terms in their own words (e.g., under indirect supervision some states add that the dentist authorizes the procedure and examines the patient). Key only the core distinction (present in the room throughout vs in the office vs not present). Never key which duty a state allows at which level.",
+   "claim": "Supervision levels for allied dental personnel: direct supervision means the dentist is present throughout the procedure (and may evaluate the patient before, during and after it); indirect supervision means the dentist is on site and available during the procedure; general supervision means the dentist has authorized the procedure but need not be present. The 2025 statement also defines remote supervision (certain tasks without direct or indirect supervision, using video links, telehealth or similar) and public health supervision (community programs with general oversight from a dentist who need not be on site). AAPD's 2017 legal column prints a U.S. set in which general supervision also means the dentist need not be in the office but has diagnosed the condition, planned the treatment and authorized the procedure; it adds personal supervision (the dentist is operating and the staff member assists at the same time), and it separates direct from indirect by whether the dentist evaluates the work before the patient is dismissed. Which duties may be delegated, and at which level, is set by each state's dental practice act and board rules.",
+   "conditions": "FDI World Dental Federation policy statement (2025), an international professional body; U.S. state practice acts define these terms in their own words (e.g., under indirect supervision some states add that the dentist authorizes the procedure and examines the patient). FDI and the AAPD column split direct from indirect differently, so a stem that keys either must name whose definition it uses; general supervision (authorized, not on site) is the same in both and needs no name. Never key which duty a state allows at which level.",
    "stem_names": [
     "FDI"
    ],
@@ -5836,6 +5839,21 @@
      "src": "fdi-supervision-2025",
      "loc": "Definitions",
      "quote": "dental services provided by licensed health professionals in community programmes with general oversight from a dentist who is not required to be on-site"
+    },
+    {
+     "src": "aapd-supervision-2017",
+     "loc": "General Supervision",
+     "quote": "is not required to be in the dental office or treatment facility when procedures are provided, but has personally diagnosed and treatment planned the condition to be treated, has personally authorized the procedures"
+    },
+    {
+     "src": "aapd-supervision-2017",
+     "loc": "Personal Supervision",
+     "quote": "personally operating on a patient and authorizes the allied dental personnel to aid treatment by concurrently performing a supportive procedure"
+    },
+    {
+     "src": "aapd-supervision-2017",
+     "loc": "Direct Supervision",
+     "quote": "evaluates their performance before dismissal of the patient"
     }
    ],
    "see": [
@@ -5847,7 +5865,8 @@
    "topic": "supervision",
    "recorded": "2026-12-11",
    "errata": [
-    "2026-12-29: added the remote and public health supervision definitions, which the claim had left out."
+    "2026-12-29: added the remote and public health supervision definitions, which the claim had left out.",
+    "2026-12-30: added the U.S. definitions printed in AAPD's 2017 legal column, which agree with FDI on general supervision and differ on direct and indirect."
    ]
   },
   {

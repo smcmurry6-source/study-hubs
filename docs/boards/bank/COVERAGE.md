@@ -87,47 +87,48 @@ and [test specifications](https://jcnde.ada.org/-/media/project/ada-organization
 
 | Component | Passed | Share now | Exam | To add | At 2,500 |
 |---|---:|---:|---:|---:|---:|
-| Diagnosis and Treatment Planning, CC1-15 | 585 | 33.5% | 36.2% | 320 | 36.2% |
-| Oral Health Management, CC16-38 | 890 | 50.9% | 42.0% | 208 | 43.9% |
-| Practice and Profession, CC39-56 | 273 | 15.6% | 21.8% | 224 | 19.9% |
+| Diagnosis and Treatment Planning, CC1-15 | 537 | 30.7% | 36.2% | 320 | 34.3% |
+| Oral Health Management, CC16-38 | 933 | 53.4% | 42.0% | 208 | 45.6% |
+| Practice and Profession, CC39-56 | 278 | 15.9% | 21.8% | 224 | 20.1% |
 
 | Foundation knowledge | Passed | Share now | Exam | To add | At 2,500 |
 |---|---:|---:|---:|---:|---:|
-| FK1 Structure and function | 380 | 21.7% | 12.2% | 45 | 17.0% |
-| FK2 Physics and chemistry of biology | 29 | 1.7% | 6.8% | 80 | 4.4% |
-| FK3 Technologies and materials | 194 | 11.1% | 8.0% | 47 | 9.6% |
-| FK4 Genetic and developmental | 73 | 4.2% | 10.6% | 100 | 6.9% |
-| FK5 Host defense | 92 | 5.3% | 9.0% | 85 | 7.1% |
-| FK6 Pathology | 359 | 20.5% | 11.8% | 48 | 16.3% |
-| FK7 Microorganisms | 169 | 9.7% | 10.6% | 57 | 9.0% |
-| FK8 Pharmacology | 195 | 11.2% | 10.6% | 80 | 11.0% |
-| FK9 Behavior, ethics, law | 166 | 9.5% | 10.6% | 105 | 10.8% |
-| FK10 Research and informatics | 91 | 5.2% | 9.8% | 105 | 7.8% |
+| FK1 Structure and function | 319 | 18.2% | 12.2% | 45 | 14.6% |
+| FK2 Physics and chemistry of biology | 34 | 1.9% | 6.8% | 80 | 4.6% |
+| FK3 Technologies and materials | 211 | 12.1% | 8.0% | 47 | 10.3% |
+| FK4 Genetic and developmental | 49 | 2.8% | 10.6% | 100 | 6.0% |
+| FK5 Host defense | 87 | 5.0% | 9.0% | 85 | 6.9% |
+| FK6 Pathology | 383 | 21.9% | 11.8% | 48 | 17.2% |
+| FK7 Microorganisms | 194 | 11.1% | 10.6% | 57 | 10.0% |
+| FK8 Pharmacology | 208 | 11.9% | 10.6% | 80 | 11.5% |
+| FK9 Behavior, ethics, law | 163 | 9.3% | 10.6% | 105 | 10.7% |
+| FK10 Research and informatics | 100 | 5.7% | 9.8% | 105 | 8.2% |
 
 FK1 and FK6 stay over because nothing good comes out. The practice exam already balances the three components on each paper.
 The map can fill these splits within each unit's number, checked on December 30, 2026. Picking by score alone won't: it gives about 60 FK1 and 70 FK6.
 
-**By reading, the bank looks a little different.** The tags above are what the exam builder uses. Reading each question for the topic map put
-more in FK2 (86 against 29) and fewer in FK1 (300 against 380), and more in Diagnosis (682 against 585) and fewer in Oral Health
-Management (767 against 890). The same areas are short either way ([report](reports/QB-04.md#tags-and-reading-disagree)).
+**The tags were corrected on December 30, 2026** ([QB-05](reports/QB-05.md#tags)): 461 on 405 questions, each because a second
+reader, shown both tags and not told which was in use, picked the other one and called it clear. "To add" didn't move: it comes from the
+topic map. By reading, more still sits in FK2 (86 against 34) and Diagnosis (682 against 537) than the tags say, because many questions
+could fairly take either. FK2, FK4, FK5 and FK10 stay the short areas either way, and FK4 is shorter than it looked (49, not 73).
 
 **Thin clinical tasks.** Floors for the whole bank. They are our judgment: JCNDE doesn't publish a weight for each task. "By reading" is what
 QB-04 found each question to be about, whatever its tag says.
 
 | CC | Decision | By tag | By reading | At least | Open slots | Written in |
 |---|---|---:|---:|---:|---:|---|
-| 2 | Find the patient's main concern | 0 | 12 | 12 | 13 | medcx, endo, case A |
+| 2 | Find the patient's main concern | 1 | 12 | 12 | 13 | medcx, endo, case A |
 | 11 | Reconcile conflicting history and records | 0 | 9 | 12 | 18 | gpath, pharm, medcx, case B |
 | 12 | Choose and sequence a complete plan | 0 | 12 | 20 | 26 | pros, endo, case C |
-| 14 | Take culture and special needs into account | 29 | 0 | 15 | 27 | prof, pharm, anes, anat |
-| 16 | Prevent and manage a medical emergency | 2 | 43 | 20 | 26 | medcx, anes, physio |
-| 39 | Judge a new trend or technology | 1 | 0 | 8 | 9 | pharm, rad, oper |
-| 42 | Know your scope and refer | 6 | 9 | 20 | 23 | endo, opath, oms |
-| 43 | Choose equipment and technology | 11 | 5 | 12 | 15 | prof, endo, pharm |
+| 14 | Take culture and special needs into account | 4 | 0 | 15 | 27 | prof, pharm, anes, anat |
+| 16 | Prevent and manage a medical emergency | 32 | 43 | 20 | 26 | medcx, anes, physio |
+| 39 | Judge a new trend or technology | 0 | 0 | 8 | 9 | pharm, rad, oper |
+| 42 | Know your scope and refer | 4 | 9 | 20 | 23 | endo, opath, oms |
+| 43 | Choose equipment and technology | 0 | 5 | 12 | 15 | prof, endo, pharm |
 | 48 | Plan for a disaster or interruption | 0 | 0 | 7 | 7 | infect, prof |
-| 49 | Supervise the dental team | 2 | 2 | 8 | 7 | prof, anes |
+| 49 | Supervise the dental team | 1 | 2 | 8 | 7 | prof, anes |
 | 50 | Assess your own skills | 0 | 1 | 10 | 13 | prof, endo |
-| 55 | Improve quality | 4 | 11 | 10 | 12 | prof, rad |
+| 55 | Improve quality | 6 | 11 | 10 | 12 | prof, rad |
 
 Count the floor by reading. CC16 is well covered: 43 questions already manage an emergency under other tags, so write only the
 emergencies the map lists as untested. A complaint printed in a patient box doesn't show that finding it was tested.

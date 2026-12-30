@@ -1,0 +1,206 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and the why lines for C and D say only that the wrong pair leaves something out. They never say why root development and bone cover matter: together they indicate how soon tooth 20 will erupt, and so how long space must be managed.",
+    "suggestion": "Add one clause: 'Together they suggest how soon tooth 20 will erupt and how long the space must be held.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is a sensible clinical pair, since crown angulation is relevant to eruption path. It is wrong only because the stem asks for the AAPD's list, but its why line argues only that angulation does not show root maturity.",
+    "suggestion": "In why D, say that angulation can matter clinically but is not one of the AAPD's listed space-maintenance factors."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The shared box gives the chief complaint a duration of 'three months' while the extraction was eight months ago; what has lasted three months is unclear.",
+    "suggestion": "Say what the duration refers to, or change it to match the history."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item is recall of two entries in a guideline list, not cognitive level 2.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B share 'Regain 2 mm' and differ only in retention, and 'without retention' in B reads as an obvious error, so the choice falls to A easily.",
+    "suggestion": "Reword B to something less self-defeating, e.g. 'Regain 2 mm, then recheck the space in a year'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "OSP-8 says a diagnostic analysis with records comes before any space-regaining decision. The stem does not say records were reviewed; only the explanation adds it.",
+    "suggestion": "Add 'After orthodontic records are reviewed,' to the stem."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In sequence, the stem considers a space maintainer right after R02 established that the space must first be regained, and does not say the space has been recovered.",
+    "suggestion": "Start the stem with 'After the space is regained, ...'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item is pure classification recall and does not use the patient box.",
+    "suggestion": "Acceptable as a level 1 item; optionally ask which listed appliance is fixed and bilateral for her lower arch."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C is weak: few students would think varnish can seal a loose band.",
+    "suggestion": "Use a more tempting error, e.g. 'Leave it in place, and recheck the band at the next recall'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say that the 2 mm was regained before this passive appliance was placed, which R02 made a requirement.",
+    "suggestion": "Write 'After the space is regained, a band-and-loop space maintainer is cemented on tooth 19.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem asks which step is LEAST appropriate 'for managing or monitoring the airway'. No option is a monitoring step, and B (restricting neck motion) protects the spine rather than managing the airway. Read literally, B can be defended as the step that least serves the airway, although the item means to ask which step should be avoided.",
+    "suggestion": "Reword: 'During airway management in the primary survey, which step is LEAST appropriate for this patient?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The reason for the key is circular: 'the nasal route is avoided' because the midface is unstable. The explanation never says what the danger is.",
+    "suggestion": "Add the reason: a tube passed blindly through a disrupted midface can enter a false passage or, with a skull base fracture, the cranial cavity. Cite a source for it, since MFX-2 notes this is not quoted."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is '-'.",
+    "suggestion": "Set a phase (tx), or confirm that blank is allowed."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation infers right facial nerve weakness from the forehead but does not say why the forehead matters: a central lesion such as a stroke spares it, so this pattern points to the nerve itself near the mass.",
+    "suggestion": "Add one short sentence on forehead involvement meaning a peripheral facial nerve lesion."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Suggests that his mass is malignant' slightly presupposes malignancy.",
+    "suggestion": "Use 'Which finding raises the most concern for malignancy?'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says a normal cold response and no percussion tenderness 'excludes' tooth 31. These tests make irreversible pulpitis unlikely but are not absolute.",
+    "suggestion": "Change 'which excludes it as the source' to 'which makes it an unlikely source'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Her ibuprofen 400 mg every 6 hours is giving little relief, but the key and explanation say only 'analgesia' or 'suitable analgesia', so the student does not learn what to change.",
+    "suggestion": "Add to the explanation that acetaminophen can be combined with the ibuprofen if she has no contraindication, with a supporting citation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not mention that a zinc oxide eugenol dressing does not resorb and must be changed or removed at follow-up.",
+    "suggestion": "Add 'recheck in a day or two to change or remove the dressing', with a supporting citation."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The conditions on DSO-5 say to name the Ghosh 2022 scoping review when an item keys the antibiotic stance. The explanation states the position without attribution.",
+    "suggestion": "Begin the explanation with 'A 2022 scoping review judged antibiotics inappropriate for dry socket without signs of infection...'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that withholds an antibiotic, which a test-wise student may choose on stewardship grounds alone.",
+    "suggestion": "Optional: replace one antibiotic option with a non-antibiotic wrong response, such as deferring the decision to a culture of the socket."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option with a drug concentration and the only one with a two-part regimen before and after surgery. The three distractors are single postoperative home-care measures, so B stands out as the studied intervention without knowledge of the evidence.",
+    "suggestion": "Make the options parallel, e.g. 'Chlorhexidine rinses before surgery and from 24 hours after' against 'Hydrogen peroxide rinses before surgery and from 24 hours after', and move 0.12% to the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B does not say how the chlorhexidine is used, while C and D say 'rinses'. The evidence covers a 0.12% or 0.2% rinse and a 0.2% socket gel, and direct socket irrigation carries a safety warning (DSO-5).",
+    "suggestion": "Add 'rinse' to B."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why B present 0.2% gel in the socket with no caution, although the set's own record DSO-5 links intra-alveolar chlorhexidine to two fatal hypersensitivity reactions.",
+    "suggestion": "Remove the gel from the explanation, or add a short caution and cite DSO-5."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is weak: ice is well known as a swelling measure and few students would link it to dry socket.",
+    "suggestion": "Replace it with a preventive measure students confuse with this one, e.g. a longer period of gauze pressure."
+   }
+  ]
+ }
+]

@@ -1,0 +1,42 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+{"check":"distractor","severity":"medium","detail":"B and D both say that a single implant crown also crowns teeth 29 and 31. Nobody who knows what an implant is would believe that, so both drop out without any knowledge of the evidence and the item is really a two-option choice between A and C. The neighbor half of the 2x2 tests nothing.","suggestion":"Give B and D a neighbor claim students really hold, e.g. B 'Survival is high for the implant crown only, and the bridge protects teeth 29 and 31 by covering them'; D 'Survival is high for both, and the bridge protects teeth 29 and 31 by covering them'; A and C then end '...and the bridge removes sound structure from teeth 29 and 31'. Rewrite the why lines for B and D to say sound, unrestored teeth gain nothing from full coverage and lose a large share of the crown."},
+{"check":"style","severity":"low","detail":"'only the bridge crowns teeth 29 and 31' (A, C) misreads at first as the noun 'bridge crowns'.","suggestion":"Use 'only the bridge puts crowns on teeth 29 and 31' if the wording stays."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"IMP-4's own conditions say the AAOMR advised against cross-sectional images when the clinical exam and conventional films already show adequate bone and the boundaries. This box (ridge clinically wide, canal about 13 mm below the crest) comes close to that exception and the explanation does not mention it. D is still the only defensible option, because no option offers 'no further imaging'.","suggestion":"Add one sentence to the explanation: the guidance leaves room to skip cross-sectional imaging when the exam and conventional films clearly show enough bone; here the panoramic distance is only an estimate and does not show ridge width."},
+{"check":"giveaway","severity":"low","detail":"Only D repeats the stem's exact phrase 'the implant site'; A says 'the site', B 'the jaws', C 'the mandible'.","suggestion":"Make the regions match, e.g. C 'Medical multislice CT of the site' and D 'Cone-beam CT of the site'."},
+{"check":"style","severity":"low","detail":"The why line for A says two-dimensional views 'confuse the stages too', which depends on having read B's line first.","suggestion":"Drop 'too' so the line stands alone."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"13 - 2 = 11 mm assumes the implant platform sits level with the crest; a subcrestal placement would shorten the answer.","suggestion":"Add 'placed level with the crest' to the stem."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The stem says 'his diabetes', but the pooled analyses cited are not split by glycemic control, and his type 2 diabetes is well controlled (HbA1c 6.6%). The explanation never says that the pooled figures may not describe him.","suggestion":"Add to the explanation that these are pooled observational results not separated by control, and that his HbA1c is 6.6%; or change the stem to 'about smoking and diabetes'."},
+{"check":"rationale","severity":"low","detail":"The why line for C gives only the 2013 null result. The option turns on the word 'consistently', and the 2022 analysis did find more failures with diabetes.","suggestion":"Write: 'Smoking does, but diabetes does not do so consistently: a 2013 analysis found no significant effect and a 2022 one found more failures.'"},
+{"check":"tags","severity":"low","detail":"Recalling what the meta-analyses found is comprehension, not application; nothing in the box has to be used.","suggestion":"Set the cognitive level to 2."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"B says the crown is 'less likely to work loose'. A cemented crown can also come loose by losing cement retention, so a careful student can partly defend B, while the why line answers only for screw loosening.","suggestion":"Reword B to name the mechanism, e.g. 'Screw-retained, for a lower risk of screw loosening'."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"CVO-6 defines tidal volume and dead space but does not state that fast, shallow breathing lowers alveolar ventilation; the key rests on arithmetic from the definition. CVO-5 (ventilation-perfusion matching) supports nothing in the item.","suggestion":"Drop CVO-5 and, if possible, cite a source for alveolar ventilation = (tidal volume - dead space) x rate."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"style","severity":"low","detail":"The stem uses curly apostrophes (son’s, father’s) where the rest of the batch uses straight ones.","suggestion":"Use straight apostrophes."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The why line for B rejects remodeling only on bleeding and depth. It leaves out the most direct reason: 3 mm of bone lost since a baseline taken at crown placement, which is more than initial remodeling explains.","suggestion":"Add: 'and 3 mm of loss after the crown was placed is beyond initial remodeling.'"},
+{"check":"style","severity":"low","detail":"The shared box gives 'BP 130/78' with no unit; the other case set gives mm Hg.","suggestion":"Write 'BP 130/78 mm Hg'."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+{"check":"current","severity":"low","detail":"The stem calls it 'the ADA/FDA radiograph selection guide' with no year. The cited record is the 2012 edition, and ADA imaging guidance has been revised separately since, so an undated stem will age badly.","suggestion":"Write 'the 2012 ADA/FDA radiograph selection guide' in the stem, and check for newer ADA selection guidance before release."},
+{"check":"giveaway","severity":"low","detail":"A is the only option with a schedule or a number, and 'fixed' marks it as the odd one out. B, C and D all describe images chosen for a finding.","suggestion":"Drop 'fixed' ('A full-mouth series every 3 years as her recall routine'), or give one consistent option a timing phrase, e.g. 'Bitewing images when her exam suggests crestal change'."},
+{"check":"distractor","severity":"low","detail":"C and D overlap: both are images of tooth 3, and a periapical image is how D would be done.","suggestion":"Change D to something separate that the guide names, e.g. 'Images to look for calculus deposits and root shape at sites with disease'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"Tooth 3 is given as CAL 4 mm with a Class II buccal furcation. The buccal furcation entrance of a maxillary first molar lies about 4 mm from the CEJ, so 4 mm of attachment loss barely reaches it and hardly fits a Class II involvement.","suggestion":"Change the box to a consistent set, e.g. probing depth 5 mm, recession 1 mm, CAL 6 mm."},
+{"check":"rationale","severity":"low","detail":"The explanation names A as the tempting wrong answer, but B is the closer distractor: it differs from the key only in 'as they stood at diagnosis' versus 'as they stand at each review'.","suggestion":"Say that B is tempting because it has the right factors but freezes the prognosis at diagnosis."},
+{"check":"style","severity":"low","detail":"'her grade' in A is not explained in the stem or box.","suggestion":"Write 'her periodontitis grade'."}
+]}
+]

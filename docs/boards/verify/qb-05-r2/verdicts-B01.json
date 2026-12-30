@@ -1,0 +1,194 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key can be picked without knowing the ADA position. C is the longest option and the only one that integrates several factors; A, B and D each carry a restricting word ('one', 'alone', 'alone'), and B and D are mirror images that cancel each other. The box line 'Oncology team available for consultation' then points straight at C's 'weighed with oncology'.",
+        "suggestion": "Delete the box line 'Oncology team available for consultation'. Replace B or D with a non-absolute, plausible plan (for example 'His stage of treatment, deferring the extraction until chemotherapy ends') with its own why line, and trim C to about the length of the others."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'weighed with oncology and his overall health' is awkward: it reads as if the counts are weighed against oncology.",
+        "suggestion": "'His current blood counts and overall health, reviewed with oncology'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item asks for a recalled ADA recommendation; cognitive level 3 is high for that.",
+        "suggestion": "Tag cognitive level 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Which result falls below' is singular, which sits awkwardly with 'Both results' and 'Neither result'.",
+        "suggestion": "'Which of his results, if any, are below that guide's cutoffs for going ahead?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The key is right, but the explanation gives the kidney as the only reason to avoid ibuprofen and presents acetaminophen with no caution for this patient. In the same case he is thrombocytopenic (68,000 then 82,000/mm³) after an extraction, a second strong reason to avoid NSAIDs because they impair platelet function; and he is neutropenic (ANC 900/mm³), where scheduled acetaminophen can mask a fever that would need urgent care. A student could take away that ibuprofen would be fine if his eGFR were normal.",
+        "suggestion": "Keep the key. Add a sentence or two with a supporting fact record: 'His low platelets are a second reason to avoid NSAIDs. Because his ANC is low, he should check his temperature before each dose and call oncology for any fever, which acetaminophen can hide.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only option with no NSAID and the only one with a safety qualifier ('within his total daily limit').",
+        "suggestion": "Drop the qualifier from D and leave it in the why line, or give A a parallel one."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The KDIGO Table 31 quote stops at the word 'Acetaminophen', so it doesn't show the 'potential non-nephrotoxic alternative' wording the explanation relies on. The explanation's 'with its dose checked against his other medicines' also reads as if KDIGO says it.",
+        "suggestion": "Extend the quote to include the alternative column, and make the dose check its own sentence."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only option about structure and the only one with an absolute ('all'); A, B and C are all about effects, so it stands out.",
+        "suggestion": "Make one accurate option structural too, such as 'They are unstable and react with nearby molecules'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box does no work: the question is pure recall about free radicals and the age, retainer, allergies and bleeding are never used.",
+        "suggestion": "Run it as a stand-alone stem, or cut the box to the research finding."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recall of a definition tagged cognitive level 2 and phase dx, though nothing is diagnosed.",
+        "suggestion": "Cognitive level 1; phase '-'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B describes an anterior superior alveolar injection by its site while A, C and D are named by nerve, so the options aren't parallel.",
+        "suggestion": "'Anterior superior alveolar injection at the canine', keeping the why line."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the only hedged option ('can touch'); A, B and D are flat statements.",
+        "suggestion": "Hedge one distractor as well, for example 'It can lie under the buccal flap, lateral to the roots'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'22-year-old female' doesn't match the 'Female, 22 years old' form used in the other boxes, and blood pressure and pulse are under History rather than Current Findings.",
+        "suggestion": "Use the standard form and move the vital signs to Current Findings."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue brings in 'survival', which the explanation and options never mention, and labels the 75% and 85% only as 'strict' and 'loose' without saying they are for primary treatment.",
+        "suggestion": "'Ng et al.: primary about 75% strict, 85% loose; retreatment about 77%.' Drop survival or explain it."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B is not a real misconception: a low success rate would never stop a figure from being pooled.",
+        "suggestion": "'Retreatment success is about half of primary success', or a claim that no strict-criteria figure was reported."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Box details don't affect the answer, and clinical findings (tooth 14 necrosis and lesion, tooth 30 persistent lesion) are listed under History. The patient is choosing treatment, yet the phase tag is fu.",
+        "suggestion": "Move the findings to Current Findings; consider phase plan."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says what to do with the finding: the pulp still has working fibers, so it isn't fully necrotic and needs local anesthetic before going on. Without that, the box can look like a model for entering a pulp unanesthetized.",
+        "suggestion": "Add: 'A negative cold test doesn't prove the whole pulp is dead; anesthetize before continuing.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The rule is a CDC recommendation, but the stem doesn't name CDC while why line C does.",
+        "suggestion": "'According to CDC guidance, which is the appropriate next step?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Students may wonder whether this counts as an exposure incident; 'intact skin' settles it but the explanation doesn't say so.",
+        "suggestion": "Add a short, cited clause that blood on intact skin is not by itself an occupational exposure."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem is double-barreled: it joins two separate recall facts (which dentin supplies the hybrid layer's collagen; which way tubules widen) in a 2x2 grid, so knowing either one halves the choices. The second half is also hard to parse: 'how do tubule diameters change near tooth 14's deep pulpal floor versus the DEJ' is a comparison of two places, but the options answer with a direction ('narrow toward the pulp').",
+        "suggestion": "Ask one thing, for example 'Which part of the etched dentin supplies the collagen scaffold for the hybrid layer?' with single-idea options, and leave tubule width to the explanation or its own item. If both parts stay: 'Compared with dentin near the DEJ, what are the tubules like at this deep floor, and which dentin supplies the hybrid layer's collagen?' with options such as 'Wider tubules; intertubular dentin'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation and why lines are dense and repeat the same measurements in A, C, D, the explanation and the cue; 'the most tempting distractor' is item-writer language. 'Intertubular dentin, the bulk of the tissue between the tubules' is off: it is the tissue between the tubules.",
+        "suggestion": "Give the diameters once, shorten each why line to one plain sentence, and write 'the tempting wrong answer'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The clinical point of the case is missing: deep dentin has wider, more numerous, fluid-filled tubules and less intertubular dentin, so bonding there is less reliable.",
+        "suggestion": "Add one cited sentence on why this matters for the deep floor of tooth 14."
+      }
+    ]
+  }
+]

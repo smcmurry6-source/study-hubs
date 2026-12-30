@@ -1,0 +1,1147 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls intertubular dentin 'the bulk of the tissue between the tubules' without saying its share shrinks toward the pulp. At the deep floor the stem asks about, wider and more crowded tubules leave less intertubular collagen, which is the clinical point of joining the two halves of the question.",
+          "suggestion": "If a verified fact supports it, add: 'Wider, more closely packed tubules leave less intertubular dentin at a deep floor, so bonding there is less reliable.' Otherwise leave as is."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item joins two recalled facts (which dentin holds collagen, which way tubules widen); the box adds only the word 'deep', which the stem repeats. Cognitive level 3 looks high.",
+          "suggestion": "Tag cognitive level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'loose (~85%)' without saying it is the primary-treatment figure. The cited table gives retreatment 77% for both strict and loose criteria, so a student could wrongly take 85% as the loose figure for retreatment.",
+          "suggestion": "Reword: 'Ng et al.: primary ~75% strict, ~85% loose; retreatment ~77% either way.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Nothing in the patient box is needed to answer; the stem is recall of one pair of pooled figures.",
+          "suggestion": "Acceptable as a patient-counseling frame; optionally trim the levothyroxine dose and occupation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-micro-0158",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem flags endospores as the untested piece, and option C ('endospores may still be viable') restates that, so careful reading alone favors C. Option A also names endospores, which limits the cue.",
+          "suggestion": "Optional: shorten the options to the term plus a less echoing reason, e.g. C 'Disinfected, because the most resistant forms may remain'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0165",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The R05 stem opens 'Oncology repeats his counts 24 hours before the planned extraction', which hints at the R04 key (current counts, oncology involved) if a student can see or go back between items in the set.",
+          "suggestion": "Keep the order R04 then R05, or start R05 with 'Repeat counts 24 hours before the planned extraction show...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Three days ago his platelets were the problem' misdates the first draw. The box's draw was 3 days before the visit, and the repeat draw comes later, 24 hours before a planned extraction, so more than 3 days may have passed.",
+          "suggestion": "Reword: 'On the earlier draw his platelets (68,000/mm³) were below the cutoff.'"
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The cutoffs come from an archived guide. The stem names it and says it is archived, and the explanation says other sources differ, so this is fair, but the memory cue drops the 'archived' label.",
+          "suggestion": "Start the cue 'Archived NIDCR guide:'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient is on myelosuppressive chemotherapy with a low or falling ANC, and acetaminophen can mask a fever, which may be the only early sign of neutropenic infection. The key is still best, but the explanation gives no such caution.",
+          "suggestion": "Add, with a supporting fact: 'Because acetaminophen can hide a fever, he should check his temperature before a dose and call oncology about any fever.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "All three distractors contain an NSAID, so the single rule 'no NSAIDs in CKD' eliminates everything, and A is the only option with a safety limit written in.",
+          "suggestion": "Optional: change C to a non-NSAID distractor that is clearly wrong for him, or drop 'within his total daily limit' from A and leave it in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0148",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B is defensible as worded. In standard anesthesia teaching (Malamed), the 'anterior superior alveolar' block is the infraorbital nerve block, which reaches both the anterior and middle superior alveolar nerves and so commonly numbs the premolars and the mesiobuccal root of the first molar. That would also complete teeth 3 and 4 here. The item means the narrower injection near the canine, but only the why line says so; the option and stem do not.",
+          "suggestion": "Name the site in option B: 'Anterior superior alveolar infiltration near the canine' (and give A its site too, 'Middle superior alveolar infiltration near the second premolar', to keep them parallel), or replace B with 'Nasopalatine nerve block'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for B says without qualification that the anterior superior alveolar injection numbs only the canine and the teeth in front of it. A student taught that this name means the infraorbital block will find that contradicts the textbook coverage, and the line does not explain the difference.",
+          "suggestion": "Reword: 'Given near the canine, this infiltration numbs the canine and incisors. It is not the infraorbital block, which can also reach the premolars.' Add a supporting fact, or drop the line if B is replaced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says only that 2.0 is 'too low' a target. It never says that an INR below 2.0 is subtherapeutic for a mechanical mitral valve, which is the real danger of option D.",
+          "suggestion": "Add a clause such as 'and an INR below 2.0 would leave a mechanical mitral valve under-anticoagulated' (needs a supporting fact for the valve target range)."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is about managing an anticoagulant drug, but it is tagged FK6 rather than the pharmacology area used for R02 (FK8). FK6 is arguable as risk assessment.",
+          "suggestion": "Consider FK8, or keep FK6 if the bank tags all bleeding-risk items that way."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0106",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why C say a patient on an anticoagulant goes to emergency care if one round of pressure fails. PXB-2 supports this only in its Conditions note: both printed quotes are the same sentence about patients NOT taking these drugs, and the claim text repeats its last sentence. The key itself is well supported.",
+          "suggestion": "In PXB-2, replace the duplicate quote with SDCEP's sentence for patients who do take anticoagulant or antiplatelet drugs, and delete the repeated claim sentence."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'That evening' has no anchor: neither the box nor the stem says the extraction was done, or that he stayed on warfarin. A student who sees the item alone must infer both.",
+          "suggestion": "Open with 'Tooth 30 is extracted that morning while he continues warfarin. That evening he calls: ...' if R01 has already been answered, or simply 'On the evening after tooth 30 is extracted, he calls: ...', which does not reveal R01's key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R06's stem begins 'Further imaging confirms...', so a student who reads ahead in the set can rule out option D (no further imaging) and probably A (wait 6 months).",
+          "suggestion": "Keep the items in this order and do not let students page ahead before answering, or reword R06 to 'His roots are known to lie in direct contact with the canal'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'An AAOMS review found no substantive evidence that routine CBCT itself lowers nerve injury' is fair, but the same source also says that knowing the canal position 'may decrease the frequency or severity' of injury. The one-sided wording reads as stronger than an unanswered question.",
+          "suggestion": "Say 'an AAOMS review could not show that routine CBCT itself lowers nerve injury'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The explanation gives AAOMS's 'alternative rather than a standard of care' in the present tense, but it comes from an older AAOMS data paper based on five case series, which itself says 'until more information is available'.",
+          "suggestion": "Attribute it to the AAOMS third molar data paper with its year; the key does not change."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why A (operculectomy leaves the tooth, the source of the problem) has no cited fact among those listed. The statement is correct.",
+          "suggestion": "Add a pericoronitis or operculectomy fact to the item's references."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The surgery' is not named, although the previous item keyed coronectomy; a student may wonder whether the roots were removed. The answer is the same either way.",
+          "suggestion": "Write 'during surgery on tooth 17', which adds clarity without revealing R06's key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D (and B) is circular: it says crown angulation 'does not establish root maturity', which assumes root maturity is the answer. Angulation is a sensible thing to look at clinically; it is wrong here only because the AAPD space-maintenance factors do not list it.",
+          "suggestion": "D: 'Bone coverage is on the AAPD list, but crown angulation is not; the paired factor is root development.' Do the same for B, and credit root development as the correct half of C."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is recall of two entries in the AAPD list; no patient data have to be interpreted.",
+          "suggestion": "Tag cognitive level 1."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In the shared box, '(Parent, three months)' does not say what has lasted three months, and it sits beside an extraction eight months ago.",
+          "suggestion": "Clarify, for example '(Parent, noticed the gap closing three months ago)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is weak: it is the key with the obvious omission stated outright ('without retention'), so the choice between A and B needs little knowledge.",
+          "suggestion": "Consider a more plausible active option, for example 'Extract the primary mandibular canines to gain 2 mm'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item can be answered without the patient box, and 'arch' in the appliance name hints at a two-sided design. Acceptable as a level 1 recall item.",
+          "suggestion": "Optional: ask which appliance is fixed and bilateral and list four appliances."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (varnish over the gap of a rocking band) is implausible and unlikely to attract anyone.",
+          "suggestion": "Consider 'Leave it in place, and recheck it at the next six-month recall'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0163",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key is right, but nothing says why the nasal route is dangerous. The why line for A says the route is avoided because the midface is unstable, and the explanation moves from the maxilla and tongue falling back to 'the nasal route is avoided' without connecting them. Tongue fall-back is not a reason to avoid a nasal tube. The one teaching point of the item is left as an unexplained rule.",
+          "suggestion": "Add the reason to the explanation and to A: a midface fracture can extend to the skull base, so a blindly passed nasal tube can enter a false passage or the cranial cavity, and it can worsen bleeding or displacement. Label it standard teaching, since MFX-2 notes it is not quoted."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks about 'managing or monitoring the airway', but no option is a monitoring step, and neck-motion restriction (B) protects the spine rather than managing the airway. Read literally, the wording invites an argument for B.",
+          "suggestion": "Reword: 'During the airway step of the ATLS primary survey, which action is LEAST appropriate for this patient?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "SpO2 93% is given without saying whether he is on room air or oxygen.",
+          "suggestion": "Write 'SpO2 93% on room air'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase is blank ('-') although the item is about immediate management.",
+          "suggestion": "Set the phase to tx if the tag scheme allows it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say why loss of forehead wrinkling points to the facial nerve itself rather than a central lesion, although the box rules out stroke history for that reason.",
+          "suggestion": "Add: 'Loss of forehead movement is a peripheral (lower motor neuron) sign; a stroke usually spares the forehead.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D cites 'severe pain', but the box gives only worsening pain with little relief from ibuprofen, and no severity.",
+          "suggestion": "Add a score to the box (for example 8/10), or write 'worsening pain' in the why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R09 option D states that she shows no signs of infection, which rules out option C here if students can look ahead in the case set.",
+          "suggestion": "Keep the items in order, or reword R09 option D."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Temperature is given only in Celsius for a US audience.",
+          "suggestion": "Write '98.4 °F (36.9 °C)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Ibuprofen 400 mg every 6 hours is already failing, yet the key says only 'analgesia' and the explanation 'suitable analgesia'. The student is not told what to change.",
+          "suggestion": "Add one sentence: optimize the NSAID and add acetaminophen, if not contraindicated, before considering an opioid."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Lasting about 5 days' (why D) rests on one study (range 1-9 days, mean 4.8) but is stated as settled; the same figure is reused in R09.",
+          "suggestion": "Write 'about 5 days on average in one study (range 1-9)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options prescribe an antibiotic and only the key declines, and the stem's 'to be safe' signals that the request is unnecessary. A test-wise student can pick D on form.",
+          "suggestion": "Replace B with a second 'no' for a wrong reason that uses the box, for example 'No antibiotic, because it would make her oral contraceptive fail', and update its why line and the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The expected course of 'about 5 days on average' comes from a single study.",
+          "suggestion": "Add the range (1-9 days) or 'in one study'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0117",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only the key gives a drug concentration and a two-part before-and-after regimen, so it looks the most specific.",
+          "suggestion": "Make D parallel: 'Hydrogen peroxide 1.5% before surgery and from 24 hours after'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key does not name the form. The review covered both a rinse and an intrasocket gel, and the timing applies to the rinse.",
+          "suggestion": "'Chlorhexidine 0.12% rinse before surgery and from 24 hours after'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why B present 0.2% gel in the socket as an equal option without the caution in the set's own record (DSO-5) that intra-alveolar chlorhexidine has been linked to fatal hypersensitivity reactions.",
+          "suggestion": "Add: 'Ask about chlorhexidine allergy; rare fatal reactions have followed use in the socket.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0135",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Options A and D equate 'written form' with a signature ('she must sign'). The cited AAPD text only says the update may be 'in oral or written form' depending on state law; a written update is not defined there as a signed one.",
+          "suggestion": "In A and D use 'must be in writing' (A: 'Incomplete: an extraction is irreversible, so it must be in writing'; D: 'Not settled: state law decides whether it must be in writing')."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only conditional option; A, B and C each commit to a flat verdict (incomplete, complete, already covered), so a test-wise student can pick the hedge. B is true in a state that accepts oral updates, so the item turns on noticing that no state rule is given.",
+          "suggestion": "Keep the key, but state in the stem that the office has not checked its state's rule, so the missing fact is explicit and B is clearly premature."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 1 looks low: separating B (discussed and agreed) from D depends on one specific AAPD sentence, and B is a strong distractor.",
+          "suggestion": "Set difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0147",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 2 looks high: the box says the pain rises with the splint in and subsides with it out, so stopping it and calling the prescriber is close to common sense.",
+          "suggestion": "Set difficulty 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box says he is 'Comfortable with a familiar assistant' and only option C uses the assistant ('Keep his assistant'), so it can be matched to the box. B ('every visit') and D ('one long ... all the equipment') are also worded as extremes.",
+          "suggestion": "Give one distractor the assistant as well, e.g. D: 'Keep his assistant and introduce all the equipment in one long visit', so the choice turns on gradual exposure over several visits."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for A says only that nitrous oxide does not teach him the sound. Nitrous oxide is itself an AAPD-recognized option for anxious children, and no cited record addresses it, so students may read this as nitrous being wrong for autism.",
+          "suggestion": "Add that nitrous oxide may have a role for some anxious children, but it does not replace the gradual preparation he needs for a noise that has stopped care."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The BEH-13 claim covers the 'show' step (visual, auditory, olfactory and tactile demonstration), but the printed quotes cover only 'tell', 'do' and the objective. The key rests on 'show', which has no verbatim quote.",
+          "suggestion": "Add the AAPD quote for the demonstration step to BEH-13."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0107",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says 'During treatment of tooth 30', but the shared box describes tooth 30 as sound and no treatment has been named, so nothing explains what is being done or why it would hurt. It is also out of sequence: R06, the next item, asks what to do for tooth 30 'If preventive care proceeds today'. Telling students here that tooth 30 is being treated weakens R06 option A (monitor).",
+          "suggestion": "Take tooth 30 out of the stem and place it in time, e.g. 'At a later visit, during a cleaning, he gives the agreed stop signal and says \"Hurts\" while sitting still.' Or move this item after R06 and name the procedure."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says his last exam stopped at suction, and the stem does not say he can cooperate for sealant placement today. A student could defend B (varnish alone) as the realistic choice for a child who may not tolerate placement.",
+          "suggestion": "Add to the stem that he is cooperating today, e.g. 'He is cooperating well today. If preventive care proceeds, which option...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Complete her pain history' overstates it: severity, quality and other pain conditions are also absent from the record, so asking about spread does not complete it.",
+          "suggestion": "Reword: 'Which question would add the most to her pain history?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which left-sided structures are' is plural while the key (Masseter alone) and B are single structures, a mild cue toward A or D.",
+          "suggestion": "Use 'which left-sided structure or structures are best supported as the source of her complaint?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box's 'Chews gum for hours daily' points straight to C, and D (chew gum on the other side) is a weak distractor, so most students can answer without knowing the TMD guidance.",
+          "suggestion": "Replace D with a more plausible non-reversible or premature measure, e.g. 'Fit an appliance that permanently repositions her bite'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for A ('even if the jaw previously opened fully') answers an objection that option A does not raise: stiffness on awakening is not reduced opening.",
+          "suggestion": "Reword: 'Jaw stiffness is a recognized symptom of temporomandibular disorders, so a new report of it does not point elsewhere.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0116",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and D both say the implant crown also crowns teeth 29 and 31. Few students believe that, so the item is close to a two-way choice between A and C.",
+          "suggestion": "Optional: keep as is for a difficulty 1 item, or replace the 'both options crown' half with a more believable misconception."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says more 2-D views 'confuse the stages too', but the line it refers back to (B) comes after it.",
+          "suggestion": "Drop 'too' from A's why line."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The cited record notes AAOMR advised against cross-sectional images when the exam and conventional films already show adequate bone; this box (clinically wide ridge, about 13 mm on the panoramic) edges toward that exception. No option says 'no further imaging', so D is still the single best answer.",
+          "suggestion": "Optional: add a clause to the explanation saying the panoramic height is only an estimate and shows no width or canal position in cross section."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Odds about 2.4 times higher' is loose for OR 2.402: the odds are 2.4 times as high, or 140% higher.",
+          "suggestion": "Write 'odds about 2.4 times those of nonsmokers'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CVO-5 (ventilation-perfusion matching) supports nothing in the key or why lines; CVO-6 alone covers dead space.",
+          "suggestion": "Drop CVO-5, or cite a record on alveolar ventilation = (tidal volume - dead space) x rate."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The why line for C, 'Consent is a process and discussion that informs the parent', closely tracks the AAPD sentence 'it is a process and discussion that educates the patient'.",
+          "suggestion": "Reword, e.g. 'A complete form is still paper. The father has to talk the treatment through with the dentist.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box gives 'BP 130/78' with no unit; the other case box writes mm Hg.",
+          "suggestion": "Write 'BP 130/78 mm Hg'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Shared box: a Class II buccal furcation with CAL of only 4 mm on a maxillary first molar is borderline, since the buccal furcation entrance lies about 4 mm from the CEJ. It does not change any key in the set.",
+          "suggestion": "Set CAL at tooth 3 to 5-6 mm (and add the recession or probing depth to match)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The stem does not date the guide, although the key rests on what the 2012 edition says about intervals.",
+          "suggestion": "Write 'the 2012 ADA/FDA radiograph selection guide'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D overlap: a selected periapical image of tooth 3 is how the furcation bone level would be shown, so they stand or fall together.",
+          "suggestion": "Optional: make D about another structure the guide names, such as calculus deposits or root length and shape."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0122",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A says 'her grade' without saying of what; the box gives a stage but no grade.",
+          "suggestion": "Write 'her periodontitis grade'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D share the same first half and differ only in timing, which points a test-wise student to that pair.",
+          "suggestion": "Optional: give A or C a parallel timing phrase."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'the similar inclinations of the crowns can suggest parallel roots'. On the image the crown on the viewer's right is visibly more tilted than the one on the left, and a wedge-shaped gap opens between them below the contact, so the crowns do not strongly suggest parallel roots.",
+          "suggestion": "Replace with: 'The crowns nearly touch, but the roots move apart toward the tips.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says the dark area lies 'between and around' the canals. What the image clearly shows is a broad lucency between the two roots, reaching the apices; its extent beyond the outer root surfaces is not clear.",
+          "suggestion": "Say 'one broad dark area lies between the roots and reaches the tips'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options open with 'Roots spread apart' and two share 'broad radiolucency', so C is the overlap of the other options and B is the odd one out.",
+          "suggestion": "Optional: vary one distractor, e.g. change D to 'Parallel roots with a dense mass between the tips'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quote for EN-10 covers the apical radiolucency and lack of symptoms but not the 'of pulpal origin' part, on which the choice between B and C depends. No cited record supports remote trauma as a cause of pulp necrosis.",
+          "suggestion": "Extend the EN-10 quote to include pulpal origin and add a record linking dental trauma to later pulp necrosis."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The source title attached to R01 names a periapical granuloma healed by endodontic treatment. If the source or figure credit is visible before R02 is answered, it gives away the pulpal origin.",
+          "suggestion": "Keep sources and the full figure credit title hidden until the case set is finished."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B omits the lucent halo that usually surrounds a cementoblastoma, so 'lucent rim' appears only in D and may be used as a cue. The explanation itself says cementoblastoma can have that rim.",
+          "suggestion": "Optional: 'Normal responses and a lucent-rimmed dense mass fused to one root', leaving root fusion as the discriminator."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that states both that lower-exposure views were tried and that treatment is affected, so a test-wise student can pick it as the most complete justification.",
+          "suggestion": "Optional: drop ', affecting treatment' from A and keep that point in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Heat-tolerant' in the stem points toward the only heat-based option. The qualifier is needed for a single correct answer, and difficulty 1 already reflects this.",
+          "suggestion": "Acceptable as is; optionally describe the holder as 'labeled by its manufacturer as safe to autoclave' only if another option also uses heat."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item uses nothing from the patient box, so it works as a stand-alone recall item inside the case set.",
+          "suggestion": "Acceptable; optionally refer to the holder used for this patient's periapical view."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The batch prints this tooth 30 crown item under the lower-incisor case box, but it has no connection to that patient.",
+          "suggestion": "Confirm it is stored as a stand-alone item, not as a member of the case set."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D corrects the arithmetic but does not address the option's 'risk of undercuts' claim.",
+          "suggestion": "Add that undercuts are a concern with too little convergence, not at 24 degrees."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

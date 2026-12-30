@@ -1,0 +1,164 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Shared box: 'Teeth 1, 16 and 32 erupted and in occlusion' sits badly with tooth 17 being tilted 45 degrees and below tooth 18's occlusal plane. Tooth 16's main opponent is tooth 17, so at most it touches the distal of tooth 18. The key is unaffected.",
+        "suggestion": "Change to 'Teeth 1 and 32 erupted and in occlusion; tooth 16 erupted, not touching the tissue over tooth 17'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem tells the student which two findings to use (depth against tooth 18 and the space in front of the ramus), and the box words them almost exactly as the classification defines them, so the item is a lookup.",
+        "suggestion": "Shorten the stem to 'What is the Pell and Gregory classification of tooth 17?'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The stem asks what 'the AAOMS review' supports, but the only quoted recommendation for CBCT when these signs are present ('Preoperative CBCT is recommended for cases showing interruption of the canal wall, darkening of the roots...') comes from the Elkhateeb 2018 study. The AAOMS quotes say only that three-plane position 'informs the operative approach' and that the literature gave no substantive answer. The explanation then cites the same AAOMS review as finding no evidence of benefit, which muddles what it 'supports'. 'The AAOMS review' is also never identified for the student.",
+        "suggestion": "Drop the attribution: 'Given the root and canal findings on his panoramic radiograph, what is the best next imaging step before surgery on tooth 17 is planned?' Keep AAOMS in the explanation for the predictive value and the lack of evidence that CBCT lowers nerve injury, and note that CBCT here is a recommendation, not a mandate."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The next item in the set opens 'Further imaging confirms his roots lie in direct contact with the canal', which rules out option A here for anyone who can page ahead or back.",
+        "suggestion": "Lock earlier answers in the set, or open R03 with 'His roots are found to lie in direct contact with the canal'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation and why B state that lingual retraction 'guards the lingual nerve' as settled fact. No cited record supports it (TMX-12 only notes that lingual retraction varies between series), and it is disputed: reviews of third molar surgery link lingual flap retraction to more temporary lingual nerve disturbance without a clear drop in permanent injury.",
+        "suggestion": "Say 'lingual retraction concerns the lingual nerve, not the inferior alveolar nerve, and removing the whole tooth still disturbs the roots at the canal', or cite a record on lingual retraction."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option A, 'Observation with no further review', is a strawman. It is not a procedure, although the stem asks 'Which procedure', and it cannot 'remove the source', so nobody will choose it and the item works with three options.",
+        "suggestion": "Use a real competing choice, e.g. 'Surgical removal with buccal bone removal and sectioning' (still takes the roots off the canal), or 'Irrigation and a repeat course of chlorhexidine', and rewrite its why line."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's 'remove the source of his pericoronitis while limiting the risk to the inferior alveolar nerve' rules out A and C with its first half and B with its second, and 'not mobile and has no acute infection' recites the coronectomy exclusions.",
+        "suggestion": "Ask 'Which procedure does AAOMS say to consider for tooth 17?' and leave the reasoning to the student."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem does not say whether the nerve was seen to be cut or whether the numbness is partial or complete. An observed transection would make early repair (option A) defensible.",
+        "suggestion": "Add 'No nerve injury was seen during the operation'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option D is the longest choice and the only one that both tests now and follows up.",
+        "suggestion": "Trim it to 'Test and record sensation now, then recheck it over weeks'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The key makes two claims, 'disinfected' and 'not sterile', but the explanation and why C defend only the second. Neither says what disinfection is or why this process meets it, although the cited SPO-2 supplies it. A student who chose D for the wrong term gets no positive reason for 'disinfected'.",
+        "suggestion": "Add to the explanation: 'Disinfection inactivates most microbes on a nonliving surface but may leave endospores, which is all that was shown here.' Echo it in why C."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why B does not address option B's false claim that viruses are the last to be destroyed. It compares endospores only with vegetative cells.",
+        "suggestion": "Write: 'Viruses are not the last to go; endospores are generally harder to destroy, and their fate here is unknown.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's last sentence singles out untested endospores, and C is the only option that repeats 'endospores' with a matching hedge ('may still be viable').",
+        "suggestion": "State the stem neutrally, e.g. 'Testing covered vegetative bacteria and viruses only', and use 'endospores' in D as well."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why B and the explanation never say what is true about critical pH, so a student who picked B is not corrected. No cited record covers critical pH.",
+        "suggestion": "Add 'Dentin's critical pH is higher (about 6.2 to 6.7, against about 5.5 for enamel)' with a source record."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The difference between the visible defect and the bitewing finding' does not say which difference is meant.",
+        "suggestion": "Ask 'What best explains why the lesion in dentin is larger than the visible enamel defect on tooth 30?'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The shared box uses curly quotation marks and ends one history line with a period; the other case box uses straight quotes and no final periods. It also gives no allergy or medical history line.",
+        "suggestion": "Match the house format and add 'No known drug allergies'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The item teaches an exclusive split: glucose only builds matrix and fructose only makes acid. Plaque bacteria such as Streptococcus mutans ferment glucose to lactic acid too, and can build fructans from fructose, so the second half of option D ('glucose is fermented to acid') is true by itself. The cited record limits its claim to 'One fate of sugar in plaque', but the explanation, why D ('This swaps the roles') and the memory cue drop that limit. The key survives only because dextran is a glucose polymer.",
+        "suggestion": "Add to the explanation and why D: 'Glucose can also be fermented to acid; D is wrong because dextran is made of glucose, not fructose.' Put 'mainly' or 'one fate' in the stem, e.g. 'Which pairing describes one fate of each sugar?', and soften the cue."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and C both fail on the single fact that sucrose contains no galactose, so the item is really a choice between A and D.",
+        "suggestion": "Replace one of them with a glucose/fructose option, e.g. 'Glucose is fermented to dextran; fructose hardens plaque into calculus'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The coating is never named. 'Acquired pellicle' is the term students must recognize on the exam, and it is missing from the explanation, why C and the cue.",
+        "suggestion": "Explanation: 'This coating is the acquired pellicle.' Cue: 'Pellicle first, then plaque.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that puts a material onto the enamel surface; D names a different site (the sulcus), so it can be ruled out without knowing the content.",
+        "suggestion": "Swap D for a process at the enamel surface, e.g. 'Production of extracellular matrix by attached bacteria'."
+      }
+    ]
+  }
+]

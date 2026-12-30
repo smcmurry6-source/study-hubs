@@ -1,0 +1,114 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "CVO-6 defines tidal volume and dead space but does not state that alveolar ventilation = (tidal volume - dead space) x rate, which the key and explanation rest on.",
+    "suggestion": "Add a fact record for the alveolar ventilation equation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 1 is too low: option D (told and agreed) is a strong lure, and the key turns on a state-law detail many students will not know.",
+    "suggestion": "Tag difficulty 2 or 3."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never says to record the updated discussion and consent in the chart, so a student could read oral consent as needing no record.",
+    "suggestion": "Add a short clause: document the updated consent either way (with a supporting fact)."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem says 'the ADA/FDA radiograph selection guide' with no year, although the fact record is the 2012 edition. I believe the ADA has since issued newer patient-selection recommendations, but could not check that here. The key (no fixed interval) should hold either way.",
+    "suggestion": "Name the edition in the stem ('the 2012 ADA/FDA guide') and check whether the ADA has newer recommendations."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Options C and D are identical except for the last phrase, which signals that the answer is one of the two.",
+    "suggestion": "Acceptable as is; if editing, give A or B a time element as well."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box says he is 'comfortable with a familiar assistant' and bothered by noises, and only option C uses both facts. 'All the equipment' in A and 'every visit' in D are extreme wording.",
+    "suggestion": "Soften A ('one longer visit to introduce the equipment') and D ('leave suction out until he is older')."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Shared box: 'Plays soccer.' and other fragments end in periods while some lines do not.",
+    "suggestion": "Make end punctuation consistent in the box."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on 'show' including the sound. That is in the BEH-13 claim, but none of the printed quotes covers the demonstration step.",
+    "suggestion": "Add the AAPD quote on demonstrating the visual, auditory, olfactory and tactile aspects."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'If preventive care proceeds today' is awkward, and 'today' follows an item set 'at a later visit', so the timeline in the set runs backward.",
+    "suggestion": "Reword: 'At the visit described above, he tolerates care. Which option best fits ADA/AAPD guidance for tooth 30?', or place this item before R08."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation mentions resin's better retention but not the practical consequence for glass ionomer, that it is more likely to be lost.",
+    "suggestion": "Add that the glass ionomer sealant should be checked at recall because retention is lower."
+   }
+  ]
+ }
+]

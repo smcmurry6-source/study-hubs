@@ -2333,7 +2333,7 @@
    "id": "LD-2",
    "status": "verified",
    "risk": "high",
-   "claim": "PerioChip (FDA label): a biodegradable chip with 2.5 mg chlorhexidine gluconate, indicated as an adjunct to scaling and root planing to reduce pocket depth in adult periodontitis. One chip goes into a pocket with probing depth of 5 mm or more, and treatment is recommended once every three months in pockets still 5 mm or more. The patient avoids flossing that site for 10 days. Contraindicated with known sensitivity to chlorhexidine.",
+   "claim": "PerioChip (FDA label): a biodegradable chip with 2.5 mg chlorhexidine gluconate, indicated as an adjunct to scaling and root planing to reduce pocket depth in adult periodontitis. One chip goes into a pocket with probing depth of 5 mm or more, and treatment is recommended once every three months in pockets still 5 mm or more. The patient avoids flossing that site for 10 days. Contraindicated with known sensitivity to chlorhexidine. Its use in an acutely abscessed periodontal pocket has not been studied and is not recommended.",
    "conditions": "Label effective 2010 (the only PerioChip label on DailyMed as of 2026-10-13). \"Adult periodontitis\" is the label's older term. The no-floss rule is for the treated site only. EFP S3 rates sustained-release chlorhexidine \"may be considered\" (PT-9): never key it as the standard of care. Its use in an acutely abscessed periodontal pocket has not been studied and is not recommended: never key PerioChip for a periodontal abscess.",
    "cites": [
     {
@@ -2385,7 +2385,10 @@
     "inbde",
     "adex"
    ],
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": [
+    "2026-12-30: the abscess precaution, already quoted, is now in the claim."
+   ]
   }
  ]
 }

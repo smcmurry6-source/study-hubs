@@ -1,0 +1,246 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the only option that asks about the pain at all, and the only one containing 'ache', while the stem asks for a missing part of a pain history. A (braces), B (family clicking) and D (sleeping side) can be eliminated on wording alone, without knowing the parts of a pain history or reading the box to see what is already recorded.",
+          "suggestion": "Make the distractors real pain-history questions the box already answers, e.g. 'Where do you feel the ache?', 'How long have you had the ache?', 'Does chewing change the ache?', and rewrite the why lines to point at the box entry (left cheek, 3 weeks, worse with chewing)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Missing one core part' is not strictly true: severity, time-of-day pattern and what relieves the pain are also unrecorded. No option offers them, so the key is not threatened.",
+          "suggestion": "Say 'Which question adds a core part of the pain history that her record lacks?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D, 'even if the jaw previously opened fully', answers an objection the option does not raise; morning muscle stiffness does not conflict with full opening.",
+          "suggestion": "Use 'Stiffness on awakening is a common symptom of a temporomandibular disorder.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No shortage elsewhere' rules out crowding but not excess space in the arch, which someone defending B could claim would offset the 2 mm.",
+          "suggestion": "Write 'with no excess or shortage elsewhere in the arch'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The R08 stem ('After the lost space is regained, a band-and-loop space maintainer is cemented') states the plan keyed here, so a student who can see or go back to R06 is given the answer.",
+          "suggestion": "In R08, start with 'A band-and-loop space maintainer is in place on tooth 19' and leave out how the space was obtained, or lock R06 once answered."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A predicted width of 8 mm is large for a mandibular second premolar (average about 7 mm). Possible, but atypical.",
+          "suggestion": "Use a predicted 7 mm and a 5 mm opening, which keeps the 2 mm shortage; update the options, explanation and why lines."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem considers a passive space maintainer without saying the lost space has been regained, which sits awkwardly after R06, where passive holding of the current site is wrong. The classification answer is unaffected.",
+          "suggestion": "Ask it without the plan: 'How is a lower lingual holding arch classified as a space maintainer?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation makes recementing depend on the band still fitting, but option B says only 'if sound' and does not say what happens if the band or tooth is not sound.",
+          "suggestion": "Add to the explanation: 'If the band no longer fits or the tooth is decayed, treat the tooth and repair or replace the appliance.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A band and loop on tooth 19 rests against tooth L, which is commonly shed at about 10 to 11 years. The recall stem does not say tooth L is still present and firm, so whether the same appliance remains suitable is left open.",
+          "suggestion": "Add 'tooth L is still firm' to the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Each distractor carries its own disqualifier ('one long visit with all the equipment', 'every visit', 'to get past the noise'), and the key repeats the assistant from the box, so the item is easier than its difficulty 2 tag.",
+          "suggestion": "Soften them, e.g. B 'Clean and examine without suction until he is older' and D 'Use nitrous oxide at the next visit', or tag it difficulty 1."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The team uses short phrases with him' has no bearing on choosing among the options.",
+          "suggestion": "Delete the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The BEH-13 claim covers the 'show' step, but the printed quotes cover only 'tell', 'do' and the objective. The step being tested has no verbatim support in the record.",
+          "suggestion": "Add AAPD's sentence on demonstrating the visual, auditory, olfactory and tactile aspects to BEH-13's quotes."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "All four options begin 'Pause, acknowledge him, and', which adds reading and gives away the first half of the stop-signal response.",
+          "suggestion": "Move it to the stem ('The dentist pauses and acknowledges him. What comes next?') and keep only the differing actions as options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0108",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says resin may hold better in a dry field but does not say that glass ionomer is more likely to be lost, so the follow-up the choice requires is missing.",
+          "suggestion": "Add 'Glass ionomer is lost more often, so check it at recall and reseal if needed.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

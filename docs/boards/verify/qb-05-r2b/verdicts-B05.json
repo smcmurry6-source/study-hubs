@@ -1,0 +1,146 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not name the classification that defines the four options (2017 World Workshop). The key does not depend on it: bleeding, 4 to 7 mm probing depth and 3 mm of bone loss since the crown was placed 3 years ago fit only B.",
+    "suggestion": "Optional: name the 2017 AAP/EFP classification in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem and explanation cite 'the ADA/FDA radiograph selection guide' with no year. The cited record is the 2012 edition, and the ADA has since issued its own newer imaging recommendations (from my own knowledge; not checked here). The key would still hold, since exam-based selection rather than a fixed interval applies either way, but a student cannot tell which version is meant.",
+    "suggestion": "Write 'the 2012 ADA/FDA radiograph selection guide' in the stem or explanation, and confirm whether a newer ADA document should be mentioned."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key can be picked without knowing the content. Each distractor carries a closed or absolute claim (A 'decides it, so extraction', B 'affects only her grade', C 'set it once, at diagnosis'), while D alone is moderate and inclusive ('both count, and it can change'). The options also converge on D: B, C and D share 'the tooth's findings', and C and D share 'her smoking'. D is also slightly the longest.",
+    "suggestion": "Remove the closed words and give every option a similar tone, e.g. B 'The tooth's findings set it; her smoking counts toward her grade instead'; C 'The tooth's findings and her smoking set it, and the baseline rating stands'; D 'The tooth's findings and her smoking set it, and it is revised over time'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'It' stands for the prognosis in all four options, and in D 'it can change' follows 'the tooth's findings and her smoking', so the pronoun is momentarily unclear.",
+    "suggestion": "Use 'the prognosis' in D, or reword the stem so that each option completes 'The prognosis of tooth 3...'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'He phones an office other than the one that made the splint' points toward D, the only option that sends him back to the prescriber.",
+    "suggestion": "Shorten the stem to 'He phones a dental office for advice. What should he be told to do?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Neither the box nor the stem says whether a parent's proxy authorization for the aunt is already on file. 'Neither parent has been contacted' only implies that it is not.",
+    "suggestion": "Add 'and no parent's authorization is on file' to the stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation mentions written or telephone authorization but not that the parent must still receive the full informed-consent discussion and that a phone consent is documented, ideally with a witness (ICR-18). Because option B rejects a witness, a student could conclude that a witness has no role.",
+    "suggestion": "Add: 'For consent by phone, give the parent the full consent discussion, document it, and ideally have a witness confirm it.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The shared box is styled unevenly: the last History bullet ends in a period and one bullet holds two sentences, while the others are fragments; the box also uses curly quotes where the other boxes in this batch use straight quotes.",
+    "suggestion": "Drop the final period, split or join the parents/aunt bullet, and use one quote style."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says he cannot consent on his own but never says that a parent's permission is still required alongside his assent, which is the main teaching point of ICR-19.",
+    "suggestion": "Add: 'His assent goes with a parent's permission; it does not replace it.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (silence counts as agreement) and D (just listen) are weak distractors, and the stem's 'qualifies for no self-consent exception' rules out B, so A is reached with little knowledge. Acceptable at the stated difficulty of 1.",
+    "suggestion": "Optional: replace C with a plausible error, such as 'Tell him the plan after a parent has approved it'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option A is conditional ('if he can breathe through the hood'), but the stem already says nasal breathing is normal, so the condition is met before the student reads it.",
+    "suggestion": "Reword A as 'Use it, since he can breathe through the hood'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation stops at ruling nitrous oxide out and does not say what happens next.",
+    "suggestion": "Optional: add that the deficiency should be referred for medical care and another behavior guidance approach used meanwhile."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not name motivational interviewing, the approach being tested and the one in the cited record (BEH-1).",
+    "suggestion": "Add 'This is motivational interviewing: the patient voices his own reasons for change.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and the why line for B say that a tight retainer can mean the teeth have begun to shift. This is correct, but the one cited record (OAP-2) does not say it.",
+    "suggestion": "Cite a source for retainer tightness as a sign of relapse, or base the why line on the prescribed nightly schedule instead."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box states the prescribed schedule ('during sleep each night') and only D repeats it, so the item can be answered by matching. Acceptable at difficulty 1.",
+    "suggestion": "Optional: have a distractor repeat the schedule too, e.g. 'Yes, nightly wear was only needed until the teeth looked straight'."
+   }
+  ]
+ }
+]

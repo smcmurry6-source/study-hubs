@@ -1,0 +1,194 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls nonsurgical treatment 'part of the answer to her poor control'. The cited pooled effect is about 0.4 points at 3-4 months, so 8.4% would typically stay above 7%; the line slightly oversells periodontal therapy as glycemic treatment.",
+    "suggestion": "Say it 'can modestly help her diabetes control alongside her medical care'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'An A1C under 7%, a common care goal' is stated in the explanation, but DM-7, the only cited fact, does not give a goal.",
+    "suggestion": "Cite the fact record that carries the ADA (diabetes) A1C goal, or drop the phrase."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why D says shielding is no longer recommended 'in pregnancy or otherwise', and the explanation says the film is taken 'as for any patient'. The claim is true under current ADA radiography guidance, but the printed quote (PG-5) is from the pregnancy page only.",
+    "suggestion": "Add the general radiography/shielding fact to the citations, or limit why D to pregnancy."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Some state radiation rules may still require shielding; the item is protected because the stem names ADA guidance, but the explanation does not say so.",
+    "suggestion": "Add a short clause: 'follow your state's rule if it still requires a shield'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The distractors carry the absolutes and careless wording (A 'only... at any time', B 'only near term', C 'as long as the pain still lasts'), while D alone is hedged ('consider') and alone names monitoring. A cautious test-taker can lean to D without the content.",
+    "suggestion": "Soften C to 'Up to 2,400 mg a day, the usual limit for dental pain' and give another distractor a monitoring step, e.g. A 'A single dose, with amniotic fluid ultrasound before any repeat'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key's 'lowest dose, shortest time' and 'consider ultrasound' wording rests on the PG-6 claim; the two printed label quotes show only the 30-week avoidance and the 48-hour counseling line.",
+    "suggestion": "Add the label sentence on limiting dose and duration between about 20 and 30 weeks to PG-6's quotes."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R04 option A repeats 'lowest dose' and '48 hours', which confirms this item's key to anyone who can go back in the set.",
+    "suggestion": "Lock earlier answers in the set, or reword R04 option A to 'Take it again, following the same limits as at 26 weeks'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key turns on the ductus arteriosus, but neither printed label quote mentions it; only the PG-6 claim does.",
+    "suggestion": "Add the label sentence on premature closure of the fetal ductus arteriosus to PG-6's quotes."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation stops at 'avoid' and never says what she should do for the pain.",
+    "suggestion": "Add that she should be seen for the tooth and ask her obstetrician about another pain reliever such as acetaminophen."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The April 28 letter gives 'an expected completion date' that the stem never states, and the length of the extension depends on it: 45 CFR 164.524(b)(2)(ii) allows an extension of 'no more than' 30 days to the date given in the notice. If the letter named May 16, the office's one extension would arguably end then, not May 31. 'A second 15-day extension' adds to this, because it can be read as the second of two 15-day extensions (May 1 to May 16 to May 31), which reaches the keyed date by the wrong rule.",
+    "suggestion": "Rewrite: 'On April 28, it sends her a written reason for the delay and a completion date that uses the full extension HIPAA allows. On May 25, staff propose extending the deadline again, by 15 more days.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'What is the latest date allowed to act?' is awkward, and the explanation uses an unspaced em dash and packs in a parenthetical calculation.",
+    "suggestion": "Use 'what is the latest date the office may act on the request?' and split the explanation's second sentence."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The $920 balance has no bearing on the fee question asked; it is addressed only in the last line of the explanation and reads as window dressing.",
+    "suggestion": "Drop it, or use it in an option (e.g. a fee tied to the unpaid balance)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say that state law may cap copy fees lower than the federal rule, a condition listed on HPA-13.",
+    "suggestion": "Add 'State law may set a lower limit.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The 30-to-60-minute timing and the single dose are in the IE-5 claim only; both printed quotes are about drug choice.",
+    "suggestion": "Add an openable quote that states the single preprocedure dose and its timing."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says there is no dose after the procedure without noting the AHA allowance for a missed dose (it may be given up to 2 hours after the procedure).",
+    "suggestion": "Add one clause on the missed-dose exception so students don't learn 'never after'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C gives only tooth staining as the reason to avoid doxycycline, but the cited label places that risk in the 'last half of pregnancy' and she is 18 weeks. A student can defend one 100 mg dose of an AHA-listed drug on that wording. B is still best, since cephalosporins are on the ADA pregnancy list and tetracyclines are not.",
+    "suggestion": "Add to why C that tetracyclines are not on the ADA's list of antibiotics for pregnancy, and that label warnings advise avoiding the class in pregnancy when an alternative exists."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A 32-year-old with rheumatic heart disease and a valve replacement would often be on long-term secondary rheumatic fever prophylaxis, and a current antibiotic can change the choice of prophylaxis drug. The box does not say.",
+    "suggestion": "Add 'Takes no long-term antibiotic' to the history, or change the reason for the valve replacement."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Low epinephrine dose' is never defined, so the student learns a direction but no usable limit; the first label instruction ('avoid') also appears only in the explanation.",
+    "suggestion": "Add a practical note, e.g. the commonly taught 0.04 mg limit (about two 1.8 mL cartridges of 1:100,000), if a fact record supports it, and that a plain anesthetic is another option."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says 'the labels say to avoid the combination or monitor closely', but the printed VC-3 quotes show only the reaction, not that instruction.",
+    "suggestion": "Add the label's 'avoid / careful monitoring' sentence to VC-3's quotes."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "She has a prosthetic valve and an acute abscess, yet neither the stem nor any option mentions endocarditis prophylaxis, and the box's 'No fever or acute dental infection' is now out of date (34 weeks, with swelling). Option C as written has her go straight to extraction or root canal treatment with no antibiotic, right after R07 and R08 taught that she needs one; D is the only option with an antibiotic, so a careful student is pulled to it for a sound reason. Fever, trismus or spreading swelling would also change the plan (systemic antibiotics, referral).",
+    "suggestion": "Add to the stem: 'She has no fever, trismus or spreading swelling, and prophylaxis will be given before any invasive procedure.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option A (draining an abscess with no local anesthetic) is hard to believe and will attract few students.",
+    "suggestion": "Replace with 'Drain it now under local anesthesia, and treat the tooth after delivery'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "At 34 weeks the explanation leaves out chair position (supine hypotension), a practical point for treating her now.",
+    "suggestion": "Add a clause on tilting her to the left with a hip wedge, if a fact record supports it."
+   }
+  ]
+ }
+]

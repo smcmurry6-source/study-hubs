@@ -1,0 +1,98 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for B (the collimator trims the edges and does not weaken the central beam, so no extra time is needed) is correct physics, but none of the cited records says it.",
+    "suggestion": "Cite or add a fact record on rectangular collimation and receptor exposure."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'For the child's size' in C echoes 'small 7-year-old' in the stem; no other option mentions the child.",
+    "suggestion": "Mention the child in a distractor, for example A: 'Keep the adult time, because the smaller beam already lowers the child's dose'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options say the roots spread apart and three describe a radiolucency, so A is the option that shares the most features with the others and can be guessed without the image. Checked against the radiograph, A is correct: the roots diverge, the broad dark area lies between them to the tips, and both roots taper without blunting.",
+    "suggestion": "Vary one distractor, for example C: 'Parallel roots with one broad radiolucency below them'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Neither the box nor this stem mentions the radiolucency; the item depends on the image. If the radiograph is attached only to R02, C, A and D cannot be told apart when R03 is shown alone. The batch file does not show where the image is attached.",
+    "suggestion": "Confirm the image shows with every item in the set, or write 'the findings on the radiograph' in the stem."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D (normal apical tissues) is ruled out at once by the visible lesion and does little work.",
+    "suggestion": "Consider 'Chronic apical abscess', which the absence of a sinus tract would exclude if that finding is added to the box."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Which set of pulp test results and follow-up imaging, if found instead' is hard to read, and early cemento-osseous dysplasia can be purely radiolucent, which the stem does not acknowledge although the explanation does.",
+    "suggestion": "Reword: 'Suppose the pulp tests and later images had been different. Which combination would most favor periapical cemento-osseous dysplasia?'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D says the 'source' stays uncertain, but the guideline quote is about doubt over the diagnosis, and CBCT shows anatomy, not pulp status, so it cannot by itself prove a pulpal source.",
+    "suggestion": "Write 'The diagnosis stays uncertain after angled periapical views, affecting treatment' and match the why line."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options in R05 and R06 end in periods; options in the rest of the set do not.",
+    "suggestion": "Use one style across the set."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Heat-tolerant' in the stem points straight to the only heat-based option, the autoclave.",
+    "suggestion": "Write 'a reusable receptor holder that its maker says can be autoclaved or chemically processed' so the reader must know which one CDC calls for, or accept it as a level 1 item."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and the why line for A say only that the holder has 'its own processing requirements'. They never give the reason: it is a semicritical item, and CDC calls for heat sterilization of semicritical items that tolerate heat.",
+    "suggestion": "Add that reason to the explanation and to A's why line."
+   }
+  ]
+ }
+]

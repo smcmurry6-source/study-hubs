@@ -20,6 +20,8 @@ Use the current INBDE-only formats and Crown Harbor rules where old briefs refer
 4. Use one best answer, 3–5 choices, a reason for every choice, a short cue and fact IDs.
    Don't put a paper's authors in a stem: students can't know them. When a cited fact has `stem_names` and every source gives
    the same answer, say why in the item's `unnamed` ([fact records](../../../src/boards/facts/README.md)).
+   Choices on a number scale stay in order, so vary where the answer falls: put it first or last about half the time by choosing
+   the wrong numbers ([QB-05](reports/QB-05.md#how-often-guessing-works) found 95 of 120 in the middle).
    Use EXCEPT, NOT or LEAST for negatives. Check each unit after changes for at most 20% level 1 and at least
    20% level 3. Inspect near duplicates, answer giveaways and implausible distractors. Keep new items and cases
    `checked: null` until the independent checks pass.

@@ -14,6 +14,7 @@ const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/anes-r1)'
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r3)', round: 3 };
 const R5 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r5)', round: 5 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const BASE = {
   lec: 'anes', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -63,7 +64,7 @@ const items = [
       'The better anesthetic success the review cites is for an NSAID taken beforehand; the ADA guideline also makes an NSAID, alone or with acetaminophen, first-line for toothache and keeps opioids for when that is insufficient or contraindicated.',
       'Correct. Systematic reviews suggest that an NSAID such as ibuprofen taken before the procedure improves local anesthetic success in symptomatic irreversible pulpitis; the review suggests it an hour before the appointment for a patient in pain, when it is safe.'],
     cue: 'Painful pulpitis, next visit: an NSAID such as ibuprofen an hour before improves the anesthetic\'s success.',
-    refs: ['LA-72', 'RX-1', 'RX-2', 'AB-1', 'EN-99'], cc: 'CC15', fk: 'FK8', cog: 2, diff: 2,
+    refs: ['LA-72', 'RX-1', 'RX-2', 'AB-1', 'EN-99'], cc: "CC19", fk: 'FK8', cog: 2, diff: 2,
     concept: 'preemptive-nsaid-in-pulpitis', sec: 'anes-anxiety-pain' },
 
 
@@ -736,7 +737,7 @@ const items = [
    why: ["Correct. Ibuprofen cuts prostaglandin production, so inflammation and sensitization after treatment can be lower.","The effect described for a preoperative NSAID is on prostaglandins, not leukotrienes.","This describes an antihistamine; the NSAID benefit comes from lower prostaglandin production.","This describes an opioid; ibuprofen's benefit here comes from lower prostaglandin production."],
    cue: 'Preop NSAID in pulpitis: better anesthesia, fewer prostaglandins afterward.',
    refs: ["LA-72"],
-   cc: 'CC15',
+   cc: "CC19",
    fk: 'FK8',
    fk2: [
      'FK1'
@@ -1039,13 +1040,13 @@ const items = [
        'Teeth 3, 4: cracked amalgams; normal cold test'
      ]
    },
-   stem: 'A well-placed middle superior alveolar injection leaves tooth 4 sensitive, and the nerve it targets is presumed absent. Which injection should be given next?',
-   choices: ["Anterior superior alveolar injection","Posterior superior alveolar injection","Repeat middle superior alveolar injection","Buccal infiltration over the apex of tooth 3"],
-   answer: 0,
+   stem: "A posterior superior alveolar block has been given to restore teeth 3 and 4. Assume all three superior alveolar nerves are present on this side. Which additional injection best completes pulpal anesthesia of both teeth?",
+   choices: ["Anterior superior alveolar infiltration above the canine","Second posterior superior alveolar injection","Middle superior alveolar injection","Greater palatine nerve block"],
+   answer: 2,
    fixed: false,
-   ex: "A middle superior alveolar injection normally covers both premolars, but the nerve it targets is absent in many patients. The anterior superior alveolar injection then numbs the premolar region. The most tempting wrong answer is the posterior superior alveolar injection, which serves the molars.",
-   why: ["Correct. When the middle superior alveolar nerve is absent, the anterior superior alveolar injection numbs the premolar region.","The posterior superior alveolar injection serves maxillary molars, so it would not be expected to numb tooth 4.","Repeating an injection aimed at a nerve that is presumed absent is unlikely to numb the tooth.","Solution placed over the first molar's apex is not aimed at the premolar that is still sensitive."],
-   cue: 'No middle superior alveolar nerve? Cover the premolars with an anterior superior alveolar injection.',
+   ex: "A posterior superior alveolar block numbs the maxillary molars except the mesiobuccal part of the first molar. The middle superior alveolar injection covers that part and both premolars, so together they numb teeth 3 and 4. The tempting wrong answer is a second posterior superior alveolar injection, which would repeat the same coverage. In many people the middle superior alveolar nerve is absent, so test both teeth before starting.",
+   why: ["Given above the canine, this numbs the canine and the teeth in front of it. The middle superior alveolar nerve still supplies the premolars.","The first one already covers most of tooth 3. A second would still miss tooth 4 and the mesiobuccal part of tooth 3.","Correct. It covers both premolars and the mesiobuccal part of the first molar, the areas a posterior superior alveolar block leaves out.","That block numbs palatal soft tissue and bone, not the pulps of teeth 3 and 4."],
+   cue: "PSA for the molars; MSA for the premolars and the first molar's mesiobuccal part.",
    refs: ["LA-29","LA-30"],
    cc: 'CC19',
    fk: 'FK1',
@@ -1054,7 +1055,7 @@ const items = [
    concept: 'psa-msa-first-molar',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: SECOND3
+   checked: QB05D
  },
  {
    id: 'b-anes-0150',
@@ -1970,7 +1971,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC15',
+   cc: "CC19",
    fk: 'FK9',
    cog: 3,
    diff: 2,

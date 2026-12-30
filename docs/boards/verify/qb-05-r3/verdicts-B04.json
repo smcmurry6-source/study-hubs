@@ -1,0 +1,140 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Options A and D equate 'written form' with a signature ('she must sign'). The cited AAPD text only says the update may be 'in oral or written form' depending on state law; a written update is not defined there as a signed one.",
+    "suggestion": "In A and D use 'must be in writing' (A: 'Incomplete: an extraction is irreversible, so it must be in writing'; D: 'Not settled: state law decides whether it must be in writing')."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only conditional option; A, B and C each commit to a flat verdict (incomplete, complete, already covered), so a test-wise student can pick the hedge. B is true in a state that accepts oral updates, so the item turns on noticing that no state rule is given.",
+    "suggestion": "Keep the key, but state in the stem that the office has not checked its state's rule, so the missing fact is explicit and B is clearly premature."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 1 looks low: separating B (discussed and agreed) from D depends on one specific AAPD sentence, and B is a strong distractor.",
+    "suggestion": "Set difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 2 looks high: the box says the pain rises with the splint in and subsides with it out, so stopping it and calling the prescriber is close to common sense.",
+    "suggestion": "Set difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box says he is 'Comfortable with a familiar assistant' and only option C uses the assistant ('Keep his assistant'), so it can be matched to the box. B ('every visit') and D ('one long ... all the equipment') are also worded as extremes.",
+    "suggestion": "Give one distractor the assistant as well, e.g. D: 'Keep his assistant and introduce all the equipment in one long visit', so the choice turns on gradual exposure over several visits."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for A says only that nitrous oxide does not teach him the sound. Nitrous oxide is itself an AAPD-recognized option for anxious children, and no cited record addresses it, so students may read this as nitrous being wrong for autism.",
+    "suggestion": "Add that nitrous oxide may have a role for some anxious children, but it does not replace the gradual preparation he needs for a noise that has stopped care."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The BEH-13 claim covers the 'show' step (visual, auditory, olfactory and tactile demonstration), but the printed quotes cover only 'tell', 'do' and the objective. The key rests on 'show', which has no verbatim quote.",
+    "suggestion": "Add the AAPD quote for the demonstration step to BEH-13."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem says 'During treatment of tooth 30', but the shared box describes tooth 30 as sound and no treatment has been named, so nothing explains what is being done or why it would hurt. It is also out of sequence: R06, the next item, asks what to do for tooth 30 'If preventive care proceeds today'. Telling students here that tooth 30 is being treated weakens R06 option A (monitor).",
+    "suggestion": "Take tooth 30 out of the stem and place it in time, e.g. 'At a later visit, during a cleaning, he gives the agreed stop signal and says \"Hurts\" while sitting still.' Or move this item after R06 and name the procedure."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says his last exam stopped at suction, and the stem does not say he can cooperate for sealant placement today. A student could defend B (varnish alone) as the realistic choice for a child who may not tolerate placement.",
+    "suggestion": "Add to the stem that he is cooperating today, e.g. 'He is cooperating well today. If preventive care proceeds, which option...'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Complete her pain history' overstates it: severity, quality and other pain conditions are also absent from the record, so asking about spread does not complete it.",
+    "suggestion": "Reword: 'Which question would add the most to her pain history?'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which left-sided structures are' is plural while the key (Masseter alone) and B are single structures, a mild cue toward A or D.",
+    "suggestion": "Use 'which left-sided structure or structures are best supported as the source of her complaint?'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box's 'Chews gum for hours daily' points straight to C, and D (chew gum on the other side) is a weak distractor, so most students can answer without knowing the TMD guidance.",
+    "suggestion": "Replace D with a more plausible non-reversible or premature measure, e.g. 'Fit an appliance that permanently repositions her bite'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for A ('even if the jaw previously opened fully') answers an objection that option A does not raise: stiffness on awakening is not reduced opening.",
+    "suggestion": "Reword: 'Jaw stiffness is a recognized symptom of temporomandibular disorders, so a new report of it does not point elsewhere.'"
+   }
+  ]
+ }
+]

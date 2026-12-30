@@ -493,17 +493,17 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   notice. Rekey `b-prof-0120` and go over fact `HPA-12`/`HPA-8`, the professionalism notes and its questions.
 - [x] **Boards: the longest choice is almost never the answer and the shortest often is** (2026-12-29 audit): choices
   rewritten; picking the shortest or longest is now near chance (#776)
-- [ ] **Boards: fixed-order questions key B or C far more than A or D** (2026-12-29 audit,
-  `docs/boards/reviews/audit-2026-12-29.md` on `claude/boards-hub`). Sam's call whether to reorder choices.
-- [ ] **Boards: two audit leftovers** (2026-12-29): confirm 3M's 14-day pour time for polyether from its own guide
-  (its site refused the fetch; fact `IMR-3` says one study advises 24 hours), and rerun
-  `node tools/boards/check-quotes.mjs --fact MFX-1` (one source returned HTTP 503).
+- [ ] **Boards: fixed-order questions key B or C far more than A or D** (2026-12-29 audit). Sam's call whether to reorder choices.
+  QB-05 recommends leaving the order and changing wrong numbers instead (`docs/boards/bank/reports/QB-05.md` on `claude/boards-hub`).
+- [ ] **Boards: confirm 3M's 14-day pour time for polyether** from its own guide (2026-12-29; its site refused the fetch again on
+  2026-12-30). Fact `IMR-3` says one study advises 24 hours. No question asks it. Someone with the PDF can settle it.
+- [x] **Boards: rerun the quote check for `MFX-1`** (2026-12-29): 5 of 5 exact (#787)
 - [x] **Boards: the ten audited questions that were still guessable are rewritten** (2026-12-29, Sam: "yes, rewrite the ten
   and fix the answer lengths too") (#776). Nine stayed rewritten; `b-oms-0104` went back (next lines).
-- [ ] **Boards: 39 checked second questions wait for room** (orthodontics 26, periodontics 13; 2026-12-29): publish them
+- [x] **Boards: 39 checked second questions wait for room** (#784) (orthodontics 26, periodontics 13; 2026-12-29): publish them
   after QB-02. Ids in `docs/boards/reviews/second-questions-2026-12-29.md` on `claude/boards-hub`.
-- [ ] **Boards: 32 second questions did not pass the check** (2026-12-29): fix and check again, or drop (same report).
-- [ ] **Boards: eleven published questions are still guessable or awkwardly worded** (2026-12-29 final check; the keys
+- [x] **Boards: 32 second questions did not pass the check** (#784) (2026-12-29): fix and check again, or drop (same report).
+- [x] **Boards: eleven published questions are still guessable or awkwardly worded** (#787: seven reworded, four kept with reasons) (2026-12-29 final check; the keys
   are right): `b-oms-0104`, `b-anat-0119`, `b-micro-0161`, `b-ortho-0111`, `b-ortho-0116`, `b-peds-0124`,
   `b-pubh-0127`, `b-rad-0136`, `b-anes-0112`, `b-infect-0107`, `b-oper-0106` (same report).
 - [ ] **Six test pictures sit at the top of the repo** (`flow-desk-*.png`, `flow-phone-*.png`, 420 KB): left there by the redesign's release (#359), nothing links to them, and they're published with the site. Delete them if Sam agrees (2026-12-30, found in Crown Harbor's review)

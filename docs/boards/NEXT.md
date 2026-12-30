@@ -12,10 +12,10 @@ For bank work, start with [the plan](bank/README.md) and take the next available
 The 19 original units are built and every drafted question is settled: 1,748 are published and none wait
 ([QB-03](bank/reports/QB-03.md)). The original launch checklist still applies.
 
-**Next is QB-05, the audit's leftovers.** Follow [the order](bank/BUILD.md#the-order) and start from
-[what QB-04 found](bank/reports/QB-04.md#left-for-qb-05). Reordering fixed-order choices waits for Sam's OK. The [topic map](bank/TOPICS.md#using-it) is built:
+**Next is QB-06, the image inventory.** Follow [the order](bank/BUILD.md#the-order) and start from the map's 64 open slots marked `img`.
+[QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Reordering fixed-order choices and removing near-repeats [wait for Sam](bank/reports/QB-05.md#waiting-on-sam). The [topic map](bank/TOPICS.md#using-it) is built:
 `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and every published question has to be on it. The size limit is 2.2 MB, enough for 2,500 ([QB-02](bank/reports/QB-02.md)). Run `node tools/boards/bank-report.mjs`
-for current counts and `node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
+for current counts, `node tools/boards/guess-rate.mjs` for how often guessing works and `node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
 Once its PR merges, each bank session [launches the next](bank/BUILD.md#the-hand-off) (Sam, 2026-12-29).
 
 ## The game is Crown Harbor now (2026-12-28)

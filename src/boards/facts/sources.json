@@ -211,6 +211,13 @@
     "kind": "html",
     "date": "2024-02-16"
   },
+  "nci-infection-side-effect": {
+    "title": "Infection and Neutropenia and Cancer Treatment - Side Effects",
+    "org": "NCI",
+    "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
+    "kind": "html",
+    "date": "2020-01-23"
+  },
   "jpm-2026-neutropenia": {
     "title": "Beyond Oral Health: Personalized Strategies for Managing Oral Infections in Neutropenic Patients",
     "org": "Peer-reviewed review",
@@ -8717,5 +8724,22 @@
     "url": "https://www.law.cornell.edu/wex/statute_of_repose",
     "kind": "html",
     "date": "2026-12-29"
+  },
+  "aapd-supervision-2017": {
+    "title": "Litch's Law Log: Levels of Supervision in a Dental Home",
+    "org": "American Academy of Pediatric Dentistry",
+    "url": "https://www.aapd.org/assets/1/7/LLL1.PDF",
+    "kind": "pdf",
+    "date": "2017",
+    "citation": "Litch CS. Litch's law log: levels of supervision in a dental home. Pediatric Dentistry Today. Chicago, IL: American Academy of Pediatric Dentistry; 2017."
+  },
+  "implant-diabetes-ma-2022": {
+    "title": "Diabetes Mellitus and Dental Implants: A Systematic Review and Meta-Analysis",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Al Ansari Y, Shahwan H, Chrcanovic BR. Materials (Basel). 2022;15(9):3227.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9105616/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35591561&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
   }
 }

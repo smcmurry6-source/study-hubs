@@ -2082,6 +2082,11 @@
      "src": "fluoride-toxicity-review-2017",
      "loc": "Table, treatment protocol",
      "quote": "Intravenous administration of 10% calcium gluconate solution"
+    },
+    {
+     "src": "fluoride-toxicity-review-2017",
+     "loc": "Table, treatment protocol",
+     "quote": ">15 mg/kg 1.Immediate hospital admission 2.Immediate stomach emptying and gastric lavage 3.Begin cardiac monitoring and be prepared for cardiac arrhythmias"
     }
    ],
    "see": [
@@ -2097,7 +2102,10 @@
     "medcx"
    ],
    "topic": "fluoride-toxicity",
-   "recorded": "2026-12-12"
+   "recorded": "2026-12-12",
+   "errata": [
+    "2026-12-30: quote added for the over 15 mg/kg tier."
+   ]
   },
   {
    "id": "RST-1",

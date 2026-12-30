@@ -15,6 +15,8 @@ const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/pubh-r1; 
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/pubh-r1)', round: 1 };
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/pubh-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/pubh-r3)', round: 3 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const BASE = {
   lec: 'pubh', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -53,8 +55,8 @@ const items = [
     why: ["The smear is the ADA's amount from the first tooth until age 3; he is 4, in the 3-to-6 band.","A full-length ribbon is far more than the ADA's measured amounts for young children, which are kept small to limit swallowed fluoride.","The ADA recommends fluoride toothpaste from the first tooth, a smear and then a pea-sized amount, with supervised brushing, not waiting until 6.","Correct. The ADA recommends a pea-sized amount (about 0.25 g of paste, 0.25 mg fluoride) from age 3 to 6."],
     cue: "Rice grain to 3, pea from 3 to 6 (ADA).",
     refs: ["FLU-18"],
-    cc: "CC54",
-    fk: "FK9",
+    cc: "CC52",
+    fk: "FK7",
     cog: 2,
     diff: 1,
     concept: "fluoride-products-by-age",
@@ -73,8 +75,8 @@ const items = [
     why: ["In the 3-to-6 row, 'none' applies only to water above 0.6 ppm; at 0.2 ppm the schedule lists a daily dose.","0.25 mg is the 3-to-6 dose at 0.3-0.6 ppm, or the 6-months-to-3-years dose below 0.3 ppm; his water is 0.2 ppm and he is 4.","Correct. Ages 3 to 6 with drinking water below 0.3 ppm fluoride: 0.50 mg fluoride ion a day on the ADA 2010 schedule.","1.0 mg is the dose for ages 6 to 16 below 0.3 ppm; he is 4."],
     cue: "ADA 2010, water <0.3 ppm: 0.25 (6 mo-3 y), 0.50 (3-6 y), 1.0 (6-16 y); every step up in water halves or zeroes it.",
     refs: ["FLU-11"],
-    cc: "CC54",
-    fk: "FK9",
+    cc: "CC26",
+    fk: "FK7",
     cog: 3,
     diff: 2,
     concept: "fluoride-supplement-schedule",
@@ -92,8 +94,8 @@ const items = [
     why: ["Correct. For children younger than 6 the ADA's 2013 recommendations name only 2.26% fluoride varnish.","APF gel 1.23% is among the ADA's options for patients 6 or older; under 6, only varnish is recommended.","The ADA and FDA do not consider fluoride prophylaxis paste alone an effective way to prevent caries.","The 0.09% prescription rinse is an option for patients 6 or older; under 6, only varnish is recommended."],
     cue: "Under 6: varnish only (2.26%), at least twice a year.",
     refs: ["FLU-19"],
-    cc: "CC39",
-    fk: "FK9",
+    cc: "CC21",
+    fk: "FK7",
     cog: 2,
     diff: 2,
     concept: "fluoride-products-by-age",
@@ -187,7 +189,7 @@ const items = [
     why: ["Correct. The ADA lists 2.26% fluoride varnish for patients at elevated risk, and it needs at least two applications a year for sustained benefit.","Fluoride prophylaxis paste on its own is not regarded by the FDA or ADA as an effective way to prevent caries.","Varnish is the only professional fluoride the ADA lists under age 6, but it is also listed for patients 6 or older, adults included.","Dietary fluoride supplements are for children at high risk with low-fluoride water (6 months to 16 years under the ADA), not a 66-year-old."],
     cue: "Varnish 2.26% (22,600 ppm): at least 2x a year, at any age. Prophy paste alone does not count; tablets are for kids.",
     refs: ["FLU-19","FLU-11"],
-    cc: "CC53",
+    cc: "CC21",
     fk: "FK7",
     cog: 2,
     diff: 2,
@@ -284,7 +286,7 @@ const items = [
     why: ["Insurance coverage is not one of the three parts, and this choice leaves out the dentist's clinical expertise.","Applying the result as written leaves out her needs and preferences, which are one of the three parts of the definition.","Correct. The ADA definition integrates an assessment of the relevant evidence with the dentist's expertise and the patient's needs and preferences.","The evidence does not outrank the other two; the ADA calls for integrating it with clinical expertise and the patient's needs and preferences."],
     cue: "EBD = three legs: best evidence + clinical expertise + patient needs and preferences (ADA). Any one alone is not EBD.",
     refs: ["EBD-1","EBD-2"],
-    cc: "CC43",
+    cc: "CC41",
     fk: "FK10",
     cog: 3,
     diff: 1,
@@ -343,7 +345,7 @@ const items = [
     why: ["Correct. Positive predictive value falls as prevalence falls, while sensitivity and specificity are not influenced by prevalence.","The direction is reversed: positive predictive value rises with prevalence, so in a lower-prevalence practice it is lower, not higher.","Sensitivity and specificity do not change with prevalence alone (the lesions are the same kinds), and the positive predictive value does change.","Negative predictive value rises, not falls, as prevalence falls, and specificity does not depend on prevalence."],
     cue: "Rarer disease, same test: sensitivity and specificity hold; PPV drops (NPV rises).",
     refs: ["SCR-5","SCR-6","SCR-3"],
-    cc: "CC43",
+    cc: "CC7",
     fk: "FK10",
     cog: 3,
     diff: 2,
@@ -526,7 +528,7 @@ const items = [
     why: ["Large samples make even clinically inconsequential differences reach significance; a significant result in a big trial says nothing about the size of the benefit.","Correct. The result passes the significance test, but clinical significance rests on the size of the effect, and 0.04 surfaces over 3 years is too small to change practice.","The P value is the probability of a difference at least this large if the paste had no effect, not the probability that it has no effect.","A smaller P value does not mean a bigger effect; P gives neither the size nor the direction of a difference."],
     cue: "P answers 'significant?'; the effect size and its CI answer 'does it matter?'",
     refs: ["STA-13","STA-10"],
-    cc: "CC43",
+    cc: "CC41",
     fk: "FK10",
     cog: 3,
     diff: 2,
@@ -544,7 +546,7 @@ const items = [
     why: ["Correct. The diamond's 95% CI (0.74 to 0.95) excludes the null value of 1 for a ratio, so the pooled effect is significant at P < 0.05.","Trial E's interval shows only that trial E alone is not significant; the pooled result is read from the diamond, whose interval excludes 1.","A square's area shows its weight, which follows precision; trial A has the smallest square and the widest interval, so it weighs least, whatever its estimate.","With only five trials the heterogeneity test has low power, so a non-significant result does not show that the trials are homogeneous."],
     cue: "Read the diamond. Ratio null = 1, difference null = 0. Big square = big weight.",
     refs: ["LOE-6","LOE-7","STA-8"],
-    cc: "CC43",
+    cc: "CC41",
     fk: "FK10",
     cog: 3,
     diff: 3,
@@ -854,7 +856,7 @@ const items = [
     why: ["Plan sets out what will be tried, the measurable result expected and the steps; the next cycle's planning follows the decision, it is not the decision.","Do is carrying out the reminder at the two chairs and observing, which already happened.","Study compares the results with the goal (65% against 80%); deciding what to do with the change comes after it.","Correct. Act is adopting, adapting or abandoning the change and then running the next cycle; the team adapted it."],
     cue: "Study = did we hit the goal? Act = keep, change or drop it, then cycle again.",
     refs: ["QI-2"],
-    cc: "CC54",
+    cc: "CC55",
     fk: "FK10",
     cog: 2,
     diff: 1,
@@ -873,7 +875,7 @@ const items = [
     why: ["Timely care, reducing waits and harmful delays, is one of the six aims.","Correct. Affordability is not among the six aims (safe, effective, patient-centered, timely, efficient, equitable).","Patient-centered care, which responds to each patient's needs, values and preferences, is one of the six aims.","Efficient care, avoiding waste, is one of the six aims; it is not the same as affordable."],
     cue: "Six aims: safe, effective, patient-centered, timely, efficient, equitable.",
     refs: ["QA-1"],
-    cc: "CC54",
+    cc: "CC55",
     fk: "FK10",
     cog: 1,
     diff: 1,
@@ -930,7 +932,7 @@ const items = [
     why: ["This is the classic reversal: a highly sensitive test earns its value when negative, and with 75% specificity questionnaire A's positive results include many false positives.","A negative on a test chosen for high specificity does not mean the disease is absent: at 70% sensitivity, questionnaire B misses many people who have apnea.","A positive result on the highly specific questionnaire points toward ruling apnea in (SpPin), not out.","Correct. Questionnaire A's 98% sensitivity means few false negatives, so its negative result best supports ruling apnea out (SnNout)."],
     cue: "SnNout: Sensitive test, Negative result, rules OUT. SpPin: Specific test, Positive result, rules IN.",
     refs: ["SCR-7","SCR-6"],
-    cc: "CC43",
+    cc: "CC10",
     fk: "FK10",
     cog: 3,
     diff: 2,
@@ -948,7 +950,7 @@ const items = [
     why: ["Correct. For a marker that is higher in disease, a lower cutoff calls more people positive: fewer cases are missed (sensitivity up) at the cost of more false positives (specificity down).","This is the effect of raising the cutoff for a marker that is higher in disease, a stricter criterion; lowering it does the reverse.","Moving the cutoff trades one measure against the other; shifting the threshold cannot raise both at once.","Sensitivity and specificity depend on where the cutoff sits: moving it changes how many diseased and disease-free people are called positive."],
     cue: "Loosen the cutoff: catch more cases (sensitivity up), raise more false alarms (specificity down).",
     refs: ["SCR-8"],
-    cc: "CC43",
+    cc: "CC10",
     fk: "FK10",
     cog: 2,
     diff: 2,
@@ -1384,7 +1386,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC53',
+   cc: "CC52",
    fk: 'FK7',
    cog: 2,
    diff: 2,
@@ -1433,8 +1435,8 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC54',
-   fk: 'FK9',
+   cc: "CC26",
+   fk: "FK7",
    cog: 3,
    diff: 3,
    concept: 'fluoride-supplement-schedule',
@@ -1511,23 +1513,13 @@ const items = [
    id: 'b-pubh-0177',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A dentist preparing a literature search on resin versus glass ionomer sealants structures the question using the PICOS format instead of the standard four-part PICO format. What element does the added letter S represent?',
-   choices: [
-     'Sample size',
-     'Setting of care',
-     'Severity grade',
-     'Study type'
-   ],
-   answer: 3,
+   stem: "A dentist writes this search question: “In children with deep fissures, do resin sealants prevent more caries over 2 years than glass ionomer sealants, judged from randomized trials?” Which part is the T of PICOT?",
+   choices: ["Children with deep fissures","Glass ionomer sealants","Over 2 years","Randomized trials"],
+   answer: 2,
    fixed: false,
-   ex: 'The standard four-part clinical question covers Patient or population (P), Intervention (I), Comparison (C), and Outcome (O). Common extensions add T for time frame (PICOT) or S for type of studies (PICOS) to narrow search results to suitable designs. The most tempting wrong answer is setting of care, which is useful context for applying evidence but is not what the S stands for in PICOS.',
-   why: [
-     'Sample size affects precision during appraisal, not the S component added to PICO.',
-     'Setting of care is a practical clinic detail, not what S represents in the PICOS acronym.',
-     'Severity grade may describe the patient group (P), rather than the added S element.',
-     'Correct. In the PICOS format, S stands for the type of studies sought to answer the clinical question.'
-   ],
-   cue: 'PICOT adds Time frame; PICOS adds Study type.',
+   ex: "PICO covers the patient or population, intervention, comparison and outcome. Adding T gives the time frame (PICOT), and adding S gives the type of study (PICOS). The tempting wrong answer reads T as trial.",
+   why: ["That is the population, the P.","That is the comparison, the C.","Correct. T is the time frame over which the outcome is measured.","That is the type of study, the S of PICOS. T does not stand for trial."],
+   cue: "T is time. S is the type of study.",
    refs: [
      'EBD-3'
    ],
@@ -1536,12 +1528,12 @@ const items = [
    },
    cc: 'CC41',
    fk: 'FK10',
-   cog: 1,
+   cog: 2,
    diff: 1,
    concept: 'pico-question',
    sec: 'pubh-ebd',
    added: '2026-12-27',
-   checked: SECOND1
+   checked: QB05A
  },
  {
    id: 'b-pubh-0178',
@@ -1561,7 +1553,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC43',
+   cc: "CC41",
    fk: 'FK10',
    cog: 2,
    diff: 2,
@@ -1750,7 +1742,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC43',
+   cc: "CC41",
    fk: 'FK10',
    cog: 3,
    diff: 3,
@@ -1778,7 +1770,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC43',
+   cc: "CC41",
    fk: 'FK10',
    cog: 3,
    diff: 3,
@@ -2065,37 +2057,27 @@ const items = [
    id: 'b-pubh-0194',
    lec: 'pubh',
    type: 'mcq',
-   stem: "Under the Dental Quality Alliance (DQA) 2026 specifications for Sealant Receipt on Permanent First Molars, which enrolled child turning 10 during the reporting year is excluded from the measure's denominator?",
-   choices: [
-     'Child with sealants on teeth 3 and 14 and two unsealed first molars',
-     'Child with tooth 19 extracted and three unsealed first molars',
-     'Child with four sound, unsealed permanent first molars',
-     'Child with restorations on all four permanent first molars'
-   ],
-   answer: 3,
+   stem: "A child in a dental plan turns 10 this year. Teeth 3 and 14 were sealed at age 7. On the 10th birthday, teeth 19 and 30 are sound and have never been sealed. How does the Dental Quality Alliance (DQA) 2026 measure of sealant receipt on permanent first molars count this child?",
+   choices: ["Excluded, because two of the first molars were already treated","Met for at least one sealant, but not for all four molars sealed","Not met for either rate, because two first molars are unsealed","Met for both rates, because the unsealed molars are sound"],
+   answer: 1,
    fixed: false,
-   ex: 'The DQA denominator includes children enrolled who turn 10 during the reporting year and excludes only those who have received treatment—such as restorations, extractions, endodontic, or prosthodontic care—on all four permanent first molars. The child with restorations on all four permanent first molars meets that exclusion. The most tempting wrong answer is the child with tooth 19 extracted, because an extraction sounds disqualifying, yet three untreated first molars remain eligible for sealants.',
-   why: [
-     'This child stays in the denominator and counts in the numerator for receiving at least one sealant, though not in the separate all-four-sealed rate.',
-     'Only one permanent first molar has been extracted; because exclusions require treatment on all four permanent first molars, this child remains in the denominator.',
-     'Four sound, unsealed permanent first molars represent children eligible for sealant placement, so this child stays in the denominator.',
-     'Correct. Prior restorative, extraction, endodontic, prosthodontic, or other care involving all four permanent first molars removes the child from the denominator.'
-   ],
-   cue: 'DQA sealant exclusion: all four first molars treated—partial treatment keeps the child in.',
+   ex: "The measure looks at children turning 10 in the reporting year and reports two rates: at least one permanent first molar ever sealed, and all four sealed. Two sealed molars meet the first only. The tempting wrong answer excludes the child, but the exclusion is for children whose four first molars have all been treated.",
+   why: ["Only children treated on all four first molars, such as with restorations, are excluded. Sealants are what the measure counts.","Correct. The measure reports two rates, and two sealed molars satisfy the first but not the second.","One sealed first molar is enough for the first rate.","Sound teeth do not count as sealed. The second rate needs sealants on all four."],
+   cue: "Two rates: at least one sealed, and all four sealed.",
    refs: [
      'QA-2'
    ],
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC54',
+   cc: "CC55",
    fk: 'FK10',
    cog: 2,
    diff: 2,
    concept: 'dental-quality-measures',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: SECOND1
+   checked: QB05B
  },
  {
    id: 'b-pubh-0195',
@@ -2114,7 +2096,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC54',
+   cc: "CC55",
    fk: 'FK10',
    cog: 2,
    diff: 2,
@@ -2127,7 +2109,7 @@ const items = [
    id: 'b-pubh-0196',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A state dental program finds that preventive care rates differ sharply by race, household income, and rural versus urban residence despite similar clinical need. Redesigning outreach to close those gaps targets which Institute of Medicine aim from Crossing the Quality Chasm (2001)?',
+   stem: "Rural and urban children in a state dental program have similar needs and similar waits for a visit, yet rural children receive preventive care half as often. Which Institute of Medicine aim from Crossing the Quality Chasm (2001) does this gap most directly miss?",
    choices: [
      'Effective',
      'Equitable',
@@ -2136,13 +2118,8 @@ const items = [
    ],
    answer: 1,
    fixed: false,
-   ex: 'Equitable care means quality does not vary because of personal characteristics such as race, ethnicity, gender, geographic location, or socioeconomic status. Closing gaps tied to race, income, and rural versus urban residence directly targets equity. The most tempting wrong answer is effective care, which focuses on evidence-based care without underuse or overuse overall rather than eliminating disparities across groups.',
-   why: [
-     'Effective care requires evidence-based services that avoid both underuse and overuse in general, whereas this problem centers on unequal quality across demographic and geographic groups.',
-     'Correct. Equity calls for care whose quality does not vary by personal characteristics such as race, socioeconomic status, or geographic location.',
-     "Patient-centered care honors an individual patient's culture, values, preferences, and needs; it does not specifically define eliminating population-level gaps across groups.",
-     'Timely care reduces waits and harmful delays in receiving services rather than differences tied to race, income, or rural residence.'
-   ],
+   ex: "Equitable care has the same quality for everyone, whatever their race, gender, ethnicity, income or location. Need and waiting time are the same in both groups, so the difference follows where the children live. The tempting wrong answer is effective, because rural children are underserved, but the finding is the gap between groups.",
+   why: ["Effective care avoids underuse and overuse in general. Here the program delivers the care, but not evenly between groups.","Correct. Equitable care does not vary in quality with where a patient lives or other personal characteristics.","Patient-centered care responds to each patient’s preferences, needs and values, and nothing here says those were ignored.","Timely care reduces waits, and the waits here are similar."],
    cue: 'Equitable = same quality regardless of race, income, gender, or ZIP code.',
    refs: [
      'QA-1'
@@ -2157,7 +2134,7 @@ const items = [
    concept: 'quality-aims-iom',
    sec: 'pubh-quality',
    added: '2026-12-27',
-   checked: SECOND1
+   checked: QB05A
  },
  {
    id: 'b-pubh-0197',
@@ -2192,7 +2169,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC43',
+   cc: "CC7",
    fk: 'FK10',
    cog: 3,
    diff: 3,
@@ -2214,7 +2191,7 @@ const items = [
    cue: "Same AUC = same overall score, not the same sensitivity, specificity or percent correct at a cutoff.",
    refs: ["SCR-10","SCR-9"],
    ov: {"inbde":"DoD2018/CG2026"},
-   cc: "CC43",
+   cc: "CC10",
    fk: "FK10",
    cog: 2,
    diff: 2,
@@ -2413,7 +2390,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC53',
+   cc: "CC22",
    fk: 'FK10',
    cog: 3,
    diff: 2,

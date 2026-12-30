@@ -1,0 +1,92 @@
+{
+  "kind": "unit",
+  "unit": "ortho",
+  "itemsFile": "docs/boards/verify/qb-05-items.cjs",
+  "highRisk": [
+    "b-anat-0165",
+    "b-anat-0168",
+    "b-anes-0165",
+    "b-endo-0179",
+    "b-infect-0126",
+    "b-infect-0152",
+    "b-medcx-0124",
+    "b-medcx-0202",
+    "b-medcx-0213",
+    "b-medcx-0216",
+    "b-oms-0105",
+    "b-oms-0106",
+    "b-oms-0163",
+    "b-oms-0167",
+    "b-oms-0176",
+    "b-opath-0232",
+    "b-perio-0112",
+    "b-perio-0198",
+    "b-pharm-0105",
+    "b-pharm-0106",
+    "b-pharm-0107",
+    "b-pharm-0108",
+    "b-pharm-0126",
+    "b-pharm-0127",
+    "b-pharm-0128",
+    "b-prof-0189",
+    "b-prof-0190",
+    "b-pros-0191",
+    "b-rad-0118",
+    "b-rad-0160"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B04",
+      "pass": 1,
+      "batch": "batch-B04.md",
+      "key": "key-B04.json",
+      "prompt": "prompt-B04.md",
+      "verdicts": "verdicts-B04.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B05",
+      "pass": 1,
+      "batch": "batch-B05.md",
+      "key": "key-B05.json",
+      "prompt": "prompt-B05.md",
+      "verdicts": "verdicts-B05.json",
+      "items": 8,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-30"
+}

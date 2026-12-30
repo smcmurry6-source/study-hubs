@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box states depth and ramus space in almost the exact words of the class definitions (below the occlusal plane but above the cervical line; less than the crown's mesiodistal width), so the item is a definition match rather than interpretation. The key is correct and unique.",
+        "suggestion": "Acceptable as is. To raise the level, give measurements instead (for example, ramus-to-tooth 18 space 7 mm, crown width 11 mm)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The explanation and the why line for A use the 30-70% positive predictive value as the chance that the signs mean root-canal contact ('so they suggest contact without confirming it'). The cited record TMX-10 frames these predictive values around the risk of IAN injury, not contact: no high-risk sign makes injury unlikely (NPV over 90%), and a high-risk sign has a PPV of 30-70%. The figure is attached to a different outcome from the one cited, and it is the main argument against the strongest distractor. The key is not affected.",
+        "suggestion": "Drop the number from this argument. For example: 'Panoramic signs raise suspicion of contact, but a two-dimensional image cannot confirm it or show where the canal runs.' If the 30-70% figure stays, name the outcome the AAOMS paper measured, after checking the source."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The next item in the set opens with 'Further imaging confirms his roots lie in direct contact with the canal', which rules out A here (and makes B unlikely) for anyone who sees the items together or goes back.",
+        "suggestion": "Keep the items in order with no return, or open the next item with 'His roots are found to lie in direct contact with the canal'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Not mobile and has no acute infection' are exactly the two coronectomy exclusions, so they hint at D. They are needed to make the key safe, and a student still has to know the exclusions to use the hint.",
+        "suggestion": "Optional: move 'tooth 17 not mobile' to the box findings, which already show no swelling or pus today."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls coronectomy an alternative but gives none of its drawbacks, although the cited record lists them (root migration, late infection, possible second operation).",
+        "suggestion": "Add a short sentence: 'He should be told that the roots can migrate or become infected and may need a second operation.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'The surgery' is not named. The previous item keys coronectomy, but a student who answered otherwise may assume full removal. The best next step is the same either way.",
+        "suggestion": "Name the procedure: 'No nerve injury was seen during the coronectomy of tooth 17.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Only a baseline shows which way his is going' overstates it: one baseline shows no trend; repeated tests compared with it do.",
+        "suggestion": "Change to 'only repeated tests compared with an early baseline show whether his is recovering'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's 'endospores' is repeated word for word only in C; D says 'spores'. A student can match the word to the key.",
+        "suggestion": "Use 'endospores' in D too, or 'spores' in both C and D."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D claims the process works 'without killing spores', which the stem says was never tested. The why line for D rejects it only because an instrument is not living tissue and leaves this second error unmentioned.",
+        "suggestion": "Add to the why line for D: 'and the effect on endospores was not tested, so it cannot be said to spare them'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The item is printed under the third molar patient box but uses nothing from it. It reads as a standalone item.",
+        "suggestion": "Confirm it is stored as a standalone item, not as part of the tooth 17 case."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the why line for B rely on relative critical pH, but neither cited record (OMI-3, OMI-4) mentions critical pH. The statement is true: dentin's critical pH (about 6.2-6.7) is higher than enamel's (about 5.5).",
+        "suggestion": "Cite a record for critical pH, and say plainly that dentin's is the higher one."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says acid attacks dentin faster but not why, so the correct answer mostly restates the finding.",
+        "suggestion": "Add 'because dentin is less mineralized and dissolves at a higher pH than enamel', with a source."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box is less consistent than the first one: no allergy line or vital signs, curly quotation marks, and periods on only some bullets.",
+        "suggestion": "Add an allergy line and make the punctuation match the other box."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The stem and explanation imply that sucrose is split first and the freed glucose is then built into dextran. In fact bacterial glucosyltransferases build glucans directly from sucrose, moving its glucose unit to the chain and releasing fructose. The cited text simplifies this. The key still holds.",
+        "suggestion": "In the explanation, say 'Bacterial enzymes add the glucose half of sucrose to dextran and release the fructose, which can be fermented'."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B and C both fail on galactose alone, so anyone who knows what sucrose is made of is left with a choice between A and D.",
+        "suggestion": "Optional: replace one galactose option with a glucose/fructose error, such as 'Glucose builds dextran; fructose hardens plaque into calculus'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The coating is described but never named. 'Acquired pellicle' is the term students will meet on the exam, and it is missing from the explanation, why line and memory cue.",
+        "suggestion": "Name it in the explanation and cue: 'This coating is the acquired pellicle.' Leave it out of the stem and options."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Tooth 30 has an occlusal defect with caries in dentin, so 'freshly cleaned occlusal enamel of tooth 30' is an awkward example of a clean, intact surface.",
+        "suggestion": "Use 'freshly cleaned enamel of a sound tooth', or specify the intact enamel of tooth 30."
+      }
+    ]
+  }
+]

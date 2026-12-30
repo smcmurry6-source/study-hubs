@@ -1,0 +1,119 @@
+{
+  "kind": "unit",
+  "unit": "ortho",
+  "itemsFile": "docs/boards/verify/qb-05-items.cjs",
+  "highRisk": [
+    "b-endo-0187",
+    "b-medcx-0165",
+    "b-medcx-0188",
+    "b-medcx-0119",
+    "b-oms-0103",
+    "b-oms-0104",
+    "b-oms-0105",
+    "b-oms-0106",
+    "b-oms-0116",
+    "b-oms-0117",
+    "b-oms-0135",
+    "b-oms-0163",
+    "b-ortho-0119",
+    "b-peds-0122",
+    "b-peds-0123",
+    "b-pharm-0105",
+    "b-pharm-0106",
+    "b-pharm-0107",
+    "b-pharm-0108",
+    "b-prof-0190",
+    "b-pros-0116",
+    "b-pros-0118",
+    "b-pros-0119",
+    "b-pros-0193",
+    "b-rad-0109",
+    "b-rad-0136",
+    "b-rad-0160"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B02",
+      "pass": 1,
+      "batch": "batch-B02.md",
+      "key": "key-B02.json",
+      "prompt": "prompt-B02.md",
+      "verdicts": "verdicts-B02.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B03",
+      "pass": 1,
+      "batch": "batch-B03.md",
+      "key": "key-B03.json",
+      "prompt": "prompt-B03.md",
+      "verdicts": "verdicts-B03.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B04",
+      "pass": 1,
+      "batch": "batch-B04.md",
+      "key": "key-B04.json",
+      "prompt": "prompt-B04.md",
+      "verdicts": "verdicts-B04.json",
+      "items": 10,
+      "targets": null
+    },
+    {
+      "name": "B05",
+      "pass": 1,
+      "batch": "batch-B05.md",
+      "key": "key-B05.json",
+      "prompt": "prompt-B05.md",
+      "verdicts": "verdicts-B05.json",
+      "items": 9,
+      "targets": null
+    },
+    {
+      "name": "B06",
+      "pass": 1,
+      "batch": "batch-B06.md",
+      "key": "key-B06.json",
+      "prompt": "prompt-B06.md",
+      "verdicts": "verdicts-B06.json",
+      "items": 6,
+      "targets": null
+    },
+    {
+      "name": "B07",
+      "pass": 1,
+      "batch": "batch-B07.md",
+      "key": "key-B07.json",
+      "prompt": "prompt-B07.md",
+      "verdicts": "verdicts-B07.json",
+      "items": 8,
+      "targets": null
+    },
+    {
+      "name": "B08",
+      "pass": 1,
+      "batch": "batch-B08.md",
+      "key": "key-B08.json",
+      "prompt": "prompt-B08.md",
+      "verdicts": "verdicts-B08.json",
+      "items": 7,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-30"
+}
