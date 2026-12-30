@@ -11963,7 +11963,7 @@
    "id": "ULV-27",
    "status": "verified",
    "risk": "high",
-   "claim": "Low-dose methotrexate for rheumatoid arthritis is taken once a week. Taking it every day by mistake has caused deaths. Mouth ulcers with bruising or low blood counts are signs of too much: call the prescriber the same day.",
+   "claim": "Low-dose methotrexate for rheumatoid arthritis is taken once a week. Taking it every day by mistake has caused deaths. Mouth ulcers with bruising or low blood counts are signs of too much: call the prescriber the same day. Leucovorin, a related form of folate, counters an overdose.",
    "conditions": "FDA label. The label tells the prescriber to withhold or stop the drug as appropriate. The same-day call is our practice point, from the deaths named in the label. The dentist asks the prescriber; the prescriber orders the count and stops the drug. That folic acid does not treat an overdose is standard teaching, not quoted.",
    "cites": [
     {
@@ -11990,6 +11990,11 @@
      "src": "dm-methotrexate-tablets",
      "loc": "2.3 Recommended Dosage for Rheumatoid Arthritis",
      "quote": "Administer folic acid or folinic acid supplementation to reduce the risk of methotrexate adverse reactions"
+    },
+    {
+     "src": "dm-leucovorin-tablets",
+     "loc": "Indications and Usage",
+     "quote": "Administer leucovorin calcium tablets as soon as possible after a folic acid antagonist or DHFR inhibitor overdose"
     }
    ],
    "see": [],

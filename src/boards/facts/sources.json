@@ -9933,5 +9933,13 @@
     "url": "https://safepiercing.org/aftercare/",
     "kind": "html",
     "date": "accessed 2026-12-30"
+  },
+  "dm-leucovorin-tablets": {
+    "title": "Leucovorin calcium tablets, prescribing information (Epic Pharma)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2627a485-05b5-4dab-ac20-dc840e5c469d",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2627a485-05b5-4dab-ac20-dc840e5c469d.xml",
+    "kind": "spl",
+    "date": "2026-12-24"
   }
 }

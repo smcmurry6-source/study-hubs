@@ -64,7 +64,7 @@
 "b-opath-0256":{"image":"img-opath-0017","reads":"decides","why":"That the palate is blue-gray is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"},
 "b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure, after the audit replaced the wrong choices"},
 "b-opath-0258":{"image":"img-opath-0019","reads":"helps","why":"The text says painless, a month and no injury; the ulcer itself is only in the photo","hidden":"2 of 2 right without the image, at most 66% sure, after one rewrite (77% before)"},
-"b-opath-0266":{"image":"img-opath-0020","reads":"decides","why":"That the palate has red-dotted bumps is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (78% before)"},
+"b-opath-0266":{"image":"img-opath-0020","reads":"decides","why":"That the palate has red-dotted bumps is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (78% before). Saying spots in the stem raised it to 67%, so that word came out"},
 "b-opath-0268":{"image":"img-opath-0022","reads":"decides","why":"That the patch is red is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"}
 },
 "reserved": [
