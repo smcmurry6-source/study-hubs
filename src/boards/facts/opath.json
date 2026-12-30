@@ -12760,7 +12760,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "After actinic cheilitis is treated, sun protection is daily, year-round and lifelong: a lip balm of SPF 30 or more, put on again about every two hours outdoors, and a wide-brimmed hat. The lips are still checked at intervals, and a sore, lump or ulcer is biopsied.",
-   "conditions": "DermNet, the AAD's sunscreen page and a 161-case Brazilian series. No source here sets the recheck interval: don't key one.",
+   "conditions": "DermNet, the AAD's sunscreen page and a 161-case Brazilian series. No source here sets the recheck interval: don't key one. The two-hour interval is the AAD's advice for sunscreen as a whole; using it for the lip balm is our reading of the page.",
    "cites": [
     {
      "src": "dermnet-actinic-cheilitis",
@@ -12874,7 +12874,7 @@
    "id": "SGL-18",
    "status": "verified",
    "risk": "high",
-   "claim": "Facial weakness that keeps getting worse is not typical Bell palsy: suspect a hidden tumor on the facial nerve's path, the parotid included. Bell palsy is a diagnosis of exclusion, and a patient with new or worsening signs is examined again or referred.",
+   "claim": "Facial weakness that keeps getting worse is not typical Bell palsy, which comes on rapidly: suspect a hidden tumor on the facial nerve's path, the parotid included. Bell palsy is a diagnosis of exclusion, and a patient with new or worsening signs is examined again or referred.",
    "conditions": "A 9-patient series of missed tumors (3 had parotid cancer) and the 2013 US ear, nose and throat guideline. The guideline also says to look again when the face hasn't recovered by 3 months.",
    "cites": [
     {
@@ -12896,6 +12896,11 @@
      "src": "aaohns-bell-2013",
      "loc": "Abstract, recommendations",
      "quote": "new or worsening neurologic findings at any point"
+    },
+    {
+     "src": "aaohns-bell-2013",
+     "loc": "Abstract",
+     "quote": "Bell's palsy is a rapid unilateral facial nerve paresis (weakness) or paralysis"
     }
    ],
    "see": [
@@ -12945,8 +12950,8 @@
    "id": "FOB-19",
    "status": "verified",
    "risk": "high",
-   "claim": "Multiple myeloma mainly affects older adults. It causes anemia with fatigue, bone pain (most often in the ribs or back), high calcium and kidney trouble, and a protein made by the cancer cells shows in the blood on serum protein electrophoresis. A bone marrow biopsy confirms it.",
-   "conditions": "MedlinePlus and a 2018 review of jaw signs. In that review's cases jaw swelling was the most common oral sign, then bone pain and numbness.",
+   "claim": "Multiple myeloma mainly affects older adults. It causes anemia with fatigue, infections, bone pain (most often in the ribs or back), high calcium and kidney trouble, and a protein made by the cancer cells usually shows in the blood on serum protein electrophoresis. A bone marrow biopsy confirms it.",
+   "conditions": "MedlinePlus and a 2018 review of jaw signs. In that review's cases jaw swelling was the most common oral sign, then bone pain and numbness. Myeloma that makes only light chains can be missed on serum electrophoresis (standard teaching, not quoted).",
    "cites": [
     {
      "src": "medlineplus-myeloma",
@@ -12982,6 +12987,11 @@
      "src": "htct-myeloma-2018",
      "loc": "Results",
      "quote": "swelling (65.4%), bone pain (33.3%), paresthesia (27.1%)"
+    },
+    {
+     "src": "medlineplus-myeloma",
+     "loc": "Symptoms",
+     "quote": "which makes you more likely to get infections"
     }
    ],
    "see": [

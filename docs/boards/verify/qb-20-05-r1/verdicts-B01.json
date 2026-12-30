@@ -1,0 +1,119 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "STM-24 also lists harm to looks as a reason to remove the lump during pregnancy, and this lump sits on the upper front gum. The box rules out pain and heavy bleeding but says nothing about how she feels about its appearance, so a student could argue for removal before the birth (not 'this week', so D is still wrong).",
+        "suggestion": "Add to Findings or History: 'The way it looks does not bother her', and add looks to the list of reasons in the why line for D."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only hedged option ('if still needed'); A, C and D are flat commitments, which is a mild test-taking cue.",
+        "suggestion": "Optional: hedge a distractor too, e.g. A 'Clean her teeth now and coach brushing; recheck at her next routine cleaning'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Bell palsy comes on suddenly and then starts to recover' skips that the weakness normally builds over up to about 72 hours, so 'getting worse' in the first days is not itself a warning sign.",
+        "suggestion": "Say 'Bell palsy reaches its worst within about three days and then starts to recover.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says that this lesion can look like a cancer in the mouth and under the microscope (ULV-19, ULV-29), which is why tissue is taken at all. 'It heals by itself' alone could teach a student to skip the biopsy or a recheck.",
+        "suggestion": "Add one sentence: 'It can look like a cancer, so a biopsy settles it and the site is checked until it heals.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The key rests on the tongue patch having been there three weeks ago and not having cleared ('the tongue patch is still there', 'it has not gone'), but neither the box nor option B says it was seen at the first visit. The box records only that the tooth was smoothed and that four white areas are present now. The student has to assume the one fact that decides the item.",
+        "suggestion": "Put it in the history without singling out the tongue, e.g. 'Three weeks ago the same four white areas were seen, and the sharp edge of tooth 30 was smoothed'."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "WRL-1 warns that the two-week limit is one review's wording and that other sources allow 2 to 4 weeks. The explanation and cue give two weeks as settled. The key survives because the stem asks which area most needs tissue.",
+        "suggestion": "Say 'within about two to four weeks' or name the source, or move the smoothing to five weeks ago so that every version of the rule is met."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the oval is 'away from the tooth roots'. On the image its upper front edge lies only a short distance behind and below the root tips of the last molar, and the canal runs down to its upper edge, so a student may question both landmarks.",
+        "suggestion": "Say 'below and behind the last molar's roots, not touching them, with the canal reaching its upper edge'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key says 'for years', but the cited two-case report followed both men for only one year. The point is standard teaching, but the printed quotes don't show it.",
+        "suggestion": "Use 'Stay about the same size' or add a source with longer follow-up."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The two-hour quote is the AAD's general sunscreen advice; the lip balm quote gives only the SPF. Applying the interval to the balm is a reasonable inference, but the record doesn't mark it as one.",
+        "suggestion": "Note the inference in the OPM-22 conditions, or cite a source that gives the interval for lip balm."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation speaks of a change 'in a known patch', but the box lists lichen planus lines only on the cheeks. That the tongue was involved before is only implied by 'My tongue is acting up again'.",
+        "suggestion": "Add the site to the history: 'Oral lichen planus of the cheeks and right side of the tongue, proven by biopsy 6 years ago'."
+      }
+    ]
+  }
+]
