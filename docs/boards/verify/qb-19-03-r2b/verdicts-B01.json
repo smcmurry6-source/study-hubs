@@ -1,0 +1,27 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation's last sentence (a cone beam CT measures the site directly and is often used when the canal is close) is sound, but neither RXI-24 nor IMP-9 clearly supports it.", "suggestion": "Cite a CBCT implant-planning fact, or cut the sentence."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Few patients at a clinic have tooth decay' isn't needed for the key: the either-positive rule raises sensitivity and lowers specificity at any prevalence. A student may hunt for a predictive-value question that isn't asked. Only the explanation uses the fact.", "suggestion": "Leave it as context for the explanation, or drop the sentence from the stem."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The bite tab sits above the middle of this image, and judging by the lower molar's crown height, the upper bone crest would fall at or just past the top edge of the sensor. Moving the beam up (C) is the best option offered, but it may not show the upper bone unless the sensor is also raised. The explanation says this only as a secondary check.", "suggestion": "Make the explanation firmer: 'Move the beam up, and seat the sensor higher too, because it sits low here.' The key doesn't change."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Option A's why says the 2D images 'leave open' the canine's position and any root damage, but the stem and option A only say that it overlaps the root. Two periapical images with a shifted beam can often show whether a canine lies in front or behind, so 'can't show well' is a little strong. The key is still clearly the best of the four.", "suggestion": "Option A: 'A 13-year-old whose unerupted upper canine overlaps the next tooth's root, with its position still unclear'. Check that A doesn't become the longest option; if it does, put the point in the stem or soften the explanation to 'a single 2D image can't show well'."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Options B and C both name 'a growth at the second molar roots', so the options point to the site and the kind of finding before the image is read. The keep-the-tooth or remove-it decision still needs the image and the knowledge.", "suggestion": "Optional: use a less specific phrase in B and C, such as 'the area at the second molar roots'."},
+    {"check": "rationale", "severity": "low", "detail": "Option B's why says the root ends disappear into the mass, 'so it is fused to them'. A 2D image can show overlap that looks like fusion, and RXD-11 says the pattern favors the diagnosis but doesn't prove it.", "suggestion": "Say 'which suggests it is fused to them'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem says the image 'needs the beam to come from above, angled down toward the sensor' and asks which setup 'gives this angle'. The key (C) keeps the unit level, so in the room the beam is horizontal and isn't angled down at all. Read literally, only B and D give the stated angle. The key works only if the angle is measured against the teeth, and the stem never says so.", "suggestion": "State the angle relative to the teeth: 'An image of an upper central incisor needs the beam to meet the tooth from above, pointing from the root toward the biting edge.' Then ask 'Which setup gives this angle to the tooth and protects the dentist best?'"},
+    {"check": "citation", "severity": "low", "detail": "The whys for B and D say that tilting the unit or sliding the shield back shrinks the protected zone. The claim in RXS-24 says so, but the printed quotes only say where the shield and operator belong and that the patient tilts the head.", "suggestion": "Add the manual's quote or figure caption on a tilted unit and a pulled-back shield, if it has one."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": []},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The stem states both the state rule and the ADA position, so the item is mostly careful reading. What is left to know is that bitewings use a sensor inside the mouth, a panoramic image doesn't, and a rule outranks advice. Difficulty 1 is right, but cognitive level 3 looks generous.", "suggestion": "Keep the item; consider cognitive level 2."}
+  ]}
+]

@@ -3029,12 +3029,12 @@
     {
      "src": "ada-aaomr-imaging-2026",
      "loc": "Table 2, new patient, primary dentition",
-     "quote": "Patients without evidence"
+     "quote": "Patients without evidence of disease and with open proximal contacts may not require a radiographic examination."
     },
     {
      "src": "ada-aaomr-imaging-2026",
      "loc": "Table 2, new patient, primary dentition",
-     "quote": "surfaces cannot be visualized or"
+     "quote": "posterior bite-wing radiographs if proximal surfaces cannot be visualized or probed"
     },
     {
      "src": "ada-fda-radiographs-2012",
@@ -3069,7 +3069,7 @@
     {
      "src": "ada-aaomr-imaging-2026",
      "loc": "Box 2, 2.5",
-     "quote": "Management of periodontal disease, in general, does not warrant use of CBCT"
+     "quote": "Management of periodontal disease, in general, does not warrant use of CBCT, although CBCT may be indicated for treatment planning of complex cases."
     },
     {
      "src": "ada-aaomr-imaging-2026",
@@ -3095,7 +3095,7 @@
    "id": "RXS-24",
    "topic": "Handheld x-ray units",
    "claim": "With a handheld unit the operator is best protected directly behind the backscatter shield, with the shield at the outer end of the cone, close to the patient, and the unit held level at mid-torso height. When an angle is needed, the patient tilts the head; the unit is not tilted. Tilting the unit, sliding the shield back or holding the unit away from the patient shrinks the protected zone. If the unit must be used without the shield, the operator wears a lead apron.",
-   "conditions": "Follow the maker's instructions and state rules. The maker's text says \"perpendicular to the operator\"; \"level\" is our wording for a standing operator. Which way the head tips is geometry: for an upper view the chin goes down, for a lower view it goes up (also taught in Bruhn and Lintag-Nguyen, Dimensions of Dental Hygiene 2018;5(10):30-31, a page that refuses scripts).",
+   "conditions": "Follow the maker's instructions and state rules. The maker's text says \"perpendicular to the operator\"; \"level\" is our wording for a standing operator. Which way the head tips is geometry. For front teeth the beam comes from the front, so the chin goes down for an upper view and up for a lower one. For back teeth the beam comes from the cheek, so the head leans sideways: toward the unit for an upper view (moving the head and not the unit is also taught in Bruhn and Lintag-Nguyen, Dimensions of Dental Hygiene 2018;5(10):30-31, a page that refuses scripts).",
    "risk": "high",
    "cites": [
     {
@@ -3117,6 +3117,11 @@
      "src": "nomad-user-manual",
      "loc": "2.1 Radiation Safety",
      "quote": "Operation outside the protection zone (or with a diminished protective zone) requires proper precautions such as the use of lead aprons."
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1, figure of positions that reduce protection",
+     "quote": "Shield slid back Non-perpendicular MINIMIZED PROTECTION"
     },
     {
      "src": "ada-fda-radiographs-2012",
@@ -3200,7 +3205,7 @@
    "id": "RXQ-35",
    "topic": "Cone cut that hides the target",
    "claim": "A cone cut large enough to make the diagnostic area unreadable means the image is retaken. A small one that spares the area does not.",
-   "conditions": "The fix is to line the beam up with the receptor (RXQ-15: a cone cut is a beam and receptor that don't line up).",
+   "conditions": "The fix is to line the beam up with the receptor (RXQ-15: a cone cut is a beam and receptor that don't line up). The direction is geometry: the blank band is on the side the beam missed, so the beam moves toward it.",
    "risk": "medium",
    "cites": [
     {
@@ -3211,7 +3216,7 @@
     {
      "src": "radi-0030-bitewing-2023",
      "loc": "Introduction",
-     "quote": "In this situation, the radiograph should be retaken"
+     "quote": "it can make the diagnostic area of the radiograph unreadable. In this situation, the radiograph should be retaken"
     }
    ],
    "units": [
@@ -3249,10 +3254,15 @@
   {
    "id": "RXI-24",
    "topic": "Correcting panoramic magnification",
-   "claim": "A panoramic image enlarges what it shows, by an amount that differs from site to site. A metal ball of known size at the site gives the magnification: its image size divided by its true size. Dividing a measurement by that number gives the true length.",
+   "claim": "A panoramic image enlarges what it shows, by an amount that differs from site to site. A metal ball of known size at the site gives the magnification: its image size divided by its true size. Dividing a measurement by that number gives the true length. This suits a first estimate: a panoramic image may be used for the first assessment before an implant, and CBCT is recommended for planning the surgery.",
    "conditions": "Rate as the source defines it: (image size minus true size) divided by true size. The ball must sit at the site measured.",
    "risk": "medium",
    "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 7.1.1",
+     "quote": "Initial assessment before dental implants, panoramic radiography may be performed. However, for presurgical planning and placement of dental implants, CBCT is recommended"
+    },
     {
      "src": "opg-metal-balls-2013",
      "loc": "Methods",
