@@ -3941,6 +3941,33 @@
    "recorded": "2026-12-30"
   },
   {
+   "id": "XE-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Diabetes and the mouth: diabetes raises the risk of cavities and dry mouth. Untreated type 1 diabetes can also cause unexplained weight loss, and its symptoms usually come on quickly.",
+   "cites": [
+    {
+     "src": "niddk-diabetes-symptoms",
+     "loc": "Symptoms of type 1 diabetes",
+     "quote": "may also have an unexplained weight loss"
+    },
+    {
+     "src": "niddk-diabetes-mouth",
+     "loc": "Other common mouth problems",
+     "quote": "In addition to gum disease, diabetes also increases your risk for"
+    }
+   ],
+   "see": [
+    "XE-4",
+    "SU-4"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "xerostomia",
+   "recorded": "2026-12-30"
+  },
+  {
    "id": "DI-10",
    "status": "verified",
    "risk": "high",
@@ -4185,6 +4212,34 @@
     "pharm"
    ],
    "topic": "opioid-sparing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "How long two dental anesthetics last on their labels: plain 3% mepivacaine gives about 20 minutes of operating anesthesia in the upper jaw and 40 in the lower. Bupivacaine 0.5% with epinephrine may last two to three times longer than lidocaine or mepivacaine, in many patients up to 7 hours.",
+   "cites": [
+    {
+     "src": "dm-carbocaine",
+     "loc": "Clinical pharmacology",
+     "quote": "will ordinarily provide operating anesthesia of 20 minutes in the upper jaw and 40 minutes in the lower jaw"
+    },
+    {
+     "src": "dm-vivacaine",
+     "loc": "Clinical pharmacology",
+     "quote": "anesthesia may last two or three times longer than lidocaine and mepivacaine for dental use, in many patients up to 7 hours"
+    }
+   ],
+   "see": [
+    "RX-5",
+    "RX-15",
+    "LA-10"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
    "recorded": "2026-12-30"
   },
   {

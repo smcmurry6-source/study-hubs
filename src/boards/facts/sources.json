@@ -11422,5 +11422,19 @@
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9852f558-2b40-4640-813e-9b69ca0dcec1.xml",
     "kind": "spl",
     "date": "2026-12-17"
+  },
+  "niddk-diabetes-symptoms": {
+    "title": "Symptoms & Causes of Diabetes",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "kind": "html",
+    "date": "2024"
+  },
+  "niddk-diabetes-mouth": {
+    "title": "Diabetes, Gum Disease, & Other Dental Problems",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/gum-disease-dental-problems",
+    "kind": "html",
+    "date": "2022"
   }
 }

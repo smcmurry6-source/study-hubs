@@ -1,0 +1,351 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0218",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The gabapentin interaction, which is the point of the item, isn't needed. A stem that quotes a resident calling a drug 'safe' signals that the claim is wrong, which drops A and B. Of C and D, only D mentions breathing. A student who knows only that opioids slow breathing and that this man has COPD (SpO2 93%) picks D.",
+          "suggestion": "Give C the same outcome, so the mechanism decides: C. \"Not so. Gabapentin raises the hydrocodone level, which can stop his breathing, so leave the hydrocodone out.\" D. \"Not so. Gabapentin is sedating too, and the two together can stop his breathing, so leave the hydrocodone out.\" A more neutral stem also helps: 'Is the resident right?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says gabapentin lowers the hydrocodone level 'a little'. The cited fact gives 21% to 22% at a 500 mg dose and says the effect grows with dose; he takes 600 mg.",
+          "suggestion": "Say 'It lowers it somewhat.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0224",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C repeats three stem clues (short of fluid, lisinopril, the diuretic), while A, B and D each use one at most. B is still a real competitor because of the low pressure and lightheadedness.",
+          "suggestion": "Shorten C to 'Sudden kidney failure, because ibuprofen cuts blood flow to the kidneys' and leave the link to low fluid and the two drugs for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0222",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0215",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says the review 'didn't test simple extractions'. No cited quote says that. The quote says only that the results, from healthy people having third molars surgically removed, 'may not be generalisable to all people undergoing tooth extractions'. From memory (not checked here), a small number of the review's trials did not involve impacted third molars, so the flat statement may be false.",
+          "suggestion": "Write: 'The review rated this evidence low certainty, and the result may not apply to other extractions, so the choice is made patient by patient.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Each prescription adds to resistance' is stronger than the cited quote, which refers to the increasing prevalence of resistant bacteria.",
+          "suggestion": "Say 'and antibiotic use drives resistance'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'What does that suggest for the practice's year?' reads awkwardly.",
+          "suggestion": "Ask 'About how many infections would this prevent in a year, and how many patients would take the antibiotic without that benefit?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says sleep apnea raises the risk of an overdose 'at any opioid dose'. The cited CDC text gives an association with life-threatening respiratory depression or overdose and does not say it holds at every dose.",
+          "suggestion": "Say 'which raises the risk of dangerous breathing problems on an opioid. The CDC sets no minimum dose for offering naloxone.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0219",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The wrong choices don't compete. 'Palatal surfaces intact' removes both C and D, which are the same mechanism (stomach acid), and Sjögren disease is unlikely in a 24-year-old man with a fast pulse and weight loss. Only A touches the pulse, blood pressure and clenching, so 'meth mouth' as general knowledge is enough and the decay pattern never has to be used.",
+          "suggestion": "Replace D with a cause that shares more of the findings, such as 'Undiagnosed type 1 diabetes' (weight loss, dry mouth and fast pulse, but not the clenching, the limited opening or the high blood pressure), or 'Heavy cola drinking alone' (decay, but not the dry mouth, clenching or pulse). Any new why line needs a cited fact."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem gives 2 liters of cola a day, an obvious cause of decay, but the explanation never mentions it. A student will wonder why soda isn't the answer. SU-4 covers it: many users drink a lot of sugared soda.",
+          "suggestion": "Add: 'The cola feeds the decay, and heavy soda drinking is common with the drug, but soda alone doesn't explain the clenching or the fast pulse.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0223",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item turns on a CYP3A drug interaction and a label contraindication, which is pharmacology, yet FK1 is the main foundation tag and FK8 is secondary.",
+          "suggestion": "Make FK8 the main tag and FK1 the secondary one."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D ends 'the interaction happens where CYP3A breaks the drug down', which never says where that is or what follows.",
+          "suggestion": "Say 'but CYP3A, mostly in the liver, clears it, and clarithromycin blocks CYP3A, so its level rises.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "copy",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests the safety of NSAIDs after a heart attack, which is pharmacology, but the only foundation tag is FK6.",
+          "suggestion": "Use FK8 as the main tag, with FK6 as secondary."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "A says 'the added risk' without saying of what, while B and D say 'risk to your heart'.",
+          "suggestion": "A: \"No. After a recent heart attack, the added risk to your heart begins in the first week of use. Take acetaminophen.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He takes daily low-dose aspirin after a stent, and cited fact RX-7 says ibuprofen can blunt aspirin's antiplatelet effect, but the explanation leaves this second reason out.",
+          "suggestion": "Add: 'Ibuprofen can also blunt the antiplatelet effect of his aspirin.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0228",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Choice A's why line says the variant 'predicts a life-threatening skin reaction'. The cited label (AS-1) says it raises the risk; most carriers never have the reaction, so 'predicts' reads as too certain.",
+          "suggestion": "Say 'and it raises the risk of a life-threatening skin reaction'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue says 'Asian ancestry' without limit. AS-1 notes the variant is rare in Japan and Korea (under 1%), and the label asks for the test in ancestries where the variant may be present.",
+          "suggestion": "Cue: 'Carbamazepine and ancestry where HLA-B*15:02 is found (much of Asia): test first. Positive: usually choose another drug.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Choice D (Factor V Leiden, clots) has no link to carbamazepine, to nerve pain or to this patient, so it is easy to drop. The other wrong choices are plausible enough that this doesn't give the answer away.",
+          "suggestion": "If edited, use a gene test tied to a drug reaction, such as TPMT for low blood counts, with a cited fact."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for B (G6PD deficiency and anemia with some drugs) and D (Factor V Leiden and clots) are true, but none of the cited facts covers them.",
+          "suggestion": "Add a supporting fact for each, or trim the lines to what AS-1 supports about carbamazepine."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the most tempting wrong answer 'says 1 day', but both B and C say 1 day.",
+          "suggestion": "Say 'The most tempting wrong answer has the right level but says 1 day'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says that after a week (14 half-lives) she is already at her first plateau, which is why the doubling is measured from a steady level.",
+          "suggestion": "Add 'After a week she is already at a plateau.' before the sentence about halving the interval."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 (research methods and informatics) is the main foundation tag, but the item tests pharmacokinetics.",
+          "suggestion": "Make FK8 primary and FK10 secondary, unless the site's own tag guide puts dose math under FK10."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0227",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Honoring her request costs her nothing' is a little overstated. RX-1 keeps opioids for when first-line drugs aren't enough, and the explanation itself plans for pain that breaks through.",
+          "suggestion": "Say 'so honoring her request still gives her the recommended first choice'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The most tempting wrong answer uses tramadol' fits both B and D.",
+          "suggestion": "Say 'The most tempting wrong answer pairs bupivacaine with tramadol'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "That 3% mepivacaine wears off sooner than bupivacaine decides between A and C. It is true, but the cited facts only imply it (RX-5 calls bupivacaine long-acting; LA-10 says plain mepivacaine has no vasoconstrictor); no quote gives or compares durations.",
+          "suggestion": "Cite a fact with the labeled or textbook durations of the two solutions."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK9 (behavioral science and ethics) is primary, but what separates the choices is drug knowledge: tramadol is an opioid and bupivacaine lasts longer.",
+          "suggestion": "Make FK8 primary and FK9 secondary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 (research methods and informatics) is the main foundation tag, but the item tests drug accumulation.",
+          "suggestion": "Make FK8 primary and FK10 secondary, unless the site's own tag guide puts dose math under FK10."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
