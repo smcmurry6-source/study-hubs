@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B's 'Hold off, ease his pain' does not say what is held off or how the pain is eased. Because A is the option that opens the tooth 'to stop the pain', a student can argue that B leaves a throbbing tooth without real treatment. The key still wins, since B offers sedation or extraction and A means files and irrigant with no dam.",
+        "suggestion": "Name what is delayed, e.g. 'Delay the root canal, manage his pain, and offer sedation with the dam or an extraction', and add a line to the explanation on what pain relief without opening the tooth means (local anesthetic, analgesics)."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The lead-in 'What should the dentist do?' has no 'best' or 'next', although A addresses his pain and C honors part of the refusal process.",
+        "suggestion": "Use 'What is the best next step?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D never says the root canal is done without the dam; the student has to infer it. It also carries a second, unrelated error (saline in place of bleach), so it can be ruled out on the irrigant alone without knowing whether floss can replace the dam. 'Rinse' and 'bleach' are lay terms for irrigate and sodium hypochlorite.",
+        "suggestion": "Reword to 'Go ahead without the dam, with floss tied to every file and saline as the irrigant'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A, C and D all do root canal work without the dam, so B is the odd one out. This is close to the point being tested, so it is not a serious cue.",
+        "suggestion": "Optional: replace one distractor with a wrong choice that does not skip the dam, such as dismissing him today with no pain relief or alternatives."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The central claim that a signed refusal does not release the dentist rests on ICR-10, an AAPD pediatric document, while this patient is an adult. The principle holds for adults, but the source is indirect. The printed records also do not cover floss on files (the explanation and why D) or saline's lack of tissue dissolution and disinfection; EN-74 covers only what sodium hypochlorite does.",
+        "suggestion": "Add an adult or general-dentistry source on informed refusal, and a record for floss ligatures and saline, or mark those lines as reasoning."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation argues against C and D but never says why B's alternatives fit him: nitrous oxide has failed, so a deeper level of sedation is the next option, and extraction needs no dam. It also does not mention referral to an endodontist or sedation provider, a realistic route for a general dentist.",
+        "suggestion": "Add one sentence: 'Nitrous oxide was not enough, so deeper sedation, by referral if needed, may let him tolerate the dam; extraction is the alternative if it does not.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient scenario is a prose stem with no patient box (Patient / Chief Complaint / History / Findings), and age, medical history and pulpal diagnosis are missing. None of these changes the answer, though medical history bears on offering sedation.",
+        "suggestion": "If the item is meant to be a patient case, move the facts to a box and add age, 'no medical conditions' and the diagnosis. Otherwise leave it as a short stem."
+      }
+    ]
+  }
+]

@@ -1,0 +1,337 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0220",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option A is the only choice in the past tense and the only one that says 'before it was opened'; B, C and D all describe the tooth as it is now ('are', 'is'). With a stem that says the tooth was opened last week and asks what 'only the referring dentist' could supply, the wording alone picks A. A student needs no knowledge of what pulp removal does to a cold test.",
+          "suggestion": "Put the four options in the same form and let the stem carry the logic, e.g. 'Which first-visit test can the endodontist no longer repeat, so its result has to come from her?' with A. Cold test, B. Probing depths, C. Tapping (percussion), D. Feeling the swelling (palpation)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D mentions 'the swelling beside the tooth', which the stem never says is there.",
+          "suggestion": "Add the swelling to the stem or change D to 'Whether the gum beside the tooth is tender to touch'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is high for a one-step inference.",
+          "suggestion": "Tag it level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The explanation says the extra cusp has 'worn or broken off', and EN-142 gives wear as well as fracture, but options A and B say only 'broke off' while C and D use 'worn away'. A student who knows tubercles are often worn down could hesitate over C.",
+          "suggestion": "Change A and B to 'through a small extra cusp that wore down or broke off', and C and D to 'through enamel ground away by night grinding'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to confirm with pulp tests but does not mention tracing the open sinus tract with a gutta-percha cone, which its own cited fact EN-41 gives as the way to find the source.",
+          "suggestion": "Add 'and trace the opening with a gutta-percha cone'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option; it is the only one that ends 'after one visit' on the pain half.",
+          "suggestion": "Trim it to 'Failure is about as likely either way, but early pain is more likely after one visit' and add 'after one visit' to B's second half."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0218",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The explanation says 'experts put this anatomy in the hardest grade', resting on EN-129. The quote printed is 'C/S-shaped curve canal', which sits with the canal-curvature items (more than 30 degrees). That describes a canal that bends in a C or S along its length, not a C-shaped cross-section with a web joining the canals. The quote does not support the claim about this anatomy.",
+          "suggestion": "Check the consensus for a separate line on C-shaped canal systems and quote that. If there is none, drop the clause: 'Plan for more irrigation, helped by ultrasonics, or refer if this is beyond your experience.' Correct EN-129's wording too."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Fused conical roots can also hold a single canal, so 'What should the dentist expect' is a matter of likelihood.",
+          "suggestion": "Ask 'What is the dentist most likely to find inside tooth 31, and what should she plan for?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation calls the patient 'she' and 'her', but the stem gives no sex.",
+          "suggestion": "Write 'A woman says...' in the stem or use 'the patient' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why A says the study's general dentists 'already used rotary files'. The printed record says only that they were new to the system and made about as many errors as students; their earlier rotary experience is not in the claim or quotes. The stem also leaves out the comparison that rules out A.",
+          "suggestion": "Confirm the operators' rotary experience in the paper and add it to EN-135, and add to the stem 'general dentists made about as many errors as students'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says three plastic canals brought no clear improvement, and B offers exactly three plastic canals, so B falls without any thought.",
+          "suggestion": "Change B to 'Practice on a few plastic canals this weekend, then use the new files on Monday'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'The first answer is tempting because every word is true, but it hides the broken file.' The first answer listed is A, the key, which openly tells her about the broken file. The sentence describes option C. As printed the explanation contradicts the key, and any reference to position also fails when the choices are shuffled.",
+          "suggestion": "Name the answer by its content: 'Saying only that one canal was harder than expected is tempting because every word is true, but it hides the broken file.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Patients who find out later react much more strongly' is stated as a general fact, but EN-140 is an interview study of 17 patients.",
+          "suggestion": "Write 'In a small interview study, patients who found out later reacted much more strongly than those told promptly.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0219",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style",
+        "distractor",
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives no diagnosis or sign of urgency (swelling, fever), so how his pain is to be eased while treatment is held off is left open.",
+          "suggestion": "Add 'no swelling or fever' to the stem and say in the explanation how to ease the pain without opening the tooth."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B and its why say 'bleach'; options should use the generic name.",
+          "suggestion": "Use 'sodium hypochlorite'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B's 'Hold off, ease his pain' does not say what is held off or how the pain is eased. Because A is the option that opens the tooth 'to stop the pain', a student can argue that B leaves a throbbing tooth without real treatment. The key still wins, since B offers sedation or extraction and A means files and irrigant with no dam.",
+          "suggestion": "Name what is delayed, e.g. 'Delay the root canal, manage his pain, and offer sedation with the dam or an extraction', and add a line to the explanation on what pain relief without opening the tooth means (local anesthetic, analgesics)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The lead-in 'What should the dentist do?' has no 'best' or 'next', although A addresses his pain and C honors part of the refusal process.",
+          "suggestion": "Use 'What is the best next step?'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D never says the root canal is done without the dam; the student has to infer it. It also carries a second, unrelated error (saline in place of bleach), so it can be ruled out on the irrigant alone without knowing whether floss can replace the dam. 'Rinse' and 'bleach' are lay terms for irrigate and sodium hypochlorite.",
+          "suggestion": "Reword to 'Go ahead without the dam, with floss tied to every file and saline as the irrigant'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D all do root canal work without the dam, so B is the odd one out. This is close to the point being tested, so it is not a serious cue.",
+          "suggestion": "Optional: replace one distractor with a wrong choice that does not skip the dam, such as dismissing him today with no pain relief or alternatives."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The central claim that a signed refusal does not release the dentist rests on ICR-10, an AAPD pediatric document, while this patient is an adult. The principle holds for adults, but the source is indirect. The printed records also do not cover floss on files (the explanation and why D) or saline's lack of tissue dissolution and disinfection; EN-74 covers only what sodium hypochlorite does.",
+          "suggestion": "Add an adult or general-dentistry source on informed refusal, and a record for floss ligatures and saline, or mark those lines as reasoning."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation argues against C and D but never says why B's alternatives fit him: nitrous oxide has failed, so a deeper level of sedation is the next option, and extraction needs no dam. It also does not mention referral to an endodontist or sedation provider, a realistic route for a general dentist.",
+          "suggestion": "Add one sentence: 'Nitrous oxide was not enough, so deeper sedation, by referral if needed, may let him tolerate the dam; extraction is the alternative if it does not.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient scenario is a prose stem with no patient box (Patient / Chief Complaint / History / Findings), and age, medical history and pulpal diagnosis are missing. None of these changes the answer, though medical history bears on offering sedation.",
+          "suggestion": "If the item is meant to be a patient case, move the facts to a box and add age, 'no medical conditions' and the diagnosis. Otherwise leave it as a short stem."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Suppose 2 of every 100 teeth like this have a dead pulp' follows a sentence saying this tooth did not respond to cold. Read literally, 'teeth like this' includes the failed test, which would make the answer 2%. The arithmetic (1.74 true against 15.7 false, about 10%) needs 2% to be the chance before the test. No option is 2%, so the key still stands.",
+          "suggestion": "Write 'Suppose that, before any test, 2 of every 100 teeth with no caries, filling, injury or symptoms have a dead pulp', and match it in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'When a disease is rare, most positive tests are false alarms' is too general: a very specific test can still be mostly right in a rare disease.",
+          "suggestion": "'When a disease is rare, a positive result is often a false alarm, unless the test is very specific.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0227",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and D all say 'keep both layers as they were', and C is the only option that changes a thickness. With the stem giving both thicknesses, the odd one out is the key, and a student can pick it without knowing how thick this material has to be.",
+          "suggestion": "Make thickness a real choice: e.g. replace B with 'Use a 3 mm cotton layer and a 3 mm filling' (still under the 3.5 mm needed), and drop the repeated phrase from A and D ('Soak the 4 mm cotton layer in chlorhexidine', 'Coat the 2 mm filling with varnish')."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The claims that a 2 mm filling 'can leak well within a week' (why B) and that varnish 'wears off when she chews' (why D) are not in the cited facts.",
+          "suggestion": "Add a source, or word them from EN-143: 'The filling would still be thinner than the 3.5 mm needed to stop leakage.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option B says 'see her', but the stem never says the patient is a woman.",
+          "suggestion": "Write 'see the patient in one week' or 'a woman's molar' in the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Endodontics, second batch (QB-15-02)
+
+Twelve new endodontics questions, 1,927 in all: a patient who can't stand the dental dam, telling a patient about a broken file, a plan that pays only for extraction, a radiograph of a premolar that lost an extra cusp, and three on numbers.
+The audit found four that could be guessed, and all were rewritten. The last read passed all twelve. 6 helpers. Next in this chain is QB-15-03. [Report](bank/reports/QB-15.md#qb-15-02).
+
 ### 2026-12-30 · General pathology, first batch (QB-10-01)
 
 Thirteen new general pathology questions, 1,915 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
