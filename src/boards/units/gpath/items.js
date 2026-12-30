@@ -10,7 +10,7 @@ const R3 = { on: '2026-12-19', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-19', by: 'verify', round: 4 };
 const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
 const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
-const QB1001 = { ...BASE, added: '2026-12-30', checked: null };
+const QB1001 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'claude checker, batch audit and fresh read (verify/qb-10-01-r1, audit, r2)', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -1038,7 +1038,7 @@ const items = [
     stem: 'Which cause of these attacks should her physician look for first?',
     choices: ['Pheochromocytoma', 'Cushing syndrome', 'Hyperthyroidism', 'Panic disorder'],
     answer: 0,
-    ex: "Brown patches since childhood and many soft skin bumps fit neurofibromatosis type 1, which raises the chance of a pheochromocytoma. This tumor releases epinephrine-like hormones in bursts, causing attacks of high blood pressure, headache, sweating and a pounding heart. Panic attacks are tempting because they feel much the same, but they would not explain her skin, and a dangerous cause has to be ruled out first.",
+    ex: "Brown patches since childhood and many soft skin bumps fit neurofibromatosis type 1, which raises the chance of a pheochromocytoma. This tumor releases epinephrine and similar hormones in bursts, causing attacks of high blood pressure, headache, sweating and a pounding heart. Panic attacks are tempting because they feel much the same, but they would not explain her skin, and a dangerous cause has to be ruled out first.",
     why: ['Correct. Her skin points to neurofibromatosis type 1, and the attacks fit a pheochromocytoma.', 'Too much cortisol (Cushing syndrome) also raises blood pressure, but it stays high. It does not come and go in 20-minute attacks.', 'An overactive thyroid can cause sweating and a fast heart, but usually all day, not in short attacks with normal spells between.', 'Panic can feel like this, but with her skin findings a hormone-releasing tumor has to be ruled out first.'],
     cue: 'Brown patches + skin bumps + attacks of high blood pressure: look for a pheochromocytoma.',
     refs: ['GGD-1'], cc: 'CC9', fk: 'FK4', cog: 3, diff: 3, concept: 'nf1-pheochromocytoma', sec: 'gpath-neoplasia' },
@@ -1051,7 +1051,7 @@ const items = [
     choices: ['He may bleed longer: have tranexamic acid tablets ready', 'He may bleed longer: arrange factor V replacement first', 'He clots too easily: wait until he is on a blood thinner', 'He clots too easily: do not give tranexamic acid tablets'],
     answer: 3,
     ex: "Factor V Leiden sounds like a missing clotting factor, but it is the opposite. His factor V is hard to switch off, so he clots more easily, and tranexamic acid tablets are contraindicated in anyone with a built-in clotting risk. Having them ready is the most tempting wrong answer, because they help many patients who truly bleed too much. The extractions can go ahead with pressure, packing and sutures.",
-    why: ['This treats him as someone who bleeds too much. The tablets would add to his clotting risk.', 'He does not lack factor V. His factor V works, but it is hard to switch off.', 'The risk is right, but only about 1 in 10 people with this gene change ever form an abnormal clot. The gene alone is no reason to hold up his extractions for a blood thinner.', 'Correct. The tablets are contraindicated with a built-in risk of clots. That warning is about the swallowed tablet, not a rinse or a soaked gauze.'],
+    why: ['This treats him as someone who bleeds too much. The tablets would add to his clotting risk.', 'He does not lack factor V. His factor V works, but it is hard to switch off.', 'The risk is right, but the gene change alone is no reason to wait for a blood thinner. Only about 1 in 10 people who have it ever form an abnormal clot.', 'Correct. The tablets are contraindicated with a built-in risk of clots. That warning is about the swallowed tablet, not a rinse or a soaked gauze.'],
     cue: 'Factor V Leiden = clots too easily. No tranexamic acid tablets.',
     refs: ['GBC-1', 'GHE-13'], cc: 'CC27', fk: 'FK4', cog: 3, diff: 3, concept: 'factor-v-leiden-txa', sec: 'gpath-hemostasis' },
 
@@ -1123,7 +1123,7 @@ const items = [
     choices: ['Her small muscles make little creatinine', 'Creatinine rises only once the kidneys fail', 'Her kidneys reabsorb creatinine after filtering it', 'Lisinopril keeps creatinine out of the blood'],
     answer: 0,
     ex: "Creatinine comes from muscle, and she has very little, so the level looks normal even though her kidneys clear it slowly. The eGFR accounts for age and sex and shows the problem, though it may still read too high in someone this frail. \"Only once the kidneys fail\" is tempting because creatinine does lag behind early damage. A normal creatinine does not make ibuprofen safe for her: it can harm weak kidneys, so adjust the high filling and choose acetaminophen, at a dose suited to her size.",
-    why: ['Correct. Less muscle means less creatinine, so a normal level can hide poor filtering.', 'Creatinine can lag at first, but it rises well before the kidneys fail. In her it started from a low level.', 'That would push the blood level up, not hold it down. Kidneys take back glucose and salt, but not creatinine.', 'Lisinopril does not do this. It lowers blood pressure and has no hold on how much creatinine reaches the blood.'],
+    why: ['Correct. Less muscle means less creatinine, so a normal level can hide poor filtering.', 'Creatinine can lag at first, but it rises well before the kidneys fail. In her it started from a low level.', 'That would push the blood level up, not hold it down. Kidneys take back glucose and salt, but not creatinine.', 'Lisinopril does not do this. If it changes creatinine at all, it nudges it up, not down.'],
     cue: 'Frail and thin: a normal creatinine can hide weak kidneys, and even the eGFR can read high.',
     refs: ['GBC-5', 'CKD-2', 'CKD-3'], cc: 'CC7', fk: 'FK2', cog: 2, diff: 2, concept: 'creatinine-low-muscle', sec: 'gpath-systemic' },
 
