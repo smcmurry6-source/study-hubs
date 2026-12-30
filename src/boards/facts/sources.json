@@ -10659,6 +10659,138 @@
     "date": "2006-08",
     "citation": "Dong H et al. J Am Dent Assoc 2006;137(8):1123–1130. doi:10.14219/jada.archive.2006.0352"
   },
+  "dm-nighttime-coldflu": {
+    "title": "Nighttime Cold & Flu liquid (acetaminophen, dextromethorphan, doxylamine), over the counter",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=28251229-ad84-4573-aff0-fb0bed6cdfa1",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/28251229-ad84-4573-aff0-fb0bed6cdfa1.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "dm-nicotine-patch": {
+    "title": "Nicotine transdermal system patch, over the counter",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5aadb95f-428c-b637-01f4-50d5866ced0c",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5aadb95f-428c-b637-01f4-50d5866ced0c.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "dm-nicotine-gum": {
+    "title": "Nicotine polacrilex gum, over the counter",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8c5e99d7-9d2d-488b-a804-496edafd30cf",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8c5e99d7-9d2d-488b-a804-496edafd30cf.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "dm-bupropion-sr": {
+    "title": "Bupropion hydrochloride extended-release tablets (SR)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=21be6b3b-add3-43e7-af93-30350aefc89e",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/21be6b3b-add3-43e7-af93-30350aefc89e.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "dm-clindamycin": {
+    "title": "Clindamycin hydrochloride capsules",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f2f08e98-f6c5-7c2d-e053-2995a90abe1e",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f2f08e98-f6c5-7c2d-e053-2995a90abe1e.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "dm-azithromycin": {
+    "title": "Azithromycin tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=859bb02c-a4bc-46fa-9fc9-def1219b5dfb",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/859bb02c-a4bc-46fa-9fc9-def1219b5dfb.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "cochrane-nrt-2023": {
+    "title": "Different doses, durations and modes of delivery of nicotine replacement therapy for smoking cessation",
+    "org": "Cochrane Database of Systematic Reviews",
+    "citation": "Theodoulou A, et al. Cochrane Database Syst Rev 2023;6:CD013308",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10278922/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10278922&rettype=xml",
+    "kind": "xml",
+    "date": "2023-06"
+  },
+  "ada-peds-pain-2023": {
+    "title": "Evidence-based clinical practice guideline for the pharmacologic management of acute dental pain in children",
+    "org": "ADA / University of Pittsburgh / Penn Dental Medicine",
+    "citation": "Carrasco-Labra A, et al. JADA 2023;154(9):814-825.e2",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10910586/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10910586&rettype=xml",
+    "kind": "xml",
+    "date": "2023-09"
+  },
+  "cochrane-oral-analgesics-2015": {
+    "title": "Single dose oral analgesics for acute postoperative pain in adults: an overview of Cochrane reviews",
+    "org": "Cochrane Database of Systematic Reviews",
+    "citation": "Moore RA, et al. Cochrane Database Syst Rev 2015;(9):CD008659",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6485441/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6485441&rettype=xml",
+    "kind": "xml",
+    "date": "2015-09"
+  },
+  "ags-beers-2023": {
+    "title": "American Geriatrics Society 2023 updated AGS Beers Criteria for potentially inappropriate medication use in older adults",
+    "org": "American Geriatrics Society",
+    "citation": "J Am Geriatr Soc 2023;71(7):2052-2081",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12478568/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12478568&rettype=xml",
+    "kind": "xml",
+    "date": "2023-07"
+  },
+  "cdc-mec-2024": {
+    "title": "U.S. Medical Eligibility Criteria for Contraceptive Use, 2024",
+    "org": "CDC (MMWR)",
+    "citation": "Nguyen AT, et al. MMWR Recomm Rep 2024;73(4):1-126",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11315372/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11315372&rettype=xml",
+    "kind": "xml",
+    "date": "2024-08"
+  },
+  "uspstf-tobacco-2021": {
+    "title": "Tobacco Smoking Cessation in Adults, Including Pregnant Persons: Interventions",
+    "org": "USPSTF",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/tobacco-use-in-adults-and-pregnant-women-counseling-and-interventions",
+    "kind": "html",
+    "date": "2021-01-19"
+  },
+  "ema-willow-bark": {
+    "title": "Willow bark (Salicis cortex): herbal medicine summary",
+    "org": "European Medicines Agency",
+    "url": "https://www.ema.europa.eu/en/medicines/herbal/salicis-cortex",
+    "kind": "html",
+    "date": "2017"
+  },
+  "jama-penicillin-2019": {
+    "title": "Evaluation and Management of Penicillin Allergy: A Review",
+    "org": "JAMA",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30644987/",
+    "kind": "xml",
+    "date": "2019-01",
+    "citation": "Shenoy ES, et al. JAMA 2019;321(2):188-199",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30644987&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "aaaai-penicillin-faq": {
+    "title": "Penicillin Allergy FAQ",
+    "org": "AAAAI",
+    "url": "https://www.aaaai.org/tools-for-the-public/conditions-library/allergies/penicillin-allergy-faq",
+    "kind": "html",
+    "date": "2026"
+  },
+  "idsa-cdiff-2017": {
+    "title": "Clinical Practice Guidelines for Clostridium difficile Infection in Adults and Children: 2017 Update",
+    "org": "IDSA / SHEA",
+    "url": "https://www.idsociety.org/practice-guideline/clostridium-difficile/",
+    "kind": "html",
+    "date": "2018-02",
+    "citation": "McDonald LC, et al. Clin Infect Dis 2018;66(7):e1-e48"
+  },
   "mainkar-pulp-tests-2018": {
     "title": "Diagnostic Accuracy of 5 Dental Pulp Tests: A Systematic Review and Meta-analysis",
     "org": "Journal of Endodontics",

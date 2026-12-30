@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"fix","issues":[
+{"check":"rationale","severity":"medium","detail":"The explanation calls option B's diazepam 5 mg \"a small dose\". For an 82-year-old it is not: the diazepam label starts geriatric patients at 2 to 2.5 mg, so 5 mg is about double. The wording teaches an unsafe idea of a low dose in an older adult, against the item's own point about increased sensitivity. (The label dose is from reviewer knowledge, not a printed fact.)","suggestion":"Drop \"small\": \"The most tempting wrong answer adds a single dose of diazepam to the nitrous oxide; ...\". Optionally add that 5 mg is a full adult dose, not a reduced one for her age."},
+{"check":"citation","severity":"low","detail":"The recovery time (2 to 3 minutes) rests only on LA-74, AAPD pediatric guidance, for an 82-year-old. The claim is true in adults, but the record's own condition limits it to pediatric guidance.","suggestion":"Add an adult or general nitrous oxide source, or keep the wording at \"within minutes\" as now."},
+{"check":"distractor","severity":"low","detail":"Option B is option A plus a sedative, so with a stem asking for the \"least risk\" B can be ruled out by logic alone.","suggestion":"Acceptable as is; if a harder item is wanted, replace B with diazepam 5 mg alone."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says changing to gum \"goes back to a single form\", but she is on a single form (the patch) now, so there is nothing to go back to.","suggestion":"Say \"it gives up the steady level and still leaves her on a single form\"."},
+{"check":"rationale","severity":"low","detail":"Why C relies on the patch label, and older over-the-counter nicotine labels also warned against using a patch and gum together. A student or patient who sees such a package could think A breaks a label too. (Reviewer knowledge; not in the printed facts.)","suggestion":"Consider one clause: \"some older packages warn against combining them, but current guidance supports it\", if a source is on file."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The key only takes the liquid away; the explanation never says what he can do for the cold that keeps him awake, which is half of his complaint.","suggestion":"Add: \"A cold product without acetaminophen or an NSAID can be chosen with the pharmacist.\""},
+{"check":"citation","severity":"low","detail":"Why D says a past bleeding ulcer \"greatly raises\" the risk. RX-7's claim says more than 10-fold, but the printed quote supports only \"extreme caution\".","suggestion":"Add the label's quote with the 10-fold figure to RX-7."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"Acetaminophen is recommended without a dose or a caution. The cited fact reports about 7% cross-sensitivity, and reactions in aspirin-sensitive asthma are more likely at 1,000 mg or more, the dose students usually pick for dental pain (the dose effect is reviewer knowledge).","suggestion":"Add: \"A few react to acetaminophen too, mostly at higher doses, so start with a lower single dose such as 500 to 650 mg and stop if he wheezes.\" Source the dose first."},
+{"check":"rationale","severity":"low","detail":"Needing albuterol more often this week is a sign of worsening asthma the day before treatment, but the explanation uses it only as a clue to the tea.","suggestion":"Add that he should contact his physician if the extra albuterol need continues after stopping the tea, and bring the inhaler tomorrow."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"XE-3 is the only record cited. It supports the key and D, but nothing cited supports why A and why C (levothyroxine and losartan aren't anticholinergic). Both statements are correct.","suggestion":"Cite a record for the two drugs, or accept as general pharmacology."},
+{"check":"giveaway","severity":"low","detail":"Option B is the longest and the only one that adds a second helpful step (\"helping her sleep another way\").","suggestion":"Shorten to \"Stopping the doxylamine and treating her sleep without drugs\", or simply \"Stopping the nightly doxylamine\"."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"Why B says \"About 80% of people tolerate penicillin again after 10 years\" without the qualifier the explanation has. The figure is for true IgE-mediated allergy; with a vague childhood rash she may never have been allergic, so her odds are better than that.","suggestion":"\"About 80% of people with a true penicillin allergy tolerate it again after 10 years, and a vague childhood rash may never have been one.\""},
+{"check":"distractor","severity":"low","detail":"Option A is the nearest rival because a direct amoxicillin challenge is accepted for a low-risk history like hers. It is still wrong, since it means taking a treatment course with no evaluation, but the option doesn't say so; only the why line does.","suggestion":"Make it explicit: \"It has probably faded, so she can take amoxicillin at home next time\"."},
+{"check":"citation","severity":"low","detail":"IE-6 (clindamycin in endocarditis prophylaxis) supports nothing the item says; the boxed warning in why C comes from AB-9.","suggestion":"Drop IE-6 from the item's citations."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"Why D and the memory cue need the 10-or-fewer schedule (14 mg, then 7 mg), and the key needs the step-down. Both are in TOB-2's claim, but the printed quotes cover only the over-10 rule, the 21-mg start, one patch at a time and no cutting.","suggestion":"Add the label's quotes for the 10-or-fewer schedule and the 14-mg and 7-mg steps to TOB-2."},
+{"check":"giveaway","severity":"low","detail":"R03's box shows someone who smoked 15 a day on one 21-mg patch, and R03's why C says one patch at a time. A student who sees R03 first can answer R08 from it.","suggestion":"Keep the two out of the same set or mock form."}
+]}
+]

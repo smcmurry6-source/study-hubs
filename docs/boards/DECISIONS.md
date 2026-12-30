@@ -181,3 +181,5 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   [What it did to the numbers](game/RULES.md).
 - **Codex may write QB-13 while the Claude chain carries on** (Sam, 2026-12-30: "Yes, do all three", to changing the one-session rule). This narrows
   the 2026-12-09 rule for the bank only: [one chain per agent](bank/BUILD.md#one-chain-per-subject) (since later that day, one chain per subject: three Claude chains and Codex).
+- **No person reads the questions** (Sam, 2026-12-30): the checkpoint at 2,000 and the ten-per-unit spot check are both
+  dropped ("Drop it too"). This replaces the spot check above. The automated checks are the whole review.
