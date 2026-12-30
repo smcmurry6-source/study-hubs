@@ -300,6 +300,8 @@ And, checked in CI on every rules change:
 - **The rooms** (DP-08b, 6,000 story nights at 60% right, 70.9% without any) add 8.1 points when every one is at level 1, as planned, 9.6 at level 2 and 15.7 at level 3, which is more: the
   whole of level 3 is about $106,500 of play away. At level 3 each alone adds: dental lab 3.4, hygiene bay, break room, surgery suite and garden 2.3, sterilization 1.3, kids' corner 0.8,
   pharmacy 0.7, x-ray room 0 (the made-up student doesn't plan ahead; a person can). The test holds the total under 16. Look at it again in DP-20.
+  *2026-12-30: the break room gives 2, 4 and 6 more health instead of 1, 2 and 3, for $600, $1,200 and $2,100 instead of $800, $1,600 and $2,800, so that you can feel it. Alone it now adds 1.5, 2.2 and 3.4 points; all the rooms together 9.3, 12.4 and 18.7 on today's rules
+  (6,000 nights; 16.5 in the test's own 2,000, whose limit is 16 and 2.5 of slack). There's no room left under that limit for another room to get stronger.*
 - **The staff** (DP-09a, 6,000 story nights at 60% right, 69.9% with nobody): Kit 3.1, Rosa 3.0 (when the better of her two is picked), Theo and Wes 2.4, Amara 1.2, Ines 0.8. All six 11.3; every room finished 17.0 in the same run; both together 23.7,
   which makes a late practice win about 94% of story nights at 60% right. Depths are what's hard by then. The test holds the staff without Rosa under 13. Look at it again in DP-20.
 

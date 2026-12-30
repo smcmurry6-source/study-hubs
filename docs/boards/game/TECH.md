@@ -43,7 +43,7 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 - **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
   units back so floors, feet and puddles are always over it. A new ground material needs a line there.
 - **The sun's shadows** are found in the picture, pixel by pixel (`uSun`): what isn't on the screen throws none.
-- **Four scripts:** `pocket.js` (180 KB at most), `more.js` (60), `sound.js` (12: the sound's player, asked for as the game opens and never waited for; `sound/later.js` in the first script keeps what was asked of it until it's here) and, before the title, `open.js` (24): the title and the opening ([OPENING.md](OPENING.md), "As built"). `tools/build-boards.js` fails over a limit.
+- **Four scripts:** `pocket.js` (180 KB at most), `more.js` (66 since 2026-12-30, 62 used), `sound.js` (12: the sound's player, asked for as the game opens and never waited for; `sound/later.js` in the first script keeps what was asked of it until it's here) and, before the title, `open.js` (24): the title and the opening ([OPENING.md](OPENING.md), "As built"). `tools/build-boards.js` fails over a limit.
 - **Things to notice** (`data/notice.js`, `ui/notice.js`) are in the practice too, since DP-10b: places in a room's own units, asked after people and before rooms when the picture is tapped, with a button each for a keyboard.
 - **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
   something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
@@ -85,6 +85,7 @@ and is the same origin:
 
 *Built in DP-03: `src/boards/pocket/save.js`, whose header has the shape.* One save for each player, at most 31 KB as the server writes it out (it takes none over 32; it was 24 KB until DP-09). *Version 5 (after DP-18e): the server's copy has `best` and `bought` folded together by what each name starts with (`tight`, `packed()`), which only `parse()` and the two calls to the server know of: the device's copy, the merge and the rules see the same lines as before, so a new `best` key needs nothing. A version 4 page never writes over one. The largest there can be is 26,945 bytes of 31,744; the test wants 2 KB free.* *Version 4 since DP-10a: `met` holds which germs were cured and which charms carried, a bit each, in the order of their data files. The largest there could be was 30,179 bytes then.* *Version 3 since DP-10: where a thing stands is a short line in `put`, not `last`. The largest there can be, eight regions, every decoration bought and placed, every friend and Depth and the longest night, was 28,518 of 31,744 bytes then; `game-save.test.js` prints it*: progress, clinic layout, collection, friendships, settings, and the night in progress.
 
+- **The last thing bought** is held aside in `lent` (in memory, not in the save) until something else is done or Build is left, and can be given back until then (`lend()`, `keep()`, `giveBack()`; 2026-12-30). It's written, and sent, only once `keep()` has settled it. The harbor fund's keys are `bought['t:lamps']` and `best.jar`.
 - **On the device** after every action. **On the server** at the end of each stop, after buying or building, and when
   the page is hidden, at most once every 20 seconds, never during a quiet spell (`shDb.busy()`).
 - A save has a number that goes up. If another device saved first, the game keeps the one that is further along for anything that
@@ -121,7 +122,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 60 KB of its own (29 used) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 66 KB of its own (62 used on 2026-12-30: the harbor fund went in, and its words are packed like the first script's) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |

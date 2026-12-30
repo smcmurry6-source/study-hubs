@@ -261,6 +261,10 @@ at the first unticked brief, on `claude/boards-hub`.
     what they're about, know the story now; a few new ones for after the end.
   - *Rules:* a germ's next move is what's shown, on every turn; Sleepy means it does nothing; the free medicine, Bridge, Second chair, Loose, money and what's offered do what they say. Eight new tests in `tools/ci/game-rules.test.js`, which all fail on the old rules.
   - *Screens:* a double click can't end a night, start over or buy twice; Escape at home does nothing; tonight's choices are kept; a film seen again goes back to the almanac; no more 18 pixel jump when a sheet opens; the regions fill an ultrawide window; "click" where it said "tap".
-- [ ] Sam's call: **late money has nowhere to go.** One of everything (rooms, staff, the catalog) costs about $152,000, roughly 200 full days of play, and there's nothing to buy after it (a harbor fund that mends the town is one idea)
-- [ ] Sam's call: **the break room** is $800, $1,600 and $2,800 for 1, 2 and 3 more health out of 60. It's worth what the other rooms are in the simulator (2.3 points of nights won at level 3), but it reads like a joke. More health, a lower price, or something you can see it do
-- [ ] Sam's call: after a losing night, "End this night" from the practice drops it without counting as a loss, so the run of wins stays. Kind, or a way around
+- [x] 2026-12-30. **The rest of that review** (Sam: "You get the headlamp to go down in marlos pocket after he leaves. That doesnt make sense. Do all of your fixes and improvements too except for end this night being a loss"; then "Merge when ready"). PR #785.
+  - *Marlo stays in the chair.* The headlamp goes on over him, and anyone Timmy goes down for by name is in the chair as he leaves ([OPENING.md](../../docs/boards/game/OPENING.md)). The same fault elsewhere: the clock everyone talks about is on the wall, stopped, from the first day.
+  - *Late money:* the harbor fund, nine things for the town and $500 repairs without end ([CLINIC.md](../../docs/boards/game/CLINIC.md)).
+  - *The break room* gives 2, 4 and 6 more health for $600, $1,200 and $2,100 ([RULES.md](../../docs/boards/game/RULES.md)).
+  - *Undo:* the last purchase can be given back at full price until Build is left.
+  - *Said on the screen:* what the story is waiting for, how to aim when there's more than one germ, and that a second Crown adds nothing.
+- [x] Sam's call: after a losing night, "End this night" from the practice drops it without counting as a loss. **Left as it is** (Sam, 2026-12-30)

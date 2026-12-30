@@ -58,7 +58,7 @@ The two starting rooms' wrecked state is in layers that come off one at a time (
 | Hygiene bay | Scaling does 1 more | Offered more often | Polish an instrument for free, once a night | $300 |
 | X-ray room | See a tough germ's next two moves | Every germ's | The boss's too | $450 |
 | Pharmacy | Medicine starts 1 stronger | The first one each night is free | 2 stronger | $600 |
-| Break room | Set out with 1 more health | 2 | 3 | $800 |
+| Break room | Set out with 2 more health | 4 | 6 | $600 |
 | Second operatory | One more patient a day | Two more | Every visit pays 25% more | $1,000 |
 | Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8 | Two sections, two units | $1,250 |
 | Dental lab | Choose one more instrument, of three, before you go | One you carry sets out polished | Choose of five | $1,500 |
@@ -67,8 +67,11 @@ The two starting rooms' wrecked state is in layers that come off one at a time (
 | Surgery suite | Tough germs drop three charms to choose from, not two | Four | Win, and keep one for the next night | $2,500 |
 | Garden | One more person to meet on every path | Everyone has something rare to offer | Three offers each, not two | $3,000 |
 
-One price is the first level's: the second costs twice it and the third three and a half times it. All of it comes to $106,500: something new
+One price is the first level's: the second costs twice it and the third three and a half times it. All of it comes to $105,200: something new
 nearly every night at first, and about 130 days of steady play to finish. Rooms make a night richer; what they add to the win rate is in [RULES.md](RULES.md).
+
+**Giving a purchase back** (2026-12-30). The last thing you bought can go back for all of its money, from a line at the top of Build, until you buy another, leave Build or close the game. Until then nothing has been charged: `save.js` holds it aside as `lent`, shows the purse and the rooms as if it were paid for,
+and `keep()` settles it. It covers rooms and their levels, decorations, wallpaper and floors. Hiring somebody isn't covered, and nor is the harbor fund.
 
 **As built** (DP-08b, 2026-12-23):
 
@@ -118,6 +121,17 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
   each is.
 - What people say about the season is under People.
 
+## The harbor fund
+
+*2026-12-30, on Sam's word ("Do all of your fixes and improvements too").* One of everything costs about $151,000, and after it there was nothing to earn for. The fund is a jar on Rosa's desk, for the town, and nothing in it helps at night.
+
+- **When:** a fourth side of Build, "Town", once every room is finished or the story is over (film 3), whichever is first. The Build button says "New: the harbor fund" until it's been looked at.
+- **Nine things, once each,** $35,500 in all: lamps along the quay, two more moorings, a bread stall, trees, three benches, a telescope, somewhere to climb, a lens for the lighthouse and a fountain. Somebody in town asked for each, in their own words, and has something to say once it's there.
+  All of them stand where you can see them from the practice, in every season, day and night.
+- **A repair,** $500, as often as you like: each is a line about something small that got mended, seventeen or so, round and round. The page counts them. So money is never no use.
+- **Where it is:** `data/fund.js` (what each costs, and what stands where), `data/fund-words.js`, `ui/fund.js` (the page, in `more.js`), `world/town.js` (drawing them; the lamps' glow is painted, not one of the scene's lights). In the save, `bought['t:lamps']` and `best.jar`, how many repairs.
+- **To look at it:** `node tools/pocket/look.js <dir> fund`. Its test: `game-play.js --only fund`.
+
 ## Decorating
 
 - **Free placing.** Every room and the yard have a grid. Pick up, turn, put down. Nothing can be placed wrongly for good.
@@ -126,6 +140,8 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 - **Keepsakes,** which can't be bought: something from each boss, each friendship, each Depth 12, each season. The wall of a
   two-year player tells its own story.
 - Finishing a set changes the music on the radio to that set's tune.
+
+**A stopped clock hangs over the fireplace** from the first day (2026-12-30): ten past four, until film 4 starts it. Everyone in the story talks about it, and before this it was only on the wall for people who had finished.
 
 **As built** (DP-08c, 2026-12-24), for the letters, plants and drawings patients leave, and everything DP-09 adds:
 
@@ -138,7 +154,7 @@ Today's date decides, for everyone, always. There is no season to pick or unlock
 
 **As built** (DP-09, 2026-12-24), the catalog:
 
-- **Build has two sides,** Rooms and Decorations. Decorations has the ten sets, each with ten things, a wallpaper and a floor. All of it is for looks: nothing here helps by night. Buying a thing puts it in your hand
+- **Build has two sides,** Rooms and Decorations (four since 2026-12-30: Rooms, Decor, People and, late on, Town). Decorations has the ten sets, each with ten things, a wallpaper and a floor. All of it is for looks: nothing here helps by night. Buying a thing puts it in your hand
   at once; how many there are of each is on its card (one to four). The whole catalog, every copy included, is about $51,000.
 - **Furniture** takes the squares it covers, turned or not. Pieces with a back have four turns, others two; a square rug and anything for a wall has one. **A rug** goes under furniture and through the walkways, but not under
   what is built into the room. Lamps, fires, the fish tank and signs light the room at night.

@@ -65,11 +65,24 @@ test('two saves put together are the same save, in any order and any number of t
 });
 test('no money is lost or made twice, and a room bought on both is paid for once', () => {
   for (let seed = 1; seed < 60; seed++) { const { all, earned } = crowd(seed), one = all.reduce((s, b) => saves.merge(s, clone(b.data)), saves.fresh()); eq(saves.money(one), Math.max(0, earned - Object.keys(one.bought).reduce((n, k) => n + ROOMS[k.split(':')[0]].cost[k.split(':')[1] - 1], 0))); }
-  const a = box(), b = box(); a.earn(750); b.take(clone(a.data)); a.buy('steri'); b.buy('steri'); b.earn(50); b.buy('xray'); a.take(clone(b.data)); eq([a.money, a.rooms], [150, ['steri', 'xray']]);
+  const a = box(), b = box(); a.earn(750); b.take(clone(a.data)); a.buy('steri'); a.keep(); b.buy('steri'); b.earn(50); b.buy('xray'); b.keep(); a.take(clone(b.data)); eq([a.money, a.rooms], [150, ['steri', 'xray']]);
   // apart, each spends the same money: never below nothing, and nothing is taken away
-  const c = box(), d = box(); c.earn(450); d.take(clone(c.data)); c.buy('steri'); d.buy('xray'); c.take(clone(d.data)); eq([c.money, c.rooms], [0, ['steri', 'xray']]);
+  const c = box(), d = box(); c.earn(450); d.take(clone(c.data)); c.buy('steri'); d.buy('xray'); c.keep(); d.keep(); c.take(clone(d.data)); eq([c.money, c.rooms], [0, ['steri', 'xray']]);
 });
-test('two tabs on one device add up', () => { const st = store(), a = box(st), b = box(st); a.earn(100); b.earn(50); a.earn(10); b.buy('steri'); eq([a.money, b.money], [160, 160]); a.earn(100); eq(a.money, 260); ok(b.buy('steri')); eq(b.money, 60); });
+test('two tabs on one device add up', () => { const st = store(), a = box(st), b = box(st); a.earn(100); b.earn(50); a.earn(10); b.buy('steri'); eq([a.money, b.money], [160, 160]); a.earn(100); eq(a.money, 260); ok(b.buy('steri')); eq(b.money, 60); b.keep(); a.reread(); eq(a.money, 60); });
+test('what was bought a moment ago can be given back until something else is done with it, and then it is as if it never was', () => {
+  const st = store(), a = box(st), kept = () => box(st); a.earn(1000); const before = JSON.stringify(a.data.bought); ok(a.buy('steri', 1)); eq([a.money, a.levels.steri, a.rooms, a.next('steri').to, a.lent.name], [800, 1, ['steri'], 2, 'Sterilization room']); eq([JSON.stringify(a.data.bought), kept().money, kept().rooms], [before, 1000, []], 'not in the save yet');
+  a.giveBack(); eq([a.money, a.levels.steri, a.lent, JSON.stringify(a.data.bought)], [1000, undefined, null, before]); a.giveBack(); a.keep(); eq(a.money, 1000);
+  // put down, and a room dressed in it: still not settled. Any other change does it, and so does buying something else
+  eq(a.shop('crate', 120, 2, 'Crab crate'), 1); a.place('crate:1', 'wait f 1 1 0'); a.dress('paper', 'wait', 'waves'); eq([a.lent.name, a.goods.crate, a.money], ['Crab crate', 1, 880]); a.giveBack(); eq([a.goods, a.money], [{}, 1000]); a.shop('crate', 120, 2, 'Crab crate'); a.earn(1); eq([a.lent, kept().goods.crate, kept().money], [null, 1, 881]);
+  a.shop('crate', 120, 2, 'Crab crate'); a.shop('barrel', 60, 3, 'Rope barrel'); eq([a.lent.name, kept().goods, a.money], ['Rope barrel', { crate: 2 }, 701]); a.giveBack(); eq([a.goods, a.money], [{ crate: 2 }, 761]);
+  // it can't buy anything twice over, another device's news doesn't settle it, and the page closing keeps it
+  ok(a.buy('hygiene', 1)); a.giveBack(); const b = box(); b.earn(5); ok(a.buy('steri', 1)); const had = a.lent; a.take(clone(b.data)); eq(a.lent, had); a.keep(); eq([a.lent, kept().rooms.includes('steri')], [null, true]);
+});
+test('the harbor fund: each thing once, repairs without end, and two devices apart never pay for the same one twice', () => {
+  const a = box(), b = box(); a.earn(5000); b.take(clone(a.data)); eq(a.town, []); ok(a.fund('lamps', 1500)); ok(!a.fund('lamps', 1500)); ok(!a.fund('fountain', 8000)); eq([a.town, a.money], [['lamps'], 3500]); ok(b.fund('lamps', 1500)); ok(a.give()); ok(a.give()); ok(b.give()); eq([a.far('jar'), a.money, b.money], [2, 3500 - 2 * saves.GIFT, 3500 - saves.GIFT]);
+  a.take(clone(b.data)); b.take(clone(a.data)); eq([a.far('jar'), a.money, b.money, a.town], [2, 2500, 2500, ['lamps']]); while (a.give()); eq([a.far('jar'), a.money], [7, 0]); same(saves.parse(saves.packed(a.data)).best, a.data.best); eq(saves.parse(saves.packed(a.data)).bought['t:lamps'], 1500);
+});
 test('starting over holds on every device, and what comes after it stays', () => {
   const a = box(), b = box(); a.earn(500); a.buy('steri'); a.setSound(false); b.take(clone(a.data)); b.earn(100); a.erase(); eq([a.money, a.rooms, a.level, a.sound], [0, [], 1, false]); eq([a.asked, box().asked, box().volume('music')], [true, false, 1]); a.setVolume('music', .4); a.erase(); eq([a.volume('music'), a.volume('effects')], [.4, 1]); { const old = saves.open(store(), () => Date.UTC(2026, 11, 20)); old.setSound(false); eq([old.sound, old.asked], [false, false], 'muting the old beeps is not an answer'); } a.earn(25);
   b.take(clone(a.data)); eq([b.money, b.rooms], [25, []]); a.take(clone(b.data)); eq(a.money, 25);
@@ -155,12 +168,12 @@ test('the longest night, with everything owned, is under the limit', () => {
 test('a room goes up a level at a time, is paid for once, and says how far along it is', () => {
   const a = box(); eq([a.levels, a.rooms], [{ op: 1, wait: 1 }, []]); a.earn(100); ok(!a.buy('steri')); a.earn(1300); eq(a.next('steri'), { to: 1, cost: 200 }); ok(a.buy('steri', 1)); ok(!a.buy('steri', 1), 'the same level twice'); ok(a.buy('steri', 2)); eq([a.money, a.levels.steri, a.next('steri')], [800, 2, { to: 3, cost: 700 }]);
   ok(a.buy('steri', 3)); eq([a.next('steri'), a.buy('steri'), a.money], [null, false, 100]); a.earn(600); ok(a.buy('wait')); eq([a.levels.wait, a.rooms, a.money], [2, ['steri'], 0], 'one you had from the start goes up, and isn’t one you bought');
-  const st = store(), x = box(st), y = box(st); x.earn(5000); y.reread(); ok(x.buy('xray', 1)); ok(!y.buy('xray', 1), 'bought in the other tab a moment ago'); eq([y.levels.xray, y.money], [1, 4550]);
-  const c = box(), d = box(); c.earn(3000); d.take(clone(c.data)); c.buy('steri'); c.buy('steri'); d.buy('steri'); d.take(clone(c.data)); eq([d.levels.steri, d.money], [2, 2400]);
+  const st = store(), x = box(st), y = box(st); x.earn(5000); y.reread(); ok(x.buy('xray', 1)); x.keep(); ok(!y.buy('xray', 1), 'bought in the other tab a moment ago'); eq([y.levels.xray, y.money], [1, 4550]);
+  const c = box(), d = box(); c.earn(3000); d.take(clone(c.data)); c.buy('steri'); c.buy('steri'); c.keep(); d.buy('steri'); d.keep(); d.take(clone(c.data)); eq([d.levels.steri, d.money], [2, 2400]);
 });
 test('a thing is bought once for each one, on one device or two, only with the money for it; and what a room wears is the newest', () => {
   const a = box(), b = box(); a.earn(500); b.earn(1); a.take(clone(b.data)); b.take(clone(a.data)); eq([a.shop('crate', 120, 2), a.shop('crate', 120, 2), a.shop('crate', 120, 2), a.goods.crate, a.money], [1, 2, 0, 2, 261]); eq(a.shop('fountain', 1200, 1), 0); eq(a.money, 261); eq(a.data.clinic.rooms.d, undefined);
-  b.shop('crate', 120, 2); eq(b.goods, { crate: 1 }); a.dress('paper', 'wait', 'waves'); b.dress('paper', 'wait', 'stars'); b.dress('floor', 'op', 'deck'); const ab = saves.merge(clone(a.data), clone(b.data)); same(ab, saves.merge(clone(b.data), clone(a.data))); a.take(ab); eq([a.goods.crate, a.money, a.wears('paper', 'wait'), a.wears('floor', 'op'), a.wears('floor', 'wait')], [2, 261, 'stars', 'deck', ''], 'the first crate, bought on both, is paid for once'); a.erase(); eq([a.goods, a.wears('paper', 'wait')], [{}, '']);
+  a.keep(); b.shop('crate', 120, 2); eq(b.goods, { crate: 1 }); b.keep(); a.dress('paper', 'wait', 'waves'); b.dress('paper', 'wait', 'stars'); b.dress('floor', 'op', 'deck'); const ab = saves.merge(clone(a.data), clone(b.data)); same(ab, saves.merge(clone(b.data), clone(a.data))); a.take(ab); eq([a.goods.crate, a.money, a.wears('paper', 'wait'), a.wears('floor', 'op'), a.wears('floor', 'wait')], [2, 261, 'stars', 'deck', ''], 'the first crate, bought on both, is paid for once'); a.erase(); eq([a.goods, a.wears('paper', 'wait')], [{}, '']);
 });
 test('what was read for tonight and the charm that was kept go with the save', () => {
   const a = box(), b = box(); a.earn(1); a.setRead({ night: 4, units: ['perio'], at: [2] }); a.setCarry('bib'); b.take(clone(a.data)); eq([b.read, b.carry], [{ night: 4, units: ['perio'], at: [2] }, 'bib']); b.setCarry(null); a.take(clone(b.data)); eq(a.carry, null); a.erase(); eq([a.read, a.carry], [null, null]);
@@ -182,7 +195,7 @@ function world() {
 }
 test('two devices end up the same, whoever saves first', async () => {
   const w = world(), a = box(), b = box(); let told = 0; const A = w.join(a), B = w.join(b, () => told++); await A.start(); a.earn(300); A.soon(); await w.run(30000); await B.start(); eq([b.money, told], [300, 1]);
-  a.earn(10); b.earn(5); b.buy('steri'); A.soon(); B.soon(); await w.run(60000); a.earn(1); A.soon(); await w.run(30000); b.earn(1); B.soon(); await w.run(30000); eq([b.money, a.money, a.rooms], [117, 116, ['steri']]);
+  a.earn(10); b.earn(5); b.buy('steri'); b.keep(); A.soon(); B.soon(); await w.run(60000); a.earn(1); A.soon(); await w.run(30000); b.earn(1); B.soon(); await w.run(30000); eq([b.money, a.money, a.rooms], [117, 116, ['steri']]);
 });
 test('at most one save in 20 seconds, none in the quiet spell, and a new device with nothing to say writes nothing', async () => {
   const w = world(), a = box(), A = w.join(a); await A.start(); a.earn(1); const puts = () => w.calls.filter(c => c[0] === 'put_game_save'); for (let i = 0; i < 100; i++) { a.earn(1); A.soon(); await w.run(1000); }

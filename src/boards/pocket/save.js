@@ -10,11 +10,11 @@
                                                        secret trophies, the milestones and "When you say you're sure" (rules/goals.js)
      bought  { 'steri:1': 200, 'steri:2': 400 }        each thing you own and what it cost; a room's levels are a thing each. Money is what was earned less this,
                                                        so a room bought on two devices is paid for once.
-                                                       d:crate:2: the second crab crate, and what it cost; a wallpaper or a floor is one of those too. s:theo: somebody hired
+                                                       d:crate:2: the second crab crate, and what it cost; a wallpaper or a floor is one of those too. s:theo: somebody hired; t:lamps: something the harbor fund did for the town
      best    { level: 4, 'tool:hoe': 1 }               only grows: the higher one. tool: an instrument found; friend: nights a germ made
                                                        friends; story: how far a region's story is; seen: a thing that has been
                                                        explained (data/lessons.js); thanks: what patients have left, how many of each; won: a night cleared in that season;
-                                                       kit: one cleared with that kit; a: how many of a shelf's three milestones are reached (data/milestones.js). Those first two, and what the town remembers of you (rules/memory.js), hold the day it first happened
+                                                       kit: one cleared with that kit; a: how many of a shelf's three milestones are reached (data/milestones.js); jar: how many of the town's repairs were paid for, GIFT each: two devices apart that each paid for some keep the higher, and the rest of the money comes back. Those first two, and what the town remembers of you (rules/memory.js), hold the day it first happened
      last    { night: { at, v }, sound: { at, v } }    the newest one. sound: on or off, once it's been asked; music, effects: how loud, 0 to 1; night: the night in progress (rules/tonight.js); solace: the last
                                                        night was lost, and the next starts with a charm; day: who has come in today, by
                                                        their cases' ids; chair: the patient in the chair, and what's been picked (learn/cases.js); eve: how the last night went, { won, who: which patient, friends: which
@@ -37,6 +37,8 @@
    old version to tools/ci/fixtures/game-saves/. */
 'use strict';
 const ROOMS = require('./data/rooms.js'), STAFF = require('./data/staff.js'), { GERMS } = require('./data/germs.js');
+/* what one more repair costs the harbor fund. There's no end of those, and nobody can see them */
+const GIFT = 500;
 const KEY = 'boards-pocket-v1', V = 5, MOST = 31 * 1024, GAP = 20000;
 const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), num = x => Number.isFinite(x) ? x : 0, count = x => Math.max(0, Math.floor(num(x)));
 /* how long a save is as the server writes it out, a space after each comma and colon: it takes none over 32 KB (put_game_save) */
@@ -118,7 +120,7 @@ function merge(a, b) {
   if (a1 !== b1) { const w = a1 ? a : b; return look({ ...w, v, born }); }      // one was started over since: it is the save
   return look({ v, born, purse: join(a.purse, b.purse, newer('n')), bought: join(a.bought, b.bought, Math.min), best: join(a.best, b.best, Math.max), last: join(a.last, b.last, newer('at')), put: join(a.put, b.put, (x, y) => { const p = spotted(x).at, q = spotted(y).at; return p > q || (p === q && x >= y) ? x : y; }), met: join(a.met, b.met, either), clinic: null });
 }
-const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, 0);
+const total = (s, k) => Object.values(s.purse).reduce((n, p) => n + p[k], 0), spent = s => Object.values(s.bought).reduce((n, p) => n + p, (s.best.jar || 0) * GIFT);
 /* never shown below nothing: two devices apart can each spend the same money, and what's earned next makes it up */
 const money = s => Math.max(0, total(s, 'earned') - spent(s));
 
@@ -137,19 +139,24 @@ function open(store, now = Date.now, onFailure = () => {}) {
     return saved = ok;
   }
   persist();
-  function change(f) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f) f(s); look(s); rev++; persist(); return s; }
+  /* what was bought a moment ago, { k, cost, name }: it's yours to use, and isn't in the save until something else is done with it. giveBack() is as if it had never been bought: once a thing is in the save, another
+     device may have it too, and it can't be taken out again. t: the save with it in */
+  let lent = null, t = s; const lend = l => { change(() => {}); lent = l; seen(); return true; }, seen = () => { t = lent ? look({ ...s, bought: { ...s.bought, [lent.k]: lent.cost }, clinic: null }) : s; };
+  /* f: what changes. soft: without settling what was bought a moment ago */
+  function change(f, soft) { const was = parse(at(KEY)); if (was) s = merge(s, was); if (f && !soft && lent) { s.bought[lent.k] = lent.cost; lent = null; } if (f) f(s); look(s); rev++; persist(); seen(); return s; }
   const mine = f => change(s => { const p = s.purse[dev] || (s.purse[dev] = { n: 0, earned: 0, fights: 0, wins: 0, cases: 0, good: 0, ...tallies(() => 0) }); p.n++; f(p, s); });
-  const last = (k, v) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; });
+  const last = (k, v, soft) => change(s => { s.last[k] = { at: Math.max(now(), (s.last[k] || { at: 0 }).at + 1), v }; }, soft);
   const get = (k, d) => s.last[k] && s.last[k].v !== null ? s.last[k].v : d;
   return {
     get data() { return s; }, get rev() { return rev; }, get saved() { return saved; }, retry() { change(); return saved; }, take(other) { s = merge(s, other); return change(); },
-    get money() { return money(s); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); }, get cases() { return total(s, 'cases'); }, get good() { return total(s, 'good'); },
+    get lent() { return lent; }, keep() { if (lent) change(() => {}); }, giveBack() { lent = null; seen(); },
+    get money() { return money(t); }, get level() { return s.best.level; }, get fights() { return total(s, 'fights'); }, get wins() { return total(s, 'wins'); }, get cases() { return total(s, 'cases'); }, get good() { return total(s, 'good'); },
     /* levels: every room that stands and how far along it is, { op: 1, wait: 1, steri: 2 }; rooms: the ones that were bought */
-    get levels() { const at = s.clinic.rooms; return Object.fromEntries(Object.keys(ROOMS).map(r => [r, Math.min(3, Math.max(at[r] || 0, ROOMS[r].own || 0))]).filter(x => x[1])); },
-    get rooms() { return Object.keys(ROOMS).filter(r => !ROOMS[r].own && s.clinic.rooms[r]); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
+    get levels() { const at = t.clinic.rooms; return Object.fromEntries(Object.keys(ROOMS).map(r => [r, Math.min(3, Math.max(at[r] || 0, ROOMS[r].own || 0))]).filter(x => x[1])); },
+    get rooms() { return Object.keys(ROOMS).filter(r => !ROOMS[r].own && t.clinic.rooms[r]); }, get sound() { return get('sound', true) !== false; }, get asked() { return get('sound', null) !== null && s.last.sound.at > SOUND; }, volume(k) { const v = get(k, 1); return Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : 1; }, get tonight() { return get('night', null); },
     earn(n) { if (n) mine(p => { p.earned += n; }); }, began() { mine(p => { p.fights++; }); }, won() { mine((p, s) => { p.wins++; s.best.level++; }); },
     /* who works here: hired once, and paid for once however many devices did it. Only the ones this version of the game knows */
-    get staff() { return Object.keys(STAFF).filter(id => 's:' + id in s.bought); }, hire(id) { change(); if ('s:' + id in s.bought || money(s) < STAFF[id].cost) return false; change(s => { s.bought['s:' + id] = STAFF[id].cost; }); return true; },
+    get staff() { return Object.keys(STAFF).filter(id => 's:' + id in s.bought); }, hire(id) { change(); if ('s:' + id in s.bought || money(t) < STAFF[id].cost) return false; change(s => { s.bought['s:' + id] = STAFF[id].cost; }); return true; },
     /* tallies: { sure: 1, right: 1 } more */
     tally(o) { mine(p => { for (const k in o) p[k] += o[k]; }); }, get pets() { return total(s, 'pets'); }, tallied(k) { return total(s, k); },
     get eve() { const v = get('eve', null); return isObj(v) ? { ...v, at: s.last.eve.at } : null; }, setEve(v) { last('eve', v); },
@@ -158,15 +165,17 @@ function open(store, now = Date.now, onFailure = () => {}) {
     /* what the room's next level is, and what it costs: { to, cost }, or null when it's finished */
     next(room) { const to = (this.levels[room] || 0) + 1; return to > 3 ? null : { to, cost: ROOMS[room].cost[to - 1] }; },
     /* to: the level that was offered. Bought in another tab since, it isn't paid for again, nor is the one after it bought by mistake */
-    buy(room, to) { change(); const n = this.next(room); if (!n || (to && n.to !== to) || money(s) < n.cost) return false; change(s => { s.bought[room + ':' + n.to] = n.cost; }); return true; },
+    buy(room, to) { change(); const n = this.next(room); if (!n || (to && n.to !== to) || money(t) < n.cost) return false; return lend({ k: room + ':' + n.to, cost: n.cost, name: ROOMS[room].name }); },
     /* what was bought to put down, how many of each: { crate: 2 }. shop: one more, if there's the money and fewer than `most`: which one it is, or 0 */
-    get goods() { const n = {}; for (const k in s.bought) if (k.startsWith('d:')) { const id = k.split(':')[1]; n[id] = (n[id] || 0) + 1; } return n; },
-    shop(id, price, most) { change(); const n = (this.goods[id] || 0) + 1; if (n > most || money(s) < price) return 0; change(s => { s.bought[`d:${id}:${n}`] = price; }); return n; },
+    get goods() { const n = {}; for (const k in t.bought) if (k.startsWith('d:')) { const id = k.split(':')[1]; n[id] = (n[id] || 0) + 1; } return n; },
+    shop(id, price, most, name) { change(); const n = (this.goods[id] || 0) + 1; return n > most || money(t) < price ? 0 : (lend({ k: `d:${id}:${n}`, cost: price, name }), n); },
+    /* the harbor fund (data/fund.js): what it has done for the town, one more of those, and a repair nobody will see */
+    get town() { return Object.keys(s.bought).filter(k => k.startsWith('t:')).map(k => k.slice(2)); }, fund(id, cost) { change(); if ('t:' + id in s.bought || money(t) < cost) return false; change(s => { s.bought['t:' + id] = cost; }); return true; }, give() { change(); if (money(t) < GIFT) return false; change(s => { s.best.jar = (s.best.jar || 0) + 1; }); return true; },
     /* what a room is done up in: part is 'paper' or 'floor'. '' is how it was built */
-    wears: (part, room) => get(part + ':' + room, ''), dress(part, room, id) { last(part + ':' + room, id); },
+    wears: (part, room) => get(part + ':' + room, ''), dress(part, room, id) { last(part + ':' + room, id, true); },
     /* what was put somewhere by hand: { 'letter:3': { at, v } }. rest: the others as they stand, for any with no line yet: older than any move */
     get things() { return Object.fromEntries(Object.keys(s.put).map(k => [k, spotted(s.put[k])])); },
-    place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.put[k]) s.put[k] = spot(rest[k], 1); s.put[id] = spot(v, Math.max(now(), (s.put[id] ? spotted(s.put[id]).at : 0) + 1)); }); },
+    place(id, v, rest = {}) { change(s => { for (const k in rest) if (!s.put[k]) s.put[k] = spot(rest[k], 1); s.put[id] = spot(v, Math.max(now(), (s.put[id] ? spotted(s.put[id]).at : 0) + 1)); }, true); },
     get read() { return get('read', null); }, setRead(v) { if (v || get('read', null)) last('read', v); }, get carry() { return get('carry', null); }, setCarry(v) { if (v !== get('carry', null)) last('carry', v || null); },
     /* what only grows: is it there, how far it is, and more of it */
     has(k) { return !!s.best[k]; }, far(k) { return s.best[k] || 0; }, mark(k, n = 1) { this.note({ [k]: n }); },
@@ -196,6 +205,7 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   let n = null, sent = -1, at = -Infinity, timer = null, going = null, shut = false, gap = GAP;      // gap: longer after each call that fails, up to 5 minutes
   const ahead = () => box.data.v > V;      // saved by a newer version of the game: this page mustn't write over what it can't read
   function took(r) { const was = text(box.data); [r.save, ...(Array.isArray(r.joined) ? r.joined : [])].forEach(x => { const o = parse(x); if (o) box.take(o); }); n = r.n; if (text(box.data) !== was) onTake(); }
+  /* what was bought a moment ago goes too, when the page does */
   const fits = () => size(packed(box.data)) <= MOST;
   async function go() {
     for (let i = 0; i < 4; i++) {
@@ -220,7 +230,7 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   /* the page is going away: one last save, if there's anything to say and it's clear what it goes over. It can't come twice in a
      row: the next one waits until a save has gone through the ordinary way */
   function leave() {
-    if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
+    box.keep(); if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return; at = now(); sent = box.rev;
     beacon('put_game_save', { p_visitor: who(), p_save: packed(box.data), p_n: n }); n = null;
   }
   // Wait for a save already in flight, then send the completed night or case.
@@ -231,4 +241,4 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   }
   return { start: flush, soon, back, leave, rewards, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }
-module.exports = { text, size, packed, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };
+module.exports = { GIFT, text, size, packed, KEY, V, MOST, fresh, read, parse, merge, money, open, sync };

@@ -35,7 +35,7 @@ test('Charged doubles the next instrument with a number, whatever it does, once;
   const s = ready(); const charge = () => { s.charged = 1; };
   charge(); use(s, 'mirror'); eq(s.charged, 1); eq(lost(s, () => use(s, 'scaler')), 12); eq(s.charged, 0); eq(lost(s, () => use(s, 'scaler')), 6);
   charge(); s.block = 0; use(s, 'dam'); eq([s.block, s.charged], [16, 0]); charge(); use(s, 'abx'); eq([s.foes[0].dose, s.charged], [12, 0]); charge(); s.hp = 20; use(s, 'ibuprofen'); eq(s.hp, 32);
-  charge(); eq(F.words(s, { u: 1, id: 'dam', up: 0 }), 'Block 16.');
+  charge(); eq(F.words(s, { u: 1, id: 'dam', up: 0 }), 'Block 16.'); { const had = s.sets, crown = { u: 9, id: 'crown', up: 0 }; ok(!/already/.test(F.words(s, crown))); s.sets = [{ u: 8, id: 'crown', up: 0 }]; ok(/already/.test(F.words(s, crown)), 'a second one is no use, and says so'); s.sets = had; }
 });
 test('tartar soaks a hit first; Block, Numb and Dose; the Dose fades by 2 and does half through tartar', () => {
   let s = ready({ foes: [{ ...DUMMY, tartar: 10 }] }); eq(use(s, 'scaler').find(e => e.k === 'attack').hits[0], { foe: 0, tar: 10, dmg: 1, broke: true, hp: 399, tartar: 0 });

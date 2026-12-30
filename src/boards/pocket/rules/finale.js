@@ -29,4 +29,11 @@ const night = save => save.has('seat') && !save.has('last') && told(save);
 const mark = (save, k, now) => { if (k === 'home1') save.mark('wait1', save.fights); save.mark(k, M.first(now)); };
 /* what the button down says when the evening has something else in it first */
 const HINT = { home1: 'Rosa has her coat on', home2: 'There’s a light on across the street', seat: 'Dr. Linwood is in the chair', home5: 'Somebody’s been at the headlamp' };
-module.exports = { STEPS, LATER, SEASONAL, HINT, told, due, night, mark };
+/* and when nothing's due this minute, what it's waiting for: on the way to the last night, for that same button; after it, for the notice board. '' when it's now, or there's no more */
+const WAIT = { mat: 'Play a night, and see who comes by', home2: 'The mail comes after tonight' };
+function next(save, now) {
+  if (due(save, 'evening', now) || due(save, 'day', now)) return ''; if (!save.has('home3')) return !told(save) || save.has('last') ? '' : WAIT[STEPS.find(s => !save.has(s))] || '';
+  const i = ORDER.findIndex(k => !save.has(k)), k = ORDER[i], days = (k ? LATER[k] : 1) - M.ago(save.far(ORDER[i - 1] || (k ? 'home3' : 'door')), now);
+  return k === 'sunday' && days < 2 ? 'More story on Sunday' : days > 1 ? `More story in ${days} days` : days === 1 ? 'More story tomorrow' : k || Object.values(SEASONAL).every(s => save.has(s)) ? '' : 'More story next season';
+}
+module.exports = { STEPS, LATER, SEASONAL, HINT, told, due, next, night, mark };

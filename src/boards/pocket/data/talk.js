@@ -262,6 +262,9 @@ module.exports = {
     linwood: [
       ['I come in on Sundays. And Tuesdays, to get ready for Sundays.', 'home5'],
       'Is that my old chair? No? Good. It was a terrible chair.',
+      'I’ve been reading the magazines. It was a good month, wasn’t it?',
+      'Rosa says I’m in the way. She’s brought me a cushion, so that I can be in the way properly.',
+      ['There are germs behind that glass. In my day we ran from those. That one’s waving.', 'room:terrarium friends'],
       'I was your age when I opened. I was your height, too, on some nights.',
       'Mason, is it? It suits the cat. I was very tired when I picked Floss.',
       'You found the third screw along? Still loose? Good. I’d worry, otherwise.',

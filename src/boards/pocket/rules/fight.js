@@ -277,6 +277,7 @@ function act(s, f, ev) {
 /* ---------- for the page ---------- */
 /* an instrument's words with its numbers as they'd be if it were played now */
 function words(s, c, mark = x => x) {
+  if (c.id === 'crown' && sets(s, 'crown').length) return `${def(c).text} One is set already, and a second adds nothing.`;      // the only Set that isn't worth having twice
   const d = def(c), hit = d.fx.find(x => x[0] === 'hit'), dose = d.fx.find(x => x[0] === 'dose'), f = aim(s); let dmg = 0;
   if (hit) { dmg = size(s, { ...c, waiting: 1 }, d, hit, F) * (s.charged ? charge(s) : 1); if (has(s, 'perfect') && !s.block) dmg *= num('perfect'); if (f && f.loose) dmg *= 1.5; }
   // Charged doubles a Block or a heal too, so the words say so before it's played

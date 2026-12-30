@@ -9,6 +9,7 @@ Calls Sam made that an agent would otherwise get wrong: what was approved, skipp
 one line each, with where it applies and where it came from. Standing rules have their own notes in
 `vault/rules/` (listed in [home](home.md)); a call that becomes a rule moves there.
 
+- 2026-12-30. **Crown Harbor: whoever Timmy goes down for is in the chair while he does** (Sam: "You get the headlamp to go down in marlos pocket after he leaves. That doesnt make sense"). From the same message, "Do all of your fixes and improvements too except for end this night being a loss": the harbor fund, a stronger and cheaper break room, and giving back the last purchase are in; **"End this night" stays as it is, and is never a loss**. Then "Merge when ready" for [PR #785](https://github.com/smcmurry6-source/study-hubs/pull/785) into `claude/boards-hub`.
 - 2026-12-30. **Crown Harbor is meant primarily for desktop, not phones** (Sam, again, during the independent review: "this will be meant go be primarily played on desktop not phone"). Judge its pictures and words on a computer with a mouse and keys first; phones only have to keep working.
 
 - 2026-12-29. **From QB-03 on, each boards bank session launches the next one, at high effort, once its PR merges into `claude/boards-hub`.** Sam: "lets have each session launch the next" (chat). How, and when to stop: [the hand-off](../docs/boards/bank/BUILD.md#the-hand-off).

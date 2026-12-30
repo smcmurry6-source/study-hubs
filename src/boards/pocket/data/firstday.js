@@ -15,8 +15,8 @@ const STEPS = {
   sign: ['Ready?', 'Nobody comes in while the sign says Closed. Turn it, and you’re a dentist.'],
   marlo: ['Your first patient', 'Marlo keeps the lighthouse, and he’s holding his jaw. Patients come with questions. Your answers are how you treat them.'],
   asks: 'Pick one. How sure are you?',
-  paid: ['The first dollars', 'Marlo put them in the jar on his way out. These are yours to spend.'],
-  lamp: ['The old headlamp', 'It lit up by itself. Marlo has a gum pocket 7 mm deep, and something grumpy has moved into it. Take the lamp, and Timmy can go down and see.'],
+  paid: ['The first dollars', 'Marlo put them in the jar, and lay back down. It still hurts. The money’s yours to spend.'],
+  lamp: ['The old headlamp', 'It lit up by itself. Marlo’s in the chair with a gum pocket 7 mm deep, and something grumpy has moved in. Take the lamp, and Timmy can go see.'],
   day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order. Whatever you leave keeps till tomorrow.'],
 };
 const SAY = {

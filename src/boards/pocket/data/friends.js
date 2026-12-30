@@ -438,10 +438,10 @@ module.exports = {
     ] },
     { t: 'The good ones', l: [
       [null, 'Amara has the whole week’s pictures up on the light box. They’re only the ones with nothing wrong.'],
-      ['amara', 'Nobody ever asks to see these. That one’s Juno. There’s a gull in it. I’ve stopped asking.'],
+      ['amara', 'Nobody ever asks to see these. That one’s Marlo. There’s a gull in it. I’ve stopped asking.'],
       ['amara', 'My dad had a picture taken, once. He waited two weeks for somebody to call. It was fine. Nobody thought to say.'],
       ['you', 'Have you got everybody’s number?'],
-      [null, 'They call all of them. It takes until lunch. Gus says thank you very much, and asks what time it is.'],
+      [null, 'They call all of them. It takes until lunch. Marlo says thank you very much, and asks if they’d like the gull back.'],
     ] },
     { t: 'Only an M', m: 'uneasy', l: [
       ['amara', 'These were in with the old crates. They’re from eleven years ago. There’s no name. Only an M.'],

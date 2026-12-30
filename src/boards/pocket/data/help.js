@@ -3,7 +3,7 @@
 module.exports = [
   ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
   ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: the front germ’s next attack does double.'],
-  ['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
+  ['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, click the one you mean, or use the left and right arrow keys.'],
   ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
   ['What you miss comes back', 'a few questions later. Get it right that time for extra energy and a charged instrument.'],
   ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],

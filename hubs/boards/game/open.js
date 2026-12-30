@@ -160,7 +160,7 @@ def("data/help.js", function(module, require){
 module.exports = [
 ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
 ['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: the front germ’s next attack does double.'],
-['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
+['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, click the one you mean, or use the left and right arrow keys.'],
 ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
 ['What you miss comes back', 'a few questions later. Get it right that time for extra energy and a charged instrument.'],
 ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
@@ -188,8 +188,8 @@ hang: ['One more thing', 'Timmy carried his diploma all the way here. Hang it an
 sign: ['Ready?', 'Nobody comes in while the sign says Closed. Turn it, and you’re a dentist.'],
 marlo: ['Your first patient', 'Marlo keeps the lighthouse, and he’s holding his jaw. Patients come with questions. Your answers are how you treat them.'],
 asks: 'Pick one. How sure are you?',
-paid: ['The first dollars', 'Marlo put them in the jar on his way out. These are yours to spend.'],
-lamp: ['The old headlamp', 'It lit up by itself. Marlo has a gum pocket 7 mm deep, and something grumpy has moved into it. Take the lamp, and Timmy can go down and see.'],
+paid: ['The first dollars', 'Marlo put them in the jar, and lay back down. It still hurts. The money’s yours to spend.'],
+lamp: ['The old headlamp', 'It lit up by itself. Marlo’s in the chair with a gum pocket 7 mm deep, and something grumpy has moved in. Take the lamp, and Timmy can go see.'],
 day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order. Whatever you leave keeps till tomorrow.'],
 };
 const SAY = {
@@ -459,7 +459,7 @@ g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waitin
 const again1 = async (r, region, back) => { if (await staged(r, region)) returned(back); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
 function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
-const floor = more => ({ waiting: [], chair: null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
+const floor = more => ({ waiting: [], chair: far() > 34 ? day.pocket('marlo') : null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
 function enter() { film = null; g.inside(true); W.wide(false); W.scene('practice'); rooms(); W.showRooms(save.levels, floor()); W.people().then(() => { if (el.isConnected) things.refresh(); }, () => { }); sound.air('practice'); sound.song(W.sky.part); }
 function begin() { if (save.fights) { set(null); return g.go(); } enter(); step(); }
 const sheet = (html, foot, label, know = true) => { page.sheet(`<div class="dp-body">${html}</div><div class="dp-foot ${foot ? '' : 'dp-solo'}">${foot}${know ? btn('know', 'dp-plain dp-know', 'I know how this works') : ''}</div>`, label); if (know) tap('know', knows); }, words = s => `<h2>${esc(s[0])}</h2><p class="dp-lead">${esc(s[1])}</p>`;
@@ -500,7 +500,7 @@ function marlo() {
 day.look(); if (day.busy) return day.carry(); W.closer([46, 10, 178], 1.7); W.showRooms(save.levels, floor({ waiting: [{ id: null, n: REGULARS.marlo.n, look: REGULARS.marlo.map }] }), true); sound.play('door', 0, .2);
 sheet(words(STEPS.marlo), btn('next', 'dp-go', 'Ask him in'), 'Marlo'); $('next').focus({ preventScroll: true }); tap('next', () => { const id = asks(); if (!id) { mark(35); return step(); } sound.play('tap'); W.rest(); day.seat(cases.visit(null, { seed: 'marlo', name: 'Marlo' }, [id])); });
 }
-function paid() { if (!save.money) save.earn(20); mark(35); set('step'); W.showRooms(save.levels, floor(), true); sound.play('coin', 4); sound.play('coin', 6, .22); sheet(`<div class="dp-jar"><h2>${esc(STEPS.paid[0])}</h2><strong>$${save.money}</strong></div><p class="dp-lead">${esc(STEPS.paid[1])}</p>`, btn('next', 'dp-go', 'Carry on'), 'The first dollars', false); tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); }
+function paid() { if (!save.money) save.earn(20); mark(35); set('step'); W.rest(); W.showRooms(save.levels, floor(), true); sound.play('coin', 4); sound.play('coin', 6, .22); sheet(`<div class="dp-jar"><h2>${esc(STEPS.paid[0])}</h2><strong>$${save.money}</strong></div><p class="dp-lead">${esc(STEPS.paid[1])}</p>`, btn('next', 'dp-go', 'Carry on'), 'The first dollars', false); tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); }
 function evening() {
 if (W.sky.part === 'morning') g.hour({ hour: EVENING[W.sky.s.name] }); sound.song('evening'); W.closer([62, 22, 44], 1.7); sheet(words(STEPS.lamp), btn('around', 'dp-plain', 'Look around first'), 'The headlamp', false); tap('around', () => { sound.play('tap'); set(null); g.hour(null); W.wreck({}); g.inside(false); g.home(); });
 sound.play('light', 0, .5); light('lamp', `${pic('hlamp', 1, .1)}<span>The headlamp</span>`, 'Take the headlamp, and go down', [82, 20, 20], () => { sound.play('light'); down(); });

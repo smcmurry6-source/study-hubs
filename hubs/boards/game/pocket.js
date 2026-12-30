@@ -633,7 +633,7 @@ return{n:'oak',frame:kind,map:[[M.LEAF,c[0]],[M.TUFT,c[1]]],c};
 }
 const color=c=>{const r=w.ramps[c];return hex('#' + r.substr(5*6,6));};
 const greens=()=>{const{s}=look(),at=o=>turned(o)?s.name:s.was,g=LAWN[at(.1)],b=at(.45);return[[M.MOSS,g[0]],[M.LEAF,b==='winter'?M.SNOW:b==='fall'?90:LEAVES[b][0]],[M.TUFT,b==='winter'?95:b==='fall'?88:b==='spring'?87:M.TUFT]];};
-function draw(P,dt,begun){
+function draw(P,dt,begun,town=[]){
 const E=w.E,{s,wet}=look(),t=w.time,on=n=>E.on(n),put=(n,x,z,f=0,o,y=0,near=0)=>{const p=P(x,y,z);if(p[0]>-90&&p[0]<E.vw + 90&&p[1]>-40&&p[1]<E.vh + 120)E.spr(n,f,p[0],p[1],p[2]+ near,o);};
 const snow=s.name==='winter'?s.turned:s.was==='winter'?1 - s.turned:0,cap=(o,to)=>(s.name==='winter'?turned(o):s.was==='winter'&&!turned(o))?null:[[M.SNOW,to]];
 {const p=P(0,0,0),now=LAWN[s.name],old=LAWN[s.was],k=i=>turned([.1,.45,.8][i])?now[i]:old[i];E.spr('lawn',0,p[0],p[1],p[2]- 9,{show:2,map:[[M.LEAF,k(0)],[M.MOSS,k(1)],[M.PINE,k(2)],wet.rain>.15?[M.ASPH,96]:sky.light>.35?[M.BLUEG,94]:null].filter(Boolean)});}
@@ -643,12 +643,14 @@ if(s.name==='fall'&&s.turned>.4&&a.c&&on('leaves'))put('leaves',x + 5,z + 8,0,{m
 if(s.name==='spring'&&a.c&&a.c!==LEAVES.spring&&s.day>9&&on('petals'))put('petals',x + 4,z + 7,0,{map:[[M.LEAF,86],[M.TUFT,86],[M.AMBERG,87]]},.4);
 if(!calm&&w.area&&Math.random()<dt*(.03 + .1*wet.wind)&&a.c&&(s.name==='fall'||a.c[0]>85&&a.c[0]<88)){const p=P(x,34,z);drops.push({x:p[0]- V.ax + V.x + rand(-16,16),y:p[1]- V.ay - V.y,z:p[2]+ 14,t:0,l:rand(3,5),c:color(pick(a.c)),p:rand(0,6)});}
 });
-BUSHES.forEach(([x,z],i)=>{const c=turned(.2 + rnd(i)*.7)?s.name:s.was,g=c==='winter'?[M.PINE,M.SNOW]:c==='spring'?LEAVES.spring:c==='summer'?LEAVES.summer:[[92,90],[90,93],[93,88]][i % 3];put('bush',x,z,i % 2,{map:[[M.LEAF,g[0]],[M.TUFT,g[1]]]});});
+const bush=(x,z,i)=>{const c=turned(.2 + rnd(i)*.7)?s.name:s.was,g=c==='winter'?[M.PINE,M.SNOW]:c==='spring'?LEAVES.spring:c==='summer'?LEAVES.summer:[[92,90],[90,93],[93,88]][i % 3];put('bush',x,z,i % 2,{map:[[M.LEAF,g[0]],[M.TUFT,g[1]]]});};BUSHES.forEach(([x,z],i)=>bush(x,z,i));
 for(let i=0;i<12;i++){const x=-258 + i*63 +(i>4?28:0);put('fence',x,362,0,{map:cap(.15 + rnd(i)*.7,M.WHITE)});}
-const lamps=POSTS.map(([x,z],i)=>{put('lamp2',x,z,0,{map:cap(.3 + rnd(i)*.5,M.INK),bias:sky.lamp*.1});return P(x,40,z);});
+const boat=(kind,x,z,i)=>{const a=E.SPR.boat&&E.SPR.boat.a[kind];if(a)put('boat',x,z,a[0]+ Math.floor(t*1.6 + i)% a[1],{map:[[M.CORAL,[M.CORAL,M.TEAL,M.BLUEG][i % 3]]]},-27);};
+const post=([x,z],i)=>{put('lamp2',x,z,0,{map:cap(.3 + rnd(i)*.5,M.INK),bias:sky.lamp*.1});return P(x,40,z);},lamps=POSTS.map(post);
+if(town.length&&window.BoardsPocketMore)window.BoardsPocketMore.town(w,{P,put,tree,bush,boat,ground,sky,post},town);
 put('sign',100,292,0,{map:cap(.5,M.WOOD),rot:begun?0:.13});put('mailbox',48,354,0,{map:cap(.4,M.CORAL)});
 {const p=P(-20,-27,554),up=78;E.spr('lighth',0,p[0],p[1],p[2],{map:cap(.6,M.CORAL)});if(sky.lamp>.3){const q=P(-20,up - 27,554);E.light(q[0],q[1],q[2]+ 8,120,(.6 + .6*Math.max(0,Math.sin(t*.8)))*sky.lamp,C.warm,.5*sky.lamp);}}
-const boat=(kind,x,z,i)=>{const a=E.SPR.boat&&E.SPR.boat.a[kind];if(a)put('boat',x,z,a[0]+ Math.floor(t*1.6 + i)% a[1],{map:[[M.CORAL,[M.CORAL,M.TEAL,M.BLUEG][i % 3]]]},-27);},along=(v,i)=>((t*v + i*290)% 1060)- 290;
+const along=(v,i)=>((t*v + i*290)% 1060)- 290;
 boat('fish',270,482,0);if(s.name!=='winter'&&wet.fog<.7)boat('fish',along(4,1),524,1);if(s.name==='summer'||(s.name==='spring'&&s.day>6)){boat('sail',along(6,2),560,2);if(s.name==='summer'){boat('sail',520 - along(5,0),604,4);boat('sail',along(3,1.4),644,5);}}
 if(on('ice'))for(let i=0;i<5;i++)if(turned(.3 + i*.15))put('ice',-232 + i*126 +(i>2?88:0),441,0,null,-26.5);
 const has=(n,x,z,o=0,f=0,more)=>{if(on(n)&&turned(o))put(n,x,z,f,more);};
@@ -742,7 +744,7 @@ ines:{build:'bob',n:'folk2',map:look(46,9,52,52)},
 wes:{build:'fade',n:'folk0',map:look(54,47,5,56)},
 };
 const REGULARS={
-marlo:{name:'Marlo',about:'Keeps the lighthouse. Counts everything.',room:'hygiene',thanks:'Huh. First time it’s been quiet since Tuesday. I counted.',later:'It can wait. I’m good at waiting. I run a lighthouse.',own:'marlo',build:'beard',n:'folk0',map:look(54,8,30,9)},
+marlo:{name:'Marlo',about:'Keeps the lighthouse. Counts everything.',room:'hygiene',thanks:'Huh. So that’s the tooth. It’s still sore lower down, though. I’ll stay put.',later:'It’s still sore. I’ll stay put. I’m good at waiting. I run a lighthouse.',own:'marlo',build:'beard',n:'folk0',map:look(54,8,30,9)},
 dot:{name:'Dot',about:'The baker. Has an opinion about everyone.',room:'break',own:'dot',build:'bun',n:'folk1',map:look(46,49,4,21)},
 juno:{name:'Captain Juno',about:'Runs the ferry on no sleep at all.',room:'op2',own:'captain',build:'short',n:'folk0',map:look(55,9,28,9)},
 gus:{name:'Gus',about:'Mends clocks. Yawns a lot.',room:'lab',own:'gus',build:'balding',n:'folk0',map:look(46,38,43,20)},
@@ -939,12 +941,13 @@ const{GERMS}=require("data/germs.js"),{SHELVES}=require("data/milestones.js");
 const kept=(name,art,needs,start,more)=>({name,on:'wall',w:2,d:1,turns:3,art:['keep',art],most:1,needs,start:start?[start]:[],...more}),STARTS={gingi:'op l 2 0'};
 const awards=Object.fromEntries(SHELVES.filter(s=>s.keep).map(s=>['a-' + s.id,kept(s.name,s.keep,['a:' + s.id,1],null,{art:['award',s.keep]})]));
 module.exports={
+'k-clock':kept('The waiting-room clock','clock',['open',32],'wait l 7 1',{move:[4,3],clock:true}),
 drawing:{name:'Drawing',on:'wall',w:2,d:1,turns:3,art:['thanks','drawing'],most:12,start:['wait l 7 1','op l 0 1','op b 7 1']},
 letter:{name:'Letter',on:'wall',w:2,d:1,turns:3,art:['thanks','letter'],most:12,start:['wait l 4 1','wait l 4 0','op l 2 1','op b 0 1']},
 plant:{name:'Plant',on:'floor',w:1,d:1,turns:2,art:['thanks','plant'],most:12,start:['wait f 7 7','op f 14 8','wait f 14 14','yard f 17 3']},
 'k-gumwood':kept('The Red Complex’s flag','flag',['story:gumwood',3],'op b 9 1'),'k-enamel':kept('Sugar from the old mine','crystal',['story:enamel',3]),'k-canals':kept('The ferry’s spare lifebuoy','buoy',['story:canals',3]),'k-bridgeworks':kept('A cable car on its tower','car',['story:bridgeworks',3]),'k-papilla':kept('A cutting off the one that hums','hum',['story:papilla',3]),'k-echo':kept('An echo, in a shell','answer',['story:echo',3]),'k-redline':kept('A bell pull, off the night train','bell',['story:redline',3]),'k-fair':kept('A very small carousel','carousel',['story:fair',3]),
 'k-winter':kept('Snow globe','winter',['won:winter',1],'op l 8 1'),'k-spring':kept('Pressed blossom','spring',['won:spring',1],'op l 14 1'),'k-summer':kept('Jar of summer','summer',['won:summer',1],'op l 14 0'),'k-fall':kept('Pressed leaf','fall',['won:fall',1],'op l 9 0'),
-'k-clock':kept('The waiting-room clock','clock',['home4',1],'wait l 3 1',{move:[4,3],clock:true}),'k-diploma':kept('Your diploma','diploma',['open',32],'op b 9 1'),'k-jar':kept('The savings jar','jar',['open',32],'wait l 14 0'),
+'k-diploma':kept('Your diploma','diploma',['open',32],'op b 9 1'),'k-jar':kept('The savings jar','jar',['open',32],'wait l 14 0'),
 ...Object.fromEntries(Object.keys(GERMS).filter(id=>GERMS[id].role==='small').map(id=>['pal-' + id,kept(`${GERMS[id].name}, in clay`,'pal',['friend:' + id,1],STARTS[id],{pal:id})])),
 ...awards,
 };
@@ -1098,7 +1101,8 @@ const s=seatFor();if(s&&s.by){s.by.dead=true;s.by.on=false;s.by=null;}if(now&&s)
 async function comeIn(g){g.trip={};g.on=true;await goTo(g,PAUSE,[DOOR,136]);const s=seatFor();if(!s){g.dir=0;return;}if(s.by){s.by.dead=true;s.by.on=false;}s.by=g;g.seat=s;await goTo(g,...s.to);if(!g.called)onSofa(g,s);}
 function evict(){const b=PT.busy;if(b&&!guests.includes(b)){b.dead=true;b.on=false;}if(b)PT.busy=null;}
 async function seat(id){
-const g=guests.find(g=>g.id===id&&!g.going);if(!g)return;const c=iso(46,14,58);V.tx=c[0];V.ty=c[1];V.close=1.5;if(g.set==='lie')return;g.called=true;g.trip={};PT.next=g;
+const g=guests.find(g=>g.id===id&&!g.going);if(!g)return;if(PT.busy&&PT.busy.id==='pocket')unseat('pocket');
+const c=iso(46,14,58);V.tx=c[0];V.ty=c[1];V.close=1.5;if(g.set==='lie')return;g.called=true;g.trip={};PT.next=g;
 try{if(!g.on){g.on=true;g.x=DOOR;g.z=212;}await goTo(g,...up(g));while(PT.busy)await linger(g,200,200);PT.busy=g;await goTo(g,...BY);inChair(g);}catch(e){quit(e);}finally{if(PT.next===g)PT.next=null;}
 }
 async function unseat(id){
@@ -1119,7 +1123,7 @@ const FR={walk:['walkF','walkB'],idle:['idleF','idleB'],sit:['sit','sit'],work:[
 function drawPractice(dt,cast){
 const P=(x,y,z)=>{const p=iso(x,y,z);return[V.ax - V.x + p[0]+ V.jx,V.ay + V.y + p[1]+ V.jy,p[2]];},fk=()=>1 + .14*Math.sin(w.time*11)*Math.sin(w.time*7.3)+ .05*Math.sin(w.time*23);zap=Math.max(0,zap - dt*2.2);
 const sky=Y.look(),{s}=sky,warmth=1 - .84*sky.light,cold=s.name!=='summer',glass=sky.light<.3?null:[[M.BLUEG,sky.gold>.45?98:97]],green=Y.greens(),shade=-.05*sky.light,on=n=>w.E.on(n),put=(n,x,y,z,f=0,o)=>{const q=P(x,y,z);w.E.spr(n,f,q[0],q[1],q[2],o);};
-Y.draw(P,dt,IDS.some(id=>!ROOM[id].more&&(has(id)||rising&&rising.id===id)));
+Y.draw(P,dt,IDS.some(id=>!ROOM[id].more&&(has(id)||rising&&rising.id===id)),who.town);
 const lamps=[],soft=warmth /(1 + .04*IDS.filter(has).length);
 for(const id of IDS){
 const r=ROOM[id],up=rising&&rising.id===id?rising:null,a=has(id)||up?art(id,up?up.to:levels[id]):null,p=P(r.x,0,r.z),pic=(n,f,o,z=0)=>w.E.spr(n,f,p[0],p[1],p[2]+ z,o);if(p[0]<-95||p[0]>w.E.vw + 95||p[1]<-110||p[1]>w.E.vh + 90)continue;
@@ -1156,12 +1160,12 @@ return Y.light([V.ax - V.x + Math.max(0,m.x - 20)+ V.jx,V.ay + V.y + Math.max(92
 }
 const placed=()=>put.filter(t=>!(coming.has(t.id)||held&&held.id===t.id||wrecked[t.spot.room]||rising&&rising.id===t.spot.room));
 function frame(kind,side,turn){
-const t=THINGS[kind],[n,a]=t.art,s=w.E.SPR[n];if(!s||!w.E.on(n))return null;const f=(a?s.a[a][0]:0)+(t.back&&turn>1?t.back:0)+(t.move&&!calm?Math.floor(w.time*t.move[1])% t.move[0]:0);
+const t=THINGS[kind],[n,a]=t.art,s=w.E.SPR[n];if(!s||!w.E.on(n))return null;const f=(a?s.a[a][0]:0)+(t.back&&turn>1?t.back:0)+(t.clock&&!who.ticks?1:t.move&&!calm?Math.floor(w.time*t.move[1])% t.move[0]:0);
 return[n,f,side==='b'||side!=='l'&&turn % 2?-1:1,(side==='l'||side==='b')&&turn?(turn===1?.1:-.1):0];
 }
 function thing(P,{kind,side,turn,at,metal},lift,z,o){const f=frame(kind,side,turn);if(!f)return null;const q=P(...at),wall=side==='l'||side==='b';w.E.spr(f[0],f[1],q[0],q[1]- lift,q[2]+ z,{map:THINGS[kind].pal?tint(THINGS[kind].pal):metal||null,bias:wall?-.06:.08,sx:f[2],rot:f[3],...o});if(THINGS[kind].clock)hands(q[0],q[1]- lift,q[2]+ z,side==='b'?1:-1);return q;}
 function hands(x,y,z,to){
-const d=new Date(),m=d.getMinutes()/ 60;for(const[turn,long]of[[(d.getHours()+ m)/ 12,1.7],[m,2.8]])for(let r=0;r<=long;r += .5){const u=Math.sin(turn*PI*2)*r*1.4;w.E.fx(0,x - to*3 + u,y - 6.6 + u*to / 2 - Math.cos(turn*PI*2)*r*.87,z + 11,.5,.5,0,0,[.16,.08,.22],1,false);}
+const d=new Date(),m=who.ticks?d.getMinutes()/ 60:1 / 6;for(const[turn,long]of[[((who.ticks?d.getHours():4)+ m)/ 12,1.7],[m,2.8]])for(let r=0;r<=long;r += .5){const u=Math.sin(turn*PI*2)*r*1.4;w.E.fx(0,x - to*3 + u,y - 6.6 + u*to / 2 - Math.cos(turn*PI*2)*r*.87,z + 11,.5,.5,0,0,[.16,.08,.22],1,false);}
 }
 function stood(P){
 for(const t of placed()){const fresh=popped&&popped.id===t.id?Math.max(0,1 -(w.time - popped.t)*1.4):0;thing(P,{...t,side:t.spot.side,turn:t.spot.turn,at:t.at},calm?0:Math.round(Math.sin(fresh*PI)*5),t.spot.side==='r'?.7:1.4,{flash:fresh*.7});}
@@ -1187,7 +1191,7 @@ const wreck=(l,by1)=>{wrecked={...l};alone=!!by1;},mended=at=>{const p=iso(...at
 function reach(){let x0=0,x1=0,y0=0,y1=0;for(const id of IDS)if(has(id)){const r=ROOM[id];x0=Math.min(x0,(r.x - r.z - SIZE)*R2);x1=Math.max(x1,(r.x + SIZE - r.z)*R2);y0=Math.min(y0,(r.x + r.z)*R2 / 2 - 41);y1=Math.max(y1,(r.x + r.z + SIZE*2)*R2 / 2);}return{x:(x0 + x1)/ 2,y:(y0 + y1)/ 2,w:x1 - x0,h:y1 - y0};}
 function picture(id,l){const a=l?art(id,l):['plot',0],[n,f]=a||['plot',0],q=w.E.SPR[n].f[f];return w.E.still(n,f,{crop:[q[4]- 62,q[5]- 28,124,104],amb:.24,key:.72});}
 const spot=(x,y)=>{const a=x / R2,b=y / R2*2,X=(a + b)/ 2,Z=(b - a)/ 2;return IDS.find(id=>{const r=ROOM[id];return X>=r.x&&X<r.x + SIZE&&Z>=r.z&&Z<r.z + SIZE;})||null;};
-return{spot,frame,tint,known,foot:at=>iso(...at),dress(o){wears=o;},things(list){put=list.filter(t=>t.spot).map(t=>({...t,at:footing(t.spot,t.kind)}));},hold(h){held=h;},land,street:()=>iso(90,0,346),sky:Y.look,showRooms,build,wreck,mended,reach,picture,seat,unseat,out,drawPractice};
+return{spot,frame,tint,known,foot:at=>iso(...at),dress(o){wears=o;},things(list){put=list.filter(t=>t.spot).map(t=>({...t,at:footing(t.spot,t.kind)}));},hold(h){held=h;},land,street:()=>iso(90,0,346),sky:Y.look,showRooms,build,wreck,mended,reach,picture,seat,unseat,seated:()=>PT.busy&&PT.busy.id,out,drawPractice};
 };
 });
 def("world/index.js",function(module,require){
@@ -1304,7 +1308,7 @@ return{i,far};
 onPage,middle(pts){const a=box();return this.near(pts,a.x + a.w / 2,a.y + a.h / 2).i;},nearest(pts,at){const[x,y]=onPage(at);return this.near(pts,x,y).i;},
 closer(at,least=2.4){glance=0;const s=clamp(Math.max(base*V.near,least),FAR(),Math.max(CLOSE,base)),p=K.foot(at);V.near=s / base;lookAt(p[0],p[1],s);if(calm)V.snap=true;},
 keep(at){const a=box(),s=base*V.near,p=K.foot(at),x=(p[0]- V.tx)*s,y=(p[1]- V.ty)*s,w=Math.max(20,a.w / 2 - 60),h=Math.max(20,a.h / 2 - 50);lookAt(V.tx +(x - clamp(x,-w,w - 44))/ s,V.ty +(y - clamp(y,-h,h))/ s,s);if(calm)V.snap=true;},
-over:id=>{const t=K.known.where(id);if(!t)return{page:{x:-999,y:-999}};const p=K.foot([t.x,t.y,t.z]);return{page:{x:(p[0]+ V.ax - V.x)*V.s,y:(p[1]- t.h + V.ay - V.y)*V.s}};},
+seated:()=>K.seated(),over:id=>{const t=K.known.where(id);if(!t)return{page:{x:-999,y:-999}};const p=K.foot([t.x,t.y,t.z]);return{page:{x:(p[0]+ V.ax - V.x)*V.s,y:(p[1]- t.h + V.ay - V.y)*V.s}};},
 who(x,y){let id=null,least=Infinity;for(const k of K.known.list()){const t=K.known.where(k),p=t&&K.foot([t.x,t.y,t.z]),wide=k==='molar'?14:20;if(!p)continue;const dx=Math.abs((p[0]+ V.ax - V.x)*V.s - x)/ Math.max(wide,10*V.s),dy=Math.abs((p[1]- t.h / 2 + V.ay - V.y)*V.s - y)/ Math.max(wide,(t.h / 2 + 3)*V.s),d=Math.hypot(dx,dy);if(dx<1&&dy<1&&d<least){least=d;id=k;}}return id;},
 desk:id=>{const t=K.known.where(id);return t&&[t.x,t.y,t.z];},get about(){return K.known.list();},greet:K.known.greet,tint:K.tint,set meet(f){w.meet=f;},set talk(f){w.talk=f;},
 spot:(x,y)=>K.spot(x / V.s - V.ax + V.x,y / V.s - V.ay + V.y),
@@ -1793,7 +1797,7 @@ steri:{block:[3,4,5]},
 hygiene:{scaling:[1,1,1],more:[0,1,1],polish:[0,0,1]},
 xray:{see:['tough','all','boss']},
 pharmacy:{dose:[1,1,2],free:[0,1,1]},
-break:{health:[1,2,3]},
+break:{health:[2,4,6]},
 lab:{upgrade:[0,1,1],starts:[3,3,5]},
 kids:{reroll:[1,2,3]},
 surgery:{charms:[1,2,2],carry:[0,0,1]},
@@ -2193,6 +2197,7 @@ if(s.keep.thorns&&stopped)wound(s,f,Math.min(stopped,s.keep.thorns),ev,{family:'
 if(stopped&&!f.down)hook(s,f,'blocked',ev,stopped);if(s.hp>0&&!f.down)hook(s,f,'after',ev);
 }
 function words(s,c,mark=x=>x){
+if(c.id==='crown'&&sets(s,'crown').length)return `${def(c).text} One is set already, and a second adds nothing.`;
 const d=def(c),hit=d.fx.find(x=>x[0]==='hit'),dose=d.fx.find(x=>x[0]==='dose'),f=aim(s);let dmg=0;
 if(hit){dmg=size(s,{...c,waiting:1},d,hit,F)*(s.charged?charge(s):1);if(has(s,'perfect')&&!s.block)dmg *= num('perfect');if(f&&f.loose)dmg *= 1.5;}
 const text=s.charged&&!hit&&spends(d)?d.text.replace(/\b(Block|Heal) (\d+)/,(_,w,n)=>`${w} ${mark(Math.round(n*charge(s)))}`):d.text;
@@ -2456,7 +2461,7 @@ return{lock,box:()=>{const b=page.$('boxBtn');if(b&&b.offsetParent)b.click();},p
 }
 function rounds(page,engine,{g,c,row,num,of,pay,last,onNext,onBack}){
 const{q,ok,sure}=row,p=chart(page,engine,{g,c,mood:ok?'glad':'calm',line:of>1?`Rounds: ${num} of ${of}`:'Rounds',label:'Rounds',head:`<div class="dp-verdict dp-slim ${ok?'':'dp-no'}" role="status">${ok?`Right<b>+$${pay}</b>`:'Not this one'}${!ok&&sure?'<small>You were sure. This is the one to read twice.</small>':''}</div>`,
-feet:foot(...(onBack?['<button type="button" class="dp-plain" id="dp-prev">Back one</button>']:[]),`<button type="button" class="dp-go" id="dp-round">${last?'Say goodbye':'Next question'}</button>`)});
+feet:foot(...(onBack?['<button type="button" class="dp-plain" id="dp-prev">Back one</button>']:[]),`<button type="button" class="dp-go" id="dp-round">${!last?'Next question':g.stays?'Carry on':'Say goodbye'}</button>`)});
 const body=p.querySelector('.dp-body'),card=engine.card(q,{ctx:'game',noAgain:true,own:true,review:{p:row.pick},fix:row.shown});body.classList.add('dp-told');body.append(card);card.__play();
 if(!ok){if(sure){const w=card.querySelector('details.why');if(w)w.open=true;}if(window.shNoteJump)window.shNoteJump(card,q.id);}
 page.$('round').onclick=onNext;if(onBack)page.$('prev').onclick=onBack;
@@ -2464,9 +2469,9 @@ page.$('round').onclick=onNext;if(onBack)page.$('prev').onclick=onBack;
 function bye(page,{g,e,says,right,well,art,boxed,still,onDone}){
 const line=(t,n)=>`<div><span>${t}</span><span>$${n}</span></div>`;
 const p=page.sheet(`<div class="dp-body dp-talk"><b class="dp-who">${esc(g.name)}</b><p id="dp-says">${esc(says)}</p>
-<p class="dp-lead">${e.well?`${e.right} of ${count(e.of,'question')} right. ${esc(g.name)} is in good hands.`:`${e.right} of ${count(e.of,'question')} right, so you asked a specialist to have a look too. ${esc(g.name)} will be back another day.`}</p>
+<p class="dp-lead">${g.stays?`${e.right} of ${count(e.of,'question')} right. The rest of it’s down in the gum, too deep to see from up here. ${esc(g.name)} is staying in the chair.`:e.well?`${e.right} of ${count(e.of,'question')} right. ${esc(g.name)} is in good hands.`:`${e.right} of ${count(e.of,'question')} right, so you asked a specialist to have a look too. ${esc(g.name)} will be back another day.`}</p>
 ${e.gift?`<p class="dp-box dp-gift">${art?`<img src="${art}" alt="">`:''}<b>${GIFTS[e.gift][1]}${boxed?'<small>It’s in the box with your things.</small>':''}</b></p>`:''}
-<div class="dp-pay">${line(count(e.right,'right answer'),e.right*right)}${e.well?line('The visit went well',well):''}<div class="dp-sum"><span>Earned</span><span>$${e.pay}</span></div></div></div>${foot('<button type="button" class="dp-go" id="dp-bye">Back to the waiting room</button>')}`,`Goodbye, ${g.name}`);
+<div class="dp-pay">${line(count(e.right,'right answer'),e.right*right)}${e.well?line('The visit went well',well):''}<div class="dp-sum"><span>Earned</span><span>$${e.pay}</span></div></div></div>${foot(`<button type="button" class="dp-go" id="dp-bye">${g.stays?'Carry on':'Back to the waiting room'}</button>`)}`,g.stays?g.name:`Goodbye, ${g.name}`);
 page.$('bye').onclick=onDone;const[a,b]=e.well?['glad','gladly']:['calm','calm'];if(!g.face(a))return;
 const pic=document.createElement('img');pic.className='dp-face2';pic.alt='';pic.src=g.face(a);p.prepend(pic);page.layout();
 if(!still&&a!==b)for(let i=1;i<10;i++)setTimeout(()=>{if(pic.isConnected)pic.src=g.face(i % 2&&i<9?b:a);},i*150);
@@ -2475,12 +2480,12 @@ module.exports={meet,ask,rounds,bye};
 });
 def("day.js",function(module,require){
 'use strict';
-const cases=require("learn/cases.js"),{person}=require("data/people.js"),{REGULARS:{marlo:M}}=require("data/town.js"),{friends}=require("rules/memory.js"),THINGS=require("data/things.js"),sheets=require("ui/day.js");
+const cases=require("learn/cases.js"),{person}=require("data/people.js"),{REGULARS}=require("data/town.js"),M=REGULARS.marlo,{friends}=require("rules/memory.js"),THINGS=require("data/things.js"),sheets=require("ui/day.js");
 const MOOD={sore:0,sorely:1,calm:2,glad:3,gladly:4};
 module.exports=function days(g){
 const{engine,page,save,sync,sound}=g;let ctx=null,d=null,v=null,now=null,people=new Map();
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),caseOf=id=>ctx.cases.find(c=>c.id===id)||null,seedOf=(id,day)=>id + ':' + day;
-const whose=()=>({...person(v.case?caseOf(v.case).box:[],v.who),...(!v.case&&v.who.name===M.name?{build:M.build,map:M.map,look:M.map,sex:'m',child:false,gift:null,thanks:M.thanks,later:M.later}:{})});
+const whose=()=>({...person(v.case?caseOf(v.case).box:[],v.who),...(!v.case&&v.who.name===M.name?{build:M.build,map:M.map,look:M.map,sex:'m',child:false,gift:null,thanks:M.thanks,later:M.later,stays:true}:{})});
 function look(){
 ctx=g.context();v=cases.load(save.chair,ctx);if(!v&&save.chair)save.setChair(null);
 d=cases.day(save.day,ctx,{perDay:cases.perDay(save.levels),not:v&&v.case?[v.case]:[]});if(!same([d.day,d.ids,d.seen],save.day?[save.day.day,save.day.ids,save.day.seen]:null))save.setDay(d);
@@ -2489,8 +2494,9 @@ if(v)people.set(v.case,whose());
 }
 const waiting=()=>cases.waiting(d,ctx).filter(c=>!v||c.id!==v.case);
 const face=p=>mood=>{const W=g.world(),s=W.here('people')&&W.sprite('patients');return s?W.still('patients',s.a[p.build][0]+ MOOD[mood],{map:p.map,tag:':' + p.map.map(m=>m[1]).join('.'),amb:.36}):'';};
-const card=(p,c)=>({name:p.name,face:face(p),about:c?String(c.box[0][1]):''}),small=(id,p)=>({id,n:p.child?p.sex==='m'?'kid0':'kid1':p.sex==='m'?'folk0':'folk1',look:p.look});
-const floor=()=>({waiting:waiting().map(c=>small(c.id,people.get(c.id))),chair:v?small(v.case,people.get(v.case)):null,friends:friends(save),nap:save.eve&&save.eve.pal});
+const card=(p,c)=>({name:p.name,face:face(p),about:c?String(c.box[0][1]):'',stays:p.stays}),small=(id,p)=>({id,n:p.child?p.sex==='m'?'kid0':'kid1':p.sex==='m'?'folk0':'folk1',look:p.look});
+const pocket=who=>REGULARS[who]?{id:'pocket',n:REGULARS[who].n,look:REGULARS[who].map}:null;
+const floor=who=>({waiting:[...(v&&who?[pocket(who)]:[]),...waiting().map(c=>small(c.id,people.get(c.id)))],chair:v?small(v.case,people.get(v.case)):pocket(who),friends:friends(save),nap:save.eve&&save.eve.pal});
 function list(){
 if(!ctx.cases.length)return null;const next=v&&cases.next(v,ctx),on=v&&people.get(v.case);
 return{chair:v?{...card(on,caseOf(v.case)),age:on.age,text:v.end?'You were going over it together.':`Still in the chair. ${next?`Carry on at question ${next.num} of ${next.of}.`:''}`}:null,
@@ -2524,10 +2530,10 @@ sheets.rounds(page,engine,{g:who,c,row,num:at + 1,of:rows.length,pay:v.end.each,
 }
 function bye(who){
 const p=people.get(v.case),{end:e,case:id}=v,W=g.world(),s=e.gift&&W.here('people')&&W.sprite('thanks');
-sheets.bye(page,{g:who,e,says:e.well?p.thanks:p.later,right:e.each,well:e.pay - e.right*e.each,art:s?W.still('thanks',s.a[e.gift][0],{amb:.5}):'',boxed:!!e.gift&&save.far('thanks:' + e.gift)>THINGS[e.gift].start.length,still:W.calm,onDone:()=>{if(g.phase()!=='bye')return;v=null;save.setChair(null);sync.soon();sound.play('door');g.things();W.out(id,{gift:e.gift&&`${e.gift}:${save.far('thanks:' + e.gift)}`,glad:e.well});g.home();}});
+sheets.bye(page,{g:who,e,says:e.well?p.thanks:p.later,right:e.each,well:e.pay - e.right*e.each,art:s?W.still('thanks',s.a[e.gift][0],{amb:.5}):'',boxed:!!e.gift&&save.far('thanks:' + e.gift)>THINGS[e.gift].start.length,still:W.calm,onDone:()=>{if(g.phase()!=='bye')return;v=null;save.setChair(null);sync.soon();sound.play('door');g.things();if(!p.stays)W.out(id,{gift:e.gift&&`${e.gift}:${save.far('thanks:' + e.gift)}`,glad:e.well});g.home();}});
 sound.play(e.well?'heal':'set');sound.play('pay',0,.3);g.to('bye');sync.rewards(page);
 }
-return{look,list,floor,face,more,call,seat,carry:show,get busy(){return !!v;},get sheet(){return now;},get visit(){return v;},get asking(){const next=v&&cases.next(v,ctx);return next&&next.q;},get today(){return d;},get units(){return d?[...new Set(waiting().flatMap(c=>c.units))]:[];}};
+return{look,list,floor,pocket,face,more,call,seat,carry:show,get busy(){return !!v;},get sheet(){return now;},get visit(){return v;},get asking(){const next=v&&cases.next(v,ctx);return next&&next.q;},get today(){return d;},get units(){return d?[...new Set(waiting().flatMap(c=>c.units))]:[];}};
 };
 });
 def("ui/question.js",function(module,require){
@@ -2604,7 +2610,7 @@ steri:{name:'Sterilization room',cost:at(200),text:['Start every fight with Bloc
 hygiene:{name:'Hygiene bay',cost:at(300),text:['Scaling does 1 more on every hit.','Scaling does 1 more on every hit, and turns up more often.','Scaling does 1 more and turns up more often. Once a night, polish an instrument for free.']},
 xray:{name:'X-ray room',cost:at(450),text:['See a tough germ’s next two moves, not just one.','See every germ’s next two moves, but not the boss’s.','See everyone’s next two moves, the boss’s too.']},
 pharmacy:{name:'Pharmacy',cost:at(600),text:['Your medicine starts 1 stronger on every germ.','Your medicine starts 1 stronger, and your first one each night is free.','Your medicine starts 2 stronger, and your first one each night is free.']},
-break:{name:'Break room',cost:at(800),text:['Timmy sets out with 1 more health.','Timmy sets out with 2 more health.','Timmy sets out with 3 more health.']},
+break:{name:'Break room',cost:at(600),text:['Timmy sets out with 2 more health.','Timmy sets out with 4 more health.','Timmy sets out with 6 more health.']},
 op2:{name:'Second operatory',cost:at(1000),text:['One more patient comes in every day.','Two more patients come in every day.','Two more patients come in every day, and every visit pays 25% more.']},
 library:{name:'Library',cost:at(1250),text:['Read a section of your notes before a night, and its unit’s right answers pay $5 more.','Read a section before a night, and its unit’s right answers pay $8 more.','Read two sections before a night, and both units’ right answers pay $8 more.']},
 lab:{name:'Dental lab',cost:at(1500),text:['Choose one more instrument, of three, before you go down.','Choose one more instrument, of three. One you carry sets out polished.','Choose one more instrument, of five. One you carry sets out polished.']},
@@ -2630,6 +2636,7 @@ def("data/lessons.js",function(module,require){
 'use strict';
 const LESSONS={
 path:{from:2,text:'Pick your way down. You can see every stop, and every way ends at the same germ.'},
+aim:{from:2,text:'There’s more than one. Click the germ you mean, or use the arrow keys.'},
 pick:{from:2,text:'It’s yours for the rest of tonight, and turns up in your hand with the others.'},
 camp:{from:3,text:'A camp. Sleep to heal, or make one instrument better. One or the other.'},
 room:{from:3,text:'Your pay buys rooms, and every room helps Timmy at night.'},
@@ -2872,7 +2879,7 @@ const twice=(b,text,then)=>{let at=0;b.onclick=()=>{if(at){if(performance.now()-
 const each=(p,key,f)=>p.querySelectorAll(`[data-${key}]`).forEach(b=>{b.onclick=()=>f(b.dataset[key]);});
 function tonight(page,save,t,{pack,onPlace,onTap,onPair,onGo,onBack,onRead}){
 const first=t.night===1,mood=!t.pair&&t.mood&&MOODS[t.mood],helps=[...save.rooms.filter(r=>NIGHT[r]).map(r=>ROOMS[r].text[save.levels[r]- 1]),...save.staff.map(id=>`${STAFF[id].name}: ${STAFF[id].text}`)];
-const p=page.sheet(`<div class="dp-body">${first?'<h1 class="dp-h">The first night</h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
+const p=page.sheet(`<div class="dp-body">${first?'<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
 :`<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story||t.last?t.what:`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1]||t.again}`)}
 ${t.places.length>1?`<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r=>`<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id===t.at}">${r.name}</button>`).join('')}</div>`:''}
 ${t.solace?'<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>':''}
@@ -3270,6 +3277,7 @@ module.exports={snapshot,visit,kinds};
 def("save.js",function(module,require){
 'use strict';
 const ROOMS=require("data/rooms.js"),STAFF=require("data/staff.js"),{GERMS}=require("data/germs.js");
+const GIFT=500;
 const KEY='boards-pocket-v1',V=5,MOST=31*1024,GAP=20000;
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),num=x=>Number.isFinite(x)?x:0,count=x=>Math.max(0,Math.floor(num(x)));
 const size=x=>{const t=JSON.stringify(x);return t.length +(t.match(/":|,/g)||[]).length;};
@@ -3333,7 +3341,7 @@ const v=Math.max(a.v,b.v),a1=over(a,b),b1=over(b,a);
 if(a1!==b1){const w=a1?a:b;return look({...w,v,born});}
 return look({v,born,purse:join(a.purse,b.purse,newer('n')),bought:join(a.bought,b.bought,Math.min),best:join(a.best,b.best,Math.max),last:join(a.last,b.last,newer('at')),put:join(a.put,b.put,(x,y)=>{const p=spotted(x).at,q=spotted(y).at;return p>q||(p===q&&x>=y)?x:y;}),met:join(a.met,b.met,either),clinic:null});
 }
-const total=(s,k)=>Object.values(s.purse).reduce((n,p)=>n + p[k],0),spent=s=>Object.values(s.bought).reduce((n,p)=>n + p,0);
+const total=(s,k)=>Object.values(s.purse).reduce((n,p)=>n + p[k],0),spent=s=>Object.values(s.bought).reduce((n,p)=>n + p,(s.best.jar||0)*GIFT);
 const money=s=>Math.max(0,total(s,'earned')- spent(s));
 const SOUND=Date.UTC(2026,11,23,18);
 function open(store,now=Date.now,onFailure=()=>{}){
@@ -3347,27 +3355,30 @@ if(!ok&&saved)onFailure();
 return saved=ok;
 }
 persist();
-function change(f){const was=parse(at(KEY));if(was)s=merge(s,was);if(f)f(s);look(s);rev++;persist();return s;}
+let lent=null,t=s;const lend=l=>{change(()=>{});lent=l;seen();return true;},seen=()=>{t=lent?look({...s,bought:{...s.bought,[lent.k]:lent.cost},clinic:null}):s;};
+function change(f,soft){const was=parse(at(KEY));if(was)s=merge(s,was);if(f&&!soft&&lent){s.bought[lent.k]=lent.cost;lent=null;}if(f)f(s);look(s);rev++;persist();seen();return s;}
 const mine=f=>change(s=>{const p=s.purse[dev]||(s.purse[dev]={n:0,earned:0,fights:0,wins:0,cases:0,good:0,...tallies(()=>0)});p.n++;f(p,s);});
-const last=(k,v)=>change(s=>{s.last[k]={at:Math.max(now(),(s.last[k]||{at:0}).at + 1),v};});
+const last=(k,v,soft)=>change(s=>{s.last[k]={at:Math.max(now(),(s.last[k]||{at:0}).at + 1),v};},soft);
 const get=(k,d)=>s.last[k]&&s.last[k].v!==null?s.last[k].v:d;
 return{
 get data(){return s;},get rev(){return rev;},get saved(){return saved;},retry(){change();return saved;},take(other){s=merge(s,other);return change();},
-get money(){return money(s);},get level(){return s.best.level;},get fights(){return total(s,'fights');},get wins(){return total(s,'wins');},get cases(){return total(s,'cases');},get good(){return total(s,'good');},
-get levels(){const at=s.clinic.rooms;return Object.fromEntries(Object.keys(ROOMS).map(r=>[r,Math.min(3,Math.max(at[r]||0,ROOMS[r].own||0))]).filter(x=>x[1]));},
-get rooms(){return Object.keys(ROOMS).filter(r=>!ROOMS[r].own&&s.clinic.rooms[r]);},get sound(){return get('sound',true)!==false;},get asked(){return get('sound',null)!==null&&s.last.sound.at>SOUND;},volume(k){const v=get(k,1);return Number.isFinite(v)?Math.max(0,Math.min(1,v)):1;},get tonight(){return get('night',null);},
+get lent(){return lent;},keep(){if(lent)change(()=>{});},giveBack(){lent=null;seen();},
+get money(){return money(t);},get level(){return s.best.level;},get fights(){return total(s,'fights');},get wins(){return total(s,'wins');},get cases(){return total(s,'cases');},get good(){return total(s,'good');},
+get levels(){const at=t.clinic.rooms;return Object.fromEntries(Object.keys(ROOMS).map(r=>[r,Math.min(3,Math.max(at[r]||0,ROOMS[r].own||0))]).filter(x=>x[1]));},
+get rooms(){return Object.keys(ROOMS).filter(r=>!ROOMS[r].own&&t.clinic.rooms[r]);},get sound(){return get('sound',true)!==false;},get asked(){return get('sound',null)!==null&&s.last.sound.at>SOUND;},volume(k){const v=get(k,1);return Number.isFinite(v)?Math.max(0,Math.min(1,v)):1;},get tonight(){return get('night',null);},
 earn(n){if(n)mine(p=>{p.earned += n;});},began(){mine(p=>{p.fights++;});},won(){mine((p,s)=>{p.wins++;s.best.level++;});},
-get staff(){return Object.keys(STAFF).filter(id=>'s:' + id in s.bought);},hire(id){change();if('s:' + id in s.bought||money(s)<STAFF[id].cost)return false;change(s=>{s.bought['s:' + id]=STAFF[id].cost;});return true;},
+get staff(){return Object.keys(STAFF).filter(id=>'s:' + id in s.bought);},hire(id){change();if('s:' + id in s.bought||money(t)<STAFF[id].cost)return false;change(s=>{s.bought['s:' + id]=STAFF[id].cost;});return true;},
 tally(o){mine(p=>{for(const k in o)p[k]+= o[k];});},get pets(){return total(s,'pets');},tallied(k){return total(s,k);},
 get eve(){const v=get('eve',null);return isObj(v)?{...v,at:s.last.eve.at}:null;},setEve(v){last('eve',v);},
 said(id){const l=(at(KEY + ':said')||{})[id];return Array.isArray(l)?l.filter(Number.isInteger):[];},say(id,l){put(KEY + ':said',{...at(KEY + ':said'),[id]:l});},
 next(room){const to=(this.levels[room]||0)+ 1;return to>3?null:{to,cost:ROOMS[room].cost[to - 1]};},
-buy(room,to){change();const n=this.next(room);if(!n||(to&&n.to!==to)||money(s)<n.cost)return false;change(s=>{s.bought[room + ':' + n.to]=n.cost;});return true;},
-get goods(){const n={};for(const k in s.bought)if(k.startsWith('d:')){const id=k.split(':')[1];n[id]=(n[id]||0)+ 1;}return n;},
-shop(id,price,most){change();const n=(this.goods[id]||0)+ 1;if(n>most||money(s)<price)return 0;change(s=>{s.bought[`d:${id}:${n}`]=price;});return n;},
-wears:(part,room)=>get(part + ':' + room,''),dress(part,room,id){last(part + ':' + room,id);},
+buy(room,to){change();const n=this.next(room);if(!n||(to&&n.to!==to)||money(t)<n.cost)return false;return lend({k:room + ':' + n.to,cost:n.cost,name:ROOMS[room].name});},
+get goods(){const n={};for(const k in t.bought)if(k.startsWith('d:')){const id=k.split(':')[1];n[id]=(n[id]||0)+ 1;}return n;},
+shop(id,price,most,name){change();const n=(this.goods[id]||0)+ 1;return n>most||money(t)<price?0:(lend({k:`d:${id}:${n}`,cost:price,name}),n);},
+get town(){return Object.keys(s.bought).filter(k=>k.startsWith('t:')).map(k=>k.slice(2));},fund(id,cost){change();if('t:' + id in s.bought||money(t)<cost)return false;change(s=>{s.bought['t:' + id]=cost;});return true;},give(){change();if(money(t)<GIFT)return false;change(s=>{s.best.jar=(s.best.jar||0)+ 1;});return true;},
+wears:(part,room)=>get(part + ':' + room,''),dress(part,room,id){last(part + ':' + room,id,true);},
 get things(){return Object.fromEntries(Object.keys(s.put).map(k=>[k,spotted(s.put[k])]));},
-place(id,v,rest={}){change(s=>{for(const k in rest)if(!s.put[k])s.put[k]=spot(rest[k],1);s.put[id]=spot(v,Math.max(now(),(s.put[id]?spotted(s.put[id]).at:0)+ 1));});},
+place(id,v,rest={}){change(s=>{for(const k in rest)if(!s.put[k])s.put[k]=spot(rest[k],1);s.put[id]=spot(v,Math.max(now(),(s.put[id]?spotted(s.put[id]).at:0)+ 1));},true);},
 get read(){return get('read',null);},setRead(v){if(v||get('read',null))last('read',v);},get carry(){return get('carry',null);},setCarry(v){if(v!==get('carry',null))last('carry',v||null);},
 has(k){return !!s.best[k];},far(k){return s.best[k]||0;},mark(k,n=1){this.note({[k]:n});},
 note(o){if(Object.keys(o).some(k=>!(s.best[k]>=o[k])))change(s=>{for(const k in o)s.best[k]=Math.max(s.best[k]||0,o[k]);});},
@@ -3407,7 +3418,7 @@ timer=later(()=>{timer=null;if(busy())return soon();flush();},wait);
 function flush(){if(going)return going;at=now();return going=go().catch(()=>false).then(ok=>{going=null;gap=ok?GAP:Math.min(gap*2,300000);if(ok&&sent!==box.rev&&!shut)soon();return ok;});}
 function back(){if(!shut&&!going&&!busy()&&now()- at>=gap){n=null;flush();}}
 function leave(){
-if(n===null||sent===box.rev||going||busy()||ahead()||!fits())return;at=now();sent=box.rev;
+box.keep();if(n===null||sent===box.rev||going||busy()||ahead()||!fits())return;at=now();sent=box.rev;
 beacon('put_game_save',{p_visitor:who(),p_save:packed(box.data),p_n:n});n=null;
 }
 async function rewards(page){
@@ -3417,7 +3428,7 @@ if(!shut&&!busy()&&await flush())window.shBoardsRewards?.(pay);
 }
 return{start:flush,soon,back,leave,rewards,close(){leave();shut=true;if(timer)stop(timer);timer=null;}};
 }
-module.exports={text,size,packed,KEY,V,MOST,fresh,read,parse,merge,money,open,sync};
+module.exports={GIFT,text,size,packed,KEY,V,MOST,fresh,read,parse,merge,money,open,sync};
 });
 def("data/patients.js",function(module,require){
 'use strict';
@@ -3505,7 +3516,13 @@ if(k==='home1'||k==='seat')return day?null:k;if(k==='mat')return day&&(night||M.
 const night=save=>save.has('seat')&&!save.has('last')&&told(save);
 const mark=(save,k,now)=>{if(k==='home1')save.mark('wait1',save.fights);save.mark(k,M.first(now));};
 const HINT={home1:'Rosa has her coat on',home2:'There’s a light on across the street',seat:'Dr. Linwood is in the chair',home5:'Somebody’s been at the headlamp'};
-module.exports={STEPS,LATER,SEASONAL,HINT,told,due,night,mark};
+const WAIT={mat:'Play a night, and see who comes by',home2:'The mail comes after tonight'};
+function next(save,now){
+if(due(save,'evening',now)||due(save,'day',now))return '';if(!save.has('home3'))return !told(save)||save.has('last')?'':WAIT[STEPS.find(s=>!save.has(s))]||'';
+const i=ORDER.findIndex(k=>!save.has(k)),k=ORDER[i],days=(k?LATER[k]:1)- M.ago(save.far(ORDER[i - 1]||(k?'home3':'door')),now);
+return k==='sunday'&&days<2?'More story on Sunday':days>1?`More story in ${days} days`:days===1?'More story tomorrow':k||Object.values(SEASONAL).every(s=>save.has(s))?'':'More story next season';
+}
+module.exports={STEPS,LATER,SEASONAL,HINT,told,due,next,night,mark};
 });
 def("data/regions.js",function(module,require){
 'use strict';
@@ -3625,41 +3642,6 @@ reset(){marks.clear();save(false);},
 };
 };
 });
-def("ui/town.js",function(module,require){
-'use strict';
-const{esc,count}=require("ui/kit.js"),{GERMS}=require("data/germs.js"),{REGIONS}=require("data/regions.js");
-const people=require("data/patients.js"),kits=require("data/kits.js"),moods=require("data/moods.js");
-const giants='calculus cavity lodger bruxa shaggy wisdom storm ringmaster crater dentures whitespot redcomplex'.split(' ');
-const patient=w=>people[w.region].name;
-function ticket(w){
-return `<div class="dp-ticket"><b>${patient(w)} · ${REGIONS.find(r=>r.id===w.region).name}</b><br>${kits[w.kit].name} kit · ${moods[w.mood].name} · ${count(w.n,'question')}</div>
-<p class="dp-lead">Same path for everyone. Finish any questions left at the clinic for your stamp. Come back here on this device to resume. Your regular night stays put.</p>`;
-}
-function town({save,sync,world,fetched}){
-function statues({boss,last}){
-for(const b of[boss,last])if(b?.statue)save.mark('statue:' + b.month.slice(5,7));
-sync.soon();
-}
-function boss({boss:b,last},sheet,menu){
-if(!b)return sheet('Class boss','<p class="dp-lead">Nothing at the edge of town yet.</p>',menu,'Classmates');
-const i=Number(b.month.slice(5,7))- 1,id=giants[i],hp=b.hp - b.hits;
-const owned=giants.filter((_,j)=>save.has('statue:' + String(j + 1).padStart(2,'0')));
-const p=sheet('Class boss',`<div class="dp-giant"><img data-face="${id}" alt=""><b>${esc(GERMS[id].name)}</b>
-<div class="dp-life"><div style="width:${100*hp / b.hp}%"></div></div>
-${b.fell_at?b.statue?'Down! You earned a statue.':'The class won!':hp.toLocaleString('en-US')+ ' of ' + b.hp.toLocaleString('en-US')+ ' health left'}</div>
-<div class="dp-score"><b>Class · ${b.hits.toLocaleString('en-US')}</b><span></span><b>You · ${b.mine}</b></div>
-<p class="dp-lead">Every right answer in Boards takes off one health, here or in the bank. The count updates every few minutes. Bring it down this month and everyone who helped gets a statue.</p>
-${last?'<p class="dp-lead">Last month · ' +(last.statue?'You earned a statue!':last.fell_at?'The class won!':'It wandered off. It’ll be back.')+ '</p>':''}
-<h2>Your statues · ${owned.length}/12</h2><div class="dp-statues">${owned.map(k=>`<div><img data-face="${k}" alt="">${esc(GERMS[k].name)}</div>`).join('')}</div>`,menu,'Classmates');
-for(const img of p.querySelectorAll('[data-face]')){
-const k=img.dataset.face;
-fetched(GERMS[k].region).then(()=>{if(img.isConnected)img.src=world.statue(k);},()=>{});
-}
-}
-return{boss,statues,patient,ticket};
-}
-module.exports=town;
-});
 def("main.js",function(module,require){
 'use strict';
 const world=require("world/index.js"),player=require("sound/later.js"),openPage=require("ui/page.js"),acting=require("act.js");
@@ -3696,7 +3678,6 @@ const script=async(r=R)=>{if(!PLACES[r])await engine.loadScript(url(r + '.js'));
 const tune=()=>who1().tune||R,below=()=>{sound.grown(save.far(TALE()));sound.air(tune());sound.song(tune(),save.far(TURN()));};
 function radio(id){if(!sets||!sound.here)return;const all=Object.keys(sets).filter(k=>{const s=sets[k];return[...s.things,s.paper,s.floor].every(t=>save.goods[t[0]]);}).map(k=>'radio_' + k),now=id&&all.find(k=>!tunes.includes(k));tunes=all;sound.radio(all,now);if(now)page.shout('A new tune on the radio!','gold');}
 let sets=null,tunes=[];
-const complete=()=>!!sets&&Object.values(sets).every(s=>[...s.things,s.paper,s.floor].every(t=>save.goods[t[0]]));
 let bank=null,W=null,sound=player({get:()=>engine.loadScript(url('sound.js')).then(()=>window.BoardsPocketSound),on:hears(),music:save.volume('music'),effects:save.volume('effects'),list:async()=>{const r=await fetch(url('sound.json'));return r.ok?r.json():Promise.reject(new Error('sound.json'));}}),hand=null,scene=null,closed=false,phase='load',now=null;
 let n=null,S=null,Q=null,number=0,cur=null,since=0,missed=[],given=0,e=null,planned=[],later=null,coached=save.fights>0,pictures=true;
 let intro=null,hour0=null;
@@ -3764,7 +3745,7 @@ if(ev||S.over){setPhase('act');page.layout();(ev?scene.act(ev):scene.idle()).the
 function deal(){
 page.shield(450);$('play').hidden=false;setPhase('play');hint();scene.turn(true);hand.deal(S);if(S.choose)hand.draw(S);
 }
-function hint(){const f=S.foes[scene.show.at],g=f&&GERM.of(f.id);$('hint').textContent=!coached?'Spend your energy on instruments, then end your turn.':S.turn===1&&n.teach!==1&&g&&g.role==='small'&&lesson('friend')||(S.turn===1&&g&&n.teach!==1?`${f.name}: ${g.habit||GERM.of(g.of).habit}`:'');}
+function hint(){const f=S.foes[scene.show.at],g=f&&GERM.of(f.id);$('hint').textContent=page.up().length>1&&lesson('aim')||(!coached?'Spend your energy on instruments, then end your turn.':S.turn===1&&n.teach!==1&&g&&g.role==='small'&&lesson('friend')||(S.turn===1&&g&&n.teach!==1?`${f.name}: ${g.habit||GERM.of(g.of).habit}`:''));}
 function playCard(i){
 if(phase!=='play'||S.over||!rules.canPlay(S,i))return;sound.play('card');$('hint').textContent='';coached=true;hand.played(S);
 acted(rules.play(S,i));
@@ -3872,10 +3853,10 @@ const line=document.createElement('p');line.setAttribute('role','status');line.t
 });
 }
 async function tell(k,when){
-if(!k||save.has(told(k,when))||closed)return;try{await page.fetching(more());}catch(e){return;}const end=k + when==='3after'&&intro;if(end)await page.fetching(fetched()).catch(()=>{});if(closed)return;const{STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces||FACES;setting();const reel=end&&more2().endings(R),read=()=>{save.mark(told(k,when),when==='after'?memory.first(Date.now()):1);setPhase('act');$('panel').hidden=true;page.layout();if(when==='after'){fed=true;sound.song(W.sky.part);}};
+if(!k||save.has(told(k,when))||closed)return;try{await page.fetching(more());}catch(e){return;}const end=k + when==='3after'&&intro;if(end)await page.fetching(fetched()).catch(()=>{});if(closed)return;const{STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces||FACES;setting(T.who);const reel=end&&more2().endings(R),read=()=>{save.mark(told(k,when),when==='after'?memory.first(Date.now()):1);setPhase('act');$('panel').hidden=true;page.layout();if(when==='after'){fed=true;sound.song(W.sky.part);}};
 if(reel&&await intro.staged(reel,R))return closed||read();await speak(T.name,lines,(kind,on)=>W.still(T.pic||T.who,faces[kind][on?1:0]));if(!closed)read();
 }
-const setting=()=>{setPhase('act');page.quiet();$('hud').hidden=$('play').hidden=true;W.wide(false);W.scene('practice');inside=true;day.look();W.showRooms(save.levels,{...floor(),waiting:[],chair:null});things.refresh();sound.start();};
+const setting=who=>{setPhase('act');page.quiet();$('hud').hidden=$('play').hidden=true;W.wide(false);W.scene('practice');inside=true;day.look();const f=floor();W.showRooms(save.levels,{...f,regulars:f.regulars.filter(id=>id!==who),waiting:[],chair:day.pocket(who)});things.refresh();sound.start();};
 function speak(name,lines,face){
 W.scene('practice');sound.air('practice',outside);sound.song('story');
 return new Promise(done=>{screens.talk(page,{name,lines,face,still:W.calm,onLine:i=>{if(i)sound.play('page');const m=lines[i][3];if(m!==undefined)sound.mood(m);},onDone:()=>{if(phase==='talk')done();}});setPhase('talk');});
@@ -3972,22 +3953,24 @@ let inside=false;
 function stand(){
 const came=!inside,back=phase!=='load',first=!W.here('people');n=S=e=cur=now=later=ready=null;where();number=save.fights>10?0:save.fights;day.look();shown=looks();$('hud').hidden=$('play').hidden=true;page.quiet();
 if(came)W.scene('practice');W.showRooms(save.levels,floor(),!came);chat.load();things.leave();things.refresh();inside=true;if(came){chat.visit();memory.back(save,Date.now());sound.start();sound.air('practice',outside);sound.song(W.sky.part);if(back)sound.play('door',0,.2);}
-if(Object.keys(save.goods).length&&!W.here('decor'))W.decor().then(s=>{sets=s;if(closed)return;radio();things.refresh();$('look-pot').hidden=!things.any();}).catch(()=>{});
+if((Object.keys(save.goods).length||save.town.length)&&!W.here('decor'))W.decor().then(s=>{sets=s;if(closed)return;radio();things.refresh();$('look-pot').hidden=!things.any();}).catch(()=>{});
 if(first)W.people().then(()=>{if(closed)return;if(phase==='waiting')waiting();$('look-pot').hidden=!things.any();}).catch(()=>{});
 }
-const floor=()=>({...day.floor(),...chat.people()});
+const floor=()=>({...day.floor(!save.fights&&'marlo'),...chat.people(),town:save.town,ticks:save.has('home4')});
 const DAYTIME={morning:'day',evening:'evening',night:'night'};
 function home(still){
+if(save.lent){save.keep();sync.soon();}
 if(!still&&finis.due(save,'day',Date.now())&&intro&&!gone)return finale('day').then(()=>{if(!closed)home();});if(!still){if(calls('day'))return friend('day').then(()=>{if(!closed)home();});fed=false;}stand();if(!still)friends.meet(save,Date.now(),chat.all());W.wide(true);const was=save.tonight&&tonight.unpack(save.tonight),t=was?null:plan(),who=day.list(),wait=who?who.waiting.length:0,can=Object.keys(ROOMS).map(k=>save.next(k)).filter(Boolean),some=can.filter(x=>save.money>=x.cost).length,{s,part}=W.sky;
 const go=f=>()=>{if(phase!=='home')return;sound.start();sound.play('tap');f();};
 page.home({day:today(),dark:W.sky.part==='night',money:save.money},[
-{id:'tonight',name:was?'Carry on tonight':'Light the lamp',more:was?`Night ${save.fights}, right where you left it`:intro&&finis.HINT[finis.due(save,'evening',Date.now())]||R===LAST&&finis.HINT.seat||[t.story?t.name:`Patient ${save.level}`,t.where,t.pair?'Rosa booked two':t.mood&&MOODS[t.mood].name].filter(Boolean).join(' · '),go:go(was?lobby:evening)},
+{id:'tonight',name:was?'Carry on tonight':'Light the lamp',more:was?`Night ${save.fights}, right where you left it`:intro&&finis.HINT[finis.due(save,'evening',Date.now())]||R===LAST&&finis.HINT.seat||!save.has('home3')&&finis.next(save,Date.now())||[t.story||!save.fights?t.name:`Patient ${save.level}`,t.where,t.pair?'Rosa booked two':t.mood&&MOODS[t.mood].name].filter(Boolean).join(' · '),go:go(was?lobby:evening)},
 ...(who?[{id:'see',name:who.chair?'In the chair':'See a patient',more:who.chair?`Carry on with ${who.chair.name}`:wait?`${wait} waiting`:'All seen today',n:who.chair?0:wait,go:go(waiting)}]:[]),
-{id:'build',name:'Build',more:!can.length?Object.keys(STAFF).some(id=>!save.staff.includes(id))?'People and decor':complete()?'All finished':'Decor':some?`${some} you can afford`:`Next: $${Math.min(...can.map(x=>x.cost)).toLocaleString('en-US')}`,go:go(()=>rooms())},
-...(taught(teaching(),'board')?[{id:'goals',name:'Notice board',more:goals&&goals.ready()?'Something’s finished':'Jobs and the almanac',n:goals?goals.ready():0,go:go(()=>board())}]:[])]);
+{id:'build',name:'Build',more:sides.town()&&!save.has('seen:fund')?'New: the harbor fund':!can.length?Object.keys(STAFF).some(id=>!save.staff.includes(id))?'People and the town':'The harbor fund':some?`${some} you can afford`:`Next: $${Math.min(...can.map(x=>x.cost)).toLocaleString('en-US')}`,go:go(()=>rooms())},
+...(taught(teaching(),'board')?[{id:'goals',name:'Notice board',more:goals&&goals.ready()?'Something’s finished':save.has('home3')&&finis.next(save,Date.now())||'Jobs and the almanac',n:goals?goals.ready():0,go:go(()=>board())}]:[])]);
 $('look-pot').hidden=!things.any();setPhase('home');view.show();if(!still)greet(s);if(goals)goals.came();
 }
 function greet(s){const k='season:' + s.name;if(save.far(k)>=s.year)return;save.mark(k,s.year);page.say(`It’s ${s.name} in Crown Harbor.`);page.shout(`It’s ${s.name}!`,'gold');W.glance();}
+const BUILDS=['rooms','decor','people','fund'];
 async function soon(f){const from=phase;try{if(!more2())await more();}catch(e){if(phase===from)page.shout('It won’t open. Try again','');return;}if(!closed&&phase===from)f();}
 let townVisit=0;
 $('class').onclick=()=>soon(()=>{
@@ -3995,7 +3978,7 @@ if(phase!=='home')return;
 sound.play('door');stand();
 const active=++townVisit;
 const openTown=more2().classmates({page,sound,save,sync,goals,world:W,stand,to:setPhase,home:home0,look:view.show,
-on:()=>!closed&&phase==='class'&&active===townVisit,play:playWeek,...require("ui/town.js")({save,sync,world:W,fetched})});
+on:()=>!closed&&phase==='class'&&active===townVisit,play:playWeek,...more2().classTown({save,sync,world:W,fetched})});
 openTown();
 });
 const board=()=>{if(phase==='home')soon(()=>goals.show());};
@@ -4011,15 +3994,23 @@ const M=window.BoardsPocketMore,t=chat.facts(),day0=memory.today(Date.now()),i=M
 M.print(page,{...i,head:i.head.slice(0,2).map(fill),radio:fill(i.radio),letter:fill(i.letter)},{day:today(),art:t.has('won')||t.has('lost')?W.art.timmy:'',onBack:()=>{if(phase!=='paper')return;sound.play('page');back();}});setPhase('paper');
 }
 function rooms(at){
-if(!more2()){soon(()=>rooms(at));return;}stand();W.wide(false);more2().rooms(page,W.room,save,{at,text:save.has('seen:room')?'':LESSONS.room.text,onBuild:build,onErase:()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();},onDecor:()=>{if(phase!=='rooms')return;sound.play('page');decor();},onPeople:()=>{if(phase!=='rooms')return;sound.play('page');chat.show();},onBack:home0});save.mark('seen:room');setPhase('rooms');
+if(!more2()){soon(()=>rooms(at));return;}stand();W.wide(false);more2().rooms(page,W.room,save,{at,text:save.has('seen:room')?'':LESSONS.room.text,onBuild:build,to:sides,onErase:()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();},onBack:home0});save.mark('seen:room');setPhase('rooms');
+}
+const side=f=>()=>{if(!BUILDS.includes(phase))return;sound.play('page');f();},sides=Object.assign([side(()=>rooms()),side(()=>decor()),side(()=>chat.show()),side(()=>town())],{town:()=>save.has('home3')||!Object.keys(ROOMS).some(k=>save.next(k)),
+back:side(()=>{const l=save.lent,at=BUILDS.indexOf(phase);if(l){for(const r in l.worn)if(save.wears(l.part,r)===l.id)save.dress(l.part,r,l.worn[r]);save.giveBack();page.say(`${l.name}: given back.`);}sides[at]();})});
+function town(at){
+if(!more2())return soon(()=>town(at));stand();W.wide(false);const seen=!W.here('decor')&&W.decor().then(s=>{sets=s;if(!closed&&phase==='fund')town(at);},()=>{});
+more2().fund(page,{save,at,to:sides,name:chat.name,pic:k=>more2().townPic(W,k),onBack:home0,onGive:()=>{if(phase!=='fund'||!save.give())return;sync.soon();sound.play('spend');town('gift');},onFund:async k=>{
+if(phase!=='fund'||!save.fund(k,more2().TOWN[k].cost))return;sync.soon();setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();await Promise.race([seen,W.wait(4000)]);if(closed)return;const{at}=more2().TOWN[k];W.closer(at,1.7);
+for(let i=0;i<3;i++){await W.wait(420);if(closed)return;sound.play('hammer');}W.showRooms(save.levels,floor(),true);W.mended(at);sound.play('built');page.shout('Done!','gold');await W.wait(2600);if(closed)return;W.rest();town(k);}});save.mark('seen:fund');setPhase('fund');
 }
 let open1='harbor',last1=null;
 function decor(at=open1){
-if(!more2()){soon(()=>decor(at));return;}open1=at;stand();W.wide(false);const show=lost=>{more2().shop(page,sets,{save,lost,still:k=>W.still(k,0,{amb:.34}),to:last1,text:sets&&!save.has('seen:decor')?LESSONS.decor.text:'',at:open1,onSet:k=>{sound.play('page');open1=k;last1=null;},onBuy:buy,onRooms:()=>{if(phase!=='decor')return;sound.play('page');rooms();},onPeople:()=>{if(phase!=='decor')return;sound.play('page');chat.show();},onBack:home0});if(sets)save.mark('seen:decor');setPhase('decor');};
+if(!more2()){soon(()=>decor(at));return;}open1=at;stand();W.wide(false);const show=lost=>{more2().shop(page,sets,{save,lost,still:k=>W.still(k,0,{amb:.34}),last:last1,to:sides,text:sets&&!save.has('seen:decor')?LESSONS.decor.text:'',at:open1,onSet:k=>{sound.play('page');open1=k;last1=null;},onBuy:buy,onBack:home0});if(sets)save.mark('seen:decor');setPhase('decor');};
 show();if(!sets)W.decor().then(s=>{sets=s;if(!closed)radio();if(!closed&&phase==='decor')show();},()=>{if(!closed&&phase==='decor')show(true);});
 }
 function buy(set,{id,name,price,most,part}){
-if(phase!=='decor')return;last1=id;const roll=part!=='things',had=save.goods[id],n=roll&&had?1:save.shop(id,price,most);if(!n)return decor();sound.play(roll&&had?'page':'spend');if(!roll||!had){sync.soon();radio(id);}
+if(phase!=='decor')return;last1=id;const roll=part!=='things',had=save.goods[id],n=roll&&had?1:save.shop(id,price,most,name);if(!n)return decor();sound.play(roll&&had?'page':'spend');if(!roll||!had){if(roll)Object.assign(save.lent,{part,id,worn:Object.fromEntries(Object.keys(ROOMS).map(r=>[r,save.wears(part,r)]))});radio(id);}
 $('panel').hidden=true;if(roll)things.rolls({part,id,name},set);else things.take(`${id}:${n}`,set);view.show();
 }
 const things=placing({page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,leave:from=>{W.rest();if(from)return decor(from);home(true);$('look-pot').focus({preventScroll:true});},shop:from=>{W.rest();decor(from||undefined);}});
@@ -4027,9 +4018,9 @@ $('look-pot').onclick=()=>{if(phase!=='home')return;if(!more2())return soon(()=>
 const view=looking($('view'),{hand:things,buttons:['closer','further','house'].map(k=>$('look-' + k)),onButton:()=>{sound.start();sound.play('tap');},on:()=>['home','place','visit'].includes(phase),world:()=>W,onTap:(x,y)=>{if(phase==='visit')return;if(phase==='place'){things.tap(x,y);return view.show();}if(chat.tap(x,y)||look&&look.tap(x,y))return;const at=W.spot(x,y);if(!at)return;sound.play('tap');if((at==='wait'||at==='op')&&day.list())waiting();else if(at==='library'&&save.levels.library&&shelves().length)library(home0,true);else rooms(at);}});
 const day=days({engine,page,save,sync,sound,world:()=>W,context:()=>({...context(),cases:casesOf.cases(engine.cases,bank,pictures)}),record:put,seen:(units,rows)=>{if(goals)goals.visit(units,rows);},phase:()=>phase,to:setPhase,lesson,home:waiting,things:()=>things.refresh()});
 const chat=chatting({engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,lesson,taught:()=>taught(teaching(),'staff'),refresh:()=>W.showRooms(save.levels,floor(),true),
-home:()=>{if(phase==='people')home0();},rooms:()=>{if(phase!=='people')return;sound.play('page');rooms();},decor:()=>{if(phase!=='people')return;sound.play('page');decor();},paper:()=>paper(home0),board});
+home:()=>{if(phase==='people')home0();},sides,paper:()=>paper(home0),board});
 async function build(k,to){
-if(phase!=='rooms'||!save.buy(k,to))return;sync.soon();setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();
+if(phase!=='rooms'||!save.buy(k,to))return;setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();
 if(!W.here('rooms'))await Promise.race([W.rooms().catch(()=>{}),W.wait(6000)]);if(closed)return;
 things.refresh();await W.build(k,to,()=>sound.play('hammer'));if(closed)return;sound.play('built');page.shout(ROOMS[k].name +(to>1?`, level ${to}!`:'!'),'gold');await W.wait(1300);if(!closed)rooms();
 }
@@ -4071,7 +4062,7 @@ const t=ev.target,mine=page.el.contains(t)||t===document.body||t===document.docu
 if(ev.key==='Tab')return trap(ev);if(ev.repeat&&!(phase==='place'&&things.holding&&/^Arrow/.test(ev.key)))return;
 const k=ev.key.toLowerCase(),d=+k,on=phase==='question'?now:phase==='chart'?day.sheet:null;let used=true;
 if(phase==='opening'&&(k==='enter'||k===' ')&&t.closest?.('button'))return;
-if(phase==='opening'&&intro.key(k)){}else if(phase==='place'&&things.key(k))view.show();else if(k==='escape'){if(['class','visit','waiting','rooms','decor','people','title','library','paper','board'].includes(phase))home0();else if(phase==='place'){sound.play('tap');W.rest();home(true);}else if(phase!=='home')leave(!(phase==='opening'&&intro.on==='title'));}else if(['home','place','visit'].includes(phase)&&view.key(k)){}
+if(phase==='opening'&&intro.key(k)){}else if(phase==='place'&&things.key(k))view.show();else if(k==='escape'){if([...BUILDS,'class','visit','waiting','title','library','paper','board'].includes(phase))home0();else if(phase==='place'){sound.play('tap');W.rest();home(true);}else if(phase!=='home')leave(!(phase==='opening'&&intro.on==='title'));}else if(['home','place','visit'].includes(phase)&&view.key(k)){}
 else if(phase==='home'&&d>=1&&d<=4&&!ev.altKey&&!ev.ctrlKey&&!ev.metaKey)page.all('#dp-home button')[d - 1]?.click();
 else if(on&&d>=1&&d<=5)on.pick(d - 1);else if(on&&k==='s')on.lock(true);else if(on&&k==='n')on.lock(false);else if(phase==='chart'&&k==='b')on.box();
 else if(phase==='play'&&d>=1&&d<=9){if(S.choose)takeOne(d - 1);else playCard(d - 1);}else if(phase==='play'&&k==='e')endTurn();
