@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Oral pathology, third batch (QB-20-03)
+
+Eleven new oral pathology questions, 1,821 in all: two that need their photo and nine in words, on what a finding means and what to do next, from red patches and repeat biopsies to weekly methotrexate taken daily.
+The audit found five that common sense could answer, and all were rewritten. A jaw radiograph was dropped over one reviewer's honest doubt. 13 helpers. [Report](bank/reports/QB-20.md#qb-20-03).
+
 ### 2026-12-30 · Oral pathology, second batch (QB-20-02)
 
 Eleven new oral pathology questions and three repeats retired, 1,810 in all: two that need their photo, two with a photo that helps, and seven in words, on inherited disease, drug reactions, transplant patients and possible cancer.
