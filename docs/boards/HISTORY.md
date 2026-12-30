@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Near-repeats out, answer order settled
+
+Sam: "Go with your recommendation on answer order. Near repeats can be removed". 17 near-repeats are retired, which leaves 1,731
+published, and 22 questions whose choice order meant nothing now shuffle. Number scales still lean to B and C; writing briefs fix
+those as they open each unit. [Report](bank/reports/near-repeats.md).
+
 ### 2026-12-30 · The audit's leftovers closed (QB-05)
 
 61 questions reworded, 13 facts corrected and 461 tags changed on a second reader's word. No key was wrong. Two implant questions rejected diabetes

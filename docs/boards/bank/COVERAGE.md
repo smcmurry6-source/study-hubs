@@ -24,19 +24,20 @@ For the subjects, give each **standalone** one row by its home unit, and count e
 row only. For the exam's targets, count **all** questions once by their primary clinical content (`cc`) and foundation
 knowledge (`fk`) tags. A patient box alone does not make a question part of a case.
 
-"Passed" is the 1,748 questions published after [QB-03](reports/QB-03.md) (December 30, 2026). No drafts are left.
+"Passed" is the 1,731 questions published after 17 [near-repeats](reports/near-repeats.md) came out (December 30, 2026). No drafts are left. The 752
+to add didn't change, so the goal reads 2,483 instead of 2,500: close enough to "about 2,500".
 
 | Subject | Units | Bootcamp | Scaled to 2,500 | Passed | Goal | To add |
 |---|---|---:|---:|---:|---:|---:|
-| Fields of dentistry | endo, pros, oper, oms, perio, peds, ortho | 816 | 708 | 454 | 678 | 224 |
-| Oral pathology and radiology | opath, rad | 326 | 283 | 155 | 275 | 120 |
+| Fields of dentistry | endo, pros, oper, oms, perio, peds, ortho | 816 | 708 | 448 | 672 | 224 |
+| Oral pathology and radiology | opath, rad | 326 | 283 | 154 | 274 | 120 |
 | Medicine | gpath, micro | 291 | 253 | 105 | 211 | 106 |
-| Pharmacology | pharm, anes | 281 | 244 | 107 | 230 | 123 |
-| Clinical management | medcx, prof, infect | 361 | 313 | 220 | 310 | 90 |
-| Anatomy and physiology | anat, physio | 212 | 184 | 121 | 170 | 49 |
+| Pharmacology | pharm, anes | 281 | 244 | 106 | 229 | 123 |
+| Clinical management | medcx, prof, infect | 361 | 313 | 216 | 306 | 90 |
+| Anatomy and physiology | anat, physio | 212 | 184 | 119 | 168 | 49 |
 | Research and community health | pubh | 86 | 75 | 93 | 101 | 8 |
-| Questions in shared cases | any | 508 | 441 | 493 | 525 | 32 |
-| **Total** | | **2,881** | **2,501** | **1,748** | **2,500** | **752** |
+| Questions in shared cases | any | 508 | 441 | 490 | 522 | 32 |
+| **Total** | | **2,881** | **2,501** | **1,731** | **2,483** | **752** |
 
 Research and cases together run about 110 over Bootcamp's scaled numbers, and nothing good comes out, so the other six
 goals sit under theirs, most of them about 5%. **Medicine sits furthest under (211 against 253)**: the map found about 94 general pathology decisions a
@@ -51,27 +52,27 @@ subject. An endodontic question can test weighing evidence or knowing when to re
 
 | Brief | Unit | Passed | Goal | To add | P&P | Where the new ones go first |
 |---|---|---:|---:|---:|---:|---|
-| QB-15 | endo | 59 | 152 | 93 | 25 | Conflicting tests, trauma, retreatment, prognosis, referral |
+| QB-15 | endo | 58 | 151 | 93 | 25 | Conflicting tests, trauma, retreatment, prognosis, referral |
 | QB-16 | pros | 72 | 145 | 73 | 16 | Complete plans (CC12), lab communication (CC56), failures |
-| QB-17 | oper | 88 | 129 | 41 | 17 | Prevention (CC52), erosion and wear, materials, lasers |
-| QB-18 | oms | 56 | 66 | 10 | 4 | Trauma forces, referral, biopsy tracking, wrong-site safety |
+| QB-17 | oper | 84 | 125 | 41 | 17 | Prevention (CC52), erosion and wear, materials, lasers |
+| QB-18 | oms | 55 | 65 | 10 | 4 | Trauma forces, referral, biopsy tracking, wrong-site safety |
 | QB-18 | perio | 55 | 58 | 3 | 1 | Charting, prevention products |
 | QB-18 | peds | 66 | 68 | 2 | 1 | Development, prevention |
 | QB-18 | ortho | 58 | 60 | 2 | 0 | TMD (CC35), growth |
 | QB-20 | opath | 102 | 165 | 63 | 14 | Inherited and developmental disease, immune disease, photos |
-| QB-19 | rad | 53 | 110 | 57 | 19 | Films to read, image quality, laser caries detection |
+| QB-19 | rad | 52 | 109 | 57 | 19 | Films to read, image quality, laser caries detection |
 | QB-10 | gpath | 39 | 129 | 90 | 8 | Genetic, developmental, immune and blood-chemistry topics |
 | QB-11 | micro | 66 | 82 | 16 | 6 | Vaccines, normal flora, resistance |
-| QB-08 | pharm | 53 | 150 | 97 | 24 | Drug classes, interactions, evidence for drug claims |
+| QB-08 | pharm | 52 | 149 | 97 | 24 | Drug classes, interactions, evidence for drug claims |
 | QB-09 | anes | 54 | 80 | 26 | 8 | Technique, dose, complications, emergencies |
-| QB-12 | medcx | 81 | 110 | 29 | 2 | Emergencies with no question yet, sleep apnea, conflicting drug lists |
-| QB-13 | prof | 92 | 145 | 53 | 47 | Consent, records, supervision, self-assessment, ergonomics |
+| QB-12 | medcx | 79 | 108 | 29 | 2 | Emergencies with no question yet, sleep apnea, conflicting drug lists |
+| QB-13 | prof | 90 | 143 | 53 | 47 | Consent, records, supervision, self-assessment, ergonomics |
 | QB-14 | infect | 47 | 55 | 8 | 8 | Disaster planning (CC48), exposure |
-| QB-21 | anat | 82 | 113 | 31 | 5 | Embryology, tooth morphology, occlusion |
-| QB-21 | physio | 39 | 57 | 18 | 3 | Blood gases, acid-base, fluids, pressure |
+| QB-21 | anat | 81 | 112 | 31 | 5 | Embryology, tooth morphology, occlusion |
+| QB-21 | physio | 38 | 56 | 18 | 3 | Blood gases, acid-base, fluids, pressure |
 | QB-22 | pubh | 93 | 101 | 8 | 7 | Informatics, searching, misleading charts |
-| QB-23 | cases | 493 | 525 | 32 | 9 | Eight cases built around an image |
-| | **Total** | **1,748** | **2,500** | **752** | **224** | |
+| QB-23 | cases | 490 | 522 | 32 | 9 | Eight cases built around an image |
+| | **Total** | **1,731** | **2,483** | **752** | **224** | |
 
 `gpath` still more than triples. The bank already has more general pathology (FK6) than the exam, so its new
 questions go to genetic and developmental disease (FK4), host defense (FK5) and blood chemistry (FK2), not more of the same.
@@ -85,31 +86,31 @@ From the [JCNDE guide](https://jcnde.ada.org/-/media/project/ada-organization/ad
 and [test specifications](https://jcnde.ada.org/-/media/project/ada-organization/ada/jcnde/files/inbde_test_specs_july2018.pdf)
 ([local reference](../research/inbde.md)). They steer the topics inside each subject. Never relabel a question to close a gap.
 
-| Component | Passed | Share now | Exam | To add | At 2,500 |
+| Component | Passed | Share now | Exam | To add | At the goal |
 |---|---:|---:|---:|---:|---:|
-| Diagnosis and Treatment Planning, CC1-15 | 537 | 30.7% | 36.2% | 320 | 34.3% |
-| Oral Health Management, CC16-38 | 933 | 53.4% | 42.0% | 208 | 45.6% |
-| Practice and Profession, CC39-56 | 278 | 15.9% | 21.8% | 224 | 20.1% |
+| Diagnosis and Treatment Planning, CC1-15 | 532 | 30.7% | 36.2% | 320 | 34.3% |
+| Oral Health Management, CC16-38 | 925 | 53.4% | 42.0% | 208 | 45.6% |
+| Practice and Profession, CC39-56 | 274 | 15.8% | 21.8% | 224 | 20.1% |
 
-| Foundation knowledge | Passed | Share now | Exam | To add | At 2,500 |
+| Foundation knowledge | Passed | Share now | Exam | To add | At the goal |
 |---|---:|---:|---:|---:|---:|
-| FK1 Structure and function | 319 | 18.2% | 12.2% | 45 | 14.6% |
-| FK2 Physics and chemistry of biology | 34 | 1.9% | 6.8% | 80 | 4.6% |
-| FK3 Technologies and materials | 211 | 12.1% | 8.0% | 47 | 10.3% |
+| FK1 Structure and function | 317 | 18.3% | 12.2% | 45 | 14.6% |
+| FK2 Physics and chemistry of biology | 33 | 1.9% | 6.8% | 80 | 4.6% |
+| FK3 Technologies and materials | 207 | 12.0% | 8.0% | 47 | 10.2% |
 | FK4 Genetic and developmental | 49 | 2.8% | 10.6% | 100 | 6.0% |
 | FK5 Host defense | 87 | 5.0% | 9.0% | 85 | 6.9% |
-| FK6 Pathology | 383 | 21.9% | 11.8% | 48 | 17.2% |
-| FK7 Microorganisms | 194 | 11.1% | 10.6% | 57 | 10.0% |
-| FK8 Pharmacology | 208 | 11.9% | 10.6% | 80 | 11.5% |
-| FK9 Behavior, ethics, law | 163 | 9.3% | 10.6% | 105 | 10.7% |
-| FK10 Research and informatics | 100 | 5.7% | 9.8% | 105 | 8.2% |
+| FK6 Pathology | 381 | 22.0% | 11.8% | 48 | 17.3% |
+| FK7 Microorganisms | 191 | 11.0% | 10.6% | 57 | 10.0% |
+| FK8 Pharmacology | 206 | 11.9% | 10.6% | 80 | 11.5% |
+| FK9 Behavior, ethics, law | 160 | 9.2% | 10.6% | 105 | 10.7% |
+| FK10 Research and informatics | 100 | 5.8% | 9.8% | 105 | 8.3% |
 
 FK1 and FK6 stay over because nothing good comes out. The practice exam already balances the three components on each paper.
 The map can fill these splits within each unit's number, checked on December 30, 2026. Picking by score alone won't: it gives about 60 FK1 and 70 FK6.
 
 **The tags were corrected on December 30, 2026** ([QB-05](reports/QB-05.md#tags)): 461 on 405 questions, each because a second
 reader, shown both tags and not told which was in use, picked the other one and called it clear. "To add" didn't move: it comes from the
-topic map. By reading, more still sits in FK2 (86 against 34) and Diagnosis (682 against 537) than the tags say, because many questions
+topic map. By reading, more still sits in FK2 (85 against 33) and Diagnosis (about 680 against 532) than the tags say, because many questions
 could fairly take either. FK2, FK4, FK5 and FK10 stay the short areas either way, and FK4 is shorter than it looked (49, not 73).
 
 **Thin clinical tasks.** Floors for the whole bank. They are our judgment: JCNDE doesn't publish a weight for each task. "By reading" is what
@@ -121,7 +122,7 @@ QB-04 found each question to be about, whatever its tag says.
 | 11 | Reconcile conflicting history and records | 0 | 9 | 12 | 18 | gpath, pharm, medcx, case B |
 | 12 | Choose and sequence a complete plan | 0 | 12 | 20 | 26 | pros, endo, case C |
 | 14 | Take culture and special needs into account | 4 | 0 | 15 | 27 | prof, pharm, anes, anat |
-| 16 | Prevent and manage a medical emergency | 32 | 43 | 20 | 26 | medcx, anes, physio |
+| 16 | Prevent and manage a medical emergency | 31 | 42 | 20 | 26 | medcx, anes, physio |
 | 39 | Judge a new trend or technology | 0 | 0 | 8 | 9 | pharm, rad, oper |
 | 42 | Know your scope and refer | 4 | 9 | 20 | 23 | endo, opath, oms |
 | 43 | Choose equipment and technology | 0 | 5 | 12 | 15 | prof, endo, pharm |
@@ -130,12 +131,12 @@ QB-04 found each question to be about, whatever its tag says.
 | 50 | Assess your own skills | 0 | 1 | 10 | 13 | prof, endo |
 | 55 | Improve quality | 6 | 11 | 10 | 12 | prof, rad |
 
-Count the floor by reading. CC16 is well covered: 43 questions already manage an emergency under other tags, so write only the
+Count the floor by reading. CC16 is well covered: 42 questions already manage an emergency under other tags, so write only the
 emergencies the map lists as untested. A complaint printed in a patient box doesn't show that finding it was tested.
 
 ## Cases and images
 
-There are 124 cases with 493 questions, more than Bootcamp's share, so only eight are added. The tradeoff: a full practice
+There are 124 cases with 490 questions, more than Bootcamp's share, so only eight are added. The tradeoff: a full practice
 exam uses 200 case questions, so whole cases start repeating after about two and a half papers. Cases with an image come
 first when that is revisited.
 

@@ -1960,7 +1960,7 @@ const items = [
      'Skewed to the right; mean and standard deviation'
    ],
    answer: 0,
-   fixed: true,
+   fixed: false,
    ex: 'The mean (19.4) sits well below the median (26), showing that a smaller group with very few remaining teeth pulls the arithmetic mean downward into a long left tail—a left-skewed distribution. For skewed data, the median describes central location and the interquartile range describes spread better than the mean and standard deviation. The tempting wrong answer gets the left skew right but pairs it with mean and standard deviation, which outliers distort.',
    why: [
      'Correct. A mean lower than the median indicates left skew, and skewed distributions are summarized with median and interquartile range.',

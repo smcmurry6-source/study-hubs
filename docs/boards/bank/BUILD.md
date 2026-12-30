@@ -49,12 +49,12 @@ taken out, today's outline, and the best questions we can write.
 | Step | Briefs | Passed questions after it |
 |---|---|---:|
 | 1. Make room, finish the drafts | QB-02, QB-03 | 1,748 |
-| 2. Choose the content | QB-04, QB-05, QB-06 | 1,748 |
-| 3. Pilot | QB-07 | about 1,762 |
-| 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,900 |
-| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,110 |
+| 2. Choose the content | QB-04, QB-05, QB-06 | 1,731 |
+| 3. Pilot | QB-07 | about 1,745 |
+| 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,880 |
+| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,090 |
 | 6. **Checkpoint at 2,000** | QB-28 | |
-| 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | 2,500 |
+| 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | about 2,480 |
 | 8. Test the whole bank | QB-25, QB-26 | |
 | 9. Each year, and after launch | QB-27 | |
 
@@ -118,7 +118,8 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   *Done when* each has a fix or an owner. Add a report line per unit for how often the shortest, longest and each fixed
   position is right, so new batches are watched for the same patterns.
   *December 30, 2026.* [The report](reports/QB-05.md): 61 questions reworded, 461 tags corrected, no wrong key found. `guess-rate.mjs`
-  prints the report line. Fixed-order choices and near-repeats wait for Sam and hold nothing up. Next is QB-06.
+  prints the report line. Sam then answered both open calls:
+  [17 near-repeats came out and 22 questions now shuffle](reports/near-repeats.md), which leaves 1,731. Next is QB-06.
 - [ ] **QB-06 · Inventory images.** Follow [image review](REVIEW.md#images-and-cases). Inspect the seven cases and ten
   standalones, then source licensed images for the visual decisions on the topic map. Reserve a modality, license, unit,
   case or item and reviewer for each. Stop at enough for the pilot and the first radiology batches; keep sourcing alongside step 4.
@@ -136,7 +137,8 @@ their first check, and 33 never passed. No one has measured what a batch costs y
 **Every writing brief below:** take the highest-ranked open decisions on the [topic map](TOPICS.md), and meet the unit's
 [goal and P&P share](COVERAGE.md#by-unit). It is done when its batches pass [REVIEW](REVIEW.md), the report lists the
 decisions, IDs and remaining gaps, and the count meets the goal or has a quality reason. Recount after each unit, and put the
-unit's `node tools/boards/guess-rate.mjs` row in the report. Reword its closest [near-repeats](reports/QB-05.md#waiting-on-sam) while it is open, unless Sam decides otherwise.
+unit's `node tools/boards/guess-rate.mjs` row in the report. While it is open, settle its [remaining near-repeats](reports/near-repeats.md#the-rest)
+and move answers off the middle of its number scales.
 
 - [ ] **QB-19 · Radiology (+57).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
   caries, bone and lesions, then the next imaging decision. Include laser caries detection (3.3) and quality checks (CC55).

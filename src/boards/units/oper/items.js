@@ -603,26 +603,6 @@ const items = [
     sec: "oper-prevention" },
 
   { ...BASE,
-    id: "b-oper-0129",
-    case: "c-oper-0007",
-    phase: "fu",
-    checked: R3,
-    stem: "His AAPD caries-risk assessment places him at high risk. Under the AAPD caries management pathway, how often should he be recalled?",
-    choices: ["Every 1 month","Every 3 months","Every 6 months","Every 12 months"],
-    answer: 1,
-    fixed: true,
-    ex: "The AAPD pathways set the recall interval by risk level, and for a high-risk child or adolescent recall is every 3 months. The tempting wrong answer is every 6 months, the routine interval, which the AAPD assigns to moderate risk. Every 12 months is at the far end of the low-risk range.",
-    why: ["Going shorter than any AAPD tier overshoots; the high-risk pathway sets recall at 3 months, not monthly.","Correct. The AAPD pathway recalls high-risk patients every 3 months.","Using the routine interval applies the moderate-risk pathway; the AAPD gives every 6 months for moderate risk, not high.","Using a yearly visit applies the low-risk range of 6 to 12 months; high risk calls for 3 months."],
-    cue: "AAPD recall by risk: high 3, moderate 6, low 6-12 months.",
-    refs: ["CAR-12"],
-    cc: "CC21",
-    fk: "FK7",
-    cog: 2,
-    diff: 1,
-    concept: "caries-risk-and-recall",
-    sec: "oper-caries" },
-
-  { ...BASE,
     id: "b-oper-0130",
     case: "c-oper-0007",
     phase: "tx",
@@ -953,26 +933,6 @@ const items = [
     why: ["Correct. The 2016 panel found no sealant type superior, so any of the four material types may be chosen to suit the clinical situation.","Equating better retention with fewer caries misreads the data: the caries difference between glass ionomer and resin sealants was not statistically significant.","This reverses the retention finding: glass ionomer sealants had about 5 times the risk of retention loss of resin-based sealants (OR 5.06).","Assuming glass ionomer wins on caries overstates the evidence: the caries difference between the two was not statistically significant."],
     cue: "Sealant material: none proven best; resin stays on longer, but losing a sealant is not the same as getting caries.",
     refs: ["NRT-9"],
-    cc: "CC52",
-    fk: "FK7",
-    cog: 2,
-    diff: 2,
-    concept: "sealant-materials",
-    sec: "oper-prevention" },
-
-  { ...BASE,
-    id: "b-oper-0147",
-    phase: "prev",
-    checked: R1x2,
-    pbox: {"patient":"Male, 6 years old","cc":"Mother: \"His new back tooth is coming in, and I want to protect it.\" (2 months)","hx":["Mild asthma","Albuterol inhaler as needed","Restorations on teeth K and L last year","Brushes twice a day with fluoride toothpaste"],"findings":["Tooth 30 partially erupted; gingiva covers its distal occlusal surface","Exposed fissures sound","The area stays wet despite cotton rolls"]},
-    stem: "According to the ADA/AAPD 2016 sealant guideline, which management of tooth 30 is preferable now?",
-    choices: ["Wait to seal it until the tooth is fully erupted","Place a resin-based sealant with cotton-roll isolation","Apply fluoride varnish in place of a sealant","Place a glass ionomer sealant on the exposed surface"],
-    answer: 3,
-    fixed: false,
-    ex: "Tooth 30 is a sound permanent molar, so a sealant is recommended over none, but gingiva covers part of the surface and the field cannot be kept dry. ADA/AAPD 2016 says a more hydrophilic glass ionomer is preferable where dry isolation is difficult, such as a partially erupted tooth. The tempting wrong answer is a resin-based sealant: it suits a tooth that can be kept dry and where long-term retention is wanted.",
-    why: ["Waiting leaves a sound molar unsealed, but the guideline recommends sealants over no sealants on sound permanent molars and offers glass ionomer for exactly this moisture problem.","Picking resin overlooks the moisture: resin-based sealants are preferable where the tooth can be kept dry, and this area stays wet despite cotton rolls.","Choosing varnish over a sealant reverses the guideline: sealants are suggested over fluoride varnish on these teeth (conditional).","Correct. Where dry isolation is difficult, as on a partially erupted molar with gingiva over it, the more hydrophilic glass ionomer sealant is preferable."],
-    cue: "Wet field or partly erupted molar: glass ionomer sealant; dry field and long retention wanted: resin.",
-    refs: ["NRT-9","NRT-8"],
     cc: "CC52",
     fk: "FK7",
     cog: 2,
@@ -2296,48 +2256,6 @@ const items = [
    checked: SECOND3
  },
  {
-   id: 'b-oper-0205',
-   lec: 'oper',
-   type: 'mcq',
-   fmt: 'least',
-   pbox: {
-     patient: 'Male, 8 years old',
-     cc: '"Here for his regular cleaning." (routine recall)',
-     hx: [
-       'No medical conditions or drug allergies',
-       'Two prior restorations on primary molars',
-       'Plays youth baseball'
-     ],
-     findings: [
-       'BP 102/64 mm Hg',
-       'Elevated caries risk',
-       'Mixed dentition; teeth 3, 14, 19, and 30 erupted'
-     ]
-   },
-   stem: 'Which option does the ADA LEAST support as an effective standalone caries-prevention measure for his elevated caries risk?',
-   choices: ["Fluoride varnish applied twice yearly","APF gel applied in the dental office","Prescription fluoride gel used at home","Fluoride prophylaxis paste used at recall"],
-   answer: 3,
-   fixed: false,
-   ex: 'For patients 6 or older at elevated caries risk, the ADA 2013 recommendations include 2.26% fluoride varnish at least twice a year, 1.23% APF gel in the office, or a prescription 0.5% fluoride gel or paste at home. Prophylaxis paste with fluoride does not count as effective prevention by itself. The most tempting wrong answer is the home gel, since a student may think only office products count.',
-   why: ["Fluoride varnish (2.26% fluoride) at least twice a year is recommended by the ADA for elevated-risk patients of all ages.","Because he is 8 (6 or older), 1.23% APF gel is a recommended office option.","A prescription 0.5% fluoride gel (5,000 ppm) for home use is recommended for elevated-risk patients 6 or older.","Correct. A fluoride prophy paste used by itself is not regarded as an effective way to prevent caries."],
-   cue: 'Prophy paste alone is not prevention. Varnish: any age. APF gel and 5,000 ppm Rx gel: 6 and older.',
-   refs: [
-     'FLU-19',
-     'NRT-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC52',
-   fk: 'FK7',
-   cog: 2,
-   diff: 2,
-   concept: 'professional-fluoride-products',
-   sec: 'oper-prevention',
-   added: '2026-12-27',
-   checked: SECOND2
- },
- {
    id: 'b-oper-0206',
    lec: "oper",
    type: "mcq",
@@ -2932,42 +2850,6 @@ const items = [
    checked: SECOND1
  },
  {
-   id: 'b-oper-0222',
-   lec: 'oper',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 6 years old',
-     cc: 'Mother: "He has a cavity in a lower back tooth." (1 month)',
-     hx: [
-       'Healthy; no drug allergies',
-       'Rural outreach clinic without electricity or rotary handpieces'
-     ],
-     findings: [
-       'Cavitated occlusal lesion into dentin on tooth K',
-       'No swelling, mobility, or sinus tract'
-     ]
-   },
-   stem: 'ART with high-viscosity glass ionomer is planned. By Cochrane (2017) evidence in primary teeth, how may it compare with conventional treatment using the same material?',
-   choices: ["It may hurt less and may fail more often","It may hurt less and may fail less often","It may hurt more and may fail less often","It may hurt more and may fail more often"],
-   answer: 0,
-   fixed: false,
-   ex: "ART removes carious tissue with hand instruments, without electricity, and restores with high-viscosity glass ionomer. For primary teeth, Cochrane (2017) rated the evidence as low quality: ART may hurt less but may fail more often than conventional care using the same material (odds ratio 1.60 at 12 to 24 months). The most tempting wrong answer assumes that a gentler technique also lasts longer.",
-   why: ["Correct. The review found low-quality evidence of possibly less procedural pain and a higher failure risk over 12 to 24 months.","The pain part fits, but the failure finding points the other way: ART may fail more often.","Both parts are reversed: the review suggested less pain and more failures.","The failure part fits, but ART may reduce rather than increase pain during the procedure."],
-   cue: 'ART in primary teeth (Cochrane, low quality): may hurt less, may fail more.',
-   refs: ["GIC-12"],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC30',
-   fk: 'FK3',
-   cog: 3,
-   diff: 3,
-   concept: 'art-and-itr',
-   sec: 'oper-glass-ionomer',
-   added: '2026-12-27',
-   checked: SECOND2
- },
- {
    id: 'b-oper-0223',
    lec: 'oper',
    type: 'mcq',
@@ -3158,57 +3040,6 @@ const items = [
    added: '2026-12-27',
    checked: SECOND2
  },
- {
-   id: 'b-oper-0227',
-   lec: 'oper',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 29 years old',
-     cc: '"My front tooth matches again after bleaching." (1 day)',
-     hx: [
-       'Root canal on tooth 9 after trauma 3 years ago',
-       'Final sodium perborate walking bleach completed yesterday',
-       'No known drug allergies'
-     ],
-     findings: [
-       'Tooth 9 matches tooth 8',
-       'Glass ionomer barrier intact 1 mm coronal to CEJ',
-       'Temporary access seal intact; no percussion pain'
-     ]
-   },
-   stem: 'What is the best next step for the lingual access cavity on tooth 9?',
-   choices: [
-     "Restore with acid-etch composite at today's visit",
-     'Restore with acid-etch composite in 2 to 3 days',
-     'Restore with acid-etch composite in 1 to 3 weeks',
-     'Restore with acid-etch composite after 6 months'
-   ],
-   answer: 2,
-   fixed: true,
-   ex: "After nonvital walking bleach, the acid-etch composite access restoration should be deferred for 1 to 3 weeks because residual peroxide and released oxygen temporarily inhibit resin polymerization and weaken enamel and dentin bond strengths; optimal bonding returns at about 3 weeks. The most tempting wrong answer is restoring at today's visit to secure the seal immediately, but immediate bonding is compromised by leftover oxygen while the intact barrier and temporary seal protect the canal during the short wait.",
-   why: [
-     'Bonding right after bleaching produces weaker adhesion because residual peroxide and oxygen temporarily inhibit composite polymerization to enamel and dentin.',
-     'Two to 3 days is too short based on intracoronal bleaching reviews; optimal bond strength returns after about 3 weeks, supporting the 1-to-3-week delay.',
-     'Correct. Acid-etch composite restoration of the access after nonvital walking bleach is deferred 1 to 3 weeks so residual oxygen dissipates and bonding recovers.',
-     'Waiting 6 months is unnecessarily long once optimal bonding returns around 3 weeks and risks leaving an endodontically treated anterior tooth dependent on a temporary seal.'
-   ],
-   cue: 'Walking bleach access: wait 1–3 weeks for oxygen out, then bond composite.',
-   refs: [
-     'EST-8',
-     'EST-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC38',
-   fk: 'FK3',
-   cog: 3,
-   diff: 2,
-   concept: 'nonvital-walking-bleach',
-   sec: 'oper-esthetics',
-   added: '2026-12-27',
-   checked: SECOND1
- },
 ];
 
 const cases = [
@@ -3238,7 +3069,7 @@ const cases = [
 
   { id: "c-oper-0007", units: ["oper"],
     box: {"patient":"Male, 15 years old","cc":"\"My braces came off and now there are white marks on my front teeth.\" (2 months)","hx":["Attention-deficit/hyperactivity disorder","Methylphenidate extended-release 36 mg every morning","Orthodontic treatment completed 2 months ago; two occlusal restorations placed last year; brushes once a day","Allergic to amoxicillin (rash)","Plays high school soccer and drinks sports drinks at practice daily; snacks on chips and candy after school; lives with his mother, who had two cavities filled this year"],"findings":["Weight 58 kg; BP 116/72 mm Hg","Teeth 7, 8, 9 and 10: chalky, matte, rough white lesions on the facial surfaces outlining where brackets were, covered with plaque; no cavitation","Tooth 30: distinct white opacity in the occlusal fissures visible when wet; no cavitation","Tooth 14 distal: radiolucency in the outer half of enamel on the bitewing; no cavitation when the teeth are separated","Gingiva red and swollen along the facial margins of the anterior teeth"]},
-    stim: [], items: ["b-oper-0186","b-oper-0128","b-oper-0129","b-oper-0130"], beats: {}, added: ADDED, checked: R6 },
+    stim: [], items: ["b-oper-0186","b-oper-0128","b-oper-0130"], beats: {}, added: ADDED, checked: R6 },
 
   { id: "c-oper-0008", units: ["oper"],
     box: {"patient":"Female, 47 years old","cc":"\"I want my front tooth to look better and my back tooth fixed properly.\" (6 months)","hx":["Hypothyroidism","Levothyroxine 75 micrograms daily","Clenches at night; wears an occlusal guard occasionally; tooth 9 has had an irregular, pitted facial surface since childhood; MOD amalgam on tooth 30 placed 12 years ago","No known drug allergies","Teacher; drinks two glasses of wine a week; nonsmoker"],"findings":["BP 122/76 mm Hg","Tooth 9: vital; enamel hypoplasia with pits on the facial surface; no caries","Tooth 30: lingual cusp fractured at the gingival third under the amalgam; tooth vital, no caries on radiograph","Wear facets on the canines and molars; masseters firm on palpation","Plan agreed today: lithium disilicate veneer for tooth 9 and monolithic zirconia crown for tooth 30, both cemented with resin cement; provisional restorations for 2 weeks"]},

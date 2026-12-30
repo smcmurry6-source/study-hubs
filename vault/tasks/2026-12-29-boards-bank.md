@@ -40,10 +40,9 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
-- [ ] Sam's call: the [near-repeats](../../docs/boards/bank/reports/QB-05.md#waiting-on-sam). The agent recommends removing none and rewording the 18 closest pairs
-  as each unit is next written. None is removed or merged without Sam's OK.
-- [ ] Sam's call: [fixed-order choices](../../docs/boards/bank/reports/QB-05.md#waiting-on-sam). The agent recommends leaving the order alone and moving answers by
-  changing a wrong number.
+- [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
+  retired and 22 questions shuffle ([report](../../docs/boards/bank/reports/near-repeats.md)).
+- [ ] The other 67 near-repeats, and answers in the middle of number scales: each writing brief settles its unit's.
 - [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): a dentist or faculty reader. (The size limit is settled:
   2.2 MB, 2026-12-29.)
 - [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
@@ -62,6 +61,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code built the topic map in [#786](https://github.com/smcmurry6-source/study-hubs/pull/786) ([report](../../docs/boards/bank/reports/QB-04.md)) and moved 31 planned
   additions out of general pathology. Next is QB-05.
 - 2026-12-30. Claude Code closed the audit's leftovers in [#787](https://github.com/smcmurry6-source/study-hubs/pull/787) ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
+- 2026-12-30. Claude Code retired 17 near-repeats in [#788](https://github.com/smcmurry6-source/study-hubs/pull/788) on Sam's OK. 1,731 published.
 
 ## Outcome
 
