@@ -65,7 +65,7 @@ const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(w
 
 /* what slides in has slid in, however slow the machine (two animation frames, so one just added has started) */
 // and until the glass that catches the end of a double click is gone (ui/page.js shield)
-const settled = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return !g || g.hidden; }).then(() => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0)));
+const settled = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return (!g || g.hidden) && !document.querySelector('.dpl.is-trip'); /* a ride has opened on it */ }).then(() => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0)));
 
 /* what's on screen, whole and on top: null when it's fine. Everything outside a list that scrolls has to be in reach as it is */
 const wrong = p => p.evaluate(() => {
@@ -141,7 +141,7 @@ async function walk(browser, { width, height, still, dark }) {
   const { ctx, p, errors, events } = await open(browser, { width, height, still, dark }), at = `${width}px`, looked = new Set();
   const fast = async () => { await phase(p, 'title', 'home'); await p.evaluate(() => window.game.world.setSpeed(8)); };
   async function check(name) {
-    if (looked.has(name)) return; looked.add(name); await p.waitForSelector('.dpl', { state: 'detached' }); /* the ride home opens on it */ await settled(p); if (shots) await p.screenshot({ path: path.join(shots, `${name}-${width}.png`) });
+    if (looked.has(name)) return; looked.add(name); await settled(p); if (shots) await p.screenshot({ path: path.join(shots, `${name}-${width}.png`) });
     assert.deepEqual(await wrong(p), [], `${name} at ${at}`); assert.deepEqual(errors, []);
   }
   const { answer, night } = hands(p, events, check);
@@ -834,7 +834,7 @@ async function story(browser, { width, height, still, dark }) {
     // on the way down
     await put({ ...save, last: { ...save.last, night: { at: 1, v: tonight.pack({ night, q: queue.start(), asked: null, given: N.soFar(night).total, missed: [] }) } } }); await phase(p, 'title'); await p.waitForTimeout(300); await p.click('#dp-carry'); await phase(p, stands); await p.waitForSelector('[data-hot="wrap"]');
     // the buttons go with the camera, which is still coming to rest: one by the edge is there for a moment, and then off the picture
-    await get(async () => { const at = () => [...document.querySelectorAll('.dp-spy')].map(b => b.hidden || b.style.transform).join(); for (let was = '', same = 0; same < 6;) { await new Promise(r => setTimeout(r, 120)); const now = at(); same = now === was ? same + 1 : 0; was = now; } }); await look('path');
+    await get(async () => { const at = () => [...document.querySelectorAll('.dp-spy')].map(b => b.hidden || b.style.translate).join(); for (let was = '', same = 0; same < 6;) { await new Promise(r => setTimeout(r, 120)); const now = at(); same = now === was ? same + 1 : 0; was = now; } }); await look('path');
     const hots = () => get(() => [...document.querySelectorAll('.dp-spy')].filter(b => !b.hidden).map(b => b.dataset.hot)), all = await hots(); assert.ok(all.length >= (height < 500 || width < 360 ? 2 : 4), `${all}`); assert.ok(all.includes('wrap')); assert.ok(await get(() => [...document.querySelectorAll('.dp-spy')].every(b => b.getAttribute('aria-label').length > 5)));
     const other = all.find(k => k !== 'wrap'); await p.click(`[data-hot="${other}"]`); const first = await said(); await p.focus(`[data-hot="${other}"]`); await p.keyboard.press('Enter'); await p.waitForFunction(t => document.querySelector('#dp-bubble').textContent !== t, first); await look('says'); assert.equal(await get(() => window.game.phase), stands, 'nothing else moves');
     const covered = await get(() => { const b = document.querySelector('#dp-bubble').getBoundingClientRect(); if (b.top < 0 || b.bottom > innerHeight) return true; const s = document.querySelector('#dp-panel').getBoundingClientRect(); if (b.right > s.left && b.top < s.bottom && b.bottom > s.top + 12) return true; const t = document.querySelector('#dp-tools').getBoundingClientRect(); return b.right > t.left && b.top < t.bottom && b.bottom > t.top; }); assert.ok(!covered, 'what is said is not under the buttons');
