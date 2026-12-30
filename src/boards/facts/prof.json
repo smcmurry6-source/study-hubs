@@ -6246,6 +6246,270 @@
    ],
    "topic": "quality",
    "recorded": "2026-12-11"
+  },
+  {
+   "id": "SAFE-1",
+   "status": "verified",
+   "risk": "high",
+   "topic": "openrn-challenge",
+   "claim": "Under the two-challenge rule, anyone on the team may pause for safety. Acknowledge and address the concern. If two challenges go unanswered, escalate through the chain of command.",
+   "conditions": "TeamSTEPPS communication strategy where adopted. Local policy identifies the next supervisor.",
+   "cites": [
+    {
+     "src": "openrn-challenge",
+     "loc": "Two-Challenge Rule and CUS",
+     "quote": "When this rule is adopted as a policy by a health care organization, it empowers all team members to pause care if they sense or discover an essential safety breach."
+    },
+    {
+     "src": "openrn-challenge",
+     "loc": "Two-Challenge Rule and CUS",
+     "quote": "The decision-maker being challenged is expected to acknowledge the concern has been heard."
+    },
+    {
+     "src": "openrn-challenge",
+     "loc": "Two-Challenge Rule and CUS",
+     "quote": "if the safety issue still isn’t addressed after the second statement or the use of “CUS” assertive statements, the team member should take a stronger course of action and utilize the agency’s chain of command."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SAFE-2",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "who-surgery-checklist",
+   "claim": "At the pre-incision pause the surgical team confirms patient name, planned procedure and site and checks for display of essential imaging. A tooth number can identify the dental site.",
+   "conditions": "WHO checklist applied to dental surgery in a facility using it. No claim about mandatory office procedures or local law.",
+   "cites": [
+    {
+     "src": "who-surgery-checklist",
+     "loc": "Before skin incision",
+     "quote": "Confirm the patient’s name, procedure, and where the incision will be made."
+    },
+    {
+     "src": "who-surgery-checklist",
+     "loc": "Before skin incision",
+     "quote": "Is essential imaging displayed?"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SAFE-3",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "cfr-164-312",
+   "claim": "The federal HIPAA Security Rule requires unique user identification and audit controls for systems with electronic protected health information. An identifier shared by several workers cannot by itself identify the individual user.",
+   "conditions": "Covered practices. No particular password technology is specified here.",
+   "cites": [
+    {
+     "src": "cfr-164-312",
+     "loc": "(a)(2)(i) and (b)",
+     "quote": "Unique user identification (Required). Assign a unique name and/or number for identifying and tracking user identity."
+    },
+    {
+     "src": "cfr-164-312",
+     "loc": "(a)(2)(i) and (b)",
+     "quote": "Implement hardware, software, and/or procedural mechanisms that record and examine activity in information systems that contain or use electronic protected health information."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EHR-1",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "electronic-health-records",
+   "claim": "When an electronic health record checks prescriptions against coded allergies, select the drug as a structured entry in the allergy module. An allergy recorded only in free text can be visible to a clinician while failing to trigger the prescribing warning.",
+   "conditions": "Applies to systems that match drug orders to coded allergens. The study describes a commercial EHR in one health system. A coded entry enables matching but cannot guarantee an alert for every related drug. The absence of a warning cannot exclude an allergy.",
+   "cites": [
+    {
+     "src": "li-ehr-allergy-2022",
+     "loc": "Introduction, first paragraph",
+     "quote": "occurs in the EHR allergy module to inform future prescribing and prevent adverse events by triggering allergy alerts"
+    },
+    {
+     "src": "li-ehr-allergy-2022",
+     "loc": "Introduction, allergy module entries",
+     "quote": "While coded allergens trigger alerts intended to protect patients, allergens entered as free-text will not trigger CDS"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EHR-2",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "electronic-health-records",
+   "claim": "Frequent alerts with little clinical value can desensitize clinicians until they also dismiss serious warnings. To reduce alert fatigue, remove clinically irrelevant warnings or display minor ones without interrupting work, reserving interruptions for high-severity risks.",
+   "conditions": "AHRQ describes several strategies. No single approach has been established as best in every setting. Base changes on clinical importance. A high override rate alone does not establish that an alert is safe to remove.",
+   "cites": [
+    {
+     "src": "ahrq-psnet-alert-fatigue",
+     "loc": "Effect of alert fatigue on patient safety",
+     "quote": "Alert fatigue increases with growing exposure to alerts and heavier use of CPOE systems."
+    },
+    {
+     "src": "ahrq-psnet-alert-fatigue",
+     "loc": "Background",
+     "quote": "clinicians then ignore both the bothersome, clinically meaningless alarms and the critical alerts that warn of impending serious patient harm."
+    },
+    {
+     "src": "ahrq-psnet-alert-fatigue",
+     "loc": "Current context, minimizing alert fatigue in CPOE systems",
+     "quote": "Increase alert specificity by reducing or eliminating clinically inconsequential alerts."
+    },
+    {
+     "src": "ahrq-psnet-alert-fatigue",
+     "loc": "Current context, minimizing alert fatigue in CPOE systems",
+     "quote": "Make only high-level (severe) alerts interruptive."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EHR-3",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "electronic-health-records",
+   "claim": "Before signing a note, the author should verify every detail carried forward from earlier records, including whether each detail still applies today. Check copied findings and medications against current information and correct discrepancies. Copying can spread a mistake across visits.",
+   "conditions": "Applies even when the author wrote the original note. An unchanged value can be accurate. Repetition alone proves neither accuracy nor error. This is guidance for safe documentation and does not impose a blanket ban on copying.",
+   "cites": [
+    {
+     "src": "tsou-ehr-copy-2017",
+     "loc": "Section 4.1.4, responsibilities for authors",
+     "quote": "Authors are responsible for verifying the accuracy of all copied content regardless of the source"
+    },
+    {
+     "src": "tsou-ehr-copy-2017",
+     "loc": "Table 6, recommendation B",
+     "quote": "Identify the original source (date, time, record, and author) of the information to verify accuracy, applicability, reliability, and timeliness."
+    },
+    {
+     "src": "tsou-ehr-copy-2017",
+     "loc": "Section 4.1.3, Rapid Propagation of Errors",
+     "quote": "Copy and paste also enables rapid propagation of errors, once they exist in the medical record."
+    }
+   ],
+   "see": [
+    "REC-1"
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ERGO-1",
+   "status": "verified",
+   "risk": "low",
+   "topic": "ergonomics",
+   "claim": "For access to the maxillary second or third molar, recline the patient to supine and tip the patient's head back to bring the maxillary plane past vertical. This helps the operator stay neutral and avoid bending forward while twisting the trunk.",
+   "conditions": "Assumes the patient tolerates supine positioning and head extension. Use the direction of adjustment for these teeth. The exact angle is guidance from a review and should not be tested as a universal value.",
+   "cites": [
+    {
+     "src": "gupta-ergonomics-2014",
+     "loc": "Patient Positioning",
+     "quote": "Supine positioning of the patient in the chair is usually the most effective way to help to maintain neutral posture."
+    },
+    {
+     "src": "gupta-ergonomics-2014",
+     "loc": "Patient Positioning",
+     "quote": "For treating the maxillary second and third molars, the maxillary plane should be 25° beyond the vertical."
+    },
+    {
+     "src": "gupta-ergonomics-2014",
+     "loc": "Back Problems",
+     "quote": "combined motions of lumbar flexion with rotation increase risk to the lumbar disk."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ERGO-2",
+   "status": "verified",
+   "risk": "low",
+   "topic": "ergonomics",
+   "claim": "Fit the loupe working distance and downward viewing angle (declination) to the operator. A steeper declination can allow a more upright head position when a shallow angle forces the operator to lean forward. Increasing magnification alone does not ensure neutral neck posture.",
+   "conditions": "Adjust for the operator's posture and visual comfort. No single angle, working distance or loupe design is ideal for everyone. The comparison of magnifications concerns simulated restorations with Galilean loupes.",
+   "cites": [
+    {
+     "src": "colak-loupes-2025",
+     "loc": "Materials and methods, Study design",
+     "quote": "This type of loupe allows for flexible declination angles and individualized adjustments for interpupillary distance and working distance, enabling ergonomic optimization for each user."
+    },
+    {
+     "src": "colak-loupes-2025",
+     "loc": "Discussion",
+     "quote": "flip-up loupes offer a steeper declination angle and enable a more neutral working posture when compared to TTL loupes"
+    },
+    {
+     "src": "pazos-galilean-2022",
+     "loc": "Discussion",
+     "quote": "the declination angle of the magnification loupes’ lenses must be finely adjusted for the operator to achieve a balance between eye stress and neck angulation."
+    },
+    {
+     "src": "pazos-galilean-2022",
+     "loc": "Results, Table 2",
+     "quote": "During the restoration procedures, there were no statistically significant differences in operators’ neck angulation between the three different loupe magnifications evaluated."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ERGO-3",
+   "status": "verified",
+   "risk": "low",
+   "topic": "ergonomics",
+   "claim": "For manual scaling, a light instrument with a wide handle can reduce the pinch force and muscle effort needed. Among the instruments tested, a 10 mm handle on a 15 g instrument required the least pinch force and muscle effort.",
+   "conditions": "The study tested simulated scaling. It found no further benefit from diameters above 10 mm and did not establish a minimum effective weight. Avoid ranking combinations that trade weight for diameter without supporting data or inferring long-term injury prevention.",
+   "cites": [
+    {
+     "src": "dong-scaling-2006",
+     "loc": "Abstract, Methods",
+     "quote": "24 dentists and dental hygienists used 10 custom-designed dental scaling instruments with different handle diameters and weights to perform a simulated scaling task."
+    },
+    {
+     "src": "dong-scaling-2006",
+     "loc": "Abstract, Results",
+     "quote": "The instrument with a large diameter (10 millimeters) and a light weight (15 grams) required the least amount of muscle load and pinch force."
+    },
+    {
+     "src": "dong-scaling-2006",
+     "loc": "Abstract, Results",
+     "quote": "diameters larger than 10 mm having no additional benefit"
+    },
+    {
+     "src": "dong-scaling-2006",
+     "loc": "Abstract, Results",
+     "quote": "the study did not identify a limit to the effect of reducing the weight of the instrument"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
   }
  ]
 }

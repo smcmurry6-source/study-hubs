@@ -1,0 +1,39 @@
+{
+  "kind": "unit",
+  "unit": "prof",
+  "itemsFile": "src/boards/units/prof/items.js",
+  "highRisk": [
+    "b-prof-0204",
+    "b-prof-0219",
+    "b-prof-0226"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 11,
+      "targets": null
+    },
+    {
+      "name": "P01",
+      "pass": 2,
+      "batch": "batch-P01.md",
+      "key": "key-P01.json",
+      "prompt": "prompt-P01.md",
+      "verdicts": "verdicts-P01.json",
+      "items": 3,
+      "targets": [
+        "b-prof-0219",
+        "b-prof-0226",
+        "b-prof-0204"
+      ]
+    }
+  ],
+  "passes": 2,
+  "batchSize": 12,
+  "prepared": "2026-12-30"
+}
