@@ -10569,5 +10569,13 @@
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43e2c8d1-3704-4323-bcaf-f582572b81f7.xml",
     "kind": "spl",
     "date": "2026-12-14"
+  },
+  "dm-warfarin": {
+    "title": "Warfarin sodium tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=ba65ae56-ca3b-4895-9938-1dde2c3d34bf",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/ba65ae56-ca3b-4895-9938-1dde2c3d34bf.xml",
+    "kind": "spl",
+    "date": "2026-12-14"
   }
 }

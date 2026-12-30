@@ -7400,6 +7400,30 @@
    ],
    "topic": "ace-inhibitor-angioedema",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "AC-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After warfarin is stopped, its effect lasts about 2 to 5 days. An INR that is still clearly raised weeks later suggests the patient is still taking it.",
+   "conditions": "FDA label for warfarin. The second sentence follows from the first; liver disease and other drugs can also raise an INR (AC-7).",
+   "cites": [
+    {
+     "src": "dm-warfarin",
+     "loc": "17 Patient Counseling Information",
+     "quote": "if therapy with warfarin sodium is discontinued, the anticoagulant effects of warfarin sodium may persist for about 2 to 5 days"
+    }
+   ],
+   "see": [
+    "AC-6",
+    "AC-7"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "anticoagulants",
+   "recorded": "2026-12-30"
   }
  ]
 }
