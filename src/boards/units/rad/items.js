@@ -2264,7 +2264,7 @@ const items = [
       'This root also keeps a smooth outline. The dark space next to it is the gap above the bone.',
       'A normal gap leaves the root outlines smooth. The upper first molar has a scooped-out edge.'],
     cue: 'Follow the outline of the root. Decay cuts into it, and a gap leaves it smooth.',
-    refs: ['RXI-17', 'CDX-10'], unnamed: 'No figure is used. Every source has the dentist look at and gently feel the root before treating.', cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
+    refs: ['RXI-17', 'CDX-10'], unnamed: { 'CDX-10': 'No figure is used. Every source has the dentist look at and gently feel the root before treating.' }, cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
 ];
 
 const cases = [
