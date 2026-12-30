@@ -2171,7 +2171,7 @@
   {
    "id": "GBC-1",
    "topic": "Factor V Leiden and tranexamic acid tablets",
-   "claim": "Factor V Leiden is an inherited tendency to form abnormal clots, not a bleeding disorder. Tranexamic acid tablets are contraindicated with a history of thrombosis or an intrinsic risk of it.",
+   "claim": "Factor V Leiden is an inherited tendency to form abnormal clots, not a bleeding disorder. Tranexamic acid tablets are contraindicated with a history of thrombosis or an intrinsic risk of it. Only about 10% of people with the mutation ever develop an abnormal clot.",
    "conditions": "The tablet label is written for heavy menstrual bleeding. It covers the swallowed tablet, not a mouth rinse or a soaked gauze.",
    "risk": "high",
    "cites": [
@@ -2189,6 +2189,11 @@
      "src": "dm-tranexamic-tablets",
      "loc": "4.1 Thromboembolic Risk",
      "quote": "hypercoagulopathy"
+    },
+    {
+     "src": "medlineplus-fvl",
+     "loc": "Description",
+     "quote": "only about 10 percent of individuals with the factor V Leiden mutation ever develop abnormal clots"
     }
    ],
    "units": [
@@ -2200,7 +2205,7 @@
   {
    "id": "GIM-3",
    "topic": "Adrenal insufficiency from a checkpoint inhibitor",
-   "claim": "Pembrolizumab can cause primary or secondary adrenal insufficiency and can inflame the pituitary. Cortisol lack causes fatigue, weakness, nausea, low blood pressure and low blood glucose. An adrenal crisis is treated at once with intravenous corticosteroid and saline.",
+   "claim": "Pembrolizumab can cause primary or secondary adrenal insufficiency and can inflame the pituitary and the thyroid. Cortisol lack causes fatigue, weakness, nausea, low blood pressure and low blood glucose. An adrenal crisis is treated at once with intravenous corticosteroid and saline.",
    "conditions": "Other causes of collapse, infection above all, still have to be looked for. Whether the adrenal or the pituitary failed is settled by testing.",
    "risk": "high",
    "cites": [
@@ -2213,6 +2218,11 @@
      "src": "dm-keytruda",
      "loc": "5.1 Hypophysitis",
      "quote": "KEYTRUDA can cause immune-mediated hypophysitis."
+    },
+    {
+     "src": "dm-keytruda",
+     "loc": "5.1 Thyroid Disorders",
+     "quote": "KEYTRUDA can cause immune-mediated thyroid disorders."
     },
     {
      "src": "niddk-adrenal-sx",
