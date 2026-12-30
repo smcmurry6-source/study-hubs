@@ -3463,7 +3463,7 @@
   {
    "id": "EN-146",
    "topic": "endo-irrigation-obturation",
-   "claim": "Enterococcus faecalis is common in root-filled teeth whose infection persists (found in 24% to 77%). It can live in dentinal tubules, survive with little food and pump out enough alkali to survive calcium hydroxide at pH 11.1, though not at 11.5. A 2006 review names good asepsis, larger preparation near the root tip, and 2% chlorhexidine together with sodium hypochlorite as the most effective ways to fight it.",
+   "claim": "Enterococcus faecalis is common in root-filled teeth whose infection persists (found in 24% to 77%). It can live in dentinal tubules, survive with little food and, with the help of a proton pump, survive calcium hydroxide at pH 11.1, though not at 11.5. A 2006 review names good asepsis, larger preparation near the root tip, and 2% chlorhexidine together with sodium hypochlorite as the most effective ways to fight it.",
    "conditions": "Both read as abstracts. The review is from 2006 and rests mostly on laboratory work, and other species persist too, so never say it causes every failure. Do not key that calcium hydroxide is useless: it is a standard dressing. Chlorhexidine and hypochlorite must not mix (EN-76).",
    "risk": "medium",
    "cites": [
@@ -3676,7 +3676,7 @@
   {
    "id": "EN-152",
    "topic": "endo-errors",
-   "claim": "A chemical splash in the eye is flushed with cool tap water right away, lids held open, for at least 15 minutes, and the person then gets medical help without delay. Contact lenses are not taken out first: if the water does not wash them out, they come out after the flushing starts. In a reported case of 5.25% sodium hypochlorite splashed in a patient's eyes during a root canal, the eyes were flushed at once and an eye specialist saw the patient promptly.",
+   "claim": "A chemical splash in the eye is flushed with cool tap water right away, lids held open, for at least 15 minutes, and the person then gets medical help without delay. Contact lenses are not taken out first: if the water does not wash them out, the person takes them out after the flushing, and the eye is flushed again. In a reported case of 5.25% sodium hypochlorite splashed in a patient's eyes during a root canal, the eyes were flushed at once and an eye specialist saw the patient promptly.",
    "conditions": "MedlinePlus is first-aid advice for the public. The 1990 case (read as its abstract) flushed for 10 minutes and preferred a stream of saline from a hung bag; what matters is that flushing starts at once with whatever clean water is at hand. Do not key saline as wrong when it is ready.",
    "risk": "high",
    "cites": [
@@ -3742,8 +3742,8 @@
   {
    "id": "EN-154",
    "topic": "endo-outcomes",
-   "claim": "A noninferiority trial sets a margin beforehand: the most by which the new treatment may be worse. The new treatment is noninferior only if the whole 95% confidence interval stays on the good side of that margin. With a 10-point margin, 3% worse with an interval from 15% worse to 9% better fails, while an interval from 7% worse to 1% better passes, even though it is significantly worse.",
-   "conditions": "General trial method, from a cancer journal; it applies to any treatment. A real trial also needs a sensible margin and few patients lost.",
+   "claim": "A noninferiority trial sets a margin beforehand: the most by which the new treatment may be worse. The new treatment is noninferior only if the whole 95% confidence interval stays on the good side of that margin. With a 10-point margin, 3% worse with an interval from 15% worse to 9% better fails, while an interval from 7% worse to 1% better passes. A treatment can even be significantly worse and still be noninferior, when its whole interval lies between no difference and the margin.",
+   "conditions": "General trial method, from a cancer journal; it applies to any treatment. The source calls the 7% worse to 1% better interval significantly worse, which is a slip: it includes no difference (STA-8). Don't repeat that. A real trial also needs a sensible margin and few patients lost.",
    "risk": "low",
    "cites": [
     {
@@ -3754,7 +3754,12 @@
     {
      "src": "noninferiority-review-2022",
      "loc": "Introduction",
-     "quote": "if the confidence interval was from 7% worse to 1% better, it would be considered noninferior for this noninferiority margin, even though it is statistically significantly worse"
+     "quote": "if the confidence interval was from 7% worse to 1% better, it would be considered noninferior for this noninferiority margin"
+    },
+    {
+     "src": "noninferiority-review-2022",
+     "loc": "Abstract",
+     "quote": "or even significantly inferior in a conventional analysis"
     }
    ],
    "units": [
