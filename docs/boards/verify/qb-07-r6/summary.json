@@ -1,0 +1,123 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0200",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The dark area beside the keyed surface runs across the whole gap to the upper second molar, whose near (mesial) root edge also looks slightly notched on enlargement. The explanation lists the other spots but does not mention this side of the gap.",
+          "suggestion": "Optionally add: 'The scoop to judge is the one on the first molar's side of the gap.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Every option states both an image finding and the disease link. Only D ('large dense masses') describes what is on the image: A says small white areas at root ends, B and C say dark areas. A student who sees two big white lumps can pick D by matching words, without knowing that jaw osteomas with unerupted teeth point to bowel polyps. The option itself supplies that link, so the referral decision is not tested and cognitive level 3 / difficulty 3 is overstated.",
+          "suggestion": "Take the image findings out of the options so the student must read the image and supply the link, e.g. A 'None: the findings are harmless and can be left alone'; B 'Endocrinology, to check for overactive parathyroid glands'; C 'Dermatology, to check for skin cancers'; D 'Gastroenterology, to check for bowel polyps'. Keep the findings in the why lines (A's why would then cover both condensing osteitis and harmless dense bone)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'Several dense jaw masses', but the image and explanation show two, one at each angle.",
+          "suggestion": "'Dense masses at both jaw angles plus unerupted teeth: think of the bowel.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'A sound front tooth' does not say which one. Tooth 8 is next to the sore area and she fell, so a student may wonder what counts as sound.",
+          "suggestion": "Optionally name it in the explanation, e.g. a tooth on her right side that responds normally and is not sore, such as tooth 7."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks about teeth 8 and 9, but the keyed option speaks only of tooth 9. The plan for tooth 8 appears only in the explanation.",
+          "suggestion": "Optionally change A to 'It reaches only tooth 9's root: leave that pulp alone and retest it later.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Mild convergence cue: two options say 'Refer her' (B, D) and two say the root end is open (C, D), so D is the only option sharing both features.",
+          "suggestion": "Acceptable as it stands, because the image has to settle closed versus open. To break the pattern, give C a reason that does not repeat 'open', e.g. 'Wait and recheck: the root is still growing and will finish by itself.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

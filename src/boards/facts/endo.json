@@ -2710,6 +2710,83 @@
    ],
    "topic": "endo-trauma-iadt",
    "recorded": "2026-12-08"
+  },
+  {
+   "id": "EN-121",
+   "topic": "img-endo-0001",
+   "claim": "This image shows an infolded tooth 10 with a large apical lucency and an immature root end. Only tooth 10 failed sensibility tests.",
+   "conditions": "This image only. Do not ask for the infolding type or name the small tooth beside it. That the dark area reaches the near side of tooth 9's root, and that the bone between teeth 8 and 9 looks normal, were read by eye.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endoi-0001-dens-2025",
+     "loc": "Figure 2",
+     "quote": "with a large periapical rarefaction and immature apex"
+    },
+    {
+     "src": "endoi-0001-dens-2025",
+     "loc": "Case report",
+     "quote": "indicated mere nonresponsiveness of the maxillary left lateral incisor"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-122",
+   "topic": "endo-pulpal-dx",
+   "claim": "In a dens invaginatus, bacteria can reach the pulp through gaps in the infolded enamel, so the pulp can die without caries or trauma. The infolding shows as a lucent area with an enamel-like white border.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dens-invaginatus-review-2025",
+     "loc": "Clinical implications",
+     "quote": "pulp necrosis may occur even in the absence of caries or trauma, as microorganisms can infiltrate through micro-communications"
+    },
+    {
+     "src": "dens-invaginatus-review-2025",
+     "loc": "Radiographic features",
+     "quote": "often bordered by an enamel-like radiopaque margin"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-123",
+   "topic": "endo-planning",
+   "claim": "Pulp necrosis stops root formation, leaving a short root with thin walls and an open end. Standard canal preparation and filling is not possible in such a tooth; an apical plug or revitalization is considered.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "immature-necrosis-review-2021",
+     "loc": "Introduction",
+     "quote": "Pulp necrosis arrests root formation where the root remains short and the dentin walls thin"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Immature teeth",
+     "quote": "conventional root canal preparation and filling is not possible using conventional techniques"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

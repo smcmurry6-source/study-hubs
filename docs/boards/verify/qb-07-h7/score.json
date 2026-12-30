@@ -1,0 +1,172 @@
+[
+ {
+  "id": "b-rad-0190",
+  "key": "B",
+  "sure": [
+   57,
+   61
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "No symptoms and a spot between a lateral incisor and an unerupted canine suggest a slow-growing benign lesion that pushes roots apart.",
+   "No symptoms and a site between a lateral incisor and an unerupted canine suggest a slow-growing lesion that spreads the roots, though a non-expanding space is possible."
+  ]
+ },
+ {
+  "id": "b-rad-0191",
+  "key": "D",
+  "sure": [
+   21,
+   23
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An incidental finding in the jaw body of an orthodontic-age patient fits a simple bone cyst curving up between intact roots.",
+   "A pre-orthodontic (young) patient with an incidental finding in the body of the jaw fits a simple bone cyst scalloping between intact roots."
+  ]
+ },
+ {
+  "id": "b-rad-0192",
+  "key": "A",
+  "sure": [
+   60,
+   60
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Normal cold responses and the pointer to the palatal midline behind the incisors suggest a nasopalatine duct cyst and rule against a root canal.",
+   "Vital incisors and a midline palatal site point to a nasopalatine duct cyst, with the normal foramen as the main rival."
+  ]
+ },
+ {
+  "id": "b-rad-0193",
+  "key": "C",
+  "sure": [
+   47,
+   47
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A teenager's panoramic image that points to a syndrome most often shows the many unerupted and extra teeth of cleidocranial dysplasia.",
+   "A teenager's panoramic image that suggests a syndrome is most often cleidocranial dysplasia, with multiple jaw cysts (Gorlin) next."
+  ]
+ },
+ {
+  "id": "b-rad-0194",
+  "key": "D",
+  "sure": [
+   43,
+   46
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "Looking over both jaws before oral surgery for a medical referral suggests multiple dense masses of Gardner syndrome, with multiple keratocysts the close rival.",
+   "'Look over both jaws' and planning surgery suggest multiple dense masses, and the bowel polyp referral is the classic high-stakes one."
+  ]
+ },
+ {
+  "id": "b-rad-0195",
+  "key": "A",
+  "sure": [
+   58,
+   76
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "A 7-year-old with painless fullness of the jaw and a mention of breathing fits cherubism, which is monitored.",
+   "A painless, fuller jaw in a 7-year-old and the mention of breathing are typical of cherubism, which is monitored."
+  ]
+ },
+ {
+  "id": "b-rad-0197",
+  "key": "C",
+  "sure": [
+   61,
+   59
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An adult with no symptoms and a prompt to look at soft tissue outside the jawbone is the classic setup for carotid calcification and a physician referral.",
+   "Soft tissue outside the jawbone in an adult with no symptoms is the usual setup for carotid calcification and a physician referral."
+  ]
+ },
+ {
+  "id": "b-endo-0202",
+  "key": "A",
+  "sure": [
+   49,
+   50
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "She points to tooth 9 although it responds normally to cold, which suggests the dark area from tooth 10 spreads to tooth 9's root.",
+   "She points to tooth 9 although it tests normal and tooth 10 does not, which suggests tooth 10's lesion spreads to tooth 9's root."
+  ]
+ },
+ {
+  "id": "b-endo-0203",
+  "key": "D",
+  "sure": [
+   56,
+   34
+  ],
+  "picked": [
+   "D",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "The prompt to look inside the crown and root of a caries-free lateral incisor suggests dens invaginatus, with the old fall as a distractor.",
+   "The loosening injury and darkened crown fit loss of blood supply, but a lateral incisor with no cavities also raises an invagination."
+  ]
+ },
+ {
+  "id": "b-endo-0204",
+  "key": "B",
+  "sure": [
+   44,
+   54
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Saying the dentist does front-tooth root canals and has made her comfortable hints at a referral, and an injury at age 8 could have left the root end open.",
+   "An injury at age 8 that killed the pulp would have stopped root growth and left an open root end that a standard filling cannot seal."
+  ]
+ }
+]

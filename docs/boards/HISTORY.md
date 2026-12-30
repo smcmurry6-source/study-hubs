@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · The pilot (QB-07)
+
+14 new questions, 1,745 in all: ten radiology questions that need their image and one patient with four (`c-endo-0009`, a child who points to the wrong tooth).
+Only 4 of the 13 first drafts passed the test without the image, so REVIEW now runs it first, checks at 300 px and gives checkers the image. One question was dropped over a
+doubtful image. A batch took about 17% of a 5-hour window. [Report](bank/reports/QB-07.md).
+
 ### 2026-12-30 · The image inventory (QB-06)
 
 With the image hidden, two readers answered 27 and 26 of our 27 image questions right, so only 4 count as reading an image. 18 new licensed images are saved

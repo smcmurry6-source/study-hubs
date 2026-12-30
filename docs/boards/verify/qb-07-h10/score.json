@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0194",
+  "key": "D",
+  "sure": [
+   51,
+   43
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "\"Look over both jaws\" plus a medical referral suggests multiple lesions from a syndrome, and bowel polyps (Gardner syndrome with multiple osteomas and impacted teeth) is the classic panoramic pairing, with skin cancers (Gorlin syndrome with multiple keratocysts) the main rival.",
+   "\"Look over both jaws\" implies multiple lesions pointing to a syndrome, so Gardner (osteomas, polyps) or Gorlin (keratocysts, skin cancers); the \"harmless and can be left alone\" distractor fits dense bony masses that could be dismissed, which tips it toward Gardner."
+  ]
+ }
+]

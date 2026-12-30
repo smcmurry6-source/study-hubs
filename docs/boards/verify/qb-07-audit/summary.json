@@ -1,0 +1,287 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0199",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A student who knows that deep pockets call for vertical bitewings can choose B from '5 mm pockets' and 'judge the bone level' without opening the image. The image does settle it, and A, C and D are fair readings to rule out.",
+          "suggestion": "Optional: make the stem lean on the image, for example 'The dentist takes this bitewing to check bone support around several crowned back teeth. What should happen next?' and move the 5 mm pockets to the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem asks for a 'physical finding', but C includes 'many past fractures', which is history, not something found on examination.",
+          "suggestion": "Change C to a finding only, such as 'Bluish whites of the eyes and bowed legs' if a source supports it, or ask 'which finding or history should the dentist check for first?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says baby teeth can stay in place in ectodermal dysplasia. The cited record supports only missing teeth, sparse hair and reduced sweating.",
+          "suggestion": "Cite a source for retained primary teeth in ectodermal dysplasia, or say it is tempting because it also disturbs the teeth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key depends on seeing 'divided dark areas on both sides', but the divisions show only on the right of the image. On the left (the patient's right) the area reads as plain darkness that merges with the airway shadow, even when enlarged; at 300 px wide the thin walls there cannot be seen. The explanation concedes this ('easiest to see on the right'). A student who honestly compares the sides sees faint hazy strands on one side only, which makes C attractive for the wrong reason.",
+          "suggestion": "Add arrows or an enlarged crop of each ramus, or stop requiring divisions on both sides: B 'Large dark areas on both sides, with teeth pushed out of place: refer to confirm the cause, then monitor'. Reword C so it can't describe the right of the image, for example 'Dense, ground-glass bone on one side only'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem sends the student to 'the back of the lower jaw on the two sides', and B is the only choice that says 'both sides'. That instruction also rules out A (front midline), and 'eats, breathes and sees normally' hints at the watch-and-wait plan. B can be picked without reading the image.",
+          "suggestion": "Ask neutrally: 'Look at the lower jaw. Which reading and which plan fit best?' Give a second choice a two-sided reading, for example D 'One dark chamber around an unerupted crown on each side: refer for cyst removal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "B says 'slow, steady growth'. The sources support slow growth; nothing supports 'steady'.",
+          "suggestion": "Use 'slow growth' or 'slow expansion', matching the why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem points to soft tissue 'around the jaw and neck', and A is the only choice with the word 'neck'. The streaks are clear on the image, so this is a small echo and not the only way to the answer.",
+          "suggestion": "Say 'Look at the soft tissue outside the jawbone on this part of the panoramic image.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'A sore answer there is hard to judge' is an odd phrase in the explanation.",
+          "suggestion": "Say 'if that tooth is sore to tapping, it is hard to judge how sore is abnormal.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why line says numbing can spread to the next tooth. It is true, but none of the cited records cover it.",
+          "suggestion": "Add a source on selective anesthesia, or keep only 'Numbing hides the response the dentist still needs to test.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem says 'look at the edges' and the cue says to trace the dark area to its edges, but the upper edge fades into the bone and can't be traced. Only the side against tooth 9 is clear enough to judge.",
+          "suggestion": "Stem: 'Look at how far the dark area spreads toward teeth 8 and 9.' Cue: 'See which roots the dark area touches, then check each tooth against its cold test.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation describes the fold but never names the condition, so a student leaves without the term the exam would use. The records name it (dens invaginatus).",
+          "suggestion": "Add one sentence: 'This is dens invaginatus, a tooth that folded in on itself as it formed.' Don't name a type."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'The dentist does routine root canals in front teeth' hints that this case is beyond routine and leans toward a referral. A and B both refer, so the image is still needed to choose.",
+          "suggestion": "Optional: 'The dentist treats front teeth with root canals and has made her comfortable for today.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks which medical referral the image 'calls for first', which assumes there is one, so D ('None') is ruled out before the image is read.",
+          "suggestion": "Ask 'Which medical referral, if any, does the image call for?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'An antral pseudocyst, often called a retention cyst' can teach that the two are the same lesion. The cited record treats them as two lesions that imaging can't tell apart.",
+          "suggestion": "Say 'an antral pseudocyst or a retention cyst is most likely; the image can't separate them, and neither normally needs treatment.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'What should the dentist arrange because of what is there?' assumes something must be done, so C ('No treatment') is out before the image is read, and D is the most alarming description.",
+          "suggestion": "Ask 'What is the best next step?'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation says the dark area 'fills the body of the jaw'. On the image it runs under the premolars and molars, with bone still visible in front of it and below it.",
+          "suggestion": "Say 'A large dark area with a wavy edge lies in the body of the jaw under the back teeth.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-rad-0191",
+  "key": "D",
+  "sure": [
+   12,
+   23
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A chance finding in the body of the jaw in a likely young orthodontic patient fits a simple bone cyst scalloping between roots, and the stem says something should be arranged.",
+   "A pre-orthodontic (so probably young) patient with an incidental finding in the mandibular body fits a simple bone cyst scalloping between intact roots, and 'arrange' suggests something active rather than no treatment."
+  ]
+ },
+ {
+  "id": "b-rad-0194",
+  "key": "D",
+  "sure": [
+   39,
+   32
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "'Look over both jaws' and 'which medical referral' point to a syndrome with multiple jaw findings, so Gorlin or Gardner, with little in the words to separate them.",
+   "'Look over both jaws' and 'which medical referral' suggest a multi-lesion syndrome, and multiple keratocysts in Gorlin syndrome are the most classic, with Gardner syndrome close behind."
+  ]
+ },
+ {
+  "id": "b-rad-0195",
+  "key": "A",
+  "sure": [
+   59,
+   60
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless fuller jaw at age 7, with normal eating, breathing and vision and a prompt to compare both sides up to the joint, suggests cherubism that spares the condyles, though one-sided fibrous dysplasia also fits.",
+   "A painless fuller jaw at age 7, the prompt to compare both sides up to the joint, and the note that eating, breathing and seeing are normal all fit cherubism that is monitored, though one-sided fibrous dysplasia is also possible."
+  ]
+ },
+ {
+  "id": "b-endo-0202",
+  "key": "A",
+  "sure": [
+   54,
+   52
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "She points to tooth 9 although tooth 10 is the nonresponsive one, and tooth 9 responds normally to cold, so the dark area probably extends to tooth 9's root while its pulp is still vital.",
+   "She points to tooth 9 although tooth 10 is the nonvital one, which suggests the lesion from tooth 10 spreads to tooth 9's root, while tooth 9's normal cold response means leaving its pulp alone and retesting."
+  ]
+ }
+]

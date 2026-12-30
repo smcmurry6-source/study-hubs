@@ -12,6 +12,7 @@ const R4 = { on: '2026-12-20', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-20', by: 'verify', round: 5 };
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
+const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } };
 
 const items = [
   { ...BASE,
@@ -2094,6 +2095,176 @@ const items = [
    added: '2026-12-26',
    checked: SECOND1
  },
+  // ---------- QB-07 pilot: ten questions that need their image ----------
+  { ...PILOT, id: 'b-rad-0190', img: 'img-rad-0008', phase: 'dx',
+    stem: "A patient has no symptoms. Look between the roots of the lower left lateral incisor and the unerupted canine on the panoramic image. Which reading is right, and what does it suggest?",
+    choices: [
+      'Ragged edge, roots in place: fast destruction of the bone',
+      'Sharp edge, roots pushed apart: slow growth of the area',
+      'Sharp edge, root ends shortened: long-standing pressure',
+      'Sharp edge, roots in place: a space that is not expanding'],
+    answer: 1,
+    ex: "The dark area has a clear border, and the two roots lean away from it. Roots move when a lesion grows slowly enough for bone to remodel around them. Calling it a space that is not expanding is tempting because the edge is so clean, but an area that doesn't expand usually leaves roots where they are. Slow growth doesn't name the lesion or make it harmless, so it still needs a diagnosis.",
+    why: [
+      'A ragged edge with teeth still in place would point to fast destruction. Here the edge is clear and the roots have moved.',
+      'Correct. A clear border and roots pushed apart are the usual signs of slow expansion.',
+      "Slow lesions can also wear root ends down. This view can't show a little wear at a root end, but it clearly shows both roots leaning apart.",
+      'A simple bone cyst often reaches up between roots without moving them. Here the roots lean apart, which points to an area that is expanding.'],
+    cue: 'Check the edge first, then ask whether the roots moved.',
+    refs: ['RXI-7', 'RXD-17', 'RXD-8'], cc: 'CC7', fk: 'FK6', cog: 2, diff: 2, concept: 'root-displacement', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0191', img: 'img-rad-0009', phase: 'plan',
+    stem: "A patient's panoramic image is taken before orthodontic treatment. Look at the lower left jaw. What is the best next step?",
+    choices: [
+      'Root canal treatment: one round dark area sits at the end of a single root.',
+      'No treatment: a small oval dark area lies below the nerve canal, near the angle.',
+      'Surgical exploration: one empty-looking space curves up between intact roots.',
+      'Refer for biopsy: a large dark area with a wavy edge has worn away molar roots.'],
+    answer: 3,
+    ex: "A large dark area with a wavy edge lies under the back teeth, and the first molar above it has lost most of its roots. Compare that molar with the one on the other side. Ameloblastoma is high on the list and a keratocyst is possible, and they are treated differently, so tissue comes before a treatment plan. A simple bone cyst also curves up between roots, which makes exploration tempting, but it usually leaves the teeth alone.",
+    why: [
+      "A lesion from a dead pulp centers on that tooth's root end. This one is large and runs under several teeth.",
+      'That describes the hollow for the submandibular gland, which is small, oval and below the canal. This area is large and reaches the roots.',
+      'Exploration fits a suspected simple bone cyst, which usually leaves roots intact. Here the first molar roots are mostly gone.',
+      'Correct. A large lesion that destroys roots could be an ameloblastoma, and only tissue settles what it is.'],
+    cue: "A large dark area that wears away roots needs tissue before a plan. Intact roots don't make one harmless.",
+    refs: ['RXI-8', 'OTU-2', 'RXD-6', 'RXD-7', 'RXD-8', 'RXD-9', 'RXD-18'], cc: 'CC4', fk: 'FK6', cog: 3, diff: 2, concept: 'multilocular-biopsy', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0192', img: 'img-rad-0011', phase: 'plan',
+    stem: "An adult's upper central incisors both respond normally to cold. Look at the midline of the palate behind them on the occlusal image. Which reading and next step fit best?",
+    choices: [
+      'Refer for surgery: a large, clear-edged dark area spreads the incisor roots.',
+      'No treatment: the small dark oval is the normal opening of the nerve canal.',
+      'Refer for surgery: an extra tooth lies between the central incisor roots.',
+      'Plan a root canal: the dark area is confined to the end of one incisor root.'],
+    answer: 0,
+    ex: "A large dark area with a clear edge sits in the midline and spreads the central incisor roots. The pale band running front to back over it is the nasal septum. With both incisors responding normally, a nasopalatine duct cyst is most likely, so it is removed and the tissue is examined. The incisive foramen sits in the same place, so calling it normal is tempting, but the foramen is small and doesn't push roots apart.",
+    why: [
+      'Correct. The site, the size and the spread roots of incisors that respond normally fit a nasopalatine duct cyst.',
+      'The incisive foramen is in this spot, but it is small. This area is large enough to move the roots.',
+      'An extra tooth would show a white crown and root. The long pale band over the dark area is the nasal septum.',
+      'A cyst at a root end starts from a dead pulp. Both incisors respond, and the area is centered between them.'],
+    cue: 'Midline dark area, live incisors: judge its size and what it did to the roots.',
+    refs: ['RXI-9', 'OCY-19', 'DVC-12', 'RXD-3'], cc: 'CC4', fk: 'FK4', cog: 3, diff: 2, concept: 'midline-palatal-lucency', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0193', img: 'img-rad-0014', phase: 'dx',
+    stem: "A new teenage patient brings this panoramic image. After reading it, what should the dentist look for?",
+    choices: [
+      'Sparse hair and little sweating',
+      'Bluish whites of the eyes and many past fractures',
+      'Shoulders that can be brought together in front',
+      'Small pits in the palms and several pearly skin growths'],
+    answer: 2,
+    ex: "Many primary teeth are still in place at an age when they should be gone, and extra and permanent teeth lie unerupted. That pattern suggests cleidocranial dysplasia, in which the collarbones are small or absent and the shoulders can nearly meet in front. Refer for a genetic workup even if the shoulders seem normal, because the signs vary. Ectodermal dysplasia, with sparse hair and little sweating, is tempting because it also disturbs the teeth, but it leaves them missing, not extra.",
+    why: [
+      'These suggest ectodermal dysplasia, where permanent teeth are missing. This image shows too many.',
+      'These suggest osteogenesis imperfecta, which can weaken teeth but does not explain a crowd of extra unerupted ones.',
+      'Correct. Extra unerupted teeth with baby teeth still in place fit cleidocranial dysplasia, so check the collarbones.',
+      'These suggest Gorlin syndrome, whose jaw sign is several cysts. The image shows crowded teeth instead.'],
+    cue: 'Too many teeth waiting under baby teeth: check the collarbones.',
+    refs: ['RXI-10', 'RXD-24', 'RXD-25', 'GEN-8', 'OCY-17'], cc: 'CC8', fk: 'FK4', cog: 3, diff: 3, concept: 'syndrome-extra-teeth', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0194', img: 'img-rad-0015', phase: 'plan',
+    stem: "A dentist is planning oral surgery from this panoramic image. Look over both jaws. Which medical referral, if any, does the image call for?",
+    choices: [
+      'Endocrinology, to check for overactive parathyroid glands',
+      'Dermatology, to check for skin cancers',
+      'None: these findings are harmless and can be left alone',
+      'Gastroenterology, to check for bowel polyps'],
+    answer: 3,
+    ex: "A large, dense mass sits at each jaw angle, and several teeth in front of the wisdom teeth have not erupted. Large osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, whose bowel polyps almost always become cancer if they are not treated, so the bowel needs to be checked. Leaving dense bone alone is tempting because it is often harmless, but these are large masses away from any root end.",
+    why: [
+      'Overactive parathyroid glands can cause dark giant cell lesions and thinned bone. These masses are dense and white.',
+      'Several jaw cysts would suggest Gorlin syndrome, and cysts are dark. These masses are white.',
+      'A small dense area at the root end of a tooth with a pulp problem is condensing osteitis, and it needs no medical referral. These are large masses at both jaw angles.',
+      'Correct. Osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, and untreated bowel polyps almost always become cancer.'],
+    cue: 'Dense masses at both jaw angles plus unerupted teeth: think of the bowel.',
+    refs: ['RXI-11', 'RXD-23', 'FOB-17', 'FOB-7', 'OCY-17', 'EN-12'], cc: 'CC9', fk: 'FK4', cog: 3, diff: 3, concept: 'jaw-osteomas-referral', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0196', img: 'img-rad-0020', phase: 'plan',
+    stem: "An 11-year-old's lower second primary molars, teeth K and T, are firm and comfortable. A parent asks for both to be removed so the adult teeth can come in. The image is shown the usual way, facing the patient. Look below each one. What should the dentist advise?",
+    choices: [
+      'Tooth T has no premolar below it, so plan that space before removing T.',
+      'Tooth K has no premolar below it, so plan that space before removing K.',
+      'Neither tooth has a premolar below it, so plan both spaces first.',
+      'Both teeth have premolars below them, so neither space needs a plan.'],
+    answer: 1,
+    ex: "The left side of the image is the right side of the mouth. Below tooth T, on the lower right, a premolar is developing. Below tooth K, on the lower left, there is only bone, so nothing will replace it. Tooth K can be kept or removed as part of a space plan, which should also cover the missing upper second premolars. Tooth T has a premolar still forming, so it can usually be left to fall out. Swapping the sides is the easy mistake here.",
+    why: [
+      'This swaps the sides. A premolar is developing below tooth T, on the left of the image.',
+      'Correct. There is only bone below tooth K, so decide whether to keep it or manage the space before removing it.',
+      'A premolar is visible below tooth T, so of these two teeth, K is the one with no replacement.',
+      'There is only bone below tooth K. Removing it with no plan would leave a gap.'],
+    cue: "Set the patient's right and left first, then look for a premolar under each molar.",
+    refs: ['RXI-13', 'RXD-27'], cc: 'CC34', fk: 'FK4', cog: 3, diff: 2, concept: 'missing-premolar', sec: 'rad-reading' },
+
+  { ...PILOT, id: 'b-rad-0197', img: 'img-rad-0023', phase: 'plan',
+    stem: "An adult with no symptoms needs a lower partial denture. Look at the soft tissue outside the jawbone on this part of the panoramic image. Which reading and next step fit best?",
+    choices: [
+      'The hyoid bone below the jaw: normal, so take no action',
+      'A smooth stone under the body of the jaw: check saliva flow',
+      'Calcified streaks beside the neck vertebrae: refer to a physician',
+      'Small white clusters over the ramus: ask about the tonsils'],
+    answer: 2,
+    ex: "Irregular white streaks run up and down in the soft tissue beside the neck vertebrae, below the jaw angle. That is where a calcified carotid artery shows. It is linked to a higher risk of vascular events such as stroke, so the physician should review those risks. Without symptoms this is a routine referral. The hyoid bone can also show in this area, which makes it the tempting choice, but it is a solid bone, not broken streaks.",
+    why: [
+      'The hyoid bone can show near here as a solid shape. These are broken vertical streaks beside the vertebrae.',
+      'A submandibular gland stone sits near the body of the jaw or in front of the angle. These streaks are behind and below the angle.',
+      'Correct. The position and streaky shape suggest a calcified carotid artery, so ask the physician to review vascular risk.',
+      'Tonsil stones usually show as small clusters over the ramus. These streaks are lower, beside the vertebrae.'],
+    cue: 'Place it first: over the ramus, under the jaw or beside the neck vertebrae.',
+    refs: ['RXI-14', 'RXD-19', 'RXD-20'], cc: 'CC9', fk: 'FK6', cog: 3, diff: 2, concept: 'carotid-calcification', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0198', img: 'img-rad-0027', phase: 'plan',
+    stem: "An adult with no nasal or facial symptoms has a cone beam CT of the upper jaw. No implant or sinus surgery is planned. Look at the right maxillary sinus, on the left of the image. Which reading and next step fit best?",
+    choices: [
+      'The lining is thick over one upper root end: test that tooth',
+      'A cyst from below has pushed the bony floor up: refer for surgery',
+      'A wall of bone divides the sinus: record it as a normal variation',
+      'A smooth dome sits on an unbroken floor: record it, no treatment'],
+    answer: 3,
+    ex: "A smooth, evenly gray dome rises from the sinus floor, and the bony floor can be followed under it in its usual place. In a patient with no symptoms, an antral pseudocyst or a retention cyst is most likely. The image can't tell them apart, and either one normally needs only a note in the record. A planned sinus lift would change that. A cyst that starts in the upper jawbone, under the sinus, is the tempting choice because it can also look round. It would push the bony floor up ahead of it.",
+    why: [
+      'Lining that thickens over an infected root follows the floor near that root. This is a dome, and no root lies under it.',
+      'A cyst that starts in the bone under the sinus would carry the bony floor up with it. Here the floor stays in place under the dome.',
+      'A wall of bone would show as a thin white line. This shape is wide, gray and rounded.',
+      'Correct. A smooth dome on intact bone without symptoms fits an antral pseudocyst or a retention cyst, which normally needs no treatment.'],
+    cue: 'Trace the bony floor: is it under the shape or on top of it?',
+    refs: ['RXI-15', 'RXD-21', 'RXD-22', 'RXD-28', 'RXD-29'], cc: 'CC5', fk: 'FK6', cog: 3, diff: 2, concept: 'sinus-dome', sec: 'rad-lesions' },
+
+  { ...PILOT, id: 'b-rad-0199', img: 'img-rad-0030', phase: 'dx',
+    stem: "A patient has 5 mm pockets around several crowned back teeth. The dentist takes this bitewing to judge the bone level. What should happen next?",
+    choices: [
+      'Take vertical bitewings: the bone crest is out of view at most sites.',
+      'Retake at a new horizontal angle: overlapped contacts hide the crest.',
+      'Retake with the receptor lower: only the lower crest is cut off.',
+      'Use this image as it is: the crest is in view in both jaws.'],
+    answer: 0,
+    ex: "This bitewing ends at or just past the crown margins, so the crest is out of view at almost every site. A vertical bitewing turns the long side of the receptor up and down and shows more bone in both jaws. A new horizontal angle is the tempting fix, but it opens overlapped contacts and would not bring more bone into view.",
+    why: [
+      'Correct. The view is too short to show bone level, and vertical bitewings cover more bone above and below the crowns.',
+      'Changing the horizontal angle opens overlapped contacts. The upper crowns are joined because they are a bridge, and the problem here is how much bone the view covers.',
+      'A lower receptor would show less of the upper bone, and the upper crest is already out of view.',
+      'The crowns are clear, but the bone beside them is mostly cut off. It cannot answer the question it was taken for.'],
+    cue: 'Ask whether the image shows the structure you took it to see.',
+    refs: ['RXI-16', 'RXQ-33', 'RXQ-14', 'RXQ-16'], cc: 'CC10', fk: 'FK3', cog: 2, diff: 2, concept: 'crest-out-of-view', sec: 'rad-intraoral' },
+
+  { ...PILOT, id: 'b-rad-0200', img: 'img-rad-0007', phase: 'dx',
+    stem: "The upper and lower first molars on this left vertical bitewing have large restorations. Look at the roots just past the edges. Which surface shows the largest area of root decay?",
+    choices: [
+      'Upper first molar, on its distal side',
+      'Upper first molar, on its mesial side',
+      'Lower first molar, on its distal side',
+      'Lower first molar, on its mesial side'],
+    answer: 0,
+    ex: "A wide scoop cuts into the distal side of the upper first molar's root, just past the restoration. It is the largest area but not the only one. The mesial side of the same root is tempting because it is dark too, and the upper premolar facing it and the distal side of the lower first molar show smaller areas. Look at each spot and feel it gently before you treat it, because an image can miss or mimic root decay.",
+    why: [
+      "Correct. This is the widest and deepest dark area that cuts into a root.",
+      "There is decay here too, but it is smaller and fainter than on the distal side.",
+      'This surface has a small area just past the restoration. The one on the upper molar is much larger.',
+      'The outline of this root stays smooth. The dark space beside it is the normal gap above the bone.'],
+    cue: 'Follow the outline of the root. A scooped-out edge suggests decay; a smooth edge beside a dark gap is usually just the gap.',
+    refs: ['RXI-17', 'CDX-10'], unnamed: { 'CDX-10': 'No figure is used. Every source has the dentist look at and gently feel the root before treating.' }, cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
 ];
 
 const cases = [

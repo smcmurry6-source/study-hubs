@@ -1,0 +1,190 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B's words are literally visible: the unerupted lower canines and premolars on both sides have thin dark rings around their crowns (normal follicles). The key still wins because the big posterior areas dominate, but the why for B only says the areas lie behind the teeth, so a student who saw those rings gets no answer.",
+          "suggestion": "Add to B's why: \"The thin dark rings around the front unerupted crowns are normal follicles.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The canine's root end looks slanted and slightly irregular on enlargement, so option D (root ends shortened) will tempt careful readers. The why already hedges ('neither root end is clearly worn down') and B remains the best reading because the spread is far more obvious.",
+          "suggestion": "Keep the hedge; optionally add that a panoramic image is not sharp enough to judge a small amount of wear."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Only the edge of tooth 8 is in the image and its root end is out of view. The why for D says flatly that the dark area doesn't reach tooth 8, resting on the normal bone between 8 and 9.",
+          "suggestion": "In D's why say: \"The bone between teeth 8 and 9 looks normal, so nothing here shows it reaching tooth 8.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited record says the dark area touches tooth 9's root; EN-121 only gives a large apical lucency at tooth 10. The image does show it (dark bone lies along the distal side of tooth 9's root), so the key holds, but it rests on a reading by eye.",
+          "suggestion": "Note in EN-121's conditions that the spread to tooth 9's root was read by eye."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The image's printed limit says to put the missing collarbones in the text. The item instead asks for the matching body sign and has no clinical clue beyond 'teenage'. It still has one best answer, because none of the other three syndromes explains extra unerupted teeth under retained primary teeth, and the explanation says only 'suggests'.",
+          "suggestion": "Leave as is and record the exception in the image's limits, since stating the collarbones in the stem would give the key away."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'What should the dentist check for first?' implies an order of checks, but the item is really asking which body finding matches the image.",
+          "suggestion": "Reword: \"Which finding should the dentist look for?\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives no pulp tests, and a large cyst from a dead molar pulp can also resorb roots. Option A's description (one round area at a single root end) does not match the image, so C is still the single best answer.",
+          "suggestion": "Optionally add to A's why that pulp tests of the nearby teeth are still part of the workup, but would not replace the biopsy here."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

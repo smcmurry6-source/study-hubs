@@ -1,0 +1,182 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option B is the only one with dramatic wording ('has eaten away molar roots') and the only one whose finding is called large; a test-wise student would pick biopsy without weighing the image.",
+          "suggestion": "Tone B down to 'a large dark area with a wavy edge has worn away molar roots'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B is silent on tooth 8, and the why line for A says rechecking tooth 8 after a fall is sound care. A student may wonder whether B means tooth 8 needs no recheck. The image reading still makes B the only right option.",
+          "suggestion": "Add to the explanation that tooth 8 is also rechecked because of the fall, not because of the dark area."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation describes the infolding but never names it, so students do not learn the term they will meet on the exam (dens invaginatus, or dens in dente). The image limits bar asking for its type, not naming the condition.",
+          "suggestion": "Add one sentence: 'This fold is called dens invaginatus (dens in dente).'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The options converge on the key: two say refer (A, D) and two say the root end is open (B, D), and only D has both.",
+          "suggestion": "Change A's reason or plan so the pairs do not cross at D, for example 'Treat it here: the root is bent, but thin files can follow it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'If they do, refer for a genetic workup' can be read as no referral when the shoulders do not meet. Collarbone changes vary from mild to absent, and the dental findings alone justify a referral.",
+          "suggestion": "Say: 'Refer for a genetic workup either way; shoulders that meet make the diagnosis more likely.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem sends the student to the back of the jaw on both sides, which makes A (front midline) easy to drop before looking, and only C says 'both sides'.",
+          "suggestion": "Shorten to 'Look over the whole lower jaw, up to the joints.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The printed image limits ask for painless swelling on both sides; the stem says only that the jaw looks fuller. The walls on the image's left side are faint at phone size, though the dark area can be seen and the explanation says where to look. C is still the only option that fits.",
+          "suggestion": "Keep the stem if avoiding the giveaway was the aim, and make sure the image opens full width."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

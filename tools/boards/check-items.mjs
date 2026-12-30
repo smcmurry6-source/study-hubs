@@ -23,6 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const require = createRequire(import.meta.url);
 const BENCH = path.join(ROOT, 'tools/boards/bench.mjs');
 const PROMPT_FILE = path.join(ROOT, 'docs/boards/checker-prompt.md');
+const AUDIT_FILE = path.join(ROOT, 'docs/boards/audit-prompt.md');
 const RUN1 = path.join(ROOT, 'docs/boards/bench/run1');
 const FACTS_DIR = path.join(ROOT, 'src/boards/facts');
 const OPENROUTER_MODELS = 'https://openrouter.ai/api/v1/models';
@@ -113,6 +114,7 @@ function helpText() {
     '  --batch       Maximum items per batch (default: 10; case sets stay together).',
     '  --out         Output directory (default: .cache/boards-check/<unit-or-bench>-<run> to prepare, docs/boards/verify/... for OpenRouter).',
     '  --prepare     Write the batches and a prompt file per checker agent; call no model (the default without a key).',
+    '  --audit       Use the batch audit\'s prompt (docs/boards/audit-prompt.md): the last read, after both checks pass.',
     '  --collect     Validate and merge the verdict files the agents wrote into <dir>; write <dir>/summary.json.',
     '  --model       OpenRouter model ID, checked against OpenRouter\'s list. Anthropic models are rejected.',
     '  --max-usd     OpenRouter only: stop before another request once usage cost reaches this cap (default: 2).',
@@ -125,8 +127,8 @@ function helpText() {
 
 function parseArgs(argv) {
   const options = {};
-  const booleans = new Set(['help', 'bench', 'dry-run', 'prepare']);
-  const known = new Set(['help', 'bench', 'dry-run', 'prepare', 'collect', 'unit', 'items', 'ids', 'model', 'passes', 'batch', 'out', 'max-usd']);
+  const booleans = new Set(['help', 'bench', 'dry-run', 'prepare', 'audit']);
+  const known = new Set(['help', 'bench', 'dry-run', 'prepare', 'audit', 'collect', 'unit', 'items', 'ids', 'model', 'passes', 'batch', 'out', 'max-usd']);
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (!arg.startsWith('--')) throw new Error('unexpected argument: ' + arg);
@@ -910,7 +912,7 @@ async function main() {
     return;
   }
 
-  const promptTemplate = fs.readFileSync(PROMPT_FILE, 'utf8');
+  const promptTemplate = fs.readFileSync(options.audit ? AUDIT_FILE : PROMPT_FILE, 'utf8');
   const outDir = outputPath(options);
   const facts = loadFacts();
   const unitPlan = () => {

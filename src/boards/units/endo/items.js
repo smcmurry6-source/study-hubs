@@ -2191,6 +2191,74 @@ const items = [
    added: '2026-12-26',
    checked: SECOND2
  },
+  // ---------- c-endo-0009: QB-07 pilot, case A (a child points to the tooth next door) ----------
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0201', case: 'c-endo-0009', phase: 'dx',
+    stem: 'Asked what sets it off, she says biting into an apple. The box lists every test done so far. What should the dentist do next?',
+    choices: [
+      'Tap tooth 9 first, because she points to it, then the teeth beside it',
+      'Repeat cold on tooth 10 first, then compare it with tooth 9',
+      'Tap a sound front tooth first, then teeth 9 and 10',
+      'Numb tooth 9 first, then see whether biting still hurts'],
+    answer: 2,
+    ex: "Biting sets off her pain, so tapping may well bring it back. Start on a sound tooth so she knows what normal feels like, then compare teeth 9 and 10. Starting with tooth 9 is tempting because she points to it, but without a normal tooth to compare, she can't tell whether it is sorer than it should be.",
+    why: [
+      "It is the right test in the wrong order. If tooth 9 is tapped first, she doesn't yet know what a normal tooth feels like.",
+      'Tooth 10 already failed to respond twice. Cold tests the pulp and would not bring back pain from biting.',
+      'Correct. Tapping can bring back a bite pain, and a sound tooth first gives her a normal to compare with.',
+      'Numbing hides the response the dentist still needs to test.'],
+    cue: 'Match the test to what sets the pain off, and start on a sound tooth.',
+    refs: ['EN-23', 'EN-9', 'EN-22'], cc: 'CC2', cc2: ['CC10'], fk: 'FK1', cog: 2, diff: 2, concept: 'reproduce-chief-complaint', sec: 'endo-tests' },
+
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0202', case: 'c-endo-0009', phase: 'plan',
+    stem: 'Look at how far the dark area on the image spreads. What should the dentist conclude about teeth 8 and 9?',
+    choices: [
+      "It reaches tooth 9's root: leave that pulp alone and retest it later.",
+      'It reaches neither tooth: retest both only because of the fall.',
+      'It reaches both roots: leave both pulps alone and retest them later.',
+      "It surrounds tooth 9's root end: doubt its cold test and start a root canal."],
+    answer: 0,
+    ex: "The dark area lies against tooth 10's root and spreads across to the near side of tooth 9's root. Tooth 9 responds normally to cold, so its pulp is most likely alive and should be left alone. Because the area touches its root and she had a fall, test it again at later visits. Tooth 8 is rechecked too, but only because of the fall. A root canal is tempting because she points to tooth 9 and dark bone lies beside it, but that alone doesn't show a dead pulp.",
+    why: [
+      "Correct. The dark area lies against tooth 9's root, but that tooth responds normally, so it needs retesting rather than treatment.",
+      "The dark area crosses the bone between teeth 9 and 10 and lies against the side of tooth 9's root.",
+      "The bone between teeth 8 and 9 looks normal, so nothing here shows the dark area reaching tooth 8.",
+      "The dark area lies along one side of tooth 9's root, and that tooth responds to cold. Treating it would remove a pulp that is most likely alive."],
+    cue: 'See which roots the dark area reaches, then check each tooth against its cold test.',
+    refs: ['EN-121', 'EN-24', 'EN-34', 'EN-82'], cc: 'CC7', fk: 'FK6', cog: 3, diff: 3, concept: 'lucency-beside-vital-tooth', sec: 'endo-apical-dx' },
+
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0203', case: 'c-endo-0009', phase: 'dx',
+    stem: 'Which reading of tooth 10 on the image best explains why it does not respond to cold?',
+    choices: [
+      'The canal has filled in: the fall set off hard tissue growth.',
+      'The inside looks normal: the fall cut off the blood supply.',
+      'The canal balloons out: an inflamed pulp dissolved its wall.',
+      'A white-edged fold runs into the root: bacteria had a way in.'],
+    answer: 3,
+    ex: "A white-edged fold runs from the crown up into the root. This is dens invaginatus, a tooth that folded in on itself as it formed. Bacteria can pass through gaps in the enamel lining of a fold like this, so the pulp can die with no cavity. The fall is the tempting explanation, and a tooth can lose its response for a while after an injury. But the image shows a path for bacteria that was there before she fell. The large dark area around the root end also argues against a tooth that is only slow to respond after an injury.",
+    why: [
+      'A canal can fill in after an injury, and the tooth may then stop responding. Here the canal is still wide and dark above the fold.',
+      'A fall can kill a pulp and leave the inside of the tooth looking normal. This tooth has a white-edged shape inside it.',
+      'Internal resorption makes the canal balloon into a smooth dark oval. This shape has a white edge that can be followed up from the crown.',
+      'Correct. The infolded enamel gives bacteria a path to the pulp without a cavity.'],
+    cue: 'No cavity and no response: look inside the crown for another way in.',
+    refs: ['EN-121', 'EN-122', 'EN-81', 'EN-82', 'EN-26'], cc: 'CC4', fk: 'FK7', cog: 3, diff: 3, concept: 'infolded-tooth-necrosis', sec: 'endo-pulpal-dx' },
+
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0204', case: 'c-endo-0009', phase: 'plan',
+    stem: 'The dentist does root canals in front teeth and has made her comfortable for today. Look at the whole root of tooth 10. What is the best plan, and why?',
+    choices: [
+      'Treat it here: the canal is single and the root end is closed.',
+      'Refer her: the root end is wide open, so a standard filling will not seal.',
+      'Refer her: the root bends sharply near its end, so files could go off course.',
+      'Wait and recheck: the root end is open and will close as she grows.'],
+    answer: 1,
+    ex: "The root end is wide open, so there is nothing to hold a standard root filling in place. The fold inside also makes the canal complex. The usual options for a tooth like this, an apical plug or a revitalization procedure, are beyond a routine root canal. Waiting is tempting because roots are still finishing at age 10, but a root stops growing once its pulp has died.",
+    why: [
+      'The root end is wide open, and the fold inside means this is not one simple canal.',
+      'Correct. An open root end needs a different procedure, so refer her now that she is comfortable.',
+      'The root is short and fairly straight. The open end and the fold inside are what make it hard to treat.',
+      'The tooth has not responded to cold and has a large dark area. A dead pulp cannot finish the root.'],
+    cue: 'Check the root end before you decide whether you can treat the tooth.',
+    refs: ['EN-121', 'EN-123', 'EN-102'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'open-apex-referral', sec: 'endo-planning' },
 ];
 
 const cases = [
@@ -2277,6 +2345,14 @@ const cases = [
         'Periapical radiograph: caries reaching the pulp; normal apical PDL space and lamina dura; mature roots with closed apices',
         'Tooth 19: restorable once the caries is removed'] },
     stim: [], items: ["b-endo-0132", "b-endo-0133", "b-endo-0176", "b-endo-0177", "b-endo-0136"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 2 } },
+
+  { id: 'c-endo-0009', units: ['endo'],
+    box: { patient: 'Female, 10 years old; her mother is with her', cc: '"My big front tooth hurts." (5 days)',
+      hx: ['Mild asthma; albuterol inhaler as needed', 'No known drug allergies', 'Fell off her bike two years ago; tooth 10 was loose for two weeks and she saw no dentist', 'Plays the recorder at school'],
+      findings: ['BP 102/64, pulse 82, temperature 98.4 F', 'She points to tooth 9',
+        'Teeth 8, 9 and 10: no cavities, fillings or cracks; probing depths 2-3 mm', 'The gum above the upper left front teeth is sore to touch; no swelling',
+        'Teeth 7, 8 and 9 respond normally to cold; tooth 10 gives no response, tested twice', 'Tooth 10 looks slightly darker than tooth 9'] },
+    stim: ['img-endo-0001'], items: ['b-endo-0201', 'b-endo-0202', 'b-endo-0203', 'b-endo-0204'], beats: {}, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } },
 ];
 
 module.exports = { items, cases };

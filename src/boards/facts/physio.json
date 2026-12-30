@@ -2341,7 +2341,8 @@
    ],
    "status": "verified",
    "units": [
-    "physio"
+    "physio",
+    "rad"
    ],
    "recorded": "2026-12-18"
   },

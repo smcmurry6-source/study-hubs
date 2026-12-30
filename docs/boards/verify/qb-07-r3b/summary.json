@@ -1,0 +1,182 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The parent asks for both teeth to be removed. Key B answers only for tooth K, so a student may read it as agreeing to remove tooth T now. Only the explanation says T can usually be left to fall out.",
+          "suggestion": "Optional: in the B why line, add 'Tooth T can usually be left to fall out as its premolar develops.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Only a thin strip of tooth 8's root is on the image. The bone between teeth 8 and 9 does look normal, so the key holds, but 'the dark area doesn't reach it' rests on that bone rather than on seeing the whole root of tooth 8.",
+          "suggestion": "Optional: in the A why line, say 'Only the edge of tooth 8 shows, but the bone between teeth 8 and 9 looks normal, so the dark area stops short of it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Key A says the fold 'runs down inside' and the explanation says 'from the crown down inside the root'. This is an upper tooth, so on the image the fold runs up from the crown into the root. A student who follows 'down' literally looks toward the biting edge.",
+          "suggestion": "Change A to 'A white-edged fold runs from the crown into the root: bacteria had a way in.' and the explanation to 'runs from the crown up into the root'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The long pale band over the dark area is the one feature a student could take for option A's extra tooth. The explanation names it as the nasal septum, but the A why line says only 'This area is dark' and doesn't deal with the band.",
+          "suggestion": "In the A why line, add 'The long pale band over it is the nasal septum, which has no crown or root shape.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0195",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The printed limit says to give painless swelling on both sides. The stem says only that the jaw 'looks fuller', so the two-sided pattern has to come from the image alone. On the left of the image the change is subtle: even enlarged with the contrast raised, there is a vague dark area behind the tilted molar that is easy to take for the airway or normal ramus. At phone size many students will see disease only on the right of the image.",
+          "suggestion": "Put the finding in the stem: 'A parent thinks both sides of a 7-year-old's lower jaw look fuller than a year ago.' Students still have to read dark and divided against hazy, single-chamber or midline. If that makes B too easy, drop 'on one side only' from B."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Key C ('Divided dark areas on both sides'), the explanation and the D why line ('several compartments on both sides') say thin walls can be seen on both sides. They are clear only on the right of the image; none can be made out with confidence on the left. The explanation half admits this, so it disagrees with the key's own wording.",
+          "suggestion": "Change C to 'Dark areas on both sides, with thin dividing walls: refer to confirm the cause, then monitor'. In the explanation and the D why line, say the areas are on both sides and the dividing walls show on the right of the image."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The D why line says 'the roots lean apart, so the area is expanding' as a certainty from one image. The cited record (RXD-17) says displacement 'generally' points to slow growth.",
+          "suggestion": "Change to 'Here the roots lean apart, which points to an area that is expanding.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

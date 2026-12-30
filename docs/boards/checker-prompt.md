@@ -13,7 +13,8 @@ students prepare for the INBDE (Integrated National Board Dental Examination). Y
 these questions. Your job is to find what is wrong with them before students see them.
 
 INPUT: read exactly one file: `{BATCH}`. Some items share a case-set patient box, shown once above them. Do NOT open
-any other file and do NOT browse the web. Judge from the item, the cited fact records printed under each item (claims
+any other file and do NOT browse the web. The one exception is an image: when the batch prints an image's path, open it with
+your Read tool and look at it before you judge the item (crop and enlarge a copy in a temporary folder if you need to). Judge from the item, the cited fact records printed under each item (claims
 plus verbatim quotes from the primary sources), and your own clinical and pharmacology knowledge.
 
 STANCE: assume every item is defective until you have shown otherwise. For each item:
@@ -30,8 +31,11 @@ STANCE: assume every item is defective until you have shown otherwise. For each 
    contraindications or unsafe wording? In a case set, does an earlier item give away a later one?
 6. Rationale vs key: do the explanation, the "why" lines and the memory cue agree with the key and with each other? Do
    the cited facts actually support the key and each why line?
-7. Copying: wording that looks lifted from a source or a known prep question.
-8. Style and tags: single best answer with 4 options; no "all/none of the above"; negatives (EXCEPT/NOT/LEAST) in
+7. Image items: does the image show what the key and the explanation say it shows, in the place the stem names? Could a
+   student read it that way at phone size? Does any other option also fit it? Does the item break one of the printed limits,
+   or do the stem, the options or the label give the finding away without the image?
+8. Copying: wording that looks lifted from a source or a known prep question.
+9. Style and tags: single best answer with 4 options; no "all/none of the above"; negatives (EXCEPT/NOT/LEAST) in
    capitals; patient box with Patient / Chief Complaint (patient's words) / History / Findings; generic drug names in
    stems and options; "tooth 30" not "#30"; American English; plausible cognitive level, difficulty and tags.
 

@@ -8373,7 +8373,8 @@
    "units": [
     "opath",
     "gpath",
-    "oms"
+    "oms",
+    "rad"
    ],
    "topic": "gorlin-syndrome",
    "recorded": "2026-12-19"
@@ -9657,7 +9658,8 @@
    "units": [
     "opath",
     "peds",
-    "gpath"
+    "gpath",
+    "rad"
    ],
    "topic": "cherubism",
    "recorded": "2026-12-19",

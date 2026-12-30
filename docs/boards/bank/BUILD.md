@@ -50,7 +50,7 @@ taken out, today's outline, and the best questions we can write.
 |---|---|---:|
 | 1. Make room, finish the drafts | QB-02, QB-03 | 1,748 |
 | 2. Choose the content | QB-04, QB-05, QB-06 | 1,731 |
-| 3. Pilot | QB-07 | about 1,745 |
+| 3. Pilot | QB-07 | 1,745 |
 | 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,880 |
 | 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,090 |
 | 6. **Checkpoint at 2,000** | QB-28 | |
@@ -59,8 +59,8 @@ taken out, today's outline, and the best questions we can write.
 | 9. Each year, and after launch | QB-27 | |
 
 **What it takes.** 752 new questions is about 75 writing batches. Expect rework: of the 547 second questions, 219 passed
-their first check, and 33 never passed. No one has measured what a batch costs yet, so QB-07 does, and the report turns that into
-5-hour usage windows for the rest before step 4 starts.
+their first check, and 33 never passed. [The pilot](reports/QB-07.md#what-a-batch-costs) measured one:
+about 17% of a 5-hour window, so about 13 to 19 windows for the rest, or 1.5 to 2.2 weekly allowances. Each report adds its row there.
 
 ## Part 1 · Make room and finish what is drafted
 
@@ -127,12 +127,14 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   and records rejected or blocked assets and safe replacements.
   *December 30, 2026.* [The report](reports/QB-06.md): only 4 of the 27 questions that show an image need it. 18 checked images are saved, 17 for
   radiology and one for case A, with 9 spares. 44 image slots are still open, each with an owner. Next is QB-07.
-- [ ] **QB-07 · Pilot.** Start from the [images saved for it](reports/QB-06.md#for-the-pilot). One batch of ten from QB-19 (images) and case A from QB-23, taken through the whole of
+- [x] **QB-07 · Pilot.** Start from the [images saved for it](reports/QB-06.md#for-the-pilot). One batch of ten from QB-19 (images) and case A from QB-23, taken through the whole of
   [REVIEW](REVIEW.md), the batch audit included. Test them in study, a timed block and Crown Harbor.
   **Ask Sam for a dentist or faculty member to read these 14** before the big batches copy their habits. If no one is
   available, say so and carry on.
   *Done when* the review trail, phone and desktop views, bytes per question and usage per batch are recorded, the time for
   the rest is worked out from them, and process fixes are in REVIEW. Credit the results to their parent rows once.
+  *December 30, 2026.* [The report](reports/QB-07.md): 14 published, 1,745 in all, and every one that reads an image needs it. A batch took about 17% of a 5-hour window.
+  QB-19 is credited with ten and QB-23 with case A. A dentist's read of the 14 is still open. Next is QB-19-02.
 
 ## Part 3 · Images and cases first
 
@@ -144,11 +146,13 @@ and move answers off the middle of its number scales.
 
 - [ ] **QB-19 · Radiology (+57).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
   caries, bone and lesions, then the next imaging decision. 17 images are saved and [9 are still to find](reports/QB-06.md#still-missing). Include laser caries detection (3.3) and quality checks (CC55).
+  *December 30, 2026 (QB-19-01, the pilot).* [Ten added](reports/QB-07.md), all needing their image: 62 of 109 standalones. **Next: QB-19-02**, [from here](reports/QB-07.md#for-the-next-session-qb-19-02).
 - [ ] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
   4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.
+  *December 30, 2026 (the pilot).* Case A is done: [`c-endo-0009`](reports/QB-07.md), four questions. Seven cases to go, starting with B.
 - [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
