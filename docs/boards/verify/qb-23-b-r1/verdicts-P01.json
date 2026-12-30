@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option C is partly true in this very case. The pharmacy's list has no warfarin, so a clearly raised INR would show that the list is missing a drug she takes. The INR therefore answers C in one direction, by the same reasoning that makes A right. The why line ('It cannot show what else is missing') does not deal with this. A is still the best answer, because it is the direct reading and C is an inference from it, but a careful student can argue for C.",
+    "suggestion": "Replace C with something the INR cannot speak to at all, such as 'Whether her kidneys are clearing apixaban normally', with a matching why line. If C stays, reword its why: 'A raised INR would suggest warfarin is missing from the list. No INR result could show that the list is complete.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option B's tail, 'whichever list is right', makes it an overclaim that can be rejected without knowing about apixaban.",
+    "suggestion": "Shorten B to 'Whether the extraction is safe to do today'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation covers only a raised INR. The cited record (AC-7) adds that a raised INR points to warfarin but does not prove it, because liver disease and other drugs raise it too. The hedge 'suggest' is there, but the reason for it is not.",
+    "suggestion": "Add a short clause: 'Liver disease and some other drugs can raise it too.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says of lisinopril that 'its mouth reaction is a white, lacy or sore patch', as if that were the only one. The best-known mouth reaction to an ACE inhibitor is angioedema: swelling of the lips, tongue or face that can threaten the airway. It is also the real reason a student would pick A for an image of swollen tissue, and the reason the stem says the change 'came on slowly'. The explanation never uses that clue, and option A's why line leaves angioedema out as well.",
+    "suggestion": "Say it in the explanation and in A's why: 'ACE inhibitors can cause sudden swelling of the lips, tongue or face (angioedema), and sometimes white or sore patches (lichenoid reactions). They do not make the gums grow slowly.' Add a cited fact for angioedema (lisinopril label)."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "'The brown front tooth is old decay' is stated as fact, but nothing in the item supports it. The image source describes only the gum overgrowth, and the image description says only 'a rough brown surface'. Enlarged, the upper front tooth shows patchy brown, rough enamel that could equally be stain, a developmental enamel defect or a worn restoration. A photo alone cannot settle it.",
+    "suggestion": "Change to 'The rough brown front tooth is a separate finding and does not point to any of these drugs', or delete the sentence."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'She keeps taking amlodipine until the prescriber decides' assumes that she takes it. In the box she says her card is right, and amlodipine is not on her card. The explanation also misses the case's point: the gums are a clue that the pharmacy's list is at least partly right.",
+    "suggestion": "Add: 'The gums suggest she has been taking it, even though it is not on her card, so ask her. If she is, she keeps taking it until the prescriber decides.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The quoted letter never tells the clinic the most important fact in this case: her card lists warfarin, the pharmacy lists apixaban, and she could be taking both. 'Which blood thinner should she take' only hints at it, and the explanation does not mention it. A student who uses this as a model consult learns to leave it out. The key is unaffected.",
+    "suggestion": "Have the stem say that the dentist sends the clinic both drug lists (for example, 'The dentist sends the clot clinic both drug lists and asks: ...')."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and A's why say that one simple extraction usually does not call for a pause. The cited record (AC-9) limits that to a patient on one anticoagulant at its usual dose, and at this point nobody knows whether that is true of her.",
+    "suggestion": "Add the condition: 'in a patient who takes one blood thinner at its usual dose'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The tooth can wait' leaves a patient who has had two weeks of pain on chewing with no plan. While she may be on two anticoagulants, the usual reflex of ibuprofen or another NSAID would add to the bleeding risk.",
+    "suggestion": "Add one sentence: 'Meanwhile, manage the pain without an NSAID, for example with acetaminophen if she has no reason to avoid it.' Cite a fact for it."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and C's why say the pharmacy 'has been filling' or 'fills' apixaban. The box says only that apixaban is on the pharmacy's list, and gives no fill dates.",
+    "suggestion": "Either add a fill date to the box ('apixaban, filled 4 weeks ago') or write 'apixaban is on the pharmacy's list'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Her INR is 2.4' does not say when it was measured. The reasoning depends on the result being from today, five weeks after the switch was ordered.",
+    "suggestion": "Write 'Her INR at the chair today is 2.4.'"
+   }
+  ]
+ }
+]
