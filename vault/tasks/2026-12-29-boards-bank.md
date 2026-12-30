@@ -31,7 +31,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-02. [Tested size solution](../../docs/boards/bank/reports/QB-02.md) and growth estimate through 2,500 questions (#783).
 - [x] QB-03. The 39 waiting questions published and the 32 that did not pass resolved: 31 fixed, one dropped ([report](../../docs/boards/bank/reports/QB-03.md)).
 - [x] QB-04. The [topic map](../../docs/boards/bank/reports/QB-04.md): 1,804 decisions, 674 of them not tested yet.
-- [ ] QB-05–07. Audit leftovers, image inventory, verified pilot with its cost measured.
+- [x] QB-05. The [audit's leftovers](../../docs/boards/bank/reports/QB-05.md): 61 questions reworded, 461 tags corrected, each leftover fixed or owned.
+- [ ] QB-06–07. Image inventory, verified pilot with its cost measured.
 - [ ] QB-19, QB-20, QB-23, QB-24. Images and cases.
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [ ] QB-28. The quality checkpoint at 2,000.
@@ -39,7 +40,10 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
-- [ ] Sam's call: may an agent remove or merge any of the [85 near-repeats](../../docs/boards/bank/reports/QB-04-notes.md)? Until then they are only reworded.
+- [ ] Sam's call: the [near-repeats](../../docs/boards/bank/reports/QB-05.md#waiting-on-sam). The agent recommends removing none and rewording the 18 closest pairs
+  as each unit is next written. None is removed or merged without Sam's OK.
+- [ ] Sam's call: [fixed-order choices](../../docs/boards/bank/reports/QB-05.md#waiting-on-sam). The agent recommends leaving the order alone and moving answers by
+  changing a wrong number.
 - [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): a dentist or faculty reader. (The size limit is settled:
   2.2 MB, 2026-12-29.)
 - [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
@@ -57,6 +61,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code finished the drafts in [#784](https://github.com/smcmurry6-source/study-hubs/pull/784) ([report](../../docs/boards/bank/reports/QB-03.md)): 70 more published, 1,748 in all. Next is QB-04.
 - 2026-12-30. Claude Code built the topic map in [#786](https://github.com/smcmurry6-source/study-hubs/pull/786) ([report](../../docs/boards/bank/reports/QB-04.md)) and moved 31 planned
   additions out of general pathology. Next is QB-05.
+- 2026-12-30. Claude Code closed the audit's leftovers in [#787](https://github.com/smcmurry6-source/study-hubs/pull/787) ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
 
 ## Outcome
 

@@ -1,0 +1,56 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Each distractor carries its own disqualifier ('one long visit with all the equipment', 'every visit', 'to get past the noise'), and the key repeats the assistant from the box, so the item is easier than its difficulty 2 tag.",
+    "suggestion": "Soften them, e.g. B 'Clean and examine without suction until he is older' and D 'Use nitrous oxide at the next visit', or tag it difficulty 1."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'The team uses short phrases with him' has no bearing on choosing among the options.",
+    "suggestion": "Delete the sentence."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The BEH-13 claim covers the 'show' step, but the printed quotes cover only 'tell', 'do' and the objective. The step being tested has no verbatim support in the record.",
+    "suggestion": "Add AAPD's sentence on demonstrating the visual, auditory, olfactory and tactile aspects to BEH-13's quotes."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "All four options begin 'Pause, acknowledge him, and', which adds reading and gives away the first half of the stop-signal response.",
+    "suggestion": "Move it to the stem ('The dentist pauses and acknowledges him. What comes next?') and keep only the differing actions as options."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says resin may hold better in a dry field but does not say that glass ionomer is more likely to be lost, so the follow-up the choice requires is missing.",
+    "suggestion": "Add 'Glass ionomer is lost more often, so check it at recall and reseal if needed.'"
+   }
+  ]
+ }
+]

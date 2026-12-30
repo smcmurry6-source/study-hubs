@@ -1,0 +1,75 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0116",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0117",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks for plural \"structures\" and \"sources\", but the keyed answer (B) and option C each name one structure. The plural nudges students toward A or D for a grammatical reason, not a clinical one.",
+          "suggestion": "Use number-neutral wording: \"which left-sided structure or structures are best supported as the source of her complaint?\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0118",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says \"The most tempting wrong answer reshapes her teeth.\" That is an unsupported claim about how students answer, and it teaches nothing beyond the why line for D.",
+          "suggestion": "Replace the sentence with the clinical point: \"Reshaping teeth is irreversible, and nothing in her record points to the bite as the cause.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Soft food with less gum chewing addresses her long daily habit\" credits both measures with addressing the habit. Only cutting down gum does that; softer food lowers the load on the sore muscle.",
+          "suggestion": "Say \"Less gum chewing addresses her daily habit, and softer food reduces the work of the sore muscle.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0119",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

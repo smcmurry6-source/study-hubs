@@ -1387,7 +1387,7 @@
    ],
    "recorded": "2026-12-16",
    "id": "PXB-2",
-   "claim": "First-line management of post-extraction bleeding is pressure: the patient bites firmly on a rolled gauze or cotton swab, moistened with saline or water, over the socket for 20 minutes. Once it stops: avoid alcohol, smoking and exercise for 24 hours, keep the head raised and don't disturb the clot.",
+   "claim": "First-line management of post-extraction bleeding is pressure: the patient bites firmly on a rolled gauze or cotton swab, moistened with saline or water, over the socket for 20 minutes. Once it stops: avoid alcohol, smoking and exercise for 24 hours, keep the head raised and don't disturb the clot. If bleeding fails to stop or restarts, a patient who takes no anticoagulant or antiplatelet drug repeats the pressure once before seeking emergency care. A patient who takes one seeks emergency care if the first round of pressure fails or the bleeding restarts.",
    "conditions": "SDCEP (Scotland). A patient not on anticoagulant or antiplatelet drugs may repeat the pressure once before seeking emergency care; a patient on them seeks emergency care if bleeding fails to stop or restarts. Anticoagulant policy is AC-*.",
    "cites": [
     {
@@ -1404,13 +1404,26 @@
      "src": "sdcep-adp-peh",
      "loc": "Initial management",
      "quote": "advise the patient to avoid drinking alcohol, smoking or exercising for 24 hours, to keep their head raised if possible and to avoid disturbing the blood clot"
+    },
+    {
+     "src": "sdcep-adp-peh",
+     "loc": "Initial management",
+     "quote": "For patients who are not taking anticoagulant or antiplatelet medication, advise the patient that if the bleeding fails to stop or restarts, to repeat pressure once more, and if that fails to control the bleeding, to seek emergency care"
+    },
+    {
+     "src": "sdcep-adp-peh",
+     "loc": "Initial management",
+     "quote": "advise the patient that if the bleeding fails to stop or restarts, to seek emergency care"
     }
    ],
    "see": [
     "PXB-3",
     "AC-5"
    ],
-   "topic": "post-extraction-bleeding-pressure"
+   "topic": "post-extraction-bleeding-pressure",
+   "errata": [
+    "2026-12-30: what to do when bleeding restarts, with and without an anticoagulant or antiplatelet drug, moved into the claim with its quotes."
+   ]
   },
   {
    "status": "partial",
@@ -4026,6 +4039,16 @@
      "src": "omfs-clin-52",
      "loc": "Clinical features",
      "quote": "Visible step deformity in cases with displacement of fractured segments"
+    },
+    {
+     "src": "panesar-mandible-2021",
+     "loc": "Initial Assessment - Physical Examination",
+     "quote": "Premature posterior contacts between the maxillary and mandibular dentition can result from bilateral mandible fractures of the angles or ramus-condyle units"
+    },
+    {
+     "src": "panesar-mandible-2021",
+     "loc": "Initial Assessment - Physical Examination",
+     "quote": "Anterior open bites may be the result of bilateral fractures involving the condyles with posterior shortening of the rami"
     }
    ],
    "see": [
@@ -4036,7 +4059,10 @@
     "oms"
    ],
    "topic": "mandible-fracture",
-   "recorded": "2026-12-16"
+   "recorded": "2026-12-16",
+   "errata": [
+    "2026-12-30: quotes added for the premature posterior contacts and the anterior open bite."
+   ]
   },
   {
    "id": "MFX-7",

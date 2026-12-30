@@ -1,0 +1,85 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "RXS-3 and RXS-10 (general ALARA, patient positioning) do not bear on the key, and no cited fact says that collimation leaves the needed exposure time unchanged, which is why B is wrong.",
+    "suggestion": "Drop RXS-10 and add a fact supporting collimation as independent of exposure time."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three of the four options begin 'Roots spread apart', which hints that the parallel-roots option is wrong before the image is read.",
+    "suggestion": "Give one more option non-diverging roots, or accept as is, since the image still decides among A, B and D."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "No cited fact links past trauma to pulp necrosis, although the explanation uses the injury as evidence of a pulpal source.",
+    "suggestion": "Add a fact on pulp necrosis after dental trauma."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A US board item is keyed to a European guideline; students are more likely to be taught the AAE/AAOMR position on cone-beam CT.",
+    "suggestion": "Cite the AAE/AAOMR statement as well if a fact record exists; the key would not change."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options in this item and R06 end in periods; options in the rest of the set do not.",
+    "suggestion": "Remove the periods from the options."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue ('Identify the component first...') does not state the answer.",
+    "suggestion": "Use: 'Heat-tolerant holder: clean it, then heat-sterilize it.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item does not use the shared patient at all, so it does not belong to the case.",
+    "suggestion": "Make it a stand-alone item or tie the stem to his radiographs."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options end in periods, unlike R02-R04.",
+    "suggestion": "Remove the periods from the options."
+   }
+  ]
+ }
+]

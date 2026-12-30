@@ -1,0 +1,29 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "Why C says the dark area lies 'between and around' the root tips. On the image the lucency is clearly seen between the two roots, but trabecular bone is still visible beside the outer surface of the more tilted central incisor, so 'around' is hard for a student to confirm.", "suggestion": "Say 'one broad dark area lies between them and reaches the root tips'."},
+  {"check": "ambiguity", "severity": "low", "detail": "The lucency is mid-gray, not black, and a horizontal change in density crosses the roots at mid-length. A student may mistake that band for the lesion border, and the explanation does not say how to recognize the lesion.", "suggestion": "Add to the explanation that the bony trabecular pattern visible between the roots near the crest disappears toward the apices."},
+  {"check": "giveaway", "severity": "low", "detail": "Three of four options begin 'Roots spread apart' and three name a radiolucency, so C is the option sharing the most features with the others.", "suggestion": "Optional: make B 'Parallel roots around a broad radiolucency' or vary another option to balance the features."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "The key depends on the apical radiolucency, which is neither in the box nor named in the stem ('the findings at the mandibular central incisor apices'). It works only if the radiograph is displayed with this item too.", "suggestion": "Make sure the image shows with R02, and word the stem 'best accounts for the radiographic and clinical findings at the mandibular central incisor apices?'"},
+  {"check": "citation", "severity": "low", "detail": "No cited fact links remote trauma to later pulp necrosis, although the explanation and why C use the injury history as evidence for a pulpal source. The statement is clinically correct.", "suggestion": "Add a fact record on pulp necrosis after dental trauma."}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The key D is the longest option and the only one that describes two internal features plus a rim.", "suggestion": "Shorten D to 'Normal responses and mixed opacities with a lucent rim'."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "Why B says repositioning the receptor 'would provide the needed coverage'. The lesion is broad and its lower extent is unknown, so another periapical view may still miss the border.", "suggestion": "Write 'repositioning the receptor, or taking an occlusal or panoramic view, could show the border at lower exposure'."},
+  {"check": "giveaway", "severity": "low", "detail": "'First periapical view' in B and 'only periapical view taken so far' in D signal that simpler imaging is untried, while A alone says simpler views were already taken.", "suggestion": "Optional: trim D to 'A root tip overlaps the lesion on the single periapical view'."},
+  {"check": "ambiguity", "severity": "low", "detail": "'The source' in A is not defined in the option (source of the lesion: pulpal or nonpulpal).", "suggestion": "Write 'The cause of the lesion stays uncertain after angled periapical views, affecting treatment.'"}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The stem says 'heat-tolerant' and C is the only option that uses heat, so word association helps. The qualifier is needed for a single best answer, so it should stay.", "suggestion": "Give one distractor heat as well, for example replace B with 'Clean it now and autoclave it at the end of the day'."},
+  {"check": "rationale", "severity": "low", "detail": "The explanation gives the rule but never names the holder as a semicritical item (contacts mucous membrane), the category that drives the CDC requirement.", "suggestion": "Add 'It is a semicritical item: it touches mucous membranes'."},
+  {"check": "style", "severity": "low", "detail": "The question does not use the patient in the box at all, so it adds little as a case-set item.", "suggestion": "Acceptable as is; consider running it as a stand-alone item."}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "D links 6 degrees with a risk of undercuts, but the cited record gives 6 degrees as the theoretical optimum and puts the undercut risk below 6 degrees. Why D corrects only the arithmetic, so a student could leave believing 6 degrees is undercut-prone.", "suggestion": "Add to why D: 'About 6 degrees is the theoretical optimum; undercut risk rises below it.'"},
+  {"check": "style", "severity": "low", "detail": "The batch prints this item under the case-set box of a 33-year-old with a lower incisor lesion, but it concerns a crown preparation on tooth 30 and has no connection to that patient.", "suggestion": "Confirm that it ships as a stand-alone item, without the patient box."},
+  {"check": "giveaway", "severity": "low", "detail": "24 degrees appears in two options and 12 and 6 in one each, which points toward 24.", "suggestion": "Optional: no change is needed, because the direction of the retention effect must still be known."}
+ ]}
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Option D is an umbrella answer. 'His latest blood counts and clinical status' contains the ANC from B and the platelet count from C, while A, B and C each visibly omit something. A test-wise student can pick D as the broadest option without knowing the ADA advice.",
+        "suggestion": "Make the options the same scope so none contains another. For example, rewrite B and C as competing strategies ('His 3-day-old counts, checked against a fixed published cutoff'; 'His latest platelet count alone, as he has no fever') and keep D as 'Updated platelet count and ANC, reviewed with his overall health'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Latest' in C and D can be read as the 3-day-old counts already in the box, so it is unclear whether the key means those or a new draw.",
+        "suggestion": "Use 'updated' or 'repeat' counts in the options."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The next item in the set opens with 'Oncology repeats his counts 24 hours before the planned extraction', which points back to this key if both items are visible together.",
+        "suggestion": "Reveal the set's items one at a time, or keep this item first and locked before the next one shows."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The key rests on recalling numeric cutoffs from an archived guide, right after R01 teaches that no single threshold is accepted. The stem names the source and says it is archived, so the key is sound, but the memory cue gives the numbers with no such caution.",
+        "suggestion": "Add to the memory cue that the guide is archived and other sources differ."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Cutoffs for going ahead' is slightly firmer than the guide, which for a low ANC says postpone or consider prophylactic antibiotics.",
+        "suggestion": "Say 'falls below that guide's cutoff for postponing (or, for the ANC, considering antibiotics)', or simply 'falls below that guide's cutoff'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Neither result' and 'Both results' work much like none/all of the above.",
+        "suggestion": "Acceptable for a two-value comparison; no change required."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation argues only from the kidneys. This patient also has thrombocytopenia (68,000, then 82,000/mm³), and NSAIDs impair platelet function, an independent reason to avoid A, B and C after an extraction. The stem limits the question to kidney disease, so the key is unaffected, but the safety point is missing.",
+        "suggestion": "Add one cited sentence: NSAIDs also impair platelet function, a second reason to avoid them with his low platelets."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Acetaminophen can mask a fever, which matters in a patient on myelosuppressive chemotherapy with an ANC of 900/mm³. This is not mentioned.",
+        "suggestion": "Add a cited note to check his temperature before doses and call oncology about any fever."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only option without an NSAID, so knowing 'no NSAIDs in CKD' answers the item without weighing dose or duration.",
+        "suggestion": "Optional: replace C with a non-NSAID distractor that is wrong for a clear, cited reason."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C corrects the anatomy but does not say that a course near the first molar would not explain risk at tooth 32, which is what the stem asks.",
+        "suggestion": "Add that the risk at tooth 32 comes from the nerve's position beside the third molar itself."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box is decorative. The complaint, retainer, allergies and bleeding site play no part in the answer, and the research sample is a contrived link to basic science.",
+        "suggestion": "Drop the box and ask it as a stand-alone item, or make the link to gingival inflammation matter."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'These molecules' is defined only in the last line of the box.",
+        "suggestion": "Name them in the stem: 'Which statement about oxygen free radicals is NOT accurate?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option about structure; A, B and D are all about biological effects, so it stands out.",
+        "suggestion": "Add a second structural option, such as 'They are unstable and highly reactive', in place of B or D."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is recall of a definition, but it is tagged cognitive level 2 and difficulty 2.",
+        "suggestion": "Tag it cognitive level 1, difficulty 1."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Both facts rest on one nursing nutrition textbook chapter on lung health, a weak source for free radical chemistry.",
+        "suggestion": "Add a biochemistry or pathology source."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "D is not ruled out. A deep composite can insulate the pulp and give a false-negative cold test, and in that still-vital pulp the C fibers would also be intact, so entering the deeper pulp would cause the same dull ache. The rebuttal ('intact A-delta fibers would give brief, sharp pain') compares the wrong things, because nothing in the box says whether drilling through dentin or entering the superficial pulp caused sharp pain.",
+        "suggestion": "Add a finding that shows A-delta loss, such as 'Without anesthetic, drilling through dentin caused no pain; entering the deeper pulp evoked an intense dull ache'. Then base the rebuttal of D on the painless dentin drilling."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The box does not say whether a local anesthetic was given before access. Pain during access depends on it: with an anesthetic, incomplete block is a competing explanation, and without one the absence of earlier sharp pain is the key clue.",
+        "suggestion": "State the anesthetic status in Current Findings."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C has some support in the box: the tooth is percussion-tender, so pressure during access could hurt inflamed periapical tissue. Its why line only restates the key.",
+        "suggestion": "Say the pain arises when an instrument touches tissue in the pulp chamber, away from the apex, and use that in the why line for C."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C says plain soap is acceptable 'after a routine exam' but not that this holds when blood is visible, which is the misconception the option tests.",
+        "suggestion": "Write: 'Washing is right, but CDC accepts plain or antimicrobial soap even when blood is visible.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem does not say the skin on her wrist is intact. Blood on nonintact skin would also need exposure follow-up.",
+        "suggestion": "Add 'on the intact skin of her wrist'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "D is partly defensible as named. Widely used local anesthesia texts use 'anterior superior alveolar nerve block' for the infraorbital block, which often also numbs the premolars and the mesiobuccal root of the first molar. A student taught that naming can argue that D covers both teeth. The why line relies on one review's narrower definition ('its listed coverage') without saying so.",
+        "suggestion": "Reword D so that it can only mean the narrow injection, such as 'Infiltration above the maxillary canine', and state its coverage directly in the why line."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B, an inferior alveolar block for maxillary teeth, is not plausible and leaves three working options.",
+        "suggestion": "Replace B with a maxillary injection that gives no pulpal anesthesia, such as a greater palatine block."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Its listed coverage' in the why line for D does not say where it is listed.",
+        "suggestion": "Write 'This injection numbs the canine to the midline'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase tag is blank ('-') although the item is about treatment.",
+        "suggestion": "Set a phase, or confirm that a blank is intended."
+      }
+    ]
+  }
+]

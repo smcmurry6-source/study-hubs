@@ -1,0 +1,145 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A test-wise student can pick D without the content. All three distractors carry a restricting word (A 'one', B 'alone', C 'alone'). D is the only inclusive option, the only one that mentions oncology, and slightly the longest. The box line 'Oncology team available for consultation' points straight at it. B and C are also mirror images, so they fall together.",
+    "suggestion": "Put the oncology team in at least one distractor and drop a mirrored 'alone' option, e.g. B 'A platelet and ANC minimum that oncology applies to every patient' and C 'His blood counts from before chemotherapy, confirmed with oncology'. Shorten D to 'His current counts and overall health, reviewed with oncology', and cut the availability line from the box."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 is generous: the item asks for one ADA recommendation, and the actual values (68,000 and 1,200) are not needed to answer.",
+    "suggestion": "Tag cognitive level 2, or make the stem use the values."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The item keys recall of cutoffs from a guide marked archived. The stem and explanation say so and note that other sources differ, but the memory cue gives 75,000 and 1,000 without 'archived', which is the line students will keep.",
+    "suggestion": "Start the cue 'Archived NIDCR guide: ...' and end it 'other sources differ'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Cutoffs for going ahead' is slightly stronger than the guide, which for a low ANC allows postponing OR considering prophylactic antibiotics, so a low ANC is not a flat stop. The explanation does state this; the stem does not.",
+    "suggestion": "Ask 'Which result is below the minimum that guide lists?'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem limits the question to kidney disease, so the key stands, but this patient also has a low platelet count from chemotherapy. NSAIDs impair platelet function, a second important reason to avoid ibuprofen and naproxen here. The explanation never mentions it, so a student could think the kidneys are the only concern.",
+    "suggestion": "Add one sentence, with a supporting fact record: his low platelets are a second reason to avoid NSAIDs."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Acetaminophen can mask a fever in a patient whose ANC is falling (900/mm³ in the previous item), where fever may be the only early sign of serious infection. The explanation presents acetaminophen with only a dose caution.",
+    "suggestion": "Add, with a supporting fact record, that he should check his temperature before doses and call oncology for any fever."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Cognitive level 3 does not fit. Both halves (intertubular dentin has the collagen; tubules are wider near the pulp) are recall, and nothing in the patient box is needed to answer.",
+    "suggestion": "Tag cognitive level 1 or 2, or ask for a clinical consequence, such as why bonding to deep dentin is less reliable."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks two separate questions in one sentence, and 'change near tooth 14's deep pulpal floor versus the DEJ' is awkward beside options worded 'toward the pulp'.",
+    "suggestion": "Reword: 'Which dentin supplies the collagen for the hybrid layer, and how does tubule diameter change from the DEJ toward the pulp?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation is dense and repeats the 0.6-1.5 and 2.5-3.5 µm figures that three why lines and the cue also give. The matrix metalloproteinase clause does not help to choose between the options.",
+    "suggestion": "Drop the metalloproteinase clause and give the figures once."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option C, 'Retreatment success was too low to be pooled', is not a logical outcome: a low success rate does not prevent pooling (too few or too varied studies would). It is easily discarded, and it does not answer 'how does success compare', so the item works as a three-option question.",
+    "suggestion": "Replace it with a real comparison misconception, e.g. 'Retreatment success is about half of primary success', with A changed to a non-overlapping option such as 'Retreatment success is about 10 points below primary success'; or say 'Too few retreatment studies existed to pool'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue says 'loose (~85%) and survival sit higher'. The 85% is for primary treatment only (the explanation says retreatment stays at about 77% by loose criteria), and survival is never mentioned in the explanation.",
+    "suggestion": "Reword: 'Ng et al., strict: primary ~75%, retreatment ~77%. Loose: primary ~85%, retreatment still ~77%.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Tooth 14's pulp necrosis and 4 mm lesion and tooth 30's persistent lesion are current diagnostic findings but are listed under History.",
+    "suggestion": "Move them to Current Findings and keep only the previous root canal and symptoms in History."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The finding is labeled 'Test cavity', but a test cavity stops at the first response in dentin; entering the deeper pulp is access preparation. Without anesthetic, the line could read as a recommended technique.",
+    "suggestion": "Split it: 'Test cavity without anesthetic: drilling dentin painless' and 'Access continued: instrument entering the deeper pulp brings an intense dull ache'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "EN-18, EN-19 and EN-24 (sensibility versus blood-flow tests) support neither the key nor any why line; EDP-8 and EDP-9 carry the item.",
+    "suggestion": "Remove EN-18, EN-19 and EN-24 from this item."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The added assumption 'all three superior alveolar nerves are present' is needed for a single best answer, but it also cues the key: with the posterior block already given, D is the only option naming another superior alveolar nerve.",
+    "suggestion": "Name option B 'Anterior superior alveolar injection' so two of the remaining superior alveolar injections compete."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation warns that the middle superior alveolar nerve is often absent and says to test, but not what to do then, although the cited LA-30 record gives it.",
+    "suggestion": "Add: 'If it is absent, the anterior superior alveolar nerve supplies the premolar region.'"
+   }
+  ]
+ }
+]

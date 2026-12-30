@@ -1,0 +1,169 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The patient box does no work: the loose-bridge complaint is unrelated to the question, and drug properties and assumptions (water-soluble, protein bound, no tubular breakdown) are listed as the patient's Current Findings.",
+    "suggestion": "Drop the box and put the drug's properties in the stem, or move them to a line labeled as study data."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tagged FK1 only, though it tests renal drug elimination, which is as much pharmacology as physiology.",
+    "suggestion": "Consider the pharmacology foundation area as primary or secondary."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Heavy plaque ... despite repeated professional cleaning' points to poor home care but never says she has had oral hygiene instruction, which leaves some room to defend option B (teach her first).",
+    "suggestion": "Change the finding to 'Heavy plaque at consecutive visits despite repeated professional cleaning and home-care instruction'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for D ('An adult dentition has no primary teeth left to shed') is not supported by DEV-1, which has no quote for the adult stage; it is also loose, since adults can retain primary teeth.",
+    "suggestion": "Reword D's why around the stem: 'These are 20 primary teeth with only the first permanent molars in, so the permanent dentition is far from complete.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "CVO-6 defines tidal volume and dead space but does not state the relation the key uses, (tidal volume - dead space) x rate; the worked numbers are correct (4,200 vs 2,400 mL, total 6,000 mL) but derived. CVO-5 (V/Q matching) does not bear on the item.",
+    "suggestion": "Record the derivation as a fact or in CVO-6's conditions, and drop CVO-5."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The cracked filling and seasonal allergies are unused filler, and 'Normal pulmonary perfusion' is not something found at a dental visit.",
+    "suggestion": "Use a complaint that fits the anxiety (for example, fear of the injection) and replace the perfusion line with 'No known lung disease'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "All four options open with 'Coach home care, and', which repeats text and adds nothing to the choice.",
+    "suggestion": "Move it to the stem ('Besides coaching her home care, what should be done next for implant 3?') and leave only the differing part in each option."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for A (supportive care follows once the endpoints are met) is not stated in PI-3, PI-10 or PT-10; PI-10 only says surgery is recommended when the endpoints are missed.",
+    "suggestion": "Cite a record for supportive peri-implant care after the endpoints are met, or limit the why line to 'the missed endpoints mean active treatment isn't finished'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tests the same decision as R03 (hold surgery until self-performed hygiene is adequate, same fact PT-10, same tags).",
+    "suggestion": "Keep R03 and R06 out of the same mock or drill set."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Afterward' can mean after the signature or after the crown is done. The key holds either way.",
+    "suggestion": "Write 'The dentist plans to explain the crown to him later that morning, before treatment.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says outright that the explanation has not happened yet and only D names the missing discussion, so D restates the stem.",
+    "suggestion": "Make it less direct, for example 'The dentist has not met him yet.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B rebuts it only with bleeding and depth and never addresses the option's own claim, that the bone change is initial remodeling.",
+    "suggestion": "Add: 'and 3 mm of loss since the baseline radiograph taken at crown placement goes beyond initial remodeling.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Tagged FK5, while the other peri-implant and periodontal diagnosis items in this batch (R06, R10) use FK6; this is recognition of disease.",
+    "suggestion": "Consider FK6 for consistency."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem names 'the ADA/FDA radiograph selection guide' without a year. RAD-1 is the 2012 edition, and the ADA has been revising its own radiography recommendations, so students can't tell which version is meant. The key is still sound: need is judged individually, not by a calendar.",
+    "suggestion": "Write 'the 2012 ADA/FDA radiograph selection guide' in the stem, and recheck for a newer ADA patient-selection document before release."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option with a schedule and the word 'fixed'; the other three are all driven by findings or structures, so the odd one out is easy to spot.",
+    "suggestion": "Drop 'fixed' ('A full-mouth series every 3 years at recall') and give one distractor a timing element, such as 'Bitewings at this visit if the exam shows new disease'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK1 (normal structure and function) is a poor fit for choosing radiographs.",
+    "suggestion": "Retag to the imaging/technology or pathology foundation area."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Options A and D turn on 'the rating', but neither the stem nor any option says what is rated; the word 'prognosis' never appears. In this box it could be read as the furcation class, the stage/grade or a prognosis category, and option B's 'grade' adds to the confusion. The difference between A and D (fixed or can change) depends on this undefined term.",
+    "suggestion": "Stem: 'She asks whether tooth 3 is \"a lost cause\" because of its furcation. Which statement about the tooth's prognosis is best supported?' A: '... both count, but the prognosis is fixed'; D: '... both count, and the prognosis can change'; B: '... her smoking counts only toward the periodontitis grade'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and D share the same first half and differ only in the ending, so 'both count' looks right by convergence, and 'fixed' is an easy absolute to discard.",
+    "suggestion": "Vary one of the pair, for example A: 'The tooth's findings and her smoking set the prognosis once, at diagnosis'."
+   }
+  ]
+ }
+]

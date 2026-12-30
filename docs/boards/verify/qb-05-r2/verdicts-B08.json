@@ -1,0 +1,168 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Convergence cue: 'only the bridge needs teeth 29 and 31 cut down' is in three of the four options (B, C, D) and 'survival is high for both' is in two (A, C), while every other element appears once. Option C is the only one built from the two most repeated halves, so a test-wise student can pick it without knowing the survival data or the cost to the neighbors.",
+        "suggestion": "Balance the halves as a true 2 x 2. Keep A, B and C and change D to 'Survival is high for the implant crown only, and both options need teeth 29 and 31 cut down' (with a new why line for D), so each half appears exactly twice."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Cut down' is loose wording for a board-style option.",
+        "suggestion": "Use 'prepared for crowns' or 'only the bridge requires preparing teeth 29 and 31'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem ends with 'the implant site' and only option C repeats 'of the implant site'; B says 'of the site', A 'of the mandible' and D 'of the jaws'.",
+        "suggestion": "End C with 'of the site' or 'of the mandible' so no option repeats the stem's phrase."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cited record notes that AAOMR advises against cross-sectional images when the clinical exam and conventional films already show adequate bone and boundaries. This box has a clinically wide ridge and about 13 mm of height, so a careful student could ask why CBCT is needed. The stem's attribution to the ACP statement keeps the key safe, but the explanation is silent.",
+        "suggestion": "Add one sentence: the general recommendation is cross-sectional imaging for site assessment, with clinical judgment when the exam and conventional films already show adequate bone and boundaries."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The subtraction assumes the implant platform sits level with the crest. A platform placed below the crest would shorten the safe length, and the stem does not say where it sits.",
+        "suggestion": "Add 'with its platform level with the crest' to the stem."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A (ridge height above the canal) and B (age 34) are favorable or neutral findings that few students would read as failure risks, so smoking stands out as the only familiar risk factor.",
+        "suggestion": "Replace one with a more tempting non-factor from the box, such as delayed placement 5 months after the extraction, if a cited fact can support its why line."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Odds about 2.4 times higher' misstates an odds ratio of 2.402: the odds are 2.4 times those of nonsmokers, which is 140% (1.4 times) higher, as the cited record says.",
+        "suggestion": "Write 'odds about 2.4 times those of nonsmokers'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for D says a periodontitis history raised peri-implantitis risk 'without a significant rise in implant loss' as if settled. The support is one 2016 review with few prospective studies, and other reviews do report more implant loss.",
+        "suggestion": "Attribute it: 'in a 2016 systematic review, even that raised peri-implantitis risk without a significant rise in implant loss'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Recognizing smoking as an implant risk factor among three non-factors is closer to cognitive level 2 and difficulty 1 than level 3 and difficulty 2.",
+        "suggestion": "Retag to level 2, difficulty 1, or strengthen the distractors."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem asks what suits 'that margin' and only option A repeats 'at the margin'. A is also the only option that gives two advantages.",
+        "suggestion": "Shorten A to 'Screw-retained, for retrievability without excess cement'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Screw retention needs an implant position that puts the access hole through the occlusal surface. Nothing in the box or stem says the position allows it.",
+        "suggestion": "Add to the stem: 'The implant's angulation allows occlusal screw access.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'At the implant, the crown's margin will sit 3 mm below the mucosa' is awkward.",
+        "suggestion": "Write 'The margin of his implant crown will sit 3 mm below the mucosa.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "All four options begin with 'History of', which repeats the stem's 'part of her history' and adds nothing; hypothyroidism, osteoporosis and hypertension are also current conditions.",
+        "suggestion": "Use 'Osteoporosis', 'Hypothyroidism', 'Radiotherapy', 'Hypertension'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Healed left molar site' does not name the arch or tooth, and nothing says whether the site was in the radiation field. The key does not depend on it, but it is what a dentist would need to know.",
+        "suggestion": "Name the site (for example 'healed site of tooth 19') and say that the radiation field included it."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation covers only implant survival. For a patient with radiotherapy for oral cancer it never mentions osteoradionecrosis, the main safety concern before implant surgery in irradiated bone.",
+        "suggestion": "Add a short sentence with a cited ORN fact: get the dose and field and coordinate with the radiation oncologist before surgery."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This asks for recall of which factor was significant in a meta-analysis; cognitive level 3 looks high.",
+        "suggestion": "Retag to level 2."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The measure counts enrolled children, and plan-level measures set enrollment requirements. 'A child in a dental plan' does not say the child meets them.",
+        "suggestion": "Write 'A child who meets the measure's enrollment requirement turns 10 this year.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The question line is hard to parse: 'Compared with a preparation within the recommended 10 to 20 degrees of total occlusal convergence, which describes this one?'",
+        "suggestion": "Write 'The recommended total occlusal convergence is 10 to 20 degrees. Which describes this preparation?'"
+      }
+    ]
+  }
+]

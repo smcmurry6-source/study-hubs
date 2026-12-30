@@ -1,0 +1,132 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D holds only because the box names no state: where oral updates are allowed, B would be accurate. D covers both cases, so it is still the single best answer, but \"Not settled\" describes what we know rather than the consent itself. D is also the only conditional option, a mild test-taking cue.",
+    "suggestion": "Reword D, for example \"Updated aloud: state law decides whether it must also be written\", or add \"The box does not say which state\" to B's why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation stops at following the state's rule and never says that the change and her oral agreement should be documented in the chart, which is what a dentist would do in any state.",
+    "suggestion": "Add a short clause: record the discussion and her agreement either way."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 1 looks low: the explanation itself calls B tempting, and rejecting it needs a specific AAPD detail (oral or written by state law).",
+    "suggestion": "Tag difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 2 looks high. B and C keep him in a splint that hurts and A is a store-bought appliance, so D is found by common sense.",
+    "suggestion": "Tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The absolute wording sits only in distractors (B \"every visit\", D \"all the equipment\"), and the key repeats \"assistant\" from the box, so C can be picked partly on form.",
+    "suggestion": "Soften B to \"Leave suction out of his visits to avoid the noise\" and D to \"Do one long desensitization visit with the equipment\"."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The first stem sentence (\"The team uses short phrases with him\") repeats the box and does nothing for the question.",
+    "suggestion": "Delete it, or fold it into the lead-in."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the \"show\" step, but the BEH-13 quotes printed cover only tell, do and the objective. The visual/auditory demonstration appears in the claim with no verbatim quote behind it.",
+    "suggestion": "Add the AAPD quote for the show step (demonstrations of the visual, auditory, olfactory and tactile aspects of the procedure) to BEH-13."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box gives tooth 30 a sound groove, and its care is not decided until R06, yet this stem has him hurting \"during treatment of tooth 30\". The cause of pain is unexplained, and the stem hints that tooth 30 gets treated, which weakens R06 option A. The key is unaffected.",
+    "suggestion": "Use \"During care at a later visit, he gives the agreed stop signal...\", or move this item after R06 and say what is being done (for example, placing isolation)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives resin's retention advantage only when the field is dry. It does not say that glass ionomer sealants are lost more often (NRT-9, OR about 5) or that the panel found no sealant type superior, so the choice can read as better overall rather than better for this site.",
+    "suggestion": "Add: \"Glass ionomer is lost more often, so recheck it; the choice here is about moisture.\""
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The box phrase \"Dry isolation is difficult\" closely tracks the guideline footnote (\"dry isolation is difficult\") and hands over the deciding judgment instead of the finding.",
+    "suggestion": "Describe the finding: \"The groove stays wet despite cotton rolls.\""
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The shared box already reports the full examination and radiographs, so asking which history question comes next is slightly out of sequence.",
+    "suggestion": "Optional: \"Which question would best complete the pain history in her record?\""
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks \"which left-sided structures are\" (plural), while the key and option B each name one structure. This points away from the key.",
+    "suggestion": "Use \"which left-sided structure or structures are best supported as the source of her complaint?\""
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

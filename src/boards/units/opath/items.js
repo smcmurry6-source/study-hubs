@@ -5,6 +5,8 @@ const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-0
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/opath-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r3)', round: 3 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
 
 const items = [
   { ...BASE,
@@ -76,7 +78,7 @@ const items = [
     why: ["Agents have been tried for prevention, but none has given a lasting effect free of side effects.","Correct. Tobacco is a known cause of patches like this one, and stopping the cause is the first part of treating them.","Smokeless products are still tobacco, and tobacco in any form is a major risk factor for mouth cancer.","Alcohol matters too, but smoking less still leaves the tobacco exposure in place. The advice is to stop, not to cut down."],
     cue: "His job is to quit smoking; yours is still to get the biopsy without delay.",
     refs: ["OPM-20","OCA-2","OBR-2"],
-    cc: "CC14",
+    cc: "CC52",
     fk: "FK6",
     cog: 2,
     diff: 1,
@@ -297,8 +299,8 @@ const items = [
     why: ["These nodes drain the tip of the tongue, not the lateral border of its middle third.","The parotid nodes are second-station nodes for the mouth; this group mainly drains the scalp, face and ear region.","Correct. The outer part of the tongue drains first to these nodes on the same side.","These nodes lie farther along the chain and are reached after the first-station nodes."],
     cue: "Tip to the chin, side to the angle: the lateral tongue drains to submandibular and jugulodigastric nodes.",
     refs: ["LYM-4","OCA-6"],
-    cc: "CC4",
-    fk: "FK6",
+    cc: "CC3",
+    fk: "FK1",
     cog: 2,
     diff: 2,
     concept: "tongue-cancer-node-drainage",
@@ -353,7 +355,7 @@ const items = [
     cue: "Keratocysts run long; ameloblastomas grow wide.",
     refs: ["OTU-2","OCY-7","FOB-6","OCY-4"],
     cc: "CC4",
-    fk: "FK4",
+    fk: "FK6",
     cog: 3,
     diff: 3,
     concept: "ameloblastoma-vs-okc",
@@ -372,7 +374,7 @@ const items = [
     cue: "Ameloblastoma copies the enamel organ: a palisaded rim, nuclei pulled away from the edge, a loose center.",
     refs: ["OTU-1","OCY-6","OCY-12","FOB-6"],
     cc: "CC4",
-    fk: "FK4",
+    fk: "FK6",
     cog: 1,
     diff: 1,
     concept: "ameloblastoma-histology",
@@ -389,7 +391,7 @@ const items = [
     why: ["Shelling out and scraping the cavity can leave tumor in the nearby bone, so it recurs more often; follow-up finds a recurrence but does not prevent it.","Correct. This benign tumor infiltrates the surrounding bone, so removing that bone with it lowers the chance of recurrence.","Surgery combined with radiation is used for advanced mouth cancers; this tumor is benign, and its treatment is surgical.","Opening the lesion to shrink it and then shelling it out are both conservative steps that can leave tumor in the nearby bone."],
     cue: "Benign but infiltrating: take the bone around it, skip the radiation.",
     refs: ["OTU-3","OTU-1","OCA-9"],
-    cc: "CC4",
+    cc: "CC32",
     fk: "FK6",
     cog: 2,
     diff: 2,
@@ -538,8 +540,8 @@ const items = [
     why: ["Oxybutynin is a bladder drug that blocks muscarinic receptors, the ones that signal the glands to release saliva. It would make her mouth drier.","Correct. Pilocarpine is an oral sialogogue: it stimulates muscarinic receptors, so the gland tissue that still works releases more saliva.","This is a saliva substitute. It coats and moistens the mouth but does not stimulate the glands.","This antimalarial is also used for joint and skin symptoms of some autoimmune diseases, but it is not a sialogogue and does not stimulate the glands to release saliva."],
     cue: "Substitutes replace saliva; pilocarpine produces it.",
     refs: ["XE-1","SGL-4","PGL-5"],
-    cc: "CC4",
-    fk: "FK6",
+    cc: "CC26",
+    fk: "FK8",
     cog: 2,
     diff: 1,
     concept: "sjogren-dry-mouth-care",
@@ -689,7 +691,7 @@ const items = [
     cue: "On warfarin? Skip the -azoles and swish nystatin.",
     refs: ["AF-1","CDN-23","AF-2","AV-1"],
     cc: "CC23",
-    fk: "FK7",
+    fk: "FK8",
     cog: 3,
     diff: 2,
     concept: "candidiasis-drug-choice",
@@ -1166,7 +1168,7 @@ const items = [
     why: ["Correct. This cancer is part of multiple endocrine neoplasia type 2B, which these neuromas, lips and build suggest.","The risk in Gardner syndrome, whose clues are jaw osteomas and extra or unerupted teeth. The radiograph is normal.","The concern in hereditary hemorrhagic telangiectasia, which shows red telangiectases and frequent nosebleeds, not neuromas.","The concern in neurofibromatosis (NF1). The biopsied nodules are neuromas, a different lesion."],
     cue: "Bumpy lips, tongue neuromas, long limbs: think 2B and check the thyroid.",
     refs: ["STM-15","STM-12","FOB-17","DVC-17"],
-    cc: "CC14",
+    cc: "CC9",
     fk: "FK4",
     cog: 3,
     diff: 3,
@@ -1342,19 +1344,19 @@ const items = [
     phase: "dx",
     pbox: {"patient":"Male, 54 years old","cc":"\"I need a checkup. My last cleaning was 2 years ago.\"","hx":["Type 2 diabetes, takes metformin","Smokes half a pack a day, for 30 years"],"findings":["No enlarged lymph nodes in the neck","Reports no sores or pain"]},
     stem: "During the routine oral exam, how should the dentist check the back part of each side of the tongue?",
-    choices: ["Rest the tongue in the mouth, then view both sides from the front with a mirror","Shine an autofluorescence light on it, then feel only the areas that turn dark","Hold the tip with gauze, draw it forward, then look at and feel each side","Ask about soreness, then look at and feel it only if he reports a symptom"],
+    choices: ["Have him push it out unaided, then view each side in a mirror","Press it down with the mirror, then look at and feel each side","Draw it out by the tip with gauze, then look at and feel each side","Draw it out by the tip with gauze, then look at each side only"],
     answer: 2,
-    ex: "The oral cancer exam is done by sight and touch for every patient, with extra care in tobacco users. Holding the tongue tip with gauze helps it come fully forward, so the back of each side can be seen and then felt. A light-based device is tempting, but it cannot replace the visual and tactile exam, and an area that stays bright is not cleared.",
-    why: ["The back of the sides stays hidden while the tongue rests in the mouth, and nothing is felt.","Light-based devices cannot replace the visual and tactile exam, and a negative reading does not clear an area.","Correct. Gauze on the tip helps the tongue come fully forward, so the back of each side can be both seen and felt.","The visual and tactile exam is for all patients; an early cancer may cause no symptoms."],
+    ex: "The oral cancer exam is done by sight and touch for every patient, with extra care in tobacco users. Holding the tongue tip with gauze helps it come fully forward, so the back of each side can be seen and then felt. The tempting wrong answer has the gauze right but stops at looking.",
+    why: ["Gauze on the tip helps the tongue come fully forward, and viewing alone leaves out the feel of the tissue.","Looking and feeling are right, but pressing the tongue down does not bring the back of each side into view.","Correct. Gauze helps the tongue come fully forward, so the back of each side can be both seen and felt.","The gauze is right, but the exam is visual and tactile, so each side is also felt."],
     cue: "Gauze, pull, look, feel: both sides, every patient.",
-    refs: ["OCA-15","OCA-17"],
-    cc: "CC4",
+    refs: ["OCA-15"],
+    cc: "CC3",
     fk: "FK6",
     cog: 2,
     diff: 1,
     concept: "visual-tactile-exam",
     sec: "opath-cancer",
-    checked: {"on":"2026-12-22","by":"verify","round":1} },
+    checked: QB05A },
   { ...BASE,
     id: "b-opath-0174",
     phase: "dx",
@@ -1524,13 +1526,13 @@ const items = [
   { ...BASE,
     id: "b-opath-0183",
     phase: "dx",
-    fmt: "except",
-    stem: "Each of the following findings in a person with a parotid mass points toward malignancy EXCEPT one. Which is the EXCEPTION?",
-    choices: ["Weakness of the facial muscles on the side of the mass","Numbness of the skin lying over the mass","Persistent facial pain on the side of the mass","Slow, painless growth with normal facial movement"],
+    stem: "Which finding most strongly suggests that his mass is malignant?",
+    choices: ["Firm texture","Lack of pain","Slow growth","Uneven brow lift"],
     answer: 3,
-    ex: "Weakness, numbness and persistent pain suggest that a parotid tumor is affecting nerves, which points toward cancer. A slow, painless swelling with normal facial movement is the usual picture of a benign tumor such as pleomorphic adenoma. Pain is the most tempting wrong choice because many malignant parotid tumors do not hurt, but pain that persists is still a warning sign. Painless growth does not rule out cancer, so such a mass still needs a workup.",
-    why: ["Facial nerve weakness with a parotid mass is an ominous sign.","Numbness means a sensory nerve is involved, which usually indicates a malignant tumor.","Persistent facial pain strongly suggests malignancy, even though many parotid cancers are painless.","Correct. This is how a benign parotid tumor usually behaves, although it does not exclude cancer."],
-    cue: "Weak, numb or aching with a parotid mass: worry.",
+    ex: "Nerve involvement, such as facial weakness or numbness, usually means a salivary mass is malignant. Only the left side of his forehead wrinkles, so the right facial nerve is weak. A firm, painless, slowly growing mass is typical of pleomorphic adenoma, though none of these rules out cancer. The tempting wrong answer is the lack of pain: few parotid cancers hurt, but most benign tumors do not hurt either.",
+    why: ["A firm mass fits the most common benign parotid tumor, pleomorphic adenoma, as well.","Most parotid tumors, benign or malignant, are painless, so this does not separate them.","Slow growth over 2 years fits a benign tumor better than a malignant one.","Correct. The right forehead does not move, which shows facial nerve weakness, an ominous sign with a parotid mass."],
+    cue: "Parotid mass plus a weak face: think malignancy.",
+    pbox: {"patient":"Male, 58 years old","cc":"\"The lump in front of my right ear has slowly gotten bigger.\" (2 years)","hx":["No pain; no history of Bell palsy, stroke or facial injury","No medications; no known drug allergies"],"findings":["Firm 2 cm mass over the right parotid gland","When he raises his eyebrows, only the left side of his forehead wrinkles","No enlarged neck nodes"]},
     refs: ["SGL-13","SGL-8"],
     cc: "CC4",
     fk: "FK6",
@@ -1538,7 +1540,7 @@ const items = [
     diff: 1,
     concept: "salivary-malignancy-signs",
     sec: "opath-salivary",
-    checked: {"on":"2026-12-22","by":"verify","round":1} },
+    checked: QB05C },
   { ...BASE,
     id: "b-opath-0184",
     phase: "plan",
@@ -1646,7 +1648,7 @@ const items = [
      'OCA-2',
      'OPM-20'
    ],
-   cc: 'CC14',
+   cc: "CC52",
    fk: 'FK6',
    cog: 2,
    diff: 2,
@@ -2241,7 +2243,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC4',
+   cc: "CC10",
    fk: 'FK6',
    cog: 3,
    diff: 2,
@@ -2310,12 +2312,12 @@ const items = [
      ]
    },
    stem: 'Each of the following is appropriate advice for her dry mouth and teeth EXCEPT one. Which is the EXCEPTION?',
-   choices: ["Brushing with fluoride toothpaste and adding a fluoride gel","Sipping small amounts of water throughout the day","Chewing sugar-free gum to keep the mouth moist","Sucking on regular lemon drops to stimulate saliva"],
+   choices: ["Using a fluoride gel at night","Sipping water through the day","Chewing sugar-free gum","Sucking on honey lozenges"],
    answer: 3,
    fixed: false,
-   ex: 'Low saliva flow weakens acid buffering, carbohydrate clearance, and remineralization, which raises caries and erosion risk in Sjogren disease. Care includes fluoride, sips of water, sugar-free products, and dental visits at least twice a year. Regular lemon drops are the trap: they may seem a handy way to get saliva going, but they add sugar and acid.',
-   why: ["Appropriate; fluoride toothpaste and gel help protect teeth that are at high risk of decay.","Appropriate; frequent sips of water are advised to ease a dry mouth.","Appropriate; sugar-free products avoid adding sugar in a mouth prone to decay.","Correct. Regular lemon drops bring sugar and acid to a mouth that cannot clear or buffer them well."],
-   cue: 'Dry mouth care: water, fluoride, and sugar-free; skip sour sugared candy.',
+   ex: "Low saliva flow weakens acid buffering, sugar clearance and remineralization, which raises her caries risk. Care includes fluoride, sips of water and sugar-free products. Honey lozenges are the trap: they sound natural and soothing, but they hold sugar against her teeth.",
+   why: ["Appropriate; a fluoride gel helps protect teeth that are at high risk of decay.","Appropriate; frequent sips of water are advised to ease a dry mouth.","Appropriate; sugar-free gum moistens the mouth without feeding decay.","Correct. Honey is sugar, and her dry mouth clears it slowly. Any candy she uses should be sugar-free."],
+   cue: "Dry mouth care: water, fluoride and sugar-free. Honey is still sugar.",
    refs: [
      'SGL-4',
      'CAR-6'
@@ -2323,14 +2325,14 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC4',
+   cc: "CC52",
    fk: 'FK6',
    cog: 2,
    diff: 2,
    concept: 'sjogren-dry-mouth-care',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: SECOND2
+   checked: QB05A
  },
  {
    id: 'b-opath-0205',
@@ -2400,7 +2402,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC4',
+   cc: "CC32",
    fk: 'FK6',
    cog: 3,
    diff: 2,
@@ -2444,7 +2446,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC23',
-   fk: 'FK7',
+   fk: "FK8",
    cog: 2,
    diff: 2,
    concept: 'candidiasis-drug-choice',
@@ -2468,7 +2470,7 @@ const items = [
    why: ["Correct. A plaque that persists after antifungal treatment is not explained by candidiasis alone and needs histology.","The first course was completed and the plaque is still there. Candida can colonize a plaque it didn't cause, so more antifungal treatment only delays the diagnosis.","Ablation destroys the tissue without showing what it is, and a leukoplakia's meaning depends on the biopsy.","Stopping smoking is worthwhile, but this plaque is still unexplained, so it is biopsied now rather than watched for months."],
    cue: "Red-and-white plaque: biopsy it early. Candida on a smear doesn't clear it, and neither does a course of antifungals.",
    refs: ["WRL-8","OPM-12","OPM-3","OBR-2"],
-   cc: "CC4",
+   cc: "CC10",
    fk: "FK6",
    cog: 3,
    diff: 3,
@@ -3185,7 +3187,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC14',
+   cc: "CC9",
    fk: 'FK4',
    cog: 3,
    diff: 3,
@@ -3837,7 +3839,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC4',
+   cc: "CC10",
    fk: 'FK6',
    cog: 3,
    diff: 3,
@@ -3993,7 +3995,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC4',
+   cc: "CC23",
    fk: 'FK6',
    cog: 3,
    diff: 2,

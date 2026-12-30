@@ -111,12 +111,14 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   the map shows they can't be met with good questions.
   *December 30, 2026.* [The report](reports/QB-04.md): 1,804 decisions, every passed question on one, 674 decisions with no question yet. COVERAGE's splits moved 31
   additions out of general pathology. Sam gets the top 30 in chat. Next is QB-05.
-- [ ] **QB-05 · Close the audit's leftovers.** The ten guessable questions and the answer lengths are done (#776). Left:
+- [x] **QB-05 · Close the audit's leftovers.** The ten guessable questions and the answer lengths are done (#776). Left:
   the eleven published questions that are still guessable or awkward, the audit's
   [left to check](../reviews/audit-2026-12-29.md#left-to-check) list, and fixed-order questions that key B or C far more than A or D.
   Reorder choices only where the order means nothing, and only once Sam agrees (it's on the inbox).
   *Done when* each has a fix or an owner. Add a report line per unit for how often the shortest, longest and each fixed
   position is right, so new batches are watched for the same patterns.
+  *December 30, 2026.* [The report](reports/QB-05.md): 61 questions reworded, 461 tags corrected, no wrong key found. `guess-rate.mjs`
+  prints the report line. Fixed-order choices and near-repeats wait for Sam and hold nothing up. Next is QB-06.
 - [ ] **QB-06 · Inventory images.** Follow [image review](REVIEW.md#images-and-cases). Inspect the seven cases and ten
   standalones, then source licensed images for the visual decisions on the topic map. Reserve a modality, license, unit,
   case or item and reviewer for each. Stop at enough for the pilot and the first radiology batches; keep sourcing alongside step 4.
@@ -133,7 +135,8 @@ their first check, and 33 never passed. No one has measured what a batch costs y
 
 **Every writing brief below:** take the highest-ranked open decisions on the [topic map](TOPICS.md), and meet the unit's
 [goal and P&P share](COVERAGE.md#by-unit). It is done when its batches pass [REVIEW](REVIEW.md), the report lists the
-decisions, IDs and remaining gaps, and the count meets the goal or has a quality reason. Recount after each unit.
+decisions, IDs and remaining gaps, and the count meets the goal or has a quality reason. Recount after each unit, and put the
+unit's `node tools/boards/guess-rate.mjs` row in the report. Reword its closest [near-repeats](reports/QB-05.md#waiting-on-sam) while it is open, unless Sam decides otherwise.
 
 - [ ] **QB-19 · Radiology (+57).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
   caries, bone and lesions, then the next imaging decision. Include laser caries detection (3.3) and quality checks (CC55).

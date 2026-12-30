@@ -1,0 +1,182 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Option D repeats the box almost word for word ('Orthodontist prescribed ... each night' -> 'each night as the orthodontist prescribed'). It is the only option that appeals to the specialist's instructions, so a student can pick it without knowing anything about relapse.",
+    "suggestion": "Reword D so it rests on the concept, e.g. 'No, teeth can still drift back, so keep wearing it every night', and give A a similar reason so the lengths match. Leave 'follow the prescribed schedule' to the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for A and the last sentence of the explanation (a tight retainer means the teeth have started to move) are clinically right, but OAP-2 does not cover them.",
+    "suggestion": "Add a supporting record, or soften to 'can mean the teeth have begun to shift'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item asks for two entries on the AAPD's list of factors and needs no interpretation of the case, so cognitive level 2 is generous.",
+    "suggestion": "Tag it cognitive level 1, or give findings and ask what they mean for planning."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'its roots'; a mandibular second premolar normally has one root. The chief complaint tag '(Parent, three months)' also reads oddly beside an extraction eight months ago.",
+    "suggestion": "Use 'its root', and clarify or drop 'three months'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "OSP-8 says a diagnostic analysis with records comes before any space-regaining decision. The stem does not say this was done; only the explanation mentions it. No option competes on this point, so the key stands.",
+    "suggestion": "Open the stem with 'Orthodontic records are complete.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C ('remove the appliance without retention') announces its own flaw and mainly serves as the negative of D, so the real choice is A versus D.",
+    "suggestion": "Use a more believable error, e.g. 'Regain 2 mm, then recheck the space in six months'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The item does not use the case and does not fit it. A Nance rests on the palate and is a maxillary appliance, but this child lost a mandibular molar (tooth K) and the next item is about a band on tooth 19. Neither the stem nor the explanation says which arch it serves, so a student can leave thinking a Nance is an option here.",
+    "suggestion": "Ask about the lower lingual holding arch instead (same key, same citation, fits the case), or make this a standalone item. At minimum, add to the explanation that a Nance is used in the maxillary arch and would not suit this patient."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The appliance is never introduced. The box lists no space maintainer, and the only earlier plan in the set is active space regaining (R03). The stem jumps to 'the band on tooth 19' and 'the wire', so the student must guess whether this is a band and loop, a lingual arch or an active regainer, and what 'it' in the options means.",
+    "suggestion": "Start the stem: 'After the space is regained, a band-and-loop space maintainer is cemented on tooth 19. At recall, its band rocks under finger pressure.' In the options, write 'the appliance' instead of 'it'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option C rests on tooth 20 erupting 'soon', but the stem gives no root stage or eruption estimate to refute that; it says only 'still unerupted'.",
+    "suggestion": "Add a finding such as 'a radiograph shows about one third of the root of tooth 20 formed'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key recements unconditionally, while the explanation recements only 'if the band still fits' and after checking for decay.",
+    "suggestion": "Make A 'Take it off, inspect the tooth and band, and recement it if both are sound', and adjust another option's length to match."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item can be answered by matching each option to the box; little pain-history knowledge is needed. Difficulty 1 is right, but cognitive level 2 is generous.",
+    "suggestion": "Acceptable as is, or ask which missing feature would most change the differential."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem invokes DC/TMD criteria, under which arthralgia can be shown by familiar joint pain on palpation OR on jaw movement (opening, lateral, protrusive; see TMD-5). The box gives joint palpation and 'Full opening' but never says whether any movement was painful or reproduced her ache, so the criteria do not fully exclude the joint (B and C).",
+    "suggestion": "Add to the findings: 'Opening, lateral and protrusive movements cause no joint pain.' Mention this in the why lines for B and C."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for B and C lean on painless joint loading. Loading is not one of the arthralgia provocation tests in the cited DC/TMD record.",
+    "suggestion": "Rest B and C on joint palpation and jaw movement, with loading as supporting information only."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which left-sided structures are' is plural while the key and C name one structure.",
+    "suggestion": "Use 'Which left-sided structure or structures'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option A is partly supported by the item's own source: TMD-12 quotes 'exercises to gently stretch and strengthen the jaw muscles' among the initial measures. The why line calls strengthening against resistance 'not a listed initial measure', which hangs the whole distractor on the word 'resistance'. Resisted-opening exercises are also used in some conservative jaw programs. B is still best, but A is not clearly wrong for the reason given.",
+    "suggestion": "Replace A with a clearly inappropriate first step, e.g. 'Inject corticosteroid into the left jaw joint' or 'Wear a splint that permanently repositions her jaw', and rewrite its why line."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box highlights 'Chews gum for hours daily' and the key is the only option that cuts it down.",
+    "suggestion": "Tolerable at difficulty 1; an added second habit in the box, such as daytime clenching, would make it less obvious."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D ('even if the jaw previously opened fully') answers an argument the option does not make. The explanation also says 'Loss of facial sensation' where the key says reduced sensitivity.",
+    "suggestion": "Make D's line 'Jaw stiffness is a recognized symptom of temporomandibular disorders', and use 'Reduced facial sensation' in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks 'where does this lower the bond strength', which presupposes that it does. That removes B ('At neither') on wording alone. The stem also says saliva wets both the enamel and the dentin, and A's reason ('saliva contaminates each surface') just restates that, pointing to the key.",
+    "suggestion": "Ask neutrally: 'In laboratory studies, how does this affect the bond strength of the composite?' with options such as 'It falls at both the enamel and the dentin', 'It is unchanged at both', and so on. Either drop the 'because' clauses or give A a real mechanism."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B is absolute ('The adhesive does not overcome the contamination'), while ISO-6 notes that MDP-containing adhesives have been proposed to restore bond strength to contaminated dentin.",
+    "suggestion": "Say 'An adhesive cannot be counted on to overcome the contamination'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives the laboratory result but not what the dentist should do about it.",
+    "suggestion": "If a source supports it, add one line on re-isolating and decontaminating the surface before applying the adhesive."
+   }
+  ]
+ }
+]

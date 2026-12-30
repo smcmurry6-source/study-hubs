@@ -18,6 +18,8 @@ const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/perio-r1)
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/perio-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker, stage 4b (verify/perio-r3)', round: 3 };
 const R4 = { on: CHECKED_ON, by: 'claude checker, stage 4b (verify/perio-r4)', round: 4 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 
 const HY = {
   gingivitis: 'Health, gingivitis and extent use related but distinct bleeding thresholds.',
@@ -184,7 +186,7 @@ const items = [
       'Correct. The label does not recommend the chip in an acutely abscessed pocket, where it has not been studied.',
       'The chip is an adjunct to scaling and root planing, but the label does not recommend it in an acutely abscessed pocket.'],
     cue: 'Chlorhexidine chip: pockets of 5 mm or more, one a pocket, no floss there for 10 days, never into an acute abscess.',
-    refs: ['LD-2'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
+    refs: ['LD-2'], cc: "CC26", cc2: ['CC36'], fk: "FK8", fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'local-delivery-labels', sec: 'perio-therapy' },
 
   // ---------- c-perio-0004: gingivitis, calculus, return to health ----------
@@ -295,15 +297,15 @@ const items = [
       'Correct. The guide sets no fixed interval, such as every 3 years, for periodontal recall radiographs; the need is judged from the exam each time.',
       'Consistent: the images are meant to show supporting bone, including bone loss in furcations.'],
     cue: 'ADA/FDA periodontal images: chosen from the exam, no fixed interval.',
-    refs: ['RAD-1'], cc: 'CC22', fk: 'FK1', cog: 2, diff: 2,
+    refs: ['RAD-1'], cc: 'CC22', fk: "FK3", cog: 2, diff: 2,
     concept: 'periodontal-radiograph-selection', sec: 'perio-radiographs', hy: HY.radSelect },
 
-  { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: R4,
-    stem: 'She asks whether tooth 3 is "a lost cause" because of its furcation. Which statement about its prognosis is best supported?',
-    choices: ["Its Class II furcation likely makes it hopeless, so plan extraction","Its outlook rests mainly on tooth findings; smoking matters for grade","Its outlook is largely set at the first exam and rarely improves","Its outlook reflects tooth and patient factors and can change with care"],
+  { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: QB05D,
+    stem: "She asks whether tooth 3 is \"a lost cause\" because of its furcation. Which statement about the prognosis of the tooth is best supported?",
+    choices: ["The Class II furcation outweighs the rest and favors extraction","The tooth's findings count; her smoking counts only for her periodontitis grade","The tooth's findings and her smoking count, as they stood at diagnosis","The tooth's findings and her smoking count, as they stand at each review"],
     answer: 3,
-    ex: 'Prognosis systems weigh tooth-level findings (furcation, depth, bone loss, mobility), and some add patient factors such as smoking, diabetes and plaque control; smoking is one of the patient factors most clearly linked to tooth loss in maintenance. A tooth can also move between categories as its periodontal status and the patient\'s risk factors change. Nor does the furcation settle it: EFP S3 says furcation involvement is no reason to extract, and treated furcation-involved molars have survived reasonably well for years. The tempting wrong answer leaves her smoking out of the prognosis.',
-    why: ["A furcation is no reason to extract: EFP S3 says so, and treated furcation-involved molars have survived reasonably well for years.","Smoking counts for prognosis too: it is one of the patient factors most clearly linked to tooth loss in maintenance.","A prognosis is not set at the first exam: teeth move between categories as periodontal status and patient factors change.","Correct. Tooth and patient factors, smoking among them, shape a prognosis that can move between categories as treatment and risk control take effect."],
+    ex: "Prognosis systems weigh tooth-level findings (furcation, depth, bone loss, mobility), and some add patient factors such as smoking, diabetes and plaque control; smoking is one of the patient factors most clearly linked to tooth loss in maintenance. A tooth can also move between categories as its periodontal status and the patient's risk factors change. Nor does the furcation settle it: EFP S3 says furcation involvement is no reason to extract, and treated furcation-involved molars have survived reasonably well for years. The closest wrong answer has the right factors but freezes the prognosis at diagnosis.",
+    why: ["A furcation is no reason to extract: EFP S3 says so, and treated furcation-involved molars have survived reasonably well for years.","Smoking counts for prognosis as well as for her grade: it is one of the patient factors most clearly linked to tooth loss in maintenance.","Both do count, but the prognosis is not fixed at diagnosis: teeth move between categories as periodontal status and patient factors change.","Correct. Tooth and patient factors, smoking among them, shape a prognosis that can move between categories as treatment and risk control take effect."],
     cue: 'Prognosis = tooth + patient factors, and it can change. A furcation is a reason to treat, not to extract.',
     refs: ['PR-1', 'PR-4', 'PR-7', 'PR-6'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 2,
     concept: 'tooth-and-patient-prognosis-factors', sec: 'perio-prognosis', hy: HY.prognosis },
@@ -322,7 +324,7 @@ const items = [
       'Periodontitis is associated with cardiovascular disease as well as with diabetes.',
       'Periodontitis has not been shown to cause heart disease, so no claim that treating it prevents heart attacks is supported.'],
     cue: 'Periodontitis and heart disease or diabetes: linked, not proven causal.',
-    refs: ['PSY-2'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 2,
+    refs: ['PSY-2'], cc: 'CC22', fk: "FK10", cog: 2, diff: 2,
     concept: 'periodontitis-systemic-association', sec: 'perio-systemic' },
 
   { ...BASE, id: 'b-perio-0124', case: 'c-perio-0007', phase: 'dx', checked: R3,
@@ -433,7 +435,7 @@ const items = [
       'Omeprazole is not among the drugs linked to gingival enlargement.',
       'Loratadine is not among the drugs linked to gingival enlargement.'],
     cue: 'Gingival overgrowth drugs: phenytoin (and valproate), calcium channel blockers, cyclosporine.',
-    refs: ['GE-1'], cc: 'CC22', fk: 'FK5', cog: 2, diff: 1,
+    refs: ['GE-1'], cc: 'CC22', fk: "FK8", cog: 2, diff: 1,
     concept: 'drug-influenced-gingival-enlargement', sec: 'perio-systemic' },
 
   { ...BASE, id: 'b-perio-0131', case: 'c-perio-0009', phase: 'dx', checked: R2,
@@ -486,7 +488,7 @@ const items = [
          'The periapical view already shows the mesial bone loss; measuring it again duplicates information available for staging.' ],
       cue: 'Ask how a clearer view of the furcation would change treatment.',
       refs: [ 'RAD-2' ],
-      fk: 'FK1',
+      fk: "FK3",
       cog: 2,
       diff: 2,
       concept: 'radiographic-assessment-limits',
@@ -1191,7 +1193,7 @@ const items = [
       'EFP S3 suggests not using probiotics as an adjunct.',
       'EFP S3 recommends not using local statin gels as an adjunct.'],
     cue: 'EFP adjuncts: local sustained-release chlorhexidine or local antibiotics "may be considered"; systemic sub-antimicrobial-dose doxycycline, probiotics, lasers, statin gels, NSAIDs: no.',
-    refs: ['PT-6', 'PT-9'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 2,
+    refs: ['PT-6', 'PT-9'], cc: 'CC22', cc2: ['CC36'], fk: "FK8", fk2: ['FK6'], cog: 2, diff: 2,
     concept: 'adjuncts-and-antibiotics', sec: 'perio-therapy' },
 
   { ...BASE, id: 'b-perio-0157', phase: 'tx', checked: R1x1,
@@ -1211,7 +1213,7 @@ const items = [
       'Correct. The label says not to use it in pregnant women unless the potential benefits outweigh the potential risks.',
       'The tooth-discoloration warning covers the last half of pregnancy, so the concern is not confined to the first trimester.'],
     cue: 'Minocycline microspheres in pregnancy: a warning (avoid unless benefit outweighs risk), not a contraindication.',
-    refs: ['LD-1'], cc: 'CC22', cc2: ['CC36'], fk: 'FK7', fk2: ['FK6'], cog: 2, diff: 3,
+    refs: ['LD-1'], cc: "CC26", cc2: ['CC36'], fk: "FK8", fk2: ['FK6'], cog: 2, diff: 3,
     concept: 'local-delivery-labels', sec: 'perio-therapy' },
 
   { ...BASE, id: 'b-perio-0158', phase: 'plan', checked: R1x2,
@@ -1355,7 +1357,7 @@ const items = [
          'The discrepancy alone gives little basis for a scan. The potential diagnostic benefit must be weighed against risks and costs for the individual.' ],
       cue: 'A small radiographic change can hide a larger furcation defect.',
       refs: [ 'RAD-2' ],
-      fk: 'FK1',
+      fk: "FK3",
       cog: 3,
       diff: 2,
       concept: 'radiographic-assessment-limits',
@@ -1543,7 +1545,7 @@ const items = [
          'The observed difference in cardiovascular disease frequency demonstrates an association in these records.' ],
       cue: 'Look for shared risk factors before inferring a cause.',
       refs: [ 'PSY-2' ],
-      fk: 'FK5',
+      fk: "FK10",
       cog: 3,
       diff: 2,
       concept: 'periodontitis-systemic-association',
@@ -1723,7 +1725,7 @@ const items = [
       cc2: [ 'CC36' ],
       hy: 'Reevaluation determines whether residual pockets need step 3 or supportive care.' },
 
-  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0184',
+  { ...BASE, added: '2026-12-21', checked: QB05A, id: 'b-perio-0184',
       phase: 'plan',
       pbox:
        { patient: 'Female, 52 years old',
@@ -1732,21 +1734,15 @@ const items = [
          findings:
           [ 'Tooth 20 has a residual 7 mm pocket with a 4 mm intrabony defect',
             'Heavy plaque at consecutive visits despite repeated professional cleaning' ] },
-      stem: 'Under the EFP S3 guideline, what should determine when regenerative surgery can proceed?',
+      stem: "A hygienist removes all her plaque this morning, and a surgical slot is open this afternoon. Under the EFP S3 guideline, what should decide whether regenerative surgery goes ahead?",
       choices:
-       [ 'Removal of visible plaque by the hygienist before surgery',
-         'Persistence of the deep pocket at the next visit',
-         'Sustained adequate plaque control through home care',
-         'Completion of another session of oral hygiene instruction' ],
+       ["Whether her teeth are free of plaque when surgery starts","Whether the pocket still measures more than 5 mm today","Whether she keeps plaque controlled between her visits","Whether she has had another oral hygiene lesson"],
       answer: 2,
       fixed: false,
       ex:
        'The deep residual pocket and 4 mm intrabony defect support regeneration. Repeated plaque accumulation shows that home care still needs work. A professional cleaning just before surgery clears plaque temporarily but cannot establish that she can keep it under control herself.',
       why:
-       [ 'A clean mouth immediately after professional care gives no evidence of sustained daily plaque control.',
-         'The residual pocket already supports regeneration. Another depth reading would leave her home care unresolved.',
-         'Correct. The patient must achieve and maintain adequate oral hygiene herself before surgery.',
-         'Instruction can help her improve, but attending a session alone gives no evidence that she maintains adequate hygiene.' ],
+       ["A clean mouth right after professional care says nothing about her daily plaque control.","The 7 mm pocket with a 4 mm intrabony defect already supports regeneration. Another reading leaves her home care unresolved.","Correct. Surgery waits until she achieves and maintains adequate oral hygiene herself.","A lesson can help her improve, but attending one does not show that she keeps plaque under control."],
       cue: 'Check home care between professional cleanings before scheduling surgery.',
       refs: [ 'PT-10', 'SX-1', 'PT-8' ],
       fk: 'FK6',
@@ -1853,7 +1849,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC22',
-   fk: 'FK1',
+   fk: "FK3",
    cog: 2,
    diff: 2,
    concept: 'periodontal-radiograph-selection',
@@ -1936,7 +1932,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC22',
-   fk: 'FK5',
+   fk: "FK8",
    cog: 1,
    diff: 2,
    concept: 'drug-influenced-gingival-enlargement',
@@ -2008,11 +2004,11 @@ const items = [
    lec: "perio",
    type: "mcq",
    pbox: {"patient":"Female, 65 years old","cc":"\"I'm back to recheck my upper right implant.\" (10 weeks)","hx":["Implant crown at site 3 placed 4 years ago","Nonsurgical peri-implantitis therapy completed 10 weeks ago","Hypothyroidism; levothyroxine 75 mcg daily; nonsmoker"],"findings":["Implant 3: 6 mm probing depth; bleeding at 3 sites","No crown mobility; prior 2 mm bone loss unchanged","Plaque on most tooth surfaces and around implant 3"]},
-   stem: "Per EFP S3 guidance, what is the most appropriate next step for implant 3?",
+   stem: "Under the EFP S3 guidelines for periodontitis and peri-implant diseases, what should be done next for implant 3?",
    choices: ["Coach home care, and do access flap surgery now","Coach home care, and hold surgery until it is adequate","Coach home care, and recheck in 1 year as bone is stable","Coach home care, and start 3-month supportive care"],
    answer: 1,
    fixed: false,
-   ex: "Implant 3 misses the nonsurgical endpoints (depth no greater than 5 mm and bleeding at no more than one point), which would point toward surgery. However, EFP S3 guidance withholds periodontal and implant surgery from patients who do not achieve and maintain adequate self-performed oral hygiene. The most tempting wrong answer goes straight to surgery because the endpoints were missed.",
+   ex: "Implant 3 misses the nonsurgical endpoints (depth no greater than 5 mm and bleeding at no more than one point), which would point toward surgery under the peri-implant guideline. However, the periodontitis guideline withholds periodontal and implant surgery from patients who do not achieve and maintain adequate self-performed oral hygiene. The most tempting wrong answer goes straight to surgery because the endpoints were missed.",
    why: ["The missed endpoints point toward surgery, but adequate hygiene has to be achieved and maintained first.","Correct. Surgery is not performed until adequate self-performed oral hygiene is achieved and maintained, so hygiene comes first.","Stable bone doesn't finish treatment. The depth and bleeding still miss the endpoints, so this implant can't be left for a year.","Supportive care follows once the endpoints are met. A 6 mm depth with bleeding at 3 sites misses both, so active treatment isn't finished."],
    cue: "Missed peri-implant endpoints plus poor hygiene: fix hygiene before surgery.",
    refs: ["PI-3","PI-10","PT-10"],
@@ -2026,7 +2022,7 @@ const items = [
    sec: "perio-peri-implant",
    phase: "fu",
    added: "2026-12-26",
-   checked: QB03R7
+   checked: QB05A
  },
  {
    id: 'b-perio-0193',
@@ -2144,7 +2140,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: 'CC22',
-   fk: 'FK6',
+   fk: "FK1",
    cog: 1,
    diff: 1,
    concept: 'supracrestal-tissue-attachment',
@@ -2224,7 +2220,7 @@ const items = [
    cc2: [
      'CC37'
    ],
-   fk: 'FK6',
+   fk: "FK10",
    cog: 2,
    diff: 2,
    concept: 'prognosis-prediction-limits',
@@ -2325,9 +2321,9 @@ const cases = [
       findings: ['BP 130/78',
         'Implant 19: bleeding on gentle probing; probing depth 7 mm, up from 4 mm at baseline; bone level 3 mm more apical than on the baseline radiograph',
         'Implant 30: no bleeding or suppuration; probing depth 4 mm, unchanged; bone level unchanged from baseline',
-        'Tooth 3: probing depth 5 mm, CAL 4 mm, Class II furcation involvement on the buccal',
+        'Tooth 3: probing depth 5 mm, CAL 6 mm, Class II furcation involvement on the buccal',
         'Other teeth: probing depths 2-4 mm; bleeding on probing at 8% of sites'] },
-    stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: R4 },
+    stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: QB05D },
 
   { id: 'c-perio-0007', units: ['perio'],
     box: { patient: 'Male, 55 years old', cc: '"I\'m here for my regular gum maintenance visit." (scheduled visit)',

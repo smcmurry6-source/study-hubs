@@ -9,6 +9,7 @@ const OV = { inbde: 'DoD2018/CG2026' }, ADDED = '2026-12-05';
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pharm-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r3)', round: 3 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const base = { lec: 'pharm', type: 'mcq', ov: OV, fk: 'FK8', added: ADDED, checked: null };
 const HY = {
   cyp3a: 'CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.',
@@ -132,19 +133,20 @@ const items = [
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
 { ...base, id: 'b-pharm-0108', case: 'c-pharm-0002',
-  stem: 'At 34 weeks, she returns with throbbing pain and swelling from an abscessed molar. Which plan is most appropriate?',
+  stem: "At 34 weeks, she returns with throbbing pain and swelling beside an abscessed molar. She has no fever, trismus or spreading swelling, and antibiotic prophylaxis will be given before any invasive procedure. Which plan is most appropriate?",
   choices: ['Prescribe an antibiotic and wait to treat the tooth until after delivery', 'Treat the tooth now, by root canal treatment or extraction',
     'Drain it now without local anesthetic, and treat after delivery', 'Treat the tooth now, but take no radiograph until after delivery'],
   answer: 1,
-  ex: 'The ADA and ACOG agree that emergency treatment such as extraction or root canal treatment can be done safely during pregnancy, and that delay can turn the problem into a more complex one. Because of her prosthetic valve, she also takes antibiotic prophylaxis before the procedure. Local anesthesia and radiographs are safe at any point in pregnancy, so neither is a reason to hold back. The tempting wrong answer covers her with an antibiotic until delivery, which leaves the source untreated for weeks.',
+  ex: "The ADA and ACOG agree that emergency treatment such as extraction or root canal treatment can be done safely during pregnancy, and that delay can turn the problem into a more complex one. The prophylaxis is for her prosthetic valve; it does not treat the abscess. Local anesthesia and radiographs are safe at any point in pregnancy, so neither is a reason to hold back. The tempting wrong answer covers her with an antibiotic until delivery, which leaves the source untreated for weeks.",
   why: ['Delaying needed emergency treatment until after delivery can make the problem more complex; the ADA supports treating it during pregnancy.',
     'Correct. Emergency care such as extraction or root canal treatment can be done safely during pregnancy, and delay can make it worse.',
     'Local anesthesia is safe at any point in pregnancy, and definitive treatment should not wait for delivery.',
     'Dental radiographs are safe at any stage of pregnancy, so the tooth can be assessed properly now.'],
   cue: 'Pregnant with a dental emergency: treat it now. Anesthesia and radiographs are safe.',
-  refs: ['PG-1', 'PG-5', 'IE-2', 'IE-4'], cc: 'CC25', cc2: ['CC8'], cog: 2, diff: 1,
+  fk: "FK6",
+  refs: ['PG-1', 'PG-5', 'IE-2', 'IE-4'], cc: "CC18", cc2: ['CC8'], cog: 2, diff: 1,
   concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
-  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
+  checked: QB05B },
 
 // ======================================================================================= case c-pharm-0003
 { ...base, id: 'b-pharm-0109', case: 'c-pharm-0003',
@@ -158,7 +160,7 @@ const items = [
     'Adding an NSAID to the opioid keeps him on an opioid that first-line therapy has not yet been shown to need.',
     'Acetaminophen alone at full dose is the guideline\'s choice when an NSAID is contraindicated; nothing rules one out for him.'],
   cue: 'Toothache: NSAID +/- acetaminophen first. The opioid waits until that fails.',
-  refs: ['RX-1', 'RX-2'], cc: 'CC27', cog: 2, diff: 2, hy: HY.firstLine,
+  refs: ['RX-1', 'RX-2'], cc: "CC26", cog: 2, diff: 2, hy: HY.firstLine,
   concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
@@ -169,7 +171,7 @@ const items = [
   ex: 'After a simple extraction the ADA panel recommends against opioids, and an NSAID, alone or with acetaminophen, is first-line; the CDC likewise finds nonopioid therapy at least as effective for simple dental extraction and dental pain. A short opioid course of 3 days or less is reserved for rare surgical extractions or toothaches where first-line therapy fails, and "just in case" prescriptions are to be avoided. The tempting wrong answer is the 3-day course, which applies to a different situation.',
   why: ["The 3-day limit is for rare surgical extractions or toothaches where first-line therapy fails; after a simple extraction the panel recommends against opioids.","A delayed \"just in case\" opioid prescription is the routine practice the guideline says to avoid.","Using his leftover opioid is still opioid use after a simple extraction, which the panel recommends against.","Correct. For a simple extraction the ADA panel recommends against opioids and makes an NSAID, alone or with acetaminophen, first-line."],
   cue: 'Simple extraction: an NSAID with or without acetaminophen, no opioid. Opioids only if first-line fails after surgery or toothache.',
-  refs: ["RX-1","RX-3","OPI-1"], cc: 'CC27', cog: 2, diff: 2, hy: HY.opioidReserve,
+  refs: ["RX-1","RX-3","OPI-1"], cc: "CC26", cog: 2, diff: 2, hy: HY.opioidReserve,
   concept: 'acute-dental-opioid-reserve-and-duration', sec: 'pharm-opioids', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -258,7 +260,7 @@ const items = [
     'Rinsing after each use lowers the risk of thrush, but thrush that has developed is treated with an antifungal.',
     'Valacyclovir is an antiviral for herpes lesions; patches that rub off to a red base are candidiasis, which needs an antifungal.'],
   cue: 'Inhaler thrush: treat with an antifungal, keep the inhaler, rinse and spit.',
-  refs: ['RES-6', 'AF-1', 'AV-1'], cc: 'CC25', cc2: ['CC23'], cog: 2, diff: 1,
+  refs: ['RES-6', 'AF-1', 'AV-1'], cc: "CC23", cc2: ["CC25"], cog: 2, diff: 1,
   concept: 'inhaled-steroid-related-candidiasis', sec: 'pharm-antifungal-antiviral', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
@@ -272,7 +274,7 @@ const items = [
     'Levothyroxine is not among the drug classes linked to dry mouth in older adults.',
     'Correct. Oxybutynin is anticholinergic, and dry mouth is its dose-related side effect.'],
   cue: 'Dry mouth in an older adult: hunt for anticholinergic drugs, such as oxybutynin for overactive bladder.',
-  refs: ["XE-1","XE-2"], cc: 'CC25', cc2: ['CC8'], cog: 2, diff: 1,
+  refs: ["XE-1","XE-2"], cc: "CC27", cc2: ['CC8'], cog: 2, diff: 1,
   concept: 'drug-associated-dry-mouth', sec: 'pharm-oral-effects', phase: 'dx',
   checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
@@ -359,7 +361,7 @@ const items = [
     'Adding a full agonist on top of buprenorphine is limited to severe acute pain in supervised settings, not a routine extraction.',
     'Changing the buprenorphine dose or schedule belongs to its prescriber, not the dentist.'],
   cue: 'Buprenorphine: never stop it for dental pain. Nonopioids, and talk to the prescriber.',
-  refs: ['OPI-11'], cc: 'CC27', cc2: ['CC8'], cog: 2, diff: 2,
+  refs: ['OPI-11'], cc: "CC25", cc2: ['CC8'], cog: 2, diff: 2,
   concept: 'opioid-use-disorder-medication-continuity', sec: 'pharm-opioids', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -373,7 +375,7 @@ const items = [
     'Correct. Nortriptyline is not one of the first-line smoking-cessation medicines (nicotine replacement, bupropion, varenicline).',
     'Varenicline, a nicotine receptor partial agonist, is a first-line option.'],
   cue: 'First-line quit medicines: NRT, bupropion, varenicline. Plus 1-800-QUIT-NOW.',
-  refs: ['TOB-1'], cc: 'CC27', cc2: ['CC52'], cog: 1, diff: 1, hy: HY.tobacco,
+  refs: ['TOB-1'], cc: "CC25", cc2: ['CC52'], cog: 1, diff: 1, hy: HY.tobacco,
   concept: 'tobacco-cessation-medicines-and-support', sec: 'pharm-substance-tobacco', phase: 'prev',
   checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
@@ -404,7 +406,8 @@ const items = [
     'Correct. Radiographs are safe at any stage of pregnancy, and shielding is no longer recommended.',
     'Radiographs are safe at any point in pregnancy, and the tooth needs assessing before tomorrow\'s treatment.'],
   cue: 'Pregnant patient: take the needed radiograph. Shields are no longer recommended.',
-  refs: ['PG-5', 'PG-1'], cc: 'CC25', cc2: ['CC6'], cog: 2, diff: 3,
+  fk: "FK3",
+  refs: ['PG-5', 'PG-1'], cc: "CC6", cc2: ["CC25"], cog: 2, diff: 3,
   concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
@@ -418,7 +421,7 @@ const items = [
     'A single dose is stricter than the label, which allows the lowest dose for the shortest time, with monitoring considered past 48 hours.',
     'Correct. Between about 20 and 30 weeks: lowest dose, shortest time, and consider amniotic fluid monitoring if use goes beyond 48 hours.'],
   cue: 'NSAIDs at 20-30 weeks: lowest dose, shortest time; past 48 hours, consider checking the fluid.',
-  refs: ['PG-6', 'RX-4'], cc: 'CC25', cog: 2, diff: 2, hy: HY.nsaidPreg,
+  refs: ['PG-6', 'RX-4'], cc: "CC27", cog: 2, diff: 2, hy: HY.nsaidPreg,
   concept: 'nsaid-timing-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -433,7 +436,7 @@ const items = [
     'The kidney risk starts at about 20 weeks, not 30; from about 30 weeks the added concern is early closure of the ductus arteriosus.',
     'The kidney concern begins at about 20 weeks and continues; from about 30 weeks NSAIDs are avoided altogether.'],
   cue: 'NSAIDs from 30 weeks: avoid (ductus arteriosus).',
-  refs: ['PG-6'], cc: 'CC25', cog: 2, diff: 2, hy: HY.nsaidPreg,
+  refs: ['PG-6'], cc: "CC27", cog: 2, diff: 2, hy: HY.nsaidPreg,
   concept: 'nsaid-timing-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 // ======================================================================================= standalones
@@ -508,7 +511,7 @@ const items = [
     'The guideline suggests against adding corticosteroids to standard analgesia after surgical extraction.',
     'An opioid combination is reserved for rare cases where NSAID and acetaminophen therapy fails.'],
   cue: 'After extractions: ibuprofen 400 mg + acetaminophen 500 mg first.',
-  refs: ['RX-1', 'RX-2', 'RX-5', 'RX-3'], cc: 'CC27', cog: 2, diff: 1, hy: HY.firstLine,
+  refs: ['RX-1', 'RX-2', 'RX-5', 'RX-3'], cc: "CC26", cog: 2, diff: 1, hy: HY.firstLine,
   concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -527,7 +530,7 @@ const items = [
     'Correct. Adding acetaminophen 500 mg to ibuprofen is still first-line therapy and comes before any opioid.',
     'Tramadol is an opioid, and opioids are reserved for when first-line nonopioid therapy fails.'],
   cue: 'Ibuprofen not enough? Add acetaminophen before any opioid.',
-  refs: ['RX-1', 'RX-2', 'RX-4', 'RX-3'], cc: 'CC27', cc2: ['CC20'], cog: 2, diff: 1, hy: HY.firstLine,
+  refs: ['RX-1', 'RX-2', 'RX-4', 'RX-3'], cc: "CC26", cc2: ['CC20'], cog: 2, diff: 1, hy: HY.firstLine,
   concept: 'ada-first-line-acute-dental-pain', sec: 'pharm-analgesics', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -599,7 +602,7 @@ const items = [
     'Correct. The CDC advises prescribing only for the expected days of pain severe enough to need an opioid.',
     'Healing outlasts the days of severe pain; the CDC ties the quantity to those days, and the ADA guideline says a dental opioid course rarely runs past 3 days.'],
   cue: 'Opioids for acute pain: only the days of severe pain expected. No "just in case."',
-  refs: ['OPI-3', 'RX-3'], cc: 'CC27', cog: 2, diff: 2, hy: HY.opioidReserve,
+  refs: ['OPI-3', 'RX-3'], cc: "CC26", cog: 2, diff: 2, hy: HY.opioidReserve,
   concept: 'acute-dental-opioid-reserve-and-duration', sec: 'pharm-opioids', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 3 } },
 
@@ -618,7 +621,7 @@ const items = [
     'Medication for opioid use disorder is not stopped for dental pain.',
     'Methadone tolerance means usual or somewhat higher doses are often needed, not lower ones.'],
   cue: 'Methadone maintenance: keep it, do not count on it for new pain, coordinate with the program.',
-  refs: ['OPI-13', 'OPI-11'], cc: 'CC27', cc2: ['CC8'], cog: 3, diff: 2,
+  refs: ['OPI-13', 'OPI-11'], cc: "CC25", cc2: ['CC8'], cog: 3, diff: 2,
   concept: 'opioid-use-disorder-medication-continuity', sec: 'pharm-opioids', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -637,7 +640,7 @@ const items = [
     'Epinephrine treats anaphylaxis; his signs are those of opioid overdose.',
     'Correct. If there is no response after 2 to 3 minutes, give another dose, and keep repeating until he wakes or help arrives.'],
   cue: 'Naloxone: no response in 2-3 minutes? Give another dose. Keep breathing for him.',
-  refs: ['EM-3', 'OPI-17', 'OPI-18', 'DM-5', 'EM-1'], cc: 'CC27', cc2: ['CC16'], cog: 2, diff: 2,
+  refs: ['EM-3', 'OPI-17', 'OPI-18', 'DM-5', 'EM-1'], cc: "CC16", cc2: ["CC27"], cog: 2, diff: 2,
   concept: 'overdose-response-and-naloxone', sec: 'pharm-opioids', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
@@ -825,7 +828,7 @@ const items = [
     'A 3-day course is not the cold-sore regimen, which is two 2 g doses in 1 day.',
     'Correct. Two 2 g doses, 12 hours apart, for 1 day, started at the earliest symptom.'],
   cue: 'Cold sore: valacyclovir 2 g twice, 12 hours apart, 1 day, at the first tingle.',
-  refs: ['AV-1'], cc: 'CC25', cc2: ['CC23'], cog: 2, diff: 1,
+  refs: ['AV-1'], cc: "CC23", cc2: ["CC25"], cog: 2, diff: 1,
   concept: 'herpes-labialis-valacyclovir', sec: 'pharm-antifungal-antiviral', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -899,7 +902,7 @@ const items = [
     'Correct. Nothing goes by mouth while he is unconscious; oral sugar waits until he can swallow.',
     'A second equal glucagon dose may be given after 15 minutes without a response.'],
   cue: 'Unconscious hypoglycemia: nothing by mouth. Glucagon 1 mg, on his side, call EMS.',
-  refs: ['DM-5', 'DM-4'], cc: 'CC26', cc2: ['CC16'], cog: 2, diff: 1,
+  refs: ['DM-5', 'DM-4'], cc: "CC16", cc2: ["CC26"], cog: 2, diff: 1,
   concept: 'glucagon-for-severe-hypoglycemia', sec: 'pharm-drugs-change-care', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -919,7 +922,7 @@ const items = [
     'Cyclosporine is linked to gingival enlargement.',
     'Correct. Lisinopril, an ACE inhibitor, is not among the drugs linked to gingival enlargement.'],
   cue: 'Gingival enlargement drugs: phenytoin, calcium channel blockers, cyclosporine.',
-  refs: ['GE-1'], cc: 'CC25', cc2: ['CC22'], cog: 2, diff: 1,
+  refs: ['GE-1'], cc: "CC27", cc2: ['CC22'], cog: 2, diff: 1,
   concept: 'drug-associated-gingival-enlargement', sec: 'pharm-oral-effects', phase: 'dx',
   checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
@@ -934,7 +937,7 @@ const items = [
     'Bruxism is linked to methamphetamine use.',
     'Temporomandibular disorders are linked to methamphetamine use.'],
   cue: 'Meth mouth: rampant caries, bruxism, TMD.',
-  refs: ['SU-1', 'GE-1'], cc: 'CC27', cc2: ['CC25'], cog: 1, diff: 1,
+  refs: ['SU-1', 'GE-1'], cc: "CC25", cc2: ["CC27"], cog: 1, diff: 1,
   concept: 'methamphetamine-associated-oral-findings', sec: 'pharm-substance-tobacco', phase: 'dx',
   checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
@@ -953,7 +956,7 @@ const items = [
     'Low amniotic fluid from fetal kidney effects is the NSAID concern from about 20 weeks.',
     'The child\'s teeth are developing during the last half of pregnancy, which is why tetracyclines are avoided.'],
   cue: 'Tetracyclines: no pregnancy, no children 8 and under (tooth staining).',
-  refs: ['PG-7', 'PG-6'], cc: 'CC25', cog: 2, diff: 1,
+  refs: ['PG-7', 'PG-6'], cc: "CC27", cog: 2, diff: 1,
   concept: 'tetracycline-effects-on-developing-teeth', sec: 'pharm-pregnancy', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -969,7 +972,7 @@ const items = [
   cue: "PLLR: letters out, narrative in (8.1, 8.2, 8.3). OTC untouched.",
   refs: ["PG-8"],
   ov: {"inbde":"DoD2018/CG2026"},
-  cc: "CC25",
+  cc: "CC26",
   fk: "FK8",
   cog: 1,
   diff: 2,
@@ -1065,6 +1068,7 @@ const items = [
     'Correct. Scaling below the gingival margin manipulates the gingiva in a patient with a prosthetic cardiac valve.',
     'A denture contacts the mucosa, but the AHA excludes placement of a removable prosthesis from prophylaxis.' ],
   cue: 'Check the heart condition, then ask which tissues the procedure will disturb.',
+  fk: "FK6",
   refs: [ 'IE-2', 'IE-4', 'IE-5' ],
   cc: 'CC26',
   cc2: [ 'CC8' ],
@@ -1445,7 +1449,7 @@ const items = [
     'Waiting for unconsciousness could delay treatment of clinically significant slow or shallow breathing.' ],
   cue: 'Codeine can outlast naloxone. Keep watching breathing after the person wakes.',
   refs: [ 'OPI-18', 'OPI-17', 'EM-3' ],
-  cc: 'CC25',
+  cc: "CC16",
   cc2: [ 'CC8' ],
   cog: 3,
   diff: 2,
@@ -1808,10 +1812,8 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC26',
-   cc2: [
-     'CC16'
-   ],
+   cc: "CC16",
+   cc2: ["CC26"],
    fk: 'FK8',
    cog: 2,
    diff: 2,
@@ -1866,7 +1868,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC25',
+   cc: "CC27",
    cc2: [
      'CC22'
    ],
@@ -1911,7 +1913,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC27',
+   cc: "CC25",
    cc2: [
      'CC26'
    ],
@@ -1942,7 +1944,7 @@ const items = [
    ov: {
      inbde: 'DoD2018/CG2026'
    },
-   cc: 'CC25',
+   cc: "CC27",
    fk: 'FK8',
    cog: 2,
    diff: 1,

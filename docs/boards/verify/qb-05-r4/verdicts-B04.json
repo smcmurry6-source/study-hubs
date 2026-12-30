@@ -1,0 +1,98 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem's 10 to 20 degree range is supported by TPR-6, but the explanation's 'about 6 to 16 degrees' line attributes it to 'some manuals', while TPR-4 traces it to one educational study summarizing Weed et al.",
+    "suggestion": "Leave the caution in, but word it 'some sources accept about 6 to 16 degrees'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The survival figures are for general study populations. This man smokes 15 cigarettes a day, and R05 in the same set teaches that smoking raises implant failure, so 'high survival' for his implant is a population figure, which the explanation does not say.",
+    "suggestion": "Add one clause: 'these are average figures; his smoking raises the implant's risk'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "IMP-4's conditions note that AAOMR advised against cross-sectional imaging when the clinical exam and conventional films already show adequate bone and the anatomic boundaries. The box (ridge clinically wide, canal about 13 mm below the crest on the panoramic) comes close to that exception, and the explanation and memory cue do not mention it. The key still stands because the ACP statement recommends cross-sectional imaging and no option offers 'no further imaging'.",
+    "suggestion": "Add to the explanation that the panoramic image cannot show ridge width or a lingual undercut, and that AAOMR allows skipping cross-sectional imaging when bone and boundaries are already clear."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "13 - 2 = 11 mm assumes the implant platform sits level with the crest. The stem does not say so, and a subcrestal platform would change the answer.",
+    "suggestion": "Add 'with its platform level with the crest' to the stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation treats 11 mm as fully safe without noting that many drills cut slightly past the marked length, which uses up part of the 2 mm margin.",
+    "suggestion": "Add 'allow for the drill tip, which can cut a little deeper than the implant length'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Odds about 2.4 times higher' misstates OR 2.402, which means 2.4 times the odds (140% higher).",
+    "suggestion": "Write 'odds about 2.4 times those of nonsmokers'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem asks about 'his diabetes' and the box gives HbA1c 6.6%, but no line says what his good control means, so the case detail goes unused.",
+    "suggestion": "Say that the pooled analyses quoted do not separate out well-controlled patients like him, or refer to 'diabetes' rather than 'his diabetes'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Consistently' appears only in A and flags it as an overstatement.",
+    "suggestion": "Reword A as 'Smoking and diabetes each raise implant failure in the pooled results' only if the two diabetes analyses are named in the stem; otherwise leave it."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A screw-retained crown needs a usable screw-access position, and nothing in the box or stem gives the implant's angulation.",
+    "suggestion": "Add 'the implant is angled so the screw access opens through the occlusal surface'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option that gives two reasons (retrievability and no residual cement); the others give one.",
+    "suggestion": "Shorten the key to 'Screw-retained, so no cement is left at the margin'."
+   }
+  ]
+ }
+]
