@@ -2269,14 +2269,14 @@ const items = [
 
   // ---------- QB-19-02: five questions that need their image, then five in words ----------
   { ...QB1902, id: 'b-rad-0201', img: 'img-rad-0012', phase: 'dx',
-    stem: "An adult has no symptoms, and the upper central incisors respond normally to cold. This cone beam CT slice was taken to plan an implant farther back. The canine roots are about 6 mm wide on it. Look at the midline just behind the central incisors. What is there, and what comes next?",
+    stem: "An adult has no symptoms, and the upper central incisors respond normally to cold. This cone beam CT slice was taken to plan an implant farther back. On it, the two canine roots are about 32 mm apart, center to center. Look at the midline just behind the central incisors. What is there, and what comes next?",
     choices: [
       'A cyst of the nerve canal: refer for removal and a tissue exam',
       'An extra unerupted tooth: refer for removal before the implant',
       'The normal opening of the nerve canal: no treatment is needed',
       'A solid patch of dense bone: no treatment is needed'],
     answer: 2,
-    ex: "The small heart-shaped opening with a thin white border is the incisive foramen, where the nerve and vessels to the front of the palate come through. It is clearly narrower than the 6 mm canine roots, and the teeth around it are undisturbed. A nasopalatine duct cyst starts in the same place, which makes it tempting, but it is suspected when the opening is wider than about 6 mm, and it tends to push the roots apart.",
+    ex: "The small heart-shaped opening with a thin white border is the incisive foramen, where the nerve and vessels to the front of the palate come through. It spans about an eighth of the distance between the canines, or 4 mm, and the teeth around it are undisturbed. A nasopalatine duct cyst starts in the same place and can be heart-shaped too, which makes it tempting. But it is suspected when the opening is wider than about 6 mm, and it tends to push the roots apart.",
     why: [
       'A duct cyst starts here too, but it is usually wider than 6 mm and tends to spread the incisor roots. This opening is smaller and the roots are in line.',
       'An extra tooth would show as a white shape with enamel. This is a dark opening with a white border.',
@@ -2286,9 +2286,9 @@ const items = [
     refs: ['RXI-18', 'RXD-30', 'OCY-19'], cc: 'CC4', fk: 'FK4', cog: 2, diff: 2, concept: 'normal-incisive-foramen', sec: 'rad-landmarks' },
 
   { ...QB1902, id: 'b-rad-0202', img: 'img-rad-0013', phase: 'plan',
-    stem: "The lower molar with the bright white filling needs root canal treatment. Compare it with the molar in front of it. What should the dentist plan for?",
+    stem: "An adult's lower molar with the bright white filling needs root canal treatment. Look inside the tooth. What should the dentist plan for?",
     choices: [
-      'Deep canal openings: search far down the root with magnification',
+      'Deep canal openings: search far down the root',
       'A hardened pulp chamber: remove the blockage in small steps',
       'Open root ends: place a plug at each tip before filling',
       'Ordinary canal openings: search just below the neck of the tooth'],
@@ -2303,19 +2303,19 @@ const items = [
     refs: ['RXI-19', 'RXD-31'], cc: 'CC28', fk: 'FK4', cog: 3, diff: 2, concept: 'taurodont-access', sec: 'rad-lesions' },
 
   { ...QB1902, id: 'b-rad-0204', img: 'img-rad-0017', phase: 'dx',
-    stem: "An adult's teeth have all looked this way since they erupted. Look at the biting edge of each crown and compare it with the tooth beneath. The bright bands between teeth are only overlap. How did the enamel form?",
+    stem: "An adult's teeth have all looked this way since they erupted. Look at the outermost layer of the two lower molars and compare it with the tooth beneath. The bright bands between teeth are only overlap. How did the enamel form?",
     choices: [
       'A full layer formed, but it stayed soft',
       'Too little formed, but it did harden',
       'Too little formed, and it stayed soft',
       'A full layer formed and hardened, over weak dentin'],
     answer: 1,
-    ex: "The enamel is only a thin line along the biting edges, so too little was laid down. That line is still clearly whiter than the dentin, so it holds plenty of mineral. Together these fit the hypoplastic type of amelogenesis imperfecta. If the enamel had stayed soft, it would be about as gray as the dentin. The pulp spaces look ordinary, so the dentin is not the problem.",
+    ex: "The enamel is only a thin line over the chewing surfaces and down the back of the last molar, so too little was laid down. That line is still whiter than the dentin, so it holds plenty of mineral. Together these fit the hypoplastic type of amelogenesis imperfecta. If the enamel had stayed soft, it would be about as gray as the dentin. The pulp spaces look ordinary, so the dentin is not the problem.",
     why: [
-      'A full layer would be a thick cap over the biting edges. Soft enamel would also look about as gray as dentin.',
-      'Correct. The line is thin, so little enamel formed, and it is much whiter than dentin, so it hardened.',
-      'The amount is right, but enamel that lacked mineral would not stand out white against the dentin.',
-      'The line on the biting edges is far too thin to be a full layer. The wide bright bands are neighboring crowns that overlap.'],
+      'A full layer would be a thick cap over the chewing surfaces. Soft enamel would also look about as gray as dentin.',
+      'Correct. The line is thin, so little enamel formed, and it is whiter than dentin, so it hardened.',
+      'The amount is right, but enamel that lacked mineral would look about as gray as the dentin, with no white line.',
+      'The line on the chewing surfaces is far too thin to be a full layer. The wide bright bands are neighboring crowns that overlap.'],
     cue: 'Two questions for enamel on a radiograph: how thick, and how white?',
     refs: ['RXI-21', 'RXD-33'], cc: 'CC7', fk: 'FK4', cog: 3, diff: 3, concept: 'enamel-thickness-contrast', sec: 'rad-lesions' },
 
@@ -2361,7 +2361,7 @@ const items = [
       'Tell the patient that the upper areas were not read and record it',
       'Send the whole scan to an oral radiologist for a written report'],
     answer: 3,
-    ex: "Whoever takes the scan is responsible for having all of it interpreted, not only the site of interest. A dentist who can't read part of it sends it to someone who can, and the report goes in the record. Repeating the scan with a small field is tempting because it matches the site, but it adds radiation and still leaves the first scan unread.",
+    ex: "Whoever takes the scan is responsible for having all of it interpreted, not only the site of interest. A dentist who can't read part of it sends it to someone who can, and the report goes in the record. Repeating the scan with a small field is tempting because it matches the site, but it adds radiation and still leaves most of the first scan unread.",
     why: [
       'A chart note does not shrink the duty. A finding outside the site could still be missed.',
       'A second scan adds radiation, and most of the first one would still be unread.',
@@ -2431,7 +2431,7 @@ const items = [
       'Don\'t fill it, because stain can raise the laser reading',
       'Don\'t fill it, because the bitewings rule out groove decay'],
     answer: 2,
-    ex: "Stain raises a laser fluorescence reading, and cleaning often leaves the stain in the groove. The groove is hard with no break in the enamel, so the high number is likely a false alarm. Watch the groove and check it again at recall. If it ever looks like early decay with the surface unbroken, a sealant comes before a filling. The clear bitewings fit this plan, but they are weak at showing early decay in a groove, so they can't rule it out by themselves.",
+    ex: "Stain raises a laser fluorescence reading, and cleaning often leaves the stain in the groove. The groove is hard with no break in the enamel, so the high number is likely a false alarm. Watch the groove and check it again at recall. If the dentist thinks early decay is likely, a sealant is reasonable while the surface is unbroken. A filling isn't. The clear bitewings fit this plan, but they are weak at showing early decay in a groove, so they can't rule it out by themselves.",
     why: [
       'The laser adds to the exam and doesn\'t replace it. Stain can push the reading up with no decay there.',
       'Color alone doesn\'t show depth. This groove is hard and unbroken, which argues against decay in dentin.',

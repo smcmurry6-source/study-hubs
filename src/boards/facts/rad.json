@@ -2640,7 +2640,7 @@
    "id": "RXI-18",
    "topic": "img-rad-0012",
    "claim": "This axial slice shows a normal incisive foramen with a heart shape, in the midline behind the upper central incisors.",
-   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The source gives no size. By our estimate the opening is about 4 mm wide and the canine roots about 6 mm. Give the canine roots as a scale, not the opening's size (that gives the answer away), and don't compare it with the central incisor roots, which are narrower at this level.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The source gives no size. By our estimate the opening is about 4 mm wide if the canine roots are about 32 mm apart, center to center. Give that distance as a scale, not the opening's size (that gives the answer away), and don't compare it with a single root.",
    "risk": "medium",
    "cites": [
     {
@@ -2683,7 +2683,7 @@
    "id": "RXI-21",
    "topic": "img-rad-0017",
    "claim": "These back teeth have a thin layer of enamel that is still clearly whiter than the dentin: hypoplastic amelogenesis imperfecta.",
-   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Say the teeth have looked this way since they erupted. Bright strips between teeth are overlaps.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Say the teeth have looked this way since they erupted. Bright strips between teeth are overlaps: say so in the stem. The thin line is easiest to see on the two lower molars.",
    "risk": "medium",
    "cites": [
     {
@@ -2940,7 +2940,7 @@
     {
      "src": "aaomr-cbct-2008",
      "loc": "Practitioner responsibilities",
-     "quote": "to accept the responsibility to review the whole exposed"
+     "quote": "Qualified specialist OMFRs may be able to assist diagnostically when practitioners are unwilling to accept the responsibility to review the whole exposed tissue volume"
     }
    ],
    "units": [

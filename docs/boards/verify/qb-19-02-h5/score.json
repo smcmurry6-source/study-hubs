@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-rad-0201",
+  "key": "C",
+  "sure": [
+   53,
+   55
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "No symptoms, normal cold tests and an incidental finding suggest a normal nerve canal opening, but the 32 mm scale invites measuring the space, which keeps a nerve canal cyst in play.",
+   "No symptoms, normal cold responses and an incidental finding on an implant scan lean toward a normal canal, though the 32 mm scale hints that the opening's width must be measured and could be cyst-sized."
+  ]
+ },
+ {
+  "id": "b-rad-0202",
+  "key": "A",
+  "sure": [
+   64,
+   66
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "Being told to compare the molar with the one in front suggests an unusual tooth shape, such as a tall pulp chamber with a low root split, more than a routine or calcified chamber.",
+   "Being told to compare the molar with the one in front suggests an unusual tooth shape such as a taurodont with a low chamber floor, though the big filling could also point to a calcified chamber."
+  ]
+ },
+ {
+  "id": "b-rad-0204",
+  "key": "B",
+  "sure": [
+   29,
+   36
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Comparing the outer layer with the tooth beneath, and dismissing the bright bands as overlap, suggests enamel that is no brighter than dentin, so full thickness but poorly mineralized.",
+   "Comparing the outer layer with the tooth beneath sounds like a brightness comparison (enamel no brighter than dentin), and the warning that the bright bands are only overlap suggests the enamel itself is not bright."
+  ]
+ }
+]
