@@ -2070,6 +2070,408 @@
    ],
    "status": "verified",
    "recorded": "2026-12-19"
+  },
+  {
+   "id": "GIM-1",
+   "topic": "Reading a hepatitis C antibody with an RNA test",
+   "claim": "A reactive hepatitis C antibody with undetectable HCV RNA usually means a past infection that has resolved. An undetectable RNA 12 weeks or more after treatment marks a cure. Past infection does not protect against catching hepatitis C again.",
+   "conditions": "A reactive antibody can also be a false positive, which a history of treated infection makes unlikely. A new exposure calls for RNA testing.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-hcv-testing-2023",
+     "loc": "Introduction",
+     "quote": "Persons who received a reactive HCV antibody test result and undetectable HCV RNA likely have a resolved HCV infection"
+    },
+    {
+     "src": "cdc-hcv-screening-2020",
+     "loc": "Background",
+     "quote": "Prior infection with HCV does not protect against subsequent infection with the same or different genotypes."
+    },
+    {
+     "src": "cdc-hcv-screening-2020",
+     "loc": "Treatment",
+     "quote": "A sustained virologic response (SVR) is indicative of cure"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-2",
+   "topic": "Telling past hepatitis B infection from vaccination",
+   "claim": "Total antibody to the hepatitis B core antigen appears after any hepatitis B infection and usually lasts for life. A vaccine does not produce it. A resolved infection shows negative HBsAg, positive anti-HBs, positive total anti-HBc and negative IgM anti-HBc.",
+   "conditions": "An isolated positive total anti-HBc has other readings, including a false positive. Vaccination and resolved infection share a negative HBsAg and a positive anti-HBs.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-hbv-screening-2023",
+     "loc": "Total anti-HBc",
+     "quote": "Total anti-HBc develops in all HBV infections, resolved or current, and typically persists for life."
+    },
+    {
+     "src": "cdc-hbv-screening-2023",
+     "loc": "Total anti-HBc",
+     "quote": "Persons whose immunity to HBV is from a vaccine do not develop anti-HBc."
+    },
+    {
+     "src": "cdc-hbv-screening-2023",
+     "loc": "Table 1",
+     "quote": "Resolved infection Negative Positive Positive Negative"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-1",
+   "topic": "Pheochromocytoma in neurofibromatosis type 1",
+   "claim": "Neurofibromatosis type 1 causes multiple cafe-au-lait spots and benign tumors on or just under the skin, and it raises the chance of a pheochromocytoma. That tumor releases excess catecholamines, often in attacks of high blood pressure, headache, sweating, a pounding heart, tremor and pallor.",
+   "conditions": "Most people with neurofibromatosis type 1 never get a pheochromocytoma. High blood pressure in the condition has other causes too.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-nf1",
+     "loc": "Description",
+     "quote": "multiple café-au-lait spots"
+    },
+    {
+     "src": "medlineplus-nf1",
+     "loc": "Description",
+     "quote": "usually located on or just under the skin"
+    },
+    {
+     "src": "nci-pdq-pheo",
+     "loc": "Clinical Features",
+     "quote": "symptoms of excess catecholamine production, including: Hypertension. Headache. Perspiration. Forceful palpitations. Tremor. Facial pallor."
+    },
+    {
+     "src": "nci-pdq-pheo",
+     "loc": "Clinical Features",
+     "quote": "These symptoms are often paroxysmal"
+    },
+    {
+     "src": "nci-pdq-pheo",
+     "loc": "Hereditary syndromes table",
+     "quote": "Neurofibromatosis type 1 NF1"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-1",
+   "topic": "Factor V Leiden and tranexamic acid tablets",
+   "claim": "Factor V Leiden is an inherited tendency to form abnormal clots, not a bleeding disorder. Tranexamic acid tablets are contraindicated with a history of thrombosis or an intrinsic risk of it.",
+   "conditions": "The tablet label is written for heavy menstrual bleeding. It covers the swallowed tablet, not a mouth rinse or a soaked gauze.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-fvl",
+     "loc": "Description",
+     "quote": "an increased tendency to form abnormal blood clots that can block blood vessels"
+    },
+    {
+     "src": "dm-tranexamic-tablets",
+     "loc": "Contraindications",
+     "quote": "Active thromboembolic disease or a history or intrinsic risk of thrombosis or thromboembolism"
+    },
+    {
+     "src": "dm-tranexamic-tablets",
+     "loc": "4.1 Thromboembolic Risk",
+     "quote": "hypercoagulopathy"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-3",
+   "topic": "Adrenal insufficiency from a checkpoint inhibitor",
+   "claim": "Pembrolizumab can cause primary or secondary adrenal insufficiency and can inflame the pituitary. Cortisol lack causes fatigue, weakness, nausea, low blood pressure and low blood glucose. An adrenal crisis is treated at once with intravenous corticosteroid and saline.",
+   "conditions": "Other causes of collapse, infection above all, still have to be looked for. Whether the adrenal or the pituitary failed is settled by testing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-keytruda",
+     "loc": "5.1 Immune-Mediated Endocrinopathies",
+     "quote": "KEYTRUDA can cause primary or secondary adrenal insufficiency."
+    },
+    {
+     "src": "dm-keytruda",
+     "loc": "5.1 Hypophysitis",
+     "quote": "KEYTRUDA can cause immune-mediated hypophysitis."
+    },
+    {
+     "src": "niddk-adrenal-sx",
+     "loc": "Symptoms",
+     "quote": "low blood pressure that drops further when you stand up, causing dizziness or fainting"
+    },
+    {
+     "src": "niddk-adrenal-sx",
+     "loc": "Symptoms",
+     "quote": "hypoglycemia , or low blood glucose"
+    },
+    {
+     "src": "niddk-adrenal-tx",
+     "loc": "Adrenal crisis",
+     "quote": "Treatment for adrenal crisis includes immediate IV injections of corticosteroids and large amounts of IV saline"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-2",
+   "topic": "Screening tests can miss von Willebrand disease",
+   "claim": "In von Willebrand disease the platelet count is usually normal and the PTT is normal or only slightly long. Low von Willebrand factor antigen and activity make the diagnosis. The PTT detects lack of any clotting factor except VII, which the PT measures, and XIII.",
+   "conditions": "A PTT reads normal until a factor falls to roughly 30%, so a mild single-factor deficiency can also be missed.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-vwd",
+     "loc": "Overview",
+     "quote": "Screening tests usually show a normal platelet count and, possibly, a slightly prolonged partial thromboplastin time (PTT)."
+    },
+    {
+     "src": "merck-vwd",
+     "loc": "Overview",
+     "quote": "Diagnosis is based on low levels of von Willebrand factor antigen and von Willebrand factor activity"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "The aPTT tests for deficiencies of all clotting factors except factor VII (measured by the PT) and factor XIII"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "A normal result indicates that at least 30% of all coagulation factors in the pathway are present"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-4",
+   "topic": "Spina bifida and latex",
+   "claim": "People with spina bifida have a relatively high risk of latex allergy. The guideline has them avoid all contact with natural rubber latex, dental care included.",
+   "conditions": "The advice is to avoid latex before any reaction has happened. It does not say a given patient is already allergic.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "sba-latex-2020",
+     "loc": "2.1 Primary outcomes",
+     "quote": "latex allergy remains a relatively high-risk condition for this population"
+    },
+    {
+     "src": "sba-latex-2020",
+     "loc": "2.1 Primary outcomes",
+     "quote": "To help people with spina bifida avoid all direct skin contact to natural rubber latex protein and latex-containing products in the environment"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-3",
+   "topic": "A1C after blood loss or transfusion",
+   "claim": "Anything that shortens red cell life or lowers the average age of the red cells, such as recovery from acute blood loss, makes the A1C read falsely low. Transfusion can change it too.",
+   "conditions": "Transfusion can move the A1C either way, depending on the donor blood. Glucose readings are the better guide until the red cells turn over.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niddk-a1c",
+     "loc": "Accuracy",
+     "quote": "Conditions that change the life span of red blood cells, such as recent blood loss, sickle cell disease , erythropoietin treatment, hemodialysis , or transfusion, can change A1C levels."
+    },
+    {
+     "src": "ngsp-factors",
+     "loc": "Factors that affect interpretation",
+     "quote": "Any condition that shortens erythrocyte survival or decreases mean erythrocyte age (e.g., recovery from acute blood loss, hemolytic anemia) will falsely lower HbA1c test results"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-4",
+   "topic": "Vitamin K deficiency and the clotting tests",
+   "claim": "Vitamin K deficiency prolongs the PT while the PTT and platelet count stay normal. The PT tests factors VII, X, V, prothrombin and fibrinogen. The PTT tests all factors except VII and XIII. A long PT with a normal PTT therefore points to factor VII. Broad-spectrum antibiotics raise the bleeding risk in vitamin K deficiency.",
+   "conditions": "This is the early or moderate picture. A severe deficiency lowers II, IX and X enough to prolong the PTT as well.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-vitamin-k",
+     "loc": "Diagnosis",
+     "quote": "PT is prolonged and INR is elevated, but partial thromboplastin time (PTT), thrombin time, platelet count"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "Prothrombin time (PT) screens for abnormalities in the extrinsic and common pathways of coagulation (plasma factors VII, X, V, prothrombin [II], and fibrinogen)."
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "The aPTT tests for deficiencies of all clotting factors except factor VII (measured by the PT) and factor XIII"
+    },
+    {
+     "src": "ods-vitamin-k",
+     "loc": "Interactions with Medications",
+     "quote": "Antibiotics can destroy vitamin K-producing bacteria in the gut"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-5",
+   "topic": "Normal creatinine with little muscle",
+   "claim": "Muscle makes creatinine. A person with little muscle makes little of it, so blood creatinine can stay in the normal range while the kidneys filter poorly, and an eGFR worked out from creatinine reads too high.",
+   "conditions": "Cystatin C or a measured GFR helps when muscle mass is very low. NSAIDs can harm kidneys that already filter poorly.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-creatinine",
+     "loc": "What is a creatinine test",
+     "quote": "Your muscles make creatinine, which then enters your blood."
+    },
+    {
+     "src": "kdigo-ckd-2024",
+     "loc": "Older adults",
+     "quote": "A creatinine-based eGFR (eGFRcr) will overestimate GFR in the elderly (and others) with sarcopenia"
+    },
+    {
+     "src": "niddk-kidneys-safe",
+     "loc": "NSAIDs",
+     "quote": "NSAIDs can harm your kidneys"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-2",
+   "topic": "Confirming a home DNA result",
+   "claim": "A direct-to-consumer DNA result should not be the only basis for a medical decision. In one clinical laboratory series, 40% of the variants reported in consumer raw data were false positives.",
+   "conditions": "The 40% comes from samples sent for confirmation to one laboratory, so it is not the error rate of every home test.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dtc-false-positive-2018",
+     "loc": "Abstract",
+     "quote": "40% of variants in a variety of genes reported in DTC raw data were false positives"
+    },
+    {
+     "src": "fda-dtc-tests",
+     "loc": "Using results",
+     "quote": "results from direct-to-consumer tests should not be the sole basis of any type of medical decision making"
+    },
+    {
+     "src": "fda-dtc-tests",
+     "loc": "Next steps",
+     "quote": "confirmatory genetic testing"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-3",
+   "topic": "When folic acid prevents a neural tube defect",
+   "claim": "The neural tube closes about 21 to 28 days after conception. Folic acid prevents defects only if it is taken around then, so it is started at least a month before conception and continued through the first two to three months.",
+   "conditions": "People at higher risk are given a larger dose by their physician. Someone already past closure should still keep taking her prenatal vitamin.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ods-folate",
+     "loc": "Neural tube defects",
+     "quote": "failure of the neural tube to close at either the upper or lower end on days 21 to 28 after conception"
+    },
+    {
+     "src": "uspstf-folic-2023",
+     "loc": "Pathway to Benefit",
+     "quote": "should start daily folic acid supplementation at least 1 month prior to anticipated conception and continue through the first 2 to 3 months of pregnancy"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-4",
+   "topic": "Malignant hyperthermia triggers and inheritance",
+   "claim": "Susceptibility to malignant hyperthermia is inherited as an autosomal dominant trait. Succinylcholine and the volatile inhaled anesthetics trigger it. Local anesthetics, nitrous oxide and propofol are considered safe.",
+   "conditions": "A relative is treated as susceptible until testing says otherwise. Nitrous oxide is inhaled but is not one of the volatile agents.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-mh",
+     "loc": "Inheritance",
+     "quote": "Malignant hyperthermia susceptibility is inherited in an autosomal dominant pattern"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Unsafe",
+     "quote": "Sevoflurane Succinylcholine"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Safe",
+     "quote": "All Local Anesthetics are Safe"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Safe",
+     "quote": "Inhaled Non-Volatile General Anesthetic Nitrous Oxide"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Safe",
+     "quote": "Propofol"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }
