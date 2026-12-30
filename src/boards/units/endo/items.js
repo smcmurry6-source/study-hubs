@@ -2119,7 +2119,7 @@ const items = [
      ]
    },
    stem: "In the pooled figures from the systematic reviews by Ng et al., how does success of nonsurgical retreatment compare with that of primary root canal treatment, both by strict criteria?",
-   choices: ["Retreatment success is well below primary success","Retreatment success is close to primary success","Retreatment success is well above primary success","Retreatment success was too low to be pooled"],
+   choices: ["Retreatment success is well below primary success","Retreatment success is close to primary success","Retreatment success is well above primary success","Too few retreatment studies were found to pool"],
    answer: 1,
    fixed: false,
    ex: "In the Ng et al. reviews, primary root canal treatment succeeds in about 75% of cases under strict criteria and nonsurgical retreatment in about 77%. Under loose criteria primary treatment rises to about 85% while the quoted retreatment figure stays at about 77%, so the criterion matters. These pooled figures are not a prediction for either tooth. The tempting wrong answer is that retreatment does well below primary treatment, which the strict figures do not support.",

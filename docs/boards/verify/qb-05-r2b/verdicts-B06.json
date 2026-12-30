@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The closing question, 'what is the latest date allowed to act?', leaves out the actor and the object. It is understandable from context but reads awkwardly.", "suggestion": "Reword: 'Under federal HIPAA, what is the latest date by which the office must act on her request?'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'explain the crown to him later' and 'his consent' follow 'A father ... his son's crown', so 'him' and 'his' can be read as the son. A reader could briefly take this as a question about the child's assent.", "suggestion": "Write 'plans to explain the crown to the father later that morning' and 'what is the status of the father's consent right now?'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The key (one dose, 30 to 60 minutes before) is correct and is stated in the IE-5 claim, but neither IE-5 quote printed under the item covers timing or the single dose. Both quotes are about drug choice only, and the record's own condition note says the same.", "suggestion": "Add a verbatim quote for 'single dose 30 to 60 minutes before the procedure' to IE-5, or note in its conditions that the timing also rests on the AHA table."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Option C is rejected because tetracyclines 'can stain the child's developing teeth', but the cited label quote (PG-7) ties that risk to the last half of pregnancy, and she is at 18 weeks. The key still stands, because the class is avoided in pregnancy and a suitable cephalosporin is available, but a careful student could challenge the reason as written.", "suggestion": "Change the why line to: 'Doxycycline is an AHA alternative, but tetracyclines are generally avoided in pregnancy (the label warns of tooth staining from use in its last half), and she can take a cephalosporin.'"},
+    {"check": "citation", "severity": "low", "detail": "The 2 g cephalexin dose is correct, but the printed IE-5 quotes confirm only the drug choice, not the dose. The record's condition note admits this.", "suggestion": "Add an openable source quote for the oral doses to IE-5 when one is found."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The why line for C is circular ('is not the precaution') and does not say why holding the drug is a bad idea.", "suggestion": "Add the reason: skipping one morning dose does not reliably remove the beta-blockade, and stopping a beta-blocker abruptly can cause rebound effects; changes to it belong to her physician."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Low epinephrine dose' is never quantified in the item or the explanation, so the student learns the direction but not a usable limit.", "suggestion": "If a sourced fact is available, add the commonly taught cautious limit (about 0.04 mg, roughly two cartridges of 1:100,000) to the explanation, labeled as a teaching convention and not a label limit."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "'after delivery' appears in A, C and D and not in B, so the key is the odd one out. D also stacks two errors (no local anesthetic, and definitive treatment deferred), which makes it the weakest distractor.", "suggestion": "Shorten C to 'Treat the tooth now, but without taking a radiograph' and D to 'Treat the tooth now, but without local anesthetic', so only A defers care and each distractor tests one misconception. Then trim D's why line to the anesthesia point."},
+    {"check": "rationale", "severity": "low", "detail": "The why line for A argues only that delay is harmful. It does not say that an antibiotic alone does not remove the source of a localized abscess, although the explanation makes that point.", "suggestion": "Add to A's why line: 'An antibiotic alone does not remove the source of the infection.'"}
+  ]}
+]

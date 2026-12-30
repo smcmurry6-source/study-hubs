@@ -1,0 +1,145 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem clause 'neither parent has been contacted' points straight at contacting a parent (A); B and D then look like ways of avoiding the obvious step.",
+        "suggestion": "Shorten to 'The aunt offers to sign for the elective filling. What does the AAPD advise before going ahead?' or move the parents' whereabouts to the box."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R01 already establishes that a parent must authorize the filling, and this stem adds that he has no self-consent exception, so D (the only strong distractor) is ruled out before the student weighs it.",
+        "suggestion": "Drop the exception clause from the stem and keep that point in D's why line, or make D subtler, for example documenting his agreement as sufficient for this visit."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says outright that a parent must still give permission; it only says he lacks legal power to consent.",
+        "suggestion": "Add 'A parent still gives the consent.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Gagging interrupts the examination despite normal nasal breathing' implies nasal breathing should prevent gagging. The two facts are independent (one is an indication, the other concerns delivery through the hood).",
+        "suggestion": "Reword: 'Gagging interrupts the examination. He breathes easily through his nose. Under AAPD guidance, ...'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box says he is 'unsure about cutting back' and only D repeats the phrase ('if you cut back').",
+        "suggestion": "Change the box to 'is not sure he wants to change this', or reword D: 'What would be good about drinking fewer of them?'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "DEV-1 covers the primary, mixed and adolescent stages only. Nothing cited defines the adult stage, so option D and its why line ('no primary teeth left to shed') are unsupported by the record.",
+        "suggestion": "Add the AAPD adult-dentition definition to the record, or label D's why line as reasoning from the mixed-stage definition."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation refers to 'the tempting wrong answer' without naming it.",
+        "suggestion": "Say 'Primary dentition, the tempting wrong answer, goes by the majority of the teeth.'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box gives 'Stage III periodontitis' with no grade; a 2017 AAP/EFP diagnosis carries both.",
+        "suggestion": "Write 'Stage III, grade B periodontitis' (consistent with a never-smoker, if no other grade data are given)."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B, C and D all describe targeted images of specific structures; A is the only full-mouth, 'fixed' schedule, so it stands out as the exception.",
+        "suggestion": "Remove 'fixed' from A ('A full-mouth series every 3 years as her routine recall images')."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The stem and explanation cite 'the ADA/FDA guide' with no year. It is the 2012 document, and the ADA has been revising its radiography recommendations since then (I could not check the present status here). The key, individualized selection with no fixed interval, holds either way.",
+        "suggestion": "Name it '2012 ADA/FDA guide' in the stem or explanation, and check whether newer ADA patient-selection recommendations should be cited beside it."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Limiting wording appears only in the distractors: A 'set it once', C 'decide it ... only her grade', D 'decides it, so extraction'. B is the only moderate statement ('both count, and it can change') and is also the longest option. A student who knows nothing about prognosis can choose it by tone.",
+        "suggestion": "Test the content without the tone cue. For example: A 'Tooth findings and smoking count, as they stood at diagnosis'; B 'Tooth findings and smoking count, as they stand at each review'; C 'Tooth findings count; smoking counts toward her grade instead'; D 'The Class II furcation outweighs the rest and favors extraction'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "She smokes 3 cigarettes a day, but one of the PR-4 models used 'heavy smoking' as its predictor. The explanation gives no sense that a light habit may weigh less.",
+        "suggestion": "Add a phrase such as 'even though her habit is light, it still counts as a patient factor'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Tooth 3 is given CAL 4 mm with a Class II buccal furcation. A maxillary first molar's buccal furcation entrance lies about 4 mm from the CEJ, so this is only just possible.",
+        "suggestion": "Give 1 mm of recession and CAL 6 mm with the 5 mm probing depth."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and D share one form, a flat assertion followed by ', because ...'. The key C is the only option with no reason clause and the only hedged one ('depends on'), so it can be picked by format alone.",
+        "suggestion": "Make the options parallel, for example C 'Her spoken agreement may not be enough, because some states require writing', or remove the 'because' clauses from A, B and D and keep the reasons in the why lines."
+      }
+    ]
+  }
+]

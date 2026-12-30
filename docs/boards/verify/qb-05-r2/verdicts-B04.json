@@ -1,0 +1,181 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key turns on feeling the lateral borders, but no printed quote says to palpate the tongue: that is only in the OCA-15 claim text. The ADA 'visual and tactile' quote covers it only in general.",
+        "suggestion": "Add the NIDCR tongue-palpation sentence to OCA-15's quotes."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Crown angulation (options B and D) is a feature a careful clinician also assesses for an unerupted second premolar. D is wrong only because it is missing from the AAPD list, and its why line ('does not establish root maturity') does not say so.",
+        "suggestion": "In D's why line, add that angulation can matter clinically but is not one of the AAPD's listed space-maintenance factors, and root development is."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A predicted mesiodistal width of 8 mm is large for a mandibular second premolar (average about 7 mm), so the number may teach an atypical size.",
+        "suggestion": "Use 7.5 mm predicted and 5.5 mm measured, which keeps the 2 mm shortage; update the explanation and why lines A, C to match."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B says outright 'without retention', which signals that it is wrong once it is read next to C.",
+        "suggestion": "Reword B, e.g. 'Regain 2 mm, then remove the appliance and recheck in 6 months'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue covers only measuring the space, not the regain-then-hold sequence that separates C from B.",
+        "suggestion": "Use a cue such as 'Too narrow: regain it, then hold it.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "This is pure recall that does not use the patient box, so it adds little to the case set.",
+        "suggestion": "Optional: tie it to her, e.g. note that the arch would span to tooth 30, or keep it as the set's one recall item."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's opening, 'After the space is regained, a band-and-loop space maintainer is cemented', states the answer to R03 (regain, then retain). It leaks if students can see or return to earlier items before feedback.",
+        "suggestion": "Lock earlier answers in the set, or open with 'A band-and-loop space maintainer is later cemented on tooth 19.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the longest option and the only one that includes an inspection step. 'Recement it if sound' is also unclear about what must be sound.",
+        "suggestion": "Shorten and clarify D: 'Take it off, check the tooth and band, then recement if both are sound'; lengthen C slightly to balance."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The reason C is wrong (keep holding until tooth 20 erupts) is not in OSP-5 or OSP-6. It is supported by OSP-9, which is not cited here.",
+        "suggestion": "Add OSP-9 to this item's cited facts."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The SDCEP branch depends on taking neither an anticoagulant nor an antiplatelet drug, but the box says only 'no blood thinners', which some readers would not apply to aspirin or clopidogrel.",
+        "suggestion": "Change the box to 'no anticoagulant or antiplatelet drugs, including aspirin'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key repeats the box line almost word for word (firm biting, moistened gauze, 20 minutes).",
+        "suggestion": "Shorten the key to 'Repeat the gauze pressure once more', or the box line to 'One 20-minute round of gauze pressure has not stopped it'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "PXB-2 prints the same claim sentence and the same quote twice. The ice and rinsing why lines are only indirectly supported ('avoid disturbing the blood clot').",
+        "suggestion": "Remove the duplicates; optionally add a source line on early rinsing."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "D's why line is a fragment ('Skips the extra home trial; ...').",
+        "suggestion": "Write 'This skips the second round of pressure at home; ...'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "A sugar-containing lozenge against three familiar dry-mouth measures is easy; difficulty 2 looks high.",
+        "suggestion": "Set difficulty to 1."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cue 'Keep it dry' clashes with C's why line, which says the adhesive needs moisture, and could be read as advice to overdry etched dentin.",
+        "suggestion": "Change the cue to 'Spit on the etch weakens both bonds. Keep saliva off.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation gives a mechanism for dentin only. It asserts that 'the enamel bond suffers too' without saying why, though that is what rules out D.",
+        "suggestion": "Add a short reason, e.g. saliva coats the etched enamel and keeps resin out of its pores (with a supporting source)."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Lowers it at both of them' and 'Changes it at neither one' read awkwardly.",
+        "suggestion": "Use 'Lowers it at both enamel and dentin, ...' and 'Changes it at neither enamel nor dentin, ...'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says nasal intubation 'must be avoided in facial and midface injury'. That is too broad: nasal intubation is routine for operative repair of isolated mandibular fractures, so students would learn a false rule. The reason for avoiding it here (an unstable midface with possible skull base fracture, in an emergency) is never given; why line A is just as absolute ('rules out').",
+        "suggestion": "Limit it: 'In the emergency airway of a patient with an unstable midface, a nasal tube is avoided, because the skull base may also be fractured and the nasal passage is disrupted.' Change why line A to match, and add a source for the skull base reason, which MFX-2 marks as not quoted."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks for the step LEAST appropriate 'for managing or monitoring the airway'. No option is monitoring, and B (neck motion restriction) protects the spine rather than managing the airway, so a literal reader could defend B.",
+        "suggestion": "Ask 'During the ATLS primary survey, which step is LEAST appropriate for this patient?'"
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C names a tracheotomy, but the usual emergency surgical airway in an adult is a cricothyrotomy, so C can be attacked as the wrong procedure. The memory cue already says 'surgical airway'.",
+        "suggestion": "Change C to 'Preparing for a possible surgical airway' and adjust its why line and the explanation."
+      }
+    ]
+  }
+]

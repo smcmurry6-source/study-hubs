@@ -151,7 +151,7 @@
       "box": {
         "patient": "Male, 59 years old",
         "cc": "\"The tooth has started to hurt this week.\" (5 days)",
-        "hx": ["Receiving myelosuppressive chemotherapy for lymphoma", "Chronic kidney disease with eGFR 38 mL/min/1.73 m²", "Oncology team available for consultation", "No anticoagulant use; no known medication allergies"],
+        "hx": ["Receiving myelosuppressive chemotherapy for lymphoma", "Chronic kidney disease with eGFR 38 mL/min/1.73 m²", "No anticoagulant use; no known medication allergies"],
         "findings": ["Platelets 68,000/mm³ and ANC 1,200/mm³ from a blood draw 3 days ago", "Tooth 30 has a nonrestorable crown and periapical radiolucency", "Temperature 37.1°C"]
       },
       "items": [

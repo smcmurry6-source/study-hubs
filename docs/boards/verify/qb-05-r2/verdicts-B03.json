@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The INR was measured this morning, but the stem only says the dentist 'plans' the extraction, so the visit could be days away, when the INR would need rechecking.",
+    "suggestion": "Say 'plans an uncomplicated extraction of tooth 30 today'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'under the 3.5 at or below which an uncomplicated extraction goes ahead' is hard to parse, and the why line for B never says that an INR below 2.0 is itself unsafe with a mechanical mitral valve.",
+    "suggestion": "Write 'His INR is 2.8; an uncomplicated extraction can go ahead at 3.5 or less without changing warfarin.' Add to B that an INR below 2.0 would leave the valve under-anticoagulated."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The reason given for dropping clindamycin (more frequent and severe reactions, fatal C. difficile infection) is in the IE-6 claim, but the only quote printed there supports just 'no longer recommends'. The statement itself is correct.",
+    "suggestion": "Add a verbatim quote on the C. difficile reason to IE-6."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "'He has put no pressure on it yet' names the missing step, and A is the only option that applies pressure to the socket. A student who knows nothing about post-extraction bleeding can match the stem to the key.",
+    "suggestion": "Replace it with 'He has done nothing for it yet.' That still rules out D as the first step without naming pressure."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and why D rest on the rule for patients who take an anticoagulant (seek emergency care if pressure fails or bleeding restarts). PXB-2 has it only in its conditions; the quote printed twice is the one for patients NOT on these drugs, and the claim sentence is duplicated too.",
+    "suggestion": "Replace the duplicate quote with the SDCEP sentence for patients taking anticoagulant or antiplatelet drugs, and delete the duplicated claim sentence."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "SDCEP is a Scottish body that INBDE candidates may not know, and the abbreviation is never spelled out. The key holds without it as the first step.",
+    "suggestion": "Drop 'Following SDCEP guidance' from the stem and name the source, spelled out, in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key's 'avoid nose blowing' is standard care, but OAC-5 supports it only after surgical closure, and its own conditions say it is not quoted for an opening left to heal by itself.",
+    "suggestion": "Add a source for sinus precautions during conservative management, or note in the explanation that the precaution is carried over from postoperative care."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is empty ('-').",
+    "suggestion": "Tag it as follow-up (fu)."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why D says a corticosteroid course is not a supported step for an improving late deficit, but neither cited fact mentions corticosteroids.",
+    "suggestion": "Add a supporting source, or reword D to rest on the cited point: she is recovering, so no new treatment is indicated."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option with no problem in it ('no complaints'), while B and C state obvious trouble, so the exception can be found by logic. 'Large' is the only lure.",
+    "suggestion": "Strengthen the lure, e.g. 'A large, lobulated mandibular torus in a dentate patient who eats and speaks comfortably'; if so, make D rest on the deep undercuts alone."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'A listed indication' is used in the explanation and in why B and D without saying whose list.",
+    "suggestion": "Say 'a recognized indication' or name the source."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Temperature is given only in °C (36.9 °C); R04's box in this batch gives °F first.",
+    "suggestion": "Write 98.4 °F (36.9 °C)."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A does not say that replacing an NSAID with an opioid is itself a poor choice; it only says analgesia alone is incomplete. A student could conclude that an opioid would be fine once the socket is dressed.",
+    "suggestion": "Add that an opioid is not first-line; an NSAID with acetaminophen is preferred for dental pain."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A says 'with review in a week' and D says 'with a review in one week' for the same thing.",
+    "suggestion": "Use one wording in both options."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "DSO-5's conditions ask an item that keys the antibiotic stance to name the Ghosh 2022 scoping review; the explanation states it with no source.",
+    "suggestion": "Begin with 'A 2022 scoping review judges antibiotics inappropriate for dry socket without signs of infection...'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option without an antibiotic, set against three antibiotic regimens, so it stands out.",
+    "suggestion": "Optional: replace A with a non-antibiotic wrong answer, such as deferring the decision to a culture of the socket."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and why A present 0.2% chlorhexidine gel in the socket as an equal option without the caution in the item set's own record (DSO-5: intra-alveolar chlorhexidine linked to two fatal hypersensitivity reactions). The 0.2% strength is also not the usual US product; the US rinse is 0.12%.",
+    "suggestion": "Limit both lines to the 0.12% rinse the key uses, or add one clause on the rare fatal reactions with chlorhexidine placed in the socket."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which measure did a Cochrane review find probably lowers her risk of the same complication at that socket?' is awkward to read.",
+    "suggestion": "Write 'According to a Cochrane review, which measure probably lowers her risk of the same complication there?'"
+   }
+  ]
+ }
+]

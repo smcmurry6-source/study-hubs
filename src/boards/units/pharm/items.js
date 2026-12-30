@@ -259,7 +259,7 @@ const items = [
     'Rinsing after each use lowers the risk of thrush, but thrush that has developed is treated with an antifungal.',
     'Valacyclovir is an antiviral for herpes lesions; patches that rub off to a red base are candidiasis, which needs an antifungal.'],
   cue: 'Inhaler thrush: treat with an antifungal, keep the inhaler, rinse and spit.',
-  refs: ['RES-6', 'AF-1', 'AV-1'], cc: "CC23", cc2: ['CC23'], cog: 2, diff: 1,
+  refs: ['RES-6', 'AF-1', 'AV-1'], cc: "CC23", cc2: ["CC25"], cog: 2, diff: 1,
   concept: 'inhaled-steroid-related-candidiasis', sec: 'pharm-antifungal-antiviral', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
@@ -406,7 +406,7 @@ const items = [
     'Radiographs are safe at any point in pregnancy, and the tooth needs assessing before tomorrow\'s treatment.'],
   cue: 'Pregnant patient: take the needed radiograph. Shields are no longer recommended.',
   fk: "FK3",
-  refs: ['PG-5', 'PG-1'], cc: "CC6", cc2: ['CC6'], cog: 2, diff: 3,
+  refs: ['PG-5', 'PG-1'], cc: "CC6", cc2: ["CC25"], cog: 2, diff: 3,
   concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
   checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
@@ -639,7 +639,7 @@ const items = [
     'Epinephrine treats anaphylaxis; his signs are those of opioid overdose.',
     'Correct. If there is no response after 2 to 3 minutes, give another dose, and keep repeating until he wakes or help arrives.'],
   cue: 'Naloxone: no response in 2-3 minutes? Give another dose. Keep breathing for him.',
-  refs: ['EM-3', 'OPI-17', 'OPI-18', 'DM-5', 'EM-1'], cc: "CC16", cc2: ['CC16'], cog: 2, diff: 2,
+  refs: ['EM-3', 'OPI-17', 'OPI-18', 'DM-5', 'EM-1'], cc: "CC16", cc2: ["CC27"], cog: 2, diff: 2,
   concept: 'overdose-response-and-naloxone', sec: 'pharm-opioids', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 2 } },
 
@@ -827,7 +827,7 @@ const items = [
     'A 3-day course is not the cold-sore regimen, which is two 2 g doses in 1 day.',
     'Correct. Two 2 g doses, 12 hours apart, for 1 day, started at the earliest symptom.'],
   cue: 'Cold sore: valacyclovir 2 g twice, 12 hours apart, 1 day, at the first tingle.',
-  refs: ['AV-1'], cc: "CC23", cc2: ['CC23'], cog: 2, diff: 1,
+  refs: ['AV-1'], cc: "CC23", cc2: ["CC25"], cog: 2, diff: 1,
   concept: 'herpes-labialis-valacyclovir', sec: 'pharm-antifungal-antiviral', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -901,7 +901,7 @@ const items = [
     'Correct. Nothing goes by mouth while he is unconscious; oral sugar waits until he can swallow.',
     'A second equal glucagon dose may be given after 15 minutes without a response.'],
   cue: 'Unconscious hypoglycemia: nothing by mouth. Glucagon 1 mg, on his side, call EMS.',
-  refs: ['DM-5', 'DM-4'], cc: "CC16", cc2: ['CC16'], cog: 2, diff: 1,
+  refs: ['DM-5', 'DM-4'], cc: "CC16", cc2: ["CC26"], cog: 2, diff: 1,
   concept: 'glucagon-for-severe-hypoglycemia', sec: 'pharm-drugs-change-care', phase: 'tx',
   checked: { on: CHECKED_ON, by: BY2, round: 1 } },
 
@@ -936,7 +936,7 @@ const items = [
     'Bruxism is linked to methamphetamine use.',
     'Temporomandibular disorders are linked to methamphetamine use.'],
   cue: 'Meth mouth: rampant caries, bruxism, TMD.',
-  refs: ['SU-1', 'GE-1'], cc: "CC25", cc2: ['CC25'], cog: 1, diff: 1,
+  refs: ['SU-1', 'GE-1'], cc: "CC25", cc2: ["CC27"], cog: 1, diff: 1,
   concept: 'methamphetamine-associated-oral-findings', sec: 'pharm-substance-tobacco', phase: 'dx',
   checked: { on: CHECKED_ON, by: BY1, round: 1 } },
 
@@ -1812,9 +1812,7 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    cc: "CC16",
-   cc2: [
-     'CC16'
-   ],
+   cc2: ["CC26"],
    fk: 'FK8',
    cog: 2,
    diff: 2,

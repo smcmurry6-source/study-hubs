@@ -649,7 +649,7 @@ const items = [
     id: "b-prof-0132",
     phase: "prof",
     checked: R2,
-    stem: "A father signs a consent form for his son’s crown at the front desk. The dentist plans to explain the crown to him later that morning, before treatment. Under AAPD guidance, what is the status of his consent right now?",
+    stem: "A father signs a consent form for his son’s crown at the front desk. The dentist plans to explain the crown to the father later that morning, before treatment. Under AAPD guidance, what is the status of the father’s consent right now?",
     choices: ["Given, because he signed before treatment began","Not yet given, because the discussion has not taken place","Given, provided the form lists the risks of a crown","Not yet given, because the dentist has not signed the form"],
     answer: 1,
     ex: "AAPD treats informed consent as a process: a discussion that gives the parent what he needs to make a voluntary, educated decision. The form only records it. The tempting wrong answer relies on a form that lists the risks, but handing over a document does not replace the discussion.",

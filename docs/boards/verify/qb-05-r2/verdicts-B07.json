@@ -1,0 +1,145 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem says 'If her anatomical dead space stays the same', and D (the key) is the only option that mentions dead space. The echo points to D for a student who cannot work out alveolar ventilation. The key itself is correct (4,200 vs 2,400 mL/min in the worked example).",
+        "suggestion": "Move the condition out of the stem into Current Findings (e.g., 'Anatomical dead space 150 mL, unchanged by breathing pattern') and let a distractor use the term too, e.g. A: 'It falls, because faster breathing enlarges the dead space', with its why line rewritten to say the dead space volume is unchanged and only its share of each breath grows."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint (cracked filling) has no connection to the question, so the box reads as decoration.",
+        "suggestion": "Use a complaint that sets up the anxiety, e.g. 'I get nervous before a filling.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation is dense: date arithmetic, the extension rule, state law and the 2027 change run together in one paragraph, with an em dash in the first sentence.",
+        "suggestion": "Shorten it: April 1 + 30 days = May 1; one timely written extension of 30 days = May 31; no second extension. Keep the 2027 change as a last sentence."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The rule that decides the item comes from the periodontitis guideline (PT-10, 'periodontal (including implant) surgery'), while the endpoints come from the peri-implant guideline (PI-10). The explanation says so, but the B why line does not say which guideline it rests on.",
+        "suggestion": "In the B why line, add 'under the EFP periodontitis guideline'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'(10 weeks)' after the chief complaint reads like a symptom duration and repeats the History line.",
+        "suggestion": "Delete '(10 weeks)' from the chief complaint."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'explain the crown to him' follows 'his son's crown', so 'him' and the later 'his consent' could be read as the son.",
+        "suggestion": "Write 'plans to explain the crown to the father later that morning' and 'what is the status of the father's consent right now?'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "'Less drug enters the tubule' (B) is not specific to secretion: filtered drug enters the tubule too, so A's mechanism would also make B's reason true. B is still the only correct answer because filtration is unchanged.",
+        "suggestion": "Make B name the route: 'It falls, because less drug moves from blood into the tubule by carriers', or 'because less drug is added after filtration'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The loose-bridge complaint is unrelated to the question, and 'Undergoing a renal drug study' is awkward; the Findings are study conditions, not patient findings.",
+        "suggestion": "Write 'Enrolled in a kidney drug study' and use a chief complaint that fits, or drop the box and put the conditions in the stem."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The keyed timing (single dose, 30 to 60 minutes before) is in IE-5's claim, but neither quote printed under it states the timing or the single dose; they support only the drug choices. The timing is correct under the 2021 AHA statement.",
+        "suggestion": "Add a verbatim quote for the timing and single dose to IE-5, or note in its conditions that the timing also rests on the AHA table."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'When does the AHA regimen have her take it?' is awkward, and the options give both timing and number of doses.",
+        "suggestion": "Ask: 'Under the AHA regimen, how should she take it?'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The A why line gives tooth staining as the reason to avoid doxycycline, but the cited label (PG-7) puts that risk in the last half of pregnancy, and she is at 18 weeks. The class is still avoided in pregnancy and cephalexin is still the best choice.",
+        "suggestion": "Add the timing: 'the label warns of permanent tooth staining from use in the last half of pregnancy, which she is about to enter, and the class is generally avoided in pregnancy.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option that lowers the epinephrine or mentions monitoring; A and C keep the usual dose and D raises it, so the cautious choice stands out.",
+        "suggestion": "Make one distractor cautious in the wrong way, e.g. A: 'Low epinephrine dose, after holding her morning propranolol'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Low epinephrine dose' has no number, and the explanation does not say why a nonselective beta-blocker matters (blocked beta-2 vasodilation leaves alpha vasoconstriction unopposed, with a reflex slow pulse).",
+        "suggestion": "Add one sentence of mechanism, and say that the labels set no milligram limit and that 'low' means the least that works."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "At 34 weeks, lying flat can compress the vena cava. The item tells students to treat now without mentioning positioning.",
+        "suggestion": "If a source record supports it, add a short clause to the explanation: tilt her to the left or keep her semi-reclined during treatment."
+      }
+    ]
+  }
+]

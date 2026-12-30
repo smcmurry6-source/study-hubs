@@ -1530,7 +1530,7 @@ const items = [
     ex: "Nerve involvement, such as facial weakness or numbness, usually means a salivary mass is malignant. Only the left side of his forehead wrinkles, so the right facial nerve is weak. A firm, painless, slowly growing mass is typical of pleomorphic adenoma, though none of these rules out cancer. The tempting wrong answer is the lack of pain: few parotid cancers hurt, but most benign tumors do not hurt either.",
     why: ["A firm mass fits the most common benign parotid tumor, pleomorphic adenoma, as well.","Most parotid tumors, benign or malignant, are painless, so this does not separate them.","Slow growth over 2 years fits a benign tumor better than a malignant one.","Correct. The right forehead does not move, which shows facial nerve weakness, an ominous sign with a parotid mass."],
     cue: "Parotid mass plus a weak face: think malignancy.",
-    pbox: {"patient":"Male, 58 years old","cc":"\"The lump in front of my right ear has slowly gotten bigger.\" (2 years)","hx":["No pain; no earlier facial weakness","No medications; no known drug allergies"],"findings":["Firm 2 cm mass over the right parotid gland","When he raises his eyebrows, only the left side of his forehead wrinkles","No enlarged neck nodes"]},
+    pbox: {"patient":"Male, 58 years old","cc":"\"The lump in front of my right ear has slowly gotten bigger.\" (2 years)","hx":["No pain; no history of Bell palsy, stroke or facial injury","No medications; no known drug allergies"],"findings":["Firm 2 cm mass over the right parotid gland","When he raises his eyebrows, only the left side of his forehead wrinkles","No enlarged neck nodes"]},
     refs: ["SGL-13","SGL-8"],
     cc: "CC4",
     fk: "FK6",

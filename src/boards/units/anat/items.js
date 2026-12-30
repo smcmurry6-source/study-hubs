@@ -2656,8 +2656,8 @@ const items = [
        'Etch-and-rinse adhesive replacement planned'
      ]
    },
-   stem: "Which demineralized substrate forms the hybrid layer, and how do tubule diameters change near tooth 14's deep pulpal floor versus the DEJ?",
-   choices: ["Peritubular dentin; tubules narrow toward the pulp","Peritubular dentin; tubules widen toward the pulp","Intertubular dentin; tubules narrow toward the pulp","Intertubular dentin; tubules widen toward the pulp"],
+   stem: "Which dentin supplies the hybrid layer's collagen, and what are the tubules like at this deep floor compared with near the DEJ?",
+   choices: ["Peritubular dentin; narrower tubules","Peritubular dentin; wider tubules","Intertubular dentin; narrower tubules","Intertubular dentin; wider tubules"],
    answer: 3,
    fixed: true,
    ex: "The adhesive hybrid layer forms when resin monomer infiltrates and polymerizes around exposed type I collagen fibrils of demineralized dentin, providing micromechanical retention; poorly resin-infiltrated collagen remains vulnerable to matrix metalloproteinase degradation. Intertubular dentin, the bulk of the tissue between the tubules, is rich in type I collagen and supplies that scaffold, whereas hypermineralized peritubular dentin (~95% mineral) contains no collagen. Across dentin thickness, tubules widen markedly from 0.6–1.5 µm at the DEJ to 2.5–3.5 µm at the pulpal surface, explaining greater permeability near the pulp. Pairing peritubular dentin with wider pulpal tubules is the most tempting distractor because peritubular dentin borders the tubules directly, yet it lacks collagen.",
