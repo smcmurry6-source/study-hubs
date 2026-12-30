@@ -77,6 +77,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. The pause is over: the new review is in (#797) and the chain restarts at QB-19-06.
 - 2026-12-30. Claude Code did QB-19-06 in [#798](https://github.com/smcmurry6-source/study-hubs/pull/798) ([report](../../docs/boards/bank/reports/QB-19.md#qb-19-06)): eight radiology questions, 1,792 in all. QB-19 is done. Next is QB-20-01.
 
+- 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per agent](../../docs/boards/bank/BUILD.md#one-chain-per-agent)).
+
 ## Outcome
 
 The plan, inventory, room, drafts, topic map, image inventory and pilot are done. Follow BUILD for the rest.
