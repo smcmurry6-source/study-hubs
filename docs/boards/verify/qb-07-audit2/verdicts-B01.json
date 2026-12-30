@@ -1,0 +1,162 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The explanation and why B say 'a cyst from the jaw below'. Read quickly, that sounds like the lower jaw; it means the upper jawbone under the sinus.",
+    "suggestion": "Write 'a cyst that starts in the upper jawbone, under the sinus' in both places."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The image doesn't clearly show what the key says. On the image left, the lesion behind the tilted molar blends into the dark airway beside the R marker, with no visible outline; at 300 px wide it can't be made out. On the image right, the back of the jaw looks like wispy gray haze, not a 'large dark area'. A careful student who sees a hazy change on one side only will pick C ('Hazy, dense bone on one side only'), and the film alone doesn't clearly prove them wrong. The explanation concedes the problem by telling students where to look on the left.",
+    "suggestion": "Mark both areas on the image (one arrow or outline on each side, without naming them) or add an enlarged crop of the lower jaw. Also make C something the film clearly rules out, such as 'Dense white masses on one side only'. If the image can't be marked, use a clearer cherubism film."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B's wording, 'A dark ring around an unerupted crown on each side', is literally true of this film: the unerupted lower canines on both sides sit in normal dark follicles. Only the plan is wrong, and why B doesn't mention these normal rings.",
+    "suggestion": "Change B to 'A large dark ring attached to one unerupted crown on each side', or add to why B that the thin rings around the canine crowns are normal follicles."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The screen-reader text says large dark areas 'crossed by thin lines' are on both sides. The explanation and the image notes say the dividing walls show only on the image right.",
+    "suggestion": "Say that the area on the image right is crossed by thin lines and the one on the image left is dark without visible walls."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C opens with 'A cyst from a dead pulp needs a pulp that has died', which repeats itself and teaches nothing.",
+    "suggestion": "Write 'A cyst at a root end starts from a dead pulp. Both incisors respond, and the area is centered between them.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C and D are weak: the box already says tooth 10 was tested twice, and numbing a tooth before testing it is easy to dismiss. The item is really A against B, and A's 'sound front tooth first ... compare them' states the reason for its own order.",
+    "suggestion": "Drop 'and compare them' from A so the order alone carries the choice, and replace D with a test that hasn't been done, such as 'Have her bite on a stick with tooth 9 first, then tooth 10'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A says neither tooth needs to be retested later. That is wrong after a fall whatever the image shows, so A can be dropped without looking at the image.",
+    "suggestion": "Change A to 'It reaches neither tooth: retest both only because of the fall.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the odd one out. A ('the fall cut off the blood supply'), C ('its wall dissolved after the fall') and D ('the fall broke it') all blame the fall; only B gives another cause. The stem asks which explanation 'the image' supports, which hints that the obvious history is the decoy, so a test-wise student can pick B without recognizing an infolded tooth.",
+    "suggestion": "Take the fall out of at least one wrong choice so the causes don't split 3 to 1, for example C: 'The canal balloons out: inflamed pulp has dissolved its wall.' D could be 'A dark line crosses the root: bacteria entered through a crack.' Adjust why C and why D to match."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item turns on recognizing a developmental tooth anomaly. FK7 (microorganisms) fits only the last step.",
+    "suggestion": "Consider FK4 (developmental conditions) as the main foundation tag."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Two choices say 'refer' (A, D) and two say the root end is open (C, D). Only D has both, so the overlap points to it.",
+    "suggestion": "Break the pattern, for example change A to 'Treat it here with extra care: the root bends sharply near its end.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The deciding knowledge is root development and what pulp death does to it. FK9 (behavioral science and ethics) fits only the decision to refer.",
+    "suggestion": "Consider a biology or pathology foundation tag as the main one, with FK9 second."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why A says the bowel polyps 'carry the greatest risk'. The cited facts say the polyps almost always become cancer without surgery, but none compares the syndrome's risks.",
+    "suggestion": "Write 'and its bowel polyps can become cancer'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'Refer for a genetic workup either way' is unclear, because the explanation hasn't named two alternatives.",
+    "suggestion": "Write 'Refer for a genetic workup even if the shoulders seem normal, because the signs vary.'"
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem places the finding in the 'body of the lower left jaw' while D puts its area 'near the angle', so D can be dropped without the image. C is also the only choice that sounds destructive.",
+    "suggestion": "Ask about 'the lower left jaw' without 'the body of'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue 'If they are gone, get tissue before you plan' could suggest that a large dark area with intact roots doesn't need a biopsy.",
+    "suggestion": "Write 'Check the roots beside a dark area. Worn-away roots mean get tissue before you plan; intact roots don't make it harmless.'"
+   }
+  ]
+ }
+]

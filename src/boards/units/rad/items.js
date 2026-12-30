@@ -2108,18 +2108,18 @@ const items = [
     why: [
       'A ragged edge with teeth still in place would point to fast destruction. Here the edge is clear and the roots have moved.',
       'Correct. A clear border and roots pushed apart are the usual signs of slow expansion.',
-      'Slow lesions can also wear root ends down. Here neither root end is clearly worn down, and both roots lean apart.',
+      "Slow lesions can also wear root ends down. This view can't show a little wear at a root end, but it clearly shows both roots leaning apart.",
       'A simple bone cyst often reaches up between roots without moving them. Here the roots lean apart, which points to an area that is expanding.'],
     cue: 'Check the edge first, then ask whether the roots moved.',
     refs: ['RXI-7', 'RXD-17', 'RXD-8'], cc: 'CC7', fk: 'FK6', cog: 2, diff: 2, concept: 'root-displacement', sec: 'rad-lesions' },
 
   { ...PILOT, id: 'b-rad-0191', img: 'img-rad-0009', phase: 'plan',
-    stem: "A patient's panoramic image is taken before orthodontic treatment. Look at the body of the lower left jaw. What is the best next step?",
+    stem: "A patient's panoramic image is taken before orthodontic treatment. Look at the lower left jaw. What is the best next step?",
     choices: [
       'Root canal treatment: one round dark area sits at the end of a single root.',
       'No treatment: a small oval dark area lies below the nerve canal, near the angle.',
       'Surgical exploration: one empty-looking space curves up between intact roots.',
-      'Biopsy: a large dark area with a wavy edge has worn away molar roots.'],
+      'Refer for biopsy: a large dark area with a wavy edge has worn away molar roots.'],
     answer: 3,
     ex: "A large dark area with a wavy edge lies under the back teeth, and the first molar above it has lost most of its roots. Compare that molar with the one on the other side. Ameloblastoma is high on the list and a keratocyst is possible, and they are treated differently, so tissue comes before a treatment plan. A simple bone cyst also curves up between roots, which makes exploration tempting, but it usually leaves the teeth alone.",
     why: [
@@ -2127,11 +2127,11 @@ const items = [
       'That describes the hollow for the submandibular gland, which is small, oval and below the canal. This area is large and reaches the roots.',
       'Exploration fits a suspected simple bone cyst, which usually leaves roots intact. Here the first molar roots are mostly gone.',
       'Correct. A large lesion that destroys roots could be an ameloblastoma, and only tissue settles what it is.'],
-    cue: 'Check the roots beside a dark area. If they are gone, get tissue before you plan.',
+    cue: "A large dark area that wears away roots needs tissue before a plan. Intact roots don't make one harmless.",
     refs: ['RXI-8', 'OTU-2', 'RXD-6', 'RXD-7', 'RXD-8', 'RXD-9', 'RXD-18'], cc: 'CC4', fk: 'FK6', cog: 3, diff: 2, concept: 'multilocular-biopsy', sec: 'rad-lesions' },
 
   { ...PILOT, id: 'b-rad-0192', img: 'img-rad-0011', phase: 'plan',
-    stem: "An adult's upper central incisors both respond normally to cold. Look at the midline of the palate behind them on the occlusal image. What is the best next step?",
+    stem: "An adult's upper central incisors both respond normally to cold. Look at the midline of the palate behind them on the occlusal image. Which reading and next step fit best?",
     choices: [
       'Refer for surgery: a large, clear-edged dark area spreads the incisor roots.',
       'No treatment: the small dark oval is the normal opening of the nerve canal.',
@@ -2143,19 +2143,19 @@ const items = [
       'Correct. The site, the size and the spread roots of incisors that respond normally fit a nasopalatine duct cyst.',
       'The incisive foramen is in this spot, but it is small. This area is large enough to move the roots.',
       'An extra tooth would show a white crown and root. The long pale band over the dark area is the nasal septum.',
-      'A cyst from a dead pulp needs a pulp that has died. Both incisors respond, and the area is centered between them.'],
+      'A cyst at a root end starts from a dead pulp. Both incisors respond, and the area is centered between them.'],
     cue: 'Midline dark area, live incisors: judge its size and what it did to the roots.',
     refs: ['RXI-9', 'OCY-19', 'DVC-12', 'RXD-3'], cc: 'CC4', fk: 'FK4', cog: 3, diff: 2, concept: 'midline-palatal-lucency', sec: 'rad-lesions' },
 
   { ...PILOT, id: 'b-rad-0193', img: 'img-rad-0014', phase: 'dx',
-    stem: "A new teenage patient brings this panoramic image. After reading it, what should the dentist check for first?",
+    stem: "A new teenage patient brings this panoramic image. After reading it, what should the dentist look for?",
     choices: [
       'Sparse hair and little sweating',
       'Bluish whites of the eyes and many past fractures',
       'Shoulders that can be brought together in front',
       'Small pits in the palms and several pearly skin growths'],
     answer: 2,
-    ex: "Many primary teeth are still in place at an age when they should be gone, and extra and permanent teeth lie unerupted. That pattern suggests cleidocranial dysplasia, in which the collarbones are small or absent and the shoulders can nearly meet in front. Refer for a genetic workup either way. Ectodermal dysplasia, with sparse hair and little sweating, is tempting because it also disturbs the teeth, but it leaves them missing, not extra.",
+    ex: "Many primary teeth are still in place at an age when they should be gone, and extra and permanent teeth lie unerupted. That pattern suggests cleidocranial dysplasia, in which the collarbones are small or absent and the shoulders can nearly meet in front. Refer for a genetic workup even if the shoulders seem normal, because the signs vary. Ectodermal dysplasia, with sparse hair and little sweating, is tempting because it also disturbs the teeth, but it leaves them missing, not extra.",
     why: [
       'These suggest ectodermal dysplasia, where permanent teeth are missing. This image shows too many.',
       'These suggest osteogenesis imperfecta, which can weaken teeth but does not explain a crowd of extra unerupted ones.',
@@ -2177,26 +2177,9 @@ const items = [
       'Overactive parathyroid glands can cause dark giant cell lesions and thinned bone. These masses are dense and white.',
       'Several jaw cysts would suggest Gorlin syndrome, and cysts are dark. These masses are white.',
       'That describes condensing osteitis, which sits at the root end of a tooth with a pulp problem. These masses are at the jaw angles.',
-      'Correct. Osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, and its bowel polyps carry the greatest risk.'],
+      'Correct. Osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, and its bowel polyps can become cancer.'],
     cue: 'Several dense jaw masses plus unerupted teeth: think of the bowel.',
     refs: ['RXI-11', 'RXD-23', 'FOB-17', 'FOB-7', 'OCY-17', 'EN-12'], cc: 'CC9', fk: 'FK4', cog: 3, diff: 3, concept: 'jaw-osteomas-referral', sec: 'rad-lesions' },
-
-  { ...PILOT, id: 'b-rad-0195', img: 'img-rad-0018', phase: 'plan',
-    stem: "A parent thinks a 7-year-old's jaw looks fuller than it did a year ago. There is no pain or trouble breathing. Look at the lower jaw. Which reading of the image, and which plan, fit best?",
-    choices: [
-      'Large dark areas at the back on both sides: refer to confirm, then monitor',
-      'Hazy, dense bone on one side only: refer to confirm, then watch growth',
-      'A divided dark area across the front midline: refer for a biopsy now',
-      'A dark ring around an unerupted crown on each side: refer for cyst removal'],
-    answer: 0,
-    ex: "Large dark areas fill the back of the lower jaw on both sides and push developing teeth out of place. Thin walls show inside the one on the right of the image. On the left, look behind and above the tilted molar. In a young child with painless fullness, this suggests cherubism. A specialist confirms it, partly to rule out overactive parathyroid glands. It usually grows until puberty and then shrinks, so mild to moderate cases are watched. A pair of cysts around the unerupted teeth is the tempting choice because those teeth are displaced, but such a cyst surrounds the crown.",
-    why: [
-      'Correct. Large dark areas on both sides of a young jaw fit cherubism, which is confirmed and then usually monitored.',
-      'Hazy, ground-glass bone, usually on one side, would suggest fibrous dysplasia. These areas are dark and on both sides.',
-      'A divided area crossing the midline would suggest a central giant cell granuloma. Here the front is spared.',
-      'A dark ring attached at the neck of a crown would suggest a dentigerous cyst. These areas lie behind the teeth and push them forward.'],
-    cue: 'Compare the two sides before you choose a plan.',
-    refs: ['RXI-12', 'FOB-8', 'RXD-26', 'RXD-5', 'FOB-4', 'FOB-6', 'FOB-7'], cc: 'CC4', fk: 'FK4', cog: 3, diff: 2, concept: 'bilateral-child-lucency', sec: 'rad-lesions' },
 
   { ...PILOT, id: 'b-rad-0196', img: 'img-rad-0020', phase: 'plan',
     stem: "An 11-year-old's lower second primary molars, teeth K and T, are firm and comfortable. A parent asks for both to be removed so the adult teeth can come in. The image is shown the usual way, facing the patient. Look below each one. What should the dentist advise?",
@@ -2240,10 +2223,10 @@ const items = [
       'A wall of bone divides the sinus: record it as a normal variation',
       'A smooth dome sits on an unbroken floor: record it, no treatment'],
     answer: 3,
-    ex: "A smooth, evenly gray dome rises from the sinus floor, and the bone under it is unbroken and in its usual place. In a patient with no symptoms, an antral pseudocyst or a retention cyst is most likely. The image can't tell them apart, and either one normally needs only a note in the record. A planned sinus lift would change that. A cyst from the jaw below is the tempting choice because it can also look round, but it would push the bony floor up ahead of it.",
+    ex: "A smooth, evenly gray dome rises from the sinus floor, and the bony floor can be followed under it in its usual place. In a patient with no symptoms, an antral pseudocyst or a retention cyst is most likely. The image can't tell them apart, and either one normally needs only a note in the record. A planned sinus lift would change that. A cyst that starts in the upper jawbone, under the sinus, is the tempting choice because it can also look round. It would push the bony floor up ahead of it.",
     why: [
       'Lining that thickens over an infected root follows the floor near that root. This is a dome, and no root lies under it.',
-      'A cyst from the jaw below would carry the bony floor up with it. Here the floor stays in place under the dome.',
+      'A cyst that starts in the bone under the sinus would carry the bony floor up with it. Here the floor stays in place under the dome.',
       'A wall of bone would show as a thin white line. This shape is wide, gray and rounded.',
       'Correct. A smooth dome on intact bone without symptoms fits an antral pseudocyst or a retention cyst, which normally needs no treatment.'],
     cue: 'Trace the bony floor: is it under the shape or on top of it?',
@@ -2265,6 +2248,23 @@ const items = [
       'The crowns are clear, but the bone beside them is mostly cut off. It cannot answer the question it was taken for.'],
     cue: 'Ask whether the image shows the structure you took it to see.',
     refs: ['RXI-16', 'RXQ-33', 'RXQ-14', 'RXQ-16'], cc: 'CC10', fk: 'FK3', cog: 2, diff: 2, concept: 'crest-out-of-view', sec: 'rad-intraoral' },
+
+  { ...PILOT, id: 'b-rad-0200', img: 'img-rad-0007', phase: 'dx',
+    stem: "Several teeth on this left vertical bitewing have crowns or large restorations. Look at each root just past the edge of the restoration. Where should the dentist check for root decay first?",
+    choices: [
+      'Upper first molar, on its distal side',
+      'Lower first molar, on its mesial side',
+      'Lower second premolar, on its distal side',
+      'Nowhere: the dark areas are normal gaps between roots'],
+    answer: 0,
+    ex: "The distal side of the upper first molar's root is scooped out just past the crown, so the dark area cuts into the outline of the root. The gap between the lower teeth is dark too, which makes those surfaces tempting, but the root outlines beside it stay smooth. Look at the spot and feel it gently with an explorer before you treat it, because an image can miss or mimic root decay.",
+    why: [
+      "Correct. The dark area cuts into the root's outline just past the crown, which is where root decay starts around a restoration.",
+      'The space beside it is dark, but the outline of this root stays smooth.',
+      'This root also keeps a smooth outline. The dark space next to it is the gap above the bone.',
+      'A normal gap leaves the root outlines smooth. The upper first molar has a scooped-out edge.'],
+    cue: 'Follow the outline of the root. Decay cuts into it, and a gap leaves it smooth.',
+    refs: ['RXI-17', 'CDX-10'], unnamed: 'No figure is used. Every source has the dentist look at and gently feel the root before treating.', cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
 ];
 
 const cases = [

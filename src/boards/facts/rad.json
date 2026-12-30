@@ -2249,6 +2249,25 @@
    "recorded": "2026-12-30"
   },
   {
+   "id": "RXI-17",
+   "topic": "img-rad-0007",
+   "claim": "This left vertical bitewing shows root decay on the upper first molar, just past the restoration. It is largest on the distal side.",
+   "conditions": "This image only. The source also names the mesial sides of the upper teeth and the distal of the lower first molar: don't offer those as sound. That the distal area is the largest, and that the two root surfaces facing the lower premolar and molar gap look smooth, were read by eye.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0007-root-caries-2024",
+     "loc": "Figure 5",
+     "quote": "Note the extensive root caries involving the mesial and distal surfaces of the maxillary teeth and distal of the mandibular first molar."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
    "id": "RXD-17",
    "topic": "Reading lesion behavior",
    "claim": "Displaced teeth generally point to a slow-growing lesion, and well-defined sclerotic borders are usually benign. Ill-defined margins, a wide transition zone and cortical breach point to malignancy.",

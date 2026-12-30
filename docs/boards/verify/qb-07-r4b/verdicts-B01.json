@@ -1,0 +1,123 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Enlarged, the bony floor at the inner lower corner of the dome shows a tiny dark gap near the ridge, so 'unbroken' in option A and the explanation is slightly stronger than the image. The floor is otherwise continuous and in its usual place, and the key holds.",
+    "suggestion": "In the explanation, say the floor 'can be followed under the dome and is in its usual place'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option B, 'A dark ring around an unerupted crown on each side', is literally visible: both unerupted lower canines (and the premolars beside them) sit in normal follicles that show as thin dark rings with white borders. A student who sees them has read the image correctly and is wrong only about what they mean. The why line for B says 'These areas lie behind the teeth' and never explains the rings.",
+    "suggestion": "Make B clearly pathologic, e.g. 'A wide, cyst-like space around one unerupted crown on each side: refer for cyst removal', and add to its why line that the thin dark rings around the unerupted canines and premolars are normal follicles."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The area on the image right looks gray and smoky, not plainly dark, and the one on the image left is faint at phone size, so option C ('Hazy, dense bone on one side only') is an easy misreading. The why line for C just says the areas are 'dark and on both sides'.",
+    "suggestion": "In C's why line, add that the area on the image right looks gray but is crossed by thin walls and has a thinned border, and that the other ramus is affected too."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The options overlap: D's 'long-standing pressure' also implies slow growth, and the tip of the canine root looks a little irregular when enlarged. B is still best because the spread roots are the obvious finding.",
+    "suggestion": "Optional: change D's inference to something distinct from slow growth, or have its why line say that the spread is the clear finding and the root tips can't be judged well on this film."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three of the four options start with 'Sharp edge', which lets a student drop A without looking.",
+    "suggestion": "Optional: give a second option a ragged edge, e.g. 'Ragged edge, roots pushed apart'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and B have the same next step (refer for surgery), so the stem's 'best next step' doesn't separate them; only the reading does.",
+    "suggestion": "Ask 'Which reading and next step fit best?', as other items in the batch do."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks about teeth 8 and 9, but the key speaks only of tooth 9. The advice that tooth 8 should also be rechecked after the fall appears only in D's why line, so a student could take the key to mean tooth 8 needs no follow-up.",
+    "suggestion": "Add a clause to the explanation: tooth 8 is also rechecked because of the fall, although the dark area doesn't reach it."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Refer for a genetic workup either way' is unclear: 'either way' has nothing to refer to.",
+    "suggestion": "Say 'Refer for a genetic workup even if the shoulders seem normal, because findings vary.'"
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "For a lesion this size a general dentist would normally refer to an oral surgeon, who would image it in 3D and biopsy it. The key says only 'Biopsy', which could read as the dentist doing it chairside.",
+    "suggestion": "Change the key to 'Refer for biopsy: ...', or add the referral to the explanation."
+   }
+  ]
+ }
+]
