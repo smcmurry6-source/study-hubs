@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem says only that the 'jaw looks fuller', but the image's printed limit says to give painless swelling on BOTH sides. The film needs that help: on the image left the lesion is a plain dark area over the ramus that is hard to tell from the airway and soft-tissue shadows, with no obvious inner walls, while the image-right ramus looks expanded, gray and wispy. At phone size a student can fairly read a one-sided, hazy change and choose C, whose plan (confirm, then watch) is also reasonable for a painless child. The explanation half admits this ('easiest to see on the right of the image').",
+    "suggestion": "Put the two-sided fullness in the stem ('the lower face looks fuller on both sides than a year ago') and stop the options from turning on side alone, e.g. C 'Hazy bone that blends into normal bone on both sides: refer to confirm, then watch growth' and D 'A single dark chamber around an unerupted crown on each side: refer for cyst removal'. In the explanation, tell students where to look on the image left (the dark area behind and above the displaced molar)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D says 'she has nothing to compare it with', but D goes on to tap the teeth beside tooth 9, which include tooth 8, a sound tooth. The flaw is the order (no baseline when the sore tooth is tapped), not that there is never a comparison.",
+    "suggestion": "Reword: 'The right test in the wrong order. When tooth 9 is tapped first, she does not yet know what a normal tooth feels like.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives the fall as a reason to retest tooth 9, but that applies to tooth 8 as well, so the plan half of A (leave both pulps alone, retest both) is sound care. A is wrong only for its reading of the film, and the why line should say so. 'Touches' is also a little strong for a flat film, where the area may only overlap the root.",
+    "suggestion": "Add to the why line for A: 'Rechecking tooth 8 after a fall is reasonable, but the image does not show the dark area reaching it.' Consider 'reaches' in place of 'touches' in the options."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C ('A dark line crosses the root: the fall broke it') has real support on this film. A darker band crosses tooth 10 at the neck, about halfway down the tooth: it shows as a dark notch at both outer edges and lines up with the dark gap inside the fold. With a history of a fall and a loosened tooth, a student can read a fracture near the neck. The why line denies it ('The dark gap here is inside the fold, and the root outline is unbroken'), which does not match the lighter-to-darker break visible at both edges. The key is still the best answer because of the white-edged fold, but the rebuttal is wrong about what students see.",
+    "suggestion": "Rewrite the why line: 'A break would be a sharp line with the pieces slightly apart. The soft dark band at the neck also shows on tooth 9 at the same level: it is where the enamel ends and the bone has not begun, not a break.' Or replace C with a finding the film clearly lacks, e.g. 'The canal is filled in with hard tissue: the pulp sealed itself off after the fall.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and the why line for B say 'Several osteomas', but the image shows two obvious masses, one at each jaw angle, and the cited source reserves 'suggestive' for more than three. A student may think masses were missed.",
+    "suggestion": "Say 'Large osteomas at both jaw angles plus unerupted teeth suggest Gardner syndrome' in the explanation and in the why line for B."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem sends the student only to 'the whole lower jaw', but two of the unerupted teeth the explanation relies on are in the upper left.",
+    "suggestion": "Change to 'Look along the whole lower jaw and at the teeth that have not come in' or 'Look at both jaws'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key turns on lost molar roots, but the image record (RXI-8) describes only the soap-bubble area with its margins. The root loss is visible on the film (the first molar has almost no roots compared with the other side), so the teaching holds, but it is the writer's reading, not the source's.",
+    "suggestion": "Add the root loss to RXI-8 as a finding read by eye, or note it in the item's review record."
+   }
+  ]
+ }
+]
