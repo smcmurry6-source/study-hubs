@@ -6,7 +6,7 @@
    Look for an open PR, a handoff here and a [vault task](../../../vault/tasks/2026-12-29-boards-bank.md).
    Resume your own open batch. Leave another session's work alone. Start a fresh branch from the Boards tip for new work.
 2. Take the first unticked brief **in the order below** whose inputs are ready. The numbers are names, not the order. If a
-   decision, review or PR is pending, record the dependency and continue independent work. Respect [one Boards session at a time](../NEXT.md).
+   decision, review or PR is pending, record the dependency and continue independent work. Follow [one chain per agent](#one-chain-per-agent).
 3. One session and PR per **batch**. For large briefs work one unit at a time. Start with its rows on the
    [topic map](TOPICS.md) and its fact pass, then take about ten items or one complete case per writing batch. Follow [REVIEW](REVIEW.md).
    Track batches in `reports/QB-NN.md`. Give each a stable suffix such as `QB-08-01`. Leave the parent open
@@ -19,10 +19,10 @@
 
 ### The hand-off
 
-Sam, 2026-12-29: "have each session launch the next ... upon merge". This is standing permission for one next session at a time.
+Sam, 2026-12-29: "have each session launch the next ... upon merge". This is standing permission for one next session at a time in the Claude chain.
 
-- **When:** your PR is merged into `claude/boards-hub`, its write-back is in, and no other bank session or bank PR is open. Never
-  before the merge.
+- **When:** your PR is merged into `claude/boards-hub`, its write-back is in, and no other session or PR **of your own
+  chain** is open. Codex's QB-13 session or PR doesn't count. Never before the merge.
 - **What:** the next batch of your brief, or the next ready brief in [the order](#the-order). One session, one batch.
 - **How (Claude Code):** `create_session` with `source_url` this repo, `source_revision` `claude/boards-hub`, `effort` `high`, and
   the model Sam named, which the prompt that started you gives. Pass that model on by name and repeat it in the prompt.
@@ -34,6 +34,25 @@ Sam, 2026-12-29: "have each session launch the next ... upon merge". This is sta
   2026-12-29). At the limit, or if it fails, don't look for a way around it: give Sam the prompt to start a new chain.
 - **Other agents** that can't start a session give Sam the prompt.
 - Tell Sam in a line what you launched, with its link.
+
+### One chain per agent
+
+Sam, 2026-12-30: Claude and Codex may write bank questions at the same time, each on its own subject.
+
+| Chain | Takes | Leaves alone |
+|---|---|---|
+| Claude | [The order](#the-order), from QB-20 | QB-13 and the `prof` unit, until QB-13 is ticked |
+| Codex | QB-13 only, one batch and one PR at a time | Every other unit and brief |
+
+- **Your unit's files are yours:** its items, facts, notes, IDs and report. The topic map, sources, ID list, built hub files,
+  this file and the vault notes are shared, so add only your own rows and lines there.
+- **`NEXT.md`'s "Next is" line is the Claude chain's.** Codex leaves its next step in `reports/QB-13.md` and under the QB-13 brief.
+- **Before you merge,** fetch `claude/boards-hub`. If the other chain merged since you branched, merge it in and keep both sides' rows. Never
+  merge the built files by hand: rebuild them with `node tools/build-boards.js`. Then rerun the
+  [finishing checks](REVIEW.md#finish-a-batch), push, and wait for CI.
+- **QB-24 edits questions across subjects.** Skip `prof` in it until QB-13 is ticked.
+- **QB-28's checkpoint counts both chains.** When the total passes 2,000, neither starts another batch until it's done.
+- A third writer, or either chain moving to another subject, needs Sam's OK.
 
 **Handoff format** (one row per batch in the report, including blocked batches)
 

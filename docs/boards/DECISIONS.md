@@ -179,3 +179,5 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   answer order. Near repeats can be removed"). [What was done](bank/reports/near-repeats.md).
 - **Crown Harbor's way down is one path, on an animated map** (Sam, 2026-12-30: "Lets exchange the choose your own path for a super cool animated map that only has one path"). This replaces the forks, and DP-20's advice to keep them.
   [What it did to the numbers](game/RULES.md).
+- **Codex may write QB-13 while the Claude chain carries on** (Sam, 2026-12-30: "Yes, do all three", to changing the one-session rule). This narrows
+  the 2026-12-09 rule for the bank only: [one chain per agent](bank/BUILD.md#one-chain-per-agent).
