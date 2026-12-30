@@ -20,7 +20,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   the trophies' words in `widget/ranks.js` and the About page, in a migration of its own.
 - [x] **Take Ask Timmy's mock jobs off after Mock 2** (done 2026-12-10 at about 4:40 pm Central, the lessons audit: both unscheduled through the connector, `timmy_config.enabled` true; the hub's `SH_HUB.closed` rows stay, past and harmless) (any day from Fri Dec 11; 2026-12-03, `migration_v109.sql`): `select cron.unschedule('sh-timmy-mock-off'); select cron.unschedule('sh-timmy-mock-on');` through the connector, then check `select enabled from timmy_config` is true. Both do nothing after Dec 10 anyway (each checks the date), so this is tidying. The hub's `SH_HUB.closed` rows can stay or go with it ([hub note](../hubs/review-of-systems.md)).
 - [x] ~~**The Cram Session video's diagram slides name only the letters Timmy talks through**~~ (dropped 2026-12-10, the lessons audit: the video came off with the archiving; Review of Systems archived after Mock 2, and Sam, 2026-12-10: "no need to fix anything in review of systems") (2026-12-03, Sam's call): the Study guide lists every letter since 2026-12-03 (`fullKey()` in `tools/cram-video/sheet.mjs`), but the video's slides for nine of the hub's figures (Head & Neck's four, tooth numbering, Radiology's four) still leave some letters unexplained. If Sam wants the video to match, the slide could show the rest of the key dimmed while Timmy names his, and the hn, da and rd chapters be rendered and published again (`tools/cram-video/README.md`).
-- [x] **The Inbox's hub names are out of date** (done in codex/inbox-focus-fixes) (2026-12-01, found building the new-idea notice): `HUB_NAME` in
+- [x] **The Inbox's hub names are out of date** (#801) (2026-12-01, found building the new-idea notice): `HUB_NAME` in
   `widget/replies.js` still lists the hubs of September (MSK Exam 3, Perio, GI...), so a reply to a report, a notice for a
   hub or an idea's status note from Review of Systems is labeled `review-of-systems`. Use the page's own names instead (on
   a hub `SH_HUB.name`, on the dashboard `SH_DASH_ART`'s, as `hubLabel()` in `widget/ideas.js` does) and drop the list.
@@ -87,7 +87,7 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   items in a classmate's practice test in Sam's Drive. It is a classmate's study material, not a graded quiz, so no rule is
   broken, but the hub's sources are meant to give topics, not items. Reword them in new wording (ids and keys kept), or
   leave them?
-- [x] **Check hubs could fail a change log line over 400 characters** (done in codex/inbox-focus-fixes) (2026-12-01): After merge skips such a line with only a
+- [x] **Check hubs could fail a change log line over 400 characters** (#801) (2026-12-01): After merge skips such a line with only a
   warning (`tools/after-merge/run.js`), so #594's Review of Systems line was never logged and the hub's "Updated" label
   didn't move until a follow-up shortened it. A check in "Check hubs" (next to `tools/after-merge/test.js`) would catch it before the merge.
 - [x] **Review of Systems: the panoramic condyle signs, Sam's call** (done 2026-12-02, Sam: "The sources are right on the condyle signs, fix them": the notes' table, rd-anatomy-57/-58 and `rdPano` now have chin down's condyles high or off the top and chin up's off the sides; the ros-condyle-signs PR) (2026-12-01, found refining the figures against outside
@@ -196,15 +196,15 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   fresh one. After a timeout the code still works (the whole call rolls back, the code's delete with it). Tell the two
   apart: on an error, something like "The server was slow just now. Try the same code again in a minute.", and a
   `link:busy` / `link-ask:busy` event instead of `fail` ([event-taxonomy](../reference/event-taxonomy.md)'s `link` row too).
-- [x] **Two more dialogs say `aria-modal` without holding focus** (done in codex/inbox-focus-fixes) (2026-11-30, found in #589, which fixed the five the evaluation
+- [x] **Two more dialogs say `aria-modal` without holding focus** (#801) (2026-11-30, found in #589, which fixed the five the evaluation
   named): the dashboard's name window and Settings (`dialog()` in `widget/dash.js`: focus goes in and comes back, but Tab
   walks out to the page) and Ask Timmy on a phone (`widget/ask.js` sets `aria-modal` true under 640 px, and nothing keeps
   Tab in the panel). The same few lines as #589's (Tab and Shift+Tab go round the dialog's own controls).
-- [x] **After a tour, focus lands on the page, not on "Take the tour"** (done in codex/inbox-focus-fixes) (2026-11-30, seen in #589, the same on `main`): a hub's
+- [x] **After a tour, focus lands on the page, not on "Take the tour"** (#801) (2026-11-30, seen in #589, the same on `main`): a hub's
   tour gives focus back to More's "Take the tour", which is gone by then (putting the hub back on More draws the page
   again), and the dashboard's tour to `#tourBtn`, hidden in the closed menu. A keyboard user starts again from the top.
   Focus the redrawn button (`[data-tour]`) or the menu button (`#menuBtn`).
-- [x] **`#more/arcade` on a hub without an arcade says "Couldn't load the arcade. Check your connection."** (done in codex/inbox-focus-fixes) (2026-11-30, seen in
+- [x] **`#more/arcade` on a hub without an arcade says "Couldn't load the arcade. Check your connection."** (#801) (2026-11-30, seen in
   #589): Review of Systems has no `content/arcade.js`, so a typed or old link to its arcade blames the connection. Send it
   to More, as an unknown `#more/<page>` does.
 - [ ] **Read Link my devices' times a week after `migration_v103` is applied** (2026-11-25, #563): before it, the 7 links
