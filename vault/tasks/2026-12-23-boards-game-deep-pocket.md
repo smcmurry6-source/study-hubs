@@ -61,7 +61,7 @@ at the first unticked brief, on `claude/boards-hub`.
 - [x] Ordinary nights now finish a private arcade session for XP and crowns. Checked repeat claims and the first daily game in a disposable database.
 - [x] `migration_v110.sql` applied (2026-12-23)
 - [x] `migration_v111.sql` applied (2026-12-23, Sam in chat: "Merge the migration"), in `supabase/schema.sql` here; its job, `sh-game`, runs every 5 minutes
-- [ ] Merge [schema PR #768](https://github.com/smcmurry6-source/study-hubs/pull/768) for v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
+- [x] (Merged 2026-12-30.) Merge [schema PR #768](https://github.com/smcmurry6-source/study-hubs/pull/768) for v110's and v111's lines in `supabase/schema.sql` on `main` too (they're on `claude/boards-hub` only): until then a migration written from `main`'s copy of
       `submit_arcade_score` or `sh_session_start` would undo v110
 - [x] Nights in a region other than Gumwood: `main.js`, `world/burrow.js` and `world/index.js` still name Gumwood (DP-11; the list is in ART_AND_SOUND.md). *Done in DP-11, 2026-12-24*
 - [x] **Sam merges the audio site's pull request** ([study-hubs-audio #3](https://github.com/smcmurry6-source/study-hubs-audio/pull/3)), which lets it carry the game's sound (DP-06)

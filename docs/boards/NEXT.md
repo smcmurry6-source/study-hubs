@@ -59,7 +59,7 @@ was the context, 300,000 tokens and more, re-read on every step and written agai
 
 1. **Default effort.** Don't start a boards session at extra-high or max. Anes part A at extra-high used 2.4 times what
    endo part A used at default effort, for half the items, and its first check found no fewer problems.
-2. **One boards session at a time,** started soon after a usage reset, so a part fits in one 5-hour window. A stop leaves the
+2. **One boards session at a time** (for the bank, [one chain per agent](bank/BUILD.md#one-chain-per-agent): Codex may do QB-13 alongside Claude), started soon after a usage reset, so a part fits in one 5-hour window. A stop leaves the
    session idle until the reset, its cache expires, and the resume writes the whole context again.
 3. **The session merges its own PR** into `claude/boards-hub` when CI is green (the standing OK, 2026-12-05), with a merge
    commit when it brought `claude/boards-hub` or `main` in. No orchestrating session. `main` and PR #70 still wait for
