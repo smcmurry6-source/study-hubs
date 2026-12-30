@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0223",
+  "key": "C",
+  "sure": [
+   30,
+   29
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "An incidental soft tissue calcification on a panoramic image of an adult with no symptoms most often points to carotid plaque as the tested finding that needs action, though 'no symptoms and no injury' also fits a stylohyoid ligament that is just recorded, and nothing in the words separates these from a tonsil stone.",
+   "An incidental soft tissue calcification on a panoramic image in an adult with no symptoms is classically the carotid plaque that needs a physician referral, though 'no symptoms and no injury' also fits a calcified stylohyoid ligament (ruling out Eagle syndrome), and nothing in the words gives the location."
+  ]
+ }
+]

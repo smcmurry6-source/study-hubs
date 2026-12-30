@@ -1,0 +1,107 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "C and D say 'how many teeth are retreated / are lost' without saying which teeth. In a study of root canal follow-up the count should be of the treated teeth, not any tooth.",
+    "suggestion": "Say 'how many treated teeth are lost over 5 years' in D, and match the wording in C."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says 'Something in the soft tissue has calcified' and only option D repeats the word ('A calcified stylohyoid ligament'). A, B and C say plaque or stone. A test-wise student can match the word and pick D without reading the image.",
+    "suggestion": "Break the echo: change the stem to 'There is a white finding in the soft tissue' or change D to 'A hardened stylohyoid ligament: record it and leave it alone'. Keep the word in one place only."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "At the lower left edge of the crop, low on the neck bones, there are short pale streaks. Option A's why describes carotid plaque as 'short, uneven streaks or lumps, lower down and beside the neck bones', so a student who picked A could point to them. The explanation doesn't mention them. They look like part of the spine, and the long band is far more obvious, so the key holds.",
+    "suggestion": "Add a sentence saying the pale streaks at the lower left edge lie over the neck bones, not in the soft tissue beside them (after checking against the full image), or crop that corner."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'The neck bones hide its upper part, which reaches the base of the skull' is stated as seen on this image. The cited record (RXI-26) gives only the lower end, at the inner side of the jaw angle, and the crop doesn't show the band joining the skull base.",
+    "suggestion": "Word it as anatomy, not as an image finding: 'The neck bones hide its upper part. The styloid process starts at the base of the skull.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The review comes after the fillings, yet it 'finds that these lesions are real and that their surfaces are unbroken', and the options treat 'these lesions'. Nearly all the added fillings were in those lesions, so the filled ones no longer have a surface to check or varnish.",
+    "suggestion": "Use the past tense and a general referent: 'An outside review of the records finds that these lesions were real and their surfaces were unbroken', and 'lesions like these' in A and B."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Key B ('fill one only if it grows or breaks') and C's why ('The reasons to fill are a lesion that grows or a broken surface that can't be kept clean') make any growth a reason to fill. A lesion that grows but stays in enamel with an unbroken surface is still treated without drilling, which is the item's own point. RST-9 lists enlargement as something to weigh, along with activity, cavitation and cleansability.",
+    "suggestion": "Say 'only if it grows into dentin or the surface breaks' in B, and match C's why and the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says there is decay in tooth 19, but no clear decay can be seen in tooth 19 on this image. A student may hunt for it, or doubt which tooth is 19.",
+    "suggestion": "Make it a clinical finding ('has a small cavity on the cheek side of tooth 19') or just say the image was taken for another reason."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation gives 'about 47 microsieverts for 24 images, against about 180 for 19' right after naming the study, as if the study reported them. RXS-27 reports 34.9 and 170.7 for 18 images; the other two numbers are scaled from those. The arithmetic is right.",
+    "suggestion": "Say so: 'Scaled from the study's 18-image series, that is about 47 microsieverts for 24 images, against about 180 for 19.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'If any spot still reads high, look at it again, but closed, hard edges and a clear bitewing already argue against decay.' It doesn't say what follows, so a student can't tell whether a high reading after polishing changes the plan.",
+    "suggestion": "Finish the thought: 'If a spot still reads high, examine it again and recheck it at the next visit. Don't replace the filling on the reading alone.'"
+   }
+  ]
+ }
+]

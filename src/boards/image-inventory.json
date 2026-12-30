@@ -48,8 +48,8 @@
 "b-rad-0206": {"image":"img-rad-0024","reads":"decides","why":"Where the white spots sit is only on the image","hidden":"2 of 2 right without the image, at most 62% sure"},
 "b-rad-0212": {"image":"img-rad-0032","reads":"decides","why":"Which molar has the mass, and that the roots run into it, is only on the image","hidden":"1 of 2 right without the image, at most 65% sure"},
 "b-rad-0213": {"image":"img-rad-0033","reads":"decides","why":"Which jaw's bone the blank band hides is only on the image","hidden":"0 of 2 right without the image, at most 38% sure"},
-"b-rad-0222": {"image":"img-rad-0034","reads":"decides","why":"Whether a normal premolar is missing, or the crown is one too many, is only on the image","hidden":"2 of 2 right without the image, at most 61% sure"},
-"b-rad-0223": {"image":"img-rad-0035","reads":"decides","why":"Where the calcified band runs is only on the image","hidden":"0 of 2 right without the image, at most 37% sure"}
+"b-rad-0222": {"image":"img-rad-0034","reads":"decides","why":"Whether a normal premolar is missing, or the crown is one too many, is only on the image","hidden":"2 of 2 right without the image, at most 55% sure"},
+"b-rad-0223": {"image":"img-rad-0035","reads":"decides","why":"Where the calcified band runs is only on the image","hidden":"0 of 2 right without the image, at most 30% sure"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
