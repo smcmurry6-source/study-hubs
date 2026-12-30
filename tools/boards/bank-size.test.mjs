@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { layOut } from '../build-boards.js';
 import { backtest, compare, copy, fresh, goals, grow, measure, project, readContent } from './bank-size.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -13,6 +14,20 @@ const built = fresh(), now = await measure(copy(built)), content = () => readCon
 test('the bank is under the guard, counted the way the guard counts', () => {
   assert.equal(now.limit, built.config.CONTENT_GZIP_LIMIT);
   assert(now.total <= now.limit, `${now.total} of ${now.limit}`);
+  assert(now.files['core.json'] <= now.coreLimit, `core.json: ${now.files['core.json']} of ${now.coreLimit}`);
+});
+
+test('the build fails over either limit', async () => {
+  const over = async limits => { const r = copy(built); r.config = { ...r.config, ...limits }; await layOut(r); return r.problems.join('; '); };
+  assert.equal(await over({}), '');
+  assert.match(await over({ CONTENT_GZIP_LIMIT: now.total - 1 }), /content: \d+ gzipped bytes, over the/);
+  assert.match(await over({ CORE_GZIP_LIMIT: now.files['core.json'] - 1 }), /core\.json: \d+ gzipped bytes, over the/);
+});
+
+test('the whole bank still fits when it reaches the goal, with notes 10% longer', async () => {
+  const m = await project(built, now, goal, 10);
+  assert(m.total <= m.limit, `${m.total} of ${m.limit}`);
+  assert(m.files['core.json'] <= m.coreLimit, `core.json: ${m.files['core.json']} of ${m.coreLimit}`);
 });
 
 test('it grows to every goal in COVERAGE.md, the same way each time', async () => {

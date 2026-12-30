@@ -59,7 +59,7 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   *December 29, 2026.* [QB-01 report and tests](reports/QB-01.md) match the snapshot across 19 units.
   1,203 checked, 547 pending and 60 retired IDs. Next is QB-02. Check #776 first, then reproduce the
   58,221-byte all-drafts overage and model growth to 2,500.
-- [ ] **QB-02 · Make room.** The build is 1,495,674 of 1,500,000 bytes, and 39 questions that passed wait for room
+- [x] **QB-02 · Make room.** The build is 1,495,674 of 1,500,000 bytes, and 39 questions that passed wait for room
   ([report](../reviews/second-questions-2026-12-29.md)). At about 600 bytes a question, 2,500 needs about **2.0 MB**, before
   new notes and facts. Reproduce the [size measurements](REVIEW.md#size-check). Compare measured savings from removing
   redundant output and loading material on demand. Include first load, total offline bytes, cache updates, old saves, slow
@@ -71,9 +71,8 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   Sam the figures and tradeoffs.
   *Done when* a before-and-after comparison shows no content missing, the agreed approach is tested, today's 1,717 fit, and a repeatable growth test reports the space left at
   2,500. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
-  *December 29, 2026, handoff.* [The report](reports/QB-02.md): 1,451,540 bytes with nothing missing, and the 39 fit (1,468,996). 2,500 takes
-  about 1.9 to 2.0 MB. **Waiting on Sam:** the size limit, recommended 2,200,000 with loading as it is. QB-03 doesn't need the answer. Once
-  Sam answers, set the limit, run the growth test again and tick this.
+  *December 29, 2026.* [The report](reports/QB-02.md): 1,451,540 bytes with nothing missing, and the 39 fit. Sam raised the limit to
+  2,200,000, loading as before, with `core.json` held under 80,000. At 2,500 that leaves about 200,000 to 290,000. Next is QB-03.
 - [ ] **QB-03 · Finish the drafts.** #776 gave every draft a result. Publish the 39 that wait once QB-02 makes room.
   Fix each of the 32 that did not pass and check it again (two passes), or drop it with a reason and retire its ID. A
   repaired one counts toward its unit's new questions.

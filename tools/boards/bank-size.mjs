@@ -33,7 +33,7 @@ export async function measure(r) {
   for (const [p, t] of r.outputs) if (path.dirname(p) === r.contentDir) { const f = path.basename(p); files[f] = gz(t); raw[f] = Buffer.byteLength(t); text[f] = t; }
   const total = Object.values(files).reduce((a, b) => a + b, 0);
   assert.equal(total, r.contentGzipBytes, 'this counts the same bytes as the guard');
-  return { questions: r.D['questions.json'].length, files, raw, text, total, limit: r.config.CONTENT_GZIP_LIMIT };
+  return { questions: r.D['questions.json'].length, files, raw, text, total, limit: r.config.CONTENT_GZIP_LIMIT, coreLimit: r.config.CORE_GZIP_LIMIT };
 }
 export function fresh(opt = {}) {
   const r = build(opt);
@@ -195,7 +195,8 @@ async function main(argv) {
   console.log(table(['File', 'Published', ...(also.size ? ['With the waiting ones'] : []), 'At the goal'], [
     ['Questions', ...cols.map(c => n(c.questions))], ...files.map(f => [f, ...cols.map(c => n(c.files[f]))]),
     ['**Total**', ...cols.map(c => n(c.total))], ['Limit', ...cols.map(c => n(c.limit))], ['**Space left**', ...cols.map(c => n(c.limit - c.total))]]));
-  console.log(`\nA new question costs about ${n((m.total - base.total - (m.files['notes.json'] - base.files['notes.json'])) / (m.questions - base.questions))} bytes. Notes grow by ${pct}% (${n(m.files['notes.json'] - base.files['notes.json'])} bytes).`);
+  console.log(`\ncore.json, which Home waits for: ${n(m.files['core.json'])} of ${n(m.coreLimit)} at the goal.`);
+  console.log(`A new question costs about ${n((m.total - base.total - (m.files['notes.json'] - base.files['notes.json'])) / (m.questions - base.questions))} bytes. Notes grow by ${pct}% (${n(m.files['notes.json'] - base.files['notes.json'])} bytes).`);
   console.log(`Check of the method: grown back from ${n(test.kept)} to ${n(test.questions)} questions, it says ${n(test.guess)} for questions.json and core.json; they are ${n(test.real)}, so it is ${n(Math.abs(test.each))} bytes a question too ${test.each > 0 ? 'high' : 'low'}.`);
   const likely = m.total - test.each * (m.questions - base.questions);
   console.log(`Corrected for that, the goal takes about ${n(likely)} bytes: ${n(Math.abs(m.limit - likely))} ${likely > m.limit ? 'over' : 'under'} the limit. Plan on a figure between the two: new topics share fewer words with today's bank.`);

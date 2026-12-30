@@ -361,6 +361,8 @@ async function layOut(r) {
   }
   const limit = r.config.CONTENT_GZIP_LIMIT;
   if (r.contentGzipBytes > limit) r.problems.push(`${rel(r.contentDir)}: ${r.contentGzipBytes} gzipped bytes, over the ${limit} byte limit`);
+  const first = zlib.gzipSync(r.outputs.get(path.join(r.contentDir, 'core.json')), { level: 9 }).length;
+  if (first > r.config.CORE_GZIP_LIMIT) r.problems.push(`${rel(r.contentDir)}/core.json: ${first} gzipped bytes, over the ${r.config.CORE_GZIP_LIMIT} byte limit (Home waits for this file)`);
   r.sizes = [...r.outputs].map(([p, t]) => [path.basename(p), Buffer.byteLength(t)]);
 }
 

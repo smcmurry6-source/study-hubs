@@ -55,7 +55,7 @@ for the shared source recheck and Sam's spot check.
 **Microbiology and immunology** (2026-12-18) has ten sections at both reading levels and 60 checked
 questions, including 18 in five cases. See the [review](../../docs/boards/verify/micro-notes/review.md)
 and [handoff](../../docs/boards/NEXT.md) for the spot check. The [content budget](../decisions.md)
-is 1.5 MB across the individually gzipped content files.
+is 2.2 MB across the individually gzipped content files since 2026-12-29 (1.5 MB before), and 80,000 bytes for `core.json`.
 
 **General and systemic pathology** (T-21 Parts A and B, 2026-12-19) has seven sections, 81 verified
 facts and 36 checked questions. The three cases cover a cheek injury, warfarin and an oral tumor. See the [review](../../docs/boards/verify/gpath-notes/review.md)

@@ -7,7 +7,7 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 The build is 44,135 gzipped bytes smaller (1,451,540) with nothing missing: questions are published in the order of the notes, and
 `facts.json` joins facts to sources with short keys. The 39 waiting questions fit. A [growth test](bank/reports/QB-02.md) says
-2,500 takes about 1.9 to 2.0 MB, so the size limit is with Sam. The guard and the questions are unchanged.
+2,500 takes about 1.9 to 2.0 MB. Sam raised the limit from 1.5 to 2.2 MB, and `core.json` now has its own, 80,000 bytes.
 
 ### 2026-12-29 · The bank plan revised
 
