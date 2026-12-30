@@ -162,9 +162,8 @@ or disable the size check to make a batch pass.
   Use fixtures and the repo's isolated tests. Keep the live database untouched.
 - For a dentist or faculty reader, `node tools/boards/reader-packet.js --ids "$ids" --out <file>.pdf` prints one question to a page with its image,
   then the answer. Send the file. Never commit it.
-- For Sam's review, generate `node tools/boards/item-sheet.js <unit> --sample 10` per unit.
-  Include separate risk-based examples, disputed choices and complete visual cases. Keep clinical review status
-  distinct from automated checks. Do not claim equivalence to Bootcamp or predict passing from practice scores.
+- Don't prepare spot-check sheets for Sam: Sam dropped the spot check (2026-12-30). No person reads the questions, so
+  never say or imply one did. Do not claim equivalence to Bootcamp or predict passing from practice scores.
 
 ## Finish a batch
 

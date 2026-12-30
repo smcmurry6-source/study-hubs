@@ -249,9 +249,9 @@ questions"). Nothing stops at 2,000.
   *Done when* a report gives section counts, primary mix, FK spread, image exposure, repeated cases across forms,
   and results for device, study, review and game paths. Fix failures and rerun the affected checks.
 - [ ] **QB-26 · Independent assessment and handoff.** Recount, reconcile the remaining blueprint differences,
-  and prepare the existing ten-per-unit spot check for Sam. No dentist or faculty reader is available (Sam, December 30, 2026), so the
-  packet says plainly that no clinician has read the questions. If one turns up, send them `reader-packet.js`'s PDF.
-  *Done when* the review packet distinguishes automated results, reviewer findings and outstanding human checks,
+  and write the handoff. No one reads the questions: there is no dentist or faculty reader, and Sam dropped their own spot check
+  (December 30, 2026). The handoff says so plainly. If one turns up, send them `reader-packet.js`'s PDF.
+  *Done when* the handoff gives the automated results and reviewer findings, says no person has read the questions,
   unresolved items have owners, and the [launch task](../../../vault/tasks/2026-12-05-boards-audit.md)
   has the accurate student-facing count. Preserve the existing release decision.
 - [ ] **QB-27 · After launch, and yearly.** The hub launches once, after QB-26 (Sam, 2026-12-29). The yearly check runs before then
