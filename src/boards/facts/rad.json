@@ -3322,6 +3322,388 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-25",
+   "topic": "img-rad-0034",
+   "claim": "This image shows the crown of an extra (supernumerary) premolar forming in the bone below the lower left premolars, inside its dark tooth sac, in a 13-year-old.",
+   "conditions": "This image only. The source checked the rest of the jaws with a panoramic image, found a second one on the right, and left both in place with rechecks every 6 months.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Fig. 2",
+     "quote": "Intraoral periapical radiograph showing developing supernumerary premolar close to the root of left mandibular first premolar"
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Case report",
+     "quote": "The calcified structure was surrounded by a radiolucent halo of the dental sac."
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Case report",
+     "quote": "was then advised to rule out presence of other supernumerary teeth elsewhere in the jaws"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-36",
+   "topic": "Extra premolars",
+   "claim": "Extra premolars often form after the normal ones and look like normal premolars. When several extra teeth are present without a syndrome, the lower premolar area is the most common site, so check the rest of the jaws. Most cause no symptoms and are found by chance. Remove one that causes problems such as displacement, a cyst or root resorption. If surgery risks more than it helps, leave it and follow it with images.",
+   "conditions": "A treatment choice, not a fixed rule: the sources say it depends on many factors.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Discussion",
+     "quote": "the most common site affected is the mandibular premolar region"
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Discussion",
+     "quote": "Supernumerary premolars are usually asymptomatic and most cases are diagnosed by chance during inspection of radiographs"
+    },
+    {
+     "src": "radi-0034-extra-premolar-2012",
+     "loc": "Conclusion",
+     "quote": "If the risks of surgery outweigh the benefits of removal, the teeth may be left in situ and a regular radiographic monitoring should be made."
+    },
+    {
+     "src": "extra-premolars-2016",
+     "loc": "Introduction",
+     "quote": "often look like normal premolars and develop after the formation of the permanent teeth"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds",
+    "ortho"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-26",
+   "topic": "img-rad-0035",
+   "claim": "This image shows an elongated styloid process (a calcified stylohyoid complex): a long, narrow band behind the ramus that ends at the inner side of the jaw angle.",
+   "conditions": "This image only. The source's patient had throat and neck pain, and the process was taken out. An item gives its own history, and the picture doesn't show whether there are symptoms.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0035-styloid-2020",
+     "loc": "Fig. 1",
+     "quote": "Cropped panoramic image showing pathologically elongated styloid process ending at the inner side of angle of mandible."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-37",
+   "topic": "Calcified stylohyoid ligament on a panoramic image",
+   "claim": "A calcified stylohyoid ligament is a common chance finding on a panoramic image. It looks like a long, thin, tapering band running from the mastoid region across the ramus toward the hyoid bone. Most cause no symptoms and need no treatment. A few cause trouble swallowing or neck and head pain, which is called Eagle syndrome.",
+   "conditions": "The no-treatment quote covers soft tissue calcifications in general, not this one alone. A carotid calcification is the exception that needs a physician.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Stylohyoid Ligament Calcification",
+     "quote": "Ossification of the stylohyoid ligament is a common condition which is found as an incidental finding in routine dental radiographic examination"
+    },
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Stylohyoid Ligament Calcification",
+     "quote": "It appears as long, tapering, thin, interrupted by a jointlike junction or a straight structure"
+    },
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Stylohyoid Ligament Calcification",
+     "quote": "ossification or elongation of this complex may lead some symptoms such as dysphagia and head-neck pain"
+    },
+    {
+     "src": "tmj-incidental-2018",
+     "loc": "Summary",
+     "quote": "Although most of the calcifications require no treatment, correct identification will reduce further diagnostic assessments."
+    },
+    {
+     "src": "calcifications-panoramic-2023",
+     "loc": "Discussion",
+     "quote": "In most of the instances this condition is asymptomatic"
+    },
+    {
+     "src": "radi-0035-styloid-2020",
+     "loc": "Introduction",
+     "quote": "it is still clinically important to differentiate the true symptomatic Eagle’s syndrome and the asymptomatic elongated and calcified stylohyoid complex."
+    }
+   ],
+   "units": [
+    "rad",
+    "anat"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-38",
+   "topic": "Airway shadows across the lower jaw on a panoramic image",
+   "claim": "Air in the mouth and throat shows as a dark band on a panoramic image. Where it crosses the ramus it can be mistaken for a fracture, and over the jaw angle it can be mistaken for a lesion.",
+   "conditions": "A dark line after an injury still needs an examination and a second view.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "airway-shadows-2025",
+     "loc": "Background",
+     "quote": "If it overlaps the mandibular ramus or the roots of the anterior teeth, it may be misinterpreted as a fracture or an apical lesion, respectively."
+    },
+    {
+     "src": "airway-shadows-2025",
+     "loc": "Background",
+     "quote": "the oropharyngeal airway can be mistaken for a lesion when superimposed over the mandibular angle"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXP-14",
+   "topic": "Threshold effects and chance effects",
+   "claim": "Radiation effects are of two kinds. Tissue effects such as a cataract or skin reddening (deterministic) need a dose above a threshold, and get worse with more dose. Cancer (stochastic) is a chance effect with no assumed threshold: more dose makes it more likely, not more severe, so half the dose is taken to mean half the risk. Dental imaging doses are generally far below the threshold for tissue effects.",
+   "conditions": "The halving comes from the linear no-threshold model, which is an assumption used for protection. Don't predict one person's cancer.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "nrc-deterministic",
+     "loc": "Definition",
+     "quote": "The health effects of radiation, the severity of which varies with the dose and for which a threshold is believed to exist. Radiation-induced cataract formation is an example of a deterministic effect"
+    },
+    {
+     "src": "nrc-stochastic",
+     "loc": "Definition",
+     "quote": "Effects that occur by chance, generally occurring without a threshold level of dose, whose probability is proportional to the dose and whose severity is independent of the dose."
+    },
+    {
+     "src": "epa-radiation-health",
+     "loc": "Limiting Cancer Risk from Radiation in the Environment",
+     "quote": "In other words, cutting the dose in half cuts the risk in half."
+    },
+    {
+     "src": "radiation-awareness-2025",
+     "loc": "Background",
+     "quote": "Although the dose levels used for radiographic imaging in dentistry generally remain far below this threshold"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-37",
+   "topic": "Laser fluorescence over fillings",
+   "claim": "Clean filling materials read well below the laser's cutoff for decay in dentin. A stained composite, sealant or resin-modified glass ionomer can read above it with no decay there. Polishing brought the stained readings back down, except on a filled sealant, so polish a filling before measuring.",
+   "conditions": "A laboratory study of disks stained with red wine, one laser device.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "laser-materials-2008",
+     "loc": "Results",
+     "quote": "baseline DIAGNOdent values, as well as the values of aged and bleached samples, were considerably lower than the dentinal caries threshold"
+    },
+    {
+     "src": "laser-materials-2008",
+     "loc": "Results",
+     "quote": "Polishing reduced these DIAGNOdent values to below the dentinal caries threshold, except for the filled resin fissure sealant specimen."
+    },
+    {
+     "src": "laser-materials-2008",
+     "loc": "Conclusions",
+     "quote": "Dental fillings should be polished prior to DIAGNOdent measurement."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-38",
+   "topic": "AI caries software: what it changes",
+   "claim": "In a randomized trial, dentists who read bitewings with AI support found more lesions (higher sensitivity) with no significant change in specificity. The gain was in enamel lesions, not dentin ones. They also chose more treatment, both non-invasive and invasive.",
+   "conditions": "22 dentists, 20 bitewings each, one product. It measured reading and treatment choices, not patient outcomes.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ai-caries-rct-2021",
+     "loc": "Results",
+     "quote": "This increase in sensitivity was found for enamel, but not early or advanced dentin lesions."
+    },
+    {
+     "src": "ai-caries-rct-2021",
+     "loc": "Results",
+     "quote": "Higher sensitivity came with an increase in non-invasive, but also invasive treatment decisions"
+    },
+    {
+     "src": "ai-caries-rct-2021",
+     "loc": "Conclusion",
+     "quote": "AI can increase dentists' diagnostic accuracy but may also increase invasive treatment decisions."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-39",
+   "topic": "AI imaging software: who it was cleared for",
+   "claim": "AI caries software is cleared for a stated kind of image and patient. One product was cleared for bitewing and periapical radiographs of permanent teeth at age 12 and up, as a second reader. Versions for younger children were cleared separately. Results in the cleared group don't show how the software does outside it.",
+   "conditions": "The last sentence follows from the first three. Labels change, so an item states the label it uses.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "fda-k210365",
+     "loc": "Indications for use",
+     "quote": "review bitewing and periapical radiographs of permanent teeth in patients 12 years of age or older as a second reader"
+    },
+    {
+     "src": "ai-fda-review-2026",
+     "loc": "Results",
+     "quote": "platforms including Overjet Caries Assist-Pediatric (ages 4-11)"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-27",
+   "topic": "Full-mouth series dose by collimator",
+   "claim": "A full-mouth series with F-speed film or phosphor plates gives about 171 microsieverts with a round collimator and about 35 with a rectangular one, close to one fifth.",
+   "conditions": "Effective dose by the 2007 tissue weights, on a head phantom, 18 images. Other studies and settings give other numbers.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ludlow-dose-2008",
+     "loc": "Results",
+     "quote": "rectangular collimation, 34.9 microSv"
+    },
+    {
+     "src": "ludlow-dose-2008",
+     "loc": "Results",
+     "quote": "FMX using PSP or F-speed film with round collimation, 170.7 microSv"
+    },
+    {
+     "src": "ludlow-dose-2008",
+     "loc": "Clinical implications",
+     "quote": "rectangular collimation instead of round collimation"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-40",
+   "topic": "Repeat analysis",
+   "claim": "Counting rejected and repeated images shows which problems keep coming back, so the fix can fit the person or the place. Repeat the count from time to time.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "reject-rates-2021",
+     "loc": "Discussion",
+     "quote": "Reject analysis can identify recurring problems leading to unacceptable diagnostic value of radiographic images and devise person- or institution-specific remedies accordingly"
+    },
+    {
+     "src": "repeat-analysis-2017",
+     "loc": "Conclusion",
+     "quote": "Repeat analysis should be performed from time to time to enhance quality assurance"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-41",
+   "topic": "Compare within groups to remove a confounder",
+   "claim": "To check whether a third factor explains a difference, split the data into groups in which that factor doesn't vary and compare within each group. If the difference goes away, the factor explained it.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "confounding-2012",
+     "loc": "Stratification",
+     "quote": "Objective of stratification is to fix the level of the confounders and produce groups within which the confounder does not vary."
+    },
+    {
+     "src": "confounding-2012",
+     "loc": "Stratification",
+     "quote": "If there is difference between Crude result and adjusted result (produced from strata) confounding is likely."
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-42",
+   "topic": "Levels of evidence for an imaging test",
+   "claim": "An imaging test is judged in steps: image quality, accuracy, effect on the diagnosis, effect on the treatment plan, effect on patient outcomes, and value to society. Doing well at a lower step is needed but doesn't prove the next. For CBCT in endodontics a 2015 review found most studies stopped at image quality and accuracy, and the benefit to patients was unclear.",
+   "conditions": "The review is from 2015; later studies may add to it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "imaging-efficacy-1991",
+     "loc": "Abstract",
+     "quote": "Demonstration of efficacy at each lower level in this hierarchy is logically necessary, but not sufficient, to assure efficacy at higher levels."
+    },
+    {
+     "src": "imaging-efficacy-1991",
+     "loc": "Abstract",
+     "quote": "Level 5 efficacy studies measure (or compute) effect of the information on patient outcomes."
+    },
+    {
+     "src": "cbct-endo-efficacy-2015",
+     "loc": "Conclusions",
+     "quote": "The expected ultimate benefit of CBCT imaging to the endodontic patient as evaluated by its level of diagnostic efficacy is unclear and is mainly limited to its technical and diagnostic accuracy efficacies."
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

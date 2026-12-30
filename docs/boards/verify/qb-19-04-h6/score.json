@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0222",
+  "key": "B",
+  "sure": [
+   47,
+   55
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "\"No baby teeth remain\" at 13 suggests the normal premolars are already in, and the left edge of a tooth 19 film is the premolar area, so an extra premolar fits best, with dense bone the main rival.",
+   "At 13 with no baby teeth left, the normal premolars should already be in, so something in the bone at the premolar edge of a tooth 19 film suggests an extra premolar, and checking for others is a sensible next step; dense bone is the main alternative."
+  ]
+ },
+ {
+  "id": "b-rad-0223",
+  "key": "C",
+  "sure": [
+   26,
+   37
+  ],
+  "picked": [
+   "A",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An adult with no symptoms and a soft tissue calcification found by chance on a panoramic image is the classic carotid plaque setup, though \"no symptoms and no injury\" also fits a calcified stylohyoid ligament or a tonsil stone.",
+   "Saying there are no symptoms and no injury seems meant to rule out Eagle syndrome or a fracture, which leans toward an incidental calcified stylohyoid ligament, though carotid plaque is the classic panoramic soft tissue finding and is nearly as likely from the words alone."
+  ]
+ }
+]

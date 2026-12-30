@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Radiology, fourth batch (QB-19-04)
+
+Ten new radiology questions, 1,774 in all: two that need their image, both new images, and eight in words. One image was swapped partway for a bigger, clearer one.
+No key was wrong. Most audit findings were giveaways again, so REVIEW names three more to look for. It took 31 helpers, up from 22. [Report](bank/reports/QB-19.md#qb-19-04).
+
 ### 2026-12-30 · Radiology, third batch (QB-19-03)
 
 Ten new radiology questions, 1,764 in all: two that need their image, both new images, and eight in words. A third image was dropped because its blind reader wasn't sure of it.

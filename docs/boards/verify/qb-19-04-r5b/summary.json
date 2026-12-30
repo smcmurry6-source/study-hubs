@@ -1,0 +1,191 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options B, C and D say 'by chance' at the end of the assignment phrase. In B it can be misread as attached to 'periapicals' ('read scans or periapicals by chance'). The exam's own word is 'randomly'.",
+          "suggestion": "Write 'Randomly assign dentists to read scans or periapicals, and compare how well they agree' and 'Randomly assign patients to scans or periapicals, and compare how many teeth are ...'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says the study 'shows that scans change treatment', as if the result were known. The trial would only show whether they do.",
+          "suggestion": "Change to 'This shows whether scans change treatment.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says only 'something in the soft tissue' and doesn't say where to look. The band behind the ramus is by far the clearest finding, but enlarged, the image also has a faint, short, uneven white patch at the lower left edge, over the neck bones. That is close to what the explanation says carotid plaque looks like (lower, short lumps or streaks), so a careful student who picks A could point to it. It lies over the vertebra, not in front of it, so it doesn't make A correct.",
+          "suggestion": "Point to the region without naming the shape ('Something between the neck bones and the jaw has calcified'), or crop the lower left edge. One more sentence in why A could say the white patch over the neck bones is bone."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C places only a submandibular stone. A parotid stone can lie over or behind the ramus, so 'not behind the ramus' doesn't cover every salivary stone. The round or oval shape is what rules C out.",
+          "suggestion": "Lead with shape: 'A stone is a round or oval lump, wherever the gland is; this is a long band.' Then give the submandibular position."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'If it grows' is a loose trigger for a filling. A lesion that grows but stays in enamel with an unbroken surface can still be managed without drilling (more fluoride, or resin infiltration, which NRT-4 lists). The key is still clearly the best option.",
+          "suggestion": "In the explanation, say what growth means here, for example 'grows into dentin or its surface breaks', and mention resin infiltration as another choice."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Fluoride varnish repeated at recall visits' leaves out the interval that the cited ADA guide gives.",
+          "suggestion": "Write 'repeated every 3 to 6 months'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says tooth 19 has decay, but no clear cavity shows on the molar in the image. A student may spend time looking for it, or doubt which tooth is 19.",
+          "suggestion": "Say 'has a periapical radiograph taken for tooth 19' or 'has decay in the biting surface of tooth 19, seen in the mouth'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ('Rectangular: about one fifth per image') and why B ('each gives about one fifth of the dose') state one phantom study's ratio as a general rule. RXS-27's own condition says other studies and settings give other numbers.",
+          "suggestion": "Soften the cue: 'Rectangular: well under half per image (about one fifth in one study).' Add 'in that study' to why B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Last year's paralleling radiograph already gives an undistorted 23 mm, and the explanation sets the working length with an apex locator. A student may ask why another exposure is needed. The explanation doesn't say.",
+          "suggestion": "Add a short reason: a current, undistorted image is needed to see the root end and canal before treatment, not only for the length."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Low on the enamel' doesn't say which enamel. The argument that the device isn't reading high everywhere, and that the tooth beside the filling is sound, needs it to be enamel on the same tooth.",
+          "suggestion": "Write 'low on the enamel around it'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leans on the clear bitewing as evidence against decay at the edge of a filling in the biting surface. Bitewings are weak for early decay there; the closed, hard edges carry the argument.",
+          "suggestion": "Put the hard, closed edges first and call the bitewing supporting evidence: 'closed, hard edges argue against decay, and the bitewing shows nothing deeper'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

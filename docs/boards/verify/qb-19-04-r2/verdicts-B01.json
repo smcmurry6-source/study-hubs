@@ -1,0 +1,107 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "C's why (a sideways shift opens contacts or separates roots) is correct, but none of the cited facts (RXQ-11, RXQ-12, RXQ-18, EN-73) covers horizontal angulation.",
+    "suggestion": "Add a cited fact on horizontal angulation, or accept it as standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The math is right (180.5 before, 46.7 after, ratio 0.26), but a student who follows the printed rounding gets 1.9 x 24 = 45.6, not the 47 shown.",
+    "suggestion": "Print the second figure as 1.94 an image (1.94 x 24 = about 47)."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C's action (ask about bad breath and throat pain) clashes with the stem, which already says the adult has no symptoms, so C can be dropped without reading the image.",
+    "suggestion": "Give C an action that still fits a patient without symptoms, for example 'A tonsil stone: look at the tonsils in the mouth'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The image shows what the key says: a band with white edges runs from below the skull base down and forward behind the ramus, above the ear lobe shadow. The file is only 243 x 278 pixels, though, so it is soft when enlarged, and the thin band is subtle on a phone.",
+    "suggestion": "Use a larger crop from the source if one exists. Otherwise check that the band can be seen at phone size."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box never says what the filling is made of. The explanation and C's why both rest on a stained composite ('A clean composite reads low, but a stained one can read above the cutoff'), and RXQ-37 covers only composite, sealant and resin-modified glass ionomer. On a molar the student could picture amalgam, and the stain reasoning would then have no support.",
+    "suggestion": "In Findings, write 'Tooth 30: brown stain over the occlusal composite filling; edges closed and hard'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Black coffee all day' is the only history detail besides 'No medical conditions', and it points straight at stain. The box holds little that the key doesn't need.",
+    "suggestion": "Add one or two neutral details, such as the age of the filling or the caries history, or drop the coffee line, since the brown stain is already in Findings."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation ends with 'the fix is a clear rule for what each kind of lesion gets', but the keyed change is to treat these lesions with fluoride varnish and follow them. The closing line describes a different action from the key.",
+    "suggestion": "End with the keyed action, for example 'So the fix is to treat these lesions with varnish, repeated every 3 to 6 months, and follow them, not fill them'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Both doses' in A, C and D means the dose before and the dose after the change, but the stem mentions only one dose that falls by half. A quick reader has to work out which two are meant.",
+    "suggestion": "Write 'the dose is below the threshold for a cataract before and after' in those options, in parallel form."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'chance effect' and 'tissue effect' but never gives the exam terms stochastic and deterministic, which RXP-14 uses.",
+    "suggestion": "Add the terms in parentheses: 'a chance (stochastic) effect' and 'a tissue (deterministic) effect'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0034",
+  "file": "img-rad-0034.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower left",
+  "alt": "Lower left back teeth in a row, all fully erupted. In the bone below the tooth at the left edge there is a white crown shape with no root, inside a thin dark space.",
+  "shows": "A developing extra (supernumerary) premolar below the roots of the lower left premolars of a 13-year-old. Both premolars and the first molar are erupted. The source found a second extra premolar on the right side with a panoramic image, left both in place and rechecked the patient every 6 months.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4093632/",
+  "figure": "Fig. 2: periapical radiograph of the lower left premolar region",
+  "title": "Asymptomatic Nonsyndromic Multiple Supernumerary Premolars",
+  "author": "Gupta S, Goswami M",
+  "date": "2012",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Converted to grayscale WebP. Not cropped or enlarged.",
+  "credit": "Gupta S, Goswami M, CC BY 3.0",
+  "sha256": "e6ae9141b6179f4f3eaea4309ffd6856ee40537b10672993a40aee07aacf21f2",
+  "width": 600,
+  "height": 485
+}

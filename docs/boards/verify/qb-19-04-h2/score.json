@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0223",
+  "key": "C",
+  "sure": [
+   37,
+   32
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptomless adult with an incidental soft-tissue calcification on a panoramic image is the classic setup for carotid plaque with a physician referral, though 'no symptoms' fits an ossified stylohyoid ligament left alone nearly as well; removing a symptomless tonsil stone is poor management, and a salivary stone would usually come with mealtime swelling.",
+   "An adult with no symptoms, an incidental soft-tissue calcification on a panoramic image and a question about what the dentist should do all suggest the classic carotid plaque referral, though the lack of symptoms also fits a stylohyoid ligament left alone, and removing a symptomless tonsil stone sounds like the wrong management."
+  ]
+ }
+]
