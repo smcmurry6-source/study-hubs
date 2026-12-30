@@ -1,0 +1,352 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation opens 'The ADA recommends against them', and 'them' has no antecedent: the word antibiotic has not appeared yet in the explanation.",
+          "suggestion": "Open with 'The ADA recommends against antibiotics for irreversible pulpitis, even when treatment has to wait.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, C and D all imply that an antibiotic would work under some condition; B is the only choice that says it won't help, so it stands apart slightly. It still takes knowing that antibiotics don't treat pulpitis.",
+          "suggestion": "Optional: reword one wrong choice so it also declines the antibiotic for a wrong reason, e.g. D: 'An antibiotic only helps once the nerve has died, and yours is still alive.' (check its why line)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0206",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to repeat the tests, 'biting included', right after blaming ibuprofen. The cited record says trials disagree on whether biting tests are masked, so this can read as if masking of the biting test were established.",
+          "suggestion": "Say that the trial measured percussion and palpation, and that evidence on biting tests is mixed; keep the advice to repeat all the tests."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The trial's figures come from teeth with symptomatic irreversible pulpitis and apical periodontitis, one hour after the dose. The explanation gives the hour but not that the teeth were inflamed, while this patient's teeth respond normally to cold.",
+          "suggestion": "Add 'in teeth with inflamed pulps' to the sentence about the trial."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the 'nothing has changed' pair, and the stem (leftover pills, a patient who wants to cancel needed care) hints that nothing was fixed. The two-by-two choices still require knowing about both the pulp and the bone.",
+          "suggestion": "Optional: take out 'he wants to cancel the root canal' and say he asks whether the tooth has healed."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'The pain and swelling are gone' is the first mention of either one; the finding three weeks ago lists only the cold test and the dark area.",
+          "suggestion": "Start with 'Three weeks ago, tooth 19 was painful and swollen, gave no response to cold, ...'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The question asks the student to predict test results, not to discuss options with the patient, which is what the explanation's last line does.",
+          "suggestion": "Consider the clinical content area for predicting or interpreting diagnostic results (CC6 or CC7) as the main tag, with CC13 second."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0212",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Choice B (3 mm, 'in the buccal cortical plate only') can be defended. A small defect limited to the buccal plate is in effect a fenestration, which a two-dimensional periapical film often misses because the root and the intact bone lie over it. It is also the smallest area, and an odd pattern for bone loss that starts at a root tip. The cited record covers changes confined to spongy bone versus perforated cortex, not a plate-only defect.",
+          "suggestion": "Change B to '3 mm across, in spongy bone and the buccal cortical plate' and adjust its why line, so size and cortical involvement are the only variables."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the odd one out: A, B and C all name a cortical plate and D is the only one that does not, so a test-wise student can pick it without knowing why.",
+          "suggestion": "Break the pattern, e.g. by using two choices confined to spongy bone at clearly different sizes (5 mm and 2 mm, the smaller one keyed) with two larger or smaller ones that perforate the plate, or by describing D as 'inside intact cortical plates' so all four mention the plates."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'A lesion usually shows once the cortical plate is involved' overstates the source. The cadaver study says changes showed only if the cortex was perforated (needed, not enough), and the same record gives a sensitivity of only 27% to 60% for digital periapicals.",
+          "suggestion": "Say 'A lesion is more likely to show once it has broken through the cortical plate', and add that periapicals miss many lesions."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0216",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue, 'A restorable tooth and no money for a root canal: offer full pulpotomy before extraction', leaves out the diagnosis. It would be wrong and unsafe for a tooth with a necrotic pulp or apical periodontitis, where the cited ESE guidance calls for root canal treatment. The cue is the line students will remember.",
+          "suggestion": "'Irreversible pulpitis (living pulp), restorable tooth, can't afford a root canal: offer a full pulpotomy before extraction.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only choice with a hedge ('In trials so far') and the longest. The stem's 'permanent restoration' also argues against A's 'temporary step'.",
+          "suggestion": "Shorten D to 'Teeth have healed about as often as after a root canal, in short trials' and give another choice a similar qualifier, e.g. B 'In trials so far, it lasts longer than a root canal'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line says a root canal is needed 'only if it fails or the bleeding cannot be controlled', but the cited record also names necrosis seen when the pulp is opened.",
+          "suggestion": "Add 'or dead tissue is found in the canals'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0210",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed choice B says root-filled teeth 'had to show healing to be counted'. Read literally, unhealed teeth were left out of the sample, which would push the root canal figure UP and not explain a lower one. The intended meaning is counted as a success. The stem also asks for a 'difference between the two groups', but the answer is a difference between the two measures.",
+          "suggestion": "Change B to 'Root-filled teeth had to show healing to count as successes' and the stem to 'Which explanation most likely accounts for most of the gap?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'A tooth that works well but has a small dark area counts as a survivor, not a success' is true only under strict criteria. The cited record separates strict (75%) from loose (85%) criteria, and loose criteria can accept a dark area that is shrinking.",
+          "suggestion": "Say 'may count as a survivor but not a success, depending on how strict the criteria are'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line uses 93% survival but does not say that this still leaves a small gap from the brochure's 97%. A careful student will notice that 7% lost is about twice 3% lost.",
+          "suggestion": "Add that a difference of about 4 points in survival would explain only a small part of the 15-point gap."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0205",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says he takes the evening dose 'once the bleeding has been controlled for at least four hours'. The source says at the usual time, as long as that is at least 4 hours after bleeding stops. As written, it could be read as taking it early.",
+          "suggestion": "'take the evening dose at its usual time (8 pm), as long as bleeding has been controlled for at least four hours'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue's 'higher-risk (flap) procedure' equates higher risk with a flap. The low-risk group is limited to simple extraction of 1 to 3 teeth, so a larger extraction is not low risk just because there is no flap.",
+          "suggestion": "'only a higher-risk procedure, such as raising a flap, misses the morning apixaban'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The point tested is managing an anticoagulant dose around treatment, which is pharmacology first; FK8 is listed only as secondary.",
+          "suggestion": "Make FK8 the main foundation tag and FK6 the second."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0213",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "copy",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by logic alone. The stem shows that everything she says is unreliable; C and D plainly depend on her saying or signaling again, and A is a guess from a relative. B is the only choice that watches her instead of asking, so no knowledge of dementia pain assessment or pulp testing is needed.",
+          "suggestion": "Make at least one wrong choice observational but unable to single out a tooth, e.g. replace D with 'Watch her face while she chews on the right side' (shows pain, not which tooth) or A with 'Numb the lower right side and see whether she eats better' (shows the area only)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Percussion tests the tissues around the root tip, not the pulp (EN-27), so a tooth with pulpitis alone may bring no wince. The explanation never says that a lack of reaction does not clear a tooth.",
+          "suggestion": "Add 'No reaction to tapping does not clear a tooth, because an inflamed pulp can hurt before the root end is tender.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Tap each tooth several times' in a person who may be in pain and can't say stop reads as rough, and the explanation gives no caution.",
+          "suggestion": "'Tap each tooth gently, in mixed order, more than once, and watch her face'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The question asks which test step to choose, which fits selecting diagnostic tools better than CC14.",
+          "suggestion": "Consider CC10 as the main clinical content tag, with CC14 second."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is weak: calling penicillin disproven and then prescribing a close relative is unlikely to attract many students.",
+          "suggestion": "Optional: 'The trial was too small to use: prescribe, because the pain is severe', with a matching why line."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "This is the same patient situation as R01 (irreversible pulpitis, two-day wait, no swelling or fever), and each one's explanation gives away the other's answer.",
+          "suggestion": "Keep both only if they are not shown close together, or change R01's situation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says the root canal is already planned and then offers 'Checking the pulp with an electric pulp tester' as one of its steps. That test belongs before the plan.",
+          "suggestion": "'The dentist is planning the visit for tooth 14, including a final pulp test.' or ask 'Which device...' instead of 'Which step...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0207",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Each wrong choice carries a reassuring word that the key lacks: B 'can be followed to the tips', C 'Straight canals', D 'curves smoothly by about 20 degrees'. A student who has never seen a difficulty scale can pick the double curve in A as the most awkward shape, especially next to D's gentle single curve.",
+          "suggestion": "Drop the reassurance: C 'Canals about 26 mm long', D 'A mesial root that curves by about 25 degrees', B 'A narrowed chamber, with thin canals that are just visible'. The grades then have to be known."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation puts all three other findings in the middle grade, but the cited record grades narrowed but visible CANALS, not a narrowed chamber. The chamber's grade is not in the facts given.",
+          "suggestion": "Take the chamber out of B and the explanation ('Thin canals that can still be followed'), or add the chamber row to the record."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C gives 26 mm 'from cusp tip to root tip', which is tooth length. The record's 25 to 30 mm band is for the canal, and a canal is a little shorter than the tooth, so 26 mm sits close to the edge of the band.",
+          "suggestion": "Use 'Canals about 27 mm long'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
