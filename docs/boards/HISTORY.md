@@ -9,6 +9,11 @@ Three asks from Sam. Opening the game is a night crossing to the harbor, with it
 down past that region's own walls until the place itself comes up under him, and coming home runs the other way, from there up to your practice as it is. The supply bag bursts open and packs itself into a roll
 (`ui/bag.js`). Timmy's face shows whenever he's the one talking. New limits: `load.js` 16 KB, `trip.js` 14 KB, `more.js` from 70 to 78 KB.
 
+### 2026-12-30 · Oral pathology, third batch (QB-20-03)
+
+Eleven new oral pathology questions, 1,821 in all: two that need their photo and nine in words, on what a finding means and what to do next, from red patches and repeat biopsies to weekly methotrexate taken daily.
+The audit found five that common sense could answer, and all were rewritten. A jaw radiograph was dropped over one reviewer's honest doubt. 13 helpers. [Report](bank/reports/QB-20.md#qb-20-03).
+
 ### 2026-12-30 · Oral pathology, second batch (QB-20-02)
 
 Eleven new oral pathology questions and three repeats retired, 1,810 in all: two that need their photo, two with a photo that helps, and seven in words, on inherited disease, drug reactions, transplant patients and possible cancer.
