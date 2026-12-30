@@ -547,6 +547,11 @@
      "src": "dm-ibuprofen",
      "loc": "Warnings, Gastrointestinal effects",
      "quote": "NSAIDs should be prescribed with extreme caution in those with a prior history of ulcer disease or gastrointestinal bleeding"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Gastrointestinal effects",
+     "quote": "have a greater than 10-fold increased risk for developing a GI bleed"
     }
    ],
    "units": [
@@ -2979,6 +2984,11 @@
      "src": "dm-nicotine-patch",
      "loc": "Directions",
      "quote": "do not cut patch in half or into smaller pieces"
+    },
+    {
+     "src": "dm-nicotine-patch",
+     "loc": "Directions",
+     "quote": "10 or less cigarettes per day, start with Step 2 for 6 weeks, then Step 3 for 2 weeks"
     }
    ],
    "units": [

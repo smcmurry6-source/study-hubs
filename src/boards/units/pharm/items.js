@@ -11,6 +11,8 @@ const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pha
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r3)', round: 3 };
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const base = { lec: 'pharm', type: 'mcq', ov: OV, fk: 'FK8', added: ADDED, checked: null };
+const QB08_1 = { on: '2026-12-30', by: 'verify', round: 1 };
+const QB08_2 = { on: '2026-12-30', by: 'verify', round: 2 };
 const base08 = { ...base, added: '2026-12-30' };
 const HY = {
   cyp3a: 'CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.',
@@ -1902,7 +1904,7 @@ const items = [
     'Correct. The tablets alone reach the 4,000-mg daily maximum, so a second product with acetaminophen has to go.',
     'A past bleeding ulcer greatly raises the risk of another bleed on an NSAID such as ibuprofen.'],
   cue: 'Acetaminophen hides in cold and sleep remedies. Add up every product and stay at or under 4,000 mg a day.',
-  refs: ['RX-8', 'RX-4', 'RX-7'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 2, concept: 'acetaminophen-daily-maximum', sec: 'pharm-analgesics', phase: 'fu' },
+  refs: ['RX-8', 'RX-4', 'RX-7'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 2, concept: 'acetaminophen-daily-maximum', sec: 'pharm-analgesics', phase: 'fu', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0189',
   pbox: { patient: 'Male, 52 years old', cc: '"I want to stop for good this time."',
@@ -1918,7 +1920,7 @@ const items = [
     'Patches are not to be cut, and the doses step down over the course, not up.',
     'The label says to wear one patch at a time.'],
   cue: 'Nicotine patch: more than 10 cigarettes a day starts at 21 mg; 10 or fewer starts at 14 mg.',
-  refs: ['TOB-2', 'TOB-3'], cc: 'CC25', fk: 'FK8', cog: 2, diff: 2, concept: 'nicotine-patch-starting-dose', sec: 'pharm-substance-tobacco', phase: 'plan' },
+  refs: ['TOB-2', 'TOB-3'], cc: 'CC25', fk: 'FK8', cog: 2, diff: 2, concept: 'nicotine-patch-starting-dose', sec: 'pharm-substance-tobacco', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0190',
   pbox: { patient: 'Female, 44 years old', cc: '"No cigarettes for 10 days, but after meals I nearly give in."',
@@ -1928,13 +1930,13 @@ const items = [
   choices: ['Keep the patch, and use 2-mg nicotine gum when an urge comes', 'Keep the patch, and put on a second one when urges are strong',
     'Take off the patch, and use 2-mg nicotine gum when an urge comes', 'Keep the patch, and use sugar-free gum when an urge comes'],
   answer: 0,
-  ex: 'The patch gives a steady background level of nicotine, and gum or a lozenge covers sudden urges. The two together lead to more long-term quitting than either one alone. Changing over to gum is the most tempting wrong answer because it avoids two nicotine products, but it gives up the steady level and goes back to a single form. She can be told the pairing is a standard treatment, not an overdose, when she keeps the gum for urges and under the label\'s limit of 24 pieces a day.',
+  ex: 'The patch gives a steady background level of nicotine, and gum or a lozenge covers sudden urges. The two together lead to more long-term quitting than either one alone. Changing over to gum is the most tempting wrong answer because it avoids two nicotine products, but it gives up the steady level and still leaves her on a single form. She can be told the pairing is a standard treatment, not an overdose, when she keeps the gum for urges and under the label\'s limit of 24 pieces a day.',
   why: ['Correct. A patch with a fast-acting form gives higher long-term quit rates than one form alone; 2 mg fits a first cigarette more than 30 minutes after waking.',
     'The label says to wear one patch at a time.',
     'Gum alone is a single form again, with lower quit rates than the pair.',
     'Sugar-free gum has no nicotine, so she would still be on a single form of replacement.'],
   cue: 'Urges on the patch? Add gum or a lozenge; don\'t swap.',
-  refs: ['TOB-3', 'TOB-2'], cc: 'CC25', fk: 'FK8', cog: 3, diff: 2, concept: 'combination-nicotine-replacement', sec: 'pharm-substance-tobacco', phase: 'fu' },
+  refs: ['TOB-3', 'TOB-2'], cc: 'CC25', fk: 'FK8', cog: 3, diff: 2, concept: 'combination-nicotine-replacement', sec: 'pharm-substance-tobacco', phase: 'fu', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0191',
   pbox: { patient: 'Female, 5 years old; 18 kg (40 lb)', cc: 'Her mother: "She hurt a lot once the numbness wore off last time."',
@@ -1949,7 +1951,7 @@ const items = [
     'Correct. 18 kg x 10 mg/kg = 180 mg; 180 mg at 20 mg per mL = 9 mL.',
     'This is 270 mg, or 15 mg/kg, the top of the range for acetaminophen.'],
   cue: 'Children under 12: ibuprofen up to 10 mg/kg a dose, acetaminophen up to 15 mg/kg a dose. Then turn mg into mL.',
-  refs: ['RX-9'], cc: 'CC26', fk: 'FK10', cog: 2, diff: 2, concept: 'pediatric-ibuprofen-dose', sec: 'pharm-analgesics', phase: 'fu' },
+  refs: ['RX-9'], cc: 'CC26', fk: 'FK10', cog: 2, diff: 2, concept: 'pediatric-ibuprofen-dose', sec: 'pharm-analgesics', phase: 'fu', checked: QB08_1 },
 
 { ...base08, id: 'b-pharm-0192',
   stem: 'A review of single oral doses for pain after surgery reports the number needed to treat (NNT), compared with placebo, for good relief over 4 to 6 hours. The NNT is 1.6 for ibuprofen 200 mg with acetaminophen 500 mg, and 2.5 for ibuprofen 400 mg alone. Of every 100 patients given each treatment, about how many get good relief that placebo would not have given?',
@@ -1961,7 +1963,7 @@ const items = [
     'The numbers are switched: a higher NNT means fewer extra patients helped, compared with placebo.',
     'Correct. 100/1.6 is about 63, and 100/2.5 is 40.'],
   cue: 'Extra patients helped per 100 = 100 / NNT. Lower NNT, more helped.',
-  refs: ['RX-10', 'EBD-6'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'nnt-analgesics', sec: 'pharm-analgesics', phase: 'plan' },
+  refs: ['RX-10', 'EBD-6'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'nnt-analgesics', sec: 'pharm-analgesics', phase: 'plan', checked: QB08_1 },
 
 { ...base08, id: 'b-pharm-0193',
   pbox: { patient: 'Male, 38 years old', cc: '"It throbs every time I bite." (3 days)',
@@ -1978,7 +1980,7 @@ const items = [
     'This fits when treatment is only delayed. When it isn\'t feasible, the guideline provides a prescription to hold.',
     'Correct. When definitive treatment isn\'t feasible, he gets a delayed prescription with swelling or pus as the signal to fill it.'],
   cue: 'Necrotic pulp, sore to bite, no swelling: no antibiotic. No way to get treatment? A delayed prescription for swelling or pus.',
-  refs: ['AB-2'], cc: 'CC20', fk: 'FK8', cog: 3, diff: 3, concept: 'delayed-antibiotic-prescription', sec: 'pharm-antibiotics', phase: 'plan' },
+  refs: ['AB-2'], cc: 'CC20', fk: 'FK8', cog: 3, diff: 3, concept: 'delayed-antibiotic-prescription', sec: 'pharm-antibiotics', phase: 'plan', checked: QB08_1 },
 
 { ...base08, id: 'b-pharm-0194',
   pbox: { patient: 'Female, 74 years old', cc: '"I can\'t get a cracker down without water." (about 4 months)',
@@ -1993,7 +1995,7 @@ const items = [
     'Losartan isn\'t an anticholinergic, and changing it leaves the likely cause in place.',
     'Levothyroxine isn\'t an anticholinergic, and lowering it could leave her thyroid undertreated.'],
   cue: 'New root caries and a dry mouth: ask about over-the-counter sleep aids. Doxylamine and diphenhydramine are anticholinergic.',
-  refs: ['XE-3'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 2, concept: 'anticholinergic-dry-mouth', sec: 'pharm-oral-effects', phase: 'plan' },
+  refs: ['XE-3'], cc: 'CC27', fk: 'FK1', cog: 3, diff: 2, concept: 'anticholinergic-dry-mouth', sec: 'pharm-oral-effects', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0195',
   pbox: { patient: 'Female, 31 years old', cc: '"My sister quit smoking with bupropion. Can I take it?"',
@@ -2008,7 +2010,7 @@ const items = [
     'Asthma is not a contraindication to bupropion.',
     'Correct. Bulimia or anorexia nervosa, now or in the past, rules it out because of the seizure risk.'],
   cue: 'No bupropion with a seizure disorder or any history of bulimia or anorexia nervosa.',
-  refs: ['TOB-4', 'TOB-1'], cc: 'CC25', fk: 'FK8', cog: 2, diff: 2, concept: 'bupropion-contraindications', sec: 'pharm-substance-tobacco', phase: 'plan' },
+  refs: ['TOB-4', 'TOB-1'], cc: 'CC25', fk: 'FK8', cog: 2, diff: 2, concept: 'bupropion-contraindications', sec: 'pharm-substance-tobacco', phase: 'plan', checked: QB08_1 },
 
 { ...base08, id: 'b-pharm-0196',
   pbox: { patient: 'Male, 36 years old', cc: '"I don\'t take pills. My grandmother\'s willow bark tea helps the tooth." (5 days)',
@@ -2023,7 +2025,7 @@ const items = [
     'The tea is a salicylate source, and he has needed more albuterol in the days he has been drinking it.',
     'Treating the bronchospasm ahead of time leaves a possible trigger in place.'],
   cue: 'Willow bark is a salicylate. Aspirin-sensitive asthma: no willow bark, no NSAIDs.',
-  refs: ['HERB-1', 'RES-3', 'RES-5'], cc: 'CC14', fk: 'FK8', cog: 3, diff: 3, concept: 'herbal-salicylate-asthma', sec: 'pharm-interactions', phase: 'plan' },
+  refs: ['HERB-1', 'RES-3', 'RES-5'], cc: 'CC14', fk: 'FK8', cog: 3, diff: 3, concept: 'herbal-salicylate-asthma', sec: 'pharm-interactions', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0197',
   pbox: { patient: 'Female, 82 years old', cc: '"Could I have something to relax me before the fillings?"',
@@ -2032,13 +2034,13 @@ const items = [
   stem: 'Which choice would ease her anxiety with the least risk of confusion or a fall after she gets home?',
   choices: ['Nitrous oxide by nasal hood, with diazepam 5 mg an hour before', 'Diphenhydramine 50 mg an hour before', 'Nitrous oxide by nasal hood, with no other sedative', 'Zolpidem 5 mg an hour before'],
   answer: 2,
-  ex: 'Nitrous oxide wears off within minutes, so little of its effect goes home with her. Older adults are more sensitive to benzodiazepines and clear long-acting ones such as diazepam slowly, which adds to the risk of confusion, falls and fractures. The most tempting wrong answer adds a small dose of diazepam to the nitrous oxide; the gas is gone in minutes, but the diazepam goes home with her. Diphenhydramine needs no prescription, yet it is strongly anticholinergic and can confuse an older adult.',
+  ex: 'Nitrous oxide wears off within minutes, so little of its effect goes home with her. Older adults are more sensitive to benzodiazepines and clear long-acting ones such as diazepam slowly, which adds to the risk of confusion, falls and fractures. The most tempting wrong answer adds a dose of diazepam to the nitrous oxide; the gas is gone in minutes, but the diazepam goes home with her. Diphenhydramine needs no prescription, yet it is strongly anticholinergic and can confuse an older adult.',
   why: ['The diazepam outlasts the gas: it is long-acting, older adults clear it slowly, and benzodiazepines raise their risk of falls and fractures.',
     'It is strongly anticholinergic, is cleared more slowly with age, and can cause confusion.',
     'Correct. Recovery takes only minutes once the gas is stopped, so she isn\'t sedated at home.',
     'Zolpidem can cause delirium, falls and fractures in older adults, much as benzodiazepines do.'],
   cue: 'Older adult who falls: skip diazepam, diphenhydramine and zolpidem. Nitrous oxide is gone in minutes.',
-  refs: ['GER-1', 'XE-3', 'LA-74'], unnamed: { 'LA-74': 'how fast nitrous oxide wears off is not specific to one organization' }, cc: 'CC14', fk: 'FK8', cog: 3, diff: 2, concept: 'sedatives-in-older-adults', sec: 'pharm-drugs-change-care', phase: 'plan' },
+  refs: ['GER-1', 'XE-3', 'LA-74'], unnamed: { 'LA-74': 'how fast nitrous oxide wears off is not specific to one organization' }, cc: 'CC14', fk: 'FK8', cog: 3, diff: 2, concept: 'sedatives-in-older-adults', sec: 'pharm-drugs-change-care', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0198',
   stem: 'An office\'s prescribing software shows so many interaction alerts that the dentists click past most of them. For which alert should a dentist stop and change the drug or call the patient\'s physician?',
@@ -2050,7 +2052,7 @@ const items = [
     'Azithromycin doesn\'t raise atorvastatin levels. Some other macrolides do interact with statins; clarithromycin, for one, is contraindicated with simvastatin.',
     'Nystatin is barely absorbed from the gut, unlike fluconazole, which does raise the effect of warfarin.'],
   cue: 'Among the noise, act on metronidazole with warfarin.',
-  refs: ['DI-1', 'DI-7', 'DI-6', 'DI-2', 'DI-3'], cc: 'CC43', fk: 'FK8', cog: 2, diff: 2, concept: 'interaction-alerts', sec: 'pharm-interactions', phase: 'plan' },
+  refs: ['DI-1', 'DI-7', 'DI-6', 'DI-2', 'DI-3'], cc: 'CC43', fk: 'FK8', cog: 2, diff: 2, concept: 'interaction-alerts', sec: 'pharm-interactions', phase: 'plan', checked: QB08_1 },
 
 { ...base08, id: 'b-pharm-0199',
   pbox: { patient: 'Female, 41 years old', cc: '"I\'ve been told I\'m allergic to penicillin."',
@@ -2063,9 +2065,9 @@ const items = [
   why: ['Most penicillin allergies don\'t last this long, and the label keeps her on a drug with a boxed warning for C. difficile infection.',
     'The allergy weakens over years without the drug, and evaluation is done in a setting ready to treat a reaction.',
     'The first half is right, but a history alone can\'t confirm it. The first dose belongs in a supervised evaluation.',
-    'Correct. About 80% of people tolerate penicillin again after 10 years, and she has time to be evaluated before the surgery.'],
+    'Correct. About 80% of people with a true penicillin allergy tolerate the drug again after 10 years, and she has time to be evaluated before the surgery.'],
   cue: 'Old, vague penicillin rash: get it tested before the antibiotic is needed.',
-  refs: ['AB-8', 'AB-9', 'IE-6'], cc: 'CC11', fk: 'FK5', cog: 2, diff: 1, concept: 'penicillin-allergy-label', sec: 'pharm-antibiotics', phase: 'plan' },
+  refs: ['AB-8', 'AB-9'], cc: 'CC11', fk: 'FK5', cog: 2, diff: 1, concept: 'penicillin-allergy-label', sec: 'pharm-antibiotics', phase: 'plan', checked: QB08_2 },
 
 { ...base08, id: 'b-pharm-0200',
   pbox: { patient: 'Male, 66 years old', cc: '"I\'ve had watery stools six times a day since Sunday." (3 days, by telephone)',
@@ -2081,7 +2083,7 @@ const items = [
     'Correct. He meets the threshold for testing, and loperamide should be held until C. difficile is ruled out or treated.',
     'The test is right, but antimotility drugs without treatment for C. difficile have led to bad outcomes.'],
   cue: 'Three or more loose stools a day, up to months after an antibiotic: test for C. difficile, and hold the loperamide.',
-  refs: ['AB-9'], cc: 'CC27', fk: 'FK7', cog: 3, diff: 2, concept: 'c-difficile-after-antibiotic', sec: 'pharm-antibiotics', phase: 'fu' },
+  refs: ['AB-9'], cc: 'CC27', fk: 'FK7', cog: 3, diff: 2, concept: 'c-difficile-after-antibiotic', sec: 'pharm-antibiotics', phase: 'fu', checked: QB08_2 },
 ];
 
 const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: null };
