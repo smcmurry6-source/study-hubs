@@ -9019,15 +9019,6 @@
     "kind": "xml",
     "date": "2008"
   },
-  "radi-0031-dgi-2025": {
-    "title": "Personalized Bonding Approach for Full-Mouth Adhesive Rehabilitation in Dentinogenesis Imperfecta",
-    "org": "Peer-reviewed article (PMC)",
-    "citation": "Clark C, Kérourédan O, Massé L. Clin Case Rep. 2025;13:e70552.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133611/",
-    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12133611&rettype=xml",
-    "kind": "xml",
-    "date": "2025"
-  },
   "dentin-disorders-2008": {
     "title": "Hereditary dentine disorders: dentinogenesis imperfecta and dentine dysplasia",
     "org": "Peer-reviewed article (PMC)",

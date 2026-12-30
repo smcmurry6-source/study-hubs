@@ -2267,7 +2267,7 @@ const items = [
     cue: 'Follow the outline of the root. A scooped-out edge suggests decay; a smooth edge beside a dark gap is usually just the gap.',
     refs: ['RXI-17', 'CDX-10'], unnamed: { 'CDX-10': 'No figure is used. Every source has the dentist look at and gently feel the root before treating.' }, cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
 
-  // ---------- QB-19-02: six questions that need their image, then five in words ----------
+  // ---------- QB-19-02: five questions that need their image, then five in words ----------
   { ...QB1902, id: 'b-rad-0201', img: 'img-rad-0012', phase: 'dx',
     stem: "An adult has no symptoms, and the upper central incisors respond normally to cold. This cone beam CT slice was taken to plan an implant farther back. Look at the midline just behind the central incisors. Which reading and next step fit best?",
     choices: [
@@ -2286,7 +2286,7 @@ const items = [
     refs: ['RXI-18', 'RXD-30', 'OCY-19'], cc: 'CC4', fk: 'FK4', cog: 2, diff: 2, concept: 'normal-incisive-foramen', sec: 'rad-landmarks' },
 
   { ...QB1902, id: 'b-rad-0202', img: 'img-rad-0013', phase: 'plan',
-    stem: "The lower molar with the bright white filling needs root canal treatment. Look at that tooth from the filling down to the root tips. What should the dentist plan for?",
+    stem: "The lower molar with the bright white filling needs root canal treatment. Compare it with the molar in front of it. What should the dentist plan for?",
     choices: [
       'Deep canal openings: search far down the root with magnification',
       'A hardened pulp chamber: remove the blockage in small steps',
@@ -2301,23 +2301,6 @@ const items = [
       'That fits a molar whose roots part close to the crown, like the one in front. This root divides near its tip.'],
     cue: 'Tall chamber, no waist, late split: the canal openings are deep.',
     refs: ['RXI-19', 'RXD-31'], cc: 'CC28', fk: 'FK4', cog: 3, diff: 2, concept: 'taurodont-access', sec: 'rad-lesions' },
-
-  { ...QB1902, id: 'b-rad-0203', img: 'img-rad-0031', phase: 'plan',
-    stem: "A 24-year-old's teeth are discolored and chip easily, and so are a parent's. Look at the shape and the inside of the middle molar. What should the dentist expect from now on?",
-    choices: [
-      'Cavities may reach the pulp early, so remove decay with extra care',
-      'Pulps may be treated as usual, because only the enamel is weak',
-      'Canal openings may sit far down the root, so plan for a deep search',
-      'Canals may be too hard to find, so protect teeth before pulps die'],
-    answer: 3,
-    ex: "The middle molar has a rounded crown, a narrow neck and no dark pulp space at all. With discolored, chipping teeth that run in the family, this fits dentinogenesis imperfecta, in which dentin fills the pulp chamber and canals. If such a tooth becomes infected, root canal treatment is difficult and sometimes impossible, so protecting the crowns early matters. Weak enamel alone also discolors and chips teeth, but it leaves the pulp spaces open.",
-    why: [
-      'That would fit teeth with unusually large pulps. This molar shows no pulp space at all.',
-      'Enamel disorders discolor and chip teeth too, but the pulp space stays visible. Here it has closed.',
-      'That fits taurodontism, with a tall dark chamber. This molar has no visible chamber.',
-      'Correct. The pulp space has filled in, so a later root canal may fail or be impossible. Protect the crowns early.'],
-    cue: 'Round crown, narrow neck, no pulp space: think dentin, and protect the tooth early.',
-    refs: ['RXI-20', 'RXD-32', 'TDV-11'], cc: 'CC7', fk: 'FK4', cog: 3, diff: 2, concept: 'dentinogenesis-imperfecta-film', sec: 'rad-lesions' },
 
   { ...QB1902, id: 'b-rad-0204', img: 'img-rad-0017', phase: 'dx',
     stem: "An adult's teeth have all looked this way since they erupted. Look at the outer edge of each crown and compare it with the rest of the tooth. How did the enamel form?",

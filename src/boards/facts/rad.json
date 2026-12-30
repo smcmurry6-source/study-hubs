@@ -2675,25 +2675,6 @@
    "recorded": "2026-12-30"
   },
   {
-   "id": "RXI-20",
-   "topic": "img-rad-0031",
-   "claim": "These lower left molars belong to a 24-year-old with dentinogenesis imperfecta. The intact molar in the middle has a rounded crown, a narrow neck and no visible pulp chamber or canals.",
-   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The broken-down first molar has periapical lesions: point to the middle molar.",
-   "risk": "medium",
-   "cites": [
-    {
-     "src": "radi-0031-dgi-2025",
-     "loc": "Abstract",
-     "quote": "including bulbous crowns, short roots, cervical constrictions, and pulpal obliterations"
-    }
-   ],
-   "units": [
-    "rad"
-   ],
-   "status": "verified",
-   "recorded": "2026-12-30"
-  },
-  {
    "id": "RXI-21",
    "topic": "img-rad-0017",
    "claim": "These back teeth have a thin layer of enamel that is still clearly whiter than the dentin: hypoplastic amelogenesis imperfecta.",

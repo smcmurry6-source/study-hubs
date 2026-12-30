@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0202",
+  "key": "A",
+  "sure": [
+   60,
+   62
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Being told to compare the molar with its neighbor suggests an unusual pulp shape such as taurodontism, where the chamber is long and the canal openings sit deep, although a calcified chamber under a large filling is also possible.",
+   "Being told to compare the molar with the one in front suggests an unusual tooth shape such as taurodontism, whose canal openings sit deep, though a calcified chamber under a filling is also plausible."
+  ]
+ },
+ {
+  "id": "b-rad-0203",
+  "key": "D",
+  "sure": [
+   63,
+   58
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "Discolored teeth that chip easily with every tooth affected suggest dentinogenesis imperfecta, where the pulps obliterate and canals become hard to find, with amelogenesis imperfecta as the main alternative.",
+   "Discolored teeth that chip easily, with every tooth affected in a young adult, sounds like dentinogenesis imperfecta, which obliterates pulps and canals."
+  ]
+ }
+]
