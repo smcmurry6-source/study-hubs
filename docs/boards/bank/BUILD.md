@@ -57,8 +57,6 @@ sessions are taking forever"; "Yes, set up both").
   [finishing checks](REVIEW.md#finish-a-batch), push, and wait for CI.
 - **Helpers and scratch folders are per chain.** Name verify folders after your batch.
 - **QB-24 and QB-23's cases touch other chains' units.** Skip a unit whose chain has a batch open on it.
-- **QB-28's checkpoint counts every chain.** The first chain to see the total at 2,000 or more runs it; the others start
-  no new batch and tell Sam. Sam restarts the chains after reading the 20 questions.
 - Another writer, or a chain moving to another row, needs Sam's OK.
 
 **Handoff format** (one row per batch in the report, including blocked batches)
@@ -83,7 +81,6 @@ taken out, today's outline, and the best questions we can write.
 | 3. Pilot | QB-07 | 1,745 |
 | 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,880 |
 | 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,090 |
-| 6. **Checkpoint at 2,000** | QB-28 | |
 | 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | about 2,480 |
 | 8. Test the whole bank | QB-25, QB-26 | |
 | 9. Each year, and after launch | QB-27 | |
@@ -216,10 +213,8 @@ and move answers off the middle of its number scales.
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
-- [ ] **QB-28 · Checkpoint at 2,000.** When the passed count crosses 2,000, stop and look before writing on. This checks
-  quality. It isn't a place to end: the goal stays about 2,500.
-  *Done when* the report gives the batch audits' error rate and its trend, answer patterns, component and FK shares, image totals,
-  build size and measured usage, and Sam has read 20 new questions. If errors aren't falling, fix the process first.
+**QB-28, a checkpoint at 2,000, is dropped** (Sam, December 30, 2026: "Lets take out the checkpoint. Im not going to read the
+questions"). Nothing stops at 2,000.
 
 ### Foundations and evidence
 

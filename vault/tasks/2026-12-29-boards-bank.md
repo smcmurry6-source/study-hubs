@@ -39,7 +39,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: case A of QB-23.)
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
-- [ ] QB-28. The quality checkpoint at 2,000.
+- QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
 - [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
