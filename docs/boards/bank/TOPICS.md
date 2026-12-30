@@ -18,73 +18,95 @@ Not used: students' past course results or materials (Sam, 2026-12-29), prep com
 
 ## A row is a decision, not a topic
 
-"Epinephrine" is a topic. "Choose a safe dose for a patient with unstable heart disease" is a decision. QB-04 builds
-`src/boards/topics.json`, one row a decision:
+"Epinephrine" is a topic. "Choose a safe dose for a patient with unstable heart disease" is a decision.
+**The map is `src/boards/topics.json`** (QB-04, December 30, 2026), one row a decision. It is an authoring file and never published:
 
 | Field | What goes in it |
 |---|---|
-| `id`, `decision` | A permanent id and one line: the finding, and what it changes |
+| `id`, `decision` | A permanent id (`t-endo-012`) and one line: the finding, and what it changes. An id is never reused; gaps in the numbers are rows merged before the map was published |
 | `fks`, `cc`, `unit` | Its FK subtopic (`4.1`), one CC, and the unit that writes it |
 | `seen` | How often a general dentist meets it: 1 rare, 2 sometimes, 3 weekly |
 | `harm` | What a mistake costs: 1 little, 2 a failed treatment, 3 injury or death |
-| `inOutline` | 1 when a source above names it, 0 when it's our judgment |
-| `items` | The passed questions that already test it |
-| `want` | How many it should have: 1 to 3, each with a different finding |
+| `inOutline`, `named` | 1 when a source above names it, and which one; 0 when it's our judgment |
+| `items` | The passed questions that already test it. Each question is on one row |
+| `want` | How many it should have: 1 to 3, each with a different finding. An **open slot** is `want` less `items` |
+| `twist` | What the next question turns on, so it doesn't repeat the one we have |
+| `facts`, `src`, `gap` | The fact records that support it, or the primary source to open, or `gap` when we know of none |
+| `img`, `case`, `reserve` | 1 when reading an image is the task; the linked case (A to H) it belongs to; 1 for a true but rare decision, written last |
 
 **Write first** the rows with the highest `seen + harm + inOutline` and the fewest `items`. Ties go to the thinnest CC, then
-the thinnest FK. A row with no one to write it, or no primary source, is listed as such, not skipped.
+the thinnest FK. Reserve rows come last.
 
-The scores are the agent's judgment. Say so in the report. Sam, or a dentist Sam asks, can change any of them.
+The scores are the agent's judgment. Sam, or a dentist Sam asks, can change any of them.
 
-## First pass: where the holes are
+## Using it
 
-Counted December 29, 2026 over the 1,717 passed questions. "Leads" are questions whose stem, answer or concept uses one of a
-few keywords for the subtopic; "tagged" are the ones among them with that FK as the primary tag. **These are leads, not
-coverage**: a keyword can hit a question about something else or miss a good one. QB-04 reads the questions and replaces this table.
+```sh
+node tools/boards/topic-map.mjs               # check the map, then the counts by unit, subtopic, task and ADA topic
+node tools/boards/topic-map.mjs --unit endo   # one unit's open decisions, best first
+node tools/boards/topic-map.mjs --case A      # one linked case's decisions
+node tools/boards/topic-map.mjs --id t-endo-012
+```
 
-| Subtopic | In short | Leads | Tagged | First unit |
-|---|---|---:|---:|---|
-| 1.1 | Cells, tissues, teeth and mouth structures | 270 | 122 | anat |
-| 1.2 | Membranes and nerve signals, how local anesthetics work | 18 | 10 | physio, anes |
-| 1.3 | Signals between cells | 27 | 10 | physio |
-| 1.4 | Energy metabolism, insulin | 19 | 13 | physio |
-| 1.5 | DNA, RNA and enzymes | 13 | 2 | gpath |
-| 1.6 | Cell growth and death, cancer biology | **6** | 0 | gpath |
-| 1.7 | Nutrition, reflux, osteoporosis | 9 | 5 | physio |
-| 1.8 | Fluid balance and feedback control | 9 | 3 | physio |
-| 2.1 | Blood gases and blood chemistry | **8** | 0 | gpath, physio |
-| 2.2 | Pressure change: altitude and diving | **0** | 0 | physio |
-| 2.3 | Enamel and dentin: pH, erosion, wear | **8** | 3 | oper |
-| 2.4 | Force and trauma | 29 | 0 | oms, endo |
-| 2.5 | Ergonomics and injury to the dentist | **2** | 0 | prof |
-| 3.1 | Radiation | 30 | 16 | rad |
-| 3.2 | Dental materials | 153 | 86 | oper, pros |
-| 3.3 | Lasers | **3** | 1 | oper, rad |
-| 4.1 | Inherited disease | 11 | 5 | gpath, opath |
-| 4.2 | Congenital and developmental conditions | 28 | 5 | gpath, ortho |
-| 5.1 | Immunity and autoimmunity | 16 | 9 | opath |
-| 5.2 | Immune cells and antibodies | 113 | 25 | micro |
-| 5.3 | Vaccines and defense against microbes | **6** | 0 | micro |
-| 6.1 | Cell injury | 24 | 16 | gpath |
-| 6.2 | Inflammation and its mediators | 27 | 7 | gpath |
-| 6.3 | Platelets, clotting, atherosclerosis | 34 | 19 | gpath |
-| 6.4 | Systemic disease and dental care | 66 | 29 | medcx |
-| 6.5 | Diabetes, thyroid and other metabolic disease | 33 | 9 | medcx |
-| 7.1 | Pathogens and resistance | 72 | 46 | micro |
-| 7.2 | Prevention and precautions | 67 | 28 | infect, pubh |
-| 7.3 | Normal mouth flora and what disturbs it | **1** | 1 | micro |
-| 8.1 | How drugs act and move through the body | 105 | 53 | pharm |
-| 8.2 | Evidence and approval of drugs | 23 | 0 | pharm |
-| 9.1 | Culture and beliefs | 13 | 10 | prof |
-| 9.2 | Communicating across ages and needs | 14 | 9 | prof, peds |
-| 9.3 | Fear, anxiety and pain | 16 | 9 | anes, prof |
-| 9.4 | Health behavior and communities | 14 | 3 | pubh |
-| 9.5 | Ethics in choosing care | 46 | 42 | prof |
-| 10.1 | Graphs and calculations | 84 | 3 | pubh, pharm |
-| 10.2 | Risk and test statistics | 36 | 17 | pubh |
-| 10.3 | Searching evidence, PICO, health records | 14 | 6 | pubh |
-| 10.4 | Health informatics | **2** | 2 | pubh |
-| 10.5 | Study design and causation | 37 | 29 | pubh |
+- **Take the top of your unit's list**, then lean toward the exam's thin areas ([COVERAGE](COVERAGE.md#exam-targets)): picking by score alone
+  gives too much FK1 and FK6.
+- **Open the source before you write.** A row with `facts` rests on checked records, though some support only part of it. A `src` was named from
+  memory and nobody has opened it. If it doesn't say what the row says, fix or drop the row.
+- **Check the neighbors.** Search the map for the decision first. The other unit's row may be the same idea in other words.
+- **Keep it true in the same PR.** Add each published question's ID to its row, and take a retired one off. CI fails when a passed
+  question isn't on the map. A new decision takes the unit's next free number.
+- **Don't write a row just because it's open.** If it can't be a fair question, say why in the report and lower `want`.
 
-Bold rows have eight leads or fewer: start there. One or two good questions may be enough for a rare topic such as 2.2.
-Ergonomics (2.5) has a page of examples in the official document and almost nothing here.
+## Where the holes are
+
+Counted on December 30, 2026 by reading all 1,748 passed questions and placing each on a decision. This replaces the first pass, which counted keywords.
+Bold means five questions or fewer.
+
+| Subtopic | In short | Decisions | Questions | Not tested yet | Open slots |
+|---|---|---:|---:|---:|---:|
+| 1.1 | Cells, tissues, teeth and mouth structures | 123 | 165 | 9 | 25 |
+| 1.2 | Membranes and nerve signals, how local anesthetics work | 60 | 79 | 10 | 17 |
+| 1.3 | Signals between cells | 6 | 11 | 0 | 0 |
+| 1.4 | Energy metabolism, insulin | 6 | 12 | 0 | 0 |
+| 1.5 | DNA, RNA and enzymes | 5 | **0** | 5 | 3 |
+| 1.6 | Cell growth and death, cancer biology | 14 | **2** | 12 | 9 |
+| 1.7 | Nutrition, reflux, osteoporosis | 9 | 12 | 1 | 4 |
+| 1.8 | Fluid balance and feedback control | 24 | 19 | 8 | 13 |
+| 2.1 | Blood gases and blood chemistry | 34 | 16 | 24 | 29 |
+| 2.2 | Pressure change: altitude and diving | 6 | **4** | 5 | 6 |
+| 2.3 | Enamel and dentin: pH, erosion, wear | 27 | 21 | 12 | 16 |
+| 2.4 | Force and trauma | 45 | 45 | 16 | 27 |
+| 2.5 | Ergonomics and injury to the dentist | 8 | **0** | 8 | 8 |
+| 3.1 | Radiation | 53 | 69 | 14 | 19 |
+| 3.2 | Dental materials | 106 | 134 | 11 | 22 |
+| 3.3 | Lasers | 7 | **0** | 7 | 8 |
+| 4.1 | Inherited disease | 71 | 23 | 54 | 47 |
+| 4.2 | Congenital and developmental conditions | 100 | 74 | 49 | 56 |
+| 5.1 | Immunity and autoimmunity | 84 | 58 | 50 | 55 |
+| 5.2 | Immune cells and antibodies | 26 | 22 | 14 | 18 |
+| 5.3 | Vaccines and defense against microbes | 16 | 7 | 11 | 15 |
+| 6.1 | Cell injury | 128 | 183 | 18 | 37 |
+| 6.2 | Inflammation and its mediators | 35 | 54 | 2 | 8 |
+| 6.3 | Platelets, clotting, atherosclerosis | 33 | 33 | 11 | 22 |
+| 6.4 | Systemic disease and dental care | 44 | 64 | 8 | 14 |
+| 6.5 | Diabetes, thyroid and other metabolic disease | 14 | 14 | 6 | 8 |
+| 7.1 | Pathogens and resistance | 85 | 90 | 24 | 35 |
+| 7.2 | Prevention and precautions | 93 | 111 | 18 | 24 |
+| 7.3 | Normal mouth flora and what disturbs it | 9 | 9 | 3 | 5 |
+| 8.1 | How drugs act and move through the body | 135 | 139 | 50 | 69 |
+| 8.2 | Evidence and approval of drugs | 17 | **4** | 14 | 14 |
+| 9.1 | Culture and beliefs | 10 | **4** | 8 | 9 |
+| 9.2 | Communicating across ages and needs | 27 | 26 | 13 | 14 |
+| 9.3 | Fear, anxiety and pain | 18 | 10 | 10 | 11 |
+| 9.4 | Health behavior and communities | 18 | 11 | 10 | 12 |
+| 9.5 | Ethics in choosing care | 126 | 106 | 56 | 71 |
+| 10.1 | Graphs and calculations | 33 | 17 | 23 | 26 |
+| 10.2 | Risk and test statistics | 49 | 50 | 14 | 17 |
+| 10.3 | Searching evidence, PICO, health records | 16 | **5** | 12 | 14 |
+| 10.4 | Health informatics | 28 | 8 | 21 | 22 |
+| 10.5 | Study design and causation | 56 | 37 | 33 | 35 |
+
+- **Nothing yet:** gene and enzyme basics (1.5), ergonomics (2.5) and lasers (3.3). Each has open decisions now.
+- **Heavy already:** cell injury (6.1), dental materials (3.2), drugs (8.1) and teeth and mouth structures (1.1).
+- **These are one reader's calls.** They differ from the questions' own FK tags for 636 of 1,748 questions and from the CC tags for 931.
+  A tag is still what the exam builder uses, and no tag was changed ([report](reports/QB-04.md#tags-and-reading-disagree)).

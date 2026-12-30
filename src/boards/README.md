@@ -46,6 +46,7 @@ node tools/boards/lint-items.mjs          # item and fact checks on their own (a
 | Path | What it is |
 |---|---|
 | `config.js` | Hub id `boards`, title, exam note, state key, `UNITS` (teaching order; a unit is built only when it is listed), `GROUPS` (the INBDE's three components and Foundation knowledge, with their units), `ENABLED_TYPES` (`['mcq']` in release 1), spaced-review and daily-plan settings (for T-12), exam-block timing, size limits |
+| `topics.json` | The topic map: one decision a row, with the questions that test it and how many it should have. An authoring file, never published ([TOPICS](../../docs/boards/bank/TOPICS.md); `node tools/boards/topic-map.mjs`) |
 | `app/45-readiness-plan.js` | The readiness and daily-plan core, tested by `tools/ci/boards-plan.test.js`; T-12 moves it to `widget/plan.js`. The rest of the old page (its app, CSS and shell) was retired by T-07: the engine draws the hub |
 | `facts/` | The fact records questions cite in `refs` (`facts/README.md`). A cited fact must exist and must not be `unverified`. Only each cited fact's sources (name, publisher, link, date) reach `content/facts.json`; claims and quotes stay here |
 | `units/<unit>/` | One folder per unit (added as units are written): `unit.js`, `items.js`, `notes.core.html`, `notes.deep.html`, `blueprint.json` |
