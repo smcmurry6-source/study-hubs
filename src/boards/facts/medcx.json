@@ -1317,7 +1317,7 @@
    "id": "PG-5",
    "status": "verified",
    "risk": "high",
-   "claim": "The ADA's Pregnancy Oral Health Topics page says pregnant patients and staff should avoid nitrous oxide exposure. It also says dental radiographs are safe at any stage of pregnancy and abdominal and thyroid shielding are no longer recommended. Pregnant dental professionals who take radiographs should tell their employer in writing; the page says a dental worker is unlikely to approach the 1 mSv per year exposure limit. Pregnant operators are advised to follow the shielding procedures in the facility's radiation protection program and always wear a dosimeter. Pregnant operators are advised to follow the shielding procedures in the facility's radiation protection program and always wear a dosimeter.",
+   "claim": "The ADA's Pregnancy Oral Health Topics page says pregnant patients and staff should avoid nitrous oxide exposure. It also says dental radiographs are safe at any stage of pregnancy and abdominal and thyroid shielding are no longer recommended. Pregnant dental professionals who take radiographs should tell their employer in writing; the page says a dental worker is unlikely to approach the 1 mSv per year exposure limit. Pregnant operators are advised to follow the shielding procedures in the facility's radiation protection program and always wear a dosimeter.",
    "conditions": "The page does not quantify risk from a specific nitrous oxide exposure or distinguish risk by trimester. Its statement that a dental worker is unlikely to approach 1 mSv per year is not permission to skip the facility's radiation-protection procedures: the page also advises pregnant operators to follow those procedures and use dosimeters. Category C is the old FDA letter system: do not key the letter as a current FDA category.",
    "cites": [
     {
@@ -1354,7 +1354,6 @@
    "topic": "pregnancy",
    "recorded": "2026-10-04",
    "errata": [
-    "2026-12-30: the page's advice to pregnant operators, already quoted, is now in the claim.",
     "2026-12-30: the page's advice to pregnant operators, already quoted, is now in the claim."
    ]
   },
@@ -7066,6 +7065,34 @@
     "adex"
    ],
    "recorded": "2026-10-11"
+  },
+  {
+   "id": "CH-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "During cancer treatment, acetaminophen, aspirin and ibuprofen can lower a fever and hide a sign of serious infection. NCI tells patients to talk with their doctor or nurse before taking any of them for a fever, and that infections during treatment can be life-threatening.",
+   "conditions": "NCI patient page (reviewed January 2020). It is about taking them for a fever, not about dental pain: use it as a caution, not as a reason to avoid acetaminophen.",
+   "cites": [
+    {
+     "src": "nci-infection-side-effect",
+     "loc": "Infection and neutropenia",
+     "quote": "These medicines can lower a fever but may also mask or hide signs of a more serious problem."
+    },
+    {
+     "src": "nci-infection-side-effect",
+     "loc": "Infection and neutropenia",
+     "quote": "Infections during cancer treatment can be life threatening and require urgent medical attention."
+    }
+   ],
+   "see": [
+    "CH-12"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "chemotherapy",
+   "recorded": "2026-12-30"
   },
   {
    "id": "EM-11",

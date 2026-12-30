@@ -1040,11 +1040,11 @@ const items = [
      ]
    },
    stem: "A posterior superior alveolar block has been given to restore teeth 3 and 4. Assume all three superior alveolar nerves are present on this side. Which additional injection best completes pulpal anesthesia of both teeth?",
-   choices: ["Anterior superior alveolar injection","Second posterior superior alveolar injection","Middle superior alveolar injection","Greater palatine nerve block"],
+   choices: ["Anterior superior alveolar infiltration above the canine","Second posterior superior alveolar injection","Middle superior alveolar injection","Greater palatine nerve block"],
    answer: 2,
    fixed: false,
    ex: "A posterior superior alveolar block numbs the maxillary molars except the mesiobuccal part of the first molar. The middle superior alveolar injection covers that part and both premolars, so together they numb teeth 3 and 4. The tempting wrong answer is a second posterior superior alveolar injection, which would repeat the same coverage. In many people the middle superior alveolar nerve is absent, so test both teeth before starting.",
-   why: ["That injection, given near the canine, numbs the canine and the teeth in front of it. Here the middle superior alveolar nerve is present and supplies the premolars.","The first one already covers most of tooth 3. A second would still miss tooth 4 and the mesiobuccal part of tooth 3.","Correct. It covers both premolars and the mesiobuccal part of the first molar, the areas a posterior superior alveolar block leaves out.","That block numbs palatal soft tissue and bone, not the pulps of teeth 3 and 4."],
+   why: ["Given above the canine, this numbs the canine and the teeth in front of it. The middle superior alveolar nerve still supplies the premolars.","The first one already covers most of tooth 3. A second would still miss tooth 4 and the mesiobuccal part of tooth 3.","Correct. It covers both premolars and the mesiobuccal part of the first molar, the areas a posterior superior alveolar block leaves out.","That block numbs palatal soft tissue and bone, not the pulps of teeth 3 and 4."],
    cue: "PSA for the molars; MSA for the premolars and the first molar's mesiobuccal part.",
    refs: ["LA-29","LA-30"],
    cc: 'CC19',

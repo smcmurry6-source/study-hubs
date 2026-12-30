@@ -347,7 +347,7 @@ const items = [
     ex: "Air left in the conducting airways never reaches the alveoli. Take a 500 mL breath with 150 mL of dead space at 12 breaths a minute: 350 x 12 = 4,200 mL reaches the alveoli. At 250 mL and 24 breaths a minute, it is 100 x 24 = 2,400 mL. Total air moved is 6,000 mL each time, which makes \"stays the same\" the tempting wrong answer.",
     why: ["Total air moved is unchanged, but the conducting airways fill twice as often, so less of it reaches the alveoli.","Correct. The same dead space comes out of each smaller breath, so a larger share of the air never reaches the alveoli.","Filling and clearing the dead space more often uses up more of the air she moves. It does not send more to the alveoli.","The direction is right, but half the volume at twice the rate moves the same total air each minute."],
     cue: "Subtract dead space from every breath before multiplying by the rate.",
-    refs: ["CVO-6","CVO-5"],
+    refs: ["CVO-6"],
     cc: "CC5",
     fk: "FK1",
     cog: 3,

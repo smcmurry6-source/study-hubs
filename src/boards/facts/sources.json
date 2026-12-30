@@ -211,6 +211,13 @@
     "kind": "html",
     "date": "2024-02-16"
   },
+  "nci-infection-side-effect": {
+    "title": "Infection and Neutropenia and Cancer Treatment - Side Effects",
+    "org": "NCI",
+    "url": "https://www.cancer.gov/about-cancer/treatment/side-effects/infection",
+    "kind": "html",
+    "date": "2020-01-23"
+  },
   "jpm-2026-neutropenia": {
     "title": "Beyond Oral Health: Personalized Strategies for Managing Oral Infections in Neutropenic Patients",
     "org": "Peer-reviewed review",

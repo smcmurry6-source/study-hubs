@@ -1,0 +1,96 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says only that 2.0 is 'too low' a target. It never says that an INR below 2.0 is subtherapeutic for a mechanical mitral valve, which is the real danger of option D.",
+    "suggestion": "Add a clause such as 'and an INR below 2.0 would leave a mechanical mitral valve under-anticoagulated' (needs a supporting fact for the valve target range)."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item is about managing an anticoagulant drug, but it is tagged FK6 rather than the pharmacology area used for R02 (FK8). FK6 is arguable as risk assessment.",
+    "suggestion": "Consider FK8, or keep FK6 if the bank tags all bleeding-risk items that way."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and why C say a patient on an anticoagulant goes to emergency care if one round of pressure fails. PXB-2 supports this only in its Conditions note: both printed quotes are the same sentence about patients NOT taking these drugs, and the claim text repeats its last sentence. The key itself is well supported.",
+    "suggestion": "In PXB-2, replace the duplicate quote with SDCEP's sentence for patients who do take anticoagulant or antiplatelet drugs, and delete the repeated claim sentence."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'That evening' has no anchor: neither the box nor the stem says the extraction was done, or that he stayed on warfarin. A student who sees the item alone must infer both.",
+    "suggestion": "Open with 'Tooth 30 is extracted that morning while he continues warfarin. That evening he calls: ...' if R01 has already been answered, or simply 'On the evening after tooth 30 is extracted, he calls: ...', which does not reveal R01's key."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R06's stem begins 'Further imaging confirms...', so a student who reads ahead in the set can rule out option D (no further imaging) and probably A (wait 6 months).",
+    "suggestion": "Keep the items in this order and do not let students page ahead before answering, or reword R06 to 'His roots are known to lie in direct contact with the canal'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'An AAOMS review found no substantive evidence that routine CBCT itself lowers nerve injury' is fair, but the same source also says that knowing the canal position 'may decrease the frequency or severity' of injury. The one-sided wording reads as stronger than an unanswered question.",
+    "suggestion": "Say 'an AAOMS review could not show that routine CBCT itself lowers nerve injury'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The explanation gives AAOMS's 'alternative rather than a standard of care' in the present tense, but it comes from an older AAOMS data paper based on five case series, which itself says 'until more information is available'.",
+    "suggestion": "Attribute it to the AAOMS third molar data paper with its year; the key does not change."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why A (operculectomy leaves the tooth, the source of the problem) has no cited fact among those listed. The statement is correct.",
+    "suggestion": "Add a pericoronitis or operculectomy fact to the item's references."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The surgery' is not named, although the previous item keyed coronectomy; a student may wonder whether the roots were removed. The answer is the same either way.",
+    "suggestion": "Write 'during surgery on tooth 17', which adds clarity without revealing R06's key."
+   }
+  ]
+ }
+]

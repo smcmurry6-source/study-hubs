@@ -300,9 +300,9 @@ const items = [
 
   { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: R4,
     stem: "She asks whether tooth 3 is \"a lost cause\" because of its furcation. Which statement about the prognosis of the tooth is best supported?",
-    choices: ["The Class II furcation outweighs the rest and favors extraction","The tooth's findings count; her smoking counts only for her grade","The tooth's findings and her smoking count, as they stood at diagnosis","The tooth's findings and her smoking count, as they stand at each review"],
+    choices: ["The Class II furcation outweighs the rest and favors extraction","The tooth's findings count; her smoking counts only for her periodontitis grade","The tooth's findings and her smoking count, as they stood at diagnosis","The tooth's findings and her smoking count, as they stand at each review"],
     answer: 3,
-    ex: 'Prognosis systems weigh tooth-level findings (furcation, depth, bone loss, mobility), and some add patient factors such as smoking, diabetes and plaque control; smoking is one of the patient factors most clearly linked to tooth loss in maintenance. A tooth can also move between categories as its periodontal status and the patient\'s risk factors change. Nor does the furcation settle it: EFP S3 says furcation involvement is no reason to extract, and treated furcation-involved molars have survived reasonably well for years. The tempting wrong answer leaves her smoking out of the prognosis.',
+    ex: "Prognosis systems weigh tooth-level findings (furcation, depth, bone loss, mobility), and some add patient factors such as smoking, diabetes and plaque control; smoking is one of the patient factors most clearly linked to tooth loss in maintenance. A tooth can also move between categories as its periodontal status and the patient's risk factors change. Nor does the furcation settle it: EFP S3 says furcation involvement is no reason to extract, and treated furcation-involved molars have survived reasonably well for years. The closest wrong answer has the right factors but freezes the prognosis at diagnosis.",
     why: ["A furcation is no reason to extract: EFP S3 says so, and treated furcation-involved molars have survived reasonably well for years.","Smoking counts for prognosis as well as for her grade: it is one of the patient factors most clearly linked to tooth loss in maintenance.","Both do count, but the prognosis is not fixed at diagnosis: teeth move between categories as periodontal status and patient factors change.","Correct. Tooth and patient factors, smoking among them, shape a prognosis that can move between categories as treatment and risk control take effect."],
     cue: 'Prognosis = tooth + patient factors, and it can change. A furcation is a reason to treat, not to extract.',
     refs: ['PR-1', 'PR-4', 'PR-7', 'PR-6'], cc: 'CC22', cc2: ['CC37'], fk: 'FK6', cog: 3, diff: 2,
@@ -2319,7 +2319,7 @@ const cases = [
       findings: ['BP 130/78',
         'Implant 19: bleeding on gentle probing; probing depth 7 mm, up from 4 mm at baseline; bone level 3 mm more apical than on the baseline radiograph',
         'Implant 30: no bleeding or suppuration; probing depth 4 mm, unchanged; bone level unchanged from baseline',
-        'Tooth 3: probing depth 5 mm, CAL 4 mm, Class II furcation involvement on the buccal',
+        'Tooth 3: probing depth 5 mm, CAL 6 mm, Class II furcation involvement on the buccal',
         'Other teeth: probing depths 2-4 mm; bleeding on probing at 8% of sites'] },
     stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: R4 },
 
