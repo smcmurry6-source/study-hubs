@@ -106,8 +106,17 @@
     if (WHERE !== "hub") return;
     home = { mode: $$("#modeSwitch [data-mode]").filter(isOn)[0] || null, y: window.pageYOffset };
   }
-  function restore(){
-    if (home && home.mode && !isOn(home.mode)) home.mode.click();
+  function restore(back){
+    function focusTour(){
+      var btn = $("[data-tour]");
+      if (visible(btn)) btn.focus({ preventScroll: true });
+      else if (visible(back)) back.focus({ preventScroll: true });
+    }
+    if (home && home.mode && !isOn(home.mode)) {
+      /* The hub's hashchange handler redraws More, replacing the original button. */
+      window.addEventListener("hashchange", focusTour, { once: true });
+      home.mode.click();
+    } else focusTour();
   }
 
   /* ---------- whenIdle: other pop-ups wait for the tour ---------- */
@@ -263,11 +272,12 @@
     t.block.remove(); t.spot.remove(); t.card.remove(); t.dim.remove();
     document.documentElement.classList.remove("sh-touring", "sh-tour-follow"); clearTimeout(t.follow);
     if (WHERE === "hub") {
-      restore();
+      restore(t.back);
       if (home) { var y = home.y; setTimeout(function(){ window.scrollTo({ top: y, behavior: "auto" }); }, 60); }
+    } else {
+      var menu = $("#menuBtn");
+      if (menu) menu.focus({ preventScroll: true });
     }
-    var tb = $("#tourBtn");
-    try { (visible(tb) ? tb : t.back).focus({ preventScroll: true }); } catch (e) {}
     idle();
   }
 

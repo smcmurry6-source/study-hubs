@@ -17,8 +17,14 @@
 (function(){
   "use strict";
   if (window.shReplies) return;
-  var HUB_NAME = { "msk-exam3": "MSK Exam 3", perio: "Periodontology", hepatobiliary: "GI Exam 2", "gi-exam1": "GI Exam 1",
-    genetics: "Genetics", "fixed-pros": "Fixed Pros", dashboard: "Study Hubs" };
+  function hubLabel(id){
+    if (!id) return "";
+    if (id === "dashboard") return "Study Hubs";
+    var hub = window.SH_HUB, tints = window.SH_DASH_ART && window.SH_DASH_ART.tints;
+    if (hub && hub.hub === id && hub.name) return hub.name;
+    if (tints && tints[id] && tints[id].name) return tints[id].name;
+    return String(id).split("-").map(function(w){ return /^exam\d+$/.test(w) ? "Exam " + w.slice(4) : w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+  }
   var SEEN_KEY = "sh_notice_seen", IDEA_SEEN = "sh_idea_seen";
   var TOKENS = "--r-bg:var(--surface,#fff);--r-ink:var(--ink,#15202A);--r-ink2:var(--ink-soft,var(--ink-2,#4A5864));" +
     "--r-line:var(--line,rgba(0,0,0,.12));--r-good:var(--good,#1F8A5B);--r-accent:var(--accent,var(--focus,#2F6FD6));" +
@@ -316,7 +322,7 @@
       var st = IDEA_STATUS[r.note] || ["updated", "Its status changed."];
       el.querySelector(".sh-reply-top").innerHTML = CHECK + "<span></span>";
       el.querySelector(".sh-reply-top span").textContent = "An idea you posted or voted for is " + st[0];
-      el.querySelector(".sh-reply-meta").textContent = ["Idea board", HUB_NAME[r.hub] || r.hub || "All hubs", r.at ? fmtDate(r.at) : ""].filter(Boolean).join(" · ");
+      el.querySelector(".sh-reply-meta").textContent = ["Idea board", hubLabel(r.hub) || "All hubs", r.at ? fmtDate(r.at) : ""].filter(Boolean).join(" · ");
       var t = String(r.title || "");
       el.querySelector(".sh-reply-you").textContent = "The idea: " + (t.length > 240 ? t.slice(0, 237) + "..." : t);
       el.querySelector(".sh-reply-msg").textContent = (r.message || "").trim() || st[1];
@@ -330,7 +336,7 @@
         : "It's been looked at. Thanks for the idea.");
       el.querySelector(".sh-reply-top").innerHTML = (notice ? MEGAPHONE : CHECK) + "<span></span>";
       el.querySelector(".sh-reply-top span").textContent = notice ? r.title : flag ? "Your report was addressed" : "Your suggestion was addressed";
-      var meta = [HUB_NAME[r.hub] || r.hub || (notice ? "Everyone" : "")];
+      var meta = [hubLabel(r.hub) || (notice ? "Everyone" : "")];
       if (qid) meta.push("question " + qid);
       if (r.at) meta.push(fmtDate(r.at));
       el.querySelector(".sh-reply-meta").textContent = meta.filter(Boolean).join(" · ");

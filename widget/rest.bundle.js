@@ -144,8 +144,14 @@ SH_BUNDLE.hold("replies.js", (function(__sh_script){
 (function(){
 "use strict";
 if (window.shReplies) return;
-var HUB_NAME = { "msk-exam3": "MSK Exam 3", perio: "Periodontology", hepatobiliary: "GI Exam 2", "gi-exam1": "GI Exam 1",
-genetics: "Genetics", "fixed-pros": "Fixed Pros", dashboard: "Study Hubs" };
+function hubLabel(id){
+if (!id) return "";
+if (id === "dashboard") return "Study Hubs";
+var hub = window.SH_HUB, tints = window.SH_DASH_ART && window.SH_DASH_ART.tints;
+if (hub && hub.hub === id && hub.name) return hub.name;
+if (tints && tints[id] && tints[id].name) return tints[id].name;
+return String(id).split("-").map(function(w){ return /^exam\d+$/.test(w) ? "Exam " + w.slice(4) : w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+}
 var SEEN_KEY = "sh_notice_seen", IDEA_SEEN = "sh_idea_seen";
 var TOKENS = "--r-bg:var(--surface,#fff);--r-ink:var(--ink,#15202A);--r-ink2:var(--ink-soft,var(--ink-2,#4A5864));" +
 "--r-line:var(--line,rgba(0,0,0,.12));--r-good:var(--good,#1F8A5B);--r-accent:var(--accent,var(--focus,#2F6FD6));" +
@@ -405,7 +411,7 @@ function fillIdea(el, r){
 var st = IDEA_STATUS[r.note] || ["updated", "Its status changed."];
 el.querySelector(".sh-reply-top").innerHTML = CHECK + "<span></span>";
 el.querySelector(".sh-reply-top span").textContent = "An idea you posted or voted for is " + st[0];
-el.querySelector(".sh-reply-meta").textContent = ["Idea board", HUB_NAME[r.hub] || r.hub || "All hubs", r.at ? fmtDate(r.at) : ""].filter(Boolean).join(" · ");
+el.querySelector(".sh-reply-meta").textContent = ["Idea board", hubLabel(r.hub) || "All hubs", r.at ? fmtDate(r.at) : ""].filter(Boolean).join(" · ");
 var t = String(r.title || "");
 el.querySelector(".sh-reply-you").textContent = "The idea: " + (t.length > 240 ? t.slice(0, 237) + "..." : t);
 el.querySelector(".sh-reply-msg").textContent = (r.message || "").trim() || st[1];
@@ -419,7 +425,7 @@ var msg = (r.message || "").trim() || (flag
 : "It's been looked at. Thanks for the idea.");
 el.querySelector(".sh-reply-top").innerHTML = (notice ? MEGAPHONE : CHECK) + "<span></span>";
 el.querySelector(".sh-reply-top span").textContent = notice ? r.title : flag ? "Your report was addressed" : "Your suggestion was addressed";
-var meta = [HUB_NAME[r.hub] || r.hub || (notice ? "Everyone" : "")];
+var meta = [hubLabel(r.hub) || (notice ? "Everyone" : "")];
 if (qid) meta.push("question " + qid);
 if (r.at) meta.push(fmtDate(r.at));
 el.querySelector(".sh-reply-meta").textContent = meta.filter(Boolean).join(" · ");
@@ -1671,7 +1677,19 @@ P = { root: root, panel: panel, log: log, form: form, input: input, send: sendB,
 bX.addEventListener("click", function(){ close(); });
 bNew.addEventListener("click", function(){ track("new"); newChat(); });
 bPast.addEventListener("click", function(){ if (P.past.hidden) showPast(); else hidePast(); });
-panel.addEventListener("keydown", function(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } });
+panel.addEventListener("keydown", function(e){
+if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+if (e.key !== "Tab" || !phone()) return;
+var f = [].filter.call(panel.querySelectorAll("button, textarea, input, select, a[href], [tabindex]"), function(el){
+return el.tabIndex >= 0 && !el.disabled && el.getClientRects().length;
+});
+var at = document.activeElement;
+if (at === panel || at === (e.shiftKey ? f[0] : f[f.length - 1])) {
+e.preventDefault();
+(e.shiftKey ? f[f.length - 1] : f[0]).focus();
+}
+});
+window.addEventListener("resize", function(){ panel.setAttribute("aria-modal", String(phone())); });
 form.addEventListener("submit", function(e){ e.preventDefault(); send0(); });
 input.addEventListener("keydown", function(e){
 if (e.key === "Enter" && !e.shiftKey && !e.isComposing && !touch()) { e.preventDefault(); send0(); }

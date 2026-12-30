@@ -1,6 +1,6 @@
 # The site changelog's lines, one per change students would notice (vault/how-to/after-a-merge.md).
 # Add a line in your PR: "<hub> | <message>", the hub's id (or "all" for the whole site) and one plain, student-facing
-# sentence or two in American English (under 400 characters). After the merge, .github/workflows/after-merge.yml logs
+# sentence or two in American English (up to 400 characters). After the merge, .github/workflows/after-merge.yml logs
 # each line the push added (log_changelog), which sets that hub's "Updated" label on the dashboard. A line is logged
 # once, when it's added; editing or deleting an old line changes nothing. Newest at the bottom.
 occlusion | The Question Bank numbers every card ("Question 12 of 100") and lets you pick how many questions come at a time: 50, 100, 200 or All, beside Order in the filters.
@@ -134,3 +134,4 @@ review-of-systems | The question on β2 receptors and β-blockers now asks about
 review-of-systems | The hub is closed during each mock board, 8:00 am to noon today and on Thu Dec 10, and opens again by itself at noon. Ask Timmy is off for those hours too. Good luck!
 review-of-systems | The mock exam can be any length now: 20, 50, 100, all 200 or any number, at a minute a question. Or make one from your filters (one course, your misses, High yield...), and in the Question Bank, "Test me on these" turns what you see into a timed test with no feedback until you submit. Thanks for the idea!
 review-of-systems | Two "Why each choice" lines are clearer: the petrosal sinus question now says they carry blood out of the cavernous sinus, not into it, and the organophosphate question says why sweating alone doesn't make the dilated-pupil, fast-pulse choice right.
+all | The Inbox shows hub names. Tab stays in Settings, the name window and Ask Timmy on a phone. After a tour, focus returns to the tour or menu button. Old arcade links open More on hubs without games.

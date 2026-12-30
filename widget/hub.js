@@ -613,6 +613,7 @@
   /* ---------- routing ---------- */
   function parse(){
     var hsh = (location.hash || "").replace(/^#/, ""), parts = hsh.split("/");
+    if (parts[0] === "more" && parts[1] === "arcade" && !hasArcade()) return ["more", ""];
     if (parts[0] === "timmy") return ["more", "timmy"];
     if (parts[0] === "drill") return ["questions", "drill"];
     if (VIEWS.some(function(v){ return v[0] === parts[0]; })) return [parts[0], parts.slice(1).join("/")];
@@ -1533,6 +1534,7 @@
      button, no "Most likely questions" in Exam hints, no High likelihood toggle in the bank's panel (widget/hub-bank.js) */
   function hyOff(){ return !!CORE && CORE.hy === false; }
   function likelyName(){ return courses() ? "High yield" : "High likelihood"; }
+  function hasArcade(){ return !!(C.arcade && C.arcade.games && C.arcade.games.length); }
   function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
   var MORE = [
     ["timmy", "podcast", "Timmy Time", "The audio review, with likes and comments"],
@@ -1586,7 +1588,7 @@
         '<span class="mt-meta num">' + esc(moreMeta(m[0])) + "</span></span>" + icon("chevron", 20) + "</a></li>";
     };
     el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">Everything past the notes and the questions: the review, the games, your stats and your settings.</p>' +
-      '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
+      '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || hasArcade()); }).map(tile).join("") + "</ul></nav>" +
       '<section class="panel menu talk" aria-labelledby="mwH"><h2 id="mwH">Talk to us</h2><ul class="rows">' +
         MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1], 22) + "<span><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></span>" + icon("chevron", 18) + "</a></li>"; }).join("") +
         '<li><button type="button" data-sh-inbox>' + icon("inbox", 22) + "<span><b>Inbox</b><small>Replies to what you report or suggest, and notices to the class</small></span>" + icon("chevron", 18) + "</button></li>" +
