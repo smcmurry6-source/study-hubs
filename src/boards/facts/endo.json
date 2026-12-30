@@ -3427,6 +3427,407 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-145",
+   "topic": "endo-access-anatomy",
+   "claim": "A canal that cannot be seen on the radiograph is usually still there. In one study, every root had a canal under the microscope, although seven showed none on the radiograph. The narrowing starts in the crown, and the deeper canal often stays open. Hunting for such a canal can perforate the root or remove so much dentin that the tooth weakens.",
+   "conditions": "A 2024 narrative review; the study it cites is laboratory work, so say \"usually\", never \"always\". Referral before starting rests on EN-129, which puts canals that cannot be seen in the hardest grade.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Introduction",
+     "quote": "while all specimens had canals histologically, seven roots exhibited no visible canal space radiographically"
+    },
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Introduction",
+     "quote": "histological and micro-ct studies suggest the presence of a narrow canal, regardless of its visibility on radiographs"
+    },
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Introduction",
+     "quote": "risking ledging, false canal creation, perforation, and weakening of the tooth"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-129"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-146",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Enterococcus faecalis is common in root-filled teeth whose infection persists (found in 24% to 77%). It can live in dentinal tubules, survive with little food and pump out enough alkali to survive calcium hydroxide at pH 11.1, though not at 11.5. A 2006 review names good asepsis, larger preparation near the root tip, and 2% chlorhexidine together with sodium hypochlorite as the most effective ways to fight it.",
+   "conditions": "Both read as abstracts. The review is from 2006 and rests mostly on laboratory work, and other species persist too, so never say it causes every failure. Do not key that calcium hydroxide is useless: it is a standard dressing. Chlorhexidine and hypochlorite must not mix (EN-76).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "stuart-e-faecalis-2006",
+     "loc": "Abstract",
+     "quote": "Use of good aseptic technique, increased apical preparation sizes, and inclusion of 2% chlorhexidine in combination with sodium hypochlorite are currently the most effective methods to combat E. faecalis"
+    },
+    {
+     "src": "stuart-e-faecalis-2006",
+     "loc": "Abstract",
+     "quote": "ability to compete with other microorganisms, invade dentinal tubules, and resist nutritional deprivation"
+    },
+    {
+     "src": "evans-e-faecalis-caoh-2002",
+     "loc": "Abstract",
+     "quote": "a functioning proton pump is critical for survival of E. faecalis at high pH"
+    },
+    {
+     "src": "evans-e-faecalis-caoh-2002",
+     "loc": "Abstract",
+     "quote": "E. faecalis was resistant to calcium hydroxide at a pH of 11.1, but not pH 11.5"
+    }
+   ],
+   "units": [
+    "endo",
+    "micro"
+   ],
+   "see": [
+    "EN-76",
+    "EN-95"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-147",
+   "topic": "endo-planning",
+   "claim": "When a dens invaginatus stays within the crown and the pulp is healthy, the palatal pit is sealed with resin as prevention, then checked clinically and on radiographs. In a study of 95 teeth given preventive treatment of the infolding, 11% of those followed for six months or longer failed, all of them deeper (type 2) infoldings.",
+   "conditions": "The review calls the risk to the pulp in the mildest type minimal without caries or bacteria getting in, so key early sealing as prevention, not as an emergency. The 2001 study was read as its abstract.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dens-invaginatus-review-2025",
+     "loc": "Type I",
+     "quote": "Preventive measures, such as sealing the palatal pit or groove with resin-based sealants, are generally sufficient"
+    },
+    {
+     "src": "dens-invaginatus-review-2025",
+     "loc": "Type I",
+     "quote": "their anatomical configuration can create niches that retain plaque and promote early decay"
+    },
+    {
+     "src": "dens-invaginatus-preventive-2001",
+     "loc": "Abstract",
+     "quote": "11.3% of the teeth that were followed for 6 months or longer (n = 80) were judged as failures"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-122"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-148",
+   "topic": "endo-outcomes",
+   "claim": "Diabetes makes healing after a root canal less certain. A 2020 umbrella review of four systematic reviews concluded that diabetes is a preoperative prognostic factor for root canal treatment. A 2020 meta-analysis found apical lesions on root-filled teeth more often in people with diabetes (pooled odds ratio 1.42 in observational studies and 6.36 in clinical ones).",
+   "conditions": "Both read as abstracts. Most of the studies are cross-sectional and few are clinical trials, so say \"less likely\" or \"less certain\", never that it will not heal. Neither abstract gives an A1C cutoff: key none. It is no reason to extract.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "diabetes-rct-umbrella-2020",
+     "loc": "Conclusions",
+     "quote": "Diabetes mellitus is associated with the outcome of root canal treatment and can be considered as a preoperative prognostic factor"
+    },
+    {
+     "src": "diabetes-periapical-meta-2020",
+     "loc": "Results",
+     "quote": "The pooled OR for the observational studies and clinical studies were 1.42 and 6.36, respectively"
+    },
+    {
+     "src": "diabetes-periapical-meta-2020",
+     "loc": "Conclusions",
+     "quote": "There are limited prospective clinical trials on this topic"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx"
+   ],
+   "see": [
+    "EN-111",
+    "EN-112"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-149",
+   "topic": "endo-planning",
+   "claim": "A device labeled single-use is meant for one patient and then discarded, not cleaned and sterilized for another. CDC (2003) requires this for single-use devices in dentistry. It adds that burs and endodontic instruments are hard to clean and wear with use, so an office may find it practical to treat them all as single-use.",
+   "conditions": "CDC 2003. For files that are not labeled single-use, CDC only says single use \"might\" be practical, so never key it as required. Name the CDC. FDA treats whoever reprocesses a single-use device as its manufacturer, with data on cleaning, sterilization and performance to submit for many devices; an autoclave cycle alone is not that.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations, D. Single-Use (Disposable) Devices",
+     "quote": "Use single-use devices for one patient only and dispose of them appropriately"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Single-Use or Disposable Devices",
+     "quote": "is designed to be used on one patient and then discarded, not reprocessed for use on another patient"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Single-Use or Disposable Devices",
+     "quote": "might make it practical to consider them as single-use devices"
+    },
+    {
+     "src": "fda-reprocessed-sud-2006",
+     "loc": "Background",
+     "quote": "a manufacturer of a reprocessed SUD was required to obtain premarket approval or premarket clearance for the device"
+    }
+   ],
+   "units": [
+    "endo",
+    "infect",
+    "prof"
+   ],
+   "see": [
+    "IP-1"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-150",
+   "topic": "endo-restoration",
+   "claim": "How much tooth is left decides how badly a root-filled tooth needs its cusps covered. In a 2025 systematic review, teeth missing one to three surfaces did well with bonded direct composites, while those missing four or five surfaces, or without a ferrule, did better with cuspal coverage. Over about 8 to 10 years, survival was generally higher with crowns, most of all after heavy loss.",
+   "conditions": "Five studies, read as an abstract. Short-term results were good for both. So do not call a bonded filling wrong for a tooth missing few surfaces.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ett-remaining-structure-2025",
+     "loc": "Abstract",
+     "quote": "teeth with one to three surfaces lost and preserved axial walls performed well with adhesively bonded direct composites"
+    },
+    {
+     "src": "ett-remaining-structure-2025",
+     "loc": "Abstract",
+     "quote": "teeth with four to five surfaces lost or disrupted ferrule benefited from cuspal coverage"
+    },
+    {
+     "src": "ett-remaining-structure-2025",
+     "loc": "Abstract",
+     "quote": "survival rates were generally higher for crowned teeth, especially when structural loss was extensive"
+    }
+   ],
+   "units": [
+    "endo",
+    "pros",
+    "oper"
+   ],
+   "see": [
+    "EN-115",
+    "EN-116"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-151",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "Leaving an abscessed tooth open to the mouth between visits is not shown to help. In a 1995 study of 601 root canal treatments, flare-ups and other complications were no less common in teeth left open to drain, and more bacteria were found in them. The usual advice is to clean and dress the canals and seal the access.",
+   "conditions": "The study looked back at records and was read as its abstract. It found no difference in flare-ups, so do not key that an open tooth flares up more. A 2018 paper says there is little evidence on the best management, so key only teeth whose drainage has stopped.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "open-drainage-1995",
+     "loc": "Abstract",
+     "quote": "leaving the pulp chamber open for drainage had no effect on the incidence of flare-ups or other complications"
+    },
+    {
+     "src": "open-drainage-1995",
+     "loc": "Abstract",
+     "quote": "The number of bacteria detected with Gram's staining was higher in the teeth which were left open"
+    },
+    {
+     "src": "apical-abscess-survey-2018",
+     "loc": "Background",
+     "quote": "there is a general belief that such a tooth should not be generally left open till next visit"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-59",
+    "EN-60"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-152",
+   "topic": "endo-errors",
+   "claim": "A chemical splash in the eye is flushed with cool tap water right away, lids held open, for at least 15 minutes, and the person then gets medical help without delay. Contact lenses are not taken out first: if the water does not wash them out, they come out after the flushing starts. In a reported case of 5.25% sodium hypochlorite splashed in a patient's eyes during a root canal, the eyes were flushed at once and an eye specialist saw the patient promptly.",
+   "conditions": "MedlinePlus is first-aid advice for the public. The 1990 case (read as its abstract) flushed for 10 minutes and preferred a stream of saline from a hung bag; what matters is that flushing starts at once with whatever clean water is at hand. Do not key saline as wrong when it is ready.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-eye-emergencies",
+     "loc": "Chemical in the eye",
+     "quote": "Flush with a gentle stream of cool tap water right away"
+    },
+    {
+     "src": "medlineplus-eye-emergencies",
+     "loc": "Chemical in the eye",
+     "quote": "If the person is wearing contact lenses and the lenses did not flush out from the running water, have the person try to remove the contacts after the flushing"
+    },
+    {
+     "src": "medlineplus-eye-emergencies",
+     "loc": "Chemical in the eye",
+     "quote": "Keep flushing the eye with clean water or saline solution for at least 15 minutes"
+    },
+    {
+     "src": "naocl-eye-1990",
+     "loc": "Abstract",
+     "quote": "Ocular irrigation was performed immediately and continued for 10 min. The patient was promptly taken to an ophthalmologist"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-153",
+   "topic": "endo-errors",
+   "claim": "Paraformaldehyde in a root canal paste can destroy the tissue it reaches. Reported cases include a paste that leaked from a molar and killed gum and jawbone, with loss of the tooth, and a cement that went past the root tip into the nerve canal and was followed by lasting numbness, infection and dead bone.",
+   "conditions": "Case reports, read as abstracts, so key what the material can do, never how often. The first was a pulp-devitalizing paste, not a filling. The AAE's position statement and an FDA approval status could not be opened, so do not cite either.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "paraform-paste-necrosis-1998",
+     "loc": "Abstract",
+     "quote": "responsible for marked necrosis of the gingiva and the alveolar cortical bone, which resulted in loss of the tooth"
+    },
+    {
+     "src": "paraform-cement-nerve-2016",
+     "loc": "Abstract",
+     "quote": "Granulation tissue and necrotic bone were found associated with the cement"
+    },
+    {
+     "src": "paraform-cement-nerve-2016",
+     "loc": "Abstract",
+     "quote": "overextruded root canal cement had penetrated into the inferior alveolar nerve canal"
+    }
+   ],
+   "units": [
+    "endo",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-154",
+   "topic": "endo-outcomes",
+   "claim": "A noninferiority trial sets a margin beforehand: the most by which the new treatment may be worse. The new treatment is noninferior only if the whole 95% confidence interval stays on the good side of that margin. With a 10-point margin, 3% worse with an interval from 15% worse to 9% better fails, while an interval from 7% worse to 1% better passes, even though it is significantly worse.",
+   "conditions": "General trial method, from a cancer journal; it applies to any treatment. A real trial also needs a sensible margin and few patients lost.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "noninferiority-review-2022",
+     "loc": "Introduction",
+     "quote": "a treatment that was 3% worse with a 95% confidence interval of 15% worse to 9% better cannot be said to be noninferior (because it could be as much as 15% worse)"
+    },
+    {
+     "src": "noninferiority-review-2022",
+     "loc": "Introduction",
+     "quote": "if the confidence interval was from 7% worse to 1% better, it would be considered noninferior for this noninferiority margin, even though it is statistically significantly worse"
+    }
+   ],
+   "units": [
+    "endo",
+    "pubh"
+   ],
+   "see": [
+    "STA-7",
+    "STA-8"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-155",
+   "topic": "endo-restoration",
+   "claim": "Root-filled teeth are often lost to things other than a failed root canal. In a 2008 study of 547 extracted root-filled teeth, 61% came out for caries that could not be restored and 12% for endodontic failure. In a 2011 study of 119, periodontal disease led (40%) and unrestorable caries was 5%.",
+   "conditions": "Two clinics with very different patients, read as abstracts. They disagree on the order, so never key the leading cause.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "ett-extraction-reasons-2008",
+     "loc": "Abstract",
+     "quote": "nonrestorable caries (61.4%), endodontic failure (12.1%)"
+    },
+    {
+     "src": "ett-extraction-reasons-2011",
+     "loc": "Abstract",
+     "quote": "The reasons for extraction were periodontal disease (40.3%), endodontic failure (19.3%)"
+    }
+   ],
+   "units": [
+    "endo",
+    "oper"
+   ],
+   "see": [
+    "EN-35"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-156",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Zinc oxide-eugenol sealers are among the oldest and most used root canal sealers. They mix zinc oxide powder with eugenol, and some include barium sulfate, which makes the filling show on the radiograph.",
+   "conditions": "Ingredients vary by brand. Fresh eugenol can irritate tissue too, so do not key it as harmless.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "sealers-review-2025",
+     "loc": "2.1. Zinc Oxide Eugenol-Based Sealers",
+     "quote": "are among the oldest and most extensively used materials in endodontics"
+    },
+    {
+     "src": "sealers-review-2025",
+     "loc": "2.1. Zinc Oxide Eugenol-Based Sealers",
+     "quote": "Standard formulations comprise two primary components: zinc oxide powder and eugenol liquid"
+    },
+    {
+     "src": "sealer-properties-2019",
+     "loc": "Discussion",
+     "quote": "Some radiopacifying agents, from the least to the most radiopaque, are described as follows: zinc oxide, barium sulfate"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "IND-16",
+    "EN-153"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

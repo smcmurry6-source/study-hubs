@@ -1,0 +1,37 @@
+{
+ "R01": {
+  "item": "b-endo-0237",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-endo-0230",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-endo-0238",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-endo-0239",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R05": {
+  "item": "b-endo-0236",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ }
+}

@@ -11195,5 +11195,176 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11185024&rettype=xml",
     "kind": "xml",
     "date": "2024"
+  },
+  "calcified-canals-review-2024": {
+    "title": "Negotiation of Calcified Canals",
+    "org": "Journal of Clinical Medicine",
+    "citation": "J Clin Med 2024; PMC11084956",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11084956/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11084956&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "stuart-e-faecalis-2006": {
+    "title": "Enterococcus faecalis: its role in root canal treatment failure and current concepts in retreatment",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2006; PMID 16427453",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16427453/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16427453&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "evans-e-faecalis-caoh-2002": {
+    "title": "Mechanisms involved in the resistance of Enterococcus faecalis to calcium hydroxide",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2002; PMID 11985673",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11985673/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11985673&retmode=xml",
+    "kind": "xml",
+    "date": "2002"
+  },
+  "dens-invaginatus-preventive-2001": {
+    "title": "Dens invaginatus: a retrospective study of prophylactic invagination treatment",
+    "org": "International Journal of Paediatric Dentistry",
+    "citation": "Int J Paediatr Dent 2001;11(2):92-7. doi:10.1046/j.1365-263x.2001.00234.x",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11310143/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11310143&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "diabetes-rct-umbrella-2020": {
+    "title": "Association between diabetes and the outcome of root canal treatment in adults: an umbrella review",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2020;53(4):455-466. doi:10.1111/iej.13253",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31721243/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31721243&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "diabetes-periapical-meta-2020": {
+    "title": "Diabetes mellitus and the healing of periapical lesions in root filled teeth: a systematic review and meta-analysis",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2020;53(11):1472-1484. doi:10.1111/iej.13366",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32654191/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32654191&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fda-reprocessed-sud-2006": {
+    "title": "Validation Data in Premarket Notification Submissions (510(k)s) for Reprocessed Single-Use Medical Devices",
+    "org": "FDA",
+    "citation": "FDA guidance, September 25, 2006",
+    "url": "https://www.fda.gov/media/71482/download",
+    "fetch": "https://www.fda.gov/media/71482/download",
+    "kind": "pdf",
+    "date": "2006-09-25"
+  },
+  "ett-remaining-structure-2025": {
+    "title": "Remaining Tooth Structure and Prognosis of Restored Endodontically Treated Teeth: A Systematic Review",
+    "org": "Cureus",
+    "citation": "Cureus 2025; PMC12604680",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12604680/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41230300&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "open-drainage-1995": {
+    "title": "Leaving the pulp chamber open for drainage has no effect on the complications of root canal therapy",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 1995; PMID 7665205",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7665205/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7665205&retmode=xml",
+    "kind": "xml",
+    "date": "1995"
+  },
+  "apical-abscess-survey-2018": {
+    "title": "Preferences of dentists and endodontists, in Saudi Arabia, on management of necrotic pulp with acute apical abscess",
+    "org": "BMC Oral Health",
+    "citation": "BMC Oral Health 2018. doi:10.1186/s12903-018-0574-7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6009056/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6009056&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-eye-emergencies": {
+    "title": "Eye emergencies",
+    "org": "MedlinePlus (National Library of Medicine)",
+    "citation": "MedlinePlus Medical Encyclopedia, article 000054",
+    "url": "https://medlineplus.gov/ency/article/000054.htm",
+    "fetch": "https://medlineplus.gov/ency/article/000054.htm",
+    "kind": "html",
+    "date": "read 2026-12-30"
+  },
+  "naocl-eye-1990": {
+    "title": "Response of the human eye to accidental exposure to sodium hypochlorite",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 1990;16(5):235-8. doi:10.1016/S0099-2399(06)81678-X",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2074419/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2074419&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "paraform-cement-nerve-2016": {
+    "title": "The extrusion of root canal cement containing paraformaldehyde into the inferior alveolar nerve canal resulting in infection and numbness",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2016;49(6):610-617. doi:10.1111/iej.12510",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26193905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26193905&retmode=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "paraform-paste-necrosis-1998": {
+    "title": "Gingival and mandibular bone necrosis caused by a paraformaldehyde-containing paste",
+    "org": "Endodontics and Dental Traumatology",
+    "citation": "Endod Dent Traumatol 1998; PMID 9796485",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9796485/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9796485&retmode=xml",
+    "kind": "xml",
+    "date": "1998"
+  },
+  "noninferiority-review-2022": {
+    "title": "Interpreting the results of noninferiority trials-a review",
+    "org": "British Journal of Cancer",
+    "citation": "Br J Cancer 2022;127(10):1755-1759. doi:10.1038/s41416-022-01937-w",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643416/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9643416&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ett-extraction-reasons-2008": {
+    "title": "Analysis of factors related to extraction of endodontically treated teeth",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology, Oral Radiology, and Endodontology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 2008; PMID 18718782",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18718782/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18718782&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "ett-extraction-reasons-2011": {
+    "title": "Analysis of reasons for extraction of endodontically treated teeth: a prospective study",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2011; PMID 22000453",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22000453/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22000453&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "sealers-review-2025": {
+    "title": "Endodontic Sealers and Innovations to Enhance Their Properties: A Current Review",
+    "org": "Materials",
+    "citation": "Materials (Basel) 2025; PMC12471766",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12471766/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12471766&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "sealer-properties-2019": {
+    "title": "Evaluation of Selective Physicochemical and Biological Properties of Different Root Canal Sealers",
+    "org": "Iranian Endodontic Journal",
+    "citation": "Iran Endod J 2019; PMC9968391",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9968391/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9968391&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
   }
 }
