@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for A and B, and the explanation's sentence on resistance, say only that the claim 'is not the reason'. They never say the claim itself is false, so a student could leave believing that apical abscess bacteria are usually amoxicillin-resistant, or that oral drugs take days to reach useful levels. The cited records do not address either claim.",
+        "suggestion": "Say each premise is untrue. B: 'Most of these bacteria are still susceptible to amoxicillin, and even a drug that kills them cannot reach them inside a canal with no blood supply.' A: 'Oral drugs reach useful levels in perfused tissue within hours, not days; the necrotic canal has no route in.' Add a supporting record for each if the site requires one."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'MB apical radiolucency' uses an unexplained abbreviation, and 'swelling over tooth 14' does not give the side (buccal or palatal).",
+        "suggestion": "Write 'radiolucency at the mesiobuccal root apex' and 'localized fluctuant buccal swelling at tooth 14'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests why a systemic drug cannot reach a necrotic canal (drug distribution), which fits pharmacology (FK8) at least as well as the microbiology tag FK7; only distractor B is about microorganisms.",
+        "suggestion": "Consider FK8 as the primary or an added foundation knowledge tag."
+      }
+    ]
+  }
+]

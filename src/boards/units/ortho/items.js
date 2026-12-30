@@ -983,151 +983,74 @@ const items = [
  },
  {
    id: 'b-ortho-0151',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 9 years old',
-     cc: '“His back teeth shift sideways when he bites.” (parent, 5 months)',
-     hx: [
-       'Healthy; no medications',
-       'No TMJ clicking or jaw pain'
-     ],
-     findings: [
-       'Midlines match at first contact with cusps meeting tip to tip',
-       'At full closure, lower midline shifts left into left posterior crossbite',
-       'Orthodontic records confirm narrow maxilla with growth remaining'
-     ]
-   },
-   stem: 'After recommending orthodontic assessment for possible palatal expansion, which counseling point is most accurate?',
-   choices: ["Early correction may improve function and jaw symmetry","Early correction may lower his later risk of TMD","Waiting for growth to end may ease widening at the suture","The one-sided crossbite likely means one-sided narrowing"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 9 years old","cc":"“His back teeth shift sideways when he bites.” (parent, 5 months)","hx":["Healthy; no medications","No TMJ clicking or jaw pain"],"findings":["Midlines match at first contact with cusps meeting tip to tip","At full closure, lower midline shifts left into left posterior crossbite","Orthodontic records confirm narrow maxilla with growth remaining"]},
+   stem: "After recommending orthodontic assessment for possible palatal expansion, which counseling point is most accurate?",
+   choices: ["Early correction may improve function and jaw symmetry","Untreated, the crossbite is a likely cause of later TMD","Waiting for growth to end may ease widening at the suture","The one-sided crossbite likely means one-sided narrowing"],
    answer: 0,
    fixed: false,
-   ex: 'His midline shifts into a left crossbite on closing, which indicates a functional shift, and such a one-sided crossbite can hide narrowing on both sides. Early posterior correction may improve function and reduce mandibular asymmetry, and expansion suits a child who is still growing. The most tempting wrong answer offers protection from TMD, which should not be promised.',
-   why: ["Correct. With a functional shift, early posterior correction may improve function and reduce mandibular asymmetry.","Research does not support blaming malocclusion for TMD, so prevention of TMD should not be promised.","Expansion separates the palatal halves at the midline suture in a growing child, so waiting is no advantage.","A unilateral posterior crossbite with a midline shift can conceal narrowing on both sides."],
-   cue: 'Shifting crossbite: early correction for function and symmetry; promise nothing about TMD.',
-   refs: [
-     'OAP-4',
-     'OSC-9',
-     'OSC-10',
-     'TMD-2'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "His midline shifts into a left crossbite on closing, which indicates a functional shift, and such a one-sided crossbite can hide narrowing on both sides. Early posterior correction may improve function and reduce mandibular asymmetry, and expansion suits a child who is still growing. The most tempting wrong answer blames the crossbite for later TMD, a link research does not support.",
+   why: ["Correct. With a functional shift, early posterior correction may improve function and reduce mandibular asymmetry.","Research does not support a bad bite as a cause of TMD, so preventing TMD is not a reason to give for treatment.","Expansion separates the palatal halves at the midline suture in a growing child, so waiting is no advantage.","A unilateral posterior crossbite with a midline shift can conceal narrowing on both sides."],
+   cue: "Shifting crossbite: early correction for function and symmetry; TMD prevention is not the reason.",
+   refs: ["OAP-4","OSC-9","OSC-10","TMD-2"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'palatal-expansion',
-   sec: 'ortho-movement',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "palatal-expansion",
+   sec: "ortho-movement",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0152',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 8 years old',
-     cc: '“Her top right front tooth still isn’t showing.” (parent, 6 months)',
-     hx: [
-       'Healthy; no medications',
-       'Midline supernumerary tooth extracted 6 months ago'
-     ],
-     findings: [
-       'Tooth 9 erupted; tooth E exfoliated; space equals width of tooth 9',
-       'Tooth 8 not clinically visible',
-       'Periapical radiograph shows tooth 8 progressing closer to the crest'
-     ]
-   },
-   stem: 'Under AAPD guidance, which next step is most appropriate?',
-   choices: [
-     'Continue monitoring eruption without immediate surgery',
-     'Proceed directly with surgical exposure and orthodontic traction',
-     'Assure the parent emergence will finish within three months',
-     'Begin space regaining to open extra room for tooth 8'
-   ],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Female, 8 years old","cc":"“Her top right front tooth still isn’t showing.” (parent, 6 months)","hx":["Healthy; no medications","Midline supernumerary tooth extracted 6 months ago"],"findings":["Tooth 9 erupted, 9 mm wide; tooth E exfoliated; space for tooth 8 is 9 mm","Tooth 8 not clinically visible","Periapical radiographs: tooth 8 was 6 mm from the bone crest at surgery and is 3 mm from it now"]},
+   stem: "Under AAPD guidance, which next step is most appropriate?",
+   choices: ["Continue clinical and radiographic monitoring","Expose tooth 8 and begin orthodontic traction","Hold the space and expose tooth 8 at 9 months","Regain more arch space before tooth 8 erupts"],
    answer: 0,
    fixed: false,
-   ex: 'AAPD guidance calls for clinical and radiographic reevaluation six months after removing an obstructing supernumerary tooth to confirm whether the incisor is moving. Because the radiograph demonstrates eruptive progress and adequate arch space already exists, continued observation is appropriate without rushing to surgical exposure and traction. Promising full emergence within three months is tempting to reassure the family, but eruption timing cannot be guaranteed.',
-   why: [
-     'Correct. Radiographic progress toward the crest at six months supports ongoing observation rather than immediate surgery.',
-     'Exposure with traction may be needed if eruption fails after 6 to 12 months, not automatically when the tooth is actively advancing.',
-     'AAPD guidance provides no guaranteed eruption date, so promising emergence in three months overstates certainty.',
-     'Active space regaining addresses an arch-length shortage, whereas space already matches the contralateral incisor width.'
-   ],
-   cue: 'Moving on the 6-month radiograph means keep watching—no rush to expose, no promised date.',
-   refs: [
-     'OSC-5',
-     'OSP-8',
-     'OSP-9'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "AAPD guidance calls for clinical and radiographic follow-up six months after removing an obstructing supernumerary tooth. Tooth 8 has moved from 6 mm to 3 mm from the crest and the 9 mm space fits it, so monitoring continues. Exposure with traction is considered when a tooth has not erupted after 6 to 12 months with enough space. The most tempting wrong answer goes to surgery at the six-month mark even though the tooth is on its way.",
+   why: ["Correct. The tooth is moving toward the crest and has room, so it is followed rather than exposed.","Exposure with traction may be needed if eruption fails after 6 to 12 months, but this tooth is still advancing.","A date for surgery isn't set in advance: exposure depends on whether the tooth fails to erupt, and this one is moving.","The space already matches the 9 mm width of tooth 9, so there is no shortage to regain."],
+   cue: "Six months after removal: moving and enough space means keep monitoring.",
+   refs: ["OSC-5","OSP-8","OSP-9"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'eruption-follow-up',
-   sec: 'ortho-screen',
-   phase: 'fu',
-   added: '2026-12-26',
+   concept: "eruption-follow-up",
+   sec: "ortho-screen",
+   phase: "fu",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0153',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 10 years old',
-     cc: '“Still no sign of his other front tooth.” (parent, 10 months)',
-     hx: [
-       'Healthy; no medications',
-       'Midline supernumerary tooth removed 10 months ago'
-     ],
-     findings: [
-       'Tooth 9 erupted and measures 9 mm wide; tooth E exfoliated',
-       'Tooth 8 remains unchanged in position on periapical radiograph',
-       'Space measured for tooth 8 is 6 mm'
-     ]
-   },
-   stem: 'Under AAPD guidance, which next step is most appropriate?',
-   choices: [
-     'Place a passive maintainer to hold the 6 mm',
-     'Begin surgical exposure with orthodontic traction now',
-     'Continue observation alone for twelve more months',
-     'Analyze diagnostic records to evaluate regaining 3 mm'
-   ],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 10 years old","cc":"“Still no sign of his other front tooth.” (parent, 10 months)","hx":["Healthy; no medications","Midline supernumerary tooth removed 10 months ago"],"findings":["Tooth 9 erupted and measures 9 mm wide; tooth E exfoliated","Tooth 8 remains unchanged in position on periapical radiograph","Space measured for tooth 8 is 6 mm"]},
+   stem: "Under AAPD guidance, which next step is most appropriate?",
+   choices: ["Take records and plan a passive space maintainer","Take records and plan exposure with traction now","Take records and repeat them in twelve months","Take records and plan to regain space first"],
    answer: 3,
    fixed: false,
-   ex: 'Comparing the 9 mm width of erupted tooth 9 with the 6 mm available space reveals a 3 mm deficit, so the prerequisite of sufficient space for spontaneous or assisted eruption is unmet. Before active space recovery or exposure decisions, diagnostic records must be analyzed for development, age at loss, space needs, and coexisting problems. Jumping directly to surgical exposure and traction is the main trap, because AAPD guidance pairs that step with sufficient space.',
-   why: [
-     'A passive maintainer would lock in the inadequate 6 mm opening instead of addressing the 3 mm crowding deficit.',
-     'AAPD considers exposure and traction after 6 to 12 months without eruption when adequate space exists, which is absent here.',
-     'Ten months without progress plus a 3 mm shortage warrants diagnostic assessment rather than another year of passive watching.',
-     'Correct. A 3 mm discrepancy requires analyzing diagnostic records to evaluate space regaining before assisted eruption.'
-   ],
-   cue: 'Check space before traction: 9 mm needed minus 6 mm available equals 3 mm short.',
-   refs: [
-     'DEV-5',
-     'OSC-5',
-     'OSP-2',
-     'OSP-8',
-     'OSP-9'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "Tooth 9 is 9 mm wide and only 6 mm is open for tooth 8, so the space is 3 mm short. AAPD guidance considers exposure and traction when a tooth fails to erupt after 6 to 12 months and there is sufficient space, which he lacks. Records are analyzed first, and regaining space is planned before traction. The most tempting wrong answer goes to exposure because ten months have passed.",
+   why: ["A passive maintainer would hold the 6 mm opening, which is 3 mm too small for tooth 8.","Exposure and traction are considered after 6 to 12 months without eruption when there is sufficient space, and here there isn't.","Ten months without movement and a 3 mm shortage call for a plan now, not another year of watching.","Correct. The space is 3 mm short, so records are used to plan space regaining before assisted eruption."],
+   cue: "Before traction, check the space: 9 mm needed, 6 mm open, so regain 3 mm first.",
+   refs: ["DEV-5","OSC-5","OSP-2","OSP-8","OSP-9"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 3,
    diff: 3,
-   concept: 'post-removal-eruption',
-   sec: 'ortho-screen',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "post-removal-eruption",
+   sec: "ortho-screen",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -1185,82 +1108,50 @@ const items = [
  },
  {
    id: 'b-ortho-0155',
-   lec: 'ortho',
-   type: 'mcq',
-   fmt: 'except',
-   stem: 'Each of the following is classified as a fixed unilateral space maintainer EXCEPT one. Which is the EXCEPTION?',
-   choices: [
-     'Band and loop',
-     'Crown and loop',
-     'Distal shoe',
-     'Transpalatal arch'
-   ],
+   lec: "ortho",
+   type: "mcq",
+   fmt: "except",
+   stem: "Each of the following is classified as a fixed unilateral space maintainer EXCEPT one. Which is the EXCEPTION?",
+   choices: ["Band and loop","Crown and loop","Distal shoe","Nance appliance"],
    answer: 3,
    fixed: false,
-   ex: 'Band-and-loop, crown-and-loop, and distal-shoe designs are fixed unilateral space maintainers serving one side of an arch. A transpalatal arch is fixed but bilateral, spanning across the palate to connect both sides. Distal shoe is a frequent distractor for students who forget it belongs with the fixed unilateral designs.',
-   why: [
-     'Band and loop is classified as a fixed unilateral space maintainer.',
-     'Crown and loop is classified as a fixed unilateral space maintainer.',
-     'Distal shoe is classified as a fixed unilateral space maintainer.',
-     'Correct. A transpalatal arch is a fixed bilateral space maintainer rather than a unilateral design.'
-   ],
-   cue: 'Unilateral fixed: band-loop, crown-loop, distal shoe; bilateral fixed: LLHA, Nance, TPA.',
-   refs: [
-     'OSP-4'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "Band-and-loop, crown-and-loop, and distal-shoe designs are fixed unilateral space maintainers serving one side of an arch. A Nance appliance is fixed but bilateral: it is anchored to molars on both sides, with an acrylic button against the palate. Distal shoe is a frequent distractor for students who forget it belongs with the fixed unilateral designs.",
+   why: ["Band and loop is classified as a fixed unilateral space maintainer.","Crown and loop is classified as a fixed unilateral space maintainer.","Distal shoe is classified as a fixed unilateral space maintainer.","Correct. A Nance appliance is a fixed bilateral space maintainer rather than a unilateral design."],
+   cue: "Unilateral fixed: band-loop, crown-loop, distal shoe; bilateral fixed: LLHA, Nance, TPA.",
+   refs: ["OSP-4"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 1,
    diff: 1,
-   concept: 'maintainer-design',
-   sec: 'ortho-space',
-   phase: 'tx',
-   added: '2026-12-26',
+   concept: "maintainer-design",
+   sec: "ortho-space",
+   phase: "tx",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0156',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 8 years old',
-     cc: '“His spacer is pressing into his gums.” (parent, 2 weeks)',
-     hx: [
-       'Healthy; no medications',
-       'Tooth S lost 14 months ago; band-and-loop placed on tooth T'
-     ],
-     findings: [
-       'Band is secure with intact cement seal and no caries',
-       'Wire loop indents alveolar mucosa with localized erythema',
-       'Radiograph shows tooth 28 unerupted beneath alveolar bone'
-     ]
-   },
-   stem: 'Which recall management plan is most appropriate?',
-   choices: ["Remove it and follow tooth 28 without a maintainer","Recement the band and review the tissue in 3 months","Adjust or remake the appliance and keep following tooth 28","Reinforce hygiene around it and review at next recall"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 8 years old","cc":"“His spacer is pressing into his gums.” (parent, 2 weeks)","hx":["Healthy; no medications","Tooth S lost 14 months ago; band-and-loop placed on tooth T"],"findings":["Band is secure with intact cement seal and no caries","Wire loop indents alveolar mucosa with localized erythema","Radiograph shows tooth 28 unerupted beneath alveolar bone"]},
+   stem: "Which recall management plan is most appropriate?",
+   choices: ["Remove it, let the tissue heal, and recheck the space in 6 months","Trim the loop off the tissue, and end recall once the gum has healed","Adjust or remake it, and keep it working until tooth 28 is in place","Recement it on tooth T, and review the tissue and band in 3 months"],
    answer: 2,
    fixed: false,
-   ex: 'Soft tissue injury is a recognized complication of space maintainers, and growth can change the fit even when the cement seal is intact. The appliance should be adjusted or remade, with maintenance continued until tooth 28 reaches its correct position. Recementing is the most tempting wrong answer, but the seal has not failed.',
-   why: ["Tooth 28 is still unerupted beneath bone, so maintenance should continue until it reaches its correct position.","Recementing addresses a failed seal; this band is secure, and the problem is the wire pressing into tissue.","Correct. Growth and eruption can change the fit, so the appliance is adjusted or remade while tooth 28 is followed.","Hygiene helps with plaque but leaves the loop indenting the mucosa."],
-   cue: 'Impinged tissue plus unerupted successor: adjust or replace, do not quit early.',
-   refs: [
-     'OSP-5',
-     'OSP-6',
-     'OSP-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "Soft tissue injury is a recognized complication of space maintainers, and growth can change the fit even when the cement seal is intact. The appliance is adjusted or remade, and it is kept working until tooth 28 reaches its correct position. The most tempting wrong answer removes it to let the tissue heal, which relieves the gum but leaves the space unprotected while tooth 28 is still under bone.",
+   why: ["This relieves the tissue but leaves the space unprotected while tooth 28 is still under bone.","Freeing the tissue is right, but the appliance and tooth 28 still have to be followed until the tooth is in place.","Correct. Growth and eruption can change the fit, so the appliance is adjusted or remade and kept working until tooth 28 is in place.","The seal hasn't failed. Recementing the same band leaves the loop pressing into the tissue."],
+   cue: "Loop in the tissue, successor still under bone: fix or remake the maintainer, don't abandon the space.",
+   refs: ["OSP-5","OSP-6","OSP-7"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'appliance-recall',
-   sec: 'ortho-space',
-   phase: 'fu',
-   added: '2026-12-26',
+   concept: "appliance-recall",
+   sec: "ortho-space",
+   phase: "fu",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -1372,11 +1263,11 @@ const items = [
    type: "mcq",
    pbox: {"patient":"Female, 9 years old","cc":"“Her bottom teeth sit ahead of her top ones.” (parent, 1 year)","hx":["Healthy; no jaw pain","No prior orthodontics"],"findings":["Upper first-molar mesiobuccal cusps distal to lower grooves bilaterally","Negative overjet; no functional shift on closure","Cephalogram shows mandibular prognathism and maxillary retrognathism"]},
    stem: "Her parents ask if treatment now will spare her jaw surgery later. Which counseling statement is most accurate?",
-   choices: ["Surgery may still be needed, since her growth is hard to forecast","Surgery may still be needed, since early care rarely helps the bite","Surgery can be ruled out once her overjet turns positive","Surgery can be ruled out once she is past her growth spurt"],
-   answer: 0,
+   choices: ["Surgery is unlikely, since this growth pattern tends to finish early","Surgery may still be needed, since this growth pattern tends to run long","Surgery may still be needed, since early care rarely lessens this bite","Surgery is unlikely, since this growth pattern is easy to predict"],
+   answer: 1,
    fixed: false,
-   ex: "Her molar relationship, negative overjet without a shift and cephalogram point to a skeletal Class III pattern. In Class III, the jaws tend to grow longer and less predictably, so treatment now can lessen the problem and may spare her surgery, but it can't promise that. The most tempting wrong answer treats early correction of the overjet as settling the outcome.",
-   why: ["Correct. Class III growth tends to run longer and is hard to predict, so early care cannot guarantee that surgery is avoided.","Surgery may still be needed, but the reason is wrong: early treatment can lessen the malocclusion and sometimes avoids surgery.","A positive overjet now does not settle the outcome, because Class III growth may continue for longer.","Class III growth tends to continue longer and less predictably, so passing the growth spurt does not settle it."],
+   ex: "Her molar relationship, negative overjet without a shift and cephalogram point to a skeletal Class III pattern. In Class III, jaw growth tends to continue longer and is less predictable, so treatment now can lessen the problem and may spare her surgery, but it can't promise that. The most tempting wrong answer has the right outlook but wrongly dismisses early care.",
+   why: ["Class III growth tends to continue longer than in other patterns, not to finish early.","Correct. Class III growth tends to run longer and is hard to predict, so early care cannot guarantee that surgery is avoided.","Surgery may still be needed, but the reason is wrong: early treatment can lessen the malocclusion and sometimes avoids surgery.","Class III growth is less predictable than other patterns, so no one can call surgery unlikely on that basis."],
    cue: "Class III growth may run long and is hard to predict: never promise no surgery.",
    refs: ["FGR-8","MAL-3","MAL-6","MAL-8","OSC-11"],
    ov: {"inbde":"DoD2018/CG2026"},
@@ -1394,13 +1285,13 @@ const items = [
    id: 'b-ortho-0160',
    lec: "ortho",
    type: "mcq",
-   pbox: {"patient":"Male, 44 years old","cc":"“My right cheek aches every afternoon.” (6 weeks)","hx":["Localized to cheek without spreading","Worse after tough foods; easing with rest","No trauma; takes loratadine as needed for hay fever"],"findings":["BP 122/76 mm Hg","Full opening; no swelling","Exam and radiographs exclude dental cause"]},
-   stem: "Of these questions, which would add the most to his pain history?",
-   choices: ["“Do you also get headaches or backaches?”","“Did braces ever make your jaw ache?”","“Does anyone in your family have aching jaws?”","“Which foods tend to set off your cheek ache?”"],
+   pbox: {"patient":"Male, 44 years old","cc":"“My right cheek aches every afternoon.” (6 weeks)","hx":["Localized to cheek without spreading","Worse after tough foods; better with rest","No trauma; takes loratadine as needed for hay fever"],"findings":["BP 122/76 mm Hg","Full opening; no swelling","Exam and radiographs exclude dental cause"]},
+   stem: "Which question would add the most to his pain history?",
+   choices: ["“Do other parts of you hurt, like your head or back?”","“Has your bite felt uneven since the pain began?”","“Does the ache ever travel to your ear or temple?”","“Is it worse when you chew gum or a tough steak?”"],
    answer: 0,
    fixed: false,
-   ex: "His record already covers where and when it hurts, what makes it better or worse, and whether it spreads. Other pain conditions, such as headaches or back pain, haven't been asked about, and they matter when TMD is suspected. The most tempting wrong answer returns to foods, a point the record already covers.",
-   why: ["Correct. Asking about other pain conditions is part of evaluating possible TMD, and nothing in the record covers it.","Research does not support the belief that braces cause TMD, so this answer would change little.","A relative's jaw pain says less about his ache than his own other pain conditions, which no one has asked about.","The record already shows that tough foods worsen the ache, so this adds little to what is known."],
+   ex: "His record already covers where it hurts, what makes it better or worse, and whether it spreads. Other pain conditions, such as headaches or back pain, haven't been asked about, and they matter when TMD is suspected. The most tempting wrong answer asks about his bite, but research does not support a bad bite as a cause of TMD.",
+   why: ["Correct. Asking about other pain conditions is part of evaluating possible TMD, and nothing in the record covers it.","Research does not support a bad bite as a cause of TMD, so this adds less than asking about other pain conditions.","The record already says that the pain stays in the cheek without spreading.","The record already says that tough foods make the ache worse."],
    cue: "Facial pain history: where, when, what changes it, whether it spreads, and any other pain conditions.",
    refs: ["OFP-7","TMD-2"],
    ov: {"inbde":"DoD2018/CG2026"},
@@ -1416,99 +1307,64 @@ const items = [
  },
  {
    id: 'b-ortho-0161',
-   lec: 'ortho',
-   type: 'mcq',
+   lec: "ortho",
+   type: "mcq",
    pbox: {"patient":"Male, 48 years old","cc":"“My left side near the ear hurts and feels puffy.” (3 weeks)","hx":["No recent dental procedures","Takes hydrochlorothiazide 25 mg daily","Mild discomfort when chewing"],"findings":["BP 130/80 mm Hg; temperature 37.1 °C","Left preauricular skin shows swelling, warmth, and redness","No caries, periodontal abscess, or periapical radiolucency"]},
-   stem: 'Which initial action is most appropriate?',
-   choices: ["Refer him promptly for medical evaluation of the swelling","Prescribe antibiotics and recall him in two weeks","Begin soft diet, warm compresses and jaw exercises","Obtain TMJ imaging before deciding on any referral"],
+   stem: "Which next step is most appropriate?",
+   choices: ["Refer for medical evaluation","Prescribe an oral antibiotic","Start a soft diet and exercises","Order imaging of both TMJs"],
    answer: 0,
    fixed: false,
-   ex: 'Swelling, warmth and redness are atypical for TMD and raise suspicion of another process. With persistent pain and no dental cause, the dentist should refer him for medical evaluation without assuming a particular diagnosis. Soft food and jaw exercises are the most tempting wrong answer because they are usual first steps for uncomplicated TMD.',
+   ex: "Swelling, warmth and redness are atypical for TMD and raise suspicion of another process. With persistent pain and no dental cause, the dentist should refer him for medical evaluation without assuming a particular diagnosis. Soft food and jaw exercises are the most tempting wrong answer because they are usual first steps for uncomplicated TMD.",
    why: ["Correct. Swelling, heat and redness are atypical for TMD, and persistent facial pain without a dental cause warrants medical evaluation.","No dental source or diagnosis is established, so antibiotics would treat an assumption while the cause goes unexamined.","These are initial measures for uncomplicated TMD after evaluation; swelling, heat and redness make this presentation atypical.","Imaging first assumes the joint is the source and delays medical assessment of signs that suggest other pathology."],
-   cue: 'Swelling, warmth, or redness points outside typical TMD and calls for medical workup.',
-   refs: [
-     'OFP-3',
-     'OFP-6',
-     'TMD-11',
-     'TMD-12',
-     'TMD-13'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC35',
-   fk: 'FK1',
+   cue: "Swelling, warmth, or redness points outside typical TMD and calls for medical workup.",
+   refs: ["OFP-3","OFP-6","TMD-11","TMD-12","TMD-13"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC35",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'atypical-findings',
-   sec: 'ortho-pain',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "atypical-findings",
+   sec: "ortho-pain",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
   {
-   id: 'b-ortho-0163',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 5 years old',
-     cc: '“I wonder how her back teeth will fit.” (mother, 2 weeks)',
-     hx: [
-       'Uses fluoride toothpaste',
-       'No dental pain'
-     ],
-     findings: [
-       'Complete primary dentition',
-       'In occlusion, opposing primary second molar distal surfaces align evenly bilaterally'
-     ]
-   },
-   stem: 'Which counseling statement accurately describes this bilateral finding?',
-   choices: [
-     'It is a mesial step predicting Class I molars',
-     'It is a flush plane establishing skeletal Class I',
-     'It is a distal step predicting Class II molars',
-     'It is a flush plane preceding Class I or Class II'
-   ],
-   answer: 3,
-   fixed: false,
-   ex: 'When the distal surfaces of opposing second primary molars meet evenly in occlusion, the relationship is a flush terminal plane. Longitudinal cohort observation showed that a flush plane preceded both Class I and Class II first permanent molar relationships, so neither outcome can be promised for an individual child. Calling it a flush plane that establishes skeletal Class I is tempting, yet molar alignment does not determine skeletal jaw position.',
-   why: [
-     'A mesial step places the mandibular molar distal surface anterior to its maxillary partner, whereas these surfaces sit even.',
-     'The label is correct, but primary molar occlusion does not establish skeletal class; assessing skeletal versus dental components requires records such as cephalograms when indicated.',
-     'A distal step places the mandibular molar distal surface posterior to its maxillary partner, rather than forming an even plane.',
-     'Correct. Aligned distal surfaces define a flush terminal plane, which preceded both Class I and Class II permanent first molars longitudinally.'
-   ],
-   cue: 'Flush means even; it can precede either Class I or Class II molars.',
-   refs: [
-     'DEV-3',
-     'DEV-4',
-     'FGR-3'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
-   cog: 2,
-   diff: 2,
-   concept: 'terminal-plane',
-   sec: 'ortho-development',
-   phase: 'prev',
-   added: '2026-12-26',
-   checked: null
+    id: 'b-ortho-0163',
+    lec: "ortho",
+    type: "mcq",
+    pbox: {"patient":"Female, 5 years old","cc":"“I wonder how her back teeth will fit.” (mother, 2 weeks)","hx":["No previous dental treatment","No dental pain"],"findings":["Complete primary dentition","In occlusion, the distal surfaces of the upper and lower second primary molars lie in one vertical plane on both sides"]},
+    stem: "Which describes this molar relationship and the first permanent molar relationships that may follow it?",
+    choices: ["Mesial step; Class I or Class II may follow","Flush terminal plane; Class I or Class III may follow","Mesial step; Class I or Class III may follow","Flush terminal plane; Class I or Class II may follow"],
+    answer: 3,
+    fixed: false,
+    ex: "When the distal surfaces of the second primary molars line up in occlusion, the relationship is a flush terminal plane. In a cohort followed over time, it came before both Class I and Class II first permanent molar relationships, so neither can be promised for one child. The most tempting wrong answer has the right label but expects Class III, which needs the lower molars ahead of the upper ones.",
+    why: ["In a mesial step the lower molar's distal surface sits ahead of the upper one's. Here they are even.","The label is right, but Class III needs the lower molars well ahead. In the cohort, a flush plane was followed by Class I or Class II.","The label is wrong: in a mesial step the lower molar's distal surface sits ahead of the upper one's.","Correct. Even distal surfaces are a flush terminal plane, which came before both Class I and Class II first permanent molars."],
+    cue: "Flush terminal plane: the distal surfaces line up; Class I or Class II molars can follow.",
+    refs: ["DEV-3","DEV-4","FGR-3"],
+    ov: {"inbde":"DoD2018/CG2026"},
+    cc: "CC34",
+    fk: "FK1",
+    cog: 2,
+    diff: 2,
+    concept: "terminal-plane",
+    sec: "ortho-development",
+    phase: "prev",
+    added: "2026-12-26",
+    checked: null
  },
  {
    id: 'b-ortho-0164',
    lec: "ortho",
    type: "mcq",
-   pbox: {"patient":"Male, 7 years old","cc":"“His new lower front teeth look squeezed.” (mother, 4 months)","hx":["Regular preventive visits; plays soccer","No dental pain or trauma"],"findings":["Early mixed dentition with mild mandibular incisor crowding","Both lower primary canines intact and nonmobile"]},
-   stem: "His mother asks what usually happens to this crowding by the time the permanent teeth are in. Which answer matches studies that followed children over those years?",
-   choices: ["It often lessens, though in some children it increases","It often holds steady, though in some children it eases","It often worsens, though in some children it holds steady","It often clears fully, though in some children it remains"],
+   pbox: {"patient":"Male, 7 years old","cc":"“His new lower front teeth look squeezed.” (mother, 4 months)","hx":["Regular preventive visits; plays soccer","No dental pain or trauma"],"findings":["Early mixed dentition; lower incisors crowded by about 3 mm","Both lower primary canines intact and nonmobile"]},
+   stem: "His mother asks how this crowding is likely to change over the years. Which answer do long-term studies best support?",
+   choices: ["It often eases as permanent teeth erupt, but in some children it increases","It often worsens as permanent teeth erupt, but in some children it eases","It often eases as permanent teeth erupt, and then it stays that way for life","It often worsens as permanent teeth erupt, and then it eases in adult life"],
    answer: 0,
    fixed: false,
-   ex: "Studies that followed children from the early mixed to the permanent dentition found that lower incisor crowding tended to decrease, though several children had more. So no outcome can be promised for one child, and crowding can increase again later in adult life. The most tempting wrong answer expects it to worsen, which fits the aging adult better than these years.",
-   why: ["Correct. From the early mixed to the permanent dentition, lower incisor crowding tended to decrease but sometimes increased.","Easing was the usual course over these years, not an occasional exception to a steady state.","Crowding does tend to increase in later adult life, but over these years it eased more often than it worsened.","The studies found less crowding over time, not full clearing as the usual course."],
-   cue: "Mixed-dentition lower crowding often eases by the permanent dentition but can increase, so promise neither.",
+   ex: "Studies that followed children from the early mixed to the permanent dentition found that lower incisor crowding tended to decrease, though several children had more. Crowding also increases again as the skeleton ages, so no outcome can be promised for one child. The most tempting wrong answer treats early improvement as permanent.",
+   why: ["Correct. From the early mixed to the permanent dentition, lower incisor crowding tended to decrease but sometimes increased.","This has it backward for these years: easing was the usual course, and worsening happened in some children.","The first part is right, but crowding tends to increase again as the skeleton ages, so it can't be promised to stay.","Both parts are backward: crowding tended to ease in these years and tends to increase later in adult life."],
+   cue: "Lower incisor crowding: often eases by the permanent dentition, can increase in some children, and tends to return with age.",
    refs: ["DEV-5","DEV-6"],
    ov: {"inbde":"DoD2018/CG2026"},
    cc: "CC34",
@@ -1591,97 +1447,50 @@ const items = [
  },
  {
    id: 'b-ortho-0167',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 5 years old',
-     cc: '“His chin slides to the right when biting.” (mother, 2 months)',
-     hx: [
-       'Regular preventive visits; no trauma',
-       'Father asks whether care must wait until age seven'
-     ],
-     findings: [
-       'Primary dentition with no caries',
-       'Right posterior crossbite',
-       'Midline shifts rightward from initial contact into habitual occlusion'
-     ]
-   },
-   stem: 'How should the dentist apply the American Association of Orthodontists (AAO) age-seven guidance?',
-   choices: ["Delay his referral until he has turned seven","Manage or refer him now for the shift in his bite","Start widening the right side of his upper arch","Reassure, since primary-tooth shifts tend to self-correct"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 5 years old","cc":"“His chin slides to the right when biting.” (mother, 2 months)","hx":["Regular preventive visits; no trauma","No previous orthodontic evaluation"],"findings":["Primary dentition with no caries","Right posterior crossbite","Midline shifts rightward from initial contact into habitual occlusion"]},
+   stem: "His mother has read that the AAO encourages an orthodontic visit by age seven. Which next step is most appropriate?",
+   choices: ["Schedule his first orthodontic visit for age seven","Refer him now for treatment of the functional shift","Start widening the right side of his upper arch","Recheck his bite once his first molars have erupted"],
    answer: 1,
    fixed: false,
-   ex: 'The AAO\'s visit by age seven is a screening target, not a minimum age or a treatment deadline. His midline shift into a right crossbite indicates a functional shift, which the AAPD favors correcting promptly, so the dentist should manage or refer him now. The most tempting wrong answer reads the target as a reason to wait.',
-   why: ["By age seven is a screening target, not a minimum age; a problem present now need not wait for a birthday.","Correct. Abnormalities are managed or referred by complexity and scope, and AAPD supports correcting a functional shift without delay.","A one-sided crossbite can conceal involvement of both sides, so treating the right side alone is premature.","AAPD guidance supports correcting a functional shift early rather than waiting for it to resolve."],
-   cue: 'AAO says by seven, not wait until seven; functional shifts call for prompt attention.',
-   refs: [
-     'OSC-1',
-     'OSC-2',
-     'OSC-9',
-     'OSC-10'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "His midline shift into a right crossbite is a functional shift, which the AAPD favors correcting as soon as possible, so he is referred now unless the dentist treats it. The American Association of Orthodontists (AAO) encourages a visit by age seven, but that is a screening target, not a minimum age. The most tempting wrong answer reads the target as a reason to wait.",
+   why: ["By age seven is a screening target, not a minimum age. A problem present now need not wait for a birthday.","Correct. The AAPD supports correcting a functional shift without delay, by treating or referring according to the dentist's scope.","A one-sided crossbite with a shift often involves both sides, so widening only the right side is premature.","A functional shift is corrected early rather than watched until more teeth erupt."],
+   cue: "AAO says by seven, not wait until seven; functional shifts call for prompt attention.",
+   refs: ["OSC-1","OSC-2","OSC-9","OSC-10"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'evaluation-timing',
-   sec: 'ortho-screen',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "evaluation-timing",
+   sec: "ortho-screen",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0168',
-   lec: 'ortho',
-   type: 'mcq',
-   fmt: 'not',
-   pbox: {
-     patient: 'Male, 6 years old',
-     cc: '“His upper right back tooth seems slow coming in.” (4 months)',
-     hx: [
-       'No pain or gingival swelling',
-       'Routine fluoride visits'
-     ],
-     findings: [
-       'Tooth 14 erupted normally; tooth 3 unerupted',
-       'Bitewing shows tooth 3 tipped mesially under distal contour of tooth A',
-       'Minimal resorption on tooth A'
-     ]
-   },
-   stem: 'Which statement is NOT accurate regarding this presentation?',
-   choices: [
-     'A bitewing or panoramic radiograph can confirm the diagnosis',
-     'Unilateral locking favors persistence over bilateral cases',
-     'The molar is caught along a mesioangular eruption path',
-     'Spontaneous self-correction can occur in some affected molars'
-   ],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 6 years old","cc":"“His upper right back tooth seems slow coming in.” (4 months)","hx":["No pain or gingival swelling","Routine fluoride visits"],"findings":["Tooth 3 unerupted","Bitewing shows tooth 3 tipped mesially under distal contour of tooth A"]},
+   stem: "Some molars like tooth 3 free themselves. Which feature is linked to staying trapped?",
+   choices: ["Little resorption of the primary molar","The same problem on both sides","Only slight impaction of the molar","Discovery in the early mixed dentition"],
    answer: 1,
    fixed: false,
-   ex: 'Ectopic eruption of a permanent first molar occurs when a mesioangular path traps it under the distal crown contour of the primary second molar, and a bitewing or panoramic radiograph can confirm it. Some cases self-correct, whereas greater impaction, increased primary root resorption, and bilateral occurrence are positively associated with persistence. Claiming unilateral locking favors persistence reverses that risk factor, while spontaneous self-correction is tempting to reject when seeing a molar trapped beneath tooth A.',
-   why: [
-     'Bitewing or panoramic radiographs can establish ectopic eruption of permanent first molars in early mixed dentition.',
-     'Correct. Bilateral involvement, not unilateral locking, is associated with persistent ectopic eruption along with deeper impaction and greater primary root resorption.',
-     'The abnormal mesioangular eruption path drives entrapment beneath the distal prominence of tooth A.',
-     'Some ectopic permanent first molars free themselves spontaneously without early intervention.'
-   ],
-   cue: 'Mesioangular lock under the primary second molar: bitewing or pano confirms; bilateral, deep, and resorbed resist release.',
-   refs: [
-     'OSC-6',
-     'OSC-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "This is ectopic eruption: a mesially angled first permanent molar is caught under the distal contour of the second primary molar. Some free themselves, but deeper impaction, more resorption of the primary tooth and involvement of both sides are linked to staying trapped and may call for early treatment. The most tempting wrong answer is discovery in the early mixed dentition, which is simply when this is usually found.",
+   why: ["It is more resorption of the primary tooth, not less, that is linked to staying trapped.","Correct. Bilateral occurrence is linked to persistence, as are deeper impaction and more resorption of the primary tooth.","It is deeper impaction, not slight impaction, that is linked to staying trapped.","That is when ectopic first molars are usually seen on radiographs. It isn't one of the features linked to persistence."],
+   cue: "Ectopic first molar: both sides, deep, or more resorption of the primary molar means less likely to free itself.",
+   refs: ["OSC-6","OSC-7"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'ectopic-first-molar',
-   sec: 'ortho-screen',
-   phase: 'dx',
-   added: '2026-12-26',
+   concept: "ectopic-first-molar",
+   sec: "ortho-screen",
+   phase: "dx",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -1756,82 +1565,50 @@ const items = [
  },
  {
    id: 'b-ortho-0171',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 14 years old',
-     cc: '"A tiny rubber piece came off my front brace." (1 day)',
-     hx: [
-       'Conventional ligated fixed braces',
-       'Plays soccer with a mouthguard'
-     ],
-     findings: [
-       'Bracket on tooth 11 remains bonded to enamel',
-       'Archwire spans teeth 10 through 12',
-       'Elastic module missing from tooth 11'
-     ]
-   },
-   stem: 'Which function is directly lost at tooth 11 because of the missing piece?',
-   choices: [
-     'Gluing the metal bracket onto enamel',
-     'Providing an attachment on the tooth',
-     'Supplying aligning force across the arch',
-     'Tying the archwire to the bracket'
-   ],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 14 years old","cc":"\"A tiny rubber piece came off my front brace.\" (1 day)","hx":["Conventional ligated fixed braces","Plays soccer with a mouthguard"],"findings":["Small elastic module missing from the bracket on tooth 11","Rest of the appliance intact; no pain or tooth mobility"]},
+   stem: "Which function is directly lost at tooth 11 because of the missing piece?",
+   choices: ["Cushioning the bracket from biting forces","Pulling the tooth toward the one beside it","Supplying the main force that moves the tooth","Tying the archwire to the bracket"],
    answer: 3,
    fixed: false,
-   ex: 'In conventional ligated braces, small elastic modules hold the wire inside each bracket slot. Because the bracket remains bonded and the wire still runs across adjacent teeth, the lost function is securing the wire at tooth 11. Selecting aligning force confuses the passive elastic tie with the archwire that delivers pressure.',
-   why: [
-     'Bonding adhesive fastens the bracket to enamel; the finding confirms the bracket is still firmly attached.',
-     'The metal bracket itself serves as the attachment on tooth 11 and remains intact on the enamel.',
-     'The archwire connects the brackets and supplies the aligning pressure, not the individual elastic module.',
-     'Correct. In conventional ligated appliances, each elastic module ties the archwire to its bracket.'
-   ],
-   cue: 'Adhesive bonds, bracket attaches, wire pushes, elastic tie secures.',
-   refs: [
-     'OAP-1'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "In conventional ligated braces, a small elastic module ties the archwire to each bracket. The wire supplies the pressure that moves the teeth, so without the module that pressure isn't passed on well to tooth 11. The most tempting wrong answer credits the module with the main force, which comes from the wire.",
+   why: ["A module isn't a cushion. It holds the wire to the bracket.","Pulling teeth together is the job of a connected elastic chain, not of a single module on one bracket.","The archwire supplies the pressure that moves the teeth. The module only holds it to the bracket.","Correct. In conventional ligated appliances, each elastic module ties the archwire to its bracket."],
+   cue: "Glue bonds, bracket attaches, wire moves, module ties.",
+   refs: ["OAP-1"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 2,
    diff: 1,
-   concept: 'fixed-appliance-parts',
-   sec: 'ortho-movement',
-   phase: 'tx',
-   added: '2026-12-26',
+   concept: "fixed-appliance-parts",
+   sec: "ortho-movement",
+   phase: "tx",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0172',
-   lec: 'ortho',
-   type: 'mcq',
-   fmt: 'except',
-   stem: 'Each of the following statements reflects accurate patient counseling for active fixed orthodontic care and post-treatment retention EXCEPT one. Which is the EXCEPTION?',
-   choices: ["A retainer helps resist drift toward the old tooth positions","Daily cleaning between teeth under braces helps limit decay","Retainer wear can usually stop after a few months of alignment","Root resorption is a possible complication of tooth movement"],
+   lec: "ortho",
+   type: "mcq",
+   fmt: "except",
+   stem: "A patient is about to start fixed orthodontic treatment. Each of the following points is accurate counseling EXCEPT one. Which is the EXCEPTION?",
+   choices: ["Teeth can drift back once treatment ends","Roots can shorten as the teeth are moved","Straighter teeth lower the later risk of TMD","Fluoride toothpaste is needed throughout"],
    answer: 2,
    fixed: false,
-   ex: 'A retainer resists relapse after active treatment, and how long to wear it follows the orthodontist\'s instructions rather than a universal schedule, so saying it can usually stop after a few months is wrong. Daily cleaning helps limit decay, and root resorption is a possible complication of tooth movement. The root resorption statement is the most tempting wrong pick because it sounds alarming, yet it is accurate.',
-   why: ["Accurate: after active treatment a retainer resists relapse toward the earlier positions.","Accurate: daily interdental cleaning with fluoride toothpaste, plus limiting sugars, lowers decay risk.","Correct. This is not accurate: there is no universal schedule, and wear follows the orthodontist's instructions.","Accurate: roots can be resorbed during tooth movement, and poorly regulated inflammation can contribute."],
-   cue: 'Clean under wires, watch inflammation, and follow individualized retainer orders.',
-   refs: [
-     'OAP-2',
-     'OAP-3',
-     'OTM-11'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC34',
-   fk: 'FK1',
+   ex: "Research does not support a bad bite as a cause of temporomandibular disorders (TMD), so straightening teeth can't be offered as a way to prevent them. Teeth can drift back, which is why a retainer follows, and fluoride toothpaste with daily cleaning between the teeth lowers decay risk. The most tempting wrong pick is root shortening, which sounds alarming but is a real complication of tooth movement.",
+   why: ["Accurate: teeth tend to move back, so a retainer is worn for as long as the orthodontist advises.","Accurate: root resorption is a possible complication, and poorly regulated inflammation can contribute.","Correct. This is not accurate: research does not support a bad bite as a cause of TMD, so TMD prevention can't be offered.","Accurate: fluoride toothpaste and daily cleaning under the wire lower the risk of decay around the brackets."],
+   cue: "Before braces, explain relapse, root resorption and decay. Don't offer TMD prevention.",
+   refs: ["OAP-2","OAP-3","OTM-11","TMD-2"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC34",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'active-care-and-retention',
-   sec: 'ortho-movement',
-   phase: 'prev',
-   added: '2026-12-26',
+   concept: "active-care-and-retention",
+   sec: "ortho-movement",
+   phase: "prev",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -2064,92 +1841,50 @@ const items = [
  },
  {
    id: 'b-ortho-0178',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 9 years old',
-     cc: '"He has no jaw pain, so does he really need joint checks?" (1 month, parent)',
-     hx: [
-       'Juvenile idiopathic arthritis diagnosed age 6',
-       'No history of jaw injury'
-     ],
-     findings: [
-       'Full painless mouth opening',
-       'No joint sounds or bite change',
-       'Prior panoramic radiograph unremarkable'
-     ]
-   },
-   stem: 'Which reply to the parent\'s question best reflects AAPD guidance?',
-   choices: ["“Yes: damage can be silent, and contrast MRI can reveal it.”","“Yes: damage can be silent, and a panoramic radiograph can rule it out.”","“Not yet: joint damage hurts early, so imaging can await pain.”","“Not yet: full, painless opening shows the joints are spared.”"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 9 years old","cc":"\"He has no jaw pain, so does he really need joint checks?\" (1 month, parent)","hx":["Juvenile idiopathic arthritis diagnosed age 6","No history of jaw injury"],"findings":["Full painless mouth opening","No joint sounds or bite change"]},
+   stem: "Which reply to the parent's question best reflects AAPD guidance?",
+   choices: ["“Yes: damage can be silent, and contrast MRI is the reference study.”","“Yes: damage can be silent, and a panoramic image is the reference study.”","“Not yet: imaging is advised once he has pain or his bite changes.”","“Not yet: imaging is advised once his mouth opening is limited.”"],
    answer: 0,
    fixed: false,
-   ex: 'Juvenile idiopathic arthritis can damage the TMJs without causing pain, so a comfortable, full opening is not reassurance. For AAPD, MRI with contrast is the reference study for TMJ involvement, including active inflammation. The most tempting wrong answer relies on a panoramic radiograph, which cannot exclude degeneration.',
+   ex: "Juvenile idiopathic arthritis can damage the TMJs without causing pain, so a comfortable, full opening is not reassurance. For the AAPD, MRI with contrast is the reference study for TMJ involvement, including active inflammation. The most tempting wrong answer relies on a panoramic radiograph, which cannot exclude degeneration.",
    why: ["Correct. In juvenile idiopathic arthritis joint degeneration can occur without pain, and contrast-enhanced MRI is the reference study.","The first part is true, but panoramic imaging shows only gross bony change and cannot exclude degeneration.","Degeneration can occur without pain in juvenile idiopathic arthritis, so waiting for symptoms can miss it.","A full, painless opening does not exclude involvement, because joint damage in this condition can be silent."],
-   cue: 'In JIA, quiet joints can still be inflamed; contrast MRI shows activity.',
-   refs: [
-     'TMD-3',
-     'TMD-8',
-     'TMD-10'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC35',
-   fk: 'FK1',
+   cue: "In JIA, quiet joints can still be inflamed; contrast MRI shows activity.",
+   refs: ["TMD-3","TMD-8","TMD-10"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC35",
+   fk: "FK1",
    cog: 3,
    diff: 3,
-   concept: 'jia-imaging',
-   sec: 'ortho-tmd',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "jia-imaging",
+   sec: "ortho-tmd",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-ortho-0179',
-   lec: 'ortho',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 63 years old',
-     cc: '"Sharp electric jolts strike my left cheek several times daily." (3 weeks)',
-     hx: [
-       'Seasonal allergies',
-       'Crown on tooth 14 placed five years ago',
-       'No identifiable trigger'
-     ],
-     findings: [
-       'Attacks last 30 seconds and do not change with chewing',
-       'Reduced light-touch sensation over left chin',
-       'Unfamiliar dull ache on temporalis palpation',
-       'No dental cause found'
-     ]
-   },
-   stem: 'Which interpretation of these findings is most accurate?',
-   choices: ["The temporalis tenderness is enough to diagnose myalgia","The absent trigger points away from trigeminal neuralgia","The brief shocks are enough to diagnose trigeminal neuralgia","The chin sensory loss points toward another underlying pathology"],
+   lec: "ortho",
+   type: "mcq",
+   pbox: {"patient":"Male, 63 years old","cc":"\"Sharp electric jolts strike my left cheek several times daily.\" (3 weeks)","hx":["Seasonal allergies","Crown on tooth 14 placed five years ago","Light touch to the left cheek sometimes sets off a jolt"],"findings":["Attacks last 30 seconds and do not change with chewing","Reduced light-touch sensation over left chin","Unfamiliar dull ache on temporalis palpation","No dental cause found"]},
+   stem: "Trigeminal neuralgia is being considered. Which finding most raises suspicion of another underlying disease?",
+   choices: ["Jolts that last about 30 seconds","Jolts set off by light touch","Ache on pressing the temporalis","Reduced touch over the chin"],
    answer: 3,
    fixed: false,
-   ex: 'Reduced light-touch sensation is a sensory deficit that raises suspicion of other pathology and, with frequent facial pain and no dental cause, warrants medical evaluation. The temporalis ache does not meet adult DC/TMD criteria, and a missing trigger does not exclude neuralgia. The most tempting wrong answer stops at the shock-like pattern.',
-   why: ["The ache is unfamiliar and unchanged by chewing, so it does not meet adult DC/TMD pain criteria.","Some trigeminal neuralgia attacks have no obvious trigger.","Brief one-sided shocks make neuralgia worth considering, but the pattern does not settle it, especially with sensory loss.","Correct. A sensory deficit raises suspicion of other pathology, so it needs investigation along with the frequent facial pain."],
-   cue: 'Sensory loss flags non-TMD pathology; no trigger never rules out neuralgia.',
-   refs: [
-     'OFP-3',
-     'OFP-4',
-     'OFP-5',
-     'OFP-6',
-     'OFP-7',
-     'TMD-4',
-     'TMD-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC35',
-   fk: 'FK1',
+   ex: "Shock-like jolts on one side that last seconds and follow light touch fit the usual picture of trigeminal neuralgia. Loss of sensation does not: a sensory deficit raises suspicion of other pathology and, with frequent facial pain and no dental cause, calls for medical evaluation. The most tempting wrong answer is the temporalis ache, but it is unfamiliar to him and unrelated to chewing, so it explains little.",
+   why: ["Neuralgia attacks usually last from a few seconds to about 2 minutes, so 30 seconds fits.","Light touch, washing, eating and toothbrushing are common triggers of neuralgia attacks.","The ache is not his familiar pain and chewing doesn't change it, so it doesn't meet adult DC/TMD pain criteria or point to another disease.","Correct. A sensory deficit raises suspicion of other pathology, so it needs investigation along with the facial pain."],
+   cue: "Jolts plus numbness: look for another cause.",
+   refs: ["OFP-3","OFP-4","OFP-5","OFP-6","OFP-7","TMD-4","TMD-6"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC35",
+   fk: "FK1",
    cog: 3,
    diff: 3,
-   concept: 'shock-like-pain',
-   sec: 'ortho-pain',
-   phase: 'dx',
-   added: '2026-12-26',
+   concept: "shock-like-pain",
+   sec: "ortho-pain",
+   phase: "dx",
+   added: "2026-12-26",
    checked: null
  },
 ];

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The patient box is not needed: the stem asks for a population figure that can be answered without reading it. The chief complaint asks about this patient's own chance, while the key is the average for all patients with Sjogren disease; her lack of parotid swelling is a lower-risk finding that the item never mentions.",
+        "suggestion": "Either drop the box and keep a one-line recall item, or add a sentence to the explanation: 5% is the average for all patients, and persistent parotid enlargement (absent here) is a warning sign of higher risk."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'3 weeks after antifungal treatment' can mean 3 weeks after starting or 3 weeks after finishing the course, and the box does not say the course was completed. A careful student could wonder whether treatment was inadequate. The key is unaffected because no option offers a longer or different antifungal course.",
+        "suggestion": "Write 'Now, after a completed 3-week course of antifungal treatment: a uniform white plaque remains'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why B say suspicious lesions are biopsied when recognized, yet the box shows a 3-month red-and-white plaque in a smoker treated with antifungals first and not biopsied at the first visit. OBR-2 treats red-and-white lesions as suspicious from the start, so a student may ask why the biopsy was not already done.",
+        "suggestion": "Add a short clause to the explanation: a brief antifungal course can come first when Candida is confirmed, but it must not replace or long delay the biopsy."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Evenly white' describes color only and does not exclude a verrucous or multifocal lesion. Proliferative verrucous leukoplakia often involves the gingiva and has a very high transformation rate, which gives option A a thin defense.",
+        "suggestion": "Write 'A solitary, homogeneous leukoplakia shows no dysplasia on biopsy.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The 12.71% and RR 2.09 are pooled over all leukoplakias, not those without dysplasia as in the stem, and the explanation gives the RR without a comparator. The quoted record also has no figures for gingiva, buccal mucosa or palate, so whys A, C and D rest on the tongue ranking first. This is enough to support the key.",
+        "suggestion": "Say 'about twice the risk of other sites' if the source supports that comparator, and note that the figures cover leukoplakia overall."
+      }
+    ]
+  }
+]

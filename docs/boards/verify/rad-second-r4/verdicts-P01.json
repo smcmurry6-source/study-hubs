@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option A is the only hedged choice ('for now', 'may be'); B, C and D each state a settled reason. It is also slightly the longest. A test-wise student may lean to A on tone, although the options are otherwise parallel and the content still has to be weighed.",
+        "suggestion": "Drop 'for now' from A, or hedge a distractor's reason too, e.g. D: 'Tooth 3 can be restored now, since the shadow may be an early lesion'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for D gives only the false-positive reason. The equally strong reason is that the shadow is confined to enamel, so even a true lesion with no shown cavitation would be managed nonrestoratively (NRT-4). The explanation says this, but D's why line does not.",
+        "suggestion": "Add to D's why: 'Even a real enamel lesion that hasn't cavitated can be managed without a filling.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Watched' (A) and 'followed with the clinical findings' (A's why) never say what following involves. If the shadow is a real noncavitated approximal lesion, NRT-4 suggests 5% sodium fluoride varnish first, so a reader could take away observation alone. The explanation also doesn't say how to resolve the overlapped 13/14 contact.",
+        "suggestion": "Add a short sentence to the explanation: recheck tooth 3 at an interval set by his risk, with fluoride varnish if a noncavitated lesion is suspected, and retake the 13/14 view with corrected horizontal angulation if that contact needs to be read."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'Low prevalence plus a faint shadow: think false positive' is firmer than the key ('may be a false positive') and the cited fact (a risk of overtreatment). It could teach students to dismiss the shadow.",
+        "suggestion": "Reword: 'Low prevalence plus a faint shadow: could be a false positive, so follow it, don't fill it. Never clear an overlapped contact.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'(2 years)' after the chief complaint 'Just here for a checkup.' is unclear: it could be the time since his last visit or the duration of a complaint he doesn't have. The answer doesn't depend on it.",
+        "suggestion": "Remove it from the chief complaint and put 'Last dental visit 2 years ago' in the history."
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says only \"He asks for pills\". With a chief complaint of pain, that could mean pain pills. The options (amoxicillin in A, clearing the infection in B) make antibiotics clear, so the key is not in doubt, but the stem should not depend on the options.",
+        "suggestion": "Change the stem to \"He asks for antibiotic pills instead of having tooth 14 treated.\""
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why lines for A and C say resistance and waiting time are \"not the reason\" or \"not the issue\" but never say the statements themselves are false. A student could leave believing that most of these bacteria resist amoxicillin, or that oral antibiotics need days to reach useful tissue levels (oral amoxicillin peaks within hours).",
+        "suggestion": "Add a short correction to each, with a supporting fact record: A, these bacteria are not usually resistant to amoxicillin; C, oral amoxicillin reaches its peak blood level within hours, not days."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests why an oral drug cannot reach its target (drug distribution), which is pharmacology as much as microbiology, but FK7 is the only foundation tag.",
+        "suggestion": "Consider adding FK8 (pharmacology) as a secondary foundation tag."
+      }
+    ]
+  }
+]

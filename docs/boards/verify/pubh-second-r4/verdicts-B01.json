@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B says 'at a given cutoff', but two different assays may be measured on different scales, so there may be no single shared cutoff. The key still holds under either reading (one shared value, or each assay's own cutoff).",
+        "suggestion": "Reword B to 'Both assays have the same sensitivity at their chosen cutoffs' and match the wording in the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Options C and D are supported only if 0.84 is taken at face value: no confidence interval or sample size is given, and SCR-10's own conditions say comparing AUCs needs a statistical test. A careful student could argue that D (better than chance) or C (equal discrimination) is not established. B remains the best answer because it does not follow even when the AUCs are exactly known.",
+        "suggestion": "Optional: add a qualifier to the stem, such as 'Taking these values as exact, which statement is NOT supported by that finding?'"
+      }
+    ]
+  }
+]

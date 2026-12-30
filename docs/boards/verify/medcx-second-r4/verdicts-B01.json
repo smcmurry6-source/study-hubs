@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option A is the only hedged choice (\"case by case\", \"no one count settles\"), while B, C and D each state a flat rule (\"ruled out\", \"predicts\", \"skip\"). A test-wise student can lean toward A on tone. D is also the weakest distractor, since skipping precautions at a platelet count of 42,000/µL looks unsafe on its face. B and C are common real-world beliefs and still need content knowledge to reject, so the item works.",
+        "suggestion": "Optional: soften D to something a clinician might say, e.g. \"Use routine technique alone, as cirrhosis rebalances his clotting\"."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation's advice to \"consider a hospital or oral surgery setting\" and plan \"close follow-up\" is sound, but none of the cited facts (LIV-1, LIV-2, LIV-3) states it.",
+        "suggestion": "Keep the advice and add a supporting fact if one is on file, or leave it as clinical judgment."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "\"Physician's written guidance on file: BP limit 170/98\" does not say what the limit is for. The key depends on it being a limit for dental treatment, not, say, a threshold for calling the physician. The stem and options make the intent clear, but the box could state it. The unit is also missing here, though it is given for the other readings.",
+        "suggestion": "Reword to \"Physician's written guidance on file: dental care acceptable up to 170/98 mm Hg\"."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The \"(3 weeks)\" after \"Here for my crown prep.\" has no clear meaning, because a planned visit has no symptom duration.",
+        "suggestion": "Drop the duration, or replace it with something meaningful such as \"(scheduled visit)\"."
+      }
+    ]
+  }
+]

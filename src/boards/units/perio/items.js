@@ -1975,94 +1975,52 @@ const items = [
  },
  {
    id: 'b-perio-0191',
-   lec: 'perio',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 58 years old',
-     cc: '"Food packs under my implant crown and bleeds." (3 months)',
-     hx: [
-       'Screw-retained implant crown at site 19 (3 years old)',
-       'Hypertension; losartan 50 mg daily',
-       'No known drug allergies; nonsmoker'
-     ],
-     findings: [
-       'BP 128/80',
-       'Implant 19: 6 mm PD, bleeding at 3 sites, 2 mm bone loss',
-       'Overcontoured crown blocks brush and submarginal instrument access; screw accessible'
-     ]
-   },
-   stem: 'Per the 2023 EFP guideline, how should the crown be managed during nonsurgical therapy?',
-   choices: ["Keep the crown and add a local antimicrobial","Remove or modify the crown as part of this step","Keep the crown and use submarginal air polishing","Remake the crown after the nonsurgical reevaluation"],
+   lec: "perio",
+   type: "mcq",
+   pbox: {"patient":"Male, 58 years old","cc":"\"Food packs under my implant crown and bleeds.\" (3 months)","hx":["Screw-retained implant crown at site 19 (3 years old)","Hypertension; losartan 50 mg daily","No known drug allergies; nonsmoker"],"findings":["BP 128/80","Implant 19: 6 mm PD, bleeding at 3 sites, 2 mm bone loss","Crown has a wide, convex contour; an interdental brush reaches only the distal side"]},
+   stem: "Per the 2023 EFP guideline, how should the crown be managed during nonsurgical therapy?",
+   choices: ["Take the crown off only if surgery is needed later","Remove or modify the crown as part of this step","Keep the crown and add submarginal air polishing","Remake the crown after the reevaluation visit"],
    answer: 1,
    fixed: false,
-   ex: 'The 2023 EFP S3 nonsurgical step for peri-implantitis includes cleaning, removing or modifying the prosthesis whenever needed and feasible, along with instrumentation above and below the margin. This screw-retained crown blocks access and can be retrieved, so it should be removed or modified now. The most tempting wrong answer keeps the crown and tries to work around it.',
-   why: ["An antimicrobial does not change the contour that keeps the brush and instruments from reaching the implant.","Correct. This step includes removing or modifying a prosthesis when needed and feasible, and the screw-retained crown blocks access.","Air polishing under the margin still leaves the overcontoured crown blocking brushing and instrument access.","Prosthesis problems are handled during the nonsurgical step rather than put off until after reevaluation."],
-   cue: 'Crown blocks access and can come off: remove or modify it in the nonsurgical step.',
-   refs: [
-     'PI-3',
-     'PI-8',
-     'PI-9'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC22',
-   cc2: [
-     'CC36'
-   ],
-   fk: 'FK5',
+   ex: "The 2023 EFP S3 nonsurgical step for peri-implantitis includes cleaning, removing or modifying the prosthesis whenever needed and feasible, along with instrumentation above and below the margin. This crown's contour keeps the brush out, and a screw-retained crown can be retrieved, so it is removed or modified now. The most tempting wrong answer saves crown removal for surgery, but the prosthesis is dealt with in the nonsurgical step.",
+   why: ["Prosthesis cleaning, removal or modification belongs to the nonsurgical step, whether or not surgery follows.","Correct. This step includes removing or modifying a prosthesis when needed and feasible, and this crown keeps the brush from reaching the implant.","Air polishing under the margin still leaves a contour that he can't clean around at home.","Prosthesis problems are handled during the nonsurgical step rather than put off until after reevaluation."],
+   cue: "Crown blocks access and can come off: remove or modify it in the nonsurgical step.",
+   refs: ["PI-3","PI-8","PI-9"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC22",
+   cc2: ["CC36"],
+   fk: "FK5",
    cog: 2,
    diff: 2,
-   concept: 'peri-implant-prosthesis-access',
-   sec: 'perio-peri-implant',
-   phase: 'tx',
-   added: '2026-12-26',
+   concept: "peri-implant-prosthesis-access",
+   sec: "perio-peri-implant",
+   phase: "tx",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-perio-0192',
-   lec: 'perio',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 65 years old',
-     cc: `"I'm back to recheck my upper right implant." (10 weeks)`,
-     hx: [
-       'Implant crown at site 3 placed 4 years ago',
-       'Nonsurgical peri-implantitis therapy completed 10 weeks ago',
-       'Hypothyroidism; levothyroxine 75 mcg daily; nonsmoker'
-     ],
-     findings: [
-       'Heavy generalized plaque; poor self-performed oral hygiene',
-       'Implant 3: 6 mm probing depth; bleeding at 3 sites',
-       'No crown mobility; prior 2 mm bone loss unchanged'
-     ]
-   },
-   stem: 'Per EFP S3 guidance, what is the most appropriate next step for implant 3?',
-   choices: ["Perform flap surgery now and start hygiene instruction that week","Improve oral hygiene and then reevaluate before considering surgery","Add systemic antibiotics to debridement, then reevaluate","Start 3-month supportive care and drop further active treatment"],
+   lec: "perio",
+   type: "mcq",
+   pbox: {"patient":"Female, 65 years old","cc":"\"I'm back to recheck my upper right implant.\" (10 weeks)","hx":["Implant crown at site 3 placed 4 years ago","Nonsurgical peri-implantitis therapy completed 10 weeks ago","Hypothyroidism; levothyroxine 75 mcg daily; nonsmoker"],"findings":["Plaque on most tooth surfaces and around implant 3; she does not clean between her teeth","Implant 3: 6 mm probing depth; bleeding at 3 sites","No crown mobility; prior 2 mm bone loss unchanged"]},
+   stem: "Per EFP S3 guidance, what is the most appropriate next step for implant 3?",
+   choices: ["Perform access flap surgery at implant 3 now","Improve her home care, then reevaluate for surgery","Add a systemic antibiotic and repeat debridement","Begin supportive implant care every 3 months"],
    answer: 1,
    fixed: false,
-   ex: 'Implant 3 misses the nonsurgical endpoints (depth no greater than 5 mm and bleeding at no more than one point), which would point toward surgery. However, EFP S3 guidance withholds periodontal and implant surgery from patients who do not achieve and maintain adequate self-performed oral hygiene. The most tempting wrong answer operates now while hygiene instruction is only starting.',
-   why: ["The missed endpoints point toward surgery, but adequate hygiene has to be achieved and maintained first, not merely started.","Correct. Surgery is not performed until adequate self-performed oral hygiene is achieved and maintained, so hygiene comes first.","Antibiotics do not satisfy the hygiene prerequisite, which is what stands in the way of the surgical step.","A 6 mm depth with bleeding at 3 sites is unresolved disease, so further treatment should not be closed off."],
-   cue: 'Missed peri-implant endpoints plus poor hygiene: fix hygiene before surgery.',
-   refs: [
-     'PI-3',
-     'PI-10',
-     'PT-10'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC22',
-   cc2: [
-     'CC37'
-   ],
-   fk: 'FK5',
+   ex: "Implant 3 misses the nonsurgical endpoints (depth no greater than 5 mm and bleeding at no more than one point), which would point toward surgery. However, EFP S3 guidance withholds periodontal and implant surgery from patients who do not achieve and maintain adequate self-performed oral hygiene. The most tempting wrong answer goes straight to surgery because the endpoints were missed.",
+   why: ["The missed endpoints point toward surgery, but adequate hygiene has to be achieved and maintained first.","Correct. Surgery is not performed until adequate self-performed oral hygiene is achieved and maintained, so hygiene comes first.","Antibiotics do not satisfy the hygiene prerequisite, which is what stands in the way of the surgical step.","A 6 mm depth with bleeding at 3 sites is unresolved disease, so further treatment should not be closed off."],
+   cue: "Missed peri-implant endpoints plus poor hygiene: fix hygiene before surgery.",
+   refs: ["PI-3","PI-10","PT-10"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC22",
+   cc2: ["CC37"],
+   fk: "FK5",
    cog: 3,
    diff: 3,
-   concept: 'peri-implant-surgical-endpoints',
-   sec: 'perio-peri-implant',
-   phase: 'fu',
-   added: '2026-12-26',
+   concept: "peri-implant-surgical-endpoints",
+   sec: "perio-peri-implant",
+   phase: "fu",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -2117,30 +2075,26 @@ const items = [
  },
  {
    id: 'b-perio-0194',
-   lec: 'perio',
-   type: 'mcq',
-   pbox: {"patient":"Female, 41 years old","cc":"\"Lower front teeth feel sensitive.\" (3 months)","hx":["Impacted tooth 32 extracted (2024)","No medications; no allergies; nonsmoker"],"findings":["No interdental CAL","Tooth 6 facial: CAL 3 mm, PD 2 mm","Tooth 8 labial: CAL 7 mm, vertical root fracture","Tooth 11 facial: 3 mm recession, PD 1 mm, toothbrush trauma","Tooth 22 facial: CAL 4 mm, PD 4 mm","Tooth 27 facial: CAL 3 mm, PD 4 mm","Tooth 31 distal: CAL 4 mm, PD 5 mm"]},
-   stem: 'Which pair of sites satisfies the 2017 periodontitis case definition?',
+   lec: "perio",
+   type: "mcq",
+   pbox: {"patient":"Female, 41 years old","cc":"\"Lower front teeth feel sensitive.\" (3 months)","hx":["Impacted tooth 32 extracted (2024)","No medications; no allergies; nonsmoker"],"findings":["No interdental CAL except at tooth 31 distal","Tooth 6 facial: CAL 3 mm, PD 2 mm","Tooth 8 labial: CAL 7 mm, vertical root fracture","Tooth 11 facial: 3 mm recession, PD 1 mm, toothbrush trauma","Tooth 22 facial: CAL 4 mm, PD 4 mm","Tooth 27 facial: CAL 3 mm, PD 4 mm","Tooth 31 distal: CAL 4 mm, PD 5 mm"]},
+   stem: "Which pair of sites satisfies the 2017 periodontitis case definition?",
    choices: ["Tooth 6 facial and tooth 22 facial","Tooth 27 facial and tooth 31 distal","Tooth 22 facial and tooth 27 facial","Tooth 6 facial and tooth 31 distal"],
    answer: 2,
    fixed: false,
-   ex: 'With no interdental CAL, a case needs buccal or oral attachment loss of at least 3 mm, plus pocketing over 3 mm, at two or more teeth, not explained by a non-periodontal cause. Teeth 22 and 27 qualify. The most tempting wrong answer uses tooth 6, whose attachment loss is large enough but whose 2 mm probing depth is not.',
+   ex: "The only interdental loss, distal to tooth 31, is explained by the extraction of tooth 32. So a case needs buccal or oral attachment loss of at least 3 mm, plus pocketing over 3 mm, at two or more teeth, not explained by a non-periodontal cause. Teeth 22 and 27 qualify. The most tempting wrong answer uses tooth 6, whose attachment loss is large enough but whose 2 mm probing depth is not.",
    why: ["Tooth 6 has 3 mm of CAL but only a 2 mm probing depth, so this pair supplies just one qualifying tooth.","The tooth 31 loss does not count, because loss distal to a second molar after third-molar extraction is non-periodontal.","Correct. Each facial site has CAL of at least 3 mm with pocketing over 3 mm and no non-periodontal explanation.","Tooth 6 lacks pocketing over 3 mm, and the tooth 31 loss is attributable to the third-molar extraction."],
-   cue: 'No interdental CAL? Check buccal/oral CAL >=3 mm WITH PD >3 mm at >=2 teeth, excluding non-periodontal causes.',
-   refs: [
-     'PS-2'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC22',
-   fk: 'FK6',
+   cue: "No interdental CAL? Check buccal/oral CAL >=3 mm WITH PD >3 mm at >=2 teeth, excluding non-periodontal causes.",
+   refs: ["PS-2"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC22",
+   fk: "FK6",
    cog: 3,
    diff: 3,
-   concept: 'periodontitis-case-definition',
-   sec: 'perio-exam',
-   phase: 'dx',
-   added: '2026-12-26',
+   concept: "periodontitis-case-definition",
+   sec: "perio-exam",
+   phase: "dx",
+   added: "2026-12-26",
    checked: null
  },
  {
@@ -2212,75 +2166,51 @@ const items = [
  },
  {
    id: 'b-perio-0197',
-   lec: 'perio',
-   type: 'mcq',
+   lec: "perio",
+   type: "mcq",
    pbox: {"patient":"Female, 64 years old","cc":"\"Two back teeth bother me on opposite sides.\" (1 month)","hx":["Stage III periodontitis; currently in Step 2 therapy","Hyperlipidemia; atorvastatin 10 mg daily","No known drug allergies; nonsmoker"],"findings":["Tooth 30: occlusal amalgam, Class II furcation, 6 mm pocket, mobility 0","Tooth 15: severe bone loss; prognosis recorded as hopeless"]},
-   stem: 'Per the EFP S3 guideline, which plan is appropriate for teeth 15 and 30 during the current step?',
-   choices: ["Consider extracting tooth 15 now and keeping tooth 30","Consider extracting teeth 15 and 30 now to simplify later therapy","Consider extracting tooth 30 now and reassessing tooth 15 later","Consider no extraction until supportive periodontal care begins"],
+   stem: "Per the EFP S3 guideline, which plan fits the current step?",
+   choices: ["Consider extracting tooth 15 now; treat and keep tooth 30","Consider extracting both now, as tooth 30 has a Class II furcation","Wait to extract tooth 15 until active therapy ends; keep tooth 30","Consider extracting tooth 15 now, and tooth 30 if its pocket persists"],
    answer: 0,
    fixed: false,
-   ex: 'The EFP S3 guideline allows extraction to be considered at any step for teeth with a hopeless prognosis, so tooth 15 can be addressed during step 2. Molars with Class II furcation involvement and residual pockets should be treated, and the furcation is no reason to extract tooth 30. The most tempting wrong answer removes both teeth to simplify care.',
-   why: ["Correct. A hopeless tooth may be considered for extraction at any step, while furcation involvement is no reason to remove tooth 30.","The Class II furcation on tooth 30 is not a reason to extract it; that molar should receive periodontal therapy.","This removes the furcation molar, which should be treated, and postpones the tooth recorded as hopeless.","Extraction of a hopeless tooth is not tied to supportive care; it may be considered at any step."],
-   cue: 'EFP S3: hopeless tooth may be extracted at any step; furcation involvement is no reason to extract.',
-   refs: [
-     'PR-5',
-     'PR-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC22',
-   cc2: [
-     'CC37'
-   ],
-   fk: 'FK6',
+   ex: "The EFP S3 guideline allows extraction to be considered at any step for teeth with a hopeless prognosis, so tooth 15 can be addressed during step 2. Molars with Class II furcation involvement and residual pockets should be treated, and the furcation is no reason to extract tooth 30. The most tempting wrong answer gives tooth 30 one chance, but a pocket that persists there calls for more treatment, such as regenerative surgery.",
+   why: ["Correct. A hopeless tooth may be considered for extraction at any step, while furcation involvement is no reason to remove tooth 30.","Tooth 15 is right, but a Class II furcation is not a reason to extract tooth 30. That molar should be treated.","Keeping tooth 30 is right, but extraction of a hopeless tooth does not have to wait; it may be considered at any step.","Tooth 15 is right, but a persistent pocket at a Class II furcation calls for more treatment, not extraction."],
+   cue: "EFP S3: hopeless tooth may be extracted at any step; furcation involvement is no reason to extract.",
+   refs: ["PR-5","PR-6"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC22",
+   cc2: ["CC37"],
+   fk: "FK6",
    cog: 2,
    diff: 2,
-   concept: 'furcation-and-prognosis',
-   sec: 'perio-prognosis',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "furcation-and-prognosis",
+   sec: "perio-prognosis",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {
    id: 'b-perio-0198',
-   lec: 'perio',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 58 years old',
-     cc: '"My gums swell when I chew." (4 months)',
-     hx: [
-       'Type 2 diabetes; metformin 1,000 mg twice daily',
-       'Latest A1C 8.4% two weeks ago',
-       'Hyperlipidemia; rosuvastatin 10 mg daily; nonsmoker'
-     ],
-     findings: [
-       'BP 134/82',
-       'Generalized probing depths 5-6 mm; bleeding at 45% of sites',
-       'Generalized supragingival and subgingival calculus'
-     ]
-   },
-   stem: 'She asks whether her gum treatment should wait until her diabetes is better controlled. Which answer is best?',
-   choices: ["Yes, wait until her A1C is below 7% before any scaling","Yes, wait until her next A1C shows that it has fallen","No, and treating her gums can then replace her metformin","No, and treating her gums now may help to lower her A1C"],
+   lec: "perio",
+   type: "mcq",
+   pbox: {"patient":"Female, 58 years old","cc":"\"My gums swell when I chew.\" (4 months)","hx":["Type 2 diabetes; metformin 1,000 mg twice daily","Latest A1C 8.4% two weeks ago","Hyperlipidemia; rosuvastatin 10 mg daily; nonsmoker"],"findings":["BP 134/82","Generalized probing depths 5-6 mm; bleeding at 45% of sites","Generalized supragingival and subgingival calculus"]},
+   stem: "She asks whether her gum treatment should wait until her diabetes is better controlled. Which answer is best?",
+   choices: ["Yes, wait until her A1C is below 7% before any scaling","No, but treating her gums will not change her A1C","No, but stay above the gumline until her A1C is under 7%","No, and treating her gums now may help lower her A1C"],
    answer: 3,
    fixed: false,
-   ex: 'Diabetes and periodontitis affect each other: periodontitis is linked to higher A1C, and scaling and root planing lowers it, by about 0.4 percentage points at 3 to 4 months. Nonsurgical treatment is therefore part of the answer to her poor control, not something to put off until control improves. The tempting wrong answer waits for an A1C under 7%, a common care goal, which would delay a treatment that can help her get closer to it.',
-   why: ["Treatment itself helps lower A1C, so waiting for the goal first gets the order backward.","Waiting for A1C to fall on its own withholds a treatment that helps lower it.","Periodontal treatment adds to diabetes care; it does not replace her medication.","Correct. Scaling and root planing lowers A1C in type 2 diabetes, about 0.4 points at 3 to 4 months, so it can go ahead now."],
-   cue: 'At an A1C of 8.4%, treat the gums now; treatment helps lower it.',
-   refs: [
-     'DM-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC22',
-   fk: 'FK5',
+   ex: "Diabetes and periodontitis affect each other: periodontitis is linked to higher A1C, and scaling and root planing lowers it, by about 0.4 percentage points at 3 to 4 months. Nonsurgical treatment is therefore part of the answer to her poor control, not something to put off until control improves. The tempting wrong answer waits for an A1C under 7%, a common care goal, which would delay a treatment that can help her get closer to it.",
+   why: ["Treatment itself helps lower A1C, so waiting for the goal first gets the order backward.","Going ahead is right, but scaling and root planing does lower A1C, by about 0.4 points at 3 to 4 months.","Her pockets are 5 to 6 mm with calculus below the gumline, and it is scaling and root planing there that helps lower A1C.","Correct. Scaling and root planing lowers A1C in type 2 diabetes, about 0.4 points at 3 to 4 months, so it can go ahead now."],
+   cue: "At an A1C of 8.4%, treat the gums now; treatment helps lower it.",
+   refs: ["DM-7"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC22",
+   fk: "FK5",
    cog: 2,
    diff: 1,
-   concept: 'diabetes-periodontal-relationship',
-   sec: 'perio-systemic',
-   phase: 'plan',
-   added: '2026-12-26',
+   concept: "diabetes-periodontal-relationship",
+   sec: "perio-systemic",
+   phase: "plan",
+   added: "2026-12-26",
    checked: null
  },
  {

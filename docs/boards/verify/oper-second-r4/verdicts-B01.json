@@ -1,0 +1,12 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "D (79%) only falls out if the dose is first rounded to 11 mg (11/14 = 0.79 mg/kg). A student who computes 0.5 mL x 22.6 mg/mL = 11.3 mg gets 0.81 mg/kg, so the misread would be 81%. The key is unaffected (16% either way).", "suggestion": "Optional: change D to 81% and use 11.3 mg in the explanation and D's why line, or leave it as is, since the explanation says 'about 11 mg'."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "A's why line says etching is not a way to clean off cement. The cited record supports thorough cleaning before bonding but has no quote about etching failing to remove cement; the statement is correct from general knowledge.", "suggestion": "Optional: rest A's why line on the cited point only (the preparation is cleaned thoroughly before any bonding step, and etching is part of bonding)."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box calls the 'mesial gingival margin' slightly tacky without saying the tissue there is dentin. On a moderately deep maxillary molar lesion that margin may be in enamel; tackiness implies dentin, so the key still holds.", "suggestion": "Optional: 'dentin at both the pulpal wall and the mesial gingival margin is slightly tacky without deforming.'"},
+    {"check": "citation", "severity": "low", "detail": "A's why line (stepwise removal starts by leaving soft dentin under a temporary in a deep lesion) is accurate, but the printed quotes do not describe the stepwise technique; RST-7 mentions it only in the claim, on the point marked partial.", "suggestion": "Optional: also cite a record that defines stepwise removal."}
+  ]}
+]

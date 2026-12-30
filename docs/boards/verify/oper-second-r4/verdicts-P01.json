@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'The most tempting wrong answer reads 0.79 mg/kg as 79%.' Nothing in the item supports ranking D as the most tempting; C (using a full 1 mL, 22.6 mg) is at least as likely an error.",
+        "suggestion": "Reword to 'A common slip is to read 0.79 mg/kg as 79%; it still has to be divided by 5 mg/kg.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for A relies on 15 mg/kg as the immediate-admission level. That is in the NRT-15 claim text, but none of the verbatim quotes printed under it contains the 15 mg/kg row.",
+        "suggestion": "Add the source's '> 15 mg/kg' treatment-table row as a quote on NRT-15. No change to the item is needed."
+      }
+    ]
+  }
+]

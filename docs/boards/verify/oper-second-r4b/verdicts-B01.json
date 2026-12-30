@@ -1,0 +1,9 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation opens with 'Eugenol is what keeps resin cement from polymerizing', which reads as a complete block on setting. The cited record (IND-16) says eugenol 'inhibits' polymerization and that the clinical significance varies by study. The why lines for A and D ('the block on polymerization', 'blocks polymerization') overstate it the same way. The key is unaffected.", "suggestion": "Say 'Eugenol can inhibit the polymerization of resin cement' in the explanation, and 'inhibits' in place of 'block'/'blocks' in the why lines for A and D."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The why line for A says taking the pulpal wall to hard dentin 'raises the risk of pulp exposure' in this moderately deep lesion. The cited quote (RST-8) ties the exposure risk to 'the deeper cavity'. The overtreatment reason is fully supported and is enough to make A wrong.", "suggestion": "Reword to 'now regarded as overtreatment, and the deeper the cavity, the more it raises the risk of pulp exposure.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "The finding calls the 'mesial gingival margin' slightly tacky but does not say it is in dentin. Tackiness implies dentin, so the item is still answerable, but a gingival margin on an upper molar may be in enamel.", "suggestion": "Write 'both the pulpal wall and the dentin at the mesial gingival margin are slightly tacky without deforming'."}
+  ]}
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B labels itself as fungal ('like the one around fungal spores') while the stem asks about Bacillus and Geobacillus, so a student can discard it without knowing that chitin is absent from bacteria. The explanation calls it the most tempting wrong answer, which this wording weakens.",
+        "suggestion": "Shorten B to a plain structural claim, such as 'A thick outer wall built mostly of rigid chitin fibers', and leave the fungal link to the why line."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quotes support the structure (dehydrated, cortex, protein coat) and the resistance (chemicals, extreme temperatures) separately, but none states that the structure causes the resistance, which is what the stem asks. The why lines for A (mycolic acid in mycobacteria) and B (chitin in fungi) have no cited fact either. All of these statements are correct from general microbiology knowledge.",
+        "suggestion": "Add a quote linking core dehydration and the spore layers to heat and chemical resistance, and, if the bank requires support for why lines, one each for mycolic acid and chitin."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Killing these spores therefore shows directly that a sterilizer cycle works' and the cue 'Kill it and the cycle works' slightly overstate a spore test: a negative result means something only if the matching unprocessed control grows (SM-2), and it checks the tested cycle, not every later load.",
+        "suggestion": "Soften to 'so killing them is direct evidence that the tested cycle can sterilize', and the cue to 'Kill it and the cycle passes'."
+      }
+    ]
+  }
+]

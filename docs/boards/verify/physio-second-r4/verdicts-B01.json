@@ -1,0 +1,26 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The final sentence asks how 'its bioavailability' compares with an IV dose; 'its' refers loosely to the drug rather than to the oral dose. The options label the two routes, so the key (A) is not in doubt. The stem also leaves unsaid that the liver is the only site of presystemic loss, which the 10% figure assumes.",
+        "suggestion": "Optional: 'How does the bioavailability of the oral dose compare with that of an intravenous (IV) dose?' and, if wanted, 'with no other loss before it reaches systemic blood'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "ATP-8 (citrate formation and the Krebs cycle) supports only the background idea that the cycle supplies NADH and FADH2; it does not mention pyruvate or malate as fuels, and the key does not depend on it. ATP-9 and ATP-10 fully support the key and the why lines.",
+        "suggestion": "Optional: keep ATP-8 as background only, or drop it and cite ATP-9 and ATP-10."
+      }
+    ]
+  }
+]
