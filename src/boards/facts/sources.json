@@ -8973,5 +8973,153 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11325015&rettype=xml",
     "kind": "xml",
     "date": "2024"
+  },
+  "radi-0012-foramen-2026": {
+    "title": "Morphometric analysis of the incisive canal and foramen using CBCT: a cross-sectional study of the Saudi subpopulation",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Assiri HA, Alqarni A, Alqahtani AMA, et al. PeerJ. 2026;14:e21701.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629566/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13629566&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "npd-canal-2024": {
+    "title": "Morphological CBCT parameters for an accurate differentiation between nasopalatine duct cyst and the normal nasopalatine canal",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Janovic A, Bracanovic D, Antic S, et al. Head Face Med. 2024;20:54.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11438411/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11438411&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "radi-0013-tauro-2023": {
+    "title": "Prevalence of Taurodontism in Contemporary and Historical Populations from Radom: A Biometric Analysis of Radiological Data",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Pach J, Regulski PA, Tomczyk J, et al. J Clin Med. 2023;12:5988.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10531910/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10531910&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "tauro-endo-2025": {
+    "title": "Endodontic Management of Hypertaurodontic Teeth: A Report of Three Cases",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Chamani A, Zarei M, Soltaninezhad P, et al. Iran Endod J. 2025;20(1):e12.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11980998/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11980998&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "tauro-review-2008": {
+    "title": "Taurodontism: a review of the condition and endodontic treatment challenges",
+    "org": "PubMed (abstract)",
+    "citation": "Jafarzadeh H, Azarpazhooh A, Mayhall JT. Int Endod J. 2008;41(5):375-88.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18363703/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18363703&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "radi-0031-dgi-2025": {
+    "title": "Personalized Bonding Approach for Full-Mouth Adhesive Rehabilitation in Dentinogenesis Imperfecta",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Clark C, Kérourédan O, Massé L. Clin Case Rep. 2025;13:e70552.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133611/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12133611&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "dentin-disorders-2008": {
+    "title": "Hereditary dentine disorders: dentinogenesis imperfecta and dentine dysplasia",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Barron MJ, McDonnell ST, MacKie I, et al. Orphanet J Rare Dis. 2008;3:31.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2600777/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2600777&rettype=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "radi-0017-ai-2023": {
+    "title": "Novel Ameloblastin Variants, Contrasting Amelogenesis Imperfecta Phenotypes",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Hany U, Watson CM, Liu L, et al. J Dent Res. 2024;103(1):22-30.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10734210/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10734210&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "amelogenesis-imperfecta-2007": {
+    "title": "Amelogenesis imperfecta",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Crawford PJM, Aldred M, Bloch-Zupan A. Orphanet J Rare Dis. 2007;2:17.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1853073/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1853073&rettype=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "radi-0022-cleft-2018": {
+    "title": "Nonsyndromic cleft lip and/or palate: A multicenter study of the dental anomalies involved",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Menezes C, de Arruda JA, Silva LV, et al. J Clin Exp Dent. 2018;10(8):e746.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6174020/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6174020&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "alveolar-graft-2009": {
+    "title": "Alveolar bone grafting",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Lilja J. Indian J Plast Surg. 2009;42 Suppl:S110-5.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2825060/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2825060&rettype=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "alveolar-graft-2025": {
+    "title": "Timing matters: dental development and outcomes on secondary alveolar bone grafting in cleft lip and palate patients",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Bartzela T, Hoffmann I, Kluge J, et al. Clin Oral Investig. 2025;29(11):545.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12572045/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12572045&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "radi-0024-tonsil-2022": {
+    "title": "Peculiarities in the panoramic radiograph of patients with secondary hyperparathyroidism due to terminal renal disease: a radiologic controlled comparative study",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Moest T, Jahn AE, Heller K, et al. Oral Radiol. 2022;39:125.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9813191/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9813191&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "laser-stain-2010": {
+    "title": "Clinical diagnosis of fissure caries with conventional and laser-induced fluorescence techniques",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Chu CH, Lo EC, You DS. Lasers Med Sci. 2010;25(3):355-62.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2946546/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2946546&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "aaomr-cbct-2008": {
+    "title": "Executive opinion statement on performing and interpreting diagnostic cone beam computed tomography",
+    "org": "American Academy of Oral and Maxillofacial Radiology",
+    "citation": "Carter L, Farman AG, Geist J, et al. Oral Surg Oral Med Oral Pathol Oral Radiol Endod. 2008;106(4):561-2.",
+    "url": "https://dental.pacific.edu/sites/default/files/users/user244/Carter_2008_Oral-Surgery%2C-Oral-Medicine%2C-Oral-Pathology%2C-Oral-Radiology%2C-and-Endodontology.pdf",
+    "kind": "pdf",
+    "date": "2008-10"
+  },
+  "ada-informed-refusal": {
+    "title": "Informed Consent/Refusal (Guidelines for Practice Success)",
+    "org": "American Dental Association",
+    "url": "https://www.ada.org/resources/practice/practice-management/managing-patients-informed-consent-refusal",
+    "kind": "html",
+    "date": "2026"
+  },
+  "epa-fgr14-2014": {
+    "title": "Federal Guidance Report No. 14: Radiation Protection Guidance for Diagnostic and Interventional X-Ray Procedures",
+    "org": "US Environmental Protection Agency",
+    "url": "https://www.epa.gov/sites/default/files/2015-05/documents/fgr14-2014.pdf",
+    "kind": "pdf",
+    "date": "2014-11"
   }
 }

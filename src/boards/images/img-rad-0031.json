@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0031",
+  "file": "img-rad-0031.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph of lower molars",
+  "alt": "Lower molars on the left side. The middle molar has a rounded crown that narrows at the neck, and its crown and roots are an even gray with no dark space inside. The crown of the molar in front of it is broken down.",
+  "shows": "Dentinogenesis imperfecta in a 24-year-old man: bulbous crowns, narrow necks and obliterated pulps. The broken-down molar is tooth 36 (Universal 19), which has periapical lesions; the intact one behind it is tooth 37 (Universal 18).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12133611/",
+  "figure": "Figure 2, panel c: periapical radiograph of sector 3",
+  "title": "Personalized Bonding Approach for Full-Mouth Adhesive Rehabilitation in Dentinogenesis Imperfecta",
+  "author": "Clark C, Kérourédan O, Massé L",
+  "date": "2025",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the molars in panel c, leaving out the panel letter and the bone below; converted to WebP.",
+  "credit": "Clark C et al., CC BY 4.0",
+  "sha256": "da8e87ffba08168feaa5a99b9bdef901edb2f84e851a918dfc00a8e9fec8b53a",
+  "width": 556,
+  "height": 350
+}
