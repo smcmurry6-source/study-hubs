@@ -46,6 +46,10 @@ node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes
   `--passes 1` preparation and collection in a separate folder with fresh checkers for changed IDs missing their
   second pass. Verify the actual verdict count per ID. After the allowed additional fix round, drop failures and
   retire their IDs. Recheck affected siblings and the case as a whole.
+- **An image question's checkers get the image.** The batch names the file and says to open it. (Before QB-07 they never did.) To check two units in one
+  batch, pass `--items` a file that joins them, like `docs/boards/verify/qb-07-items.cjs`.
+- **Use few helpers with more in each.** Starting one costs about 100,000 tokens however little it reads. Give a checker 10 to 14 questions,
+  write its prompt file before you start it, and give it its own scratch folder.
 - If fresh checkers are unavailable, save the prompts and unchecked drafts, mark the report pending and leave
   the precise collection step for the next session. A writer never signs off their own draft.
 - For accepted work record `checked` with date, reviewer and round as specified in ANY_AGENT. Check that the
@@ -62,9 +66,11 @@ one more read after it passes and before it is published:
 - Ask first: **could a student answer this without knowing the material?** That was the most common flaw.
 - Fix every finding or record why not. A changed question gets two fresh passes again.
 - If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
-- **When to stop** (suggested by [QB-03](reports/QB-03.md), until QB-07 measures it): four audits there kept finding new "guessable"
-  questions. Audit the batch, fix, then audit the changed questions once more. After that go on only for a finding about the key, a source
-  or a second defensible answer. Fix the rest, give them their two fresh passes and list them in the report.
+- Prepare it with `node tools/boards/check-items.mjs --prepare --audit --unit "$unit" --ids "$ids" --passes 1 --out "$out"`, which uses `audit-prompt.md`.
+- **When to stop.** Audit the batch, fix, then audit the changed questions once more. After that go on only for a finding about the key, a source
+  or a second defensible answer. Fix the rest, give them their two fresh passes and list them in the report. [QB-07](reports/QB-07.md#the-review) measured
+  it: the first audit found 1 medium problem in 14, the second 2 in 12 and the third 1 in 1, always a guessable or doubtful image question and never a wrong key. More audits
+  would keep finding some.
 - Record findings per ten questions in the batch report. QB-28 reads the trend.
 
 ## Images and cases
@@ -79,11 +85,25 @@ Hide it and check whether the text alone gives the answer away. If so, keep it o
 **Do this on every image question before it is published:** two fresh readers get the text without the image. It passes when neither
 can settle it and neither is over 65% sure. On December 30, 2026 only 4 of our 27 did ([QB-06](reports/QB-06.md)). The usual cause is a text that describes
 what the image should show ("wipes off", "different place every week", "a broad dark band"). Say where to look, never what is there.
+**Run it right after drafting**, before the checkers, and again on any item whose text changes:
+`node tools/boards/hidden.mjs --prepare --ids "$ids" --out docs/boards/verify/<batch>-h1`, one fresh reader per prompt, then `--score` the same folder.
+In QB-07 only 4 of 13 first drafts passed, and 13 of 13 did after rewriting. What worked:
+
+- Pair a **reading** with what it **leads to** in every choice ("smooth and spread apart: biopsy before treatment"), each one plausible for this patient. When the finding is plain to see, leave it out of the choices and give only what it leads to. Otherwise a student can match the words to the picture
+  without knowing what it means (`b-rad-0194`).
+- Ask **which side, which surface or how far**. The words can't give those away.
+- Take out "look inside the root" when only one choice is inside the root. Point to the area, the same for every choice.
+- Make every wrong choice something the patient could have. One choice nobody would pick makes the others easier, and so does a 3-to-1 split where the odd one out is right.
+- **Drop the image the second time a reader doubts what it shows.** Better wording can't fix a picture. QB-07 kept `b-rad-0195` for four rounds and dropped it anyway.
+
 Then record the result under `inUse` in `src/boards/image-inventory.json`, take the image off `reserved`, and run `node tools/boards/image-inventory.mjs`: CI fails otherwise.
 Keep each saved image's `limits`: they say what its question must state and which wrong choices it can't rule out.
 **A new image** gets a blind read first: a fresh reader writes what they see before being told. Drop it when they miss the finding and it stays doubtful once shown,
-when something else on it stands out more, or when it can't be read at 350 px wide. Look with `node tools/boards/find-images.mjs`.
-Check legibility at phone size and zoom, left/right markers, tooth numbering, credit text and accessibility.
+when something else on it stands out more, or when it can't be read at 300 px wide. Look with `node tools/boards/find-images.mjs`.
+**A phone draws an image 300 px wide** in a question and 266 px in a patient's box, and a photo has no tap to enlarge, so the finding has to be clear at that size.
+`node tools/boards/look.js --ids "$ids" --out <scratch folder>` photographs each question in study, a timed section and Crown Harbor, on a phone and a laptop
+(`--content` takes a build with drafts).
+Check legibility at that size, plus left/right markers, tooth numbering, credit text and accessibility.
 A linked image may serve several items. Count the patient once. Run `node tools/ci/boards-images.test.js` and
 `node tools/boards/check-image-licenses.mjs` for the relevant IDs. Carry credits through to T-15.
 
@@ -128,6 +148,8 @@ or disable the size check to make a batch pass.
   Try a new item, a case and a retired ID with a saved game. Verify daily review, no early case feedback,
   one recorded answer per choice, source links, resume, phone and desktop layouts and cache refresh.
   Use fixtures and the repo's isolated tests. Keep the live database untouched.
+- For a dentist or faculty reader, `node tools/boards/reader-packet.js --ids "$ids" --out <file>.pdf` prints one question to a page with its image,
+  then the answer. Send the file. Never commit it.
 - For Sam's review, generate `node tools/boards/item-sheet.js <unit> --sample 10` per unit.
   Include separate risk-based examples, disputed choices and complete visual cases. Keep clinical review status
   distinct from automated checks. Do not claim equivalence to Bootcamp or predict passing from practice scores.
@@ -149,6 +171,7 @@ node tools/ci/smoke.js
 
 Put each published question's ID on its row of the [topic map](TOPICS.md#using-it), and take a retired one off, or CI fails:
 `node --test tools/boards/topic-map.test.mjs`.
+Add what the batch cost to the table in [QB-07](reports/QB-07.md#what-a-batch-costs), so the estimate for the rest improves.
 
 Write back to [BUILD](BUILD.md), the batch report, [HISTORY](../HISTORY.md), [NEXT](../NEXT.md) and the
 [hub note](../../../vault/hubs/boards.md). Update the [vault task](../../../vault/tasks/2026-12-29-boards-bank.md)
