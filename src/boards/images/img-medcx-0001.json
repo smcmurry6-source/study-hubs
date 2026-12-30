@@ -1,0 +1,22 @@
+{
+  "id": "img-medcx-0001",
+  "file": "img-medcx-0001.webp",
+  "kind": "photo",
+  "label": "Clinical photo, front teeth",
+  "alt": "The front teeth, upper and lower, biting together. The gums are thick, pink and lobed in both arches and cover part of the crowns, most of all the lower front teeth. One upper front tooth has a rough brown surface.",
+  "shows": "Gum overgrowth in a 50-year-old woman who took amlodipine 5 mg once a day (article's Figure 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2848789/",
+  "figure": "Figure 1: preoperative view, facial",
+  "title": "Amlodipine-induced gingival overgrowth",
+  "author": "Triveni MG, Rudrakshi C, Mehta DS",
+  "date": "2009",
+  "license": {
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "changes": "Cropped; converted to WebP.",
+  "credit": "Triveni MG et al., CC BY 2.0",
+  "sha256": "7d6dae727c291112acbfc926b56fbe4dae174526b30d75b51270016076d4ad10",
+  "width": 727,
+  "height": 384
+}

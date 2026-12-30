@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · Pharmacology, first batch (QB-08-01)
 
-Thirteen new pharmacology questions, 1,877 in all, which takes pharmacology to 65 of the 149 planned: pain relievers, quitting smoking, drugs to avoid in older adults, an old penicillin label and diarrhea after clindamycin.
+Thirteen new pharmacology questions, 1,881 in all, which takes pharmacology to 65 of the 149 planned: pain relievers, quitting smoking, drugs to avoid in older adults, an old penicillin label and diarrhea after clindamycin.
 None was dropped and no answer key was wrong. 6 helpers. Next in the pharm chain is QB-08-02. [Report](bank/reports/QB-08.md).
+
+### 2026-12-30 · Linked case B (QB-23-B)
+
+One new patient with four questions, 1,868 in all with QB-13-01: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.
+The audit and the last read found two places where one question contradicted or gave help to another, and both were fixed. 11 helpers. No next session was launched: the bank now runs in one chain per subject, and cases C to H wait at the end of the general pathology chain. [Report](bank/reports/QB-23.md).
 
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 
