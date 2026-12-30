@@ -8,7 +8,7 @@ const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opa
 const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
 const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
 const QB2001 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
-const QB2002 = { ...BASE, added: '2026-12-30', checked: null };
+const QB2002 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -4190,7 +4190,7 @@ const items = [
       'Removal of all of it by an oral surgeon',
       'A biopsy of part of it by an oral surgeon'],
     answer: 3,
-    ex: "A large, lumpy, purple mass covers the palate of a man with untreated HIV, which points to Kaposi sarcoma. Other growths and one infection can look the same, so a sample has to prove it. Restarting HIV medicines first is tempting, because they are part of treating this tumor and can shrink it. He does need them soon, but waiting to see would delay the diagnosis if this is something else. Because the mass may bleed, a surgeon takes the sample.",
+    ex: "A large, lumpy, purple mass covers the palate and the gingiva around the front teeth of a man with untreated HIV, which points to Kaposi sarcoma. Other growths and one infection can look the same, so a sample has to prove it. Restarting HIV medicines first is tempting, because they are part of treating this tumor and can shrink it. He does need them soon, but waiting to see would delay the diagnosis if this is something else. Because the mass may bleed, a surgeon takes the sample.",
     why: [
       'Thrush is common in untreated HIV, but it makes white patches that wipe off or flat redness, not a purple mass.',
       'He needs his HIV medicines back, and they may shrink the mass. But the mass needs a name first: other diseases can look the same.',
@@ -4258,7 +4258,7 @@ const items = [
   { ...QB2002, id: 'b-opath-0261', phase: 'plan',
     pbox: { patient: 'Male, 66 years old', cc: '"My right cheek hurts every time I eat."',
       hx: ['Amlodipine for 8 years', 'Lisinopril and tamsulosin both added 8 months ago', 'The cheek began to hurt about 3 months ago'],
-      findings: ['Right cheek: shallow sore with fine white lines around it, level with the second molar', 'Left cheek, tongue and gingiva normal', 'Lower right first molar: small amalgam on the biting surface', 'Biopsy: lichenoid inflammation, no dysplasia'] },
+      findings: ['Right cheek: shallow sore with fine white lines around it, level with the second molar', 'Left cheek, tongue and gingiva normal', 'Lower right first molar: small amalgam on the biting surface; no other fillings on the right side', 'Biopsy: lichenoid inflammation, no dysplasia'] },
     stem: 'What is the best next step?',
     choices: [
       'Ask his physician whether another drug can replace tamsulosin',
@@ -4299,7 +4299,7 @@ const items = [
       findings: ['Left side of the tongue: firm white patch, 8 mm; biopsy site healing', 'Biopsy: invasive squamous cell carcinoma', 'No enlarged neck nodes felt'] },
     stem: 'What is the best plan?',
     choices: [
-      'Take out the rest today with a normal margin, and refer her this week with both reports',
+      'Take out the rest today with a rim of normal tissue, and refer her this week with both reports',
       'Order a CT scan of the neck today, and refer her as soon as it is read',
       'Leave the rest of it alone, and refer her this week to a head and neck cancer team',
       'Take a deeper biopsy today, and refer her this week with a measured depth'],
@@ -4307,7 +4307,7 @@ const items = [
     ex: "The biopsy has done its job: this is cancer, and the next step is a prompt visit to the team that will treat it. They need to see and feel the tumor to stage it and plan the width of the removal. Taking the rest out is tempting because it is small and the referral still goes out this week. But it blurs the edges the surgeon measures from, and scarring can make a second operation harder. The team orders the scans it needs.",
     why: [
       'The referral is prompt, but removing the rest blurs the edges the surgeon measures from and can make a second operation harder.',
-      'The team orders the scans it needs. Holding the referral for a result only adds delay.',
+      'Holding the referral until a scan is read only adds delay, and the team may want a different scan.',
       'Correct. Cancer is proven, so the treating team should see the tumor soon and with its borders intact.',
       'The referral is prompt, but cancer is already proven. A second biopsy disturbs the tumor before the team has seen it.'],
     cue: 'Biopsy says cancer: refer now, and leave the rest in place.',
@@ -4325,9 +4325,9 @@ const items = [
     answer: 0,
     ex: "The ADA advises against routine cytology and keeps biopsy as the first choice. It leaves room for cytology when a biopsy can't be done and the patient agrees, and its 2017 guideline names a patient who declines one. A brush can miss cancer, so normal cells don't clear the patch. Saying it can't be used is tempting, because the guidance is strict, but this is its exception. Record the refusal, look again within weeks and keep advising the biopsy.",
     why: [
-      'Correct. A declined biopsy is the exception the ADA allows, and a normal result does not clear a suspicious patch.',
+      'Correct. The ADA keeps cytology for when a biopsy is not possible and the patient agrees. A repeated refusal fits, and normal cells do not clear the patch.',
       'A brush can miss cancer. A patch that stays still needs a biopsy, whatever the cells look like.',
-      'The ADA does advise against routine cytology, but it makes an exception when a patient declines the biopsy.',
+      'The ADA does advise against routine cytology, but it leaves room for it when a biopsy is not possible. A repeated refusal fits that.',
       'This is the routine use the ADA advises against: no brush test is accurate enough to decide who needs a biopsy.'],
     cue: 'Cytology is only the fallback; a normal result never clears a suspicious patch.',
     refs: ['BX-1', 'BX-2', 'OCA-17', 'ICR-10'], cc: 'CC44', fk: 'FK6', cog: 2, diff: 3, concept: 'declined-biopsy-cytology-fallback', sec: 'opath-biopsy' },
@@ -4347,7 +4347,7 @@ const items = [
       'That is true of the parotid gland. In the sublingual gland most tumors are cancer, even when they don\'t hurt.',
       'Correct. Most sublingual gland tumors are cancer, and this lump is firm and fixed, so it can\'t wait.',
       'Most stones form in the submandibular gland and its duct. The sublingual gland rarely has one.',
-      'Trapped saliva makes a soft, bluish, dome-shaped swelling that shows on the surface, not a firm lump that is only felt.'],
+      'Trapped saliva makes a soft swelling, usually bluish and dome-shaped, not a firm lump that does not move.'],
     cue: 'Smaller salivary gland, higher cancer risk: a firm sublingual lump needs tissue soon.',
     refs: ['SGL-15', 'OCA-15', 'SGL-13', 'SAL-7', 'SGL-2'], cc: 'CC3', fk: 'FK6', cog: 2, diff: 2, concept: 'floor-of-mouth-lump-palpation', sec: 'opath-salivary' },
 ];

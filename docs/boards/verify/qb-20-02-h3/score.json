@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0255",
+  "key": "B",
+  "sure": [
+   78,
+   73
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Two choices mention jewelry and the findings point to the tongue, which suggests a tongue piercing hitting the tooth; sore-free jaw muscles and only weekly basketball argue against the night guard and mouthguard.",
+   "Two choices mention jewelry and the findings point to the tongue, which suggests a tongue piercing hitting the tooth; sore-free jaw muscles and once-a-week basketball play down grinding and sports, and removing the jewelry beats a smaller plastic one."
+  ]
+ },
+ {
+  "id": "b-opath-0257",
+  "key": "D",
+  "sure": [
+   54,
+   49
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "Untreated HIV with a change lasting months and two surgical choices suggests a lesion such as Kaposi sarcoma that needs a tissue diagnosis first, though hairy leukoplakia (restart HIV medicines) or candidiasis would fit the same words.",
+   "Untreated HIV for a year with a change lasting months and no fever suggests Kaposi sarcoma or lymphoma, which needs an incisional biopsy first, though hairy leukoplakia (restart HIV medicines) or candidiasis would fit the same words."
+  ]
+ }
+]
