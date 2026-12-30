@@ -3052,10 +3052,10 @@ const items = [
       'The second molar has deep root damage, so it may have to come out too',
       'The second molar looks sound, but the third molar has a cyst around its crown'],
     answer: 2,
-    ex: "Where the third molar presses on it, the second molar has a dark hollow. It takes away the back of the crown and the upper part of the back root, and it reaches the pulp chamber. An impacted tooth can wear away its neighbor by pressure, often with no pain until late. When that happens, one of the two teeth is removed, and sometimes both. So test the second molar and work out whether it can be saved before planning the surgery. Decay in the same spot can look much the same, but the depth still decides the plan.",
+    ex: "Where the third molar presses on it, the second molar has a dark hollow. It takes away the back of the crown and the upper part of the back root, and it seems to reach the pulp chamber. An impacted tooth can wear away its neighbor by pressure, often with no pain until late. When that happens, one of the two teeth is removed, and sometimes both. So test the second molar and work out whether it can be saved before planning the surgery. Decay in the same spot can look much the same, but the depth still decides the plan.",
     why: [
       'This is the plan when the second molar is whole. Here a large part of its back root is gone.',
-      'A small cavity would stay in the outer part of the tooth. This one runs down the root and reaches the pulp chamber.',
+      'A small cavity would stay in the outer part of the tooth. This one takes in the top of the back root and seems to reach the pulp chamber.',
       'Correct. The damage is deep enough that the patient should hear about losing the second molar before surgery.',
       'A cyst would be a dark area around the third molar\'s crown, in the bone. The dark hollow here is inside the second molar.'],
     cue: 'Impacted third molar against the second: check the second molar\'s root before deciding which tooth comes out.',
