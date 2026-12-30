@@ -55,6 +55,13 @@ async function main() {
   assert.deepEqual(lint('Which is likely?', { 'AB-2': reason }, ['AB-1', 'AB-2']), ['error unnamed', 'error stem-names']);
   assert.deepEqual(lint('Which is likely?', { 'AB-9': reason }), ['error unnamed', 'error stem-names']);
 
+  const order = (ex, fixed) => {
+    const L = createLinter();
+    lintItems(L, { all: [{ id: 'b-x-0001', lec: 'x', stem: 'Which?', choices: ['One', 'Two'], why: [], refs: ['AB-2'], ex, fixed }], cases: [] }, { facts, sources: {} });
+    return L.findings.filter(f => f.check === 'choice-order').length;
+  };
+  assert.deepEqual([order('The third choice is tempting.'), order('The third choice is tempting.', true), order('Amoxicillin is the first choice.')], [1, 0, 0]);
+
   // Planted defects: flagging the item is not catching the defect.
   const key = {
     S1: { item: 'a', seeded: true, type: 'wrong-key' },

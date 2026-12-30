@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-rad-0232",
+  "key": "D",
+  "sure": [
+   62,
+   62
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless, never-erupted canine in an adult with a 'first problem to treat' suggests something blocking its path, classically an odontoma, and wanting the tooth brought into place argues against removing it with a cyst.",
+   "A painless unerupted canine in an adult who wants it brought into place, with 'the first problem to treat', suggests an obstruction such as an odontoma that is removed and examined before traction."
+  ]
+ },
+ {
+  "id": "b-rad-0233",
+  "key": "B",
+  "sure": [
+   49,
+   47
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Taking an occlusal view to locate a white spot over healthy lower premolars is the classic workup for a submandibular duct stone, though a torus or dense bone island would fit the same words.",
+   "Taking an occlusal view to locate a white spot projected over healthy lower premolars is the classic work-up for a submandibular duct stone, though dense bone island and torus also fit the words."
+  ]
+ },
+ {
+  "id": "b-rad-0234",
+  "key": "C",
+  "sure": [
+   49,
+   49
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An unerupted upper third molar with no symptoms and the question 'what does this show behind the second molar' hints at an unusual finding, and small pieces of dental tissue in the way is the most specific choice with a sensible next step.",
+   "'What does this show behind the second molar' and the specific next step of a wider image suggest an unexpected finding, small tooth-like pieces blocking the third molar."
+  ]
+ }
+]

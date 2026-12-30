@@ -3,7 +3,7 @@
   "file": "img-rad-0038.webp",
   "kind": "radiograph",
   "label": "Periapical radiograph, upper molars",
-  "alt": "Upper molars and premolars. At the left edge, part of a large unerupted crown points down. Just below it, behind the last erupted molar, are a few small rounded white pieces with thin dark lines around them.",
+  "alt": "Upper molars. At the left edge, part of a large unerupted crown points down. Just below it, behind the last erupted molar, are one larger rounded white piece and at least two small ones, with thin dark lines around them.",
   "shows": "A compound odontoma behind the crown of the upper second molar of a 20-year-old woman, in the path of the unerupted third molar. The edge of the image cuts off the third molar.",
   "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10670178/",
   "figure": "Figure 4: periapical radiograph of the upper molars",
@@ -14,9 +14,9 @@
     "name": "CC BY 4.0",
     "url": "https://creativecommons.org/licenses/by/4.0/"
   },
-  "changes": "Converted to grayscale WebP. Not cropped or enlarged.",
+  "changes": "Cropped to the back of the image. Converted to grayscale WebP. Not enlarged.",
   "credit": "DeColibus KA, Rasner DS, Okhuaihesuyi O, Owosho AA, CC BY 4.0",
-  "sha256": "fcac1e8de162397d6a69b481e5993a22c049afd72e4f1263095180ccf5bef480",
-  "width": 732,
+  "sha256": "e6009212d20b7d9b84825b0c893db26b03c7e20a4ee0ae7fa2a79a9072ecb569",
+  "width": 480,
   "height": 521
 }

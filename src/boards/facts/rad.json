@@ -3724,6 +3724,11 @@
     },
     {
      "src": "odontoma-242-2023",
+     "loc": "Conclusions",
+     "quote": "our clinical recommendation to prevent these problems is for dentists be apt in the diagnose of odontomas to ensure that they are surgically removed in a timely manner"
+    },
+    {
+     "src": "odontoma-242-2023",
      "loc": "Introduction",
      "quote": "Odontomas are known to affect adjacent teeth by causing delayed eruption, impaction, displacement, over-retention, root resorption"
     },
@@ -3898,7 +3903,7 @@
   {
    "id": "RXQ-45",
    "topic": "Limits of near-infrared light for decay",
-   "claim": "Near-infrared light can show decay between back teeth without x-rays, but it doesn't show the pulp or reliably show decay close to it. A bitewing does.",
+   "claim": "Near-infrared light can show decay between back teeth without x-rays, but it doesn't show the pulp or reliably show decay close to it, and light passes poorly through a thick filling. A bitewing shows the pulp and the bone level.",
    "conditions": "",
    "risk": "medium",
    "cites": [
@@ -3906,6 +3911,16 @@
      "src": "nilt-ddr-2019",
      "loc": "Discussion",
      "quote": "while DDR affords very precise visualization of the pulp chamber, in the case of NILT carious lesions at this level cannot be reliably diagnosed"
+    },
+    {
+     "src": "nilt-learning-2019",
+     "loc": "Methods",
+     "quote": "due to the impaired transmission of light through the bulk of the thick filling material"
+    },
+    {
+     "src": "orca-efcd-detection-2024",
+     "loc": "Table",
+     "quote": "Optimal geometry for alveolar bone level assessment"
     },
     {
      "src": "orca-efcd-detection-2024",
@@ -3916,6 +3931,31 @@
    "units": [
     "rad",
     "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-30",
+   "topic": "Panoramic image for an unerupted third molar",
+   "claim": "When there is a clinical reason to look at a third molar or an extra tooth, a panoramic image is recommended for assessment and planning. Routine screening isn't.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Third molars",
+     "quote": "When there is a clinical indication for radiographic evaluation of third molars, supernumerary teeth, and supplemental teeth, panoramic radiography is recommended for assessment and treatment planning"
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Third molars",
+     "quote": "Routine radiographic screening for third molars, supernumerary teeth, and supplemental teeth without a clinical indication is not recommended"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
    ],
    "status": "verified",
    "recorded": "2026-12-30"

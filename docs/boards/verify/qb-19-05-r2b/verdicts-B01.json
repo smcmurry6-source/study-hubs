@@ -1,0 +1,127 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A: the patient gags on every sensor, but a near-infrared camera is also an intraoral device that sits over the back teeth. The item never says this patient tolerates it, so a careful student may doubt that A is workable.",
+    "suggestion": "Add a few words to A or the explanation, e.g. 'the camera tip stays on the teeth and doesn't touch the palate or the floor of the mouth, so many gaggers accept it', or say in A that the patient tolerates the camera."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Options A, C and D say 'a smaller/larger share of its alarms are real' without saying compared with what. The comparison (the sales study) is only implied.",
+    "suggestion": "End the stem with 'Compared with the study, what should the dentist expect there?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line says the spot is 'outside the band', while the explanation and A's why line use 'outside' for the cheek side of the arch. Read quickly, B's line seems to put the spot on the cheek side.",
+    "suggestion": "Change B's why to 'This one is separate from the band, on the tongue side.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The monthly test is said to use the same settings, but the stem doesn't say the two sensor-swap exposures did. The swap only clears the sensor and points to the unit if the settings and block position were unchanged.",
+    "suggestion": "Add 'at the same settings' to the swap sentences."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line and the explanation say a longer exposure could give each patient more radiation. If the unit's output has simply dropped, a longer time may only restore the usual dose. The stronger reason is that the cause is unknown and stays hidden.",
+    "suggestion": "Lead C's why with 'The cause is still unknown, and this hides it', then the possible extra dose."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says only that 'braces may be needed later'. In a 29-year-old, a deep impacted canine usually won't erupt by itself once the odontoma is out, and this patient asked for it to be brought into place.",
+    "suggestion": "Add: 'At 29 the canine is unlikely to come in by itself, so plan for exposing it and moving it with braces.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks which setting is best, but C's cropping is something done to the picture after the scan, not a scanner setting. That marks C as the odd one out.",
+    "suggestion": "Ask 'Which plan is best?' instead."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem doesn't say whether tooth 1 is present. A student going contact by contact, as the explanation asks, finds the contact between teeth 1 and 2 unaccounted for, which could seem to justify retaking the molar view.",
+    "suggestion": "Add 'with no third molars' to the first sentence."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The office 'has no room for a barrier', yet every option needs 6 to 24 feet of clear space from the patient. The premise works against the answer.",
+    "suggestion": "Change to 'An office has no barrier, so the operator stands...'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The image doesn't match the wording 'small pieces' (key D), 'a separate cluster of small rounded pieces' (explanation) and 'a few small rounded white pieces' (screen-reader text). Enlarged, it shows one large rounded tooth-like body, roughly half as wide as the second molar crown and overlapping its back edge, with only about two small rounded pieces behind it. At phone size the large body dominates, and a student may take it for a small extra tooth or part of a misshapen third molar (C), then find no 'cluster of small pieces' to support D.",
+    "suggestion": "Describe what is there. D: 'A third molar with pieces of dental tissue in its way: take a wider image'. Explanation: 'Just below it are one larger rounded piece, partly over the back of the second molar, and at least two small ones beside it.' Fix the screen-reader text, C's why line and the memory cue the same way."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the longest option and the only one that doesn't commit to removal or waiting, so 'take a wider image' stands out as the safe choice when the stem says the third molar hasn't come in.",
+    "suggestion": "Dropping 'small' shortens D. Lengthen another option, e.g. B: 'A third molar with nothing in its way: check again in a year with the same view'."
+   }
+  ]
+ }
+]
