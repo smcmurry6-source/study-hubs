@@ -17,5 +17,6 @@ function fund(page, { save, pic, name, to, at, onFund, onGive, onBack }) {
 }
 const CSS = `
 .dp-game .dp-big .dp-pic.dp-room.dp-shows{position:relative}.dp-game .dp-big .dp-pic.dp-room.dp-shows img{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain}
+@media(max-width:379px){.dp-game .dp-tabs:has(#dp-side3){gap:9px}.dp-game .dp-tabs:has(#dp-side3) button{padding:5px 0 7px;font-size:20px}}
 `;
 module.exports = { fund, CSS };
