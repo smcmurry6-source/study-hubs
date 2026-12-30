@@ -195,7 +195,8 @@ function build(opt) {
   // 3. publish filter: checked items and cases of taught units (all of them with --include-drafts)
   const scope = opt.unit ? units.filter(u => u.id === opt.unit) : units;
   const taught = new Set(units.filter(u => opt.drafts || (u.meta && u.meta.status === 'taught')).map(u => u.id));
-  const okItem = it => taught.has(it.lec) && (opt.drafts || !!it.checked) && (config.ENABLED_TYPES || ['mcq']).includes(it.type);
+  // opt.also: ids counted as checked, for tools/boards/bank-size.mjs to size questions that wait to be published (never the CLI)
+  const okItem = it => taught.has(it.lec) && (opt.drafts || !!it.checked || (opt.also && opt.also.has(it.id))) && (config.ENABLED_TYPES || ['mcq']).includes(it.type);
   const byId = new Map(allItems.map(it => [it.id, it]));
   const pubCases = allCases.filter(c => (opt.drafts || !!c.checked) && (c.items || []).length && (c.items || []).every(id => byId.has(id) && okItem(byId.get(id))));
   const pubCaseIds = new Set(pubCases.map(c => c.id));
@@ -225,7 +226,7 @@ function build(opt) {
       status: taught.has(u.id) ? 'taught' : 'upcoming', who: 'INBDE', from: 'written from primary sources', added: m.added },
       ['id', 'num', 'label', 'title', 'short', 'group', 'status', 'who', 'from', 'added']);
   });
-  const questions = pubItems.map(it => {
+  const questions = bySection(pubItems, pubCases, notesByUnit).map(it => {
     const q = pick(it, ITEM_FIELDS);
     if (q.ov) { if (q.ov.inbde) q.ov = { inbde: q.ov.inbde }; else delete q.ov; }   /* the INBDE's outline version only */
     if (q.pbox) q.pbox = boxRows(q.pbox);
@@ -350,8 +351,9 @@ async function layOut(r) {
   const { buildFrom } = await import(pathToFileURL(path.join(ROOT, 'tools', 'hub-next', 'build.mjs')).href);
   const { out } = buildFrom(r.config.HUB, JSON.parse(JSON.stringify(r.D)));
   for (const [name, text] of Object.entries(out)) r.outputs.set(path.join(r.contentDir, name), text);
-  const map = m => { const k = Object.keys(m).sort(); return k.length ? '{\n' + k.map(x => '  ' + JSON.stringify(x) + ': ' + JSON.stringify(m[x])).join(',\n') + '\n }' : '{}'; };
-  r.outputs.set(path.join(r.contentDir, 'facts.json'), `{\n "facts": ${map(r.facts.facts)},\n "sources": ${map(r.facts.sources)}\n}\n`);
+  const published = shortKeys(r.facts);
+  const map = m => { const k = Object.keys(m); return k.length ? '{\n' + k.map(x => '  ' + JSON.stringify(x) + ': ' + JSON.stringify(m[x])).join(',\n') + '\n }' : '{}'; };
+  r.outputs.set(path.join(r.contentDir, 'facts.json'), `{\n "facts": ${map(published.facts)},\n "sources": ${map(published.sources)}\n}\n`);
   // Each file is a separate response. The game bundle has its own budget.
   r.contentGzipBytes = 0;
   for (const [file, text] of r.outputs) {
@@ -359,7 +361,50 @@ async function layOut(r) {
   }
   const limit = r.config.CONTENT_GZIP_LIMIT;
   if (r.contentGzipBytes > limit) r.problems.push(`${rel(r.contentDir)}: ${r.contentGzipBytes} gzipped bytes, over the ${limit} byte limit`);
+  const first = zlib.gzipSync(r.outputs.get(path.join(r.contentDir, 'core.json')), { level: 9 }).length;
+  if (first > r.config.CORE_GZIP_LIMIT) r.problems.push(`${rel(r.contentDir)}/core.json: ${first} gzipped bytes, over the ${r.config.CORE_GZIP_LIMIT} byte limit (Home waits for this file)`);
   r.sizes = [...r.outputs].map(([p, t]) => [path.basename(p), Buffer.byteLength(t)]);
+}
+
+// The published order: units as they are, and in each unit the notes' sections in order (QB-02, 2026-12-29). gzip only looks
+// back 32 KB, so questions that share a topic's words take about 4% less room side by side, and the bank's list follows the
+// notes. A case's questions stay together, in the case's order, where its first one belongs; the rest keep the order of items.js.
+function bySection(items, cases, notesByUnit) {
+  const secs = new Map(), unit = new Map();
+  for (const n of Object.values(notesByUnit)) if (n) n.core.sections.forEach((s, i) => secs.set(s.id, i));
+  for (const it of items) if (!unit.has(it.lec)) unit.set(it.lec, unit.size);
+  const at = new Map(items.map((it, i) => [it.id, i])), place = new Map();
+  const secOf = it => secs.has(it.sec) ? secs.get(it.sec) : Infinity;
+  for (const it of items) place.set(it.id, [secOf(it), at.get(it.id), 0]);
+  for (const c of cases) {
+    const heads = new Map();   // a case can be shared by two units: its questions stay together inside each
+    c.items.forEach((id, i) => {
+      if (!at.has(id)) return;
+      const it = items[at.get(id)];
+      if (!heads.has(it.lec)) heads.set(it.lec, it);
+      const head = heads.get(it.lec);
+      place.set(id, [secOf(head), at.get(head.id), i]);
+    });
+  }
+  return items.slice().sort((a, b) => {
+    const u = unit.get(a.lec) - unit.get(b.lec); if (u) return u;
+    const p = place.get(a.id), q = place.get(b.id);
+    for (let i = 0; i < 3; i++) if (p[i] !== q[i]) return p[i] < q[i] ? -1 : 1;
+    return 0;
+  });
+}
+
+// facts.json's source keys only join a fact to its sources, and nothing on the page shows them, so each published source
+// gets a short one (QB-02: about 14 KB gzipped). In the order of their links, so one publisher's sources sit together. The
+// real source ids stay in src/boards/facts/; every name, publisher, link and date is published as it was.
+function shortKeys(facts) {
+  const link = k => String(facts.sources[k].url || '').replace(/^https?:\/\/(www\.)?/, '');
+  const keys = Object.keys(facts.sources).sort((a, b) => { const x = link(a), y = link(b); return x < y ? -1 : x > y ? 1 : a < b ? -1 : 1; });
+  const short = new Map(keys.map((k, i) => [k, 's' + i.toString(36)]));
+  return {
+    facts: Object.fromEntries(Object.keys(facts.facts).sort().map(id => [id, facts.facts[id].map(k => short.get(k))])),
+    sources: Object.fromEntries(keys.map(k => [short.get(k), facts.sources[k]])),
+  };
 }
 
 // The engine's patient box: rows of [label, text] (widget/hub-bank.js pboxHTML), from a box's patient, cc, hx and findings

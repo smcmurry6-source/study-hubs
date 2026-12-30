@@ -10,13 +10,13 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
 The 19 original units are built. Most second questions are published ([report](reviews/second-questions-2026-12-29.md)):
-39 wait for room (QB-02) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
+39 passed and wait to be published (QB-03) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
 projections. The original launch checklist still applies.
 
-**Next is QB-02.** The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
-[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Compare with the
-[QB-01 report](bank/reports/QB-01.md), check #776 for changes to the budget or output, then repeat both
-[size measurements](bank/REVIEW.md#size-check) before modeling 2,500 questions. Keep the size guard.
+**Next is QB-03.** QB-02 made room for the 39 ([report](bank/reports/QB-02.md)) and Sam raised the size limit to 2.2 MB, enough for 2,500. The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
+[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Run
+`node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
+Once its PR merges, each bank session [launches the next](bank/BUILD.md#the-hand-off) (Sam, 2026-12-29).
 
 ## The game is Crown Harbor now (2026-12-28)
 
@@ -130,7 +130,7 @@ conflates them. The record's claim distinguishes them and the questions avoid th
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
 Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0189`. Keep the [source limits](verify/micro-notes/review.md) in mind for
-Sam's ten-question spot check. The build now measures the combined gzip size of the content files (1.5 MB limit).
+Sam's ten-question spot check. The build now measures the combined gzip size of the content files (2.2 MB limit since QB-02).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
 The third case uses 0137 in place of retired 0111. Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.

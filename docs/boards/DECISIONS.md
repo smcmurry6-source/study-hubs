@@ -170,3 +170,8 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   - The launch: "I want to launch once like all the questions are ready". One launch with the whole bank (about 2,500) and the
     game, with no early launch and no waves. This replaces the 1,200-question launch size of 2026-12-05.
   - "Dont worry about any information of my past courses": the [topic map](bank/TOPICS.md) uses the exam's own documents.
+- **The content limit goes from 1.5 MB to 2.2 MB** for about 2,500 questions, loading everything as before, with a second limit of
+  80,000 bytes on `core.json`, the file Home waits for (Sam, on [QB-02's options](bank/reports/QB-02.md): "Your recommendations
+  sound good"). This replaces the 1.5 MB budget of 2026-12-18.
+- **Bank sessions launch each other** (Sam: "From 03 onward, lets have each session launch the next", at the same model and high
+  effort, "upon merge"). How, and when to stop: [the hand-off](bank/BUILD.md#the-hand-off).

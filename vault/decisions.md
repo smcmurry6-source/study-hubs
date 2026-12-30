@@ -9,6 +9,10 @@ Calls Sam made that an agent would otherwise get wrong: what was approved, skipp
 one line each, with where it applies and where it came from. Standing rules have their own notes in
 `vault/rules/` (listed in [home](home.md)); a call that becomes a rule moves there.
 
+- 2026-12-29. **From QB-03 on, each boards bank session launches the next one, at high effort, once its PR merges into `claude/boards-hub`.** Sam: "lets have each session launch the next" (chat). How, and when to stop: [the hand-off](../docs/boards/bank/BUILD.md#the-hand-off).
+
+- 2026-12-29. **The boards content limit is 2.2 MB, up from 1.5 MB, and everything loads as it did.** `core.json`, which Home waits for, stays under 80,000 bytes. Sam, on QB-02's [measured options](../docs/boards/bank/reports/QB-02.md) for about 2,500 questions: "Your recommendations sound good" (chat, [#783](https://github.com/smcmurry6-source/study-hubs/pull/783)).
+
 - 2026-12-29. Sam requested a [Boards bank plan](tasks/2026-12-29-boards-bank.md) laid out like Crown Harbor so any AI agent can continue it (chat).
 
 - 2026-12-28. Sam chose Crown Harbor as the name of the Boards game formerly called Deep Pocket (chat).

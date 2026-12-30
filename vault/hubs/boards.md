@@ -55,7 +55,7 @@ for the shared source recheck and Sam's spot check.
 **Microbiology and immunology** (2026-12-18) has ten sections at both reading levels and 60 checked
 questions, including 18 in five cases. See the [review](../../docs/boards/verify/micro-notes/review.md)
 and [handoff](../../docs/boards/NEXT.md) for the spot check. The [content budget](../decisions.md)
-is 1.5 MB across the individually gzipped content files.
+is 2.2 MB across the individually gzipped content files since 2026-12-29 (1.5 MB before), and 80,000 bytes for `core.json`.
 
 **General and systemic pathology** (T-21 Parts A and B, 2026-12-19) has seven sections, 81 verified
 facts and 36 checked questions. The three cases cover a cheek injury, warfarin and an oral tumor. See the [review](../../docs/boards/verify/gpath-notes/review.md)
@@ -76,7 +76,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
 - **The questions were audited and the second questions checked on 2026-12-29**: 1,678 published. 39 more passed
-  (orthodontics, periodontics) and wait for room under the content size guard; 32 drafts did not pass. See
+  (orthodontics, periodontics) and fit since QB-02 ([sizes and growth](../../docs/boards/bank/reports/QB-02.md)), so QB-03 publishes them; 32 drafts did not pass. See
   `docs/boards/reviews/` on the branch (`audit-2026-12-29.md`, `second-questions-2026-12-29.md`,
   [task](../tasks/done/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear

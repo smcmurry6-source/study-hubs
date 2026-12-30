@@ -262,7 +262,7 @@ No `hubs/boards/audio/` in release 1 (section 5.5). Never put an `index.html` an
    `window.BoardsGame`; write `hubs/boards/game/<bundle>.js`; stamp the loader with `?v=<sha1 8>` of each file.
 6. Write `hubs/boards/index.html` with a banner: generated, edit `src/boards/`, run the build; merge conflicts are
    resolved by rebuilding. Stable ordering, one item per line, so diffs stay local.
-7. Report each raw file size. The engine build fails when the files under `content/` together exceed **1,500,000
+7. Report each raw file size. The engine build fails when the files under `content/` together exceed **2,200,000
    gzipped bytes** (each compressed separately at level 9). The separate `game/chairside.js` budget is 110 KB gzipped.
 8. `--check`: build to memory, compare with the committed files byte for byte, exit 1 with the differing paths.
    Other flags: `--report` (FK x component matrix vs target, case share, ov counts, per-unit cue/negative/longest-key

@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-29 (Boards branch only)** — Made room for the 39 waiting boards questions without taking anything out (1,451,540 bytes), and raised the size limit from 1.5 to 2.2 MB for 2,500 questions (Sam). The question bank's list now follows the notes. `tools/boards/bank-size.mjs` checks that nothing is missing and estimates the size at 2,500: [report](docs/boards/bank/reports/QB-02.md).
 - **2026-12-29 (Boards branch only)** — Published 475 checked second questions (1,678 in the hub), rewrote choices so their length no longer gives the answer away, and fixed questions the audit and check flagged (#775, #776). 39 passed questions wait for room under the size guard and 32 did not pass: [report](docs/boards/reviews/second-questions-2026-12-29.md).
 - **2026-12-29 (Boards branch only, Crown Harbor)** — Sam's private play link has everything merged through #779, and every question the game asks there is answered right, for playtesting (`tools/boards/play-link.mjs`). No student-facing change.
 - **2026-12-29 (Boards branch only)** — Added a [read-only question bank report](docs/boards/bank/reports/QB-01.md) that checks IDs and counts cases, concepts, images and exam coverage. No student-facing change.

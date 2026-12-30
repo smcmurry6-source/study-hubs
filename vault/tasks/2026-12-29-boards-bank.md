@@ -2,7 +2,7 @@
 type: task
 status: in-progress
 agent: Codex, Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/779
+pr: https://github.com/smcmurry6-source/study-hubs/pull/783
 hub: boards
 created: 2026-12-29
 requested-by: Sam
@@ -28,7 +28,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 
 - [x] QB-00. The plan, counts, work order, review process and resume prompt are in the repo.
 - [x] QB-01. [Reproducible inventory](../../docs/boards/bank/reports/QB-01.md) and tests.
-- [ ] QB-02. Tested size solution and growth estimate through 2,500 questions.
+- [x] QB-02. [Tested size solution](../../docs/boards/bank/reports/QB-02.md) and growth estimate through 2,500 questions (#783).
 - [ ] QB-03. The 39 waiting questions published and the 32 that did not pass resolved.
 - [ ] QB-04–07. Topic map, audit leftovers, image inventory, verified pilot with its cost measured.
 - [ ] QB-19, QB-20, QB-23, QB-24. Images and cases.
@@ -38,8 +38,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-15–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
-- [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): a dentist or faculty reader, and a bigger download
-  limit if QB-02 needs one.
+- [ ] Sam's calls, in [the plan](../../docs/boards/bank/README.md): a dentist or faculty reader. (The size limit is settled:
+  2.2 MB, 2026-12-29.)
 - [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
 
 ## Log
@@ -50,6 +50,9 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-29. Sam asked Claude Code to review and revise the plan: Bootcamp's proportions at about 2,500, nothing good taken out,
   a topic map from the exam's own documents, a batch audit, images first and a checkpoint at 2,000. No question changed.
 
+- 2026-12-29. Claude Code did QB-02's room and growth test in [#783](https://github.com/smcmurry6-source/study-hubs/pull/783) ([report](../../docs/boards/bank/reports/QB-02.md)). Nothing was taken out and
+  the 39 fit. Sam raised the size limit to 2.2 MB for 2,500. Next is QB-03.
+
 ## Outcome
 
-The plan and inventory are complete. Follow BUILD for QB-02 through QB-27.
+The plan and inventory are complete. QB-02 has made room for the waiting questions. Follow BUILD for the rest.
