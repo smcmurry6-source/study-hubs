@@ -10993,6 +10993,495 @@
    ],
    "topic": "palatal-swelling-differential",
    "recorded": "2026-12-19"
+  },
+  {
+   "id": "DVC-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Hereditary hemorrhagic telangiectasia (HHT) can put arteriovenous malformations (AVMs) in the lungs, where blood bypasses the lung's filter: bacteria and clots can then reach the brain and cause abscess or stroke. Most lung AVMs give no symptoms, so a patient with likely HHT is screened even when well. The first test is a contrast (bubble) echocardiogram.",
+   "conditions": "Brain MRI screening is recommended by most HHT experts, but practice differs between countries: don't key it against lung screening. The full 2020 international guideline would not open.",
+   "cites": [
+    {
+     "src": "hht-dental-germany-2023",
+     "loc": "Introduction",
+     "quote": "Pulmonary arteriovenous malformations (PAVMs) can lead to disturbed filter function of the lungs resulting in abscesses and infarctions of visceral organs like the brain, liver, and spleen"
+    },
+    {
+     "src": "hht-dental-germany-2023",
+     "loc": "Introduction",
+     "quote": "in patients with likely HHT, screening for PAVMs is recommended"
+    },
+    {
+     "src": "hht-review-jcm-2022",
+     "loc": "Pulmonary AVMs",
+     "quote": "Most PAVMs are asymptomatic"
+    },
+    {
+     "src": "hht-review-jcm-2022",
+     "loc": "Pulmonary AVMs",
+     "quote": "The recommended initial test is transthoracic contrast echocardiography (TTCE) with bubbles."
+    }
+   ],
+   "see": [
+    "DVC-17",
+    "DVC-20"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "hht-screening",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A patient with HHT who has a lung arteriovenous malformation, or whose lungs have not been screened yet, is advised to take antibiotic prophylaxis before dental procedures that cause bacteremia, because mouth bacteria can pass through the malformation to the brain.",
+   "conditions": "This reason for prophylaxis is separate from the heart-valve indications. The sources give expert advice, not trial evidence.",
+   "cites": [
+    {
+     "src": "hht-dental-germany-2023",
+     "loc": "Introduction",
+     "quote": "Patients with HHT and pulmonary arteriovenous malformations (and there where this has not been screened yet) should be informed about the recommendation to use an antibiotic prophylaxis for certain medical procedures"
+    },
+    {
+     "src": "hht-review-jcm-2022",
+     "loc": "Pulmonary AVMs",
+     "quote": "it is important that patients with diagnosed pulmonary AVMs use antibiotic prophylaxis prior to any dental intervention"
+    },
+    {
+     "src": "hht-abscess-cid-2017",
+     "loc": "Introduction",
+     "quote": "use oral prophylactic antibiotics before dental and surgical procedures"
+    }
+   ],
+   "see": [
+    "DVC-19"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "medcx"
+   ],
+   "topic": "hht-dental-prophylaxis",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-21",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Children with Peutz-Jeghers syndrome often have small dark spots on the lips and in and around the mouth. Their intestinal polyps can cause repeated bowel obstruction, chronic bleeding and belly pain, so the spots with belly pain call for a bowel workup.",
+   "conditions": "The referral is our inference from the polyp complications. The spots may fade with age.",
+   "cites": [
+    {
+     "src": "medlineplus-pjs",
+     "loc": "Description",
+     "quote": "often develop small, dark-colored spots on the lips, around and inside the mouth"
+    },
+    {
+     "src": "medlineplus-pjs",
+     "loc": "Description",
+     "quote": "recurrent bowel obstructions, chronic bleeding, and abdominal pain"
+    }
+   ],
+   "see": [
+    "PGL-7",
+    "PGL-6"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "peutz-jeghers-polyps",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dentinogenesis imperfecta makes teeth blue-gray or yellow-brown and translucent, and prone to wear and breakage, in both dentitions. It can be part of osteogenesis imperfecta, in which bones break after minor trauma, the whites of the eyes can look blue or gray, and hearing loss is common in adulthood. So the finding calls for a history of fractures and hearing loss.",
+   "conditions": "The isolated form (DSPP gene) has no bone disease. Hearing loss in osteogenesis imperfecta usually appears in adulthood.",
+   "cites": [
+    {
+     "src": "medlineplus-di",
+     "loc": "Description",
+     "quote": "most often a blue-gray or yellow-brown color"
+    },
+    {
+     "src": "medlineplus-di",
+     "loc": "Description",
+     "quote": "making them prone to rapid wear, breakage, and loss"
+    },
+    {
+     "src": "medlineplus-oi",
+     "loc": "Description",
+     "quote": "often result from minor trauma"
+    },
+    {
+     "src": "medlineplus-oi",
+     "loc": "Description",
+     "quote": "about half develop hearing loss in adulthood"
+    },
+    {
+     "src": "jada-rare-skeletal-2026",
+     "loc": "Osteogenesis imperfecta",
+     "quote": "OI can include extraskeletal manifestations such as blue sclerae, DI, hearing loss, and cardiopulmonary complications."
+    }
+   ],
+   "see": [
+    "RXD-32"
+   ],
+   "units": [
+    "opath",
+    "peds",
+    "rad"
+   ],
+   "topic": "dentinogenesis-imperfecta-oi",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-23",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In hypohidrotic ectodermal dysplasia, reduced sweating can let body temperature rise dangerously in hot weather, sometimes to a life-threatening level. Sparse, light, brittle hair, late eruption, missing teeth and small pointed teeth are the other clues.",
+   "conditions": "Cooling advice (shade, water, cool clothes) is standard teaching and follows from the mechanism; it isn't quoted here.",
+   "cites": [
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "Reduced sweating can lead to a dangerously high body temperature (hyperthermia), particularly in hot weather."
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "hyperthermia can cause life-threatening health problems"
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "sparse scalp and body hair"
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "frequently small and pointed"
+    }
+   ],
+   "see": [
+    "RXD-25"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "ectodermal-dysplasia-heat",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Early loss of primary teeth before age 5, with the whole root still present, suggests hypophosphatasia. The key laboratory finding is alkaline phosphatase below the reference range for the patient's age and sex: growing children normally run higher than adults, so a value that is normal for an adult can be low for a child.",
+   "conditions": "Low alkaline phosphatase has other causes and is a required criterion, not a full diagnosis: it needs other criteria or genetic testing. The JADA article says elsewhere that burosumab corrects 'hypophosphatasia': that is a slip for X-linked hypophosphatemia, so don't use the line.",
+   "cites": [
+    {
+     "src": "hpp-diagnosis-2025",
+     "loc": "Diagnosis",
+     "quote": "reduced circulating ALP activity below the age- and sex-specific reference range was mandatory to further consider a diagnosis of HPP"
+    },
+    {
+     "src": "hpp-diagnosis-2025",
+     "loc": "Diagnosis",
+     "quote": "Premature loss of deciduous teeth before the age of 5 years is another canonical indicator of HPP."
+    },
+    {
+     "src": "bone-reports-odonto-hpp-2016",
+     "loc": "Discussion",
+     "quote": "As physiological ALP is normally higher in childhood, it is critical that an age- and gender-specific reference range is used for its interpretation"
+    },
+    {
+     "src": "jada-rare-skeletal-2026",
+     "loc": "Hypophosphatasia",
+     "quote": "premature loss of fully rooted primary teeth (usually before age 5 years)"
+    }
+   ],
+   "see": [
+    "DVC-25"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "hypophosphatasia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-25",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "X-linked hypophosphatemia gives low serum phosphate from kidney loss with raised alkaline phosphatase. In the mouth it causes abscesses on teeth with no caries or injury; bowed legs and short stature are common.",
+   "conditions": "",
+   "cites": [
+    {
+     "src": "xlh-recommendations-2019",
+     "loc": "Diagnosis",
+     "quote": "The biochemical hallmarks of XLH are hypophosphataemia due to renal phosphate wasting, increased alkaline phosphatase (ALP) levels"
+    },
+    {
+     "src": "jada-rare-skeletal-2026",
+     "loc": "X-linked hypophosphatemia",
+     "quote": "Spontaneous dental abscesses in the absence of caries or trauma are the most prominent effects on oral health."
+    },
+    {
+     "src": "jada-rare-skeletal-2026",
+     "loc": "X-linked hypophosphatemia",
+     "quote": "leading to leg bowing, short stature"
+    }
+   ],
+   "see": [
+    "DVC-24"
+   ],
+   "units": [
+    "opath",
+    "peds",
+    "endo",
+    "rad"
+   ],
+   "topic": "x-linked-hypophosphatemia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Adult laboratory ranges mislead in children. Alkaline phosphatase is about 40 to 129 U/L in adults and runs higher in growing children. Blood phosphorus is about 2.8 to 4.5 mg/dL in adults and 4.0 to 7.0 mg/dL in children.",
+   "conditions": "Ranges vary between laboratories: a stem should give the adult range it prints and use values that are clearly low or normal for a child.",
+   "cites": [
+    {
+     "src": "medlineplus-alp-test",
+     "loc": "Normal results",
+     "quote": "40 to 129 international units per liter"
+    },
+    {
+     "src": "medlineplus-alp-test",
+     "loc": "Normal results",
+     "quote": "High levels of ALP are normally seen in children undergoing growth spurts"
+    },
+    {
+     "src": "medlineplus-phosphorus-test",
+     "loc": "Normal results",
+     "quote": "Children: 4.0 to 7.0 mg/dL"
+    },
+    {
+     "src": "medlineplus-phosphorus-test",
+     "loc": "Normal results",
+     "quote": "Adults: 2.8 to 4.5 mg/dL"
+    }
+   ],
+   "see": [
+    "DVC-24",
+    "DVC-25"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "child-lab-ranges",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An infantile hemangioma is absent at birth, grows fast from about 1 to 3 months and has mostly stopped growing by 5 months, then shrinks slowly by itself. High-risk ones (ulcerated, or on the lip and interfering with feeding) go to a hemangioma specialist early, ideally at 1 month of age. Oral propranolol is first-line; surgery or laser is mainly for what remains after it shrinks.",
+   "conditions": "Most need no treatment (STM-16). Laser or surgery is used earlier in selected cases.",
+   "cites": [
+    {
+     "src": "cep-hemangioma-2021",
+     "loc": "Abstract",
+     "quote": "IHs are not present at birth but are usually diagnosed at 1 week to 1 month of age, rapidly proliferate between 1 and 3 months of age"
+    },
+    {
+     "src": "cep-hemangioma-2021",
+     "loc": "Abstract",
+     "quote": "refer infants with high-risk IH to IH specialists ideally at 1 month of age"
+    },
+    {
+     "src": "cep-hemangioma-2021",
+     "loc": "Abstract",
+     "quote": "High-risk IHs include those with life-threatening complications, functional impairment, ulceration, associated structural anomalies, or disfigurement."
+    },
+    {
+     "src": "cep-hemangioma-2021",
+     "loc": "Functional impairment",
+     "quote": "Functional impairments such as feeding problems may occur in cases of lip, oral cavity, or airway IH"
+    },
+    {
+     "src": "cep-hemangioma-2021",
+     "loc": "Abstract",
+     "quote": "Pulse-dye laser therapy or surgery is useful for the treatment of residual skin changes after IH involution."
+    }
+   ],
+   "see": [
+    "STM-16"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "infantile-hemangioma-referral",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-22",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When celiac disease is suspected, the blood test tTG-IgA comes first for most patients, and it must be done while the patient is still eating gluten: a gluten-free diet started first can turn the result falsely negative.",
+   "conditions": "Patients with IgA deficiency need IgG-based tests. A positive test leads to referral, usually for small-bowel biopsy. 'Falsely negative' is our wording for 'can affect test results'.",
+   "cites": [
+    {
+     "src": "niddk-celiac-tests",
+     "loc": "Serologic tests",
+     "quote": "For accurate diagnostic test results, a patient must be eating a diet that contains gluten."
+    },
+    {
+     "src": "niddk-celiac-tests",
+     "loc": "tTG tests",
+     "quote": "The tTG-IgA test is the preferred celiac disease serologic test for most patients."
+    },
+    {
+     "src": "niddk-celiac-dx",
+     "loc": "Diagnosis",
+     "quote": "don’t recommend starting a gluten-free diet before diagnostic testing because a gluten-free diet can affect test results"
+    }
+   ],
+   "see": [
+    "ULV-6",
+    "ULV-23"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "celiac-testing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Celiac disease can show in the mouth as symmetrical enamel defects of the permanent teeth, often the incisors and molars, and as canker sores. The enamel defects are permanent and don't improve on a gluten-free diet.",
+   "conditions": "Not every enamel defect is celiac disease. Whether the ulcers are true recurrent aphthous stomatitis is debated (ULV-6).",
+   "cites": [
+    {
+     "src": "niddk-celiac-enamel",
+     "loc": "Enamel defects",
+     "quote": "The imperfections are symmetrical and often appear on the incisors and molars."
+    },
+    {
+     "src": "niddk-celiac-enamel",
+     "loc": "Enamel defects",
+     "quote": "are permanent and do not improve after adopting a gluten-free diet"
+    },
+    {
+     "src": "niddk-celiac-dx",
+     "loc": "Diagnosis",
+     "quote": "such as defects in tooth enamel or canker sores"
+    }
+   ],
+   "see": [
+    "ULV-22",
+    "ULV-6"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "celiac-enamel",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Patients with mucous membrane pemphigoid of the mouth should see an ophthalmologist and stay under review: in one series of 30, 9 (30%) already had eye signs at the first eye review, and others developed them later. Eye disease can scar and take sight.",
+   "conditions": "One small UK series; use the direction, not the figures, in a stem.",
+   "cites": [
+    {
+     "src": "bjo-oral-mmp-eye-2006",
+     "loc": "Results",
+     "quote": "At initial ocular review nine (30%) patients showed ocular signs of pemphigoid"
+    },
+    {
+     "src": "bjo-oral-mmp-eye-2006",
+     "loc": "Results",
+     "quote": "despite having had no evidence of ocular involvement at presentation"
+    },
+    {
+     "src": "jeadv-mmp-part1-2021",
+     "loc": "Ocular involvement in MMP",
+     "quote": "ultimately results in reduced vision due to corneal epithelial defects, neovascularization or even corneal perforation"
+    },
+    {
+     "src": "bjo-oral-mmp-eye-2006",
+     "loc": "Conclusion",
+     "quote": "Patients with MMP involving their oral mucosa are at significant risk of developing ocular disease and should remain under ophthalmic review."
+    }
+   ],
+   "see": [
+    "ULV-14",
+    "ULV-16"
+   ],
+   "units": [
+    "opath",
+    "perio"
+   ],
+   "topic": "mmp-eye-review",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-25",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Stevens-Johnson syndrome usually starts 5 to 28 days after a new drug. Fever, malaise and sore eyes or skin can come first, and erosions at two or more mucosal sites often come before the skin lesions. The suspected drug is stopped at once and the patient goes urgently to hospital, ideally a center used to managing burns; unsuspected long-term drugs are kept.",
+   "conditions": "Sending the patient by the emergency department is standard practice, not a quote.",
+   "cites": [
+    {
+     "src": "sjs-latam-2025",
+     "loc": "Clinical picture",
+     "quote": "Manifestations appear between 5 and 28 days after drug exposure."
+    },
+    {
+     "src": "sjs-latam-2025",
+     "loc": "Clinical picture",
+     "quote": "occurs before the appearance of cutaneous lesions"
+    },
+    {
+     "src": "sjs-latam-2025",
+     "loc": "Treatment",
+     "quote": "Immediate discontinuation of the responsible drug improves the disease prognosis"
+    },
+    {
+     "src": "sjs-latam-2025",
+     "loc": "Treatment",
+     "quote": "emphasize the importance of timely referral of these patients to a specialized center"
+    },
+    {
+     "src": "sjs-latam-2025",
+     "loc": "Treatment",
+     "quote": "Chronic medications that are not suspected should not be discontinued during the acute phase management"
+    }
+   ],
+   "see": [
+    "ULV-18"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "sjs-first-action",
+   "recorded": "2026-12-30"
   }
  ]
 }

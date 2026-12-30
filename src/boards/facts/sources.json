@@ -9549,5 +9549,168 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9543863",
     "kind": "xml",
     "date": "2022"
+  },
+  "hht-dental-germany-2023": {
+    "title": "Nationwide Awareness Campaign and Call for Dental Screening for Hereditary Hemorrhagic Telangiectasia in Germany",
+    "org": "International Journal of Dentistry",
+    "citation": "Geisthoff UW, Hölzle F, Stuck BA, et al. Int J Dent. 2023;2023:8737727. doi:10.1155/2023/8737727",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9938772/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9938772&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "hht-review-jcm-2022": {
+    "title": "Hereditary Hemorrhagic Telangiectasia: Genetics, Pathophysiology, Diagnosis, and Management",
+    "org": "Journal of Clinical Medicine",
+    "citation": "Viteri-Noël A, González-García A, Patier JL, et al. J Clin Med. 2022;11(17):5245. doi:10.3390/jcm11175245",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9457069/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9457069&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "hht-abscess-cid-2017": {
+    "title": "Cerebral Abscess Associated With Odontogenic Bacteremias, Hypoxemia, and Iron Loading in Immunocompetent Patients With Right-to-Left Shunting Through Pulmonary Arteriovenous Malformations",
+    "org": "Clinical Infectious Diseases",
+    "citation": "Boother EJ, Brownlow S, Tighe HC, et al. Clin Infect Dis. 2017;65(4):595-603. doi:10.1093/cid/cix373",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5849101/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5849101&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "jada-rare-skeletal-2026": {
+    "title": "Dental manifestations of rare skeletal disorders",
+    "org": "Journal of the American Dental Association",
+    "citation": "Lee K, Kramer K, Foster BL, et al. J Am Dent Assoc. 2026;157(8):904. doi:10.1016/j.adaj.2026.04.013",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13821736/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13821736&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "medlineplus-pjs": {
+    "title": "Peutz-Jeghers syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Peutz-Jeghers syndrome.",
+    "url": "https://medlineplus.gov/genetics/condition/peutz-jeghers-syndrome/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "medlineplus-oi": {
+    "title": "Osteogenesis imperfecta",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Osteogenesis imperfecta.",
+    "url": "https://medlineplus.gov/genetics/condition/osteogenesis-imperfecta/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "medlineplus-di": {
+    "title": "Dentinogenesis imperfecta",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Dentinogenesis imperfecta.",
+    "url": "https://medlineplus.gov/genetics/condition/dentinogenesis-imperfecta/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "niddk-celiac-tests": {
+    "title": "Celiac Disease Tests",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "citation": "NIDDK, for health care professionals: Celiac Disease Tests.",
+    "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals",
+    "kind": "html",
+    "date": "2025"
+  },
+  "niddk-celiac-enamel": {
+    "title": "Dental Enamel Defects & Celiac Disease",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "citation": "NIDDK, for health care professionals: Dental Enamel Defects & Celiac Disease.",
+    "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/dental-enamel-defects-celiac-disease",
+    "kind": "html",
+    "date": "2025"
+  },
+  "niddk-celiac-dx": {
+    "title": "Diagnosis of Celiac Disease",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "citation": "NIDDK: Diagnosis of Celiac Disease.",
+    "url": "https://www.niddk.nih.gov/health-information/digestive-diseases/celiac-disease/diagnosis",
+    "kind": "html",
+    "date": "2025"
+  },
+  "bjo-oral-mmp-eye-2006": {
+    "title": "Development of ocular disease in patients with mucous membrane pemphigoid involving the oral mucosa",
+    "org": "British Journal of Ophthalmology",
+    "citation": "Higgins GT, Allan RB, Hall R, et al. Br J Ophthalmol. 2006;90(8):964-967. doi:10.1136/bjo.2006.092528",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1857184/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1857184&rettype=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "jeadv-mmp-part1-2021": {
+    "title": "European guidelines (S3) on diagnosis and management of mucous membrane pemphigoid, Part I",
+    "org": "Journal of the European Academy of Dermatology and Venereology",
+    "citation": "Rashid H, Lamberts A, Borradori L, et al. J Eur Acad Dermatol Venereol. 2021;35(9):1750-1764. doi:10.1111/jdv.17397",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457055/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8457055&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "sjs-latam-2025": {
+    "title": "Latin American guidelines for the diagnosis and treatment of Stevens-Johnson syndrome and toxic epidermal necrolysis",
+    "org": "World Allergy Organization Journal",
+    "citation": "Murillo-Casas AD, Zwiener R, Giavina-Bianchi P, et al. World Allergy Organ J. 2025;18(4):101046. doi:10.1016/j.waojou.2025.101046",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11986972/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11986972&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "hpp-diagnosis-2025": {
+    "title": "Diagnosis and Treatment of Hypophosphatasia",
+    "org": "Calcified Tissue International",
+    "citation": "Seefried L, Genest F, Hofmann C, et al. Calcif Tissue Int. 2025;116(1):46. doi:10.1007/s00223-025-01356-y",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11885340/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11885340&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "xlh-recommendations-2019": {
+    "title": "Clinical practice recommendations for the diagnosis and management of X-linked hypophosphataemia",
+    "org": "Nature Reviews Nephrology",
+    "citation": "Haffner D, Emma F, Eastwood DM, et al. Nat Rev Nephrol. 2019;15(7):435-455. doi:10.1038/s41581-019-0152-5",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7136170/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7136170&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "cep-hemangioma-2021": {
+    "title": "Update on infantile hemangioma",
+    "org": "Clinical and Experimental Pediatrics",
+    "citation": "Jung HL. Clin Exp Pediatr. 2021;64(11):559-572. doi:10.3345/cep.2020.02061",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8566803/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8566803&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "bone-reports-odonto-hpp-2016": {
+    "title": "Case series: Odontohypophosphatasia or missed diagnosis of childhood/adult-onset hypophosphatasia? Call for a long-term follow-up of premature loss of primary teeth",
+    "org": "Bone Reports",
+    "citation": "Mori M, DeArmey SL, Weber TJ, Kishnani PS. Bone Rep. 2016;5:228-232.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5440952/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5440952&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "medlineplus-alp-test": {
+    "title": "ALP - blood test",
+    "org": "MedlinePlus Medical Encyclopedia, National Library of Medicine",
+    "citation": "MedlinePlus Medical Encyclopedia: ALP - blood test.",
+    "url": "https://medlineplus.gov/ency/article/003470.htm",
+    "kind": "html",
+    "date": "2025"
+  },
+  "medlineplus-phosphorus-test": {
+    "title": "Phosphorus blood test",
+    "org": "MedlinePlus Medical Encyclopedia, National Library of Medicine",
+    "citation": "MedlinePlus Medical Encyclopedia: Phosphorus blood test.",
+    "url": "https://medlineplus.gov/ency/article/003478.htm",
+    "kind": "html",
+    "date": "2025"
   }
 }

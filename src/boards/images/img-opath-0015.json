@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0015",
+  "file": "img-opath-0015.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Front view of a child's upper and lower teeth, slightly apart. Several teeth are amber and see-through, the two upper middle teeth are very short, and the back teeth have silver-colored crowns.",
+  "shows": "Dentinogenesis imperfecta: amber, translucent, worn teeth (article's caption for Fig. 2).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10943134/",
+  "figure": "Fig. 2: Anterior photograph of a child with dentinogenesis imperfecta (DI)",
+  "title": "Establishment of a clinical network for children with amelogenesis imperfecta and dentinogenesis imperfecta in the UK: 4-year experience",
+  "author": "Monteiro J, Balmer R, Lafferty F, et al.",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the teeth and gums; not resized; converted to WebP.",
+  "credit": "Monteiro J et al., CC BY 4.0",
+  "sha256": "89fddf3779a7844787852a561a686da0611b5fc89668b5f6d04cdb68c375b242",
+  "width": 600,
+  "height": 320
+}
