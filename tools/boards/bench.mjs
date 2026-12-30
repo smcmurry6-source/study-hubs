@@ -115,6 +115,18 @@ function loadFacts() {
   return { facts, sources };
 }
 
+// What a checker needs to judge an image question: the file to open, what its source says it shows, and what the
+// question must state or can't rule out (the inventory's limits). Until QB-07 checkers judged these from the text alone.
+function imagesMd(ids) {
+  const inv = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/boards/image-inventory.json'), 'utf8'));
+  return ids.map(id => {
+    const rec = path.join(ROOT, 'src/boards/images', id + '.json');
+    if (!fs.existsSync(rec)) return '';
+    const r = JSON.parse(fs.readFileSync(rec, 'utf8')), saved = [...(inv.reserved || []), ...Object.values(inv.inUse || {})].find(x => (x.id || x.image) === id && x.limits);
+    return `**Image (open it): \`hubs/boards/img/${id}.webp\`** · label students see: "${r.label}" · for screen readers: "${r.alt}"\n` +
+      `- Its source says it shows: ${r.shows}\n` + (saved ? `- Limits on what can be asked: ${saved.limits}\n` : '');
+  }).join('') + '\n';
+}
 function render() {
   const { items, cases } = require(path.resolve(opt.items)), { facts, sources } = loadFacts();
   const want = new Set(String(opt.ids || '').split(',').filter(Boolean)), r = rng(opt.rng), name = opt.name || 'recheck';
@@ -130,10 +142,10 @@ function render() {
   let n = 0, md = `# Batch ${name}\n\n`; const key = {};
   for (const block of blocks) {
     const c = block[0].case && cases.find(x => x.id === block[0].case);
-    if (c) md += `## Case set (the items below share this patient box)\n\n${boxMd(c.box)}\n`;
+    if (c) md += `## Case set (the items below share this patient box)\n\n${boxMd(c.box)}\n` + ((c.stim || []).length ? imagesMd(c.stim) : '');
     for (const q of block) {
       const qid = `R${String(++n).padStart(2, '0')}`, { md: m, keyLetter } = itemMd(q, qid, r, facts, sources);
-      md += m + '\n'; key[qid] = { item: q.id, seeded: false, keyLetter, inCase: !!c, changed: want.has(q.id) };
+      md += m + '\n' + (q.img ? imagesMd([q.img]) : ''); key[qid] = { item: q.id, seeded: false, keyLetter, inCase: !!c, changed: want.has(q.id) };
     }
   }
   fs.writeFileSync(path.join(out, `batch-${name}.md`), md); fs.writeFileSync(path.join(out, `key-${name}.json`), JSON.stringify(key, null, 1));

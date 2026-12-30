@@ -2042,6 +2042,575 @@
      "quote": "Slumped position: superimposition of the radiopaque shadow of the cervical vertebrae over the mandibular symphysis"
     }
    ]
+  },
+  {
+   "id": "RXI-7",
+   "topic": "img-rad-0008",
+   "claim": "This image shows a well-circumscribed lucency between the lower left lateral incisor and the unerupted canine, with the two roots pushed apart.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. It was a keratocyst on histology: never call it harmless.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0008-okc-2018",
+     "loc": "Figure 1B",
+     "quote": "a well-circumscribed radiolucent lesion displacing the roots of the mandibular left lateral incisor and non-erupted canine"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-8",
+   "topic": "img-rad-0009",
+   "claim": "This image shows a soap-bubble (multilocular) lucency with well-defined, non-sclerotic margins in the left mandibular body. Histology showed ameloblastoma.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. A keratocyst can look the same: ask for the next step, not the name.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0009-ameloblastoma",
+     "loc": "Figure legend, case 83",
+     "quote": "soap-bubble radiolucency with well-defined, without sclerotic margins in the left mandibular body"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-9",
+   "topic": "img-rad-0011",
+   "claim": "This occlusal image shows a well-defined lucency in the anterior maxilla. It was a nasopalatine duct cyst with vital incisors.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0011-npdc-2013",
+     "loc": "Figure 2",
+     "quote": "Maxillary occlusal view showing well defined radiolucency in the anterior maxilla."
+    },
+    {
+     "src": "radi-0011-npdc-2013",
+     "loc": "Discussion",
+     "quote": "whereas a radicular cyst is associated with a pulpless tooth"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-10",
+   "topic": "img-rad-0014",
+   "claim": "This image shows retained primary teeth and many unerupted permanent and supernumerary teeth in a 15-year-old with cleidocranial dysplasia and an unusually mobile shoulder girdle.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Do not ask for a count or tooth numbers.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0014-ccd-2012",
+     "loc": "Case report",
+     "quote": "An orthopantomogram revealed multiple unerupted permanent teeth and supernumerary teeth in the mandibular anterior region"
+    },
+    {
+     "src": "radi-0014-ccd-2012",
+     "loc": "Case report",
+     "quote": "more than normal mobility of the shoulder girdle"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-11",
+   "topic": "img-rad-0015",
+   "claim": "This image shows large dense masses (osteomas) at both jaw angles with unerupted teeth in a patient with Gardner syndrome.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0015-gardner-2021",
+     "loc": "Case report",
+     "quote": "Bilateral mushroom-shaped osteomas affect the angle of the mandible"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-12",
+   "topic": "img-rad-0018",
+   "claim": "This image shows matching multilocular lucencies in both sides of the posterior mandible, thinned expanded cortices and displaced developing teeth in a child with cherubism.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0018-cherubism",
+     "loc": "Figure 3",
+     "quote": "bilateral multilocular radiolucent lesions involving the posterior mandible, with thinning and expansion of cortical plates and displacement of developing teeth"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-13",
+   "topic": "img-rad-0020",
+   "claim": "In this 11-year-old, the only premolar present among the second premolars is the lower right one. Nothing lies below the lower left primary second molar (tooth K).",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Upper premolars are also missing: never call the lower left one the only missing tooth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0020-agenesis-2024",
+     "loc": "Figure 1",
+     "quote": "agenesis of the maxillary and mandibular premolars except the mandibular right second premolar"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-14",
+   "topic": "img-rad-0023",
+   "claim": "This image shows a calcified carotid artery as irregular vertical streaks beside the neck vertebrae, below and behind the jaw angle.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Do not claim narrowing. The thyroid and triticeous cartilages are not offered as choices.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0023-carotid-2019",
+     "loc": "Figure 2 (the image is a crop of it)",
+     "quote": "Panoramic radiograph illustrating bilateral vessel-outlining carotid artery calcifications"
+    },
+    {
+     "src": "radi-0023-carotid-2019",
+     "loc": "Discussion",
+     "quote": "Patients with CACs on PRs have an increased risk of vascular events compared to healthy controls without CACs"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-15",
+   "topic": "img-rad-0027",
+   "claim": "This image shows a dome-shaped antral pseudocyst on the floor of the right maxillary sinus.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. No teeth lie below it. No histology: ask for the most likely reading.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0027-pseudocyst-2024",
+     "loc": "Figure 1",
+     "quote": "A dome-shaped antral pseudocyst in the right maxillary sinus is shown"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-16",
+   "topic": "img-rad-0030",
+   "claim": "The source scored this bitewing as not diagnostic: the bone level was out of view at more than one site.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. A little bone shows between the last two lower teeth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Figure 3",
+     "quote": "The bone level next to the teeth was not visible at more than one site"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-17",
+   "topic": "Reading lesion behavior",
+   "claim": "Displaced teeth generally point to a slow-growing lesion, and well-defined sclerotic borders are usually benign. Ill-defined margins, a wide transition zone and cortical breach point to malignancy.",
+   "conditions": "A pattern, not a diagnosis. Slow-growing lesions can still be aggressive locally or recur, so do not key \"harmless\" or \"no biopsy\" on it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Imaging approach",
+     "quote": "Displacement of teeth generally represents a slow-growing lesion."
+    },
+    {
+     "src": "rxd-3948901",
+     "loc": "Conclusion or introduction",
+     "quote": "most radiolucent lesions with well-defined sclerotic borders are benign"
+    },
+    {
+     "src": "ijri-peds-jaw-2021",
+     "loc": "Imaging approach",
+     "quote": "ill-defined margins, wide transition zone, cortical breach, periosteal reaction, and associated soft tissue"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-18",
+   "topic": "Reading lesion behavior",
+   "claim": "Imaging picks out the jaw lesions that need a biopsy; histology gives the definitive diagnosis.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "rxd-3948901",
+     "loc": "Introduction",
+     "quote": "crucial for the identification of those lesions, where biopsy is indicated for definitive histology"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-19",
+   "topic": "Soft tissue calcifications",
+   "claim": "A carotid calcification shows on a panoramic image as a vertical line or nodular mass beside the cervical vertebrae near C3-C4, below the jaw angle and separate from the hyoid bone. The dentist refers the patient to a physician for vascular risk review.",
+   "conditions": "It marks a higher risk of vascular events, largely explained by shared risk factors. It does not measure narrowing or predict a stroke. Not an emergency in a patient without symptoms.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "Adjacent to the cervical vertebrae at the level of the C3-C4 intervertebral junction"
+    },
+    {
+     "src": "carotid-pano-2015",
+     "loc": "Methods",
+     "quote": "independent of the hyoid bone"
+    },
+    {
+     "src": "carotid-pano-2015",
+     "loc": "Conclusion",
+     "quote": "A medical consultation should be requested for all patients who present with CCA on PRs."
+    },
+    {
+     "src": "carotid-referral-2023",
+     "loc": "Recommendations",
+     "quote": "referral to a general or internal medical physician should be initiated/recommended"
+    }
+   ],
+   "units": [
+    "rad",
+    "medcx"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-20",
+   "topic": "Soft tissue calcifications",
+   "claim": "Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities. Submandibular gland stones appear near the mandibular body or in front of the angle.",
+   "conditions": "Positions on a panoramic image vary with head position.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "including along the inferior two-thirds of the mandibular ramus"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "multiple clusters of irregular radiopacities"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Table 1",
+     "quote": "above or below the mandibular body, as well as mesial to the mandibular angle"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-21",
+   "topic": "Maxillary sinus",
+   "claim": "A retention cyst or antral pseudocyst is a smooth dome on the sinus floor that does not expand or destroy bone. Without symptoms it normally needs no treatment.",
+   "conditions": "Imaging does not separate a retention cyst from a pseudocyst. A planned sinus lift changes the decision. Bone expansion or destruction points to another lesion.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "antral-cyst-2022",
+     "loc": "Discussion",
+     "quote": "are dome-shaped, nondestructive, and non-expansive and have a smooth margin"
+    },
+    {
+     "src": "radi-0027-pseudocyst-2024",
+     "loc": "Introduction",
+     "quote": "It is an asymptomatic benign lesion that does not require treatment under normal circumstances."
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-22",
+   "topic": "Maxillary sinus",
+   "claim": "A diseased sinus can show thickened mucosa, an air-fluid level or opacification. Lining over an upper tooth with periapical disease tends to thicken.",
+   "conditions": "Thickened lining alone is not a diagnosis of odontogenic sinusitis.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "odontogenic-sinusitis-consensus-2024",
+     "loc": "Imaging",
+     "quote": "image of sinus presents thickened mucosa, air-fluid level, or opacification"
+    },
+    {
+     "src": "odontogenic-sinusitis-consensus-2024",
+     "loc": "Etiology",
+     "quote": "When there is periapical lesions or severe periodontitis in upper dentition, the maxillary sinus mucosa has a tendency to thicken"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-23",
+   "topic": "Syndromes seen on a panoramic image",
+   "claim": "Several jaw osteomas suggest Gardner syndrome, whose bowel polyps can become cancer. Jaw and tooth findings like these call for a workup by a gastroenterologist.",
+   "conditions": "The \"more than three osteomas\" cutoff comes from one of the sources: do not key a count.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0015-gardner-2021",
+     "loc": "Discussion",
+     "quote": "The presence of multiple osteomas (more than three osteomas) is suggestive for Gardner syndrome"
+    },
+    {
+     "src": "gardner-gi-2024",
+     "loc": "Discussion",
+     "quote": "The presence of any of the dentofacial extracolonic feature(s) should raise the index of suspicion of GS."
+    },
+    {
+     "src": "gardner-gi-2024",
+     "loc": "Discussion",
+     "quote": "This would necessitate a diagnostic workup by a gastroenterologist."
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "medcx"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-24",
+   "topic": "Syndromes seen on a panoramic image",
+   "claim": "Cleidocranial dysplasia: underdeveloped or absent collarbones let the shoulders come together in front of the body. Primary teeth are lost late, permanent teeth erupt late and there are extra teeth.",
+   "conditions": "Findings vary within a family. A normal parent does not rule it out.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-ccd",
+     "loc": "Description",
+     "quote": "usually have underdeveloped or absent collarbones"
+    },
+    {
+     "src": "medlineplus-ccd",
+     "loc": "Description",
+     "quote": "delayed loss of the primary (baby) teeth"
+    },
+    {
+     "src": "medlineplus-ccd",
+     "loc": "Description",
+     "quote": "extra teeth"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-25",
+   "topic": "Syndromes seen on a panoramic image",
+   "claim": "Hypohidrotic ectodermal dysplasia causes reduced sweating, sparse hair and missing (not extra) teeth.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "reduced ability to sweat"
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "several missing teeth (hypodontia)"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-26",
+   "topic": "Bilateral jaw lesions in children",
+   "claim": "Mild to moderate cherubism is usually managed conservatively, because the lesions often resolve with time.",
+   "conditions": "Surgery is considered for function or severe deformity.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0018-cherubism",
+     "loc": "Discussion",
+     "quote": "mild to moderate cases are generally managed conservatively, as the lesions often resolve spontaneously with time"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "peds",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-27",
+   "topic": "Missing premolars",
+   "claim": "A primary molar with no premolar below it may be kept, or removed as part of a space plan (prosthesis, orthodontic space closure or autotransplantation).",
+   "conditions": "AAPD best practice. No fixed age or prognosis for the kept tooth is given here.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "Congenitally missing teeth",
+     "quote": "the primary molar may either be maintained or extracted in conjunction with treatment options such as placement of a prosthesis, orthodontic space closure, or autotransplantation"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds",
+    "ortho"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-33",
+   "topic": "Bitewings",
+   "claim": "Vertical bitewings are recommended over horizontal ones for patients with periodontal disease. They show more of the bone and the furcations.",
+   "conditions": "In the source trial the crest measurements did not differ between the two when both showed it; the furcation was seen more often on the vertical view.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "vertical-bitewing-2022",
+     "loc": "Discussion or conclusion",
+     "quote": "it is highly recommended to use vertical bitewing in caries and patients with periodontal disease rather than the conventional horizontal bitewing"
+    }
+   ],
+   "units": [
+    "rad",
+    "perio"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-28",
+   "topic": "Maxillary sinus",
+   "claim": "A cyst that starts in the upper jaw can grow into the maxillary sinus from below and fill much of it.",
+   "conditions": "The quote is about odontogenic keratocysts in the maxilla. That such a cyst carries the bony floor up ahead of it is standard teaching, used only to explain a wrong choice.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "maxilla-cysts-cbct-2019",
+     "loc": "Conclusion",
+     "quote": "tend to invaginate the maxillary sinus"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-29",
+   "topic": "Maxillary sinus",
+   "claim": "Septa are walls of cortical bone inside the maxillary sinus that can divide it. They are a normal variation.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "sinus-septa-2023",
+     "loc": "Introduction",
+     "quote": "walls of cortical bone inside the maxillary sinus"
+    },
+    {
+     "src": "sinus-septa-2023",
+     "loc": "Introduction",
+     "quote": "they could even divide the sinus into two or more compartments"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

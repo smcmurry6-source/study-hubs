@@ -8741,5 +8741,228 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35591561&retmode=xml",
     "kind": "xml",
     "date": "2022"
+  },
+  "radi-0014-ccd-2012": {
+    "title": "Cleidocranial dysplasia presenting with retained deciduous teeth in a 15-year-old girl: a case report.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "C N, Shakuntala BS, Mathew S, et al. J Med Case Rep. 2012;6:25.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3292823/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3292823&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "tonsillolith-cbct-2013": {
+    "title": "Bilateral and pseudobilateral tonsilloliths: Three dimensional imaging with cone-beam computed tomography.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Mısırlıoglu M, Nalcaci R, Adisen MZ, et al. Imaging Sci Dent. 2013;43(3):163-9.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3784675/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3784675&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "radi-0011-npdc-2013": {
+    "title": "Nasopalatine duct cyst.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Dedhia P, Dedhia S, Dhokar A, et al. Case Rep Dent. 2013;2013:869516.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3834977/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3834977&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "carotid-pano-2015": {
+    "title": "Evaluation of calcified carotid atheroma on panoramic radiographs and Doppler ultrasonography in an older population.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Atalay Y, Asutay F, Agacayak KS, et al. Clin Interv Aging. 2015;10:1121-9.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4501685/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4501685&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "radi-0008-okc-2018": {
+    "title": "Pigmented odontogenic keratocyst: Report of a rare case and review of the literature.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Rodrigues-Fernandes CI, Bonan PR, Carvalho EA, et al. J Clin Exp Dent. 2018;10(12):e1230-e1234.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6343978/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6343978&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "radi-0023-carotid-2019": {
+    "title": "Bilateral vessel-outlining carotid artery calcifications in panoramic radiographs: an independent risk marker for vascular events.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Garoff M, Ahlqvist J, Edin LT, et al. BMC Cardiovasc Disord. 2019;19(1):225.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6796463/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6796463&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "immature-necrosis-review-2021": {
+    "title": "What is the best long-term treatment modality for immature permanent teeth with pulp necrosis and apical periodontitis?",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Wikström A, Brundin M, Lopes MF, et al. Eur Arch Paediatr Dent. 2021;22(3):311-340.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8213569/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8213569&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "radi-0015-gardner-2021": {
+    "title": "Novel Mutation in APC Gene Associated with Multiple Osteomas in a Family and Review of Genotype-Phenotype Correlations of Extracolonic Manifestations in Gardner Syndrome.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Antohi C, Haba D, Caba L, et al. Diagnostics (Basel). 2021;11(9).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8466590/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8466590&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "antral-cyst-2022": {
+    "title": "Sinus lifts in the presence of pseudoantral and mucous retention cysts.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Choi MG, Hong CH, Choi EJ, et al. J Korean Assoc Oral Maxillofac Surg. 2022;48(2):101-110.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9065640/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9065640&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "vertical-bitewing-2022": {
+    "title": "A comparison of the horizontal and vertical bitewing images in detecting approximal caries and interdental bone loss in posterior teeth: A diagnostic accuracy randomized cross over clinical trial.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Natto ZS, Olwi A, Abduljawad F. J Dent Sci. 2023;18(2):645-651.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10068384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10068384&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "radi-0030-bitewing-2023": {
+    "title": "Evaluating cone cut in rectangular collimation in intraoral radiography: application of ALADA and radiation stewardship.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Clark-Perry D, Berkhout WER, Sanderink GC, et al. Clin Oral Investig. 2023;27(9):5391-5402.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492766/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10492766&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "soft-calc-pano-2023": {
+    "title": "Prevalence and Radiographic Features of Head and Neck Soft Tissue Calcifications on Digital Panoramic Radiographs: A Retrospective Study.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Acikgoz A, Akkemik O. Cureus. 2023;15(9):e46025.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522404/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10522404&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "carotid-referral-2023": {
+    "title": "Prevalence of carotid artery calcification detected by different dental imaging techniques and their relationship with cardiovascular risk factors, age and gender.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Möst T, Winter L, Ballheimer YE, et al. BMC Oral Health. 2023;23(1):949.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10691106/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10691106&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "odontogenic-sinusitis-consensus-2024": {
+    "title": "Expert consensus on odontogenic maxillary sinusitis multi-disciplinary treatment.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Lin J, Wang C, Wang X, et al. Int J Oral Sci. 2024;16(1):11.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10834456/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10834456&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "gardner-gi-2024": {
+    "title": "A rare case of Gardner syndrome in an African adult male: A case report.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Olaopa OI, Dada AA, Soneye OY, et al. Clin Case Rep. 2024;12(4):e8735.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10991715/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10991715&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "radi-0027-pseudocyst-2024": {
+    "title": "A Clinical Approach for the Removal of a Large Antral Pseudocyst with Simultaneous Maxillary Sinus Augmentation: A Case Series.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Park WB, Shin J, Shin S, et al. Medicina (Kaunas). 2024;60(5).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122721/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11122721&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "radi-0020-agenesis-2024": {
+    "title": "Multidisciplinary Treatment: Follow-Up of Dental Autotransplantation for 10 Years.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Camargo ES, Silva RR, Rodrigues ÁOLJ, et al. Eur J Dent. 2024;18(2):692-699.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132790/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11132790&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "dens-invaginatus-review-2025": {
+    "title": "Dens Invaginatus: A Comprehensive Review of Classification and Clinical Approaches.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Baruwa AO, Anderson C, Monroe A, et al. Medicina (Kaunas). 2025;61(7).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12298056/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12298056&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "endoi-0001-dens-2025": {
+    "title": "Microsurgical Intervention for Dens Invaginatus in an Immature Tooth: A Case Report With Long-Term Follow-Up.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Al-Nahlawi T, Moradipour Z, Assadian H. Case Rep Dent. 2025;2025:8216241.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721750/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12721750&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "radi-0009-ameloblastoma": {
+    "title": "BRAF and RAS mutations in Vietnamese patients with ameloblastoma.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Hoang KA, Nguyen CTK, Ho CQ, et al. BMC Oral Health. 2026;26(1).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13248253/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13248253&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "radi-0018-cherubism": {
+    "title": "Cherubism, emphasizing diagnosis, therapeutic management strategies, and outcomes: a case series.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Aminishakib P, Hosseini SM, Mohammadi F, et al. J Med Case Rep. 2026;20(1).",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13430865/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13430865&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "medlineplus-ccd": {
+    "title": "Cleidocranial dysplasia",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Cleidocranial dysplasia.",
+    "url": "https://medlineplus.gov/genetics/condition/cleidocranial-dysplasia/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "medlineplus-hed": {
+    "title": "Hypohidrotic ectodermal dysplasia",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "citation": "MedlinePlus Genetics: Hypohidrotic ectodermal dysplasia.",
+    "url": "https://medlineplus.gov/genetics/condition/hypohidrotic-ectodermal-dysplasia/",
+    "kind": "html",
+    "date": "2025"
+  },
+  "maxilla-cysts-cbct-2019": {
+    "title": "Three-dimensional radiographic features of ameloblastoma and cystic lesions in the maxilla.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Meng Y, Zhao YN, Zhang YQ, et al. Dentomaxillofac Radiol. 2019;48(6):20190066.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6747442/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6747442&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "sinus-septa-2023": {
+    "title": "Incidence of maxillary sinus septa in the saudi population.",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Mirdad A, Alaqeely R, Ajlan S, et al. BMC Med Imaging. 2023;23(1):23.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9898957/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9898957&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
   }
 }
