@@ -9348,5 +9348,65 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25843753&retmode=xml",
     "kind": "xml",
     "date": "2015"
+  },
+  "odontoma-242-2023": {
+    "title": "Clinicoradiopathologic Analysis of Odontomas: A Retrospective Study of 242 Cases",
+    "org": "PubMed Central",
+    "citation": "DeColibus KA, Rasner DS, Okhuaihesuyi O, Owosho AA. Dent J (Basel). 2023;11(11):253.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10670178/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10670178",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "sialolith-occlusal-2023": {
+    "title": "Sialolithiasis in the Left Submandibular Gland: A Case",
+    "org": "PubMed Central",
+    "citation": "Sonar PR, Panchbhai A, Dhole P. Cureus. 2023;15:e48999.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726080/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10726080",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "sialolith-review-2022": {
+    "title": "Contemporary Review of Submandibular Gland Sialolithiasis and Surgical Management Options",
+    "org": "PubMed Central",
+    "citation": "Badash I, Raskin J, Pei M, et al. Cureus. 2022;14(8):e28147.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9482556/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9482556",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "nilt-ddr-2019": {
+    "title": "Combined Near-Infrarred Light Transillumination and Direct Digital Radiography Increases Diagnostic In Approximal Caries",
+    "org": "PubMed Central",
+    "citation": "Melo M, Pascual A, Camps I, et al. Sci Rep. 2019;9:14224.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6775139/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6775139",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "bias-catalog-spectrum": {
+    "title": "Spectrum bias",
+    "org": "Catalogue of Bias, University of Oxford",
+    "citation": "Catalogue of Bias Collaboration. Spectrum bias.",
+    "url": "https://catalogofbias.org/biases/spectrum-bias/",
+    "kind": "html",
+    "date": "2019"
+  },
+  "aapm-175-2016": {
+    "title": "Acceptance Testing and Quality Control of Dental Imaging Equipment (AAPM Report No. 175)",
+    "org": "American Association of Physicists in Medicine",
+    "citation": "AAPM Task Group 175. 2016.",
+    "url": "https://www.aapm.org/pubs/reports/RPT_175.pdf",
+    "kind": "pdf",
+    "date": "2016"
+  },
+  "az-r9-7-610": {
+    "title": "Arizona Administrative Code R9-7-610: Dental intraoral radiographic systems",
+    "org": "Legal Information Institute, Cornell Law School",
+    "citation": "Ariz. Admin. Code R9-7-610.",
+    "url": "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R9-7-610",
+    "kind": "html",
+    "date": "2026"
   }
 }

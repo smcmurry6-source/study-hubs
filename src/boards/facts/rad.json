@@ -3704,6 +3704,221 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-39",
+   "topic": "Odontoma in the way of a tooth",
+   "claim": "An odontoma can hold back a tooth under it. It is a benign mass of dental tissue, often symptom-free and found on an image taken because a tooth didn't come in. A large one, or one that blocks a tooth, is removed.",
+   "conditions": "The 242-case series is from one institution. Most of its cases were confirmed under the microscope, not from the image alone.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Results",
+     "quote": "The most common finding was tooth impaction"
+    },
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Introduction",
+     "quote": "surgical removal is the treatment of choice for large odontomas"
+    },
+    {
+     "src": "odontoma-242-2023",
+     "loc": "Introduction",
+     "quote": "Odontomas are known to affect adjacent teeth by causing delayed eruption, impaction, displacement, over-retention, root resorption"
+    },
+    {
+     "src": "rxd-8034399",
+     "loc": "Odontoma",
+     "quote": "may obstruct tooth eruption"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-40",
+   "topic": "Stone in the floor of the mouth",
+   "claim": "A cross-sectional occlusal view of the lower jaw can show a stone in the duct of the submandibular gland, apart from the bone. The history (swelling with meals) and feeling the floor of the mouth from back to front come next.",
+   "conditions": "A single occlusal view doesn't show height.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "sialolith-occlusal-2023",
+     "loc": "Discussion",
+     "quote": "occlusal radiographs remain a valuable diagnostic tool for sialoliths"
+    },
+    {
+     "src": "sialolith-review-2022",
+     "loc": "Introduction",
+     "quote": "history of recurrent painful periprandial swelling of the involved gland"
+    },
+    {
+     "src": "sialolith-review-2022",
+     "loc": "Introduction",
+     "quote": "palpation of the floor of the mouth in a posterior-to-anterior direction may allow the sialolith to be seen at the opening of Wharton’s duct or palpated along its course"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-28",
+   "topic": "Distance and the operator",
+   "claim": "X-ray intensity falls with the square of the distance from the source: twice as far is one quarter. An operator with no barrier stands at least 6 feet away and out of the beam.",
+   "conditions": "The rule holds except at short distances. For scatter from a patient it is an estimate. The 6-foot minimum is quoted from one state's rule; check the local rule.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Distance",
+     "quote": "x-ray intensity is inversely proportional to the square of the distance from the source"
+    },
+    {
+     "src": "az-r9-7-610",
+     "loc": "Operating procedures",
+     "quote": "stand at least 1.82 meters (6 feet) from the patient or behind a protective barrier"
+    },
+    {
+     "src": "az-r9-7-610",
+     "loc": "Operating procedures",
+     "quote": "only the patient is in the useful beam"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-29",
+   "topic": "Smallest scan that answers the question",
+   "claim": "When a CBCT is needed, use the smallest field that covers the question. To find a narrow canal the scan also needs small voxels, about 0.1 mm or less. A small field lowers the dose.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Endodontics",
+     "quote": "If CBCT is indicated, the smallest field of view consistent with the needed information should be used."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Endodontics",
+     "quote": "0.1 mm was found to improve diagnostic accuracy in certain situations"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "CBCT",
+     "quote": "A small FOV reduces the level of radiation exposure"
+    },
+    {
+     "src": "endo-imaging-2025",
+     "loc": "CBCT",
+     "quote": "The limit to which a canal can be detected depends on the resolution of the scan"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-43",
+   "topic": "Phantom test against a baseline",
+   "claim": "A test image of a phantom is compared with the baseline made with the same settings, and it shouldn't differ. If it does, find and correct the cause and log it.",
+   "conditions": "AAPM 2016. How often to test depends on the office and the physicist.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aapm-175-2016",
+     "loc": "Table 2",
+     "quote": "No deviation from baseline"
+    },
+    {
+     "src": "aapm-175-2016",
+     "loc": "3.11",
+     "quote": "Quality control for digital radiography ensures optimal system functionality and image quality"
+    },
+    {
+     "src": "aapm-175-2016",
+     "loc": "3.11",
+     "quote": "overexposures may result in increased radiation dose to patients and staff"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Quality assurance",
+     "quote": "All quality assurance procedures, including date, procedure, results, and corrective action, should be logged"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-44",
+   "topic": "Severe cases inflate accuracy",
+   "claim": "A test studied on severe cases and clearly healthy ones looks more accurate than it is in everyday patients. Severe disease is easier to detect, so sensitivity comes out too high.",
+   "conditions": "This is a change in the kind of cases, not in how common the disease is.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "bias-catalog-spectrum",
+     "loc": "Impact",
+     "quote": "Severe cases would be easier to detect, therefore increasing the estimated sensitivity"
+    },
+    {
+     "src": "bias-catalog-spectrum",
+     "loc": "Impact",
+     "quote": "healthy controls would mean there are less false positive results"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-45",
+   "topic": "Limits of near-infrared light for decay",
+   "claim": "Near-infrared light can show decay between back teeth without x-rays, but it doesn't show the pulp or reliably show decay close to it. A bitewing does.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "nilt-ddr-2019",
+     "loc": "Discussion",
+     "quote": "while DDR affords very precise visualization of the pulp chamber, in the case of NILT carious lesions at this level cannot be reliably diagnosed"
+    },
+    {
+     "src": "orca-efcd-detection-2024",
+     "loc": "Consensus recommendations",
+     "quote": "may be preferred if radiography is not feasible"
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

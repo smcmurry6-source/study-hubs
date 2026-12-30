@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0037",
+  "file": "img-rad-0037.webp",
+  "kind": "radiograph",
+  "label": "Occlusal radiograph of the lower jaw",
+  "alt": "The lower teeth and jaw seen from below as a curved white band. Inside the curve, with a dark strip between it and the bone, is a small oval white spot.",
+  "shows": "A stone in the duct of the submandibular gland, in the floor of the mouth. A dark strip separates it from the inner surface of the jaw. It was removed through the duct.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10726080/",
+  "figure": "Figure 2: mandibular cross-sectional occlusal view",
+  "title": "Sialolithiasis in the Left Submandibular Gland: A Case",
+  "author": "Sonar PR, Panchbhai A, Dhole P",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Converted to grayscale WebP. Not cropped or enlarged.",
+  "credit": "Sonar PR, Panchbhai A, Dhole P, CC BY 4.0",
+  "sha256": "adfa0c7b82121943c43ab80c938fc8bbda4f401b122b582b1d1d0644332af21c",
+  "width": 750,
+  "height": 422
+}
