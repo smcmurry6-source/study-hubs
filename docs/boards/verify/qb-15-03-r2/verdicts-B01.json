@@ -1,0 +1,158 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The key treats now with an A1C of 9.4%, but the stem never says he is well today (no symptoms of high or low blood sugar). A student could defend C as caution in an unstable patient.",
+        "suggestion": "Add a short phrase such as 'He feels well today' to the stem."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem asks about paste past the root tip of a lower molar. B is the only option that names harm to tissue there (nerve, bone, numbness). C (washing out, leaving a gap) and D (crown coming loose) are problems inside the tooth, and A is only about tracing the paste. A student can match 'lower molar, past the root tip' to 'nerve' without knowing which ingredient is toxic, which is the point of the item.",
+        "suggestion": "Give at least two distractors a consequence outside the root, for example A 'The barium sulfate can set off an allergic reaction in the bone, so swelling may follow' and C 'The zinc oxide keeps hardening in the bone, so it must be cut out'. Don't blame eugenol for nerve damage: that could be defended."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Difficulty 2 is high for the item as written, since the toxic-sounding ingredient and the nerve cue both point to B.",
+        "suggestion": "Set difficulty 1, or keep 2 once the distractors are changed."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A direct bonded restoration can itself cover cusps, so 'a bonded filling' in B could be read as one way of doing what D asks for. B still fails on its stated main risk (stains or wears).",
+        "suggestion": "Make B 'A bonded filling between the cusps can hold until next year...' or 'A filling that leaves the cusps uncovered...'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says the canals were rinsed only with sodium hypochlorite; EDTA is never mentioned. C can then be defended: smear layer removal is the missing standard step, and it opens the tubules where the explanation says E. faecalis hides, so hypochlorite and the dressing can reach it. The 'why' for C (removing smear layer isn't killing) doesn't answer that.",
+        "suggestion": "State that EDTA has already been used, e.g. 'rinsed with sodium hypochlorite and 17% EDTA', and change C to a clearly weaker step (e.g. 'Add a final rinse with sterile saline') or to 'Repeat the EDTA as the final rinse'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option B doesn't mention the water rinse between hypochlorite and chlorhexidine; only the explanation and cue do. Read alone, the key could be taken as following hypochlorite directly with chlorhexidine.",
+        "suggestion": "Write B as 'After a water rinse, add a final rinse with 2% chlorhexidine', and keep the option lengths even."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'If the lens hasn't washed out by then, take it out' tells students to leave the lens in for the full 15 minutes. That follows the cited MedlinePlus text, but other first-aid advice has the lens removed during flushing once it comes out easily, because it can hold the chemical on the eye.",
+        "suggestion": "Add 'or sooner, if it slides out easily without stopping the water'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A dental office should have an eyewash station; the stem offers only a sink and doesn't say why.",
+        "suggestion": "Say 'The nearest clean water is a sink a few steps away', or mention the eyewash station in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is hedged ('probably') while B and C both rest on a flat 'can't'. A test-wise student can drop B and C on wording.",
+        "suggestion": "Soften one, e.g. C '...because a canal this narrow is rarely reached from the crown'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem has an abscess in the gum but never says the swelling went down once pus drained through the tooth. If it is still there, incision and drainage might be needed, and 'The abscess has drained' in the explanation goes beyond the stem.",
+        "suggestion": "Add 'and the swelling is down' after 'the drainage has stopped'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem opens with 'labeled for single use' and only B gives that label as the deciding reason, so the stem points at the key.",
+        "suggestion": "Work the label into a Yes option too, e.g. D 'Yes, if the autoclave passes its spore tests, because the label only covers files that aren't sterilized'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IP-1 (Spaulding classes) doesn't support the key or any why line directly; at most it backs the aside on heat-sterilizing reusable files.",
+        "suggestion": "Drop IP-1, or keep it only for that sentence."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Acetaminophen (500 mg, within the daily limit)' never gives the limit or how often to take either drug, so the advice can't be used as written.",
+        "suggestion": "State the daily maximum and the dosing interval from a cited label or guideline record."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "All four options start with 'Keep taking ibuprofen', which adds reading and no information.",
+        "suggestion": "Put 'Besides continuing ibuprofen' in the lead-in and shorten the options."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for B (food catching) and D (loose crown), and the claim that bitewings find decay at a crown's edge sooner, aren't backed by a cited record; RXS-21 covers only the bitewing interval. The statements are clinically sound.",
+        "suggestion": "Add a record on signs or detection of decay at crown margins."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C says a 'sore bump', but a draining sinus tract is often painless, so a patient may well not notice it by soreness.",
+        "suggestion": "Change C to 'A bump on the gum beside the tooth'."
+      }
+    ]
+  }
+]

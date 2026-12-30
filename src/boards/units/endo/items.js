@@ -2595,7 +2595,7 @@ const items = [
     refs: ['EN-125', 'SCR-5', 'EN-26'], cc: 'CC7', cc2: ['CC6'], fk: 'FK10', cog: 3, diff: 3, concept: 'cold-test-predictive-value', sec: 'endo-tests' },
 
   // QB-15-03 (2026-12-30)
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0229', phase: 'plan',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0229', phase: 'plan',
     stem: 'Tooth 8 in a 76-year-old man has a dead pulp and a 4 mm dark area at the root tip. No canal shows anywhere in the root on the radiograph. The tooth can be restored. His general dentist does a few front-tooth root canals a year. What is the best plan?',
     choices: ['Extract the tooth, because with no canal the infection inside it can\'t be cleaned out',
       'Refer him for surgery at the root tip, because a canal this narrow can\'t be reached from the crown',
@@ -2610,22 +2610,7 @@ const items = [
     cue: 'No canal on the radiograph doesn\'t mean no canal. Refer before you drill, not after.',
     refs: ['EN-145', 'EN-129'], cc: 'CC42', fk: 'FK9', fk2: ['FK3'], cog: 3, diff: 2, concept: 'invisible-canal-referral', sec: 'endo-planning' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0230', phase: 'tx',
-    stem: 'A dentist is retreating tooth 19, using a dental dam, because its infection came back six years after a root canal. All canals have been found, shaped and rinsed with sodium hypochlorite. They have been dressed twice with calcium hydroxide, two weeks each time, but they still drain. A sample grows Enterococcus faecalis. There is no swelling or fever. Which change is most likely to help?',
-    choices: ['Add a final rinse with 2% chlorhexidine',
-      'Leave the next calcium hydroxide dressing in for two months',
-      'Add a final rinse with 17% EDTA',
-      'Prescribe amoxicillin along with the next dressing'],
-    answer: 0,
-    ex: "E. faecalis can hide in the dentin tubules and survive a pH that kills many other bacteria. A 2006 review, based mostly on laboratory work, favored good asepsis, larger preparation near the root tip, and 2% chlorhexidine along with sodium hypochlorite. A 2024 expert consensus also suggests chlorhexidine as the last rinse in retreatment. Rinse the hypochlorite out with water first, because the two form a brown precipitate. A longer dressing is tempting because calcium hydroxide is the usual choice, but two rounds haven't cleared this species.",
-    why: ['Correct. It adds a second antiseptic, one that is favored against this species.',
-      'This species can survive calcium hydroxide, so more time with the same dressing is less likely to clear it.',
-      'EDTA removes the smear layer, but that isn\'t the same as killing bacteria. It also softens the canal wall, so it shouldn\'t be the last rinse.',
-      'The canals have no blood supply, so a drug taken by mouth doesn\'t reach the bacteria inside them.'],
-    cue: 'E. faecalis can outlast calcium hydroxide. In retreatment, finish with chlorhexidine, after water.',
-    refs: ['EN-146', 'EN-76', 'EN-75', 'EN-20'], cc: 'CC28', fk: 'FK7', fk2: ['FK8'], cog: 3, diff: 3, concept: 'e-faecalis-retreatment', sec: 'endo-biology' },
-
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0231', phase: 'prev',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 1 }, id: 'b-endo-0231', phase: 'prev',
     stem: 'A 9-year-old\'s tooth 7 came in a few months ago with a deep pit on the palatal side. There is no decay, and the tooth responds normally to cold. On the radiograph, enamel folds into the crown and stops there. The root is still forming. What is the best plan for the pit?',
     choices: ['Apply fluoride varnish and recheck it, because the enamel lining protects the pulp until decay starts',
       'Wait until the root has finished forming, because etching the pit could harm a young pulp',
@@ -2640,7 +2625,7 @@ const items = [
     cue: 'Deep palatal pit on a new lateral incisor: seal it before decay shows, then keep checking.',
     refs: ['EN-147', 'EN-122'], cc: 'CC52', fk: 'FK4', fk2: ['FK7'], cog: 2, diff: 2, concept: 'dens-invaginatus-sealing', sec: 'endo-planning' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0232', phase: 'prev', fmt: 'least',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0232', phase: 'prev', fmt: 'least',
     stem: 'Tooth 19 was root-filled and crowned four years ago, and the patient has skipped every recall since. If decay starts under the edge of the crown, which sign is the patient LEAST likely to notice as it grows?',
     choices: ['Food catching at the edge of the crown', 'A sharp twinge with ice water',
       'A crown that feels loose', 'A sore bump on the gum beside the tooth'],
@@ -2653,8 +2638,8 @@ const items = [
     cue: 'No pulp, no cold twinge: a crowned root-filled tooth needs recall exams and bitewings.',
     refs: ['EN-35', 'EN-155', 'EN-95', 'RXS-21'], cc: 'CC52', fk: 'FK7', cog: 1, diff: 1, concept: 'silent-caries-root-filled', sec: 'endo-restoration' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0233', phase: 'plan',
-    stem: 'A man with type 2 diabetes has an A1C of 9.4%. Tooth 4 has a dead pulp, no symptoms and a 5 mm dark area at the root tip, and it can be restored. He asks what his diabetes means for the root canal. Which answer is best?',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0233', phase: 'plan',
+    stem: 'A man with type 2 diabetes has an A1C of 9.4% and feels well. Tooth 4 has a dead pulp, no symptoms and a 5 mm dark area at the root tip, and it can be restored. He asks what his diabetes means for the root canal. Which answer is best?',
     choices: ['"It mostly affects your gums. Healing at the root tip depends on how well the canals are cleaned and sealed."',
       '"It makes healing less certain, so I\'d check the tooth for longer. I\'d still do the root canal now."',
       '"It makes healing less certain, so I\'d get your A1C down first and start the root canal after that."',
@@ -2668,7 +2653,7 @@ const items = [
     cue: 'Diabetes is linked to less bone healing: say so first, treat, and follow longer.',
     refs: ['EN-148', 'EN-111', 'EN-112'], cc: 'CC9', cc2: ['CC13'], fk: 'FK6', cog: 2, diff: 2, concept: 'diabetes-endo-prognosis', sec: 'endo-outcomes' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0234', phase: 'prof',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0234', phase: 'prof',
     stem: 'An office\'s rotary root canal files are labeled for single use. After each patient, the staff clean the files, check them under magnification and autoclave them. The assistant asks whether a file that looks perfect can be used on a second patient. Which reply follows the CDC\'s dental guideline?',
     choices: ['"Yes, if it is straight and clean under magnification, because worn files are the ones that break."',
       '"Yes, if the autoclave passes its spore tests, because that shows the cycle kills what is left."',
@@ -2683,7 +2668,7 @@ const items = [
     cue: 'Single-use means one patient, even if it looks new after the autoclave.',
     refs: ['EN-149', 'IP-1'], cc: 'CC51', fk: 'FK7', cog: 2, diff: 1, concept: 'single-use-files', sec: 'endo-access' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0235', phase: 'plan',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0235', phase: 'plan',
     stem: 'Caries has destroyed both marginal ridges and two cusps of a man\'s tooth 30, and the pulp is dead. The tooth can still be restored. He can pay for a root canal today, but a crown would have to wait 12 months. What should the dentist say before starting?',
     choices: ['"A bonded filling can hold until next year. The main risk of waiting is that it stains or wears."',
       '"I can put in a post now to strengthen the root. The main risk of waiting is that the core comes loose."',
@@ -2698,8 +2683,8 @@ const items = [
     cue: 'Before a molar root canal, talk about the crown: its cost, its timing and the risk of waiting.',
     refs: ['EN-115', 'EN-150', 'EN-116', 'EN-114', 'ICR-2'], cc: 'CC13', cc2: ['CC30'], fk: 'FK9', cog: 2, diff: 2, concept: 'crown-before-root-canal-consent', sec: 'endo-restoration' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0236', phase: 'tx',
-    stem: 'Tooth 29 has a dead pulp and an abscess confined to the gum beside it. The dentist opens the tooth, and pus drains out. By the time the canal is cleaned, the drainage has stopped. The patient, who is healthy and has no fever, asks, "Can you leave the hole open so the pressure can\'t build up again?" Which reply is best?',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0236', phase: 'tx',
+    stem: 'Tooth 29 has a dead pulp and an abscess confined to the gum beside it. The dentist opens the tooth, and pus drains out. By the time the canal is cleaned, the drainage has stopped and the swelling is down. The patient, who is healthy and has no fever, asks, "Can you leave the hole open so the pressure can\'t build up again?" Which reply is best?',
     choices: ['"No. Leaving it open doesn\'t make a flare-up less likely, and it lets more bacteria in."',
       '"No. I\'ll close it, and an antibiotic will keep the pressure from building up again."',
       '"Yes, until tomorrow. A day of drainage lowers the chance of a flare-up."',
@@ -2713,8 +2698,8 @@ const items = [
     cue: 'Drained and clean? Dress it and close it.',
     refs: ['EN-151', 'EN-59', 'EN-60'], cc: 'CC18', fk: 'FK7', cog: 2, diff: 2, concept: 'close-after-drainage', sec: 'endo-emergency' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0237', phase: 'tx',
-    stem: 'During a root canal, sodium hypochlorite splashes into a patient\'s left eye, which burns. The patient had taken off the safety glasses and wears soft contact lenses. A sink is a few steps away. What should the dentist do first?',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0237', phase: 'tx',
+    stem: 'During a root canal, sodium hypochlorite splashes into a patient\'s left eye, which burns. The patient had taken off the safety glasses and wears soft contact lenses. The nearest clean water is a sink a few steps away. What should the dentist do first?',
     choices: ['Take out the contact lens, then flush the eye with tap water',
       'Flush the eye with tap water, with the contact lens still in',
       'Flush the eye with diluted vinegar, then with tap water',
@@ -2728,7 +2713,7 @@ const items = [
     cue: 'Chemical in the eye: water now, contact lens later, eye doctor today.',
     refs: ['EN-152'], cc: 'CC18', fk: 'FK3', cog: 2, diff: 2, concept: 'hypochlorite-eye-splash', sec: 'endo-errors' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0238', phase: 'fu',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0238', phase: 'fu',
     stem: 'A healthy man calls the day after a root canal on tooth 3 was finished. It hurts to chew, about 6 out of 10. He has no swelling or fever. One ibuprofen 400 mg tablet this morning brought it down to 4. He takes no other medicines and has no allergies. What is the best advice?',
     choices: ['Keep taking ibuprofen, and add acetaminophen to it',
       'Keep taking ibuprofen, and add hydrocodone with acetaminophen',
@@ -2743,7 +2728,7 @@ const items = [
     cue: 'Sore the day after a root canal, no swelling: ibuprofen plus acetaminophen, and say when to call.',
     refs: ['EN-141', 'RX-1', 'RX-2', 'RX-3', 'EN-60'], cc: 'CC18', fk: 'FK8', cog: 2, diff: 1, concept: 'day-one-soreness-advice', sec: 'endo-emergency' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0239', phase: 'tx',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 }, id: 'b-endo-0239', phase: 'tx',
     stem: 'A dentist is offered a low-cost paste for filling root canals. The label lists zinc oxide, eugenol, barium sulfate and paraformaldehyde. If some of the paste goes past the root tip of a lower molar, what is the main concern?',
     choices: ['The barium sulfate keeps it from showing on the radiograph, so its spread can\'t be traced',
       'The eugenol keeps a resin core from setting, so the crown may come loose later',
@@ -2756,9 +2741,9 @@ const items = [
       'Correct. Paste that escapes from the canal can cause lasting numbness and bone loss.',
       'Zinc oxide is the main powder in many sealers. It mixes with eugenol to set, not to stay soft.'],
     cue: 'Paraformaldehyde in a canal paste: past the root tip, it can kill nerve and bone.',
-    refs: ['EN-153', 'EN-156', 'IND-16'], cc: 'CC26', cc2: ['CC28'], fk: 'FK8', fk2: ['FK3'], cog: 1, diff: 2, concept: 'paraformaldehyde-paste', sec: 'endo-errors' },
+    refs: ['EN-153', 'EN-156', 'IND-16'], cc: 'CC26', cc2: ['CC28'], fk: 'FK8', fk2: ['FK3'], cog: 1, diff: 1, concept: 'paraformaldehyde-paste', sec: 'endo-errors' },
 
-  { ...BASE, added: '2026-12-30', id: 'b-endo-0240', phase: 'plan', fmt: 'not',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 1 }, id: 'b-endo-0240', phase: 'plan', fmt: 'not',
     stem: 'A trial tests whether full pulpotomy is noninferior to root canal treatment, with a margin set beforehand at 10 percentage points. Each result below is the success rate after root canal treatment minus the rate after pulpotomy. Which result does NOT show that pulpotomy is noninferior?',
     choices: ['−4 points (95% CI −15 to 7)', '1 point (95% CI −6 to 8)', '2 points (95% CI −8 to 12)', '6 points (95% CI 3 to 9)'],
     answer: 2,

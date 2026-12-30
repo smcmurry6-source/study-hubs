@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Endodontics, third batch (QB-15-03)
+
+Eleven new endodontics questions, 1,950 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.
+A twelfth, on a stubborn bacterium, was dropped because the last read found a second answer that could be defended. 4 helpers. Next in this chain is QB-15-04. [Report](bank/reports/QB-15.md#qb-15-03).
+
 ### 2026-12-30 · Pharmacology, second batch (QB-08-02)
 
 Fourteen new pharmacology questions and two repeats out, 1,939 in all with the batches merged before it, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.
