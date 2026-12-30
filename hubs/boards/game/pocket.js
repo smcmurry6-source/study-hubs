@@ -5,10 +5,10 @@ function require(k){return made[k];}
 function def(k,f){var m={exports:{}};f(m,require);made[k]=m.exports;}
 def("world/kit.js",function(module,require){
 'use strict';
-const PI=Math.PI,TAU=PI * 2;
-const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a + (b - a) * k;
-const rand=(a,b)=>a + Math.random() * (b - a),pick=a=>a[Math.random() * a.length | 0];
-const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16) / 255);
+const PI=Math.PI,TAU=PI*2;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),lerp=(a,b,k)=>a +(b - a)*k;
+const rand=(a,b)=>a + Math.random()*(b - a),pick=a=>a[Math.random()*a.length | 0];
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/ 255);
 const C={
 warm:[1.4,1.02,.6],fire:[1.5,.85,.4],cool:[.62,.86,1.4],teal:[.5,1.3,1.1],gold:hex('#ffd36b'),white:[1,1,1],
 goo:['#93d469','#5fb45e','#c7ec85','#35905a'].map(hex),hot:['#f58c58','#dd5a48','#ffc07c','#7c1d3f'].map(hex),
@@ -17,36 +17,40 @@ mint:['#d2f7dc','#96e2bd','#5fc7a0'].map(hex),dust:['#f1e6c4','#ddcaa3','#c2a98a
 snow:['#ffffff','#e8f1fc','#cfdef5'].map(hex),coral:hex('#ff9c86'),blue:hex('#8fe0ff'),
 };
 const EASE={
-io:k=>k < .5 ? 2 * k * k :1 - 2 * (1 - k) * (1 - k),out:k=>1 - (1 - k) ** 3,in:k=>k * k * k,lin:k=>k,
-back:k=>1 + 2.4 * (k - 1) ** 3 + 1.4 * (k - 1) ** 2,
-bounce:k=>{const n=7.56,d=2.75;return k < 1 / d ? n * k * k :k < 2 / d ? n * (k -= 1.5 / d) * k + .75 :k < 2.5 / d ? n * (k -= 2.25 / d) * k + .9375 :n * (k -= 2.625 / d) * k + .984;},
+io:k=>k<.5?2*k*k:1 - 2*(1 - k)*(1 - k),out:k=>1 -(1 - k)** 3,in:k=>k*k*k,lin:k=>k,
+back:k=>1 + 2.4*(k - 1)** 3 + 1.4*(k - 1)** 2,
+bounce:k=>{const n=7.56,d=2.75;return k<1 / d?n*k*k:k<2 / d?n*(k -= 1.5 / d)*k + .75:k<2.5 / d?n*(k -= 2.25 / d)*k + .9375:n*(k -= 2.625 / d)*k + .984;},
 };
-module.exports={PI,TAU,clamp,lerp,rand,pick,hex,C,EASE};
+const across=(E,V,layer)=>(n,at,x,y,z,o)=>{
+layer(n,at,x,y,z,o);const s=E.SPR[n],r=s&&s.f[0];if(!r)return;const left=Math.round(x)- r[4],right=left + r[2];
+if(left>0)layer(n,at,left - r[4],y,z,{...o,sx:-1});if(right<V.right)layer(n,at,right + r[2]- r[4],y,z,{...o,sx:-1});
+};
+module.exports={PI,TAU,clamp,lerp,rand,pick,hex,C,EASE,across};
 });
 def("world/motion.js",function(module,require){
 'use strict';
-const {lerp}=require("world/kit.js");
-function follow(v,k) {
+const{lerp}=require("world/kit.js");
+function follow(v,k){
 v.s=lerp(v.s,v.ts,k);
-const amount=k * v.ts / v.s;
-for (const a of ['ax','ay','x','y']) v[a]=lerp(v[a],v['t' + a],amount);
+const amount=k*v.ts / v.s;
+for(const a of['ax','ay','x','y'])v[a]=lerp(v[a],v['t' + a],amount);
 }
-function advance(w,dt) {
+function advance(w,dt){
 const paused=Math.min(dt,w.stopT / 1000);
-w.stopT=Math.max(0,w.stopT - paused * 1000);
-return dt - paused * .96;
+w.stopT=Math.max(0,w.stopT - paused*1000);
+return dt - paused*.96;
 }
-function canDraw(elapsed,cpu,simple,pending,cost) {
-if (pending > (cost > 30 ? 0 :2)) return false;
-return elapsed >= Math.max(simple ? 32 :0,Math.min(80,2 * cpu));
+function canDraw(elapsed,cpu,simple,pending,cost){
+if(pending>(cost>30?0:2))return false;
+return elapsed>=Math.max(simple?32:0,Math.min(80,2*cpu));
 }
-function density() {
+function density(){
 let count=0,reduced=false;
-return (native,cost)=>{
-const change=reduced ? cost > 0 && cost < 18 :cost > 38;
-count=change ? count + 1 :0;
-if (count >= (reduced ? 180 :8)) {reduced=!reduced;count=0;}
-return reduced ? Math.min(native,1) :native;
+return(native,cost)=>{
+const change=reduced?cost>0&&cost<18:cost>38;
+count=change?count + 1:0;
+if(count>=(reduced?180:8)){reduced=!reduced;count=0;}
+return reduced?Math.min(native,1):native;
 };
 }
 module.exports={follow,advance,canDraw,density};
@@ -117,158 +121,158 @@ precision highp float;uniform sampler2D uX,uY;uniform vec2 uRatio,uC,uO,uTs,uYs,
 vec3 px(vec2 q){vec2 w=max(fwidth(q),vec2(1e-4));vec2 i=floor(q+.5);vec2 s=i+clamp((q-i)/w,-.5,.5);return texture(uX,s*uTs).rgb;}
 void main(){vec2 s=vec2(gl_FragCoord.x,gl_FragCoord.y);vec2 q=(s-uZc)/uZ+uZc;q=(q/uSc+uO)*uRatio;vec3 c=px(q);if(uAb>0.){c.r=px(q+vec2(uAb,0)).r;c.b=px(q-vec2(uAb,0)).b;}
 vec3 b=texture(uY,q*.5*uYs).rgb;c=c+b*uBl*(1.-c*.45);vec2 v=s/uC-.5;c*=1.-uVg*smoothstep(.32,.95,length(v*vec2(1.05,1.15)));c=mix(c,c*c*(3.-2.*c),.22);c=mix(vec3(dot(c,vec3(.3,.59,.11))),c,1.08);c=mix(c,uFc,uFl);o=vec4(c,1);}`;
-module.exports=async function Engine(canvas,ART,url,onLost,simple) {
-const g=!simple && canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:simple == null});
-const prog=(v,f)=>{const p=g.createProgram();for (const [t,s] of [[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]) {const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if (!g.getShaderParameter(o,g.COMPILE_STATUS)) throw new Error(g.getShaderInfoLog(o));g.attachShader(p,o);} g.linkProgram(p);if (!g.getProgramParameter(p,g.LINK_STATUS)) throw new Error(g.getProgramInfoLog(p));const u={},n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for (let i=0;i < n;i++) {const k=g.getActiveUniform(p,i).name.replace('[0]','');u[k]=g.getUniformLocation(p,k);} return {p,u};};
-const P=g && {spr:prog(VS_SPR,FS_SPR),lit:prog(VS_FULL,FS_LIT),fx:prog(VS_FX,FS_FX),down:prog(VS_FULL,FS_DOWN),up:prog(VS_FULL,FS_UP),out:prog(VS_FULL,FS_OUT)};
-if (g) {g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.pixelStorei(g.UNPACK_ALIGNMENT,1);}
-const tex=(f,w,h)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for (const [k,v] of [[g.TEXTURE_MIN_FILTER,f],[g.TEXTURE_MAG_FILTER,f],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D,k,v);if (w) g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);return t;};
+module.exports=async function Engine(canvas,ART,url,onLost,simple){
+const g=!simple&&canvas.getContext('webgl2',{alpha:false,antialias:false,depth:false,powerPreference:'high-performance',failIfMajorPerformanceCaveat:simple==null});
+const prog=(v,f)=>{const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const o=g.createShader(t);g.shaderSource(o,s);g.compileShader(o);if(!g.getShaderParameter(o,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(o));g.attachShader(p,o);}g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error(g.getProgramInfoLog(p));const u={},n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const k=g.getActiveUniform(p,i).name.replace('[0]','');u[k]=g.getUniformLocation(p,k);}return{p,u};};
+const P=g&&{spr:prog(VS_SPR,FS_SPR),lit:prog(VS_FULL,FS_LIT),fx:prog(VS_FX,FS_FX),down:prog(VS_FULL,FS_DOWN),up:prog(VS_FULL,FS_UP),out:prog(VS_FULL,FS_OUT)};
+if(g){g.pixelStorei(g.UNPACK_COLORSPACE_CONVERSION_WEBGL,g.NONE);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);g.pixelStorei(g.UNPACK_ALIGNMENT,1);}
+const tex=(f,w,h)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);for(const[k,v]of[[g.TEXTURE_MIN_FILTER,f],[g.TEXTURE_MAG_FILTER,f],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v);if(w)g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);return t;};
 const PLACE={pocket:0,burrow:1,rooms:1,clinic:2,gumwood:3,enamel:3,canals:3,bridgeworks:3,papilla:3,echo:3,redline:3,fair:3,finale:3,people:3,yard:4,winter:5,spring:5,summer:5,fall:5,every:5,decor:6,opening:6},PLACES=7;
 const names=Object.keys(ART.sheets),sheets=names.map(()=>null),SPR={},turn=[0,1,2,3,names.indexOf('yard'),names.indexOf('winter'),names.indexOf('decor')],picture=n=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Could not load ' + n));url.sheet(i,n + '.webp');});
-const UNITS=[0,PLACES].map(k=>Array.from({length:PLACES},(_,i)=>i + k)),none=g && [tex(g.NEAREST,1,1),tex(g.LINEAR,1,1)];
-async function load(n) {
-const at=names.indexOf(n);if (sheets[at]) return;const [a,b,s]=await Promise.all([picture(n),picture(n + '-shape'),ART.sheets[n].s || fetch(url(n + '.json')).then(r=>{if (!r.ok) throw new Error('Could not load ' + n);return r.json();})]);if (sheets[at] || E.dead) return;
+const UNITS=[0,PLACES].map(k=>Array.from({length:PLACES},(_,i)=>i + k)),none=g&&[tex(g.NEAREST,1,1),tex(g.LINEAR,1,1)];
+async function load(n){
+const at=names.indexOf(n);if(sheets[at])return;const[a,b,s]=await Promise.all([picture(n),picture(n + '-shape'),ART.sheets[n].s||fetch(url(n + '.json')).then(r=>{if(!r.ok)throw new Error('Could not load ' + n);return r.json();})]);if(sheets[at]||E.dead)return;
 ART.sheets[n].s=s;
 sheets[at]=up({a,b});learn(at);
 }
-const up=s=>{if (!g) return s;s.t=tex(g.NEAREST);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,s.a);s.u=tex(g.LINEAR);g.texImage2D(g.TEXTURE_2D,0,g.R8,g.RED,g.UNSIGNED_BYTE,s.b);return s;};
-const learn=at=>{if (!sheets[at]) return;const s=ART.sheets[names[at]].s;for (const k in s) if (!SPR[k] || turn.includes(at)) SPR[k]={sheet:at,place:PLACE[names[at]],...s[k]};};
-const RAMPS=128,ramp=new Uint8Array(8 * RAMPS * 4);ART.ramps.forEach((r,i)=>{for (let j=0;j < r.length / 6;j++) {const v=parseInt(r.substr(j * 6,6),16);ramp.set([v >> 16,v >> 8 & 255,v & 255,255],(i * 8 + j) * 4);}});
-const pal=g && tex(g.NEAREST);if (g) g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,8,RAMPS,0,g.RGBA,g.UNSIGNED_BYTE,ramp);
-const NI=27,NF=13,ib=new Float32Array(640 * NI),fb=new Float32Array(1400 * NF);let ni=0,nf=0;
-const inst=(n,spec)=>{const v=g.createVertexArray(),b=g.createBuffer();g.bindVertexArray(v);g.bindBuffer(g.ARRAY_BUFFER,b);let o=0;spec.forEach((s,i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,s,g.FLOAT,false,n * 4,o * 4);g.vertexAttribDivisor(i,1);o += s;});return {v,b};};
-const vs=g && inst(NI,[3,4,2,4,2,4,4,4]),vf=g && inst(NF,[4,4,4,1]),v0=g && g.createVertexArray();
-let W=0,H=0,R=null;const fbo=(ts,d)=>{const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);ts.forEach((t,i)=>g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0 + i,g.TEXTURE_2D,t,0));if (d) g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,d);g.drawBuffers(ts.map((_,i)=>g.COLOR_ATTACHMENT0 + i));return f;};
-function alloc(w,h) {if (R) {R.t.forEach(t=>g.deleteTexture(t));R.f.forEach(f=>g.deleteFramebuffer(f));g.deleteRenderbuffer(R.d);} W=Math.ceil(w / 32) * 32;H=Math.ceil(h / 32) * 32;const d=g.createRenderbuffer();g.bindRenderbuffer(g.RENDERBUFFER,d);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,W,H);const a=tex(g.NEAREST,W,H),b=tex(g.NEAREST,W,H),l=tex(g.LINEAR,W,H),m=[1,2,3,4].map(k=>tex(g.LINEAR,W >> k,H >> k));R={t:[a,b,l,...m],d,a,b,l,m,gf:fbo([a,b],d),lf:fbo([l],d),mf:m.map(t=>fbo([t]))};R.f=[R.gf,R.lf,...R.mf];}
+const up=s=>{if(!g)return s;s.t=tex(g.NEAREST);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,g.RGBA,g.UNSIGNED_BYTE,s.a);s.u=tex(g.LINEAR);g.texImage2D(g.TEXTURE_2D,0,g.R8,g.RED,g.UNSIGNED_BYTE,s.b);return s;};
+const learn=at=>{if(!sheets[at])return;const s=ART.sheets[names[at]].s;for(const k in s)if(!SPR[k]||turn.includes(at))SPR[k]={sheet:at,place:PLACE[names[at]],...s[k]};};
+const RAMPS=128,ramp=new Uint8Array(8*RAMPS*4);ART.ramps.forEach((r,i)=>{for(let j=0;j<r.length / 6;j++){const v=parseInt(r.substr(j*6,6),16);ramp.set([v >> 16,v >> 8 & 255,v & 255,255],(i*8 + j)*4);}});
+const pal=g&&tex(g.NEAREST);if(g)g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,8,RAMPS,0,g.RGBA,g.UNSIGNED_BYTE,ramp);
+const NI=27,NF=13,ib=new Float32Array(640*NI),fb=new Float32Array(1400*NF);let ni=0,nf=0;
+const inst=(n,spec)=>{const v=g.createVertexArray(),b=g.createBuffer();g.bindVertexArray(v);g.bindBuffer(g.ARRAY_BUFFER,b);let o=0;spec.forEach((s,i)=>{g.enableVertexAttribArray(i);g.vertexAttribPointer(i,s,g.FLOAT,false,n*4,o*4);g.vertexAttribDivisor(i,1);o += s;});return{v,b};};
+const vs=g&&inst(NI,[3,4,2,4,2,4,4,4]),vf=g&&inst(NF,[4,4,4,1]),v0=g&&g.createVertexArray();
+let W=0,H=0,R=null;const fbo=(ts,d)=>{const f=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,f);ts.forEach((t,i)=>g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0 + i,g.TEXTURE_2D,t,0));if(d)g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,d);g.drawBuffers(ts.map((_,i)=>g.COLOR_ATTACHMENT0 + i));return f;};
+function alloc(w,h){if(R){R.t.forEach(t=>g.deleteTexture(t));R.f.forEach(f=>g.deleteFramebuffer(f));g.deleteRenderbuffer(R.d);}W=Math.ceil(w / 32)*32;H=Math.ceil(h / 32)*32;const d=g.createRenderbuffer();g.bindRenderbuffer(g.RENDERBUFFER,d);g.renderbufferStorage(g.RENDERBUFFER,g.DEPTH_COMPONENT24,W,H);const a=tex(g.NEAREST,W,H),b=tex(g.NEAREST,W,H),l=tex(g.LINEAR,W,H),m=[1,2,3,4].map(k=>tex(g.LINEAR,W >> k,H >> k));R={t:[a,b,l,...m],d,a,b,l,m,gf:fbo([a,b],d),lf:fbo([l],d),mf:m.map(t=>fbo([t]))};R.f=[R.gf,R.lf,...R.mf];}
 const bind=(i,t)=>{g.activeTexture(g.TEXTURE0 + i);g.bindTexture(g.TEXTURE_2D,t);};
 const li=new Float32Array(160),ld=new Float32Array(160),lh=new Float32Array(40),sh=new Float32Array(96);let nl=0,ns=0,VH=0;
 let economy=false;
 const masks=new WeakMap();
 const E={
-distance(n,f,x,y,reach) {
+distance(n,f,x,y,reach){
 const s=SPR[n],r=s.f[f],[a,b,w,h]=r;
-if (x < -reach || y < -reach || x > w + reach || y > h + reach) return Infinity;
+if(x<-reach||y<-reach||x>w + reach||y>h + reach)return Infinity;
 let mask=masks.get(r);
-if (!mask) {
+if(!mask){
 const c=document.createElement('canvas');c.width=w;c.height=h;
 const ctx=c.getContext('2d');
 ctx.drawImage(sheets[s.sheet].a,a,b,w,h,0,0,w,h);
 mask=ctx.getImageData(0,0,w,h).data;masks.set(r,mask);
 }
 let d=Infinity;
-for (let j=0;j < h;j++) for (let i=0;i < w;i++) {
-if (!mask[(j * w + i) * 4]) continue;
+for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+if(!mask[(j*w + i)*4])continue;
 const dx=Math.max(0,i - x,x - i - 1),dy=Math.max(0,j - y,y - j - 1);
-d=Math.min(d,dx * dx + dy * dy);
-if (!d) return 0;
+d=Math.min(d,dx*dx + dy*dy);
+if(!d)return 0;
 }
 return Math.sqrt(d);
 },
-SPR,load,tile(n,floor) {const s=SPR[n],r=s && E.on(n) && s.f[0];return r ? 128 + r[0] / 2 + r[1] * 256 + (floor ? 131072 :0) :0;},add(n,sheet) {if (names.includes(n)) return;ART.sheets[n]=sheet;names.push(n);sheets.push(null);},use(n) {const at=names.indexOf(n),s=sheets[at];turn[PLACE[n]]=at;if (s && !s.t) up(s);learn(at);},rest(n) {const s=sheets[names.indexOf(n)];if (s && s.t) {g.deleteTexture(s.t);g.deleteTexture(s.u);s.t=s.u=null;}},has:n=>!!sheets[names.indexOf(n)],on:n=>!!SPR[n] && turn[SPR[n].place] === SPR[n].sheet,
-begin(vw,vh) {ni=nf=nl=ns=0;VH=vh;if (vw > W || vh > H) alloc(Math.max(vw,W),Math.max(vh,H));E.vw=vw;E.vh=vh;},
-spr(n,f,x,y,z,o) {const s=SPR[n],r=s && s.f[f];if (!r || ni >= 640 || turn[s.place] !== s.sheet) return;const sx=o && o.sx || 1,sy=o && o.sy || 1,a=o && o.rot || 0,c=Math.cos(a),q=Math.sin(a),i=ni++ * NI,m=o && o.map;if (!a && !(o && o.free)) {x=Math.round(x);y=Math.round(y);} ib.set([x,y,z,r[0],r[1],r[2],r[3],r[4],r[5],c * sx,-q * sy,q * sx,c * sy,s.z[0],s.z[1],s.place,o && o.flash || 0,o && o.bias || 0,o && o.show != null ? o.show :1],i);for (let k=0;k < 4;k++) {ib[i + 19 + k]=m && m[k] ? m[k][0] :0;ib[i + 23 + k]=m && m[k] ? m[k][1] :0;} if (o && o.gray) ib[i + 22]=-1;},
-light(x,y,z,r,k,c,halo) {if (nl >= 40 || k <= 0 || x < -r || y < -r || x > E.vw + r || y > E.vh + r) return;li.set([x,VH - y,z,r],nl * 4);ld.set([c[0],c[1],c[2],k],nl * 4);lh[nl++]=halo || 0;},
-shadow(x,y,z,r) {if (ns < 24 && x > -r && y > -r && x < E.vw + r && y < E.vh + r) sh.set([x,VH - y,z,r],ns++ * 4);},
-fx(k,x,y,z,hx,hy,rot,t,c,a,add) {if (nf >= 1400) return;fb.set([x,y,z,hx,hy,rot,k,t,c[0],c[1],c[2],a,add ? 1 :0],nf++ * NF);},
-end(e) {
-if (E.cost > 30) economy=true;
-else if (E.cost < 18) economy=false;
-const cheap=economy && e.practice,ratio=cheap ? Math.min(1,Math.sqrt(150000 / (E.vw * E.vh))) :1;
-const vw=Math.ceil(E.vw * ratio),vh=Math.ceil(E.vh * ratio),cw=canvas.width,ch=canvas.height;g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.depthMask(true);g.depthFunc(g.LEQUAL);
+SPR,load,tile(n,floor){const s=SPR[n],r=s&&E.on(n)&&s.f[0];return r?128 + r[0]/ 2 + r[1]*256 +(floor?131072:0):0;},add(n,sheet){if(names.includes(n))return;ART.sheets[n]=sheet;names.push(n);sheets.push(null);},use(n){const at=names.indexOf(n),s=sheets[at];turn[PLACE[n]]=at;if(s&&!s.t)up(s);learn(at);},rest(n){const s=sheets[names.indexOf(n)];if(s&&s.t){g.deleteTexture(s.t);g.deleteTexture(s.u);s.t=s.u=null;}},has:n=>!!sheets[names.indexOf(n)],on:n=>!!SPR[n]&&turn[SPR[n].place]===SPR[n].sheet,
+begin(vw,vh){ni=nf=nl=ns=0;VH=vh;if(vw>W||vh>H)alloc(Math.max(vw,W),Math.max(vh,H));E.vw=vw;E.vh=vh;},
+spr(n,f,x,y,z,o){const s=SPR[n],r=s&&s.f[f];if(!r||ni>=640||turn[s.place]!==s.sheet)return;const sx=o&&o.sx||1,sy=o&&o.sy||1,a=o&&o.rot||0,c=Math.cos(a),q=Math.sin(a),i=ni++*NI,m=o&&o.map;if(!a&&!(o&&o.free)){x=Math.round(x);y=Math.round(y);}ib.set([x,y,z,r[0],r[1],r[2],r[3],r[4],r[5],c*sx,-q*sy,q*sx,c*sy,s.z[0],s.z[1],s.place,o&&o.flash||0,o&&o.bias||0,o&&o.show!=null?o.show:1],i);for(let k=0;k<4;k++){ib[i + 19 + k]=m&&m[k]?m[k][0]:0;ib[i + 23 + k]=m&&m[k]?m[k][1]:0;}if(o&&o.gray)ib[i + 22]=-1;},
+light(x,y,z,r,k,c,halo){if(nl>=40||k<=0||x<-r||y<-r||x>E.vw + r||y>E.vh + r)return;li.set([x,VH - y,z,r],nl*4);ld.set([c[0],c[1],c[2],k],nl*4);lh[nl++]=halo||0;},
+shadow(x,y,z,r){if(ns<24&&x>-r&&y>-r&&x<E.vw + r&&y<E.vh + r)sh.set([x,VH - y,z,r],ns++*4);},
+fx(k,x,y,z,hx,hy,rot,t,c,a,add){if(nf>=1400)return;fb.set([x,y,z,hx,hy,rot,k,t,c[0],c[1],c[2],a,add?1:0],nf++*NF);},
+end(e){
+if(E.cost>30)economy=true;
+else if(E.cost<18)economy=false;
+const cheap=economy&&e.practice,ratio=cheap?Math.min(1,Math.sqrt(150000 /(E.vw*E.vh))):1;
+const vw=Math.ceil(E.vw*ratio),vh=Math.ceil(E.vh*ratio),cw=canvas.width,ch=canvas.height;g.disable(g.BLEND);g.enable(g.DEPTH_TEST);g.depthMask(true);g.depthFunc(g.LEQUAL);
 g.bindFramebuffer(g.FRAMEBUFFER,R.gf);g.viewport(0,0,vw,vh);g.clearColor(0,0,0,0);g.clearDepth(1);g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT);
-g.useProgram(P.spr.p);let u=P.spr.u;for (let i=0;i < PLACES;i++) {const s=sheets[turn[i]];bind(i,s && s.t || none[0]);bind(PLACES + i,s && s.u || none[1]);} g.uniform1iv(u.uA,UNITS[0]);g.uniform1iv(u.uB,UNITS[1]);g.uniform2fv(u.uS,turn.flatMap(i=>names[i] ? [ART.sheets[names[i]].w,ART.sheets[names[i]].h] :[2,2]));g.uniform2f(u.uV,E.vw,E.vh);g.bindVertexArray(vs.v);g.bindBuffer(g.ARRAY_BUFFER,vs.b);g.bufferData(g.ARRAY_BUFFER,ib.subarray(0,ni * NI),g.STREAM_DRAW);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,ni);
-g.bindFramebuffer(g.FRAMEBUFFER,R.lf);g.disable(g.DEPTH_TEST);g.useProgram(P.lit.p);u=P.lit.u;bind(0,R.a);bind(1,R.b);bind(2,pal);g.uniform1i(u.uG0,0);g.uniform1i(u.uG1,1);g.uniform1i(u.uP,2);g.uniform2f(u.uV,E.vw,E.vh);g.uniform2f(u.uPixel,E.vw / vw,E.vh / vh);g.uniform2f(u.uGrid,e.gx,E.vh - e.gy);g.uniform1i(u.uN,cheap ? Math.min(nl,12) :nl);g.uniform1i(u.uK,cheap ? 0 :ns);g.uniform4fv(u.uL,li);g.uniform4fv(u.uD,ld);g.uniform1fv(u.uHa,lh);g.uniform4fv(u.uS,sh);g.uniform3fv(u.uUp,e.up);g.uniform4fv(u.uAmb,e.amb);g.uniform4fv(u.uMoon,e.moon);g.uniform4fv(u.uMoonC,e.moonC);g.uniform4fv(u.uSun,!cheap && e.sun || [0,0,0,0]);g.uniform4fv(u.uFog,e.fog);g.uniform4fv(u.uFogC,e.fogC);g.uniform4fv(u.uEdge,e.edge || [0,0,1,0]);g.uniform4fv(u.uRay,e.ray || [0,0,0,1]);g.uniform3fv(u.uBg0,e.bg0);g.uniform3fv(u.uBg1,e.bg1);g.uniform3fv(u.uWarm,e.warm || [1,1,1]);g.uniform1f(u.uT,e.t);g.bindVertexArray(v0);g.drawArrays(g.TRIANGLES,0,3);
-if (nf) {g.enable(g.DEPTH_TEST);g.depthMask(false);g.enable(g.BLEND);g.blendFuncSeparate(g.ONE,g.ONE_MINUS_SRC_ALPHA,g.ZERO,g.ONE);g.useProgram(P.fx.p);g.uniform2f(P.fx.u.uV,E.vw,E.vh);g.bindVertexArray(vf.v);g.bindBuffer(g.ARRAY_BUFFER,vf.b);g.bufferData(g.ARRAY_BUFFER,fb.subarray(0,nf * NF),g.STREAM_DRAW);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,nf);g.disable(g.DEPTH_TEST);g.disable(g.BLEND);g.depthMask(true);g.bindVertexArray(v0);}
-g.useProgram(P.down.p);u=P.down.u;g.uniform1i(u.uX,0);let src=R.l,w=W,h=H,aw=vw,ah=vh;for (let k=0;k < 4;k++) {g.bindFramebuffer(g.FRAMEBUFFER,R.mf[k]);g.viewport(0,0,Math.ceil(aw / 2),Math.ceil(ah / 2));bind(0,src);g.uniform2f(u.uD,1 / w,1 / h);g.uniform2f(u.uM,(aw - .5) / w,(ah - .5) / h);g.uniform1f(u.uFirst,k ? 0 :1);g.drawArrays(g.TRIANGLES,0,3);src=R.m[k];w=W >> k + 1;h=H >> k + 1;aw=Math.ceil(aw / 2);ah=Math.ceil(ah / 2);}
-g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.useProgram(P.up.p);u=P.up.u;g.uniform1i(u.uX,0);for (let k=3;k > 0;k--) {const d=2 ** (k + 1),d2=2 ** k;g.bindFramebuffer(g.FRAMEBUFFER,R.mf[k - 1]);g.viewport(0,0,Math.ceil(vw / d2),Math.ceil(vh / d2));bind(0,R.m[k]);g.uniform2f(u.uD,1 / (W >> k + 1),1 / (H >> k + 1));g.uniform2f(u.uM,(vw / d - .5) / (W >> k + 1),(vh / d - .5) / (H >> k + 1));g.uniform1f(u.uK,.85);g.drawArrays(g.TRIANGLES,0,3);} g.disable(g.BLEND);
-g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cw,ch);g.useProgram(P.out.p);u=P.out.u;bind(0,R.l);bind(1,R.m[0]);g.uniform1i(u.uX,0);g.uniform1i(u.uY,1);g.uniform2f(u.uC,cw,ch);g.uniform2f(u.uRatio,vw / E.vw,vh / E.vh);g.uniform2f(u.uO,e.ox,E.vh - ch / e.scale - e.oy);g.uniform2f(u.uTs,1 / W,1 / H);g.uniform2f(u.uYs,1 / (W >> 1),1 / (H >> 1));g.uniform2f(u.uZc,e.zx,ch - e.zy);g.uniform1f(u.uSc,e.scale);g.uniform1f(u.uZ,e.zoom);g.uniform1f(u.uAb,e.ab || 0);g.uniform1f(u.uFl,e.flash || 0);g.uniform3fv(u.uFc,e.flashC || [1,.97,.85]);g.uniform1f(u.uVg,e.vig);g.uniform1f(u.uBl,e.bloom);g.drawArrays(g.TRIANGLES,0,3);
+g.useProgram(P.spr.p);let u=P.spr.u;for(let i=0;i<PLACES;i++){const s=sheets[turn[i]];bind(i,s&&s.t||none[0]);bind(PLACES + i,s&&s.u||none[1]);}g.uniform1iv(u.uA,UNITS[0]);g.uniform1iv(u.uB,UNITS[1]);g.uniform2fv(u.uS,turn.flatMap(i=>names[i]?[ART.sheets[names[i]].w,ART.sheets[names[i]].h]:[2,2]));g.uniform2f(u.uV,E.vw,E.vh);g.bindVertexArray(vs.v);g.bindBuffer(g.ARRAY_BUFFER,vs.b);g.bufferData(g.ARRAY_BUFFER,ib.subarray(0,ni*NI),g.STREAM_DRAW);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,ni);
+g.bindFramebuffer(g.FRAMEBUFFER,R.lf);g.disable(g.DEPTH_TEST);g.useProgram(P.lit.p);u=P.lit.u;bind(0,R.a);bind(1,R.b);bind(2,pal);g.uniform1i(u.uG0,0);g.uniform1i(u.uG1,1);g.uniform1i(u.uP,2);g.uniform2f(u.uV,E.vw,E.vh);g.uniform2f(u.uPixel,E.vw / vw,E.vh / vh);g.uniform2f(u.uGrid,e.gx,E.vh - e.gy);g.uniform1i(u.uN,cheap?Math.min(nl,12):nl);g.uniform1i(u.uK,cheap?0:ns);g.uniform4fv(u.uL,li);g.uniform4fv(u.uD,ld);g.uniform1fv(u.uHa,lh);g.uniform4fv(u.uS,sh);g.uniform3fv(u.uUp,e.up);g.uniform4fv(u.uAmb,e.amb);g.uniform4fv(u.uMoon,e.moon);g.uniform4fv(u.uMoonC,e.moonC);g.uniform4fv(u.uSun,!cheap&&e.sun||[0,0,0,0]);g.uniform4fv(u.uFog,e.fog);g.uniform4fv(u.uFogC,e.fogC);g.uniform4fv(u.uEdge,e.edge||[0,0,1,0]);g.uniform4fv(u.uRay,e.ray||[0,0,0,1]);g.uniform3fv(u.uBg0,e.bg0);g.uniform3fv(u.uBg1,e.bg1);g.uniform3fv(u.uWarm,e.warm||[1,1,1]);g.uniform1f(u.uT,e.t);g.bindVertexArray(v0);g.drawArrays(g.TRIANGLES,0,3);
+if(nf){g.enable(g.DEPTH_TEST);g.depthMask(false);g.enable(g.BLEND);g.blendFuncSeparate(g.ONE,g.ONE_MINUS_SRC_ALPHA,g.ZERO,g.ONE);g.useProgram(P.fx.p);g.uniform2f(P.fx.u.uV,E.vw,E.vh);g.bindVertexArray(vf.v);g.bindBuffer(g.ARRAY_BUFFER,vf.b);g.bufferData(g.ARRAY_BUFFER,fb.subarray(0,nf*NF),g.STREAM_DRAW);g.drawArraysInstanced(g.TRIANGLE_STRIP,0,4,nf);g.disable(g.DEPTH_TEST);g.disable(g.BLEND);g.depthMask(true);g.bindVertexArray(v0);}
+g.useProgram(P.down.p);u=P.down.u;g.uniform1i(u.uX,0);let src=R.l,w=W,h=H,aw=vw,ah=vh;for(let k=0;k<4;k++){g.bindFramebuffer(g.FRAMEBUFFER,R.mf[k]);g.viewport(0,0,Math.ceil(aw / 2),Math.ceil(ah / 2));bind(0,src);g.uniform2f(u.uD,1 / w,1 / h);g.uniform2f(u.uM,(aw - .5)/ w,(ah - .5)/ h);g.uniform1f(u.uFirst,k?0:1);g.drawArrays(g.TRIANGLES,0,3);src=R.m[k];w=W >> k + 1;h=H >> k + 1;aw=Math.ceil(aw / 2);ah=Math.ceil(ah / 2);}
+g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE);g.useProgram(P.up.p);u=P.up.u;g.uniform1i(u.uX,0);for(let k=3;k>0;k--){const d=2 **(k + 1),d2=2 ** k;g.bindFramebuffer(g.FRAMEBUFFER,R.mf[k - 1]);g.viewport(0,0,Math.ceil(vw / d2),Math.ceil(vh / d2));bind(0,R.m[k]);g.uniform2f(u.uD,1 /(W >> k + 1),1 /(H >> k + 1));g.uniform2f(u.uM,(vw / d - .5)/(W >> k + 1),(vh / d - .5)/(H >> k + 1));g.uniform1f(u.uK,.85);g.drawArrays(g.TRIANGLES,0,3);}g.disable(g.BLEND);
+g.bindFramebuffer(g.FRAMEBUFFER,null);g.viewport(0,0,cw,ch);g.useProgram(P.out.p);u=P.out.u;bind(0,R.l);bind(1,R.m[0]);g.uniform1i(u.uX,0);g.uniform1i(u.uY,1);g.uniform2f(u.uC,cw,ch);g.uniform2f(u.uRatio,vw / E.vw,vh / E.vh);g.uniform2f(u.uO,e.ox,E.vh - ch / e.scale - e.oy);g.uniform2f(u.uTs,1 / W,1 / H);g.uniform2f(u.uYs,1 /(W >> 1),1 /(H >> 1));g.uniform2f(u.uZc,e.zx,ch - e.zy);g.uniform1f(u.uSc,e.scale);g.uniform1f(u.uZ,e.zoom);g.uniform1f(u.uAb,e.ab||0);g.uniform1f(u.uFl,e.flash||0);g.uniform3fv(u.uFc,e.flashC||[1,.97,.85]);g.uniform1f(u.uVg,e.vig);g.uniform1f(u.uBl,e.bloom);g.drawArrays(g.TRIANGLES,0,3);
 },
-still(n,f,o={}) {
-const s=SPR[n],r=s.f[f],S=sheets[s.sheet],hw=ART.sheets[names[s.sheet]].w / 2,c=document.createElement('canvas'),pad=o.pad || 0,q=o.crop || [0,0,r[2],r[3]];c.width=q[2] + pad * 2;c.height=q[3] + pad * 2;const t=document.createElement('canvas');t.width=r[2];t.height=r[3] * 4;const tg=t.getContext('2d',{willReadFrequently:true});tg.drawImage(S.a,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);for (let k=0;k < 3;k++) tg.drawImage(S.b,hw * k + r[0] / 2,r[1] / 2,r[2] / 2,r[3] / 2,0,r[3] * (k + 1),r[2],r[3]);const d=tg.getImageData(0,0,r[2],r[3] * 4).data,cx=c.getContext('2d'),out=cx.createImageData(q[2],q[3]);
-for (let y=0;y < q[3];y++) for (let x=0;x < q[2];x++) {const X=x + q[0],Y=y + q[1],i=(Y * r[2] + X) * 4,j=i + r[2] * r[3] * 4,j2=j + r[2] * r[3] * 4,m0=Math.round(d[i] / 4),m=o.map ? (o.map.find(p=>p[0] === m0) || [0,m0])[1] :m0;if (!m || X < 0 || Y < 0 || X >= r[2] || Y >= r[3]) continue;const nx=d[j] / 127.5 - 1,ny=d[j2] / 127.5 - 1,nz=Math.sqrt(Math.max(0,1 - nx * nx - ny * ny)),L=(o.amb || .3) + .16 * ny + (d[i + 1] / 127.5 - 1) * .95 + .62 * (o.key || 1) * Math.max(0,(-nx * .5 + ny * .62 + nz * .6) * .8 + .2),lv=d[i + 1] < 2 ? 0 :Math.max(0,Math.min(7,Math.floor(L * 8))),k=(m * 8 + lv) * 4,e=1 + d[i + 2] / 400,p=(y * q[2] + x) * 4;out.data[p]=Math.min(255,ramp[k] * e);out.data[p + 1]=Math.min(255,ramp[k + 1] * e);out.data[p + 2]=Math.min(255,ramp[k + 2] * e);out.data[p + 3]=255;}
-if (o.layer) {
-const depth=new Uint8Array(r[2] * r[3]);
-for (let i=0;i < depth.length;i++) depth[i]=d[(i + depth.length * 3) * 4];
-return {width:r[2],height:r[3],colors:new Uint32Array(out.data.buffer),depth,range:s.z};
+still(n,f,o={}){
+const s=SPR[n],r=s.f[f],S=sheets[s.sheet],hw=ART.sheets[names[s.sheet]].w / 2,c=document.createElement('canvas'),pad=o.pad||0,q=o.crop||[0,0,r[2],r[3]];c.width=q[2]+ pad*2;c.height=q[3]+ pad*2;const t=document.createElement('canvas');t.width=r[2];t.height=r[3]*4;const tg=t.getContext('2d',{willReadFrequently:true});tg.drawImage(S.a,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);for(let k=0;k<3;k++)tg.drawImage(S.b,hw*k + r[0]/ 2,r[1]/ 2,r[2]/ 2,r[3]/ 2,0,r[3]*(k + 1),r[2],r[3]);const d=tg.getImageData(0,0,r[2],r[3]*4).data,cx=c.getContext('2d'),out=cx.createImageData(q[2],q[3]);
+for(let y=0;y<q[3];y++)for(let x=0;x<q[2];x++){const X=x + q[0],Y=y + q[1],i=(Y*r[2]+ X)*4,j=i + r[2]*r[3]*4,j2=j + r[2]*r[3]*4,m0=Math.round(d[i]/ 4),m=o.map?(o.map.find(p=>p[0]===m0)||[0,m0])[1]:m0;if(!m||X<0||Y<0||X>=r[2]||Y>=r[3])continue;const nx=d[j]/ 127.5 - 1,ny=d[j2]/ 127.5 - 1,nz=Math.sqrt(Math.max(0,1 - nx*nx - ny*ny)),L=(o.amb||.3)+ .16*ny +(d[i + 1]/ 127.5 - 1)*.95 + .62*(o.key||1)*Math.max(0,(-nx*.5 + ny*.62 + nz*.6)*.8 + .2),lv=d[i + 1]<2?0:Math.max(0,Math.min(7,Math.floor(L*8))),k=(m*8 + lv)*4,e=1 + d[i + 2]/ 400,p=(y*q[2]+ x)*4;out.data[p]=Math.min(255,ramp[k]*e);out.data[p + 1]=Math.min(255,ramp[k + 1]*e);out.data[p + 2]=Math.min(255,ramp[k + 2]*e);out.data[p + 3]=255;}
+if(o.layer){
+const depth=new Uint8Array(r[2]*r[3]);
+for(let i=0;i<depth.length;i++)depth[i]=d[(i + depth.length*3)*4];
+return{width:r[2],height:r[3],colors:new Uint32Array(out.data.buffer),depth,range:s.z};
 }
-cx.putImageData(out,pad,pad);return o.canvas ? c :c.toDataURL();}
+cx.putImageData(out,pad,pad);return o.canvas?c:c.toDataURL();}
 };
 await Promise.all(names.slice(0,3).map(load));
-if (!g) {
+if(!g){
 const ctx=canvas.getContext('2d'),cache=new Map(),list=[];
 let pixels=0;
 const layer=document.createElement('canvas'),paint=layer.getContext('2d');
 let colors,depth,buffer;
-function compose(pic,r,x,y,z,o) {
-const {width:w,height:h,range}=pic,stride=layer.width;
-const sx=o.sx || 1,sy=o.sy || 1;
-const plain=!o.rot && Math.abs(sx) === 1 && sy === 1 && Number.isInteger(r[4]) && Number.isInteger(r[5]);
-const c=Math.cos(o.rot || 0),s=Math.sin(o.rot || 0);
-const W=Math.max(r[4],w - r[4]) * Math.abs(sx),H=Math.max(r[5],h - r[5]) * Math.abs(sy);
-const dx=Math.ceil(Math.abs(c) * W + Math.abs(s) * H),dy=Math.ceil(Math.abs(s) * W + Math.abs(c) * H);
-const left=x - (plain ? sx < 0 ? w - r[4] :r[4] :dx),top=y - (plain ? r[5] :dy);
-const right=Math.min(E.vw,plain ? left + w :x + dx),bottom=Math.min(E.vh,plain ? top + h :y + dy);
-const start=Math.max(0,left),cut=o.show < 1 ? Math.ceil(h * (1 - o.show)) :0;
-for (let j=Math.max(0,plain ? top + cut :top);j < bottom;j++) {
-let src=(j - top) * w + (sx < 0 ? w - 1 - (start - left) :start - left);
-for (let i=start,dst=j * stride + start;i < right;i++,dst++,src += sx) {
-if (!plain) {
+function compose(pic,r,x,y,z,o){
+const{width:w,height:h,range}=pic,stride=layer.width;
+const sx=o.sx||1,sy=o.sy||1;
+const plain=!o.rot&&Math.abs(sx)===1&&sy===1&&Number.isInteger(r[4])&&Number.isInteger(r[5]);
+const c=Math.cos(o.rot||0),s=Math.sin(o.rot||0);
+const W=Math.max(r[4],w - r[4])*Math.abs(sx),H=Math.max(r[5],h - r[5])*Math.abs(sy);
+const dx=Math.ceil(Math.abs(c)*W + Math.abs(s)*H),dy=Math.ceil(Math.abs(s)*W + Math.abs(c)*H);
+const left=x -(plain?sx<0?w - r[4]:r[4]:dx),top=y -(plain?r[5]:dy);
+const right=Math.min(E.vw,plain?left + w:x + dx),bottom=Math.min(E.vh,plain?top + h:y + dy);
+const start=Math.max(0,left),cut=o.show<1?Math.ceil(h*(1 - o.show)):0;
+for(let j=Math.max(0,plain?top + cut:top);j<bottom;j++){
+let src=(j - top)*w +(sx<0?w - 1 -(start - left):start - left);
+for(let i=start,dst=j*stride + start;i<right;i++,dst++,src += sx){
+if(!plain){
 const a=i - x + .5,b=j - y + .5;
-const u=Math.floor(r[4] + (a * c + b * s) / sx),v=Math.floor(r[5] + (b * c - a * s) / sy);
-if (u < 0 || v < cut || u >= w || v >= h) continue;
-src=v * w + u;
+const u=Math.floor(r[4]+(a*c + b*s)/ sx),v=Math.floor(r[5]+(b*c - a*s)/ sy);
+if(u<0||v<cut||u>=w||v>=h)continue;
+src=v*w + u;
 }
-if (!pic.colors[src]) continue;
-const d=z + range[0] + pic.depth[src] * (range[1] - range[0]) / 255;
-if (d >= depth[dst]) {depth[dst]=d;colors[dst]=pic.colors[src];}
+if(!pic.colors[src])continue;
+const d=z + range[0]+ pic.depth[src]*(range[1]- range[0])/ 255;
+if(d>=depth[dst]){depth[dst]=d;colors[dst]=pic.colors[src];}
 }
 }
 }
 const skip=()=>{};
 return Object.assign(E,{
-simple:true,cost:0,waiting:()=>0,sent:skip,free() {cache.clear();pixels=0;},
+simple:true,cost:0,waiting:()=>0,sent:skip,free(){cache.clear();pixels=0;},
 light:skip,shadow:skip,fx:skip,
-begin(vw,vh) {list.length=0;E.vw=vw;E.vh=vh;},
-spr(n,f,x,y,z,o={}) {
-if (!E.on(n)) return;
-const s=SPR[n],r=s.f[f];if (!r || o && o.show === 0) return;
-if (o && !o.rot && !o.sx && !o.sy &&
-(x + r[2] < r[4] || x - r[4] > E.vw || y + r[3] < r[5] || y - r[5] > E.vh)) return;
-list.push({n,f,x,y,z:o && o.show === 2 ? -Infinity :z,o:o || {},r,sheet:s.sheet});
+begin(vw,vh){list.length=0;E.vw=vw;E.vh=vh;},
+spr(n,f,x,y,z,o={}){
+if(!E.on(n))return;
+const s=SPR[n],r=s.f[f];if(!r||o&&o.show===0)return;
+if(o&&!o.rot&&!o.sx&&!o.sy&&
+(x + r[2]<r[4]||x - r[4]>E.vw||y + r[3]<r[5]||y - r[5]>E.vh))return;
+list.push({n,f,x,y,z:o&&o.show===2?-Infinity:z,o:o||{},r,sheet:s.sheet});
 },
-end({scale,ox,oy,practice}) {
+end({scale,ox,oy,practice}){
 ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#302344';ctx.fillRect(0,0,canvas.width,canvas.height);
 ctx.imageSmoothingEnabled=false;
-if (practice) {
-if (!colors || layer.width < E.vw || layer.height < E.vh) {
+if(practice){
+if(!colors||layer.width<E.vw||layer.height<E.vh){
 layer.width=Math.max(layer.width,E.vw);layer.height=Math.max(layer.height,E.vh);
 buffer=paint.createImageData(layer.width,layer.height);
 colors=new Uint32Array(buffer.data.buffer);depth=new Float32Array(colors.length);
 }
 colors.fill(0);depth.fill(-Infinity);
 }
-for (const {n,f,x,y,z,o,r,sheet} of list.sort((a,b)=>a.z - b.z)) {
-const map=o.map && o.map.filter(pair=>pair[1] < 128);
-const stack=practice && o.show !== 2,key=[!!stack,sheet,n,f,map].join(':');
+for(const{n,f,x,y,z,o,r,sheet}of list.sort((a,b)=>a.z - b.z)){
+const map=o.map&&o.map.filter(pair=>pair[1]<128);
+const stack=practice&&o.show!==2,key=[!!stack,sheet,n,f,map].join(':');
 let pic=cache.get(key);
-if (!pic) {
+if(!pic){
 pic=E.still(n,f,{map,canvas:true,layer:stack});
-pixels += pic.width * pic.height;
-} else cache.delete(key);
+pixels += pic.width*pic.height;
+}else cache.delete(key);
 cache.set(key,pic);
-while (pixels > 4000000 && cache.size > 1) {
+while(pixels>4000000&&cache.size>1){
 const id=cache.keys().next().value,old=cache.get(id);
-pixels -= old.width * old.height;cache.delete(id);
+pixels -= old.width*old.height;cache.delete(id);
 }
-if (stack) {compose(pic,r,Math.round(x),Math.round(y),z,o);continue;}
-ctx.setTransform(scale,0,0,scale,(Math.round(x) - ox) * scale,(Math.round(y) - oy) * scale);
-if (o.rot) ctx.rotate(o.rot);
-ctx.scale(o.sx || 1,o.sy || 1);
+if(stack){compose(pic,r,Math.round(x),Math.round(y),z,o);continue;}
+ctx.setTransform(scale,0,0,scale,(Math.round(x)- ox)*scale,(Math.round(y)- oy)*scale);
+if(o.rot)ctx.rotate(o.rot);
+ctx.scale(o.sx||1,o.sy||1);
 ctx.drawImage(pic,-r[4],-r[5]);
 }
-if (practice) {
+if(practice){
 paint.putImageData(buffer,0,0,0,0,E.vw,E.vh);
-ctx.setTransform(scale,0,0,scale,-ox * scale,-oy * scale);
+ctx.setTransform(scale,0,0,scale,-ox*scale,-oy*scale);
 ctx.drawImage(layer,0,0,E.vw,E.vh,0,0,E.vw,E.vh);
 ctx.setTransform(1,0,0,1,0,0);
 ctx.fillStyle='rgba(43,31,67,.18)';ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -277,47 +281,47 @@ ctx.fillStyle='rgba(43,31,67,.18)';ctx.fillRect(0,0,canvas.width,canvas.height);
 });
 }
 const due=[];let freeAt=0;E.cost=0;
-E.sent=now=>{const s=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();if (s) due.push({s,at:now});};
+E.sent=now=>{const s=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();if(s)due.push({s,at:now});};
 E.waiting=now=>{
-while (due.length && g.clientWaitSync(due[0].s,0,0) !== g.TIMEOUT_EXPIRED) {const d=due.shift();g.deleteSync(d.s);E.cost += (Math.min(!d.waited && now - d.at < 40 ? 17 :500,now - Math.max(d.at,freeAt)) - E.cost) * .2;freeAt=now;}
-if (due.length) due[0].waited=true;
+while(due.length&&g.clientWaitSync(due[0].s,0,0)!==g.TIMEOUT_EXPIRED){const d=due.shift();g.deleteSync(d.s);E.cost +=(Math.min(!d.waited&&now - d.at<40?17:500,now - Math.max(d.at,freeAt))- E.cost)*.2;freeAt=now;}
+if(due.length)due[0].waited=true;
 return due.length;
 };
-E.free=()=>{const x=g.getExtension('WEBGL_lose_context');if (x) x.loseContext();};
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if (!E.dead) {E.dead=true;onLost();}});return E;
+E.free=()=>{const x=g.getExtension('WEBGL_lose_context');if(x)x.loseContext();};
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!E.dead){E.dead=true;onLost();}});return E;
 };
 }
 });
 def("world/atlas.js",function(module,require){
 const unpack=text=>{
 const c=text.split(',').map(t=>t.split(' ').map(Number));let p=[0,0,0,0,0,0];
-return c[0].map((x,i)=>{const y=p[1] + c[1][i],w=p[2] + c[2][i],h=p[3] + c[3][i];return p=[x + (c[1][i] ? 0 :p[0] + p[2] + 2),y,w,h,w - (c[4][i] + p[2] - p[4]),h - (c[5][i] + p[3] - p[5])];});
+return c[0].map((x,i)=>{const y=p[1]+ c[1][i],w=p[2]+ c[2][i],h=p[3]+ c[3][i];return p=[x +(c[1][i]?0:p[0]+ p[2]+ 2),y,w,h,w -(c[4][i]+ p[2]- p[4]),h -(c[5][i]+ p[3]- p[5])];});
 };
 const A={"sheets":{"pocket":{"w":1536,"h":862},"burrow":{"w":760,"h":862,"s":{"ground":{"f":"0,588,760,160,380,124","z":[-200,120]},"village":{"f":"0,222,720,190,360,20","z":[-200,120]},"far":{"f":"-2,0,640,220,320,20","z":[-260,80]},"ceil":{"f":"0,414,700,171,350,81","z":[-200,120]},"fore":{"f":"0,750,760,110,380,40","z":[-200,120]}}},"clinic":{"w":1024,"h":206,"s":{"op":{"f":"-2,0,168,134,86,88","z":[-300,340]},"wait":{"f":"168,0,164,134,82,88","z":[-300,340]},"plot":{"f":"334 318 356 458,0 136 36 -172,42 34 -4 -47,39 -8 -16 19,8 28 -3 -18,58 -13 3 3","z":[-300,340]},"folk0":{"f":"40 28 0 58 321 0 738 436 0 756 1 0 472 0 -433 486 510 0 -456 0 416,136 36 0 -36 0 0 -136 136 0 -136 0 0 136 0 0 -136 136 0 0 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,32 -2 0 2 -1 0 2 -2 0 2 0 0 -2 0 1 2 -3 0 1 0 -1,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":"506 134 0 526 271 0 170 401 0 -436 854 0 0 0 206 380 531 0 624 0 0,0 136 0 -136 0 0 136 0 0 0 -136 0 0 0 136 -136 0 0 136 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,34 -2 0 2 -1 0 -1 -1 0 1 1 0 0 0 -1 4 -3 0 -2 0 0,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":"224 64 0 242 443 0 972 742 0 990 0 0 738 0 -555 544 816 0 -578 0 538,136 36 0 -36 0 0 -136 136 0 -136 136 0 0 0 0 -136 136 0 0 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,32 -2 0 2 -1 0 2 -2 0 2 0 0 -2 0 1 2 -3 0 1 0 -1,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":"894 100 0 922 184 1 402 136 0 -192 164 1 950 0 0 128 682 0,136 36 0 -36 36 0 -172 0 0 0 0 0 136 0 36 0 -172 0,26 0 0 0 1 0 -1 0 0 0 1 0 -1 0 0 0 0 0,31 -1 0 1 -2 0 6 -1 0 1 -1 0 -3 0 0 -1 4 0,12 0 0 0 0 0 2 0 0 0 1 0 -3 0 0 0 2 0,3 0 0 0 -1 0 6 0 0 0 0 0 -4 0 0 -1 5 0","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":"244 0 0 0,172 0 0 0,26 0 0 0,17 0 0 0,13 0 0 0,6 0 0 0","z":[-100,100]},"fire":{"f":"454 -24 36 -36 -48 36,172 0 0 0 0 0,10 0 0 0 0 0,13 1 -3 2 2 -3,11 0 0 0 0 0,4 0 0 0 0 0","z":[-100,100]}}},"rooms":{"w":1024,"h":958,"s":{"opx":{"f":"0 0,138 -138,168 0,134 1,86 0,88 0","z":[-300,340]},"waitx":{"f":"170 170,138 -138,164 0,134 1,82 0,88 0","z":[-300,340]},"steri":{"f":"336 0 336,138 0 -138,168 0 0,134 0 1,86 0 0,88 0 0","z":[-300,340]},"xray":{"f":"676 0 506,138 0 -138,168 0 0,134 0 1,86 0 0,88 0 0","z":[-300,340]},"pharm":{"f":"836 0 0,410 126 0,164 0 0,113 0 0,82 0 0,88 0 0","z":[-300,340]},"surg":{"f":"0 0 676,274 0 -274,166 0 0,134 0 1,84 0 0,88 0 0","z":[-300,340]},"libr":{"f":"336 0 844,274 0 -274,166 0 0,134 0 1,84 0 0,88 0 0","z":[-300,340]},"hygi":{"f":"664 -498 0,536 0 0,164 0 0,108 3 0,82 0 0,88 0 0","z":[-300,340]},"opr2":{"f":"830 0 0,536 116 0,164 0 0,108 0 0,82 0 0,88 0 0","z":[-300,340]},"dlab":{"f":"0 0 0,762 0 0,164 0 0,102 0 0,82 0 0,88 0 0","z":[-300,340]},"kidr":{"f":"498 664 0,762 -110 0,164 0 0,97 8 0,82 0 0,88 0 0","z":[-300,340]},"brkr":{"f":"332 0 0,652 0 -242,164 0 0,106 0 18,82 0 0,88 0 0","z":[-300,340]},"terr":{"f":"332 0 0,410 0 0,166 0 0,118 0 0,84 0 0,88 0 0","z":[-300,340]},"gard":{"f":"742 0 166,762 104 -456,164 0 0,90 0 30,82 0 0,88 0 0","z":[-300,340]},"wreck":{"f":"672 166 698 566 -244 840 288 664 646 -242,274 592 -104 104 0 -592 592 -104 104 0,166 -46 -79 37 1 85 -53 -79 46 1,134 -53 14 -41 9 71 -54 17 -43 9,84 -11 -53 56 -40 46 -46 -25 65 -40,88 -13 -10 -13 20 16 -13 -10 -13 20","z":[-300,340]}}},"gumwood":{"w":1536,"h":1698},"people":{"w":1024,"h":438},"yard":{"w":1240,"h":1000,"s":{"lawn":{"f":"-2,0,1240,890,700,650","z":[-900,900]},"pinet":{"f":"192 1,892 0,43 -1,56 0,22 -1,4 0","z":[-100,100]},"oak":{"f":"140 264 -459,892 0 0,50 -5 11,57 -7 16,25 -3 7,5 0 0","z":[-100,100]},"bare":{"f":"282 202 -446,892 0 0,32 -4 7,56 -9 14,15 -1 5,5 0 0","z":[-100,100]},"bush":{"f":"806 0,892 0,24 2,20 0,12 1,6 -1","z":[-100,100]},"lamp2":{"f":"504,892,12,49,6,2","z":[-100,100]},"fence":{"f":"714,892,48,36,47,23","z":[-100,100]},"sign":{"f":"548,892,24,39,12,6","z":[-100,100]},"mailbox":{"f":"788,892,16,21,8,2","z":[-100,100]},"lighth":{"f":"0,892,42,105,22,22","z":[-100,100]},"boat":{"f":"574 0 0 1 -363 -68 34 1,892 0 0 0 0 0 0 0,32 0 1 0 -1 0 1 0,38 0 0 0 14 1 -1 0,15 0 1 0 -1 0 1 0,10 0 1 1 -2 0 1 1","z":[-100,100],"a":{"fish":[0,4],"sail":[4,4]}},"brolly":{"f":"764,892,22,22,11,5","z":[-100,100]},"bird":{"f":"886 -39 42 -28 -42,892 0 0 0 0,11 -1 2 0 0,10 1 -4 2 2,5 -1 1 0 0,2 0 -2 0 4","z":[-100,100],"a":{"peck":[0,2],"fly":[2,3]}}}},"winter":{"w":512,"h":222},"spring":{"w":512,"h":38},"summer":{"w":512,"h":166},"fall":{"w":512,"h":130}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4","1c124033226b54399a7a5cc4a384e0c8aef2e6d6fbfff8ff","4a2a5c7c4a80b073a0d99dbbf3c5d0fde3e2fff4f0ffffff","2c0e3e541a5e832a78b44490dc6aa6f598bdffc8d6ffeef0","3a16286b2a31a24a32d2752ff0a03cfdc961ffe79cfffbdc","2a0620560c348c1640c02a45e4514cf98a64ffc091fff0cc","4a1a347e3446b75d55e08f6cf7bd88ffe0aefff3d4fffdf2","1e042040082e6c0f3a9a1d40c73c46e86a55fca076ffd6a8","2c0a305a144694215acc3b68ee6878ff9c92ffcdb8fff2e4","2a12384c2050783866a85a78d0838aeeb0a2fdd8c2fff6ea","2e203854404a85684fb5965cd8be78eedd9ffaf2cbfffdee","2e0f2c5e223496443ac86f43eb9f58fbcb80ffeab5fffbe6","4a1a3a7e3450b85a6ce08688f6afa6ffd0c2ffe8dcfff8f2","32143a562448823c58ac5a68d0807eecaa9cfcd2c0fff0e4","143a381f5c4835875a5cb26c90d482c2ec9fe6f9c6fbffe8","2c3358434c74606a90808aaca2abc4c0c7d8dce0eaf4f5f9","18223e26365a3950785270947290ae98b0c6c2d0deecf0f5","163a3c235c493b855063ab5593cb62bfe27ce2f3a4fafbd4","15383f20574c357d5458a25986c365b2dc7cdbf0a2f8fad2","11333b1a50462b744b48955072b356a1cd67d0e58cf4f7c4","10313c184c48286e4d428f526aad5898c868c8e08af1f5c0","1f2f3c36503f5c75428a9a47b5b752d8d06ef0e79cfffad4","2a2f3a4a4e40767043a39447c9b354e5cf74f7e6a2fffad8","5a2a588a4474bb678fe08fa9f7b7c1ffd6d6ffece6ffffff","4c1c507c3068b04a80d86c94f293abffbcc4ffdcd8fff6ee","45183a772d3cad4b39db7038f59a48ffc168ffe296fff7cc","3a1236681e3e9c2f40cb4a42ea7150fb9f6effcb99ffefcc","4a2a3a7e4e3cb27c3cdea944f7cf5cffe883fff6b4fffde0","2e1a3050303a7a4c40a26c4ac59159deb574f2d69cfff2cc","0f2f38174b44246c493b8c4c62aa5094c75cc7e07ef0f4b8","1340401e604832844c54a44e82c258b2da6cdcee96f8f9cc","1230581c4a7c2a699c4089b664a9c993c8d9c6e4e9f4fcfa","4a5c946c84b692abd2b8cee6d6e6f3ebf5fbfafdffffffff","181a3a262b5638406e50597f6f7a98949fb4c0cad6eef3f4","2f6ea64a8fc26bb0d890cbe6b4e0efd2eff5ecfafaffffff","5a4a868a5f92c07c90ea9f86ffc48affdca2fff0c4fffae6","3a2a146b4a1aa37420d6a32cf5cd45ffe676fff6b0fffdea","3a1a1c6e2e20a84e24dc7a2ef8a548ffcb78ffe8b0fff8e2","2a2352443a806a5fb09389d4bcb3ecdcd6f8f2effdffffff","1e184633296e5143967566bc9d8fdac4baefe6e0faffffff","0c24381344581b6c782c979054bfa28bdfb4c6f5cdf2fff0","081a300d3148144f621e737a38978c68b9a0a4dcbcdcf6e0","5a5c808486a6abadc6cccde0e4e4f0f3f3f9fcfcffffffff","34365c50537e7276a0969bbeb9bed8d6daeaeceff7ffffff","2a203648384e6c5764927a7cb59e94d2c0aeeaddcafbf5e6","3a1a246a30289c5030c9783ee8a254f9c87cffe6b0fff8e0","46509c6a7cc494aae2bfd0f5e2e6fcf8effbfff8f6ffffff","1c3a802a63b43f95d862c2ee94e2f8c4f4fcecfdffffffff","28245c3d3f8a5865b47b90d4a4b9eacbdaf6ebf2fcffffff","1a1c302e30404a4a486b6a4e8f8d5cb5b276d9d7a0f6f4d2","121428201f34363340524c48746a54998c68c2b48cece0bc","1d1c362f2e4e47466764637f858497a8a7b2cccbd0f0eff0","10141e1b24282b3a304355386373468a955cb8be84e8eabc","2a2858454684666cae8e98cfb7c3e6d9e1f4f1f3fbffffff","0a24500f3f7017638f2690ac4cbcc28adfd4c6f5e6f6fffa","3a1a486a2c5c9c476acb6c76ee9a86ffc4a2ffe4c8fff8ea","1f1a26382f3a584b4d7b6b62a08e78c3b393e1d6b8f7f1de","5a3f668f6a86c59aa0ebc5b4fbe2c8fff3defffcf2ffffff","1c16383826595f3d7a8d5a93b981a6dcadb8f5dacbfff8ea","160f2e2b1b484a2c6370427c996291c28ba8e6bcc2fce8dc","1c0a2234122f52203c733247954a54b56a68d39486efc8ae","360c36641a4a962c56c84562ec6e72ff9d8effcbb4fff0dd","1d142633223a4d35496b4c588c6a6aad8d84cdb3a4ebdccb","38092a6a1030a21e36d63a3cf76a46ffa05affd07efff2c0","0a0d24141c3e22305c3650835b7fb48cb4dcc4e2f8ffffff"],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
-for (const n in A.sheets) for (const k in A.sheets[n].s || {}) A.sheets[n].s[k].f=unpack(A.sheets[n].s[k].f);
+for(const n in A.sheets)for(const k in A.sheets[n].s||{})A.sheets[n].s[k].f=unpack(A.sheets[n].s[k].f);
 module.exports=A;
 });
 def("world/sparks.js",function(module,require){
 'use strict';
-const {TAU,lerp,rand,pick,C}=require("world/kit.js");
-module.exports=function sparks(w) {
+const{TAU,lerp,rand,pick,C}=require("world/kit.js");
+module.exports=function sparks(w){
 const calm=w.calm,bits=[];
-function bit(o) {if (bits.length < 420) bits.push({k:0,x:0,y:0,z:40,vx:0,vy:0,g:0,dr:0,s:1,s1:null,rot:0,vr:0,life:.6,t:0,c:C.white,a:1,add:false,floor:null,...o});}
-function burst(x,y,n,o={}) {if (calm) n=Math.ceil(n / 3);for (let i=0;i < n;i++) {const a=o.dir != null ? o.dir + rand(-1,1) * (o.arc || .6) :rand(0,TAU),v=rand(.3,1) * (o.v || 80);bit({x:x + rand(-1,1) * (o.w || 2),y:y + rand(-1,1) * (o.h || 2),vx:Math.cos(a) * v,vy:Math.sin(a) * v + (o.up || 0),g:o.g == null ? 260 :o.g,dr:o.dr || 1,s:rand(.7,1.3) * (o.s || 1.5),s1:o.s1 == null ? null :o.s1,k:o.k || 0,c:Array.isArray(o.c[0]) ? pick(o.c) :o.c,life:rand(.6,1.1) * (o.life || .7),add:o.add,z:o.z == null ? 60 :o.z,floor:o.floor === undefined ? 0 :o.floor,a:o.a || 1,rot:o.k === 7 ? 0 :rand(0,TAU) * (o.spin ? 1 :0),vr:o.spin ? rand(-8,8) :0});}}
-const ring=(x,y,c,s=34,life=.38,z=70)=>bit({k:3,x,y,z,s:4,s1:s,life,c,add:true}),glow=(x,y,c,s=40,life=.25,z=80)=>bit({k:1,x,y,z,s,s1:s * .4,life,c,add:true,a:.9});
-const slash=(x,y,rot,c,s=34,life=.26,flip=1)=>bit({k:4,x,y,z:90,s,sy:s * flip,s1:s * 1.12,rot,life,c,add:false}),puffs=(x,y,n,o={})=>burst(x,y,n,{k:5,c:C.dust,v:34,up:12,g:-14,dr:2.5,s:4,s1:7,life:.65,floor:null,z:30,w:8,a:.9,...o});
-function moveBits(dt) {
-const steps=Math.min(16,Math.ceil(dt * 120 - 1e-8));
-for (let i=0;i < steps;i++) integrate(dt / steps);
+function bit(o){if(bits.length<420)bits.push({k:0,x:0,y:0,z:40,vx:0,vy:0,g:0,dr:0,s:1,s1:null,rot:0,vr:0,life:.6,t:0,c:C.white,a:1,add:false,floor:null,...o});}
+function burst(x,y,n,o={}){if(calm)n=Math.ceil(n / 3);for(let i=0;i<n;i++){const a=o.dir!=null?o.dir + rand(-1,1)*(o.arc||.6):rand(0,TAU),v=rand(.3,1)*(o.v||80);bit({x:x + rand(-1,1)*(o.w||2),y:y + rand(-1,1)*(o.h||2),vx:Math.cos(a)*v,vy:Math.sin(a)*v +(o.up||0),g:o.g==null?260:o.g,dr:o.dr||1,s:rand(.7,1.3)*(o.s||1.5),s1:o.s1==null?null:o.s1,k:o.k||0,c:Array.isArray(o.c[0])?pick(o.c):o.c,life:rand(.6,1.1)*(o.life||.7),add:o.add,z:o.z==null?60:o.z,floor:o.floor===undefined?0:o.floor,a:o.a||1,rot:o.k===7?0:rand(0,TAU)*(o.spin?1:0),vr:o.spin?rand(-8,8):0});}}
+const ring=(x,y,c,s=34,life=.38,z=70)=>bit({k:3,x,y,z,s:4,s1:s,life,c,add:true}),glow=(x,y,c,s=40,life=.25,z=80)=>bit({k:1,x,y,z,s,s1:s*.4,life,c,add:true,a:.9});
+const slash=(x,y,rot,c,s=34,life=.26,flip=1)=>bit({k:4,x,y,z:90,s,sy:s*flip,s1:s*1.12,rot,life,c,add:false}),puffs=(x,y,n,o={})=>burst(x,y,n,{k:5,c:C.dust,v:34,up:12,g:-14,dr:2.5,s:4,s1:7,life:.65,floor:null,z:30,w:8,a:.9,...o});
+function moveBits(dt){
+const steps=Math.min(16,Math.ceil(dt*120 - 1e-8));
+for(let i=0;i<steps;i++)integrate(dt / steps);
 }
-function integrate(dt) {for (let i=bits.length;i--;) {const b=bits[i];b.t += dt;if (b.t >= b.life) {bits[i]=bits[bits.length - 1];bits.pop();continue;} b.vy -= b.g * dt;const d=Math.exp(-b.dr * dt);b.vx *= d;if (b.dr > 1.5) b.vy *= d;b.x += b.vx * dt;b.y += b.vy * dt;b.rot += b.vr * dt;if (b.floor != null && b.y < b.floor && b.vy < 0) {b.y=b.floor;b.vy *= -.35;b.vx *= .55;if (Math.abs(b.vy) < 14) {b.vy=0;b.g=0;b.vx=0;}}}}
-function drawBits(X,Y) {for (const b of bits) {const k=b.t / b.life,s=b.s1 == null ? b.s :lerp(b.s,b.s1,1 - (1 - k) * (1 - k)),a=b.k === 0 || b.k === 2 || b.k === 7 || b.k === 8 ? (k > .75 ? (1 - k) * 4 :1) :b.k === 1 ? 1 - k :1;w.E.fx(b.k,X(b),Y(b),b.z,Math.max(.5,s),b.sy ? Math.max(.5,s) * Math.sign(b.sy) :Math.max(.5,s),b.rot,k,b.c,a * b.a,b.add);}}
-return {bit,burst,ring,glow,slash,puffs,moveBits,drawBits,clearBits() {bits.length=0;}};
+function integrate(dt){for(let i=bits.length;i--;){const b=bits[i];b.t += dt;if(b.t>=b.life){bits[i]=bits[bits.length - 1];bits.pop();continue;}b.vy -= b.g*dt;const d=Math.exp(-b.dr*dt);b.vx *= d;if(b.dr>1.5)b.vy *= d;b.x += b.vx*dt;b.y += b.vy*dt;b.rot += b.vr*dt;if(b.floor!=null&&b.y<b.floor&&b.vy<0){b.y=b.floor;b.vy *= -.35;b.vx *= .55;if(Math.abs(b.vy)<14){b.vy=0;b.g=0;b.vx=0;}}}}
+function drawBits(X,Y){for(const b of bits){const k=b.t / b.life,s=b.s1==null?b.s:lerp(b.s,b.s1,1 -(1 - k)*(1 - k)),a=b.k===0||b.k===2||b.k===7||b.k===8?(k>.75?(1 - k)*4:1):b.k===1?1 - k:1;w.E.fx(b.k,X(b),Y(b),b.z,Math.max(.5,s),b.sy?Math.max(.5,s)*Math.sign(b.sy):Math.max(.5,s),b.rot,k,b.c,a*b.a,b.add);}}
+return{bit,burst,ring,glow,slash,puffs,moveBits,drawBits,clearBits(){bits.length=0;}};
 };
 });
 def("world/looks.js",function(module,require){
 'use strict';
-const {hex,C}=require("world/kit.js");
+const{hex,C}=require("world/kit.js");
 const swap=(slime,belly,spot)=>[[15,slime],[16,belly],[17,spot]],colors=a=>a.map(hex);
 const RAGE=swap(58,59,60),NUMB=swap(61,62,63);
 const LOOKS={
@@ -325,8 +329,8 @@ gingi:{voice:'gingi',k:1,w:1,goo:C.goo,glow:[.8,1.3,.7],face:[-3,50,82],reach:66
 };
 const HEALED=[[24,75],[25,76],[26,77]];
 const PALS={toffee:['palA',49,48,21],ticket:['palD',3,48,50],firsttooth:['palJ',23,86,87],trep:['palT',64,65,66],fuso:['palF',67,4,14],mutans:['palM',99,99,100],lacto:['palL',101,48,102],gremlin:['palR',103,65,104],wisp:['palW',102,98,103],faecalis:['palE',103,103,104],raft:['palO',92,92,93],screw:['palS',8,56,49],overbite:['palB',44,56,52],elastic:['palK',87,86,89],candida:['palC',65,10,24],fever:['palV',42,30,9],lacework:['palY',52,10,102],echo:['palX',63,13,61],crack:['palQ',2,23,43],bats:['palH',53,21,122],platelets:['palP',52,11,53],mixup:['palI',21,44,53],highlow:['palN',90,34,53]};
-const pal=id=>(PALS[id] || ['palG'])[0],worn=id=>swap(...PALS[id].slice(1)),ABROAD={};for (const id in PALS) if (!LOOKS[id]) ABROAD[id]={...LOOKS.gingi,map:worn(id)};
-module.exports={HEALED,pal,worn,swap,colors,of:id=>LOOKS[id] || ABROAD[id] || LOOKS.gingi,RAGE,NUMB,LOOKS};
+const pal=id=>(PALS[id]||['palG'])[0],worn=id=>swap(...PALS[id].slice(1)),ABROAD={};for(const id in PALS)if(!LOOKS[id])ABROAD[id]={...LOOKS.gingi,map:worn(id)};
+module.exports={HEALED,pal,worn,swap,colors,of:id=>LOOKS[id]||ABROAD[id]||LOOKS.gingi,RAGE,NUMB,LOOKS};
 });
 def("world/places.js",function(module,require){
 'use strict';
@@ -334,257 +338,257 @@ module.exports={};
 });
 def("world/burrow.js",function(module,require){
 'use strict';
-const {PI,TAU,clamp,lerp,rand,pick,hex,C}=require("world/kit.js"),LOOK=require("world/looks.js"),PLACES=require("world/places.js");
-module.exports=function burrow(w) {
-const {V,calm,bit,burst,ring,glow,slash,puffs,drawBits,tween,wait,stop,shake,later,sfx}=w;
-let heal=0,healTo=0,place={draw:()=>0,reset() {},lamps:[],dark:-1};const made={};
+const{PI,TAU,clamp,lerp,rand,pick,hex,C}=require("world/kit.js"),LOOK=require("world/looks.js"),PLACES=require("world/places.js");
+module.exports=function burrow(w){
+const{V,calm,bit,burst,ring,glow,slash,puffs,drawBits,tween,wait,stop,shake,later,sfx}=w;
+let heal=0,healTo=0,place={draw:()=>0,reset(){},lamps:[],dark:-1};const made={};
 const AN={};
 const T={home:-60,x:-60,y:0,z:16,set:'idle',f:0,fps:8,loop:true,sx:1,sy:1,rot:0,flash:0,trail:[],shield:0,shieldTo:0,blink:2},G=[],AS={};
 const BIG={k:1,z:16,d:0},NEAR={k:.6,z:74,d:9},FAR={k:.6,z:6,d:0};
-const SPOTS={one:[{x:56,...BIG}],two:[{x:22,...NEAR},{x:86,...FAR}],three:[{x:8,...NEAR},{x:58,...FAR},{x:108,...NEAR}],pair:[{x:44,...BIG},{x:110,...NEAR}],raft:[{x:60,...BIG,d:-6},{x:8,...NEAR,d:2},{x:112,...NEAR,d:2},{x:156,...FAR}],four:[{x:2,...NEAR},{x:42,...FAR},{x:82,...NEAR},{x:122,...FAR}],train:[{x:40,...BIG},{x:26,...NEAR,d:15},{x:73,...NEAR,d:15},{x:120,...NEAR,d:15}],crew:[8,46,84,122].map((x,i)=>({x,k:1,z:i % 2 ? 24 :40,d:0}))};
-const germ=(id,at)=>{const L=LOOK.of(id),k=L.sheet ? L.k :at.k;return {id,L,home:at.x,x:at.x,y:0,z:at.z,d:at.d,floor:at.d,k,w:L.sheet ? L.w :k,map:L.map || null,set:'idle',f:0,fps:8,loop:true,sx:1,sy:1,rot:0,flash:0,rage:false,numb:0,dose:0,plates:0,kick:[],on:true,baby:false,sulky:false,blink:rand(1,4)};};
-const on=()=>G.filter(g=>g.on && !g.baby);
+const SPOTS={one:[{x:56,...BIG}],two:[{x:22,...NEAR},{x:86,...FAR}],three:[{x:8,...NEAR},{x:58,...FAR},{x:108,...NEAR}],pair:[{x:44,...BIG},{x:110,...NEAR}],raft:[{x:60,...BIG,d:-6},{x:8,...NEAR,d:2},{x:112,...NEAR,d:2},{x:156,...FAR}],four:[{x:2,...NEAR},{x:42,...FAR},{x:82,...NEAR},{x:122,...FAR}],train:[{x:40,...BIG},{x:26,...NEAR,d:15},{x:73,...NEAR,d:15},{x:120,...NEAR,d:15}],crew:[8,46,84,122].map((x,i)=>({x,k:1,z:i % 2?24:40,d:0}))};
+const germ=(id,at)=>{const L=LOOK.of(id),k=L.sheet?L.k:at.k;return{id,L,home:at.x,x:at.x,y:0,z:at.z,d:at.d,floor:at.d,k,w:L.sheet?L.w:k,map:L.map||null,set:'idle',f:0,fps:8,loop:true,sx:1,sy:1,rot:0,flash:0,rage:false,numb:0,dose:0,plates:0,kick:[],on:true,baby:false,sulky:false,blink:rand(1,4)};};
+const on=()=>G.filter(g=>g.on&&!g.baby);
 const ROCKS=[[46,46,30,1],[-34,72,10,3],[38,14,42,2],[30,66,26,4],[-50,12,36,0],[54,28,24,3],[-14,8,48,1],[14,10,48,4]];
-const setA=(o,n,fps=8,loop=true)=>{if (o.set === n && o.loop && loop) return;o.set=n;o.f=0;o.fps=fps;o.loop=loop;},len=(o,n)=>o === T ? AN[n][2] :look(o,n)[2];const rest=o=>{if (o === T) setA(T,T.shieldTo ? 'dam' :'idle',T.shieldTo ? 14 :8,!T.shieldTo);else setA(o,o.numb ? 'numb' :o.sulky ? 'sulk' :'idle',o.numb ? 5 :o.sulky ? 3 :o.rage ? 13 :9);};
+const setA=(o,n,fps=8,loop=true)=>{if(o.set===n&&o.loop&&loop)return;o.set=n;o.f=0;o.fps=fps;o.loop=loop;},len=(o,n)=>o===T?AN[n][2]:look(o,n)[2];const rest=o=>{if(o===T)setA(T,T.shieldTo?'dam':'idle',T.shieldTo?14:8,!T.shieldTo);else setA(o,o.numb?'numb':o.sulky?'sulk':'idle',o.numb?5:o.sulky?3:o.rage?13:9);};
 const NEXT={hard:'roar',puff:'wind',spit:'bite',bite:'roar',sulk:'gidle',dodge:'ghurt'};
-function look(g,n) {if (g.baby) return AN.baby;if (n === 'idle') n='gidle' + (g.deep || '');if (!g.L.sheet) {const set=g.k < 1 ? AS :AN;return set[n] || set[NEXT[n]] || set.gidle;} const a=w.E.SPR[g.L.sheet].a;if (n === 'gblink' && a[n + g.deep]) n += g.deep;while (!a[n]) {n=NEXT[n] || 'gidle';if (n === 'gidle' && a[n + g.deep]) n += g.deep;} return [g.L.sheet,...a[n]];}
-const goo=g=>g.rage ? C.hot :g.L.goo;
-const pose=(o,n,i=0)=>{o.set=n;o.f=i;o.fps=0;o.loop=false;},foePos=(h,i=0)=>{const g=G[i] || G[0] || {x:56,k:1,d:0};return {x:g.x,y:h >= 4 ? Math.max(h * 25 * g.k - g.d,g.top || 0) :h * 25 * g.k - g.d};},timPos=h=>({x:T.x,y:h * 24});
-const says=(F,cross,late)=>F.L.mute || sfx((F.L.voice || 'gingi') + (cross ? 'roar' :''),F.x,late),steps=(ms,n)=>{for (let i=0;i < n;i++) sfx('step',T.x,60 + i * ms / n);};
-function step(o,dt) {if (o.fps) {o.f += dt * o.fps;const n=len(o,o.set);if (o.f >= n) o.f=o.loop ? o.f % n :n - .01;} o.flash=Math.max(0,o.flash - dt * 7);o.sx=lerp(o.sx,1,1 - Math.exp(-14 * dt));o.sy=lerp(o.sy,1,1 - Math.exp(-14 * dt));if ((o.set === 'idle') && (o.blink -= dt) < -.13) o.blink=rand(1.8,4.6);}
-function recoil(o,set,distance,ms) {
+function look(g,n){if(g.baby)return AN.baby;if(n==='idle')n='gidle' +(g.deep||'');if(!g.L.sheet){const set=g.k<1?AS:AN;return set[n]||set[NEXT[n]]||set.gidle;}const a=w.E.SPR[g.L.sheet].a;if(n==='gblink'&&a[n + g.deep])n += g.deep;while(!a[n]){n=NEXT[n]||'gidle';if(n==='gidle'&&a[n + g.deep])n += g.deep;}return[g.L.sheet,...a[n]];}
+const goo=g=>g.rage?C.hot:g.L.goo;
+const pose=(o,n,i=0)=>{o.set=n;o.f=i;o.fps=0;o.loop=false;},foePos=(h,i=0)=>{const g=G[i]||G[0]||{x:56,k:1,d:0};return{x:g.x,y:h>=4?Math.max(h*25*g.k - g.d,g.top||0):h*25*g.k - g.d};},timPos=h=>({x:T.x,y:h*24});
+const says=(F,cross,late)=>F.L.mute||sfx((F.L.voice||'gingi')+(cross?'roar':''),F.x,late),steps=(ms,n)=>{for(let i=0;i<n;i++)sfx('step',T.x,60 + i*ms / n);};
+function step(o,dt){if(o.fps){o.f += dt*o.fps;const n=len(o,o.set);if(o.f>=n)o.f=o.loop?o.f % n:n - .01;}o.flash=Math.max(0,o.flash - dt*7);o.sx=lerp(o.sx,1,1 - Math.exp(-14*dt));o.sy=lerp(o.sy,1,1 - Math.exp(-14*dt));if((o.set==='idle')&&(o.blink -= dt)<-.13)o.blink=rand(1.8,4.6);}
+function recoil(o,set,distance,ms){
 const push=o.push={},from=o.x;
 tween(ms,k=>{
-if (o.push !== push) return;
-o.x=lerp(from,o.home,k) + Math.sin(k * PI) * distance;
-if (o.set === set && k >= .25) o.f=1;
-}).then(()=>{if (o.push === push && o.set === set) rest(o);});
+if(o.push!==push)return;
+o.x=lerp(from,o.home,k)+ Math.sin(k*PI)*distance;
+if(o.set===set&&k>=.25)o.f=1;
+}).then(()=>{if(o.push===push&&o.set===set)rest(o);});
 }
-function hurtFoe(h,crit,F=G[0]) {
-const q=F.k,x=F.x - 24 * F.w,y=rand(38,62) * q - F.d;if (!h.dmg && !h.tar) return dodge(F);F.flash=1;F.sx=crit ? .82 :.9;F.sy=crit ? 1.16 :1.08;if (h.dmg) pose(F,'ghurt',0);shake(crit ? 7 :3);w.punch=Math.max(w.punch,crit ? .09 :.035);if (crit) {w.ab=2.2;w.flash=.16;w.flashC=[1,.92,.6];ring(x,y,C.gold,62,.42);glow(x,y,C.gold,44,.22);}
-burst(x,y,crit ? 18 :8,{k:2,c:C.spark,v:crit ? 190 :120,g:60,s:crit ? 5 :3.4,s1:.6,life:.42,add:true,floor:null,z:90});if (h.dmg) burst(x,y,crit ? 26 :11,{k:7,c:goo(F),v:crit ? 170 :110,up:60,s:crit ? 3 :2.3,dir:PI * .8,arc:1.4,life:.9,z:90});if (h.tar) {burst(x,y + 14 * q,14,{c:C.rock,v:150,up:60,s:2.4,spin:true,life:.9,z:90});puffs(x,y + 10 * q,5);}
-recoil(F,'ghurt',(crit ? 16 :8) * q,260);stop(crit ? 130 :55);
+function hurtFoe(h,crit,F=G[0]){
+const q=F.k,x=F.x - 24*F.w,y=rand(38,62)*q - F.d;if(!h.dmg&&!h.tar)return dodge(F);F.flash=1;F.sx=crit?.82:.9;F.sy=crit?1.16:1.08;if(h.dmg)pose(F,'ghurt',0);shake(crit?7:3);w.punch=Math.max(w.punch,crit?.09:.035);if(crit){w.ab=2.2;w.flash=.16;w.flashC=[1,.92,.6];ring(x,y,C.gold,62,.42);glow(x,y,C.gold,44,.22);}
+burst(x,y,crit?18:8,{k:2,c:C.spark,v:crit?190:120,g:60,s:crit?5:3.4,s1:.6,life:.42,add:true,floor:null,z:90});if(h.dmg)burst(x,y,crit?26:11,{k:7,c:goo(F),v:crit?170:110,up:60,s:crit?3:2.3,dir:PI*.8,arc:1.4,life:.9,z:90});if(h.tar){burst(x,y + 14*q,14,{c:C.rock,v:150,up:60,s:2.4,spin:true,life:.9,z:90});puffs(x,y + 10*q,5);}
+recoil(F,'ghurt',(crit?16:8)*q,260);stop(crit?130:55);
 }
-function dodge(F) {const a=F.home;sfx('dart',F.x);pose(F,'dodge',0);later(()=>{if (F.set === 'dodge') F.f=1;},90 / w.pace);puffs(a,3 - F.d,5);tween(420,k=>{F.x=a + Math.sin(k * PI) * 26;F.y=Math.sin(k * PI) * 8;}).then(()=>{F.y=0;if (F.set === 'dodge') rest(F);});stop(30);}
-function hurtTim(h,big) {if (h.dmg) {T.flash=1;pose(T,'hurt',0);shake(big ? 8 :4);w.ab=1.4;w.flash=big ? .3 :.16;w.flashC=[.95,.3,.3];burst(T.x + 14,34,12,{k:2,c:C.spark,v:130,g:80,s:4,s1:.6,life:.4,add:true,floor:null});burst(T.x,40,6,{k:7,c:['#ffffff','#cbdde5'].map(hex),v:90,up:70,s:1.8,life:.7});recoil(T,'hurt',big ? -20 :-11,330);} if (h.blocked) {pose(T,'dam',2);ring(T.x + 24,34,C.mint[0],40,.35);burst(T.x + 26,34,14,{k:2,c:C.mint,v:150,g:40,s:4,s1:.5,life:.4,add:true,dir:0,arc:1.1,floor:null});shake(3);} stop(h.dmg ? 80 :45);}
-async function hop(o,to,ms,h) {const a=o.x;await tween(ms,k=>{o.x=lerp(a,to,k);o.y=Math.sin(k * PI) * h;},'lin');o.y=0;o.sx=1.12;o.sy=.88;sfx('step',o.x);puffs(o.x,2,3,{s:2.6,s1:4.5});}
-const WAY={light:'beam',floss:'floss',opinion:'throw',enamel:'bash',restoration:'beam',handpiece:'drill'},wayOf=(card,family)=>WAY[card] || WAY[family] || 'scaler';
-async function attack(card,hits,crit,onHit,family) {
-const rounds=[];for (const h of hits) {const r=rounds.at(-1);if (r && !r.some(o=>o.foe === h.foe)) r.push(h);else rounds.push([h]);} if (!rounds.length) return;
-const land=r=>r.forEach(h=>{onHit(h);hurtFoe(h,crit,G[h.foe]);}),way=wayOf(card,family),F=G[hits[0].foe],stand=F.home - 78 * F.w - (F.w < 1 ? 6 :0);T.z=80;
-if (way === 'beam') {await shine(F,()=>land(rounds[0]),crit);T.z=16;return;}
-if (way === 'floss') {for (const r of rounds) {pose(T,'floss',0);r.forEach(h=>{const g=G[h.foe];slash(g.x - 26 * g.k,46 * g.k - g.d,0,C.white,48 * g.k,.3);});land(r);await wait(200);} T.z=16;rest(T);return;}
-if (way === 'throw') {await throwTool('lido',F,()=>land(rounds[0]),true);T.z=16;return;}
-if (way === 'drill') {
-pose(T,'drill',0);burst(T.x + 30,30,6,{k:2,c:C.spark,v:60,g:0,s:3,s1:.5,life:.3,add:true,floor:null});await wait(crit ? 240 :150);T.ghost=1;sfx('throw',T.x);puffs(T.x - 14,3,5);await tween(120,k=>{T.x=lerp(T.home,stand,k);},'in');T.ghost=0;T.set='drill';T.f=1;T.fps=24;T.loop=true;T.drill=true;const many=rounds.length > 5;
-for (const r of rounds) {const g=G[r[0].foe];for (let i=0;i < (many ? 2 :4);i++) {burst(g.x - 30 * g.w,34 * g.k - g.d,5,{k:2,c:C.spark,v:170,dir:PI * .85,arc:.7,g:220,s:3,s1:.5,life:.4,add:true,z:90});g.sx=1 + rand(-.05,.05);g.flash=.35;shake(1.6);await wait(36);} land(r);await wait(crit ? 210 :many ? 90 :120);} T.drill=false;
-} else if (way === 'bash') {
-pose(T,'dam',1);await wait(crit ? 220 :120);T.ghost=1;sfx('throw',T.x);puffs(T.x - 14,3,5);await tween(120,k=>{T.x=lerp(T.home,stand + 8,k);},'in');T.ghost=0;pose(T,'dam',2);ring(T.x + 24,34,C.mint[0],50,.35);land(rounds[0]);await wait(170);
-} else {
-pose(T,'scaler',0);T.f=0;await wait(70);T.f=1;if (crit) {glow(T.x - 4,58,C.gold,34,.3);burst(T.x - 4,58,8,{k:2,c:C.spark,v:50,g:0,s:4,s1:.5,life:.35,add:true,floor:null});} await wait(crit ? 210 :90);T.ghost=1;sfx('throw',T.x);puffs(T.x - 14,3,4);await tween(95,k=>{T.x=lerp(T.home,stand + 4,k);T.y=Math.sin(k * PI) * 9;},'in');T.y=0;T.ghost=0;
-for (let i=0;i < rounds.length;i++) {const r=rounds[i],up=i % 2;if (i) {T.f=1;await wait(60);} T.f=2;r.forEach(h=>{const g=G[h.foe];slash(g.x - 40 * g.w,42 * g.k - g.d,up ? .5 :-.35,crit ? C.gold :C.mint[1],(crit ? 46 :36) * (g.k < 1 ? .8 :1),.28,up ? -1 :1);});await wait(24);T.f=3;land(r);await wait(crit ? 170 :90);}
+function dodge(F){const a=F.home;sfx('dart',F.x);pose(F,'dodge',0);later(()=>{if(F.set==='dodge')F.f=1;},90 / w.pace);puffs(a,3 - F.d,5);tween(420,k=>{F.x=a + Math.sin(k*PI)*26;F.y=Math.sin(k*PI)*8;}).then(()=>{F.y=0;if(F.set==='dodge')rest(F);});stop(30);}
+function hurtTim(h,big){if(h.dmg){T.flash=1;pose(T,'hurt',0);shake(big?8:4);w.ab=1.4;w.flash=big?.3:.16;w.flashC=[.95,.3,.3];burst(T.x + 14,34,12,{k:2,c:C.spark,v:130,g:80,s:4,s1:.6,life:.4,add:true,floor:null});burst(T.x,40,6,{k:7,c:['#ffffff','#cbdde5'].map(hex),v:90,up:70,s:1.8,life:.7});recoil(T,'hurt',big?-20:-11,330);}if(h.blocked){pose(T,'dam',2);ring(T.x + 24,34,C.mint[0],40,.35);burst(T.x + 26,34,14,{k:2,c:C.mint,v:150,g:40,s:4,s1:.5,life:.4,add:true,dir:0,arc:1.1,floor:null});shake(3);}stop(h.dmg?80:45);}
+async function hop(o,to,ms,h){const a=o.x;await tween(ms,k=>{o.x=lerp(a,to,k);o.y=Math.sin(k*PI)*h;},'lin');o.y=0;o.sx=1.12;o.sy=.88;sfx('step',o.x);puffs(o.x,2,3,{s:2.6,s1:4.5});}
+const WAY={light:'beam',floss:'floss',opinion:'throw',enamel:'bash',restoration:'beam',handpiece:'drill'},wayOf=(card,family)=>WAY[card]||WAY[family]||'scaler';
+async function attack(card,hits,crit,onHit,family){
+const rounds=[];for(const h of hits){const r=rounds.at(-1);if(r&&!r.some(o=>o.foe===h.foe))r.push(h);else rounds.push([h]);}if(!rounds.length)return;
+const land=r=>r.forEach(h=>{onHit(h);hurtFoe(h,crit,G[h.foe]);}),way=wayOf(card,family),F=G[hits[0].foe],stand=F.home - 78*F.w -(F.w<1?6:0);T.z=80;
+if(way==='beam'){await shine(F,()=>land(rounds[0]),crit);T.z=16;return;}
+if(way==='floss'){for(const r of rounds){pose(T,'floss',0);r.forEach(h=>{const g=G[h.foe];slash(g.x - 26*g.k,46*g.k - g.d,0,C.white,48*g.k,.3);});land(r);await wait(200);}T.z=16;rest(T);return;}
+if(way==='throw'){await throwTool('lido',F,()=>land(rounds[0]),true);T.z=16;return;}
+if(way==='drill'){
+pose(T,'drill',0);burst(T.x + 30,30,6,{k:2,c:C.spark,v:60,g:0,s:3,s1:.5,life:.3,add:true,floor:null});await wait(crit?240:150);T.ghost=1;sfx('throw',T.x);puffs(T.x - 14,3,5);await tween(120,k=>{T.x=lerp(T.home,stand,k);},'in');T.ghost=0;T.set='drill';T.f=1;T.fps=24;T.loop=true;T.drill=true;const many=rounds.length>5;
+for(const r of rounds){const g=G[r[0].foe];for(let i=0;i<(many?2:4);i++){burst(g.x - 30*g.w,34*g.k - g.d,5,{k:2,c:C.spark,v:170,dir:PI*.85,arc:.7,g:220,s:3,s1:.5,life:.4,add:true,z:90});g.sx=1 + rand(-.05,.05);g.flash=.35;shake(1.6);await wait(36);}land(r);await wait(crit?210:many?90:120);}T.drill=false;
+}else if(way==='bash'){
+pose(T,'dam',1);await wait(crit?220:120);T.ghost=1;sfx('throw',T.x);puffs(T.x - 14,3,5);await tween(120,k=>{T.x=lerp(T.home,stand + 8,k);},'in');T.ghost=0;pose(T,'dam',2);ring(T.x + 24,34,C.mint[0],50,.35);land(rounds[0]);await wait(170);
+}else{
+pose(T,'scaler',0);T.f=0;await wait(70);T.f=1;if(crit){glow(T.x - 4,58,C.gold,34,.3);burst(T.x - 4,58,8,{k:2,c:C.spark,v:50,g:0,s:4,s1:.5,life:.35,add:true,floor:null});}await wait(crit?210:90);T.ghost=1;sfx('throw',T.x);puffs(T.x - 14,3,4);await tween(95,k=>{T.x=lerp(T.home,stand + 4,k);T.y=Math.sin(k*PI)*9;},'in');T.y=0;T.ghost=0;
+for(let i=0;i<rounds.length;i++){const r=rounds[i],up=i % 2;if(i){T.f=1;await wait(60);}T.f=2;r.forEach(h=>{const g=G[h.foe];slash(g.x - 40*g.w,42*g.k - g.d,up?.5:-.35,crit?C.gold:C.mint[1],(crit?46:36)*(g.k<1?.8:1),.28,up?-1:1);});await wait(24);T.f=3;land(r);await wait(crit?170:90);}
 }
-pose(T,'toss',1);const a=T.x;await tween(200,k=>{T.x=lerp(a,T.home,k);T.y=Math.sin(k * PI) * 14;},'out');T.y=0;T.z=16;sfx('step',T.x);T.sx=1.1;T.sy=.9;rest(T);await wait(60);
+pose(T,'toss',1);const a=T.x;await tween(200,k=>{T.x=lerp(a,T.home,k);T.y=Math.sin(k*PI)*14;},'out');T.y=0;T.z=16;sfx('step',T.x);T.sx=1.1;T.sy=.9;rest(T);await wait(60);
 }
 const shots=[];
-async function throwTool(id,F,onLand,plain,to=[F]) {
-pose(T,id === 'abx' ? 'throwA' :'throwL',0);await wait(140);pose(T,'toss',0);const s={id:id === 'abx' ? 4 :3,x:T.x + 28,y:34,rot:0};shots.push(s);sfx('throw',T.x);const x0=s.x,ty=48 * F.k - F.d;
-tween(380,k=>{s.x=lerp(x0,F.x - 14 * F.k,k);s.y=lerp(34,ty,k) + Math.sin(k * PI) * 38;s.rot=id === 'abx' ? k * 13 :1.1 + k * 1.2;if (!calm) bit({k:2,x:s.x,y:s.y,z:90,s:3,s1:.5,life:.35,c:id === 'abx' ? C.coral :C.blue,add:true});},'lin').then(()=>{T.f=1;});await wait(385);shots.splice(shots.indexOf(s),1);const c=id === 'abx' ? C.coral :C.blue;
-for (const g of to) {const x=g.x - 10 * g.k,y=46 * g.k - g.d;if (id === 'lido') {if (!plain) g.numb=1;ring(x,y,c,60 * g.k,.5);burst(x,y,26 * g.k,{k:5,c:['#e4f8fb','#bfe6f3','#8fc9e4'].map(hex),v:70,g:-10,dr:2,s:4,s1:7,life:.8,floor:null,z:90});} else {ring(x,y,c,44 * g.k,.4);burst(x,y,20,{k:7,c:['#ffc7b5','#f9ada0','#ffffff'].map(hex),v:90,up:40,s:2,life:.8,z:90});} glow(x,y,c,50 * g.k,.3);g.sx=.9;g.sy=1.1;g.flash=.7;if (!plain) setA(g,g.numb ? 'numb' :'idle',5);} shake(2);
+async function throwTool(id,F,onLand,plain,to=[F]){
+pose(T,id==='abx'?'throwA':'throwL',0);await wait(140);pose(T,'toss',0);const s={id:id==='abx'?4:3,x:T.x + 28,y:34,rot:0};shots.push(s);sfx('throw',T.x);const x0=s.x,ty=48*F.k - F.d;
+tween(380,k=>{s.x=lerp(x0,F.x - 14*F.k,k);s.y=lerp(34,ty,k)+ Math.sin(k*PI)*38;s.rot=id==='abx'?k*13:1.1 + k*1.2;if(!calm)bit({k:2,x:s.x,y:s.y,z:90,s:3,s1:.5,life:.35,c:id==='abx'?C.coral:C.blue,add:true});},'lin').then(()=>{T.f=1;});await wait(385);shots.splice(shots.indexOf(s),1);const c=id==='abx'?C.coral:C.blue;
+for(const g of to){const x=g.x - 10*g.k,y=46*g.k - g.d;if(id==='lido'){if(!plain)g.numb=1;ring(x,y,c,60*g.k,.5);burst(x,y,26*g.k,{k:5,c:['#e4f8fb','#bfe6f3','#8fc9e4'].map(hex),v:70,g:-10,dr:2,s:4,s1:7,life:.8,floor:null,z:90});}else{ring(x,y,c,44*g.k,.4);burst(x,y,20,{k:7,c:['#ffc7b5','#f9ada0','#ffffff'].map(hex),v:90,up:40,s:2,life:.8,z:90});}glow(x,y,c,50*g.k,.3);g.sx=.9;g.sy=1.1;g.flash=.7;if(!plain)setA(g,g.numb?'numb':'idle',5);}shake(2);
 onLand();await wait(180);rest(T);
 }
-async function guard() {T.shieldTo=1;setA(T,'dam',14,false);ring(T.x + 20,34,C.mint[1],44,.4);burst(T.x + 20,30,16,{k:2,c:C.mint,v:70,g:-30,s:4,s1:.5,life:.6,add:true,floor:null,w:14,h:18});await wait(230);}
-async function gleam() {pose(T,'mirror',0);await wait(90);sfx('mirror',T.x);T.f=1;const x=T.x + 18,y=66;glow(x,y,C.white,60,.4);for (let i=0;i < 5;i++) bit({k:2,x:x + rand(-16,16),y:y + rand(-12,14),z:90,s:rand(4,9),s1:1,life:rand(.3,.7),c:C.spark[0],add:true});await wait(330);rest(T);}
+async function guard(){T.shieldTo=1;setA(T,'dam',14,false);ring(T.x + 20,34,C.mint[1],44,.4);burst(T.x + 20,30,16,{k:2,c:C.mint,v:70,g:-30,s:4,s1:.5,life:.6,add:true,floor:null,w:14,h:18});await wait(230);}
+async function gleam(){pose(T,'mirror',0);await wait(90);sfx('mirror',T.x);T.f=1;const x=T.x + 18,y=66;glow(x,y,C.white,60,.4);for(let i=0;i<5;i++)bit({k:2,x:x + rand(-16,16),y:y + rand(-12,14),z:90,s:rand(4,9),s1:1,life:rand(.3,.7),c:C.spark[0],add:true});await wait(330);rest(T);}
 let beamK=0,beamAt=null;
-async function shine(F,onHit,big) {beamAt=F;pose(T,'beam',0);for (let i=0;i < 12;i++) {const a=rand(0,TAU);bit({k:0,x:T.x + 34 + Math.cos(a) * 34,y:44 + Math.sin(a) * 30,vx:-Math.cos(a) * 110,vy:-Math.sin(a) * 100,s:1,life:.3,c:C.blue,add:true});} await wait(big ? 300 :170);T.f=1;await tween(70,k=>{beamK=big ? k :k * .6;},'out');w.flash=big ? .2 :.08;w.flashC=[.8,.95,1];onHit();for (let i=0;i < (big ? 9 :4);i++) {burst(F.x - 30 * F.k,44 * F.k - F.d,5,{k:2,c:[C.blue,C.white],v:200,g:60,s:4,s1:.5,life:.4,add:true,floor:null,z:90});shake(big ? 3 :1.5);await wait(36);} const top=beamK;await tween(160,k=>{beamK=top * (1 - k);});beamK=0;rest(T);await wait(80);}
+async function shine(F,onHit,big){beamAt=F;pose(T,'beam',0);for(let i=0;i<12;i++){const a=rand(0,TAU);bit({k:0,x:T.x + 34 + Math.cos(a)*34,y:44 + Math.sin(a)*30,vx:-Math.cos(a)*110,vy:-Math.sin(a)*100,s:1,life:.3,c:C.blue,add:true});}await wait(big?300:170);T.f=1;await tween(70,k=>{beamK=big?k:k*.6;},'out');w.flash=big?.2:.08;w.flashC=[.8,.95,1];onHit();for(let i=0;i<(big?9:4);i++){burst(F.x - 30*F.k,44*F.k - F.d,5,{k:2,c:[C.blue,C.white],v:200,g:60,s:4,s1:.5,life:.4,add:true,floor:null,z:90});shake(big?3:1.5);await wait(36);}const top=beamK;await tween(160,k=>{beamK=top*(1 - k);});beamK=0;rest(T);await wait(80);}
 const beam=(i,onHit)=>shine(G[i],()=>{onHit();hurtFoe({dmg:1,tar:0},true,G[i]);},true);
-function cut(n) {const F=G[n];pose(T,'floss',0);slash(F.x - 26 * F.k,46 * F.k - F.d,0,C.white,48 * F.k,.3);for (let i=-4;i < 5;i++) bit({k:0,x:F.x + i * 13 * F.k,y:44 * F.k - F.d + i * 2,s:1.4,life:.26,c:C.white,z:90});hurtFoe({dmg:1},false,F);later(()=>rest(T),260 / w.pace);}
-async function poison(n,onHit) {const F=G[n];for (let i=0;i < 16;i++) bit({k:7,x:F.x + rand(-34,34) * F.k,y:rand(20,70) * F.k - F.d,vy:rand(20,60),s:rand(1.4,3),life:rand(.5,1),c:pick([C.coral,hex('#ffc7b5'),hex('#ec918b')]),z:90});F.flash=.5;F.sx=1.06;F.sy=.94;onHit();await wait(320);}
+function cut(n){const F=G[n];pose(T,'floss',0);slash(F.x - 26*F.k,46*F.k - F.d,0,C.white,48*F.k,.3);for(let i=-4;i<5;i++)bit({k:0,x:F.x + i*13*F.k,y:44*F.k - F.d + i*2,s:1.4,life:.26,c:C.white,z:90});hurtFoe({dmg:1},false,F);later(()=>rest(T),260 / w.pace);}
+async function poison(n,onHit){const F=G[n];for(let i=0;i<16;i++)bit({k:7,x:F.x + rand(-34,34)*F.k,y:rand(20,70)*F.k - F.d,vy:rand(20,60),s:rand(1.4,3),life:rand(.5,1),c:pick([C.coral,hex('#ffc7b5'),hex('#ec918b')]),z:90});F.flash=.5;F.sx=1.06;F.sy=.94;onHit();await wait(320);}
 let glob=null;const falling=[];
-const near=(F,k,from,to,up)=>{F.x=lerp(from,to,k);F.y=Math.sin(k * PI) * up;F.d=lerp(F.floor,Math.max(0,F.floor),clamp((F.home - F.x) / 30,0,1));};
-async function back(F,ms=240) {const a=F.x,d=F.d;await tween(ms,k=>{F.x=lerp(a,F.home,k);F.d=lerp(d,F.floor,k);F.y=Math.sin(k * PI) * 10;});F.y=0;F.sx=1.08;F.sy=.92;}
-async function frames(F,n,list,ms) {pose(F,n,list[0]);for (const f of list) {F.f=f;await wait(ms);}}
+const near=(F,k,from,to,up)=>{F.x=lerp(from,to,k);F.y=Math.sin(k*PI)*up;F.d=lerp(F.floor,Math.max(0,F.floor),clamp((F.home - F.x)/ 30,0,1));};
+async function back(F,ms=240){const a=F.x,d=F.d;await tween(ms,k=>{F.x=lerp(a,F.home,k);F.d=lerp(d,F.floor,k);F.y=Math.sin(k*PI)*10;});F.y=0;F.sx=1.08;F.sy=.92;}
+async function frames(F,n,list,ms){pose(F,n,list[0]);for(const f of list){F.f=f;await wait(ms);}}
 const WAYS={
-async sleep(F) {sfx('snore',F.x);for (let i=0;i < 3;i++) {bit({k:0,x:F.x + 20 * F.w,y:80 * F.k,vx:6,vy:16,s:1.8,life:1,c:C.snow[1],z:90});await wait(150);}},
-async spit(F,hits,land) {
-const q=F.k,wet=F.L.tears ? [C.blue,C.white] :goo(F);
-for (let i=0;i < hits.length;i++) {pose(F,'puff',0);await wait(70);F.f=1;await wait(90);pose(F,'spit',0);sfx('spit',F.x);F.sx=1.08;F.sy=.94;const s={x:F.x - 44 * F.w,y:32 * q,c:wet[0],hot:F.rage};glob=s;await tween(250,k=>{s.x=lerp(F.home - 44 * F.w,T.home + 16,k);s.y=lerp(30 * q - F.d,34,k) + Math.sin(k * PI) * 26;if (!calm) bit({k:7,x:s.x + 4,y:s.y,s:1.8,life:.3,c:pick(wet),g:80,z:40});},'lin');glob=null;sfx('splat',s.x);burst(s.x,s.y,14,{k:7,c:wet,v:110,up:40,s:2.4,life:.7});ring(s.x,s.y,wet[wet.length > 2 ? 2 :0],26,.28);land(hits[i],i);F.f=1;await wait(120);}
+async sleep(F){sfx('snore',F.x);for(let i=0;i<3;i++){bit({k:0,x:F.x + 20*F.w,y:80*F.k,vx:6,vy:16,s:1.8,life:1,c:C.snow[1],z:90});await wait(150);}},
+async spit(F,hits,land){
+const q=F.k,wet=F.L.tears?[C.blue,C.white]:goo(F);
+for(let i=0;i<hits.length;i++){pose(F,'puff',0);await wait(70);F.f=1;await wait(90);pose(F,'spit',0);sfx('spit',F.x);F.sx=1.08;F.sy=.94;const s={x:F.x - 44*F.w,y:32*q,c:wet[0],hot:F.rage};glob=s;await tween(250,k=>{s.x=lerp(F.home - 44*F.w,T.home + 16,k);s.y=lerp(30*q - F.d,34,k)+ Math.sin(k*PI)*26;if(!calm)bit({k:7,x:s.x + 4,y:s.y,s:1.8,life:.3,c:pick(wet),g:80,z:40});},'lin');glob=null;sfx('splat',s.x);burst(s.x,s.y,14,{k:7,c:wet,v:110,up:40,s:2.4,life:.7});ring(s.x,s.y,wet[wet.length>2?2:0],26,.28);land(hits[i],i);F.f=1;await wait(120);}
 },
-async harden(F,hits,land,m,tartar,n) {
-const q=F.k;pose(F,'hard',0);await wait(130);F.f=1;for (let i=0;i < 12;i++) {const a=i / 12 * TAU;bit({k:0,x:F.x + Math.cos(a) * 66 * F.w,y:42 * q - F.d + Math.sin(a) * 44 * q,vx:-Math.cos(a) * 130 * q,vy:-Math.sin(a) * 90 * q,s:2,life:.34,c:pick(C.rock),g:0});}
-await wait(260);setPlates(n,tartar,true);sfx('grow',F.x);F.f=2;shake(4);ring(F.x,42 * q - F.d,C.rock[2],74 * q,.45);puffs(F.x,4 - F.d,9,{w:40 * q});await wait(200);for (let i=0;i < hits.length;i++) {ring(T.x + 30,26,C.rock[0],44,.26);land(hits[i],i);await wait(170);}
+async harden(F,hits,land,m,tartar,n){
+const q=F.k;pose(F,'hard',0);await wait(130);F.f=1;for(let i=0;i<12;i++){const a=i / 12*TAU;bit({k:0,x:F.x + Math.cos(a)*66*F.w,y:42*q - F.d + Math.sin(a)*44*q,vx:-Math.cos(a)*130*q,vy:-Math.sin(a)*90*q,s:2,life:.34,c:pick(C.rock),g:0});}
+await wait(260);setPlates(n,tartar,true);sfx('grow',F.x);F.f=2;shake(4);ring(F.x,42*q - F.d,C.rock[2],74*q,.45);puffs(F.x,4 - F.d,9,{w:40*q});await wait(200);for(let i=0;i<hits.length;i++){ring(T.x + 30,26,C.rock[0],44,.26);land(hits[i],i);await wait(170);}
 },
-async bite(F,hits,land,m,tartar,n,big=false) {
-const q=F.w,r=F.k < 1 ? .75 :1,to=T.home + (F.L.sheet ? F.L.reach - (big ? 8 :0) :F.k < 1 ? big ? 34 :40 :big ? 58 :66);
-for (let i=0;i < hits.length;i++) {pose(F,'wind',0);await wait(i ? 50 :90);F.f=1;if (big) {shake(2);await wait(150);} F.f=2;await wait(big ? 260 :i ? 80 :130);F.ghost=1;puffs(F.x + 26 * q,3 - F.d,6,{w:16});pose(F,'bite',0);await tween(big ? 130 :110,k=>near(F,k,F.home,to,big ? 26 :12),'in');F.y=0;F.f=2;F.ghost=0;F.sx=1.12;F.sy=.88;slash(T.x + 18,44,PI * .6,[1,1,1],(big ? 46 :34) * r,.22);slash(T.x + 18,26,-PI * .6,[1,1,1],(big ? 46 :34) * r,.22,-1);sfx(big ? 'chomp' :'bite',T.x + 18);if (big) {shake(9);puffs(T.x + 20,2,10,{w:30});} land(hits[i],i,big);await wait(big ? 200 :110);F.f=3;await back(F,i < hits.length - 1 ? 170 :240);}
+async bite(F,hits,land,m,tartar,n,big=false){
+const q=F.w,r=F.k<1?.75:1,to=T.home +(F.L.sheet?F.L.reach -(big?8:0):F.k<1?big?34:40:big?58:66);
+for(let i=0;i<hits.length;i++){pose(F,'wind',0);await wait(i?50:90);F.f=1;if(big){shake(2);await wait(150);}F.f=2;await wait(big?260:i?80:130);F.ghost=1;puffs(F.x + 26*q,3 - F.d,6,{w:16});pose(F,'bite',0);await tween(big?130:110,k=>near(F,k,F.home,to,big?26:12),'in');F.y=0;F.f=2;F.ghost=0;F.sx=1.12;F.sy=.88;slash(T.x + 18,44,PI*.6,[1,1,1],(big?46:34)*r,.22);slash(T.x + 18,26,-PI*.6,[1,1,1],(big?46:34)*r,.22,-1);sfx(big?'chomp':'bite',T.x + 18);if(big){shake(9);puffs(T.x + 20,2,10,{w:30});}land(hits[i],i,big);await wait(big?200:110);F.f=3;await back(F,i<hits.length - 1?170:240);}
 },
-chomp(F,hits,land,m,tartar,n) {return WAYS.bite(F,hits,land,m,tartar,n,true);},
-async dart(F,hits,land) {
-for (let i=0;i < hits.length;i++) {await frames(F,'wind',[0,1,1],70);F.ghost=1;sfx('dart',F.x);puffs(F.x + 20 * F.w,3 - F.d,5);pose(F,'bite',0);await tween(105,k=>{near(F,k,F.home,T.home + F.L.reach,5);if (k > .5) F.f=1;},'in');F.ghost=0;F.f=2;slash(T.x + 24,40,PI,C.white,40,.22);burst(T.x + 20,38,7,{k:2,c:C.spark,v:130,dir:PI,arc:.7,s:3.4,s1:.5,life:.35,add:true,floor:null});sfx('bite',T.x + 20);land(hits[i],i);await wait(150);F.f=3;await back(F,220);}
+chomp(F,hits,land,m,tartar,n){return WAYS.bite(F,hits,land,m,tartar,n,true);},
+async dart(F,hits,land){
+for(let i=0;i<hits.length;i++){await frames(F,'wind',[0,1,1],70);F.ghost=1;sfx('dart',F.x);puffs(F.x + 20*F.w,3 - F.d,5);pose(F,'bite',0);await tween(105,k=>{near(F,k,F.home,T.home + F.L.reach,5);if(k>.5)F.f=1;},'in');F.ghost=0;F.f=2;slash(T.x + 24,40,PI,C.white,40,.22);burst(T.x + 20,38,7,{k:2,c:C.spark,v:130,dir:PI,arc:.7,s:3.4,s1:.5,life:.35,add:true,floor:null});sfx('bite',T.x + 20);land(hits[i],i);await wait(150);F.f=3;await back(F,220);}
 },
-async spin(F,hits,land) {
+async spin(F,hits,land){
 await frames(F,'wind',[0,1,2],90);F.sx=.9;F.sy=1.12;await wait(90);setA(F,'spin',22);F.ghost=1;sfx('spin',F.x);puffs(F.x + 14,3 - F.d,6);await tween(230,k=>near(F,k,F.home,T.home + F.L.reach,4),'in');F.y=0;F.ghost=0;
-for (let i=0;i < hits.length;i++) {for (let j=0;j < 3;j++) {burst(T.x + 22,rand(22,44),4,{k:2,c:C.spark,v:150,dir:rand(1.6,4.2),arc:.5,g:200,s:3,s1:.5,life:.35,add:true});F.x=T.home + F.L.reach + rand(-2,2);shake(1.4);await wait(38);} if (i) sfx('spin',F.x);land(hits[i],i);await wait(130);}
+for(let i=0;i<hits.length;i++){for(let j=0;j<3;j++){burst(T.x + 22,rand(22,44),4,{k:2,c:C.spark,v:150,dir:rand(1.6,4.2),arc:.5,g:200,s:3,s1:.5,life:.35,add:true});F.x=T.home + F.L.reach + rand(-2,2);shake(1.4);await wait(38);}if(i)sfx('spin',F.x);land(hits[i],i);await wait(130);}
 pose(F,'bite',3);await back(F,260);
 },
-async stomp(F,to) {const a=F.x,d=F.d;for (let i=1;i < 3;i++) {await tween(210,k=>{F.x=lerp(a,to,(i - 1 + k) / 2);F.y=Math.sin(k * PI) * 5;});F.y=0;sfx('stomp',F.x);shake(4);puffs(F.x,2 - d,6,{w:44});F.sx=1.05;F.sy=.95;await wait(50);}},
-async slam(F,hits,land) {
-for (let i=0;i < hits.length;i++) {await WAYS.stomp(F,T.home + F.L.reach);await frames(F,'wind',[0,1,2],80);await wait(90);pose(F,'slam',0);await wait(50);F.f=1;sfx('slam',T.x + 20);shake(9);w.punch=Math.max(w.punch,.05);puffs(T.x + 20,2,12,{w:34});burst(T.x + 20,6,10,{c:C.rock,v:140,up:90,s:2.2,spin:true,life:.8});land(hits[i],i,true);await wait(230);F.f=2;await back(F,420);shake(2);}
+async stomp(F,to){const a=F.x,d=F.d;for(let i=1;i<3;i++){await tween(210,k=>{F.x=lerp(a,to,(i - 1 + k)/ 2);F.y=Math.sin(k*PI)*5;});F.y=0;sfx('stomp',F.x);shake(4);puffs(F.x,2 - d,6,{w:44});F.sx=1.05;F.sy=.95;await wait(50);}},
+async slam(F,hits,land){
+for(let i=0;i<hits.length;i++){await WAYS.stomp(F,T.home + F.L.reach);await frames(F,'wind',[0,1,2],80);await wait(90);pose(F,'slam',0);await wait(50);F.f=1;sfx('slam',T.x + 20);shake(9);w.punch=Math.max(w.punch,.05);puffs(T.x + 20,2,12,{w:34});burst(T.x + 20,6,10,{c:C.rock,v:140,up:90,s:2.2,spin:true,life:.8});land(hits[i],i,true);await wait(230);F.f=2;await back(F,420);shake(2);}
 },
 };
 const sparkle=(x,y)=>burst(x,y,8,{k:2,c:C.spark,v:60,g:0,s:4,s1:.5,life:.5,add:true,floor:null,z:95});
-async function foeMove(n,m,hits,onHit,tartar) {
-const F=G[n],z=F.z,own=(F.L.moves || {})[m.id],way=!m.dmg && !hits.length && !m.does ? 'sleep' :own || (m.id === 'spit' ? 'spit' :m.tartar ? 'harden' :m.big || m.id === 'chomp' ? 'chomp' :'bite');
-if (way !== 'sleep') says(F,m.big);if (F.numb) F.numb=0;F.z=Math.max(z,40);await WAYS[way](F,hits,(h,i,big)=>{onHit(h,i);hurtTim(h,big);},m,tartar,n);
-F.x=F.home;F.d=F.floor;F.z=z;rest(F);setPlates(n,tartar);await wait(on().length > 1 ? 80 :140);
+async function foeMove(n,m,hits,onHit,tartar){
+const F=G[n],z=F.z,own=(F.L.moves||{})[m.id],way=!m.dmg&&!hits.length&&!m.does?'sleep':own||(m.id==='spit'?'spit':m.tartar?'harden':m.big||m.id==='chomp'?'chomp':'bite');
+if(way!=='sleep')says(F,m.big);if(F.numb)F.numb=0;F.z=Math.max(z,40);await WAYS[way](F,hits,(h,i,big)=>{onHit(h,i);hurtTim(h,big);},m,tartar,n);
+F.x=F.home;F.d=F.floor;F.z=z;rest(F);setPlates(n,tartar);await wait(on().length>1?80:140);
 }
-async function rage(i,n) {const F=G[i];says(F,true);setA(F,'roar',16);for (let j=0;j < 6;j++) {shake(5);ring(F.x,44 * F.k,C.hot[0],90 * F.k,.4);for (const s of [-1,1]) burst(F.x + s * 34 * F.k,78 * F.k,5,{k:5,c:C.snow,v:60,dir:PI / 2 + s * .6 * -1,arc:.4,g:-30,dr:1.6,s:3,s1:7,life:.7,floor:null});if (j === 2) {F.rage=true;F.flash=1;w.flash=.35;w.flashC=[1,.45,.3];w.punch=.08;setPlates(i,n,true);} await wait(120);} rest(F);}
+async function rage(i,n){const F=G[i];says(F,true);setA(F,'roar',16);for(let j=0;j<6;j++){shake(5);ring(F.x,44*F.k,C.hot[0],90*F.k,.4);for(const s of[-1,1])burst(F.x + s*34*F.k,78*F.k,5,{k:5,c:C.snow,v:60,dir:PI / 2 + s*.6*-1,arc:.4,g:-30,dr:1.6,s:3,s1:7,life:.7,floor:null});if(j===2){F.rage=true;F.flash=1;w.flash=.35;w.flashC=[1,.45,.3];w.punch=.08;setPlates(i,n,true);}await wait(120);}rest(F);}
 const hearts=(F,n=3)=>burst(F.x,24 - F.d,n,{k:8,c:[C.coral,hex('#ffc7b5')],v:22,up:34,g:-8,s:3.4,life:1.2,floor:null,z:95});
-async function foeDies(i,last) {
-const F=G[i],q=F.k;F.numb=F.dose=0;F.plates=0;pose(F,'die',0);w.punch=.06;const n=last ? 12 :7;
-for (let j=0;j < n;j++) {F.f=Math.min(3,j * 4 / n | 0);F.flash=j % 2 ? .8 :0;F.sx=1 + j * .016 + (j % 2) * .05;F.sy=1 + j * .012;shake(2 + j * .3);burst(F.x + rand(-36,36) * q,rand(16,76) * q - F.d,3,{k:1,c:C.white,v:10,g:0,s:6 * q,s1:14 * q,life:.3,add:true,floor:null,z:90});await wait(last ? 78 :56);}
-sfx(F.L.frees || 'poof',F.x);F.baby=true;F.rage=false;F.sx=F.sy=1;F.flash=0;w.flash=last ? .85 :.3;w.flashC=[1,.98,.86];shake(last ? 10 :6);w.ab=last ? 3 :1.6;ring(F.x,44 * q,C.white,last ? 130 :70,last ? .7 :.45);ring(F.x,44 * q,F.L.goo[2],last ? 90 :50,.5);burst(F.x,44 * q,last ? 70 :30,{k:7,c:F.L.goo,v:last ? 260 :180,up:90,s:3.2 * q,life:last ? 1.3 :.9});burst(F.x,44 * q,last ? 24 :10,{k:2,c:C.spark,v:220,g:60,s:6,s1:.6,life:.8,add:true,floor:null});setA(F,'baby',4);
-if (!last) {sulk(F);hop(F,F.x + 30,300,14).then(()=>hop(F,F.x + 50,340,16)).then(()=>hop(F,F.x + 70,380,16)).then(()=>{F.on=false;});return wait(260);}
-healTo=1;place.cleared();await wait(500);setA(T,'bye',8);await wait(260);for (let j=0;j < 2;j++) {hearts(F);cheer(2);await hop(F,F.x,320,12);} for (const d of [30,34,40]) await hop(F,F.x + d,330,16);hop(F,F.x + 60,420,18).then(()=>{if (F.baby) F.on=false;});await wait(320);
+async function foeDies(i,last){
+const F=G[i],q=F.k;F.numb=F.dose=0;F.plates=0;pose(F,'die',0);w.punch=.06;const n=last?12:7;
+for(let j=0;j<n;j++){F.f=Math.min(3,j*4 / n | 0);F.flash=j % 2?.8:0;F.sx=1 + j*.016 +(j % 2)*.05;F.sy=1 + j*.012;shake(2 + j*.3);burst(F.x + rand(-36,36)*q,rand(16,76)*q - F.d,3,{k:1,c:C.white,v:10,g:0,s:6*q,s1:14*q,life:.3,add:true,floor:null,z:90});await wait(last?78:56);}
+sfx(F.L.frees||'poof',F.x);F.baby=true;F.rage=false;F.sx=F.sy=1;F.flash=0;w.flash=last?.85:.3;w.flashC=[1,.98,.86];shake(last?10:6);w.ab=last?3:1.6;ring(F.x,44*q,C.white,last?130:70,last?.7:.45);ring(F.x,44*q,F.L.goo[2],last?90:50,.5);burst(F.x,44*q,last?70:30,{k:7,c:F.L.goo,v:last?260:180,up:90,s:3.2*q,life:last?1.3:.9});burst(F.x,44*q,last?24:10,{k:2,c:C.spark,v:220,g:60,s:6,s1:.6,life:.8,add:true,floor:null});setA(F,'baby',4);
+if(!last){sulk(F);hop(F,F.x + 30,300,14).then(()=>hop(F,F.x + 50,340,16)).then(()=>hop(F,F.x + 70,380,16)).then(()=>{F.on=false;});return wait(260);}
+healTo=1;place.cleared();await wait(500);setA(T,'bye',8);await wait(260);for(let j=0;j<2;j++){hearts(F);cheer(2);await hop(F,F.x,320,12);}for(const d of[30,34,40])await hop(F,F.x + d,330,16);hop(F,F.x + 60,420,18).then(()=>{if(F.baby)F.on=false;});await wait(320);
 }
-function sulk(F) {if (!w.raft) return;on().forEach(g=>{if (g === F) return;g.sulky=true;g.flash=.6;g.sx=1.1;g.sy=.9;burst(g.x,88 * g.k - g.d,4,{k:5,c:C.snow,v:40,up:20,g:-30,dr:1.6,s:2.4,s1:5,life:.8,floor:null,z:90});rest(g);});}
-async function befriend(i,last) {
-const F=G[i];F.numb=F.dose=F.plates=0;F.flash=1;ring(F.x,30,C.coral,60,.5);w.flash=.25;w.flashC=[1,.85,.8];await wait(160);sfx('poof',F.x);F.baby=true;F.rage=false;F.sx=F.sy=1;setA(F,'baby',4);hearts(F,6);await wait(260);setA(T,'bye',8);for (const to of [lerp(F.home,T.home + 34,.5),T.home + 34]) await hop(F,to,320,16);hearts(F,8);cheer(3);await hop(F,F.x,340,14);if (last) {healTo=1;place.cleared();} else sulk(F);
-(async ()=>{while (F.baby && F.x < 190) await hop(F,F.x + 42,320,16);F.on=false;})();await wait(last ? 700 :300);rest(T);
+function sulk(F){if(!w.raft)return;on().forEach(g=>{if(g===F)return;g.sulky=true;g.flash=.6;g.sx=1.1;g.sy=.9;burst(g.x,88*g.k - g.d,4,{k:5,c:C.snow,v:40,up:20,g:-30,dr:1.6,s:2.4,s1:5,life:.8,floor:null,z:90});rest(g);});}
+async function befriend(i,last){
+const F=G[i];F.numb=F.dose=F.plates=0;F.flash=1;ring(F.x,30,C.coral,60,.5);w.flash=.25;w.flashC=[1,.85,.8];await wait(160);sfx('poof',F.x);F.baby=true;F.rage=false;F.sx=F.sy=1;setA(F,'baby',4);hearts(F,6);await wait(260);setA(T,'bye',8);for(const to of[lerp(F.home,T.home + 34,.5),T.home + 34])await hop(F,to,320,16);hearts(F,8);cheer(3);await hop(F,F.x,340,14);if(last){healTo=1;place.cleared();}else sulk(F);
+(async()=>{while(F.baby&&F.x<190)await hop(F,F.x + 42,320,16);F.on=false;})();await wait(last?700:300);rest(T);
 }
-async function slipAway(i) {const F=G[i];says(F);F.plates=0;for (const d of [40,50,60]) {await hop(F,F.x + d,230,20);} F.on=false;}
-async function timmyFalls() {sfx('fall',T.x);T.shieldTo=0;pose(T,'fall',0);T.flash=1;await tween(400,k=>{T.y=Math.sin(k * PI) * 24;T.x=T.home - k * 14;},'lin');T.y=0;T.f=1;shake(4);puffs(T.x,3,10,{w:20});await wait(240);T.f=2;await wait(260);setA(T,'nap',3);await wait(700);}
-function cheer(n=1) {if (n > 1) sfx('cheer',T.x,160);if (T.set === 'idle' || T.set === 'bye' || T.set === 'dam') {if (T.set !== 'bye') {pose(T,'cheer',0);later(()=>{if (T.set === 'cheer') T.f=1;},90 / w.pace);tween(430,k=>{T.y=Math.sin(clamp(k * 1.3 - .3,0,1) * PI) * 15;},'lin').then(()=>{T.y=0;T.sx=1.1;T.sy=.9;if (T.set === 'cheer') {T.f=2;later(()=>{if (T.set === 'cheer') rest(T);},260 / w.pace);}});}} burst(T.x,60,5 + Math.min(10,n * 2),{k:2,c:C.spark,v:90,up:50,g:90,s:5,s1:.6,life:.9,add:true,floor:null});if (n > 1) ring(T.x,34,C.gold,40,.4);}
-function flinch() {pose(T,'hurt',1);tween(340,k=>{if (!calm) T.x=T.home + Math.sin(k * 30) * 2 * (1 - k);}).then(()=>{T.x=T.home;if (T.set === 'hurt') rest(T);});}
-function roarSmall() {const g=pick(on());if (g) says(g,false,350);on().forEach(F=>{setA(F,'roar',16);later(()=>{if (F.set === 'roar') rest(F);},520 / w.pace);});shake(2);}
-const wide=g=>g.L.plates || [g.k,g.k];
-function setPlates(at,n,pop) {const F=G[at];if (!F) return;const was=F.plates;F.plates=n <= 0 ? 0 :clamp(Math.ceil(n / 3),1,8);for (let i=was;i < F.plates;i++) F.kick[i]=1;if (pop && F.plates < was) for (let i=F.plates;i < was;i++) burst(F.x + ROCKS[i][0] * wide(F)[0],ROCKS[i][1] * wide(F)[1] - F.d,9,{c:C.rock,v:120,up:60,s:2.6,spin:true,life:.9});}
-function reset() {G.length=0;prop=null;w.span=null;T.trail.length=0;Object.assign(T,{push:null,x:T.home,y:0,z:16,sx:1,sy:1,shieldTo:0,shield:0,flash:0,ghost:0,drill:false});shots.length=falling.length=0;glob=null;w.raft=w.crew=w.train=null;beamK=0;aimed=-1;heal=healTo=0;place.reset();T.set='';rest(T);}
-function cast(list) {
-const n=list.length,big=list.some(f=>f.big),sail=n && LOOK.of(list[0].id).crew,train=n && LOOK.of(list[0].id).train,at=SPOTS[sail ? 'crew' :train ? 'train' :n === 1 ? 'one' :big ? n === 2 ? 'pair' :'raft' :n === 2 ? 'two' :n === 3 ? 'three' :'four'];G.length=0;list.forEach((f,i)=>{const g=germ(f.id,at[i % at.length]);if (f.down) g.on=false;G.push(g);rest(g);});w.raft=list.some(f=>f.id === 'redcomplex') ? {x:60,dx:0,a:0} :null;w.crew=sail ? {x:65,dx:0,away:false} :null;w.train=train ? {x:60,dx:0} :null;
-const span=w.span={more:[0,0,6,36,44][n] || 0,x:[10,10,14,27,30][n] || 30,feet:17,high:0};
-for (const g of G) {
-const [sheet,first,count]=look(g,'idle');
-for (const r of w.E.SPR[sheet].f.slice(first,first + count)) {
-const right=g.home + r[2] - r[4] + 8;
-span.x=Math.max(span.x,(right - 104) / 2);
-span.width=Math.max(span.width || 0,right + 104);
-span.feet=Math.max(span.feet,r[3] - r[5] + g.d + 7);
-g.top=Math.max(g.top || 0,r[5] - g.d + 5);
+async function slipAway(i){const F=G[i];says(F);F.plates=0;for(const d of[40,50,60]){await hop(F,F.x + d,230,20);}F.on=false;}
+async function timmyFalls(){sfx('fall',T.x);T.shieldTo=0;pose(T,'fall',0);T.flash=1;await tween(400,k=>{T.y=Math.sin(k*PI)*24;T.x=T.home - k*14;},'lin');T.y=0;T.f=1;shake(4);puffs(T.x,3,10,{w:20});await wait(240);T.f=2;await wait(260);setA(T,'nap',3);await wait(700);}
+function cheer(n=1){if(n>1)sfx('cheer',T.x,160);if(T.set==='idle'||T.set==='bye'||T.set==='dam'){if(T.set!=='bye'){pose(T,'cheer',0);later(()=>{if(T.set==='cheer')T.f=1;},90 / w.pace);tween(430,k=>{T.y=Math.sin(clamp(k*1.3 - .3,0,1)*PI)*15;},'lin').then(()=>{T.y=0;T.sx=1.1;T.sy=.9;if(T.set==='cheer'){T.f=2;later(()=>{if(T.set==='cheer')rest(T);},260 / w.pace);}});}}burst(T.x,60,5 + Math.min(10,n*2),{k:2,c:C.spark,v:90,up:50,g:90,s:5,s1:.6,life:.9,add:true,floor:null});if(n>1)ring(T.x,34,C.gold,40,.4);}
+function flinch(){pose(T,'hurt',1);tween(340,k=>{if(!calm)T.x=T.home + Math.sin(k*30)*2*(1 - k);}).then(()=>{T.x=T.home;if(T.set==='hurt')rest(T);});}
+function roarSmall(){const g=pick(on());if(g)says(g,false,350);on().forEach(F=>{setA(F,'roar',16);later(()=>{if(F.set==='roar')rest(F);},520 / w.pace);});shake(2);}
+const wide=g=>g.L.plates||[g.k,g.k];
+function setPlates(at,n,pop){const F=G[at];if(!F)return;const was=F.plates;F.plates=n<=0?0:clamp(Math.ceil(n / 3),1,8);for(let i=was;i<F.plates;i++)F.kick[i]=1;if(pop&&F.plates<was)for(let i=F.plates;i<was;i++)burst(F.x + ROCKS[i][0]*wide(F)[0],ROCKS[i][1]*wide(F)[1]- F.d,9,{c:C.rock,v:120,up:60,s:2.6,spin:true,life:.9});}
+function reset(){G.length=0;prop=null;w.span=null;T.trail.length=0;Object.assign(T,{push:null,x:T.home,y:0,z:16,sx:1,sy:1,shieldTo:0,shield:0,flash:0,ghost:0,drill:false});shots.length=falling.length=0;glob=null;w.raft=w.crew=w.train=null;beamK=0;aimed=-1;heal=healTo=0;place.reset();T.set='';rest(T);}
+function cast(list){
+const n=list.length,big=list.some(f=>f.big),sail=n&&LOOK.of(list[0].id).crew,train=n&&LOOK.of(list[0].id).train,at=SPOTS[sail?'crew':train?'train':n===1?'one':big?n===2?'pair':'raft':n===2?'two':n===3?'three':'four'];G.length=0;list.forEach((f,i)=>{const g=germ(f.id,at[i % at.length]);if(f.down)g.on=false;G.push(g);rest(g);});w.raft=list.some(f=>f.id==='redcomplex')?{x:60,dx:0,a:0}:null;w.crew=sail?{x:65,dx:0,away:false}:null;w.train=train?{x:60,dx:0}:null;
+const span=w.span={more:[0,0,6,36,44][n]||0,x:[10,10,14,27,30][n]||30,feet:17,high:0};
+for(const g of G){
+const[sheet,first,count]=look(g,'idle');
+for(const r of w.E.SPR[sheet].f.slice(first,first + count)){
+const right=g.home + r[2]- r[4]+ 8;
+span.x=Math.max(span.x,(right - 104)/ 2);
+span.width=Math.max(span.width||0,right + 104);
+span.feet=Math.max(span.feet,r[3]- r[5]+ g.d + 7);
+g.top=Math.max(g.top||0,r[5]- g.d + 5);
 span.high=Math.max(span.high,g.top);
 }
 }
 w.home();
 }
-function join(id,by) {const g=germ(id,{...NEAR,x:clamp(G[by].home + 44,30,122)});G.push(g);rest(g);g.flash=1;says(g);ring(g.x,30,C.white,50,.4);}
-function carry(i,rage,numb) {const F=G[i];F.rage=rage;F.numb=numb ? 1 :0;rest(F);}
-async function runIn() {T.x=-210;setA(T,'run',13);steps(880,6);V.tx=-30;await tween(880,k=>{T.x=lerp(-210,T.home,k);if (Math.random() < .3) puffs(T.x - 8,2,1,{s:2.4,s1:4.5});},'lin');rest(T);}
-async function enter(list) {
-reset();cast(list);const come=G.filter(g=>g.on);if (place.still) {await runIn();return w.home();} if (w.raft || w.crew || w.train) return aboard(come);come.forEach(g=>{g.y=210;});await runIn();await wait(80);w.home();
-for (const F of come) {const q=F.k;pose(F,'bite',0);await tween(q < 1 ? 230 :300,k=>{F.y=210 * (1 - k);},'in');F.y=0;F.f=2;sfx(q < 1 ? 'land' :'stomp',F.x);F.sx=1.28;F.sy=.7;shake(11 * q);w.punch=.07 * q;w.flash=.12 * q;puffs(F.x,3 - F.d,22 * q,{w:54 * q,v:70,s:5,s1:10});burst(F.x,3 - F.d,16 * q,{c:C.rock,v:130,up:90,s:2,spin:true});if (F === come[0]) hop(T,T.home,240,10);await wait(q < 1 ? 110 :240);setA(F,'roar',16);says(F,F === come.at(-1) && q >= 1);ring(F.x,46 * q,F.L.goo[2],100 * q,.5);shake(3);if (F === come.at(-1)) await wait(520);}
+function join(id,by){const g=germ(id,{...NEAR,x:clamp(G[by].home + 44,30,122)});G.push(g);rest(g);g.flash=1;says(g);ring(g.x,30,C.white,50,.4);}
+function carry(i,rage,numb){const F=G[i];F.rage=rage;F.numb=numb?1:0;rest(F);}
+async function runIn(){T.x=-210;setA(T,'run',13);steps(880,6);V.tx=-30;await tween(880,k=>{T.x=lerp(-210,T.home,k);if(Math.random()<.3)puffs(T.x - 8,2,1,{s:2.4,s1:4.5});},'lin');rest(T);}
+async function enter(list){
+reset();cast(list);const come=G.filter(g=>g.on);if(place.still){await runIn();return w.home();}if(w.raft||w.crew||w.train)return aboard(come);come.forEach(g=>{g.y=210;});await runIn();await wait(80);w.home();
+for(const F of come){const q=F.k;pose(F,'bite',0);await tween(q<1?230:300,k=>{F.y=210*(1 - k);},'in');F.y=0;F.f=2;sfx(q<1?'land':'stomp',F.x);F.sx=1.28;F.sy=.7;shake(11*q);w.punch=.07*q;w.flash=.12*q;puffs(F.x,3 - F.d,22*q,{w:54*q,v:70,s:5,s1:10});burst(F.x,3 - F.d,16*q,{c:C.rock,v:130,up:90,s:2,spin:true});if(F===come[0])hop(T,T.home,240,10);await wait(q<1?110:240);setA(F,'roar',16);says(F,F===come.at(-1)&&q>=1);ring(F.x,46*q,F.L.goo[2],100*q,.5);shake(3);if(F===come.at(-1))await wait(520);}
 come.forEach(rest);
 }
-async function aboard(come) {
-const R=w.raft || w.crew || w.train,wet=place.wet || [hex('#cd9dbb'),hex('#eccbd4'),C.white],off=d=>{R.dx=d;come.forEach(g=>{g.x=g.home + d;});};off(270);await runIn();w.home();if (w.train) sfx('tooted',90);
-await tween(1500,k=>{off(270 * (1 - k));if (Math.random() < .3) puffs(R.x + R.dx - 100,-8,1,{c:wet.slice(0,2),s:2});},'out');off(0);sfx(w.train ? 'slam' :'splash',0);shake(5);w.punch=.05;for (let i=0;i < 18;i++) bit({k:7,x:-34 + rand(-14,10),y:rand(-4,6),vx:rand(-110,-20),vy:rand(50,120),g:260,s:rand(1.4,2.8),life:rand(.5,.8),c:pick(wet),z:90});hop(T,T.home,240,10);await wait(200);
-for (const g of [...come].reverse()) {setA(g,'roar',14);says(g,g.k >= 1);ring(g.x,46 * g.k - g.d,g.L.goo[2],90 * g.k,.45);shake(g.k < 1 ? 2 :5);await wait(g.k < 1 ? 220 :520);} come.forEach(rest);
+async function aboard(come){
+const R=w.raft||w.crew||w.train,wet=place.wet||[hex('#cd9dbb'),hex('#eccbd4'),C.white],off=d=>{R.dx=d;come.forEach(g=>{g.x=g.home + d;});};off(270);await runIn();w.home();if(w.train)sfx('tooted',90);
+await tween(1500,k=>{off(270*(1 - k));if(Math.random()<.3)puffs(R.x + R.dx - 100,-8,1,{c:wet.slice(0,2),s:2});},'out');off(0);sfx(w.train?'slam':'splash',0);shake(5);w.punch=.05;for(let i=0;i<18;i++)bit({k:7,x:-34 + rand(-14,10),y:rand(-4,6),vx:rand(-110,-20),vy:rand(50,120),g:260,s:rand(1.4,2.8),life:rand(.5,.8),c:pick(wet),z:90});hop(T,T.home,240,10);await wait(200);
+for(const g of[...come].reverse()){setA(g,'roar',14);says(g,g.k>=1);ring(g.x,46*g.k - g.d,g.L.goo[2],90*g.k,.45);shake(g.k<1?2:5);await wait(g.k<1?220:520);}come.forEach(rest);
 }
 let prop=null,aimed=-1;const PROPS={camp:{x:48,light:[-22,14],w:58,k:.75,r:170},snail:{x:54,light:[12,26],w:58},picker:{x:34,light:[18,10]},fairy:{x:40,light:[27,38],w:34},hopeful:{x:38,light:[0,50],w:30},box:{x:44,light:[-4,22],w:46},debate:{x:46,light:[-7,32],w:50}};
-async function arrive(who,fast) {reset();prop=who ? {who,...PROPS[who],t:rand(0,4),hop:0} :null;w.home();if (fast) return;await runIn();w.home();if (prop) {tween(300,k=>{prop && (prop.hop=Math.sin(k * PI) * 5);});cheer(1);} await wait(120);}
-async function sleep() {const at=T.home + 18;setA(T,'run',12);await tween(260,k=>{T.x=lerp(T.home,at,k);},'lin');setA(T,'nap',3);sfx('snore',T.x,120);w.flash=.5;w.flashC=[.1,.06,.16];await wait(1100);burst(T.x,30,14,{k:2,c:C.mint,v:40,up:40,g:-30,s:4,s1:.5,life:.9,add:true,floor:null,z:90});await wait(200);const a=T.x;cheer(2);await tween(300,k=>{T.x=lerp(a,T.home,k);});await wait(200);}
-async function got() {cheer(3);glow(T.x,74,C.gold,46,.5);ring(T.x,74,C.gold,40,.45);await wait(420);}
-async function goOn() {T.shieldTo=0;steps(620,5);const a=T.x;setA(T,'run',14);await tween(620,k=>{T.x=lerp(a,190,k * k);if (Math.random() < .35) puffs(T.x - 8,2,1,{s:2.4,s1:4.5});},'lin');w.flash=.7;w.flashC=[.08,.04,.1];}
-function postcard(on) {if (on) {reset();w.span={more:150,x:0};T.x=-52;w.wide=true;} else {w.span=null;w.wide=false;} w.home();}
-async function quiet(on) {if (!on) {place.quiet(false);w.flash=1;w.flashC=[.05,.03,.08];return;} reset();const said=place.quiet(true);w.span={more:34,x:24};await runIn();w.home();return said;}
-const land=id=>{if (!made[id]) {const p=made[id]=PLACES[id](w);Object.assign(PROPS,p.props);if (p.ways) Object.assign(WAYS,p.ways({T,all:G,on,pose,setA,frames,near,back,goo,rest,setPlates,sparkle,falling,WAYS}));} return made[id];},go=id=>{place=land(id);};
-const LAMPS=[[-128,98],[-24,112],[104,104],[206,96],[-236,92],[306,104],[62,90]],DARK=6,MOTES=Array.from({length:54},()=>({x:rand(-300,300),y:rand(4,170),z:rand(.6,1.3),p:rand(0,TAU),v:rand(3,9),w:Math.random() < .28}));
-function advance(dt) {
+async function arrive(who,fast){reset();prop=who?{who,...PROPS[who],t:rand(0,4),hop:0}:null;w.home();if(fast)return;await runIn();w.home();if(prop){tween(300,k=>{prop&&(prop.hop=Math.sin(k*PI)*5);});cheer(1);}await wait(120);}
+async function sleep(){const at=T.home + 18;setA(T,'run',12);await tween(260,k=>{T.x=lerp(T.home,at,k);},'lin');setA(T,'nap',3);sfx('snore',T.x,120);w.flash=.5;w.flashC=[.1,.06,.16];await wait(1100);burst(T.x,30,14,{k:2,c:C.mint,v:40,up:40,g:-30,s:4,s1:.5,life:.9,add:true,floor:null,z:90});await wait(200);const a=T.x;cheer(2);await tween(300,k=>{T.x=lerp(a,T.home,k);});await wait(200);}
+async function got(){cheer(3);glow(T.x,74,C.gold,46,.5);ring(T.x,74,C.gold,40,.45);await wait(420);}
+async function goOn(){T.shieldTo=0;steps(620,5);const a=T.x;setA(T,'run',14);await tween(620,k=>{T.x=lerp(a,190,k*k);if(Math.random()<.35)puffs(T.x - 8,2,1,{s:2.4,s1:4.5});},'lin');w.flash=.7;w.flashC=[.08,.04,.1];}
+function postcard(on){if(on){reset();w.span={more:150,x:0};T.x=-52;w.wide=true;}else{w.span=null;w.wide=false;}w.home();}
+async function quiet(on){if(!on){place.quiet(false);w.flash=1;w.flashC=[.05,.03,.08];return;}reset();const said=place.quiet(true);w.span={more:34,x:24};await runIn();w.home();return said;}
+const land=id=>{if(!made[id]){const p=made[id]=PLACES[id](w);Object.assign(PROPS,p.props);if(p.ways)Object.assign(WAYS,p.ways({T,all:G,on,pose,setA,frames,near,back,goo,rest,setPlates,sparkle,falling,WAYS}));}return made[id];},go=id=>{place=land(id);};
+const LAMPS=[[-128,98],[-24,112],[104,104],[206,96],[-236,92],[306,104],[62,90]],DARK=6,MOTES=Array.from({length:54},()=>({x:rand(-300,300),y:rand(4,170),z:rand(.6,1.3),p:rand(0,TAU),v:rand(3,9),w:Math.random()<.28}));
+function advance(dt){
 step(T,dt);G.forEach(g=>step(g,dt));
-if (!calm && dt > 0) {
+if(!calm&&dt>0){
 T.trail.unshift([T.x,T.y,w.time]);
-while (T.trail.length > 1 && T.trail.at(-1)[2] < w.time - .12) T.trail.pop();
+while(T.trail.length>1&&T.trail.at(-1)[2]<w.time - .12)T.trail.pop();
 }
 }
-function drawFight(dt) {
-const X=(x,p=1)=>V.ax + (x - V.x * p) + V.jx,Y=(y,p=1)=>V.ay - (y - V.y * p) + V.jy,fl=i=>1 + .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3);
-heal=lerp(heal,healTo,1 - Math.exp(-1.3 * dt));T.shield=lerp(T.shield,T.shieldTo,1 - Math.exp(-12 * dt));const mad=G.some(g=>g.on && g.rage && !g.baby);
+function drawFight(dt){
+const X=(x,p=1)=>V.ax +(x - V.x*p)+ V.jx,Y=(y,p=1)=>V.ay -(y - V.y*p)+ V.jy,fl=i=>1 + .07*Math.sin(w.time*9 + i*7)*Math.sin(w.time*5.3 + i*3);
+heal=lerp(heal,healTo,1 - Math.exp(-1.3*dt));T.shield=lerp(T.shield,T.shieldTo,1 - Math.exp(-12*dt));const mad=G.some(g=>g.on&&g.rage&&!g.baby);
 const well=place.draw({X,Y,dt,heal,fl});
-const B=place.back || w.E ,dark=place.lamps ? place.dark :DARK;(place.lamps || LAMPS).forEach(([x,y],i)=>{const a=calm ? 0 :Math.sin(w.time * .9 + i * 1.7) * .05,L=Math.max(y + 60,V.top + 10) - y,px=X(x,.96) + Math.sin(a) * L,py=Y(y,.96);for (let k=0;k < L + 14;k += 8) B.fx(0,Math.floor(X(x,.96) + Math.sin(a) * (L - k)) + .5,Math.floor(py - k) - 3.5,-12,.5,4,0,0,k % 16 ? [.24,.12,.18] :[.3,.16,.2],1,false);B.spr('lamp',0,px,py,-10,{rot:a});if (i !== dark || place.oil) B.light(px,py + 13,44,172,.62 * fl(i) * (1 - well * (place.glare || .12)),C.warm,.17);if (i === dark) place.ribbon(px,py,a);});
-w.E.light(X(T.x + 16),Y(T.y + 46),96,135,T.set === 'nap' ? .1 :.26,[1.25,1.1,.85],T.set === 'nap' ? 0 :.04);if (!place.lamps) {B.light(X(134),Y(16),74,78,.5,C.teal,.11);B.light(X(-108),Y(14),74,70,.42,C.fire,.08);w.E.light(X(-2),Y(-44),120,170,.3,[1.2,.7,.8],0);}
-for (const F of on()) w.E.light(X(F.x),Y(30 * F.k),90,110 * F.k,F.rage ? .35 :.14,F.rage ? C.fire :F.L.glow,F.rage ? .1 :.04);
-if (beamK) {w.E.light(X(T.x + 60),Y(44),80,210,.8 * beamK,C.cool,.16);const F=beamAt,x0=X(T.x + 40),x1=X(F.x - 14 * F.k);w.E.fx(6,(x0 + x1) / 2,Y(45),95,(x1 - x0) / 2,13 * beamK * (1 + .1 * Math.sin(w.time * 60)),0,w.time % 1,C.blue,1,false);w.E.fx(1,x0,Y(45),96,26 * beamK,26 * beamK,0,0,C.white,1,true);w.E.fx(1,x1,Y(45),96,30 * beamK,30 * beamK,0,0,C.blue,.8,true);}
-const tf=T.set === 'idle' && T.blink < 0 ? ['blink',0] :[T.set,T.f | 0],an=AN[tf[0]];
-if (T.ghost && !calm) for (const i of [2,4,6]) {
-const p=T.trail.find(t=>w.time - t[2] >= i / 60 - .0001);
-if (p) w.E.fx(1,X(p[0]),Y(p[1] + 30),0,26,32,0,0,C.mint[1],.5 - i * .06,true);
+const B=place.back||w.E,dark=place.lamps?place.dark:DARK;(place.lamps||LAMPS).forEach(([x,y],i)=>{const a=calm?0:Math.sin(w.time*.9 + i*1.7)*.05,L=Math.max(y + 60,V.top + 10)- y,px=X(x,.96)+ Math.sin(a)*L,py=Y(y,.96);for(let k=0;k<L + 14;k += 8)B.fx(0,Math.floor(X(x,.96)+ Math.sin(a)*(L - k))+ .5,Math.floor(py - k)- 3.5,-12,.5,4,0,0,k % 16?[.24,.12,.18]:[.3,.16,.2],1,false);B.spr('lamp',0,px,py,-10,{rot:a});if(i!==dark||place.oil)B.light(px,py + 13,44,172,.62*fl(i)*(1 - well*(place.glare||.12)),C.warm,.17);if(i===dark)place.ribbon(px,py,a);});
+w.E.light(X(T.x + 16),Y(T.y + 46),96,135,T.set==='nap'?.1:.26,[1.25,1.1,.85],T.set==='nap'?0:.04);if(!place.lamps){B.light(X(134),Y(16),74,78,.5,C.teal,.11);B.light(X(-108),Y(14),74,70,.42,C.fire,.08);w.E.light(X(-2),Y(-44),120,170,.3,[1.2,.7,.8],0);}
+for(const F of on())w.E.light(X(F.x),Y(30*F.k),90,110*F.k,F.rage?.35:.14,F.rage?C.fire:F.L.glow,F.rage?.1:.04);
+if(beamK){w.E.light(X(T.x + 60),Y(44),80,210,.8*beamK,C.cool,.16);const F=beamAt,x0=X(T.x + 40),x1=X(F.x - 14*F.k);w.E.fx(6,(x0 + x1)/ 2,Y(45),95,(x1 - x0)/ 2,13*beamK*(1 + .1*Math.sin(w.time*60)),0,w.time % 1,C.blue,1,false);w.E.fx(1,x0,Y(45),96,26*beamK,26*beamK,0,0,C.white,1,true);w.E.fx(1,x1,Y(45),96,30*beamK,30*beamK,0,0,C.blue,.8,true);}
+const tf=T.set==='idle'&&T.blink<0?['blink',0]:[T.set,T.f | 0],an=AN[tf[0]];
+if(T.ghost&&!calm)for(const i of[2,4,6]){
+const p=T.trail.find(t=>w.time - t[2]>=i / 60 - .0001);
+if(p)w.E.fx(1,X(p[0]),Y(p[1]+ 30),0,26,32,0,0,C.mint[1],.5 - i*.06,true);
 }
-const now=Math.min(an[2] - 1,tf[1]),tx=Math.round(X(T.x) + (T.drill && !calm ? Math.sin(w.time * 92) :0)),ty=Math.round(Y(T.y - 3));
-w.E.spr(an[0],an[1] + now,tx,ty,T.z,{sx:T.sx,sy:T.sy,flash:T.flash * .85,bias:.07,map:w.fit && w.fit.map});if (w.fit) w.fit.draw(tx,ty,T,tf[0],now);w.E.shadow(X(T.x),Y(-3) + 2,16,Math.max(8,25 - T.y * .2));
-if (T.shield > .05) {const k=T.shield,s=34 + Math.sin(w.time * 4);w.E.fx(3,X(T.x + 8),Y(T.y + 31),92,s * k,s * k * 1.08,0,.55,C.mint[1],.8,true);w.E.fx(1,X(T.x + 8),Y(T.y + 31),92,42 * k,44 * k,0,0,C.mint[2],.2,true);w.E.light(X(T.x + 24),Y(34),70,80,.25 * k,C.teal,0);}
-if (prop) {
-const [lx,ly]=prop.light,fire=prop.who === 'camp';prop.t += dt;w.E.spr(prop.who,(prop.t * (fire ? 9 :4) | 0) % 4,X(prop.x),Y(prop.hop - 3),12,{bias:.06});w.E.shadow(X(prop.x),Y(-3) + 2,10,prop.w || 20);
-w.E.light(X(prop.x + lx),Y(ly + 8),90,prop.r || 100,(prop.k || .4) * fl(9),C.warm,fire ? .16 :.1);if (fire && Math.random() < dt * 9) bit({k:0,x:prop.x + lx + rand(-5,5),y:22,vx:rand(-6,6),vy:rand(20,42),s:1,life:rand(.6,1.3),c:pick([C.gold,C.hot[0]]),z:40,add:true});
+const now=Math.min(an[2]- 1,tf[1]),tx=Math.round(X(T.x)+(T.drill&&!calm?Math.sin(w.time*92):0)),ty=Math.round(Y(T.y - 3));
+w.E.spr(an[0],an[1]+ now,tx,ty,T.z,{sx:T.sx,sy:T.sy,flash:T.flash*.85,bias:.07,map:w.fit&&w.fit.map});if(w.fit)w.fit.draw(tx,ty,T,tf[0],now);w.E.shadow(X(T.x),Y(-3)+ 2,16,Math.max(8,25 - T.y*.2));
+if(T.shield>.05){const k=T.shield,s=34 + Math.sin(w.time*4);w.E.fx(3,X(T.x + 8),Y(T.y + 31),92,s*k,s*k*1.08,0,.55,C.mint[1],.8,true);w.E.fx(1,X(T.x + 8),Y(T.y + 31),92,42*k,44*k,0,0,C.mint[2],.2,true);w.E.light(X(T.x + 24),Y(34),70,80,.25*k,C.teal,0);}
+if(prop){
+const[lx,ly]=prop.light,fire=prop.who==='camp';prop.t += dt;w.E.spr(prop.who,(prop.t*(fire?9:4)| 0)% 4,X(prop.x),Y(prop.hop - 3),12,{bias:.06});w.E.shadow(X(prop.x),Y(-3)+ 2,10,prop.w||20);
+w.E.light(X(prop.x + lx),Y(ly + 8),90,prop.r||100,(prop.k||.4)*fl(9),C.warm,fire?.16:.1);if(fire&&Math.random()<dt*9)bit({k:0,x:prop.x + lx + rand(-5,5),y:22,vx:rand(-6,6),vy:rand(20,42),s:1,life:rand(.6,1.3),c:pick([C.gold,C.hot[0]]),z:40,add:true});
 }
-for (const F of [...G].sort((a,b)=>a.z - b.z)) {if (!F.on) continue;const q0=F.k,i0=G.indexOf(F);
-if (F.baby) {w.E.spr(F.L.small || 'baby',F.y > 1 ? 1 :(w.time * 3 | 0) % 2 ? 0 :3,X(F.x),Y(F.y - 3 - F.d),Math.max(18,F.z),{sx:-F.sx,sy:F.sy,bias:.08,map:F.map});w.E.shadow(X(F.x),Y(-3 - F.d) + 2,Math.max(18,F.z),13);continue;}
-const ride=(w.raft || w.crew) && F.d < 6 ? place.ride(F.x) :0,tip=0;const ff=F.set === 'idle' && F.blink < 0 ? ['gblink',0] :[F.set,F.f | 0],q=look(F,ff[0]),o={sx:F.sx,sy:F.sy,flash:F.flash * .8,bias:.05,gray:F.L.gray,map:F.L.gray ? F.map :F.numb ? F.L.numb || LOOK.NUMB :F.rage ? F.L.rage || LOOK.RAGE :F.map,rot:tip};  if (F.ghost && !calm) for (let i=1;i < 4;i++) w.E.fx(1,X(F.x + i * 13),Y(F.y + 42 * q0),0,40 * q0,40 * q0,0,0,goo(F)[0],.3,true);
-if (i0 === aimed && on().length > 1) w.E.fx(3,X(F.x),Y(-3 - F.d + ride),F.z - 8,44 * F.w + Math.sin(w.time * 5) * 2,11 * F.w + 2,0,.5,C.gold,.95,true);
-w.E.spr(q[0],q[1] + Math.min(q[2] - 1,ff[1]),X(F.x),Y(F.y - 3 - F.d + ride),F.z,o);w.E.shadow(X(F.x),Y(-3 - F.d + ride) + 2,F.z - 2,Math.max(20,60 - F.y * .2) * F.w);
-const br=calm ? 0 :Math.sin(w.time * (F.rage ? 8 :5)) * 1.2;for (let i=0;i < F.plates;i++) {const r=ROCKS[i];F.kick[i]=lerp(F.kick[i] || 0,0,1 - Math.exp(-10 * dt));const k=(1 + F.kick[i] * .8) * (q0 < 1 ? .7 :1),[px,py]=wide(F);w.E.spr('plates',r[3],X(F.x + r[0] * F.sx * px),Y(F.y - F.d + ride + r[1] * F.sy * py + (r[1] > 30 ? br :0)),F.z + r[2] * q0 + 8,{sx:k,sy:k,flash:Math.max(F.flash * .7,F.kick[i])});}
-if (F.L.web && !F.deep && F.set !== 'down') place.web(F,T,q0,X,Y);
-if (F.numb && Math.random() < dt * 5) bit({k:2,x:F.x + rand(-40,40) * q0,y:rand(60,100) * q0,vy:9,s:3,s1:.5,life:.9,c:C.blue,add:true,z:90});if (F.dose && Math.random() < dt * (3 + F.dose)) bit({k:7,x:F.x + rand(-38,38) * q0,y:rand(10,60) * q0,vy:rand(12,26),s:rand(1.2,2.4),life:1,c:C.coral,z:90});if (F.rage && Math.random() < dt * 9) bit({k:5,x:F.x + pick([-32,32]) * q0,y:84 * q0,vy:26,vx:rand(-8,8),s:2,s1:5,life:.8,c:C.snow[1],z:50,a:.7});}
-for (const s of shots) w.E.spr('tools',s.id,X(s.x),Y(s.y),95,{rot:s.rot,sx:.8,sy:.8,bias:.15});if (glob) {w.E.fx(7,X(glob.x),Y(glob.y),80,9 + Math.sin(w.time * 30),8,0,0,glob.c,1,false);w.E.light(X(glob.x),Y(glob.y),60,70,.4,glob.hot ? C.fire :glob.c.map(v=>.4 + v),.12);}
-for (let i=falling.length;i--;) {const o=falling[i];o.y -= (o.v + 310 * dt) * dt;o.v += 620 * dt;o.r += o.vr * dt;if (o.y < 14) {falling.splice(i,1);burst(o.x,12,7,{c:C.rock,v:110,up:70,s:2,spin:true,life:.7});continue;} w.E.spr('plates',o.f,X(o.x),Y(o.y),88,{rot:o.r,sx:o.s,sy:o.s});}
-if (T.set === 'nap' && Math.random() < dt * 1.6) bit({k:0,x:T.x + 20,y:34,vx:6,vy:14,s:1.4,life:1.6,c:C.snow[1],z:90});
-if (!place.lamps) for (const m of MOTES) {const a=.5 + .5 * Math.sin(w.time * 1.7 + m.p),x=((m.x + w.time * m.v + 300) % 600) - 300,y=m.y + Math.sin(w.time * .6 + m.p) * 9;w.E.fx(0,X(x,m.z),Y(y,m.z),m.z > 1 ? 120 :-60,.5,.5,0,0,m.w ? C.gold :[.95,.78,.8],a * (m.w ? .95 :.5),true);if (m.w) w.E.fx(1,X(x,m.z),Y(y,m.z),m.z > 1 ? 120 :-60,7,7,0,0,C.gold,a * .5,true);}
+for(const F of[...G].sort((a,b)=>a.z - b.z)){if(!F.on)continue;const q0=F.k,i0=G.indexOf(F);
+if(F.baby){w.E.spr(F.L.small||'baby',F.y>1?1:(w.time*3 | 0)% 2?0:3,X(F.x),Y(F.y - 3 - F.d),Math.max(18,F.z),{sx:-F.sx,sy:F.sy,bias:.08,map:F.map});w.E.shadow(X(F.x),Y(-3 - F.d)+ 2,Math.max(18,F.z),13);continue;}
+const ride=(w.raft||w.crew)&&F.d<6?place.ride(F.x):0,tip=0;const ff=F.set==='idle'&&F.blink<0?['gblink',0]:[F.set,F.f | 0],q=look(F,ff[0]),o={sx:F.sx,sy:F.sy,flash:F.flash*.8,bias:.05,gray:F.L.gray,map:F.L.gray?F.map:F.numb?F.L.numb||LOOK.NUMB:F.rage?F.L.rage||LOOK.RAGE:F.map,rot:tip};  if(F.ghost&&!calm)for(let i=1;i<4;i++)w.E.fx(1,X(F.x + i*13),Y(F.y + 42*q0),0,40*q0,40*q0,0,0,goo(F)[0],.3,true);
+if(i0===aimed&&on().length>1)w.E.fx(3,X(F.x),Y(-3 - F.d + ride),F.z - 8,44*F.w + Math.sin(w.time*5)*2,11*F.w + 2,0,.5,C.gold,.95,true);
+w.E.spr(q[0],q[1]+ Math.min(q[2]- 1,ff[1]),X(F.x),Y(F.y - 3 - F.d + ride),F.z,o);w.E.shadow(X(F.x),Y(-3 - F.d + ride)+ 2,F.z - 2,Math.max(20,60 - F.y*.2)*F.w);
+const br=calm?0:Math.sin(w.time*(F.rage?8:5))*1.2;for(let i=0;i<F.plates;i++){const r=ROCKS[i];F.kick[i]=lerp(F.kick[i]||0,0,1 - Math.exp(-10*dt));const k=(1 + F.kick[i]*.8)*(q0<1?.7:1),[px,py]=wide(F);w.E.spr('plates',r[3],X(F.x + r[0]*F.sx*px),Y(F.y - F.d + ride + r[1]*F.sy*py +(r[1]>30?br:0)),F.z + r[2]*q0 + 8,{sx:k,sy:k,flash:Math.max(F.flash*.7,F.kick[i])});}
+if(F.L.web&&!F.deep&&F.set!=='down')place.web(F,T,q0,X,Y);
+if(F.numb&&Math.random()<dt*5)bit({k:2,x:F.x + rand(-40,40)*q0,y:rand(60,100)*q0,vy:9,s:3,s1:.5,life:.9,c:C.blue,add:true,z:90});if(F.dose&&Math.random()<dt*(3 + F.dose))bit({k:7,x:F.x + rand(-38,38)*q0,y:rand(10,60)*q0,vy:rand(12,26),s:rand(1.2,2.4),life:1,c:C.coral,z:90});if(F.rage&&Math.random()<dt*9)bit({k:5,x:F.x + pick([-32,32])*q0,y:84*q0,vy:26,vx:rand(-8,8),s:2,s1:5,life:.8,c:C.snow[1],z:50,a:.7});}
+for(const s of shots)w.E.spr('tools',s.id,X(s.x),Y(s.y),95,{rot:s.rot,sx:.8,sy:.8,bias:.15});if(glob){w.E.fx(7,X(glob.x),Y(glob.y),80,9 + Math.sin(w.time*30),8,0,0,glob.c,1,false);w.E.light(X(glob.x),Y(glob.y),60,70,.4,glob.hot?C.fire:glob.c.map(v=>.4 + v),.12);}
+for(let i=falling.length;i--;){const o=falling[i];o.y -=(o.v + 310*dt)*dt;o.v += 620*dt;o.r += o.vr*dt;if(o.y<14){falling.splice(i,1);burst(o.x,12,7,{c:C.rock,v:110,up:70,s:2,spin:true,life:.7});continue;}w.E.spr('plates',o.f,X(o.x),Y(o.y),88,{rot:o.r,sx:o.s,sy:o.s});}
+if(T.set==='nap'&&Math.random()<dt*1.6)bit({k:0,x:T.x + 20,y:34,vx:6,vy:14,s:1.4,life:1.6,c:C.snow[1],z:90});
+if(!place.lamps)for(const m of MOTES){const a=.5 + .5*Math.sin(w.time*1.7 + m.p),x=((m.x + w.time*m.v + 300)% 600)- 300,y=m.y + Math.sin(w.time*.6 + m.p)*9;w.E.fx(0,X(x,m.z),Y(y,m.z),m.z>1?120:-60,.5,.5,0,0,m.w?C.gold:[.95,.78,.8],a*(m.w?.95:.5),true);if(m.w)w.E.fx(1,X(x,m.z),Y(y,m.z),m.z>1?120:-60,7,7,0,0,C.gold,a*.5,true);}
 drawBits(b=>X(b.x),b=>Y(b.y));
-const e={up:[0,.98,.2],amb:[.19 + well * .07,.12,0,0],moon:[.35,.72,-.6,.24 + well * .1],moonC:[.55,.85,1.45,1],fog:[-60,520,.74,0],fogC:[...(mad ? [.36,.13,.22] :[lerp(.25,.5,well),lerp(.17,.34,well),lerp(.38,.46,well)]),1],bg0:[.13,.055,.16],bg1:[.12,.05,.15],ray:[.15 + well * .12,X(-60,.6),w.E.vh - Y(40),w.E.vh - Y(210)],warm:[1 + well * .06,1 + well * .05,1],vig:.5 - well * .2,bloom:.62},own=place.env ? place.env(e,well,mad) :e;return w.air ? w.air(own,{X,Y,dt,fl}) :own;
+const e={up:[0,.98,.2],amb:[.19 + well*.07,.12,0,0],moon:[.35,.72,-.6,.24 + well*.1],moonC:[.55,.85,1.45,1],fog:[-60,520,.74,0],fogC:[...(mad?[.36,.13,.22]:[lerp(.25,.5,well),lerp(.17,.34,well),lerp(.38,.46,well)]),1],bg0:[.13,.055,.16],bg1:[.12,.05,.15],ray:[.15 + well*.12,X(-60,.6),w.E.vh - Y(40),w.E.vh - Y(210)],warm:[1 + well*.06,1 + well*.05,1],vig:.5 - well*.2,bloom:.62},own=place.env?place.env(e,well,mad):e;return w.air?w.air(own,{X,Y,dt,fl}):own;
 }
-function dress() {
-for (const k of ['timA','timB','timC','gerA','gerB','gerC']) for (const n in w.E.SPR[k].a) AN[(k === 'gerA' && n !== 'numb') || (k === 'gerC' && n === 'hurt') ? 'g' + n :n]=[k,...w.E.SPR[k].a[n]];
-for (const n in w.E.SPR.gerS.a) AS[n]=['gerS',...w.E.SPR.gerS.a[n]];AN.baby=['baby',0,4];T.set='idle';
+function dress(){
+for(const k of['timA','timB','timC','gerA','gerB','gerC'])for(const n in w.E.SPR[k].a)AN[(k==='gerA'&&n!=='numb')||(k==='gerC'&&n==='hurt')?'g' + n:n]=[k,...w.E.SPR[k].a[n]];
+for(const n in w.E.SPR.gerS.a)AS[n]=['gerS',...w.E.SPR.gerS.a[n]];AN.baby=['baby',0,4];T.set='idle';
 }
-const middle=()=>(T.x + (on()[0] || prop || {x:56}).x) / 2 + 14;
-return {advance,dress,middle,go,land,api:{reset,enter,carry,join,attack,throwTool:(id,to,onLand)=>throwTool(id,G[to[0]],onLand,false,to.map(i=>G[i])),guard,gleam,beam,cut,foeMove,rage,foeDies,befriend,slipAway,timmyFalls,setPlates,foePos,timPos,poison,cheer,flinch,roarSmall,arrive,sleep,got,goOn,
-deep(i,k) {const g=G[i];if (!g) return;g.left=k;if (g.L.hides) return;const was=g.deep || 0;g.deep=k > 2 / 3 ? 0 :k > 1 / 3 ? 1 :2;if (g.deep > was && w.E.SPR[g.L.sheet] && w.E.SPR[g.L.sheet].a.gidle1) {shake(7);burst(g.x - 20,40,16,{c:g.L.chips || C.rock,v:130,up:60,s:2.6,spin:true,life:.8,z:90});}},seems(i,n,fast) {const g=G[i];if (!g || !g.L.hides || (g.deep || 0) === n) return;g.deep=n;if (g.L.bare) g.map=n ? g.L.bare :g.L.map;if (fast) return;sfx((g.L.heard || ['grow','splat'])[n],g.x);burst(g.x - 8,48 * g.k,16,{k:5,c:g.L.goo,v:90,up:30,g:20,s:3,s1:7,life:.8,floor:null,z:90,a:.8});g.sx=.9;g.sy=1.12;},sprout:(k,what)=>place.sprout && place.sprout(k,what),async rise(i) {const g=G[i];w.punch=.05;sfx('getup',g.x);for (const f of [0,1,2]) {pose(g,'down',f);await wait(130);} puffs(g.x,2,8,{w:40 * g.k});await wait(520);g.f=3;await wait(260);g.f=4;g.sx=.88;g.sy=1.16;ring(g.x,40 * g.k,g.L.goo[2],84 * g.k,.5);shake(5);says(g,true);await wait(240);rest(g);},
-async found(i,was) {const g=G[i];if (!g) return;g.deep=1;if (was) return rest(g);sfx('reveal',g.x);glow(g.x,50,C.gold,80,.5);for (const f of [0,1,2]) {pose(g,'open',f);shake(3);burst(g.x,40,8,{c:C.rock,v:120,up:60,s:2.2,spin:true,life:.8,z:90});await wait(150);} ring(g.x,48,C.gold,90,.5);await wait(260);rest(g);},melt() {burst(T.x + 8,58,14,{k:5,c:C.goo,v:34,up:30,g:-30,s:2,s1:5,life:.8,z:92,a:.8});},async mend(i) {const g=G[i];pose(g,'well',0);glow(g.x,50,C.mint[1],60,.5);burst(g.x,44,12,{k:2,c:C.mint,v:50,up:40,g:-20,s:4,s1:.5,life:.8,add:true,floor:null,z:90});await wait(140);g.f=1;await wait(240);if (g.set === 'well') rest(g);},
-block(on) {T.shieldTo=on ? 1 :0;if (T.set === 'idle' || T.set === 'dam') rest(T);},dose(i,n) {G[i].dose=n;},aim(i) {aimed=i;},here:()=>prop && prop.who,hides:x=>!!prop && Math.abs(prop.x - x) < 34,bloom:()=>place.cleared(),propPos:h=>({x:prop ? prop.x :56,y:h * 24}),look:LOOK.of,way:wayOf,grumble:i=>says(G[i]),well:(l,n)=>place.well(l,n),oil(on) {place.oil=on;},bleed:on=>place.bleed(on),wrapper:on=>place.wrapper(on),car:()=>place.car && place.car(),picture:n=>place.picture(n),postcard,quiet},drawFight};
+const middle=()=>(T.x +(on()[0]||prop||{x:56}).x)/ 2 + 14;
+return{advance,dress,middle,go,land,api:{reset,enter,carry,join,attack,throwTool:(id,to,onLand)=>throwTool(id,G[to[0]],onLand,false,to.map(i=>G[i])),guard,gleam,beam,cut,foeMove,rage,foeDies,befriend,slipAway,timmyFalls,setPlates,foePos,timPos,poison,cheer,flinch,roarSmall,arrive,sleep,got,goOn,
+deep(i,k){const g=G[i];if(!g)return;g.left=k;if(g.L.hides)return;const was=g.deep||0;g.deep=k>2 / 3?0:k>1 / 3?1:2;if(g.deep>was&&w.E.SPR[g.L.sheet]&&w.E.SPR[g.L.sheet].a.gidle1){shake(7);burst(g.x - 20,40,16,{c:g.L.chips||C.rock,v:130,up:60,s:2.6,spin:true,life:.8,z:90});}},seems(i,n,fast){const g=G[i];if(!g||!g.L.hides||(g.deep||0)===n)return;g.deep=n;if(g.L.bare)g.map=n?g.L.bare:g.L.map;if(fast)return;sfx((g.L.heard||['grow','splat'])[n],g.x);burst(g.x - 8,48*g.k,16,{k:5,c:g.L.goo,v:90,up:30,g:20,s:3,s1:7,life:.8,floor:null,z:90,a:.8});g.sx=.9;g.sy=1.12;},sprout:(k,what)=>place.sprout&&place.sprout(k,what),async rise(i){const g=G[i];w.punch=.05;sfx('getup',g.x);for(const f of[0,1,2]){pose(g,'down',f);await wait(130);}puffs(g.x,2,8,{w:40*g.k});await wait(520);g.f=3;await wait(260);g.f=4;g.sx=.88;g.sy=1.16;ring(g.x,40*g.k,g.L.goo[2],84*g.k,.5);shake(5);says(g,true);await wait(240);rest(g);},
+async found(i,was){const g=G[i];if(!g)return;g.deep=1;if(was)return rest(g);sfx('reveal',g.x);glow(g.x,50,C.gold,80,.5);for(const f of[0,1,2]){pose(g,'open',f);shake(3);burst(g.x,40,8,{c:C.rock,v:120,up:60,s:2.2,spin:true,life:.8,z:90});await wait(150);}ring(g.x,48,C.gold,90,.5);await wait(260);rest(g);},melt(){burst(T.x + 8,58,14,{k:5,c:C.goo,v:34,up:30,g:-30,s:2,s1:5,life:.8,z:92,a:.8});},async mend(i){const g=G[i];pose(g,'well',0);glow(g.x,50,C.mint[1],60,.5);burst(g.x,44,12,{k:2,c:C.mint,v:50,up:40,g:-20,s:4,s1:.5,life:.8,add:true,floor:null,z:90});await wait(140);g.f=1;await wait(240);if(g.set==='well')rest(g);},
+block(on){T.shieldTo=on?1:0;if(T.set==='idle'||T.set==='dam')rest(T);},dose(i,n){G[i].dose=n;},aim(i){aimed=i;},here:()=>prop&&prop.who,hides:x=>!!prop&&Math.abs(prop.x - x)<34,bloom:()=>place.cleared(),propPos:h=>({x:prop?prop.x:56,y:h*24}),look:LOOK.of,way:wayOf,grumble:i=>says(G[i]),well:(l,n)=>place.well(l,n),oil(on){place.oil=on;},bleed:on=>place.bleed(on),wrapper:on=>place.wrapper(on),car:()=>place.car&&place.car(),picture:n=>place.picture(n),postcard,quiet},drawFight};
 };
 });
 def("data/seasons.js",function(module,require){
 'use strict';
 const NAMES=['winter','spring','summer','fall'],FROM={spring:[3,20],summer:[6,1],fall:[9,22],winter:[12,1]};
-const DAY=864e5,utc=day=>{const [y,m,d]=String(day).split('-').map(Number);return Date.UTC(y,m - 1,d);};
-const seasonOn=day=>{const [,m,d]=String(day).split('-').map(Number),at=m * 100 + d;let is='winter';for (const s of ['spring','summer','fall','winter']) if (at >= FROM[s][0] * 100 + FROM[s][1]) is=s;return is;};
-const before=s=>NAMES[(NAMES.indexOf(s) + 3) % 4],after=s=>NAMES[(NAMES.indexOf(s) + 1) % 4];
-function season(day) {
-const name=seasonOn(day),[m,d]=FROM[name],t=utc(day),y=new Date(t).getUTCFullYear(),start=[y,y - 1].map(y=>Date.UTC(y,m - 1,d)).find(s=>s <= t),[m2,d2]=FROM[after(name)],next=[y,y + 1].map(y=>Date.UTC(y,m2 - 1,d2)).find(s=>s > t);
-const n=Math.round((t - start) / DAY);return {name,was:before(name),day:n,of:Math.round((next - start) / DAY),turned:Math.min(1,(n + 1) / 8),year:new Date(start).getUTCFullYear()};
+const DAY=864e5,utc=day=>{const[y,m,d]=String(day).split('-').map(Number);return Date.UTC(y,m - 1,d);};
+const seasonOn=day=>{const[,m,d]=String(day).split('-').map(Number),at=m*100 + d;let is='winter';for(const s of['spring','summer','fall','winter'])if(at>=FROM[s][0]*100 + FROM[s][1])is=s;return is;};
+const before=s=>NAMES[(NAMES.indexOf(s)+ 3)% 4],after=s=>NAMES[(NAMES.indexOf(s)+ 1)% 4];
+function season(day){
+const name=seasonOn(day),[m,d]=FROM[name],t=utc(day),y=new Date(t).getUTCFullYear(),start=[y,y - 1].map(y=>Date.UTC(y,m - 1,d)).find(s=>s<=t),[m2,d2]=FROM[after(name)],next=[y,y + 1].map(y=>Date.UTC(y,m2 - 1,d2)).find(s=>s>t);
+const n=Math.round((t - start)/ DAY);return{name,was:before(name),day:n,of:Math.round((next - start)/ DAY),turned:Math.min(1,(n + 1)/ 8),year:new Date(start).getUTCFullYear()};
 }
-const RAD=Math.PI / 180,LAT=33.5 * RAD,R2=Math.SQRT1_2;
-const summerTime=day=>{const y=+String(day).slice(0,4),sunday=(m,n)=>{const w=new Date(Date.UTC(y,m,1)).getUTCDay();return Date.UTC(y,m,1 + (7 - w) % 7 + 7 * (n - 1));},t=utc(day);return t >= sunday(2,2) && t < sunday(10,1);};
-function sun(day,hour) {
-const n=(utc(day) - Date.UTC(+String(day).slice(0,4),0,1)) / DAY,dec=-23.44 * Math.cos(2 * Math.PI * (n + 10) / 365.25) * RAD,turn=(hour - (summerTime(day) ? 13 :12)) * 15 * RAD;
-const up=Math.sin(LAT) * Math.sin(dec) + Math.cos(LAT) * Math.cos(dec) * Math.cos(turn),east=-Math.cos(dec) * Math.sin(turn),south=Math.max(.35,Math.sin(LAT) * Math.cos(dec) * Math.cos(turn) - Math.cos(LAT) * Math.sin(dec) + .4),k=Math.hypot(up,east,south);
-return {high:Math.asin(up) / RAD,dir:[(east + south) * R2 / k,up / k,(south - east) * R2 / k]};
+const RAD=Math.PI / 180,LAT=33.5*RAD,R2=Math.SQRT1_2;
+const summerTime=day=>{const y=+String(day).slice(0,4),sunday=(m,n)=>{const w=new Date(Date.UTC(y,m,1)).getUTCDay();return Date.UTC(y,m,1 +(7 - w)% 7 + 7*(n - 1));},t=utc(day);return t>=sunday(2,2)&&t<sunday(10,1);};
+function sun(day,hour){
+const n=(utc(day)- Date.UTC(+String(day).slice(0,4),0,1))/ DAY,dec=-23.44*Math.cos(2*Math.PI*(n + 10)/ 365.25)*RAD,turn=(hour -(summerTime(day)?13:12))*15*RAD;
+const up=Math.sin(LAT)*Math.sin(dec)+ Math.cos(LAT)*Math.cos(dec)*Math.cos(turn),east=-Math.cos(dec)*Math.sin(turn),south=Math.max(.35,Math.sin(LAT)*Math.cos(dec)*Math.cos(turn)- Math.cos(LAT)*Math.sin(dec)+ .4),k=Math.hypot(up,east,south);
+return{high:Math.asin(up)/ RAD,dir:[(east + south)*R2 / k,up / k,(south - east)*R2 / k]};
 }
-const dice=(day,h,k)=>{let x=Math.imul(utc(day) / 36e5 + h,2654435761) ^ Math.imul(k + 1,40503);x=Math.imul(x ^ x >>> 15,2246822519);x=Math.imul(x ^ x >>> 13,3266489917);return ((x ^ x >>> 16) >>> 0) / 2 ** 32;};
-const soft=(day,hour,k)=>{const h=Math.floor(hour),f=hour - h,e=f * f * (3 - 2 * f);return dice(day,h,k) * (1 - e) + dice(day,h + 1,k) * e;},clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
-function weather(day,hour) {
-const s=season(day),a=soft(day,hour,1),b=soft(day,hour,2),is={snow:0,rain:0,fog:0,wind:.3 + .7 * b};
-if (s.name === 'winter') is.snow=s.day < 7 ? .15 + .35 * a :clamp(.3 + a * .9);
-if (s.name === 'spring') {is.rain=clamp((a - .62) * 3.2);if (s.day < 3) is.rain *= .5;}
-if (s.name === 'fall') is.fog=clamp((hour < 10 ? .9 - Math.max(0,hour - 7) * .3 :hour > 17 ? .35 + (hour - 17) * .08 :.12) * (.5 + .7 * a));
+const dice=(day,h,k)=>{let x=Math.imul(utc(day)/ 36e5 + h,2654435761)^ Math.imul(k + 1,40503);x=Math.imul(x ^ x >>> 15,2246822519);x=Math.imul(x ^ x >>> 13,3266489917);return((x ^ x >>> 16)>>> 0)/ 2 ** 32;};
+const soft=(day,hour,k)=>{const h=Math.floor(hour),f=hour - h,e=f*f*(3 - 2*f);return dice(day,h,k)*(1 - e)+ dice(day,h + 1,k)*e;},clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+function weather(day,hour){
+const s=season(day),a=soft(day,hour,1),b=soft(day,hour,2),is={snow:0,rain:0,fog:0,wind:.3 + .7*b};
+if(s.name==='winter')is.snow=s.day<7?.15 + .35*a:clamp(.3 + a*.9);
+if(s.name==='spring'){is.rain=clamp((a - .62)*3.2);if(s.day<3)is.rain *= .5;}
+if(s.name==='fall')is.fog=clamp((hour<10?.9 - Math.max(0,hour - 7)*.3:hour>17?.35 +(hour - 17)*.08:.12)*(.5 + .7*a));
 return is;
 }
-function now(at=new Date()) {
-let day;try {day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(at);} catch (e) {day=`${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2,'0')}-${String(at.getDate()).padStart(2,'0')}`;}
-return {day,hour:at.getHours() + at.getMinutes() / 60};
+function now(at=new Date()){
+let day;try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago'}).format(at);}catch(e){day=`${at.getFullYear()}-${String(at.getMonth()+ 1).padStart(2,'0')}-${String(at.getDate()).padStart(2,'0')}`;}
+return{day,hour:at.getHours()+ at.getMinutes()/ 60};
 }
-const part=(day,hour)=>{const h=sun(day,hour).high;return h < -4 ? 'night' :hour > 12 && h < 22 ? 'evening' :'morning';};
+const part=(day,hour)=>{const h=sun(day,hour).high;return h<-4?'night':hour>12&&h<22?'evening':'morning';};
 const SINGS={spring:1,summer:.7,fall:.3,winter:0},BLOWS={spring:.5,summer:.3,fall:.9,winter:.8};
-const heard=({s,light,wet})=>({rain:wet.rain,wind:wet.wind * BLOWS[s.name],birds:SINGS[s.name] * light * (1 - wet.rain) ** 2,crickets:s.name === 'summer' || (s.name === 'fall' && s.day < 28) ? (1 - light) ** 2 * (1 - wet.rain) :0});
-const tint=({s,wet})=>s.name !== 'spring' ? s.name :wet.rain > .12 ? 'spring' :null;
+const heard=({s,light,wet})=>({rain:wet.rain,wind:wet.wind*BLOWS[s.name],birds:SINGS[s.name]*light*(1 - wet.rain)** 2,crickets:s.name==='summer'||(s.name==='fall'&&s.day<28)?(1 - light)** 2*(1 - wet.rain):0});
+const tint=({s,wet})=>s.name!=='spring'?s.name:wet.rain>.12?'spring':null;
 module.exports={NAMES,seasonOn,season,sun,weather,now,part,heard,tint};
 });
 def("world/lawn.js",function(module,require){
@@ -594,96 +598,98 @@ const TREES=[[-44,24,0],[-78,99,1],[-38,157,2],[-70,229,'pine'],[-30,301,1],[-11
 const BUSHES=[[-12,261],[37,248],[-52,261],[32,346],[117,346],[-20,80],[-16,195],[248,346],[387,344],[570,213],[-80,346]],POSTS=[[-92,374],[24,374],[123,374],[280,374],[440,374],[48,275],[97,320]];
 const YARD={x:-84,z:231,w:28,d:17};
 const NOTICE=[97,262],OUT=[[...NOTICE,13],[100,292,11],[48,354,7],[-26,322,12],[19,298,11],[50,236,4],[87,236,4],[96,235,9],[101,237,9],[-10,235,9],[-14,235,9],[-24,317,12],[84,236,8]];
-function taken(S) {
-const on=new Uint8Array(YARD.w * YARD.d),all=[...OUT,...TREES.map(([x,z,k])=>[x,z,k === 'pine' ? 11 :9]),...BUSHES.map(([x,z])=>[x,z,9]),...POSTS.map(([x,z])=>[x,z,5])];
-for (let r=0;r < YARD.d;r++) for (let c=0;c < YARD.w;c++) {const x=YARD.x + (c + .5) * S,z=YARD.z + (r + .5) * S;if (x > 53 && x < 83 || all.some(([a,b,n])=>Math.hypot(x - a,z - b) < n)) on[r * YARD.w + c]=1;}
+function taken(S){
+const on=new Uint8Array(YARD.w*YARD.d),all=[...OUT,...TREES.map(([x,z,k])=>[x,z,k==='pine'?11:9]),...BUSHES.map(([x,z])=>[x,z,9]),...POSTS.map(([x,z])=>[x,z,5])];
+for(let r=0;r<YARD.d;r++)for(let c=0;c<YARD.w;c++){const x=YARD.x +(c + .5)*S,z=YARD.z +(r + .5)*S;if(x>53&&x<83||all.some(([a,b,n])=>Math.hypot(x - a,z - b)<n))on[r*YARD.w + c]=1;}
 return on;
 }
 module.exports={NOTICE,TREES,BUSHES,POSTS,YARD,taken};
 });
 def("world/yard.js",function(module,require){
 'use strict';
-const {PI,TAU,lerp,clamp,rand,pick,hex,C}=require("world/kit.js"),S=require("data/seasons.js"),M=require("world/atlas.js").mat;
-const step=(a,b,x)=>{const k=clamp((x - a) / (b - a),0,1);return k * k * (3 - 2 * k);},mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k)),rnd=n=>{const x=Math.sin(n * 127.1 + 11.7) * 43758.5453;return x - Math.floor(x);};
+const{PI,TAU,lerp,clamp,rand,pick,hex,C}=require("world/kit.js"),S=require("data/seasons.js"),M=require("world/atlas.js").mat;
+const step=(a,b,x)=>{const k=clamp((x - a)/(b - a),0,1);return k*k*(3 - 2*k);},mix=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k)),rnd=n=>{const x=Math.sin(n*127.1 + 11.7)*43758.5453;return x - Math.floor(x);};
 const LAWN={winter:[M.SNOW,M.SNOW,95],spring:[81,80,81],summer:[83,82,83],fall:[85,84,85]};
 const LEAVES={bloom:[[86,87],[87,86],[86,86]],spring:[81,80],summer:[92,93],fall:[[88,90],[89,88],[90,93],[91,88],[88,89]]};
-const {TREES,BUSHES,POSTS}=require("world/lawn.js");
+const{TREES,BUSHES,POSTS}=require("world/lawn.js");
 const DAY={winter:{bg:[.75,.82,.93],warm:[.97,1,1.05]},spring:{bg:[.72,.87,.88],warm:[1.01,1.01,.99]},summer:{bg:[.6,.83,.87],warm:[1.05,1.01,.94]},fall:{bg:[.88,.81,.72],warm:[1.07,.98,.9]}},NIGHT=[.1,.12,.27],DUSK=[.82,.52,.54];
-module.exports=function yard(w) {
-const {V,calm}=w,FALL=Array.from({length:170},(_,i)=>[rnd(i),rnd(i + 200),.5 + rnd(i + 400),rnd(i + 600) * TAU]);
+module.exports=function yard(w){
+const{V,calm}=w,FALL=Array.from({length:170},(_,i)=>[rnd(i),rnd(i + 200),.5 + rnd(i + 400),rnd(i + 600)*TAU]);
 let sky=null,read=-1,walkers=[],drops=[];
-function look() {
-const tick=Math.floor(w.time);if (sky && read === tick) return sky;read=tick;
-const at=w.when(),s=S.season(at.day),sun=S.sun(at.day,at.hour),wet={...S.weather(at.day,at.hour),...at.weather},high=sun.high,light=step(-7,9,high),gold=clamp(1 - Math.abs(high - 3) / 13,0,1),dull=Math.max(wet.snow * .45,wet.rain,wet.fog * .7);
-return sky={...at,s,wet,high,light,gold:gold * (1 - dull * .7),dull,dir:sun.dir,lamp:1 - light,part:S.part(at.day,at.hour)};
+function look(){
+const tick=Math.floor(w.time);if(sky&&read===tick)return sky;read=tick;
+const at=w.when(),s=S.season(at.day),sun=S.sun(at.day,at.hour),wet={...S.weather(at.day,at.hour),...at.weather},high=sun.high,light=step(-7,9,high),gold=clamp(1 - Math.abs(high - 3)/ 13,0,1),dull=Math.max(wet.snow*.45,wet.rain,wet.fog*.7);
+return sky={...at,s,wet,high,light,gold:gold*(1 - dull*.7),dull,dir:sun.dir,lamp:1 - light,part:S.part(at.day,at.hour)};
 }
-const turned=(o,n=sky.s.turned)=>o <= n;
-function tree(i,kind) {
-const {name,was,turned:k,day,of}=sky.s,o=(rnd(i + 3) * .86) + .1,mine=turned(o),at=mine ? name :was,f={frame:0,map:null,bare:false},snowy=name === 'winter' ? mine :was === 'winter' && !mine;
-if (kind === 'pine') return {n:'pinet',frame:i % 2,map:snowy ? null :[[M.SNOW,M.PINE]]};
+const turned=(o,n=sky.s.turned)=>o<=n;
+function tree(i,kind){
+const{name,was,turned:k,day,of}=sky.s,o=(rnd(i + 3)*.86)+ .1,mine=turned(o),at=mine?name:was,f={frame:0,map:null,bare:false},snowy=name==='winter'?mine:was==='winter'&&!mine;
+if(kind==='pine')return{n:'pinet',frame:i % 2,map:snowy?null:[[M.SNOW,M.PINE]]};
 f.frame=kind;const far=day / of;
-if (at === 'winter') return {n:name === 'winter' ? 'baresnow' :'bare',frame:kind,bare:true};
-if (at === 'fall' && (name === 'winter' ? o > .5 :far > .55 + o * .42)) return {n:'bare',frame:kind,bare:true};
-const c=at === 'spring' ? (rnd(i + 40) < .62 && far < .35 + o * .4 && name === 'spring' ? LEAVES.bloom[i % 3] :LEAVES.spring) :at === 'summer' ? LEAVES.summer :LEAVES.fall[i % 5];
-return {n:'oak',frame:kind,map:[[M.LEAF,c[0]],[M.TUFT,c[1]]],c};
+if(at==='winter')return{n:name==='winter'?'baresnow':'bare',frame:kind,bare:true};
+if(at==='fall'&&(name==='winter'?o>.5:far>.55 + o*.42))return{n:'bare',frame:kind,bare:true};
+const c=at==='spring'?(rnd(i + 40)<.62&&far<.35 + o*.4&&name==='spring'?LEAVES.bloom[i % 3]:LEAVES.spring):at==='summer'?LEAVES.summer:LEAVES.fall[i % 5];
+return{n:'oak',frame:kind,map:[[M.LEAF,c[0]],[M.TUFT,c[1]]],c};
 }
-const color=c=>{const r=w.ramps[c];return hex('#' + r.substr(5 * 6,6));};
-const greens=()=>{const {s}=look(),at=o=>turned(o) ? s.name :s.was,g=LAWN[at(.1)],b=at(.45);return [[M.MOSS,g[0]],[M.LEAF,b === 'winter' ? M.SNOW :b === 'fall' ? 90 :LEAVES[b][0]],[M.TUFT,b === 'winter' ? 95 :b === 'fall' ? 88 :b === 'spring' ? 87 :M.TUFT]];};
-function draw(P,dt,begun) {
-const E=w.E,{s,wet}=look(),t=w.time,on=n=>E.on(n),put=(n,x,z,f=0,o,y=0,near=0)=>{const p=P(x,y,z);if (p[0] > -90 && p[0] < E.vw + 90 && p[1] > -40 && p[1] < E.vh + 120) E.spr(n,f,p[0],p[1],p[2] + near,o);};
-const snow=s.name === 'winter' ? s.turned :s.was === 'winter' ? 1 - s.turned :0,cap=(o,to)=>(s.name === 'winter' ? turned(o) :s.was === 'winter' && !turned(o)) ? null :[[M.SNOW,to]];
-{const p=P(0,0,0),now=LAWN[s.name],old=LAWN[s.was],k=i=>turned([.1,.45,.8][i]) ? now[i] :old[i];E.spr('lawn',0,p[0],p[1],p[2] - 9,{show:2,map:[[M.LEAF,k(0)],[M.MOSS,k(1)],[M.PINE,k(2)],wet.rain > .15 ? [M.ASPH,96] :sky.light > .35 ? [M.BLUEG,94] :null].filter(Boolean)});}
+const color=c=>{const r=w.ramps[c];return hex('#' + r.substr(5*6,6));};
+const greens=()=>{const{s}=look(),at=o=>turned(o)?s.name:s.was,g=LAWN[at(.1)],b=at(.45);return[[M.MOSS,g[0]],[M.LEAF,b==='winter'?M.SNOW:b==='fall'?90:LEAVES[b][0]],[M.TUFT,b==='winter'?95:b==='fall'?88:b==='spring'?87:M.TUFT]];};
+function draw(P,dt,begun,town=[]){
+const E=w.E,{s,wet}=look(),t=w.time,on=n=>E.on(n),put=(n,x,z,f=0,o,y=0,near=0)=>{const p=P(x,y,z);if(p[0]>-90&&p[0]<E.vw + 90&&p[1]>-40&&p[1]<E.vh + 120)E.spr(n,f,p[0],p[1],p[2]+ near,o);};
+const snow=s.name==='winter'?s.turned:s.was==='winter'?1 - s.turned:0,cap=(o,to)=>(s.name==='winter'?turned(o):s.was==='winter'&&!turned(o))?null:[[M.SNOW,to]];
+{const p=P(0,0,0),now=LAWN[s.name],old=LAWN[s.was],k=i=>turned([.1,.45,.8][i])?now[i]:old[i];E.spr('lawn',0,p[0],p[1],p[2]- 9,{show:2,map:[[M.LEAF,k(0)],[M.MOSS,k(1)],[M.PINE,k(2)],wet.rain>.15?[M.ASPH,96]:sky.light>.35?[M.BLUEG,94]:null].filter(Boolean)});}
 TREES.forEach(([x,z,kind],i)=>{
 const a=tree(i,kind);put(a.n,x,z,a.frame,{map:a.map});
-if (s.name === 'fall' && s.turned > .4 && a.c && on('leaves')) put('leaves',x + 5,z + 8,0,{map:[[M.LEAF,a.c[0]],[M.TUFT,a.c[1]],[M.AMBERG,a.c[0]]]},.4);if (s.name === 'winter' && s.turned < 1 && i % 2 && kind !== 'pine' && on('leaves')) put('leaves',x + 4,z + 6,0,{map:[[M.LEAF,91],[M.TUFT,88],[M.AMBERG,91]]},.4);
-if (s.name === 'spring' && a.c && a.c !== LEAVES.spring && s.day > 9 && on('petals')) put('petals',x + 4,z + 7,0,{map:[[M.LEAF,86],[M.TUFT,86],[M.AMBERG,87]]},.4);
-if (!calm && w.area && Math.random() < dt * (.03 + .1 * wet.wind) && a.c && (s.name === 'fall' || a.c[0] > 85 && a.c[0] < 88)) {const p=P(x,34,z);drops.push({x:p[0] - V.ax + V.x + rand(-16,16),y:p[1] - V.ay - V.y,z:p[2] + 14,t:0,l:rand(3,5),c:color(pick(a.c)),p:rand(0,6)});}
+if(s.name==='fall'&&s.turned>.4&&a.c&&on('leaves'))put('leaves',x + 5,z + 8,0,{map:[[M.LEAF,a.c[0]],[M.TUFT,a.c[1]],[M.AMBERG,a.c[0]]]},.4);if(s.name==='winter'&&s.turned<1&&i % 2&&kind!=='pine'&&on('leaves'))put('leaves',x + 4,z + 6,0,{map:[[M.LEAF,91],[M.TUFT,88],[M.AMBERG,91]]},.4);
+if(s.name==='spring'&&a.c&&a.c!==LEAVES.spring&&s.day>9&&on('petals'))put('petals',x + 4,z + 7,0,{map:[[M.LEAF,86],[M.TUFT,86],[M.AMBERG,87]]},.4);
+if(!calm&&w.area&&Math.random()<dt*(.03 + .1*wet.wind)&&a.c&&(s.name==='fall'||a.c[0]>85&&a.c[0]<88)){const p=P(x,34,z);drops.push({x:p[0]- V.ax + V.x + rand(-16,16),y:p[1]- V.ay - V.y,z:p[2]+ 14,t:0,l:rand(3,5),c:color(pick(a.c)),p:rand(0,6)});}
 });
-BUSHES.forEach(([x,z],i)=>{const c=turned(.2 + rnd(i) * .7) ? s.name :s.was,g=c === 'winter' ? [M.PINE,M.SNOW] :c === 'spring' ? LEAVES.spring :c === 'summer' ? LEAVES.summer :[[92,90],[90,93],[93,88]][i % 3];put('bush',x,z,i % 2,{map:[[M.LEAF,g[0]],[M.TUFT,g[1]]]});});
-for (let i=0;i < 12;i++) {const x=-258 + i * 63 + (i > 4 ? 28 :0);put('fence',x,362,0,{map:cap(.15 + rnd(i) * .7,M.WHITE)});}
-const lamps=POSTS.map(([x,z],i)=>{put('lamp2',x,z,0,{map:cap(.3 + rnd(i) * .5,M.INK),bias:sky.lamp * .1});return P(x,40,z);});
-put('sign',100,292,0,{map:cap(.5,M.WOOD),rot:begun ? 0 :.13});put('mailbox',48,354,0,{map:cap(.4,M.CORAL)});
-{const p=P(-20,-27,554),up=78;E.spr('lighth',0,p[0],p[1],p[2],{map:cap(.6,M.CORAL)});if (sky.lamp > .3) {const q=P(-20,up - 27,554);E.light(q[0],q[1],q[2] + 8,120,(.6 + .6 * Math.max(0,Math.sin(t * .8))) * sky.lamp,C.warm,.5 * sky.lamp);}}
-const boat=(kind,x,z,i)=>{const a=E.SPR.boat && E.SPR.boat.a[kind];if (a) put('boat',x,z,a[0] + Math.floor(t * 1.6 + i) % a[1],{map:[[M.CORAL,[M.CORAL,M.TEAL,M.BLUEG][i % 3]]]},-27);},along=(v,i)=>((t * v + i * 290) % 1060) - 290;
-boat('fish',270,482,0);if (s.name !== 'winter' && wet.fog < .7) boat('fish',along(4,1),524,1);if (s.name === 'summer' || (s.name === 'spring' && s.day > 6)) {boat('sail',along(6,2),560,2);if (s.name === 'summer') {boat('sail',520 - along(5,0),604,4);boat('sail',along(3,1.4),644,5);}}
-if (on('ice')) for (let i=0;i < 5;i++) if (turned(.3 + i * .15)) put('ice',-232 + i * 126 + (i > 2 ? 88 :0),441,0,null,-26.5);
-const has=(n,x,z,o=0,f=0,more)=>{if (on(n) && turned(o)) put(n,x,z,f,more);};
-if (s.name === 'winter') {has('snowman',-26,325,.7);has('sled',19,296,.5);has('lantern',50,236);has('lantern',87,236);}
-if (snow > 0 && snow < 1 && on('drift')) [[-20,235],[112,346],[240,350],[-60,301],[-40,253],[-30,40],[27,315],[440,352],[147,348],[-90,133],[88,-30],[267,-30],[574,240],[580,107]].forEach(([x,z],i)=>{if (rnd(i + 70) * .95 < snow) put('drift',x,z,0,null,.2);});
-if (s.name === 'spring') {has('tulips',96,235,.5);has('tulips',-10,235,.7);const daisy=[[160,348],[-40,346],[333,348],[5,317],[101,320],[453,346],[-80,267]];daisy.forEach(([x,z],i)=>{if (s.day > 5 + i * 5) put('daisies',x,z,0,{map:[[M.LEAF,81]]});});if (wet.rain > .02 || s.turned < 1) [[32,396],[200,406],[-70,400],[357,394],[77,338],[104,259]].forEach(([x,z],i)=>has('puddle',x,z,i / 7,0,{map:sky.light > .4 ? [[M.GLASS,97]] :null}));}
-if (s.name === 'summer') {has('sunflowers',-14,235,.8);has('sunflowers',171,348,.6);has('parasol',-24,317,.4);if (!turned(.55)) has('tulips',96,235);[[5,317],[253,348],[333,348],[-60,301],[453,346]].forEach(([x,z],i)=>put('daisies',x,z,0,{map:[[M.LEAF,83]]}));}
-if (s.name === 'fall') {const c=LEAVES.fall;has('leafpile',-26,320,.6,0,{map:[[M.LEAF,c[0][0]],[M.TUFT,c[2][0]],[M.AMBERG,c[1][0]]]});has('barrow',19,301,.75,0,{map:[[M.LEAF,88],[M.TUFT,90],[M.AMBERG,89]]});if (s.day > 5) {has('pumpkins',101,237);has('lantern',50,236);} if (s.turned < .8) [[253,348],[333,348]].forEach(([x,z])=>has('daisies',x,z,0,0,{map:[[M.LEAF,83]]}));}
-const B=E.SPR.bird;if (B && sky.light > .3) {if (s.name !== 'winter' && wet.rain < .4) [[195,346],[208,342],[-10,333]].forEach(([x,z],i)=>{if (s.name === 'spring' || i === 0) put('bird',x,z,B.a.peck[0] + (Math.sin(t * 5 + i * 2) > .55 && Math.sin(t * .7 + i) > 0 ? 1 :0),i === 1 ? {sx:-1} :null);});for (let i=0;i < (s.name === 'winter' ? 1 :3);i++) {const x=((t * (14 + i * 3) + i * 330) % 900) - 290,z=474 + i * 46 + 22 * Math.sin(t * .4 + i * 2);put('bird',x,z,B.a.fly[0] + [0,1,2,1][Math.floor(t * 6 + i) % 4],null,46 + 8 * Math.sin(t * .6 + i));}}
-passers(dt,put);for (const f of walkers) {const g=ground(f.z),p=P(f.x,g.y,f.z);E.shadow(p[0],p[1],p[2] + g.near,9);}
-for (const q of lamps) E.light(q[0],q[1],q[2] + 6,92,.95 * sky.lamp,C.warm,.26 * sky.lamp);
+const bush=(x,z,i)=>{const c=turned(.2 + rnd(i)*.7)?s.name:s.was,g=c==='winter'?[M.PINE,M.SNOW]:c==='spring'?LEAVES.spring:c==='summer'?LEAVES.summer:[[92,90],[90,93],[93,88]][i % 3];put('bush',x,z,i % 2,{map:[[M.LEAF,g[0]],[M.TUFT,g[1]]]});};BUSHES.forEach(([x,z],i)=>bush(x,z,i));
+for(let i=0;i<12;i++){const x=-258 + i*63 +(i>4?28:0);put('fence',x,362,0,{map:cap(.15 + rnd(i)*.7,M.WHITE)});}
+const boat=(kind,x,z,i)=>{const a=E.SPR.boat&&E.SPR.boat.a[kind];if(a)put('boat',x,z,a[0]+ Math.floor(t*1.6 + i)% a[1],{map:[[M.CORAL,[M.CORAL,M.TEAL,M.BLUEG][i % 3]]]},-27);};
+const post=([x,z],i)=>{put('lamp2',x,z,0,{map:cap(.3 + rnd(i)*.5,M.INK),bias:sky.lamp*.1});return P(x,40,z);},lamps=POSTS.map(post);
+if(town.length&&window.BoardsPocketMore)window.BoardsPocketMore.town(w,{P,put,tree,bush,boat,ground,sky,post},town);
+put('sign',100,292,0,{map:cap(.5,M.WOOD),rot:begun?0:.13});put('mailbox',48,354,0,{map:cap(.4,M.CORAL)});
+{const p=P(-20,-27,554),up=78;E.spr('lighth',0,p[0],p[1],p[2],{map:cap(.6,M.CORAL)});if(sky.lamp>.3){const q=P(-20,up - 27,554);E.light(q[0],q[1],q[2]+ 8,120,(.6 + .6*Math.max(0,Math.sin(t*.8)))*sky.lamp,C.warm,.5*sky.lamp);}}
+const along=(v,i)=>((t*v + i*290)% 1060)- 290;
+boat('fish',270,482,0);if(s.name!=='winter'&&wet.fog<.7)boat('fish',along(4,1),524,1);if(s.name==='summer'||(s.name==='spring'&&s.day>6)){boat('sail',along(6,2),560,2);if(s.name==='summer'){boat('sail',520 - along(5,0),604,4);boat('sail',along(3,1.4),644,5);}}
+if(on('ice'))for(let i=0;i<5;i++)if(turned(.3 + i*.15))put('ice',-232 + i*126 +(i>2?88:0),441,0,null,-26.5);
+const has=(n,x,z,o=0,f=0,more)=>{if(on(n)&&turned(o))put(n,x,z,f,more);};
+if(s.name==='winter'){has('snowman',-26,325,.7);has('sled',19,296,.5);has('lantern',50,236);has('lantern',87,236);}
+if(snow>0&&snow<1&&on('drift'))[[-20,235],[112,346],[240,350],[-60,301],[-40,253],[-30,40],[27,315],[440,352],[147,348],[-90,133],[88,-30],[267,-30],[574,240],[580,107]].forEach(([x,z],i)=>{if(rnd(i + 70)*.95<snow)put('drift',x,z,0,null,.2);});
+if(s.name==='spring'){has('tulips',96,235,.5);has('tulips',-10,235,.7);const daisy=[[160,348],[-40,346],[333,348],[5,317],[101,320],[453,346],[-80,267]];daisy.forEach(([x,z],i)=>{if(s.day>5 + i*5)put('daisies',x,z,0,{map:[[M.LEAF,81]]});});if(wet.rain>.02||s.turned<1)[[32,396],[200,406],[-70,400],[357,394],[77,338],[104,259]].forEach(([x,z],i)=>has('puddle',x,z,i / 7,0,{map:sky.light>.4?[[M.GLASS,97]]:null}));}
+if(s.name==='summer'){has('sunflowers',-14,235,.8);has('sunflowers',171,348,.6);has('parasol',-24,317,.4);if(!turned(.55))has('tulips',96,235);[[5,317],[253,348],[333,348],[-60,301],[453,346]].forEach(([x,z],i)=>put('daisies',x,z,0,{map:[[M.LEAF,83]]}));}
+if(s.name==='fall'){const c=LEAVES.fall;has('leafpile',-26,320,.6,0,{map:[[M.LEAF,c[0][0]],[M.TUFT,c[2][0]],[M.AMBERG,c[1][0]]]});has('barrow',19,301,.75,0,{map:[[M.LEAF,88],[M.TUFT,90],[M.AMBERG,89]]});if(s.day>5){has('pumpkins',101,237);has('lantern',50,236);}if(s.turned<.8)[[253,348],[333,348]].forEach(([x,z])=>has('daisies',x,z,0,0,{map:[[M.LEAF,83]]}));}
+const B=E.SPR.bird;if(B&&sky.light>.3){if(s.name!=='winter'&&wet.rain<.4)[[195,346],[208,342],[-10,333]].forEach(([x,z],i)=>{if(s.name==='spring'||i===0)put('bird',x,z,B.a.peck[0]+(Math.sin(t*5 + i*2)>.55&&Math.sin(t*.7 + i)>0?1:0),i===1?{sx:-1}:null);});for(let i=0;i<(s.name==='winter'?1:3);i++){const x=((t*(14 + i*3)+ i*330)% 900)- 290,z=474 + i*46 + 22*Math.sin(t*.4 + i*2);put('bird',x,z,B.a.fly[0]+[0,1,2,1][Math.floor(t*6 + i)% 4],null,46 + 8*Math.sin(t*.6 + i));}}
+passers(dt,put);for(const f of walkers){const g=ground(f.z),p=P(f.x,g.y,f.z);E.shadow(p[0],p[1],p[2]+ g.near,9);}
+for(const q of lamps)E.light(q[0],q[1],q[2]+ 6,92,.95*sky.lamp,C.warm,.26*sky.lamp);
 }
-const ground=z=>{const a=Math.max(0,Math.min(1,(z - 224) / 9)),b=Math.max(0,Math.min(1,(z - 380) / 5));return {y:-7.5 * a - 2.5 * b,near:7.5 * a - 13 * b};};
-function passers(dt,put) {
-const E=w.E;if (walkers.length < 2 && Math.random() < dt * .25) {const d=Math.random() < .5 ? 1 :-1;walkers.push({n:pick([0,1,2]),x:d > 0 ? -290 :640,z:d > 0 ? 408 :394,d,v:rand(20,28),look:w.someone(),p:rand(0,6)});}
-for (const f of walkers) {f.x += f.d * f.v * dt;const n=dressed('folk' + f.n),a=E.SPR[n].a[f.d > 0 ? 'walkF' :'walkB'];put(n,f.x,f.z,a[0] + Math.floor((f.d * f.x + 700) * .3 + f.p) % a[1],{sx:-1,map:f.look,bias:.06},ground(f.z).y,ground(f.z).near);brolly(put,f,ground(f.z).y);} walkers=walkers.filter(f=>f.x > -310 && f.x < 660);
+const ground=z=>{const a=Math.max(0,Math.min(1,(z - 224)/ 9)),b=Math.max(0,Math.min(1,(z - 380)/ 5));return{y:-7.5*a - 2.5*b,near:7.5*a - 13*b};};
+function passers(dt,put){
+const E=w.E;if(walkers.length<2&&Math.random()<dt*.25){const d=Math.random()<.5?1:-1;walkers.push({n:pick([0,1,2]),x:d>0?-290:640,z:d>0?408:394,d,v:rand(20,28),look:w.someone(),p:rand(0,6)});}
+for(const f of walkers){f.x += f.d*f.v*dt;const n=dressed('folk' + f.n),a=E.SPR[n].a[f.d>0?'walkF':'walkB'];put(n,f.x,f.z,a[0]+ Math.floor((f.d*f.x + 700)*.3 + f.p)% a[1],{sx:-1,map:f.look,bias:.06},ground(f.z).y,ground(f.z).near);brolly(put,f,ground(f.z).y);}walkers=walkers.filter(f=>f.x>-310&&f.x<660);
 }
-const dressed=n=>{const o='out' + n.replace('folk','').replace('kid','k');return w.E.on(o) ? o :n;};
-function brolly(put,f,y=0) {if (look().wet.rain > .15) put('brolly',f.x,f.z,0,{map:[[M.CLOTH1,(f.look && f.look[0] && f.look[0][1]) || M.CORAL]],bias:.06},y + 21);}
-function weather(dt,P) {
-if (calm) return;const E=w.E,{wet,s}=look(),t=w.time,gone=(k,i)=>i / FALL.length > k,X=V.ax - V.x,Y=V.ay + V.y;
-if (wet.snow > .04) FALL.forEach((f,i)=>{if (gone(wet.snow,i)) return;const x=(f[0] * E.vw + t * 7 * f[2] + Math.sin(t + f[3]) * 5 + X + 4000) % E.vw,y=(f[1] * E.vh + t * 17 * f[2] + Y + 4000) % E.vh;E.fx(0,x,y,900,f[2] > 1.15 ? 1 :.5,f[2] > 1.15 ? 1 :.5,0,0,C.white,f[2] > 1 ? .8 :.5,false);});
-if (wet.rain > .06) {const c=sky.light > .4 ? [.86,.94,1] :[.5,.62,.9];FALL.forEach((f,i)=>{if (gone(wet.rain * 1.1,i)) return;const v=250 * (.8 + f[2] * .4),x=(f[0] * E.vw - t * v * .22 + X + 9e5) % E.vw,y=(f[1] * E.vh + t * v + Y + 4000) % E.vh;E.fx(0,x,y,900,.5,3 + f[2] * 2,.22,0,c,.42,false);});for (let i=0;i < 7;i++) {const k=(t * 1.7 + rnd(i)) % 1,n=Math.floor(t * 1.7 + rnd(i)),x=-180 + rnd(n + i * 31) * 740,p=P(x,0,(x > 112 ? 340 :232) + rnd(n + i * 57) * (x > 112 ? 80 :190));E.fx(3,p[0],p[1],p[2] + 1,5 * k + 1,2.4 * k + .5,0,k,c,.5 * (1 - k),false);}}
-if (wet.fog > .1) for (let i=0;i < 26;i++) {const back=i % 5 === 4,x=((rnd(i) * 1080 + t * (3 + rnd(i + 9) * 4)) % 1080) - 340,p=P(x,back ? 14 :rnd(i + 5) * 12,back ? -60 - rnd(i + 20) * 120 :280 + rnd(i + 20) * 350);E.fx(1,p[0],p[1],back ? p[2] :880,100 + rnd(i + 2) * 70,17 + rnd(i + 3) * 14,0,0,mix([.2,.23,.4],[.95,.93,.9],sky.light),Math.min(.62,wet.fog * .7),false);}
-drops=drops.filter(d=>(d.t += dt) < d.l);for (const d of drops) {d.x += (9 + 14 * wet.wind) * dt + Math.sin(t * 2.4 + d.p) * 11 * dt;d.y += (11 + 3 * Math.sin(t * 3 + d.p)) * dt;E.fx(0,d.x + X,d.y + Y,d.z + d.t * 6,1.5,.5 + .7 * Math.abs(Math.sin(t * 3 + d.p)),d.p + t * 1.6,0,d.c,Math.min(1,(d.l - d.t) * 2),false);} if (drops.length > 60) drops.splice(0,drops.length - 60);
-if (s.name === 'summer' && sky.high < 1 && sky.high > -40) for (let i=0;i < 26;i++) {const a=Math.sin(t * (.7 + rnd(i) * .6) + i * 3),x=-150 + rnd(i) * 700,p=P(x + 12 * Math.sin(t * .5 + i),6 + 7 * Math.sin(t * .8 + i * 2),(x > 100 ? 346 :236) + rnd(i + 50) * (x > 100 ? 40 :120) + 9 * Math.sin(t * .37 + i));if (a > 0) {E.fx(1,p[0],p[1],p[2] + 10,3.4,3.4,0,0,[.85,1,.45],a * .6,true);E.fx(0,p[0],p[1],p[2] + 11,.5,.5,0,0,[1,1,.75],a,true);}}
+const dressed=n=>{const o='out' + n.replace('folk','').replace('kid','k');return w.E.on(o)?o:n;};
+function brolly(put,f,y=0){if(look().wet.rain>.15)put('brolly',f.x,f.z,0,{map:[[M.CLOTH1,(f.look&&f.look[0]&&f.look[0][1])||M.CORAL]],bias:.06},y + 21);}
+function weather(dt,P){
+if(calm)return;const E=w.E,{wet,s}=look(),t=w.time,gone=(k,i)=>i / FALL.length>k,X=V.ax - V.x,Y=V.ay + V.y;
+if(wet.snow>.04)FALL.forEach((f,i)=>{if(gone(wet.snow,i))return;const x=(f[0]*E.vw + t*7*f[2]+ Math.sin(t + f[3])*5 + X + 4000)% E.vw,y=(f[1]*E.vh + t*17*f[2]+ Y + 4000)% E.vh;E.fx(0,x,y,900,f[2]>1.15?1:.5,f[2]>1.15?1:.5,0,0,C.white,f[2]>1?.8:.5,false);});
+if(wet.rain>.06){const c=sky.light>.4?[.86,.94,1]:[.5,.62,.9];FALL.forEach((f,i)=>{if(gone(wet.rain*1.1,i))return;const v=250*(.8 + f[2]*.4),x=(f[0]*E.vw - t*v*.22 + X + 9e5)% E.vw,y=(f[1]*E.vh + t*v + Y + 4000)% E.vh;E.fx(0,x,y,900,.5,3 + f[2]*2,.22,0,c,.42,false);});for(let i=0;i<7;i++){const k=(t*1.7 + rnd(i))% 1,n=Math.floor(t*1.7 + rnd(i)),x=-180 + rnd(n + i*31)*740,p=P(x,0,(x>112?340:232)+ rnd(n + i*57)*(x>112?80:190));E.fx(3,p[0],p[1],p[2]+ 1,5*k + 1,2.4*k + .5,0,k,c,.5*(1 - k),false);}}
+if(wet.fog>.1)for(let i=0;i<26;i++){const back=i % 5===4,x=((rnd(i)*1080 + t*(3 + rnd(i + 9)*4))% 1080)- 340,p=P(x,back?14:rnd(i + 5)*12,back?-60 - rnd(i + 20)*120:280 + rnd(i + 20)*350);E.fx(1,p[0],p[1],back?p[2]:880,100 + rnd(i + 2)*70,17 + rnd(i + 3)*14,0,0,mix([.2,.23,.4],[.95,.93,.9],sky.light),Math.min(.62,wet.fog*.7),false);}
+drops=drops.filter(d=>(d.t += dt)<d.l);for(const d of drops){d.x +=(9 + 14*wet.wind)*dt + Math.sin(t*2.4 + d.p)*11*dt;d.y +=(11 + 3*Math.sin(t*3 + d.p))*dt;E.fx(0,d.x + X,d.y + Y,d.z + d.t*6,1.5,.5 + .7*Math.abs(Math.sin(t*3 + d.p)),d.p + t*1.6,0,d.c,Math.min(1,(d.l - d.t)*2),false);}if(drops.length>60)drops.splice(0,drops.length - 60);
+if(s.name==='summer'&&sky.high<1&&sky.high>-40)for(let i=0;i<26;i++){const a=Math.sin(t*(.7 + rnd(i)*.6)+ i*3),x=-150 + rnd(i)*700,p=P(x + 12*Math.sin(t*.5 + i),6 + 7*Math.sin(t*.8 + i*2),(x>100?346:236)+ rnd(i + 50)*(x>100?40:120)+ 9*Math.sin(t*.37 + i));if(a>0){E.fx(1,p[0],p[1],p[2]+ 10,3.4,3.4,0,0,[.85,1,.45],a*.6,true);E.fx(0,p[0],p[1],p[2]+ 11,.5,.5,0,0,[1,1,.75],a,true);}}
 }
-function light(c,far) {
-const {light:k,gold,dull,dir,s,high}=look(),day=DAY[s.name],was=DAY[s.was],tone=f=>mix(was[f],day[f],s.turned),v=[(dir[0] - dir[2]) * Math.SQRT1_2,dir[1] * .866 - (dir[0] + dir[2]) * .3536,(dir[0] + dir[2]) * .6124 + dir[1] * .5],sunny=.47 * step(-4,11,high) * (1 - .62 * dull),byDay=sunny > .12;
-const bg=mix(mix(NIGHT,tone('bg'),k),DUSK,gold * .55),warm=mix([1,1,1],tone('warm'),k),grade=mix(warm,[1.17,.97,.84],gold * .8),gray=dull * k * .5;
-return {practice:true,up:[0,.866,.5],amb:[lerp(.13,.25 + gray * .16,k) + gold * .035,.07,0,0],moon:byDay ? [...v,sunny] :[-.45,.72,.53,.13 + .06 * gold],moonC:byDay ? [...mix([1.1,1.02,.86],[1.6,.92,.5],gold),1] :[...mix([.6,.8,1.35],[1.3,.75,.8],gold),1],sun:byDay ? [.72 * (1 - dull * .8),70,0,0] :[0,0,0,0],
-fog:[-1000,1,0,0],fogC:[0,0,0,1],bg0:bg,bg1:bg,edge:[c[0] + 8,w.E.vh - c[1] + 4,far,1],warm:mix(grade,[.93,.97,1.02],gray),vig:lerp(.42,.16,k),bloom:lerp(.55,.3,k)};
+function light(c,far){
+const{light:k,gold,dull,dir,s,high}=look(),day=DAY[s.name],was=DAY[s.was],tone=f=>mix(was[f],day[f],s.turned),v=[(dir[0]- dir[2])*Math.SQRT1_2,dir[1]*.866 -(dir[0]+ dir[2])*.3536,(dir[0]+ dir[2])*.6124 + dir[1]*.5],sunny=.47*step(-4,11,high)*(1 - .62*dull),byDay=sunny>.12;
+const bg=mix(mix(NIGHT,tone('bg'),k),DUSK,gold*.55),warm=mix([1,1,1],tone('warm'),k),grade=mix(warm,[1.17,.97,.84],gold*.8),gray=dull*k*.5;
+return{practice:true,up:[0,.866,.5],amb:[lerp(.13,.25 + gray*.16,k)+ gold*.035,.07,0,0],moon:byDay?[...v,sunny]:[-.45,.72,.53,.13 + .06*gold],moonC:byDay?[...mix([1.1,1.02,.86],[1.6,.92,.5],gold),1]:[...mix([.6,.8,1.35],[1.3,.75,.8],gold),1],sun:byDay?[.72*(1 - dull*.8),70,0,0]:[0,0,0,0],
+fog:[-1000,1,0,0],fogC:[0,0,0,1],bg0:bg,bg1:bg,edge:[c[0]+ 8,w.E.vh - c[1]+ 4,far,1],warm:mix(grade,[.93,.97,1.02],gray),vig:lerp(.42,.16,k),bloom:lerp(.55,.3,k)};
 }
-return {look,greens,draw,weather,light,dressed,brolly,ground};
+return{look,greens,draw,weather,light,dressed,brolly,ground};
 };
 });
 def("world/plan.js",function(module,require){
 'use strict';
-const {C}=require("world/kit.js"),day=[1.12,1.06,1],cool=[.86,1,1.25],SIZE=112,HUB=[68,84];
+const{C}=require("world/kit.js"),day=[1.12,1.06,1],cool=[.86,1,1.25],SIZE=112,HUB=[68,84];
 const ROOM={
 op:{art:'op',more:'opx',skin:['WALLG','FLOORW'],cell:[0,0],side:1,lamps:[[34,36,50,108,.85,C.warm,.1],[90,30,24,72,.45,C.warm,0],[11,26,28,60,.5,C.fire,.14,2]],desk:['ines',[[80,84],[80,20],[88,20]],'work',2],keep:[[[68,78],[32,78],[32,69]],[[68,72],[49,72]],[[80,72],[60,72]]]},
 wait:{art:'wait',more:'waitx',skin:['WALLR','FLOORW'],cell:[0,1],side:1,lamps:[[14,11,58,108,1.05,C.fire,.22,1,1],[68,34,60,100,.6,C.warm,0],[6,34,47,44,.4,C.fire,.1,1,1],[101,28,24,66,.6,C.warm,.16,2],[36,44,44,84,.5,C.warm,.16,3]],desk:['rosa',[[48,84],[48,77],[28,77],[28,80]],'work',0],breast:{c:7,x:5.6,z:58},keep:[[[46,24],[46,10]],[[19,24],[68,24]],[[84,34],[50,68],[86,94],[86,60]],[[27,72],[48,88]]]},
@@ -700,28 +706,28 @@ break:{art:'brkr',skin:['','FLOORW'],cell:[2,2],side:1,lamps:[[40,36,50,108,.85,
 terrarium:{art:'terr',cell:[3,2],side:1,lamps:[[54,34,54,112,.7,[.9,1.2,.8],.06],[50,8,28,40,.5,C.warm,.16],[40,9,100,60,.7,[.7,1,1.3],.22,3]],seat:['fern',[[74,84],[74,66]],'idle',2,[74,80]],guest:['sweet',[[60,84],[60,88]],'idle',0,[74,88]],visit:{x:40,z:71,set:'idle',dir:2,ms:[3000,6000]}},
 garden:{art:'gard',cell:[4,2],lamps:[[56,30,56,100,.55,C.warm,.05],[12,20,46,60,.7,C.fire,.22,3]],staff:[['folk2',34,68,'work',2,9]],visit:{x:58,z:46,set:'idle',dir:3,ms:[3000,6000]}},
 };
-for (const id in ROOM) {const r=ROOM[id];r.x=r.cell[0] * SIZE;r.z=r.cell[1] * SIZE;}
-function visitPath(v) {
+for(const id in ROOM){const r=ROOM[id];r.x=r.cell[0]*SIZE;r.z=r.cell[1]*SIZE;}
+function visitPath(v){
 const path=[HUB];
-for (const [x,z] of v.by || [[v.x,v.z]]) {
-const [a,b]=path.at(-1);
-if (x !== a && z !== b) path.push([x,b]);
+for(const[x,z]of v.by||[[v.x,v.z]]){
+const[a,b]=path.at(-1);
+if(x!==a&&z!==b)path.push([x,b]);
 path.push([x,z]);
 }
 return path;
 }
 const hub=id=>[ROOM[id].x + HUB[0],ROOM[id].z + HUB[1]];
-function way(from,to,stands) {
+function way(from,to,stands){
 const at=Object.keys(ROOM).filter(id=>stands(id)),came={[from]:null},line=[from];
-const door=(a,b)=>{const [c,r]=ROOM[a].cell,[d,s]=ROOM[b].cell;return s === r ? d === c + 1 && ROOM[a].side :d === c && s === r + 1;};
-while (line.length && !(to in came)) {const a=line.shift();for (const b of at) if (!(b in came) && (door(a,b) || door(b,a))) {came[b]=a;line.push(b);}}
-if (!(to in came)) return null;const l=[];for (let b=to;b;b=came[b]) l.unshift(hub(b));return l;
+const door=(a,b)=>{const[c,r]=ROOM[a].cell,[d,s]=ROOM[b].cell;return s===r?d===c + 1&&ROOM[a].side:d===c&&s===r + 1;};
+while(line.length&&!(to in came)){const a=line.shift();for(const b of at)if(!(b in came)&&(door(a,b)||door(b,a))){came[b]=a;line.push(b);}}
+if(!(to in came))return null;const l=[];for(let b=to;b;b=came[b])l.unshift(hub(b));return l;
 }
 const RING=[[-8,-7],[8,-7],[-8,7],[8,7]],SPARE={marlo:['op',['marlo',[[78,84],[78,96]],'idle',3,[62,96]]],linwood:['wait',['linwood',[[68,24],[45,24],[45,12]],'sit',0,[56,26],2]],sweet:['wait',['sweet',[[48,84],[48,95]],'idle',0,[58,90],14]]};
 const places=r=>[ROOM[r].desk,ROOM[r].seat,ROOM[r].guest];
-function post(id,stands) {
-const r=Object.keys(ROOM).find(r=>places(r).some(p=>p && p[0] === id)),[room,p]=r && stands(r) ? [r,places(r).find(p=>p && p[0] === id)] :SPARE[id] || [];if (!p) return null;
-const at=([x,z])=>[ROOM[room].x + x,ROOM[room].z + z];return Object.assign(p[1].map(at),{room,hub:at(HUB),set:p[2],dir:p[3],near:at(p[4] || [HUB[0] - 8,HUB[1] - 7]),y:p[5] || 0});
+function post(id,stands){
+const r=Object.keys(ROOM).find(r=>places(r).some(p=>p&&p[0]===id)),[room,p]=r&&stands(r)?[r,places(r).find(p=>p&&p[0]===id)]:SPARE[id]||[];if(!p)return null;
+const at=([x,z])=>[ROOM[room].x + x,ROOM[room].z + z];return Object.assign(p[1].map(at),{room,hub:at(HUB),set:p[2],dir:p[3],near:at(p[4]||[HUB[0]- 8,HUB[1]- 7]),y:p[5]||0});
 }
 const ERRANDS={rosa:['op','break','kids'],kit:['op','hygiene','surgery'],amara:['op','op2','surgery'],theo:['wait','library','terrarium','garden'],ines:['steri','wait','xray'],wes:['op','op2','kids']},STEP=[[68,240],[74,240]];
 module.exports={visitPath,ROOM,SIZE,HUB,way,post,RING,ERRANDS,STEP};
@@ -738,7 +744,7 @@ ines:{build:'bob',n:'folk2',map:look(46,9,52,52)},
 wes:{build:'fade',n:'folk0',map:look(54,47,5,56)},
 };
 const REGULARS={
-marlo:{name:'Marlo',about:'Keeps the lighthouse. Counts everything.',room:'hygiene',thanks:'Huh. First time it’s been quiet since Tuesday. I counted.',later:'It can wait. I’m good at waiting. I run a lighthouse.',own:'marlo',build:'beard',n:'folk0',map:look(54,8,30,9)},
+marlo:{name:'Marlo',about:'Keeps the lighthouse. Counts everything.',room:'hygiene',thanks:'Huh. So that’s the tooth. It’s still sore lower down, though. I’ll stay put.',later:'It’s still sore. I’ll stay put. I’m good at waiting. I run a lighthouse.',own:'marlo',build:'beard',n:'folk0',map:look(54,8,30,9)},
 dot:{name:'Dot',about:'The baker. Has an opinion about everyone.',room:'break',own:'dot',build:'bun',n:'folk1',map:look(46,49,4,21)},
 juno:{name:'Captain Juno',about:'Runs the ferry on no sleep at all.',room:'op2',own:'captain',build:'short',n:'folk0',map:look(55,9,28,9)},
 gus:{name:'Gus',about:'Mends clocks. Yawns a lot.',room:'lab',own:'gus',build:'balding',n:'folk0',map:look(46,38,43,20)},
@@ -752,55 +758,55 @@ module.exports={STAFF,REGULARS,AFTER};
 });
 def("world/people.js",function(module,require){
 'use strict';
-const {rand,pick,lerp}=require("world/kit.js"),{ROOM,HUB,way,post,RING,ERRANDS,STEP}=require("world/plan.js"),{STAFF,REGULARS,AFTER}=require("data/town.js"),looks=require("world/looks.js"),{NOTICE}=require("world/lawn.js");
+const{rand,pick,lerp}=require("world/kit.js"),{ROOM,HUB,way,post,RING,ERRANDS,STEP}=require("world/plan.js"),{STAFF,REGULARS,AFTER}=require("data/town.js"),looks=require("world/looks.js"),{NOTICE}=require("world/lawn.js");
 const TABLE=[45,9,165],BASKET=[27,0,184],SILL=[[14,13,199],[2,20,205]],SPOTS=[[8,7],[-8,7],[8,-7]];
-module.exports=function people(w,c) {
-const {goTo,linger,has,iso,quit}=c;let all=[],cat=null,sky=null;const by=id=>all.find(f=>f.id === id);
-const back=p=>[...p.slice(0,-1).reverse(),p.hub],settled=f=>{const p=f.home,[x,z]=p.at(-1);Object.assign(f,{x,z,y:p.y || 0,set:p.set,dir:p.dir,on:true,in:true});};
-const face=(f,o)=>{const dx=o.x - f.x,dz=o.z - f.z;f.dir=Math.abs(dx) > Math.abs(dz) ? dx > 0 ? 1 :3 :dz > 0 ? 0 :2;},held=async f=>{while (f.hush) await linger(f,200,200);};
-async function out(f,to,stay) {f.in=false;f.y=0;await goTo(f,...back(f.home),...way(f.home.room,to,has).slice(1));await stay([ROOM[to].x + HUB[0],ROOM[to].z + HUB[1]]);await goTo(f,...way(to,f.home.room,has),...f.home);settled(f);}
-async function works(f,i) {
-try {await linger(f,2500 + i * 2600,6000 + i * 2600);for (;;) {
-await held(f);const go=ERRANDS[f.id].filter(r=>has(r) && r !== f.home.room && way(f.home.room,r,has)),patient=c.timmy.busy && c.timmy.busy.set === 'lie';
-if (f.id === 'rosa' && sky && sky.part === 'evening' && Math.random() < .5) {f.in=false;await goTo(f,...back(f.home),...STEP);f.set='work';f.dir=0;await linger(f,2600,3200);f.set='idle';await linger(f,900,1200);await goTo(f,...back(Object.assign(STEP.slice(),{hub:f.home.hub})),...f.home);settled(f);}
-else if (f.id === 'ines' && patient) {f.in=false;const [x,z]=f.home.hub;await goTo(f,...back(f.home),[x,z - 12],[x - 8,z - 12]);f.set='work';f.dir=3;await linger(f,5000,9000);await goTo(f,[x,z - 12],f.home.hub,...f.home);settled(f);}
-else if (go.length) await out(f,pick(go),async ([x,z])=>{const [a,b]=RING[i % RING.length];await goTo(f,[x + a,z + b]);f.set=f.id === 'theo' ? 'work' :pick(['idle','work']);f.dir=b < 0 ? 2 :0;await linger(f,3500,6500);f.set='idle';await goTo(f,[x + a,z],[x,z]);});
+module.exports=function people(w,c){
+const{goTo,linger,has,iso,quit}=c;let all=[],cat=null,sky=null;const by=id=>all.find(f=>f.id===id);
+const back=p=>[...p.slice(0,-1).reverse(),p.hub],settled=f=>{const p=f.home,[x,z]=p.at(-1);Object.assign(f,{x,z,y:p.y||0,set:p.set,dir:p.dir,on:true,in:true});};
+const face=(f,o)=>{const dx=o.x - f.x,dz=o.z - f.z;f.dir=Math.abs(dx)>Math.abs(dz)?dx>0?1:3:dz>0?0:2;},held=async f=>{while(f.hush)await linger(f,200,200);};
+async function out(f,to,stay){f.in=false;f.y=0;await goTo(f,...back(f.home),...way(f.home.room,to,has).slice(1));await stay([ROOM[to].x + HUB[0],ROOM[to].z + HUB[1]]);await goTo(f,...way(to,f.home.room,has),...f.home);settled(f);}
+async function works(f,i){
+try{await linger(f,2500 + i*2600,6000 + i*2600);for(;;){
+await held(f);const go=ERRANDS[f.id].filter(r=>has(r)&&r!==f.home.room&&way(f.home.room,r,has)),patient=c.timmy.busy&&c.timmy.busy.set==='lie';
+if(f.id==='rosa'&&sky&&sky.part==='evening'&&Math.random()<.5){f.in=false;await goTo(f,...back(f.home),...STEP);f.set='work';f.dir=0;await linger(f,2600,3200);f.set='idle';await linger(f,900,1200);await goTo(f,...back(Object.assign(STEP.slice(),{hub:f.home.hub})),...f.home);settled(f);}
+else if(f.id==='ines'&&patient){f.in=false;const[x,z]=f.home.hub;await goTo(f,...back(f.home),[x,z - 12],[x - 8,z - 12]);f.set='work';f.dir=3;await linger(f,5000,9000);await goTo(f,[x,z - 12],f.home.hub,...f.home);settled(f);}
+else if(go.length)await out(f,pick(go),async([x,z])=>{const[a,b]=RING[i % RING.length];await goTo(f,[x + a,z + b]);f.set=f.id==='theo'?'work':pick(['idle','work']);f.dir=b<0?2:0;await linger(f,3500,6500);f.set='idle';await goTo(f,[x + a,z],[x,z]);});
 await linger(f,9000,20000);
-}} catch (e) {quit(e);}
+}}catch(e){quit(e);}
 }
-async function sits(f,i) {
-try {if (f.late && way('wait',f.home.room,has)) {f.on=false;await linger(f,3500,5000);f.x=ROOM.wait.x + HUB[0];f.z=420;f.on=true;await goTo(f,[f.x,ROOM.wait.z + HUB[1]],...way('wait',f.home.room,has),...f.home);settled(f);} else await linger(f,5000 + i * 9000,8000 + i * 9000);
-for (;;) {await held(f);const can=all.filter(o=>o !== f && o.in && !o.hush && way(f.home.room,o.home.room,has)),id=w.meet && w.meet(f.id,can.map(o=>o.id)),o=id && by(id);
-if (o) {o.hush=true;try {await out(f,o.home.room,async hub=>{const n=o.home.near;await goTo(f,[n[0],hub[1]],n);face(f,o);if (o.on && w.talk) await w.talk(f.id,o.id);await linger(f,500,900);o.hush=false;await goTo(f,[n[0],hub[1]],hub);});} finally {o.hush=false;}}
+async function sits(f,i){
+try{if(f.late&&way('wait',f.home.room,has)){f.on=false;await linger(f,3500,5000);f.x=ROOM.wait.x + HUB[0];f.z=420;f.on=true;await goTo(f,[f.x,ROOM.wait.z + HUB[1]],...way('wait',f.home.room,has),...f.home);settled(f);}else await linger(f,5000 + i*9000,8000 + i*9000);
+for(;;){await held(f);const can=all.filter(o=>o!==f&&o.in&&!o.hush&&way(f.home.room,o.home.room,has)),id=w.meet&&w.meet(f.id,can.map(o=>o.id)),o=id&&by(id);
+if(o){o.hush=true;try{await out(f,o.home.room,async hub=>{const n=o.home.near;await goTo(f,[n[0],hub[1]],n);face(f,o);if(o.on&&w.talk)await w.talk(f.id,o.id);await linger(f,500,900);o.hush=false;await goTo(f,[n[0],hub[1]],hub);});}finally{o.hush=false;}}
 await linger(f,16000,32000);}
-} catch (e) {quit(e);}
+}catch(e){quit(e);}
 }
-function set({staff=[],regulars=[]}) {
-all.forEach(f=>{f.dead=true;});const one=(id,k,l,more)=>{const home=post(id,has);if (home) {const f={id,n:k.n,look:k.map,v:30,p:rand(0,6),home,...more};settled(f);l.push(f);}};
-all=[];const s=[],r=[];staff.forEach(id=>one(id,STAFF[id],s));regulars.forEach((id,i)=>one(id,REGULARS[id] || AFTER[id],r,{late:i > 0 && i === regulars.length - 1}));all=[...s,...r];s.forEach(works);r.forEach(sits);
-if (!cat) {cat={v:40,x:BASKET[0],z:BASKET[2],y:0,set:'bed',dir:0,p:0};roams(cat);}
+function set({staff=[],regulars=[]}){
+all.forEach(f=>{f.dead=true;});const one=(id,k,l,more)=>{const home=post(id,has);if(home){const f={id,n:k.n,look:k.map,v:30,p:rand(0,6),home,...more};settled(f);l.push(f);}};
+all=[];const s=[],r=[];staff.forEach(id=>one(id,STAFF[id],s));regulars.forEach((id,i)=>one(id,REGULARS[id]||AFTER[id],r,{late:i>0&&i===regulars.length - 1}));all=[...s,...r];s.forEach(works);r.forEach(sits);
+if(!cat){cat={v:40,x:BASKET[0],z:BASKET[2],y:0,set:'bed',dir:0,p:0};roams(cat);}
 }
-const hop=(f,[x,y,z],ms)=>{const a=[f.x,f.y,f.z];f.dir=3;f.set='walk';return w.tween(ms,k=>{f.x=lerp(a[0],x,k);f.z=lerp(a[2],z,k);f.y=lerp(a[1],y,k) + Math.sin(k * Math.PI) * 9;},'lin');},bed=f=>Object.assign(f,{x:BASKET[0],y:0,z:BASKET[2],set:'bed'});
-async function roams(f) {
-let first=true;const hub=[HUB[0],ROOM.wait.z + HUB[1]],evening=()=>sky && sky.part === 'evening';
-try {for (;;) {
-if (evening()) {if (f.set !== 'gone') {if (first && Math.random() < .5) f.set='gone';else {await linger(f,6000,14000);if (f.set === 'bed' && w.E.on('floss')) {f.set='sit';await linger(f,1500,2200);for (const p of SILL) {await hop(f,p,420);f.set='sit';await linger(f,700,1500);}} f.set='gone';}} first=false;await linger(f,3000,4000);continue;}
-if (f.set === 'gone') bed(f);first=false;await linger(f,14000,34000);if (evening() || !w.E.on('floss') || flat()) continue;
-const to=pick(['wait','op',...Object.keys(ROOM).filter(has)]),l=way('wait',to,has);if (!l) continue;const [x,z]=l.at(-1),[a,b]=pick(SPOTS),side=[[48,184],[48,196],hub];await goTo(f,...side,...l.slice(1),[x + a,z + b]);f.set='sit';f.dir=pick([0,1]);await linger(f,7000,15000);
+const hop=(f,[x,y,z],ms)=>{const a=[f.x,f.y,f.z];f.dir=3;f.set='walk';return w.tween(ms,k=>{f.x=lerp(a[0],x,k);f.z=lerp(a[2],z,k);f.y=lerp(a[1],y,k)+ Math.sin(k*Math.PI)*9;},'lin');},bed=f=>Object.assign(f,{x:BASKET[0],y:0,z:BASKET[2],set:'bed'});
+async function roams(f){
+let first=true;const hub=[HUB[0],ROOM.wait.z + HUB[1]],evening=()=>sky&&sky.part==='evening';
+try{for(;;){
+if(evening()){if(f.set!=='gone'){if(first&&Math.random()<.5)f.set='gone';else{await linger(f,6000,14000);if(f.set==='bed'&&w.E.on('floss')){f.set='sit';await linger(f,1500,2200);for(const p of SILL){await hop(f,p,420);f.set='sit';await linger(f,700,1500);}}f.set='gone';}}first=false;await linger(f,3000,4000);continue;}
+if(f.set==='gone')bed(f);first=false;await linger(f,14000,34000);if(evening()||!w.E.on('floss')||flat())continue;
+const to=pick(['wait','op',...Object.keys(ROOM).filter(has)]),l=way('wait',to,has);if(!l)continue;const[x,z]=l.at(-1),[a,b]=pick(SPOTS),side=[[48,184],[48,196],hub];await goTo(f,...side,...l.slice(1),[x + a,z + b]);f.set='sit';f.dir=pick([0,1]);await linger(f,7000,15000);
 await goTo(f,[x + a,z],...l.reverse(),...side.reverse(),[BASKET[0],BASKET[2]]);bed(f);
-}} catch (e) {quit(e);}
+}}catch(e){quit(e);}
 }
-const flat=()=>sky && sky.light > .4 && w.E.on('flatcat'),lies=()=>has('steri') ? [136,80] :[48,200];
-const paper=put=>{if (w.E.on('keep')) put('keep',...TABLE,w.E.SPR.keep.a.molar[0],{bias:.05});},notice=put=>{if (w.E.on('notice')) put('notice',NOTICE[0],0,NOTICE[1],0,{sx:-1,bias:.05});};
-function drawCat(put,f=cat) {
-if (!f || !w.E.on('floss')) return put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time * 1.6) % 4);if (flat() && f.set === 'bed') {const [x,z]=lies();return put('flatcat',x,0,z,Math.floor(w.time * 1.1) % 4);} const {set,x,y,z,dir}=f;
-if (set === 'bed') {put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time * 1.6) % 4);if (w.nap) put(looks.pal(w.nap),BASKET[0] - 2,9,BASKET[2],Math.floor(w.time * .8) % 2,{sx:.6,sy:.6,map:looks.of(w.nap).map,bias:.12});return;} put('floss',BASKET[0],0,BASKET[2],w.E.SPR.floss.a.basket[0]);if (set === 'gone') return;
-const a=w.E.SPR.floss.a[set === 'sit' ? 'sit' :dir > 1 ? 'walkB' :'walkF'];put('floss',x,y,z,a[0] + Math.floor(set === 'sit' ? w.time * 1.3 :y > 0 ? w.time * 9 :(f.walk || 0) * .225) % a[1],{sx:dir % 2 ? -1 :1,bias:.06});
+const flat=()=>sky&&sky.light>.4&&w.E.on('flatcat'),lies=()=>has('steri')?[136,80]:[48,200];
+const paper=put=>{if(w.E.on('keep'))put('keep',...TABLE,w.E.SPR.keep.a.molar[0],{bias:.05});},notice=put=>{if(w.E.on('notice'))put('notice',NOTICE[0],0,NOTICE[1],0,{sx:-1,bias:.05});};
+function drawCat(put,f=cat){
+if(!f||!w.E.on('floss'))return put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time*1.6)% 4);if(flat()&&f.set==='bed'){const[x,z]=lies();return put('flatcat',x,0,z,Math.floor(w.time*1.1)% 4);}const{set,x,y,z,dir}=f;
+if(set==='bed'){put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time*1.6)% 4);if(w.nap)put(looks.pal(w.nap),BASKET[0]- 2,9,BASKET[2],Math.floor(w.time*.8)% 2,{sx:.6,sy:.6,map:looks.of(w.nap).map,bias:.12});return;}put('floss',BASKET[0],0,BASKET[2],w.E.SPR.floss.a.basket[0]);if(set==='gone')return;
+const a=w.E.SPR.floss.a[set==='sit'?'sit':dir>1?'walkB':'walkF'];put('floss',x,y,z,a[0]+ Math.floor(set==='sit'?w.time*1.3:y>0?w.time*9:(f.walk||0)*.225)% a[1],{sx:dir % 2?-1:1,bias:.06});
 }
-const where=id=>{if (id === 'molar') return {x:TABLE[0],y:TABLE[1],z:TABLE[2],h:6};if (id === 'board') return {x:NOTICE[0],y:0,z:NOTICE[1],h:32};if (id === 'floss' || id === 'basket') {if (!cat || (id === 'basket') !== (cat.set === 'gone')) return null;const [x,z]=cat.set === 'gone' ? [BASKET[0],BASKET[2]] :flat() && cat.set === 'bed' ? lies() :[cat.x,cat.z];return {x,y:cat.set === 'gone' ? 0 :cat.y,z,h:20};} const f=by(id);return f && f.on ? {x:f.x,y:f.y,z:f.z,h:f.n === 'sweetd' ? 12 :f.n[0] === 'k' ? 26 :34} :null;};
-const list=()=>[...all.filter(f=>f.on).map(f=>f.id),cat && cat.set === 'gone' ? 'basket' :'floss','molar','board'];
-const greet=id=>{const f=by(id);if (f) {f.wave=w.time + 1.6;f.dir=f.set === 'sit' ? f.dir :0;} else if (id === 'floss') {const p=where(id);if (p) c.hearts({x:p.x,z:p.z});}};
-return {set,paper,notice,drawCat,where,list,greet,sky(s) {sky=s;},get all() {return all;},posted:room=>all.some(f=>f.id in STAFF && f.home.room === room)};
+const where=id=>{if(id==='molar')return{x:TABLE[0],y:TABLE[1],z:TABLE[2],h:6};if(id==='board')return{x:NOTICE[0],y:0,z:NOTICE[1],h:32};if(id==='floss'||id==='basket'){if(!cat||(id==='basket')!==(cat.set==='gone'))return null;const[x,z]=cat.set==='gone'?[BASKET[0],BASKET[2]]:flat()&&cat.set==='bed'?lies():[cat.x,cat.z];return{x,y:cat.set==='gone'?0:cat.y,z,h:20};}const f=by(id);return f&&f.on?{x:f.x,y:f.y,z:f.z,h:f.n==='sweetd'?12:f.n[0]==='k'?26:34}:null;};
+const list=()=>[...all.filter(f=>f.on).map(f=>f.id),cat&&cat.set==='gone'?'basket':'floss','molar','board'];
+const greet=id=>{const f=by(id);if(f){f.wave=w.time + 1.6;f.dir=f.set==='sit'?f.dir:0;}else if(id==='floss'){const p=where(id);if(p)c.hearts({x:p.x,z:p.z});}};
+return{set,paper,notice,drawCat,where,list,greet,sky(s){sky=s;},get all(){return all;},posted:room=>all.some(f=>f.id in STAFF&&f.home.room===room)};
 };
 });
 def("data/germs.js",function(module,require){
@@ -877,7 +883,7 @@ gauge:{name:'The Gauge',region:'redline',role:'tough',hp:78,tartar:0,n:16,habit:
 moves:[m('hiss','Hiss',4,2),m('pound','Pound',10),m('rise','Rise',13)]},
 storm:{name:'The Storm',region:'redline',role:'boss',hp:112,tartar:4,n:8,habit:'An engine and three cars. The engine takes a tenth less for each car. From the eighth turn it hits twice as hard.',hello:'Can’t stop! Haven’t stopped! What IS a stop?',parts:['car','car','car'],extra:m('whistle','Whistle',8,2),
 moves:[m('steam','Steam',7),m('pistons','Pistons',3,3),m('ram','Ram',12)]},
-toffee:{name:'Toffee',region:'fair',role:'small',hp:44,tartar:0,habit:'Sticks two of your instruments together: play both or neither.',hello:'Free! It’s all free! Don’t pull that.',help:{text:'Once a fight, your {n} cheapest instruments are free.',n:[1,2,2,3]},
+toffee:{name:'Toffee',region:'fair',role:'small',hp:44,tartar:0,habit:'Sticks two of your instruments together: play both or neither.',hello:'Free! It’s all free! Don’t pull that.',help:{text:'Instruments that cost 1 are free, {n} times a fight.',n:[1,2,2,3]},
 moves:[m('stretch','Stretch',6),m('pull','Pull',3,2),m('snap','Snap',11)]},
 ticket:{name:'Ticket Taker',region:'fair',role:'small',hp:38,tartar:0,n:.75,habit:'Behind a curtain. Your attacks find it 3 times in 4; the rest do half.',hello:'Pick a curtain. Three to one. I never lie.',help:{text:'The peddler has {n} more things.',n:[1,1,2,3]},
 moves:[m('stub','Tear a stub',7),m('shuffle','Shuffle',3,3),m('reveal','Reveal',11)]},
@@ -898,8 +904,8 @@ half:{name:'Half a Crack',of:'crack',hp:20,tartar:0,moves:[m('chip','Chip',2,2),
 };
 const FIRST={id:'gingi',name:'Gingivalis',hp:160,tartar:10,rage:12,
 moves:[m('bite','Bite',10),m('spit','Triple spit',4,3),m('harden','Harden',5,1,{tartar:14}),m('chomp','Big chomp',20)]};
-const byRegion=(region,role)=>Object.keys(GERMS).filter(k=>GERMS[k].region === region && (!role || GERMS[k].role === role));
-module.exports={GERMS,PARTS,FIRST,byRegion,of:id=>GERMS[id] || PARTS[id]};
+const byRegion=(region,role)=>Object.keys(GERMS).filter(k=>GERMS[k].region===region&&(!role||GERMS[k].role===role));
+module.exports={GERMS,PARTS,FIRST,byRegion,of:id=>GERMS[id]||PARTS[id]};
 });
 def("data/milestones.js",function(module,require){
 'use strict';
@@ -909,7 +915,7 @@ const SHELVES=[
 {id:'deep',of:'depth',at:[1,6,12],text:'Clear a night at Depth {n}.',one:'Clear a night at Depth 1.',keep:'anchor',name:'Anchor'},
 {id:'run',of:'climb',at:[3,5,10],text:'Clear {n} nights in a row.',keep:'peak',name:'Summit flag'},
 {id:'friends',of:'friends',at:[1,5,12],text:'Make friends with {n} kinds of germ.',one:'Make friends with a germ.',keep:'boat',name:'Friendship'},
-{id:'flowers',of:'flowers',at:[3,25,75],text:'Heal {n} bleeding places on the way down.',keep:'flower',name:'Path flower'},
+{id:'flowers',of:'flowers',at:[3,25,75],text:'Heal {n} bleeding places in Gumwood.',keep:'flower',name:'Path flower'},
 {id:'cases',of:'cases',at:[1,25,100],text:'See {n} patients by day.',one:'See your first patient by day.',keep:'chart',name:'Clipboard'},
 {id:'good',of:'good',at:[5,25,50],text:'Get 60% or more right with {n} patients by day.',keep:'heart',name:'Kind heart'},
 {id:'rooms',of:'rooms',at:[3,8,12],text:'Build {n} rooms.',keep:'key',name:'House key'},
@@ -931,17 +937,18 @@ module.exports={SHELVES,METAL,METALS,HAD};
 });
 def("data/things.js",function(module,require){
 'use strict';
-const {GERMS}=require("data/germs.js"),{SHELVES}=require("data/milestones.js");
-const kept=(name,art,needs,start,more)=>({name,on:'wall',w:2,d:1,turns:3,art:['keep',art],most:1,needs,start:start ? [start] :[],...more}),STARTS={gingi:'op l 2 0'};
+const{GERMS}=require("data/germs.js"),{SHELVES}=require("data/milestones.js");
+const kept=(name,art,needs,start,more)=>({name,on:'wall',w:2,d:1,turns:3,art:['keep',art],most:1,needs,start:start?[start]:[],...more}),STARTS={gingi:'op l 2 0'};
 const awards=Object.fromEntries(SHELVES.filter(s=>s.keep).map(s=>['a-' + s.id,kept(s.name,s.keep,['a:' + s.id,1],null,{art:['award',s.keep]})]));
 module.exports={
+'k-clock':kept('The waiting-room clock','clock',['open',32],'wait l 7 1',{move:[4,3],clock:true}),
 drawing:{name:'Drawing',on:'wall',w:2,d:1,turns:3,art:['thanks','drawing'],most:12,start:['wait l 7 1','op l 0 1','op b 7 1']},
 letter:{name:'Letter',on:'wall',w:2,d:1,turns:3,art:['thanks','letter'],most:12,start:['wait l 4 1','wait l 4 0','op l 2 1','op b 0 1']},
 plant:{name:'Plant',on:'floor',w:1,d:1,turns:2,art:['thanks','plant'],most:12,start:['wait f 7 7','op f 14 8','wait f 14 14','yard f 17 3']},
 'k-gumwood':kept('The Red Complex’s flag','flag',['story:gumwood',3],'op b 9 1'),'k-enamel':kept('Sugar from the old mine','crystal',['story:enamel',3]),'k-canals':kept('The ferry’s spare lifebuoy','buoy',['story:canals',3]),'k-bridgeworks':kept('A cable car on its tower','car',['story:bridgeworks',3]),'k-papilla':kept('A cutting off the one that hums','hum',['story:papilla',3]),'k-echo':kept('An echo, in a shell','answer',['story:echo',3]),'k-redline':kept('A bell pull, off the night train','bell',['story:redline',3]),'k-fair':kept('A very small carousel','carousel',['story:fair',3]),
 'k-winter':kept('Snow globe','winter',['won:winter',1],'op l 8 1'),'k-spring':kept('Pressed blossom','spring',['won:spring',1],'op l 14 1'),'k-summer':kept('Jar of summer','summer',['won:summer',1],'op l 14 0'),'k-fall':kept('Pressed leaf','fall',['won:fall',1],'op l 9 0'),
-'k-clock':kept('The waiting-room clock','clock',['home4',1],'wait l 3 1',{move:[4,3],clock:true}),'k-diploma':kept('Your diploma','diploma',['open',32],'op b 9 1'),'k-jar':kept('The savings jar','jar',['open',32],'wait l 14 0'),
-...Object.fromEntries(Object.keys(GERMS).filter(id=>GERMS[id].role === 'small').map(id=>['pal-' + id,kept(`${GERMS[id].name}, in clay`,'pal',['friend:' + id,1],STARTS[id],{pal:id})])),
+'k-diploma':kept('Your diploma','diploma',['open',32],'op b 9 1'),'k-jar':kept('The savings jar','jar',['open',32],'wait l 14 0'),
+...Object.fromEntries(Object.keys(GERMS).filter(id=>GERMS[id].role==='small').map(id=>['pal-' + id,kept(`${GERMS[id].name}, in clay`,'pal',['friend:' + id,1],STARTS[id],{pal:id})])),
 ...awards,
 };
 });
@@ -967,233 +974,234 @@ def("rules/place.js",function(module,require){
 'use strict';
 const THINGS=require("data/things.js"),{METAL}=require("data/milestones.js"),FREE=require("world/free.js"),{ROOM,SIZE,HUB,visitPath}=require("world/plan.js"),{taken:yardTaken,YARD}=require("world/lawn.js");
 const N=16,S=SIZE / N,SIDE={f:[0,N],r:[0,N],l:[1,2],b:[2,2]},ON={floor:['f'],rug:['r'],wall:['l','b']},HANG=[18,31],OVER=2,ORDER={f:0,l:1,b:2,r:3};
-const across=s=>s.room === 'yard' ? YARD.w :N,down=s=>s.room === 'yard' ? YARD.d :SIDE[s.side][1];
-function stock(sets) {
-for (const set in sets) for (const [id,name,price,where,w,d,most,{back,move,lamp}={}] of sets[set].things) {
-const on={f:'floor',w:'wall',r:'rug'}[where];THINGS[id]={name,on,w,d,most,price,set,turns:on === 'wall' || on === 'rug' && w === d ? 1 :back ? 4 :2,art:['d_' + id],back:back ? move ? move[0] :1 :0,move,lamp};
+const across=s=>s.room==='yard'?YARD.w:N,down=s=>s.room==='yard'?YARD.d:SIDE[s.side][1];
+function stock(sets){
+for(const set in sets)for(const[id,name,price,where,w,d,most,{back,move,lamp}={}]of sets[set].things){
+const on={f:'floor',w:'wall',r:'rug'}[where];THINGS[id]={name,on,w,d,most,price,set,turns:on==='wall'||on==='rug'&&w===d?1:back?4:2,art:['d_' + id],back:back?move?move[0]:1:0,move,lamp};
 }
 }
 const memo=new Map();
-function walked(on,pts,near) {let [x,z]=pts[0];for (const [X,Z] of pts) {for (const [a,b] of [[X,z],[X,Z]]) {for (let r=0;r < N;r++) for (let c=0;c < N;c++) {const cx=(c + .5) * S,cz=(r + .5) * S;if (cx > Math.min(x,a) - near && cx < Math.max(x,a) + near && cz > Math.min(z,b) - near && cz < Math.max(z,b) + near) on[r * N + c]=1;} x=a;z=b;}}}
-function base(room,level,side) {
-const key=room + level + side;if (memo.has(key)) return memo.get(key);let on;
-if (room === 'yard') on=side === 'f' || side === 'r' ? yardTaken(S) :null;else {
-const r=ROOM[room],at=FREE[room] && FREE[room][level - 1];if (!r || !at) return null;const bits=h=>[...h].flatMap(h=>[8,4,2,1].map(b=>+!!(parseInt(h,16) & b))),n=SIDE[side][0],bare=n && bits(at[n + 2]);
-on=Uint8Array.from(bits(at[n]),(x,i)=>x && n && !bare[i] ? OVER :x);
-if (side === 'f') {
-const [x,z]=HUB,top=!r.cell[1],last=r.cell[0] === 4,first=!r.cell[0],v=r.visit;walked(on,[[x,top ? z :0],[x,SIZE]],12);walked(on,[[first ? x :0,z],[last ? x :SIZE,z]],12);
-for (const w of r.keep || []) walked(on,w,8);for (const [,a,b] of r.staff || []) walked(on,[[a,b]],6);for (const at of [r.desk,r.seat,r.guest]) if (at) walked(on,[HUB,...at[1]],6);if (v) walked(on,visitPath(v),6);
+function walked(on,pts,near){let[x,z]=pts[0];for(const[X,Z]of pts){for(const[a,b]of[[X,z],[X,Z]]){for(let r=0;r<N;r++)for(let c=0;c<N;c++){const cx=(c + .5)*S,cz=(r + .5)*S;if(cx>Math.min(x,a)- near&&cx<Math.max(x,a)+ near&&cz>Math.min(z,b)- near&&cz<Math.max(z,b)+ near)on[r*N + c]=1;}x=a;z=b;}}}
+function base(room,level,side){
+const key=room + level + side;if(memo.has(key))return memo.get(key);let on;
+if(room==='yard')on=side==='f'||side==='r'?yardTaken(S):null;else{
+const r=ROOM[room],at=FREE[room]&&FREE[room][level - 1];if(!r||!at)return null;const bits=h=>[...h].flatMap(h=>[8,4,2,1].map(b=>+!!(parseInt(h,16)& b))),n=SIDE[side][0],bare=n&&bits(at[n + 2]);
+on=Uint8Array.from(bits(at[n]),(x,i)=>x&&n&&!bare[i]?OVER:x);
+if(side==='f'){
+const[x,z]=HUB,top=!r.cell[1],last=r.cell[0]===4,first=!r.cell[0],v=r.visit;walked(on,[[x,top?z:0],[x,SIZE]],12);walked(on,[[first?x:0,z],[last?x:SIZE,z]],12);
+for(const w of r.keep||[])walked(on,w,8);for(const[,a,b]of r.staff||[])walked(on,[[a,b]],6);for(const at of[r.desk,r.seat,r.guest])if(at)walked(on,[HUB,...at[1]],6);if(v)walked(on,visitPath(v),6);
 }
 }
 memo.set(key,on);return on;
 }
-const size=(kind,turn)=>{const t=THINGS[kind];return t.on !== 'wall' && turn % 2 ? [t.d,t.w] :[t.w,t.d];};
-function board(levels) {
-const on={},get=s=>{const k=s.room + ':' + s.side;if (k in on) return on[k];const b=s.room === 'yard' || levels[s.room] ? base(s.room,levels[s.room] || 1,s.side) :null;return on[k]=b && b.slice();};
-const each=(s,kind,f)=>{const [w,d]=size(kind,s.turn),W=across(s);if (s.c < 0 || s.r < 0 || s.c + w > W || s.r + d > down(s)) return false;for (let r=s.r;r < s.r + d;r++) for (let c=s.c;c < s.c + w;c++) if (f(r * W + c) === false) return false;return true;};
-return {fits(s,kind,over) {if (!ON[THINGS[kind].on].includes(s.side)) return false;const b=get(s);const no=over || THINGS[kind].set || THINGS[kind].needs ? 1 :1 | OVER;return !!b && each(s,kind,i=>!(b[i] & no));},put(s,kind) {const b=get(s);each(s,kind,i=>{b[i]=1;});},rooms:[...Object.keys(ROOM).filter(id=>levels[id]),'yard']};
+const size=(kind,turn)=>{const t=THINGS[kind];return t.on!=='wall'&&turn % 2?[t.d,t.w]:[t.w,t.d];};
+function board(levels){
+const on={},get=s=>{const k=s.room + ':' + s.side;if(k in on)return on[k];const b=s.room==='yard'||levels[s.room]?base(s.room,levels[s.room]||1,s.side):null;return on[k]=b&&b.slice();};
+const each=(s,kind,f)=>{const[w,d]=size(kind,s.turn),W=across(s);if(s.c<0||s.r<0||s.c + w>W||s.r + d>down(s))return false;for(let r=s.r;r<s.r + d;r++)for(let c=s.c;c<s.c + w;c++)if(f(r*W + c)===false)return false;return true;};
+return{fits(s,kind,over){if(!ON[THINGS[kind].on].includes(s.side))return false;const b=get(s);const no=over||THINGS[kind].set||THINGS[kind].needs?1:1 | OVER;return !!b&&each(s,kind,i=>!(b[i]& no));},put(s,kind){const b=get(s);each(s,kind,i=>{b[i]=1;});},rooms:[...Object.keys(ROOM).filter(id=>levels[id]),'yard']};
 }
-const pack=s=>s ? [s.room,s.side,s.c,s.r,s.turn].join(' ') :'box';
-function unpack(v,kind) {if (typeof v !== 'string') return null;const [room,side,...n]=v.split(' '),[c,r,turn=0]=n.map(Number);return (room === 'yard' || Object.hasOwn(ROOM,room)) && Object.hasOwn(SIDE,side) && [c,r,turn].every(x=>Number.isInteger(x) && x >= 0 && x < 64) ? {room,side,c,r,turn:turn % THINGS[kind].turns} :null;}
-function at(s,kind) {
-const [w,d]=size(kind,s.turn),o=s.room === 'yard' ? YARD :ROOM[s.room],m=(s.c + w / 2) * S;if (s.side === 'f' || s.side === 'r') return [o.x + m,0,o.z + (s.r + d / 2) * S];
-const b=o.breast,y=HANG[s.r];if (s.side === 'l' && b && s.c < b.c + 2 && s.c + w > b.c) return [b.x + 1,y,o.z + b.z];const off=THINGS[kind].set || THINGS[kind].needs ? 2.2 :1.6;return s.side === 'l' ? [o.x + off,y,o.z + m] :[o.x + m,y,o.z + off];
+const pack=s=>s?[s.room,s.side,s.c,s.r,s.turn].join(' '):'box';
+function unpack(v,kind){if(typeof v!=='string')return null;const[room,side,...n]=v.split(' '),[c,r,turn=0]=n.map(Number);return(room==='yard'||Object.hasOwn(ROOM,room))&&Object.hasOwn(SIDE,side)&&[c,r,turn].every(x=>Number.isInteger(x)&&x>=0&&x<64)?{room,side,c,r,turn:turn % THINGS[kind].turns}:null;}
+function at(s,kind){
+const[w,d]=size(kind,s.turn),o=s.room==='yard'?YARD:ROOM[s.room],m=(s.c + w / 2)*S;if(s.side==='f'||s.side==='r')return[o.x + m,0,o.z +(s.r + d / 2)*S];
+const b=o.breast,y=HANG[s.r];if(s.side==='l'&&b&&s.c<b.c + 2&&s.c + w>b.c)return[b.x + 1,y,o.z + b.z];const off=THINGS[kind].set||THINGS[kind].needs?2.2:1.6;return s.side==='l'?[o.x + off,y,o.z + m]:[o.x + m,y,o.z + off];
 }
-const flat=(s,kind)=>{const [w,d]=size(kind,s.turn),[x,,z]=at(s,kind);return s.side === 'l' ? [-z / S,-s.r] :s.side === 'b' ? [x / S,-s.r] :[x / S - (w - 1) / 2,z / S - (d - 1) / 2];};
-function spots(b,kind,turn,room,over) {const out=[];for (const side of ON[THINGS[kind].on]) for (let r=0,s0={room,side};r < down(s0);r++) for (let c=0;c < across(s0);c++) {const s={room,side,c,r,turn};if (b.fits(s,kind,over)) out.push(s);} return out;}
-const rank=(a,b)=>ORDER[a.side] - ORDER[b.side] || a.r - b.r || a.c - b.c;
-function nearest(b,kind,s) {if (b.fits(s,kind)) return s;const [x,y]=flat(s,kind),far=p=>{const [u,v]=flat(p,kind);return Math.round(((u - x) ** 2 + (v - y) ** 2) * 16);};return spots(b,kind,s.turn,s.room).map(p=>[far(p),p]).sort((p,q)=>p[0] - q[0] || rank(p[1],q[1])).map(p=>p[1])[0] || null;}
-const counts=save=>{const goods=save.goods;return Object.fromEntries(Object.entries(THINGS).map(([k,t])=>[k,t.price ? goods[k] || 0 :t.needs ? +(save.far(t.needs[0]) >= t.needs[1]) :save.far('thanks:' + k)]));},kept=save=>Object.keys(THINGS).filter(k=>THINGS[k].needs && save.far(THINGS[k].needs[0]) >= THINGS[k].needs[1]);
-const owned=counts=>Object.keys(THINGS).flatMap(kind=>Array.from({length:Math.min(THINGS[kind].most,Math.max(0,Math.floor(counts[kind] || 0)))},(_,i)=>({id:`${kind}:${i + 1}`,kind,n:i + 1})));
-function settle(counts,levels,lines) {
-const b=board(levels),all=owned(counts).map(t=>{const l=lines[t.id],v=l && l.v,s=unpack(v,t.kind);return {...t,when:l ? l.at :0,s,own:v === 'box' || !!s,spot:null};}),later=[];
-const stand=(t,s)=>{let p=nearest(b,t.kind,s);for (const over of [false,true]) for (const room of b.rooms) p=p || spots(b,t.kind,s.turn,room,over)[0];if (p) {b.put(p,t.kind);t.spot=p;}};
-for (const t of all.filter(t=>t.s && (t.s.room === 'yard' || levels[t.s.room])).sort((p,q)=>p.when - q.when || (p.id < q.id ? -1 :1))) stand(t,t.s);
-for (const t of all) if (!t.own) {const {start:first}=THINGS[t.kind],start=first && first[t.n - 1];if (start) later.push([t,unpack(start,t.kind)]);} for (const [t,s] of later) stand(t,s);
+const flat=(s,kind)=>{const[w,d]=size(kind,s.turn),[x,,z]=at(s,kind);return s.side==='l'?[-z / S,-s.r]:s.side==='b'?[x / S,-s.r]:[x / S -(w - 1)/ 2,z / S -(d - 1)/ 2];};
+function spots(b,kind,turn,room,over){const out=[];for(const side of ON[THINGS[kind].on])for(let r=0,s0={room,side};r<down(s0);r++)for(let c=0;c<across(s0);c++){const s={room,side,c,r,turn};if(b.fits(s,kind,over))out.push(s);}return out;}
+const rank=(a,b)=>ORDER[a.side]- ORDER[b.side]||a.r - b.r||a.c - b.c;
+function nearest(b,kind,s){if(b.fits(s,kind))return s;const[x,y]=flat(s,kind),far=p=>{const[u,v]=flat(p,kind);return Math.round(((u - x)** 2 +(v - y)** 2)*16);};return spots(b,kind,s.turn,s.room).map(p=>[far(p),p]).sort((p,q)=>p[0]- q[0]||rank(p[1],q[1])).map(p=>p[1])[0]||null;}
+const counts=save=>{const goods=save.goods;return Object.fromEntries(Object.entries(THINGS).map(([k,t])=>[k,t.price?goods[k]||0:t.needs?+(save.far(t.needs[0])>=t.needs[1]):save.far('thanks:' + k)]));},kept=save=>Object.keys(THINGS).filter(k=>THINGS[k].needs&&save.far(THINGS[k].needs[0])>=THINGS[k].needs[1]);
+const owned=counts=>Object.keys(THINGS).flatMap(kind=>Array.from({length:Math.min(THINGS[kind].most,Math.max(0,Math.floor(counts[kind]||0)))},(_,i)=>({id:`${kind}:${i + 1}`,kind,n:i + 1})));
+function settle(counts,levels,lines){
+const b=board(levels),all=owned(counts).map(t=>{const l=lines[t.id],v=l&&l.v,s=unpack(v,t.kind);return{...t,when:l?l.at:0,s,own:v==='box'||!!s,spot:null};}),later=[];
+const stand=(t,s)=>{let p=nearest(b,t.kind,s);for(const over of[false,true])for(const room of b.rooms)p=p||spots(b,t.kind,s.turn,room,over)[0];if(p){b.put(p,t.kind);t.spot=p;}};
+for(const t of all.filter(t=>t.s&&(t.s.room==='yard'||levels[t.s.room])).sort((p,q)=>p.when - q.when||(p.id<q.id?-1:1)))stand(t,t.s);
+for(const t of all)if(!t.own){const{start:first}=THINGS[t.kind],start=first&&first[t.n - 1];if(start)later.push([t,unpack(start,t.kind)]);}for(const[t,s]of later)stand(t,s);
 return all.map(({id,kind,n,own,spot})=>({id,kind,n,own,spot}));
 }
-function open(list,id,levels,turn) {const b=board(levels),me=list.find(t=>t.id === id);for (const t of list) if (t !== me && t.spot) b.put(t.spot,t.kind);return b.rooms.flatMap(room=>spots(b,me.kind,turn,room));}
-function step(all,s,kind,[dx,dy]) {const [x,y]=flat(s,kind);let best=s,least=Infinity;for (const p of all) {const [u,v]=flat(p,kind),on=(u - x) * dx + (v - y) * dy,off=Math.abs((u - x) * dy) + Math.abs((v - y) * dx);if (on < .5) continue;const far=on + off * 3;if (far < least - 1e-6) {least=far;best=p;}} return best;}
-const skin=room=>ROOM[room].skin || ['',''],middle=room=>[ROOM[room].x + SIZE / 2,14,ROOM[room].z + SIZE / 2];
-const metal=(save,kind)=>{const k=THINGS[kind].needs;return k && k[0].startsWith('a:') ? METAL[Math.min(3,save.far(k[0]))] :undefined;};
-const same=(a,b)=>pack(a) === pack(b);
+function open(list,id,levels,turn){const b=board(levels),me=list.find(t=>t.id===id);for(const t of list)if(t!==me&&t.spot)b.put(t.spot,t.kind);return b.rooms.flatMap(room=>spots(b,me.kind,turn,room));}
+function step(all,s,kind,[dx,dy]){const[x,y]=flat(s,kind);let best=s,least=Infinity;for(const p of all){const[u,v]=flat(p,kind),on=(u - x)*dx +(v - y)*dy,off=Math.abs((u - x)*dy)+ Math.abs((v - y)*dx);if(on<.5)continue;const far=on + off*3;if(far<least - 1e-6){least=far;best=p;}}return best;}
+const skin=room=>ROOM[room].skin||['',''],middle=room=>[ROOM[room].x + SIZE / 2,14,ROOM[room].z + SIZE / 2];
+const metal=(save,kind)=>{const k=THINGS[kind].needs;return k&&k[0].startsWith('a:')?METAL[Math.min(3,save.far(k[0]))]:undefined;};
+const same=(a,b)=>pack(a)===pack(b);
 module.exports={S,metal,stock,counts,kept,settle,open,step,at,pack,unpack,owned,same,board,nearest,skin,middle};
 });
 def("world/clinic.js",function(module,require){
 'use strict';
-const {PI,lerp,rand,pick,hex,C}=require("world/kit.js"),outside=require("world/yard.js"),people=require("world/people.js"),M=require("world/atlas.js").mat,{ROOM,SIZE,HUB,way,visitPath}=require("world/plan.js"),looks=require("world/looks.js"),THINGS=require("data/things.js"),footing=require("rules/place.js").at;
-module.exports=function clinic(w) {
-const {V,calm,bit,burst,ring,puffs,drawBits,tween,wait,shake,later,home}=w;
-const R2=Math.SQRT1_2,iso=(x,y,z)=>[(x - z) * R2,(x + z) * R2 * .5 - y * .866,(x + z) * R2 * .866 + y * .5];
+const{PI,lerp,rand,pick,hex,C}=require("world/kit.js"),outside=require("world/yard.js"),people=require("world/people.js"),M=require("world/atlas.js").mat,{ROOM,SIZE,HUB,way,visitPath}=require("world/plan.js"),looks=require("world/looks.js"),THINGS=require("data/things.js"),footing=require("rules/place.js").at;
+module.exports=function clinic(w){
+const{V,calm,bit,burst,ring,puffs,drawBits,tween,wait,shake,later,home}=w;
+const R2=Math.SQRT1_2,iso=(x,y,z)=>[(x - z)*R2,(x + z)*R2*.5 - y*.866,(x + z)*R2*.866 + y*.5];
 w.someone=()=>LOOK();const Y=outside(w);
 let who={},levels={},folks=[],friends=[],rising=null,wrecked={},alone=false,zap=0,zapAt=[0,0,0];const IDS=Object.keys(ROOM),has=id=>!!levels[id],busy={};
-const skin=id=>{const on=wears[id],at=ROOM[id].skin;if (!on || !at) return [];const [p,f]=[at[0] && on.paper && w.E.tile('d_' + on.paper),at[1] && on.floor && w.E.tile('d_' + on.floor,true)];return [...(p ? [[M[at[0]],p]] :[]),...(f ? [[M[at[1]],f],[M.TILE,f]] :[])];};
-const art=(id,l)=>{const r=ROOM[id],n=r.more && l > 1 ? r.more :r.art;return w.E.SPR[n] && w.E.on(n) ? [n,r.more ? Math.max(0,l - 2) :l - 1] :r.more ? [r.art,0] :null;};
+const skin=id=>{const on=wears[id],at=ROOM[id].skin;if(!on||!at)return[];const[p,f]=[at[0]&&on.paper&&w.E.tile('d_' + on.paper),at[1]&&on.floor&&w.E.tile('d_' + on.floor,true)];return[...(p?[[M[at[0]],p]]:[]),...(f?[[M[at[1]],f],[M.TILE,f]]:[])];};
+const art=(id,l)=>{const r=ROOM[id],n=r.more&&l>1?r.more:r.art;return w.E.SPR[n]&&w.E.on(n)?[n,r.more?Math.max(0,l - 2):l - 1]:r.more?[r.art,0]:null;};
 const DOOR=HUB[0],STREET=420,PAUSE=[DOOR,172],CHAIR={x:46,z:50},BY=[[DOOR,72],[49,72]],REST=[86,172];
 const PT={x:REST[0],z:REST[1],y:0,set:'wave',dir:0,busy:null};
-const LOOK=()=>{const cl=[45,56,3,51,52,44,7,50,19,28],a=pick(cl);return [[45,a],[56,pick([56,47,9,14,20,43].filter(c=>c !== a))],[47,pick([47,9,5,49,41,21,48])],[46,pick([46,46,54,55])]];},SCRUB=c=>[[45,c],[56,c],[47,pick([47,9,5,41])],[46,pick([46,54,55])]];
+const LOOK=()=>{const cl=[45,56,3,51,52,44,7,50,19,28],a=pick(cl);return[[45,a],[56,pick([56,47,9,14,20,43].filter(c=>c!==a))],[47,pick([47,9,5,49,41,21,48])],[46,pick([46,46,54,55])]];},SCRUB=c=>[[45,c],[56,c],[47,pick([47,9,5,41])],[46,pick([46,54,55])]];
 const sofa=x=>({x,z:124,y:2,set:'sit',dir:0,by:null,to:[[x,136],[x,126]]}),stand=(x,z,dir)=>({x,z,y:0,set:'idle',dir,by:null,to:[[DOOR,z],[x,z]]}),SEATS=[sofa(19),sofa(32),sofa(45),stand(84,146,3),stand(50,180,1),stand(86,206,3)];
-const his=s=>s === SEATS[2] && known.all.some(f=>f.id === 'linwood' && f.home.room === 'wait');
+const his=s=>s===SEATS[2]&&known.all.some(f=>f.id==='linwood'&&f.home.room==='wait');
 let guests=[],put=[],held=null,popped=null,wears={};const coming=new Set();
-const off=(f,trip)=>f.dead || f.trip !== trip;
+const off=(f,trip)=>f.dead||f.trip!==trip;
 let nextArrival=0;
-async function goTo(f,...pts) {
+async function goTo(f,...pts){
 const trip=f.trip;
-for (const [x,z] of pts) for (const ax of ['x','z']) {
-const to=ax === 'x' ? x :z,a=f[ax],d=to - a,start=f.walk || 0;
-if (Math.abs(d) < .5) continue;
-const street=ax === 'z' && f.x === DOOR && Math.max(a,to) === STREET && !guests.includes(f);
-if (street && a === STREET) {
+for(const[x,z]of pts)for(const ax of['x','z']){
+const to=ax==='x'?x:z,a=f[ax],d=to - a,start=f.walk||0;
+if(Math.abs(d)<.5)continue;
+const street=ax==='z'&&f.x===DOOR&&Math.max(a,to)===STREET&&!guests.includes(f);
+if(street&&a===STREET){
 f.on=false;
-while (w.time < nextArrival) {
-await wait((nextArrival - w.time) * 1000 + 1);
-if (off(f,trip)) throw 0;
+while(w.time<nextArrival){
+await wait((nextArrival - w.time)*1000 + 1);
+if(off(f,trip))throw 0;
 }
 nextArrival=w.time + 2.4;
 f.on=true;
 }
-f.set='walk';f.dir=ax === 'x' ? (d > 0 ? 1 :3) :d > 0 ? 0 :2;
-const speed=street ? 32 :f.v;
-await tween(Math.abs(d) / speed * 1000,k=>{
-if (off(f,trip)) return;
+f.set='walk';f.dir=ax==='x'?(d>0?1:3):d>0?0:2;
+const speed=street?32:f.v;
+await tween(Math.abs(d)/ speed*1000,k=>{
+if(off(f,trip))return;
 f[ax]=lerp(a,to,k);
-f.walk=start + Math.abs(d) * k;
+f.walk=start + Math.abs(d)*k;
 },'lin');
-if (off(f,trip)) throw 0;
+if(off(f,trip))throw 0;
 }
 f.set='idle';
 }
-const linger=async (f,a,b)=>{const trip=f.trip;await wait(rand(a,b));if (off(f,trip)) throw 0;};
-async function call(f,id) {
-const r=ROOM[id],v=r.visit,to=way('wait',id,has);if (!to || busy[id]) return false;busy[id]=f;const at=([x,z])=>[r.x + x,r.z + z],by=visitPath(v).map(at);
-try {await goTo(f,...to,...by);if (v.by) {f.x=r.x + v.x;f.z=r.z + v.z;} f.y=v.y || 0;f.set=v.set;f.dir=v.dir;if (v.zap) {await linger(f,900,1200);zapAt=[r.x + v.zap[0],v.zap[1],r.z + v.zap[2]];zap=1;} await linger(f,...v.ms);if (v.by) {[f.x,f.z]=by.at(-1);if (v.set === 'lie') hearts(f);} f.y=0;} finally {if (busy[id] === f) busy[id]=null;}
+const linger=async(f,a,b)=>{const trip=f.trip;await wait(rand(a,b));if(off(f,trip))throw 0;};
+async function call(f,id){
+const r=ROOM[id],v=r.visit,to=way('wait',id,has);if(!to||busy[id])return false;busy[id]=f;const at=([x,z])=>[r.x + x,r.z + z],by=visitPath(v).map(at);
+try{await goTo(f,...to,...by);if(v.by){f.x=r.x + v.x;f.z=r.z + v.z;}f.y=v.y||0;f.set=v.set;f.dir=v.dir;if(v.zap){await linger(f,900,1200);zapAt=[r.x + v.zap[0],v.zap[1],r.z + v.zap[2]];zap=1;}await linger(f,...v.ms);if(v.by){[f.x,f.z]=by.at(-1);if(v.set==='lie')hearts(f);}f.y=0;}finally{if(busy[id]===f)busy[id]=null;}
 await goTo(f,...by.reverse(),...way('wait',id,has).reverse());return true;
 }
-const hearts=f=>{for (let i=0;i < 3;i++) {const p=iso(f.x,30,f.z);bit({k:8,x:p[0] + rand(-6,6),y:-p[1],vy:16,s:3,life:1.3,c:C.coral,z:400});}},quit=e=>{if (e) throw e;};
+const hearts=f=>{for(let i=0;i<3;i++){const p=iso(f.x,30,f.z);bit({k:8,x:p[0]+ rand(-6,6),y:-p[1],vy:16,s:3,life:1.3,c:C.coral,z:400});}},quit=e=>{if(e)throw e;};
 const known=people(w,{goTo,linger,has,iso,quit,hearts,timmy:PT});let named='';
-const some=ids=>{const l=ids.filter(has);return l.length ? pick(l) :null;};
-async function visit(f) {
-try {for (;;) {
-f.x=DOOR;f.z=STREET;f.y=0;f.on=true;await goTo(f,PAUSE);f.dir=3;await linger(f,900,1700);const s=SEATS.slice(0,3).find(s=>!s.by && !his(s));if (s) {s.by=f;await goTo(f,[DOOR,136],...s.to);Object.assign(f,{z:s.z,y:s.y,set:s.set,dir:s.dir});await linger(f,3500,9000);f.y=0;f.z=126;s.by=null;await goTo(f,[s.x,136],[DOOR,136]);} else await goTo(f,[DOOR,136]);
-if (has('xray') && Math.random() < .5) await call(f,'xray');const other=Math.random() < .6 && some(['hygiene','op2']);
-if (!other || !await call(f,other)) {while (PT.busy || PT.next) {if (PT.next || guests.includes(PT.busy) || busy.op && busy.op !== f) throw 1;busy.op=f;await goTo(f,[DOOR,90]);f.dir=2;await linger(f,1500,2500);} busy.op=null;PT.busy=f;await goTo(f,...BY);f.x=CHAIR.x;f.z=CHAIR.z;f.y=3;f.set='lie';f.dir=0;for (let k=rand(7,11) * 4;k > 0 && !PT.next;k--) await linger(f,250,250);f.y=0;[f.x,f.z]=BY[1];f.set='idle';hearts(f);PT.busy=null;await linger(f,500,700);await goTo(f,BY[0],[DOOR,136]);}
-const after=Math.random() < .8 && some(['pharmacy','library','kids','terrarium','garden']);if (after) await call(f,after);await goTo(f,[DOOR,STREET]);f.on=false;await linger(f,800,4000);
-}} catch (e) {if (e === 1) {if (busy.op === f) busy.op=null;await goTo(f,[DOOR,f.z],[DOOR,STREET]).catch(quit);f.on=false;if (!f.dead) later(()=>{if (!f.dead) visit(f);},9000);} else quit(e);}}
-async function timmyWorks() {try {for (;;) {if (PT.busy && PT.busy.set === 'lie') {await goTo(PT,[DOOR,REST[1]],[DOOR,78],[32,78],[32,69]);PT.set='work';PT.dir=2;while (PT.busy) {await linger(PT,300,400);if (Math.random() < .3) {const p=iso(27,26,52);bit({k:2,x:p[0],y:-p[1],s:4,s1:.5,life:.5,c:C.spark[0],add:true,z:400});}} PT.set='wave';PT.dir=0;await linger(PT,900,1100);await goTo(PT,[32,78],[DOOR,78],[DOOR,REST[1]],REST);PT.set='wave';PT.dir=0;} await linger(PT,400,600);if (PT.set === 'idle' && Math.random() < .2) PT.set='wave';else if (PT.set === 'wave' && Math.random() < .4) PT.set='idle';}} catch (e) {if (e) throw e;}}
+const some=ids=>{const l=ids.filter(has);return l.length?pick(l):null;};
+async function visit(f){
+try{for(;;){
+f.x=DOOR;f.z=STREET;f.y=0;f.on=true;await goTo(f,PAUSE);f.dir=3;await linger(f,900,1700);const s=SEATS.slice(0,3).find(s=>!s.by&&!his(s));if(s){s.by=f;await goTo(f,[DOOR,136],...s.to);Object.assign(f,{z:s.z,y:s.y,set:s.set,dir:s.dir});await linger(f,3500,9000);f.y=0;f.z=126;s.by=null;await goTo(f,[s.x,136],[DOOR,136]);}else await goTo(f,[DOOR,136]);
+if(has('xray')&&Math.random()<.5)await call(f,'xray');const other=Math.random()<.6&&some(['hygiene','op2']);
+if(!other||!await call(f,other)){while(PT.busy||PT.next){if(PT.next||guests.includes(PT.busy)||busy.op&&busy.op!==f)throw 1;busy.op=f;await goTo(f,[DOOR,90]);f.dir=2;await linger(f,1500,2500);}busy.op=null;PT.busy=f;await goTo(f,...BY);f.x=CHAIR.x;f.z=CHAIR.z;f.y=3;f.set='lie';f.dir=0;for(let k=rand(7,11)*4;k>0&&!PT.next;k--)await linger(f,250,250);f.y=0;[f.x,f.z]=BY[1];f.set='idle';hearts(f);PT.busy=null;await linger(f,500,700);await goTo(f,BY[0],[DOOR,136]);}
+const after=Math.random()<.8&&some(['pharmacy','library','kids','terrarium','garden']);if(after)await call(f,after);await goTo(f,[DOOR,STREET]);f.on=false;await linger(f,800,4000);
+}}catch(e){if(e===1){if(busy.op===f)busy.op=null;await goTo(f,[DOOR,f.z],[DOOR,STREET]).catch(quit);f.on=false;if(!f.dead)later(()=>{if(!f.dead)visit(f);},9000);}else quit(e);}}
+async function timmyWorks(){try{for(;;){if(PT.busy&&PT.busy.set==='lie'){await goTo(PT,[DOOR,REST[1]],[DOOR,78],[32,78],[32,69]);PT.set='work';PT.dir=2;while(PT.busy){await linger(PT,300,400);if(Math.random()<.3){const p=iso(27,26,52);bit({k:2,x:p[0],y:-p[1],s:4,s1:.5,life:.5,c:C.spark[0],add:true,z:400});}}PT.set='wave';PT.dir=0;await linger(PT,900,1100);await goTo(PT,[32,78],[DOOR,78],[DOOR,REST[1]],REST);PT.set='wave';PT.dir=0;}await linger(PT,400,600);if(PT.set==='idle'&&Math.random()<.2)PT.set='wave';else if(PT.set==='wave'&&Math.random()<.4)PT.set='idle';}}catch(e){if(e)throw e;}}
 const inChair=f=>Object.assign(f,{...CHAIR,y:3,set:'lie',dir:0,on:true}),onSofa=(f,s)=>{s.by=f;f.seat=s;Object.assign(f,{x:s.x,z:s.z,y:s.y,set:s.set,dir:s.dir,on:true});};
-const seatFor=()=>SEATS.find(s=>!his(s) && (!s.by || !guests.includes(s.by)));
-const up=f=>{if (f.seat) {if (f.seat.by === f) f.seat.by=null;const s=f.seat;f.seat=null;f.y=0;if (s.set === 'sit') f.z=126;return [...s.to.slice(0,-1).reverse(),[DOOR,136]];} return [[DOOR,f.z],[DOOR,136]];};
-function setGuests(list,chair,now) {
-const want=[...(chair ? [chair] :[]),...list];guests=guests.filter(g=>{if (want.some(x=>x.id === g.id) || g.going) return true;up(g);g.dead=true;if (PT.busy === g) PT.busy=null;return false;});
+const seatFor=()=>SEATS.find(s=>!his(s)&&(!s.by||!guests.includes(s.by)));
+const up=f=>{if(f.seat){if(f.seat.by===f)f.seat.by=null;const s=f.seat;f.seat=null;f.y=0;if(s.set==='sit')f.z=126;return[...s.to.slice(0,-1).reverse(),[DOOR,136]];}return[[DOOR,f.z],[DOOR,136]];};
+function setGuests(list,chair,now){
+const want=[...(chair?[chair]:[]),...list];guests=guests.filter(g=>{if(want.some(x=>x.id===g.id)||g.going)return true;up(g);g.dead=true;if(PT.busy===g)PT.busy=null;return false;});
 want.forEach((x,i)=>{
-let g=guests.find(g=>g.id === x.id && !g.going);if (g) return;g={...x,v:34,x:DOOR,z:STREET,y:0,set:'idle',dir:0,on:false,p:i * 2};guests.push(g);
-if (chair && x.id === chair.id) {evict();PT.busy=g;inChair(g);return;}
-const s=seatFor();if (s && s.by) {s.by.dead=true;s.by.on=false;s.by=null;} if (now && s) onSofa(g,s);else later(()=>{if (!g.dead && !g.called) comeIn(g).catch(quit);},i * 900 / w.pace);
+let g=guests.find(g=>g.id===x.id&&!g.going);if(g)return;g={...x,v:34,x:DOOR,z:STREET,y:0,set:'idle',dir:0,on:false,p:i*2};guests.push(g);
+if(chair&&x.id===chair.id){evict();PT.busy=g;inChair(g);return;}
+const s=seatFor();if(s&&s.by){s.by.dead=true;s.by.on=false;s.by=null;}if(now&&s)onSofa(g,s);else later(()=>{if(!g.dead&&!g.called)comeIn(g).catch(quit);},i*900 / w.pace);
 });
 }
-async function comeIn(g) {g.trip={};g.on=true;await goTo(g,PAUSE,[DOOR,136]);const s=seatFor();if (!s) {g.dir=0;return;} if (s.by) {s.by.dead=true;s.by.on=false;} s.by=g;g.seat=s;await goTo(g,...s.to);if (!g.called) onSofa(g,s);}
-function evict() {const b=PT.busy;if (b && !guests.includes(b)) {b.dead=true;b.on=false;} if (b) PT.busy=null;}
-async function seat(id) {
-const g=guests.find(g=>g.id === id && !g.going);if (!g) return;const c=iso(46,14,58);V.tx=c[0];V.ty=c[1];V.close=1.5;if (g.set === 'lie') return;g.called=true;g.trip={};PT.next=g;
-try {if (!g.on) {g.on=true;g.x=DOOR;g.z=212;} await goTo(g,...up(g));while (PT.busy) await linger(g,200,200);PT.busy=g;await goTo(g,...BY);inChair(g);} catch (e) {quit(e);} finally {if (PT.next === g) PT.next=null;}
+async function comeIn(g){g.trip={};g.on=true;await goTo(g,PAUSE,[DOOR,136]);const s=seatFor();if(!s){g.dir=0;return;}if(s.by){s.by.dead=true;s.by.on=false;}s.by=g;g.seat=s;await goTo(g,...s.to);if(!g.called)onSofa(g,s);}
+function evict(){const b=PT.busy;if(b&&!guests.includes(b)){b.dead=true;b.on=false;}if(b)PT.busy=null;}
+async function seat(id){
+const g=guests.find(g=>g.id===id&&!g.going);if(!g)return;if(PT.busy&&PT.busy.id==='pocket')unseat('pocket');
+const c=iso(46,14,58);V.tx=c[0];V.ty=c[1];V.close=1.5;if(g.set==='lie')return;g.called=true;g.trip={};PT.next=g;
+try{if(!g.on){g.on=true;g.x=DOOR;g.z=212;}await goTo(g,...up(g));while(PT.busy)await linger(g,200,200);PT.busy=g;await goTo(g,...BY);inChair(g);}catch(e){quit(e);}finally{if(PT.next===g)PT.next=null;}
 }
-async function unseat(id) {
-const g=guests.find(g=>g.id === id && !g.going);V.close=0;home();if (!g) return;g.trip={};PT.next=null;if (g.set === 'lie') {[g.x,g.z]=BY[1];g.y=0;} if (PT.busy === g) PT.busy=null;
-try {await goTo(g,[DOOR,g.z],[DOOR,136]);g.called=false;const s=seatFor();if (!s) return;if (s.by) {s.by.dead=true;s.by.on=false;} s.by=g;g.seat=s;await goTo(g,...s.to);onSofa(g,s);} catch (e) {quit(e);}
+async function unseat(id){
+const g=guests.find(g=>g.id===id&&!g.going);V.close=0;home();if(!g)return;g.trip={};PT.next=null;if(g.set==='lie'){[g.x,g.z]=BY[1];g.y=0;}if(PT.busy===g)PT.busy=null;
+try{await goTo(g,[DOOR,g.z],[DOOR,136]);g.called=false;const s=seatFor();if(!s)return;if(s.by){s.by.dead=true;s.by.on=false;}s.by=g;g.seat=s;await goTo(g,...s.to);onSofa(g,s);}catch(e){quit(e);}
 }
-async function out(id,{gift=null,glad=false}={}) {
-const g=guests.find(g=>g.id === id && !g.going);V.close=0;home();if (gift) coming.add(gift);if (!g) {if (gift) leave(gift);return;} g.going=g.called=true;g.trip={};PT.next=null;up(g);
-try {Object.assign(g,{x:BY[1][0],z:BY[1][1],y:0,set:'idle',on:true});if (glad) hearts(g);if (PT.busy === g) PT.busy=null;await linger(g,500,600);await goTo(g,BY[0],[DOOR,150]);if (gift) {g.dir=3;leave(gift);await linger(g,700,800);} await goTo(g,[DOOR,STREET]);} catch (e) {quit(e);} finally {guests=guests.filter(x=>x !== g);coming.delete(gift);}
+async function out(id,{gift=null,glad=false}={}){
+const g=guests.find(g=>g.id===id&&!g.going);V.close=0;home();if(gift)coming.add(gift);if(!g){if(gift)leave(gift);return;}g.going=g.called=true;g.trip={};PT.next=null;up(g);
+try{Object.assign(g,{x:BY[1][0],z:BY[1][1],y:0,set:'idle',on:true});if(glad)hearts(g);if(PT.busy===g)PT.busy=null;await linger(g,500,600);await goTo(g,BY[0],[DOOR,150]);if(gift){g.dir=3;leave(gift);await linger(g,700,800);}await goTo(g,[DOOR,STREET]);}catch(e){quit(e);}finally{guests=guests.filter(x=>x!==g);coming.delete(gift);}
 }
-function leave(id) {if (!coming.delete(id)) return;land(id);const t=put.find(t=>t.id === id);if (!t) return;const p=iso(...t.at);ring(p[0],-p[1] + 6,C.gold,34,.5,600);burst(p[0],-p[1] + 6,14,{k:2,c:C.spark,v:60,up:30,g:90,s:4,s1:.5,life:.7,add:true,floor:null,z:600});w.sfx('set');}
+function leave(id){if(!coming.delete(id))return;land(id);const t=put.find(t=>t.id===id);if(!t)return;const p=iso(...t.at);ring(p[0],-p[1]+ 6,C.gold,34,.5,600);burst(p[0],-p[1]+ 6,14,{k:2,c:C.spark,v:60,up:30,g:90,s:4,s1:.5,life:.7,add:true,floor:null,z:600});w.sfx('set');}
 const land=id=>{popped={id,t:w.time};};
-function crowd() {nextArrival=0;known.set(who);for (const f of folks) f.dead=true;for (const k in busy) busy[k]=null;SEATS.forEach(s=>{if (!guests.includes(s.by)) s.by=null;});folks=[];if (!guests.includes(PT.busy)) PT.busy=null;const n=alone ? 0 :2 + Math.min(7,IDS.filter(id=>!ROOM[id].more && has(id)).length);for (let i=0;i < n;i++) {const f={n:'folk' + i % 3,look:LOOK(),v:rand(28,36),x:DOOR,z:STREET,y:0,set:'idle',dir:0,on:false,p:rand(0,6)};folks.push(f);later(()=>{if (!f.dead) visit(f);},i * 2300 / w.pace);}
-for (const id of IDS) for (const [n,x,z,set,dir,c] of has(id) && !known.posted(id) && ROOM[id].staff || []) folks.push({n,look:c ? SCRUB(c) :LOOK(),x:ROOM[id].x + x,z:ROOM[id].z + z,y:0,set,dir,on:true,room:id,p:rand(0,6),v:26});}
-const HOMES=[[45,33],[14,70],[91,36],[92,69],[55,55],[98,101]],tint=id=>{const m=looks.of(id).map;return !m || m[0][0] === M.SLIME ? m :[[M.SLIME,m[0][1]],[M.BELLY,74],[M.SPOT,9]];};
+function crowd(){nextArrival=0;known.set(who);for(const f of folks)f.dead=true;for(const k in busy)busy[k]=null;SEATS.forEach(s=>{if(!guests.includes(s.by))s.by=null;});folks=[];if(!guests.includes(PT.busy))PT.busy=null;const n=alone?0:2 + Math.min(7,IDS.filter(id=>!ROOM[id].more&&has(id)).length);for(let i=0;i<n;i++){const f={n:'folk' + i % 3,look:LOOK(),v:rand(28,36),x:DOOR,z:STREET,y:0,set:'idle',dir:0,on:false,p:rand(0,6)};folks.push(f);later(()=>{if(!f.dead)visit(f);},i*2300 / w.pace);}
+for(const id of IDS)for(const[n,x,z,set,dir,c]of has(id)&&!known.posted(id)&&ROOM[id].staff||[])folks.push({n,look:c?SCRUB(c):LOOK(),x:ROOM[id].x + x,z:ROOM[id].z + z,y:0,set,dir,on:true,room:id,p:rand(0,6),v:26});}
+const HOMES=[[45,33],[14,70],[91,36],[92,69],[55,55],[98,101]],tint=id=>{const m=looks.of(id).map;return !m||m[0][0]===M.SLIME?m:[[M.SLIME,m[0][1]],[M.BELLY,74],[M.SPOT,9]];};
 const PLANK=['#8a5a3c','#6b4430','#a87848'].map(hex);
 const FR={walk:['walkF','walkB'],idle:['idleF','idleB'],sit:['sit','sit'],work:['workF','workB'],lie:['lie','lie'],wave:['wave','wave']};
-function drawPractice(dt,cast) {
-const P=(x,y,z)=>{const p=iso(x,y,z);return [V.ax - V.x + p[0] + V.jx,V.ay + V.y + p[1] + V.jy,p[2]];},fk=()=>1 + .14 * Math.sin(w.time * 11) * Math.sin(w.time * 7.3) + .05 * Math.sin(w.time * 23);zap=Math.max(0,zap - dt * 2.2);
-const sky=Y.look(),{s}=sky,warmth=1 - .84 * sky.light,cold=s.name !== 'summer',glass=sky.light < .3 ? null :[[M.BLUEG,sky.gold > .45 ? 98 :97]],green=Y.greens(),shade=-.05 * sky.light,on=n=>w.E.on(n),put=(n,x,y,z,f=0,o)=>{const q=P(x,y,z);w.E.spr(n,f,q[0],q[1],q[2],o);};
-Y.draw(P,dt,IDS.some(id=>!ROOM[id].more && (has(id) || rising && rising.id === id)));
-const lamps=[],soft=warmth / (1 + .04 * IDS.filter(has).length);
-for (const id of IDS) {
-const r=ROOM[id],up=rising && rising.id === id ? rising :null,a=has(id) || up ? art(id,up ? up.to :levels[id]) :null,p=P(r.x,0,r.z),pic=(n,f,o,z=0)=>w.E.spr(n,f,p[0],p[1],p[2] + z,o);if (p[0] < -95 || p[0] > w.E.vw + 95 || p[1] < -110 || p[1] > w.E.vh + 90) continue;
-const off=wrecked[id];if (off) {off.forEach(k=>k < 9 && pic('wreck',(id === 'op' ? 0 :5) + k,{bias:k * .001,map:green}));if (off[0] === 0) continue;}
-if (!a || up && up.from === 0 && up.k < 1) pic('plot',(r.cell[0] + r.cell[1] * 2) % 4,{map:green,flash:up ? up.dust :0},-3);if (!a) continue;
-if (up && up.from && up.k < 1) {const was=art(id,up.from);if (was) pic(...was,{map:glass,flash:up.flash,bias:shade},-1);}
-const on=[...skin(id),...(glass || [])];pic(...a,up ? {show:up.k,flash:up.flash,free:true,map:on,bias:shade} :{map:id === 'garden' ? green :on,bias:shade});const k=up ? (up.from ? 1 :up.k * up.k) :1,l=up ? up.to :levels[id];
-if (!off || !off.includes(9)) r.lamps.forEach((b,i)=>{if (b[8] && !cold || (b[7] || 1) > l) return;const q=P(r.x + b[0],b[1],r.z + b[2]);lamps.push([i,q[0],q[1],q[2],b[3],b[4] * k * soft * (b[8] ? fk() :1),b[5],b[6] * k * warmth]);});
+function drawPractice(dt,cast){
+const P=(x,y,z)=>{const p=iso(x,y,z);return[V.ax - V.x + p[0]+ V.jx,V.ay + V.y + p[1]+ V.jy,p[2]];},fk=()=>1 + .14*Math.sin(w.time*11)*Math.sin(w.time*7.3)+ .05*Math.sin(w.time*23);zap=Math.max(0,zap - dt*2.2);
+const sky=Y.look(),{s}=sky,warmth=1 - .84*sky.light,cold=s.name!=='summer',glass=sky.light<.3?null:[[M.BLUEG,sky.gold>.45?98:97]],green=Y.greens(),shade=-.05*sky.light,on=n=>w.E.on(n),put=(n,x,y,z,f=0,o)=>{const q=P(x,y,z);w.E.spr(n,f,q[0],q[1],q[2],o);};
+Y.draw(P,dt,IDS.some(id=>!ROOM[id].more&&(has(id)||rising&&rising.id===id)),who.town);
+const lamps=[],soft=warmth /(1 + .04*IDS.filter(has).length);
+for(const id of IDS){
+const r=ROOM[id],up=rising&&rising.id===id?rising:null,a=has(id)||up?art(id,up?up.to:levels[id]):null,p=P(r.x,0,r.z),pic=(n,f,o,z=0)=>w.E.spr(n,f,p[0],p[1],p[2]+ z,o);if(p[0]<-95||p[0]>w.E.vw + 95||p[1]<-110||p[1]>w.E.vh + 90)continue;
+const off=wrecked[id];if(off){off.forEach(k=>k<9&&pic('wreck',(id==='op'?0:5)+ k,{bias:k*.001,map:green}));if(off[0]===0)continue;}
+if(!a||up&&up.from===0&&up.k<1)pic('plot',(r.cell[0]+ r.cell[1]*2)% 4,{map:green,flash:up?up.dust:0},-3);if(!a)continue;
+if(up&&up.from&&up.k<1){const was=art(id,up.from);if(was)pic(...was,{map:glass,flash:up.flash,bias:shade},-1);}
+const on=[...skin(id),...(glass||[])];pic(...a,up?{show:up.k,flash:up.flash,free:true,map:on,bias:shade}:{map:id==='garden'?green:on,bias:shade});const k=up?(up.from?1:up.k*up.k):1,l=up?up.to:levels[id];
+if(!off||!off.includes(9))r.lamps.forEach((b,i)=>{if(b[8]&&!cold||(b[7]||1)>l)return;const q=P(r.x + b[0],b[1],r.z + b[2]);lamps.push([i,q[0],q[1],q[2],b[3],b[4]*k*soft*(b[8]?fk():1),b[5],b[6]*k*warmth]);});
 }
-for (const t of placed()) {const b=THINGS[t.kind].lamp;if (!b) continue;const [x,y,z]=t.at,s=t.spot.side,q=P(x + (s === 'l' ? 4 :0),y + b[0],z + (s === 'b' ? 4 :0));lamps.push([9,q[0],q[1],q[2],b[1],b[2] * soft,b[3],b[4] * warmth]);}
-lamps.sort((a,b)=>a[0] - b[0]).forEach(l=>w.E.light(...l.slice(1)));
+for(const t of placed()){const b=THINGS[t.kind].lamp;if(!b)continue;const[x,y,z]=t.at,s=t.spot.side,q=P(x +(s==='l'?4:0),y + b[0],z +(s==='b'?4:0));lamps.push([9,q[0],q[1],q[2],b[1],b[2]*soft,b[3],b[4]*warmth]);}
+lamps.sort((a,b)=>a[0]- b[0]).forEach(l=>w.E.light(...l.slice(1)));
 indoors(put,on,s,sky,cast);
-if (zap > 0) {const q=P(...zapAt);w.E.light(q[0],q[1],q[2],90,zap,C.cool,zap * .5);}
-const traffic=cast ? [] :[...folks,...known.all,...guests,PT].filter(f=>f.on || f === PT);
+if(zap>0){const q=P(...zapAt);w.E.light(q[0],q[1],q[2],90,zap,C.cool,zap*.5);}
+const traffic=cast?[]:[...folks,...known.all,...guests,PT].filter(f=>f.on||f===PT);
 const draw=(n,f,look,k)=>{
-if (!cast && f.set === 'walk') {
-const axis=f.dir % 2 ? 'z' :'x';
+if(!cast&&f.set==='walk'){
+const axis=f.dir % 2?'z':'x';
 let step=0;
-for (const g of traffic) {
-if (g === f || g.set === 'lie' || g.set === 'sit' || g[axis] !== f[axis]) continue;
-step=Math.max(step,5 - Math.hypot(g.x - f.x,g.z - f.z) / 4);
+for(const g of traffic){
+if(g===f||g.set==='lie'||g.set==='sit'||g[axis]!==f[axis])continue;
+step=Math.max(step,5 - Math.hypot(g.x - f.x,g.z - f.z)/ 4);
 }
-if (step) f={...f,[axis]:f[axis] + (f.dir < 2 ? step :-step)};
+if(step)f={...f,[axis]:f[axis]+(f.dir<2?step:-step)};
 }
-if (!w.E.SPR[n]) n='folk0';const out=f.z > SIZE * 2 && (f.x < SIZE || f.z >= SIZE * 3) && !f.room && n !== 'tims';if (out && (f.set === 'walk' || f.set === 'idle')) n=Y.dressed(n);const back=f.dir > 1,a=w.E.SPR[n].a[FR[f.wave > w.time && f.set !== 'walk' && f.set !== 'sit' ? 'wave' :f.set][back ? 1 :0]] || w.E.SPR[n].a.idleF,fps=f.set === 'walk' ? 9 :f.set === 'work' ? 5 :f.set === 'wave' ? 6 :1.4,g=out ? Y.ground(f.z) :{y:0,near:0},q=P(f.x,f.y + g.y,f.z),fr=a[0] + Math.floor(f.set === 'walk' && f.walk != null ? f.walk * .3 :(w.time + (f.p || 0)) * fps) % a[1];w.E.spr(n,fr,q[0],q[1],q[2] + g.near + 1.5,{sx:f.dir % 2 && f.set !== 'lie' ? -1 :1,map:look,bias:.06,flash:k});if (out) Y.brolly((n,x,z,i,o,y)=>put(n,x,y,z,i,o),f,g.y);if (f.set !== 'lie' && f.set !== 'sit') {const s=P(f.x,g.y,f.z);feet.push([f.room ? 1 :0,s[0],s[1],s[2] + g.near]);}},feet=[];
-if (cast) cast.folk.forEach(f=>draw(f.n,f,f.look,0));else {for (const f of folks) if (f.on && (!f.room || !wrecked[f.room] && !(rising && rising.id === f.room)) && (f.n[0] !== 'k' || on(f.n))) draw(f.n,f,f.look,0);for (const f of known.all) if (f.on && !wrecked[f.home.room] && !(rising && rising.id === f.home.room) && (f.n[0] !== 'k' || on(f.n))) draw(f.n,f,f.look,0);for (const g of guests) if (g.on) draw(g.n,g,g.look,0);draw('tims',PT,null,0);} feet.sort((a,b)=>a[0] - b[0]).forEach(f=>w.E.shadow(f[1],f[2],f[3],8));
-if (has('terrarium') && !(rising && rising.id === 'terrarium')) friends.slice(0,levels.terrarium * 2).forEach((id,i)=>{const [x,z]=HOMES[i],h=calm ? 0 :Math.max(0,Math.sin(w.time * 3.1 + i * 2.2)) ** 3 * (Math.sin(w.time * .9 + i * 1.7) > 0 ? 5 :0);put(looks.pal(id),ROOM.terrarium.x + x,h,ROOM.terrarium.z + z,h > 1 ? 2 :Math.floor(w.time * 1.8 + i) % 2,{sx:i % 2 ? .65 :-.65,sy:.65,map:looks.of(id).map,bias:.05});});
+if(!w.E.SPR[n])n='folk0';const out=f.z>SIZE*2&&(f.x<SIZE||f.z>=SIZE*3)&&!f.room&&n!=='tims';if(out&&(f.set==='walk'||f.set==='idle'))n=Y.dressed(n);const back=f.dir>1,a=w.E.SPR[n].a[FR[f.wave>w.time&&f.set!=='walk'&&f.set!=='sit'?'wave':f.set][back?1:0]]||w.E.SPR[n].a.idleF,fps=f.set==='walk'?9:f.set==='work'?5:f.set==='wave'?6:1.4,g=out?Y.ground(f.z):{y:0,near:0},q=P(f.x,f.y + g.y,f.z),fr=a[0]+ Math.floor(f.set==='walk'&&f.walk!=null?f.walk*.3:(w.time +(f.p||0))*fps)% a[1];w.E.spr(n,fr,q[0],q[1],q[2]+ g.near + 1.5,{sx:f.dir % 2&&f.set!=='lie'?-1:1,map:look,bias:.06,flash:k});if(out)Y.brolly((n,x,z,i,o,y)=>put(n,x,y,z,i,o),f,g.y);if(f.set!=='lie'&&f.set!=='sit'){const s=P(f.x,g.y,f.z);feet.push([f.room?1:0,s[0],s[1],s[2]+ g.near]);}},feet=[];
+if(cast)cast.folk.forEach(f=>draw(f.n,f,f.look,0));else{for(const f of folks)if(f.on&&(!f.room||!wrecked[f.room]&&!(rising&&rising.id===f.room))&&(f.n[0]!=='k'||on(f.n)))draw(f.n,f,f.look,0);for(const f of known.all)if(f.on&&!wrecked[f.home.room]&&!(rising&&rising.id===f.home.room)&&(f.n[0]!=='k'||on(f.n)))draw(f.n,f,f.look,0);for(const g of guests)if(g.on)draw(g.n,g,g.look,0);draw('tims',PT,null,0);}feet.sort((a,b)=>a[0]- b[0]).forEach(f=>w.E.shadow(f[1],f[2],f[3],8));
+if(has('terrarium')&&!(rising&&rising.id==='terrarium'))friends.slice(0,levels.terrarium*2).forEach((id,i)=>{const[x,z]=HOMES[i],h=calm?0:Math.max(0,Math.sin(w.time*3.1 + i*2.2))** 3*(Math.sin(w.time*.9 + i*1.7)>0?5:0);put(looks.pal(id),ROOM.terrarium.x + x,h,ROOM.terrarium.z + z,h>1?2:Math.floor(w.time*1.8 + i)% 2,{sx:i % 2?.65:-.65,sy:.65,map:looks.of(id).map,bias:.05});});
 stood(P);
-known.sky(sky);known.drawCat(put,cast && cast.cat);if (!wrecked.wait) known.paper(put);known.notice(put);if (!cast && Math.random() < dt / 24 && known.list().includes('floss')) w.sfx('cat');
-if (cold && Math.random() < dt * 3.2) {const q=iso(3,62,170);bit({k:5,x:q[0],y:-q[1],vx:rand(3,9),vy:15,s:2.2,s1:7,life:2.4,c:hex('#aebbe0'),z:300,a:.55});}
+known.sky(sky);known.drawCat(put,cast&&cast.cat);if(!wrecked.wait)known.paper(put);known.notice(put);if(!cast&&Math.random()<dt / 24&&known.list().includes('floss'))w.sfx('cat');
+if(cold&&Math.random()<dt*3.2){const q=iso(3,62,170);bit({k:5,x:q[0],y:-q[1],vx:rand(3,9),vy:15,s:2.2,s1:7,life:2.4,c:hex('#aebbe0'),z:300,a:.55});}
 Y.weather(dt,P);
 drawBits(b=>V.ax - V.x + b.x + V.jx,b=>V.ay + V.y - b.y + V.jy);const m=reach();
-return Y.light([V.ax - V.x + Math.max(0,m.x - 20) + V.jx,V.ay + V.y + Math.max(92,m.y - 10) + V.jy],480 + Math.max(0,m.w - 238) * .3);
+return Y.light([V.ax - V.x + Math.max(0,m.x - 20)+ V.jx,V.ay + V.y + Math.max(92,m.y - 10)+ V.jy],480 + Math.max(0,m.w - 238)*.3);
 }
-const placed=()=>put.filter(t=>!(coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room));
-function frame(kind,side,turn) {
-const t=THINGS[kind],[n,a]=t.art,s=w.E.SPR[n];if (!s || !w.E.on(n)) return null;const f=(a ? s.a[a][0] :0) + (t.back && turn > 1 ? t.back :0) + (t.move && !calm ? Math.floor(w.time * t.move[1]) % t.move[0] :0);
-return [n,f,side === 'b' || side !== 'l' && turn % 2 ? -1 :1,(side === 'l' || side === 'b') && turn ? (turn === 1 ? .1 :-.1) :0];
+const placed=()=>put.filter(t=>!(coming.has(t.id)||held&&held.id===t.id||wrecked[t.spot.room]||rising&&rising.id===t.spot.room));
+function frame(kind,side,turn){
+const t=THINGS[kind],[n,a]=t.art,s=w.E.SPR[n];if(!s||!w.E.on(n))return null;const f=(a?s.a[a][0]:0)+(t.back&&turn>1?t.back:0)+(t.clock&&!who.ticks?1:t.move&&!calm?Math.floor(w.time*t.move[1])% t.move[0]:0);
+return[n,f,side==='b'||side!=='l'&&turn % 2?-1:1,(side==='l'||side==='b')&&turn?(turn===1?.1:-.1):0];
 }
-function thing(P,{kind,side,turn,at,metal},lift,z,o) {const f=frame(kind,side,turn);if (!f) return null;const q=P(...at),wall=side === 'l' || side === 'b';w.E.spr(f[0],f[1],q[0],q[1] - lift,q[2] + z,{map:THINGS[kind].pal ? tint(THINGS[kind].pal) :metal || null,bias:wall ? -.06 :.08,sx:f[2],rot:f[3],...o});if (THINGS[kind].clock) hands(q[0],q[1] - lift,q[2] + z,side === 'b' ? 1 :-1);return q;}
-function hands(x,y,z,to) {
-const d=new Date(),m=d.getMinutes() / 60;for (const [turn,long] of [[(d.getHours() + m) / 12,1.7],[m,2.8]]) for (let r=0;r <= long;r += .5) {const u=Math.sin(turn * PI * 2) * r * 1.4;w.E.fx(0,x - to * 3 + u,y - 6.6 + u * to / 2 - Math.cos(turn * PI * 2) * r * .87,z + 11,.5,.5,0,0,[.16,.08,.22],1,false);}
+function thing(P,{kind,side,turn,at,metal},lift,z,o){const f=frame(kind,side,turn);if(!f)return null;const q=P(...at),wall=side==='l'||side==='b';w.E.spr(f[0],f[1],q[0],q[1]- lift,q[2]+ z,{map:THINGS[kind].pal?tint(THINGS[kind].pal):metal||null,bias:wall?-.06:.08,sx:f[2],rot:f[3],...o});if(THINGS[kind].clock)hands(q[0],q[1]- lift,q[2]+ z,side==='b'?1:-1);return q;}
+function hands(x,y,z,to){
+const d=new Date(),m=who.ticks?d.getMinutes()/ 60:1 / 6;for(const[turn,long]of[[((who.ticks?d.getHours():4)+ m)/ 12,1.7],[m,2.8]])for(let r=0;r<=long;r += .5){const u=Math.sin(turn*PI*2)*r*1.4;w.E.fx(0,x - to*3 + u,y - 6.6 + u*to / 2 - Math.cos(turn*PI*2)*r*.87,z + 11,.5,.5,0,0,[.16,.08,.22],1,false);}
 }
-function stood(P) {
-for (const t of placed()) {const fresh=popped && popped.id === t.id ? Math.max(0,1 - (w.time - popped.t) * 1.4) :0;thing(P,{...t,side:t.spot.side,turn:t.spot.turn,at:t.at},calm ? 0 :Math.round(Math.sin(fresh * PI) * 5),t.spot.side === 'r' ? .7 :1.4,{flash:fresh * .7});}
-if (!held) return;const flat=held.side === 'f' || held.side === 'r';
-for (const d of held.dots) {const far=Math.hypot(d[0] - held.at[0],d[1] - held.at[1],d[2] - held.at[2]);if (far > 58 || far < 3) continue;const q=P(...d),up=flat ? 0 :5;const x=Math.round(q[0]),y=Math.round(q[1] - up),a=1 - far / 62;w.E.fx(0,x,y,q[2] + 12,2,1,0,0,[.14,.08,.2],.62 * a,false);w.E.fx(0,x,y,q[2] + 12.5,1,up ? 1 :.5,0,0,[1,.95,.7],a,false);}
-const q=thing(P,held,flat ? 4 :0,60,{flash:calm ? .22 :.2 + .14 * Math.sin(w.time * 5)});if (q && flat) w.E.shadow(q[0],q[1],q[2],7);
+function stood(P){
+for(const t of placed()){const fresh=popped&&popped.id===t.id?Math.max(0,1 -(w.time - popped.t)*1.4):0;thing(P,{...t,side:t.spot.side,turn:t.spot.turn,at:t.at},calm?0:Math.round(Math.sin(fresh*PI)*5),t.spot.side==='r'?.7:1.4,{flash:fresh*.7});}
+if(!held)return;const flat=held.side==='f'||held.side==='r';
+for(const d of held.dots){const far=Math.hypot(d[0]- held.at[0],d[1]- held.at[1],d[2]- held.at[2]);if(far>58||far<3)continue;const q=P(...d),up=flat?0:5;const x=Math.round(q[0]),y=Math.round(q[1]- up),a=1 - far / 62;w.E.fx(0,x,y,q[2]+ 12,2,1,0,0,[.14,.08,.2],.62*a,false);w.E.fx(0,x,y,q[2]+ 12.5,1,up?1:.5,0,0,[1,.95,.7],a,false);}
+const q=thing(P,held,flat?4:0,60,{flash:calm?.22:.2 + .14*Math.sin(w.time*5)});if(q&&flat)w.E.shadow(q[0],q[1],q[2],7);
 }
-function indoors(put,on,s,sky,cast) {
-if (wrecked.wait) return;const t=w.time,has=(n,x,y,z,f,o)=>{if (on(n)) put(n,x,y,z,f,o);};if (s.name !== 'summer') has('fire',0,0,170,Math.floor(t * 8) % 6);if (s.name === 'winter' && s.day < 37) has('socks',0,0,170);
+function indoors(put,on,s,sky,cast){
+if(wrecked.wait)return;const t=w.time,has=(n,x,y,z,f,o)=>{if(on(n))put(n,x,y,z,f,o);};if(s.name!=='summer')has('fire',0,0,170,Math.floor(t*8)% 6);if(s.name==='winter'&&s.day<37)has('socks',0,0,170);
 has('rack',100,0,215);has('boots',88,0,214);has('stand',88,0,214);has('heater',100,0,172);
-if (!cast) {has('vase',37,15,208);has('pumpkin',37,15,208);} has('fan',100,0,172,Math.floor(t * 12) % 3);if (sky.light > .3 && sky.wet.rain < .3 && s.turned > .4) {const f=Math.floor(t * 1.2) % 3;has('sash',0,20,42,f);has('sash',0,19,205,f);}
-if (s.name === 'winter') {const f='snowcap';if (on(f) && (s.turned > .5)) {has(f,0,0,0,0);has(f,0,0,SIZE,2);has(f,0,0,0,1,{sx:-1});['steri','xray','surgery','library'].forEach((id,i)=>{if (levels[id] && !(rising && rising.id === id)) has(f,ROOM[id].x,0,0,2 + i % 2,{sx:-1});});}}
+if(!cast){has('vase',37,15,208);has('pumpkin',37,15,208);}has('fan',100,0,172,Math.floor(t*12)% 3);if(sky.light>.3&&sky.wet.rain<.3&&s.turned>.4){const f=Math.floor(t*1.2)% 3;has('sash',0,20,42,f);has('sash',0,19,205,f);}
+if(s.name==='winter'){const f='snowcap';if(on(f)&&(s.turned>.5)){has(f,0,0,0,0);has(f,0,0,SIZE,2);has(f,0,0,0,1,{sx:-1});['steri','xray','surgery','library'].forEach((id,i)=>{if(levels[id]&&!(rising&&rising.id===id))has(f,ROOM[id].x,0,0,2 + i % 2,{sx:-1});});}}
 }
-function showRooms(l,now={},still) {who=now;w.nap=now.nap || null;levels={...l};rising=null;friends=who.friends || friends;const was=named;named=[who.staff,who.regulars].join('|');if (still) {if (was !== named) crowd();return setGuests(who.waiting || [],who.chair);} coming.clear();w.clearBits();PT.dead=false;PT.next=null;guests.forEach(g=>{g.dead=true;});guests=[];setGuests(who.waiting || [],who.chair,true);crowd();home();if (!PT.going) {PT.going=true;timmyWorks();}}
-async function build(id,to,onSlam) {
-const r=ROOM[id],from=levels[id] || 0,c=iso(r.x + 56,14,r.z + 56);V.tx=c[0];V.ty=c[1];V.close=1.45;await wait(520);let q=0;const at=(x,y,z)=>{const p=iso(r.x + x,y,r.z + z);return [p[0],-p[1]];},spark=(p,n)=>burst(p[0],p[1],n,{k:2,c:C.spark,v:90,up:40,g:120,s:4,s1:.5,life:.5,add:true,floor:null,z:500}),R=rising={id,from,to,k:0,flash:0,dust:0};
-if (!from) for (const [x,y,z] of [[100,5,7],[7,5,100],[100,5,100],[54,9,54]]) {const p=at(x,y,z);onSlam(q++);shake(3);R.dust=.5;tween(160,k=>{R.dust=.5 * (1 - k);});puffs(p[0],p[1],9,{c:C.dust,w:14,z:500,s:4,s1:10});burst(p[0],p[1],calm ? 3 :8,{k:0,c:PLANK,v:80,up:70,g:210,s:3,s1:2,life:.8,floor:null,z:520});spark(p,4);await wait(210);}
-else for (let i=0;i < 3;i++) {const p=at(rand(20,92),rand(4,30),rand(20,92));onSlam(q++);shake(2.5);puffs(p[0],p[1],7,{c:C.snow,w:12,z:500,s:4,s1:9});spark(p,8);await wait(190);}
-tween(from ? 620 :1050,k=>{R.k=k;for (let i=0;i < (calm ? 0 :2);i++) {const p=at(rand(0,SIZE),k * 46,rand(0,SIZE));bit({k:2,x:p[0],y:p[1],vy:20,s:rand(3,6),s1:.5,life:.5,c:pick(C.spark),add:true,z:500});}},'lin');for (let i=0;i < (from ? 2 :4);i++) {onSlam(q++);shake(2.5);const p=at(rand(4,108),0,SIZE);puffs(p[0],p[1],6,{c:C.snow,w:16,z:500,s:4,s1:8});await wait(250);}
-await wait(from ? 130 :60);levels[id]=to;R.k=1;R.flash=.8;tween(320,k=>{R.flash=.8 * (1 - k);});await wait(330);if (rising === R) rising=null;onSlam(q);shake(6);w.flash=.2;w.flashC=[1,.95,.75];const m=at(56,20,56);ring(m[0],m[1],C.gold,116,.6,600);burst(m[0],m[1],46,{k:2,c:C.spark,v:150,up:70,g:110,s:6,s1:.6,life:1.1,add:true,floor:null,z:600,w:30,h:14});crowd();later(()=>{V.close=0;home();},1150 / w.pace);
+function showRooms(l,now={},still){who=now;w.nap=now.nap||null;levels={...l};rising=null;friends=who.friends||friends;const was=named;named=[who.staff,who.regulars].join('|');if(still){if(was!==named)crowd();return setGuests(who.waiting||[],who.chair);}coming.clear();w.clearBits();PT.dead=false;PT.next=null;guests.forEach(g=>{g.dead=true;});guests=[];setGuests(who.waiting||[],who.chair,true);crowd();home();if(!PT.going){PT.going=true;timmyWorks();}}
+async function build(id,to,onSlam){
+const r=ROOM[id],from=levels[id]||0,c=iso(r.x + 56,14,r.z + 56);V.tx=c[0];V.ty=c[1];V.close=1.45;await wait(520);let q=0;const at=(x,y,z)=>{const p=iso(r.x + x,y,r.z + z);return[p[0],-p[1]];},spark=(p,n)=>burst(p[0],p[1],n,{k:2,c:C.spark,v:90,up:40,g:120,s:4,s1:.5,life:.5,add:true,floor:null,z:500}),R=rising={id,from,to,k:0,flash:0,dust:0};
+if(!from)for(const[x,y,z]of[[100,5,7],[7,5,100],[100,5,100],[54,9,54]]){const p=at(x,y,z);onSlam(q++);shake(3);R.dust=.5;tween(160,k=>{R.dust=.5*(1 - k);});puffs(p[0],p[1],9,{c:C.dust,w:14,z:500,s:4,s1:10});burst(p[0],p[1],calm?3:8,{k:0,c:PLANK,v:80,up:70,g:210,s:3,s1:2,life:.8,floor:null,z:520});spark(p,4);await wait(210);}
+else for(let i=0;i<3;i++){const p=at(rand(20,92),rand(4,30),rand(20,92));onSlam(q++);shake(2.5);puffs(p[0],p[1],7,{c:C.snow,w:12,z:500,s:4,s1:9});spark(p,8);await wait(190);}
+tween(from?620:1050,k=>{R.k=k;for(let i=0;i<(calm?0:2);i++){const p=at(rand(0,SIZE),k*46,rand(0,SIZE));bit({k:2,x:p[0],y:p[1],vy:20,s:rand(3,6),s1:.5,life:.5,c:pick(C.spark),add:true,z:500});}},'lin');for(let i=0;i<(from?2:4);i++){onSlam(q++);shake(2.5);const p=at(rand(4,108),0,SIZE);puffs(p[0],p[1],6,{c:C.snow,w:16,z:500,s:4,s1:8});await wait(250);}
+await wait(from?130:60);levels[id]=to;R.k=1;R.flash=.8;tween(320,k=>{R.flash=.8*(1 - k);});await wait(330);if(rising===R)rising=null;onSlam(q);shake(6);w.flash=.2;w.flashC=[1,.95,.75];const m=at(56,20,56);ring(m[0],m[1],C.gold,116,.6,600);burst(m[0],m[1],46,{k:2,c:C.spark,v:150,up:70,g:110,s:6,s1:.6,life:1.1,add:true,floor:null,z:600,w:30,h:14});crowd();later(()=>{V.close=0;home();},1150 / w.pace);
 }
 const wreck=(l,by1)=>{wrecked={...l};alone=!!by1;},mended=at=>{const p=iso(...at);shake(4);puffs(p[0],-p[1],16,{c:C.snow,w:34,z:500,s:4,s1:12});burst(p[0],-p[1],22,{k:2,c:C.spark,v:90,up:40,g:110,s:5,s1:.5,life:.8,add:true,floor:null,z:600,w:26,h:10});};
-function reach() {let x0=0,x1=0,y0=0,y1=0;for (const id of IDS) if (has(id)) {const r=ROOM[id];x0=Math.min(x0,(r.x - r.z - SIZE) * R2);x1=Math.max(x1,(r.x + SIZE - r.z) * R2);y0=Math.min(y0,(r.x + r.z) * R2 / 2 - 41);y1=Math.max(y1,(r.x + r.z + SIZE * 2) * R2 / 2);} return {x:(x0 + x1) / 2,y:(y0 + y1) / 2,w:x1 - x0,h:y1 - y0};}
-function picture(id,l) {const a=l ? art(id,l) :['plot',0],[n,f]=a || ['plot',0],q=w.E.SPR[n].f[f];return w.E.still(n,f,{crop:[q[4] - 62,q[5] - 28,124,104],amb:.24,key:.72});}
-const spot=(x,y)=>{const a=x / R2,b=y / R2 * 2,X=(a + b) / 2,Z=(b - a) / 2;return IDS.find(id=>{const r=ROOM[id];return X >= r.x && X < r.x + SIZE && Z >= r.z && Z < r.z + SIZE;}) || null;};
-return {spot,frame,tint,known,foot:at=>iso(...at),dress(o) {wears=o;},things(list) {put=list.filter(t=>t.spot).map(t=>({...t,at:footing(t.spot,t.kind)}));},hold(h) {held=h;},land,street:()=>iso(90,0,346),sky:Y.look,showRooms,build,wreck,mended,reach,picture,seat,unseat,out,drawPractice};
+function reach(){let x0=0,x1=0,y0=0,y1=0;for(const id of IDS)if(has(id)){const r=ROOM[id];x0=Math.min(x0,(r.x - r.z - SIZE)*R2);x1=Math.max(x1,(r.x + SIZE - r.z)*R2);y0=Math.min(y0,(r.x + r.z)*R2 / 2 - 41);y1=Math.max(y1,(r.x + r.z + SIZE*2)*R2 / 2);}return{x:(x0 + x1)/ 2,y:(y0 + y1)/ 2,w:x1 - x0,h:y1 - y0};}
+function picture(id,l){const a=l?art(id,l):['plot',0],[n,f]=a||['plot',0],q=w.E.SPR[n].f[f];return w.E.still(n,f,{crop:[q[4]- 62,q[5]- 28,124,104],amb:.24,key:.72});}
+const spot=(x,y)=>{const a=x / R2,b=y / R2*2,X=(a + b)/ 2,Z=(b - a)/ 2;return IDS.find(id=>{const r=ROOM[id];return X>=r.x&&X<r.x + SIZE&&Z>=r.z&&Z<r.z + SIZE;})||null;};
+return{spot,frame,tint,known,foot:at=>iso(...at),dress(o){wears=o;},things(list){put=list.filter(t=>t.spot).map(t=>({...t,at:footing(t.spot,t.kind)}));},hold(h){held=h;},land,street:()=>iso(90,0,346),sky:Y.look,showRooms,build,wreck,mended,reach,picture,seat,unseat,seated:()=>PT.busy&&PT.busy.id,out,drawPractice};
 };
 });
 def("world/index.js",function(module,require){
 'use strict';
-const {follow,advance,canDraw,density}=require("world/motion.js");
+const{follow,advance,canDraw,density}=require("world/motion.js");
 const Engine=require("world/engine.js"),ART=require("world/atlas.js");
-const {clamp,lerp,rand,EASE}=require("world/kit.js");
+const{clamp,lerp,rand,EASE}=require("world/kit.js");
 const sparks=require("world/sparks.js"),burrow=require("world/burrow.js"),clinic=require("world/clinic.js"),{stock}=require("rules/place.js"),seasons=require("data/seasons.js");
-module.exports=async function open(o) {
-const cv=o.canvas,root=o.root;let calm=o.simple || matchMedia('(prefers-reduced-motion: reduce)').matches;
+module.exports=async function open(o){
+const cv=o.canvas,root=o.root;let calm=o.simple||matchMedia('(prefers-reduced-motion: reduce)').matches;
 const V={s:3,ax:160,ay:160,x:10,y:0,ts:3,tax:160,tay:160,tx:10,ty:0,dpr:1,snap:true,near:1,wide:false};
 const w={E:null,V,calm,area:null,pace:1,stopT:0,shakeK:0,flash:0,flashC:[1,.97,.85],ab:0,punch:0,time:0,span:null};
 let mode='fight',where='gumwood',last=0,drawn=-Infinity,cpu=0,owed=0,tweens=[],raf=0,closed=false,W=1,H=1;
@@ -1201,144 +1209,144 @@ const scale=density();
 const ticks=[],timers=new Set(),art={};
 w.wait=ms=>new Promise(r=>{tweens.push({t:0,d:ms,f:null,r});});
 w.tween=(ms,f,e='io')=>new Promise(r=>{f(0);tweens.push({t:0,d:ms,f:k=>f(EASE[e](k)),r});});
-w.later=(f,ms)=>{const t=setTimeout(()=>{timers.delete(t);if (!closed) f();},ms);timers.add(t);};
-w.stop=ms=>{w.stopT=Math.max(w.stopT,calm ? 0 :ms);};
-w.shake=k=>{w.shakeK=Math.max(w.shakeK,calm ? 0 :k);};
-w.sfx=(name,x=V.x,late=0)=>{if (api.onsound && !closed) api.onsound(name,clamp((x - V.x) / 170,-1,1),late / 1000 / w.pace);};
-w.when=()=>({...seasons.now(),...(o.when && o.when())});w.ramps=ART.ramps;
+w.later=(f,ms)=>{const t=setTimeout(()=>{timers.delete(t);if(!closed)f();},ms);timers.add(t);};
+w.stop=ms=>{w.stopT=Math.max(w.stopT,calm?0:ms);};
+w.shake=k=>{w.shakeK=Math.max(w.shakeK,calm?0:k);};
+w.sfx=(name,x=V.x,late=0)=>{if(api.onsound&&!closed)api.onsound(name,clamp((x - V.x)/ 170,-1,1),late / 1000 / w.pace);};
+w.when=()=>({...seasons.now(),...(o.when&&o.when())});w.ramps=ART.ramps;
 w.home=home;
 Object.assign(w,sparks(w));
 const FAR=()=>Math.max(W / 900,.54),CLOSE=4.5;let base=1;
-const starter=(a,r)=>a.home && a.w >= 1100 && r.w < 300;
-const box=()=>w.area || {x:0,y:0,w:W,h:H},opens=()=>{const a=box(),r=K.reach();return clamp(Math.min(a.w / Math.max(326,r.w + 34),a.h / Math.max(V.wide ? 232 :186,r.h + 34)),.95,starter(a,r) ? 4.2 :3.4);};
-const middle=()=>{const r=K.reach();if (starter(box(),r)) return [r.x,r.y];return [Math.max(r.x,Math.min(38,r.x + (box().w / opens() - r.w) / 2 - 10)),Math.max(54,r.y)];};
-function home() {if (mode === 'fight') {V.tx=w.span ? w.span.x :10;V.ty=0;} else [V.tx,V.ty]=middle();V.near=1;}
-function frameUp(hard) {
-const a=box(),fight=mode === 'fight',f=w.film && w.film.lens(W,H);if (f) {V.s=V.ts=f.s;V.ax=V.tax=f.ax;V.ay=V.tay=f.ay;V.x=V.tx=f.x;V.y=V.ty=0;return;}
-const span=w.span || {},feet=span.feet || 17,high=span.high || 0;
-const width=Math.max((a.w < 500 ? 212 :238) + (span.more || 0),span.width || 0);
-let s=fight ? clamp(Math.min(a.w / width,a.h / Math.max(156,high + feet + 26)),1,3.4) :opens();
-if (!fight) {base=s;s=clamp(s * V.near,FAR(),5);}
-if (!fight && V.close) s=Math.min(4,s * V.close);
+const starter=(a,r)=>a.home&&a.w>=1100&&r.w<300;
+const box=()=>w.area||{x:0,y:0,w:W,h:H},opens=()=>{const a=box(),r=K.reach();return clamp(Math.min(a.w / Math.max(326,r.w + 34),a.h / Math.max(V.wide?232:186,r.h + 34)),.95,starter(a,r)?4.2:3.4);};
+const middle=()=>{const r=K.reach();if(starter(box(),r))return[r.x,r.y];return[Math.max(r.x,Math.min(38,r.x +(box().w / opens()- r.w)/ 2 - 10)),Math.max(54,r.y)];};
+function home(){if(mode==='fight'){V.tx=w.span?w.span.x:10;V.ty=0;}else[V.tx,V.ty]=middle();V.near=1;}
+function frameUp(hard){
+const a=box(),fight=mode==='fight',f=w.film&&w.film.lens(W,H);if(f){V.s=V.ts=f.s;V.ax=V.tax=f.ax;V.ay=V.tay=f.ay;V.x=V.tx=f.x;V.y=V.ty=0;return;}
+const span=w.span||{},feet=span.feet||17,high=span.high||0;
+const width=Math.max((a.w<500?212:238)+(span.more||0),span.width||0);
+let s=fight?clamp(Math.min(a.w / width,a.h / Math.max(156,high + feet + 26)),1,3.4):opens();
+if(!fight){base=s;s=clamp(s*V.near,FAR(),5);}
+if(!fight&&V.close)s=Math.min(4,s*V.close);
 s=Math.max(s,W / 900);
-V.ts=s;V.tax=(a.x + a.w / 2) / s;
-V.tay=(a.y + a.h / 2) / s;
-if (fight) V.tay=Math.min((a.y + a.h) / s - feet,V.tay + Math.max(66,(high - feet) / 2 + 13));
-if (hard) follow(V,1);
+V.ts=s;V.tax=(a.x + a.w / 2)/ s;
+V.tay=(a.y + a.h / 2)/ s;
+if(fight)V.tay=Math.min((a.y + a.h)/ s - feet,V.tay + Math.max(66,(high - feet)/ 2 + 13));
+if(hard)follow(V,1);
 }
 const lookAt=(x,y,s)=>{V.tx=clamp(x,-200,410);V.ty=clamp(y,-60,clamp(430 - H / s / 2,80,310));};
-const onPage=at=>{const p=K.foot(at);return [(p[0] + V.ax - V.x) * V.s,(p[1] - 4 + V.ay - V.y) * V.s];};
-const view=(p,t)=>mode === 'fight' ? {x:((t ? V.tax :V.ax) + p.x - (t ? V.tx :V.x)) * (t ? V.ts :V.s),y:((t ? V.tay :V.ay) - p.y + (t ? V.ty :V.y)) * (t ? V.ts :V.s)} :{x:0,y:0};
-function resize() {
-W=Math.max(1,root.clientWidth);H=Math.max(1,root.clientHeight);V.dpr=w.E && w.E.simple ? 1 :Math.min(3,devicePixelRatio || 1);
+const onPage=at=>{const p=K.foot(at);return[(p[0]+ V.ax - V.x)*V.s,(p[1]- 4 + V.ay - V.y)*V.s];};
+const view=(p,t)=>mode==='fight'?{x:((t?V.tax:V.ax)+ p.x -(t?V.tx:V.x))*(t?V.ts:V.s),y:((t?V.tay:V.ay)- p.y +(t?V.ty:V.y))*(t?V.ts:V.s)}:{x:0,y:0};
+function resize(){
+W=Math.max(1,root.clientWidth);H=Math.max(1,root.clientHeight);V.dpr=w.E&&w.E.simple?1:Math.min(3,devicePixelRatio||1);
 cv.style.width=W + 'px';cv.style.height=H + 'px';
-if (api.onresize) api.onresize();frameUp(true);
+if(api.onresize)api.onresize();frameUp(true);
 }
-function frame(now) {
-if (closed || w.E.dead) return;
+function frame(now){
+if(closed||w.E.dead)return;
 raf=requestAnimationFrame(frame);
-const real=clamp((now - last) / 1000,0,.12);last=now;
-let dt=advance(w,real * w.pace);w.time += dt;owed += dt;
-if (mode === 'fight' && !w.film) B.advance(dt);
-for (let i=0;i < tweens.length;i++) {const t=tweens[i];t.t += dt * 1000;const k=t.d ? Math.min(1,t.t / t.d) :1;if (t.f) t.f(k);if (k >= 1) {t.done=true;t.r();}}
+const real=clamp((now - last)/ 1000,0,.12);last=now;
+let dt=advance(w,real*w.pace);w.time += dt;owed += dt;
+if(mode==='fight'&&!w.film)B.advance(dt);
+for(let i=0;i<tweens.length;i++){const t=tweens[i];t.t += dt*1000;const k=t.d?Math.min(1,t.t / t.d):1;if(t.f)t.f(k);if(k>=1){t.done=true;t.r();}}
 tweens=tweens.filter(t=>!t.done);w.moveBits(dt);
-frameUp(V.snap || calm);V.snap=false;
-if (!calm) follow(V,1 - Math.exp(-7 * real * Math.max(1,w.pace * .6)));
-w.shakeK=Math.max(0,w.shakeK - real * 26 * Math.max(1,w.pace));w.flash=Math.max(0,w.flash - real * 2.6 * w.pace);w.ab=Math.max(0,w.ab - real * 9);w.punch=lerp(w.punch,0,1 - Math.exp(-7 * real));
-V.jx=w.shakeK > .3 ? rand(-1,1) * w.shakeK * .6 :0;V.jy=w.shakeK > .3 ? rand(-1,1) * w.shakeK * .6 :0;
+frameUp(V.snap||calm);V.snap=false;
+if(!calm)follow(V,1 - Math.exp(-7*real*Math.max(1,w.pace*.6)));
+w.shakeK=Math.max(0,w.shakeK - real*26*Math.max(1,w.pace));w.flash=Math.max(0,w.flash - real*2.6*w.pace);w.ab=Math.max(0,w.ab - real*9);w.punch=lerp(w.punch,0,1 - Math.exp(-7*real));
+V.jx=w.shakeK>.3?rand(-1,1)*w.shakeK*.6:0;V.jy=w.shakeK>.3?rand(-1,1)*w.shakeK*.6:0;
 const left=w.E.waiting(now);
-if (!canDraw(now - drawn,cpu,w.E.simple,left,w.E.cost)) return;
+if(!canDraw(now - drawn,cpu,w.E.simple,left,w.E.cost))return;
 const started=performance.now();
 const dpr=scale(V.dpr,w.E.cost);
-const width=Math.round(W * dpr),height=Math.round(H * dpr);
-if (cv.width !== width) cv.width=width;
-if (cv.height !== height) cv.height=height;
+const width=Math.round(W*dpr),height=Math.round(H*dpr);
+if(cv.width!==width)cv.width=width;
+if(cv.height!==height)cv.height=height;
 drawn=now;dt=owed;owed=0;
-const fx=V.ax - V.x,fy=mode === 'fight' ? V.ay + V.y :V.ay - V.y,rx=Math.floor(fx) - fx,ry=Math.floor(fy) - fy,k0=[V.ax,V.ay,V.y];
-V.ax += rx + 1;V.ay += ry + 1;V.top=V.ay;V.right=Math.ceil(W / V.s) + 3;w.E.begin(V.right,Math.ceil(H / V.s) + 3);
-if (mode !== 'fight' && K.sky().s.name !== dressing) season();
-let env;if (mode === 'fight') env=w.film ? w.film.draw(dt) :B.drawFight(dt);else {const y=V.y;V.y=-y;env=K.drawPractice(dt);V.y=y;}
+const fx=V.ax - V.x,fy=mode==='fight'?V.ay + V.y:V.ay - V.y,rx=Math.floor(fx)- fx,ry=Math.floor(fy)- fy,k0=[V.ax,V.ay,V.y];
+V.ax += rx + 1;V.ay += ry + 1;V.top=V.ay;V.right=Math.ceil(W / V.s)+ 3;w.E.begin(V.right,Math.ceil(H / V.s)+ 3);
+if(mode!=='fight'&&K.sky().s.name!==dressing)season();
+let env;if(mode==='fight')env=w.film?w.film.draw(dt):B.drawFight(dt);else{const y=V.y;V.y=-y;env=K.drawPractice(dt);V.y=y;}
 [V.ax,V.ay,V.y]=k0;
-const c=mode === 'fight' ? view({x:B.middle(),y:40}) :{x:V.ax * V.s,y:V.ay * V.s};
-w.E.end({...env,gx:Math.floor(fx),gy:Math.floor(fy),t:w.time,scale:V.s * dpr,ox:1 + rx,oy:1 + ry,zoom:calm ? 1 :1 + w.punch,zx:c.x * dpr,zy:c.y * dpr,ab:calm ? 0 :w.ab,flash:calm ? 0 :w.flash,flashC:w.flashC});
-w.E.sent(now);for (const f of ticks) f();
-cpu += (Math.min(80,performance.now() - started) - cpu) * .25;
+const c=mode==='fight'?view({x:B.middle(),y:40}):{x:V.ax*V.s,y:V.ay*V.s};
+w.E.end({...env,gx:Math.floor(fx),gy:Math.floor(fy),t:w.time,scale:V.s*dpr,ox:1 + rx,oy:1 + ry,zoom:calm?1:1 + w.punch,zx:c.x*dpr,zy:c.y*dpr,ab:calm?0:w.ab,flash:calm?0:w.flash,flashC:w.flashC});
+w.E.sent(now);for(const f of ticks)f();
+cpu +=(Math.min(80,performance.now()- started)- cpu)*.25;
 }
 const B=burrow(w),K=clinic(w);w.sky=K.sky;w.land=B.land;w.practice=K.drawPractice;
 let dressing=null,glance=0;
-function season() {const n=K.sky().s.name;if (dressing !== n) {dressing=n;w.E.use(n);} return Promise.all(['yard',n].map(x=>w.E.load(x))).then(()=>{if (dressing === n) w.E.use(n);},()=>{dressing=null;});}
-function grab() {
+function season(){const n=K.sky().s.name;if(dressing!==n){dressing=n;w.E.use(n);}return Promise.all(['yard',n].map(x=>w.E.load(x))).then(()=>{if(dressing===n)w.E.use(n);},()=>{dressing=null;});}
+function grab(){
 glance=0;
-if (!V.snap) {V.tx=V.x;V.ty=V.y;V.near=V.s / base;}
+if(!V.snap){V.tx=V.x;V.ty=V.y;V.near=V.s / base;}
 }
 const api={
-season,get sky() {return K.sky();},get film0() {return w.film;},art,...B.api,
+season,get sky(){return K.sky();},get film0(){return w.film;},art,...B.api,
 showRooms:K.showRooms,build:K.build,wreck:K.wreck,mended:K.mended,dress:K.dress,things:K.things,land:K.land,seat:K.seat,unseat:K.unseat,out:K.out,sprite:n=>w.E.SPR[n],wait:w.wait,later:w.later,onresize:null,onsound:null,
-at:(x,y,back=1)=>({page:view({x:x + V.x * (1 - back),y:y - V.y * (1 - back)})}),
-project:p=>p.page || view(p),settle:p=>view(p,true),free(r) {const [x,y]=middle(),still=mode !== 'fight' && V.near === 1 && (V.tx === x && V.ty === y || !box().home && starter(r,K.reach()));w.area=r;if (still) home();},
-pan(dx,dy) {grab();const s=base * V.near;lookAt(V.tx - dx / s,V.ty - dy / s,s);V.x=V.tx;V.y=V.ty;},
-zoom(k,x,y) {
-if (x !== undefined) grab();glance=0;const was=base * V.near,s=clamp(was * k,FAR(),Math.max(CLOSE,base)),a=box(),held=x !== undefined,d=held ? 1 / was - 1 / s :0;V.near=s / base;
-lookAt(V.tx + (held ? x - a.x - a.w / 2 :0) * d,V.ty + (held ? y - a.y - a.h / 2 :0) * d,s);if (held || calm) V.snap=true;
+at:(x,y,back=1)=>({page:view({x:x + V.x*(1 - back),y:y - V.y*(1 - back)})}),
+project:p=>p.page||view(p),settle:p=>view(p,true),free(r){const[x,y]=middle(),still=mode!=='fight'&&V.near===1&&(V.tx===x&&V.ty===y||!box().home&&starter(r,K.reach()));w.area=r;if(still)home();},
+pan(dx,dy){grab();const s=base*V.near;lookAt(V.tx - dx / s,V.ty - dy / s,s);V.x=V.tx;V.y=V.ty;},
+zoom(k,x,y){
+if(x!==undefined)grab();glance=0;const was=base*V.near,s=clamp(was*k,FAR(),Math.max(CLOSE,base)),a=box(),held=x!==undefined,d=held?1 / was - 1 / s:0;V.near=s / base;
+lookAt(V.tx +(held?x - a.x - a.w / 2:0)*d,V.ty +(held?y - a.y - a.h / 2:0)*d,s);if(held||calm)V.snap=true;
 },
-rest() {glance=0;home();if (calm) V.snap=true;},get looked() {const [x,y]=middle(),s=base * V.near;return {closer:s < Math.max(CLOSE,base) - .01,further:s > FAR() + .01,moved:V.near !== 1 || V.tx !== x || V.ty !== y};},
-hold:K.hold,near(pts,x,y) {let i=-1,far=Infinity;pts.forEach((p,k)=>{const [a,b]=onPage(p),d=Math.hypot(a - x,b - y);if (d < far) {far=d;i=k;}});return {i,far};},
-hit(list,x,y) {
+rest(){glance=0;home();if(calm)V.snap=true;},get looked(){const[x,y]=middle(),s=base*V.near;return{closer:s<Math.max(CLOSE,base)- .01,further:s>FAR()+ .01,moved:V.near!==1||V.tx!==x||V.ty!==y};},
+hold:K.hold,near(pts,x,y){let i=-1,far=Infinity;pts.forEach((p,k)=>{const[a,b]=onPage(p),d=Math.hypot(a - x,b - y);if(d<far){far=d;i=k;}});return{i,far};},
+hit(list,x,y){
 let i=-1,far=Infinity,least=Infinity;
 list.forEach((t,k)=>{
 const f=K.frame(t.kind,t.side,t.turn);
-if (!f) return;
+if(!f)return;
 const r=w.E.SPR[f[0]].f[f[1]],p=K.foot(t.at);
 const dx=x / V.s - V.ax + V.x - Math.round(p[0]),dy=y / V.s - V.ay + V.y - Math.round(p[1]);
 const c=Math.cos(f[3]),s=Math.sin(f[3]);
-const d=V.s * w.E.distance(f[0],f[1],r[4] + (dx * c + dy * s) * f[2],r[5] + dy * c - dx * s,Math.min(27,far + .5) / V.s);
-const size=r[2] * r[3] + (t.side === 'r' ? 1e5 :0);
-if (d < far - .5 || d < far + .5 && size < least) {far=d;least=size;i=k;}
+const d=V.s*w.E.distance(f[0],f[1],r[4]+(dx*c + dy*s)*f[2],r[5]+ dy*c - dx*s,Math.min(27,far + .5)/ V.s);
+const size=r[2]*r[3]+(t.side==='r'?1e5:0);
+if(d<far - .5||d<far + .5&&size<least){far=d;least=size;i=k;}
 });
-return {i,far};
+return{i,far};
 },
-onPage,middle(pts) {const a=box();return this.near(pts,a.x + a.w / 2,a.y + a.h / 2).i;},nearest(pts,at) {const [x,y]=onPage(at);return this.near(pts,x,y).i;},
-closer(at,least=2.4) {glance=0;const s=clamp(Math.max(base * V.near,least),FAR(),Math.max(CLOSE,base)),p=K.foot(at);V.near=s / base;lookAt(p[0],p[1],s);if (calm) V.snap=true;},
-keep(at) {const a=box(),s=base * V.near,p=K.foot(at),x=(p[0] - V.tx) * s,y=(p[1] - V.ty) * s,w=Math.max(20,a.w / 2 - 60),h=Math.max(20,a.h / 2 - 50);lookAt(V.tx + (x - clamp(x,-w,w - 44)) / s,V.ty + (y - clamp(y,-h,h)) / s,s);if (calm) V.snap=true;},
-over:id=>{const t=K.known.where(id);if (!t) return {page:{x:-999,y:-999}};const p=K.foot([t.x,t.y,t.z]);return {page:{x:(p[0] + V.ax - V.x) * V.s,y:(p[1] - t.h + V.ay - V.y) * V.s}};},
-who(x,y) {let id=null,least=Infinity;for (const k of K.known.list()) {const t=K.known.where(k),p=t && K.foot([t.x,t.y,t.z]),wide=k === 'molar' ? 14 :20;if (!p) continue;const dx=Math.abs((p[0] + V.ax - V.x) * V.s - x) / Math.max(wide,10 * V.s),dy=Math.abs((p[1] - t.h / 2 + V.ay - V.y) * V.s - y) / Math.max(wide,(t.h / 2 + 3) * V.s),d=Math.hypot(dx,dy);if (dx < 1 && dy < 1 && d < least) {least=d;id=k;}} return id;},
-desk:id=>{const t=K.known.where(id);return t && [t.x,t.y,t.z];},get about() {return K.known.list();},greet:K.known.greet,tint:K.tint,set meet(f) {w.meet=f;},set talk(f) {w.talk=f;},
+onPage,middle(pts){const a=box();return this.near(pts,a.x + a.w / 2,a.y + a.h / 2).i;},nearest(pts,at){const[x,y]=onPage(at);return this.near(pts,x,y).i;},
+closer(at,least=2.4){glance=0;const s=clamp(Math.max(base*V.near,least),FAR(),Math.max(CLOSE,base)),p=K.foot(at);V.near=s / base;lookAt(p[0],p[1],s);if(calm)V.snap=true;},
+keep(at){const a=box(),s=base*V.near,p=K.foot(at),x=(p[0]- V.tx)*s,y=(p[1]- V.ty)*s,w=Math.max(20,a.w / 2 - 60),h=Math.max(20,a.h / 2 - 50);lookAt(V.tx +(x - clamp(x,-w,w - 44))/ s,V.ty +(y - clamp(y,-h,h))/ s,s);if(calm)V.snap=true;},
+seated:()=>K.seated(),over:id=>{const t=K.known.where(id);if(!t)return{page:{x:-999,y:-999}};const p=K.foot([t.x,t.y,t.z]);return{page:{x:(p[0]+ V.ax - V.x)*V.s,y:(p[1]- t.h + V.ay - V.y)*V.s}};},
+who(x,y){let id=null,least=Infinity;for(const k of K.known.list()){const t=K.known.where(k),p=t&&K.foot([t.x,t.y,t.z]),wide=k==='molar'?14:20;if(!p)continue;const dx=Math.abs((p[0]+ V.ax - V.x)*V.s - x)/ Math.max(wide,10*V.s),dy=Math.abs((p[1]- t.h / 2 + V.ay - V.y)*V.s - y)/ Math.max(wide,(t.h / 2 + 3)*V.s),d=Math.hypot(dx,dy);if(dx<1&&dy<1&&d<least){least=d;id=k;}}return id;},
+desk:id=>{const t=K.known.where(id);return t&&[t.x,t.y,t.z];},get about(){return K.known.list();},greet:K.known.greet,tint:K.tint,set meet(f){w.meet=f;},set talk(f){w.talk=f;},
 spot:(x,y)=>K.spot(x / V.s - V.ax + V.x,y / V.s - V.ay + V.y),
-wide(on) {V.wide=on;if (!on) {glance=0;home();}},
-glance() {if (calm) return;const g=glance={},[x,y]=K.street();V.tx=x;V.ty=y;V.near=1.25;w.wait(3400).then(()=>{if (glance === g && mode !== 'fight') {glance=0;home();}});},
-wear(f) {w.fit=f && f(w);},weather(f) {w.air=f && f(w);},help() {if (w.fit) w.fit.hop();},
-film(f) {mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s) {w.E.add(n,s);return w.E.load(n);},
-scene(m) {if (m === mode && !w.film) return;if (w.film) {w.film=null;if (w.E.has('decor')) w.E.use('decor');} mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m === 'fight' ? where :'people');w.E.use(m === 'fight' ? 'burrow' :'rooms');if (m !== 'fight') season();w.clearBits();V.close=0;home();V.snap=true;w.flash=.6;w.flashC=[.08,.04,.1];},
-tick(f) {ticks.push(f);},setSpeed(s) {w.pace=s;},
-close() {
-if (closed) return;closed=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();tweens=[];sized.disconnect();
-const E=w.E;if (E) {const lost=E.dead;E.dead=true;if (!lost) E.free();}
+wide(on){V.wide=on;if(!on){glance=0;home();}},
+glance(){if(calm)return;const g=glance={},[x,y]=K.street();V.tx=x;V.ty=y;V.near=1.25;w.wait(3400).then(()=>{if(glance===g&&mode!=='fight'){glance=0;home();}});},
+wear(f){w.fit=f&&f(w);},weather(f){w.air=f&&f(w);},help(){if(w.fit)w.fit.hop();},
+film(f){mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s){w.E.add(n,s);return w.E.load(n);},
+scene(m){if(m===mode&&!w.film)return;if(w.film){w.film=null;if(w.E.has('decor'))w.E.use('decor');}mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m==='fight'?where:'people');w.E.use(m==='fight'?'burrow':'rooms');if(m!=='fight')season();w.clearBits();V.close=0;home();V.snap=true;w.flash=.6;w.flashC=[.08,.04,.1];},
+tick(f){ticks.push(f);},setSpeed(s){w.pace=s;},
+close(){
+if(closed)return;closed=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();tweens=[];sized.disconnect();
+const E=w.E;if(E){const lost=E.dead;E.dead=true;if(!lost)E.free();}
 },
 };
-w.E=await Engine(cv,ART,o.url,()=>{if (!closed) o.onLost();},o.simple);
-if (w.E.simple) w.calm=calm=true;
+w.E=await Engine(cv,ART,o.url,()=>{if(!closed)o.onLost();},o.simple);
+if(w.E.simple)w.calm=calm=true;
 api.simple=!!w.E.simple;
-if (o.gone && o.gone()) {api.close();return api;}
+if(o.gone&&o.gone()){api.close();return api;}
 B.dress();
-{const r=w.E.SPR.timA.f[0];art.timmy=w.E.still('timA',0,{crop:[Math.max(0,r[4] - 24),1,46,38]});}
+{const r=w.E.SPR.timA.f[0];art.timmy=w.E.still('timA',0,{crop:[Math.max(0,r[4]- 24),1,46,38]});}
 api.statue=id=>{
 const L=B.api.look(id);
-return api.still(L.sheet || 'gerA',0,{map:L.map,tag:'class-' + id});
+return api.still(L.sheet||'gerA',0,{map:L.map,tag:'class-' + id});
 };
 api.face=id=>{
-if (art['face:' + id]) return art['face:' + id];const L=B.api.look(id),n=L.sheet || 'gerA',s=w.E.SPR[n];if (!s) return art.timmy;
-const r=s.f[0],[dx,dy,wide]=L.face,h=Math.round(wide * .83);return art['face:' + id]=w.E.still(n,0,{crop:[r[4] + dx - (wide >> 1),r[5] - dy - (h >> 1),wide,h],map:L.map});
+if(art['face:' + id])return art['face:' + id];const L=B.api.look(id),n=L.sheet||'gerA',s=w.E.SPR[n];if(!s)return art.timmy;
+const r=s.f[0],[dx,dy,wide]=L.face,h=Math.round(wide*.83);return art['face:' + id]=w.E.still(n,0,{crop:[r[4]+ dx -(wide >> 1),r[5]- dy -(h >> 1),wide,h],map:L.map});
 };
-api.still=(n,f,o)=>{const k='still:' + n + f + (o && o.tag ? o.tag :'');return art[k] || (w.E.SPR[n] ? art[k]=w.E.still(n,f,o) :'');};
-const later=(n,get=()=>w.E.load(n))=>{let coming=null;return ()=>coming || (coming=get().catch(e=>{coming=null;throw e;}));};
-const regions={};api.region=(id=where)=>(regions[id] || (regions[id]=later(id,()=>{w.E.add(id,ART.sheets[id]);return w.E.load(id).then(()=>{if (id !== where) w.E.rest(id);});})))();
-api.go=id=>{for (const k in regions) if (k !== id) w.E.rest(k);where=id;B.go(id);};api.map=n=>{const [s,map]=B.api.picture(n);return api.still(s,0,{map,tag:'h' + n,amb:.42});};
-api.lines=later('talk',async ()=>{const r=await fetch(o.url('talk.json'));if (!r.ok) throw new Error('talk.json');return r.json();});
+api.still=(n,f,o)=>{const k='still:' + n + f +(o&&o.tag?o.tag:'');return art[k]||(w.E.SPR[n]?art[k]=w.E.still(n,f,o):'');};
+const later=(n,get=()=>w.E.load(n))=>{let coming=null;return()=>coming||(coming=get().catch(e=>{coming=null;throw e;}));};
+const regions={};api.region=(id=where)=>(regions[id]||(regions[id]=later(id,()=>{w.E.add(id,ART.sheets[id]);return w.E.load(id).then(()=>{if(id!==where)w.E.rest(id);});})))();
+api.go=id=>{for(const k in regions)if(k!==id)w.E.rest(k);where=id;B.go(id);};api.map=n=>{const[s,map]=B.api.picture(n);return api.still(s,0,{map,tag:'h' + n,amb:.42});};
+api.lines=later('talk',async()=>{const r=await fetch(o.url('talk.json'));if(!r.ok)throw new Error('talk.json');return r.json();});
 api.people=later('people');api.here=n=>w.E.has(n);
 api.rooms=later('rooms');
-api.decor=later('decor',async ()=>{const r=await fetch(o.url('decor.json'));if (!r.ok) throw new Error('decor.json');const d=await r.json();w.E.add('decor',d.sheet);await w.E.load('decor');w.E.use('decor');stock(d.sets);return d.sets;});
-api.room=(id,l)=>{const k='room:' + id + l;return art[k] && art[k].in === w.E.has('rooms') ? art[k].src :(art[k]={in:w.E.has('rooms'),src:K.picture(id,l)}).src;};
-const sized=new ResizeObserver(()=>{if (root.clientWidth !== W || root.clientHeight !== H || !w.E.simple && V.dpr !== Math.min(3,devicePixelRatio || 1)) resize();});
+api.decor=later('decor',async()=>{const r=await fetch(o.url('decor.json'));if(!r.ok)throw new Error('decor.json');const d=await r.json();w.E.add('decor',d.sheet);await w.E.load('decor');w.E.use('decor');stock(d.sets);return d.sets;});
+api.room=(id,l)=>{const k='room:' + id + l;return art[k]&&art[k].in===w.E.has('rooms')?art[k].src:(art[k]={in:w.E.has('rooms'),src:K.picture(id,l)}).src;};
+const sized=new ResizeObserver(()=>{if(root.clientWidth!==W||root.clientHeight!==H||!w.E.simple&&V.dpr!==Math.min(3,devicePixelRatio||1))resize();});
 resize();B.api.reset();sized.observe(root);
 raf=requestAnimationFrame(t=>{last=t;frame(t);});
 return api;
@@ -1349,21 +1357,21 @@ module.exports={up:true,base:'https://smcmurry6-source.github.io/study-hubs-audi
 });
 def("sound/later.js",function(module,require){
 'use strict';
-const {up,base}=require("sound/files.js");
+const{up,base}=require("sound/files.js");
 const KEPT=['start','set','song','radio','air','heat','streak','asking','feel','place','mood','grown','volume'],MISSED=['play','duck','end'],AGAIN=15000;
-module.exports=function later({get,...how}) {
-const here=!!((window.DP_SOUND || up && base) && (window.AudioContext || window.webkitAudioContext) && window.fetch),told=new Map();let real=null,closed=false,lost=false,wanted=how.on;
+module.exports=function later({get,...how}){
+const here=!!((window.DP_SOUND||up&&base)&&(window.AudioContext||window.webkitAudioContext)&&window.fetch),told=new Map();let real=null,closed=false,lost=false,wanted=how.on;
 const me={
-here,close() {closed=true;told.clear();if (real) real.close();},
-get doing() {return real ? real.doing :!wanted ? 'off' :lost ? 'lost' :'loading';},
-get state() {return real ? real.state :{on:wanted,ctx:null,song:null,now:null,log:[],bytes:0,air:null,outside:{},packs:[],voices:[]};},
+here,close(){closed=true;told.clear();if(real)real.close();},
+get doing(){return real?real.doing:!wanted?'off':lost?'lost':'loading';},
+get state(){return real?real.state:{on:wanted,ctx:null,song:null,now:null,log:[],bytes:0,air:null,outside:{},packs:[],voices:[]};},
 };
-for (const k of KEPT) me[k]=(...a)=>{if (real) return real[k](...a);if (closed) return;if (k === 'set') {wanted=a[0];return;} if (k === 'start') return;const key=k === 'volume' ? k + a[0] :k;told.delete(key);told.set(key,[k,a]);};
-for (const k of MISSED) me[k]=(...a)=>{if (real) real[k](...a);};
-(function ask() {
-if (closed || !here) return;
-get().then(player=>{if (closed) return;
-real=player({...how,on:wanted});for (const [k,a] of told.values()) real[k](...a);told.clear();},()=>{lost=true;setTimeout(ask,AGAIN);});
+for(const k of KEPT)me[k]=(...a)=>{if(real)return real[k](...a);if(closed)return;if(k==='set'){wanted=a[0];return;}if(k==='start')return;const key=k==='volume'?k + a[0]:k;told.delete(key);told.set(key,[k,a]);};
+for(const k of MISSED)me[k]=(...a)=>{if(real)real[k](...a);};
+(function ask(){
+if(closed||!here)return;
+get().then(player=>{if(closed)return;
+real=player({...how,on:wanted});for(const[k,a]of told.values())real[k](...a);told.clear();},()=>{lost=true;setTimeout(ask,AGAIN);});
 })();
 return me;
 };
@@ -1377,7 +1385,7 @@ def("ui/kit.js",function(module,require){
 const PICTURES=require("data/pictures.js");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const INK={w:'#fff7e6',s:'#a2b5c8',a:'#ffc861',c:'#e4625a',t:'#57cbaf',k:'#241430'};
-const pix=rows=>`<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rows.map((r,y)=>[...r].map((v,x)=>INK[v] ? `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${INK[v]}"/>` :'').join('')).join('')}</svg>`;
+const pix=rows=>`<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${rows.map((r,y)=>[...r].map((v,x)=>INK[v]?`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${INK[v]}"/>`:'').join('')).join('')}</svg>`;
 const ICONS={
 on:['....k......','...kk...k..','kkkkk.k..k.','kkkkk..k.k.','kkkkk..k.k.','kkkkk.k..k.','...kk...k..','....k......'],
 off:['....k......','...kk......','kkkkk.k..k.','kkkkk..kk..','kkkkk..kk..','kkkkk.k..k.','...kk......','....k......'],
@@ -1389,22 +1397,22 @@ pot:['..kk.kk..','.kkk.kkk.','..kkkkk..','....k....','.kkkkkkk.','.kkkkkkk.','..
 bag:['...kkk...','..k...k..','.kkkkkkk.','kkkkkkkkk','kkkaaakkk','kkkaaakkk','kkkkkkkkk','kkkkkkkkk','.kkkkkkk.'],
 };
 const at=new Map(PICTURES.names.map((n,i)=>[n,[i % PICTURES.cols,Math.floor(i / PICTURES.cols)]]));
-const pic=(name,more='')=>{const [x,y]=at.get(name);return `<i class="dp-ico ${more}" style="--x:${x};--y:${y}" aria-hidden="true"></i>`;};
-const count=(n,one,many=one + 's')=>`${n} ${n === 1 ? one :many}`;
-const nav=typeof navigator === 'undefined' ? {userAgent:''} :navigator,apple=(/iPhone|iPod|iPad/.exec(nav.userAgent) || [/Macintosh/.test(nav.userAgent) && nav.maxTouchPoints > 1 ? 'iPad' :''])[0];
+const pic=(name,more='')=>{const[x,y]=at.get(name);return `<i class="dp-ico ${more}" style="--x:${x};--y:${y}" aria-hidden="true"></i>`;};
+const count=(n,one,many=one + 's')=>`${n} ${n===1?one:many}`;
+const nav=typeof navigator==='undefined'?{userAgent:''}:navigator,apple=(/iPhone|iPod|iPad/.exec(nav.userAgent)||[/Macintosh/.test(nav.userAgent)&&nav.maxTouchPoints>1?'iPad':''])[0];
 module.exports={apple,esc,pic,count,icon:k=>pix(ICONS[k]),sheet:PICTURES};
 });
 def("data/words.js",function(module,require){
 'use strict';
 module.exports={
 Block:'Stops that much damage this turn.',Tartar:'A germ’s armor. It has to be broken first.',Charged:'Your next instrument does double: damage, Block, Dose or healing.',
-Exposed:'Its next attack does double.',Numb:'Its next attack does half.',Dose:'Damage at the end of each turn. Fades by 2. Half through tartar.',
+Exposed:'The front germ’s next attack does double.',Numb:'Its next attack does half. With a number, its next few.',Dose:'Damage at the end of each turn. Fades by 2. Half through tartar.',
 Loose:'It takes half again as much damage this turn.',Set:'This instrument stays on the field for the whole fight.',
 };
 });
 def("ui/page.js",function(module,require){
 'use strict';
-const {esc,icon,pic,count}=require("ui/kit.js"),WORDS=require("data/words.js");
+const{esc,icon,pic,count}=require("ui/kit.js"),WORDS=require("data/words.js");
 const SHELL=`
 <canvas id="dp-view" aria-hidden="true"></canvas>
 <header id="dp-hud" hidden>
@@ -1416,6 +1424,7 @@ const SHELL=`
 <div id="dp-tags" role="group" aria-label="Which germ your instruments go to" hidden></div>
 <div id="dp-pops" aria-hidden="true"></div>
 <div id="dp-shout" aria-hidden="true"></div>
+<div id="dp-shield" hidden></div>
 <p class="sr" id="dp-said" role="status"></p>
 <section id="dp-panel" tabindex="-1" hidden></section>
 <div id="dp-hots" role="group" aria-label="Things to look at" hidden></div>
@@ -1446,66 +1455,76 @@ const SHELL=`
 <dialog id="dp-about" aria-labelledby="dp-aboutH"><div id="dp-aboutIn"></div><button type="button" class="dp-go" id="dp-aboutClose">Got it</button></dialog>
 <dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" class="dp-go" id="dp-bagClose">Close the bag</button></dialog>
 <div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
-module.exports=function page(root,icons) {
+module.exports=function page(root,icons){
 const el=document.createElement('div');el.className='dp-game';el.tabIndex=-1;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Crown Harbor');el.dataset.phase='load';el.innerHTML=SHELL;el.style.setProperty('--icons',`url("${icons}")`);root.replaceChildren(el);
 const $=id=>el.querySelector('#dp-' + id),all=s=>[...el.querySelectorAll(s)],watch=new ResizeObserver(()=>layout());
 let W=null;
-for (const b of all('#dp-tools button,#dp-look button')) b.title=b.getAttribute('aria-label');
-const wide=()=>el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
-const carsBelow=()=>el.clientWidth >= 1100 && el.clientHeight >= 690 && wide() && !$('tags').hidden && tags.some(t=>t.car);
-const handInset=()=>wide() && el.clientHeight > 500 ? 26 :0;
-function layout() {
-if (!W) return;
+for(const b of all('#dp-tools button,#dp-look button'))b.title=b.getAttribute('aria-label');
+const wide=()=>el.clientWidth>el.clientHeight&&(el.clientWidth>820||(el.clientWidth>=480&&el.clientHeight<=500));
+const carsBelow=()=>(wide()?el.clientWidth>=1100&&el.clientHeight>=690:el.clientHeight>=740&&!$('play').hidden&&$('panel').hidden)&&!$('tags').hidden&&tags.some(t=>t.car);
+const handInset=()=>wide()&&el.clientHeight>500?26:0;
+function layout(){
+if(!W)return;
 const w=el.clientWidth,h=el.clientHeight,hd=$('hud'),pn=$('panel'),pl=$('play');
-if (!pl.hidden) {
+if(!pl.hidden){
 const hand=$('hand');
-const limit=w <= 560 || h <= 670 && w <= 820 ? 3 :wide() && h <= 500 && w < 920 ? 5 :6;
-hand.classList.toggle('dp-lots',hand.childElementCount > limit);
+const limit=w<=560||h<=670&&w<=820?3:wide()&&h<=500&&w<920?5:6;
+hand.classList.toggle('dp-lots',hand.childElementCount>limit);
 }
-const top=hd.hidden ? (wide() ? 0 :56) :hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 :0),r={x:0,y:top,w,h:h - top,home:!$('home').hidden && wide()};
-if (!pn.hidden) {if (wide()) r.w=Math.max(260,pn.offsetLeft + 4);else r.h=Math.max(120,h - pn.offsetHeight - 8 - top);}
-else if (!pl.hidden) {
+const top=hd.hidden?(wide()?0:56):hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top -(wide()?40:0),r={x:0,y:top,w,h:h - top,home:!$('home').hidden&&wide()};
+if(!pn.hidden){if(wide())r.w=Math.max(260,pn.offsetLeft + 4);else r.h=Math.max(120,h - pn.offsetHeight - 8 - top);}
+else if(!pl.hidden){
 r.h=Math.max(150,h - pl.offsetHeight - top + handInset());
-if (wide() && h <= 500) r.w -= $('hint').offsetWidth;
+if(wide()&&h<=500)r.w -= $('hint').offsetWidth;
 }
-if (carsBelow()) r.h -= 96;
-if (!$('place').hidden) r.h=Math.max(150,h - $('place').offsetHeight - top);
-if (!$('home').hidden) r.h=Math.max(150,h - $('home').offsetHeight - top - (wide() ? 0 :6));
-const name=!W.film0 && el.querySelector('.dp-name');if (name) {r.y=name.offsetTop + name.offsetHeight;r.h=Math.max(150,h - r.y - name.nextSibling.offsetHeight);}
-W.free(r);Object.assign($('shout').style,{left:r.x + 'px',top:r.y + 'px',width:r.w + 'px',height:r.h * .7 + 'px'});
+if(carsBelow())r.h -= wide()?96:58;
+if(!$('place').hidden)r.h=Math.max(150,h - $('place').offsetHeight - top);
+if(!$('home').hidden)r.h=Math.max(150,h - $('home').offsetHeight - top -(wide()?0:6));
+const name=!W.film0&&el.querySelector('.dp-name');if(name){r.y=name.offsetTop + name.offsetHeight;r.h=Math.max(150,h - r.y - name.nextSibling.offsetHeight);}
+W.free(r);Object.assign($('shout').style,{left:r.x + 'px',top:r.y + 'px',width:r.w + 'px',height:r.h*.7 + 'px'});
 follow();
 }
 watch.observe($('panel'));watch.observe($('play'));watch.observe($('home'));watch.observe($('place'));
 let held=0,tapped=0;const LULL=350;el.addEventListener('pointerdown',()=>{tapped=performance.now();},true);
 let lifted=Promise.resolve();el.addEventListener('pointerdown',()=>{lifted=new Promise(r=>{const up=()=>{removeEventListener('pointerup',up,true);removeEventListener('pointercancel',up,true);setTimeout(r,60);};addEventListener('pointerup',up,true);addEventListener('pointercancel',up,true);});},true);
-function settle(p) {
+function settle(p){
 const n=++held;let seen=0;p.style.pointerEvents='none';
-const look=()=>{if (n !== held) return;const left=Math.max(seen,tapped) + LULL - performance.now();if (left > 0) setTimeout(look,left);else p.style.pointerEvents='';};requestAnimationFrame(()=>{seen=performance.now();look();});
+const look=()=>{if(n!==held)return;const left=Math.max(seen,tapped)+ LULL - performance.now();if(left>0)setTimeout(look,left);else p.style.pointerEvents='';};requestAnimationFrame(()=>{seen=performance.now();look();});
+}
+let glass=0;
+function shield(ms=LULL){
+const n=++glass,g=$('shield');let seen=0;g.hidden=false;
+const look=()=>{if(n!==glass)return;const left=Math.max(seen,tapped)+ ms - performance.now();if(left>0)setTimeout(look,left);else g.hidden=true;};requestAnimationFrame(()=>{seen=performance.now();look();});
+}
+async function fetching(job,words='One moment…',most=25000){
+let up=null,late;const slow=setTimeout(()=>{if(el.isConnected)up=sheet(`<div class="dp-body"><p class="dp-lead" role="status">${esc(words)}</p></div>`,'One moment').firstChild;},500);
+try{return await Promise.race([job,new Promise((_,no)=>{late=setTimeout(()=>no(new Error('It took too long')),most);})]);}finally{clearTimeout(slow);clearTimeout(late);if(up&&up.isConnected){$('panel').hidden=true;layout();}}
 }
 const hold=on=>{$('panel').inert=on;el.classList.toggle('dp-held',on);};
 const scrollWatch=new ResizeObserver(refreshCue);
-function refreshCue() {
+function refreshCue(){
 const b=$('scrollMore');
-if (!b) return;
+if(!b)return;
 const area=b.previousElementSibling;
-b.hidden=area.scrollHeight <= area.clientHeight + b.offsetHeight + 1;
-b.dataset.up=area.scrollHeight - area.clientHeight - area.scrollTop < 3;
-b.textContent=b.dataset.up === 'true' ? 'Back to top ↑' :'Scroll for more ↓';
+b.hidden=area.scrollHeight<=area.clientHeight + b.offsetHeight + 1;
+b.dataset.up=area.scrollHeight - area.clientHeight - area.scrollTop<3;
+b.textContent=b.dataset.up==='true'?'Back to top ↑':'Scroll for more ↓';
 }
-function sheet(html,label) {
-scrollWatch.disconnect();
-const p=$('panel');p.hidden=true;p.classList.remove('dp-turn');hold(false);p.innerHTML='<div class="dp-sheet">' + html + '</div>';if (label) p.setAttribute('aria-label',label);else p.removeAttribute('aria-label');
-if ($('sure')) for (const [id,key] of [['sure','S'],['unsure','N']]) {
+let opened=0;
+function sheet(html,label){
+scrollWatch.disconnect();opened=performance.now();
+const p=$('panel');p.hidden=true;p.classList.remove('dp-turn');hold(false);p.innerHTML='<div class="dp-sheet">' + html + '</div>';if(label)p.setAttribute('aria-label',label);else p.removeAttribute('aria-label');
+if($('sure'))for(const[id,key]of[['sure','S'],['unsure','N']]){
 const button=$(id);
 button.firstChild.after(Object.assign(document.createElement('kbd'),{className:'dp-key',textContent:key,ariaHidden:'true'}));
 button.setAttribute('aria-keyshortcuts',key);
 }
 const area=p.querySelector('.dp-chart .dp-body');
-if (area) {
+if(area){
 const b=document.createElement('button');
 b.type='button';b.id='dp-scrollMore';b.hidden=true;b.textContent='Scroll for more ↓';
 area.after(b);
-b.onclick=()=>{area.scrollTop=b.dataset.up === 'true' ? 0 :area.scrollTop + area.clientHeight * .75;};
+b.onclick=()=>{area.scrollTop=b.dataset.up==='true'?0:area.scrollTop + area.clientHeight*.75;};
 area.tabIndex=0;
 area.onscroll=refreshCue;
 scrollWatch.observe(area);
@@ -1513,90 +1532,92 @@ area.addEventListener('load',refreshCue,true);
 }
 settle(p);void p.offsetWidth;p.hidden=false;$('play').hidden=$('home').hidden=$('now').hidden=true;p.focus({preventScroll:true});layout();return p;
 }
-function home(now,list) {
-$('panel').hidden=$('play').hidden=true;hold(false);$('now').innerHTML=`<span>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`;const nav=$('home'),had=nav.contains(document.activeElement) && document.activeElement.id;
-nav.innerHTML=list.map((b,i)=>`<button type="button" id="dp-${b.id}" aria-keyshortcuts="${i + 1}" class="${i ? 'dp-plain' :'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` :''}</button>`).join('');list.forEach(b=>{$(b.id).onclick=b.go;});
-nav.hidden=$('now').hidden=false;if (had && $(had.slice(3))) $(had.slice(3)).focus({preventScroll:true});else if (!nav.contains(document.activeElement)) el.focus({preventScroll:true});layout();
+function home(now,list){
+if($('home').hidden)shield();
+$('panel').hidden=$('play').hidden=true;hold(false);$('now').innerHTML=`<span${now.dark?' class="dp-moon"':''}>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`;const nav=$('home'),had=nav.contains(document.activeElement)&&document.activeElement.id;
+nav.innerHTML=list.map((b,i)=>`<button type="button" id="dp-${b.id}" aria-keyshortcuts="${i + 1}" class="${i?'dp-plain':'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n?`<i>${b.n}</i>`:''}</button>`).join('');list.forEach(b=>{$(b.id).onclick=b.go;});
+nav.hidden=$('now').hidden=false;if(had&&$(had.slice(3)))$(had.slice(3)).focus({preventScroll:true});else if(!nav.contains(document.activeElement))el.focus({preventScroll:true});layout();
 }
-function bar(sel,v,max) {all(sel + ' i').forEach(i=>{i.style.transform=`scaleX(${Math.max(0,v / max)})`;});}
-const chip=(k,t)=>`<span class="dp-chip dp-${k}">${t}</span>`,set=(e,h)=>{if (e.dataset.h !== h) {e.innerHTML=h;e.dataset.h=h;}};
+function bar(sel,v,max){all(sel + ' i').forEach(i=>{i.style.transform=`scaleX(${Math.max(0,v / max)})`;});}
+const chip=(k,t)=>`<span class="dp-chip dp-${k}">${t}</span>`,set=(e,h)=>{if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h;}};
 let here=[],most=[],tags=[],onAim=()=>{};
-function left(t) {const g=here[t.i];if (!g) return;t.el.hidden=g.gone;t.el.style.setProperty('--hp',Math.max(0,g.hp / most[t.i]));t.hp.textContent=g.hp;t.el.classList.toggle('dp-tar',g.tartar > 0);}
-const up=()=>here.map((f,i)=>f.gone ? -1 :i).filter(i=>i > -1);
-function hud(show,S) {
-here=show.foes;const f=show.foes[show.at] || show.foes[0],foe=S.foes[show.at] || S.foes[0],face=W.face(foe.id);
+function left(t){const g=here[t.i];if(!g)return;t.el.hidden=g.gone;t.el.style.setProperty('--hp',Math.max(0,g.hp / most[t.i]));t.hp.textContent=g.hp;t.el.classList.toggle('dp-tar',g.tartar>0);}
+const up=()=>here.map((f,i)=>f.gone?-1:i).filter(i=>i>-1);
+function hud(show,S){
+here=show.foes;const f=show.foes[show.at]||show.foes[0],foe=S.foes[show.at]||S.foes[0],face=W.face(foe.id);
 bar('.dp-hp',show.hp,S.max);bar('.dp-bad',f.hp,foe.max);$('myHp').textContent=`${show.hp} / ${S.max}`;$('foeHp').textContent=`${f.hp} / ${foe.max}`;
-const name=foe.name.replace('The ','');if ($('foeName').textContent !== name) {$('foeName').textContent=name;$('aboutBtn').setAttribute('aria-label',`About ${foe.name}`);} if ($('faceFoe').src !== face) $('faceFoe').src=face;
-set($('myChips'),(show.block ? chip('b',`Block ${show.block}`) :'') + (S.streak ? chip('g',`${S.streak} in a row: +${Math.min(show.most,S.streak)}`) :'') + (S.charged ? chip('g','Charged') :'') + (S.exposed ? chip('r','Exposed') :'')
+const name=foe.name.replace('The ','');if($('foeName').textContent!==name){$('foeName').textContent=name;$('aboutBtn').setAttribute('aria-label',`About ${foe.name}`);}if($('faceFoe').src!==face)$('faceFoe').src=face;
+set($('myChips'),(show.block?chip('b',`Block ${show.block}`):'')+(S.streak?chip('g',`${S.streak} in a row: +${Math.min(show.most,S.streak)}`):'')+(S.charged?chip('g','Charged'):'')+(S.exposed?chip('r','Exposed'):'')
 + show.sets.map(c=>`<span class="dp-chip dp-set" role="img" aria-label="${esc(c.name)} is set" title="${esc(c.text)}">${pic(c.id)}</span>`).join(''));
-set($('foeChips'),(f.tartar ? chip('t',`Tartar ${f.tartar}`) :'') + (f.dose ? chip('d',`Dose ${f.dose}`) :'') + (f.numb ? chip('n','Numb') :'') + (f.loose ? chip('l','Loose') :'') + (f.rage ? chip('r','Extra grumpy') :''));
-most=S.foes.map(f=>f.max);tags.forEach(t=>{left(t);t.el.setAttribute('aria-pressed',t.i === show.at);});
+set($('foeChips'),(f.tartar?chip('t',`Tartar ${f.tartar}`):'')+(f.dose?chip('d',`Dose ${f.dose}`):'')+(f.numb?chip('n',f.numb>1?`Numb ${f.numb}`:'Numb'):'')+(f.loose?chip('l','Loose'):'')+(f.rage?chip('r','Extra grumpy'):''));
+most=S.foes.map(f=>f.max);tags.forEach(t=>{left(t);t.el.setAttribute('aria-pressed',t.i===show.at);});
 }
-function jolt(who) {const p=el.querySelector('.dp-plate.dp-' + who);p.classList.remove('dp-hit');void p.offsetWidth;p.classList.add('dp-hit');}
-const n=x=>!x.hits ? 'Nothing' :x.hits > 1 ? `${x.dmg} × ${x.hits}` :String(x.dmg),told=m=>!m ? 'its move is hidden' :!m.hits ? m.does ? `${m.name}: ${m.does.toLowerCase()}` :m.name :`${m.name}: ${count(m.hits,'hit').replace('1 hit','one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` :''}`;
+function jolt(who){const p=el.querySelector('.dp-plate.dp-' + who);p.classList.remove('dp-hit');void p.offsetWidth;p.classList.add('dp-hit');}
+const n=x=>!x.hits?'Nothing':(x.hits>1?`${x.dmg} × ${x.hits}`:String(x.dmg))+(x.more?'+':''),told=m=>!m?'its move is hidden':!m.hits?m.does?`${m.name}: ${m.does.toLowerCase()}`:m.name:`${m.name}: ${count(m.hits,'hit').replace('1 hit','one hit')} of ${m.dmg} damage${m.tartar?`, and grows ${m.tartar} tartar`:''}`;
 let lone=-1;
-function intents(list,at) {
-const on=list.map((x,i)=>x ? i :-1).filter(i=>i > -1),e=$('intent'),box=$('tags');lone=on.length === 1 ? on[0] :-1;
-if (on.length === 1) {
-const {moves:[m,...after],calm}=list[lone];box.hidden=true;box.replaceChildren();tags=[];
-e.innerHTML=m ? `${esc(m.name)}<strong>${m.hits ? n(m) + ' damage' :m.does || 'Nothing this turn'}</strong>` + (m.tartar ? `<small>and grows ${m.tartar} tartar</small>` :'') + after.filter(x=>!x.does).map(x=>`<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join('') :'What’s next?<strong>Hidden</strong>';
-e.className=calm ? 'dp-safe' :'';e.hidden=false;layout();return;
+function intents(list,at){
+const on=list.map((x,i)=>x?i:-1).filter(i=>i>-1),e=$('intent'),box=$('tags');lone=on.length===1?on[0]:-1;
+if(on.length===1){
+const{moves:[m,...after],calm}=list[lone];box.hidden=true;box.replaceChildren();tags=[];
+e.innerHTML=m?`${esc(m.name)}<strong>${m.hits?n(m)+ ' damage':m.does||'Nothing this turn'}</strong>` +(m.tartar?`<small>and grows ${m.tartar} tartar</small>`:'')+ after.filter(x=>!x.does).map(x=>`<small>Then ${esc(x.name.toLowerCase())}, ${n(x)}</small>`).join(''):'What’s next?<strong>Hidden</strong>';
+e.className=calm?'dp-safe':'';e.hidden=false;layout();return;
 }
-e.hidden=true;const focus=tags.find(t=>t.el === document.activeElement);
-if (tags.length !== on.length || tags.some((t,k)=>t.i !== on[k])) {
-tags=on.map(i=>{const b=document.createElement('button');b.type='button';b.className='dp-tag';b.dataset.foe=i;b.innerHTML='<b></b><strong></strong><i class="dp-tagbar"><i></i><span></span></i>';b.onpointerdown=e=>{if (!e.button) onAim(i);};b.onclick=()=>{if (b.getAttribute('aria-pressed') !== 'true') onAim(i);};return {i,el:b,hp:b.querySelector('span')};});box.replaceChildren(...tags.map(t=>t.el));if (focus) (tags.find(t=>t.i === at) || tags[0]).el.focus();
+e.hidden=true;const focus=tags.find(t=>t.el===document.activeElement);
+if(tags.length!==on.length||tags.some((t,k)=>t.i!==on[k])){
+tags=on.map(i=>{const b=document.createElement('button');b.type='button';b.className='dp-tag';b.dataset.foe=i;b.innerHTML='<b></b><strong></strong><i class="dp-tagbar"><i></i><span></span></i>';b.onpointerdown=e=>{if(!e.button)onAim(i);};b.onclick=()=>{if(b.getAttribute('aria-pressed')!=='true')onAim(i);};return{i,el:b,hp:b.querySelector('span')};});box.replaceChildren(...tags.map(t=>t.el));if(focus)(tags.find(t=>t.i===at)||tags[0]).el.focus();
 }
-for (const t of tags) {const {name,moves:[m,after],calm}=list[t.i];t.car=name === 'Car';t.el.classList.toggle('dp-car',t.car);t.el.querySelector('b').textContent=t.car ? name + ' ' + t.i :name.replace('The ','');t.el.querySelector('strong').innerHTML=(m ? n(m) :'?') + (m && m.tartar ? '<u></u>' :'') + (after ? `<small>${n(after)}</small>` :'');t.el.classList.toggle('dp-safe',!!calm);t.el.setAttribute('aria-label',`${name}, ${here[t.i] ? here[t.i].hp + ' health, ' :''}${told(m)}`);t.el.setAttribute('aria-pressed',t.i === at);left(t);}
+for(const t of tags){const{name,moves:[m,after],calm}=list[t.i];t.car=name==='Car';t.el.classList.toggle('dp-car',t.car);t.el.querySelector('b').textContent=t.car?name + ' ' + t.i:name.replace('The ','');t.el.querySelector('strong').innerHTML=(m?n(m):'?')+(m&&m.tartar?'<u></u>':'')+(after?`<small>${n(after)}</small>`:'');t.el.classList.toggle('dp-safe',!!calm);t.el.setAttribute('aria-label',`${name}, ${here[t.i]?here[t.i].hp + ' health, ':''}${told(m)}`);t.el.setAttribute('aria-pressed',t.i===at);left(t);}
 box.hidden=false;layout();
 }
 let voice=null,spoke=0,whose=null;
-function bubble(at,text,ms,soft=null,name='') {const n=++spoke,b=$('bubble');voice=at;whose=soft;b.textContent=text;if (name) {const who=document.createElement('b');who.textContent=name;b.prepend(who);} b.hidden=false;if (!soft) say(name ? `${name}: ${text}` :text);follow();return W.wait(ms).then(()=>{if (n === spoke) {b.hidden=true;voice=null;}});}
+function bubble(at,text,ms,soft=null,name=''){const n=++spoke,b=$('bubble');voice=at;whose=soft;b.textContent=text;if(name){const who=document.createElement('b');who.textContent=name;b.prepend(who);}b.hidden=false;if(!soft)say(name?`${name}: ${text}`:text);follow();return W.wait(ms).then(()=>{if(n===spoke){b.hidden=true;voice=null;}});}
 const hush=()=>{spoke++;$('bubble').hidden=true;voice=whose=null;};
 const quiet=()=>{$('intent').hidden=true;$('tags').hidden=true;};
-const clear=()=>({right:wide() && !$('panel').hidden ? $('panel').offsetLeft :el.clientWidth,low:!$('panel').hidden ? wide() ? Infinity :$('panel').offsetTop :$('play').hidden ? Infinity :$('play').offsetTop + handInset()});
+const clear=()=>({right:wide()&&!$('panel').hidden?$('panel').offsetLeft:el.clientWidth,low:!$('panel').hidden?wide()?Infinity:$('panel').offsetTop:$('play').hidden?Infinity:$('play').offsetTop + handInset()});
 let more=null;const also=f=>{more=f;};
-function follow() {
-if (more) more();
-const {right,low}=clear(),min=$('hud').offsetTop + $('hud').offsetHeight + 2,e=$('intent');
-const over=(y,tall)=>Math.round(Math.max(min,Math.min(low,y) - tall));
-if (!e.hidden) {const p=W.project(W.foePos(4.15,lone)),w=e.offsetWidth / 2 + 8;e.style.transform=`translate(${Math.round(Math.max(w,Math.min(right - w,p.x)) - w + 8)}px,${over(p.y,e.offsetHeight)}px)`;}
-if (voice) {const b=$('bubble'),p=W.project(voice()),w=b.offsetWidth / 2 + 8,x=Math.max(w,Math.min(right - w,p.x)),t=$('tools'),top=t.offsetTop < 60 && x + w > t.offsetLeft ? t.offsetTop + t.offsetHeight + 8 :8;b.style.transform=`translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top,p.y - b.offsetHeight))}px)`;b.style.visibility=voice().page && (p.x < 0 || p.y < 0 || p.x > el.clientWidth || p.y > el.clientHeight) ? 'hidden' :'';}
-if ($('tags').hidden) return;
+function follow(){
+if(more)more();
+const{right,low}=clear(),min=$('hud').offsetTop + $('hud').offsetHeight + 2,e=$('intent');
+const over=(y,tall)=>Math.round(Math.max(min,Math.min(low,y)- tall));
+if(!e.hidden){const p=W.project(W.foePos(4.15,lone)),w=e.offsetWidth / 2 + 8;e.style.transform=`translate(${Math.round(Math.max(w,Math.min(right - w,p.x))- w + 8)}px,${over(p.y,e.offsetHeight)}px)`;}
+if(voice){const b=$('bubble'),p=W.project(voice()),w=b.offsetWidth / 2 + 8,x=Math.max(w,Math.min(right - w,p.x)),t=$('tools'),top=t.offsetTop<60&&x + w>t.offsetLeft?t.offsetTop + t.offsetHeight + 8:8;b.style.transform=`translate(${Math.round(x - w + 8)}px,${Math.round(Math.max(top,p.y - b.offsetHeight))}px)`;b.style.visibility=voice().page&&(p.x<0||p.y<0||p.x>el.clientWidth||p.y>el.clientHeight)?'hidden':'';}
+if($('tags').hidden)return;
 const at=tags.filter(t=>!t.el.hidden).map(t=>{
-const below=t.car && carsBelow(),p=W.project(W.foePos(below ? 0 :4.3,t.i)),h=t.el.offsetHeight;
-if (below) p.y=Math.min(p.y + h + 14,$('play').hidden ? el.clientHeight - 12 :$('play').offsetTop - 10);
-return {t,x:p.x,y:over(p.y,h),h,w:t.el.offsetWidth};
+const below=t.car&&carsBelow(),p=W.project(W.foePos(below?0:4.3,t.i)),h=t.el.offsetHeight;
+if(below)p.y=Math.min(p.y + h +(wide()?14:10),$('play').hidden?el.clientHeight - 12:$('play').offsetTop - 10);
+else if(t.car&&!wide())p.y -= 32;
+return{t,x:p.x,y:over(p.y,h),h,w:t.el.offsetWidth};
 }).sort((a,b)=>a.x - b.x);
-const overlaps=(a,b)=>a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6;
-for (let i=at.length - 1;i >= 0;i--) {
+const overlaps=(a,b)=>a.y<b.y + b.h + 6&&b.y<a.y + a.h + 6;
+for(let i=at.length - 1;i>=0;i--){
 const a=at[i];
 a.x=Math.min(a.x,right - 5 - a.w / 2);
-for (const b of at.slice(i + 1)) if (overlaps(a,b)) a.x=Math.min(a.x,b.x - (a.w + b.w) / 2 - 6);
+for(const b of at.slice(i + 1))if(overlaps(a,b))a.x=Math.min(a.x,b.x -(a.w + b.w)/ 2 - 6);
 }
-for (const [i,a] of at.entries()) {
+for(const[i,a]of at.entries()){
 a.x=Math.max(a.x,5 + a.w / 2);
-for (const b of at.slice(0,i)) if (overlaps(a,b)) a.x=Math.max(a.x,b.x + (a.w + b.w) / 2 + 6);
+for(const b of at.slice(0,i))if(overlaps(a,b))a.x=Math.max(a.x,b.x +(a.w + b.w)/ 2 + 6);
 a.t.el.style.transform=`translate(${Math.round(a.x - a.w / 2)}px,${a.y}px)`;
 }
 }
-function popup(at,text,cls='') {
-const p=W.settle(at),b=document.createElement('b');b.className=cls && 'dp-' + cls;b.textContent=text;
+function popup(at,text,cls=''){
+const p=W.settle(at),b=document.createElement('b');b.className=cls&&'dp-' + cls;b.textContent=text;
 $('pops').append(b);
-const pad=b.offsetWidth * .625 + 5,right=clear().right - pad;
-const x=Math.max(pad,Math.min(right,p.x + Math.random() * 70 - 35));
-b.style.left=x + 'px';b.style.top=Math.max(b.offsetHeight,p.y + Math.random() * 30 - 15) + 'px';
-b.style.setProperty('--dx',Math.max(pad - x,Math.min(right - x,Math.random() * 90 - 45)) + 'px');
+const pad=b.offsetWidth*.625 + 5,right=clear().right - pad;
+const x=Math.max(pad,Math.min(right,p.x + Math.random()*70 - 35));
+b.style.left=x + 'px';b.style.top=Math.max(b.offsetHeight,p.y + Math.random()*30 - 15)+ 'px';
+b.style.setProperty('--dx',Math.max(pad - x,Math.min(right - x,Math.random()*90 - 45))+ 'px');
 setTimeout(()=>b.remove(),1000);
 }
 let shouted=0;
-function shout(t,cls='') {const n=++shouted;$('shout').innerHTML=`<span class="${cls && 'dp-' + cls}">${esc(t)}</span>`;setTimeout(()=>{if (n === shouted) $('shout').innerHTML='';},1200);}
+function shout(t,cls=''){const n=++shouted;$('shout').innerHTML=`<span class="${cls&&'dp-' + cls}">${esc(t)}</span>`;setTimeout(()=>{if(n===shouted)$('shout').innerHTML='';},1200);}
 const say=t=>{$('said').textContent=t;};
-return {
-el,$,all,wide,layout,clear,also,sheet,home,hold,hud,jolt,intents,quiet,bubble,hush,mine:k=>whose === k,get speaking() {return !!voice;},get lifted() {return lifted;},popup,shout,say,up,told,
-set onAim(f) {onAim=f;},
-phase(p) {el.dataset.phase=p;if (p !== 'home') $('home').hidden=$('now').hidden=true;if (p !== 'place') $('place').hidden=true;layout();},
-world(world) {W=world;W.onresize=layout;W.tick(follow);layout();},
-close() {scrollWatch.disconnect();watch.disconnect();all('dialog[open]').forEach(d=>d.close());},
+return{
+el,$,all,wide,layout,clear,also,sheet,shield,fetching,home,hold,hud,jolt,intents,quiet,bubble,hush,mine:k=>whose===k,get speaking(){return !!voice;},get lifted(){return lifted;},get fresh(){return performance.now()- opened<400;},popup,shout,say,up,told,
+set onAim(f){onAim=f;},
+phase(p){el.dataset.phase=p;if(p!=='home')$('home').hidden=$('now').hidden=true;if(p!=='place')$('place').hidden=true;layout();},
+world(world){W=world;W.onresize=layout;W.tick(follow);layout();},
+close(){scrollWatch.disconnect();watch.disconnect();all('dialog[open]').forEach(d=>d.close());},
 };
 };
 });
@@ -1642,7 +1663,7 @@ nitrous:{name:'Nitrous',family:'medicine',cost:2,kind:AID,text:'Numb every germ.
 antifungal:{name:'Antifungal',family:'medicine',cost:1,kind:AID,text:'Dose 5. Dose 10 if it has no tartar. Now: {m}.',fx:[['dose',5,{bare:10}]],up:{text:'Dose 7. Dose 14 if it has no tartar. Now: {m}.',fx:[['dose',7,{bare:14}]]}},
 dam:{name:'Rubber dam',family:'prevention',cost:1,kind:AID,first:1,text:'Block 8.',fx:[['block',8]],up:{text:'Block 11.',fx:[['block',11]]}},
 varnish:{name:'Fluoride varnish',family:'prevention',cost:1,kind:AID,first:1,text:'Block 6. Block you don’t use stays for one more turn.',fx:[['block',6],['keep','linger',1]],up:{text:'Block 9. Block you don’t use stays for one more turn.',fx:[['block',9],['keep','linger',1]]}},
-sealant:{name:'Sealant',family:'prevention',cost:2,kind:SET,text:'Set. Block 4 at the start of each turn.',fx:[['set'],['block',4]],n:4,up:{text:'Set. Block 6 at the start of each turn.',fx:[['set'],['block',6]],n:6}},
+sealant:{name:'Sealant',family:'prevention',cost:2,kind:SET,text:'Set. Block 4 now, and 4 at the start of each turn.',fx:[['set'],['block',4]],n:4,up:{text:'Set. Block 6 now, and 6 at the start of each turn.',fx:[['set'],['block',6]],n:6}},
 floss:{name:'Floss',family:'prevention',cost:1,kind:HIT,first:1,text:'Deal {d} to every germ. Block 4.',fx:[['hit',4,1,{all:1}],['block',4]],up:{text:'Deal {d} to every germ. Block 6.',fx:[['hit',6,1,{all:1}],['block',6]]}},
 mouthguard:{name:'Mouthguard',family:'prevention',cost:2,kind:AID,first:1,text:'Block 16. Draw 1.',fx:[['block',16],['draw',1]],up:{text:'Block 22. Draw 1.',fx:[['block',22],['draw',1]]}},
 biteblock:{name:'Bite block',family:'prevention',cost:1,kind:AID,first:1,text:'Block 6. What it blocks hits back.',fx:[['block',6],['keep','thorns',6]],up:{text:'Block 9. What it blocks hits back.',fx:[['block',9],['keep','thorns',9]]}},
@@ -1650,15 +1671,15 @@ toothbrush:{name:'Toothbrush',family:'prevention',cost:0,kind:AID,first:1,text:'
 recall:{name:'Recall card',family:'prevention',cost:1,kind:AID,text:'Block 6. Comes back to your hand next turn.',back:1,fx:[['block',6]],up:{text:'Block 9. Comes back to your hand next turn.',fx:[['block',9]]}},
 enamel:{name:'Strong enamel',family:'prevention',cost:1,kind:HIT,text:'Block 3. Then deal your Block: {d}.',fx:[['block',3],['hit',1,1,{by:'block'}]],up:{cost:0}},
 homecare:{name:'Home care',family:'prevention',cost:1,kind:SET,text:'Set. At the end of a turn, Block 2, and 3 more for each energy you didn’t spend.',fx:[['set']],n:3,up:{cost:0}},
-nightguard:{name:'Night guard',family:'prevention',cost:2,kind:AID,text:'Block 11. Its next attack is halved again if it’s a big one.',fx:[['block',11],['keep','guard',1]],up:{text:'Block 15. Its next attack is halved again if it’s a big one.',fx:[['block',15],['keep','guard',1]]}},
+nightguard:{name:'Night guard',family:'prevention',cost:2,kind:AID,text:'Block 11. The front germ’s next attack does half if it’s 14 or more.',fx:[['block',11],['keep','guard',1]],up:{text:'Block 15. The front germ’s next attack does half if it’s 14 or more.',fx:[['block',15],['keep','guard',1]]}},
 checkup:{name:'Checkup',family:'prevention',cost:1,kind:AID,text:'You’re no longer Exposed. Block 6.',fx:[['calm'],['block',6]],up:{text:'You’re no longer Exposed. Block 9.',fx:[['calm'],['block',9]]}},
 mirror:{name:'Mouth mirror',family:'restoration',cost:0,kind:AID,first:1,text:'Draw 2 instruments.',fx:[['draw',2]],up:{text:'Draw 3 instruments.',fx:[['draw',3]]}},
 light:{name:'Curing light',family:'restoration',cost:1,kind:HIT,first:1,text:'Deal {d} straight through tartar.',fx:[['hit',9,1,{pierce:1}]],up:{fx:[['hit',13,1,{pierce:1}]]}},
 etch:{name:'Etch',family:'restoration',cost:0,kind:AID,text:'Your next Set instrument is free. Draw 1.',fx:[['keep','etch',1],['draw',1]],up:{text:'Your next Set instrument is free. Draw 2.',fx:[['keep','etch',1],['draw',2]]}},
-bond:{name:'Bond',family:'restoration',cost:1,kind:AID,first:1,text:'Block 5. Your next attack does 6 more on every hit.',fx:[['block',5],['keep','bond',6]],up:{text:'Block 7. Your next attack does 9 more.',fx:[['block',7],['keep','bond',9]]}},
+bond:{name:'Bond',family:'restoration',cost:1,kind:AID,first:1,text:'Block 5. Your next attack does 6 more on every hit.',fx:[['block',5],['keep','bond',6]],up:{text:'Block 7. Your next attack does 9 more on every hit.',fx:[['block',7],['keep','bond',9]]}},
 composite:{name:'Composite',family:'restoration',cost:1,kind:SET,first:1,text:'Set. 2 more damage on every hit.',fx:[['set']],n:2,up:{cost:0}},
 crown:{name:'Crown',family:'restoration',cost:2,kind:SET,text:'Set. The first hit against you each turn does half.',fx:[['set']],up:{cost:1}},
-bridge:{name:'Bridge',family:'restoration',cost:2,kind:AID,text:'Play your last instrument again.',fx:[['again']],up:{cost:1}},
+bridge:{name:'Bridge',family:'restoration',cost:2,kind:AID,text:'Play your last instrument again. Not a Set one.',fx:[['again']],up:{cost:1}},
 veneer:{name:'Veneer',family:'restoration',cost:1,kind:AID,text:'Copy an instrument in your hand for this turn. The copy is free.',fx:[['copy']],up:{cost:0}},
 matrix:{name:'Matrix band',family:'restoration',cost:1,kind:AID,text:'Block 5. Keep up to 2 instruments for next turn.',fx:[['block',5],['keep','hold',2]],up:{text:'Block 8. Keep up to 3 instruments for next turn.',fx:[['block',8],['keep','hold',3]]}},
 rehab:{name:'Full rehab',family:'restoration',cost:3,kind:SET,text:'Set. 1 more energy each turn.',fx:[['set']],n:1,up:{cost:2}},
@@ -1666,10 +1687,10 @@ impression:{name:'Impression',family:'restoration',cost:1,kind:AID,text:'Choose 
 postcore:{name:'Post and core',family:'restoration',cost:2,kind:SET,text:'Set. When a Set instrument lands, this one too, deal 8 to every germ.',fx:[['set']],n:8,up:{text:'Set. When a Set instrument lands, this one too, deal 12 to every germ.',n:12}},
 };
 const FAMILIES={scaling:'Scaling',handpiece:'Handpiece',medicine:'Medicine',prevention:'Prevention',restoration:'Restoration'};
-const DEF={};for (const id in I) {const {up,...base}=I[id];DEF[id]=[{id,...base},{id,...base,...up,name:base.name + '+'}];}
+const DEF={};for(const id in I){const{up,...base}=I[id];DEF[id]=[{id,...base},{id,...base,...up,name:base.name + '+'}];}
 const BAG=['scaler','scaler','scaler','dam','dam','dam','drill','drill','lido','abx','mirror'];
-function say(id,up=0) {
-const d=DEF[id][up ? 1 :0],n=k=>(d.fx.find(x=>x[0] === k) || [])[1];
+function say(id,up=0){
+const d=DEF[id][up?1:0],n=k=>(d.fx.find(x=>x[0]===k)||[])[1];
 return d.text.replace(/Deal \{d\}: /,'Deal ').replace(/: \{d\}\./,'.').replace(/ Now: \{m\}\./,'').replace('{d}',n('hit')).replace('{m}',n('dose'));
 }
 module.exports={INSTRUMENTS:I,DEF,FAMILIES,BAG,say};
@@ -1687,7 +1708,7 @@ nametag:{name:'Name tag',n:.2,text:'The peddler charges 20% less.'},
 kazoo:{name:'Kazoo',n:2,text:'Right answers do 2 damage.'},
 papercrown:{name:'Paper crown',n:1,text:'1 more damage on every hit while you’re at full health.'},
 bentprobe:{name:'Bent probe',n:1,text:'Breaking tartar draws 1.'},
-gum:{name:'Gum wrapper',n:1.75,text:'Exposed hits do a quarter less.'},
+gum:{name:'Gum wrapper',n:1.5,text:'Exposed hits do a quarter less.'},
 duck:{name:'Rubber duck',n:.5,text:'The first hit you take each fight is halved.'},
 cotton:{name:'Cotton rolls',n:6,text:'Start each fight with Block 6.'},
 thermos:{name:'Coffee thermos',n:1,text:'1 more energy on the first turn of each fight.'},
@@ -1709,7 +1730,7 @@ twin:{name:'Mirror twin',rare:1,text:'Veneer’s copies stay for the fight.'},
 perfect:{name:'Perfect bite',rare:1,n:1.5,text:'With no Block, your attacks do half again as much.'},
 coin:{name:'Ferryman’s coin',rare:1,n:10,text:'Once a night, stand up again at 10 health.'},
 collector:{name:'Collector',rare:1,n:1,text:'Your first attack each turn does 1 more on every hit for each charm you carry.'},
-second:{name:'Second chair',rare:1,text:'The first instrument each turn plays twice, then is gone for the fight.'},
+second:{name:'Second chair',rare:1,text:'The first instrument each turn plays twice, then is gone for the fight. Not a Set one, and not your last five.'},
 glass:{name:'Glass heart',rare:1,n:50,text:'Block doesn’t go away, but you have 50 health at most.'},
 pager:{name:'Resident’s pager',rare:1,n:5,text:'5 energy when you’re right, none when you’re wrong.'},
 poison:{name:'Slow poison',rare:1,n:1,text:'Dose fades by 1, not 2.'},
@@ -1740,7 +1761,7 @@ sugar:{name:'Sugar rush',n:1,text:'You have 1 more energy each turn. Germs hit a
 lowtide:{name:'Low tide',text:'No peddler, and at least two camps.'},
 fullmoon:{name:'Full moon',text:'Tough germs everywhere, with two charms each.'},
 tangled:{name:'Tangled roots',text:'Three ways at every fork.'},
-echo:{name:'Echo',text:'The first instrument in each fight plays twice.'},
+echo:{name:'Echo',text:'In each fight, the first instrument that isn’t Set plays twice.'},
 dry:{name:'Dry mouth',n:4,text:'Camps heal a third less. Start each fight with Block 4.'},
 visitors:{name:'Visitors',text:'Germs come in pairs, each one smaller.'},
 cleaning:{name:'Spring cleaning',text:'Take one instrument out of your bag for free at each camp.'},
@@ -1757,7 +1778,7 @@ def("data/depths.js",function(module,require){
 module.exports=[
 {id:'health',n:.25,text:'Germs have 25% more health.'},
 {id:'tough',n:.33,text:'Tough germs hit a third harder.'},
-{id:'start',n:45,text:'Start with 45 health.'},
+{id:'start',n:45,text:'Start with 15 less health.'},
 {id:'longer',text:'One more fight on the path.'},
 {id:'newmove',text:'Bosses have a new move.'},
 {id:'camps',n:.15,text:'Camps heal 15%.'},
@@ -1776,7 +1797,7 @@ steri:{block:[3,4,5]},
 hygiene:{scaling:[1,1,1],more:[0,1,1],polish:[0,0,1]},
 xray:{see:['tough','all','boss']},
 pharmacy:{dose:[1,1,2],free:[0,1,1]},
-break:{health:[1,2,3]},
+break:{health:[2,4,6]},
 lab:{upgrade:[0,1,1],starts:[3,3,5]},
 kids:{reroll:[1,2,3]},
 surgery:{charms:[1,2,2],carry:[0,0,1]},
@@ -1785,61 +1806,61 @@ garden:{encounter:[1,1,1],rare:[0,1,1],pair:[0,0,1]},
 });
 def("rules/rng.js",function(module,require){
 'use strict';
-function next(s) {
-const a=s.seed=(s.seed + 0x6D2B79F5) | 0;
-let t=Math.imul(a ^ (a >>> 15),1 | a);t=(t + Math.imul(t ^ (t >>> 7),61 | t)) ^ t;
-return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+function next(s){
+const a=s.seed=(s.seed + 0x6D2B79F5)| 0;
+let t=Math.imul(a ^(a >>> 15),1 | a);t=(t + Math.imul(t ^(t >>> 7),61 | t))^ t;
+return((t ^(t >>> 14))>>> 0)/ 4294967296;
 }
-function shuffle(s,a) {for (let i=a.length - 1;i > 0;i--) {const j=Math.floor(next(s) * (i + 1));[a[i],a[j]]=[a[j],a[i]];} return a;}
+function shuffle(s,a){for(let i=a.length - 1;i>0;i--){const j=Math.floor(next(s)*(i + 1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 module.exports={next,shuffle};
 });
 def("rules/habits.js",function(module,require){
 'use strict';
-const {next}=require("rules/rng.js");
+const{next}=require("rules/rng.js");
 const say=(ev,f,i,note,more)=>ev.push({k:'habit',foe:i,id:f.id,note,...more});
 const grown=(s,f,n)=>{f.tartar += n;};
-const third=f=>f.hp <= f.max / 3 ? 2 :f.hp <= f.max * 2 / 3 ? 1 :0;
+const third=f=>f.hp<=f.max / 3?2:f.hp<=f.max*2 / 3?1:0;
 const H={
-trep:{turn(s,f) {f.x.dodge=1;},hit(s,f,d) {if (!f.x.dodge) return d;f.x.dodge=0;return 0;}},
-calculus:{turn(s,f) {f.x.broke=0;},broke(s,f) {f.x.broke=1;},end(s,f,ev,i) {if (!f.x.broke) {grown(s,f,f.n);say(ev,f,i,'grew',{tartar:f.tartar});}}},
-redcomplex:{friend(s,f) {f.anger += f.n;}},redtrep:{friend(s,f) {f.anger += f.n;}},redtan:{friend(s,f) {f.anger += f.n;}},
-mutans:{after(s,f,ev,i) {const n=Math.floor(s.block / 2);if (n) {f.hp=Math.min(f.max,f.hp + n);s.block=0;say(ev,f,i,'ate your Block',{hp:f.hp});}}},
-lacto:{move(s,f,m) {m.dmg += f.n * (s.turn - 1);}},
-gremlin:{after(s,f,ev,i) {f.x.took=(f.x.took || 0) + f.n;say(ev,f,i,'stole',{money:f.n});if (f.move >= 3) {f.hp=0;f.down=f.gone=true;s.stolen += f.x.took;ev.push({k:'left',foe:i});}}},
-whitespot:{hit:(s,f,d)=>d * f.n,end(s,f,ev,i,F) {if (s.block) {say(ev,f,i,'turning back to enamel');F.wound(s,f,s.block,ev,{pierce:1,true:1,family:'prevention'});}}},
-cavity:{move(s,f,m) {m.dmg += f.n * Math.max(0,third(f) - (f.x.plug || 0));},landed(s,f,ev,i,F) {f.x.plug=(f.x.plug || 0) + 1;say(ev,f,i,'plugged');F.wound(s,f,10,ev,{pierce:1,true:1,family:'restoration'});}},
-wisp:{touched(s,f,ev,i,F) {if (!f.numb && f.hp > 0) {say(ev,f,i,'zapped');F.sting(s,f.n,ev);}}},
-faecalis:{fall(s,f,ev,i) {if (f.x.up) return false;f.x.up=1;f.hp=Math.round(f.max * f.n);f.dose=0;say(ev,f,i,'got up again',{hp:f.hp});return true;}},
-fourthcanal:{hit:(s,f,d)=>f.x.found ? d :d * f.n,played(s,f,ev,i) {if (!f.x.found && s.t.families.length > 1) {f.x.found=1;say(ev,f,i,'found it');} if (f.x.found) f.loose=true;},turn(s,f) {if (f.x.found) f.loose=true;}},
-lodger:{hit:(s,f,d,o)=>f.x.shrugs && o.family === f.x.shrugs ? d * f.n :d,fall(s,f,ev,i,F,family) {if ((f.x.ups || 0) >= 2) return false;f.x.ups=(f.x.ups || 0) + 1;f.x.shrugs=family || null;f.hp=f.max=Math.round(f.max * .8);f.dose=0;f.tartar += 4;say(ev,f,i,'came back',{hp:f.hp,shrugs:f.x.shrugs});return true;}},
-screw:{after(s,f,ev,i) {if (f.last && f.last.knock) {s.next.draw -= f.n;say(ev,f,i,'knocked one loose');}}},
-elastic:{move(s,f,m) {if (m.grow) m.hits += Math.floor(f.move / 2);}},
-dentures:{after(s,f,ev,i) {if (s.block) {grown(s,f,s.block);s.block=0;say(ev,f,i,'wears your Block',{tartar:f.tartar});}}},
-bruxa:{move(s,f,m) {m.dmg += Math.floor(f.n * Math.max(0,s.turn - 1 - (f.x.calm || 0)) / (m.hits > 1 ? 2 :1));},numbed(s,f,ev,i,F) {f.x.calm=(f.x.calm || 0) + 2;say(ev,f,i,'calmer');F.wound(s,f,10,ev,{pierce:1,true:1,family:'medicine'});},blocked(s,f,ev,i,F,b) {F.wound(s,f,b,ev,{pierce:1,true:1,family:'prevention'});}},
-candida:{start(s,f) {f.x.coat=f.n;},hit(s,f,d) {if (!f.x.coat) return d;f.x.coat--;if (!f.x.coat) f.x.back=3;return d * .5;},touched(s,f,ev,i) {if (!f.x.coat && !f.x.bare && f.hp > 0) {f.x.bare=1;say(ev,f,i,'coat wiped off');}},turn(s,f,ev,i) {if (!f.x.coat && f.x.back-- <= 0) {f.x.coat=f.n;f.x.bare=0;say(ev,f,i,'coat grew back');}},wear:(s,f)=>f.x.coat ? 0 :1},
-fever:{move(s,f,m) {if (s.hp < s.max / 2) m.dmg=Math.round(m.dmg * f.n);},turn(s,f,ev,i) {const up=s.hp < s.max / 2;if (up !== !!f.x.up) {f.x.up=up;say(ev,f,i,up ? 'wide awake' :'nodded off');}},wear:s=>s.hp < s.max / 2 ? 1 :0},
-lacework:{start(s,f) {f.x.web=1;},played(s,f,ev,i,F,c) {if (f.x.web && c.family === 'scaling') {f.x.web=0;say(ev,f,i,'webs cut');}},wear:(s,f)=>f.x.web ? 0 :1},
-crater:{end(s,f,ev,i,F) {F.wound(s,f,f.n,ev,{pierce:1,true:1});if (f.hp > 0) F.sting(s,3,ev);if (f.hp > 0 && s.turn >= 7) {f.hp=0;f.down=true;say(ev,f,i,'healed over');}}},
-shaggy:{broke(s,f) {f.anger--;},hurt(s,f,ev,i) {const t=third(f);if (t > (f.x.t || 0)) {f.x.t=t;grown(s,f,f.n);say(ev,f,i,'more fur',{tartar:f.tartar});}}},
-crack:{fall:()=>false,hurt(s,f,ev,i,F) {if (!f.x.split && f.hp > 0 && f.hp <= f.max / 2) {f.x.split=1;const half=Math.ceil(f.hp / 2) + 2;f.hp=half;F.join(s,'half',{hp:half,pow:f.pow});say(ev,f,i,'split in two',{hp:f.hp});}}},
-echo:{wear:s=>s.streak ? 1 :0},
-nerve:{glows:s=>s.turn % 3 === 0,wear:s=>s.turn % 3 === 0 ? 1 :0,touched(s,f,ev,i,F) {if (s.turn % 3 === 0 && !f.numb) {say(ev,f,i,'shocked you');F.sting(s,f.n,ev);}}},
-wisdom:{hit(s,f,d) {const piece=f.max / f.n,edge=Math.ceil((Math.ceil(f.hp / piece) - 1) * piece);return Math.min(d,f.tartar + f.hp - edge);}},
-platelets:{after(s,f) {f.tartar += Math.min(8,f.n * s.turn);}},
-mixup:{end(s,f,ev,i,F) {if (s.t.medicine > 1 && f.dose) {say(ev,f,i,'mixed them up');F.sting(s,Math.min(10,f.dose),ev);}}},
-highlow:{wear:(s,f)=>f.move % 2 ? 0 :1},
-gauge:{wear:(s,f)=>f.x.needle || 0,hurt(s,f,ev,i,F,n) {if (n >= f.n) {f.x.needle=(f.x.needle || 0) + 1;say(ev,f,i,'needle up',{needle:f.x.needle});if (f.x.needle >= 3) {f.x.needle=0;F.sting(s,12,ev);}}}},
-storm:{hit:(s,f,d)=>d * (1 - .1 * s.foes.filter(o=>o.id === 'car' && o.hp > 0).length),move(s,f,m) {if (s.turn >= f.n) m.dmg *= 2;}},
-toffee:{turn(s,f) {s.stuck=s.hand.length > 1 && f.hp > 0 ? [s.hand[0].u,s.hand[1].u] :null;}},
-ticket:{hit(s,f,d,o) {if (o.first) f.x.found=next(s) < f.n;return f.x.found ? d :d * .5;},wear:(s,f)=>f.x.found ? 1 :0},
-firsttooth:{hit:(s,f,d,o)=>o.card ? d * ((f.x.seen || []).includes(o.card) ? f.n :.75) :d,played(s,f,ev,i,F,c) {f.x.seen=[...new Set([...(f.x.seen || []),c.id])];}},
-mirrormaze:{move(s,f,m) {m.dmg += Math.min(9,Math.floor((s.dealt || 0) * f.n / m.hits));}},
+trep:{turn(s,f){f.x.dodge=1;},hit(s,f,d){if(!f.x.dodge)return d;f.x.dodge=0;return 0;}},
+calculus:{turn(s,f){f.x.broke=0;},broke(s,f){f.x.broke=1;},end(s,f,ev,i){if(!f.x.broke){grown(s,f,f.n);say(ev,f,i,'grew',{tartar:f.tartar});}}},
+redcomplex:{friend(s,f){f.anger += f.n;}},redtrep:{friend(s,f){f.anger += f.n;}},redtan:{friend(s,f){f.anger += f.n;}},
+mutans:{after(s,f,ev,i){const n=Math.floor(s.block / 2);if(n){f.hp=Math.min(f.max,f.hp + n);s.block=0;say(ev,f,i,'ate your Block',{hp:f.hp});}}},
+lacto:{move(s,f,m,ahead){m.dmg += f.n*(s.turn + ahead - 1);}},
+gremlin:{after(s,f,ev,i){f.x.took=(f.x.took||0)+ f.n;say(ev,f,i,'stole',{money:f.n});if(f.move>=3){f.hp=0;f.down=f.gone=true;s.stolen += f.x.took;ev.push({k:'left',foe:i});}}},
+whitespot:{hit:(s,f,d)=>d*f.n,end(s,f,ev,i,F){if(s.block){say(ev,f,i,'turning back to enamel');F.wound(s,f,s.block,ev,{pierce:1,true:1,family:'prevention'});}}},
+cavity:{move(s,f,m){m.dmg += f.n*Math.max(0,third(f)-(f.x.plug||0));},landed(s,f,ev,i,F){f.x.plug=(f.x.plug||0)+ 1;say(ev,f,i,'plugged');F.wound(s,f,10,ev,{pierce:1,true:1,family:'restoration'});}},
+wisp:{touched(s,f,ev,i,F){if(!f.numb&&f.hp>0){say(ev,f,i,'zapped');F.sting(s,f.n,ev);}}},
+faecalis:{fall(s,f,ev,i){if(f.x.up)return false;f.x.up=1;f.hp=Math.round(f.max*f.n);f.dose=0;say(ev,f,i,'got up again',{hp:f.hp});return true;}},
+fourthcanal:{hit:(s,f,d)=>f.x.found?d:d*f.n,played(s,f,ev,i){if(!f.x.found&&s.t.families.length>1){f.x.found=1;say(ev,f,i,'found it');}if(f.x.found)f.loose=true;},turn(s,f){if(f.x.found)f.loose=true;}},
+lodger:{hit:(s,f,d,o)=>f.x.shrugs&&o.family===f.x.shrugs?d*f.n:d,fall(s,f,ev,i,F,family){if((f.x.ups||0)>=2)return false;f.x.ups=(f.x.ups||0)+ 1;f.x.shrugs=family||null;f.hp=f.max=Math.round(f.max*.8);f.dose=0;f.tartar += 4;say(ev,f,i,'came back',{hp:f.hp,shrugs:f.x.shrugs});return true;}},
+screw:{after(s,f,ev,i){if(f.last&&f.last.knock){s.next.draw -= f.n;say(ev,f,i,'knocked one loose');}}},
+elastic:{move(s,f,m,ahead){if(m.grow)m.hits += Math.floor((f.move + ahead)/ 2);}},
+dentures:{after(s,f,ev,i){if(s.block){grown(s,f,s.block);s.block=0;say(ev,f,i,'wears your Block',{tartar:f.tartar});}}},
+bruxa:{move(s,f,m,ahead){m.dmg += Math.floor(f.n*Math.max(0,s.turn + ahead - 1 -(f.x.calm||0))/(m.hits>1?2:1));},numbed(s,f,ev,i,F){f.x.calm=(f.x.calm||0)+ 2;say(ev,f,i,'calmer');F.wound(s,f,10,ev,{pierce:1,true:1,family:'medicine'});},blocked(s,f,ev,i,F,b){F.wound(s,f,b,ev,{pierce:1,true:1,family:'prevention'});}},
+candida:{start(s,f){f.x.coat=f.n;},hit(s,f,d){if(!f.x.coat)return d;f.x.coat--;if(!f.x.coat)f.x.back=3;return d*.5;},touched(s,f,ev,i){if(!f.x.coat&&!f.x.bare&&f.hp>0){f.x.bare=1;say(ev,f,i,'coat wiped off');}},turn(s,f,ev,i){if(!f.x.coat&&f.x.back--<=0){f.x.coat=f.n;f.x.bare=0;say(ev,f,i,'coat grew back');}},wear:(s,f)=>f.x.coat?0:1},
+fever:{move(s,f,m){if(s.hp<s.max / 2)m.dmg=Math.round(m.dmg*f.n);},turn(s,f,ev,i){const up=s.hp<s.max / 2;if(up!==!!f.x.up){f.x.up=up;say(ev,f,i,up?'wide awake':'nodded off');}},wear:s=>s.hp<s.max / 2?1:0},
+lacework:{start(s,f){f.x.web=1;},played(s,f,ev,i,F,c){if(f.x.web&&c.family==='scaling'){f.x.web=0;say(ev,f,i,'webs cut');}},wear:(s,f)=>f.x.web?0:1},
+crater:{end(s,f,ev,i,F){F.wound(s,f,f.n,ev,{pierce:1,true:1});if(f.hp>0)F.sting(s,3,ev);if(f.hp>0&&s.turn>=7){f.hp=0;f.down=true;say(ev,f,i,'healed over');ev.push({k:'down',foe:i});}}},
+shaggy:{broke(s,f){f.anger--;},hurt(s,f,ev,i){const t=third(f);if(t>(f.x.t||0)){f.x.t=t;grown(s,f,f.n);say(ev,f,i,'more fur',{tartar:f.tartar});}}},
+crack:{fall:()=>false,hurt(s,f,ev,i,F){if(!f.x.split&&f.hp>0&&f.hp<=f.max / 2){f.x.split=1;const half=Math.ceil(f.hp / 2)+ 2;f.hp=half;F.join(s,'half',{hp:half,pow:f.pow});say(ev,f,i,'split in two',{hp:f.hp});}}},
+echo:{wear:s=>s.streak?1:0},
+nerve:{glows:s=>s.turn % 3===0,wear:s=>s.turn % 3===0?1:0,touched(s,f,ev,i,F){if(s.turn % 3===0&&!f.numb){say(ev,f,i,'shocked you');F.sting(s,f.n,ev);}}},
+wisdom:{hit(s,f,d,o){const piece=f.max / f.n,edge=Math.ceil((Math.ceil(f.hp / piece)- 1)*piece);return Math.min(d,(o.pierce?0:Math.ceil(f.tartar /(o.tar||1)))+ f.hp - edge);}},
+platelets:{after(s,f){f.tartar += Math.min(8,f.n*s.turn);}},
+mixup:{end(s,f,ev,i,F){if(s.t.medicine>1&&f.dose){say(ev,f,i,'mixed them up');F.sting(s,Math.min(10,f.dose),ev);}}},
+highlow:{wear:(s,f)=>f.move % 2?0:1},
+gauge:{wear:(s,f)=>f.x.needle||0,hurt(s,f,ev,i,F,n){if(n>=f.n){f.x.needle=(f.x.needle||0)+ 1;say(ev,f,i,'needle up',{needle:f.x.needle});if(f.x.needle>=3){f.x.needle=0;F.sting(s,12,ev);}}}},
+storm:{hit:(s,f,d)=>d*(1 - .1*s.foes.filter(o=>o.id==='car'&&o.hp>0).length),move(s,f,m,ahead){if(s.turn + ahead>=f.n)m.dmg *= 2;}},
+toffee:{turn(s,f){s.stuck=s.hand.length>1&&f.hp>0?[s.hand[0].u,s.hand[1].u]:null;}},
+ticket:{hit(s,f,d,o){if(o.first)f.x.found=next(s)<f.n;return f.x.found?d:d*.5;},wear:(s,f)=>f.x.found?1:0},
+firsttooth:{hit:(s,f,d,o)=>o.card?d*((f.x.seen||[]).includes(o.card)?f.n:.75):d,played(s,f,ev,i,F,c){f.x.seen=[...new Set([...(f.x.seen||[]),c.id])];}},
+mirrormaze:{move(s,f,m,ahead){if(ahead)m.more=1;else m.dmg += Math.min(9,Math.floor((s.dealt||0)*f.n / m.hits));}},
 ringmaster:{
-wear:(s,f)=>f.x.act || 0,
-move(s,f,m) {if (third(f) === 0) m.dmg += Math.floor((s.turn - 1) / m.hits);},
-hurt(s,f,ev,i,F,n,family) {const t=third(f);if (t > (f.x.act || 0)) {f.x.act=t;if (t === 1) f.x.shrugs=family || null;f.tartar += 6;say(ev,f,i,t === 1 ? 'Act two' :'Act three',{tartar:f.tartar});}},
-hit:(s,f,d,o)=>f.x.act === 1 && f.x.shrugs && o.family === f.x.shrugs ? d * .6 :d,
-end(s,f,ev,i,F) {if (f.x.act === 2) {F.wound(s,f,6,ev,{pierce:1,true:1});F.sting(s,f.n,ev);}},
+wear:(s,f)=>f.x.act||0,
+move(s,f,m,ahead){if(third(f)===0)m.dmg += Math.floor((s.turn + ahead - 1)/ m.hits);},
+hurt(s,f,ev,i,F,n,family){const t=third(f);if(t>(f.x.act||0)){f.x.act=t;if(t===1)f.x.shrugs=family||null;f.tartar += 6;say(ev,f,i,t===1?'Act two':'Act three',{tartar:f.tartar});}},
+hit:(s,f,d,o)=>f.x.act===1&&f.x.shrugs&&o.family===f.x.shrugs?d*.6:d,
+end(s,f,ev,i,F){if(f.x.act===2){F.wound(s,f,6,ev,{pierce:1,true:1});F.sting(s,f.n,ev);}},
 },
 };
 module.exports=H;
@@ -1847,7 +1868,7 @@ module.exports=H;
 def("data/staff.js",function(module,require){
 'use strict';
 module.exports={
-rosa:{name:'Rosa',job:'Front desk',room:'wait',cost:400,text:'Books a second patient each night. You pick which one to see.'},
+rosa:{name:'Rosa',job:'Front desk',room:'wait',cost:400,text:'Books a second patient when you go back to a place that’s healed. You pick which one to see.'},
 kit:{name:'Kit',job:'Pharmacist',room:'pharmacy',cost:500,tool:'gel',text:'Puts a Topical gel in Timmy’s bag every night.'},
 amara:{name:'Amara',job:'Imaging',room:'xray',cost:600,text:'Shows which germs are waiting at every stop on the way down.'},
 theo:{name:'Theo',job:'Hygienist',room:'hygiene',cost:900,n:1,text:'Leaves one instrument at home, so the good ones turn up more often. You pick which.'},
@@ -1857,333 +1878,337 @@ wes:{name:'Wes',job:'Lab technician',room:'lab',cost:1500,n:1,text:'Makes your f
 });
 def("rules/verbs.js",function(module,require){
 'use strict';
-const {DEF}=require("data/instruments.js"),{next,shuffle}=require("rules/rng.js");
-const def=c=>DEF[c.id][c.up ? 1 :0];
-function size(s,c,d,[,n,,o={}],F) {
+const{DEF}=require("data/instruments.js"),{next,shuffle}=require("rules/rng.js");
+const def=c=>DEF[c.id][c.up?1:0];
+function size(s,c,d,[,n,,o={}],F){
 let v=n;
-if (o.by === 'played') v *= s.t.played + (c.waiting ? 1 :0);
-if (o.by === 'hand') v *= s.hand.length - (c.waiting ? 1 :0);
-if (o.by === 'run') v *= Math.min(8,s.streak);
-if (o.by === 'block') v=s.block + (c.waiting ? 3 :0);
-if (o.plus) v += o.plus;
-if (o.broke && s.t.broke) v += o.broke;
-if (o.fight) v += o.fight * (s.f.uses[c.u] || 0);
-if (o.tonight) v += o.tonight * (s.tally[c.u] || 0);
-if (o.dose) {const f=F.aim(s);if (f && f.numb) v += f.dose;}
-v += F.run(s) * (o.run || 1) + F.sets(s,'composite').reduce((a,x)=>a + def(x).n,0);
-if (d.family === 'scaling') v += F.room(s,'hygiene','scaling');
-if (F.has(s,'papercrown') && s.hp >= s.max) v += F.num('papercrown');
-if (F.has(s,'collector') && !s.t.attacks) v += s.charms.length;
-v += F.helped(s,'fever',s.hp < s.max / 2) + F.helped(s,'lacto',s.turn >= 4) + (o.all ? F.helped(s,'raft') :0) + s.keep.bond;
+if(o.by==='played')v *= s.t.played +(c.waiting?1:0);
+if(o.by==='hand')v *= s.hand.length -(c.waiting?1:0);
+if(o.by==='run')v *= Math.min(8,s.streak);
+if(o.by==='block')v=s.block +(c.waiting?3:0);
+if(o.plus)v += o.plus;
+if(o.broke&&s.t.broke)v += o.broke;
+if(o.fight)v += o.fight*(s.f.uses[c.u]||0);
+if(o.tonight)v += o.tonight*(s.tally[c.u]||0);
+if(o.dose){const f=F.aim(s);if(f&&f.numb)v += f.dose;}
+v += F.run(s)*(o.run||1)+ F.sets(s,'composite').reduce((a,x)=>a + def(x).n,0);
+if(d.family==='scaling')v += F.room(s,'hygiene','scaling');
+if(F.has(s,'papercrown')&&s.hp>=s.max)v += F.num('papercrown');
+if(F.has(s,'collector')&&!s.t.attacks)v += s.charms.length;
+v += F.helped(s,'fever',s.hp<s.max / 2)+ F.helped(s,'lacto',s.turn>=4)+(o.all?F.helped(s,'raft'):0)+ s.keep.bond;
 return v;
 }
-function count(s,d,[,,k=1],F) {
-if (d.family !== 'handpiece') return k;
-return k + s.keep.spray + (F.has(s,'sparebur') && s.turn === 1 ? 1 :0) + F.helped(s,'elastic',s.turn % 3 === 0);
+function count(s,d,[,,k=1],F){
+if(d.family!=='handpiece')return k;
+return k + s.keep.spray +(F.has(s,'sparebur')&&s.turn===1?1:0)+ F.helped(s,'elastic',s.turn % 3===0);
 }
-const attacks=d=>d.fx.some(x=>x[0] === 'hit'),spends=d=>attacks(d) || d.fx.some(x=>['block','dose','heal'].includes(x[0]));
-const twice=(s,c,d,n,F)=>s.charged && !attacks(d) ? Math.round(n * F.charge(s)) :n;
+const attacks=d=>d.fx.some(x=>x[0]==='hit'),spends=d=>attacks(d)||d.fx.some(x=>['block','dose','heal'].includes(x[0]));
+const twice=(s,c,d,n,F)=>s.charged&&!attacks(d)?Math.round(n*F.charge(s)):n;
 const V={
-hit(s,c,d,fx,ev,F) {
-const [,,,o={}]=fx,dmg=size(s,c,d,fx,F),k=count(s,d,fx,F),crit=s.charged,hits=[],then=[],first=F.aim(s);if (!first) return;
-let mult=crit ? F.charge(s) :1;if (F.has(s,'perfect') && !s.block) mult *= F.num('perfect');
-const at=o.all ? F.alive(s) :[first];
-for (let n=0;n < k;n++) for (const f of at) {
-const to=f.down ? (o.all ? null :F.aim(s) !== first && F.has(s,'bonemeal') ? F.aim(s) :null) :f;if (!to) continue;
-F.wound(s,to,dmg * mult,then,{into:hits,tar:o.tar,pierce:o.pierce,family:d.family,card:c.id,first:n === 0,spill:1});
-if (o.grow && to.down) {s.max += o.grow;s.hp += o.grow;s.grew += o.grow;}
+hit(s,c,d,fx,ev,F){
+const[,,,o={}]=fx,dmg=size(s,c,d,fx,F),k=count(s,d,fx,F),crit=s.charged,hits=[],then=[],first=F.aim(s);if(!first)return;
+let mult=crit?F.charge(s):1;if(F.has(s,'perfect')&&!s.block)mult *= F.num('perfect');
+const at=o.all?F.alive(s):[first];
+for(let n=0;n<k;n++)for(const f of at){
+const to=f.down?(o.all?null:F.aim(s)!==first&&F.has(s,'bonemeal')?F.aim(s):null):f;if(!to)continue;
+F.wound(s,to,dmg*mult,then,{into:hits,tar:o.tar,pierce:o.pierce,family:d.family,card:c.id,first:n===0,spill:1});
+if(o.grow&&to.down){s.max += o.grow;s.hp += o.grow;s.grew += o.grow;}
 }
 ev.push({k:'attack',card:c.id,crit,hits,family:d.family},...then);
-F.after(s,()=>{for (const f of at) if (!f.down) F.hook(s,f,'touched',ev);});
-if (crit && !o.hold && !(F.has(s,'quiet') && d.family === 'handpiece' && !s.t.handpiece)) s.charged=0;
-s.keep.bond=0;if (d.family === 'handpiece') {s.keep.spray=0;s.t.handpiece++;} s.t.attacks++;
+F.after(s,()=>{for(const f of at)if(!f.down)F.hook(s,f,'touched',ev);});
+if(crit&&!o.hold&&!(F.has(s,'quiet')&&d.family==='handpiece'&&!s.t.handpiece))s.charged=0;
+s.keep.bond=0;if(d.family==='handpiece'){s.keep.spray=0;s.t.handpiece++;}s.t.attacks++;
 },
-block(s,c,d,[,n],ev,F) {F.guard(s,twice(s,c,d,n,F),ev,c.id);},
-draw(s,c,d,[,n,o={}],ev,F) {if (!o.run || s.streak >= o.run) F.draw(s,n,ev);},
-look(s,c,d,[,n]) {
-if (!s.draw.length) s.draw=shuffle(s,s.pile.splice(0));const from=s.draw.slice(-n).reverse();
-if (from.length) s.choose={why:'look',from};
+block(s,c,d,[,n],ev,F){F.guard(s,twice(s,c,d,n,F),ev,c.id);},
+draw(s,c,d,[,n,o={}],ev,F){if(!o.run||s.streak>=o.run)F.draw(s,n,ev);},
+look(s,c,d,[,n]){
+if(!s.draw.length)s.draw=shuffle(s,s.pile.splice(0));const from=s.draw.slice(-n).reverse();
+if(from.length)s.choose={why:'look',from};
 },
-loose(s,c,d,fx,ev,F) {const f=F.aim(s);if (f) {f.loose=true;ev.push({k:'loose',foe:s.foes.indexOf(f),card:c.id});}},
-strip(s,c,d,[,part],ev,F) {const f=F.aim(s);if (!f || !f.tartar) return;const was=f.tartar;f.tartar=0;F.broke(s,f,ev);F.wound(s,f,was * part,ev,{family:d.family});},
-add(s,c,d,[,id,n,up=0],ev,F) {for (let i=0;i < n && s.hand.length < F.limit(s);i++) s.hand.push({u:F.uid(s),id,up,free:1,brief:1});ev.push({k:'draw',cards:s.hand.slice(-n)});},
-next(s,c,d,[,what,n]) {s.next[what] += n;},
-toss(s) {s.used.push(...s.hand.splice(0));},
-set(s,c,d,fx,ev,F) {
+loose(s,c,d,fx,ev,F){const f=F.aim(s);if(f){f.loose=true;ev.push({k:'loose',foe:s.foes.indexOf(f),card:c.id});}},
+strip(s,c,d,[,part],ev,F){const f=F.aim(s);if(!f||!f.tartar)return;const was=f.tartar;f.tartar=0;F.broke(s,f,ev);F.wound(s,f,was*part,ev,{family:d.family});},
+add(s,c,d,[,id,n,up=0],ev,F){for(let i=0;i<n&&s.hand.length<F.limit(s);i++)s.hand.push({u:F.uid(s),id,up,free:1,brief:1});ev.push({k:'draw',cards:s.hand.slice(-n)});},
+next(s,c,d,[,what,n]){s.next[what]+= n;},
+toss(s){s.used.push(...s.hand.splice(0));},
+set(s,c,d,fx,ev,F){
 s.sets.push({u:c.u,id:c.id,up:c.up});ev.push({k:'set',card:c.id});
-for (const p of F.sets(s,'postcore')) for (const f of F.alive(s)) F.wound(s,f,def(p).n,ev,{family:'restoration'});
-const b=F.aid(s,'lacework',ev);if (b) F.guard(s,b,ev,'lacework');
-for (const f of F.alive(s)) F.hook(s,f,'landed',ev);
+for(const p of F.sets(s,'postcore'))for(const f of F.alive(s))F.wound(s,f,def(p).n,ev,{family:'restoration'});
+const b=F.aid(s,'lacework',ev);if(b)F.guard(s,b,ev,'lacework');
+for(const f of F.alive(s))F.hook(s,f,'landed',ev);
 },
-keep(s,c,d,[,what,n]) {s.keep[what]=what === 'bond' ? s.keep.bond + n :Math.max(s.keep[what],n);},
-numb(s,c,d,[,n,o={}],ev,F) {
-for (const f of o.all ? F.alive(s) :[F.aim(s)]) {if (!f) continue;const was=f.numb;f.numb=Math.max(f.numb,n);if (F.has(s,'mints')) f.loose=true;ev.push({k:'numb',card:c.id,foe:s.foes.indexOf(f)});if (!was) F.hook(s,f,'numbed',ev);}
+keep(s,c,d,[,what,n]){s.keep[what]=what==='bond'?s.keep.bond + n:Math.max(s.keep[what],n);},
+numb(s,c,d,[,n,o={}],ev,F){
+for(const f of o.all?F.alive(s):[F.aim(s)]){if(!f)continue;const was=f.numb;f.numb=Math.max(f.numb,n);if(F.has(s,'mints'))f.loose=true;ev.push({k:'numb',card:c.id,foe:s.foes.indexOf(f)});if(!was)F.hook(s,f,'numbed',ev);}
 },
-dose(s,c,d,fx,ev,F) {for (const f of (fx[2] || {}).all ? F.alive(s) :[F.aim(s)]) if (f) {f.dose += twice(s,c,d,V.much(s,d,fx,f,F),F);ev.push({k:'dose',card:c.id,foe:s.foes.indexOf(f),dose:f.dose});} if ((fx[2] || {}).resist) s.f.abx++;},
-much(s,d,[,n,o={}],f,F) {return (o.resist && s.f.abx >= 2 ? o.resist :o.bare && !f.tartar ? o.bare :n) + (f.dose ? 0 :F.start(s));},
-double(s,c,d,fx,ev,F) {const f=F.aim(s);if (f && f.dose) {f.dose=Math.min(40,f.dose * 2);ev.push({k:'dose',card:c.id,foe:s.foes.indexOf(f),dose:f.dose});}},
-heal(s,c,d,[,n],ev,F) {F.heal(s,twice(s,c,d,n,F),ev);},
-calm(s) {s.exposed=0;},
-again(s,c,d,fx,ev,F) {if (s.last) F.apply(s,s.last,ev);},
-copy(s) {const from=s.hand.filter(x=>x.id !== 'veneer');if (from.length) s.choose={why:'copy',from};},
-cast(s,c,d,[,n],ev,F) {const all=Object.keys(DEF).filter(k=>k !== 'impression'),from=[];while (from.length < n) {const id=all.splice(Math.floor(next(s) * all.length),1)[0];from.push({u:F.uid(s),id,up:0,free:1});} s.choose={why:'cast',from};},
+dose(s,c,d,fx,ev,F){for(const f of(fx[2]||{}).all?F.alive(s):[F.aim(s)])if(f){f.dose += twice(s,c,d,V.much(s,d,fx,f,F),F);ev.push({k:'dose',card:c.id,foe:s.foes.indexOf(f),dose:f.dose});}if((fx[2]||{}).resist)s.f.abx++;},
+much(s,d,[,n,o={}],f,F){return(o.resist&&s.f.abx>=2?o.resist:o.bare&&!f.tartar?o.bare:n)+(f.dose?0:F.start(s));},
+double(s,c,d,fx,ev,F){const f=F.aim(s);if(f&&f.dose){f.dose=Math.min(40,f.dose*2);ev.push({k:'dose',card:c.id,foe:s.foes.indexOf(f),dose:f.dose});}},
+heal(s,c,d,[,n],ev,F){F.heal(s,twice(s,c,d,n,F),ev);},
+calm(s){s.exposed=0;},
+again(s,c,d,fx,ev,F){if(s.last)F.apply(s,s.last,ev);},
+copy(s){const from=s.hand.filter(x=>x.id!=='veneer');if(from.length)s.choose={why:'copy',from};},
+cast(s,c,d,[,n],ev,F){const all=Object.keys(DEF).filter(k=>k!=='impression'),from=[];while(from.length<n){const id=all.splice(Math.floor(next(s)*all.length),1)[0];from.push({u:F.uid(s),id,up:0,free:1});}s.choose={why:'cast',from};},
 };
 module.exports={V,def,size,count,attacks,spends,twice};
 });
 def("rules/fight.js",function(module,require){
 'use strict';
-const {BAG}=require("data/instruments.js"),GERM=require("data/germs.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js");
+const{BAG}=require("data/instruments.js"),GERM=require("data/germs.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js");
 const MOODS=require("data/moods.js"),DEPTHS=require("data/depths.js"),ROOM=require("data/night-rooms.js"),HABITS=require("rules/habits.js"),STAFF=require("data/staff.js");
-const {V,def,size,count,attacks,spends,twice}=require("rules/verbs.js"),{next,shuffle}=require("rules/rng.js");
+const{V,def,size,count,attacks,spends,twice}=require("rules/verbs.js"),{next,shuffle}=require("rules/rng.js");
 const HAND=5,HOLD=8,RUN=4,ENERGY=3,HEAL={sure:8,unsure:1},BIG=14,RAGE=2,LATE=7;
-const depthN=id=>DEPTHS[DEPTHS.findIndex(d=>d.id === id)].n;
-function create({seed=1,kit=null,charms=[],rooms={},staff=[],depth=0,mood=null,region=null,helper=null,level=1,hp,max=60,bag,tally={},coin=0,stay=0,shy=false,foes=[{...GERM.FIRST}]}={}) {
-if (Array.isArray(rooms)) rooms=Object.fromEntries(rooms.map(r=>[r,1]));
+const depthN=id=>DEPTHS[DEPTHS.findIndex(d=>d.id===id)].n;
+function create({seed=1,kit=null,charms=[],rooms={},staff=[],depth=0,mood=null,region=null,helper=null,level=1,hp,max=60,bag,tally={},coin=0,stay=0,shy=false,foes=[{...GERM.FIRST}]}={}){
+if(Array.isArray(rooms))rooms=Object.fromEntries(rooms.map(r=>[r,1]));
 const s={
 seed:seed | 0,uid:1000,kit,charms:charms.slice(),rooms:{...rooms},staff:staff.slice(),depth,mood,region,helper,level,turn:1,phase:'question',over:null,choose:null,
-max,hp:hp || max,block:0,energy:0,streak:0,charged:0,exposed:0,right:0,asked:0,best:0,biggest:0,dealt:0,dealing:0,stolen:0,tips:0,grew:0,coin,stay,shy,friends:[],
+max,hp:hp||max,block:0,energy:0,streak:0,charged:0,exposed:0,right:0,asked:0,best:0,biggest:0,dealt:0,dealing:0,stolen:0,tips:0,grew:0,coin,stay,shy,friends:[],
 draw:[],hand:[],used:[],pile:[],sets:[],last:null,stuck:null,foes:[],target:0,tally:{...tally},
 keep:{bond:0,spray:0,etch:0,linger:0,thorns:0,guard:0,hold:0},next:{draw:0,energy:0},
-f:{abx:0,uses:{},missed:0,hurt:0,slip:0,thrown:0,lost:0,less:0,free:0,echo:0,given:0,set:staff.includes('wes') ? STAFF.wes.n :0},t:null,
+f:{abx:0,uses:{},missed:0,hurt:0,slip:0,thrown:0,lost:0,less:0,free:0,echo:0,given:0,set:staff.includes('wes')?STAFF.wes.n:0},t:null,
 };
-if (has(s,'glass')) {s.max=Math.min(s.max,num('glass'));s.hp=Math.min(s.hp,s.max);}
-s.t=fresh();s.draw=shuffle(s,(bag || BAG.map((id,u)=>({u,id,up:0}))).slice());
-foes.forEach(o=>{join(s,o.id,o);const g=GERM.of(o.id);(o.parts || g.parts || []).forEach(p=>join(s,p,{scale:o.scale,pow:o.pow}));});
-s.block=room(s,'steri','block') + (has(s,'cotton') ? num('cotton') :0) + (mood === 'dry' ? MOODS.dry.n :0) + helped(s,'platelets');
+if(has(s,'glass')){s.max=Math.min(s.max,num('glass'));s.hp=Math.min(s.hp,s.max);}
+s.t=fresh();s.draw=shuffle(s,(bag||BAG.map((id,u)=>({u,id,up:0}))).slice());
+foes.forEach(o=>{join(s,o.id,o);const g=GERM.of(o.id);(o.parts||g.parts||[]).forEach(p=>join(s,p,{scale:o.scale,pow:o.pow}));});
+s.block=room(s,'steri','block')+(has(s,'cotton')?num('cotton'):0)+(mood==='dry'?MOODS.dry.n:0)+ helped(s,'platelets');
 s.f.less=helped(s,'fuso');s.f.free=helped(s,'toffee');
-if (kit === 'prosthodontist') s.f.given=1;
-foes.forEach((o,i)=>{const f=s.foes[i];if (GERM.of(f.id).role === 'small' && has(s,'depressor')) f.loose=true;});
-if (depth >= 10) alive(s).filter(f=>isBoss(f)).forEach(f=>{f.anger += RAGE;f.raged=true;});
+if(kit==='prosthodontist')s.f.given=1;
+if(has(s,'depressor'))s.foes.forEach(f=>{if(GERM.of(f.id).role==='small')f.loose=true;});
+if(depth>=10)alive(s).filter(f=>isBoss(f)).forEach(f=>{f.anger += RAGE;f.raged=true;});
 s.foes.forEach(f=>hook(s,f,'start',[]));
 return s;
 }
 const fresh=()=>({played:0,broke:0,attacks:0,handpiece:0,medicine:0,families:[],struck:0});
-const isBoss=f=>{const g=GERM.of(f.id);return g.role === 'boss' || (g.of && GERM.of(g.of).role === 'boss');};
-function join(s,id,o={}) {
-const g={...GERM.of(id),...o},scale=(o.scale || 1) * (1 + .12 * (s.level - 1)) * (1 + (s.depth >= 1 ? depthN('health') :0));
-const max=o.hp && !o.moves ? o.hp :Math.max(1,Math.round(g.hp * scale)),boss=GERM.of(id).role === 'boss';
-const f={id,name:g.name,hp:max,max,tartar:(g.tartar || 0) + (s.depth >= 7 ? depthN('crust') :0) + (s.mood === 'tartar' ? MOODS.tartar.n :0),dose:0,numb:0,loose:false,raged:false,down:false,anger:s.level - 1,move:0,last:null,
-pow:(o.pow || 1) * (s.mood === 'payday' ? MOODS.payday.n :1) * (s.mood === 'sugar' ? 1.33 :1) * (g.role === 'tough' && s.depth >= 2 ? 1 + depthN('tough') :1),n:g.n || 0,rage:g.rage || (boss && !g.parts ? 6 :0),x:{}};
-if (o.moves) f.moves=o.moves;else if (boss && s.depth >= 5 && g.extra) f.moves=[...g.moves,g.extra];
+const isBoss=f=>{const g=GERM.of(f.id);return g.role==='boss'||(g.of&&GERM.of(g.of).role==='boss');};
+function join(s,id,o={}){
+const g={...GERM.of(id),...o},scale=(o.scale||1)*(1 + .12*(s.level - 1))*(1 +(s.depth>=1?depthN('health'):0));
+const max=o.hp&&!o.moves?o.hp:Math.max(1,Math.round(g.hp*scale)),boss=GERM.of(id).role==='boss';
+const f={id,name:g.name,hp:max,max,tartar:(g.tartar||0)+(s.depth>=7?depthN('crust'):0)+(s.mood==='tartar'?MOODS.tartar.n:0),dose:0,numb:0,loose:false,raged:false,down:false,anger:s.level - 1,move:0,last:null,
+pow:(o.pow||1)*(s.mood==='payday'?MOODS.payday.n:1)*(s.mood==='sugar'?1.33:1)*(g.role==='tough'&&s.depth>=2?1 + depthN('tough'):1),n:g.n||0,rage:g.rage||(boss&&!g.parts?6:0),x:{}};
+if(o.moves)f.moves=o.moves;else if(boss&&s.depth>=5&&g.extra)f.moves=[...g.moves,g.extra];
 s.foes.push(f);return f;
 }
 const has=(s,id)=>s.charms.includes(id),num=id=>CHARMS[id].n;
-const room=(s,id,what)=>s.rooms[id] ? ROOM[id][what][Math.min(3,s.rooms[id]) - 1] :0;
-const there=s=>s.f.twice ? s.sets.concat(s.sets) :s.sets,sets=(s,id)=>there(s).filter(c=>c.id === id);
+const room=(s,id,what)=>s.rooms[id]?ROOM[id][what][Math.min(3,s.rooms[id])- 1]:0;
+const there=s=>s.f.twice?s.sets.concat(s.sets):s.sets,sets=(s,id)=>there(s).filter(c=>c.id===id);
 const alive=s=>s.foes.filter(f=>!f.down);
-const aim=s=>{const f=s.foes[s.target];return f && !f.down ? f :alive(s)[0];};
-const run=s=>Math.min(has(s,'golden') ? num('golden') :RUN,s.streak);
-const charge=s=>Math.max(has(s,'loupes') ? num('loupes') :2,s.charged === 2 ? KITS.surgeon.n :2);
-const limit=s=>has(s,'tray') ? 10 :HOLD;
-const start=s=>(has(s,'scale') ? num('scale') :0) + room(s,'pharmacy','dose') + helped(s,'mixup');
+const aim=s=>{const f=s.foes[s.target];return f&&!f.down?f:alive(s)[0];};
+const run=s=>Math.min(has(s,'golden')?num('golden'):RUN,s.streak);
+const charge=s=>Math.max(has(s,'loupes')?num('loupes'):2,s.charged===2?KITS.surgeon.n:2);
+const limit=s=>has(s,'tray')?10:HOLD;
+const start=s=>(has(s,'scale')?num('scale'):0)+ room(s,'pharmacy','dose')+ helped(s,'mixup');
 const uid=s=>++s.uid;
-function aid(s,id,ev,when) {const n=helped(s,id,when);if (n) ev.push({k:'help',id});return n;}
-function helped(s,id,when=true) {
-if (!when || !s.helper || s.helper.id !== id) return 0;const k=s.helper.nights || 0;
-return GERM.of(id).help.n[k >= 25 ? 3 :k >= 10 ? 2 :k >= 3 ? 1 :0] * (s.mood === 'friends' ? 2 :1);
+function aid(s,id,ev,when){const n=helped(s,id,when);if(n)ev.push({k:'help',id});return n;}
+function helped(s,id,when=true){
+if(!when||!s.helper||s.helper.id!==id)return 0;const k=s.helper.nights||0;
+return GERM.of(id).help.n[k>=25?3:k>=10?2:k>=3?1:0]*(s.mood==='friends'?2:1);
 }
-const dusty=s=>{const f=s.foes[0];return f && f.id === 'dust' && !f.down ? f :null;},covered=(s,c)=>{const f=dusty(s);return !!f && f.x.on.includes(c.u);};
-function hook(s,f,name,ev,...more) {const h=HABITS[f.id];return h && h[name] ? h[name](s,f,ev,s.foes.indexOf(f),F,...more) :undefined;}
+const dusty=s=>{const f=s.foes[0];return f&&f.id==='dust'&&!f.down?f:null;},covered=(s,c)=>{const f=dusty(s);return !!f&&f.x.on.includes(c.u);};
+function hook(s,f,name,ev,...more){const h=HABITS[f.id];return h&&h[name]?h[name](s,f,ev,s.foes.indexOf(f),F,...more):undefined;}
 const after=(s,fn)=>fn();
-function intent(s,ahead=0,i) {
-const f=i === undefined ? aim(s) || s.foes[0] :s.foes[i],moves=f.moves || GERM.of(f.id).moves,m={hits:1,tartar:0,...moves[(f.move + ahead) % moves.length]};
-if (ahead === 0 && s.mood === 'sleepy' && s.turn === 1) return {...m,id:'sleep',name:'Asleep',dmg:0,hits:0,tartar:0};
-m.dmg *= f.pow;const h=HABITS[f.id];if (h && h.move) h.move(s,f,m);if (!m.hits) return m;
-m.dmg=Math.round(m.dmg) + (m.hits > 1 ? Math.ceil(f.anger / 2) :f.anger);m.dmg=Math.max(1,m.dmg);m.big=m.dmg * m.hits >= BIG;
-if (ahead === 0) {
-if (s.exposed && f === alive(s)[0]) m.dmg=Math.round(m.dmg * (has(s,'gum') ? num('gum') :2));
-if (f.numb) m.dmg=Math.floor(m.dmg / 2);
-if (s.keep.guard && m.big && f === alive(s)[0]) m.dmg=Math.floor(m.dmg / 2);
-} else if (f.numb > ahead) m.dmg=Math.floor(m.dmg / 2);
+const asleep=s=>s.mood==='sleepy'&&s.turn===1;
+function intent(s,ahead=0,i){
+const f=i===undefined?aim(s)||s.foes[0]:s.foes[i],moves=f.moves||GERM.of(f.id).moves,m={hits:1,tartar:0,...moves[(f.move + ahead)% moves.length]};
+if(ahead===0&&asleep(s))return{...m,id:'sleep',name:'Asleep',dmg:0,hits:0,tartar:0};
+m.dmg *= f.pow;const h=HABITS[f.id];if(h&&h.move)h.move(s,f,m,ahead);if(!m.hits)return m;
+const anger=f.anger + 2*Math.max(0,Math.min(ahead,s.turn + ahead - LATE));m.dmg=Math.round(m.dmg)+(m.hits>1?Math.ceil(anger / 2):anger);m.dmg=Math.max(1,m.dmg)+(s.region==='redline'&&(s.turn + ahead)% 3===0?1:0);m.big=m.dmg*m.hits>=BIG;
+if(ahead===0){
+if(s.exposed&&f===alive(s)[0])m.dmg=Math.round(m.dmg*(has(s,'gum')?num('gum'):2));
+if(f.numb)m.dmg=Math.floor(m.dmg / 2);
+if(s.keep.guard&&m.big&&f===alive(s)[0])m.dmg=Math.floor(m.dmg / 2);
+}else if(f.numb>ahead)m.dmg=Math.floor(m.dmg / 2);
 return m;
 }
-function sees(s,i) {
-const f=s.foes[i === undefined ? s.foes.indexOf(aim(s)) :i],g=GERM.of(f.id),lvl=s.rooms.xray || 0;
-if (s.turn === 1 && (s.mood === 'fog' || (has(s,'owl') && isBoss(f)))) return 0;
-if ((f.id === 'echo' || s.region === 'echo') && !s.streak) return 0;
-return Math.max(has(s,'appointment') ? num('appointment') :1,(lvl && g.role === 'tough') || (lvl > 1 && !isBoss(f)) || lvl > 2 ? 2 :1) + helped(s,'echo') + (s.region === 'echo' && s.streak > 2 ? 1 :0);
+function sees(s,i){
+const f=s.foes[i===undefined?s.foes.indexOf(aim(s)):i],g=GERM.of(f.id),lvl=s.rooms.xray||0;
+if(s.turn===1&&(s.mood==='fog'||(has(s,'owl')&&(isBoss(f)||f.x.owl))))return 0;
+if((f.id==='echo'||s.region==='echo')&&!s.streak)return 0;
+return Math.max(has(s,'appointment')?num('appointment'):1,(lvl&&g.role==='tough')||(lvl>1&&!isBoss(f))||lvl>2?2:1)+ helped(s,'echo')+(s.region==='echo'&&s.streak>2?1:0);
 }
-function draw(s,n,ev) {
+function draw(s,n,ev){
 const got=[];
-while (n-- > 0 && s.hand.length < limit(s)) {if (!s.draw.length) {if (!s.pile.length) break;s.draw=shuffle(s,s.pile.splice(0));} const c=s.draw.pop();s.hand.push(c);got.push(c);}
+while(n-->0&&s.hand.length<limit(s)){if(!s.draw.length){if(!s.pile.length)break;s.draw=shuffle(s,s.pile.splice(0));}const c=s.draw.pop();s.hand.push(c);got.push(c);}
 ev.push({k:'draw',cards:got});
 }
-function guard(s,n,ev,card) {s.block += n;ev.push({k:'block',card,block:s.block});}
-function heal(s,n,ev) {if (mend(s,n,ev)) return;const was=s.hp;s.hp=Math.min(s.max,s.hp + n);if (s.hp > was) ev.push({k:'heal',n:s.hp - was,hp:s.hp});}
-function mend(s,n,ev) {const f=dusty(s);if (f) wound(s,f,n,ev,{true:1,pierce:1,k:'blow',family:'heal'});return !!f;}
-const swept=s=>{const f=dusty(s);if (f) f.x.swept=0;};
-function sting(s,n,ev) {s.f.lost += Math.min(s.hp,n);s.hp=Math.max(0,s.hp - n);ev.push({k:'sting',n,hp:s.hp});stand(s,ev);}
-function stand(s,ev) {
-if (s.hp > 0) return;let to=0;
-if (has(s,'coin') && !(s.coin & 1)) {s.coin |= 1;to=num('coin');} else if (helped(s,'faecalis') && !(s.coin & 2)) {s.coin |= 2;to=aid(s,'faecalis',ev);}
-if (to) {s.hp=Math.min(s.max,to);ev.push({k:'stand',hp:s.hp});}
+function guard(s,n,ev,card){s.block += n;ev.push({k:'block',card,block:s.block});}
+function heal(s,n,ev){if(mend(s,n,ev))return;const was=s.hp;s.hp=Math.min(s.max,s.hp + n);if(s.hp>was)ev.push({k:'heal',n:s.hp - was,hp:s.hp});}
+function mend(s,n,ev){const f=dusty(s);if(f)wound(s,f,n,ev,{true:1,pierce:1,k:'blow',family:'heal'});return !!f;}
+const swept=s=>{const f=dusty(s);if(f)f.x.swept=0;};
+function sting(s,n,ev){s.f.lost += Math.min(s.hp,n);s.hp=Math.max(0,s.hp - n);ev.push({k:'sting',n,hp:s.hp});stand(s,ev);}
+function stand(s,ev){
+if(s.hp>0)return;let to=0;
+if(has(s,'coin')&&!(s.coin & 1)){s.coin |= 1;to=num('coin');}else if(helped(s,'faecalis')&&!(s.coin & 2)){s.coin |= 2;to=aid(s,'faecalis',ev);}
+if(to){s.hp=Math.min(s.max,to);ev.push({k:'stand',hp:s.hp});}
 }
-function broke(s,f,ev) {
-s.t.broke=1;hook(s,f,'broke',ev);if (has(s,'bentprobe') && s.phase === 'play') draw(s,num('bentprobe'),ev);if (s.mood === 'tartar') heal(s,3,ev);
+function broke(s,f,ev){
+s.t.broke=1;hook(s,f,'broke',ev);if(has(s,'bentprobe')&&s.phase==='play')draw(s,num('bentprobe'),ev);if(s.mood==='tartar')heal(s,3,ev);
 }
-function wound(s,f,dmg,ev,o={}) {
-if (f.down || dmg <= 0 || f.x.swept) return null;const i=s.foes.indexOf(f),h={foe:i,tar:0,dmg:0,broke:false};
-if (!o.true) {const hab=HABITS[f.id];if (hab && hab.hit) dmg=hab.hit(s,f,dmg,o);if (f.loose) dmg *= 1.5;}
+function wound(s,f,dmg,ev,o={}){
+if(f.down||dmg<=0||f.x.swept)return null;const i=s.foes.indexOf(f),h={foe:i,tar:0,dmg:0,broke:false};
+if(!o.true){const hab=HABITS[f.id];if(f.loose)dmg *= 1.5;if(hab&&hab.hit)dmg=hab.hit(s,f,dmg,o);}
 dmg=Math.round(dmg);
-if (f.tartar > 0 && !o.pierce && dmg > 0) {
-const vs=o.tar || 1,soak=Math.min(f.tartar,Math.round(dmg * vs));f.tartar -= soak;h.tar=soak;dmg -= Math.ceil(soak / vs);h.broke=f.tartar === 0;
+if(f.tartar>0&&!o.pierce&&dmg>0){
+const vs=o.tar||1,soak=Math.min(f.tartar,Math.round(dmg*vs));f.tartar -= soak;h.tar=soak;dmg -= Math.ceil(soak / vs);h.broke=f.tartar===0;
 }
 h.dmg=Math.min(f.hp,Math.max(0,dmg));const over=dmg - h.dmg;f.hp -= h.dmg;h.hp=f.hp;h.tartar=f.tartar;s.dealing += h.dmg;s.biggest=Math.max(s.biggest,h.dmg + h.tar);
-if (o.into) o.into.push(h);else ev.push({k:o.k || 'hurt',foe:i,hit:h,family:o.family});
-if (h.broke) broke(s,f,ev);if (h.dmg) hook(s,f,'hurt',ev,h.dmg,o.family);fallen(s,f,ev,o.family);
-if (over > 0 && f.down && o.spill && has(s,'bonemeal')) {const to=aim(s);if (to) wound(s,to,over,ev,{...o,spill:1,into:o.into});}
+if(o.into)o.into.push(h);else ev.push({k:o.k||'hurt',foe:i,hit:h,family:o.family});
+if(h.broke)broke(s,f,ev);if(h.dmg)hook(s,f,'hurt',ev,h.dmg,o.family);fallen(s,f,ev,o.family);
+if(over>0&&f.down&&o.spill&&has(s,'bonemeal')){const to=aim(s);if(to)wound(s,to,over,ev,{...o,spill:1,into:o.into});}
 return h;
 }
-function fallen(s,f,ev,family) {
-if (f.hp > 0 || f.down) return;if (hook(s,f,'fall',ev,family)) return;
+function fallen(s,f,ev,family){
+if(f.hp>0||f.down)return;if(hook(s,f,'fall',ev,family))return;
 f.down=true;f.hp=0;ev.push({k:'down',foe:s.foes.indexOf(f)});s.tips += aid(s,'gremlin',ev);
-if (f.id === 'storm') s.foes.forEach(o=>{if (!o.down) {o.hp=0;o.down=true;ev.push({k:'down',foe:s.foes.indexOf(o)});}});
-for (const o of alive(s)) hook(s,o,'friend',ev);
-const to=aim(s);if (!to) return;
-if (s.kit === 'pharmacist' && f.dose) {to.dose += f.dose;ev.push({k:'dose',card:null,foe:s.foes.indexOf(to),dose:to.dose});}
-const n=aid(s,'crack',ev);if (n) wound(s,to,n,ev);
+if(f.id==='storm')s.foes.forEach(o=>{if(!o.down){o.hp=0;o.down=true;ev.push({k:'down',foe:s.foes.indexOf(o)});}});
+for(const o of alive(s))hook(s,o,'friend',ev);
+const to=aim(s);if(!to)return;
+if(s.kit==='pharmacist'&&f.dose){to.dose += f.dose;ev.push({k:'dose',card:null,foe:s.foes.indexOf(to),dose:to.dose});}
+const n=aid(s,'crack',ev);if(n)wound(s,to,n,ev);
 }
-function check(s,ev) {
-if (s.over) return true;
-if (s.hp <= 0) {s.over='lose';ev.push({k:'lose'});return true;}
-if (!alive(s).length) {s.over='win';const n=aid(s,'candida',ev,s.hp < s.max);if (n) heal(s,n,ev);ev.push({k:'win'});return true;}
-for (const f of alive(s)) if (f.rage && !f.raged && f.hp <= f.max / 2) {f.raged=true;f.anger += RAGE;f.tartar += f.rage;ev.push({k:'rage',foe:s.foes.indexOf(f),tartar:f.tartar});}
+function check(s,ev){
+if(s.over)return true;
+if(s.hp<=0){s.over='lose';ev.push({k:'lose'});return true;}
+if(!alive(s).length){s.over='win';const n=aid(s,'candida',ev,s.hp<s.max);if(n)heal(s,n,ev);ev.push({k:'win'});return true;}
+for(const f of alive(s))if(f.rage&&!f.raged&&f.hp<=f.max / 2){f.raged=true;f.anger += RAGE;f.tartar += f.rage;ev.push({k:'rage',foe:s.foes.indexOf(f),tartar:f.tartar});}
 return false;
 }
-function answer(s,correct,sure,{comeback=false,rushed=false}={}) {
-if (s.phase !== 'question' || s.over) return [];const ev=[],dust=dusty(s),two=correct && dust && dust.x.two ? 2 :1;s.asked++;s.dealing=0;swept(s);if (dust && !correct) dust.x.more=0;if (two > 1) {dust.x.two=0;dust.x.more=1;}
-const more=sets(s,'rehab').reduce((n,c)=>n + def(c).n,0) + s.next.energy + (s.mood === 'sugar' ? MOODS.sugar.n :0) + (has(s,'thermos') && s.turn === 1 ? num('thermos') :0) + (s.region === 'redline' && s.turn % 3 === 0 ? 1 :0);
+function answer(s,correct,sure,{comeback=false,rushed=false}={}){
+if(s.phase!=='question'||s.over)return[];const ev=[],dust=dusty(s),two=correct&&dust&&dust.x.two?2:1;s.asked++;s.dealing=0;swept(s);if(dust&&!correct)dust.x.more=0;if(two>1){dust.x.two=0;dust.x.more=1;}
+const more=sets(s,'rehab').reduce((n,c)=>n + def(c).n,0)+ s.next.energy +(s.mood==='sugar'?MOODS.sugar.n:0)+(has(s,'thermos')&&s.turn===1?num('thermos'):0)+(s.region==='redline'&&s.turn % 3===0?1:0);
 s.next.energy=0;
-if (correct) {
-s.right++;s.streak += two;s.best=Math.max(s.best,s.streak - (dust ? dust.x.more :0));
-s.energy=(has(s,'pager') ? num('pager') :ENERGY) + (comeback ? 1 + (has(s,'textbook') ? num('textbook') :0) :0) + more;
-if (!rushed && (sure || comeback)) s.charged=s.kit === 'surgeon' && sure ? 2 :1;else if (!has(s,'stars')) s.charged=0;
-const well=(sure && !rushed ? HEAL.sure :HEAL.unsure) + (has(s,'molar') ? num('molar') :0);if (!dust) s.hp=Math.min(s.max,s.hp + well);
-ev.push({k:'right',sure,comeback,streak:s.streak,energy:s.energy,charged:!!s.charged,hp:s.hp});if (dust) mend(s,well * two,ev);
-if (!sure && has(s,'twosided')) guard(s,num('twosided'),ev,'twosided');
-const melt=aid(s,'mutans',ev,alive(s).some(f=>f.tartar));if (melt) for (const f of alive(s)) f.tartar=Math.max(0,f.tartar - melt);
-if (sure && !rushed) befriend(s,ev);
-if (has(s,'kazoo') && aim(s)) wound(s,aim(s),num('kazoo'),ev);
-if (has(s,'beam') && s.streak % 3 === 0 && aim(s)) wound(s,aim(s),num('beam'),ev,{k:'beam'});
+if(correct){
+s.right++;s.streak += two;s.best=Math.max(s.best,s.streak -(dust?dust.x.more:0));
+s.energy=(has(s,'pager')?num('pager'):ENERGY)+(comeback?1 +(has(s,'textbook')?num('textbook'):0):0)+ more;
+if(!rushed&&(sure||comeback))s.charged=s.kit==='surgeon'&&sure?2:1;else if(!has(s,'stars'))s.charged=0;
+const well=(sure&&!rushed?HEAL.sure:HEAL.unsure)+(has(s,'molar')?num('molar'):0);if(!dust)s.hp=Math.min(s.max,s.hp + well);
+ev.push({k:'right',sure,comeback,streak:s.streak,energy:s.energy,charged:!!s.charged,hp:s.hp});if(dust)mend(s,well*two,ev);
+if(!sure&&has(s,'twosided'))guard(s,num('twosided'),ev,'twosided');
+const melt=aid(s,'mutans',ev,alive(s).some(f=>f.tartar));if(melt)for(const f of alive(s))f.tartar=Math.max(0,f.tartar - melt);
+if(sure&&!rushed)befriend(s,ev);
+if(has(s,'kazoo')&&aim(s))wound(s,aim(s),num('kazoo'),ev);
+if(has(s,'beam')&&s.streak % 3===0&&aim(s))wound(s,aim(s),num('beam'),ev,{k:'beam'});
 check(s,ev);
-} else {
-s.streak=0;if (!has(s,'stars')) s.charged=0;s.exposed=sure ? (s.depth >= 8 ? 2 :1) :s.exposed;
-s.energy=(has(s,'pager') ? 0 :s.kit === 'student' && !s.f.missed ? 2 :1) + more;s.f.missed++;
+}else{
+s.streak=0;if(!has(s,'stars'))s.charged=0;s.exposed=sure?(s.depth>=8?2:1):s.exposed;
+s.energy=(has(s,'pager')?0:s.kit==='student'&&!s.f.missed?2:1)+ more;s.f.missed++;
 ev.push({k:'wrong',sure,energy:s.energy,exposed:!!s.exposed});
 }
 s.phase='play';
-if (!s.over) {
-if (s.turn === 1 && s.f.given) {const all=Object.keys(require("data/instruments.js").DEF).filter(id=>def({id}).kind === 'set' && def({id}).cost < 3);s.hand.push({u:uid(s),id:all[Math.floor(next(s) * all.length)],up:0,free:1,once:1});}
-const windy=s.mood === 'windy',n=(has(s,'tray') ? num('tray') :windy ? 6 :HAND) + s.next.draw + (s.turn === 1 ? (has(s,'pocketmirror') ? num('pocketmirror') :0) + aid(s,'screw',ev) + (s.staff.includes('ines') ? STAFF.ines.n :0) :0);s.next.draw=0;
-draw(s,Math.max(1,n),ev);if (windy && s.hand.length > 1) {const [gone]=s.hand.splice(Math.floor(next(s) * s.hand.length),1);s.used.push(gone);ev.push({k:'blown',card:gone});}
-for (const f of alive(s)) hook(s,f,'turn',ev);
-if (dust) check(s,ev);
+if(!s.over){
+if(s.turn===1&&s.f.given){const all=Object.keys(require("data/instruments.js").DEF).filter(id=>def({id}).kind==='set'&&def({id}).cost<3);s.hand.push({u:uid(s),id:all[Math.floor(next(s)*all.length)],up:0,free:1,once:1});}
+const windy=s.mood==='windy',n=(has(s,'tray')?num('tray'):windy?6:HAND)+ s.next.draw +(s.turn===1?(has(s,'pocketmirror')?num('pocketmirror'):0)+ aid(s,'screw',ev)+(s.staff.includes('ines')?STAFF.ines.n:0):0);s.next.draw=0;
+draw(s,Math.max(1,n),ev);if(windy&&s.hand.length>1){const[gone]=s.hand.splice(Math.floor(next(s)*s.hand.length),1);s.used.push(gone);ev.push({k:'blown',card:gone});}
+for(const f of alive(s))hook(s,f,'turn',ev);
+if(dust)check(s,ev);
 }
 return ev;
 }
-function befriend(s,ev) {
-if (s.shy) return;
-const f=alive(s).find(f=>GERM.of(f.id).role === 'small' && f.hp < f.max / 4);if (!f) return;
-f.down=true;if (!s.friends.includes(f.id)) s.friends.push(f.id);ev.push({k:'friend',foe:s.foes.indexOf(f),id:f.id});for (const o of alive(s)) hook(s,o,'friend',ev);
+function befriend(s,ev){
+if(s.shy)return;
+const f=alive(s).find(f=>GERM.of(f.id).role==='small'&&f.hp<f.max / 4);if(!f)return;
+f.down=true;if(!s.friends.includes(f.id))s.friends.push(f.id);ev.push({k:'friend',foe:s.foes.indexOf(f),id:f.id});for(const o of alive(s))hook(s,o,'friend',ev);
 }
-function cost(s,c) {
-const d=def(c);let n=d.cost;if (c.free) return 0;
-if (d.kind === 'set') {if (s.keep.etch || s.f.set) return 0;n += alive(s).filter(f=>f.id === 'lacework' && f.x.web).length ? 1 :0;}
-if (s.kit === 'hygienist' && s.t.played === 2) return 0;
-if (d.family === 'handpiece' && !s.t.handpiece) n -= sets(s,'steady').length;
-if (d.family === 'medicine' && s.f.med && !s.t.medicine) n=0;
-return Math.max(0,n - s.f.less - (s.f.free && n < 2 ? n :0));
+function cost(s,c){
+const d=def(c);let n=d.cost;if(c.free)return 0;
+if(d.kind==='set'){if(s.keep.etch||s.f.set)return 0;n += alive(s).filter(f=>f.id==='lacework'&&f.x.web).length?1:0;}
+if(s.kit==='hygienist'&&s.t.played===2)return 0;
+if(d.family==='handpiece'&&!s.t.handpiece)n -= sets(s,'steady').length;
+if(d.family==='medicine'&&s.f.med)n=0;
+return Math.max(0,n - s.f.less -(s.f.free&&n<2?n:0));
 }
-const twin=(s,c)=>s.stuck && s.stuck.includes(c.u) && s.foes.some(f=>f.id === 'toffee' && !f.down) ? s.hand.find(x=>x.u !== c.u && s.stuck.includes(x.u)) :null;
-function canPlay(s,i) {
-const c=s.hand[i];if (s.phase !== 'play' || s.over || s.choose || !c || covered(s,c)) return false;const t=twin(s,c);return cost(s,c) + (t ? def(t).cost :0) <= s.energy;
+const twin=(s,c)=>s.stuck&&s.stuck.includes(c.u)&&s.foes.some(f=>f.id==='toffee'&&!f.down)?s.hand.find(x=>x.u!==c.u&&s.stuck.includes(x.u)):null;
+function canPlay(s,i){
+const c=s.hand[i];if(s.phase!=='play'||s.over||s.choose||!c||covered(s,c)||c.id==='bridge'&&!s.last)return false;const t=twin(s,c);return cost(s,c)+(t?def(t).cost:0)<=s.energy;
 }
-function play(s,i,target) {
-if (!canPlay(s,i)) return [];swept(s);if (Number.isInteger(target) && s.foes[target] && !s.foes[target].down) s.target=target;
-const ev=[],c=s.hand[i],t=twin(s,c);s.stuck=null;one(s,c,ev);if (t && !s.over && !s.choose && s.hand.includes(t)) one(s,t,ev,true);return ev;
+function play(s,i,target){
+if(!canPlay(s,i))return[];swept(s);if(Number.isInteger(target)&&s.foes[target]&&!s.foes[target].down)s.target=target;
+const ev=[],c=s.hand[i],t=twin(s,c);s.stuck=null;one(s,c,ev);if(t&&!s.over&&!s.choose&&s.hand.includes(t))one(s,t,ev,true);return ev;
 }
-function one(s,c,ev,stuck) {
-const d=def(c),n=stuck ? Math.min(s.energy,d.cost) :cost(s,c);s.hand.splice(s.hand.indexOf(c),1);
-if (!stuck) {if ((s.f.less && d.cost || s.f.free && d.cost === 1) && !c.free) ev.push({k:'help',id:s.helper && s.helper.id});if (s.f.less && d.cost && !c.free) s.f.less=Math.max(0,s.f.less - d.cost);else if (s.f.free && d.cost === 1 && !c.free) s.f.free--;}
-if (d.kind === 'set' && d.cost && !c.free) {if (s.keep.etch) s.keep.etch=0;else if (s.f.set) s.f.set--;} s.energy -= n;
-s.t.played++;if (!s.t.families.includes(d.family)) s.t.families.push(d.family);if (d.family === 'medicine') s.t.medicine++;
-const twice=s.t.played === 1 && d.kind !== 'set' && (has(s,'second') || (s.mood === 'echo' && !s.f.echo));s.f.echo=1;
-apply(s,c,ev);if (twice && !s.over && !s.choose) apply(s,c,ev);
-s.f.uses[c.u]=(s.f.uses[c.u] || 0) + 1;s.tally[c.u]=(s.tally[c.u] || 0) + 1;
-if (d.kind !== 'set' && !d.once && !c.brief && !c.once && !(twice && has(s,'second'))) (d.back ? s.f.back || (s.f.back=[]) :s.used).push(c);
-if (d.kind !== 'set' && c.id !== 'bridge') s.last={u:c.u,id:c.id,up:c.up};
-if (!s.over) {
-for (const f of alive(s)) hook(s,f,'played',ev,c.id && d);
-if (d.family === 'scaling' && has(s,'bib')) guard(s,num('bib'),ev,'bib');
-if (has(s,'razor') && aim(s)) wound(s,aim(s),num('razor'),ev,{k:'floss'});
-if (s.t.played % 3 === 0) for (const q of sets(s,'quick')) if (aim(s)) wound(s,aim(s),def(q).n,ev,{family:'scaling'});
+function one(s,c,ev,stuck){
+const d=def(c),n=stuck?Math.min(s.energy,d.cost):cost(s,c);s.hand.splice(s.hand.indexOf(c),1);
+if(!stuck){if((s.f.less&&d.cost||s.f.free&&d.cost===1)&&!c.free)ev.push({k:'help',id:s.helper&&s.helper.id});if(s.f.less&&d.cost&&!c.free)s.f.less=Math.max(0,s.f.less - d.cost);else if(s.f.free&&d.cost===1&&!c.free)s.f.free--;}
+if(d.kind==='set'&&d.cost&&!c.free){if(s.keep.etch)s.keep.etch=0;else if(s.f.set)s.f.set--;}s.energy -= n;
+s.t.played++;if(!s.t.families.includes(d.family))s.t.families.push(d.family);if(d.family==='medicine'){s.t.medicine++;if(d.cost&&!c.free)s.f.med=0;}
+const second=has(s,'second')&&s.t.played===1;let twice=d.kind!=='set'&&(second||s.mood==='echo'&&!s.f.echo);
+apply(s,c,ev);if(twice&&!s.choose){s.f.echo=1;if(!s.over)apply(s,c,ev);}else twice=false;
+const gone=twice&&second&&s.draw.length + s.hand.length + s.used.length + s.pile.length>=5;
+s.f.uses[c.u]=(s.f.uses[c.u]||0)+ 1;s.tally[c.u]=(s.tally[c.u]||0)+ 1;
+if(d.kind!=='set'&&!d.once&&!c.brief&&!c.once&&!gone)(d.back?s.f.back||(s.f.back=[]):s.used).push(c);
+if(d.kind!=='set'&&c.id!=='bridge')s.last={u:c.u,id:c.id,up:c.up};
+if(!s.over){
+for(const f of alive(s))hook(s,f,'played',ev,c.id&&d);
+if(d.family==='scaling'&&has(s,'bib'))guard(s,num('bib'),ev,'bib');
+if(has(s,'razor')&&aim(s))wound(s,aim(s),num('razor'),ev,{k:'floss'});
+if(s.t.played % 3===0)for(const q of sets(s,'quick'))if(aim(s))wound(s,aim(s),def(q).n,ev,{family:'scaling'});
 }
 check(s,ev);
 }
-function apply(s,c,ev) {const d=def(c);for (const fx of d.fx) {if (!alive(s).length) break;V[fx[0]](s,c,d,fx,ev,F);} if (s.charged && !attacks(d) && spends(d)) s.charged=0;}
-function choose(s,k) {
-const q=s.choose;if (!q || !q.from[k]) return [];const c=q.from[k],ev=[];s.choose=null;
-if (q.why === 'look') {s.draw.splice(s.draw.findIndex(x=>x.u === c.u),1);if (s.hand.length < limit(s)) s.hand.push(c);else s.used.push(c);ev.push({k:'draw',cards:[c]});}
-else if (s.hand.length < limit(s)) {const got=q.why === 'copy' ? {u:uid(s),id:c.id,up:c.up,free:1,...(has(s,'twin') ? {} :{brief:1})} :c;s.hand.push(got);ev.push({k:'draw',cards:[got]});}
+function apply(s,c,ev){const d=def(c);for(const fx of d.fx){if(!alive(s).length)break;V[fx[0]](s,c,d,fx,ev,F);}if(s.charged&&!attacks(d)&&spends(d))s.charged=0;}
+function choose(s,k){
+const q=s.choose;if(!q||!q.from[k])return[];const c=q.from[k],ev=[];s.choose=null;
+if(q.why==='look'){s.draw.splice(s.draw.findIndex(x=>x.u===c.u),1);if(s.hand.length<limit(s))s.hand.push(c);else s.used.push(c);ev.push({k:'draw',cards:[c]});}
+else if(s.hand.length<limit(s)){const got=q.why==='copy'?{u:uid(s),id:c.id,up:c.up,free:1,...(has(s,'twin')?{}:{brief:1})}:c;s.hand.push(got);ev.push({k:'draw',cards:[got]});}
 return ev;
 }
-function endTurn(s) {
-if (s.phase !== 'play' || s.over) return [];const ev=[];s.choose=null;swept(s);
-let hold=s.keep.hold + (has(s,'sticky') ? num('sticky') :0);const stay=[],left=s.hand.splice(0).filter(c=>!c.brief).map(c=>c.free ? {...c,free:0} :c);
-left.sort((a,b)=>def(b).cost - def(a).cost).forEach(c=>(hold-- > 0 ? stay :s.used).push(c));ev.push({k:'discard'});
-for (const h of sets(s,'homecare')) guard(s,2 + s.energy * def(h).n,ev,'homecare');
+function endTurn(s){
+if(s.phase!=='play'||s.over)return[];const ev=[];s.choose=null;swept(s);
+let hold=s.keep.hold +(has(s,'sticky')?num('sticky'):0);const stay=[],left=s.hand.splice(0).filter(c=>!c.brief).map(c=>c.free?{...c,free:0}:c);
+left.sort((a,b)=>def(b).cost - def(a).cost).forEach(c=>(hold-->0?stay:s.used).push(c));ev.push({k:'discard'});
+for(const h of sets(s,'homecare'))guard(s,2 + s.energy*def(h).n,ev,'homecare');
 s.pile.push(...s.used.splice(0));
-for (const f of alive(s)) if (f.dose > 0) {
-const n=Math.min(f.hp,f.tartar > 0 ? Math.ceil(f.dose / 2) :f.dose),hit={foe:s.foes.indexOf(f),tar:0,dmg:n};f.hp -= n;s.dealing += n;hit.hp=f.hp;hit.tartar=f.tartar;
-f.dose=Math.max(0,f.dose - (has(s,'poison') ? num('poison') :2));ev.push({k:'tick',foe:hit.foe,hit,dose:f.dose});fallen(s,f,ev,'medicine');
+for(const f of alive(s))if(f.dose>0){
+const n=Math.min(f.hp,f.tartar>0?Math.ceil(f.dose / 2):f.dose),hit={foe:s.foes.indexOf(f),tar:0,dmg:n};f.hp -= n;s.dealing += n;hit.hp=f.hp;hit.tartar=f.tartar;
+f.dose=Math.max(0,f.dose -(has(s,'poison')?num('poison'):2));ev.push({k:'tick',foe:hit.foe,hit,dose:f.dose});fallen(s,f,ev,'medicine');
 }
-if (s.region === 'enamel' && s.block && !sets(s,'sealant').length) {const n=Math.min(2,s.block);s.block -= n;ev.push({k:'melt',n,block:s.block});}
-for (const f of alive(s)) if (!f.down) hook(s,f,'end',ev);
-if (!check(s,ev)) {
-for (const f of alive(s)) {if (s.hp <= 0 || f.down) break;act(s,f,ev);}
+if(s.region==='enamel'&&s.block&&!sets(s,'sealant').length){const n=Math.min(2,s.block);s.block -= n;ev.push({k:'melt',n,block:s.block});}
+for(const f of alive(s))if(!f.down&&(!asleep(s)||f.id==='whitespot'))hook(s,f,'end',ev);
+if(!check(s,ev)){
+for(const f of alive(s)){if(s.hp<=0||f.down)break;act(s,f,ev);}
 check(s,ev);
 }
-if (s.over) return ev;
-for (const f of alive(s)) {f.loose=false;if (s.turn >= LATE) f.anger += 2;}
-const keep=has(s,'glass') || s.keep.linger ? s.block :s.kit === 'guardian' ? Math.floor(s.block / 2) :0;s.block=keep;
-s.keep={...s.keep,bond:0,linger:0,thorns:0,guard:0,hold:0};if (!has(s,'stars')) s.charged=0;s.energy=0;s.exposed=Math.max(0,s.exposed - 1);s.stuck=null;s.dealt=s.dealing;s.t=fresh();s.turn++;s.phase='question';
-s.hand=stay;if (s.f.back) {s.hand.push(...s.f.back);s.f.back=null;} while (s.hand.length > limit(s)) s.used.push(s.hand.pop());
+if(s.over)return ev;
+for(const f of alive(s)){f.loose=false;if(s.turn>=LATE)f.anger += 2;}
+const keep=has(s,'glass')||s.keep.linger?s.block:s.kit==='guardian'?Math.floor(s.block / 2):0;s.block=keep;
+s.keep={...s.keep,bond:0,linger:0,thorns:0,guard:0,hold:0};if(!has(s,'stars'))s.charged=0;s.energy=0;s.exposed=Math.max(0,s.exposed - 1);s.stuck=null;s.dealt=s.dealing;s.t=fresh();s.turn++;s.phase='question';
+s.hand=stay;if(s.f.back){s.hand.push(...s.f.back);s.f.back=null;}while(s.hand.length>limit(s))s.used.push(s.hand.pop());
 ev.push({k:'turn',turn:s.turn,block:s.block});begin(s,ev);check(s,ev);return ev;
 }
-function begin(s,ev) {
-for (const c of there(s)) {if (c.id === 'sealant') guard(s,def(c).n,ev,'sealant');if (has(s,'living')) s.block += num('living');}
-for (const c of sets(s,'drip')) {const f=aim(s);if (f) {f.dose += def(c).n + (f.dose ? 0 :start(s));ev.push({k:'dose',card:'drip',foe:s.foes.indexOf(f),dose:f.dose});}}
-const third=s.turn % 3 === 0;if (third && s.region === 'redline') ev.push({k:'station',turn:s.turn});guard0(s,aid(s,'gingi',ev,third),ev);heal(s,aid(s,'highlow',ev,third && s.hp < s.max),ev);
-if (alive(s).some((f,i)=>intent(s,0,s.foes.indexOf(f)).big)) guard0(s,aid(s,'overbite',ev),ev);
-if (s.region === 'papilla' && third && aim(s)) {const k=(s.turn / 3) % 3;ev.push({k:'mushroom',what:['block','heal','dose'][k]});if (k === 1) heal(s,5,ev);else if (k === 2) alive(s).forEach(f=>{f.dose += 4;ev.push({k:'dose',card:'drip',foe:s.foes.indexOf(f),dose:f.dose});});else guard(s,6,ev,'mushroom');}
+function begin(s,ev){
+for(const c of there(s)){if(c.id==='sealant')guard(s,def(c).n,ev,'sealant');if(has(s,'living'))s.block += num('living');}
+for(const c of sets(s,'drip')){const f=aim(s);if(f){f.dose += def(c).n +(f.dose?0:start(s));ev.push({k:'dose',card:'drip',foe:s.foes.indexOf(f),dose:f.dose});}}
+const third=s.turn % 3===0;if(third&&s.region==='redline')ev.push({k:'station',turn:s.turn});guard0(s,aid(s,'gingi',ev,third),ev);heal(s,aid(s,'highlow',ev,third&&s.hp<s.max),ev);
+if(alive(s).some((f,i)=>intent(s,0,s.foes.indexOf(f)).big))guard0(s,aid(s,'overbite',ev),ev);
+if(s.region==='papilla'&&third&&aim(s)){const k=(s.turn / 3)% 3;ev.push({k:'mushroom',what:['block','heal','dose'][k]});if(k===1)heal(s,5,ev);else if(k===2)alive(s).forEach(f=>{f.dose += 4;ev.push({k:'dose',card:'drip',foe:s.foes.indexOf(f),dose:f.dose});});else guard(s,6,ev,'mushroom');}
 }
-const guard0=(s,n,ev)=>{if (n) guard(s,n,ev,'helper');};
-function act(s,f,ev) {
-const i=s.foes.indexOf(f),m=intent(s,0,i),hits=[],up=[];if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1;let stopped=0;
-for (let n=0;n < m.hits && s.hp > 0;n++) {
+const guard0=(s,n,ev)=>{if(n)guard(s,n,ev,'helper');};
+function act(s,f,ev){
+const i=s.foes.indexOf(f),m=intent(s,0,i),hits=[],up=[];let stopped=0;
+if(asleep(s)){ev.push({k:'foe',foe:i,move:m,hits,tartar:f.tartar});f.last=m;f.move++;return;}
+for(let n=0;n<m.hits&&s.hp>0;n++){
 let d=m.dmg;
-if (!s.t.struck && sets(s,'crown').length) d=Math.ceil(d / 2);s.t.struck=1;
-if (!s.f.hurt && has(s,'duck')) d=Math.ceil(d * num('duck'));if (!s.f.hurt) d=Math.max(0,d - aid(s,'trep',ev,d > 0));s.f.hurt=1;
-if (!s.f.slip && d && d <= helped(s,'bats')) {s.f.slip=1;d=0;aid(s,'bats',ev);}
+if(!s.t.struck&&sets(s,'crown').length)d=Math.ceil(d / 2);s.t.struck=1;
+if(!s.f.hurt&&has(s,'duck'))d=Math.ceil(d*num('duck'));if(!s.f.hurt)d=Math.max(0,d - aid(s,'trep',ev,d>0));s.f.hurt=1;
+if(!s.f.slip&&d&&d<=helped(s,'bats')){s.f.slip=1;d=0;aid(s,'bats',ev);}
 const b=Math.min(s.block,d);s.block -= b;stopped += b;d -= b;const took=Math.min(s.hp,d);s.hp -= took;s.f.lost += took;hits.push({blocked:b,dmg:took,hp:s.hp,block:s.block});stand(s,up);
 }
-if (m.tartar) (m.share ? alive(s) :[f]).forEach(o=>{o.tartar += m.tartar;});
-ev.push({k:'foe',foe:i,move:m,hits,tartar:f.tartar},...up);if (f === alive(s)[0] && s.exposed) s.exposed=s.depth >= 8 ? s.exposed :0;f.last=m;f.move++;f.numb=Math.max(0,f.numb - 1);
-if (s.keep.thorns && stopped) wound(s,f,Math.min(stopped,s.keep.thorns),ev,{family:'prevention'});const zap=aid(s,'wisp',ev,!f.down && hits.some(h=>h.dmg));if (zap) wound(s,f,zap,ev);
-if (stopped && !f.down) hook(s,f,'blocked',ev,stopped);if (s.hp > 0 && !f.down) hook(s,f,'after',ev);
+if(m.tartar)(m.share?alive(s):[f]).forEach(o=>{o.tartar += m.tartar;});
+ev.push({k:'foe',foe:i,move:m,hits,tartar:f.tartar},...up);if(f===alive(s)[0]&&s.exposed)s.exposed=s.depth>=8?s.exposed:0;f.last=m;f.move++;f.numb=Math.max(0,f.numb - 1);
+if(s.keep.thorns&&stopped)wound(s,f,Math.min(stopped,s.keep.thorns),ev,{family:'prevention'});const zap=aid(s,'wisp',ev,!f.down&&hits.some(h=>h.dmg));if(zap)wound(s,f,zap,ev);
+if(stopped&&!f.down)hook(s,f,'blocked',ev,stopped);if(s.hp>0&&!f.down)hook(s,f,'after',ev);
 }
-function words(s,c,mark=x=>x) {
-const d=def(c),hit=d.fx.find(x=>x[0] === 'hit'),dose=d.fx.find(x=>x[0] === 'dose'),f=aim(s);let dmg=0;
-if (hit) {dmg=size(s,{...c,waiting:1},d,hit,F) * (s.charged ? charge(s) :1);if (has(s,'perfect') && !s.block) dmg *= num('perfect');if (f && f.loose) dmg *= 1.5;}
-const text=s.charged && !hit && spends(d) ? d.text.replace(/\b(Block|Heal) (\d+)/,(_,w,n)=>`${w} ${mark(Math.round(n * charge(s)))}`) :d.text;
-return text.replace('{d}',mark(Math.round(dmg))).replace('{m}',dose && f ? mark(twice(s,c,d,V.much(s,d,dose,f,F),F)) :'');
+function words(s,c,mark=x=>x){
+if(c.id==='crown'&&sets(s,'crown').length)return `${def(c).text} One is set already, and a second adds nothing.`;
+const d=def(c),hit=d.fx.find(x=>x[0]==='hit'),dose=d.fx.find(x=>x[0]==='dose'),f=aim(s);let dmg=0;
+if(hit){dmg=size(s,{...c,waiting:1},d,hit,F)*(s.charged?charge(s):1);if(has(s,'perfect')&&!s.block)dmg *= num('perfect');if(f&&f.loose)dmg *= 1.5;}
+const text=s.charged&&!hit&&spends(d)?d.text.replace(/\b(Block|Heal) (\d+)/,(_,w,n)=>`${w} ${mark(Math.round(n*charge(s)))}`):d.text;
+return text.replace('{d}',mark(Math.round(dmg))).replace('{m}',dose&&f?mark(twice(s,c,d,V.much(s,d,dose,f,F),F)):'');
 }
 const PAY={right:25,run:10,stop:20,boss:100};
-function pay(s) {
-const lines=[[`${s.right} right ${s.right === 1 ? 'answer' :'answers'}`,s.right * PAY.right]];
-if (s.best >= 3) lines.push([`Best run of ${s.best}`,s.best * PAY.run]);
-if (s.over === 'win') lines.push(['Pocket cleared',PAY.boss]);
-return {lines,total:lines.reduce((n,l)=>n + l[1],0)};
+function pay(s){
+const lines=[[`${s.right} right ${s.right===1?'answer':'answers'}`,s.right*PAY.right]];
+if(s.best>=3)lines.push([`Best run of ${s.best}`,s.best*PAY.run]);
+if(s.over==='win')lines.push(['Pocket cleared',PAY.boss]);
+return{lines,total:lines.reduce((n,l)=>n + l[1],0)};
 }
 const F={create,answer,canPlay,twin,play,choose,endTurn,intent,sees,cost,words,spends,pay,PAY,def,has,num,room,sets,alive,aim,run,charge,limit,start,uid,helped,aid,hook,after,draw,guard,heal,sting,broke,wound,apply,join,count,next,covered};
 module.exports=F;
@@ -2194,101 +2219,101 @@ const F=require("rules/fight.js"),GERM=require("data/germs.js"),CHARMS=require("
 const SEEN=new Set(['attack','block','numb','dose','set','loose','heal','hurt']);
 const BACK={'got up again':'rise','came back':'rise','found it':'found'};
 const HIT={scaler:'scaler',drill:'drill',bash:'bash',beam:'light',floss:'floss',throw:'numb'};
-module.exports=function acting(page,W,sound) {
+module.exports=function acting(page,W,sound){
 let S=null,own=null,show=null,boss=false,live=false,chain=Promise.resolve(),waiting=0;
 const shot=f=>({hp:f.hp,tartar:f.tartar,dose:f.dose,numb:!!f.numb,rage:f.raged,loose:!!f.loose,gone:f.down});
-const last=i=>!!S.over && show.foes.every((f,k)=>k === i || f.gone),draw=()=>{page.hud(show,S);show.foes.forEach((f,i)=>{if (!f.gone) W.deep(i,f.hp / S.foes[i].max);});if (S.region === 'echo') W.sprout(S.streak);feel();},at=(h,i)=>W.foePos(h,i),play=(name,n,late,i)=>sound.play(name,n,late,i === undefined ? 0 :Math.max(-.6,Math.min(.6,(W.foePos(1,i).x - 10) / 170))),aim=()=>Math.max(0,S.foes.indexOf(F.aim(S)));
+const last=i=>!!S.over&&show.foes.every((f,k)=>k===i||f.gone),draw=()=>{page.hud(show,S);show.foes.forEach((f,i)=>{if(!f.gone)W.deep(i,f.hp / S.foes[i].max);});if(S.region==='echo')W.sprout(S.streak);feel();},at=(h,i)=>W.foePos(h,i),play=(name,n,late,i)=>sound.play(name,n,late,i===undefined?0:Math.max(-.6,Math.min(.6,(W.foePos(1,i).x - 10)/ 170))),aim=()=>Math.max(0,S.foes.indexOf(F.aim(S)));
 let low=false;
-function feel() {const up=show.foes.filter(f=>!f.gone),sum=(l,k)=>l.reduce((a,f)=>a + f[k],0),left=sum(up,'hp');low=show.hp > 0 && show.hp <= S.max * (low ? .45 :.3);sound.feel(low,!boss && up.length === 1 && left > 0 && left <= S.foes[show.foes.indexOf(up[0])].max * .35,boss && left > 0 && left <= sum(S.foes,'max') / 4);}
-const wear=fast=>S.foes.forEach((f,i)=>{const n=F.hook(S,f,'wear');if (n !== undefined && !f.down) W.seems(i,n,fast);});
-const TODO=['block','heal','dose'],grow=(turn,at=turn % 3 || 3,fast)=>{if (S.region === 'redline') return W.sprout(turn,fast);const o=S.region === 'papilla' && W.sprout(at,TODO[Math.ceil(turn / 3) % 3]);if (o && at === 2) page.popup(o,`Next turn: ${o.says}`,'note');return o;};
-function sync() {wear();show.foes=S.foes.map(shot);Object.assign(show,{hp:S.hp,block:S.block,at:aim(),sets:S.sets.map(def)});W.aim(show.at);draw();if (live && !S.over) intents();}
-function intents() {
+function feel(){const up=show.foes.filter(f=>!f.gone),sum=(l,k)=>l.reduce((a,f)=>a + f[k],0),left=sum(up,'hp');low=show.hp>0&&show.hp<=S.max*(low?.45:.3);sound.feel(low,!boss&&up.length===1&&left>0&&left<=S.foes[show.foes.indexOf(up[0])].max*.35,boss&&left>0&&left<=sum(S.foes,'max')/ 4);}
+const wear=fast=>S.foes.forEach((f,i)=>{const n=F.hook(S,f,'wear');if(n!==undefined&&!f.down)W.seems(i,n,fast);});
+const TODO=['block','heal','dose'],grow=(turn,at=turn % 3||3,fast)=>{if(S.region==='redline')return W.sprout(turn,fast);const o=S.region==='papilla'&&W.sprout(at,TODO[Math.ceil(turn / 3)% 3]);if(o&&at===2)page.popup(o,`Next turn: ${o.says}`,'note');return o;};
+function sync(){wear();show.foes=S.foes.map(shot);Object.assign(show,{hp:S.hp,block:S.block,at:aim(),sets:S.sets.map(def)});W.aim(show.at);draw();if(live&&!S.over)intents();}
+function intents(){
 page.intents(S.foes.map((f,i)=>{
-if (f.down || (show.foes[i] || {}).gone) return null;const n=F.sees(S,i);
-return {name:f.name,calm:!!f.numb,moves:n ? Array.from({length:n},(_,k)=>F.intent(S,k,i)) :[null]};
+if(f.down||(show.foes[i]||{}).gone)return null;const n=F.sees(S,i);
+return{name:f.name,calm:!!f.numb,moves:n?Array.from({length:n},(_,k)=>F.intent(S,k,i)):[null]};
 }),show.at);
 }
-function hit(h,crit,cls) {
-const f=show.foes[h.foe];f.hp=h.hp;if (h.tartar !== f.tartar) {f.tartar=h.tartar;W.setPlates(h.foe,h.tartar,true);play('rock',0,.02,h.foe);}
-if (h.tar) page.popup(at(3.6,h.foe),h.tar,'tar');if (h.dmg) page.popup(at(2.9,h.foe),h.dmg,cls || (crit ? 'crit' :''));if (!h.tar && !h.dmg) page.popup(at(3,h.foe),'Dodged!','note');
-if (h.foe === show.at) page.jolt('foe');draw();
+function hit(h,crit,cls){
+const f=show.foes[h.foe];f.hp=h.hp;if(h.tartar!==f.tartar){f.tartar=h.tartar;W.setPlates(h.foe,h.tartar,true);play('rock',0,.02,h.foe);}
+if(h.tar)page.popup(at(3.6,h.foe),h.tar,'tar');if(h.dmg)page.popup(at(2.9,h.foe),h.dmg,cls||(crit?'crit':''));if(!h.tar&&!h.dmg)page.popup(at(3,h.foe),'Dodged!','note');
+if(h.foe===show.at)page.jolt('foe');draw();
 }
-function gone(i) {show.foes[i].gone=true;if (show.at === i) {const k=show.foes.findIndex(f=>!f.gone);if (k > -1) {show.at=k;W.aim(k);}} draw();if (live && !S.over) intents();}
-function sulk() {show.foes.forEach((f,i)=>{const id=S.foes[i].id;if (!f.gone && (GERM.of(id).of || id) === 'redcomplex') page.popup(at(3.4,i),`Hits ${S.foes[i].n || GERM.of(id).n} harder`,'note');});}
-function finale(i) {
-if (!last(i)) return false;page.quiet();sound.duck(boss ? 4200 :2600);sound.end(true,boss);sound.play('grow');
-W.later(()=>{sound.play(boss ? 'bosscleared' :'cleared');page.shout(boss ? 'Pocket cleared!' :'Cleared!','gold');},boss ? 1300 :900);return true;
+function gone(i){show.foes[i].gone=true;if(show.at===i){const k=show.foes.findIndex(f=>!f.gone);if(k>-1){show.at=k;W.aim(k);}}draw();if(live&&!S.over)intents();}
+function sulk(){show.foes.forEach((f,i)=>{const id=S.foes[i].id;if(!f.gone&&(GERM.of(id).of||id)==='redcomplex')page.popup(at(3.4,i),`Hits ${S.foes[i].n||GERM.of(id).n} harder`,'note');});}
+function finale(i){
+if(!last(i))return false;page.quiet();sound.duck(boss?4200:2600);sound.end(true,boss);sound.play('grow');
+W.later(()=>{sound.play(boss?'bosscleared':'cleared');page.shout(boss?'Pocket cleared!':'Cleared!','gold');},boss?1300:900);return true;
 }
 const DO={
-async attack(e) {if (e.hits.length) await W.attack(e.card,e.hits,e.crit,h=>{play(HIT[W.way(e.card,e.family)],0,0,h.foe);if (e.crit) play('crit',0,0,h.foe);hit(h,e.crit);},e.family);},
-async hurt(e) {play('floss',0,0,e.foe);W.cut(e.foe);hit(e.hit);await W.wait(150);},
-async floss(e) {await DO.hurt(e);},
-async beam(e) {sound.play('beam');page.shout('Three in a row!','gold');await W.beam(e.foe,()=>hit(e.hit,true));},
-async block(e) {sound.play('shield');show.block=e.block;draw();await W.guard(true);},
-async melt(e) {sound.play('fizz');show.block=e.block;W.melt();page.popup(W.timPos(2.6),`Acid snow: ${e.n} Block`,'note');draw();await W.wait(260);},
-async mushroom() {const s=S,t=S.turn,o=grow(t);if (o) {page.popup(o,`Mushroom: ${o.says}`,'heal');W.later(()=>{if (s === S && S.turn === t) grow(t,4);},1500);await W.wait(420);}},
-async station(e) {const o=grow(e.turn);page.popup(o,`${o.says}: 1 more energy`,'heal');await W.wait(420);},
-async help(e) {W.help();page.popup(W.timPos(3),`${GERM.of(e.id).name}!`,'heal');await W.wait(120);},
-async heal(e) {show.hp=e.hp;sound.play('heal');page.popup(W.timPos(2.2),`+${e.n}`,'heal');draw();await W.wait(180);},
-async sting(e) {show.hp=e.hp;sound.play('hurt',e.n);W.flinch();page.popup(W.timPos(2),e.n,'me');page.jolt('me');draw();await W.wait(260);},
-async stand(e) {show.hp=e.hp;sound.play('built');page.shout('Up again!','gold');draw();await W.got();},
-async loose(e) {show.foes[e.foe].loose=true;await W.gleam();play('floss',0,0,e.foe);W.cut(e.foe);page.popup(at(3.2,e.foe),'Loose!','note');draw();await W.wait(160);},
-async set() {show.sets=S.sets.map(def);sound.play('set');draw();await W.got();},
-async tick(e) {play('dose',0,0,e.foe);await W.poison(e.foe,()=>{show.foes[e.foe].dose=e.dose;W.dose(e.foe,e.dose);hit(e.hit,false,'dose');});},
-async rage(e) {const f=show.foes[e.foe];sound.play('grumpy');sound.heat(2);page.shout('Now it’s grumpy!','hot');f.rage=true;f.tartar=e.tartar;draw();await W.rage(e.foe,e.tartar);},
-async habit(e) {
-while (show.foes.length < S.foes.length) {const f=S.foes[show.foes.length];show.foes.push(shot(f));W.join(f.id,e.foe);}
-wear();const f=show.foes[e.foe];if ('hp' in e) f.hp=e.hp;if ('tartar' in e) {f.tartar=e.tartar;W.setPlates(e.foe,e.tartar,true);play('grow',0,0,e.foe);}
-const did=BACK[e.note],up=did === 'rise' && W[did](e.foe);
-page.popup(at(3.3,e.foe),e.money ? `Took $${e.money}` :e.shrugs ? `Came back! ${FAMILIES[e.shrugs]} does half` :e.note[0].toUpperCase() + e.note.slice(1),'note');if (up) {await up;f.numb=!!S.foes[e.foe].numb;} draw();if (e.id === 'whitespot') await W.mend(e.foe);if (did === 'found') {f.loose=true;await W.found(e.foe);draw();} await W.wait(320);
+async attack(e){if(e.hits.length)await W.attack(e.card,e.hits,e.crit,h=>{play(HIT[W.way(e.card,e.family)],0,0,h.foe);if(e.crit)play('crit',0,0,h.foe);hit(h,e.crit);},e.family);},
+async hurt(e){play('floss',0,0,e.foe);W.cut(e.foe);hit(e.hit);await W.wait(150);},
+async floss(e){await DO.hurt(e);},
+async beam(e){sound.play('beam');page.shout('Three in a row!','gold');await W.beam(e.foe,()=>hit(e.hit,true));},
+async block(e){sound.play('shield');show.block=e.block;draw();await W.guard(true);},
+async melt(e){sound.play('fizz');show.block=e.block;W.melt();page.popup(W.timPos(2.6),`Acid snow: ${e.n} Block`,'note');draw();await W.wait(260);},
+async mushroom(){const s=S,t=S.turn,o=grow(t);if(o){page.popup(o,`Mushroom: ${o.says}`,'heal');W.later(()=>{if(s===S&&S.turn===t)grow(t,4);},1500);await W.wait(420);}},
+async station(e){const o=grow(e.turn);page.popup(o,`${o.says}: 1 more energy`,'heal');await W.wait(420);},
+async help(e){W.help();page.popup(W.timPos(3),`${GERM.of(e.id).name}!`,'heal');await W.wait(120);},
+async heal(e){show.hp=e.hp;sound.play('heal');page.popup(W.timPos(2.2),`+${e.n}`,'heal');draw();await W.wait(180);},
+async sting(e){show.hp=e.hp;sound.play('hurt',e.n);W.flinch();page.popup(W.timPos(2),e.n,'me');page.jolt('me');draw();await W.wait(260);},
+async stand(e){show.hp=e.hp;sound.play('built');page.shout('Up again!','gold');draw();await W.got();},
+async loose(e){show.foes[e.foe].loose=true;await W.gleam();play('floss',0,0,e.foe);W.cut(e.foe);page.popup(at(3.2,e.foe),'Loose!','note');draw();await W.wait(160);},
+async set(){show.sets=S.sets.map(def);sound.play('set');draw();await W.got();},
+async tick(e){play('dose',0,0,e.foe);await W.poison(e.foe,()=>{show.foes[e.foe].dose=e.dose;W.dose(e.foe,e.dose);hit(e.hit,false,'dose');});},
+async rage(e){const f=show.foes[e.foe];sound.play('grumpy');sound.heat(2);page.shout('Now it’s grumpy!','hot');f.rage=true;f.tartar=e.tartar;draw();await W.rage(e.foe,e.tartar);},
+async habit(e){
+while(show.foes.length<S.foes.length){const f=S.foes[show.foes.length];show.foes.push(shot(f));W.join(f.id,e.foe);}
+wear();const f=show.foes[e.foe];if('hp' in e)f.hp=e.hp;if('tartar' in e){f.tartar=e.tartar;W.setPlates(e.foe,e.tartar,true);play('grow',0,0,e.foe);}
+const did=BACK[e.note],up=did==='rise'&&W[did](e.foe);
+page.popup(at(3.3,e.foe),e.money?`Took $${e.money}`:e.shrugs?`Came back! ${FAMILIES[e.shrugs]} does half`:e.note[0].toUpperCase()+ e.note.slice(1),'note');if(up){await up;f.numb=!!S.foes[e.foe].numb;}draw();if(e.id==='whitespot')await W.mend(e.foe);if(did==='found'){f.loose=true;await W.found(e.foe);draw();}await W.wait(320);
 },
-async down(e) {const end=finale(e.foe);gone(e.foe);if (!end) sulk();await W.foeDies(e.foe,end);},
-async left(e) {gone(e.foe);await W.slipAway(e.foe);},
-async friend(e) {const end=last(e.foe);page.quiet();if (end) sound.end(true,boss,true);sound.play('friend');page.shout('A new friend!','gold');gone(e.foe);if (!end) sulk();await W.befriend(e.foe,end);},
-async blown() {sound.play('throw');page.popup(W.timPos(2.6),'The wind took one','note');await W.wait(200);},
-async foe(e) {
+async down(e){const end=finale(e.foe);gone(e.foe);if(!end)sulk();await W.foeDies(e.foe,end);},
+async left(e){gone(e.foe);await W.slipAway(e.foe);},
+async friend(e){const end=last(e.foe);page.quiet();if(end)sound.end(true,boss,true);sound.play('friend');page.shout('A new friend!','gold');gone(e.foe);if(!end)sulk();await W.befriend(e.foe,end);},
+async blown(){sound.play('throw');page.popup(W.timPos(2.6),'The wind took one','note');await W.wait(200);},
+async foe(e){
 page.quiet();const f=show.foes[e.foe];
 await W.foeMove(e.foe,e.move,e.hits,h=>{
-if (h.dmg) {sound.play('hurt',h.dmg,0,-.3);page.popup(W.timPos(2),h.dmg,'me');page.jolt('me');}
-if (h.blocked) {sound.play('clang',0,0,-.2);page.popup(W.timPos(1.5),`Blocked ${h.blocked}`,'blk');}
-show.hp=h.hp;show.block=h.block;if (!h.block) W.block(false);draw();
+if(h.dmg){sound.play('hurt',h.dmg,0,-.3);page.popup(W.timPos(2),h.dmg,'me');page.jolt('me');}
+if(h.blocked){sound.play('clang',0,0,-.2);page.popup(W.timPos(1.5),`Blocked ${h.blocked}`,'blk');}
+show.hp=h.hp;show.block=h.block;if(!h.block)W.block(false);draw();
 },e.tartar);
-f.tartar=e.tartar;f.numb=S.foes[e.foe].numb > 0;
-if (e.move.share && e.move.tartar) show.foes.forEach((o,i)=>{if (i !== e.foe && !o.gone) {o.tartar += e.move.tartar;W.setPlates(i,o.tartar,true);}});
+f.tartar=e.tartar;f.numb=S.foes[e.foe].numb>0;
+if(e.move.share&&e.move.tartar)show.foes.forEach((o,i)=>{if(i!==e.foe&&!o.gone){o.tartar += e.move.tartar;W.setPlates(i,o.tartar,true);}});
 draw();
 },
-async turn(e) {if (e.turn % 3) grow(e.turn);show.foes.forEach(f=>{f.loose=false;});show.block=e.block;W.block(!!e.block);draw();},
-async lose() {page.quiet();sound.duck(3000);sound.end(false);sound.play('lose');await W.timmyFalls();await W.wait(400);},
+async turn(e){if(e.turn % 3)grow(e.turn);show.foes.forEach(f=>{f.loose=false;});show.block=e.block;W.block(!!e.block);draw();},
+async lose(){page.quiet();sound.duck(3000);sound.end(false);sound.play('lose');await W.timmyFalls();await W.wait(400);},
 };
-async function thrown(list,again) {
+async function thrown(list,again){
 const k=list[0].k,to=list.map(e=>e.foe);
-const land=()=>{play(k,0,0,to[0]);list.forEach(e=>{const f=show.foes[e.foe];if (k === 'numb') f.numb=true;else {f.dose=e.dose;W.dose(e.foe,e.dose);}});draw();if (live && !S.over) intents();};
-if (again || !list[0].card || list[0].card === 'drip') {land();to.forEach(i=>page.popup(at(3,i),k === 'numb' ? 'Numb' :`Dose ${show.foes[i].dose}`,'dose'));await W.wait(200);return;}
-await W.throwTool(k === 'numb' ? 'lido' :'abx',to,land);
+const land=()=>{play(k,0,0,to[0]);list.forEach(e=>{const f=show.foes[e.foe];if(k==='numb')f.numb=true;else{f.dose=e.dose;W.dose(e.foe,e.dose);}});draw();if(live&&!S.over)intents();};
+if(again||!list[0].card||list[0].card==='drip'){land();to.forEach(i=>page.popup(at(3,i),k==='numb'?'Numb':`Dose ${show.foes[i].dose}`,'dose'));await W.wait(200);return;}
+await W.throwTool(k==='numb'?'lido':'abx',to,land);
 }
-async function run(events) {
+async function run(events){
 const plain=!events.some(e=>SEEN.has(e.k));let was=null;
-for (let i=0;i < events.length;i++) {
+for(let i=0;i<events.length;i++){
 const e=events[i];
-if (e.k === 'numb' || e.k === 'dose') {
-const list=[e],more=()=>events[i + 1] && events[i + 1].k === e.k && events[i + 1].card === e.card && !list.some(o=>o.foe === events[i + 1].foe);while (more()) list.push(events[++i]);
-await thrown(list,was === e.card);was=e.card;
-} else if (e.k === 'draw') {if (plain && live && e.cards.length) await W.gleam();} else {const f=own && own[e.k] || DO[e.k];if (f) await f(e);}
+if(e.k==='numb'||e.k==='dose'){
+const list=[e],more=()=>events[i + 1]&&events[i + 1].k===e.k&&events[i + 1].card===e.card&&!list.some(o=>o.foe===events[i + 1].foe);while(more())list.push(events[++i]);
+await thrown(list,was===e.card);was=e.card;
+}else if(e.k==='draw'){if(plain&&live&&e.cards.length)await W.gleam();}else{const f=own&&own[e.k]||DO[e.k];if(f)await f(e);}
 }
-const up=show.foes.map((f,i)=>f.gone ? '' :`${S.foes[i].name} has ${f.hp} health${f.tartar ? ` and ${f.tartar} tartar` :''}. `).join('');
-if (up && events.some(e=>SEEN.has(e.k) || e.k === 'foe')) page.say(`${up}Timmy has ${show.hp}${show.block ? ` and ${show.block} Block` :''}.`);
+const up=show.foes.map((f,i)=>f.gone?'':`${S.foes[i].name} has ${f.hp} health${f.tartar?` and ${f.tartar} tartar`:''}. `).join('');
+if(up&&events.some(e=>SEEN.has(e.k)||e.k==='foe'))page.say(`${up}Timmy has ${show.hp}${show.block?` and ${show.block} Block`:''}.`);
 }
-return {
-get show() {return show;},
-begin(fight,end) {S=fight;boss=end;own=S.region === 'finale' ? window.BoardsPocket_finale.last({page,W,sound,hit,draw,gone,show:()=>show,S:()=>S}) :null;if (own) own.begin();live=false;chain=Promise.resolve();waiting=0;show={most:S.charms.includes('golden') ? CHARMS.golden.n :4};sync();},
-arrive() {wear(true);grow(S.turn,S.turn % 3 || 4,true);},
-get own() {return own;},
-act(events) {const s=S;waiting++;chain=chain.then(()=>s === S && run(events)).then(()=>{if (s === S && !--waiting) sync();});return chain;},
+return{
+get show(){return show;},
+begin(fight,end){S=fight;boss=end;own=S.region==='finale'?window.BoardsPocket_finale.last({page,W,sound,hit,draw,gone,show:()=>show,S:()=>S}):null;if(own)own.begin();live=false;chain=Promise.resolve();waiting=0;show={most:S.charms.includes('golden')?CHARMS.golden.n:4};sync();},
+arrive(){wear(true);grow(S.turn,S.turn % 3||4,true);},
+get own(){return own;},
+act(events){const s=S;waiting++;chain=chain.then(()=>s===S&&run(events)).then(()=>{if(s===S&&!--waiting)sync();});return chain;},
 idle:()=>chain,draw,intents,
-turn(on) {live=on;if (on) intents();},
-aim(i) {if (!S.foes[i] || S.foes[i].down) return false;S.target=i;show.at=i;W.aim(i);draw();intents();return true;},
-cast:()=>S.foes.map(f=>({id:f.id,big:GERM.of(f.id).role !== 'small' && !GERM.of(f.id).of,down:f.down})),
+turn(on){live=on;if(on)intents();},
+aim(i){if(!S.foes[i]||S.foes[i].down)return false;S.target=i;show.at=i;W.aim(i);draw();intents();return true;},
+cast:()=>S.foes.map(f=>({id:f.id,big:GERM.of(f.id).role!=='small'&&!GERM.of(f.id).of,down:f.down})),
 };
 };
 });
@@ -2301,69 +2326,69 @@ op2:{patients:[1,2,2],more:[0,0,.25]},
 library:{pay:[5,8,8],sections:[1,1,2]},
 terrarium:{friends:[2,4,6]},
 };
-const day=(levels,id,what)=>levels[id] ? DAY[id][what][Math.min(3,levels[id]) - 1] :0;
+const day=(levels,id,what)=>levels[id]?DAY[id][what][Math.min(3,levels[id])- 1]:0;
 module.exports={DAY,day};
 });
 def("learn/cases.js",function(module,require){
 'use strict';
-const {day:room}=require("data/day-rooms.js");
+const{day:room}=require("data/day-rooms.js");
 const PER_DAY=2,RIGHT=25,WELL=60,PASS=.6;
 const BACK=60,AGAIN=3,NEW_DAYS=14;
-const isObj=x=>!!x && typeof x === 'object' && !Array.isArray(x);
-const daysFrom=(a,b)=>{const n=s=>{const p=s.split('-').map(Number);return Date.UTC(p[0],p[1] - 1,p[2]) / 864e5;};return n(b) - n(a);};
-function hash(s) {let h=2166136261;for (let i=0;i < s.length;i++) h=Math.imul(h ^ s.charCodeAt(i),16777619);h ^= h >>> 13;h=Math.imul(h,0x5bd1e995);return (h ^ h >>> 15) >>> 0;}
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+const daysFrom=(a,b)=>{const n=s=>{const p=s.split('-').map(Number);return Date.UTC(p[0],p[1]- 1,p[2])/ 864e5;};return n(b)- n(a);};
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h ^ s.charCodeAt(i),16777619);h ^= h >>> 13;h=Math.imul(h,0x5bd1e995);return(h ^ h >>> 15)>>> 0;}
 const words=q=>hash(q.stem + '\n' + q.choices.join('\n'));
-function cases(list,bank,pictures=true) {
-return (Array.isArray(list) ? list :[]).filter(c=>isObj(c) && typeof c.id === 'string' && Array.isArray(c.box) && c.box.length && Array.isArray(c.items) && (pictures || !(c.stim || []).length))
-.map(c=>({id:c.id,units:c.units || [],box:c.box,from:c,added:c.added || '',stim:c.stim || [],items:c.items.map(id=>bank.byId.get(id)).filter(Boolean)})).filter(c=>c.items.length);
+function cases(list,bank,pictures=true){
+return(Array.isArray(list)?list:[]).filter(c=>isObj(c)&&typeof c.id==='string'&&Array.isArray(c.box)&&c.box.length&&Array.isArray(c.items)&&(pictures||!(c.stim||[]).length))
+.map(c=>({id:c.id,units:c.units||[],box:c.box,from:c,added:c.added||'',stim:c.stim||[],items:c.items.map(id=>bank.byId.get(id)).filter(Boolean)})).filter(c=>c.items.length);
 }
-function stands(c,{srs={},last}) {
-const tried=c.items.filter(q=>last(q.id) !== null && last(q.id) !== undefined),days=tried.map(q=>(srs[q.id] || {}).t).filter(Boolean).sort();
-return {done:tried.length === c.items.length ? days[0] || null :null,right:c.items.filter(q=>last(q.id) === true).length / c.items.length};
+function stands(c,{srs={},last}){
+const tried=c.items.filter(q=>last(q.id)!==null&&last(q.id)!==undefined),days=tried.map(q=>(srs[q.id]||{}).t).filter(Boolean).sort();
+return{done:tried.length===c.items.length?days[0]||null:null,right:c.items.filter(q=>last(q.id)===true).length / c.items.length};
 }
-function order(ctx,not=[]) {
-const {today}=ctx,no=new Set(not),all=ctx.cases.filter(c=>!no.has(c.id)).map(c=>({c,r:hash(c.id + today) / 2 ** 32,...stands(c,ctx)}));
-const need=c=>c.units.length ? Math.min(...c.units.map(u=>(ctx.ready || {})[u] || 0)) :1,since=x=>x.done ? daysFrom(x.done,today) :Infinity,oldest=(a,b)=>since(b) - since(a) || a.r - b.r;
-const back=all.filter(x=>x.done && x.right < PASS && since(x) >= AGAIN).sort(oldest),due=all.filter(x=>x.done && x.right >= PASS && since(x) >= BACK).sort(oldest);
-const fresh=all.filter(x=>!x.done),added=fresh.filter(x=>{const d=x.c.added && daysFrom(x.c.added,today);return x.c.added && d >= 0 && d <= NEW_DAYS;}).sort((a,b)=>a.r - b.r);
-const rest=fresh.filter(x=>!added.includes(x)).sort((a,b)=>need(a.c) + a.r * .35 - need(b.c) - b.r * .35),seen=all.filter(x=>x.done && since(x) > 0).sort(oldest);
-return [...new Set([...back.slice(0,1),...due.slice(0,1),...added,...rest,...back,...due,...seen])].map(x=>x.c);
+function order(ctx,not=[]){
+const{today}=ctx,no=new Set(not),all=ctx.cases.filter(c=>!no.has(c.id)).map(c=>({c,r:hash(c.id + today)/ 2 ** 32,...stands(c,ctx)}));
+const need=c=>c.units.length?Math.min(...c.units.map(u=>(ctx.ready||{})[u]||0)):1,since=x=>x.done?daysFrom(x.done,today):Infinity,oldest=(a,b)=>since(b)- since(a)||a.r - b.r;
+const back=all.filter(x=>x.done&&x.right<PASS&&since(x)>=AGAIN).sort(oldest),due=all.filter(x=>x.done&&x.right>=PASS&&since(x)>=BACK).sort(oldest);
+const fresh=all.filter(x=>!x.done),added=fresh.filter(x=>{const d=x.c.added&&daysFrom(x.c.added,today);return x.c.added&&d>=0&&d<=NEW_DAYS;}).sort((a,b)=>a.r - b.r);
+const rest=fresh.filter(x=>!added.includes(x)).sort((a,b)=>need(a.c)+ a.r*.35 - need(b.c)- b.r*.35),seen=all.filter(x=>x.done&&since(x)>0).sort(oldest);
+return[...new Set([...back.slice(0,1),...due.slice(0,1),...added,...rest,...back,...due,...seen])].map(x=>x.c);
 }
-function some(ctx,n,not) {
-const from=order(ctx,not),got=[];while (got.length < n && from.length) {const used=new Set(got.flatMap(c=>c.units)),i=from.findIndex(c=>!c.units.some(u=>used.has(u)));got.push(...from.splice(Math.max(0,i),1));} return got;
+function some(ctx,n,not){
+const from=order(ctx,not),got=[];while(got.length<n&&from.length){const used=new Set(got.flatMap(c=>c.units)),i=from.findIndex(c=>!c.units.some(u=>used.has(u)));got.push(...from.splice(Math.max(0,i),1));}return got;
 }
-function day(raw,ctx,{perDay=PER_DAY,not=[]}={}) {
-const ids=a=>Array.isArray(a) ? [...new Set(a.filter(x=>typeof x === 'string'))] :[],have=new Map(ctx.cases.map(c=>[c.id,c]));
-const d=isObj(raw) && raw.day === ctx.today ? {day:ctx.today,ids:ids(raw.ids).filter(id=>have.has(id)),seen:ids(raw.seen)} :{day:ctx.today,ids:[],seen:[]};
-if (d.ids.length < perDay) d.ids.push(...some(ctx,perDay - d.ids.length,[...d.ids,...d.seen,...not]).map(c=>c.id));
+function day(raw,ctx,{perDay=PER_DAY,not=[]}={}){
+const ids=a=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'))]:[],have=new Map(ctx.cases.map(c=>[c.id,c]));
+const d=isObj(raw)&&raw.day===ctx.today?{day:ctx.today,ids:ids(raw.ids).filter(id=>have.has(id)),seen:ids(raw.seen)}:{day:ctx.today,ids:[],seen:[]};
+if(d.ids.length<perDay)d.ids.push(...some(ctx,perDay - d.ids.length,[...d.ids,...d.seen,...not]).map(c=>c.id));
 return d;
 }
-const waiting=(d,ctx)=>d.ids.filter(id=>!d.seen.includes(id)).map(id=>ctx.cases.find(c=>c.id === id)).filter(c=>c && stands(c,ctx).done !== ctx.today);
-function more(d,ctx,not=[]) {const [c]=some(ctx,1,[...d.ids,...d.seen,...not]);return c ? {...d,ids:[...d.ids,c.id]} :null;}
-const visit=(c,who,ask=c.items.map(q=>q.id))=>({v:1,case:c ? c.id :null,ask,who,picks:{},end:null});
-function load(raw,ctx) {
-if (!isObj(raw) || raw.v !== 1 || !Array.isArray(raw.ask) || !isObj(raw.picks) || !isObj(raw.who) || typeof raw.who.seed !== 'string') return null;
-if (raw.case !== null && !ctx.cases.some(c=>c.id === raw.case)) return null;
-const v={v:1,case:raw.case,ask:raw.ask.filter(id=>typeof id === 'string'),who:{seed:raw.who.seed,name:String(raw.who.name || '')},picks:{},end:null},on=asked(v,ctx);if (!on.length) return null;
-for (const id in raw.picks) {const k=raw.picks[id];if (v.ask.includes(id) && isObj(k) && Number.isInteger(k.p)) v.picks[id]={p:k.p,s:k.s ? 1 :0,w:k.w,f:isObj(k.f) ? k.f :null};}
-const e=raw.end;if (isObj(e) && ['right','of','pay','at'].every(k=>Number.isInteger(e[k]) && e[k] >= 0)) v.end={right:e.right,of:e.of,well:!!e.well,pay:e.pay,each:Number.isInteger(e.each) ? e.each :RIGHT,gift:typeof e.gift === 'string' ? e.gift :null,at:e.at};
+const waiting=(d,ctx)=>d.ids.filter(id=>!d.seen.includes(id)).map(id=>ctx.cases.find(c=>c.id===id)).filter(c=>c&&stands(c,ctx).done!==ctx.today);
+function more(d,ctx,not=[]){const[c]=some(ctx,1,[...d.ids,...d.seen,...not]);return c?{...d,ids:[...d.ids,c.id]}:null;}
+const visit=(c,who,ask=c.items.map(q=>q.id))=>({v:1,case:c?c.id:null,ask,who,picks:{},end:null});
+function load(raw,ctx){
+if(!isObj(raw)||raw.v!==1||!Array.isArray(raw.ask)||!isObj(raw.picks)||!isObj(raw.who)||typeof raw.who.seed!=='string')return null;
+if(raw.case!==null&&!ctx.cases.some(c=>c.id===raw.case))return null;
+const v={v:1,case:raw.case,ask:raw.ask.filter(id=>typeof id==='string'),who:{seed:raw.who.seed,name:String(raw.who.name||'')},picks:{},end:null},on=asked(v,ctx);if(!on.length)return null;
+for(const id in raw.picks){const k=raw.picks[id];if(v.ask.includes(id)&&isObj(k)&&Number.isInteger(k.p))v.picks[id]={p:k.p,s:k.s?1:0,w:k.w,f:isObj(k.f)?k.f:null};}
+const e=raw.end;if(isObj(e)&&['right','of','pay','at'].every(k=>Number.isInteger(e[k])&&e[k]>=0))v.end={right:e.right,of:e.of,well:!!e.well,pay:e.pay,each:Number.isInteger(e.each)?e.each:RIGHT,gift:typeof e.gift==='string'?e.gift:null,at:e.at};
 return v;
 }
 const asked=(v,ctx)=>v.ask.map(id=>ctx.bank.byId.get(id)).filter(Boolean);
-const picked=(v,q)=>{const k=v.picks[q.id];return k && k.w === words(q) && k.p >= 0 && k.p < q.choices.length ? k :null;};
-function next(v,ctx) {const on=asked(v,ctx),i=on.findIndex(q=>!picked(v,q));return i < 0 ? null :{q:on[i],num:i + 1,of:on.length};}
-function answer(v,q,{pick,sure,shown}) {v.picks[q.id]={p:pick,s:sure ? 1 :0,w:words(q),f:shown || null};}
-const rows=(v,ctx)=>asked(v,ctx).map(q=>{const k=picked(v,q);return {q,pick:k ? k.p :null,sure:!!k && !!k.s,shown:k ? k.f :null,ok:!!k && k.p === q.answer};});
-function finish(v,ctx,gift=null,rates={right:RIGHT,well:WELL}) {
-const r=rows(v,ctx),right=r.filter(x=>x.ok).length,well=right / r.length >= PASS;v.end={right,of:r.length,well,pay:right * rates.right + (well ? rates.well :0),each:rates.right,gift:well ? gift :null,at:0};return r;
+const picked=(v,q)=>{const k=v.picks[q.id];return k&&k.w===words(q)&&k.p>=0&&k.p<q.choices.length?k:null;};
+function next(v,ctx){const on=asked(v,ctx),i=on.findIndex(q=>!picked(v,q));return i<0?null:{q:on[i],num:i + 1,of:on.length};}
+function answer(v,q,{pick,sure,shown}){v.picks[q.id]={p:pick,s:sure?1:0,w:words(q),f:shown||null};}
+const rows=(v,ctx)=>asked(v,ctx).map(q=>{const k=picked(v,q);return{q,pick:k?k.p:null,sure:!!k&&!!k.s,shown:k?k.f:null,ok:!!k&&k.p===q.answer};});
+function finish(v,ctx,gift=null,rates={right:RIGHT,well:WELL}){
+const r=rows(v,ctx),right=r.filter(x=>x.ok).length,well=right / r.length>=PASS;v.end={right,of:r.length,well,pay:right*rates.right +(well?rates.well:0),each:rates.right,gift:well?gift:null,at:0};return r;
 }
-const perDay=levels=>PER_DAY + room(levels,'wait','patients') + room(levels,'op2','patients');
-const rates=levels=>{const k=1 + room(levels,'op2','more');return {right:Math.round((RIGHT + room(levels,'op','right')) * k),well:Math.round(WELL * k)};};
+const perDay=levels=>PER_DAY + room(levels,'wait','patients')+ room(levels,'op2','patients');
+const rates=levels=>{const k=1 + room(levels,'op2','more');return{right:Math.round((RIGHT + room(levels,'op','right'))*k),well:Math.round(WELL*k)};};
 module.exports={perDay,rates,PER_DAY,RIGHT,WELL,PASS,BACK,AGAIN,hash,cases,stands,day,waiting,more,visit,load,asked,next,answer,rows,finish};
 });
 def("data/people.js",function(module,require){
 'use strict';
-const {hash}=require("learn/cases.js");
+const{hash}=require("learn/cases.js");
 const NAMES={
 f:[['Maya','Lily','Zoe','Aria','Nora','Ivy','Ruby','Camila','Priya','Imani','Hazel','Mei'],['Elena','Jasmine','Tasha','Grace','Renee','Leila','Hannah','Monique','Sofia','Anjali','Bridget','Kiara','Lucia','Holly','Yuna','Naomi'],['Dolores','Ruth','Gloria','Patrice','Lorraine','Carmen','Winnie','Bernice','Estelle','Marguerite','Irene','Odette','Pearl','Joyce','Shirley','Vivian']],
 m:[['Leo','Mateo','Eli','Owen','Jamal','Felix','Noah','Ravi','Caleb','Hugo','Theron','Kenji'],['Marcus','Diego','Trevor','Andre','Colin','Hassan','Peter','Malik','Victor','Sean','Rohan','Luca','Jerome','Nate','Tomas','Darnell'],['Walter','Otis','Raymond','Earl','Hector','Stanley','Clarence','Amos','Harold','Virgil','Roland','Ernesto','Percy','Leonard','Cyrus','Alvin']],
@@ -2375,208 +2400,209 @@ const SAYS={
 adult:{thanks:['Thank you for taking your time with me. This is for your wall.','You explained every bit of it. I wrote you something.','Nobody has ever gone through it that carefully. Here, it’s not much.','I was nervous all week. I didn’t need to be. This is for you.'],later:['Thank you for being straight with me. I’ll see them, and then I’ll come back.','A second pair of eyes sounds right to me. See you again soon.','I’m glad you told me. I’ll be back in a few days.']},
 child:{thanks:['I drew Timmy! He’s the big one.','This is for you. I made it in the waiting room.','Can Timmy put this on the wall? Really high up?'],later:['Okay. Can I say bye to Timmy first?','Will Timmy be here next time? Then I’ll come back.']},
 };
-const from=(list,seed,what)=>list[hash(seed + what) % list.length];
-function reads(box) {
-const s=String((((box || [])[0] || [])[1]) || ''),age=/(\d+)\s*(year|month|week)/i.exec(s);return {sex:/\b(female|woman|girl)\b/i.test(s) ? 'f' :/\b(male|man|boy)\b/i.test(s) ? 'm' :null,age:!age ? 40 :/year/i.test(age[2]) ? +age[1] :1,dark:/\bBlack\b/.test(s)};
+const from=(list,seed,what)=>list[hash(seed + what)% list.length];
+function reads(box){
+const s=String((((box||[])[0]||[])[1])||''),age=/(\d+)\s*(year|month|week)/i.exec(s);return{sex:/\b(female|woman|girl)\b/i.test(s)?'f':/\b(male|man|boy)\b/i.test(s)?'m':null,age:!age?40:/year/i.test(age[2])?+age[1]:1,dark:/\bBlack\b/.test(s)};
 }
-function person(box,{seed,name=''},taken=[]) {
-const b=reads(box),sex=b.sex || from(['f','m'],seed,'sex'),{age}=b,child=age < 13,names=NAMES[sex][age < 20 ? 0 :age < 50 ? 1 :2],free=names.filter(n=>!taken.includes(n));
-const fits=BUILDS[sex].filter(([,a,z])=>age >= a && age <= z).map(x=>x[0]),old=age > 62 || (age > 48 && hash(seed + 'gray') % 3 === 0),skin=b.dark ? 55 :from(SKIN,seed,'skin'),hair=old ? from(GRAY,seed,'hair') :skin === 55 || skin === 37 ? from([47,9,9],seed,'hair') :from(HAIR,seed,'hair'),top=from(TOPS,seed,'top');
-const says=SAYS[child ? 'child' :'adult'],under=from(TROUSERS.filter(c=>c !== top),seed,'under');
-return {name:name || from(free.length ? free :names,seed,'name'),sex,age,child,build:from(fits.length ? fits :['curls'],seed,'build'),map:[[46,skin],[47,hair],[45,top],[56,under]],look:[[45,top],[56,under],[47,hair],[46,skin]],thanks:from(says.thanks,seed,'thanks'),later:from(says.later,seed,'later'),gift:child ? 'drawing' :from(['letter','letter','plant'],seed,'gift')};
+function person(box,{seed,name=''},taken=[]){
+const b=reads(box),sex=b.sex||from(['f','m'],seed,'sex'),{age}=b,child=age<13,names=NAMES[sex][age<20?0:age<50?1:2],free=names.filter(n=>!taken.includes(n));
+const fits=BUILDS[sex].filter(([,a,z])=>age>=a&&age<=z).map(x=>x[0]),old=age>62||(age>48&&hash(seed + 'gray')% 3===0),skin=b.dark?55:from(SKIN,seed,'skin'),hair=old?from(GRAY,seed,'hair'):skin===55||skin===37?from([47,9,9],seed,'hair'):from(HAIR,seed,'hair'),top=from(TOPS,seed,'top');
+const says=SAYS[child?'child':'adult'],under=from(TROUSERS.filter(c=>c!==top),seed,'under');
+return{name:name||from(free.length?free:names,seed,'name'),sex,age,child,build:from(fits.length?fits:['curls'],seed,'build'),map:[[46,skin],[47,hair],[45,top],[56,under]],look:[[45,top],[56,under],[47,hair],[46,skin]],thanks:from(says.thanks,seed,'thanks'),later:from(says.later,seed,'later'),gift:child?'drawing':from(['letter','letter','plant'],seed,'gift')};
 }
 module.exports={person,reads,NAMES,BUILDS,GIFTS,SAYS};
 });
 def("data/scenes.js",function(module,require){
 'use strict';
 const SCENES={};
-const scenes=region=>SCENES[region] || SCENES.gumwood || [],scene=id=>Object.values(SCENES).flat().find(s=>s.id === id) || scenes('gumwood')[0] || {};
+const scenes=region=>SCENES[region]||SCENES.gumwood||[],scene=id=>Object.values(SCENES).flat().find(s=>s.id===id)||scenes('gumwood')[0]||{};
 module.exports={SCENES,scenes,scene};
 });
 def("rules/memory.js",function(module,require){
 'use strict';
-const {GERMS,of}=require("data/germs.js"),{scene}=require("data/scenes.js"),{day:byDay}=require("data/day-rooms.js"),CHARMS=require("data/charms.js"),DAY=864e5,FIRST=1e5,today=now=>Math.floor(now / DAY),first=now=>FIRST - today(now);
-const ago=(v,now)=>v > 5e4 && v < FIRST ? today(now) - (FIRST - v) :null;
-function fought(save,s,now) {if (s.over === 'win') save.meet('germ',[...new Set(s.foes.map(f=>(of(f.id) || {}).of || f.id))].map(id=>Object.keys(GERMS).indexOf(id)).filter(i=>i > -1));const k=(s.over === 'win' ? 'beat:' :'lost:');save.note(Object.fromEntries([...new Set(s.foes.map(f=>(of(f.id) || {}).of || f.id))].filter(id=>GERMS[id] && GERMS[id].role !== 'small').map(id=>[k + id,first(now)])));if (s.over === 'win' && (s.f || {}).lost === 0 && s.foes.some(f=>(GERMS[(of(f.id) || {}).of || f.id] || {}).role === 'boss')) save.note({clean:first(now)});}
-const friends=save=>Object.keys(save.data.best).filter(k=>k.startsWith('friend:') && (GERMS[k.slice(7)] || {}).help).sort((a,b)=>save.far(b) - save.far(a) || (a < b ? -1 :1)).map(k=>k.slice(7)),homes=save=>friends(save).slice(0,byDay(save.levels,'terrarium','friends'));
-const GROWS=[3,10,25],grown=nights=>GROWS.filter(n=>nights >= n).length;
-function slept(save,n,{eve,season,hour,now,again}) {
-save.meet('charm',(n.charms || []).map(id=>Object.keys(CHARMS).indexOf(id)).filter(i=>i > -1));const day=first(now),run=n.won ? (eve && eve.won ? eve.run || 1 :0) + 1 :0,o={};if (hour < 5) o.late=day;n.friends.forEach(id=>{o['pal:' + id]=day;});new Set([...homes(save),...(n.helper ? [n.helper.id] :[])]).forEach(id=>{o['with:' + id]=save.far('with:' + id) + 1;});
-if (n.won) {o.climb=run;o['kit:' + n.kit]=day;if (season) o['won:' + season]=day;if (n.hp <= 6) o.close=day;if (again) o.again=day;if (n.depth) o[`depth:${n.region}:${n.kit}`]=n.depth;} save.note(o);return run;
+const{GERMS,of}=require("data/germs.js"),{scene}=require("data/scenes.js"),{day:byDay}=require("data/day-rooms.js"),CHARMS=require("data/charms.js"),DAY=864e5,FIRST=1e5,today=now=>Math.floor(now / DAY),first=now=>FIRST - today(now);
+const ago=(v,now)=>v>5e4&&v<FIRST?today(now)-(FIRST - v):null;
+function fought(save,s,now){if(s.over==='win')save.meet('germ',[...new Set(s.foes.map(f=>(of(f.id)||{}).of||f.id))].map(id=>Object.keys(GERMS).indexOf(id)).filter(i=>i>-1));const k=(s.over==='win'?'beat:':'lost:');save.note(Object.fromEntries([...new Set(s.foes.map(f=>(of(f.id)||{}).of||f.id))].filter(id=>GERMS[id]&&GERMS[id].role!=='small').map(id=>[k + id,first(now)])));if(s.over==='win'&&(s.f||{}).lost===0&&s.foes.some(f=>(GERMS[(of(f.id)||{}).of||f.id]||{}).role==='boss'))save.note({clean:first(now)});}
+const friends=save=>Object.keys(save.data.best).filter(k=>k.startsWith('friend:')&&(GERMS[k.slice(7)]||{}).help).sort((a,b)=>save.far(b)- save.far(a)||(a<b?-1:1)).map(k=>k.slice(7)),homes=save=>friends(save).slice(0,byDay(save.levels,'terrarium','friends'));
+const GROWS=[3,10,25],grown=nights=>GROWS.filter(n=>nights>=n).length;
+function slept(save,n,{eve,season,hour,now,again}){
+save.meet('charm',(n.charms||[]).map(id=>Object.keys(CHARMS).indexOf(id)).filter(i=>i>-1));const day=first(now),run=n.won?(eve&&eve.won?eve.run||1:0)+ 1:0,o={};if(hour<5)o.late=day;n.friends.forEach(id=>{o['pal:' + id]=day;});new Set([...homes(save),...(n.helper?[n.helper.id]:[])]).forEach(id=>{o['with:' + id]=save.far('with:' + id)+ 1;});
+if(n.won){o.climb=run;o['kit:' + n.kit]=day;if(season)o['won:' + season]=day;if(n.hp<=6)o.close=day;if(again)o.again=day;if(n.depth)o[`depth:${n.region}:${n.kit}`]=n.depth;}save.note(o);return run;
 }
-const chose=(save,who,what,now)=>{if ((scene(who).keep || []).includes(what)) save.note({[`did:${who}:${what}`]:first(now)});};
-function back(save,now) {const d=today(now),was=save.far('here');if (was && d - was >= 7) save.setAway(d - was);if (d > was) save.note({here:d});}
-const returned=save=>!!save.away && !!save.eve && save.away.at > save.eve.at;
+const chose=(save,who,what,now)=>{if((scene(who).keep||[]).includes(what))save.note({[`did:${who}:${what}`]:first(now)});};
+function back(save,now){const d=today(now),was=save.far('here');if(was&&d - was>=7)save.setAway(d - was);if(d>was)save.note({here:d});}
+const returned=save=>!!save.away&&!!save.eve&&save.away.at>save.eve.at;
 module.exports={friends,homes,GROWS,grown,first,today,ago,fought,slept,chose,back,returned,FIRST};
 });
 def("ui/day.js",function(module,require){
 'use strict';
-const {esc,count}=require("ui/kit.js"),{GIFTS}=require("data/people.js");
-const who=(g,mood)=>`<div class="dp-pat">${g.face(mood) ? `<img src="${g.face(mood)}" alt="">` :''}<div><h2>${esc(g.name)}</h2>`,foot=(...b)=>`<div class="dp-foot ${b.length > 1 ? 'dp-two' :''}">${b.join('')}</div>`;
-const box=(engine,c)=>engine.parts.rowsHTML(engine.parts.caseRows(c.from)) + engine.parts.caseFigsHTML(c.from);
-function meet(page,engine,{g,c,n,lesson,onGo,onBack}) {
-page.sheet(`<div class="dp-body">${who(g,'sore')}<p>${esc(g.about)}</p></div></div>${lesson ? `<p class="dp-new"><b>New</b>${esc(lesson)}</p>` :''}<h3 class="dp-boxH">Patient box</h3><div class="dp-case">${box(engine,c)}</div></div>
-${foot(`<button type="button" class="dp-plain" id="dp-notNow">Not now</button>`,`<button type="button" class="dp-go" id="dp-first">${n > 1 ? 'First question' :'The question'}</button>`)}`,g.name);
+const{esc,count}=require("ui/kit.js"),{GIFTS}=require("data/people.js");
+const who=(g,mood)=>`<div class="dp-pat">${g.face(mood)?`<img src="${g.face(mood)}" alt="">`:''}<div><h2>${esc(g.name)}</h2>`,foot=(...b)=>`<div class="dp-foot ${b.length>1?'dp-two':''}">${b.join('')}</div>`;
+const box=(engine,c)=>engine.parts.rowsHTML(engine.parts.caseRows(c.from))+ engine.parts.caseFigsHTML(c.from);
+function meet(page,engine,{g,c,n,lesson,onGo,onBack}){
+page.sheet(`<div class="dp-body">${who(g,'sore')}<p>${esc(g.about)}</p></div></div>${lesson?`<p class="dp-new"><b>New</b>${esc(lesson)}</p>`:''}<h3 class="dp-boxH">Patient box</h3><div class="dp-case">${box(engine,c)}</div></div>
+${foot(`<button type="button" class="dp-plain" id="dp-notNow">Not now</button>`,`<button type="button" class="dp-go" id="dp-first">${n>1?'First question':'The question'}</button>`)}`,g.name);
 page.$('first').onclick=onGo;page.$('notNow').onclick=onBack;
 }
-function chart(page,engine,{g,c,mood,line,head='',body='',feet,label}) {
-const was=page.$('side'),at=was ? was.scrollTop :0,turn=!!page.$('panel').querySelector('.dp-chart');
-const p=page.sheet(`<div class="dp-chart">${c ? `<aside class="dp-side" id="dp-side" aria-label="Patient box"><h3 class="dp-boxH">Patient box</h3><div class="dp-case">${box(engine,c)}</div></aside>` :''}
-<div class="dp-main">${who(g,mood)}<p>${esc(line)}</p></div>${c ? '<button type="button" class="dp-boxBtn" id="dp-boxBtn" aria-expanded="false" aria-controls="dp-side">Patient box</button>' :''}</div>${head}<div class="dp-body">${body}</div>${feet}</div></div>`,label);
-p.classList.toggle('dp-turn',turn);if (c && at) page.$('side').scrollTop=at;
-const el=p.querySelector('.dp-chart'),b=page.$('boxBtn');if (b) b.onclick=()=>{const on=el.classList.toggle('dp-reading');b.setAttribute('aria-expanded',on);b.textContent=on ? 'Back to it' :'Patient box';page.layout();};
+function chart(page,engine,{g,c,mood,line,head='',body='',feet,label}){
+const was=page.$('side'),at=was?was.scrollTop:0,turn=!!page.$('panel').querySelector('.dp-chart');
+const p=page.sheet(`<div class="dp-chart">${c?`<aside class="dp-side" id="dp-side" aria-label="Patient box"><h3 class="dp-boxH">Patient box</h3><div class="dp-case">${box(engine,c)}</div></aside>`:''}
+<div class="dp-main">${who(g,mood)}<p>${esc(line)}</p></div>${c?'<button type="button" class="dp-boxBtn" id="dp-boxBtn" aria-expanded="false" aria-controls="dp-side">Patient box</button>':''}</div>${head}<div class="dp-body">${body}</div>${feet}</div></div>`,label);
+p.classList.toggle('dp-turn',turn);if(c&&at)page.$('side').scrollTop=at;
+const el=p.querySelector('.dp-chart'),b=page.$('boxBtn');if(b)b.onclick=()=>{const on=el.classList.toggle('dp-reading');b.setAttribute('aria-expanded',on);b.textContent=on?'Back to it':'Patient box';page.layout();};
 return p;
 }
-function ask(page,engine,{g,c,q,num,of,onPick,onLock}) {
-const locks=()=>page.all('#dp-panel .dp-lock'),lock=sure=>{const pick=card.__picks()[0];if (typeof pick === 'number') onLock(sure,pick,card.__fix);};
+function ask(page,engine,{g,c,q,num,of,onPick,onLock}){
+const locks=()=>page.all('#dp-panel .dp-lock'),lock=sure=>{const pick=card.__picks()[0];if(typeof pick==='number')onLock(sure,pick,card.__fix);};
 const card=engine.card(q,{ctx:'game',hold:true,own:true,onPick:()=>{locks().forEach(b=>{b.disabled=false;});onPick();}});
-const p=chart(page,engine,{g,c,mood:'calm',line:of > 1 ? `Question ${num} of ${of}` :'One question',label:`Question ${num} of ${of}`,feet:foot('<button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure</button>','<button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure</button>')});
+const p=chart(page,engine,{g,c,mood:'calm',line:of>1?`Question ${num} of ${of}`:'One question',label:`Question ${num} of ${of}`,feet:foot('<button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure</button>','<button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure</button>')});
 p.querySelector('.dp-body').append(card);page.$('unsure').onclick=()=>lock(false);page.$('sure').onclick=()=>lock(true);
-return {lock,box:()=>{const b=page.$('boxBtn');if (b && b.offsetParent) b.click();},pick(n) {const b=card.querySelectorAll('.qc-choices [data-i]')[n];if (b) {b.click();b.focus({preventScroll:true});}}};
+return{lock,box:()=>{const b=page.$('boxBtn');if(b&&b.offsetParent)b.click();},pick(n){const b=card.querySelectorAll('.qc-choices [data-i]')[n];if(b){b.click();b.focus({preventScroll:true});}}};
 }
-function rounds(page,engine,{g,c,row,num,of,pay,last,onNext,onBack}) {
-const {q,ok,sure}=row,p=chart(page,engine,{g,c,mood:ok ? 'glad' :'calm',line:of > 1 ? `Rounds: ${num} of ${of}` :'Rounds',label:'Rounds',head:`<div class="dp-verdict dp-slim ${ok ? '' :'dp-no'}" role="status">${ok ? `Right<b>+$${pay}</b>` :'Not this one'}${!ok && sure ? '<small>You were sure. This is the one to read twice.</small>' :''}</div>`,
-feet:foot(...(onBack ? ['<button type="button" class="dp-plain" id="dp-prev">Back one</button>'] :[]),`<button type="button" class="dp-go" id="dp-round">${last ? 'Say goodbye' :'Next question'}</button>`)});
+function rounds(page,engine,{g,c,row,num,of,pay,last,onNext,onBack}){
+const{q,ok,sure}=row,p=chart(page,engine,{g,c,mood:ok?'glad':'calm',line:of>1?`Rounds: ${num} of ${of}`:'Rounds',label:'Rounds',head:`<div class="dp-verdict dp-slim ${ok?'':'dp-no'}" role="status">${ok?`Right<b>+$${pay}</b>`:'Not this one'}${!ok&&sure?'<small>You were sure. This is the one to read twice.</small>':''}</div>`,
+feet:foot(...(onBack?['<button type="button" class="dp-plain" id="dp-prev">Back one</button>']:[]),`<button type="button" class="dp-go" id="dp-round">${!last?'Next question':g.stays?'Carry on':'Say goodbye'}</button>`)});
 const body=p.querySelector('.dp-body'),card=engine.card(q,{ctx:'game',noAgain:true,own:true,review:{p:row.pick},fix:row.shown});body.classList.add('dp-told');body.append(card);card.__play();
-if (!ok) {if (sure) {const w=card.querySelector('details.why');if (w) w.open=true;} if (window.shNoteJump) window.shNoteJump(card,q.id);}
-page.$('round').onclick=onNext;if (onBack) page.$('prev').onclick=onBack;
+if(!ok){if(sure){const w=card.querySelector('details.why');if(w)w.open=true;}if(window.shNoteJump)window.shNoteJump(card,q.id);}
+page.$('round').onclick=onNext;if(onBack)page.$('prev').onclick=onBack;
 }
-function bye(page,{g,e,says,right,well,art,boxed,still,onDone}) {
+function bye(page,{g,e,says,right,well,art,boxed,still,onDone}){
 const line=(t,n)=>`<div><span>${t}</span><span>$${n}</span></div>`;
 const p=page.sheet(`<div class="dp-body dp-talk"><b class="dp-who">${esc(g.name)}</b><p id="dp-says">${esc(says)}</p>
-<p class="dp-lead">${e.well ? `${e.right} of ${count(e.of,'question')} right. ${esc(g.name)} is in good hands.` :`${e.right} of ${count(e.of,'question')} right, so you asked a specialist to have a look too. ${esc(g.name)} will be back another day.`}</p>
-${e.gift ? `<p class="dp-box dp-gift">${art ? `<img src="${art}" alt="">` :''}<b>${GIFTS[e.gift][1]}${boxed ? '<small>It’s in the box with your things.</small>' :''}</b></p>` :''}
-<div class="dp-pay">${line(count(e.right,'right answer'),e.right * right)}${e.well ? line('The visit went well',well) :''}<div class="dp-sum"><span>Earned</span><span>$${e.pay}</span></div></div></div>${foot('<button type="button" class="dp-go" id="dp-bye">Back to the waiting room</button>')}`,`Goodbye, ${g.name}`);
-page.$('bye').onclick=onDone;const [a,b]=e.well ? ['glad','gladly'] :['calm','calm'];if (!g.face(a)) return;
+<p class="dp-lead">${g.stays?`${e.right} of ${count(e.of,'question')} right. The rest of it’s down in the gum, too deep to see from up here. ${esc(g.name)} is staying in the chair.`:e.well?`${e.right} of ${count(e.of,'question')} right. ${esc(g.name)} is in good hands.`:`${e.right} of ${count(e.of,'question')} right, so you asked a specialist to have a look too. ${esc(g.name)} will be back another day.`}</p>
+${e.gift?`<p class="dp-box dp-gift">${art?`<img src="${art}" alt="">`:''}<b>${GIFTS[e.gift][1]}${boxed?'<small>It’s in the box with your things.</small>':''}</b></p>`:''}
+<div class="dp-pay">${line(count(e.right,'right answer'),e.right*right)}${e.well?line('The visit went well',well):''}<div class="dp-sum"><span>Earned</span><span>$${e.pay}</span></div></div></div>${foot(`<button type="button" class="dp-go" id="dp-bye">${g.stays?'Carry on':'Back to the waiting room'}</button>`)}`,g.stays?g.name:`Goodbye, ${g.name}`);
+page.$('bye').onclick=onDone;const[a,b]=e.well?['glad','gladly']:['calm','calm'];if(!g.face(a))return;
 const pic=document.createElement('img');pic.className='dp-face2';pic.alt='';pic.src=g.face(a);p.prepend(pic);page.layout();
-if (!still && a !== b) for (let i=1;i < 10;i++) setTimeout(()=>{if (pic.isConnected) pic.src=g.face(i % 2 && i < 9 ? b :a);},i * 150);
+if(!still&&a!==b)for(let i=1;i<10;i++)setTimeout(()=>{if(pic.isConnected)pic.src=g.face(i % 2&&i<9?b:a);},i*150);
 }
 module.exports={meet,ask,rounds,bye};
 });
 def("day.js",function(module,require){
 'use strict';
-const cases=require("learn/cases.js"),{person}=require("data/people.js"),{REGULARS:{marlo:M}}=require("data/town.js"),{friends}=require("rules/memory.js"),THINGS=require("data/things.js"),sheets=require("ui/day.js");
+const cases=require("learn/cases.js"),{person}=require("data/people.js"),{REGULARS}=require("data/town.js"),M=REGULARS.marlo,{friends}=require("rules/memory.js"),THINGS=require("data/things.js"),sheets=require("ui/day.js");
 const MOOD={sore:0,sorely:1,calm:2,glad:3,gladly:4};
-module.exports=function days(g) {
-const {engine,page,save,sync,sound}=g;let ctx=null,d=null,v=null,now=null,people=new Map();
-const same=(a,b)=>JSON.stringify(a) === JSON.stringify(b),caseOf=id=>ctx.cases.find(c=>c.id === id) || null,seedOf=(id,day)=>id + ':' + day;
-const whose=()=>({...person(v.case ? caseOf(v.case).box :[],v.who),...(!v.case && v.who.name === M.name ? {build:M.build,map:M.map,look:M.map,sex:'m',child:false,gift:null,thanks:M.thanks,later:M.later} :{})});
-function look() {
-ctx=g.context();v=cases.load(save.chair,ctx);if (!v && save.chair) save.setChair(null);
-d=cases.day(save.day,ctx,{perDay:cases.perDay(save.levels),not:v && v.case ? [v.case] :[]});if (!same([d.day,d.ids,d.seen],save.day ? [save.day.day,save.day.ids,save.day.seen] :null)) save.setDay(d);
-people=new Map();const taken=v ? [v.who.name] :[];for (const id of d.ids) {const p=person(caseOf(id).box,{seed:seedOf(id,d.day)},taken);taken.push(p.name);people.set(id,p);}
-if (v) people.set(v.case,whose());
+module.exports=function days(g){
+const{engine,page,save,sync,sound}=g;let ctx=null,d=null,v=null,now=null,people=new Map();
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b),caseOf=id=>ctx.cases.find(c=>c.id===id)||null,seedOf=(id,day)=>id + ':' + day;
+const whose=()=>({...person(v.case?caseOf(v.case).box:[],v.who),...(!v.case&&v.who.name===M.name?{build:M.build,map:M.map,look:M.map,sex:'m',child:false,gift:null,thanks:M.thanks,later:M.later,stays:true}:{})});
+function look(){
+ctx=g.context();v=cases.load(save.chair,ctx);if(!v&&save.chair)save.setChair(null);
+d=cases.day(save.day,ctx,{perDay:cases.perDay(save.levels),not:v&&v.case?[v.case]:[]});if(!same([d.day,d.ids,d.seen],save.day?[save.day.day,save.day.ids,save.day.seen]:null))save.setDay(d);
+people=new Map();const taken=v?[v.who.name]:[];for(const id of d.ids){const p=person(caseOf(id).box,{seed:seedOf(id,d.day)},taken);taken.push(p.name);people.set(id,p);}
+if(v)people.set(v.case,whose());
 }
-const waiting=()=>cases.waiting(d,ctx).filter(c=>!v || c.id !== v.case);
-const face=p=>mood=>{const W=g.world(),s=W.here('people') && W.sprite('patients');return s ? W.still('patients',s.a[p.build][0] + MOOD[mood],{map:p.map,tag:':' + p.map.map(m=>m[1]).join('.'),amb:.36}) :'';};
-const card=(p,c)=>({name:p.name,face:face(p),about:c ? String(c.box[0][1]) :''}),small=(id,p)=>({id,n:p.child ? p.sex === 'm' ? 'kid0' :'kid1' :p.sex === 'm' ? 'folk0' :'folk1',look:p.look});
-const floor=()=>({waiting:waiting().map(c=>small(c.id,people.get(c.id))),chair:v ? small(v.case,people.get(v.case)) :null,friends:friends(save),nap:save.eve && save.eve.pal});
-function list() {
-if (!ctx.cases.length) return null;const next=v && cases.next(v,ctx),on=v && people.get(v.case);
-return {chair:v ? {...card(on,caseOf(v.case)),age:on.age,text:v.end ? 'You were going over it together.' :`Still in the chair. ${next ? `Carry on at question ${next.num} of ${next.of}.` :''}`} :null,
-waiting:waiting().map(c=>{const p=people.get(c.id);return {id:c.id,...card(p,c),age:p.age,says:String((c.box.find(r=>/complaint/i.test(r[0])) || c.box[1] || ['',''])[1]),n:c.items.length};}),more:!!cases.more(d,ctx,v && v.case ? [v.case] :[])};
+const waiting=()=>cases.waiting(d,ctx).filter(c=>!v||c.id!==v.case);
+const face=p=>mood=>{const W=g.world(),s=W.here('people')&&W.sprite('patients');return s?W.still('patients',s.a[p.build][0]+ MOOD[mood],{map:p.map,tag:':' + p.map.map(m=>m[1]).join('.'),amb:.36}):'';};
+const card=(p,c)=>({name:p.name,face:face(p),about:c?String(c.box[0][1]):'',stays:p.stays}),small=(id,p)=>({id,n:p.child?p.sex==='m'?'kid0':'kid1':p.sex==='m'?'folk0':'folk1',look:p.look});
+const pocket=who=>REGULARS[who]?{id:'pocket',n:REGULARS[who].n,look:REGULARS[who].map}:null;
+const floor=who=>({waiting:[...(v&&who?[pocket(who)]:[]),...waiting().map(c=>small(c.id,people.get(c.id)))],chair:v?small(v.case,people.get(v.case)):pocket(who),friends:friends(save),nap:save.eve&&save.eve.pal});
+function list(){
+if(!ctx.cases.length)return null;const next=v&&cases.next(v,ctx),on=v&&people.get(v.case);
+return{chair:v?{...card(on,caseOf(v.case)),age:on.age,text:v.end?'You were going over it together.':`Still in the chair. ${next?`Carry on at question ${next.num} of ${next.of}.`:''}`}:null,
+waiting:waiting().map(c=>{const p=people.get(c.id);return{id:c.id,...card(p,c),age:p.age,says:String((c.box.find(r=>/complaint/i.test(r[0]))||c.box[1]||['',''])[1]),n:c.items.length};}),more:!!cases.more(d,ctx,v&&v.case?[v.case]:[])};
 }
-function more() {const m=cases.more(d,ctx,v && v.case ? [v.case] :[]);if (m) save.setDay(d=m);return !!m;}
-function call(id) {const c=caseOf(id),p=people.get(id);if (!c || !p || v) return;seat(cases.visit(c,{seed:seedOf(id,d.day),name:p.name}));}
-function seat(visit) {v=visit;if (!people.has(v.case)) people.set(v.case,whose());save.setChair(v);sync.soon();g.world().seat(v.case);show();}
-function show() {
-const c=v.case && caseOf(v.case),p=people.get(v.case),who=card(p,c);page.quiet();g.world().seat(v.case);
-if (v.end) return rounds(who,c);const next=cases.next(v,ctx);if (!next) return finish();
-if (c && !Object.keys(v.picks).length && g.phase() !== 'meet') {sheets.meet(page,engine,{g:who,c,n:next.of,lesson:g.lesson('patient'),onGo:()=>{if (g.phase() !== 'meet') return;sound.play('page');question(who,c,next);},onBack:()=>{if (g.phase() !== 'meet') return;sound.play('tap');v=null;save.setChair(null);g.world().unseat(c.id);g.home();}});return g.to('meet');}
+function more(){const m=cases.more(d,ctx,v&&v.case?[v.case]:[]);if(m)save.setDay(d=m);return !!m;}
+function call(id){const c=caseOf(id),p=people.get(id);if(!c||!p||v)return;seat(cases.visit(c,{seed:seedOf(id,d.day),name:p.name}));}
+function seat(visit){v=visit;if(!people.has(v.case))people.set(v.case,whose());save.setChair(v);sync.soon();g.world().seat(v.case);show();}
+function show(){
+const c=v.case&&caseOf(v.case),p=people.get(v.case),who=card(p,c);page.quiet();g.world().seat(v.case);
+if(v.end)return rounds(who,c);const next=cases.next(v,ctx);if(!next)return finish();
+if(c&&!Object.keys(v.picks).length&&g.phase()!=='meet'){sheets.meet(page,engine,{g:who,c,n:next.of,lesson:g.lesson('patient'),onGo:()=>{if(g.phase()!=='meet')return;sound.play('page');question(who,c,next);},onBack:()=>{if(g.phase()!=='meet')return;sound.play('tap');v=null;save.setChair(null);g.world().unseat(c.id);g.home();}});return g.to('meet');}
 question(who,c,next);
 }
-function question(who,c,{q,num,of}) {now=sheets.ask(page,engine,{g:who,c,q,num,of,onPick:()=>sound.play('pick'),onLock:(sure,pick,shown)=>lock(q,sure,pick,shown)});g.to('chart');}
-function elsewhere() {save.reread();const at=cases.load(save.chair,ctx);if (at && at.end && at.who.seed === v.who.seed) {v=at;return true;} return !!(save.day && v.case && save.day.day === d.day && (save.day.seen || []).includes(v.case)) && ((v=null),true);}
-function lock(q,sure,pick,shown) {
-if (g.phase() !== 'chart') return;g.to('act');sound.play('lock');if (elsewhere()) return v ? show() :g.home();
-cases.answer(v,q,{pick,sure,shown});if (cases.next(v,ctx)) {save.setChair(v);show();} else finish();
+function question(who,c,{q,num,of}){now=sheets.ask(page,engine,{g:who,c,q,num,of,onPick:()=>sound.play('pick'),onLock:(sure,pick,shown)=>lock(q,sure,pick,shown)});g.to('chart');}
+function elsewhere(){save.reread();const at=cases.load(save.chair,ctx);if(at&&at.end&&at.who.seed===v.who.seed){v=at;return true;}return !!(save.day&&v.case&&save.day.day===d.day&&(save.day.seen||[]).includes(v.case))&&((v=null),true);}
+function lock(q,sure,pick,shown){
+if(g.phase()!=='chart')return;g.to('act');sound.play('lock');if(elsewhere())return v?show():g.home();
+cases.answer(v,q,{pick,sure,shown});if(cases.next(v,ctx)){save.setChair(v);show();}else finish();
 }
-function finish() {
-const p=people.get(v.case),rows=cases.finish(v,ctx,p.gift,cases.rates(save.levels));if (v.case && !d.seen.includes(v.case)) d.seen.push(v.case);save.visited({chair:v,day:d,pay:v.end.pay,gift:v.end.gift});sync.soon();
-rows.forEach(r=>g.record(r.q,r.pick,r.sure));if (v.case) {keep(rows);g.seen(caseOf(v.case).units,rows);} show();
+function finish(){
+const p=people.get(v.case),rows=cases.finish(v,ctx,p.gift,cases.rates(save.levels));if(v.case&&!d.seen.includes(v.case))d.seen.push(v.case);save.visited({chair:v,day:d,pay:v.end.pay,gift:v.end.gift});sync.soon();
+rows.forEach(r=>g.record(r.q,r.pick,r.sure));if(v.case){keep(rows);g.seen(caseOf(v.case).units,rows);}show();
 }
-function keep(rows) {
-const S=engine.state,all=S.cases && typeof S.cases === 'object' ? S.cases :(S.cases={});all[v.case]={a:Object.fromEntries(rows.map(r=>[r.q.id,{p:r.pick,f:r.shown}])),done:1,res:Object.fromEntries(rows.map(r=>[r.q.id,r.ok ? 1 :0])),t:Date.now()};engine.save();
+function keep(rows){
+const S=engine.state,all=S.cases&&typeof S.cases==='object'?S.cases:(S.cases={});all[v.case]={a:Object.fromEntries(rows.map(r=>[r.q.id,{p:r.pick,f:r.shown}])),done:1,res:Object.fromEntries(rows.map(r=>[r.q.id,r.ok?1:0])),t:Date.now()};engine.save();
 }
-function rounds(who,c) {
-const rows=cases.rows(v,ctx).filter(r=>r.pick !== null),at=v.end.at;if (at >= rows.length) return bye(who);const row=rows[at],go=k=>()=>{if (g.phase() !== 'rounds') return;v.end.at=k;save.setChair(v);sound.play('page');show();};
-sheets.rounds(page,engine,{g:who,c,row,num:at + 1,of:rows.length,pay:v.end.each,last:at === rows.length - 1,onNext:go(at + 1),onBack:at ? go(at - 1) :null});sound.play(row.ok ? 'right' :'wrong',at,.12);g.to('rounds');
+function rounds(who,c){
+const rows=cases.rows(v,ctx).filter(r=>r.pick!==null),at=v.end.at;if(at>=rows.length)return bye(who);const row=rows[at],go=k=>()=>{if(g.phase()!=='rounds')return;v.end.at=k;save.setChair(v);sound.play('page');show();};
+sheets.rounds(page,engine,{g:who,c,row,num:at + 1,of:rows.length,pay:v.end.each,last:at===rows.length - 1,onNext:go(at + 1),onBack:at?go(at - 1):null});sound.play(row.ok?'right':'wrong',at,.12);g.to('rounds');
 }
-function bye(who) {
-const p=people.get(v.case),{end:e,case:id}=v,W=g.world(),s=e.gift && W.here('people') && W.sprite('thanks');
-sheets.bye(page,{g:who,e,says:e.well ? p.thanks :p.later,right:e.each,well:e.pay - e.right * e.each,art:s ? W.still('thanks',s.a[e.gift][0],{amb:.5}) :'',boxed:!!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length,still:W.calm,onDone:()=>{if (g.phase() !== 'bye') return;v=null;save.setChair(null);sync.soon();sound.play('door');g.things();W.out(id,{gift:e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`,glad:e.well});g.home();}});
-sound.play(e.well ? 'heal' :'set');sound.play('pay',0,.3);g.to('bye');sync.rewards(page);
+function bye(who){
+const p=people.get(v.case),{end:e,case:id}=v,W=g.world(),s=e.gift&&W.here('people')&&W.sprite('thanks');
+sheets.bye(page,{g:who,e,says:e.well?p.thanks:p.later,right:e.each,well:e.pay - e.right*e.each,art:s?W.still('thanks',s.a[e.gift][0],{amb:.5}):'',boxed:!!e.gift&&save.far('thanks:' + e.gift)>THINGS[e.gift].start.length,still:W.calm,onDone:()=>{if(g.phase()!=='bye')return;v=null;save.setChair(null);sync.soon();sound.play('door');g.things();if(!p.stays)W.out(id,{gift:e.gift&&`${e.gift}:${save.far('thanks:' + e.gift)}`,glad:e.well});g.home();}});
+sound.play(e.well?'heal':'set');sound.play('pay',0,.3);g.to('bye');sync.rewards(page);
 }
-return {look,list,floor,face,more,call,seat,carry:show,get busy() {return !!v;},get sheet() {return now;},get visit() {return v;},get asking() {const next=v && cases.next(v,ctx);return next && next.q;},get today() {return d;},get units() {return d ? [...new Set(waiting().flatMap(c=>c.units))] :[];}};
+return{look,list,floor,pocket,face,more,call,seat,carry:show,get busy(){return !!v;},get sheet(){return now;},get visit(){return v;},get asking(){const next=v&&cases.next(v,ctx);return next&&next.q;},get today(){return d;},get units(){return d?[...new Set(waiting().flatMap(c=>c.units))]:[];}};
 };
 });
 def("ui/question.js",function(module,require){
 'use strict';
-const {esc}=require("ui/kit.js");
-function ask(page,engine,{q,line,riddle,weekly,risk='double pain',onPick,onLock}) {
+const{esc}=require("ui/kit.js");
+function ask(page,engine,{q,line,riddle,weekly,risk='double pain',onPick,onLock}){
 const locks=()=>page.all('#dp-panel .dp-lock');
 const card=engine.card(q,{ctx:'game',hold:true,onPick:()=>{locks().forEach(b=>{b.disabled=false;});onPick();}});
-const p=page.sheet(`<div class="dp-body">${line ? `<div class="dp-tagline">${esc(line)}</div>` :''}</div>
-${riddle ? '<div class="dp-foot"><button type="button" class="dp-lock" id="dp-unsure" disabled>Lock it in</button></div>'
-:`<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>${weekly ? "I’m guessing" :"Play it safe"}</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>${weekly ? "I know this" :"Heal and do double, or " + risk}</small></button></div>`}`,'Question');
+const p=page.sheet(`<div class="dp-body">${line?`<div class="dp-tagline">${esc(line)}</div>`:''}</div>
+${riddle?'<div class="dp-foot"><button type="button" class="dp-lock" id="dp-unsure" disabled>Lock it in</button></div>'
+:`<div class="dp-foot dp-two"><button type="button" class="dp-lock" id="dp-unsure" disabled>Not sure<small>${weekly?"I’m guessing":"Play it safe"}</small></button><button type="button" class="dp-lock dp-sure" id="dp-sure" disabled>I’m sure<small>${weekly?"I know this":"Heal and do double, or " + risk}</small></button></div>`}`,'Question');
 p.querySelector('.dp-body').append(card);
-const lock=sure=>{const pick=card.__picks()[0];if (typeof pick === 'number') onLock(sure && !riddle,pick,card.__fix);};
-page.$('unsure').onclick=()=>lock(false);if (!riddle) page.$('sure').onclick=()=>lock(true);
+const lock=sure=>{const pick=card.__picks()[0];if(typeof pick==='number')onLock(sure&&!riddle,pick,card.__fix);};
+page.$('unsure').onclick=()=>lock(false);if(!riddle)page.$('sure').onclick=()=>lock(true);
 const choices=()=>[...card.querySelectorAll('.qc-choices [data-i]')];
-return {lock,pick(n) {const b=choices()[n];if (b) {b.click();b.focus({preventScroll:true});}}};
+return{lock,pick(n){const b=choices()[n];if(b){b.click();b.focus({preventScroll:true});}}};
 }
-function tell(page,engine,{q,pick,shown,ok,sure,head,sub,to='Pick your instruments',onDone}) {
-const p=page.sheet(`<div class="dp-verdict ${ok ? '' :'dp-no'}" role="status">${esc(head)}<small>${esc(sub)}</small></div><div class="dp-body dp-told"></div><div class="dp-foot"><button type="button" class="dp-go" id="dp-fight">${esc(to)}</button></div>`,'Explanation');
+function tell(page,engine,{q,pick,shown,ok,sure,head,sub,to='Pick your instruments',onDone}){
+const p=page.sheet(`<div class="dp-verdict ${ok?'':'dp-no'}" role="status">${esc(head)}<small>${esc(sub)}</small></div><div class="dp-body dp-told"></div><div class="dp-foot"><button type="button" class="dp-go" id="dp-fight">${esc(to)}</button></div>`,'Explanation');
 const body=p.querySelector('.dp-body'),card=engine.card(q,{ctx:'game',noAgain:true,review:{p:pick},fix:shown});
 body.append(card);card.__play();
-if (!ok) {if (sure) {const w=card.querySelector('details.why');if (w) w.open=true;} if (window.shNoteJump) window.shNoteJump(card,q.id);}
+if(!ok){if(sure){const w=card.querySelector('details.why');if(w)w.open=true;}if(window.shNoteJump)window.shNoteJump(card,q.id);}
 const list=card.querySelector('.qc-choices'),at=list.getBoundingClientRect().top - body.getBoundingClientRect().top;
-if (at > body.clientHeight * .45) body.scrollTop=at - 12;
+if(at>body.clientHeight*.45)body.scrollTop=at - 12;
 page.$('fight').onclick=onDone;
 }
 module.exports={ask,tell};
 });
 def("ui/hand.js",function(module,require){
 'use strict';
-const {esc,pic}=require("ui/kit.js"),rules=require("rules/fight.js");
-module.exports=function hand(page,sound,onPlay,onTake) {
+const{esc,pic}=require("ui/kit.js"),rules=require("rules/fight.js");
+module.exports=function hand(page,sound,onPlay,onTake){
 let dealt=0;
 const face=(S,held,i,cost,can,attr,late,to)=>{
-const c=rules.def(held),dusty=rules.covered(S,held);return `<button type="button" class="dp-card dp-${c.kind} dp-${c.family} ${S.charged && rules.spends(c) ? 'dp-hot' :''} ${to ? 'dp-stuck' :''}${dusty ? 'dp-dusty' :''}" ${attr}="${i}" ${can ? '' :'disabled'} style="${late >= 0 ? `animation-delay:${late * 60}ms` :'animation:none'}" aria-label="${esc(c.name)}, ${cost ? `costs ${cost}` :'free'}.${to ? ` Stuck to ${esc(rules.def(to).name)}: they’re played together.` :''}${dusty ? ' Dust has settled on it: a right answer blows it off.' :''} ${esc(rules.words(S,held))}"><span class="dp-cost">${cost}</span><div class="dp-art">${i < 9 ? `<kbd class="dp-key" aria-hidden="true">${i + 1}</kbd>` :''}${pic(held.id)}</div><b>${esc(c.name)}</b><span>${rules.words(S,held,x=>`<em>${x}</em>`)}</span></button>`;
+const c=rules.def(held),dusty=rules.covered(S,held);return `<button type="button" class="dp-card dp-${c.kind} dp-${c.family} ${S.charged&&rules.spends(c)?'dp-hot':''} ${to?'dp-stuck':''}${dusty?'dp-dusty':''}" ${attr}="${i}" ${can?'':'disabled'} style="${late>=0?`animation-delay:${late*60}ms`:'animation:none'}" aria-label="${esc(c.name)}, ${cost?`costs ${cost}`:'free'}.${to?` Stuck to ${esc(rules.def(to).name)}: they’re played together.`:''}${dusty?' Dust has settled on it: a right answer blows it off.':''} ${esc(rules.words(S,held))}"><span class="dp-cost">${cost}</span><div class="dp-art">${i<9?`<kbd class="dp-key" aria-hidden="true">${i + 1}</kbd>`:''}${pic(held.id)}</div><b>${esc(c.name)}</b><span>${rules.words(S,held,x=>`<em>${x}</em>`)}</span></button>`;
 };
-function focus(el,at) {if (at > -1 || document.activeElement === document.body) {const b=[...el.children].slice(Math.max(0,at)).concat([...el.children]).find(b=>!b.disabled) || page.$('end');b.focus({preventScroll:true});if (el.classList.contains('dp-lots') && el.contains(b)) b.scrollIntoView({block:'nearest',inline:'nearest'});}}
-function draw(S) {
-if (S.choose) return choose(S);const el=page.$('hand'),at=[...el.children].indexOf(document.activeElement);
+function focus(el,at){if(at>-1||document.activeElement===document.body){const b=[...el.children].slice(Math.max(0,at)).concat([...el.children]).find(b=>!b.disabled)||page.$('end');b.focus({preventScroll:true});if(el.classList.contains('dp-lots')&&el.contains(b))b.scrollIntoView({block:'nearest',inline:'nearest'});}}
+function draw(S){
+if(S.choose)return choose(S);const el=page.$('hand'),at=[...el.children].indexOf(document.activeElement);
 page.$('play').classList.remove('dp-choosing');
 el.innerHTML=S.hand.map((held,i)=>face(S,held,i,rules.cost(S,held),rules.canPlay(S,i),'data-i',i - dealt,rules.twin(S,held))).join('');
-for (let i=dealt;i < S.hand.length;i++) sound.play('deal',0,(i - dealt) * .06);dealt=S.hand.length;
+for(let i=dealt;i<S.hand.length;i++)sound.play('deal',0,(i - dealt)*.06);dealt=S.hand.length;
 [...el.children].forEach(b=>{b.onclick=()=>onPlay(+b.dataset.i);});
-const e=page.$('energy'),n=String(S.energy);if (e.textContent !== n) {e.classList.remove('dp-bump');void e.offsetWidth;e.classList.add('dp-bump');}
+const e=page.$('energy'),n=String(S.energy);if(e.textContent!==n){e.classList.remove('dp-bump');void e.offsetWidth;e.classList.add('dp-bump');}
 e.textContent=n;e.classList.toggle('dp-none',!S.energy);e.setAttribute('role','img');e.setAttribute('aria-label',n + ' energy left');
 page.$('end').classList.toggle('dp-ready',!S.hand.some((_,i)=>rules.canPlay(S,i)));focus(el,at);page.layout();
 }
 const WHY={look:'Take one of these.',copy:'Copy one of these. The copy is free this turn.',cast:'Take one of these for this fight. It’s free this turn.'};
-function choose(S) {
+function choose(S){
 const el=page.$('hand'),from=S.choose.from;page.$('play').classList.add('dp-choosing');page.$('hint').textContent=WHY[S.choose.why];
-el.innerHTML=from.map((held,i)=>face(S,held,i,S.choose.why === 'look' ? rules.cost(S,held) :0,true,'data-take',i)).join('');
-from.forEach((_,i)=>sound.play('deal',0,i * .06));[...el.children].forEach(b=>{b.onclick=()=>onTake(+b.dataset.take);});el.scrollLeft=0;el.firstChild.focus({preventScroll:true});page.layout();page.say(WHY[S.choose.why]);
+el.innerHTML=from.map((held,i)=>face(S,held,i,S.choose.why==='look'?rules.cost(S,held):0,true,'data-take',i)).join('');
+from.forEach((_,i)=>sound.play('deal',0,i*.06));[...el.children].forEach(b=>{b.onclick=()=>onTake(+b.dataset.take);});el.scrollLeft=0;el.firstChild.focus({preventScroll:true});page.layout();page.say(WHY[S.choose.why]);
 }
-return {draw,deal(S) {page.$('hand').scrollLeft=0;dealt=0;draw(S);},played(S) {dealt=Math.max(0,S.hand.length - 1);}};
+return{draw,deal(S){page.$('hand').scrollLeft=0;dealt=0;draw(S);},played(S){dealt=Math.max(0,S.hand.length - 1);}};
 };
 });
 def("ui/back.js",function(module,require){
 'use strict';
-const {esc}=require("ui/kit.js");
-module.exports=function back(id,refsHTML,words) {
-if (!words || !words.backs) return '';
+const{esc}=require("ui/kit.js");
+module.exports=function back(id,refsHTML,words){
+if(!words||!words.backs)return '';
 const backs=words.backs;
-const {text,ref}=backs[id];
-return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>Boards · ${esc(ref)}</small>${refsHTML ? refsHTML([ref],'card') :''}</details>`;
+const{text,ref}=backs[id];
+return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>Boards · ${esc(ref)}</small>${refsHTML?refsHTML([ref],'card'):''}</details>`;
 };
 });
 def("data/rooms.js",function(module,require){
 'use strict';
-const at=first=>[first,first * 2,first * 3.5];
+const at=first=>[first,first*2,first*3.5];
 module.exports={
 op:{name:'Your operatory',own:1,cost:[0,1200,2450],text:['One chair, and it’s yours.','Right answers in the chair pay $5 more.','Right answers in the chair pay $10 more.']},
 wait:{name:'Waiting room',own:1,cost:[0,700,1400],text:['Two patients come in every day.','One more patient comes in every day.','Two more patients come in every day.']},
@@ -2584,7 +2610,7 @@ steri:{name:'Sterilization room',cost:at(200),text:['Start every fight with Bloc
 hygiene:{name:'Hygiene bay',cost:at(300),text:['Scaling does 1 more on every hit.','Scaling does 1 more on every hit, and turns up more often.','Scaling does 1 more and turns up more often. Once a night, polish an instrument for free.']},
 xray:{name:'X-ray room',cost:at(450),text:['See a tough germ’s next two moves, not just one.','See every germ’s next two moves, but not the boss’s.','See everyone’s next two moves, the boss’s too.']},
 pharmacy:{name:'Pharmacy',cost:at(600),text:['Your medicine starts 1 stronger on every germ.','Your medicine starts 1 stronger, and your first one each night is free.','Your medicine starts 2 stronger, and your first one each night is free.']},
-break:{name:'Break room',cost:at(800),text:['Timmy sets out with 1 more health.','Timmy sets out with 2 more health.','Timmy sets out with 3 more health.']},
+break:{name:'Break room',cost:at(600),text:['Timmy sets out with 2 more health.','Timmy sets out with 4 more health.','Timmy sets out with 6 more health.']},
 op2:{name:'Second operatory',cost:at(1000),text:['One more patient comes in every day.','Two more patients come in every day.','Two more patients come in every day, and every visit pays 25% more.']},
 library:{name:'Library',cost:at(1250),text:['Read a section of your notes before a night, and its unit’s right answers pay $5 more.','Read a section before a night, and its unit’s right answers pay $8 more.','Read two sections before a night, and both units’ right answers pay $8 more.']},
 lab:{name:'Dental lab',cost:at(1500),text:['Choose one more instrument, of three, before you go down.','Choose one more instrument, of three. One you carry sets out polished.','Choose one more instrument, of five. One you carry sets out polished.']},
@@ -2598,18 +2624,19 @@ def("data/encounters.js",function(module,require){
 'use strict';
 module.exports={
 rest:{pic:'mittens',name:'Sit a while',text:'Heal 12.',win:{heal:12}},
-tip:{pic:'change',name:'Take the envelope',text:'It has $40 in it.',win:{money:40}},
+tip:{pic:'change',name:'Take the envelope',text:'It has $40 in it, for the peddler or to take home.',win:{money:40}},
 swap:{pic:'twin',after:'camp',name:'Trade an instrument',text:'Hand one over, then pick 1 of 3 upgraded ones.',win:{remove:1,instrument:'up'}},
-bargain:{pic:'glass',after:'charm',name:'Strike a bargain',text:'Lose 8 health. Get a charm.',cost:{health:8},win:{charm:1}},
-polish:{pic:'polisher',after:'camp',name:'Have one polished',text:'Pay $40. Upgrade an instrument.',cost:{money:40},win:{upgrade:1}},
-riddle:{pic:'textbook',after:'charm',name:'Answer a riddle',text:'Right: a charm. Wrong: $15 for trying.',ask:1,win:{charm:1},lose:{money:15}},
-drawer:{pic:'lunchbox',name:'Lighten your bag',text:'Leave one instrument behind for the rest of tonight.',win:{remove:1}},
+bargain:{pic:'glass',after:'charm',name:'Strike a bargain',text:'Lose 8 health, then pick one of two charms. A charm helps all night.',cost:{health:8},win:{charm:1}},
+polish:{pic:'polisher',after:'camp',name:'Have one polished',text:'Pay $40, and one instrument is better for the rest of tonight.',cost:{money:40},win:{upgrade:1}},
+riddle:{pic:'textbook',after:'charm',name:'Answer a riddle',text:'Right: pick one of two charms. Wrong: $15 for trying.',ask:1,win:{charm:1},lose:{money:15}},
+drawer:{pic:'lunchbox',name:'Lighten your bag',text:'Leave one instrument here tonight, and your others turn up more often.',win:{remove:1}},
 };
 });
 def("data/lessons.js",function(module,require){
 'use strict';
 const LESSONS={
 path:{from:2,text:'Pick your way down. You can see every stop, and every way ends at the same germ.'},
+aim:{from:2,text:'There’s more than one. Click the germ you mean, or use the arrow keys.'},
 pick:{from:2,text:'It’s yours for the rest of tonight, and turns up in your hand with the others.'},
 camp:{from:3,text:'A camp. Sleep to heal, or make one instrument better. One or the other.'},
 room:{from:3,text:'Your pay buys rooms, and every room helps Timmy at night.'},
@@ -2623,10 +2650,10 @@ peddler:{from:7,text:'The peddler takes what you’ve earned tonight. Spend it, 
 staff:{from:8,text:'Some people in town would like to work here. You hire each of them once, and each one helps at night.'},
 kit:{from:9,text:'A new way to start: other instruments, and a rule of its own.'},
 helper:{from:6,follows:'a friend',text:'A friend can come along. It rides on Timmy’s head and does one small thing, and does more of it the more nights you have together.'},
-mood:{from:10,text:'Every visit has a mood now. It’s on the patient’s card.'},
+mood:{from:10,text:'Going back to a place that’s healed, every visit has a mood. It’s on the patient’s card.'},
 depth:{from:11,follows:'the last night of a story',text:'The path goes deeper now. Each Depth adds one line and keeps the ones before it, and pays 8% more.'},
 };
-const taught=(night,id)=>!night || night >= LESSONS[id].from;
+const taught=(night,id)=>!night||night>=LESSONS[id].from;
 const FOUND=['hoe','finishing','sealant','gel','etch','planing','spray','checkup','articaine','matrix','polisher','slow','enamel','drip','crown','gracey','carbide','loading','debridement','rotary','nightguard','antifungal','postcore'];
 module.exports={LESSONS,taught,FOUND};
 });
@@ -2649,545 +2676,550 @@ shaggy:{hp:1.58,pow:1.44},wisdom:{hp:1.00,pow:1.57},storm:{hp:1.34,pow:1.06},rin
 });
 def("rules/path.js",function(module,require){
 'use strict';
-const {next}=require("rules/rng.js"),{taught}=require("data/lessons.js");
+const{next}=require("rules/rng.js"),{taught}=require("data/lessons.js");
 const F='fight',Q='quiet',X='either',SHAPES=[[F,Q,F,X,Q],[F,X,Q,F,Q],[F,Q,X,F,Q]];
-function make(s,{depth=0,mood=null,region=null,garden=0,teach=0}={}) {
-const roll=n=>Math.floor(next(s) * n),shape=SHAPES[roll(SHAPES.length)].slice();
-if (depth >= 4) shape.splice(3,0,F);
-if (garden) shape.splice(shape.length - 1,0,'extra');
-const camps=taught(teach,'camp'),tough=taught(teach,'tough'),kinds=(mood === 'lowtide' ? ['camp','encounter'] :['camp','peddler','encounter']).filter(k=>k === 'encounter' || taught(teach,k));
+function make(s,{depth=0,mood=null,region=null,garden=0,teach=0}={}){
+const roll=n=>Math.floor(next(s)*n),shape=SHAPES[roll(SHAPES.length)].slice();
+if(depth>=4)shape.splice(3,0,F);
+if(garden)shape.splice(shape.length - 1,0,'extra');
+const camps=taught(teach,'camp'),tough=taught(teach,'tough'),kinds=(mood==='lowtide'?['camp','encounter']:['camp','peddler','encounter']).filter(k=>k==='encounter'||taught(teach,k));
 let fights=0;const stops=shape.map((what,i)=>{
-const n=mood === 'tangled' ? 3 :2 + roll(2),last=i === shape.length - 1;let out;
-if (what === 'extra') out=Array(n).fill('encounter');
-else if (what === F) {fights++;out=Array(n).fill('germ');if (fights === 2 || mood === 'fullmoon') {const at=roll(n);if (tough) out[at]='tough';} if (fights === 2 && depth >= 11) out=out.map(()=>'tough');else if (fights === 3 && depth >= 11) out[roll(n)]='tough';}
-else {
-const bag=kinds.slice();out=Array.from({length:n},()=>bag.length ? bag.splice(roll(bag.length),1)[0] :kinds[roll(kinds.length)]);
-if (what === X) {out[roll(n)]='germ';if (out.every(k=>k === 'germ')) out[0]=kinds[0];}
-if (camps && (last || mood === 'lowtide') && !out.includes('camp')) out[out.findIndex(k=>k !== 'germ')]='camp';
+const n=mood==='tangled'?3:2 + roll(2),last=i===shape.length - 1;let out;
+if(what==='extra')out=Array(n).fill('encounter');
+else if(what===F){fights++;out=Array(n).fill('germ');if(fights===2||mood==='fullmoon'){const at=roll(n);if(tough)out[at]='tough';}if(fights===2&&depth>=11)out=out.map(()=>'tough');else if(fights===3&&depth>=11)out[roll(n)]='tough';}
+else{
+const bag=kinds.slice();out=Array.from({length:n},()=>bag.length?bag.splice(roll(bag.length),1)[0]:kinds[roll(kinds.length)]);
+if(what===X){out[roll(n)]='germ';if(out.every(k=>k==='germ'))out[0]=kinds[0];}
+if(camps&&(last||mood==='lowtide')&&!out.includes('camp'))out[out.findIndex(k=>k!=='germ')]='camp';
 }
-if (mood === 'fullmoon' && i) out=out.map(k=>k === 'germ' ? 'tough' :k);
+if(mood==='fullmoon'&&i)out=out.map(k=>k==='germ'?'tough':k);
 return out.map(kind=>({kind,to:[]}));
 });
 stops.push([{kind:'boss',to:[]}]);
-for (let i=0;i + 1 < stops.length;i++) {
+for(let i=0;i + 1<stops.length;i++){
 const a=stops[i],b=stops[i + 1];
-a.forEach((node,x)=>{const at=a.length > 1 ? x * (b.length - 1) / (a.length - 1) :(b.length - 1) / 2;b.forEach((_,y)=>{if (mood === 'tangled' || Math.abs(at - y) <= 1) node.to.push(y);});});
+a.forEach((node,x)=>{const at=a.length>1?x*(b.length - 1)/(a.length - 1):(b.length - 1)/ 2;b.forEach((_,y)=>{if(mood==='tangled'||Math.abs(at - y)<=1)node.to.push(y);});});
 }
-if (region === 'canals') {const i=roll(stops.length - 1);stops[i][roll(stops[i].length)].side=true;}
-if (region === 'gumwood') stops.forEach(st=>{if (st[0].kind !== 'boss' && next(s) < .5) st[roll(st.length)].bleeding=true;});
-return {stops};
+if(region==='canals'){const i=roll(stops.length - 1);stops[i][roll(stops[i].length)].side=true;}
+if(region==='gumwood')stops.forEach(st=>{if(st[0].kind!=='boss'&&next(s)<.5)st[roll(st.length)].bleeding=true;});
+return{stops};
 }
 module.exports={make};
 });
 def("rules/night.js",function(module,require){
 'use strict';
-const {DEF,BAG}=require("data/instruments.js"),{taught}=require("data/lessons.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{GERMS,FIRST,byRegion}=require("data/germs.js");
+const{DEF,BAG}=require("data/instruments.js"),{taught}=require("data/lessons.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{GERMS,FIRST,byRegion}=require("data/germs.js");
 const MOODS=require("data/moods.js"),DEPTHS=require("data/depths.js"),ROOM=require("data/night-rooms.js"),TRADES=require("data/encounters.js"),{scenes}=require("data/scenes.js"),B=require("data/balance.js"),STAFF=require("data/staff.js");
 const fights=require("rules/fight.js"),path=require("rules/path.js"),{next,shuffle}=require("rules/rng.js"),LAST='finale';
 const HEALTH=60,CAMP=.3,GIFT=25,PRICE={instrument:50,charm:120,rare:180,remove:40},PAY=fights.PAY;
-function create({seed=1,region='gumwood',story=0,kit='student',depth=0,mood=null,rooms={},helper=null,pool=Object.keys(DEF),solace=false,carried=null,teach=0,staff=[],gentle=false}={}) {
+function create({seed=1,region='gumwood',story=0,kit='student',depth=0,mood=null,rooms={},helper=null,pool=Object.keys(DEF),solace=false,carried=null,teach=0,staff=[],gentle=false,want=null}={}){
 const K=KITS[kit],n={
-v:1,seed:seed | 0,teach,region,story,kit,depth,mood,rooms:{...rooms},staff:staff.slice(),helper,pool:pool.slice(),charms:carried ? [carried] :[],uid:0,bag:[],tally:{},coin:0,
+v:1,seed:seed | 0,teach,region,story,kit,depth,mood,rooms:{...rooms},staff:staff.slice(),helper,pool:pool.slice(),charms:carried?[carried]:[],uid:0,bag:[],tally:{},coin:0,
 max:0,hp:0,stage:'path',at:-1,way:0,trail:[],path:null,fight:null,offer:null,shop:null,meeting:null,after:null,family:null,
-asked:0,right:0,best:0,streak:0,stops:0,earned:{tips:0},spent:0,lost:0,won:null,friends:[],polish:room({rooms},'hygiene','polish'),rolls:room({rooms},'kids','reroll'),trim:staff.includes('theo') ? STAFF.theo.n :0,flowers:0,swapped:false,met:null,read:null,
+asked:0,right:0,best:0,streak:0,stops:0,earned:{tips:0},spent:0,lost:0,won:null,friends:[],polish:room({rooms},'hygiene','polish'),rolls:room({rooms},'kids','reroll'),trim:staff.includes('theo')?STAFF.theo.n:0,flowers:0,swapped:false,met:null,read:null,
 };
-if (gentle) n.gentle=true;
-n.max=Math.min(K.health,depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) :K.health) + room(n,'break','health');n.hp=n.max;
-n.bag=(teach === 1 ? BAG :K.bag).map(id=>card(n,id));n.path=teach === 1 ? {stops:[[{kind:'boss',to:[]}]]} :region === LAST ? {stops:[[{kind:'tough',to:[0]}],[{kind:'camp',to:[0]}],[{kind:'boss',to:[]}]]} :path.make(n,{depth,mood,region,garden:rooms.garden || 0,teach});
-if (staff.includes('kit')) n.bag.push(card(n,STAFF.kit.tool));if (staff.includes('amara')) for (const stop of n.path.stops.flat()) if (stop.kind === 'germ') stop.who=group(n);
-if (mood === 'family') n.family=['scaling','handpiece','medicine','prevention','restoration'][Math.floor(next(n) * 5)];
-for (let i=room(n,'lab','upgrade');i > 0;i--) {const c=ripe(n)[0];if (c) c.up=1;}
-const gift=(solace || gentle || teach === GIFTED) && taught(teach,'charm'),more=teach === 1 ? 0 :room(n,'lab','starts');
-if (more) {n.offer=some(n,more);n.stage='pick';if (gift) n.after=['gift'];} else if (gift) charm(n,3,'common');
+if(want)n.want=want;if(gentle)n.gentle=true;
+n.max=Math.min(K.health,depth>=3?K.health -(HEALTH - DEPTHS[2].n):K.health)+ room(n,'break','health');n.hp=n.max;
+n.bag=(teach===1?BAG:K.bag).map(id=>card(n,id));n.path=teach===1?{stops:[[{kind:'boss',to:[]}]]}:region===LAST?{stops:[[{kind:'tough',to:[0]}],[{kind:'camp',to:[0]}],[{kind:'boss',to:[]}]]}:path.make(n,{depth,mood,region,garden:rooms.garden||0,teach});
+if(staff.includes('kit'))n.bag.push(card(n,STAFF.kit.tool));if(staff.includes('amara'))for(const stop of n.path.stops.flat())if(stop.kind==='germ')stop.who=group(n);
+if(mood==='family')n.family=['scaling','handpiece','medicine','prevention','restoration'][Math.floor(next(n)*5)];
+for(let i=room(n,'lab','upgrade');i>0;i--){const c=ripe(n)[0];if(c)c.up=1;}
+const gift=(solace||gentle||teach===GIFTED)&&taught(teach,'charm'),more=teach===1?0:room(n,'lab','starts');
+if(more){n.offer=some(n,more);n.stage='pick';if(gift)n.after=['gift'];}else if(gift)charm(n,3,'common');
 return n;
 }
 const GIFTED=4;
-const room=(n,id,what)=>n.rooms[id] ? ROOM[id][what][Math.min(3,n.rooms[id]) - 1] :0;
+const room=(n,id,what)=>n.rooms[id]?ROOM[id][what][Math.min(3,n.rooms[id])- 1]:0;
 const card=(n,id,up=0)=>({u:++n.uid,id,up});
-const ripe=n=>shuffle(n,n.bag.filter(c=>!c.up)).sort((a,b)=>(DEF[b.id][0].cost > 0) - (DEF[a.id][0].cost > 0));
-const money=n=>earned(n) - n.spent;
+const ripe=n=>shuffle(n,n.bag.filter(c=>!c.up)).sort((a,b)=>(DEF[b.id][0].cost>0)-(DEF[a.id][0].cost>0));
+const money=n=>Math.max(0,earned(n)- n.spent);
 const heal=(n,k)=>{n.hp=Math.min(n.max,n.hp + Math.round(k));};
-function some(n,k) {
+function some(n,k){
 const out=[],pool=n.pool.filter(id=>DEF[id]);const kit=KITS[n.kit].family;
-while (out.length < k && pool.length) {
-const w=pool.map(id=>{const f=DEF[id][0].family;return (f === kit ? 1.6 :1) * (f === n.family ? 2 :1) * (f === 'scaling' && room(n,'hygiene','more') ? 1.5 :1);});
-let r=next(n) * w.reduce((a,b)=>a + b,0),i=0;while (i < w.length - 1 && (r -= w[i]) > 0) i++;
-out.push({id:pool.splice(i,1)[0],up:next(n) < .06 * Math.max(0,n.at) ? 1 :0});
+while(out.length<k&&pool.length){
+const w=pool.map(id=>{const f=DEF[id][0].family;return(f===kit?1.6:1)*(f===n.family?2:1)*(id===n.want?4:1)*(f==='scaling'&&room(n,'hygiene','more')?1.5:1);});
+let r=next(n)*w.reduce((a,b)=>a + b,0),i=0;while(i<w.length - 1&&(r -= w[i])>0)i++;
+out.push({id:pool.splice(i,1)[0],up:next(n)<.06*Math.max(0,n.at)?1:0});
 }
 return out;
 }
-function charmsFor(n,k,only) {
-const left=Object.keys(CHARMS).filter(id=>!n.charms.includes(id) && (only !== 'common' || !CHARMS[id].rare)),rare=shuffle(n,left.filter(id=>CHARMS[id].rare)),common=shuffle(n,left.filter(id=>!CHARMS[id].rare)),out=[];
-while (out.length < k && (rare.length || common.length)) out.push((rare.length && (next(n) < .3 || !common.length) ? rare :common).pop());
+function useful(n){
+const kinds=new Set(),bag=f=>n.bag.some(c=>f(DEF[c.id][0],c.id));let at=n.at<0?n.path.stops[0].map((_,k)=>k):[];
+if(n.at>=0)at=(n.path.stops[n.at][n.way]||{to:[]}).to;for(let i=n.at + 1;i<n.path.stops.length;i++){const row=n.path.stops[i],l=n.region==='bridgeworks'?row:[...new Set(at)].map(k=>row[k]);l.forEach(s=>kinds.add(s.kind));at=l.flatMap(s=>s.to);}
+const need={lunchbox:()=>kinds.has('tough'),nametag:()=>kinds.has('peddler'),mittens:()=>kinds.has('camp'),twin:()=>bag((d,id)=>id==='veneer'),living:()=>n.kit==='prosthodontist'||bag(d=>d.kind==='set')};return id=>!need[id]||need[id]();
+}
+function charmsFor(n,k,only){
+const use=useful(n),left=Object.keys(CHARMS).filter(id=>!n.charms.includes(id)&&use(id)&&(only!=='common'||!CHARMS[id].rare)),rare=shuffle(n,left.filter(id=>CHARMS[id].rare)),common=shuffle(n,left.filter(id=>!CHARMS[id].rare)),out=[];
+while(out.length<k&&(rare.length||common.length))out.push((rare.length&&(next(n)<.3||!common.length)?rare:common).pop());
 return out;
 }
-function charm(n,k,only) {const from=charmsFor(n,k,only);if (from.length) {n.offer=from;n.after=n.stage === 'charm' ? n.after :null;n.stage='charm';} else if (n.stage !== 'path') {n.after=null;n.stage='path';}}
-function ways(n) {if (n.stage !== 'path') return [];const to=n.path.stops[n.at + 1];return n.at < 0 ? to.map((_,k)=>k) :n.path.stops[n.at][n.way].to.slice();}
-const cable=n=>n.region === 'bridgeworks' && !n.swapped && n.stage === 'path' && n.at >= 0;
-function go(n,k) {
-const ok=ways(n).includes(k),far=!ok && cable(n) && n.path.stops[n.at + 1][k];if (!ok && !far) return n;if (far) n.swapped=true;
+function charm(n,k,only){const from=charmsFor(n,k,only);if(from.length){n.offer=from;n.after=n.stage==='charm'?n.after:null;n.stage='charm';}else if(n.stage!=='path'){n.after=null;n.stage='path';}}
+function ways(n){if(n.stage!=='path')return[];const to=n.path.stops[n.at + 1];return n.at<0?to.map((_,k)=>k):n.path.stops[n.at][n.way].to.slice();}
+const cable=n=>n.region==='bridgeworks'&&!n.swapped&&n.stage==='path'&&n.at>=0;
+function go(n,k){
+const ok=ways(n).includes(k),far=!ok&&cable(n)&&n.path.stops[n.at + 1][k];if(!ok&&!far)return n;if(far)n.swapped=true;
 n.at++;n.way=k;n.trail.push(k);const stop=n.path.stops[n.at][k];
-if (['germ','tough','boss'].includes(stop.kind)) {n.fight=begin(n,stop.kind);n.stage='fight';}
-else if (stop.kind === 'camp') {n.stage='camp';n.camps=(helperN(n,'firsttooth') ? 1 :0);if (n.mood === 'cleaning') n.free=1;}
-else if (stop.kind === 'peddler') stock(n);
-else {n.meeting=someone(n);if (n.mood === 'lantern') n.earned.tips += MOODS.lantern.n;n.stage='encounter';}
+if(['germ','tough','boss'].includes(stop.kind)){n.fight=begin(n,stop.kind);n.stage='fight';}
+else if(stop.kind==='camp'){n.stage='camp';n.camps=(helperN(n,'firsttooth')?1:0);if(n.mood==='cleaning')n.free=1;}
+else if(stop.kind==='peddler')stock(n);
+else{n.meeting=someone(n);if(n.mood==='lantern')n.earned.tips += MOODS.lantern.n;n.stage='encounter';}
 return n;
 }
-function someone(n) {
-const can=s=>s.offers.filter(id=>taught(n.teach,TRADES[id].after || 'path')),all=scenes(n.region).filter(s=>can(s).length > 1),fresh=all.filter(s=>!(n.met || []).includes(s.id));
-const rare=room(n,'garden','rare') ? s=>can(s).some(id=>RARE(TRADES[id].win)) :()=>false,k=room(n,'garden','pair') ? 3 :2,best=l=>l.some(rare) ? l.filter(rare) :l;
-const s=shuffle(n,best(fresh.length ? fresh :all))[0],got=shuffle(n,can(s)),from=(rare(s) ? got.sort((a,b)=>RARE(TRADES[b].win) - RARE(TRADES[a].win)) :got).slice(0,k);n.met=[...(n.met || []),s.id];
-return {scene:s.id,from:s.offers.filter(id=>from.includes(id)),asked:null};
+function someone(n){
+const can=s=>s.offers.filter(id=>taught(n.teach,TRADES[id].after||'path')),all=scenes(n.region).filter(s=>can(s).length>1),fresh=all.filter(s=>!(n.met||[]).includes(s.id));
+const rare=room(n,'garden','rare')?s=>can(s).some(id=>RARE(TRADES[id].win)):()=>false,k=room(n,'garden','pair')?3:2,best=l=>l.some(rare)?l.filter(rare):l;
+const s=shuffle(n,best(fresh.length?fresh:all))[0],got=shuffle(n,can(s)),from=(rare(s)?got.sort((a,b)=>RARE(TRADES[b].win)- RARE(TRADES[a].win)):got).slice(0,k);n.met=[...(n.met||[]),s.id];
+return{scene:s.id,from:s.offers.filter(id=>from.includes(id)),asked:null};
 }
-const RARE=w=>w.charm || w.instrument ? 1 :0;
-function helperN(n,id) {return fights.helped({helper:n.helper,mood:n.mood},id);}
-function foes(n,kind) {
-const own=id=>({hp:1,pow:1,...B.germ[id]}),R=B.rested,rested=Math.min(R.most,Math.max(R.least,1 + (R.usual - n.asked) * (n.depth ? R.depth :R.each))),deep=1 + B.stop * n.at,tale=(n.story ? B.story[n.story - 1] :1) * (B.teach[n.teach] || 1) * (n.gentle ? B.gentle :1),one=(id,role,g={hp:1,pow:1})=>({id,scale:B[role].hp * (role === 'boss' ? rested :1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 :deep),pow:B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 :deep)});
-const [tough]=byRegion(n.region,'tough'),[boss]=byRegion(n.region,'boss');
-if (n.teach === 1) return [{...FIRST}];if (n.region === LAST) return [{id:'dust',n:kind === 'boss' ? 4 :0}];
-if (kind === 'tough') return [one(tough,'tough')];
-if (kind === 'boss') {
-const list=n.story === 1 || n.story === 2 ? [{...one(tough,'tough'),scale:rested * tale * own(tough).hp * B.guest[n.story - 1].hp,pow:tale * own(tough).pow * B.guest[n.story - 1].pow}] :[one(boss,'boss')];
-if (n.depth >= 12) list.push(one(shuffle(n,byRegion(n.region,'small')).find(id=>id !== 'raft'),'small',B.group[2]));return list;
+const RARE=w=>w.charm||w.instrument?1:0;
+function helperN(n,id){return fights.helped({helper:n.helper,mood:n.mood},id);}
+function foes(n,kind){
+const own=id=>({hp:1,pow:1,...B.germ[id]}),R=B.rested,rested=Math.min(R.most,Math.max(R.least,1 +(R.usual - n.asked)*(n.depth?R.depth:R.each))),deep=1 + B.stop*n.at,tale=(n.story?B.story[n.story - 1]:1)*(B.teach[n.teach]||1)*(n.gentle?B.gentle:1),one=(id,role,g={hp:1,pow:1})=>({id,scale:B[role].hp*(role==='boss'?rested:1)*own(id).hp*g.hp*tale*(role==='boss'?1:deep),pow:B[role].pow*own(id).pow*g.pow*tale*(role==='boss'?1:deep)});
+const[tough]=byRegion(n.region,'tough'),[boss]=byRegion(n.region,'boss');
+if(n.teach===1)return[{...FIRST}];if(n.region===LAST)return[{id:'dust',n:kind==='boss'?4:0}];
+if(kind==='tough')return[one(tough,'tough')];
+if(kind==='boss'){
+const list=n.story===1||n.story===2?[{...one(tough,'tough'),scale:rested*tale*own(tough).hp*B.guest[n.story - 1].hp,pow:tale*own(tough).pow*B.guest[n.story - 1].pow}]:[one(boss,'boss')];
+if(n.depth>=12)list.push(one(shuffle(n,byRegion(n.region,'small')).find(id=>id!=='raft'),'small',B.group[2]));return list;
 }
-const who=n.path.stops[n.at][n.way].who || group(n);return who.map(id=>one(id,'small',who.length > 1 ? B.group[who.length] :undefined));
+const who=n.path.stops[n.at][n.way].who||group(n);return who.map(id=>one(id,'small',who.length>1?B.group[who.length]:undefined));
 }
-function group(n) {
-const small=shuffle(n,byRegion(n.region,'small')),lots=n.mood === 'visitors' ? 2 :1 + Math.floor(next(n) * 3),few=small.filter(id=>id !== 'raft');return lots === 1 ? [small[0]] :Array.from({length:lots},(_,i)=>few[i % few.length]);
+function group(n){
+const small=shuffle(n,byRegion(n.region,'small')),lots=n.mood==='visitors'?2:1 + Math.floor(next(n)*3),few=small.filter(id=>id!=='raft');return lots===1?[small[0]]:Array.from({length:lots},(_,i)=>few[i % few.length]);
 }
-function begin(n,kind) {
-const s=fights.create({seed:Math.floor(next(n) * 2 ** 31),kit:n.kit,charms:n.charms,rooms:n.rooms,staff:n.staff,depth:n.depth,mood:n.mood,region:n.region,helper:n.helper,hp:n.hp,max:n.max,bag:n.bag,tally:n.tally,coin:n.coin,shy:!taught(n.teach,'friend'),foes:foes(n,kind)});
-s.streak=n.streak;if (room(n,'pharmacy','free') && !n.dosed) {s.f.med=1;n.dosed=1;}
-if (kind === 'boss' && s.charms.includes('owl')) for (const f of s.foes) f.hp=Math.round(f.hp * CHARMS.owl.n);
+function begin(n,kind){
+const s=fights.create({seed:Math.floor(next(n)*2 ** 31),kit:n.kit,charms:n.charms,rooms:n.rooms,staff:n.staff,depth:n.depth,mood:n.mood,region:n.region,helper:n.helper,hp:n.hp,max:n.max,bag:n.bag,tally:n.tally,coin:n.coin,shy:!taught(n.teach,'friend'),foes:foes(n,kind)});
+s.streak=n.streak;if(room(n,'pharmacy','free')&&!n.dosed)s.f.med=1;
+if(kind==='boss'&&s.charms.includes('owl'))for(const f of s.foes){f.hp=Math.round(f.hp*CHARMS.owl.n);f.x.owl=1;}
 return s;
 }
-function settle(n) {
-const s=n.fight;if (n.stage !== 'fight' || !s.over) return n;const kind=n.path.stops[n.at][n.way].kind;
-if (s.grew) n.max += s.grew;n.hp=Math.min(n.max,s.hp);n.asked += s.asked;n.right += s.right;n.best=Math.max(n.best,s.best);n.streak=s.streak;n.tally=s.tally;n.coin=s.coin;n.lost += s.stolen;n.earned.tips += s.tips;
-s.friends.forEach(id=>{if (!n.friends.includes(id)) n.friends.push(id);});n.fight=null;n.offer=null;
-if (s.over === 'lose') {n.won=false;n.stage='over';return n;}
-cleared(n);if (n.region === LAST) {n.stops += 3;if (kind !== 'boss') {n.stage='path';return n;}} if (kind === 'boss') {n.won=true;n.stage='over';n.offer=room(n,'surgery','carry') && n.charms.length ? n.charms.slice() :null;return n;}
-if (kind === 'tough' && n.charms.includes('lunchbox')) heal(n,CHARMS.lunchbox.n);
-n.offer=some(n,3);n.stage='pick';if (kind === 'tough') n.after=Array(n.mood === 'fullmoon' ? 2 :1).fill('charm');
+function settle(n){
+const s=n.fight;if(n.stage!=='fight'||!s.over)return n;const kind=n.path.stops[n.at][n.way].kind;
+if(s.grew)n.max += s.grew;n.hp=Math.min(n.max,s.hp);n.asked += s.asked;n.right += s.right;n.best=Math.max(n.best,s.best);n.streak=s.streak;n.tally=s.tally;n.coin=s.coin;n.lost += s.stolen;n.earned.tips += s.tips;if(room(n,'pharmacy','free')&&!s.f.med)n.dosed=1;
+s.friends.forEach(id=>{if(!n.friends.includes(id))n.friends.push(id);});n.fight=null;n.offer=null;
+if(s.over==='lose'){n.won=false;n.stage='over';return n;}
+cleared(n);if(n.region===LAST){n.stops += 3;if(kind!=='boss'){n.stage='path';return n;}}if(kind==='boss'){n.won=true;n.stage='over';n.offer=room(n,'surgery','carry')&&n.charms.length?n.charms.slice():null;return n;}
+if(kind==='tough'&&n.charms.includes('lunchbox'))heal(n,CHARMS.lunchbox.n);
+n.offer=some(n,3);n.stage='pick';if(kind==='tough')n.after=Array(n.mood==='fullmoon'?2:1).fill('charm');
 return n;
 }
-function cleared(n) {n.stops++;const stop=n.path.stops[n.at][n.way];if (stop.bleeding) n.flowers++;if (stop.side) {if (next(n) < .5) n.earned.tips += 40;else n.side=1;}}
-function on(n) {n.offer=null;if (n.after && n.after.length) {const [what,...keep]=n.after;if (what === 'gift') charm(n,3,'common');else charm(n,2 + room(n,'surgery','charms'));n.after=keep;return n;} n.after=null;if (n.side) {n.side=0;charm(n,1);return n;} n.stage='path';return n;}
-function take(n,k) {if (n.stage !== 'pick' || (k !== null && !n.offer[k])) return n;if (k !== null) n.bag.push(card(n,n.offer[k].id,n.offer[k].up));return on(n);}
-function reroll(n) {if (n.stage === 'pick' && n.rolls > 0) {n.rolls--;n.offer=some(n,n.offer.length);} return n;}
-function polish(n,u) {const c=n.stage === 'path' && n.polish > 0 && n.bag.find(c=>c.u === u && !c.up);if (c) {c.up=1;n.polish--;} return n;}
-function trim(n,u) {const c=n.stage === 'path' && n.at < 0 && n.trim > 0 && n.bag.length > 5 && n.bag.find(c=>c.u === u);if (c) {n.bag=n.bag.filter(x=>x !== c);n.trim--;} return n;}
-function wear(n,k) {if (n.stage !== 'charm' || (k !== null && !n.offer[k])) return n;if (k !== null) put(n,n.offer[k]);return on(n);}
-function put(n,id) {n.charms.push(id);if (id === 'glass') {n.max=Math.min(n.max,CHARMS.glass.n);n.hp=Math.min(n.hp,n.max);}}
-function camp(n,what,u) {
-if (n.stage !== 'camp') return n;const c=n.bag.find(c=>c.u === u);
-if (what === 'clean') {if (n.free && c && n.bag.length > 5) {n.free=0;n.bag=n.bag.filter(x=>x !== c);} return n;}
-if (what === 'rest') {const part=n.charms.includes('mittens') ? CHARMS.mittens.n :n.depth >= 6 ? DEPTHS[5].n :CAMP;heal(n,n.max * part * (n.mood === 'dry' ? 2 / 3 :1) + helperN(n,'firsttooth'));}
-else if (what === 'polish') {if (!c || c.up) return n;c.up=1;}
-else if (what === 'talk') {if (!n.helper) return n;n.earned.tips += GIFT;n.talked=true;heal(n,6);}
+function cleared(n){n.stops++;const stop=n.path.stops[n.at][n.way];if(stop.bleeding)n.flowers++;if(stop.side){if(next(n)<.5)n.earned.tips += 40;else n.side=1;}}
+function on(n){n.offer=null;if(n.after&&n.after.length){const[what,...keep]=n.after;if(what==='gift')charm(n,3,'common');else charm(n,2 + room(n,'surgery','charms'));n.after=keep;return n;}n.after=null;if(n.side){n.side=0;charm(n,1);return n;}n.stage='path';return n;}
+function take(n,k){if(n.stage!=='pick'||(k!==null&&!n.offer[k]))return n;if(k!==null)n.bag.push(card(n,n.offer[k].id,n.offer[k].up));return on(n);}
+function reroll(n){if(n.stage==='pick'&&n.rolls>0){const up=n.offer.every(c=>c.up);n.rolls--;n.offer=some(n,n.offer.length);if(up)n.offer.forEach(c=>{c.up=1;});}return n;}
+function polish(n,u){const c=n.stage==='path'&&n.polish>0&&n.bag.find(c=>c.u===u&&!c.up);if(c){c.up=1;n.polish--;}return n;}
+function trim(n,u){const c=n.stage==='path'&&n.at<0&&n.trim>0&&n.bag.length>5&&n.bag.find(c=>c.u===u);if(c){n.bag=n.bag.filter(x=>x!==c);n.trim--;}return n;}
+function wear(n,k){if(n.stage!=='charm'||(k!==null&&!n.offer[k]))return n;if(k!==null)put(n,n.offer[k]);return on(n);}
+function put(n,id){n.charms.push(id);if(id==='glass'){n.max=Math.min(n.max,CHARMS.glass.n);n.hp=Math.min(n.hp,n.max);}}
+function camp(n,what,u){
+if(n.stage!=='camp')return n;const c=n.bag.find(c=>c.u===u);
+if(what==='clean'){if(n.free&&c&&n.bag.length>5){n.free=0;n.bag=n.bag.filter(x=>x!==c);}return n;}
+if(what==='rest'){const part=n.charms.includes('mittens')?CHARMS.mittens.n:n.depth>=6?DEPTHS[5].n:CAMP;heal(n,n.max*part*(n.mood==='dry'?2 / 3:1)+ helperN(n,'firsttooth'));}
+else if(what==='polish'){if(!c||c.up)return n;c.up=1;}
+else if(what==='talk'){if(!n.helper)return n;n.earned.tips += GIFT;n.talked=true;heal(n,6);}
 else return n;
 cleared(n);return on(n);
 }
-function stock(n) {
-const off=(n.charms.includes('nametag') ? 1 - CHARMS.nametag.n :1) * (n.depth >= 9 ? 1 + DEPTHS[8].n :1),at=p=>Math.round(p * off / 5) * 5;
-n.shop={remove:at(PRICE.remove),goods:[...some(n,3 + helperN(n,'ticket')).map(c=>({...c,what:'instrument',price:at(PRICE.instrument * (c.up ? 1.5 :1))})),...charmsFor(n,2).map(id=>({id,what:'charm',price:at(CHARMS[id].rare ? PRICE.rare :PRICE.charm)}))]};n.stage='peddler';
+function stock(n){
+const off=(n.charms.includes('nametag')?1 - CHARMS.nametag.n:1)*(n.depth>=9?1 + DEPTHS[8].n:1),at=p=>Math.round(p*off / 5)*5;
+n.shop={remove:at(PRICE.remove),goods:[...some(n,3 + helperN(n,'ticket')).map(c=>({...c,what:'instrument',price:at(PRICE.instrument*(c.up?1.5:1))})),...charmsFor(n,2).map(id=>({id,what:'charm',price:at(CHARMS[id].rare?PRICE.rare:PRICE.charm)}))]};n.stage='peddler';
 }
-function buy(n,k) {const g=n.stage === 'peddler' && n.shop.goods[k];if (!g || g.sold || g.price > money(n)) return n;n.spent += g.price;g.sold=true;if (g.what === 'charm') put(n,g.id);else n.bag.push(card(n,g.id,g.up));return n;}
-function sell(n,u) {if (n.stage !== 'peddler' || n.shop.remove > money(n) || n.shop.gone || n.bag.length <= 5 || !n.bag.some(c=>c.u === u)) return n;n.spent += n.shop.remove;n.shop.gone=true;n.bag=n.bag.filter(c=>c.u !== u);return n;}
-function leave(n) {if (n.stage !== 'peddler' && n.stage !== 'encounter') return n;n.shop=n.meeting=null;cleared(n);return on(n);}
-function fair(n,id) {const c=TRADES[id].cost || {};return !(c.health >= n.hp) && !(c.money > money(n));}
-function meet(n,k) {
-const id=n.stage === 'encounter' && !n.meeting.asked && !n.meeting.owes && n.meeting.from[k],t=id && TRADES[id];if (!t || !fair(n,id)) return n;
-if (t.cost) {n.hp -= t.cost.health || 0;n.spent += t.cost.money || 0;}
-n.meeting.took=id;if (t.ask) {n.meeting.asked=id;return n;} return gain(n,t.win);
+function buy(n,k){const g=n.stage==='peddler'&&n.shop.goods[k];if(!g||g.sold||g.price>money(n))return n;n.spent += g.price;n.bought=1;g.sold=true;if(g.what==='charm')put(n,g.id);else n.bag.push(card(n,g.id,g.up));return n;}
+function sell(n,u){if(n.stage!=='peddler'||n.shop.remove>money(n)||n.shop.gone||n.bag.length<=5||!n.bag.some(c=>c.u===u))return n;n.spent += n.shop.remove;n.shop.gone=true;n.bag=n.bag.filter(c=>c.u!==u);return n;}
+function leave(n){if(n.stage!=='peddler'&&n.stage!=='encounter')return n;n.shop=n.meeting=null;cleared(n);return on(n);}
+function fair(n,id){const c=TRADES[id].cost||{};return !(c.health>=n.hp)&&!(c.money>money(n))&&!((TRADES[id].win||{}).upgrade&&n.bag.every(x=>x.up));}
+function meet(n,k){
+const id=n.stage==='encounter'&&!n.meeting.asked&&!n.meeting.owes&&n.meeting.from[k],t=id&&TRADES[id];if(!t||!fair(n,id))return n;
+if(t.cost){n.hp -= t.cost.health||0;n.spent += t.cost.money||0;}
+n.meeting.took=id;if(t.ask){n.meeting.asked=id;return n;}return gain(n,t.win);
 }
-function reply(n,right) {const id=n.stage === 'encounter' && n.meeting.asked;if (!id) return n;n.meeting.asked=null;n.asked++;if (right) {n.right++;n.streak++;n.best=Math.max(n.best,n.streak);} else n.streak=0;return gain(n,right ? TRADES[id].win :TRADES[id].lose);}
-function gain(n,w) {
-if (w.heal) heal(n,w.heal);if (w.money) n.earned.tips += w.money;
-if (w.remove || w.upgrade) {n.meeting.owes=w;return n;}
+function reply(n,right){const id=n.stage==='encounter'&&n.meeting.asked;if(!id)return n;n.meeting.asked=null;n.asked++;if(right){n.right++;n.streak++;n.best=Math.max(n.best,n.streak);}else n.streak=0;return gain(n,right?TRADES[id].win:TRADES[id].lose);}
+function gain(n,w){
+if(w.heal)heal(n,w.heal);if(w.money)n.earned.tips += w.money;
+if(w.remove||w.upgrade){n.meeting.owes=w;return n;}
 return finish(n,w);
 }
-function offer(n,u) {
-const w=n.stage === 'encounter' && n.meeting.owes,c=n.bag.find(c=>c.u === u);if (!w || (u !== null && !c)) return n;
-if (c && w.remove) n.bag=n.bag.filter(x=>x !== c);if (c && w.upgrade) c.up=1;return finish(n,u === null ? {} :w);
+function offer(n,u){
+const w=n.stage==='encounter'&&n.meeting.owes,c=n.bag.find(c=>c.u===u);if(!w||(u!==null&&!c))return n;
+if(c&&w.remove)n.bag=n.bag.filter(x=>x!==c);if(c&&w.upgrade)c.up=1;if(u===null)n.spent -=(TRADES[n.meeting.took].cost||{}).money||0;return finish(n,u===null?{}:w);
 }
-function finish(n,w) {
-n.meeting=null;cleared(n);if (w.charm) {charm(n,2);return n;}
-if (w.instrument) {n.offer=some(n,3).map(c=>({...c,up:1}));n.stage='pick';return n;} return on(n);
+function finish(n,w){
+n.meeting=null;cleared(n);if(w.charm){charm(n,2);return n;}
+if(w.instrument){n.offer=some(n,3).map(c=>({...c,up:1}));n.stage='pick';return n;}return on(n);
 }
 const STALLS=[{odds:1 / 2,stake:20,pays:42},{odds:1 / 6,stake:10,pays:65},{odds:3 / 4,stake:30,pays:38}];
-function bet(n,k) {const b=STALLS[k];if (n.region !== 'fair' || n.stage !== 'path' || !b || n.betAt === n.at || money(n) < b.stake) return n;n.betAt=n.at;n.spent += b.stake;n.bet=next(n) < b.odds;if (n.bet) n.earned.tips += b.pays;return n;}
-function earned(n) {const s=n.fight;return (n.right + (s ? s.right :0)) * PAY.right + n.stops * PAY.stop + n.earned.tips + (n.read ? n.read.sum :0) - n.lost;}
-function studied(n,unit) {if (n.read && n.read.units.includes(unit)) n.read.sum += n.read.pay;return n;}
-function pay(n) {
-const more=(n.mood === 'payday' ? MOODS.payday.pay :0) + .08 * n.depth + (n.charms.includes('change') ? CHARMS.change.n :0),lines=[[`${n.right} right ${n.right === 1 ? 'answer' :'answers'}`,n.right * PAY.right]];
-if (n.best >= 3) lines.push([`Best run of ${n.best}`,n.best * PAY.run]);
-if (n.stops && n.teach !== 1) lines.push([`${n.stops} ${n.stops === 1 ? 'stop' :'stops'} cleared`,n.stops * PAY.stop]);if (n.won) lines.push(['Pocket cleared',PAY.boss]);if (n.read && n.read.sum) lines.push(['From what you read',n.read.sum]);if (n.earned.tips) lines.push(['Found on the way',n.earned.tips]);
-const sum=lines.reduce((a,l)=>a + l[1],0);if (more) lines.push(['Tonight’s extra',Math.round(sum * more)]);if (n.lost) lines.push(['Taken by gremlins',-n.lost]);if (n.spent) lines.push(['Spent on the way',-n.spent]);
-return {lines,total:Math.max(n.right * PAY.right - n.spent,lines.reduce((a,l)=>a + l[1],0),0)};
+function bet(n,k){const b=STALLS[k];if(n.region!=='fair'||n.stage!=='path'||!b||n.betAt===n.at||money(n)<b.stake)return n;n.betAt=n.at;n.spent += b.stake;n.bet=next(n)<b.odds;if(n.bet)n.earned.tips += b.pays;return n;}
+function earned(n){const s=n.fight;return(n.right +(s?s.right:0))*PAY.right + n.stops*PAY.stop + n.earned.tips +(n.read?n.read.sum:0)- n.lost;}
+function studied(n,unit){if(n.read&&n.read.units.includes(unit))n.read.sum += n.read.pay;return n;}
+function pay(n){
+const more=(n.mood==='payday'?MOODS.payday.pay:0)+ .08*n.depth +(n.charms.includes('change')?CHARMS.change.n:0),lines=[[`${n.right} right ${n.right===1?'answer':'answers'}`,n.right*PAY.right]];
+if(n.best>=3)lines.push([`Best run of ${n.best}`,n.best*PAY.run]);
+if(n.stops&&n.teach!==1)lines.push([`${n.stops} ${n.stops===1?'stop':'stops'} cleared`,n.stops*PAY.stop]);if(n.won)lines.push(['Pocket cleared',PAY.boss]);if(n.read&&n.read.sum)lines.push(['From what you read',n.read.sum]);if(n.earned.tips)lines.push(['Found on the way',n.earned.tips]);
+const sum=lines.reduce((a,l)=>a + l[1],0);if(more)lines.push(['Tonight’s extra',Math.round(sum*more)]);if(n.lost)lines.push(['Taken by gremlins',-n.lost]);if(n.spent)lines.push(['Spent on the way',-n.spent]);
+return{lines,total:Math.max(n.right*PAY.right - n.spent,lines.reduce((a,l)=>a + l[1],0),0)};
 }
-function soFar(n) {const s=n.fight;return pay(s ? {...n,right:n.right + s.right,best:Math.max(n.best,s.best),lost:n.lost + s.stolen,earned:{tips:n.earned.tips + s.tips}} :n);}
+function soFar(n){const s=n.fight;return pay(s?{...n,right:n.right + s.right,best:Math.max(n.best,s.best),lost:n.lost + s.stolen,earned:{tips:n.earned.tips + s.tips}}:n);}
 module.exports={soFar,some,create,ways,cable,go,settle,take,reroll,polish,trim,studied,wear,camp,buy,sell,leave,fair,meet,reply,offer,bet,STALLS,money,pay,foes};
 });
 def("ui/screens.js",function(module,require){
 'use strict';
 const back=require("ui/back.js");
-const {esc,pic,count}=require("ui/kit.js"),{DEF,say}=require("data/instruments.js"),STAFF=require("data/staff.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),ROOMS=require("data/rooms.js"),WORDS=require("data/words.js");
+const{esc,pic,count}=require("ui/kit.js"),{DEF,FAMILIES,say}=require("data/instruments.js"),STAFF=require("data/staff.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),ROOMS=require("data/rooms.js"),WORDS=require("data/words.js");
 const TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),GERM=require("data/germs.js"),{scene}=require("data/scenes.js"),nights=require("rules/night.js"),NIGHT=require("data/night-rooms.js");
-const def=c=>DEF[c.id][c.up ? 1 :0];
-const row=({at,art,name,text,side='',cls='',off=false,more=''})=>`<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' :''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
+const def=c=>DEF[c.id][c.up?1:0];
+const row=({at,art,name,text,side='',cls='',off=false,more=''})=>`<button type="button" class="dp-big ${cls}" ${at} ${off?'disabled':''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
 const energy=n=>`<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`,price=n=>`<div class="dp-price">$${n}</div>`;
-const list=rows=>`<div class="dp-cards3">${rows.join('')}</div>`,lesson=t=>t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` :'',lead=t=>`<p class="dp-lead">${t}</p>`;
+const list=rows=>`<div class="dp-cards3">${rows.join('')}</div>`,lesson=t=>t?`<p class="dp-new"><b>New</b>${esc(t)}</p>`:'',lead=t=>`<p class="dp-lead">${t}</p>`;
 const foot=(...b)=>`<div class="dp-foot">${b.join('')}</div>`,go=(id,t,more='')=>`<button type="button" class="dp-go" id="dp-${id}" ${more}>${t}</button>`,plain=(id,t)=>`<button type="button" class="dp-plain" id="dp-${id}">${t}</button>`;
-function gloss(texts) {
-const all=texts.join(' '),on=Object.keys(WORDS).filter(w=>new RegExp(`\\b${w}\\b`).test(all));return on.length ? `<div class="dp-gloss">${on.map(w=>`<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>` :'';
+function gloss(texts){
+const all=texts.join(' '),on=Object.keys(WORDS).filter(w=>new RegExp(`\\b${w}\\b`).test(all));return on.length?`<div class="dp-gloss">${on.map(w=>`<p><b>${w}</b> ${WORDS[w]}</p>`).join('')}</div>`:'';
 }
 const health=n=>`Timmy has ${n.hp} of ${n.max} health.`;
-const twice=(b,text,then)=>{b.onclick=()=>{if (b.dataset.sure) return then();b.dataset.sure=1;b.textContent=text;};};
+const twice=(b,text,then)=>{let at=0;b.onclick=()=>{if(at){if(performance.now()- at>700)then();return;}at=performance.now();b.textContent=text;b.style.pointerEvents='none';setTimeout(()=>{b.style.pointerEvents='';},710);};};
 const each=(p,key,f)=>p.querySelectorAll(`[data-${key}]`).forEach(b=>{b.onclick=()=>f(b.dataset[key]);});
-function tonight(page,save,t,{pack,onPlace,onTap,onGo,onBack,onRead}) {
-let two=0;const first=t.night === 1,mood=!t.pair && t.mood && MOODS[t.mood],helps=[...save.rooms.filter(r=>NIGHT[r]).map(r=>ROOMS[r].text[save.levels[r] - 1]),...save.staff.map(id=>`${STAFF[id].name}: ${STAFF[id].text}`)];
-const p=page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('A patient came in with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
-:`<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what :`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
-${t.places.length > 1 ? `<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r=>`<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id === t.at}">${r.name}</button>`).join('')}</div>` :''}
-${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' :''}
-${t.back ? '<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>' :''}
-${t.rule ? `<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>` :''}
-${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` :''}
-${t.pair ? `${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g,i)=>`<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${!i}"><div class="dp-pic dp-room">${g.face ? `<img src="${g.face}" alt="">` :''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>` :''}
-${pack ? pack.html :''}
-${t.carry ? `<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>` :''}
-${t.book ? `<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more ? plain('read','Go to the library') :''}</div>` :''}
-${helps.length ? `<p class="dp-helps"><b>Your practice helps</b>${helps.map(t=>`<span>${esc(t)}</span>`).join('')}</p>` :''}</div>
-${foot(go('down',first ? 'Send Timmy down' :'Go down'),plain('toPrac',first ? 'Look around first' :'Back to the practice'))}`,'Tonight');
-if (pack) pack.wire(p,onTap);each(p,'at',onPlace);each(p,'pair',i=>{two=+i;p.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pair === i));});page.$('down').onclick=()=>{onGo(two);};page.$('toPrac').onclick=onBack;if (page.$('read')) page.$('read').onclick=onRead;
+function tonight(page,save,t,{pack,onPlace,onTap,onPair,onGo,onBack,onRead}){
+const first=t.night===1,mood=!t.pair&&t.mood&&MOODS[t.mood],helps=[...save.rooms.filter(r=>NIGHT[r]).map(r=>ROOMS[r].text[save.levels[r]- 1]),...save.staff.map(id=>`${STAFF[id].name}: ${STAFF[id].text}`)];
+const p=page.sheet(`<div class="dp-body">${first?'<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
+:`<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story||t.last?t.what:`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1]||t.again}`)}
+${t.places.length>1?`<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r=>`<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id===t.at}">${r.name}</button>`).join('')}</div>`:''}
+${t.solace?'<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>':''}
+${t.back?'<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>':''}
+${t.rule?`<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>`:''}
+${mood?`${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>`:''}
+${t.pair?`${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g,i)=>`<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${i===t.two}"><div class="dp-pic dp-room">${g.face?`<img src="${g.face}" alt="">`:''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>`:''}
+${pack?pack.html:''}
+${t.carry?`<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>`:''}
+${t.book?`<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more?plain('read','Go to the library'):''}</div>`:''}
+${helps.length?`<p class="dp-helps"><b>Your practice helps</b>${helps.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}</div>
+${foot(go('down',first?'Send Timmy down':'Go down'),plain('toPrac',first?'Look around first':'Back to the practice'))}`,'Tonight');
+if(pack)pack.wire(p,onTap);each(p,'at',onPlace);each(p,'pair',i=>{onPair(+i);p.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pair===i));});page.$('down').onclick=onGo;page.$('toPrac').onclick=onBack;if(page.$('read'))page.$('read').onclick=onRead;
 }
-function resume(page,night,number,given,{onCarry,onEnd,onBack}) {
-const s=night.fight,on=s && s.foes.filter(f=>!f.down).map(f=>esc(f.name)),left=night.path.stops.length - 1 - night.at;
-const where=s ? `Turn ${s.turn} against ${on.length > 1 ? on.slice(0,-1).join(', ') + ' and ' + on.at(-1) :on[0]}.` :night.region === 'finale' ? 'Halfway, by a fire.' :night.at < 0 ? 'At the top of the path.' :left ? `${count(left,'stop')} from the end of the path.` :'At the end of the path.';
-page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s ? s.hp :night.hp} of ${s ? s.max :night.max} health.${given ? ` You’ve earned $${given} so far.` :''}`)}</div>
+function resume(page,night,number,given,{onCarry,onEnd,onBack}){
+const s=night.fight,on=s&&s.foes.filter(f=>!f.down).map(f=>esc(f.name)),left=night.path.stops.length - 1 - night.at;
+const where=s?`Turn ${s.turn} against ${on.length>1?on.slice(0,-1).join(', ')+ ' and ' + on.at(-1):on[0]}.`:night.region==='finale'?'Halfway, by a fire.':night.at<0?'At the top of the path.':left?`${count(left,'stop')} from the end of the path.`:'At the end of the path.';
+page.sheet(`<div class="dp-body"><h2>Timmy is right where you left him</h2>${lead(`Night ${number}. ${where} He has ${s?s.hp:night.hp} of ${s?s.max:night.max} health.${given?` You’ve earned $${given} so far.`:''}`)}</div>
 ${foot(go('carry','Carry on'),plain('toPrac','Look around the practice'),plain('give','End this night'))}`,'Welcome back');
 page.$('toPrac').onclick=onBack;
-page.$('carry').onclick=()=>{onCarry();};twice(page.$('give'),'Tap again to end it. You keep what you’ve earned.',onEnd);
+page.$('carry').onclick=()=>{onCarry();};twice(page.$('give'),'Click again to end it. You keep what you’ve earned.',onEnd);
 }
 const STOPS={
 germ:['Germs','One, two or three of them. Clear them out and take an instrument.'],tough:['A tough germ','Harder than the others, but it drops a charm.'],camp:['Camp','Sleep to heal, or make an instrument better.'],
-peddler:['The peddler','Instruments and charms, for what you’ve earned tonight.'],encounter:['Someone to meet','They’ll have something to offer.'],boss:['The end of the path','Clear this one and the night is won.'],
+peddler:['The peddler','Instruments and charms, for what you’ve earned tonight.'],encounter:['Someone to meet','They’ll offer money, a rest or a trade, and you pick one.'],boss:['The end of the path','Clear this one and the night is won.'],
 };
-const names=who=>{const l=[...new Set(who)].map(id=>{const k=who.filter(x=>x === id).length,n=GERM.of(id).name;return k > 1 ? `${n} ×${k}` :n;});return l.length > 1 ? l.slice(0,-1).join(', ') + ' and ' + l.at(-1) :l[0];};
+const names=who=>{const l=[...new Set(who)].map(id=>{const k=who.filter(x=>x===id).length,n=GERM.of(id).name;return k>1?`${n} ×${k}`:n;});return l.length>1?l.slice(0,-1).join(', ')+ ' and ' + l.at(-1):l[0];};
 const YOUR={germ:'Fight the germs',tough:'Fight the tough germ',camp:'Go to the camp',peddler:'Visit the peddler',encounter:'Go and say hello',boss:'Face it'};
 const CAR=' No path goes there, but the cable car does, once a night.';
 const BEND=['Round the bend','You can’t see from here what it is.'],RIPPLES=' Ripples! There’s a side canal here.';
-function map(page,n,{text,art,sky,onGo,onPolish,onTrim,onStalls}) {
-const stops=n.path.stops,ways=nights.ways(n),next=n.at + 1,H=stops.length,cars=nights.cable(n) ? stops[next].map((_,k)=>k).filter(k=>!ways.includes(k)) :[],all=[...ways,...cars].sort((a,b)=>a - b),x=(i,k)=>(k + .5) / stops[i].length * 100,y=i=>(i + .5) / H * 100;let pickAt=null;
-const line=(i,a,b,cls)=>`<line x1="${x(i,a)}" y1="${y(i)}" x2="${x(i + 1,b)}" y2="${y(i + 1)}" class="${cls}"/>`,been=i=>i >= 0 && i <= n.at ? n.trail[i] :-1;
-const lines=stops.flatMap((st,i)=>st.flatMap((s,a)=>s.to.map(b=>line(i,a,b,been(i) === a && been(i + 1) === b ? 'dp-been' :i === n.at && a === n.way ? 'dp-can' :i < n.at ? 'dp-past' :''))));
-if (cars.length) lines.push(...cars.map(k=>line(n.at,n.way,k,'dp-wire')));
-const tale=n.story === 1 || n.story === 2,boss=GERM.GERMS[tale ? GERM.byRegion(n.region,'tough')[0] :GERM.byRegion(n.region,'boss')[0]].name;
-const bent=(s,i)=>n.region === 'canals' && i > next + 1 && s.kind !== 'boss',known=(s,i)=>bent(s,i) ? BEND :STOPS[s.kind];
-const stop=(s,i,k)=>`<button type="button" class="dp-stop dp-${bent(s,i) ? 'bend' :s.kind} ${s.side ? 'dp-ripple ' :''}${i === next && ways.includes(k) ? 'dp-can' :i === next && cars.includes(k) ? 'dp-car' :i <= n.at ? k === been(i) ? 'dp-been' :'dp-past' :''}" data-stop="${i}:${k}" style="left:${x(i,k)}%;top:${y(i)}%" aria-label="${known(s,i)[0]}, stop ${i + 1} of ${H}${i === next && ways.includes(k) ? ', you can go here next' :i === next && cars.includes(k) ? ', by cable car' :i <= n.at ? k === been(i) ? ', you were here' :', behind you' :''}${s.bleeding ? ', bleeding' :''}${s.side ? ', ripples by it' :''}" aria-pressed="false">${bent(s,i) ? '<b aria-hidden="true">?</b>' :pic(s.kind === 'boss' && tale ? 'tough' :s.kind)}${s.side ? '<s></s><s></s>' :''}${s.bleeding ? '<u></u>' :''}</button>`;
-const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' :next === H - 1 ? 'The last stop' :'Which way?'}</h2>${sky ? `<p class="dp-sky">${esc(sky)}</p>` :''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art ? `<img src="${art}" alt="">` :''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st,i)=>st.map((s,k)=>stop(s,i,k))).join('')}</div></div>
-<div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere','Go')}${onPolish ? plain('freePol','Polish an instrument, on the house') :''}${onTrim ? plain('trim','Leave one at home with Theo') :''}${onStalls ? plain('stalls','Try a stall') :''}</div>`,'The way down');if (onStalls) page.$('stalls').onclick=onStalls;if (onTrim) page.$('trim').onclick=onTrim;if (onPolish) page.$('freePol').onclick=onPolish;
-function show(i,k) {
-const s=stops[i][k],can=i === next && ways.includes(k),car=i === next && cars.includes(k),[name,says]=known(s,i);pickAt=can || car ? k :null;p.querySelectorAll('.dp-stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop === `${i}:${k}`));
-page.$('stopSays').innerHTML=`<b>${esc(s.kind === 'boss' ? boss :name)}</b> ${s.who && s.kind !== 'boss' && !bent(s,i) ? `Amara saw ${esc(names(s.who))}.` :esc(says)}${s.bleeding ? ' It’s bleeding here: clear it, and it heals into flowers.' :''}${s.side ? RIPPLES :''}${car ? CAR :''}`;const b=page.$('goThere');b.disabled=!can && !car;b.textContent=can ? YOUR[s.kind] :car ? 'Take the cable car' :i <= n.at ? 'You’re past that' :'Not from here';
+function map(page,n,{text,gave,art,sky,onGo,onPolish,onTrim,onStalls}){
+const stops=n.path.stops,ways=nights.ways(n),next=n.at + 1,H=stops.length,cars=nights.cable(n)?stops[next].map((_,k)=>k).filter(k=>!ways.includes(k)):[],all=[...ways,...cars].sort((a,b)=>a - b),x=(i,k)=>(k + .5)/ stops[i].length*100,y=i=>(i + .5)/ H*100;let pickAt=null;
+const line=(i,a,b,cls)=>`<line x1="${x(i,a)}" y1="${y(i)}" x2="${x(i + 1,b)}" y2="${y(i + 1)}" class="${cls}"/>`,been=i=>i>=0&&i<=n.at?n.trail[i]:-1;
+const lines=stops.flatMap((st,i)=>st.flatMap((s,a)=>s.to.map(b=>line(i,a,b,been(i)===a&&been(i + 1)===b?'dp-been':i===n.at&&a===n.way?'dp-can':i<n.at?'dp-past':''))));
+if(cars.length)lines.push(...cars.map(k=>line(n.at,n.way,k,'dp-wire')));
+const tale=n.story===1||n.story===2,boss=GERM.GERMS[tale?GERM.byRegion(n.region,'tough')[0]:GERM.byRegion(n.region,'boss')[0]].name;
+const bent=(s,i)=>n.region==='canals'&&i>next + 1&&s.kind!=='boss',known=(s,i)=>bent(s,i)?BEND:STOPS[s.kind];
+const stop=(s,i,k)=>`<button type="button" class="dp-stop dp-${bent(s,i)?'bend':s.kind} ${s.side?'dp-ripple ':''}${i===next&&ways.includes(k)?'dp-can':i===next&&cars.includes(k)?'dp-car':i<=n.at?k===been(i)?'dp-been':'dp-past':''}" data-stop="${i}:${k}" style="left:${x(i,k)}%;top:${y(i)}%" aria-label="${known(s,i)[0]}, stop ${i + 1} of ${H}${i===next&&ways.includes(k)?', you can go here next':i===next&&cars.includes(k)?', by cable car':i<=n.at?k===been(i)?', you were here':', behind you':''}${s.bleeding?', bleeding':''}${s.side?', ripples by it':''}" aria-pressed="false">${bent(s,i)?'<b aria-hidden="true">?</b>':pic(s.kind==='boss'&&tale?'tough':s.kind)}${s.side?'<s></s><s></s>':''}${s.bleeding?'<u></u>':''}</button>`;
+const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at<0?'The way down':next===H - 1?'The last stop':'Which way?'}</h2>${sky?`<p class="dp-sky">${esc(sky)}</p>`:''}${gave||''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art?`<img src="${art}" alt="">`:''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st,i)=>st.map((s,k)=>stop(s,i,k))).join('')}</div></div>
+<div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere','Go')}${onPolish?plain('freePol','Polish an instrument, on the house'):''}${onTrim?plain('trim','Leave one at home with Theo'):''}${onStalls?plain('stalls','Try a stall'):''}</div>`,'The way down');if(onStalls)page.$('stalls').onclick=onStalls;if(onTrim)page.$('trim').onclick=onTrim;if(onPolish)page.$('freePol').onclick=onPolish;
+function show(i,k){
+const s=stops[i][k],can=i===next&&ways.includes(k),car=i===next&&cars.includes(k),[name,says]=known(s,i);pickAt=can||car?k:null;p.querySelectorAll('.dp-stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop===`${i}:${k}`));
+page.$('stopSays').innerHTML=`<b>${esc(s.kind==='boss'?boss:name)}</b> ${s.who&&s.kind!=='boss'&&!bent(s,i)?`Amara saw ${esc(names(s.who))}.`:esc(says)}${s.bleeding?' It’s bleeding here: clear it, and it heals into flowers.':''}${s.side?RIPPLES:''}${car?CAR:''}`;const b=page.$('goThere');b.disabled=!can&&!car;b.textContent=can?YOUR[s.kind]:car?'Take the cable car':i<=n.at?'You’re past that':'Not from here';
 }
-each(p,'stop',v=>show(...v.split(':').map(Number)));page.$('goThere').onclick=()=>pickAt !== null && onGo(pickAt);show(next,ways[0]);
-return {step(d) {const at=Math.max(0,all.indexOf(pickAt));const k=all[(at + d + all.length) % all.length];show(next,k);p.querySelector(`[data-stop="${next}:${k}"]`).focus({preventScroll:true});}};
+each(p,'stop',v=>show(...v.split(':').map(Number)));page.$('goThere').onclick=()=>pickAt!==null&&onGo(pickAt);show(next,ways[0]);
+return{step(d){const at=Math.max(0,all.indexOf(pickAt));const k=all[(at + d + all.length)% all.length];show(next,k);p.querySelector(`[data-stop="${next}:${k}"]`).focus({preventScroll:true});}};
 }
-function pick(page,n,{text,title,onTake,onReroll}) {
+function pick(page,n,{text,title,onTake,onReroll}){
 const p=page.sheet(`<div class="dp-body"><h2>${title}</h2>${lesson(text)}${list(n.offer.map((o,k)=>row({at:`data-take="${k}"`,art:o.id,name:def(o).name,text:say(o.id,o.up),side:energy(def(o).cost),cls:'dp-' + def(o).family})))}${gloss(n.offer.map(o=>say(o.id,o.up)))}</div>
-${foot(n.rolls > 0 ? plain('reroll',`See ${n.offer.length === 5 ? 'five' :'three'} others (${n.rolls} left)`) :'',plain('skip','Leave them all'))}`,title);
-each(p,'take',k=>onTake(+k));page.$('skip').onclick=()=>onTake(null);if (n.rolls > 0) page.$('reroll').onclick=onReroll;
+${foot(n.rolls>0?plain('reroll',`See ${n.offer.length===5?'five':'three'} others (${n.rolls} left)`):'',plain('skip','Leave them all'))}`,title);
+each(p,'take',k=>onTake(+k));page.$('skip').onclick=()=>onTake(null);if(n.rolls>0)page.$('reroll').onclick=onReroll;
 }
-function charm(page,n,{text,onTake}) {
-const p=page.sheet(`<div class="dp-body"><h2>${n.offer.length > 1 ? 'Pick a charm' :'A charm'}</h2>${lesson(text)}${list(n.offer.map((id,k)=>row({at:`data-take="${k}"`,art:id,name:CHARMS[id].name,text:CHARMS[id].text,side:CHARMS[id].rare ? '<div class="dp-rare">Rare</div>' :''})))}${gloss(n.offer.map(id=>CHARMS[id].text))}</div>${foot(plain('skip','Leave it'))}`,'Pick a charm');
+function charm(page,n,{text,onTake}){
+const p=page.sheet(`<div class="dp-body"><h2>${n.offer.length>1?'Pick a charm':'A charm'}</h2>${lesson(text)}${list(n.offer.map((id,k)=>row({at:`data-take="${k}"`,art:id,name:CHARMS[id].name,text:CHARMS[id].text,side:CHARMS[id].rare?'<div class="dp-rare">Rare</div>':''})))}${gloss(n.offer.map(id=>CHARMS[id].text))}</div>${foot(plain('skip','Leave it'))}`,'Pick a charm');
 each(p,'take',k=>onTake(+k));page.$('skip').onclick=()=>onTake(null);
 }
-function kinds(bag) {const m=new Map();bag.forEach(c=>{const k=c.id + (c.up ? '+' :'');if (m.has(k)) m.get(k).n++;else m.set(k,{c,n:1});});const f=['scaling','handpiece','medicine','prevention','restoration'];return [...m.values()].sort((a,b)=>f.indexOf(def(a.c).family) - f.indexOf(def(b.c).family) || (a.c.id < b.c.id ? -1 :1));}
-function choose(page,n,{title,line,act,better,back,onTake,onBack}) {
-const from=kinds(n.bag.filter(c=>!better || !c.up));let at=null;
-const p=page.sheet(`<div class="dp-body"><h2>${esc(title)}</h2>${lead(esc(line))}<div class="dp-bag" role="group" aria-label="Your instruments">${from.map(({c,n},i)=>`<button type="button" class="dp-slot dp-${def(c).family}" data-slot="${i}" aria-pressed="false" aria-label="${esc(def(c).name)}${n > 1 ? `, ${n} of them` :''}"><div class="dp-pic">${pic(c.id)}</div>${n > 1 ? `<u>×${n}</u>` :''}<span>${esc(def(c).name)}</span></button>`).join('')}</div></div>
-<div class="dp-foot"><p class="dp-about" id="dp-slotSays" aria-live="polite">Tap one to see it.</p>${go('slotGo',esc(act),'disabled')}${back ? plain('slotBack',esc(back)) :''}</div>`,title);
-each(p,'slot',i=>{const c=from[i].c;at=c.u;p.querySelectorAll('.dp-slot').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot === i));const d=DEF[c.id];
-page.$('slotSays').innerHTML=better ? `<b>${esc(d[1].name)}</b> ${esc(say(c.id,1))}${d[1].cost !== d[0].cost ? ` Costs ${d[1].cost}, not ${d[0].cost}.` :''}` :`<b>${esc(def(c).name)}</b> ${esc(say(c.id,c.up))}`;page.$('slotGo').disabled=false;});
-page.$('slotGo').onclick=()=>at !== null && onTake(at);if (back) page.$('slotBack').onclick=onBack;
+function kinds(bag){const m=new Map();bag.forEach(c=>{const k=c.id +(c.up?'+':'');if(m.has(k))m.get(k).n++;else m.set(k,{c,n:1});});const f=['scaling','handpiece','medicine','prevention','restoration'];return[...m.values()].sort((a,b)=>f.indexOf(def(a.c).family)- f.indexOf(def(b.c).family)||(a.c.id<b.c.id?-1:1));}
+function choose(page,n,{title,line,act,better,back,onTake,onBack}){
+const from=kinds(n.bag.filter(c=>!better||!c.up));let at=null;
+const p=page.sheet(`<div class="dp-body"><h2>${esc(title)}</h2>${lead(esc(line))}<div class="dp-bag" role="group" aria-label="Your instruments">${from.map(({c,n},i)=>`<button type="button" class="dp-slot dp-${def(c).family}" data-slot="${i}" aria-pressed="false" aria-label="${esc(def(c).name)}${n>1?`, ${n} of them`:''}"><div class="dp-pic">${pic(c.id)}</div>${n>1?`<u>×${n}</u>`:''}<span>${esc(def(c).name)}</span></button>`).join('')}</div></div>
+<div class="dp-foot"><p class="dp-about" id="dp-slotSays" aria-live="polite">Pick one to see it.</p>${go('slotGo',esc(act),'disabled')}${back?plain('slotBack',esc(back)):''}</div>`,title);
+each(p,'slot',i=>{const c=from[i].c;at=c.u;p.querySelectorAll('.dp-slot').forEach(b=>b.setAttribute('aria-pressed',b.dataset.slot===i));const d=DEF[c.id];
+page.$('slotSays').innerHTML=better?`<b>${esc(d[1].name)}</b> ${esc(say(c.id,1))}${d[1].cost!==d[0].cost?` Costs ${d[1].cost}, not ${d[0].cost}.`:''}`:`<b>${esc(def(c).name)}</b> ${esc(say(c.id,c.up))}`;page.$('slotGo').disabled=false;});
+page.$('slotGo').onclick=()=>at!==null&&onTake(at);if(back)page.$('slotBack').onclick=onBack;
 }
-function camp(page,n,{text,heal,pal,onRest,onPolish,onClean,onTalk}) {
-const able=n.bag.some(c=>!c.up),p=page.sheet(`<div class="dp-body"><h2>The Lamplighter’s camp</h2>${text ? lesson(text) :lead('There’s soup, and room by the fire.')}${list([
-row({at:'data-camp="rest"',art:'mittens',name:'Sleep',text:heal ? `Heal ${heal}. ${health(n)}` :'Timmy is at full health already.'}),
-row({at:'data-camp="polish"',art:'polisher',name:'Polish an instrument',text:able ? 'Make one better for the rest of tonight.' :'Every one is as good as it gets.',off:!able}),
-...(pal ? [`<button type="button" class="dp-big" data-camp="talk"><div class="dp-pic dp-pal"><img src="${pal.face}" alt=""></div><div><b>Sit with ${esc(pal.name)}</b><span>${pal.text}</span></div></button>`] :[]),
-...(n.free && n.bag.length > 5 ? [row({at:'data-camp="clean"',art:'lunchbox',name:'Spring cleaning',text:'Leave one instrument here for free. You can still sleep or polish.'})] :[])])}</div>`,'Camp');
+function camp(page,n,{text,heal,pal,onRest,onPolish,onClean,onTalk}){
+const able=n.bag.some(c=>!c.up),p=page.sheet(`<div class="dp-body"><h2>The Lamplighter’s camp</h2>${text?lesson(text):lead('There’s soup, and room by the fire.')}${list([
+row({at:'data-camp="rest"',art:'mittens',name:'Sleep',text:heal?`Heal ${heal}. ${health(n)}`:'Timmy is at full health already.'}),
+row({at:'data-camp="polish"',art:'polisher',name:'Polish an instrument',text:able?'Make one better for the rest of tonight.':'Every one is as good as it gets.',off:!able}),
+...(pal?[`<button type="button" class="dp-big" data-camp="talk"><div class="dp-pic dp-pal"><img src="${pal.face}" alt=""></div><div><b>Sit with ${esc(pal.name)}</b><span>${pal.text}</span></div></button>`]:[]),
+...(n.free&&n.bag.length>5?[row({at:'data-camp="clean"',art:'lunchbox',name:'Spring cleaning',text:'Leave one instrument here for free. You can still sleep or polish.'})]:[])])}</div>`,'Camp');
 each(p,'camp',k=>({rest:onRest,polish:onPolish,clean:onClean,talk:onTalk})[k]());
 }
-function peddler(page,n,{text,money,onBuy,onSell,onLeave}) {
-const s=n.shop,shut=s.gone || n.bag.length <= 5,p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>The peddler</h2><strong aria-label="$${money} tonight">$${money}</strong></div>${text ? lesson(text) :lead(money < 30 ? 'Come back when tonight has paid a little more.' :'Everything on the shell is for sale.')}${list([
-...s.goods.map((g,k)=>{const d=g.what === 'charm' ? {name:CHARMS[g.id].name,text:CHARMS[g.id].text} :{name:def(g).name,text:`${say(g.id,g.up)} Costs ${def(g).cost} energy.`};return row({at:`data-buy="${k}"`,art:g.id,...d,side:g.sold ? '<div class="dp-price">Yours</div>' :price(g.price),cls:g.sold ? 'dp-built' :g.price > money ? 'dp-poor' :g.what === 'charm' ? '' :'dp-' + def(g).family,off:g.sold || g.price > money});}),
-row({at:'data-sell',art:'lunchbox',name:'Take one off my hands',text:s.gone ? 'Done. The snail has it now.' :n.bag.length <= 5 ? 'You need every one you have.' :'Leave one instrument behind, so the good ones turn up more often.',side:s.gone ? '' :price(s.remove),cls:s.gone ? 'dp-built' :s.remove > money || shut ? 'dp-poor' :'',off:shut || s.remove > money})])}</div>${foot(go('leaveShop','Carry on down'))}`,'The peddler');
+function peddler(page,n,{text,money,onBuy,onSell,onLeave}){
+const s=n.shop,shut=s.gone||n.bag.length<=5,p=page.sheet(`<div class="dp-body"><div class="dp-money"><h2>The peddler</h2><strong aria-label="$${money} tonight">$${money}</strong></div>${text?lesson(text):lead(money<Math.min(s.remove,...s.goods.map(g=>g.price))?'Nothing here for what tonight has paid so far. Looking is free.':'Everything on the shell is for sale.')}${list([
+...s.goods.map((g,k)=>{const d=g.what==='charm'?{name:CHARMS[g.id].name,text:CHARMS[g.id].text}:{name:def(g).name,text:`${say(g.id,g.up)} Costs ${def(g).cost} energy.`};return row({at:`data-buy="${k}"`,art:g.id,...d,side:g.sold?'<div class="dp-price">Yours</div>':price(g.price),cls:g.sold?'dp-built':g.price>money?'dp-poor':g.what==='charm'?'':'dp-' + def(g).family,off:g.sold||g.price>money});}),
+row({at:'data-sell',art:'lunchbox',name:'Take one off my hands',text:s.gone?'Done. The snail has it now.':n.bag.length<=5?'You need every one you have.':'Leave one instrument behind, so the good ones turn up more often.',side:s.gone?'':price(s.remove),cls:s.gone?'dp-built':s.remove>money||shut?'dp-poor':'',off:shut||s.remove>money})])}</div>${foot(go('leaveShop','Carry on down'))}`,'The peddler');
 each(p,'buy',k=>onBuy(+k));p.querySelector('[data-sell]').onclick=onSell;page.$('leaveShop').onclick=onLeave;
 }
-function encounter(page,n,{onMeet,onLeave}) {
-const s=scene(n.meeting.scene),p=page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id,k)=>{const t={...TRADES[id],...s.as[id]},can=nights.fair(n,id);return row({at:`data-meet="${k}"`,art:t.pic,name:t.name,text:can ? t.text :t.text + ' You can’t spare that right now.',cls:can ? '' :'dp-poor',off:!can});}))}</div>${foot(plain('walkOn','Wave and walk on'))}`,'Someone to meet');
+function encounter(page,n,{onMeet,onLeave}){
+const s=scene(n.meeting.scene),p=page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id,k)=>{const t={...TRADES[id],...s.as[id]},can=nights.fair(n,id);return row({at:`data-meet="${k}"`,art:t.pic,name:t.name,text:t.text +(!can?' You can’t spare that right now.':id==='rest'&&n.hp>=n.max?' Timmy’s at full health already.':''),cls:can?'':'dp-poor',off:!can});}))}</div>${foot(plain('walkOn','Wave and walk on'))}`,'Someone to meet');
 each(p,'meet',k=>onMeet(+k));page.$('walkOn').onclick=onLeave;
 }
-function talk(page,{name,lines,face,still,onLine,onDone}) {
-let at=-1,turn=0;const one=who=>typeof name === 'string' ? name :name[who],p=page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk','Skip')}${go('more','Go on')}</div>`,one(lines[0][0])),pic=document.createElement('img');pic.className='dp-face2';pic.alt='';p.prepend(pic);
-function next() {
-if (++at >= lines.length) return onDone();const [who,kind,words]=lines[at],mine=who && who !== 'you',n=++turn;onLine(at);
-page.$('who').textContent=mine ? one(who) :who ? 'You' :'';page.$('who').hidden=!who;page.$('says').textContent=words;page.$('says').classList.toggle('dp-told',!who);if (at === lines.length - 1) {page.$('more').textContent='Carry on';page.$('skipTalk').hidden=true;}
-pic.src=face(kind,false);if (mine && !still) for (let i=1,k=Math.min(16,4 + words.length / 9);i <= k;i++) setTimeout(()=>{if (n === turn && pic.isConnected) pic.src=face(kind,i < k - 1 && i % 2 === 1);},i * 135);
+function talk(page,{name,lines,face,still,onLine,onDone}){
+let at=-1,turn=0;const one=who=>typeof name==='string'?name:name[who],p=page.sheet(`<div class="dp-body dp-talk"><b class="dp-who" id="dp-who"></b><p id="dp-says" aria-live="polite"></p></div><div class="dp-foot dp-two">${plain('skipTalk','Skip')}${go('more','Go on')}</div>`,one(lines[0][0])),pic=document.createElement('img');pic.className='dp-face2';pic.alt='';p.prepend(pic);
+function next(){
+if(++at>=lines.length)return onDone();const[who,kind,words]=lines[at],mine=who&&who!=='you',n=++turn;onLine(at);
+page.$('who').textContent=mine?one(who):who?'You':'';page.$('who').hidden=!who;page.$('says').textContent=words;page.$('says').classList.toggle('dp-told',!who);if(at===lines.length - 1){page.$('more').textContent='Carry on';page.$('skipTalk').hidden=true;}
+pic.src=face(kind,false);if(mine&&!still)for(let i=1,k=Math.min(16,4 + words.length / 9);i<=k;i++)setTimeout(()=>{if(n===turn&&pic.isConnected)pic.src=face(kind,i<k - 1&&i % 2===1);},i*135);
 }
 page.$('more').onclick=next;page.$('skipTalk').onclick=onDone;next();page.layout();
 }
-function pay(page,sound,{e,n,missed,to,at,onDone,onKeep}) {
+function pay(page,sound,{e,n,missed,to,at,still,onDone,onKeep}){
 const cues=missed.filter(q=>q.cue).slice(0,6),more=[];
-if (e.tool) more.push(row({at:'data-found',art:e.tool,name:DEF[e.tool][0].name,text:`${say(e.tool)} It can turn up from tomorrow night.`,side:'<div class="dp-rare">New</div>',cls:'dp-show',off:true}));
-for (const k of e.kept || []) more.push(`<div class="dp-big dp-show"><div class="dp-pic">${e.pic ? e.pic(k) :''}</div><div><b>${esc(THINGS[k].name)}</b><span>To keep. It’s up in your practice, and you can move it anywhere.</span></div><div class="dp-rare">Yours</div></div>`);
-const friends=e.friends.map(id=>GERM.of(id).name),story=e.story === 3 ? `${at.where} is clear. ${at.clear}` :e.story ? `${at.where}: ${e.story} of 3 paths clear.` :'';
-const keep=e.won && n.offer || [],p=page.sheet(`<div class="dp-body"><h2>${e.won ? at.better || 'The gums feel better' :'Timmy needs a nap'}</h2>${lead(e.won ? `${n.right} of ${count(n.asked,'question')} right, and home with ${n.hp} health.${story ? ' ' + story :''}` :`${n.right} of ${count(n.asked,'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
-<div class="dp-pay">${e.pay.lines.map(l=>`<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' :''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
-${friends.length ? `<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>` :''}${e.grew || ''}${more.length ? list(more) :''}
-${keep.length ? `<h3 id="dp-keepH">${keep.length > 1 ? 'Keep one charm for the next night' :'Kept for the next night'}</h3><div class="dp-cards3" role="group" aria-labelledby="dp-keepH">${keep.map((id,i)=>row({at:`data-keep="${id}"`,art:id,name:CHARMS[id].name,text:CHARMS[id].text,more:`aria-pressed="${!i}"`})).join('')}</div>` :''}
-${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q=>`<p>${esc(q.cue)}</p>`).join('')}</div>` :''}</div>${foot(go('on',esc(to)))}`,e.won ? 'Pocket cleared' :'The end of the night');
-page.$('on').onclick=onDone;each(p,'keep',id=>{onKeep(id);p.querySelectorAll('[data-keep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.keep === id));});
-const el=page.$('sum');let k=0;sound.play('pay');
-(function tick() {if (!el.isConnected) return;const f=Math.min(1,++k / 16);el.textContent='$' + Math.round(e.pay.total * f);if (k % 2) sound.play('coin',k >> 1);if (f < 1) setTimeout(tick,45);})();
+if(e.tool)more.push(row({at:'data-found',art:e.tool,name:DEF[e.tool][0].name,text:`${say(e.tool)} It can turn up from tomorrow night.`,side:'<div class="dp-rare">New</div>',cls:'dp-show',off:true}));
+for(const k of e.kept||[])more.push(`<div class="dp-big dp-show"><div class="dp-pic">${e.pic?e.pic(k):''}</div><div><b>${esc(THINGS[k].name)}</b><span>To keep. It’s up in your practice, and you can move it anywhere.</span></div><div class="dp-rare">Yours</div></div>`);
+const friends=e.friends.map(id=>GERM.of(id).name),story=e.story===3?`${at.where} is clear. ${at.clear}`:e.story?`${at.where}: ${e.story} of 3 paths clear.`:'';
+const keep=e.won&&n.offer||[],p=page.sheet(`<div class="dp-body"><h2>${e.won?at.better||'The gums feel better':'Timmy needs a nap'}</h2>${lead(e.won?`${n.right} of ${count(n.asked,'question')} right, and home with ${n.hp} health.${story?' ' + story:''}`:`${n.right} of ${count(n.asked,'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
+<div class="dp-pay">${e.pay.lines.map(l=>`<div><span>${esc(l[0])}</span><span>${l[1]<0?'−':''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
+${friends.length?`<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>`:''}${e.grew||''}${more.length?list(more):''}
+${keep.length?`<h3 id="dp-keepH">${keep.length>1?'Keep one charm for the next night':'Kept for the next night'}</h3><div class="dp-cards3" role="group" aria-labelledby="dp-keepH">${keep.map((id,i)=>row({at:`data-keep="${id}"`,art:id,name:CHARMS[id].name,text:CHARMS[id].text,more:`aria-pressed="${!i}"`})).join('')}</div>`:''}
+${cues.length?`<div class="dp-miss"><b>Worth remembering</b>${cues.map(q=>`<p>${esc(q.cue)}</p>`).join('')}</div>`:''}</div>${foot(go('on',esc(to)))}`,e.won?'Pocket cleared':'The end of the night');
+page.$('on').onclick=onDone;each(p,'keep',id=>{onKeep(id);p.querySelectorAll('[data-keep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.keep===id));});
+const el=page.$('sum');let k=still?15:0;sound.play('pay');
+(function tick(){if(!el.isConnected)return;const f=Math.min(1,++k / 16);el.textContent='$' + Math.round(e.pay.total*f);if(k % 2)sound.play('coin',k >> 1);if(f<1)setTimeout(tick,45);})();
 }
-const bag=(n,number,money,along='',refsHTML,words)=>`<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood ? `<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}</p>` :''}
-${along}${n.charms.length ? `<h3>Charms</h3><ul class="dp-lines">${n.charms.map(id=>`<li>${pic(id)}<div><b>${esc(CHARMS[id].name)}</b> ${esc(CHARMS[id].text)}</div></li>`).join('')}</ul>` :''}
-<h3>${count(n.bag.length,'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({c,n})=>`<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n > 1 ? ` ×${n}` :''}</b> ${esc(say(c.id,c.up))} <i>Costs ${def(c).cost}.</i>${back(c.id,refsHTML,words)}</div></li>`).join('')}</ul>`;
-function about(f) {
-const g=GERM.of(f.id),habit=g.habit || GERM.of(g.of).habit,moves=f.moves || g.moves;
-return `<h2 id="dp-aboutH">${esc(f.name)}</h2>${g.latin && f.name !== 'Gingivalis' ? `<p class="dp-latin"><i>${esc(g.latin)}</i></p>` :''}<p class="dp-lead">${esc(habit)}</p><h3>Its moves, in order</h3><ol class="dp-moves">${moves.map((m,i)=>`<li class="${i === f.move % moves.length ? 'dp-next' :''}">${esc(m.name)}</li>`).join('')}</ol>`;
+const bag=(n,number,money,along='',refsHTML,words)=>`<h2 id="dp-bagH">Your bag</h2><p class="dp-lead">Night ${number}, ${esc(KITS[n.kit].name.toLowerCase())}’s kit. ${esc(KITS[n.kit].text)} You’ve earned $${money} tonight.</p>${n.mood?`<p class="dp-lead"><b>${esc(MOODS[n.mood].name)}.</b> ${esc(MOODS[n.mood].text)}${n.family?` Tonight it’s ${FAMILIES[n.family].toLowerCase()}.`:''}</p>`:''}
+${along}${n.charms.length?`<h3>Charms</h3><ul class="dp-lines">${n.charms.map(id=>`<li>${pic(id)}<div><b>${esc(CHARMS[id].name)}</b> ${esc(CHARMS[id].text)}</div></li>`).join('')}</ul>`:''}
+<h3>${count(n.bag.length,'instrument')}</h3><ul class="dp-lines">${kinds(n.bag).map(({c,n})=>`<li>${pic(c.id)}<div><b>${esc(def(c).name)}${n>1?` ×${n}`:''}</b> ${esc(say(c.id,c.up))} <i>${FAMILIES[def(c).family]}, costs ${def(c).cost}.</i>${back(c.id,refsHTML,words)}</div></li>`).join('')}</ul>`;
+function about(f,sees){
+const g=GERM.of(f.id),habit=g.habit||GERM.of(g.of).habit,moves=f.moves||g.moves;
+return `<h2 id="dp-aboutH">${esc(f.name)}</h2>${g.latin&&f.name!=='Gingivalis'?`<p class="dp-latin"><i>${esc(g.latin)}</i></p>`:''}<p class="dp-lead">${esc(habit)}</p><h3>Its moves, in order</h3><ol class="dp-moves">${moves.map((m,i)=>`<li class="${sees&&i===f.move % moves.length?'dp-next':''}">${esc(m.name)}</li>`).join('')}</ol>`;
 }
-function waiting(page,people,{onCall,onCarry,onMore,onBack,onPaper}) {
-const someone=({at,g,text,side='',cls=''})=>`<button type="button" class="dp-big dp-someone ${cls}" ${at}><div class="dp-pic dp-room">${g.face('sore') ? `<img src="${g.face('sore')}" alt="">` :''}</div><div><b>${esc(g.name)}, ${g.age}</b><span>${esc(text)}</span></div>${side}</button>`;
+function waiting(page,people,{onCall,onCarry,onMore,onBack,onPaper}){
+const someone=({at,g,text,side='',cls=''})=>`<button type="button" class="dp-big dp-someone ${cls}" ${at}><div class="dp-pic dp-room">${g.face('sore')?`<img src="${g.face('sore')}" alt="">`:''}</div><div><b>${esc(g.name)}, ${g.age}</b><span>${esc(text)}</span></div>${side}</button>`;
 const on=people.chair,wait=people.waiting;
-const sofa=wait.length ? list(wait.map(g=>someone({at:`data-call="${esc(g.id)}" ${on ? 'disabled' :''}`,g,text:g.says,side:`<div class="dp-n"><b>${g.n}</b>${g.n > 1 ? 'questions' :'question'}</div>`})))
-:`<p class="dp-lead">You’ve seen everyone who was waiting. More come tomorrow.</p>${people.more ? `<div class="dp-foot dp-inline">${plain('another','See who else could come in today')}</div>` :''}`;
-const p=page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({at:'data-carry',g:on,text:on.text,cls:'dp-built'})])}` :''}${on && !wait.length ? '' :`<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper','Read The Harbor Molar')}</div></div>${foot(plain('toPrac','Back to the practice'))}`,'The waiting room');
-each(p,'call',onCall);if (on) p.querySelector('[data-carry]').onclick=onCarry;if (page.$('another')) page.$('another').onclick=onMore;page.$('paper').onclick=onPaper;page.$('toPrac').onclick=onBack;
+const sofa=wait.length?list(wait.map(g=>someone({at:`data-call="${esc(g.id)}" ${on?'disabled':''}`,g,text:g.says,side:`<div class="dp-n"><b>${g.n}</b>${g.n>1?'questions':'question'}</div>`})))
+:`<p class="dp-lead">You’ve seen everyone who was waiting. More come tomorrow.</p>${people.more?`<div class="dp-foot dp-inline">${plain('another','See who else could come in today')}</div>`:''}`;
+const p=page.sheet(`<div class="dp-body">${on?`<h2>In the chair</h2>${list([someone({at:'data-carry',g:on,text:on.text,cls:'dp-built'})])}`:''}${on&&!wait.length?'':`<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper','Read The Harbor Molar')}</div></div>${foot(plain('toPrac','Back to the practice'))}`,'The waiting room');
+each(p,'call',onCall);if(on)p.querySelector('[data-carry]').onclick=onCarry;if(page.$('another'))page.$('another').onclick=onMore;page.$('paper').onclick=onPaper;page.$('toPrac').onclick=onBack;
 }
 module.exports={tonight,resume,talk,map,pick,charm,choose,camp,peddler,encounter,pay,bag,about,waiting,foot,plain,lesson,twice,each,lead,list,price};
 });
 def("learn/notes.js",function(module,require){
 'use strict';
 const plain=h=>h.replace(/<[^>]*>/g,'').replace(/\s+/g,' ').trim();
-function sections(html) {
-return [...String(html || '').matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)].map(([,at,body],i)=>{
-const id=(/\bid="([^"]+)"/.exec(at) || [])[1] || 's' + i,title=(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body) || ['',''])[1];
+function sections(html){
+return[...String(html||'').matchAll(/<section\b([^>]*)>([\s\S]*?)<\/section>/g)].map(([,at,body],i)=>{
+const id=(/\bid="([^"]+)"/.exec(at)||[])[1]||'s' + i,title=(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body)||['',''])[1];
 const text=body.replace(/<h2[^>]*>[\s\S]*?<\/h2>/,'').replace(/<footer\b[\s\S]*?<\/footer>/g,'').replace(/<span class="ref"[^>]*>[\s\S]*?<\/span>/g,'').replace(/<\/?a\b[^>]*>/g,'').replace(/\sid="[^"]*"/g,'');
-return {id,title:plain(title),html:text.trim(),minutes:Math.max(1,Math.round(plain(text).split(' ').length / 220))};
-}).filter(s=>s.title && s.html);
+return{id,title:plain(title),html:text.trim(),minutes:Math.max(1,Math.round(plain(text).split(' ').length / 220))};
+}).filter(s=>s.title&&s.html);
 }
-const shelves=(readings,near)=>{const all=Object.keys(readings || {}).filter(u=>/<section\b/.test(readings[u]));return [...near.filter(u=>all.includes(u)).map(id=>({id,near:true})),...all.filter(u=>!near.includes(u)).map(id=>({id,near:false}))];};
-const forNight=(read,night)=>read && read.night === night && Array.isArray(read.units) ? read :null;
-function done(read,{night,unit,section,most}) {
-const r=forNight(read,night) || {night,units:[],at:[]};if (r.units.includes(unit) || r.units.length >= most) return null;
-return {night,units:[...r.units,unit],at:[...(r.at || []),unit + '/' + section]};
+const shelves=(readings,near)=>{const all=Object.keys(readings||{}).filter(u=>/<section\b/.test(readings[u]));return[...near.filter(u=>all.includes(u)).map(id=>({id,near:true})),...all.filter(u=>!near.includes(u)).map(id=>({id,near:false}))];};
+const forNight=(read,night)=>read&&read.night===night&&Array.isArray(read.units)?read:null;
+function done(read,{night,unit,section,most}){
+const r=forNight(read,night)||{night,units:[],at:[]};if(r.units.includes(unit)||r.units.length>=most)return null;
+return{night,units:[...r.units,unit],at:[...(r.at||[]),unit + '/' + section]};
 }
-const worth=({pay,most,read})=>read.length >= most ? `You’re ready for tonight: right answers in ${read.join(' and ')} pay $${pay} more.`
-:read.length ? `Right answers in ${read.join(' and ')} pay $${pay} more tonight. One more unit can, too.` :`Read a section before a night, and right answers from its unit pay $${pay} more.`;
+const worth=({pay,most,read})=>read.length>=most?`You’re ready for tonight: right answers in ${read.join(' and ')} pay $${pay} more.`
+:read.length?`Right answers in ${read.join(' and ')} pay $${pay} more tonight. One more unit can, too.`:`Read a section before a night, and right answers from its unit pay $${pay} more.`;
 module.exports={sections,shelves,forNight,done,worth};
 });
 def("rules/talk.js",function(module,require){
 'use strict';
-const {REGULARS,STAFF,AFTER}=require("data/town.js"),GERM=require("data/germs.js"),M=require("rules/memory.js"),DAY=864e5,LATELY=2 * DAY,STEPS=[1,3,5,10,25,50,100];
+const{REGULARS,STAFF,AFTER}=require("data/town.js"),GERM=require("data/germs.js"),M=require("rules/memory.js"),DAY=864e5,LATELY=2*DAY,STEPS=[1,3,5,10,25,50,100];
 const TELLS={gumwood:'told',enamel:'dot',canals:'juno',bridgeworks:'gus',papilla:'fern',echo:'quill',redline:'nell',fair:'pip'};
-function facts(save,sky,who=[],now=Date.now()) {
-const t=new Set(),on=(k,x)=>{if (x) t.add(k);},best=save.data.best,eve=save.eve,near=eve && now - eve.at < LATELY && now >= eve.at - DAY ? eve :null,any=p=>Object.keys(best).some(k=>k.startsWith(p) && best[k] > 0);
-if (sky) {t.add(sky.s.name);t.add(sky.part);for (const k of ['snow','rain','fog']) on(k,sky.wet[k] > .35);}
-if (near) {t.add(near.won ? 'won' :'lost');t.add('at:' + (near.r || 'gumwood'));on('again',near.again);on('made',near.friends && near.friends.length);on('bloom',near.bloom);}
-const since=best.home4 ? M.ago(best.home4,now) :null;for (let i=1;i < 6;i++) on('weeks:' + i,since !== null && since >= i * 7);on('short',since !== null && Object.keys(TELLS).some(r=>!best['wrap:' + r]));
-const run=near && near.won ? near.run || 0 :0;
-for (const r in TELLS) for (const k of [1,2,3]) on(TELLS[r] + k,best[`told:${r}:${k}:after`]);
-for (const k in best) if (k.startsWith('f:')) for (let i=1;i <= best[k] / 1e5;i++) t.add(`${k}:${i}`);
-on('across',!best.home1 && Object.keys(TELLS).every(r=>best[`told:${r}:3:after`]));
+function facts(save,sky,who=[],now=Date.now()){
+const t=new Set(),on=(k,x)=>{if(x)t.add(k);},best=save.data.best,eve=save.eve,near=eve&&now - eve.at<LATELY&&now>=eve.at - DAY?eve:null,any=p=>Object.keys(best).some(k=>k.startsWith(p)&&best[k]>0);
+if(sky){t.add(sky.s.name);t.add(sky.part);for(const k of['snow','rain','fog'])on(k,sky.wet[k]>.35);}
+if(near){t.add(near.won?'won':'lost');t.add('at:' +(near.r||'gumwood'));on('again',near.again);on('made',near.friends&&near.friends.length);on('bloom',near.bloom);}
+const since=best.home4?M.ago(best.home4,now):null;for(let i=1;i<6;i++)on('weeks:' + i,since!==null&&since>=i*7);on('short',since!==null&&Object.keys(TELLS).some(r=>!best['wrap:' + r]));
+const run=near&&near.won?near.run||0:0;
+for(const r in TELLS)for(const k of[1,2,3])on(TELLS[r]+ k,best[`told:${r}:${k}:after`]);
+for(const k in best)if(k.startsWith('f:'))for(let i=1;i<=best[k]/ 1e5;i++)t.add(`${k}:${i}`);
+on('across',!best.home1&&Object.keys(TELLS).every(r=>best[`told:${r}:3:after`]));
 on('friends',any('friend:'));on('gifts',any('thanks:'));on('cases',save.cases);on('decor',Object.keys(save.goods).length);on('pets',save.pets);
-for (const k in best) {const d=M.ago(best[k],now);if (d === null) continue;const w=k.replace(/^told:(\w+):(\d):after$/,(m,r,n)=>(TELLS[r] || r) + n);t.add(w);on('old:' + w,d >= 7);if (k.startsWith('beat:')) on('got:' + k.slice(5),best['lost:' + k.slice(5)] >= best[k]);}
-const many={run,wins:save.wins,nights:save.fights,cases:save.cases,pets:save.pets,climb:best.climb,flowers:best['flowers:gumwood'],gifts:0};for (const k in best) {if (k.startsWith('friend:')) many[k]=best[k];if (k.startsWith('thanks:')) {many.gifts += best[k];on('gave:' + k.slice(7),best[k]);}}
-for (const k in many) for (const n of STEPS) on(k + ':' + n,many[k] >= n);
-on('first',save.first);on('old:first',save.first && now - save.since >= 7 * DAY);const away=save.away;if (away && now - away.at < LATELY) {t.add('away');on('away:30',away.v >= 30);}
-for (const k in save.things) {const v=save.things[k].v;if (typeof v === 'string' && v) t.add(`put:${k.split(':')[0]}:${v.split(' ')[0]}`);}
-for (const r in save.levels) t.add('room:' + r);for (const id of save.staff) t.add('staff:' + id);for (const id of who) t.add('in:' + id);return t;
+for(const k in best){const d=M.ago(best[k],now);if(d===null)continue;const w=k.replace(/^told:(\w+):(\d):after$/,(m,r,n)=>(TELLS[r]||r)+ n);t.add(w);on('old:' + w,d>=7);if(k.startsWith('beat:'))on('got:' + k.slice(5),best['lost:' + k.slice(5)]>=best[k]);}
+const many={run,wins:save.wins,nights:save.fights,cases:save.cases,pets:save.pets,climb:best.climb,flowers:best['flowers:gumwood'],gifts:0};for(const k in best){if(k.startsWith('friend:'))many[k]=best[k];if(k.startsWith('thanks:')){many.gifts += best[k];on('gave:' + k.slice(7),best[k]);}}
+for(const k in many)for(const n of STEPS)on(k + ':' + n,many[k]>=n);
+on('first',save.first);on('old:first',save.first&&now - save.since>=7*DAY);const away=save.away;if(away&&now - away.at<LATELY){t.add('away');on('away:30',away.v>=30);}
+for(const k in save.things){const v=save.things[k].v;if(typeof v==='string'&&v)t.add(`put:${k.split(':')[0]}:${v.split(' ')[0]}`);}
+for(const r in save.levels)t.add('room:' + r);for(const id of save.staff)t.add('staff:' + id);for(const id of who)t.add('in:' + id);return t;
 }
-const fits=(need,t)=>!need || need.split(' ').every(w=>w[0] === '!' ? !t.has(w.slice(1)) :t.has(w)),words=l=>Array.isArray(l) ? l[0] :l,needs=l=>Array.isArray(l) ? l[1] :'';
-function pick(lines,t,heard,n) {
-const can=lines.map((l,i)=>i).filter(i=>fits(needs(lines[i]),t));let left=can.filter(i=>!heard.includes(i));if (!left.length) {left=can.filter(i=>i !== heard.at(-1));heard=heard.slice(-1);if (!left.length) left=can;}
-if (!left.length) return null;const now=left.filter(i=>needs(lines[i])),from=now.length && n % 3 ? now :left,at=from[n % from.length];return {at,text:words(lines[at]),heard:[...heard.filter(i=>i !== at),at]};
+const fits=(need,t)=>!need||need.split(' ').every(w=>w[0]==='!'?!t.has(w.slice(1)):t.has(w)),words=l=>Array.isArray(l)?l[0]:l,needs=l=>Array.isArray(l)?l[1]:'';
+function pick(lines,t,heard,n){
+const can=lines.map((l,i)=>i).filter(i=>fits(needs(lines[i]),t));let left=can.filter(i=>!heard.includes(i));if(!left.length){left=can.filter(i=>i!==heard.at(-1));heard=heard.slice(-1);if(!left.length)left=can;}
+if(!left.length)return null;const now=left.filter(i=>needs(lines[i])),from=now.length&&n % 3?now:left,at=from[n % from.length];return{at,text:words(lines[at]),heard:[...heard.filter(i=>i!==at),at]};
 }
-const pair=(pairs,a,b,t,heard)=>{const can=pairs.map((p,i)=>i).filter(i=>pairs[i][0] === a && pairs[i][1] === b && fits(pairs[i][2],t)),at=can.find(i=>!heard.includes(i)) ?? can[0];return at === undefined ? null :{at,lines:pairs[at].slice(3),heard:[...heard.filter(i=>i !== at),at].slice(-24)};};
-const dice=(day,k)=>{let x=2166136261;for (const c of day + k) x=Math.imul(x ^ c.charCodeAt(0),16777619);x ^= x >>> 15;return (Math.imul(x,2246822519) >>> 0) / 2 ** 32;};
-const known=(levels,best)=>Object.keys(REGULARS).filter(id=>id === 'marlo' ? best['told:gumwood:1:after'] :levels[REGULARS[id].room]);
-const today=(levels,best,day)=>known(levels,best).sort((a,b)=>dice(day,a) - dice(day,b)).slice(0,3);
-const neighbors=(best,weekday)=>best.home4 ? !best.home5 || weekday === 0 || weekday === 2 ? ['linwood','sweet'] :['sweet'] :[];
-const fill=(text,save)=>text.replace('{friend}',()=>save.eve && save.eve.friends && save.eve.friends.length ? GERM.of(save.eve.friends[0]).name :'somebody').replace('{first}',()=>save.first || 'somebody');
-function recall(list,who,could,t,heard,n) {
-const can=ids=>list.map((l,i)=>i).filter(i=>ids.includes(list[i][0]) && fits(list[i][1],t)),all=can(could);if (all.every(i=>heard.includes(i))) heard=heard.filter(i=>!all.includes(i));
-const left=can(who).filter(i=>!heard.includes(i));if (!left.length) return null;const old=left.filter(i=>/\bold:/.test(list[i][1])),from=old.length ? old :left,at=from[n % from.length];return {at,who:list[at][0],text:list[at][2],heard:[...heard,at]};
+const pair=(pairs,a,b,t,heard)=>{const can=pairs.map((p,i)=>i).filter(i=>pairs[i][0]===a&&pairs[i][1]===b&&fits(pairs[i][2],t)),at=can.find(i=>!heard.includes(i))??can[0];return at===undefined?null:{at,lines:pairs[at].slice(3),heard:[...heard.filter(i=>i!==at),at].slice(-24)};};
+const dice=(day,k)=>{let x=2166136261;for(const c of day + k)x=Math.imul(x ^ c.charCodeAt(0),16777619);x ^= x >>> 15;return(Math.imul(x,2246822519)>>> 0)/ 2 ** 32;};
+const known=(levels,best)=>Object.keys(REGULARS).filter(id=>id==='marlo'?best['told:gumwood:1:after']:levels[REGULARS[id].room]);
+const today=(levels,best,day)=>known(levels,best).sort((a,b)=>dice(day,a)- dice(day,b)).slice(0,3);
+const neighbors=(best,weekday)=>best.home4?!best.home5||weekday===0||weekday===2?['linwood','sweet']:['sweet']:[];
+const fill=(text,save)=>text.replace('{friend}',()=>save.eve&&save.eve.friends&&save.eve.friends.length?GERM.of(save.eve.friends[0]).name:'somebody').replace('{first}',()=>save.first||'somebody');
+function recall(list,who,could,t,heard,n){
+const can=ids=>list.map((l,i)=>i).filter(i=>ids.includes(list[i][0])&&fits(list[i][1],t)),all=can(could);if(all.every(i=>heard.includes(i)))heard=heard.filter(i=>!all.includes(i));
+const left=can(who).filter(i=>!heard.includes(i));if(!left.length)return null;const old=left.filter(i=>/\bold:/.test(list[i][1])),from=old.length?old:left,at=from[n % from.length];return{at,who:list[at][0],text:list[at][2],heard:[...heard,at]};
 }
 module.exports={TELLS,facts,fits,pick,pair,recall,known,today,neighbors,words,needs,fill,IDS:[...Object.keys(STAFF),...Object.keys(REGULARS),...Object.keys(AFTER)]};
 });
 def("chat.js",function(module,require){
 'use strict';
 const T=require("rules/talk.js"),{STAFF:FACE,REGULARS:R0,AFTER}=require("data/town.js"),REGULARS={...R0,...AFTER},STAFF=require("data/staff.js"),GERM=require("data/germs.js");
-module.exports=function chat(g) {
-const {page,save,sound}=g;let L=null,n=0;const W=()=>g.world(),name=id=>(STAFF[id] || REGULARS[id]).name,day=()=>g.engine.day(0);
-const load=()=>{if (!L) W().lines().then(l=>{L=l;}).catch(()=>{});W().meet=meet;W().talk=talk;};
-const people=()=>({staff:save.staff,regulars:[...T.neighbors(save.data.best,new Date().getDay()),...T.today(save.levels,save.data.best,day())]}),all=()=>{const p=people();return [...p.staff,...p.regulars];};
-const facts=()=>T.facts(save,W().sky,all()),long=t=>1500 + t.length * 48;
-function next(id,lines) {const got=L && lines && T.pick(lines,facts(),save.said(id),n++ + new Date().getMinutes());if (!got) return '';save.say(id,got.heard);return T.fill(got.text,save);}
+module.exports=function chat(g){
+const{page,save,sound}=g;let L=null,n=0;const W=()=>g.world(),name=id=>(STAFF[id]||REGULARS[id]).name,day=()=>g.engine.day(0);
+const load=()=>{if(!L)W().lines().then(l=>{L=l;}).catch(()=>{});W().meet=meet;W().talk=talk;};
+const people=()=>({staff:save.staff,regulars:[...T.neighbors(save.data.best,new Date().getDay()),...T.today(save.levels,save.data.best,day())]}),all=()=>{const p=people();return[...p.staff,...p.regulars];};
+const facts=()=>T.facts(save,W().sky,all()),long=t=>1500 + t.length*48;
+function next(id,lines){const got=L&&lines&&T.pick(lines,facts(),save.said(id),n++ + new Date().getMinutes());if(!got)return '';save.say(id,got.heard);return T.fill(got.text,save);}
 let fresh=true,spoke=false;const could=()=>[...save.staff,...T.known(save.levels,save.data.best),'floss'];
-function recall(who,all) {const got=L && T.recall(L.back,who,all,facts(),save.said('back'),n++ + new Date().getMinutes());if (!got) return null;save.say('back',got.heard);return {who:got.who,text:T.fill(got.text,save)};}
-const back=id=>{const got=fresh && recall([id],could());if (got) fresh=false;return got ? got.text :'';};
-const early=new Set(),across=id=>{if (!L.across[id] || early.has(id) || !facts().has('across')) return '';early.add(id);return L.across[id];};
-const said=id=>across(id) || back(id) || next(id,(L.staff[id] || {}).lines || L.regulars[id]);
-function germ(foes) {if (spoke || !L) return null;const small=foes.map(id=>GERM.GERMS[id] && GERM.GERMS[id].role === 'small'),i=small.indexOf(true);if (i < 0) return null;const got=recall(['germ',...foes.filter((x,k)=>small[k])],['germ',...Object.keys(GERM.GERMS)]);if (!got) return null;spoke=true;return {i:Math.max(i,foes.indexOf(got.who)),text:got.text};}
-function tap(x,y) {
-const id=W().who(x,y);if (!id) return false;if (id === 'molar') g.paper();else if (id === 'board') g.board();else if (id === 'floss') pet();else if (id === 'basket') {const t=next('gone',L && L.gone);if (t) page.bubble(()=>W().over(id),t,long(t));}
-else {sound.play('pick');W().greet(id);const t=L && said(id);if (t) page.bubble(()=>W().over(id),t,long(t));} return true;
+function recall(who,all){const got=L&&T.recall(L.back,who,all,facts(),save.said('back'),n++ + new Date().getMinutes());if(!got)return null;save.say('back',got.heard);return{who:got.who,text:T.fill(got.text,save)};}
+const back=id=>{const got=fresh&&recall([id],could());if(got)fresh=false;return got?got.text:'';};
+const early=new Set(),across=id=>{if(!L.across[id]||early.has(id)||!facts().has('across'))return '';early.add(id);return L.across[id];};
+const said=id=>across(id)||back(id)||next(id,(L.staff[id]||{}).lines||L.regulars[id]);
+function germ(foes){if(spoke||!L)return null;const small=foes.map(id=>GERM.GERMS[id]&&GERM.GERMS[id].role==='small'),i=small.indexOf(true);if(i<0)return null;const got=recall(['germ',...foes.filter((x,k)=>small[k])],['germ',...Object.keys(GERM.GERMS)]);if(!got)return null;spoke=true;return{i:Math.max(i,foes.indexOf(got.who)),text:got.text};}
+function tap(x,y){
+const id=W().who(x,y);if(!id)return false;if(id==='molar')g.paper();else if(id==='board')g.board();else if(id==='floss')pet();else if(id==='basket'){const t=next('gone',L&&L.gone);if(t)page.bubble(()=>W().over(id),t,long(t));}
+else{sound.play('pick');W().greet(id);const t=L&&said(id);if(t)page.bubble(()=>W().over(id),t,long(t));}return true;
 }
-function pet() {sound.play('cat');W().greet('floss');save.tally({pets:1});const t=L && back('floss') || next('floss',L && L.floss);if (t) page.bubble(()=>W().over('floss'),t,long(t));return t;}
-const told=new Set(),heard=()=>save.said('pairs'),seen=id=>{const p=W().over(id).page;return p.x > 0 && p.y > 0 && p.x < page.el.clientWidth && p.y < page.el.clientHeight;};
-function meet(a,ids) {if (!L) return null;const t=facts(),had=heard(),can=ids.map(b=>[b,T.pair(L.pairs,a,b,t,had)]).filter(x=>x[1] && !told.has(x[1].at)).sort((p,q)=>had.indexOf(p[1].at) - had.indexOf(q[1].at));return can.length ? can[0][0] :null;}
-async function talk(a,b) {
-const p=L && T.pair(L.pairs,a,b,facts(),heard()),mine=p && g.phase() === 'home' && seen(a) && !page.speaking && back(a);if (mine) return page.bubble(()=>W().over(a),mine,long(mine));if (!p || g.phase() !== 'home' || !seen(a) || page.speaking) return W().wait(2500);told.add(p.at);save.say('pairs',p.heard);
-for (let i=0;i < p.lines.length;i++) {if (g.phase() !== 'home' || i && !page.mine(a + b)) return;const id=i % 2 ? b :a;await page.bubble(()=>W().over(id),p.lines[i],long(p.lines[i]),a + b);}
+function pet(){sound.play('cat');W().greet('floss');save.tally({pets:1});const t=L&&back('floss')||next('floss',L&&L.floss);if(t)page.bubble(()=>W().over('floss'),t,long(t));return t;}
+const told=new Set(),heard=()=>save.said('pairs'),seen=id=>{const p=W().over(id).page;return p.x>0&&p.y>0&&p.x<page.el.clientWidth&&p.y<page.el.clientHeight;};
+function meet(a,ids){if(!L)return null;const t=facts(),had=heard(),can=ids.map(b=>[b,T.pair(L.pairs,a,b,t,had)]).filter(x=>x[1]&&!told.has(x[1].at)).sort((p,q)=>had.indexOf(p[1].at)- had.indexOf(q[1].at));return can.length?can[0][0]:null;}
+async function talk(a,b){
+const p=L&&T.pair(L.pairs,a,b,facts(),heard()),mine=p&&g.phase()==='home'&&seen(a)&&!page.speaking&&back(a);if(mine)return page.bubble(()=>W().over(a),mine,long(mine));if(!p||g.phase()!=='home'||!seen(a)||page.speaking)return W().wait(2500);told.add(p.at);save.say('pairs',p.heard);
+for(let i=0;i<p.lines.length;i++){if(g.phase()!=='home'||i&&!page.mine(a + b))return;const id=i % 2?b:a;await page.bubble(()=>W().over(id),p.lines[i],long(p.lines[i]),a + b);}
 }
-const look=id=>FACE[id] || REGULARS[id],pic=(id,on)=>{const s=W().here('people') && W().sprite('patients'),k=look(id),f=on ? 3 :2;return s ? W().still('patients',s.a[k.build][0] + f,{map:k.map,tag:':' + id + f,amb:.36}) :'';};
-const face=id=>{const {own}=look(id);return own && W().sprite(own) ? W().still(own,0) :pic(id);};
-let sheet=null;const show=at=>{if (!sheet) sheet=window.BoardsPocketMore.people({...g,people,name,face,look,pet,long,said:id=>L && said(id),words:()=>L});sheet(at);};
-return {load,people,all,name,look,tap,show,face,pic,facts,germ,get words() {return L;},visit() {fresh=true;},night() {spoke=false;}};
+const look=id=>FACE[id]||REGULARS[id],pic=(id,on)=>{const s=W().here('people')&&W().sprite('patients'),k=look(id),f=on?3:2;return s?W().still('patients',s.a[k.build][0]+ f,{map:k.map,tag:':' + id + f,amb:.36}):'';};
+const face=id=>{const{own}=look(id);return own&&W().sprite(own)?W().still(own,0):pic(id);};
+let sheet=null;const show=at=>{if(!sheet)sheet=window.BoardsPocketMore.people({...g,people,name,face,look,pet,long,said:id=>L&&said(id),words:()=>L});sheet(at);};
+return{load,people,all,name,look,tap,show,face,pic,facts,germ,get words(){return L;},visit(){fresh=true;},night(){spoke=false;}};
 };
 });
 def("ui/around.js",function(module,require){
 'use strict';
-module.exports=function around(canvas,{on,world,onTap,buttons,onButton,hand}) {
+module.exports=function around(canvas,{on,world,onTap,buttons,onButton,hand}){
 const down=new Map();let moved=0,apart=0,carry=false;
-const gap=()=>{const [a,b]=[...down.values()];return Math.hypot(a.x - b.x,a.y - b.y);},at=e=>{const r=canvas.getBoundingClientRect();return {x:e.clientX - r.left,y:e.clientY - r.top};};
-const start=e=>{if (!on() || e.button) return;const p=at(e);if (!down.size) {moved=0;carry=hand.grab(p.x,p.y);} else carry=false;down.set(e.pointerId,p);try {canvas.setPointerCapture(e.pointerId);} catch (x) {} if (down.size === 2) {apart=gap();moved=99;}};
+const gap=()=>{const[a,b]=[...down.values()];return Math.hypot(a.x - b.x,a.y - b.y);},at=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX - r.left,y:e.clientY - r.top};};
+const start=e=>{if(!on()||e.button)return;const p=at(e);if(!down.size){moved=0;carry=hand.grab(p.x,p.y);}else carry=false;down.set(e.pointerId,p);try{canvas.setPointerCapture(e.pointerId);}catch(x){}if(down.size===2){apart=gap();moved=99;}};
 const move=e=>{
-const was=down.get(e.pointerId);if (!was) return;if (!on()) return down.clear();const p=at(e),dx=p.x - was.x,dy=p.y - was.y;down.set(e.pointerId,p);moved += Math.abs(dx) + Math.abs(dy);
-if (down.size === 2) {const g=gap();const [a,b]=[...down.values()];world().pan(dx / 2,dy / 2);if (g && apart) world().zoom(g / apart,(a.x + b.x) / 2,(a.y + b.y) / 2);apart=g;moved=99;} else if (moved > 6) {if (carry) hand.drag(p.x,p.y);else world().pan(dx,dy);}
+const was=down.get(e.pointerId);if(!was)return;if(!on())return down.clear();const p=at(e),dx=p.x - was.x,dy=p.y - was.y;down.set(e.pointerId,p);moved += Math.abs(dx)+ Math.abs(dy);
+if(down.size===2){const g=gap();const[a,b]=[...down.values()];world().pan(dx / 2,dy / 2);if(g&&apart)world().zoom(g / apart,(a.x + b.x)/ 2,(a.y + b.y)/ 2);apart=g;moved=99;}else if(moved>6){if(carry)hand.drag(p.x,p.y);else world().pan(dx,dy);}
 show();
 };
-const end=e=>{const p=down.get(e.pointerId);if (!p) return;down.delete(e.pointerId);if (e.type === 'pointerup' && !down.size && moved <= 6 && on()) onTap(p.x,p.y);};
-const wheel=e=>{if (!on()) return;e.preventDefault();const p=at(e);world().zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 :.0015)),p.x,p.y);show();};
-const show=()=>{if (!world()) return;const l=world().looked,[closer,further,back]=buttons;closer.setAttribute('aria-disabled',!l.closer);further.setAttribute('aria-disabled',!l.further);back.style.visibility=l.moved ? '' :'hidden';};
-const DO=[()=>world().zoom(1.5),()=>world().zoom(1 / 1.5),()=>world().rest()];buttons.forEach((b,i)=>{b.onclick=()=>{if (!on()) return;onButton();DO[i]();show();if (i === 2) buttons[0].focus({preventScroll:true});};});
-canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointermove',move);for (const t of ['pointerup','pointercancel']) canvas.addEventListener(t,end);canvas.addEventListener('wheel',wheel,{passive:false});
+const end=e=>{const p=down.get(e.pointerId);if(!p)return;down.delete(e.pointerId);if(e.type==='pointerup'&&!down.size&&moved<=6&&on())onTap(p.x,p.y);};
+const wheel=e=>{if(!on())return;e.preventDefault();const p=at(e);world().zoom(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),p.x,p.y);show();};
+const show=()=>{if(!world())return;const l=world().looked,[closer,further,back]=buttons;closer.setAttribute('aria-disabled',!l.closer);further.setAttribute('aria-disabled',!l.further);back.style.visibility=l.moved?'':'hidden';};
+const DO=[()=>world().zoom(1.5),()=>world().zoom(1 / 1.5),()=>world().rest()];buttons.forEach((b,i)=>{b.onclick=()=>{if(!on())return;onButton();DO[i]();show();if(i===2)buttons[0].focus({preventScroll:true});};});
+canvas.addEventListener('pointerdown',start);canvas.addEventListener('pointermove',move);for(const t of['pointerup','pointercancel'])canvas.addEventListener(t,end);canvas.addEventListener('wheel',wheel,{passive:false});
 const KEYS={arrowleft:[60,0],arrowright:[-60,0],arrowup:[0,60],arrowdown:[0,-60]};
-return {show,key(k) {if (KEYS[k]) world().pan(...KEYS[k]);else if (k === '+' || k === '=') world().zoom(1.2);else if (k === '-') world().zoom(1 / 1.2);else if (k === '0') world().rest();else return false;show();return true;}};
+return{show,key(k){if(KEYS[k])world().pan(...KEYS[k]);else if(k==='+'||k==='=')world().zoom(1.2);else if(k==='-')world().zoom(1 / 1.2);else if(k==='0')world().rest();else return false;show();return true;}};
 };
 });
 def("ui/things.js",function(module,require){
 'use strict';
 const P=require("rules/place.js"),THINGS=require("data/things.js"),ROOMS=require("data/rooms.js");
-module.exports=function things(g) {
-const {save}=g,t={list:[],hand:null};let made=null;const mover=()=>made || (made=window.BoardsPocketMore.placing(g,t));
-t.refresh=()=>{t.list=P.settle(P.counts(save),save.levels,save.things).map(x=>({...x,metal:P.metal(save,x.kind)}));if (t.hand && !t.list.some(x=>x.id === t.hand.id)) t.hand=null;g.world().things(t.list);g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r=>[r,{paper:save.wears('paper',r),floor:save.wears('floor',r)}])));};
-t.any=()=>t.list.length > 0 && g.world().here('people') && (!Object.keys(save.goods).length || g.world().here('decor'));
-t.pic=kind=>{const [n,a]=THINGS[kind].art,W=g.world(),m=P.metal(save,kind),s=W.sprite(n);return s ? `<img src="${W.still(n,a ? s.a[a][0] :0,{amb:m !== undefined ? .12 :THINGS[kind].needs ? .3 :.5,...(THINGS[kind].pal ? {map:W.tint(THINGS[kind].pal),tag:kind} :m ? {map:m,tag:m.join()} :{})})}" alt="">` :'';};
-for (const k of ['start','take','rolls','again']) t[k]=(...a)=>mover()[k](...a);
-for (const k of ['tap','grab','drag','key']) t[k]=(...a)=>made ? made[k](...a) :false;
-t.leave=()=>{if (made) made.leave();if (t.hand) {t.hand=null;g.world().hold(null);}};
+module.exports=function things(g){
+const{save}=g,t={list:[],hand:null};let made=null;const mover=()=>made||(made=window.BoardsPocketMore.placing(g,t));
+t.refresh=()=>{t.list=P.settle(P.counts(save),save.levels,save.things).map(x=>({...x,metal:P.metal(save,x.kind)}));if(t.hand&&!t.list.some(x=>x.id===t.hand.id))t.hand=null;g.world().things(t.list);g.world().dress(Object.fromEntries(Object.keys(ROOMS).map(r=>[r,{paper:save.wears('paper',r),floor:save.wears('floor',r)}])));};
+t.any=()=>t.list.length>0&&g.world().here('people')&&(!Object.keys(save.goods).length||g.world().here('decor'));
+t.pic=kind=>{const[n,a]=THINGS[kind].art,W=g.world(),m=P.metal(save,kind),s=W.sprite(n);return s?`<img src="${W.still(n,a?s.a[a][0]:0,{amb:m!==undefined?.12:THINGS[kind].needs?.3:.5,...(THINGS[kind].pal?{map:W.tint(THINGS[kind].pal),tag:kind}:m?{map:m,tag:m.join()}:{})})}" alt="">`:'';};
+for(const k of['start','take','rolls','again'])t[k]=(...a)=>mover()[k](...a);
+for(const k of['tap','grab','drag','key'])t[k]=(...a)=>made?made[k](...a):false;
+t.leave=()=>{if(made)made.leave();if(t.hand){t.hand=null;g.world().hold(null);}};
 Object.defineProperty(t,'holding',{get:()=>!!t.hand});return t;
 };
 });
 def("learn/queue.js",function(module,require){
 'use strict';
 const SHARE={review:.5,region:.4,weak:.1},BACK={review:.9,region:.08,weak:.02},RUN=4,NEW_DAYS=14,NEW_EXTRA=2,SOON=3,REST=3;
-const start=({units=null}={})=>({v:1,units:units && units.length ? units.slice() :null,asked:[],misses:[],count:{review:0,region:0,weak:0},extra:0,unit:null,run:0,concept:null});
-function load(raw) {
-const n=start();if (!raw || typeof raw !== 'object' || raw.v !== 1) return n;
-const ids=a=>Array.isArray(a) ? a.filter(x=>typeof x === 'string') :[];
-n.units=Array.isArray(raw.units) && ids(raw.units).length ? ids(raw.units) :null;n.asked=ids(raw.asked);n.misses=ids(raw.misses);
-for (const k in n.count) n.count[k]=Math.max(0,+(raw.count || {})[k] || 0);
-n.extra=Math.max(0,+raw.extra || 0);n.run=Math.max(0,+raw.run || 0);
-n.unit=typeof raw.unit === 'string' ? raw.unit :null;n.concept=typeof raw.concept === 'string' ? raw.concept :null;
+const start=({units=null}={})=>({v:1,units:units&&units.length?units.slice():null,asked:[],misses:[],count:{review:0,region:0,weak:0},extra:0,unit:null,run:0,concept:null});
+function load(raw){
+const n=start();if(!raw||typeof raw!=='object'||raw.v!==1)return n;
+const ids=a=>Array.isArray(a)?a.filter(x=>typeof x==='string'):[];
+n.units=Array.isArray(raw.units)&&ids(raw.units).length?ids(raw.units):null;n.asked=ids(raw.asked);n.misses=ids(raw.misses);
+for(const k in n.count)n.count[k]=Math.max(0,+(raw.count||{})[k]||0);
+n.extra=Math.max(0,+raw.extra||0);n.run=Math.max(0,+raw.run||0);
+n.unit=typeof raw.unit==='string'?raw.unit:null;n.concept=typeof raw.concept==='string'?raw.concept:null;
 return n;
 }
-function dayOf(date,off) {const p=date.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1] - 1,p[2] + off));return d.toISOString().slice(0,10);}
-const words=q=>q.stem.length + (q.pbox ? JSON.stringify(q.pbox).length :0) + (q.case ? 600 :0);
-function next(night,ctx) {
-const {bank,today}=ctx,share=ctx.back ? BACK :SHARE,newLeft=ctx.back ? 0 :ctx.newLeft,srs=ctx.srs || {},rnd=ctx.random || Math.random,asked=new Set(night.asked),planned=new Set(ctx.planned || []);
-const since=dayOf(today,-NEW_DAYS),soon=dayOf(today,SOON),only=night.units && new Set(night.units),home=new Set(ctx.home || []);
-const weakest=bank.units.filter(u=>!only || only.has(u)).sort((a,b)=>((ctx.ready || {})[a] || 0) - ((ctx.ready || {})[b] || 0)).slice(0,3);
+function dayOf(date,off){const p=date.split('-').map(Number),d=new Date(Date.UTC(p[0],p[1]- 1,p[2]+ off));return d.toISOString().slice(0,10);}
+const words=q=>q.stem.length +(q.pbox?JSON.stringify(q.pbox).length:0)+(q.case?600:0);
+function next(night,ctx){
+const{bank,today}=ctx,share=ctx.back?BACK:SHARE,newLeft=ctx.back?0:ctx.newLeft,srs=ctx.srs||{},rnd=ctx.random||Math.random,asked=new Set(night.asked),planned=new Set(ctx.planned||[]);
+const since=dayOf(today,-NEW_DAYS),soon=dayOf(today,SOON),only=night.units&&new Set(night.units),home=new Set(ctx.home||[]);
+const weakest=bank.units.filter(u=>!only||only.has(u)).sort((a,b)=>((ctx.ready||{})[a]||0)-((ctx.ready||{})[b]||0)).slice(0,3);
 const P={open:[],due:[],missed:[],soon:[],fresh:[],planNew:[],again:[],weak:[],added:[],other:[]},any=[];
-for (const q of bank.list) {
-if (only && !only.has(q.lec)) continue;any.push(q);if (asked.has(q.id)) continue;
-const r=srs[q.id],last=ctx.last(q.id),seen=last !== null && last !== undefined,own=planned.has(q.id),here=only ? true :home.has(q.lec);
-if (r && r.t === today && !own) continue;
-if (own) P[seen ? 'open' :'planNew'].push(q);
-else if (r && r.due && r.due <= today) P.due.push(q);
-else if (seen && last === false) P.missed.push(q);
-else if (r && r.due && r.due <= soon) P.soon.push(q);
-else if (q.case) P.other.push(q);
-else {
-if (!seen && q.added && q.added > since && q.added <= today) P.added.push(q);
-if (here) P[seen ? 'again' :'fresh'].push(q);
-if (weakest.includes(q.lec)) P.weak.push(q);
+for(const q of bank.list){
+if(only&&!only.has(q.lec))continue;any.push(q);if(asked.has(q.id))continue;
+const r=srs[q.id],last=ctx.last(q.id),seen=last!==null&&last!==undefined,own=planned.has(q.id),here=only?true:home.has(q.lec);
+if(r&&r.t===today&&!own)continue;
+if(own)P[seen?'open':'planNew'].push(q);
+else if(r&&r.due&&r.due<=today)P.due.push(q);
+else if(seen&&last===false)P.missed.push(q);
+else if(r&&r.due&&r.due<=soon)P.soon.push(q);
+else if(q.case)P.other.push(q);
+else{
+if(!seen&&q.added&&q.added>since&&q.added<=today)P.added.push(q);
+if(here)P[seen?'again':'fresh'].push(q);
+if(weakest.includes(q.lec))P.weak.push(q);
 P.other.push(q);
 }
 }
-const fits=(q,strict)=>strict > 1 ? !(q.concept && q.concept === night.concept) && !(q.lec === night.unit && night.run >= RUN) :strict ? !(q.concept && q.concept === night.concept) :true;
+const fits=(q,strict)=>strict>1?!(q.concept&&q.concept===night.concept)&&!(q.lec===night.unit&&night.run>=RUN):strict?!(q.concept&&q.concept===night.concept):true;
 const draw=(list,strict)=>{
-const ok=list.filter(q=>fits(q,strict));if (!ok.length) return null;
-if (night.asked.length < 2) {let best=null;for (let i=0;i < 10;i++) {const q=ok[Math.floor(rnd() * ok.length)];if (!best || words(q) < words(best)) best=q;} return best;}
-return ok[Math.floor(rnd() * ok.length)];
+const ok=list.filter(q=>fits(q,strict));if(!ok.length)return null;
+if(night.asked.length<2){let best=null;for(let i=0;i<10;i++){const q=ok[Math.floor(rnd()*ok.length)];if(!best||words(q)<words(best))best=q;}return best;}
+return ok[Math.floor(rnd()*ok.length)];
 };
-const late=(list,strict)=>{const ok=list.filter(q=>fits(q,strict));ok.sort((a,b)=>srs[a.id].due < srs[b.id].due ? -1 :srs[a.id].due > srs[b.id].due ? 1 :0);return draw(ok.slice(0,6),0);};
+const late=(list,strict)=>{const ok=list.filter(q=>fits(q,strict));ok.sort((a,b)=>srs[a.id].due<srs[b.id].due?-1:srs[a.id].due>srs[b.id].due?1:0);return draw(ok.slice(0,6),0);};
 const pick={
-review:s=>draw(P.open,s) || late(P.due,s) || draw(P.missed,s) || late(P.soon,s),
-region:s=>draw(P.planNew,s) || (newLeft > 0 ? draw(P.fresh,s) || draw(P.again,s) :draw(P.again,s) || draw(P.fresh,s)),
+review:s=>draw(P.open,s)||late(P.due,s)||draw(P.missed,s)||late(P.soon,s),
+region:s=>draw(P.planNew,s)||(newLeft>0?draw(P.fresh,s)||draw(P.again,s):draw(P.again,s)||draw(P.fresh,s)),
 weak:s=>draw(P.weak,s),
 };
-const n=night.asked.length,order=Object.keys(share).sort((a,b)=>(share[b] * (n + 1) - night.count[b]) - (share[a] * (n + 1) - night.count[a]));
-for (const s of [2,1,0]) {
-if (s === 2 && !ctx.back && night.extra < NEW_EXTRA && n >= 3 + night.extra * 5) {const q=draw(P.added,s);if (q) return {q,why:'added',comeback:false};}
-const full=night.count.review >= Math.ceil((n + 1) * share.review);
-for (const k of order) {if (k === 'review' && full) continue;const q=pick[k](s);if (q) return {q,why:k,comeback:false};}
-const q=draw(P.other,s);if (q) return {q,why:'other',comeback:false};
-if (full) {const r=pick.review(s);if (r) return {q:r,why:'review',comeback:false};}
+const n=night.asked.length,order=Object.keys(share).sort((a,b)=>(share[b]*(n + 1)- night.count[b])-(share[a]*(n + 1)- night.count[a]));
+for(const s of[2,1,0]){
+if(s===2&&!ctx.back&&night.extra<NEW_EXTRA&&n>=3 + night.extra*5){const q=draw(P.added,s);if(q)return{q,why:'added',comeback:false};}
+const full=night.count.review>=Math.ceil((n + 1)*share.review);
+for(const k of order){if(k==='review'&&full)continue;const q=pick[k](s);if(q)return{q,why:k,comeback:false};}
+const q=draw(P.other,s);if(q)return{q,why:'other',comeback:false};
+if(full){const r=pick.review(s);if(r)return{q:r,why:'review',comeback:false};}
 }
-const left=any.sort((a,b)=>night.asked.lastIndexOf(a.id) - night.asked.lastIndexOf(b.id));
-if (left.length) return {q:left[0],why:'again',comeback:false};
-return only ? next({...night,units:null},ctx) :null;
+const left=any.sort((a,b)=>night.asked.lastIndexOf(a.id)- night.asked.lastIndexOf(b.id));
+if(left.length)return{q:left[0],why:'again',comeback:false};
+return only?next({...night,units:null},ctx):null;
 }
-function comeback(night,ctx) {
-const asked=new Set(night.asked),rnd=ctx.random || Math.random;
-for (const id of night.misses) {
-const was=ctx.bank.byId.get(id);if (!was) continue;
-if (night.asked.length - night.asked.lastIndexOf(id) < REST) continue;
-if (was.lec === night.unit && night.run >= RUN) continue;
-const twins=(ctx.bank.byConcept.get(was.concept) || []).filter(q=>!asked.has(q.id)),alone=twins.filter(q=>!q.case),from=alone.length ? alone :twins;
-return {q:from.length ? from[Math.floor(rnd() * from.length)] :was,why:'comeback',comeback:true,of:id};
+function comeback(night,ctx){
+const asked=new Set(night.asked),rnd=ctx.random||Math.random;
+for(const id of night.misses){
+const was=ctx.bank.byId.get(id);if(!was)continue;
+if(night.asked.length - night.asked.lastIndexOf(id)<REST)continue;
+if(was.lec===night.unit&&night.run>=RUN)continue;
+const twins=(ctx.bank.byConcept.get(was.concept)||[]).filter(q=>!asked.has(q.id)),alone=twins.filter(q=>!q.case),from=alone.length?alone:twins;
+return{q:from.length?from[Math.floor(rnd()*from.length)]:was,why:'comeback',comeback:true,of:id};
 }
 return null;
 }
-function asked(night,p) {
-night.asked.push(p.q.id);if (p.of) night.misses=night.misses.filter(x=>x !== p.of);
-if (p.why in night.count) night.count[p.why]++;if (p.why === 'added') night.extra++;
-night.run=p.q.lec === night.unit ? night.run + 1 :1;night.unit=p.q.lec;night.concept=p.q.concept || null;
+function asked(night,p){
+night.asked.push(p.q.id);if(p.of)night.misses=night.misses.filter(x=>x!==p.of);
+if(p.why in night.count)night.count[p.why]++;if(p.why==='added')night.extra++;
+night.run=p.q.lec===night.unit?night.run + 1:1;night.unit=p.q.lec;night.concept=p.q.concept||null;
 }
-function answered(night,p,correct) {if (!correct && !p.comeback && !night.misses.includes(p.q.id)) night.misses.push(p.q.id);}
+function answered(night,p,correct){if(!correct&&!p.comeback&&!night.misses.includes(p.q.id))night.misses.push(p.q.id);}
 module.exports={start,load,next,comeback,asked,answered};
 });
 def("learn/bank.js",function(module,require){
 'use strict';
-function usable(q) {
-return !!q && !!q.id && !!q.lec && q.type === 'mcq' && Array.isArray(q.choices) && q.choices.length >= 3 && q.choices.length <= 5 &&
-q.choices.every(c=>typeof c === 'string' && c) && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.choices.length && !!q.stem;
+function usable(q){
+return !!q&&!!q.id&&!!q.lec&&q.type==='mcq'&&Array.isArray(q.choices)&&q.choices.length>=3&&q.choices.length<=5&&
+q.choices.every(c=>typeof c==='string'&&c)&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<q.choices.length&&!!q.stem;
 }
-function make(questions,pictures=true) {
-const list=(questions || []).filter(q=>usable(q) && (pictures || !(q.img || q.fig))),byId=new Map(),byConcept=new Map();
-for (const q of list) {byId.set(q.id,q);if (q.concept) {if (!byConcept.has(q.concept)) byConcept.set(q.concept,[]);byConcept.get(q.concept).push(q);}}
-return {list,byId,byConcept,units:[...new Set(list.map(q=>q.lec))]};
+function make(questions,pictures=true){
+const list=(questions||[]).filter(q=>usable(q)&&(pictures||!(q.img||q.fig))),byId=new Map(),byConcept=new Map();
+for(const q of list){byId.set(q.id,q);if(q.concept){if(!byConcept.has(q.concept))byConcept.set(q.concept,[]);byConcept.get(q.concept).push(q);}}
+return{list,byId,byConcept,units:[...new Set(list.map(q=>q.lec))]};
 }
-function rushed(q,ms) {
+function rushed(q,ms){
 const words=[q.stem,...q.choices].join(' ').trim().split(/\s+/).length;
-return ms < Math.max(2000,words * 1000 / 15);
+return ms<Math.max(2000,words*1000 / 15);
 }
 module.exports={make,usable,rushed};
 });
@@ -3197,202 +3229,206 @@ const T=require("data/things.js"),R=require("data/rooms.js"),staff=Object.keys(r
 const rooms='op wait steri hygiene xray pharmacy break op2 library lab terrarium kids surgery garden yard'.split(' ');
 const kinds='drawing letter plant k-gumwood k-enamel k-canals k-bridgeworks k-papilla k-echo k-redline k-fair k-winter k-spring k-summer k-fall k-clock k-diploma k-jar pal-gingi pal-trep pal-fuso pal-mutans pal-lacto pal-gremlin pal-wisp pal-faecalis pal-raft pal-screw pal-overbite pal-elastic pal-candida pal-fever pal-lacework pal-echo pal-crack pal-bats pal-platelets pal-mixup pal-highlow pal-toffee pal-ticket pal-firsttooth a-nights a-stories a-deep a-run a-friends a-flowers a-cases a-good a-rooms a-decor a-wrappers a-secrets a-hats a-cured a-jobs a-boards dinghy crate barrel buoy anchor tank wheel oars net ropemat cakes oven cafe cafechair flour racks menu pans pretzel gingham fig bench fountain cacti dome orchid trellis ferns pressed mossrug grandfather geartable rivet musicbox pipelamp robot cuckoo gears gauges clockrug telescope moon orrery daybed charts starlamp starchart comet phases skyrug horse popcorn bigtop drum striker balloons masks marquee bunting bigtoprug stove rocker logs canoe stump bear snowshoes walllamp quilt plaid couch egg glasstable arc snake records ring abstract ledge whiterug oldchair cabinet treadle molar jars banker toothchart shopsign photos runner slide blocks teddy shark train nightlight mural growth kite hopscotch'.split(' ');
 const digit=n=>n.toString(36),parts=['paper','floor'];
-function snapshot(s) {
+function snapshot(s){
 const clinic={rooms:s.clinic.rooms},put=[],skin=[];
-for (const id of Object.keys(R)) for (const part of parts) {
+for(const id of Object.keys(R))for(const part of parts){
 const v=s.last[part + ':' + id]?.v;
-if (typeof v === 'string' && /^[a-z0-9]+$/.test(v)) skin.push(id + ':' + part + ':' + v);
+if(typeof v==='string'&&/^[a-z0-9]+$/.test(v))skin.push(id + ':' + part + ':' + v);
 }
-const team=staff.filter(id=>s.bought['s:' + id] != null);
-if (team.length) clinic.staff=team;
-if (skin.length) clinic.skin=skin.join(' ');
-for (const [i,k] of kinds.entries()) {
-const t=T[k],need=t?.needs,tier=need && s.best[need[0]] || 0;
-const count=!t || t.set ? 0 :need ? +(tier >= need[1]) :Math.min(t.most,s.best['thanks:' + k] || 0);
-for (let n=1;n <= count || s.bought['d:' + k + ':' + n] != null;n++) {
-const id=k + ':' + n,line=s.put[id],words=(line || t?.start?.[n - 1] || '').split(' ');
-const [room,side,c,r,turn=0,when]=words;
-if (!rooms.includes(room) || !/^[flbr]$/.test(side) || ![c,r,turn].every(x=>/^\d+$/.test(x) && +x < 36)) continue;
-const metal=k.startsWith('a-') ? Math.min(tier,3) :0;
-put.push({id,at:line ? parseInt(when,36) :Infinity,code:digit(i).padStart(2,'0') + digit(rooms.indexOf(room)) + side + digit(+c) + digit(+r) + digit(+turn) + metal});
+const team=staff.filter(id=>s.bought['s:' + id]!=null);
+if(team.length)clinic.staff=team;
+if(skin.length)clinic.skin=skin.join(' ');
+for(const[i,k]of kinds.entries()){
+const t=T[k],need=t?.needs,tier=need&&s.best[need[0]]||0;
+const count=!t||t.set?0:need?+(tier>=need[1]):Math.min(t.most,s.best['thanks:' + k]||0);
+for(let n=1;n<=count||s.bought['d:' + k + ':' + n]!=null;n++){
+const id=k + ':' + n,line=s.put[id],words=(line||t?.start?.[n - 1]||'').split(' ');
+const[room,side,c,r,turn=0,when]=words;
+if(!rooms.includes(room)||!/^[flbr]$/.test(side)||![c,r,turn].every(x=>/^\d+$/.test(x)&&+x<36))continue;
+const metal=k.startsWith('a-')?Math.min(tier,3):0;
+put.push({id,at:line?parseInt(when,36):Infinity,code:digit(i).padStart(2,'0')+ digit(rooms.indexOf(room))+ side + digit(+c)+ digit(+r)+ digit(+turn)+ metal});
 }
 }
-if (put.length) clinic.layout=put.sort((a,b)=>a.at - b.at || (a.id < b.id ? -1 :1)).map(x=>x.code).join('');
+if(put.length)clinic.layout=put.sort((a,b)=>a.at - b.at||(a.id<b.id?-1:1)).map(x=>x.code).join('');
 return clinic;
 }
-function visit(c,sets) {
+function visit(c,sets){
 const levels={},dress={},counts={},lines={},metals={};
-for (const id of Object.keys(R)) {
+for(const id of Object.keys(R)){
 const n=c.rooms?.[id];
-if (R[id].own || n) levels[id]=Number.isInteger(n) && n >= 1 && n <= 3 ? n :R[id].own || 1;
+if(R[id].own||n)levels[id]=Number.isInteger(n)&&n>=1&&n<=3?n:R[id].own||1;
 }
-for (const item of typeof c.skin === 'string' ? c.skin.split(' ') :[]) {
-const [room,part,v]=item.split(':');
-if (Object.hasOwn(levels,room) && parts.includes(part) && Object.values(sets).some(s=>s[part][0] === v)) (dress[room] ||= {})[part]=v;
+for(const item of typeof c.skin==='string'?c.skin.split(' '):[]){
+const[room,part,v]=item.split(':');
+if(Object.hasOwn(levels,room)&&parts.includes(part)&&Object.values(sets).some(s=>s[part][0]===v))(dress[room]||={})[part]=v;
 }
 let at=0;
-for (const code of typeof c.layout === 'string' ? c.layout.match(/.{8}/g) || [] :[]) {
-const [a,b,room,,x,y,turn,m]=[...code].map(x=>parseInt(x,36)),k=kinds[a * 36 + b];
-if (!T[k] || !rooms[room] || !/^[a-z0-9]{3}[flbr][a-z0-9]{2}[0-3]{2}$/.test(code) || counts[k] >= T[k].most) continue;
-const n=counts[k]=(counts[k] || 0) + 1;
+for(const code of typeof c.layout==='string'?c.layout.match(/.{8}/g)||[]:[]){
+const[a,b,room,,x,y,turn,m]=[...code].map(x=>parseInt(x,36)),k=kinds[a*36 + b];
+if(!T[k]||!rooms[room]||!/^[a-z0-9]{3}[flbr][a-z0-9]{2}[0-3]{2}$/.test(code)||counts[k]>=T[k].most)continue;
+const n=counts[k]=(counts[k]||0)+ 1;
 lines[k + ':' + n]={at:++at,v:[rooms[room],code[3],x,y,turn].join(' ')};
 metals[k]=P.metal({far:()=>m},k);
 }
-return {levels,dress,staff:staff.filter(k=>Array.isArray(c.staff) && c.staff.includes(k)),list:P.settle(counts,levels,lines).map(t=>({...t,metal:metals[t.kind]}))};
+return{levels,dress,staff:staff.filter(k=>Array.isArray(c.staff)&&c.staff.includes(k)),list:P.settle(counts,levels,lines).map(t=>({...t,metal:metals[t.kind]}))};
 }
 module.exports={snapshot,visit,kinds};
 });
 def("save.js",function(module,require){
 'use strict';
 const ROOMS=require("data/rooms.js"),STAFF=require("data/staff.js"),{GERMS}=require("data/germs.js");
-const KEY='boards-pocket-v1',V=5,MOST=31 * 1024,GAP=20000;
-const isObj=x=>!!x && typeof x === 'object' && !Array.isArray(x),num=x=>Number.isFinite(x) ? x :0,count=x=>Math.max(0,Math.floor(num(x)));
-const size=x=>{const t=JSON.stringify(x);return t.length + (t.match(/":|,/g) || []).length;};
-const text=x=>JSON.stringify(x,(k,v)=>isObj(v) ? sorted(v) :v);
-const code=()=>{const a=new Uint32Array(2);if (globalThis.crypto && crypto.getRandomValues) crypto.getRandomValues(a);else a.forEach((_,i)=>{a[i]=Math.random() * 2 ** 32;});return a[0].toString(36) + a[1].toString(36);};
+const GIFT=500;
+const KEY='boards-pocket-v1',V=5,MOST=31*1024,GAP=20000;
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),num=x=>Number.isFinite(x)?x:0,count=x=>Math.max(0,Math.floor(num(x)));
+const size=x=>{const t=JSON.stringify(x);return t.length +(t.match(/":|,/g)||[]).length;};
+const text=x=>JSON.stringify(x,(k,v)=>isObj(v)?sorted(v):v);
+const code=()=>{const a=new Uint32Array(2);if(globalThis.crypto&&crypto.getRandomValues)crypto.getRandomValues(a);else a.forEach((_,i)=>{a[i]=Math.random()*2 ** 32;});return a[0].toString(36)+ a[1].toString(36);};
 const blank=()=>({v:V,born:{},purse:{},bought:{},best:{level:1},last:{},put:{},met:{},clinic:{rooms:{}}});
 const fresh=()=>({...blank(),born:{[code()]:0}});
 const STEPS={
-1(s) {
-const rooms=[...new Set(Array.isArray(s.rooms) ? s.rooms :[])].filter(r=>Object.hasOwn(ROOMS,r)),to=fresh(),spent=rooms.reduce((n,r)=>n + ROOMS[r].cost[0],0);
-to.purse[code()]={n:1,earned:count(s.money) + spent,fights:count(s.fights),wins:count(s.wins)};
-rooms.forEach(r=>{to.bought[r + ':1']=ROOMS[r].cost[0];});to.best.level=Math.max(1,count(s.level));if (s.sound === false) to.last.sound={at:1,v:false};
+1(s){
+const rooms=[...new Set(Array.isArray(s.rooms)?s.rooms:[])].filter(r=>Object.hasOwn(ROOMS,r)),to=fresh(),spent=rooms.reduce((n,r)=>n + ROOMS[r].cost[0],0);
+to.purse[code()]={n:1,earned:count(s.money)+ spent,fights:count(s.fights),wins:count(s.wins)};
+rooms.forEach(r=>{to.bought[r + ':1']=ROOMS[r].cost[0];});to.best.level=Math.max(1,count(s.level));if(s.sound===false)to.last.sound={at:1,v:false};
 return to;
 },
-2(s) {
-const last={},put={};for (const [k,l] of Object.entries(isObj(s.last) ? s.last :{})) if (!k.startsWith('at:')) last[k]=l;else if (isObj(l) && l.at > 0) put[k.slice(3)]=spot(l.v,num(l.at));
-return {...s,last,put};
+2(s){
+const last={},put={};for(const[k,l]of Object.entries(isObj(s.last)?s.last:{}))if(!k.startsWith('at:'))last[k]=l;else if(isObj(l)&&l.at>0)put[k.slice(3)]=spot(l.v,num(l.at));
+return{...s,last,put};
 },
-3(s) {return {...s,met:{germ:bits(Object.keys(GERMS).flatMap((id,i)=>isObj(s.best) && (s.best['beat:' + id] || s.best['friend:' + id]) ? [i] :[]))}};},
-4(s) {return s;},
+3(s){return{...s,met:{germ:bits(Object.keys(GERMS).flatMap((id,i)=>isObj(s.best)&&(s.best['beat:' + id]||s.best['friend:' + id])?[i]:[]))}};},
+4(s){return s;},
 };
 const TIGHT=['best','bought'];
-function packed(s) {
+function packed(s){
 const to={...s,clinic:require("rules/clinic.js").snapshot(s),tight:{}};
-for (const part of TIGHT) {
-const by={},left={};for (const [k,n] of Object.entries(s[part])) {const i=k.indexOf(':'),pre=i < 0 ? '' :k.slice(0,i);if (/\s/.test(k) || i === 0 || !Number.isFinite(n)) left[k]=n;else (by[pre] || (by[pre]=[])).push(k.slice(i + 1) + ' ' + n);}
-delete to[part];if (Object.keys(left).length) to[part]=left;to.tight[part]=Object.fromEntries(Object.entries(by).map(([k,l])=>[k,l.join(' ')]));
+for(const part of TIGHT){
+const by={},left={};for(const[k,n]of Object.entries(s[part])){const i=k.indexOf(':'),pre=i<0?'':k.slice(0,i);if(/\s/.test(k)||i===0||!Number.isFinite(n))left[k]=n;else(by[pre]||(by[pre]=[])).push(k.slice(i + 1)+ ' ' + n);}
+delete to[part];if(Object.keys(left).length)to[part]=left;to.tight[part]=Object.fromEntries(Object.entries(by).map(([k,l])=>[k,l.join(' ')]));
 }
 return to;
 }
-const loose=(s,part)=>Object.entries(isObj(s.tight) && isObj(s.tight[part]) ? s.tight[part] :{}).flatMap(([pre,l])=>typeof l !== 'string' ? [] :[...l.matchAll(/(\S*) (\S+)(?: |$)/g)].map(m=>[pre ? pre + ':' + m[1] :m[1],Number(m[2])]));
-const bits=l=>l.reduce((n,i)=>n | 1n << BigInt(i),0n).toString(16),hex=x=>typeof x === 'string' && /^[\da-f]{1,64}$/.test(x) ? BigInt('0x' + x) :0n,either=(a,b)=>(hex(a) | hex(b)).toString(16),isIn=(x,i)=>!!(hex(x) >> BigInt(i) & 1n);
-const spot=(v,at)=>`${v || ''} ${Math.round(at).toString(36)}`,spotted=x=>{const i=x.lastIndexOf(' ');return {at:parseInt(x.slice(i + 1),36),v:x.slice(0,i)};};
+const loose=(s,part)=>Object.entries(isObj(s.tight)&&isObj(s.tight[part])?s.tight[part]:{}).flatMap(([pre,l])=>typeof l!=='string'?[]:[...l.matchAll(/(\S*) (\S+)(?: |$)/g)].map(m=>[pre?pre + ':' + m[1]:m[1],Number(m[2])]));
+const bits=l=>l.reduce((n,i)=>n | 1n << BigInt(i),0n).toString(16),hex=x=>typeof x==='string'&&/^[\da-f]{1,64}$/.test(x)?BigInt('0x' + x):0n,either=(a,b)=>(hex(a)| hex(b)).toString(16),isIn=(x,i)=>!!(hex(x)>> BigInt(i)& 1n);
+const spot=(v,at)=>`${v||''} ${Math.round(at).toString(36)}`,spotted=x=>{const i=x.lastIndexOf(' ');return{at:parseInt(x.slice(i + 1),36),v:x.slice(0,i)};};
 const TALLY=['back','sure','right','pets','maybe','well','jobs'],tallies=f=>Object.fromEntries(TALLY.map(k=>[k,f(k)]));
-function parse(raw) {
-if (!isObj(raw)) return null;let s=raw,v=Number.isInteger(raw.v) && raw.v > 0 ? raw.v :1;if (v === 1 && isObj(raw.purse)) v=2;
-for (;v < V;v++) s=STEPS[v](s);
+function parse(raw){
+if(!isObj(raw))return null;let s=raw,v=Number.isInteger(raw.v)&&raw.v>0?raw.v:1;if(v===1&&isObj(raw.purse))v=2;
+for(;v<V;v++)s=STEPS[v](s);
 const to=blank();to.v=Math.max(V,v);
-for (const [k,n] of Object.entries(isObj(s.born) ? s.born :{})) to.born[k]=count(n);
-for (const [k,p] of Object.entries(isObj(s.purse) ? s.purse :{})) if (isObj(p)) to.purse[k]={n:count(p.n),earned:Math.round(num(p.earned)),fights:count(p.fights),wins:count(p.wins),cases:count(p.cases),good:count(p.good),...tallies(k=>count(p[k]))};
-for (const [k,n] of [...Object.entries(isObj(s.bought) ? s.bought :{}),...loose(s,'bought')]) to.bought[k]=count(n);
-for (const [k,n] of [...Object.entries(isObj(s.best) ? s.best :{}),...loose(s,'best')]) to.best[k]=Math.max(num(n),to.best[k] || 0);
-for (const [k,l] of Object.entries(isObj(s.last) ? s.last :{})) if (isObj(l) && l.at > 0 && 'v' in l) to.last[k]={at:num(l.at),v:l.v};
-for (const [k,x] of Object.entries(isObj(s.put) ? s.put :{})) if (typeof x === 'string' && / [\da-z]{1,9}$/.test(x)) to.put[k]=x;
-for (const [k,x] of Object.entries(isObj(s.met) ? s.met :{})) if (hex(x)) to.met[k]=either(x);
-if (!Object.keys(to.born).length) to.born[code()]=0;return look(to);
+for(const[k,n]of Object.entries(isObj(s.born)?s.born:{}))to.born[k]=count(n);
+for(const[k,p]of Object.entries(isObj(s.purse)?s.purse:{}))if(isObj(p))to.purse[k]={n:count(p.n),earned:Math.round(num(p.earned)),fights:count(p.fights),wins:count(p.wins),cases:count(p.cases),good:count(p.good),...tallies(k=>count(p[k]))};
+for(const[k,n]of[...Object.entries(isObj(s.bought)?s.bought:{}),...loose(s,'bought')])to.bought[k]=count(n);
+for(const[k,n]of[...Object.entries(isObj(s.best)?s.best:{}),...loose(s,'best')])to.best[k]=Math.max(num(n),to.best[k]||0);
+for(const[k,l]of Object.entries(isObj(s.last)?s.last:{}))if(isObj(l)&&l.at>0&&'v' in l)to.last[k]={at:num(l.at),v:l.v};
+for(const[k,x]of Object.entries(isObj(s.put)?s.put:{}))if(typeof x==='string'&&/ [\da-z]{1,9}$/.test(x))to.put[k]=x;
+for(const[k,x]of Object.entries(isObj(s.met)?s.met:{}))if(hex(x))to.met[k]=either(x);
+if(!Object.keys(to.born).length)to.born[code()]=0;return look(to);
 }
-const read=raw=>parse(raw) || fresh();
-function look(s) {
-const rooms={};for (const k in s.bought) {const [id,l]=k.split(':');if (l && Object.hasOwn(ROOMS,id)) rooms[id]=Math.max(rooms[id] || 0,count(+l));}
+const read=raw=>parse(raw)||fresh();
+function look(s){
+const rooms={};for(const k in s.bought){const[id,l]=k.split(':');if(l&&Object.hasOwn(ROOMS,id))rooms[id]=Math.max(rooms[id]||0,count(+l));}
 s.clinic={rooms:sorted(rooms)};return s;
 }
-const sorted=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a < b ? -1 :a > b ? 1 :0));
-const join=(a,b,pick)=>{const o={...a};for (const k in b) o[k]=Object.hasOwn(a,k) ? pick(a[k],b[k]) :b[k];return sorted(o);};
-const newer=by=>(a,b)=>a[by] !== b[by] ? (a[by] > b[by] ? a :b) :text(a) >= text(b) ? a :b;
-const unused=s=>![s.purse,s.bought,s.last,s.put].some(o=>Object.keys(o).length) && s.best.level === 1 && Object.keys(s.best).length === 1 && !Object.values(s.born).some(Boolean);
-function merge(a,b) {
-const a0=unused(a),b0=unused(b);if (a0 !== b0) {const s=a0 ? b :a;return look({...s,v:Math.max(a.v,b.v)});}
-const born=join(a.born,b.born,Math.max),over=(x,y)=>Object.keys(x.born).some(k=>k in y.born && x.born[k] > y.born[k]);
+const sorted=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a<b?-1:a>b?1:0));
+const join=(a,b,pick)=>{const o={...a};for(const k in b)o[k]=Object.hasOwn(a,k)?pick(a[k],b[k]):b[k];return sorted(o);};
+const newer=by=>(a,b)=>a[by]!==b[by]?(a[by]>b[by]?a:b):text(a)>=text(b)?a:b;
+const unused=s=>![s.purse,s.bought,s.last,s.put].some(o=>Object.keys(o).length)&&s.best.level===1&&Object.keys(s.best).length===1&&!Object.values(s.born).some(Boolean);
+function merge(a,b){
+const a0=unused(a),b0=unused(b);if(a0!==b0){const s=a0?b:a;return look({...s,v:Math.max(a.v,b.v)});}
+const born=join(a.born,b.born,Math.max),over=(x,y)=>Object.keys(x.born).some(k=>k in y.born&&x.born[k]>y.born[k]);
 const v=Math.max(a.v,b.v),a1=over(a,b),b1=over(b,a);
-if (a1 !== b1) {const w=a1 ? a :b;return look({...w,v,born});}
-return look({v,born,purse:join(a.purse,b.purse,newer('n')),bought:join(a.bought,b.bought,Math.min),best:join(a.best,b.best,Math.max),last:join(a.last,b.last,newer('at')),put:join(a.put,b.put,(x,y)=>{const p=spotted(x).at,q=spotted(y).at;return p > q || (p === q && x >= y) ? x :y;}),met:join(a.met,b.met,either),clinic:null});
+if(a1!==b1){const w=a1?a:b;return look({...w,v,born});}
+return look({v,born,purse:join(a.purse,b.purse,newer('n')),bought:join(a.bought,b.bought,Math.min),best:join(a.best,b.best,Math.max),last:join(a.last,b.last,newer('at')),put:join(a.put,b.put,(x,y)=>{const p=spotted(x).at,q=spotted(y).at;return p>q||(p===q&&x>=y)?x:y;}),met:join(a.met,b.met,either),clinic:null});
 }
-const total=(s,k)=>Object.values(s.purse).reduce((n,p)=>n + p[k],0),spent=s=>Object.values(s.bought).reduce((n,p)=>n + p,0);
-const money=s=>Math.max(0,total(s,'earned') - spent(s));
+const total=(s,k)=>Object.values(s.purse).reduce((n,p)=>n + p[k],0),spent=s=>Object.values(s.bought).reduce((n,p)=>n + p,(s.best.jar||0)*GIFT);
+const money=s=>Math.max(0,total(s,'earned')- spent(s));
 const SOUND=Date.UTC(2026,11,23,18);
-function open(store,now=Date.now,onFailure=()=>{}) {
-const at=k=>{try {return JSON.parse(store.getItem(k));} catch (e) {return null;}},put=(k,v)=>{try {store.setItem(k,JSON.stringify(v));return true;} catch (e) {return false;}};
-let s=read(at(KEY)),dev=at(KEY + ':me'),rev=0;let saved=true,identified=typeof dev === 'string' && !!dev;
-if (!identified) dev=code();
-function persist() {
-if (!identified) identified=put(KEY + ':me',dev);
-const ok=identified && put(KEY,s);
-if (!ok && saved) onFailure();
+function open(store,now=Date.now,onFailure=()=>{}){
+const at=k=>{try{return JSON.parse(store.getItem(k));}catch(e){return null;}},put=(k,v)=>{try{store.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
+let s=read(at(KEY)),dev=at(KEY + ':me'),rev=0;let saved=true,identified=typeof dev==='string'&&!!dev;
+if(!identified)dev=code();
+function persist(){
+if(!identified)identified=put(KEY + ':me',dev);
+const ok=identified&&put(KEY,s);
+if(!ok&&saved)onFailure();
 return saved=ok;
 }
 persist();
-function change(f) {const was=parse(at(KEY));if (was) s=merge(s,was);if (f) f(s);look(s);rev++;persist();return s;}
-const mine=f=>change(s=>{const p=s.purse[dev] || (s.purse[dev]={n:0,earned:0,fights:0,wins:0,cases:0,good:0,...tallies(()=>0)});p.n++;f(p,s);});
-const last=(k,v)=>change(s=>{s.last[k]={at:Math.max(now(),(s.last[k] || {at:0}).at + 1),v};});
-const get=(k,d)=>s.last[k] && s.last[k].v !== null ? s.last[k].v :d;
-return {
-get data() {return s;},get rev() {return rev;},get saved() {return saved;},retry() {change();return saved;},take(other) {s=merge(s,other);return change();},
-get money() {return money(s);},get level() {return s.best.level;},get fights() {return total(s,'fights');},get wins() {return total(s,'wins');},get cases() {return total(s,'cases');},get good() {return total(s,'good');},
-get levels() {const at=s.clinic.rooms;return Object.fromEntries(Object.keys(ROOMS).map(r=>[r,Math.min(3,Math.max(at[r] || 0,ROOMS[r].own || 0))]).filter(x=>x[1]));},
-get rooms() {return Object.keys(ROOMS).filter(r=>!ROOMS[r].own && s.clinic.rooms[r]);},get sound() {return get('sound',true) !== false;},get asked() {return get('sound',null) !== null && s.last.sound.at > SOUND;},volume(k) {const v=get(k,1);return Number.isFinite(v) ? Math.max(0,Math.min(1,v)) :1;},get tonight() {return get('night',null);},
-earn(n) {if (n) mine(p=>{p.earned += n;});},began() {mine(p=>{p.fights++;});},won() {mine((p,s)=>{p.wins++;s.best.level++;});},
-get staff() {return Object.keys(STAFF).filter(id=>'s:' + id in s.bought);},hire(id) {change();if ('s:' + id in s.bought || money(s) < STAFF[id].cost) return false;change(s=>{s.bought['s:' + id]=STAFF[id].cost;});return true;},
-tally(o) {mine(p=>{for (const k in o) p[k] += o[k];});},get pets() {return total(s,'pets');},tallied(k) {return total(s,k);},
-get eve() {const v=get('eve',null);return isObj(v) ? {...v,at:s.last.eve.at} :null;},setEve(v) {last('eve',v);},
-said(id) {const l=(at(KEY + ':said') || {})[id];return Array.isArray(l) ? l.filter(Number.isInteger) :[];},say(id,l) {put(KEY + ':said',{...at(KEY + ':said'),[id]:l});},
-next(room) {const to=(this.levels[room] || 0) + 1;return to > 3 ? null :{to,cost:ROOMS[room].cost[to - 1]};},
-buy(room,to) {change();const n=this.next(room);if (!n || (to && n.to !== to) || money(s) < n.cost) return false;change(s=>{s.bought[room + ':' + n.to]=n.cost;});return true;},
-get goods() {const n={};for (const k in s.bought) if (k.startsWith('d:')) {const id=k.split(':')[1];n[id]=(n[id] || 0) + 1;} return n;},
-shop(id,price,most) {change();const n=(this.goods[id] || 0) + 1;if (n > most || money(s) < price) return 0;change(s=>{s.bought[`d:${id}:${n}`]=price;});return n;},
-wears:(part,room)=>get(part + ':' + room,''),dress(part,room,id) {last(part + ':' + room,id);},
-get things() {return Object.fromEntries(Object.keys(s.put).map(k=>[k,spotted(s.put[k])]));},
-place(id,v,rest={}) {change(s=>{for (const k in rest) if (!s.put[k]) s.put[k]=spot(rest[k],1);s.put[id]=spot(v,Math.max(now(),(s.put[id] ? spotted(s.put[id]).at :0) + 1));});},
-get read() {return get('read',null);},setRead(v) {if (v || get('read',null)) last('read',v);},get carry() {return get('carry',null);},setCarry(v) {if (v !== get('carry',null)) last('carry',v || null);},
-has(k) {return !!s.best[k];},far(k) {return s.best[k] || 0;},mark(k,n=1) {this.note({[k]:n});},
-note(o) {if (Object.keys(o).some(k=>!(s.best[k] >= o[k]))) change(s=>{for (const k in o) s.best[k]=Math.max(s.best[k] || 0,o[k]);});},
-meet(part,l) {if (l.some(i=>!isIn(s.met[part],i))) change(s=>{s.met[part]=either(s.met[part],bits(l));});},met(part,i) {return isIn(s.met[part],i);},
-get board() {const v=get('board',null);return isObj(v) ? JSON.parse(JSON.stringify(v)) :null;},setBoard(v) {if (text(v) !== text(this.board)) last('board',v);},
-paid(pay,v) {mine((p,s)=>{p.earned += pay;p.jobs++;s.last.board={at:Math.max(now(),(s.last.board || {at:0}).at + 1),v};});},
-get first() {return get('first','');},get since() {return s.last.first ? 4e12 - s.last.first.at :0;},get away() {return s.last.away || null;},setAway(n) {last('away',n);},
-get day() {return get('day',null);},setDay(v) {last('day',v);},get chair() {return get('chair',null);},setChair(v) {if (v || get('chair',null)) last('chair',v ? JSON.parse(JSON.stringify(v)) :null);},reread() {change();},
-visited({chair,day,pay,gift}) {mine((p,s)=>{p.earned += pay;if (chair.case) {p.cases++;if (chair.end.well) p.good++;if (!s.last.first && chair.who.name) s.last.first={at:4e12 - now(),v:chair.who.name};} for (const [k,v] of [['chair',chair],['day',day]]) s.last[k]={at:Math.max(now(),(s.last[k] || {at:0}).at + 1),v:JSON.parse(JSON.stringify(v))};if (gift) s.best['thanks:' + gift]=(s.best['thanks:' + gift] || 0) + 1;});},
-get pack() {const v=get('pack',null);return isObj(v) ? v :{};},setPack(v) {if (text(v) !== text(this.pack)) last('pack',v);},
-get solace() {return get('solace',false) === true;},setSolace(on) {if (on !== (get('solace',false) === true)) last('solace',!!on);},
-setSound(on) {last('sound',!!on);},setVolume(k,v) {last(k,v);},night(v) {if (v || get('night',null)) last('night',v ? JSON.parse(JSON.stringify(v)) :null);},
-erase() {change(s=>{const born={};for (const k in s.born) born[k]=s.born[k] + 1;Object.assign(s,blank(),{born},{last:Object.fromEntries(['sound','music','effects'].filter(k=>s.last[k]).map(k=>[k,s.last[k]]))});});},
+let lent=null,t=s;const lend=l=>{change(()=>{});lent=l;seen();return true;},seen=()=>{t=lent?look({...s,bought:{...s.bought,[lent.k]:lent.cost},clinic:null}):s;};
+function change(f,soft){const was=parse(at(KEY));if(was)s=merge(s,was);if(f&&!soft&&lent){s.bought[lent.k]=lent.cost;lent=null;}if(f)f(s);look(s);rev++;persist();seen();return s;}
+const mine=f=>change(s=>{const p=s.purse[dev]||(s.purse[dev]={n:0,earned:0,fights:0,wins:0,cases:0,good:0,...tallies(()=>0)});p.n++;f(p,s);});
+const last=(k,v,soft)=>change(s=>{s.last[k]={at:Math.max(now(),(s.last[k]||{at:0}).at + 1),v};},soft);
+const get=(k,d)=>s.last[k]&&s.last[k].v!==null?s.last[k].v:d;
+return{
+get data(){return s;},get rev(){return rev;},get saved(){return saved;},retry(){change();return saved;},take(other){s=merge(s,other);return change();},
+get lent(){return lent;},keep(){if(lent)change(()=>{});},giveBack(){lent=null;seen();},
+get money(){return money(t);},get level(){return s.best.level;},get fights(){return total(s,'fights');},get wins(){return total(s,'wins');},get cases(){return total(s,'cases');},get good(){return total(s,'good');},
+get levels(){const at=t.clinic.rooms;return Object.fromEntries(Object.keys(ROOMS).map(r=>[r,Math.min(3,Math.max(at[r]||0,ROOMS[r].own||0))]).filter(x=>x[1]));},
+get rooms(){return Object.keys(ROOMS).filter(r=>!ROOMS[r].own&&t.clinic.rooms[r]);},get sound(){return get('sound',true)!==false;},get asked(){return get('sound',null)!==null&&s.last.sound.at>SOUND;},volume(k){const v=get(k,1);return Number.isFinite(v)?Math.max(0,Math.min(1,v)):1;},get tonight(){return get('night',null);},
+earn(n){if(n)mine(p=>{p.earned += n;});},began(){mine(p=>{p.fights++;});},won(){mine((p,s)=>{p.wins++;s.best.level++;});},
+get staff(){return Object.keys(STAFF).filter(id=>'s:' + id in s.bought);},hire(id){change();if('s:' + id in s.bought||money(t)<STAFF[id].cost)return false;change(s=>{s.bought['s:' + id]=STAFF[id].cost;});return true;},
+tally(o){mine(p=>{for(const k in o)p[k]+= o[k];});},get pets(){return total(s,'pets');},tallied(k){return total(s,k);},
+get eve(){const v=get('eve',null);return isObj(v)?{...v,at:s.last.eve.at}:null;},setEve(v){last('eve',v);},
+said(id){const l=(at(KEY + ':said')||{})[id];return Array.isArray(l)?l.filter(Number.isInteger):[];},say(id,l){put(KEY + ':said',{...at(KEY + ':said'),[id]:l});},
+next(room){const to=(this.levels[room]||0)+ 1;return to>3?null:{to,cost:ROOMS[room].cost[to - 1]};},
+buy(room,to){change();const n=this.next(room);if(!n||(to&&n.to!==to)||money(t)<n.cost)return false;return lend({k:room + ':' + n.to,cost:n.cost,name:ROOMS[room].name});},
+get goods(){const n={};for(const k in t.bought)if(k.startsWith('d:')){const id=k.split(':')[1];n[id]=(n[id]||0)+ 1;}return n;},
+shop(id,price,most,name){change();const n=(this.goods[id]||0)+ 1;return n>most||money(t)<price?0:(lend({k:`d:${id}:${n}`,cost:price,name}),n);},
+get town(){return Object.keys(s.bought).filter(k=>k.startsWith('t:')).map(k=>k.slice(2));},fund(id,cost){change();if('t:' + id in s.bought||money(t)<cost)return false;change(s=>{s.bought['t:' + id]=cost;});return true;},give(){change();if(money(t)<GIFT)return false;change(s=>{s.best.jar=(s.best.jar||0)+ 1;});return true;},
+wears:(part,room)=>get(part + ':' + room,''),dress(part,room,id){last(part + ':' + room,id,true);},
+get things(){return Object.fromEntries(Object.keys(s.put).map(k=>[k,spotted(s.put[k])]));},
+place(id,v,rest={}){change(s=>{for(const k in rest)if(!s.put[k])s.put[k]=spot(rest[k],1);s.put[id]=spot(v,Math.max(now(),(s.put[id]?spotted(s.put[id]).at:0)+ 1));},true);},
+get read(){return get('read',null);},setRead(v){if(v||get('read',null))last('read',v);},get carry(){return get('carry',null);},setCarry(v){if(v!==get('carry',null))last('carry',v||null);},
+has(k){return !!s.best[k];},far(k){return s.best[k]||0;},mark(k,n=1){this.note({[k]:n});},
+note(o){if(Object.keys(o).some(k=>!(s.best[k]>=o[k])))change(s=>{for(const k in o)s.best[k]=Math.max(s.best[k]||0,o[k]);});},
+meet(part,l){if(l.some(i=>!isIn(s.met[part],i)))change(s=>{s.met[part]=either(s.met[part],bits(l));});},met(part,i){return isIn(s.met[part],i);},
+get board(){const v=get('board',null);return isObj(v)?JSON.parse(JSON.stringify(v)):null;},setBoard(v){if(text(v)!==text(this.board))last('board',v);},
+paid(pay,v){mine((p,s)=>{p.earned += pay;p.jobs++;s.last.board={at:Math.max(now(),(s.last.board||{at:0}).at + 1),v};});},
+get first(){return get('first','');},get since(){return s.last.first?4e12 - s.last.first.at:0;},get away(){return s.last.away||null;},setAway(n){last('away',n);},
+get day(){return get('day',null);},setDay(v){last('day',v);},get chair(){return get('chair',null);},setChair(v){if(v||get('chair',null))last('chair',v?JSON.parse(JSON.stringify(v)):null);},reread(){change();},
+visited({chair,day,pay,gift}){mine((p,s)=>{p.earned += pay;if(chair.case){p.cases++;if(chair.end.well)p.good++;if(!s.last.first&&chair.who.name)s.last.first={at:4e12 - now(),v:chair.who.name};}for(const[k,v]of[['chair',chair],['day',day]])s.last[k]={at:Math.max(now(),(s.last[k]||{at:0}).at + 1),v:JSON.parse(JSON.stringify(v))};if(gift)s.best['thanks:' + gift]=(s.best['thanks:' + gift]||0)+ 1;});},
+get pack(){const v=get('pack',null);return isObj(v)?v:{};},setPack(v){if(text(v)!==text(this.pack))last('pack',v);},
+get solace(){return get('solace',false)===true;},setSolace(on){if(on!==(get('solace',false)===true))last('solace',!!on);},
+setSound(on){last('sound',!!on);},setVolume(k,v){last(k,v);},night(v){if(v||get('night',null))last('night',v?JSON.parse(JSON.stringify(v)):null);},
+erase(){put(KEY + ':said',{});change(s=>{const born={};for(const k in s.born)born[k]=s.born[k]+ 1;Object.assign(s,blank(),{born},{last:Object.fromEntries(['sound','music','effects'].filter(k=>s.last[k]).map(k=>[k,s.last[k]]))});});},
 };
 }
-function sync(box,{ask,beacon,busy,who,now=Date.now,later=setTimeout,stop=clearTimeout,onTake=()=>{}}) {
+function sync(box,{ask,beacon,busy,who,now=Date.now,later=setTimeout,stop=clearTimeout,onTake=()=>{}}){
 let n=null,sent=-1,at=-Infinity,timer=null,going=null,shut=false,gap=GAP;
-const ahead=()=>box.data.v > V;
-function took(r) {const was=text(box.data);[r.save,...(Array.isArray(r.joined) ? r.joined :[])].forEach(x=>{const o=parse(x);if (o) box.take(o);});n=r.n;if (text(box.data) !== was) onTake();}
-const fits=()=>size(packed(box.data)) <= MOST;
-async function go() {
-for (let i=0;i < 4;i++) {
-if (n === null) {const r=await ask('get_game_save',{p_visitor:who()});if (!r || !r.ok) return false;took(r);if (r.save && !(r.joined || []).length && text(parse(r.save)) === text(box.data)) {sent=box.rev;return true;}}
-if (sent === box.rev || unused(box.data)) return true;
-if (ahead() || !fits()) return false;
+const ahead=()=>box.data.v>V;
+function took(r){const was=text(box.data);[r.save,...(Array.isArray(r.joined)?r.joined:[])].forEach(x=>{const o=parse(x);if(o)box.take(o);});n=r.n;if(text(box.data)!==was)onTake();}
+const fits=()=>size(packed(box.data))<=MOST;
+async function go(){
+for(let i=0;i<4;i++){
+if(n===null){const r=await ask('get_game_save',{p_visitor:who()});if(!r||!r.ok)return false;took(r);if(r.save&&!(r.joined||[]).length&&text(parse(r.save))===text(box.data)){sent=box.rev;return true;}}
+if(sent===box.rev||unused(box.data))return true;
+if(ahead()||!fits())return false;
 const rev=box.rev,r=await ask('put_game_save',{p_visitor:who(),p_save:packed(box.data),p_n:n});at=now();
-if (!r) {n=null;return false;}
-if (r.ok) {n=r.n;sent=rev;return true;}
-if (r.error !== 'behind') return false;took(r);
+if(!r){n=null;return false;}
+if(r.ok){n=r.n;sent=rev;return true;}
+if(r.error!=='behind')return false;took(r);
 }
 return false;
 }
-function soon() {
-if (shut || timer || sent === box.rev) return;const wait=Math.max(0,busy() ? GAP :0,at + gap - now());
-timer=later(()=>{timer=null;if (busy()) return soon();flush();},wait);
+function soon(){
+if(shut||timer||sent===box.rev)return;const wait=Math.max(0,busy()?GAP:0,at + gap - now());
+timer=later(()=>{timer=null;if(busy())return soon();flush();},wait);
 }
-function flush() {if (going) return going;at=now();return going=go().catch(()=>false).then(ok=>{going=null;gap=ok ? GAP :Math.min(gap * 2,300000);if (ok && sent !== box.rev && !shut) soon();return ok;});}
-function back() {if (!shut && !going && !busy() && now() - at >= gap) {n=null;flush();}}
-function leave() {
-if (n === null || sent === box.rev || going || busy() || ahead() || !fits()) return;at=now();sent=box.rev;
+function flush(){if(going)return going;at=now();return going=go().catch(()=>false).then(ok=>{going=null;gap=ok?GAP:Math.min(gap*2,300000);if(ok&&sent!==box.rev&&!shut)soon();return ok;});}
+function back(){if(!shut&&!going&&!busy()&&now()- at>=gap){n=null;flush();}}
+function leave(){
+box.keep();if(n===null||sent===box.rev||going||busy()||ahead()||!fits())return;at=now();sent=box.rev;
 beacon('put_game_save',{p_visitor:who(),p_save:packed(box.data),p_n:n});n=null;
 }
-async function rewards(page) {
+async function rewards(page){
 const pay=page.el.querySelector('.dp-pay');
-if (going) await going;
-if (!shut && !busy() && await flush()) window.shBoardsRewards?.(pay);
+if(going)await going;
+if(!shut&&!busy()&&await flush())window.shBoardsRewards?.(pay);
 }
-return {start:flush,soon,back,leave,rewards,close() {leave();shut=true;if (timer) stop(timer);timer=null;}};
+return{start:flush,soon,back,leave,rewards,close(){leave();shut=true;if(timer)stop(timer);timer=null;}};
 }
-module.exports={text,size,packed,KEY,V,MOST,fresh,read,parse,merge,money,open,sync};
+module.exports={GIFT,text,size,packed,KEY,V,MOST,fresh,read,parse,merge,money,open,sync};
 });
 def("data/patients.js",function(module,require){
 'use strict';
@@ -3418,69 +3454,75 @@ finale:{last:1,name:'Dr. Linwood’s',what:'Dr. Abe Linwood. Last seen: eleven y
 });
 def("rules/tonight.js",function(module,require){
 'use strict';
-const {DEF}=require("data/instruments.js"),{GERMS,PARTS}=require("data/germs.js"),CHARMS=require("data/charms.js"),TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),PATIENTS=require("data/patients.js"),{SCENES,scene}=require("data/scenes.js");
+const{DEF}=require("data/instruments.js"),{GERMS,PARTS}=require("data/germs.js"),CHARMS=require("data/charms.js"),TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),PATIENTS=require("data/patients.js"),{SCENES,scene}=require("data/scenes.js");
 const fights=require("rules/fight.js"),nights=require("rules/night.js"),queue=require("learn/queue.js");
-const V=2,isObj=x=>!!x && typeof x === 'object' && !Array.isArray(x),own=(o,k)=>typeof k === 'string' && Object.hasOwn(o,k),whole=(x,a,b)=>Number.isInteger(x) && x >= a && x <= b;
+const V=2,isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),whole=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const FIGHT=fights.create(),NIGHT=nights.create(),KINDS=['germ','tough','camp','peddler','encounter','boss'];
 const pack=({night,q,asked,given,missed})=>JSON.parse(JSON.stringify({v:V,night,q,asked,given,missed}));
-const like=(model,x)=>{for (const k in model) {const a=model[k],b=x[k];if (a !== null && (typeof a !== typeof b || Array.isArray(a) !== Array.isArray(b) || b === null || (typeof a === 'number' && !Number.isFinite(b)))) return false;} return true;};
-const tool=c=>isObj(c) && own(DEF,c.id),held=c=>tool(c) && Number.isFinite(c.u);
-function fightOk(f) {
-if (!isObj(f) || !like(FIGHT,f) || f.over || f.hp <= 0 || !['question','play'].includes(f.phase) || !f.foes.length || !f.foes.some(g=>isObj(g) && !g.down)) return false;
-if (!['draw','hand','used','pile','sets'].every(k=>f[k].every(held)) || !f.charms.every(c=>own(CHARMS,c))) return false;
-if (!f.foes.every(g=>isObj(g) && (own(GERMS,g.id) || own(PARTS,g.id)) && isObj(g.x) && ['hp','max','tartar','dose','anger','pow','move'].every(k=>Number.isFinite(g[k])) && g.max > 0)) return false;
-if (f.choose !== null && !(isObj(f.choose) && Array.isArray(f.choose.from) && f.choose.from.length && f.choose.from.every(held))) return false;
-f.foes.forEach((g,i)=>{if (!g.down) {const m=fights.intent(f,0,i);if (!Number.isFinite(m.dmg) || !m.name) throw 0;fights.sees(f,i);}});f.hand.forEach(c=>{fights.words(f,c);fights.cost(f,c);});return true;
+const like=(model,x)=>{for(const k in model){const a=model[k],b=x[k];if(a!==null&&(typeof a!==typeof b||Array.isArray(a)!==Array.isArray(b)||b===null||(typeof a==='number'&&!Number.isFinite(b))))return false;}return true;};
+const tool=c=>isObj(c)&&own(DEF,c.id),held=c=>tool(c)&&Number.isFinite(c.u);
+function fightOk(f){
+if(!isObj(f)||!like(FIGHT,f)||f.over||f.hp<=0||!['question','play'].includes(f.phase)||!f.foes.length||!f.foes.some(g=>isObj(g)&&!g.down))return false;
+if(!['draw','hand','used','pile','sets'].every(k=>f[k].every(held))||!f.charms.every(c=>own(CHARMS,c)))return false;
+if(!f.foes.every(g=>isObj(g)&&(own(GERMS,g.id)||own(PARTS,g.id))&&isObj(g.x)&&['hp','max','tartar','dose','anger','pow','move'].every(k=>Number.isFinite(g[k]))&&g.max>0))return false;
+if(f.choose!==null&&!(isObj(f.choose)&&Array.isArray(f.choose.from)&&f.choose.from.length&&f.choose.from.every(held)))return false;
+f.foes.forEach((g,i)=>{if(!g.down){const m=fights.intent(f,0,i);if(!Number.isFinite(m.dmg)||!m.name)throw 0;fights.sees(f,i);}});f.hand.forEach(c=>{fights.words(f,c);fights.cost(f,c);});return true;
 }
 const STAGE={
-path:n=>nights.ways(n).length > 0,
+path:n=>nights.ways(n).length>0,
 fight:n=>fightOk(n.fight),
-pick:n=>Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(tool),
-charm:n=>Array.isArray(n.offer) && n.offer.length > 0 && n.offer.every(c=>own(CHARMS,c)),
+pick:n=>Array.isArray(n.offer)&&n.offer.length>0&&n.offer.every(tool),
+charm:n=>Array.isArray(n.offer)&&n.offer.length>0&&n.offer.every(c=>own(CHARMS,c)),
 camp:()=>true,
-peddler:n=>isObj(n.shop) && Number.isFinite(n.shop.remove) && Array.isArray(n.shop.goods) && n.shop.goods.every(g=>isObj(g) && Number.isFinite(g.price) && (g.what === 'charm' ? own(CHARMS,g.id) :tool(g))),
-encounter:n=>isObj(n.meeting) && Array.isArray(n.meeting.from) && n.meeting.from.length > 0 && n.meeting.from.every(id=>own(TRADES,id)) && (!SCENES[n.region] || [undefined,scene(n.meeting.scene).id].includes(n.meeting.scene)) && (!n.meeting.asked || own(TRADES,n.meeting.asked)) && (!n.meeting.owes || isObj(n.meeting.owes)),
+peddler:n=>isObj(n.shop)&&Number.isFinite(n.shop.remove)&&Array.isArray(n.shop.goods)&&n.shop.goods.every(g=>isObj(g)&&Number.isFinite(g.price)&&(g.what==='charm'?own(CHARMS,g.id):tool(g))),
+encounter:n=>isObj(n.meeting)&&Array.isArray(n.meeting.from)&&n.meeting.from.length>0&&n.meeting.from.every(id=>own(TRADES,id))&&(!SCENES[n.region]||[undefined,scene(n.meeting.scene).id].includes(n.meeting.scene))&&(!n.meeting.asked||own(TRADES,n.meeting.asked))&&(!n.meeting.owes||isObj(n.meeting.owes)),
 };
-function nightOk(n) {
-n.staff=n.staff || [];n.trim=n.trim || 0;if (n.fight) {n.fight.staff=n.fight.staff || [];if (isObj(n.fight.f)) {n.fight.f.set=n.fight.f.set || 0;n.fight.f.lost=n.fight.f.lost || 0;}}
-for (const x of [n,n.fight]) if (x && x.helper && !(isObj(x.helper) && own(GERMS,x.helper.id) && GERMS[x.helper.id].help && whole(x.helper.nights,0,1e6))) x.helper=null;
-if (!like(NIGHT,n) || !own(STAGE,n.stage) || !(n.hp > 0 && n.hp <= n.max) || !own(KITS,n.kit) || (n.mood !== null && !own(MOODS,n.mood)) || !own(PATIENTS,n.region)) return false;
-if (!whole(n.teach,0,99) || !whole(n.story,0,3) || !whole(n.depth,0,12) || !n.bag.length || !n.bag.every(held) || !n.charms.every(c=>own(CHARMS,c))) return false;
-const at=n.path && n.path.stops;if (!Array.isArray(at) || !at.length || !whole(n.at,-1,at.length - 1)) return false;
-if (!at.every((stop,i)=>Array.isArray(stop) && stop.length && stop.every(s=>isObj(s) && KINDS.includes(s.kind) && (!s.who || Array.isArray(s.who) && s.who.length > 0 && s.who.length < 4 && s.who.every(id=>own(GERMS,id))) && Array.isArray(s.to) && s.to.every(k=>whole(k,0,(at[i + 1] || []).length - 1))))) return false;
-if (n.at >= 0 && !at[n.at][n.way]) return false;
-if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false;if (n.read && !(Array.isArray(n.read.units) && Number.isFinite(n.read.pay) && Number.isFinite(n.read.sum))) return false;n.pool=n.pool.filter(id=>own(DEF,id));if (!STAGE[n.stage](n)) return false;return Number.isFinite(nights.soFar(n).total);
+function nightOk(n){
+n.staff=n.staff||[];n.trim=n.trim||0;if(n.fight){n.fight.staff=n.fight.staff||[];if(isObj(n.fight.f)){n.fight.f.set=n.fight.f.set||0;n.fight.f.lost=n.fight.f.lost||0;}}
+for(const x of[n,n.fight])if(x&&x.helper&&!(isObj(x.helper)&&own(GERMS,x.helper.id)&&GERMS[x.helper.id].help&&whole(x.helper.nights,0,1e6)))x.helper=null;
+if(!like(NIGHT,n)||!own(STAGE,n.stage)||!(n.hp>0&&n.hp<=n.max)||!own(KITS,n.kit)||(n.mood!==null&&!own(MOODS,n.mood))||!own(PATIENTS,n.region))return false;
+if(!whole(n.teach,0,99)||!whole(n.story,0,3)||!whole(n.depth,0,12)||!n.bag.length||!n.bag.every(held)||!n.charms.every(c=>own(CHARMS,c)))return false;
+const at=n.path&&n.path.stops;if(!Array.isArray(at)||!at.length||!whole(n.at,-1,at.length - 1))return false;
+if(!at.every((stop,i)=>Array.isArray(stop)&&stop.length&&stop.every(s=>isObj(s)&&KINDS.includes(s.kind)&&(!s.who||Array.isArray(s.who)&&s.who.length>0&&s.who.length<4&&s.who.every(id=>own(GERMS,id)))&&Array.isArray(s.to)&&s.to.every(k=>whole(k,0,(at[i + 1]||[]).length - 1)))))return false;
+if(n.at>=0&&!at[n.at][n.way])return false;
+if(n.met!==undefined&&n.met!==null&&!Array.isArray(n.met))return false;if(n.read&&!(Array.isArray(n.read.units)&&Number.isFinite(n.read.pay)&&Number.isFinite(n.read.sum)))return false;n.pool=n.pool.filter(id=>own(DEF,id));if(!STAGE[n.stage](n))return false;return Number.isFinite(nights.soFar(n).total);
 }
-function unpack(raw) {
-if (!isObj(raw) || raw.v !== V || !isObj(raw.night) || /[<>]/.test(JSON.stringify(raw.night))) return null;
-const v=JSON.parse(JSON.stringify(raw)),n=v.night;try {if (!nightOk(n)) return null;} catch (e) {return null;}
-const asks=n.stage === 'fight' ? n.fight.phase === 'question' :n.stage === 'encounter' && !!n.meeting.asked;
-return {night:n,q:queue.load(v.q),given:Number.isFinite(v.given) ? v.given :nights.soFar(n).total,missed:Array.isArray(v.missed) ? v.missed.filter(i=>typeof i === 'string') :[],
-asked:isObj(v.asked) && typeof v.asked.id === 'string' && asks ? {id:v.asked.id,comeback:!!v.asked.comeback,why:String(v.asked.why || ''),of:typeof v.asked.of === 'string' ? v.asked.of :undefined} :null};
+function unpack(raw){
+if(!isObj(raw)||raw.v!==V||!isObj(raw.night)||/[<>]/.test(JSON.stringify(raw.night)))return null;
+const v=JSON.parse(JSON.stringify(raw)),n=v.night;try{if(!nightOk(n))return null;}catch(e){return null;}
+const asks=n.stage==='fight'?n.fight.phase==='question':n.stage==='encounter'&&!!n.meeting.asked;
+return{night:n,q:queue.load(v.q),given:Number.isFinite(v.given)?v.given:nights.soFar(n).total,missed:Array.isArray(v.missed)?v.missed.filter(i=>typeof i==='string'):[],
+asked:isObj(v.asked)&&typeof v.asked.id==='string'&&asks?{id:v.asked.id,comeback:!!v.asked.comeback,why:String(v.asked.why||''),of:typeof v.asked.of==='string'?v.asked.of:undefined}:null};
 }
 module.exports={pack,unpack};
 });
 def("rules/finale.js",function(module,require){
 'use strict';
-const {TELLS}=require("rules/talk.js"),M=require("rules/memory.js"),STEPS=['home1','mat','home2','seat'];
+const{TELLS}=require("rules/talk.js"),M=require("rules/memory.js"),STEPS=['home1','mat','home2','seat'];
 const calendar=require("data/seasons.js"),SEASONAL={spring:'bud',summer:'shade',fall:'drift',winter:'tracks'};
 const LATER={home4:1,polite:1,steps:1,lamps:1,home5:0,pillow:3,soup:3,wound:3,job:3,sunday:1,glass:3,door:3},ORDER=Object.keys(LATER);
 const told=save=>Object.keys(TELLS).every(r=>save.has(`told:${r}:3:after`));
-function after(save,day,now) {
+function after(save,day,now){
 const i=ORDER.findIndex(k=>!save.has(k)),k=ORDER[i];
-if (!k && day && M.ago(save.far('door'),now) >= 1) {
+if(!k&&day&&M.ago(save.far('door'),now)>=1){
 const scene=SEASONAL[calendar.seasonOn(calendar.now(new Date(now)).day)];
-return save.has(scene) ? null :scene;
+return save.has(scene)?null:scene;
 }
-return k && day === (k !== 'home5') && (k !== 'sunday' || !new Date(now).getDay()) && M.ago(save.far(ORDER[i - 1] || 'home3'),now) >= LATER[k] ? k :null;}
-function due(save,when,now) {
-const day=when === 'day';if (!told(save)) return null;if (save.has('last')) return save.has('home3') ? after(save,day,now) :'home3';const k=STEPS.find(s=>!save.has(s)),night=save.fights > save.far('wait1');
-if (k === 'home1' || k === 'seat') return day ? null :k;if (k === 'mat') return day && (night || M.ago(save.far('home1'),now) > 0) ? k :null;return k && !day && night ? k :null;
+return k&&day===(k!=='home5')&&(k!=='sunday'||!new Date(now).getDay())&&M.ago(save.far(ORDER[i - 1]||'home3'),now)>=LATER[k]?k:null;}
+function due(save,when,now){
+const day=when==='day';if(!told(save))return null;if(save.has('last'))return save.has('home3')?after(save,day,now):'home3';const k=STEPS.find(s=>!save.has(s)),night=save.fights>save.far('wait1');
+if(k==='home1'||k==='seat')return day?null:k;if(k==='mat')return day&&(night||M.ago(save.far('home1'),now)>0)?k:null;return k&&!day&&night?k:null;
 }
-const night=save=>save.has('seat') && !save.has('last') && told(save);
-const mark=(save,k,now)=>{if (k === 'home1') save.mark('wait1',save.fights);save.mark(k,M.first(now));};
+const night=save=>save.has('seat')&&!save.has('last')&&told(save);
+const mark=(save,k,now)=>{if(k==='home1')save.mark('wait1',save.fights);save.mark(k,M.first(now));};
 const HINT={home1:'Rosa has her coat on',home2:'There’s a light on across the street',seat:'Dr. Linwood is in the chair',home5:'Somebody’s been at the headlamp'};
-module.exports={STEPS,LATER,SEASONAL,HINT,told,due,night,mark};
+const WAIT={mat:'Play a night, and see who comes by',home2:'The mail comes after tonight'};
+function next(save,now){
+if(due(save,'evening',now)||due(save,'day',now))return '';if(!save.has('home3'))return !told(save)||save.has('last')?'':WAIT[STEPS.find(s=>!save.has(s))]||'';
+const i=ORDER.findIndex(k=>!save.has(k)),k=ORDER[i],days=(k?LATER[k]:1)- M.ago(save.far(ORDER[i - 1]||(k?'home3':'door')),now);
+return k==='sunday'&&days<2?'More story on Sunday':days>1?`More story in ${days} days`:days===1?'More story tomorrow':k||Object.values(SEASONAL).every(s=>save.has(s))?'':'More story next season';
+}
+module.exports={STEPS,LATER,SEASONAL,HINT,told,due,next,night,mark};
 });
 def("data/regions.js",function(module,require){
 'use strict';
@@ -3494,605 +3536,580 @@ const REGIONS=[
 {id:'redline',name:'The Red Line',units:['pharm','medcx','physio','gpath']},
 {id:'fair',name:'The Night Fair',units:['peds','prof','pubh']},
 ];
-const unitsOf=id=>{if (id === 'finale') return REGIONS.flatMap(r=>r.units);const r=REGIONS.find(r=>r.id === id);return r ? r.units :[];};
+const unitsOf=id=>{if(id==='finale')return REGIONS.flatMap(r=>r.units);const r=REGIONS.find(r=>r.id===id);return r?r.units:[];};
 const ACTS=[['gumwood'],['enamel','canals'],['bridgeworks','papilla','echo'],['redline'],['fair']];
-const opened=far=>{const now=ACTS.findIndex(a=>a.some(r=>far(r) < 3));return ACTS.flatMap((a,i)=>a.filter(r=>now < 0 || i <= now || far(r) > 0));};
-function gaps(units) {
-const n={};REGIONS.forEach(r=>r.units.forEach(u=>{n[u]=(n[u] || 0) + 1;}));
-return {homeless:units.filter(u=>!n[u]),twice:Object.keys(n).filter(u=>n[u] > 1)};
+const AFTER={echo:['bridgeworks','papilla']};
+const opened=far=>{const now=ACTS.findIndex(a=>a.some(r=>far(r)<3));return ACTS.flatMap((a,i)=>a.filter(r=>now<0||far(r)>0||i<=now&&(AFTER[r]||[]).every(x=>far(x)>2)));};
+function gaps(units){
+const n={};REGIONS.forEach(r=>r.units.forEach(u=>{n[u]=(n[u]||0)+ 1;}));
+return{homeless:units.filter(u=>!n[u]),twice:Object.keys(n).filter(u=>n[u]>1)};
 }
-module.exports={REGIONS,ACTS,opened,unitsOf,gaps};
+module.exports={REGIONS,ACTS,AFTER,opened,unitsOf,gaps};
 });
 def("rules/friends.js",function(module,require){
 'use strict';
-const {TELLS}=require("rules/talk.js"),M=require("rules/memory.js"),END=require("rules/finale.js"),{STAFF,REGULARS}=require("data/town.js"),{ACTS}=require("data/regions.js"),WEEK=7,STEP=1e5;
+const{TELLS}=require("rules/talk.js"),M=require("rules/memory.js"),END=require("rules/finale.js"),{STAFF,REGULARS}=require("data/town.js"),{ACTS}=require("data/regions.js"),WEEK=7,STEP=1e5;
 const IDS=[...Object.keys(REGULARS),...Object.keys(STAFF)],WHERE={marlo:'gumwood',...Object.fromEntries(Object.entries(TELLS).slice(1).map(([r,id])=>[id,r]))};
 const LOST={gus:[3,4],quill:[3,4],dot:[4],rosa:[4],amara:[4]};
 const NIGHT={marlo:'lost',rosa:'lost',ines:'lost',wes:'lost',quill:'won',theo:'won',dot:'late',fern:'late',amara:'late',kit:'late',juno:'boss',gus:'boss',nell:'boss'};
-const step=(save,id)=>Math.floor(save.far('f:' + id) / STEP),told=(save,id,n)=>save.has(`told:${WHERE[id]}:${n}:after`),before=(id,n)=>(LOST[id] || []).includes(n);
-const since=(save,id,now)=>M.today(now) - save.far('f:' + id) % STEP,ago=(save,k,now)=>save.has(k) ? M.ago(save.far(k),now) ?? 1e3 :-1;
-const kept=(save,id,n)=>id === 'pip' && n === 3 ? save.has('asked') || save.has('home1') :step(save,id) >= n || before(id,n) && save.has('home1');
-function next(save,id) {let n=step(save,id) + 1;while (id === 'pip' && n === 3 || before(id,n) && save.has('home1')) n++;return n > 5 ? 0 :n;}
-const ALSO={marlo:(s,been)=>step(s,'nell') > 1,dot:(s,been,now)=>told(s,'quill',2) && ago(s,'told:enamel:3:after',now) >= WEEK,fern:(s,been)=>been('pip'),rosa:s=>told(s,'gus',2),ines:(s,been)=>been('pip'),wes:(s,been)=>been('gus'),amara:s=>told(s,'nell',1),pip:(s,been,now)=>ago(s,'asked',now) >= WEEK || !s.has('asked') && s.has('home1')};
-const was=(save,id,now)=>{const e=save.eve,k=NIGHT[id];return !!e && now - e.at < 2 * 864e5 && (k === 'boss' ? !!e.boss && e.r === WHERE[id] :k === 'late' ? !!e.late :!!e.won === (k === 'won'));};
-function ready(save,id,n,now,here) {
-const staff=!!STAFF[id],days=since(save,id,now),been=x=>save.has('f:' + x) || here.includes(x);if (!save.has('f:' + id) || days < 1) return false;
-if (n === 5) return save.has('home5') && (id !== 'ines' || save.has('sunday')) && (id !== 'kit' || save.has('steps'));if (n === 1) return staff ? days > 2 :here.includes(id);
-if (n === 2) return staff ? save.cases > 9 :told(save,id,2) && here.includes(id);if (n === 3) return (staff || told(save,id,3)) && (days >= WEEK || was(save,id,now));
-return (id === 'pip' || id === 'dot' || days >= WEEK) && (!ALSO[id] || ALSO[id](save,been,now));
+const step=(save,id)=>Math.floor(save.far('f:' + id)/ STEP),told=(save,id,n)=>save.has(`told:${WHERE[id]}:${n}:after`),before=(id,n)=>(LOST[id]||[]).includes(n);
+const since=(save,id,now)=>M.today(now)- save.far('f:' + id)% STEP,ago=(save,k,now)=>save.has(k)?M.ago(save.far(k),now)??1e3:-1;
+const kept=(save,id,n)=>id==='pip'&&n===3?save.has('asked')||save.has('home1'):step(save,id)>=n||before(id,n)&&save.has('home1');
+function next(save,id){let n=step(save,id)+ 1;while(id==='pip'&&n===3||before(id,n)&&save.has('home1'))n++;return n>5?0:n;}
+const ALSO={marlo:(s,been)=>step(s,'nell')>1,dot:(s,been,now)=>told(s,'quill',2)&&ago(s,'told:enamel:3:after',now)>=WEEK,fern:(s,been)=>been('pip'),rosa:s=>told(s,'gus',2),ines:(s,been)=>been('pip'),wes:(s,been)=>been('gus'),amara:s=>told(s,'nell',1),pip:(s,been,now)=>ago(s,'asked',now)>=WEEK||!s.has('asked')&&s.has('home1')};
+const was=(save,id,now)=>{const e=save.eve,k=NIGHT[id];return !!e&&now - e.at<2*864e5&&(k==='boss'?!!e.boss&&e.r===WHERE[id]:k==='late'?!!e.late:!!e.won===(k==='won'));};
+function ready(save,id,n,now,here){
+const staff=!!STAFF[id],days=since(save,id,now),been=x=>save.has('f:' + x)||here.includes(x);if(!save.has('f:' + id)||days<1)return false;
+if(n===5)return save.has('home5')&&(id!=='ines'||save.has('sunday'))&&(id!=='kit'||save.has('steps'));if(n===1)return staff?days>2:here.includes(id);
+if(n===2)return staff?save.cases>9:told(save,id,2)&&here.includes(id);if(n===3)return(staff||told(save,id,3))&&(days>=WEEK||was(save,id,now));
+return(id==='pip'||id==='dot'||days>=WEEK)&&(!ALSO[id]||ALSO[id](save,been,now));
 }
-function due(save,when,now,here) {
-if (END.told(save) && !save.has('home1') && !save.has('asked')) return {id:'pip',n:3};if (save.has('home1') && !save.has('home5')) return null;
-const day=M.today(now),today=k=>ago(save,k,now) === 0;if (IDS.some(id=>step(save,id) && save.far('f:' + id) % STEP >= day) || ['asked','home3',...END.STEPS,...Object.keys(END.LATER),...Object.values(END.SEASONAL)].some(today)) return null;
-const can=IDS.map(id=>({id,n:next(save,id)})).filter(({id,n})=>n && (id === 'juno' && n === 5 ? 'evening' :'day') === when && ready(save,id,n,now,here)),soon=!save.has('home1') && ACTS.slice(0,3).flat().every(r=>save.far('story:' + r) > 2);
-const rank=({id,n})=>(soon && LOST[id] && n <= Math.max(...LOST[id]) ? 2e4 :0) + (n === 3 && was(save,id,now) ? 1e4 :0) + Math.min(9e3,since(save,id,now));return can.sort((a,b)=>rank(b) - rank(a))[0] || null;
+function due(save,when,now,here){
+if(END.told(save)&&!save.has('home1')&&!save.has('asked'))return{id:'pip',n:3};if(save.has('home1')&&!save.has('home5'))return null;
+const day=M.today(now),today=k=>ago(save,k,now)===0;if(IDS.some(id=>step(save,id)&&save.far('f:' + id)% STEP>=day)||['asked','home3',...END.STEPS,...Object.keys(END.LATER),...Object.values(END.SEASONAL)].some(today))return null;
+const can=IDS.map(id=>({id,n:next(save,id)})).filter(({id,n})=>n&&(id==='juno'&&n===5?'evening':'day')===when&&ready(save,id,n,now,here)),soon=!save.has('home1')&&ACTS.slice(0,3).flat().every(r=>save.far('story:' + r)>2);
+const rank=({id,n})=>(soon&&LOST[id]&&n<=Math.max(...LOST[id])?2e4:0)+(n===3&&was(save,id,now)?1e4:0)+ Math.min(9e3,since(save,id,now));return can.sort((a,b)=>rank(b)- rank(a))[0]||null;
 }
-const mark=(save,{id,n},now)=>id === 'pip' && n === 3 ? save.mark('asked',M.first(now)) :save.mark('f:' + id,n * STEP + M.today(now));
-function meet(save,now,here) {const l=[...save.staff.filter(id=>STAFF[id]),...here.filter(id=>REGULARS[id] && told(save,id,1))].filter(id=>!save.has('f:' + id));if (l.length) save.note(Object.fromEntries(l.map(id=>['f:' + id,M.today(now)])));}
+const mark=(save,{id,n},now)=>id==='pip'&&n===3?save.mark('asked',M.first(now)):save.mark('f:' + id,n*STEP + M.today(now));
+function meet(save,now,here){const l=[...save.staff.filter(id=>STAFF[id]),...here.filter(id=>REGULARS[id]&&told(save,id,1))].filter(id=>!save.has('f:' + id));if(l.length)save.note(Object.fromEntries(l.map(id=>['f:' + id,M.today(now)])));}
 module.exports={IDS,LOST,NIGHT,WHERE,step,next,kept,due,mark,meet};
 });
 def("server.js",function(module,require){
 'use strict';
 module.exports={
-who() {try {return localStorage.getItem('sh_visitor_id') || '';} catch (e) {return '';}},
-busy:()=>!!(window.shDb && window.shDb.busy()),
-ask:(fn,args)=>window.shGame && (args.p_visitor || fn === 'get_game_clinic' && args.p_key) ? window.shGame.ask(fn,args) :Promise.resolve(null),
-beacon(fn,args) {
-const c=window.shSupabase;if (!c || !c.supabaseUrl || window.shAutomated || !args.p_visitor) return;const body=JSON.stringify(args);
-try {fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn,{method:'POST',keepalive:body.length < 60000,headers:{apikey:c.supabaseKey,Authorization:'Bearer ' + c.supabaseKey,'Content-Type':'application/json'},body}).catch(()=>{});} catch (e) {}
+who(){try{return localStorage.getItem('sh_visitor_id')||'';}catch(e){return '';}},
+busy:()=>!!(window.shDb&&window.shDb.busy()),
+ask:(fn,args)=>window.shGame&&(args.p_visitor||fn==='get_game_clinic'&&args.p_key)?window.shGame.ask(fn,args):Promise.resolve(null),
+beacon(fn,args){
+const c=window.shSupabase;if(!c||!c.supabaseUrl||window.shAutomated||!args.p_visitor)return;const body=JSON.stringify(args);
+try{fetch(c.supabaseUrl + '/rest/v1/rpc/' + fn,{method:'POST',keepalive:body.length<60000,headers:{apikey:c.supabaseKey,Authorization:'Bearer ' + c.supabaseKey,'Content-Type':'application/json'},body}).catch(()=>{});}catch(e){}
 },
 };
 });
 def("night-rewards.js",function(module,require){
 'use strict';
 const game='deep-pocket';
-function start(night,hub,remember,now=Date.now()) {
-const valid=typeof night.session === 'string' && /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(night.session)
-&& Number.isFinite(night.started) && night.started <= now && now - night.started < 6 * 3600000;
-if (!valid) {delete night.session;delete night.started;}
-const ready=(async ()=>{
-try {
-if (!valid && hub?.startSession) {
+function start(night,hub,remember,now=Date.now()){
+const valid=typeof night.session==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(night.session)
+&&Number.isFinite(night.started)&&night.started<=now&&now - night.started<6*3600000;
+if(!valid){delete night.session;delete night.started;}
+const ready=(async()=>{
+try{
+if(!valid&&hub?.startSession){
 const id=await hub.startSession('arcade',game);
-if (id) {night.session=id;night.started=now;remember();}
+if(id){night.session=id;night.started=now;remember();}
 }
 return night.session;
-} catch {return null;}
+}catch{return null;}
 })();
-return async ()=>{
-try {
+return async()=>{
+try{
 const id=await ready;
-if (id) return await hub.finishSession(id,null,null,{kind:'arcade',game});
-} catch {}
+if(id)return await hub.finishSession(id,null,null,{kind:'arcade',game});
+}catch{}
 return null;
 };
 }
-function receipt(r) {
-if (!r?.ok || r.held || r.repeat) return '';
-const xp=(r.xp || 0) + (r.game || 0);
-const crowns=(r.xp || 0) / (r.mult || 1) / 2 + (r.game || 0);
-return xp ? 'Arcade bonus · +' + xp + ' XP · +' + crowns + ' crowns' :'';
+function receipt(r){
+if(!r?.ok||r.held||r.repeat)return '';
+const xp=(r.xp||0)+(r.game||0);
+const crowns=(r.xp||0)/(r.mult||1)/ 2 +(r.game||0);
+return xp?'Arcade bonus · +' + xp + ' XP · +' + crowns + ' crowns':'';
 }
 module.exports={start,receipt};
 });
 def("rules/weekly.js",function(module,require){
 'use strict';
 const tonight=require("rules/tonight.js"),key='boards-pocket-v1:week';
-module.exports=function weekly({you},store,bank) {
+module.exports=function weekly({you},store,bank){
 const ids=you.ids,stamp=you.started,all=ids.map(id=>bank.byId.get(id));
-if (!ids.length || all.some(q=>!q)) return null;
+if(!ids.length||all.some(q=>!q))return null;
 let old;
-try {old=JSON.parse(store.getItem(key));} catch (e) {}
-if (!old || old.stamp !== stamp) old={};
-const marks=new Map(Array.isArray(old.marks) ? old.marks.filter(a=>Array.isArray(a) && ids.includes(a[0])) :[]);
-const first=new Map(Array.isArray(old.first) ? old.first.filter(a=>Array.isArray(a) && ids.includes(a[0])) :marks);
+try{old=JSON.parse(store.getItem(key));}catch(e){}
+if(!old||old.stamp!==stamp)old={};
+const marks=new Map(Array.isArray(old.marks)?old.marks.filter(a=>Array.isArray(a)&&ids.includes(a[0])):[]);
+const first=new Map(Array.isArray(old.first)?old.first.filter(a=>Array.isArray(a)&&ids.includes(a[0])):marks);
 const save=run=>{
-try {store.setItem(key,JSON.stringify({stamp,marks:[...marks],first:[...first],run}));} catch (e) {}
+try{store.setItem(key,JSON.stringify({stamp,marks:[...marks],first:[...first],run}));}catch(e){}
 };
-return {
-was:tonight.unpack(old.run),clinic:old.run === false,save,
+return{
+was:tonight.unpack(old.run),clinic:old.run===false,save,
 next:()=>all.find(q=>!marks.has(q.id)),
 line:()=>`Weekly challenge · ${marks.size + 1} of ${ids.length}`,
-answer(id,sure,ok) {if (!first.has(id)) first.set(id,sure === ok);marks.set(id,first.get(id));save(false);},
-score:()=>Math.round(100 * [...marks.values()].filter(Boolean).length / ids.length),
-reset() {marks.clear();save(false);},
+answer(id,sure,ok){if(!first.has(id))first.set(id,sure===ok);marks.set(id,first.get(id));save(false);},
+score:()=>Math.round(100*[...marks.values()].filter(Boolean).length / ids.length),
+reset(){marks.clear();save(false);},
 };
 };
-});
-def("ui/town.js",function(module,require){
-'use strict';
-const {esc,count}=require("ui/kit.js"),{GERMS}=require("data/germs.js"),{REGIONS}=require("data/regions.js");
-const people=require("data/patients.js"),kits=require("data/kits.js"),moods=require("data/moods.js");
-const giants='calculus cavity lodger bruxa shaggy wisdom storm ringmaster crater dentures whitespot redcomplex'.split(' ');
-const patient=w=>people[w.region].name;
-function ticket(w) {
-return `<div class="dp-ticket"><b>${patient(w)} · ${REGIONS.find(r=>r.id === w.region).name}</b><br>${kits[w.kit].name} kit · ${moods[w.mood].name} · ${count(w.n,'question')}</div>
-<p class="dp-lead">Same path for everyone. Finish any questions left at the clinic for your stamp. Come back here on this device to resume. Your regular night stays put.</p>`;
-}
-function town({save,sync,world,fetched}) {
-function statues({boss,last}) {
-for (const b of [boss,last]) if (b?.statue) save.mark('statue:' + b.month.slice(5,7));
-sync.soon();
-}
-function boss({boss:b,last},sheet,menu) {
-if (!b) return sheet('Class boss','<p class="dp-lead">Nothing at the edge of town yet.</p>',menu,'Classmates');
-const i=Number(b.month.slice(5,7)) - 1,id=giants[i],hp=b.hp - b.hits;
-const owned=giants.filter((_,j)=>save.has('statue:' + String(j + 1).padStart(2,'0')));
-const p=sheet('Class boss',`<div class="dp-giant"><img data-face="${id}" alt=""><b>${esc(GERMS[id].name)}</b>
-<div class="dp-life"><div style="width:${100 * hp / b.hp}%"></div></div>
-${b.fell_at ? b.statue ? 'Down! You earned a statue.' :'The class won!' :hp.toLocaleString('en-US') + ' of ' + b.hp.toLocaleString('en-US') + ' health left'}</div>
-<div class="dp-score"><b>Class · ${b.hits.toLocaleString('en-US')}</b><span></span><b>You · ${b.mine}</b></div>
-<p class="dp-lead">Every right answer in Boards takes off one health, here or in the bank. The count updates every few minutes. Bring it down this month and everyone who helped gets a statue.</p>
-${last ? '<p class="dp-lead">Last month · ' + (last.statue ? 'You earned a statue!' :last.fell_at ? 'The class won!' :'It wandered off. It’ll be back.') + '</p>' :''}
-<h2>Your statues · ${owned.length}/12</h2><div class="dp-statues">${owned.map(k=>`<div><img data-face="${k}" alt="">${esc(GERMS[k].name)}</div>`).join('')}</div>`,menu,'Classmates');
-for (const img of p.querySelectorAll('[data-face]')) {
-const k=img.dataset.face;
-fetched(GERMS[k].region).then(()=>{if (img.isConnected) img.src=world.statue(k);},()=>{});
-}
-}
-return {boss,statues,patient,ticket};
-}
-module.exports=town;
 });
 def("main.js",function(module,require){
 'use strict';
 const world=require("world/index.js"),player=require("sound/later.js"),openPage=require("ui/page.js"),acting=require("act.js");
 const days=require("day.js"),casesOf=require("learn/cases.js"),sheet=require("ui/question.js"),hands=require("ui/hand.js"),screens=require("ui/screens.js"),notes=require("learn/notes.js"),{day:byDay}=require("data/day-rooms.js"),NIGHT=require("data/night-rooms.js"),chatting=require("chat.js"),talking=require("rules/talk.js"),placed=require("rules/place.js"),{person}=require("data/people.js"),STAFF=require("data/staff.js"),looking=require("ui/around.js"),placing=require("ui/things.js"),{icon,apple}=require("ui/kit.js");
 const rules=require("rules/fight.js"),memory=require("rules/memory.js"),nights=require("rules/night.js"),queue=require("learn/queue.js"),bankOf=require("learn/bank.js"),saves=require("save.js"),tonight=require("rules/tonight.js"),finis=require("rules/finale.js"),friends=require("rules/friends.js"),server=require("server.js");
-const {heard,tint}=require("data/seasons.js");
-const {DEF}=require("data/instruments.js"),{LESSONS,taught,FOUND}=require("data/lessons.js"),GERM=require("data/germs.js"),MOODS=require("data/moods.js"),ROOMS=require("data/rooms.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{REGIONS,opened,unitsOf,gaps}=require("data/regions.js"),{scene:sceneOf}=require("data/scenes.js"),PATIENTS=require("data/patients.js"),PLACES=require("world/places.js");
+const{heard,tint}=require("data/seasons.js");
+const{DEF}=require("data/instruments.js"),{LESSONS,taught,FOUND}=require("data/lessons.js"),GERM=require("data/germs.js"),MOODS=require("data/moods.js"),ROOMS=require("data/rooms.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{REGIONS,opened,unitsOf,gaps}=require("data/regions.js"),{scene:sceneOf}=require("data/scenes.js"),PATIENTS=require("data/patients.js"),PLACES=require("world/places.js");
 const rewards=require("night-rewards.js");
 const ID='deep-pocket',LAST='finale',QUIET=['path','pick','charm','camp','peddler','encounter'];
-module.exports=function open(root,engine,url) {
-const page=openPage(root,new URL(url('icons.webp'),document.baseURI).href),$=page.$,tried=id=>(engine.state.seen || {})[id],last=id=>{const a=tried(id);return a ? !!a.last :null;};
-for (const name of ['desk','desk-navy','desk-jade','desk-ivory']) {
+module.exports=function open(root,engine,url){
+const page=openPage(root,new URL(url('icons.webp'),document.baseURI).href),$=page.$,tried=id=>(engine.state.seen||{})[id],last=id=>{const a=tried(id);return a?!!a.last:null;};
+for(const name of['desk','desk-navy','desk-jade','desk-ivory']){
 page.el.style.setProperty('--' + name,`url("${new URL(url(name + '.webp'),document.baseURI).href}")`);
 }
-const warn=()=>{if (page.el.isConnected && !$('storage').open) $('storage').showModal();};
+const warn=()=>{if(page.el.isConnected&&!$('storage').open)$('storage').showModal();};
 const save=saves.open(localStorage,Date.now,warn),sync=saves.sync(save,{...server,onTake:()=>refresh()});
 $('risk').onclick=()=>$('storage').close();
 $('retry').onclick=()=>{
-if (save.retry()) $('storage').close();
-else {$('storageText').setAttribute('role','alert');$('storageText').textContent='Still unable to save. Keep this tab open and check your storage.';}
+if(save.retry())$('storage').close();
+else{$('storageText').setAttribute('role','alert');$('storageText').textContent='Still unable to save. Keep this tab open and check your storage.';}
 };
 const simpleKey='boards-pocket-simple';
-let pref;try {pref=localStorage.getItem(simpleKey);$('simple').checked=pref === '1';} catch (e) {}
+let pref;try{pref=localStorage.getItem(simpleKey);$('simple').checked=pref==='1';}catch(e){}
 $('simple').onchange=()=>{
-try {localStorage.setItem(simpleKey,$('simple').checked ? '1' :'0');}
-catch (e) {$('simple').checked=!$('simple').checked;page.say('Could not save graphics preference.');}
+try{localStorage.setItem(simpleKey,$('simple').checked?'1':'0');}
+catch(e){$('simple').checked=!$('simple').checked;page.say('Could not save graphics preference.');}
 };
 const hears=()=>save.sound;
-const outside=()=>W && W.sky ? {...heard(W.sky),color:tint(W.sky)} :{};
-let R='gumwood',picked=null;const TALE=()=>'story:' + R,FLOWERS=()=>'flowers:' + R,TURN=()=>'heard:' + R,who1=()=>PATIENTS[R],NAME=()=>(REGIONS.find(r=>r.id === R) || who1()).name,told=(k,when,r=R)=>`told:${r}:${k}:${when}`,far=r=>save.far('story:' + r);
+const outside=()=>W&&W.sky?{...heard(W.sky),color:tint(W.sky)}:{};
+let R='gumwood',picked=null;const TALE=()=>'story:' + R,FLOWERS=()=>'flowers:' + R,TURN=()=>'heard:' + R,who1=()=>PATIENTS[R],NAME=()=>(REGIONS.find(r=>r.id===R)||who1()).name,told=(k,when,r=R)=>`told:${r}:${k}:${when}`,far=r=>save.far('story:' + r);
 const places=()=>opened(far);let gone=false,fed=false,shy=false;
-function where() {const l=places(),left=((save.tonight || {}).night || {}).region;R=Object.hasOwn(PATIENTS,left || '') ? left :!gone && finis.night(save) ? LAST :l.includes(picked) ? picked :l.find(r=>far(r) % 3) || l.find(r=>!far(r)) || l[save.fights % l.length];}
-const script=async (r=R)=>{if (!PLACES[r]) await engine.loadScript(url(r + '.js'));},fetched=async (r=R)=>{await script(r);await W.region(r);};
-const tune=()=>who1().tune || R,below=()=>{sound.grown(save.far(TALE()));sound.air(tune());sound.song(tune(),save.far(TURN()));};
-function radio(id) {if (!sets || !sound.here) return;const all=Object.keys(sets).filter(k=>{const s=sets[k];return [...s.things,s.paper,s.floor].every(t=>save.goods[t[0]]);}).map(k=>'radio_' + k),now=id && all.find(k=>!tunes.includes(k));tunes=all;sound.radio(all,now);if (now) page.shout('A new tune on the radio!','gold');}
+function where(){const l=places(),left=((save.tonight||{}).night||{}).region;R=Object.hasOwn(PATIENTS,left||'')?left:!gone&&finis.night(save)?LAST:l.includes(picked)?picked:l.find(r=>far(r)% 3)||l.find(r=>!far(r))||l[save.fights % l.length];}
+const script=async(r=R)=>{if(!PLACES[r])await engine.loadScript(url(r + '.js'));},fetched=async(r=R)=>{await script(r);await W.region(r);};
+const tune=()=>who1().tune||R,below=()=>{sound.grown(save.far(TALE()));sound.air(tune());sound.song(tune(),save.far(TURN()));};
+function radio(id){if(!sets||!sound.here)return;const all=Object.keys(sets).filter(k=>{const s=sets[k];return[...s.things,s.paper,s.floor].every(t=>save.goods[t[0]]);}).map(k=>'radio_' + k),now=id&&all.find(k=>!tunes.includes(k));tunes=all;sound.radio(all,now);if(now)page.shout('A new tune on the radio!','gold');}
 let sets=null,tunes=[];
-let bank=null,W=null,sound=player({get:()=>engine.loadScript(url('sound.js')).then(()=>window.BoardsPocketSound),on:hears(),music:save.volume('music'),effects:save.volume('effects'),list:async ()=>{const r=await fetch(url('sound.json'));return r.ok ? r.json() :Promise.reject(new Error('sound.json'));}}),hand=null,scene=null,closed=false,phase='load',now=null;
-let n=null,S=null,Q=null,number=0,cur=null,since=0,missed=[],given=0,e=null,planned=[],later=null,coached=save.fights > 0,pictures=true;
+let bank=null,W=null,sound=player({get:()=>engine.loadScript(url('sound.js')).then(()=>window.BoardsPocketSound),on:hears(),music:save.volume('music'),effects:save.volume('effects'),list:async()=>{const r=await fetch(url('sound.json'));return r.ok?r.json():Promise.reject(new Error('sound.json'));}}),hand=null,scene=null,closed=false,phase='load',now=null;
+let n=null,S=null,Q=null,number=0,cur=null,since=0,missed=[],given=0,e=null,planned=[],later=null,coached=save.fights>0,pictures=true;
 let intro=null,hour0=null;
-const setPhase=p=>{if (intro && intro.at(p)) return;if (p !== phase && (phase === 'home' || QUIET.includes(phase))) page.hush();phase=p;$('bagBtn').hidden=!n || !!e;page.phase(p);if (look) look.show(QUIET.includes(p) ? 1 :p === 'home' ? 2 :0);};
-let look=null,goals=null,more1=null;const more=()=>more1 || (more1=Promise.all([engine.loadScript(url('more.js')),W.lines()]).then(()=>{if (!closed && !look) {look=window.BoardsPocketMore.notice({page,save,sound,world:()=>W,words:()=>chat.words,facts:()=>chat.facts(),region:()=>R});page.also(look.place);look.show(QUIET.includes(phase) ? 1 :phase === 'home' ? 2 :0);
-goals=window.BoardsPocketMore.board({chat,engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if (phase === 'board') home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro && intro.watch,replay:()=>intro && intro.replay});if (phase === 'home') home(true);}},e=>{more1=null;throw e;}));
-const keep=()=>{if (n && !e) (weekly ? weekly.save :save.night)(tonight.pack({night:n,q:Q,given,missed:missed.map(q=>q.id),asked:cur && (n.stage === 'fight' ? S.phase === 'question' :n.meeting && n.meeting.asked) ? {id:cur.q.id,comeback:cur.comeback,why:cur.why,of:cur.of} :null}));};
+const setPhase=p=>{if(intro&&intro.at(p))return;if(p!==phase&&(phase==='home'||QUIET.includes(phase)))page.hush();phase=p;$('bagBtn').hidden=!n||!!e;page.phase(p);if(look)look.show(QUIET.includes(p)?1:p==='home'?2:0);};
+let look=null,goals=null,more1=null;const more=()=>more1||(more1=Promise.all([engine.loadScript(url('more.js')),W.lines()]).then(()=>{if(!closed&&!look){look=window.BoardsPocketMore.notice({page,save,sound,world:()=>W,words:()=>chat.words,facts:()=>chat.facts(),region:()=>R});page.also(look.place);look.show(QUIET.includes(phase)?1:phase==='home'?2:0);
+goals=window.BoardsPocketMore.board({chat,engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,home:()=>{if(phase==='board')home0();},things:()=>{things.refresh();$('look-pot').hidden=!things.any();},lesson,day:()=>day,units:()=>unitsOf(R),fetched,kits:()=>plan().kits,pals:()=>memory.friends(save),teach:teaching,deep:()=>!!plan().deep,unit:unitName,film:()=>intro&&intro.watch,replay:()=>intro&&intro.replay});if(phase==='home')home(true);}},e=>{more1=null;throw e;}));
+const keep=()=>{if(n&&!e)(weekly?weekly.save:save.night)(tonight.pack({night:n,q:Q,given,missed:missed.map(q=>q.id),asked:cur&&(n.stage==='fight'?S.phase==='question':n.meeting&&n.meeting.asked)?{id:cur.q.id,comeback:cur.comeback,why:cur.why,of:cur.of}:null}));};
 let finishNight;
-function startNight(night) {
+function startNight(night){
 finishNight=rewards.start(night,window.shGame,()=>{
-if (!closed && n === night && !e) keep();
+if(!closed&&n===night&&!e)keep();
 });
 }
-function settle() {
-if (!n || e) return;const at=Date.now();if (n.stage === 'fight' && n.fight.over) {if (!weekly) memory.fought(save,n.fight,at);nights.settle(n);}
-if (weekly) {if (n.stage === 'over') weekly.save(false);else keep();return;}
-const t=nights.soFar(n).total;save.earn(t - given);given=t;if (n.stage !== 'over') return keep();
-e={won:n.won,pay:nights.pay(n),friends:n.friends,story:n.won ? n.story :0,tool:null};save.night(null);const had=placed.kept(save),nightsWith=()=>Object.fromEntries(memory.friends(save).map(id=>[id,save.far('with:' + id)])),was=nightsWith(),deep=save.far(`depth:${n.region}:${n.kit}`),eve=save.eve,who=n.story ? 'story' + n.story :'patient' + save.level;
-if (n.won) {
-save.won();if (R === LAST) finis.mark(save,'last',Date.now());if (n.story) save.mark(TALE(),n.story);e.tool=FOUND.find(id=>!save.has('tool:' + id)) || null;if (e.tool) save.mark('tool:' + e.tool);
-const A=engine.state.arcade;if (A && A.best) {A.best[ID]=Math.max(A.best[ID] || 0,save.wins);engine.save();}
-} else save.setSolace(true);if (n.won && n.offer) save.setCarry(n.offer[0]);
-if (n.flowers) save.mark(FLOWERS(),save.far(FLOWERS()) + n.flowers);n.friends.forEach(id=>save.mark('friend:' + id,save.far('friend:' + id) + 1));const again=!!(n.won && eve && !eve.won && eve.r === R && eve.who === who),run=memory.slept(save,n,{again,eve,season:W.sky && W.sky.s.name,hour:W.sky ? W.sky.hour :12,now:at});save.setEve({won:!!n.won,run,who,friends:n.friends.slice(0,3),bloom:!!n.flowers,again,r:R,pal:n.helper ? n.helper.id :undefined,late:W.sky && W.sky.hour < 5 ? 1 :undefined,boss:R !== LAST && !n.story && n.path.stops[n.at][n.way].kind === 'boss' ? 1 :undefined});e.kept=placed.kept(save).filter(k=>!had.includes(k));if (more2()) e.grew=more2().packing.grew(W,n,was,nightsWith(),deep) + goals.night(n,Q.asked,missed.map(q=>q.id));
+function settle(){
+if(!n||e)return;const at=Date.now();if(n.stage==='fight'&&n.fight.over){if(!weekly)memory.fought(save,n.fight,at);nights.settle(n);}
+if(weekly){if(n.stage==='over')weekly.save(false);else keep();return;}
+const t=nights.soFar(n).total;save.earn(t - given);given=t;if(n.stage!=='over')return keep();
+e={won:n.won,pay:nights.pay(n),friends:n.friends,story:n.won?n.story:0,tool:null};save.night(null);const had=placed.kept(save),nightsWith=()=>Object.fromEntries(memory.friends(save).map(id=>[id,save.far('with:' + id)])),was=nightsWith(),deep=save.far(`depth:${n.region}:${n.kit}`),eve=save.eve,who=n.story?'story' + n.story:'patient' + save.level;
+if(n.won){
+save.won();if(R===LAST)finis.mark(save,'last',Date.now());if(n.story)save.mark(TALE(),n.story);e.tool=FOUND.find(id=>!save.has('tool:' + id))||null;if(e.tool)save.mark('tool:' + e.tool);
+const A=engine.state.arcade;if(A&&A.best){A.best[ID]=Math.max(A.best[ID]||0,save.wins);engine.save();}
+}else save.setSolace(true);if(n.won&&n.offer)save.setCarry(n.offer[0]);
+if(n.flowers)save.mark(FLOWERS(),save.far(FLOWERS())+ n.flowers);n.friends.forEach(id=>save.mark('friend:' + id,save.far('friend:' + id)+ 1));const again=!!(n.won&&eve&&!eve.won&&eve.r===R&&eve.who===who),run=memory.slept(save,n,{again,eve,season:W.sky&&W.sky.s.name,hour:W.sky?W.sky.hour:12,now:at});save.setEve({won:!!n.won,run,who,friends:n.friends.slice(0,3),bloom:!!n.flowers,again,r:R,pal:n.helper?n.helper.id:undefined,late:W.sky&&W.sky.hour<5?1:undefined,boss:R!==LAST&&!n.story&&n.path.stops[n.at][n.way].kind==='boss'?1:undefined});e.kept=placed.kept(save).filter(k=>!had.includes(k));if(more2())e.grew=more2().packing.grew(W,n,was,nightsWith(),deep)+ goals.night(n,Q.asked,missed.map(q=>q.id));
 e.pic=k=>things.pic(k);e.bonus=finishNight();sync.soon();
 }
-const lesson=id=>{if (!taught(n ? n.teach :number,id) || save.has('seen:' + id)) return '';save.mark('seen:' + id);return LESSONS[id].text;};
-function readPlan() {if (window.shDrill) window.shDrill.set(s=>{planned=s ? s.items.slice(s.start || 0).filter(i=>!(i.id in (s.res || {}))).map(i=>i.id) :[];});}
+const lesson=id=>{if(!taught(n?n.teach:number,id)||save.has('seen:' + id))return '';save.mark('seen:' + id);return LESSONS[id].text;};
+function readPlan(){if(window.shDrill)window.shDrill.set(s=>{planned=s?s.items.slice(s.start||0).filter(i=>!(i.id in(s.res||{}))).map(i=>i.id):[];});}
 let ready=null;
-function context() {
-const today=engine.day(0);let srs={};try {srs=JSON.parse(localStorage.getItem('sh_srs_boards')) || {};} catch (e) {}
-if (!ready) {ready={};bank.units.forEach(u=>{try {ready[u]=engine.readiness(u).likely * Math.min(1,engine.readiness(u).seen / 20);} catch (e) {ready[u]=0;}});}
-const met=Object.keys(srs).filter(id=>srs[id] && srs[id].t === today && tried(id) && tried(id).n === 1).length;
-return {bank,today,planned,srs,last,ready,back:!!(n && n.gentle),newLeft:((engine.plan || {}).newPerDay || 4) - met,home:unitsOf(R).concat(gaps(bank.units).homeless,n && n.read ? n.read.units :[]),random:Math.random};
+function context(){
+const today=engine.day(0);let srs={};try{srs=JSON.parse(localStorage.getItem('sh_srs_boards'))||{};}catch(e){}
+if(!ready){ready={};bank.units.forEach(u=>{try{ready[u]=engine.readiness(u).likely*Math.min(1,engine.readiness(u).seen / 20);}catch(e){ready[u]=0;}});}
+const met=Object.keys(srs).filter(id=>srs[id]&&srs[id].t===today&&tried(id)&&tried(id).n===1).length;
+return{bank,today,planned,srs,last,ready,back:!!(n&&n.gentle),newLeft:((engine.plan||{}).newPerDay||4)- met,home:unitsOf(R).concat(gaps(bank.units).homeless,n&&n.read?n.read.units:[]),random:Math.random};
 }
-function nextQuestion() {
-readPlan();const ctx=context(),back=S.foes.some(f=>!f.down && f.raged) || Math.random() < .4;cur=weekly ? {q:weekly.next()} :(back && queue.comeback(Q,ctx)) || queue.next(Q,ctx);if (!cur) return none();
+function nextQuestion(){
+readPlan();const ctx=context(),back=S.foes.some(f=>!f.down&&f.raged)||Math.random()<.4;cur=weekly?{q:weekly.next()}:(back&&queue.comeback(Q,ctx))||queue.next(Q,ctx);if(!cur)return none();
 queue.asked(Q,cur);keep();sound.play('page');showQuestion();
 }
 const none=()=>stuck('There are no questions to ask yet. Come back once the bank has loaded.');
-function showQuestion() {
-scene.turn(false);scene.draw();scene.intents();now=sheet.ask(page,engine,{q:cur.q,line:weekly ? weekly.line() :cur.comeback ? 'You missed one like this. Get even: 4 energy and a charged instrument.' :'',risk:R === LAST ? 'more dust' :undefined,onPick:()=>sound.play('pick'),onLock:lock});
-setPhase('question');sound.asking(true);since=performance.now();if (closed) return;
-page.say(S.foes.map((f,i)=>f.down ? '' :`${f.name}: ${page.told(rules.sees(S,i) ? rules.intent(S,0,i) :null)}. `).join(''));
+function showQuestion(){
+scene.turn(false);scene.draw();scene.intents();now=sheet.ask(page,engine,{q:cur.q,line:weekly?weekly.line():cur.comeback?'You missed one like this. Get even: extra energy and a charged instrument.':'',risk:R===LAST?'more dust':undefined,onPick:()=>sound.play('pick'),onLock:lock});
+setPhase('question');sound.asking(true);since=performance.now();if(closed)return;
+page.say(S.foes.map((f,i)=>f.down?'':`${f.name}: ${page.told(rules.sees(S,i)?rules.intent(S,0,i):null)}. `).join(''));
 }
-function put(q,pick,sure) {const ok=pick === q.answer;if (sure !== null) {save.tally(sure ? {sure:1,right:+ok} :{maybe:1,well:+ok});if (goals) goals.said(q.lec,sure,ok);} engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure ? 'sure' :'unsure',session:n?.session || null});if (window.shDrill) window.shDrill.mark(q.id,ok);return ok;}
-function record(sure,pick) {
-const {q}=cur,ok=put(q,pick,sure);if (weekly) weekly.answer(q.id,sure,ok);if (ok) nights.studied(n,q.lec);queue.answered(Q,cur,ok);if (!ok && !missed.includes(q)) missed.push(q);return ok;
+function put(q,pick,sure){const ok=pick===q.answer;if(sure!==null){save.tally(sure?{sure:1,right:+ok}:{maybe:1,well:+ok});if(goals)goals.said(q.lec,sure,ok);}engine.record(q.id,q.lec,ok,'game',pick,null,{conf:sure?'sure':'unsure',session:n?.session||null});if(window.shDrill)window.shDrill.mark(q.id,ok);return ok;}
+function record(sure,pick){
+const{q}=cur,ok=put(q,pick,sure);if(weekly)weekly.answer(q.id,sure,ok);if(ok)nights.studied(n,q.lec);queue.answered(Q,cur,ok);if(!ok&&!missed.includes(q))missed.push(q);return ok;
 }
-const known=(ok,q)=>ok && n.read && n.read.units.includes(q.lec) ? ` You read about this: $${n.read.pay} more.` :'';
-function lock(sure,pick,shown) {
-if (phase !== 'question' || !cur) return;setPhase('verdict');
-const {q,comeback}=cur,rushed=bankOf.rushed(q,performance.now() - since),ok=record(sure,pick),before=S.hp,ev=rules.answer(S,ok,sure,{comeback,rushed}),over=!!S.over;if (ok && comeback) save.tally({back:1});settle();
-const big=rules.charge(S) > 2 ? `${rules.charge(S)} times as much` :'double',got=`${S.energy} energy`;
-const [head,sub]=ok ? [comeback ? 'Got it this time!' :S.streak > 2 ? `Right! ${S.streak} in a row` :'Right!',`${got}${S.charged ? `, and your next instrument does ${big}` :''}${S.hp > before ? `. Healed ${S.hp - before}` :''}.${rushed && sure ? ' That was too quick to charge.' :''}`]
-:['Not this time',`${got}${!sure ? '' :R === LAST ? ', and more dust gets in' :', and you’re exposed: its next attack does double'}.`];
-page.quiet();sheet.tell(page,engine,{q,pick,shown,ok,sure,head,sub:sub + known(ok,q),to:weekly && !weekly.next() ? 'Check my score' :over ? 'Carry on' :'Pick your instruments',onDone:weekly && !weekly.next() ? endWeek :turn});
+const known=(ok,q)=>ok&&n.read&&n.read.units.includes(q.lec)?` You read about this: $${n.read.pay} more.`:'';
+function lock(sure,pick,shown){
+if(phase!=='question'||!cur)return;setPhase('verdict');
+const{q,comeback}=cur,rushed=bankOf.rushed(q,performance.now()- since),ok=record(sure,pick),before=S.hp,ev=rules.answer(S,ok,sure,{comeback,rushed}),over=!!S.over;if(ok&&comeback)save.tally({back:1});settle();
+const big=rules.charge(S)>2?`${rules.charge(S)} times as much`:'double',got=`${S.energy} energy`;
+const[head,sub]=ok?[comeback?'Got it this time!':S.streak>2?`Right! ${S.streak} in a row`:'Right!',`${got}${S.charged?`, and your next instrument does ${big}`:''}${S.hp>before?`. Healed ${S.hp - before}`:''}.${rushed&&sure?' That was too quick to charge.':''}`]
+:['Not this time',`${got}${!sure?'':R===LAST?', and more dust gets in':', and you’re exposed: its next attack does double'}.`];
+page.quiet();sheet.tell(page,engine,{q,pick,shown,ok,sure,head,sub:sub + known(ok,q),to:weekly&&!weekly.next()?'Check my score':over?'Carry on':'Pick your instruments',onDone:weekly&&!weekly.next()?endWeek:turn});
 sound.play('lock');sound.streak(S.streak);
-if (ok) {sound.play('right',S.streak,.09);W.cheer(S.streak);scene.show.hp=ev[0].hp;if (S.hp > before) page.popup(W.timPos(2.2),`+${S.hp - before}`,'heal');} else {sound.play('wrong',0,.09);W.flinch();W.roarSmall();}
-scene.draw();if (R === LAST || ev.some(e=>e.k === 'friend')) later=ev;else scene.act(ev);
+if(ok){sound.play('right',S.streak,.09);W.cheer(S.streak);scene.show.hp=ev[0].hp;if(S.hp>before)page.popup(W.timPos(2.2),`+${S.hp - before}`,'heal');}else{sound.play('wrong',0,.09);W.flinch();W.roarSmall();}
+scene.draw();if(R===LAST||ev.some(e=>e.k==='friend'))later=ev;else scene.act(ev);
 }
-function turn() {
-if (phase !== 'verdict') return;$('panel').hidden=true;sound.asking(false);const ev=later;later=null;
-if (ev || S.over) {setPhase('act');page.layout();(ev ? scene.act(ev) :scene.idle()).then(()=>{if (closed) return;if (S.over) fought();else deal();});} else deal();
+function turn(){
+if(phase!=='verdict')return;$('panel').hidden=true;sound.asking(false);const ev=later;later=null;
+if(ev||S.over){setPhase('act');page.layout();(ev?scene.act(ev):scene.idle()).then(()=>{if(closed)return;if(S.over)fought();else deal();});}else deal();
 }
-function deal() {
-$('play').hidden=false;setPhase('play');hint();scene.turn(true);hand.deal(S);if (S.choose) hand.draw(S);
+function deal(){
+page.shield(450);$('play').hidden=false;setPhase('play');hint();scene.turn(true);hand.deal(S);if(S.choose)hand.draw(S);
 }
-function hint() {const f=S.foes[scene.show.at],g=f && GERM.of(f.id);$('hint').textContent=!coached ? 'Spend your energy on instruments, then end your turn.' :S.turn === 1 && n.teach !== 1 && g && g.role === 'small' && lesson('friend') || (S.turn === 1 && g && n.teach !== 1 ? `${f.name}: ${g.habit || GERM.of(g.of).habit}` :'');}
-function playCard(i) {
-if (phase !== 'play' || S.over || !rules.canPlay(S,i)) return;sound.play('card');$('hint').textContent='';coached=true;hand.played(S);
+function hint(){const f=S.foes[scene.show.at],g=f&&GERM.of(f.id);$('hint').textContent=page.up().length>1&&lesson('aim')||(!coached?'Spend your energy on instruments, then end your turn.':S.turn===1&&n.teach!==1&&g&&g.role==='small'&&lesson('friend')||(S.turn===1&&g&&n.teach!==1?`${f.name}: ${g.habit||GERM.of(g.of).habit}`:''));}
+function playCard(i){
+if(phase!=='play'||S.over||!rules.canPlay(S,i))return;sound.play('card');$('hint').textContent='';coached=true;hand.played(S);
 acted(rules.play(S,i));
 }
-function takeOne(k) {if (phase !== 'play' || S.over || !S.choose || !S.choose.from[k]) return;sound.play('card');$('hint').textContent='';acted(rules.choose(S,k));}
-function acted(ev) {
-const over=!!S.over,busy=over || ev.some(e=>e.k === 'dust');settle();if (busy) {scene.turn(false);setPhase('act');$('play').hidden=true;page.layout();} else hand.draw(S);
-scene.act(ev).then(()=>{if (closed) return;if (over) fought();else if (busy && phase === 'act') {$('play').hidden=false;setPhase('play');scene.turn(true);hand.draw(S);}});
+function takeOne(k){if(phase!=='play'||S.over||!S.choose||!S.choose.from[k])return;sound.play('card');$('hint').textContent='';acted(rules.choose(S,k));}
+function acted(ev){
+const over=!!S.over,busy=over||ev.some(e=>e.k==='dust');settle();if(busy){scene.turn(false);setPhase('act');$('play').hidden=true;page.layout();}else hand.draw(S);
+scene.act(ev).then(()=>{if(closed)return;if(over)fought();else if(busy&&phase==='act'){$('play').hidden=false;setPhase('play');scene.turn(true);hand.draw(S);}});
 }
-function endTurn() {
-if (phase !== 'play' || S.over || S.choose) return;setPhase('act');scene.turn(false);sound.play('tap');$('play').hidden=true;page.layout();
-scene.idle().then(async ()=>{const ev=rules.endTurn(S),over=!!S.over;cur=null;settle();await scene.act(ev);if (closed) return;if (over) return fought();await W.wait(180);nextQuestion();});
+function endTurn(){
+if(phase!=='play'||S.over||S.choose)return;setPhase('act');scene.turn(false);sound.play('tap');$('play').hidden=true;page.layout();
+scene.idle().then(async()=>{const ev=rules.endTurn(S),over=!!S.over;cur=null;settle();await scene.act(ev);if(closed)return;if(over)return fought();await W.wait(180);nextQuestion();});
 }
-function aim(i) {if (!S || S.over || !['play','question'].includes(phase) || !scene.aim(i)) return;sound.play('pick');keep();if (phase === 'play' && !S.choose) {hand.draw(S);hint();}}
-function point(d) {const up=page.up();if (up.length > 1) aim(up[(up.indexOf(scene.show.at) + d + up.length) % up.length]);}
-async function fight(back) {
-S=n.fight;ready=null;readPlan();const boss=R !== LAST && n.path.stops[n.at][n.way].kind === 'boss';scene.begin(S,boss);$('hud').hidden=false;setPhase('act');page.el.focus();sound.song(n.teach !== 1 && boss ? 'boss' :tune(),save.far(TURN()));sound.air(tune());sound.heat(1);
-await W.enter(scene.cast());if (closed) return;
-S.foes.forEach((f,i)=>{if (f.down) return;W.setPlates(i,f.tartar);W.dose(i,f.dose);if (f.raged || f.numb) W.carry(i,f.raged,f.numb);if (f.x.found) W.found(i,true);});scene.arrive();W.aim(scene.show.at);if (S.foes.some(f=>f.tartar)) sound.play('grow');if (S.foes.some(f=>f.raged)) sound.heat(2);if (S.block) W.block(true);bleeds();await W.wait(350);
-if (closed) return;await hello();if (closed) return;if (S.phase === 'play') {$('play').hidden=false;setPhase('play');hint();scene.turn(true);return hand.deal(S);}
-if (back && cur) return showQuestion();nextQuestion();
+function aim(i){if(!S||S.over||!['play','question'].includes(phase)||!scene.aim(i))return;sound.play('pick');keep();if(phase==='play'&&!S.choose){hand.draw(S);hint();}}
+function point(d){const up=page.up();if(up.length>1)aim(up[(up.indexOf(scene.show.at)+ d + up.length)% up.length]);}
+async function fight(back){
+S=n.fight;ready=null;readPlan();const boss=R!==LAST&&n.path.stops[n.at][n.way].kind==='boss';scene.begin(S,boss);$('hud').hidden=false;setPhase('act');page.el.focus();sound.song(n.teach!==1&&boss?'boss':tune(),save.far(TURN()));sound.air(tune());sound.heat(1);
+await W.enter(scene.cast());if(closed)return;
+S.foes.forEach((f,i)=>{if(f.down)return;W.setPlates(i,f.tartar);W.dose(i,f.dose);if(f.raged||f.numb)W.carry(i,f.raged,f.numb);if(f.x.found)W.found(i,true);});scene.arrive();W.aim(scene.show.at);if(S.foes.some(f=>f.tartar))sound.play('grow');if(S.foes.some(f=>f.raged))sound.heat(2);if(S.block)W.block(true);bleeds();await W.wait(350);
+if(closed)return;await hello();if(closed)return;if(S.phase==='play'){$('play').hidden=false;setPhase('play');hint();scene.turn(true);return hand.deal(S);}
+if(back&&cur)return showQuestion();nextQuestion();
 }
-async function fought() {
-if (closed) return;setPhase('act');$('hud').hidden=$('play').hidden=$('panel').hidden=true;page.quiet();page.layout();sound.asking(false);sound.heat(0);W.block(false);S=null;cur=null;await W.wait(120);stop();
+async function fought(){
+if(closed)return;setPhase('act');$('hud').hidden=$('play').hidden=$('panel').hidden=true;page.quiet();page.layout();sound.asking(false);sound.heat(0);W.block(false);S=null;cur=null;await W.wait(120);stop();
 }
-const bleeds=()=>W.bleed(['fight','camp','peddler','encounter'].includes(n.stage) && !!n.path.stops[n.at][n.way].bleeding);
-async function hello() {
-if (scene.own) return scene.own.hello();const i=S.foes.findIndex(f=>!f.down && !save.has('met:' + f.id) && GERM.of(f.id).hello);if (i < 0) {const g=S.turn === 1 && S.phase === 'question' && n.teach !== 1 && chat.germ(S.foes.map(f=>f.down ? '' :f.id));if (!g) return;W.grumble(g.i);W.aim(g.i);await page.bubble(()=>W.foePos(4.1,g.i),g.text,1500 + g.text.length * 38);return W.aim(scene.show.at);} const f=S.foes[i];save.mark('met:' + f.id);W.grumble(i);W.aim(i);
+const bleeds=()=>W.bleed(['fight','camp','peddler','encounter'].includes(n.stage)&&!!n.path.stops[n.at][n.way].bleeding);
+async function hello(){
+if(scene.own)return scene.own.hello();const i=S.foes.findIndex(f=>!f.down&&!save.has('met:' + f.id)&&GERM.of(f.id).hello);if(i<0){const g=S.turn===1&&S.phase==='question'&&n.teach!==1&&chat.germ(S.foes.map(f=>f.down?'':f.id));if(!g)return;W.grumble(g.i);W.aim(g.i);await page.bubble(()=>W.foePos(4.1,g.i),g.text,1500 + g.text.length*38);return W.aim(scene.show.at);}const f=S.foes[i];save.mark('met:' + f.id);W.grumble(i);W.aim(i);
 await page.bubble(()=>W.foePos(4.1,i),GERM.of(f.id).hello,1700);W.aim(scene.show.at);
 }
 const WHO={camp:()=>'camp',peddler:()=>'snail',encounter:()=>sceneOf(n.meeting.scene).sprite};
-let passed={};function ripples() {if (passed.n === n && passed.stops !== n.stops) {const s=n.path.stops[n.at][n.way],charm=n.side || n.stage === 'charm' && n.offer.length === 1;if (s.side) {page.shout('A side canal!','gold');page.popup(W.timPos(3),charm ? 'There’s a charm in it' :'There’s $40 in it','note');sound.play('ripple');}} passed={n,stops:n.stops};}
+let passed={};function ripples(){if(passed.n===n&&passed.stops!==n.stops){const s=n.path.stops[n.at][n.way],charm=n.side||n.stage==='charm'&&n.offer.length===1;if(s.side){page.shout('A side canal!','gold');page.popup(W.timPos(3),charm?'There’s a charm in it':'There’s $40 in it','note');sound.play('ripple');}}passed={n,stops:n.stops};}
 const rode=()=>{W.car();page.shout('Up and over!','gold');sound.play('cablecar');};
-async function stop({back,came}={}) {
-if (closed) return;now=null;page.quiet();ripples();if (came && n.at === 2 && n.story && !save.has('view:' + R + n.story)) {await postcard();if (closed) return;} const deep=came && n.depth > 6 && WHO[n.stage] && R !== LAST && !save.has('q:' + R);if (deep) {await quiet();if (closed) return;} if (n.stage === 'over') return weekly ? endWeek() :ending();sound.place(n.stage);if (n.stage === 'fight') return fight(back);
-if (R === LAST && back) W.sprout('layer',n.at > 0 || n.at === 0 && n.stage !== 'fight' ? 4 :0);if (back || came) {setPhase('act');const who=WHO[n.stage];if (R === LAST && n.stage === 'camp') W.sprout('camp',memory.friends(save));if (who) sound.play(n.stage === 'camp' ? 'kettle' :'door',0,.9,.3);const there=W.arrive(who ? who() :null,deep);bleeds();await there;if (closed) return;}
+async function stop({back,came}={}){
+if(closed)return;now=null;page.quiet();ripples();if(came&&n.at===2&&n.story&&!save.has('view:' + R + n.story)){await postcard();if(closed)return;}const deep=came&&n.depth>6&&WHO[n.stage]&&R!==LAST&&!save.has('q:' + R);if(deep){await quiet();if(closed)return;}if(n.stage==='over')return weekly?endWeek():ending();sound.place(n.stage);if(n.stage==='fight')return fight(back);
+if(R===LAST&&back)W.sprout('layer',n.at>0||n.at===0&&n.stage!=='fight'?4:0);if(back||came){setPhase('act');const who=WHO[n.stage];if(R===LAST&&n.stage==='camp')W.sprout('camp',memory.friends(save));if(who)sound.play(n.stage==='camp'?'kettle':'door',0,.9,.3);const there=W.arrive(who?who():null,deep);bleeds();await there;if(closed)return;}
 const s=STAGE[n.stage];setPhase(n.stage);s();
 }
-async function postcard() {
-save.mark('view:' + R + n.story);setPhase('act');W.postcard(true);page.el.dataset.post=NAME();page.el.classList.add('dp-post');page.layout();page.say(`The path opens out, and there is all of ${NAME()}.`);await watch(3600);page.el.classList.remove('dp-post');if (!closed) W.postcard(false);
+async function postcard(){
+save.mark('view:' + R + n.story);setPhase('act');W.postcard(true);page.el.dataset.post=NAME();page.el.classList.add('dp-post');page.layout();page.say(`The path opens out, and there is all of ${NAME()}.`);await watch(3600);page.el.classList.remove('dp-post');if(!closed)W.postcard(false);
 }
-async function watch(ms) {let go;const tap=new Promise(r=>{go=r;});page.el.addEventListener('pointerdown',go);document.addEventListener('keydown',go);await Promise.race([W.wait(ms),tap]);page.el.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go);}
-async function quiet() {save.mark('q:' + R);setPhase('act');const said=await W.quiet(true);if (closed) return;page.el.dataset.quiet=R;page.say(said);await watch(7000);if (closed) return;delete page.el.dataset.quiet;W.quiet(false);}
-function did(name='tap',i) {sound.play(name,i);settle();if (n.flowers && !['fight','camp','peddler','encounter'].includes(n.stage)) {W.bloom();sound.play('bloom',0,.15);}}
+async function watch(ms){let go;const tap=new Promise(r=>{go=r;});page.el.addEventListener('pointerdown',go);document.addEventListener('keydown',go);await Promise.race([W.wait(ms),tap]);page.el.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go);}
+async function quiet(){save.mark('q:' + R);setPhase('act');const said=await W.quiet(true);if(closed)return;page.el.dataset.quiet=R;page.say(said);await watch(7000);if(closed)return;delete page.el.dataset.quiet;W.quiet(false);}
+function did(name='tap',i){sound.play(name,i);settle();if(n.flowers&&!['fight','camp','peddler','encounter'].includes(n.stage)){W.bloom();sound.play('bloom',0,.15);}}
 const again=()=>STAGE[n.stage]();
-async function off() {setPhase('act');$('panel').hidden=true;page.layout();await W.goOn();}
+async function off(){setPhase('act');$('panel').hidden=true;page.layout();await W.goOn();}
 const next=()=>{$('panel').hidden=true;page.layout();stop();};
-async function bye(k) {const s=sceneOf(met);page.hold(true);setPhase('act');if (s.bye[k]) await page.bubble(()=>W.propPos(3.4),s.bye[k],1500);}
-let met=null;
-async function got() {setPhase('act');$('panel').hidden=true;page.layout();sound.play('built');await W.got();stop();}
-const polish1=(to,off)=>{now=null;screens.choose(page,n,{title:'Polish which one?',line:'Your hygiene bay does one a night. It stays better until morning.',act:'Polish it',better:true,back:to,onBack:off,onTake:u=>{if (phase !== 'path') return;nights.polish(n,u);did('card');got();}});};
-const trim1=(to,off)=>{now=null;screens.choose(page,n,{title:'Leave which one at home?',line:'Theo looks after it till morning. The others turn up more often.',act:'Leave it with Theo',back:to,onBack:off,onTake:u=>{if (phase !== 'path') return;nights.trim(n,u);did('card');again();}});};
-const polishes=()=>n.polish > 0 && n.bag.some(c=>!c.up),trims=()=>n.trim > 0 && n.at < 0 && n.bag.length > 5;
-async function straight() {
-if (n.at < 0 && polishes()) return polish1('Not tonight',()=>{if (phase !== 'path') return;n.polish=0;again();});if (trims()) return trim1('Not tonight',()=>{if (phase !== 'path') return;n.trim=0;again();});
+async function bye(k){const s=sceneOf(met);page.hold(true);setPhase('act');if(s.bye[k])await page.bubble(()=>W.propPos(3.4),s.bye[k],1500);}
+let met=null,gave=null;
+async function got(){setPhase('act');$('panel').hidden=true;page.layout();sound.play('built');await W.got();stop();}
+const polish1=(to,off)=>{now=null;screens.choose(page,n,{title:'Polish which one?',line:'Your hygiene bay does one a night. It stays better until morning.',act:'Polish it',better:true,back:to,onBack:off,onTake:u=>{if(phase!=='path')return;nights.polish(n,u);did('card');got();}});};
+const trim1=(to,off)=>{now=null;screens.choose(page,n,{title:'Leave which one at home?',line:'Theo looks after it till morning. The others turn up more often.',act:'Leave it with Theo',back:to,onBack:off,onTake:u=>{if(phase!=='path')return;nights.trim(n,u);did('card');again();}});};
+const polishes=()=>n.polish>0&&n.bag.some(c=>!c.up),trims=()=>n.trim>0&&n.at<0&&n.bag.length>5;
+async function straight(){
+if(n.at<0&&polishes())return polish1('Not tonight',()=>{if(phase!=='path')return;n.polish=0;again();});if(trims())return trim1('Not tonight',()=>{if(phase!=='path')return;n.trim=0;again();});
 nights.go(n,0);settle();await off();stop({came:true});
 }
 const STAGE={
-path() {if (R === LAST) return straight();now=screens.map(page,n,{sky:more2() ? more2().packing.tonight(n) :n.mood ? MOODS[n.mood].name :'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path') || (n.path.stops.flat().some(s=>s.kind === 'tough') ? lesson('tough') :''),onGo:async k=>{if (phase !== 'path') return;const by=n.swapped;nights.go(n,k);did();await off();if (n.swapped && !by) rode();stop({came:true});},
-onPolish:polishes() ? ()=>{if (phase !== 'path') return;sound.play('tap');polish1('Back to the path',again);} :null,
-onTrim:trims() ? ()=>{if (phase !== 'path') return;sound.play('tap');trim1('Back to the path',again);} :null,
-onStalls:R === 'fair' && n.betAt !== n.at && nights.money(n) >= 10 ? ()=>{now=null;window.BoardsPocket_fair.stalls({page,n,sound,phase:()=>phase,did,again});} :null});if (more2() && chat.words) more2().lamp($('panel'),k=>save.has(k),chat.words.lamps,new Date().getDay());},
-pick() {
-screens.pick(page,n,{text:lesson('pick'),title:n.at < 0 ? 'From your dental lab' :'Take one with you',onTake:k=>{if (phase !== 'pick') return;nights.take(n,k);did('card');if (k === null) next();else got();},onReroll:()=>{nights.reroll(n);did('deal');again();}});
+path(){if(R===LAST)return straight();now=screens.map(page,n,{gave,sky:more2()?more2().packing.tonight(n):n.mood?MOODS[n.mood].name:'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path')||(n.path.stops.flat().some(s=>s.kind==='tough')?lesson('tough'):''),onGo:async k=>{if(phase!=='path')return;const by=n.swapped;gave=null;nights.go(n,k);did();await off();if(n.swapped&&!by)rode();stop({came:true});},
+onPolish:polishes()?()=>{if(phase!=='path')return;sound.play('tap');polish1('Back to the path',again);}:null,
+onTrim:trims()?()=>{if(phase!=='path')return;sound.play('tap');trim1('Back to the path',again);}:null,
+onStalls:R==='fair'&&n.betAt!==n.at&&nights.money(n)>=10?()=>{now=null;window.BoardsPocket_fair.stalls({page,n,sound,phase:()=>phase,did,again});}:null});if(more2()&&chat.words)more2().lamp($('panel'),k=>save.has(k),chat.words.lamps,new Date().getDay());},
+pick(){
+screens.pick(page,n,{text:lesson('pick'),title:n.at<0?'From your dental lab':'Take one with you',onTake:k=>{if(phase!=='pick')return;nights.take(n,k);did('card');if(k===null)next();else got();},onReroll:()=>{nights.reroll(n);did('deal');again();}});
 },
-charm() {screens.charm(page,n,{text:lesson('charm'),onTake:k=>{if (phase !== 'charm') return;nights.wear(n,k);did('card');if (k === null) next();else got();}});},
-camp() {
-if (R === LAST) return fire();const trial=JSON.parse(JSON.stringify(n)),heal=nights.camp(trial,'rest').hp - n.hp;
-screens.camp(page,n,{text:lesson('camp'),heal,pal:n.helper && more2() ? {name:GERM.of(n.helper.id).name,face:more2().face(W,n.helper.id),text:n.hp < n.max ? `Heal ${Math.min(6,n.max - n.hp)}. And it found $25 for you.` :'It found $25 for you.'} :null,
-onTalk:async ()=>{if (phase !== 'camp') return;const was=n.hp,says=more2().packing.fireside(n);nights.camp(n,'talk');did();setPhase('act');$('panel').hidden=true;page.layout();W.help();sound.play('friend');await page.bubble(()=>W.timPos(3),says,1600 + says.length * 38);if (closed) return;if (n.hp > was) page.popup(W.timPos(2.2),`+${n.hp - was}`,'heal');stop();},
-onRest:async ()=>{if (phase !== 'camp') return;nights.camp(n,'rest');did();setPhase('act');$('panel').hidden=true;page.layout();await W.sleep();if (heal) page.popup(W.timPos(2.2),`+${heal}`,'heal');sound.play('heal');await W.wait(400);stop();},
-onPolish:()=>{sound.play('tap');screens.choose(page,n,{title:'Polish which one?',line:'It stays better for the rest of tonight.',act:'Polish it',better:true,back:'Back',onBack:again,onTake:u=>{if (phase !== 'camp') return;nights.camp(n,'polish',u);did('card');got();}});},
+charm(){screens.charm(page,n,{text:lesson('charm'),onTake:k=>{if(phase!=='charm')return;nights.wear(n,k);did('card');if(k===null)next();else got();}});},
+camp(){
+if(R===LAST)return fire();const trial=JSON.parse(JSON.stringify(n)),heal=nights.camp(trial,'rest').hp - n.hp;
+screens.camp(page,n,{text:lesson('camp'),heal,pal:n.helper&&more2()?{name:GERM.of(n.helper.id).name,face:more2().face(W,n.helper.id),text:n.hp<n.max?`Heal ${Math.min(6,n.max - n.hp)}. And it found $25 for you.`:'It found $25 for you.'}:null,
+onTalk:async()=>{if(phase!=='camp')return;const was=n.hp,says=more2().packing.fireside(n);nights.camp(n,'talk');did();setPhase('act');$('panel').hidden=true;page.layout();W.help();sound.play('friend');await page.bubble(()=>W.timPos(3),says,1600 + says.length*38);if(closed)return;if(n.hp>was)page.popup(W.timPos(2.2),`+${n.hp - was}`,'heal');stop();},
+onRest:async()=>{if(phase!=='camp')return;nights.camp(n,'rest');did();setPhase('act');$('panel').hidden=true;page.layout();await W.sleep();if(heal)page.popup(W.timPos(2.2),`+${heal}`,'heal');sound.play('heal');await W.wait(400);stop();},
+onPolish:()=>{sound.play('tap');screens.choose(page,n,{title:'Polish which one?',line:'It stays better for the rest of tonight.',act:'Polish it',better:true,back:'Back',onBack:again,onTake:u=>{if(phase!=='camp')return;nights.camp(n,'polish',u);did('card');got();}});},
 onClean:()=>{sound.play('tap');screens.choose(page,n,{title:'Leave which one?',line:'It stays behind for the rest of tonight.',act:'Leave it here',back:'Back',onBack:again,onTake:u=>{nights.camp(n,'clean',u);did('card');again();}});}});
 },
-peddler() {
+peddler(){
 screens.peddler(page,n,{text:lesson('peddler'),money:nights.money(n),onBuy:k=>{nights.buy(n,k);did('spend');W.cheer(1);again();},
 onSell:()=>{sound.play('tap');screens.choose(page,n,{title:'Take which one?',line:'The snail keeps it for the rest of tonight.',act:`Hand it over for $${n.shop.remove}`,back:'Back',onBack:again,onTake:u=>{nights.sell(n,u);did('spend');again();}});},
-onLeave:()=>{if (phase !== 'peddler') return;nights.leave(n);did();next();}});
+onLeave:()=>{if(phase!=='peddler')return;nights.leave(n);did();next();}});
 },
-encounter() {
-const m=n.meeting,done=async (before,k)=>{did('card');if (n.meeting && (n.meeting.owes || n.meeting.asked)) return again();if (!weekly) memory.chose(save,met,k,Date.now());if (n.hp > before) page.popup(W.timPos(2.2),`+${n.hp - before}`,'heal');sound.play(n.hp > before ? 'heal' :'set');W.got();await bye(k);if (!closed) stop();};met=m.scene;
-const walk=async ()=>{did();await bye('no');if (!closed) stop();};
-if (m.owes) return screens.choose(page,n,{title:m.owes.remove ? 'Leave which one?' :'Which one?',line:m.owes.remove ? m.owes.instrument ? 'Hand one over, and pick a better one.' :'It stays behind for the rest of tonight.' :'It stays better for the rest of tonight.',act:m.owes.remove ? 'Hand it over' :'Polish it',better:!m.owes.remove,back:'Never mind',onBack:()=>{if (phase !== 'encounter') return;nights.offer(n,null);walk();},onTake:u=>{if (phase !== 'encounter') return;nights.offer(n,u);done(n.hp,m.took);}});
-if (m.asked) return riddle();
-screens.encounter(page,n,{onMeet:k=>{if (phase !== 'encounter') return;const hp=n.hp,id=m.from[k];nights.meet(n,k);done(hp,id);},onLeave:()=>{if (phase !== 'encounter') return;nights.leave(n);walk();}});
+encounter(){
+const m=n.meeting,done=async(before,k,c)=>{did('card');if(n.meeting&&(n.meeting.owes||n.meeting.asked))return again();if(!weekly)memory.chose(save,met,k,Date.now());gave=more2()&&more2().gave(n,k,n.hp - before,c,(t,how)=>page.popup(W.timPos(2.2),t,how));sound.play(n.hp>before?'heal':k==='tip'?'spend':'set');W.got();await bye(k);if(!closed)stop();};met=m.scene;
+const walk=async()=>{did();await bye('no');if(!closed)stop();};
+if(m.owes)return screens.choose(page,n,{title:m.owes.remove?'Leave which one?':'Which one?',line:m.owes.remove?m.owes.instrument?'Hand one over, and pick a better one.':'It stays behind for the rest of tonight.':'It stays better for the rest of tonight.',act:m.owes.remove?'Hand it over':'Polish it',better:!m.owes.remove,back:'Never mind',onBack:()=>{if(phase!=='encounter')return;nights.offer(n,null);walk();},onTake:u=>{if(phase!=='encounter')return;const c=n.bag.find(c=>c.u===u);nights.offer(n,u);done(n.hp,m.took,c);}});
+if(m.asked)return riddle();
+screens.encounter(page,n,{onMeet:k=>{if(phase!=='encounter')return;const hp=n.hp,id=m.from[k];nights.meet(n,k);done(hp,id);},onLeave:()=>{if(phase!=='encounter')return;nights.leave(n);walk();}});
 },
 };
-const fire=()=>window.BoardsPocket_finale.last.camp(page,{staff:save.staff,pals:memory.friends(save).length},async ()=>{if (phase !== 'camp') return;nights.camp(n,'rest');did();setPhase('act');$('panel').hidden=true;page.layout();await W.sleep();if (!closed) stop();});
-function riddle() {
-if (!cur) {readPlan();cur=weekly ? {q:weekly.next()} :queue.next(Q,context());if (!cur) return none();queue.asked(Q,cur);keep();}
-const who=sceneOf(n.meeting.scene);now=sheet.ask(page,engine,{q:cur.q,riddle:!weekly,weekly:!!weekly,line:weekly ? weekly.line() :who.asks || 'A riddle',onPick:()=>sound.play('pick'),onLock:answered});setPhase('question');sound.asking(true);
-function answered(sure,pick,shown) {
-if (phase !== 'question') return;setPhase('verdict');const {q}=cur,ok=record(weekly ? sure :null,pick),was=nights.money(n);nights.reply(n,ok);if (!weekly) memory.chose(save,who.id,'riddle',Date.now());cur=null;settle();sound.play(ok ? 'right' :'wrong',1);if (ok) W.cheer(2);else W.flinch();
-sheet.tell(page,engine,{q,pick,shown,ok,sure:false,head:ok ? 'Right!' :'Not this time',sub:`${ok ? 'A charm for you.' :`$${nights.money(n) - was} for trying.`} ${who.bye[ok ? 'right' :'wrong'] || ''}${known(ok,q)}`,to:'Carry on',onDone:()=>{sound.asking(false);if (weekly && !weekly.next()) endWeek();else next();}});
+const fire=()=>window.BoardsPocket_finale.last.camp(page,{staff:save.staff,pals:memory.friends(save).length},async()=>{if(phase!=='camp')return;nights.camp(n,'rest');did();setPhase('act');$('panel').hidden=true;page.layout();await W.sleep();if(!closed)stop();});
+function riddle(){
+if(!cur){readPlan();cur=weekly?{q:weekly.next()}:queue.next(Q,context());if(!cur)return none();queue.asked(Q,cur);keep();}
+const who=sceneOf(n.meeting.scene);now=sheet.ask(page,engine,{q:cur.q,riddle:!weekly,weekly:!!weekly,line:weekly?weekly.line():who.asks||'A riddle',onPick:()=>sound.play('pick'),onLock:answered});setPhase('question');sound.asking(true);
+function answered(sure,pick,shown){
+if(phase!=='question')return;setPhase('verdict');const{q}=cur,ok=record(weekly?sure:null,pick),was=nights.money(n);nights.reply(n,ok);if(!weekly)memory.chose(save,who.id,'riddle',Date.now());cur=null;settle();sound.play(ok?'right':'wrong',1);if(ok)W.cheer(2);else W.flinch();
+sheet.tell(page,engine,{q,pick,shown,ok,sure:false,head:ok?'Right!':'Not this time',sub:`${ok?'A charm for you.':`$${nights.money(n)- was} for trying.`} ${who.bye[ok?'right':'wrong']||''}${known(ok,q)}`,to:'Carry on',onDone:()=>{sound.asking(false);if(weekly&&!weekly.next())endWeek();else next();}});
 }
 }
-async function ending() {
-$('hud').hidden=$('play').hidden=true;if (R === LAST) {await finale('evening');if (closed) return;} sound.song(e.won ? 'theme' :'night');const won=e;
-screens.pay(page,sound,{e,n,missed,at:{where:NAME(),...who1()},onKeep:id=>{sound.play('pick');save.setCarry(id);},to:'Back to your practice',onDone:async ()=>{if (phase !== 'end' || e !== won) return;if (e.story) await tell(e.story,'after');if (closed) return;home();}});setPhase('end');sync.rewards(page);
+async function ending(){
+$('hud').hidden=$('play').hidden=true;if(R===LAST){await finale('evening');if(closed)return;}sound.song(e.won?'theme':'night');const won=e;
+screens.pay(page,sound,{e,n,missed,at:{where:NAME(),...who1()},onKeep:id=>{sound.play('pick');save.setCarry(id);},to:'Back to your practice',still:W.calm,onDone:async()=>{if(phase!=='end'||e!==won)return;if(e.story)await tell(e.story,'after');if(closed)return;home();}});setPhase('end');sync.rewards(page);
 const pay=page.el.querySelector('.dp-pay');
 won.bonus.then(r=>{
 const text=rewards.receipt(r);
-if (!text || !pay?.isConnected || closed || e !== won) return;
+if(!text||!pay?.isConnected||closed||e!==won)return;
 const line=document.createElement('p');line.setAttribute('role','status');line.textContent=text;pay.after(line);
 });
 }
-async function tell(k,when) {
-if (!k || save.has(told(k,when)) || closed) return;try {await more();} catch (e) {return;} const end=k + when === '3after' && intro;if (end) await fetched().catch(()=>{});if (closed) return;const {STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces || FACES;setting();const reel=end && more2().endings(R),read=()=>{save.mark(told(k,when),when === 'after' ? memory.first(Date.now()) :1);setPhase('act');$('panel').hidden=true;page.layout();if (when === 'after') {fed=true;sound.song(W.sky.part);}};
-if (reel && await intro.staged(reel,R)) return closed || read();await speak(T.name,lines,(kind,on)=>W.still(T.pic || T.who,faces[kind][on ? 1 :0]));if (!closed) read();
+async function tell(k,when){
+if(!k||save.has(told(k,when))||closed)return;try{await page.fetching(more());}catch(e){return;}const end=k + when==='3after'&&intro;if(end)await page.fetching(fetched()).catch(()=>{});if(closed)return;const{STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces||FACES;setting(T.who);const reel=end&&more2().endings(R),read=()=>{save.mark(told(k,when),when==='after'?memory.first(Date.now()):1);setPhase('act');$('panel').hidden=true;page.layout();if(when==='after'){fed=true;sound.song(W.sky.part);}};
+if(reel&&await intro.staged(reel,R))return closed||read();await speak(T.name,lines,(kind,on)=>W.still(T.pic||T.who,faces[kind][on?1:0]));if(!closed)read();
 }
-const setting=()=>{setPhase('act');page.quiet();$('hud').hidden=$('play').hidden=true;W.wide(false);W.scene('practice');inside=true;day.look();W.showRooms(save.levels,{...floor(),waiting:[],chair:null});things.refresh();sound.start();};
-function speak(name,lines,face) {
+const setting=who=>{setPhase('act');page.quiet();$('hud').hidden=$('play').hidden=true;W.wide(false);W.scene('practice');inside=true;day.look();const f=floor();W.showRooms(save.levels,{...f,regulars:f.regulars.filter(id=>id!==who),waiting:[],chair:day.pocket(who)});things.refresh();sound.start();};
+function speak(name,lines,face){
 W.scene('practice');sound.air('practice',outside);sound.song('story');
-return new Promise(done=>{screens.talk(page,{name,lines,face,still:W.calm,onLine:i=>{if (i) sound.play('page');const m=lines[i][3];if (m !== undefined) sound.mood(m);},onDone:()=>{if (phase === 'talk') done();}});setPhase('talk');});
+return new Promise(done=>{screens.talk(page,{name,lines,face,still:W.calm,onLine:i=>{if(i)sound.play('page');const m=lines[i][3];if(m!==undefined)sound.mood(m);},onDone:()=>{if(phase==='talk')done();}});setPhase('talk');});
 }
-async function finale(when) {
-const k=intro && !gone ? finis.due(save,when,Date.now()) :null;if (!k) return null;const id=k in finis.LATER || Object.values(finis.SEASONAL).includes(k) ? 'every' :LAST;setPhase('act');$('panel').hidden=true;page.layout();
-try {await Promise.all([more(),fetched(LAST).then(()=>id === LAST || fetched(id)),W.people()]);} catch (e) {gone=true;return null;} if (closed) return null;setting();const F=window['BoardsPocket_' + id],T=F.WORDS[k],reel=more2().endings(id).find(f=>f.id === k);
-if (reel) {if (!await intro.staged(reel,id)) {gone=true;return null;}} else await speak(T.names,T.lines,F.face(W));if (closed) return null;
-finis.mark(save,k,Date.now());if (k === 'home5') picked='gumwood';sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);return k;
+async function finale(when){
+const k=intro&&!gone?finis.due(save,when,Date.now()):null;if(!k)return null;const id=k in finis.LATER||Object.values(finis.SEASONAL).includes(k)?'every':LAST;setPhase('act');$('panel').hidden=true;page.layout();
+try{await page.fetching(Promise.all([more(),fetched(LAST).then(()=>id===LAST||fetched(id)),W.people()]));}catch(e){gone=true;return null;}if(closed)return null;setting();const F=window['BoardsPocket_' + id],T=F.WORDS[k],reel=more2().endings(id).find(f=>f.id===k);
+if(reel){if(!await intro.staged(reel,id)){gone=true;return null;}}else await speak(T.names,T.lines,F.face(W));if(closed)return null;
+finis.mark(save,k,Date.now());if(k==='home5')picked='gumwood';sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);return k;
 }
-async function friend(when) {
-const d=friends.due(save,when,Date.now(),chat.all());setPhase('act');$('panel').hidden=true;page.layout();let L;try {[,L]=await Promise.all([more(),W.lines(),W.people()]);} catch (e) {shy=true;return;} if (closed) return;
-setting();const {m='',l}=L.friends[d.id][d.n - 1],names={null:chat.name(d.id)};l.forEach(([w])=>{if (w && w !== 'you') names[w]=chat.name(w);});
-await speak(names,l.map(([w,t],i)=>[w,w && w !== 'you' ? w :d.id,t,i ? undefined :m]),chat.pic);if (closed) return;friends.mark(save,d,Date.now());fed=true;sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);
+async function friend(when){
+const d=friends.due(save,when,Date.now(),chat.all());setPhase('act');$('panel').hidden=true;page.layout();let L;try{[,L]=await page.fetching(Promise.all([more(),W.lines(),W.people()]));}catch(e){shy=true;return;}if(closed)return;
+setting();const{m='',l}=L.friends[d.id][d.n - 1],names={null:chat.name(d.id)};l.forEach(([w])=>{if(w&&w!=='you')names[w]=chat.name(w);});
+await speak(names,l.map(([w,t],i)=>[w,w&&w!=='you'?w:d.id,t,i?undefined:m]),chat.pic);if(closed)return;friends.mark(save,d,Date.now());fed=true;sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);
 }
-const calls=when=>!fed && !shy && !save.tonight && friends.due(save,when,Date.now(),chat.all());
-async function evening() {fed=false;if (calls('evening')) await friend('evening');while (!closed && await finale('evening')) {} if (!closed) lobby();}
-const owed=()=>{for (const r of places()) {const k=Math.min(3,far(r));if (k && save.has(told(k,'before',r)) && !save.has(told(k,'after',r))) {R=r;return k;}} return 0;};
-async function arrived(first) {
-let here=false;const slow=setTimeout(()=>{if (!here && !closed) page.sheet('<div class="dp-body"><p class="dp-lead" role="status">Walking down to ' + NAME() + '…</p></div>','One moment');},500);
-try {await (first ? script() :fetched());} catch (e) {if (!closed) stuck(NAME() + ' couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.');return false;} finally {here=true;clearTimeout(slow);}
+const calls=when=>!fed&&!shy&&!save.tonight&&friends.due(save,when,Date.now(),chat.all());
+async function evening(){fed=false;if(calls('evening'))await friend('evening');while(!closed&&await finale('evening')){}if(!closed)lobby();}
+const owed=()=>{for(const r of places()){const k=Math.min(3,far(r));if(k&&save.has(told(k,'before',r))&&!save.has(told(k,'after',r))){R=r;return k;}}return 0;};
+async function arrived(first){
+try{await page.fetching(first?script():fetched(),`Walking down to ${NAME()}…`,90000);}catch(e){if(!closed)stuck(NAME()+ ' couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.');return false;}
 return !closed;
 }
-function plan() {
-const night=save.fights + 1,teach=night > 10 ? 0 :night,far=save.far(TALE()),last=R === LAST,story=night > 1 && far < 3 && !last ? far + 1 :0,pals=memory.friends(save).map(id=>({id,nights:save.far('with:' + id)})),moods=Object.keys(MOODS).filter(k=>k !== 'friends' || pals.length);
-const back=memory.returned(save),at=(night * 7 + 3) % moods.length,mood=night > 1 && !story && !back && !last && taught(teach,'mood') ? moods[at] :null,pair=mood && save.staff.includes('rosa') ? [mood,moods[(at + 1 + night % (moods.length - 1)) % moods.length]] :null,names=[];
-return {night,teach,story,at:R,where:NAME(),...who1(),places:last ? [] :places().map(id=>({id,name:REGIONS.find(r=>r.id === id).name})),mood,pair:pair && pair.map((mood,i)=>{const p=person([],{seed:`night:${night}:${i}`},names);names.push(p.name);return {mood,name:p.name,p};}),kits:taught(teach,'kit') ? Object.keys(KITS).filter(k=>!KITS[k].region || save.far('story:' + KITS[k].region) > 2) :['student'],pals,was:save.pack,deep:far > 2 && !story && !last && taught(teach,'depth') ? kit=>save.far(`depth:${R}:${kit}`) + 1 :null,back:back && !last,solace:save.solace && !last && taught(teach,'charm'),carry:save.carry && Object.hasOwn(CHARMS,save.carry) ? save.carry :null,book:books(night)};
+function plan(){
+const night=save.fights + 1,teach=night>10?0:night,far=save.far(TALE()),last=R===LAST,story=night>1&&far<3&&!last?far + 1:0,pals=memory.friends(save).map(id=>({id,nights:save.far('with:' + id)})),moods=Object.keys(MOODS).filter(k=>k!=='friends'||pals.length);
+const back=memory.returned(save),at=(night*7 + 3)% moods.length,mood=night>1&&!story&&!back&&!last&&taught(teach,'mood')?moods[at]:null,pair=mood&&save.staff.includes('rosa')?[mood,moods[(at + 1 + night %(moods.length - 1))% moods.length]]:null,names=[];
+return{night,teach,story,at:R,where:NAME(),...who1(),places:last?[]:places().map(id=>({id,name:REGIONS.find(r=>r.id===id).name})),mood,pair:pair&&pair.map((mood,i)=>{const p=person([],{seed:`night:${night}:${i}`},names);names.push(p.name);return{mood,name:p.name,p};}),kits:taught(teach,'kit')?Object.keys(KITS).filter(k=>!KITS[k].region||save.far('story:' + KITS[k].region)>2):['student'],pals,was:save.pack,deep:far>2&&!story&&!last&&taught(teach,'depth')?kit=>save.far(`depth:${R}:${kit}`)+ 1:null,back:back&&!last,solace:save.solace&&!last&&taught(teach,'charm'),carry:save.carry&&Object.hasOwn(CHARMS,save.carry)?save.carry:null,book:books(night)};
 }
-const teaching=()=>save.fights > 9 ? 0 :save.fights + 1;
-const pool=()=>Object.keys(DEF).filter(id=>DEF[id][0].first || save.has('tool:' + id));
-let shown='';
+const teaching=()=>save.fights>9?0:save.fights + 1;
+const pool=()=>Object.keys(DEF).filter(id=>DEF[id][0].first||save.has('tool:' + id));
+let shown='',packed=null,booked=[0,0];
 const looks=()=>JSON.stringify([save.tonight,save.money,save.level,save.levels,save.fights,save.day,save.chair,save.read,save.carry,save.things,save.staff,placed.kept(save),Object.keys(THINGS).map(k=>save.far('thanks:' + k))]);
-function refresh() {if (closed || shown === looks()) return;({title:lobby,home:()=>home(true),place:()=>{shown=looks();W.showRooms(save.levels,floor(),true);things.again();},people:()=>chat.show(),waiting,rooms:()=>rooms(),decor:()=>decor(),board:()=>goals.show(),opening:()=>intro.again()}[phase] || (()=>{}))();}
-function lobby() {
+function refresh(){if(closed||shown===looks())return;({title:lobby,home:()=>home(true),place:()=>{shown=looks();W.showRooms(save.levels,floor(),true);things.again();},people:()=>chat.show(),waiting,rooms:()=>rooms(),decor:()=>decor(),board:()=>goals.show(),opening:()=>intro.again()}[phase]||(()=>{}))();}
+function lobby(){
 stand();W.wide(false);
-const onBack=()=>{if (phase !== 'title') return;sound.play('tap');home(true);};
-const was=tonight.unpack(save.tonight);if (!was && save.tonight) save.night(null);
-if (was) screens.resume(page,was.night,save.fights,was.given,{onCarry:()=>carry(was),onEnd:()=>{save.night(null);sync.soon();sound.play('tap');lobby();},onBack});
-else {
-const t=plan(),some=t.kits.length > 1 || t.pals.length || t.deep,P=more2(),pack=P && some ? P.packing.pack(W,t,lesson) :null;number=t.teach;t.lessons={mood:t.mood && (P || !some) ? lesson('mood') :''};if (!P && some) more().then(()=>page.lifted).then(()=>{if (!closed && phase === 'title') lobby();},()=>{});
-if (t.pair) t.pair.forEach(g=>{g.face=day.face(g.p)('calm');});screens.tonight(page,save,t,{pack,onPlace:id=>{if (phase !== 'title') return;sound.play('page');picked=id;lobby();page.$('at-' + id).focus();},onTap:()=>sound.play('pick'),onGo:i=>begin(t.pair ? {...t,mood:t.pair[i].mood} :t,pack ? pack.choice() :{}),onRead:()=>{if (phase !== 'title') return;sound.play('tap');library(lobby);},onBack});
+const onBack=()=>{if(phase!=='title')return;sound.play('tap');home(true);};
+const was=tonight.unpack(save.tonight);if(!was&&save.tonight)save.night(null);
+if(was)screens.resume(page,was.night,save.fights,was.given,{onCarry:()=>carry(was),onEnd:()=>{save.night(null);sync.soon();sound.play('tap');lobby();},onBack});
+else{
+const t=plan(),some=t.kits.length>1||t.pals.length||t.deep,P=more2();if(packed)t.was=packed.choice();t.two=booked[0]===t.night?booked[1]:0;const pack=P&&some?P.packing.pack(W,t,lesson):null;packed=pack;number=t.teach;t.lessons={mood:t.mood&&(P||!some)?lesson('mood'):''};if(!P&&some)more().then(()=>page.lifted).then(()=>{if(!closed&&phase==='title')lobby();},()=>{});
+if(t.pair)t.pair.forEach(g=>{g.face=day.face(g.p)('calm');});screens.tonight(page,save,t,{pack,onPlace:id=>{if(phase!=='title')return;sound.play('page');picked=id;lobby();page.$('at-' + id).focus();},onTap:()=>sound.play('pick'),onPair:i=>{booked=[t.night,t.two=i];},onGo:()=>begin(t.pair?{...t,mood:t.pair[t.two].mood}:t,pack?pack.choice():{}),onRead:()=>{if(phase!=='title')return;sound.play('tap');library(lobby);},onBack});
 }
 setPhase('title');
 }
-const more2=()=>window.BoardsPocketMore && look && window.BoardsPocketMore;
-function dressed() {const night=n,on=()=>{const P=more2();if (closed || n !== night || !P) return;W.wear(P.wear(n.kit,n.helper && n.helper.id));W.weather(P.weather(n.mood,n.family));};W.wear(null);W.weather(null);if (more2()) on();else more().then(on,()=>{});}
-function down() {inside=false;chat.night();more().catch(()=>{});W.go(R);W.oil(save.has('home5'));if (R === LAST) W.sprout('layer',0);W.well(save.far(TALE()),save.far(FLOWERS()));W.wrapper(save.has(told(1,'after')) && !save.has('wrap:' + R));W.scene('fight');W.reset();}
+const more2=()=>window.BoardsPocketMore&&look&&window.BoardsPocketMore;
+function dressed(){const night=n,on=()=>{const P=more2();if(closed||n!==night||!P)return;W.wear(P.wear(n.kit,n.helper&&n.helper.id));W.weather(P.weather(n.mood,n.family));};W.wear(null);W.weather(null);if(more2())on();else more().then(on,()=>{});}
+function down(){inside=false;chat.night();more().catch(()=>{});W.go(R);W.oil(save.has('home5'));if(R===LAST)W.sprout('layer',0);W.well(save.far(TALE()),save.far(FLOWERS()));W.wrapper(save.has(told(1,'after'))&&!save.has('wrap:' + R));W.scene('fight');W.reset();}
 const music=()=>{sound.start();sound.play('lock');below();$('panel').hidden=true;};
-async function begin(t,{kit='student',helper=null,depth=0}) {
-if (phase !== 'title') return;if (R !== LAST) save.mark(TURN(),save.far(TURN()) + 1);music();const pal=helper && t.pals.find(p=>p.id === helper);e=null;setPhase('act');page.layout();if (!await arrived(t.teach === 1)) return;if (t.teach !== 1) {await tell(t.story,'before');if (closed) return;below();}
-down();picked=null;n=nights.create({seed:Math.floor(Math.random() * 1e9),region:R,story:t.story,kit,depth,helper:pal && {...pal},mood:t.mood,rooms:Object.fromEntries(Object.entries(save.levels).filter(([r])=>NIGHT[r])),staff:save.staff,pool:pool(),solace:t.solace,gentle:t.back,carried:t.carry,teach:t.teach});if (t.kits.length > 1 || t.pals.length || t.deep) save.setPack({kit,helper:helper || '',depth});dressed();
-{const r=notes.forNight(save.read,t.night),more=byDay(save.levels,'library','pay');if (r && more) n.read={units:r.units.slice(),pay:more,sum:0};} save.setCarry(null);
-if (t.solace) save.setSolace(false);save.began();number=save.fights;const A=engine.state.arcade;if (A && A.plays) {A.plays[ID]=(A.plays[ID] || 0) + 1;engine.save();}
-Q=queue.start();missed=[];given=0;cur=null;if (t.teach === 1 || R === LAST && n.stage === 'path' && !polishes() && !trims()) nights.go(n,0);
-startNight(n);settle();setPhase('act');page.layout();if (n.stage === 'fight') return stop();stop({came:true});
+async function begin(t,{kit='student',helper=null,depth=0}){
+if(phase!=='title')return;if(R!==LAST)save.mark(TURN(),save.far(TURN())+ 1);music();const pal=helper&&t.pals.find(p=>p.id===helper);e=null;setPhase('act');page.layout();if(!await arrived(t.teach===1))return;if(t.teach!==1){await tell(t.story,'before');if(closed)return;below();}
+down();picked=null;n=nights.create({seed:Math.floor(Math.random()*1e9),region:R,story:t.story,kit,depth,helper:pal&&{...pal},mood:t.mood,rooms:Object.fromEntries(Object.entries(save.levels).filter(([r])=>NIGHT[r])),staff:save.staff,pool:pool(),solace:t.solace,gentle:t.back,carried:t.carry,teach:t.teach,want:((save.board||{}).jobs||[]).map(j=>j&&/^use:/.test(j.id)&&j.id.slice(4)).find(Boolean)||null});if(t.kits.length>1||t.pals.length||t.deep)save.setPack({kit,helper:helper||'',depth});packed=null;dressed();
+{const r=notes.forNight(save.read,t.night),more=byDay(save.levels,'library','pay');if(r&&more)n.read={units:r.units.slice(),pay:more,sum:0};}save.setCarry(null);
+if(t.solace)save.setSolace(false);save.began();number=save.fights;const A=engine.state.arcade;if(A&&A.plays){A.plays[ID]=(A.plays[ID]||0)+ 1;engine.save();}
+Q=queue.start();missed=[];given=0;cur=null;if(t.teach===1||R===LAST&&n.stage==='path'&&!polishes()&&!trims())nights.go(n,0);
+startNight(n);settle();setPhase('act');page.layout();if(n.stage==='fight')return stop();stop({came:true});
 }
-async function carry(was) {
-if (phase !== 'title') return;music();setPhase('act');if (!await arrived(was.night.teach === 1)) return;down();({night:n,q:Q,given}=was);startNight(n);dressed();e=null;number=save.fights;missed=was.missed.map(i=>bank.byId.get(i)).filter(Boolean);coached=true;
-const q=was.asked && bank.byId.get(was.asked.id);cur=q ? {...was.asked,q} :null;stop({back:true});
+async function carry(was){
+if(phase!=='title')return;music();setPhase('act');if(!await arrived(was.night.teach===1))return;down();({night:n,q:Q,given}=was);startNight(n);dressed();e=null;number=save.fights;missed=was.missed.map(i=>bank.byId.get(i)).filter(Boolean);coached=true;
+const q=was.asked&&bank.byId.get(was.asked.id);cur=q?{...was.asked,q}:null;stop({back:true});
 }
 let weekly=null,finishWeek=null;
 const leaveText=$('leave').querySelector('p').textContent;
-async function playWeek(data,finish,retry) {
+async function playWeek(data,finish,retry){
 weekly=require("rules/weekly.js")(data,localStorage,bank);
-if (!weekly) return retry('A question or picture is missing. Reload the hub to get the latest set.');
+if(!weekly)return retry('A question or picture is missing. Reload the hub to get the latest set.');
 finishWeek=finish;
-if (weekly.clinic || !weekly.next()) return endWeek();
+if(weekly.clinic||!weekly.next())return endWeek();
 R=data.week.region;setPhase('act');music();
-if (!await arrived()) return;
+if(!await arrived())return;
 down();const was=weekly.was;
-n=was ? was.night :nights.create(data.week);Q=was ? was.q :queue.start();cur=null;
+n=was?was.night:nights.create(data.week);Q=was?was.q:queue.start();cur=null;
 missed=[];given=0;number=0;dressed();keep();stop({back:!!was,came:!was});
 }
-async function endWeek() {
-if (closed || !weekly) return;
+async function endWeek(){
+if(closed||!weekly)return;
 $('panel').hidden=true;setPhase('act');sound.asking(false);sound.heat(0);scene.turn(false);
-if (S) await scene.idle();
-if (closed) return;
+if(S)await scene.idle();
+if(closed)return;
 stand();W.wide(false);weekly.save(false);rounds();
 }
-function rounds() {
+function rounds(){
 const q=weekly.next();
-if (!q) {
+if(!q){
 const w=weekly;weekly=null;cur=now=null;
 return finishWeek(w.score(),()=>{w.reset();weekly=w;rounds();});
 }
 cur={q};setPhase('question');
-now=sheet.ask(page,engine,{q,weekly:true,line:weekly.line() + ' · Back at the clinic',onPick:()=>sound.play('pick'),onLock(sure,pick,shown) {
-if (phase !== 'question') return;
-setPhase('verdict');const ok=put(q,pick,sure);weekly.answer(q.id,sure,ok);sound.play(ok ? 'right' :'wrong');
-sheet.tell(page,engine,{q,pick,shown,ok,sure,head:ok ? 'Right!' :'Not this time',sub:'Weekly challenge',to:weekly.next() ? 'Next question' :'Check my score',onDone:rounds});
+now=sheet.ask(page,engine,{q,weekly:true,line:weekly.line()+ ' · Back at the clinic',onPick:()=>sound.play('pick'),onLock(sure,pick,shown){
+if(phase!=='question')return;
+setPhase('verdict');const ok=put(q,pick,sure);weekly.answer(q.id,sure,ok);sound.play(ok?'right':'wrong');
+sheet.tell(page,engine,{q,pick,shown,ok,sure,head:ok?'Right!':'Not this time',sub:'Weekly challenge',to:weekly.next()?'Next question':'Check my score',onDone:rounds});
 }});
 }
 let inside=false;
-function stand() {
-const came=!inside,back=phase !== 'load',first=!W.here('people');n=S=e=cur=now=later=ready=null;where();number=save.fights > 10 ? 0 :save.fights;day.look();shown=looks();$('hud').hidden=$('play').hidden=true;page.quiet();
-if (came) W.scene('practice');W.showRooms(save.levels,floor(),!came);chat.load();things.leave();things.refresh();inside=true;if (came) {chat.visit();memory.back(save,Date.now());sound.start();sound.air('practice',outside);sound.song(W.sky.part);if (back) sound.play('door',0,.2);}
-if (Object.keys(save.goods).length && !W.here('decor')) W.decor().then(s=>{sets=s;if (closed) return;radio();things.refresh();$('look-pot').hidden=!things.any();}).catch(()=>{});
-if (first) W.people().then(()=>{if (closed) return;if (phase === 'waiting') waiting();$('look-pot').hidden=!things.any();}).catch(()=>{});
+function stand(){
+const came=!inside,back=phase!=='load',first=!W.here('people');n=S=e=cur=now=later=ready=null;where();number=save.fights>10?0:save.fights;day.look();shown=looks();$('hud').hidden=$('play').hidden=true;page.quiet();
+if(came)W.scene('practice');W.showRooms(save.levels,floor(),!came);chat.load();things.leave();things.refresh();inside=true;if(came){chat.visit();memory.back(save,Date.now());sound.start();sound.air('practice',outside);sound.song(W.sky.part);if(back)sound.play('door',0,.2);}
+if((Object.keys(save.goods).length||save.town.length)&&!W.here('decor'))W.decor().then(s=>{sets=s;if(closed)return;radio();things.refresh();$('look-pot').hidden=!things.any();}).catch(()=>{});
+if(first)W.people().then(()=>{if(closed)return;if(phase==='waiting')waiting();$('look-pot').hidden=!things.any();}).catch(()=>{});
 }
-const floor=()=>({...day.floor(),...chat.people()});
+const floor=()=>({...day.floor(!save.fights&&'marlo'),...chat.people(),town:save.town,ticks:save.has('home4')});
 const DAYTIME={morning:'day',evening:'evening',night:'night'};
-function home(still) {
-if (!still && finis.due(save,'day',Date.now()) && intro && !gone) return finale('day').then(()=>{if (!closed) home();});if (!still) {if (calls('day')) return friend('day').then(()=>{if (!closed) home();});fed=false;} stand();if (!still) friends.meet(save,Date.now(),chat.all());W.wide(true);const was=save.tonight && tonight.unpack(save.tonight),t=was ? null :plan(),who=day.list(),wait=who ? who.waiting.length :0,can=Object.keys(ROOMS).map(k=>save.next(k)).filter(Boolean),some=can.filter(x=>save.money >= x.cost).length,{s,part}=W.sky;
-const go=f=>()=>{if (phase !== 'home') return;sound.start();sound.play('tap');f();};
-page.home({day:today(),money:save.money},[
-{id:'tonight',name:was ? 'Carry on tonight' :'Light the lamp',more:was ? `Night ${save.fights}, right where you left it` :intro && finis.HINT[finis.due(save,'evening',Date.now())] || R === LAST && finis.HINT.seat || [t.story ? t.name :`Patient ${save.level}`,t.where,t.pair ? 'Rosa booked two' :t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '),go:go(was ? lobby :evening)},
-...(who ? [{id:'see',name:who.chair ? 'In the chair' :'See a patient',more:who.chair ? `Carry on with ${who.chair.name}` :wait ? `${wait} waiting` :'All seen today',n:who.chair ? 0 :wait,go:go(waiting)}] :[]),
-{id:'build',name:'Build',more:!can.length ? 'All finished' :some ? `${some} you can afford` :`Next: $${Math.min(...can.map(x=>x.cost)).toLocaleString('en-US')}`,go:go(()=>rooms())},
-...(taught(teaching(),'board') ? [{id:'goals',name:'Notice board',more:goals && goals.ready() ? 'Something’s finished' :'Jobs and the almanac',n:goals ? goals.ready() :0,go:go(()=>board())}] :[])]);
-$('look-pot').hidden=!things.any();setPhase('home');view.show();if (!still) greet(s);if (goals) goals.came();
+function home(still){
+if(save.lent){save.keep();sync.soon();}
+if(!still&&finis.due(save,'day',Date.now())&&intro&&!gone)return finale('day').then(()=>{if(!closed)home();});if(!still){if(calls('day'))return friend('day').then(()=>{if(!closed)home();});fed=false;}stand();if(!still)friends.meet(save,Date.now(),chat.all());W.wide(true);const was=save.tonight&&tonight.unpack(save.tonight),t=was?null:plan(),who=day.list(),wait=who?who.waiting.length:0,can=Object.keys(ROOMS).map(k=>save.next(k)).filter(Boolean),some=can.filter(x=>save.money>=x.cost).length,{s,part}=W.sky;
+const go=f=>()=>{if(phase!=='home')return;sound.start();sound.play('tap');f();};
+page.home({day:today(),dark:W.sky.part==='night',money:save.money},[
+{id:'tonight',name:was?'Carry on tonight':'Light the lamp',more:was?`Night ${save.fights}, right where you left it`:intro&&finis.HINT[finis.due(save,'evening',Date.now())]||R===LAST&&finis.HINT.seat||!save.has('home3')&&finis.next(save,Date.now())||[t.story||!save.fights?t.name:`Patient ${save.level}`,t.where,t.pair?'Rosa booked two':t.mood&&MOODS[t.mood].name].filter(Boolean).join(' · '),go:go(was?lobby:evening)},
+...(who?[{id:'see',name:who.chair?'In the chair':'See a patient',more:who.chair?`Carry on with ${who.chair.name}`:wait?`${wait} waiting`:'All seen today',n:who.chair?0:wait,go:go(waiting)}]:[]),
+{id:'build',name:'Build',more:sides.town()&&!save.has('seen:fund')?'New: the harbor fund':!can.length?Object.keys(STAFF).some(id=>!save.staff.includes(id))?'People and the town':'The harbor fund':some?`${some} you can afford`:`Next: $${Math.min(...can.map(x=>x.cost)).toLocaleString('en-US')}`,go:go(()=>rooms())},
+...(taught(teaching(),'board')?[{id:'goals',name:'Notice board',more:goals&&goals.ready()?'Something’s finished':save.has('home3')&&finis.next(save,Date.now())||'Jobs and the almanac',n:goals?goals.ready():0,go:go(()=>board())}]:[])]);
+$('look-pot').hidden=!things.any();setPhase('home');view.show();if(!still)greet(s);if(goals)goals.came();
 }
-function greet(s) {const k='season:' + s.name;if (save.far(k) >= s.year) return;save.mark(k,s.year);page.say(`It’s ${s.name} in Crown Harbor.`);page.shout(`It’s ${s.name}!`,'gold');W.glance();}
-async function soon(f) {const from=phase;try {if (!more2()) await more();} catch (e) {if (phase === from) page.shout('It won’t open. Try again','');return;} if (!closed && phase === from) f();}
+function greet(s){const k='season:' + s.name;if(save.far(k)>=s.year)return;save.mark(k,s.year);page.say(`It’s ${s.name} in Crown Harbor.`);page.shout(`It’s ${s.name}!`,'gold');W.glance();}
+const BUILDS=['rooms','decor','people','fund'];
+async function soon(f){const from=phase;try{if(!more2())await more();}catch(e){if(phase===from)page.shout('It won’t open. Try again','');return;}if(!closed&&phase===from)f();}
 let townVisit=0;
 $('class').onclick=()=>soon(()=>{
-if (phase !== 'home') return;
+if(phase!=='home')return;
 sound.play('door');stand();
 const active=++townVisit;
 const openTown=more2().classmates({page,sound,save,sync,goals,world:W,stand,to:setPhase,home:home0,look:view.show,
-on:()=>!closed && phase === 'class' && active === townVisit,play:playWeek,...require("ui/town.js")({save,sync,world:W,fetched})});
+on:()=>!closed&&phase==='class'&&active===townVisit,play:playWeek,...more2().classTown({save,sync,world:W,fetched})});
 openTown();
 });
-const board=()=>{if (phase === 'home') soon(()=>goals.show());};
-const home0=()=>{if (phase === 'visit' || phase === 'class') W.rest();sound.play('tap');home(true);};
-function waiting() {
-stand();W.wide(false);const who=day.list();if (!who) return home(true);
-screens.waiting(page,who,{onCall:id=>{if (phase !== 'waiting') return;sound.play('door');day.call(id);},onCarry:()=>{if (phase !== 'waiting') return;sound.play('page');day.carry();},onMore:()=>{if (phase !== 'waiting') return;sound.play('door');day.more();waiting();},onBack:home0,onPaper:()=>paper(waiting)});setPhase('waiting');
+const board=()=>{if(phase==='home')soon(()=>goals.show());};
+const home0=()=>{if(phase==='visit'||phase==='class')W.rest();sound.play('tap');home(true);};
+function waiting(){
+stand();W.wide(false);const who=day.list();if(!who)return home(true);
+screens.waiting(page,who,{onCall:id=>{if(phase!=='waiting')return;sound.play('door');day.call(id);},onCarry:()=>{if(phase!=='waiting')return;sound.play('page');day.carry();},onMore:()=>{if(phase!=='waiting')return;sound.play('door');day.more();waiting();},onBack:home0,onPaper:()=>paper(waiting)});setPhase('waiting');
 }
-const today=()=>{const {s,part}=W.sky;return `${s.name[0].toUpperCase() + s.name.slice(1)} ${DAYTIME[part]}`;};
-async function paper(back) {
-const from=phase;if (from !== 'home' && from !== 'waiting') return;sound.start();sound.play('page');try {await more();} catch (e) {if (phase === from) page.shout('No paper today','');return;} if (closed || phase !== from) return;stand();W.wide(false);
-const M=window.BoardsPocketMore,t=chat.facts(),day0=memory.today(Date.now()),i=M.issue(chat.words.molar,chat.words.back,t,{night:save.fights,id:day0 * 1000 + save.fights % 1000,said:k=>save.said(k),say:(k,l)=>save.say(k,l)}),fill=x=>x && talking.fill(x,save);
-M.print(page,{...i,head:i.head.slice(0,2).map(fill),radio:fill(i.radio),letter:fill(i.letter)},{day:today(),art:t.has('won') || t.has('lost') ? W.art.timmy :'',onBack:()=>{if (phase !== 'paper') return;sound.play('page');back();}});setPhase('paper');
+const today=()=>{const{s,part}=W.sky;return `${s.name[0].toUpperCase()+ s.name.slice(1)} ${DAYTIME[part]}`;};
+async function paper(back){
+const from=phase;if(from!=='home'&&from!=='waiting')return;sound.start();sound.play('page');try{await more();}catch(e){if(phase===from)page.shout('No paper today','');return;}if(closed||phase!==from)return;stand();W.wide(false);
+const M=window.BoardsPocketMore,t=chat.facts(),day0=memory.today(Date.now()),i=M.issue(chat.words.molar,chat.words.back,t,{night:save.fights,id:day0*1000 + save.fights % 1000,said:k=>save.said(k),say:(k,l)=>save.say(k,l)}),fill=x=>x&&talking.fill(x,save);
+M.print(page,{...i,head:i.head.slice(0,2).map(fill),radio:fill(i.radio),letter:fill(i.letter)},{day:today(),art:t.has('won')||t.has('lost')?W.art.timmy:'',onBack:()=>{if(phase!=='paper')return;sound.play('page');back();}});setPhase('paper');
 }
-function rooms(at) {
-if (!more2()) {soon(()=>rooms(at));return;} stand();W.wide(false);more2().rooms(page,W.room,save,{at,text:save.has('seen:room') ? '' :LESSONS.room.text,onBuild:build,onErase:()=>{save.erase();sync.soon();inside=false;if (intro) intro.fresh();else home();},onDecor:()=>{if (phase !== 'rooms') return;sound.play('page');decor();},onPeople:()=>{if (phase !== 'rooms') return;sound.play('page');chat.show();},onBack:home0});save.mark('seen:room');setPhase('rooms');
+function rooms(at){
+if(!more2()){soon(()=>rooms(at));return;}stand();W.wide(false);more2().rooms(page,W.room,save,{at,text:save.has('seen:room')?'':LESSONS.room.text,onBuild:build,to:sides,onErase:()=>{save.erase();sync.soon();inside=false;if(intro)intro.fresh();else home();},onBack:home0});save.mark('seen:room');setPhase('rooms');
+}
+const side=f=>()=>{if(!BUILDS.includes(phase))return;sound.play('page');f();},sides=Object.assign([side(()=>rooms()),side(()=>decor()),side(()=>chat.show()),side(()=>town())],{town:()=>save.has('home3')||!Object.keys(ROOMS).some(k=>save.next(k)),
+back:side(()=>{const l=save.lent,at=BUILDS.indexOf(phase);if(l){for(const r in l.worn)if(save.wears(l.part,r)===l.id)save.dress(l.part,r,l.worn[r]);save.giveBack();page.say(`${l.name}: given back.`);}sides[at]();})});
+function town(at){
+if(!more2())return soon(()=>town(at));stand();W.wide(false);const seen=!W.here('decor')&&W.decor().then(s=>{sets=s;if(!closed&&phase==='fund')town(at);},()=>{});
+more2().fund(page,{save,at,to:sides,name:chat.name,pic:k=>more2().townPic(W,k),onBack:home0,onGive:()=>{if(phase!=='fund'||!save.give())return;sync.soon();sound.play('spend');town('gift');},onFund:async k=>{
+if(phase!=='fund'||!save.fund(k,more2().TOWN[k].cost))return;sync.soon();setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();await Promise.race([seen,W.wait(4000)]);if(closed)return;const{at}=more2().TOWN[k];W.closer(at,1.7);
+for(let i=0;i<3;i++){await W.wait(420);if(closed)return;sound.play('hammer');}W.showRooms(save.levels,floor(),true);W.mended(at);sound.play('built');page.shout('Done!','gold');await W.wait(2600);if(closed)return;W.rest();town(k);}});save.mark('seen:fund');setPhase('fund');
 }
 let open1='harbor',last1=null;
-function decor(at=open1) {
-if (!more2()) {soon(()=>decor(at));return;} open1=at;stand();W.wide(false);const show=lost=>{more2().shop(page,sets,{save,lost,still:k=>W.still(k,0,{amb:.34}),to:last1,text:sets && !save.has('seen:decor') ? LESSONS.decor.text :'',at:open1,onSet:k=>{sound.play('page');open1=k;last1=null;},onBuy:buy,onRooms:()=>{if (phase !== 'decor') return;sound.play('page');rooms();},onPeople:()=>{if (phase !== 'decor') return;sound.play('page');chat.show();},onBack:home0});if (sets) save.mark('seen:decor');setPhase('decor');};
-show();if (!sets) W.decor().then(s=>{sets=s;if (!closed) radio();if (!closed && phase === 'decor') show();},()=>{if (!closed && phase === 'decor') show(true);});
+function decor(at=open1){
+if(!more2()){soon(()=>decor(at));return;}open1=at;stand();W.wide(false);const show=lost=>{more2().shop(page,sets,{save,lost,still:k=>W.still(k,0,{amb:.34}),last:last1,to:sides,text:sets&&!save.has('seen:decor')?LESSONS.decor.text:'',at:open1,onSet:k=>{sound.play('page');open1=k;last1=null;},onBuy:buy,onBack:home0});if(sets)save.mark('seen:decor');setPhase('decor');};
+show();if(!sets)W.decor().then(s=>{sets=s;if(!closed)radio();if(!closed&&phase==='decor')show();},()=>{if(!closed&&phase==='decor')show(true);});
 }
-function buy(set,{id,name,price,most,part}) {
-if (phase !== 'decor') return;last1=id;const roll=part !== 'things',had=save.goods[id],n=roll && had ? 1 :save.shop(id,price,most);if (!n) return decor();sound.play(roll && had ? 'page' :'spend');if (!roll || !had) {sync.soon();radio(id);}
-$('panel').hidden=true;if (roll) things.rolls({part,id,name},set);else things.take(`${id}:${n}`,set);view.show();
+function buy(set,{id,name,price,most,part}){
+if(phase!=='decor')return;last1=id;const roll=part!=='things',had=save.goods[id],n=roll&&had?1:save.shop(id,price,most,name);if(!n)return decor();sound.play(roll&&had?'page':'spend');if(!roll||!had){if(roll)Object.assign(save.lent,{part,id,worn:Object.fromEntries(Object.keys(ROOMS).map(r=>[r,save.wears(part,r)]))});radio(id);}
+$('panel').hidden=true;if(roll)things.rolls({part,id,name},set);else things.take(`${id}:${n}`,set);view.show();
 }
-const things=placing({page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,leave:from=>{W.rest();if (from) return decor(from);home(true);$('look-pot').focus({preventScroll:true});},shop:from=>{W.rest();decor(from || undefined);}});
-$('look-pot').onclick=()=>{if (phase !== 'home') return;if (!more2()) return soon(()=>$('look-pot').onclick());sound.start();sound.play('tap');things.start();view.show();};
-const view=looking($('view'),{hand:things,buttons:['closer','further','house'].map(k=>$('look-' + k)),onButton:()=>{sound.start();sound.play('tap');},on:()=>['home','place','visit'].includes(phase),world:()=>W,onTap:(x,y)=>{if (phase === 'visit') return;if (phase === 'place') {things.tap(x,y);return view.show();} if (chat.tap(x,y) || look && look.tap(x,y)) return;const at=W.spot(x,y);if (!at) return;sound.play('tap');if ((at === 'wait' || at === 'op') && day.list()) waiting();else if (at === 'library' && save.levels.library && shelves().length) library(home0,true);else rooms(at);}});
-const day=days({engine,page,save,sync,sound,world:()=>W,context:()=>({...context(),cases:casesOf.cases(engine.cases,bank,pictures)}),record:put,seen:(units,rows)=>{if (goals) goals.visit(units,rows);},phase:()=>phase,to:setPhase,lesson,home:waiting,things:()=>things.refresh()});
+const things=placing({page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,leave:from=>{W.rest();if(from)return decor(from);home(true);$('look-pot').focus({preventScroll:true});},shop:from=>{W.rest();decor(from||undefined);}});
+$('look-pot').onclick=()=>{if(phase!=='home')return;if(!more2())return soon(()=>$('look-pot').onclick());sound.start();sound.play('tap');things.start();view.show();};
+const view=looking($('view'),{hand:things,buttons:['closer','further','house'].map(k=>$('look-' + k)),onButton:()=>{sound.start();sound.play('tap');},on:()=>['home','place','visit'].includes(phase),world:()=>W,onTap:(x,y)=>{if(phase==='visit')return;if(phase==='place'){things.tap(x,y);return view.show();}if(chat.tap(x,y)||look&&look.tap(x,y))return;const at=W.spot(x,y);if(!at)return;sound.play('tap');if((at==='wait'||at==='op')&&day.list())waiting();else if(at==='library'&&save.levels.library&&shelves().length)library(home0,true);else rooms(at);}});
+const day=days({engine,page,save,sync,sound,world:()=>W,context:()=>({...context(),cases:casesOf.cases(engine.cases,bank,pictures)}),record:put,seen:(units,rows)=>{if(goals)goals.visit(units,rows);},phase:()=>phase,to:setPhase,lesson,home:waiting,things:()=>things.refresh()});
 const chat=chatting({engine,page,save,sync,sound,world:()=>W,phase:()=>phase,to:setPhase,stand,lesson,taught:()=>taught(teaching(),'staff'),refresh:()=>W.showRooms(save.levels,floor(),true),
-home:()=>{if (phase === 'people') home0();},rooms:()=>{if (phase !== 'people') return;sound.play('page');rooms();},decor:()=>{if (phase !== 'people') return;sound.play('page');decor();},paper:()=>paper(home0),board});
-async function build(k,to) {
-if (phase !== 'rooms' || !save.buy(k,to)) return;sync.soon();setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();
-if (!W.here('rooms')) await Promise.race([W.rooms().catch(()=>{}),W.wait(6000)]);if (closed) return;
-things.refresh();await W.build(k,to,()=>sound.play('hammer'));if (closed) return;sound.play('built');page.shout(ROOMS[k].name + (to > 1 ? `, level ${to}!` :'!'),'gold');await W.wait(1300);if (!closed) rooms();
+home:()=>{if(phase==='people')home0();},sides,paper:()=>paper(home0),board});
+async function build(k,to){
+if(phase!=='rooms'||!save.buy(k,to))return;setPhase('act');sound.play('spend');$('panel').hidden=true;page.layout();
+if(!W.here('rooms'))await Promise.race([W.rooms().catch(()=>{}),W.wait(6000)]);if(closed)return;
+things.refresh();await W.build(k,to,()=>sound.play('hammer'));if(closed)return;sound.play('built');page.shout(ROOMS[k].name +(to>1?`, level ${to}!`:'!'),'gold');await W.wait(1300);if(!closed)rooms();
 }
-const shelves=()=>notes.shelves(engine.readings,unitsOf(R)),unitName=id=>{const l=engine.lectureById[id];return l ? l.title :id;},inShort=id=>{const l=engine.lectureById[id];return l ? l.short || l.title :id;};
-const open=night=>({pay:byDay(save.levels,'library','pay'),most:byDay(save.levels,'library','sections'),units:(notes.forNight(save.read,night) || {units:[]}).units});
-function books(night) {if (!save.levels.library || !shelves().length) return null;const o=open(night);return {says:notes.worth({...o,read:o.units.map(inShort)}),more:o.units.length < o.most};}
-function library(back,fromHome) {
-if (!more2()) {soon(()=>library(back,fromHome));return;}
-const night=save.fights + 1,turn=f=>(...a)=>{if (phase !== 'library') return;sound.play('page');f(...a);};stand();W.wide(false);
-const shelfs=()=>{const o=open(night);more2().books.shelves(page,{...o,place:NAME(),read:o.units.map(inShort),shelves:shelves().map(s=>({...s,name:unitName(s.id),n:notes.sections(engine.readings[s.id]).length,read:o.units.includes(s.id)})),back:fromHome ? 'Back to the practice' :'Back to tonight',onOpen:turn(one),onBack:()=>{if (phase === 'library') back();}});setPhase('library');};
+const shelves=()=>notes.shelves(engine.readings,unitsOf(R)),unitName=id=>{const l=engine.lectureById[id];return l?l.title:id;},inShort=id=>{const l=engine.lectureById[id];return l?l.short||l.title:id;};
+const open=night=>({pay:byDay(save.levels,'library','pay'),most:byDay(save.levels,'library','sections'),units:(notes.forNight(save.read,night)||{units:[]}).units});
+function books(night){if(!save.levels.library||!shelves().length)return null;const o=open(night);return{says:notes.worth({...o,read:o.units.map(inShort)}),more:o.units.length<o.most};}
+function library(back,fromHome){
+if(!more2()){soon(()=>library(back,fromHome));return;}
+const night=save.fights + 1,turn=f=>(...a)=>{if(phase!=='library')return;sound.play('page');f(...a);};stand();W.wide(false);
+const shelfs=()=>{const o=open(night);more2().books.shelves(page,{...o,place:NAME(),read:o.units.map(inShort),shelves:shelves().map(s=>({...s,name:unitName(s.id),n:notes.sections(engine.readings[s.id]).length,read:o.units.includes(s.id)})),back:fromHome?'Back to the practice':'Back to tonight',onOpen:turn(one),onBack:()=>{if(phase==='library')back();}});setPhase('library');};
 const one=id=>{const list=notes.sections(engine.readings[id]);more2().books.unit(page,{name:unitName(id),list,onRead:turn(i=>page1(id,list[i])),onBack:turn(shelfs)});};
-const page1=(id,section)=>{const now=()=>notes.done(save.read,{night,unit:id,section:section.id,most:open(night).most});more2().books.read(page,{name:unitName(id),section,counts:!!now(),onBack:turn(()=>one(id)),onDone:turn(()=>{const r=now();if (r) {save.setRead(r);sync.soon();sound.play('right',1,.1);page.shout(`${inShort(id)}: $${open(night).pay} more`,'gold');page.say(`Right answers in ${inShort(id)} pay $${open(night).pay} more tonight.`);} if (r && !books(night).more) back();else shelfs();})});};
+const page1=(id,section)=>{const now=()=>notes.done(save.read,{night,unit:id,section:section.id,most:open(night).most});more2().books.read(page,{name:unitName(id),section,counts:!!now(),onBack:turn(()=>one(id)),onDone:turn(()=>{const r=now();if(r){save.setRead(r);sync.soon();sound.play('right',1,.1);page.shout(`${inShort(id)}: $${open(night).pay} more`,'gold');page.say(`Right answers in ${inShort(id)} pay $${open(night).pay} more tonight.`);}if(r&&!books(night).more)back();else shelfs();})});};
 shelfs();
 }
-const drawMute=()=>{const on=hears();$('mute').hidden=$('mix').hidden=!sound.here;$('mute').innerHTML=icon(on ? 'on' :'off');$('mute').setAttribute('aria-pressed',on);};drawMute();
-function hear(on) {save.setSound(on);sound.set(on);drawMute();}
+const drawMute=()=>{const on=hears();$('mute').hidden=$('mix').hidden=!sound.here;$('mute').innerHTML=icon(on?'on':'off');$('mute').setAttribute('aria-pressed',on);};drawMute();
+function hear(on){save.setSound(on);sound.set(on);drawMute();}
 $('mute').onclick=()=>hear(!hears());
-for (const k of ['music','effects']) {$(k).value=save.volume(k) * 100;$(k).oninput=()=>sound.volume(k,$(k).value / 100);$(k).onchange=()=>{save.setVolume(k,$(k).value / 100);sound.play('right',1);};}
+for(const k of['music','effects']){$(k).value=save.volume(k)*100;$(k).oninput=()=>sound.volume(k,$(k).value / 100);$(k).onchange=()=>{save.setVolume(k,$(k).value / 100);sound.play('right',1);};}
 const dialog=id=>{$(id).showModal();$(id).scrollTop=0;};
-const DOING={off:'Sound is off. The speaker button at the top turns it on.',waiting:'The sound starts with your next tap.',held:'Your browser is holding the sound back. Tap anywhere to start it.',loading:'Getting the sound…',lost:'Some of the sound didn’t download. It keeps trying by itself.',
-on:`Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` :'Check that this tab isn’t muted, and turn'} the volume up.`};
-const doing=()=>{const t=DOING[sound.doing];if ($('doing').textContent !== t) $('doing').textContent=t;if ($('help').open && !closed) setTimeout(doing,500);};
-$('helpBtn').onclick=()=>{dialog('help');if (sound.here) doing();};$('helpClose').onclick=()=>$('help').close();$('end').onclick=endTurn;page.onAim=aim;
+const DOING={off:'Sound is off. The speaker button at the top turns it on.',waiting:'The sound starts with your next click.',held:'Your browser is holding the sound back. Click anywhere to start it.',loading:'Getting the sound…',lost:'Some of the sound didn’t download. It keeps trying by itself.',
+on:`Sound is playing. Hear nothing? ${apple?`Turn off silent mode on your ${apple}, and turn`:'Check that this tab isn’t muted, and turn'} the volume up.`};
+const doing=()=>{const t=DOING[sound.doing];if($('doing').textContent!==t)$('doing').textContent=t;if($('help').open&&!closed)setTimeout(doing,500);};
+$('helpBtn').onclick=()=>{dialog('help');if(sound.here)doing();};$('helpClose').onclick=()=>$('help').close();$('end').onclick=endTurn;page.onAim=aim;
 $('bagBtn').onclick=()=>{
-const draw=words=>{$('bagIn').innerHTML=screens.bag(n,number,given,more2() ? more2().packing.along(n) :'',engine.refsHTML,words);};
+const draw=words=>{$('bagIn').innerHTML=screens.bag(n,number,given,more2()?more2().packing.along(n):'',engine.refsHTML,words);};
 draw(chat.words);dialog('bag');
-if (!chat.words) W.lines().then(words=>{if (!closed && $('bag').open) draw(words);}).catch(()=>{});
+if(!chat.words)W.lines().then(words=>{if(!closed&&$('bag').open)draw(words);}).catch(()=>{});
 };$('bagClose').onclick=()=>$('bag').close();
-$('aboutBtn').onclick=()=>{if (!S) return;$('aboutIn').innerHTML=screens.about(S.foes[scene.show.at]);dialog('about');};$('aboutClose').onclick=()=>$('about').close();
+$('aboutBtn').onclick=()=>{if(!S)return;$('aboutIn').innerHTML=screens.about(S.foes[scene.show.at],rules.sees(S,scene.show.at));dialog('about');};$('aboutClose').onclick=()=>$('about').close();
 const back=()=>{const b=document.createElement('button');b.setAttribute('data-back','');b.hidden=true;page.el.append(b);b.click();};
-const leave=()=>{if (!n || e) back();else {
-$('leave').querySelector('p').textContent=!save.saved ? 'This device couldn’t save your progress. Leaving may lose it.' :weekly ? 'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.' :leaveText;
+const leave=asked=>{if(asked!==true&&(!n||e))back();else{
+$('leave').querySelector('p').textContent=!save.saved?'This device couldn’t save your progress. Leaving may lose it.':weekly?'Open Classmates and continue the weekly challenge on this device. Your regular night is saved separately.':leaveText;
 $('leave').showModal();
 }};
-$('exit').onclick=leave;$('stay').onclick=()=>$('leave').close();
-function keys(ev) {
-if (closed || document.querySelector('.sh-name-dlg') || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey || page.el.querySelector('dialog[open]')) return;
-const t=ev.target,mine=page.el.contains(t) || t === document.body || t === document.documentElement;if (!mine || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
-if (ev.key === 'Tab') return trap(ev);if (ev.repeat && !(phase === 'place' && things.holding && /^Arrow/.test(ev.key))) return;
-const k=ev.key.toLowerCase(),d=+k,on=phase === 'question' ? now :phase === 'chart' ? day.sheet :null;let used=true;
-if (phase === 'opening' && (k === 'enter' || k === ' ') && t.closest?.('button')) return;
-if (phase === 'opening' && intro.key(k)) {} else if (phase === 'place' && things.key(k)) view.show();else if (k === 'escape') {if (['class','visit','waiting','rooms','decor','people','title','library','paper','board'].includes(phase)) home0();else if (phase === 'place') {sound.play('tap');W.rest();home(true);} else leave();} else if (['home','place','visit'].includes(phase) && view.key(k)) {}
-else if (phase === 'home' && d >= 1 && d <= 4 && !ev.altKey && !ev.ctrlKey && !ev.metaKey) page.all('#dp-home button')[d - 1]?.click();
-else if (on && d >= 1 && d <= 5) on.pick(d - 1);else if (on && k === 's') on.lock(true);else if (on && k === 'n') on.lock(false);else if (phase === 'chart' && k === 'b') on.box();
-else if (phase === 'play' && d >= 1 && d <= 9) {if (S.choose) takeOne(d - 1);else playCard(d - 1);} else if (phase === 'play' && k === 'e') endTurn();
-else if (['play','question'].includes(phase) && /^arrow(left|right)$/.test(k) && page.up().length > 1) point(k === 'arrowleft' ? -1 :1);
-else if (phase === 'path' && /^arrow(left|right)$/.test(k)) now.step(k === 'arrowleft' ? -1 :1);
-else if (d >= 1 && d <= 9 && ['pick','charm','camp','peddler','encounter'].includes(phase) && page.all('#dp-panel :is(.dp-big,.dp-slot)')[d - 1]) page.all('#dp-panel :is(.dp-big,.dp-slot)')[d - 1].click();
-else if (k === 'enter' && !(t.closest && t.closest('button,summary,a')) && !$('panel').hidden && page.el.querySelector('#dp-panel .dp-go')) page.el.querySelector('#dp-panel .dp-go').click();
+$('exit').onclick=()=>leave();$('stay').onclick=()=>$('leave').close();
+function keys(ev){
+if(closed||document.querySelector('.sh-name-dlg')||ev.defaultPrevented||ev.metaKey||ev.ctrlKey||ev.altKey||page.el.querySelector('dialog[open]'))return;
+const t=ev.target,mine=page.el.contains(t)||t===document.body||t===document.documentElement;if(!mine||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+if(ev.key==='Tab')return trap(ev);if(ev.repeat&&!(phase==='place'&&things.holding&&/^Arrow/.test(ev.key)))return;
+const k=ev.key.toLowerCase(),d=+k,on=phase==='question'?now:phase==='chart'?day.sheet:null;let used=true;
+if(phase==='opening'&&(k==='enter'||k===' ')&&t.closest?.('button'))return;
+if(phase==='opening'&&intro.key(k)){}else if(phase==='place'&&things.key(k))view.show();else if(k==='escape'){if([...BUILDS,'class','visit','waiting','title','library','paper','board'].includes(phase))home0();else if(phase==='place'){sound.play('tap');W.rest();home(true);}else if(phase!=='home')leave(!(phase==='opening'&&intro.on==='title'));}else if(['home','place','visit'].includes(phase)&&view.key(k)){}
+else if(phase==='home'&&d>=1&&d<=4&&!ev.altKey&&!ev.ctrlKey&&!ev.metaKey)page.all('#dp-home button')[d - 1]?.click();
+else if(on&&d>=1&&d<=5)on.pick(d - 1);else if(on&&k==='s')on.lock(true);else if(on&&k==='n')on.lock(false);else if(phase==='chart'&&k==='b')on.box();
+else if(phase==='play'&&d>=1&&d<=9){if(S.choose)takeOne(d - 1);else playCard(d - 1);}else if(phase==='play'&&k==='e')endTurn();
+else if(['play','question'].includes(phase)&&/^arrow(left|right)$/.test(k)&&page.up().length>1)point(k==='arrowleft'?-1:1);
+else if(phase==='path'&&/^arrow(left|right)$/.test(k))now.step(k==='arrowleft'?-1:1);
+else if(d>=1&&d<=9&&['pick','charm','camp','peddler','encounter'].includes(phase)&&page.all('#dp-panel :is(.dp-big,.dp-slot)')[d - 1])page.all('#dp-panel :is(.dp-big,.dp-slot)')[d - 1].click();
+else if(k==='enter'&&phase!=='peddler'&&!page.fresh&&!(t.closest&&t.closest('button,summary,a'))&&!$('panel').hidden&&page.el.querySelector('#dp-panel .dp-go'))page.el.querySelector('#dp-panel .dp-go').click();
 else used=false;
-if (used) {ev.preventDefault();ev.stopPropagation();}
+if(used){ev.preventDefault();ev.stopPropagation();}
 }
-function trap(ev) {
-const f=page.all('button:not(:disabled),summary,a[href]').filter(b=>b.tabIndex >= 0 && !b.closest('[inert]') && b.getClientRects().length);if (!f.length) return;
-const at=f.indexOf(document.activeElement);if (ev.shiftKey ? at <= 0 :at === f.length - 1 || !page.el.contains(document.activeElement)) {ev.preventDefault();f[ev.shiftKey ? f.length - 1 :0].focus();}
+function trap(ev){
+const f=page.all('button:not(:disabled),summary,a[href]').filter(b=>b.tabIndex>=0&&!b.closest('[inert]')&&b.getClientRects().length);if(!f.length)return;
+const at=f.indexOf(document.activeElement);if(ev.shiftKey?at<=0:at===f.length - 1||!page.el.contains(document.activeElement)){ev.preventDefault();f[ev.shiftKey?f.length - 1:0].focus();}
 }
 document.addEventListener('keydown',keys,true);
-const seen=()=>{if (document.hidden) sync.leave();else sync.back();};
+const seen=()=>{if(document.hidden)sync.leave();else sync.back();};
 addEventListener('pagehide',sync.leave);document.addEventListener('visibilitychange',seen);
-function close() {
-if (closed) return;closed=true;sync.close();document.removeEventListener('keydown',keys,true);removeEventListener('pagehide',sync.leave);document.removeEventListener('visibilitychange',seen);
-page.close();sound.close();if (W) W.close();
+function close(){
+if(closed)return;closed=true;sync.close();document.removeEventListener('keydown',keys,true);removeEventListener('pagehide',sync.leave);document.removeEventListener('visibilitychange',seen);
+page.close();sound.close();if(W)W.close();
 }
-function stuck(text) {
-n=S=null;if (W) W.close();sound.song(null);sound.air(null);const l=$('load') || document.createElement('div');l.id='dp-load';l.className='';l.innerHTML='<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>';l.querySelector('p').id='dp-error';l.querySelector('button').setAttribute('aria-describedby','dp-error');
-l.querySelector('p').textContent=save.saved ? text :'The game stopped and this device couldn’t save your progress.';
-for (const child of page.el.children) if (child !== l && child !== $('storage')) child.inert=true;page.el.append(l);setPhase('stuck');l.querySelector('button').focus();
+function stuck(text){
+n=S=null;if(W)W.close();sound.song(null);sound.air(null);const l=$('load')||document.createElement('div');l.id='dp-load';l.className='';l.innerHTML='<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>';l.querySelector('p').id='dp-error';l.querySelector('button').setAttribute('aria-describedby','dp-error');
+l.querySelector('p').textContent=save.saved?text:'The game stopped and this device couldn’t save your progress.';
+for(const child of page.el.children)if(child!==l&&child!==$('storage'))child.inert=true;page.el.append(l);setPhase('stuck');l.querySelector('button').focus();
 }
 const titles=engine.loadScript(url('open.js'));titles.catch(()=>{});
-(async ()=>{
-try {await Promise.race([Promise.all([document.fonts.load('30px "Pocket Pixel"'),document.fonts.load('700 16px "Pocket Read"')]),new Promise(r=>setTimeout(r,2500))]);} catch (e) {}
-if (closed) return;
-let pictures=true;try {await engine.figures();} catch (e) {pictures=false;}
-if (closed) return;bank=bankOf.make(engine.questions,pictures);
-try {
-const w=await world({simple:pref == null ? null :$('simple').checked,canvas:$('view'),root:page.el,url,when:()=>({...window.DP_WHEN,...hour0}),gone:()=>closed,onLost:()=>stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.')});
-if (closed) {w.close();return;} W=w;fetched('gumwood').catch(()=>{});
-} catch (e) {if (!closed) {console.error(e);stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.');} return;}
-try {await W.season();} catch (e) {} if (closed) return;
-{const coming=W.rooms().then(()=>{if (!closed && phase === 'rooms') rooms();},()=>{});if (save.rooms.length || save.levels.op > 1 || save.levels.wait > 1) await Promise.race([coming,new Promise(r=>setTimeout(r,4000))]);if (closed) return;}
-page.world(W);{let hour='';W.tick(()=>{const k=W.sky && W.sky.part + W.sky.s.name;if (k === hour) return;const was=hour;hour=k;if (was && phase === 'home') {home(true);sound.song(W.sky.part);}});} W.onsound=(name,x,late)=>sound.play(name,0,late,x);scene=acting(page,W,sound);hand=hands(page,sound,playCard,takeOne);$('faceMe').src=W.art.timmy;readPlan();
-{const i=new Image();i.src=url('icons.webp');try {await i.decode();} catch (e) {} if (closed) return;}
-const go=async ()=>{const o=owed();if (o) {if (!await arrived()) return;const l=$('load');if (l) l.classList.add('dp-off');await tell(o,'after');if (closed) return;} if (save.tonight || !intro && !save.fights) {stand();lobby();} else home();};
-try {await titles;intro=window.BoardsPocketOpen.opening({engine,page,save,sync,sound,world:W,fetched,more,phase:()=>phase,to:setPhase,day,things,plan,begin,stand,home:()=>home(),go,hear,inside:on=>{inside=on;},hour:h=>{hour0=h;},outside,context});await intro.title();} catch (e) {console.error(e);intro=null;await go();} if (closed) return;
-if (W.simple) $('simple').checked=true;
+(async()=>{
+try{await Promise.race([Promise.all([document.fonts.load('30px "Pocket Pixel"'),document.fonts.load('700 16px "Pocket Read"')]),new Promise(r=>setTimeout(r,2500))]);}catch(e){}
+if(closed)return;
+try{await engine.figures();}catch(e){pictures=false;}
+if(closed)return;bank=bankOf.make(engine.questions,pictures);
+try{
+const w=await world({simple:pref==null?null:$('simple').checked,canvas:$('view'),root:page.el,url,when:()=>({...window.DP_WHEN,...hour0}),gone:()=>closed,onLost:()=>stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.')});
+if(closed){w.close();return;}W=w;fetched('gumwood').catch(()=>{});
+}catch(e){if(!closed){console.error(e);stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.');}return;}
+try{await W.season();}catch(e){}if(closed)return;
+{const coming=W.rooms().then(()=>{if(!closed&&phase==='rooms')rooms();},()=>{});if(save.rooms.length||save.levels.op>1||save.levels.wait>1)await Promise.race([coming,new Promise(r=>setTimeout(r,4000))]);if(closed)return;}
+page.world(W);{let hour='';W.tick(()=>{const k=W.sky&&W.sky.part + W.sky.s.name;if(k===hour)return;const was=hour;hour=k;if(was&&phase==='home'){home(true);sound.song(W.sky.part);}});}W.onsound=(name,x,late)=>sound.play(name,0,late,x);scene=acting(page,W,sound);hand=hands(page,sound,playCard,takeOne);$('faceMe').src=W.art.timmy;readPlan();
+{const i=new Image();i.src=url('icons.webp');try{await i.decode();}catch(e){}if(closed)return;}
+const go=async()=>{const o=owed();if(o){if(!await arrived())return;const l=$('load');if(l)l.classList.add('dp-off');await tell(o,'after');if(closed)return;}if(save.tonight||!intro&&!save.fights){stand();lobby();}else home();};
+try{await titles;intro=window.BoardsPocketOpen.opening({engine,page,save,sync,sound,world:W,fetched,more,phase:()=>phase,to:setPhase,day,things,plan,begin,stand,home:()=>home(),go,hear,inside:on=>{inside=on;},hour:h=>{hour0=h;},outside,context});await intro.title();}catch(e){console.error(e);intro=null;await go();}if(closed)return;
+if(W.simple)$('simple').checked=true;
 sync.start();more().catch(()=>{});
-const l=$('load');l.classList.add('dp-off');setTimeout(()=>{if (phase !== 'stuck') l.remove();},600);
+const l=$('load');l.classList.add('dp-off');setTimeout(()=>{if(phase!=='stuck')l.remove();},600);
 })();
-return {close,get phase() {return phase;},get night() {return n;},get region() {return R;},fetched,get fight() {return S;},get ended() {return e;},get question() {return phase === 'chart' ? day.asking :cur && cur.q;},get save() {return save;},get world() {return W;},get sound() {return sound;},get day() {return day;},get things() {return things;},get chat() {return chat;},get intro() {return intro;}};
+return{close,get phase(){return phase;},get fresh(){return page.fresh;},get night(){return n;},get region(){return R;},fetched,get fight(){return S;},get ended(){return e;},get question(){return phase==='chart'?day.asking:cur&&cur.q;},get save(){return save;},get world(){return W;},get sound(){return sound;},get day(){return day;},get things(){return things;},get chat(){return chat;},get intro(){return intro;}};
 };
 });
 window.BoardsPocket=require("main.js");

@@ -2,7 +2,7 @@
    While it's sore everything goes backward: the big wheel, the lights round the carousel, and the organ, whose notes go back in at the pipes. It heals from the front to the back, a layer for each story night, and
    what comes with that is people: on the boardwalk, and in the wheel's twelve seats. The seat with the ribbon stays kept. In the region's own script (regions/fair.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in gum, carpet, brick and glass; sore, and well */
 const SORE = [[24, 53], [50, 102], [43, 79], [13, 104]], HEALED = [[24, 54], [50, 126], [43, 43], [13, 110]];
 const PINKS = ['#ffffff', '#ff9c86', '#ffd977', '#96e2bd', '#d2c5e8'].map(hex), GOLD = ['#fff6b4', '#ffe883', '#ffffff'].map(hex), TOFFEE = ['#ffd282', '#f5b05c', '#da8745'].map(hex), PAPERS = ['#fffbee', '#ffd9c4', '#f3a18c'].map(hex), TEARS = ['#ffffff', '#b3e6fa', '#7fcaf0'].map(hex), GLINTS = ['#ffffff', '#c4f4fc', '#94e2f8'].map(hex);
@@ -19,7 +19,7 @@ module.exports = function fair(w) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, top = Math.max(186, V.top - 16), P = .8, VY = .95, on = level ? 1 : clamp(heal * 1.4, 0, 1);
     // which way everything goes: back, until the first night's put right. It slows down and thinks about it, in between
     spin = lerp(spin, on > .5 ? 1 : -1, 1 - Math.exp(-.9 * dt)); if (!w.calm) turned += dt * .13 * spin;
-    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
     for (const s of STARS) { const k = .45 + .55 * Math.sin(t * 1.3 + s.p); E.fx(0, X(s.x, .08), Y(s.y, .1), -597, s.s, s.s, 0, 0, C.white, (.25 + .4 * well) * k, true); }
     // the moon, which is a peppermint, or somebody's been at it
     { const x = X(84, .25), y = Y(128, .25), c = mix(SICK, MINT, well), d = mix(PLUM, ROSE, well); E.fx(1, x, y, -596, 74, 74, 0, 0, c, .2 + well * .14, true); for (let r = -21; r < 22; r++) E.fx(0, x, y + r, -594, Math.round(Math.sqrt(462 - r * r)), .5, 0, 0, c, 1, false); for (let i = 0; i < 6; i++) for (let j = 1; j < 8; j++) { const a = i * TAU / 6 + j * .13 + turned * .5, r = j * 2.75; E.fx(0, x + Math.cos(a) * r, y + Math.sin(a) * r, -593, 1.7, .5 + r * .25, a, 0, d, .92, false); } E.fx(0, x - 8, y - 12, -592, 3.4, 1, -.6, 0, C.white, .7, false); }

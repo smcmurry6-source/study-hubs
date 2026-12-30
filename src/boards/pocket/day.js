@@ -2,13 +2,13 @@
    save, the page (ui/day.js) and the practice (world/clinic.js) in step with them. main.js hands it what it has: g is
      { engine, page, save, sync, sound, world(), context(), record(q, pick, sure), phase(), to(phase), lesson(id), home(), things(): what stands about, drawn again, seen(units, rows): a visit is over } */
 'use strict';
-const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), { REGULARS: { marlo: M } } = require('./data/town.js'), { friends } = require('./rules/memory.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
+const cases = require('./learn/cases.js'), { person } = require('./data/people.js'), { REGULARS } = require('./data/town.js'), M = REGULARS.marlo, { friends } = require('./rules/memory.js'), THINGS = require('./data/things.js'), sheets = require('./ui/day.js');
 const MOOD = { sore: 0, sorely: 1, calm: 2, glad: 3, gladly: 4 };      // the frames of `patients` in tools/pocket/bake/frames.js
 module.exports = function days(g) {
   const { engine, page, save, sync, sound } = g; let ctx = null, d = null, v = null, now = null, people = new Map();
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), caseOf = id => ctx.cases.find(c => c.id === id) || null, seedOf = (id, day) => id + ':' + day;
   /* whoever is in the chair. The first patient of all is somebody everyone knows (ui/opening.js) */
-  const whose = () => ({ ...person(v.case ? caseOf(v.case).box : [], v.who), ...(!v.case && v.who.name === M.name ? { build: M.build, map: M.map, look: M.map, sex: 'm', child: false, gift: null, thanks: M.thanks, later: M.later } : {}) });
+  const whose = () => ({ ...person(v.case ? caseOf(v.case).box : [], v.who), ...(!v.case && v.who.name === M.name ? { build: M.build, map: M.map, look: M.map, sex: 'm', child: false, gift: null, thanks: M.thanks, later: M.later, stays: true } : {}) });
   /* today, from the save and the bank as they are now */
   function look() {
     ctx = g.context(); v = cases.load(save.chair, ctx); if (!v && save.chair) save.setChair(null);
@@ -18,9 +18,11 @@ module.exports = function days(g) {
   }
   const waiting = () => cases.waiting(d, ctx).filter(c => !v || c.id !== v.case);
   const face = p => mood => { const W = g.world(), s = W.here('people') && W.sprite('patients'); return s ? W.still('patients', s.a[p.build][0] + MOOD[mood], { map: p.map, tag: ':' + p.map.map(m => m[1]).join('.'), amb: .36 }) : ''; };
-  const card = (p, c) => ({ name: p.name, face: face(p), about: c ? String(c.box[0][1]) : '' }), small = (id, p) => ({ id, n: p.child ? p.sex === 'm' ? 'kid0' : 'kid1' : p.sex === 'm' ? 'folk0' : 'folk1', look: p.look });
-  /* for world/clinic.js: who is where */
-  const floor = () => ({ waiting: waiting().map(c => small(c.id, people.get(c.id))), chair: v ? small(v.case, people.get(v.case)) : null, friends: friends(save), nap: save.eve && save.eve.pal });      // nap: who came along last night, asleep on Mason
+  const card = (p, c) => ({ name: p.name, face: face(p), about: c ? String(c.box[0][1]) : '', stays: p.stays }), small = (id, p) => ({ id, n: p.child ? p.sex === 'm' ? 'kid0' : 'kid1' : p.sex === 'm' ? 'folk0' : 'folk1', look: p.look });
+  /* whose pocket it is tonight, lying in the chair till Timmy's back: he can't go down in somebody who has gone home */
+  const pocket = who => REGULARS[who] ? { id: 'pocket', n: REGULARS[who].n, look: REGULARS[who].map } : null;
+  /* for world/clinic.js: who is where. who: they're here for tonight already, on the sofa while somebody else has the chair */
+  const floor = who => ({ waiting: [...(v && who ? [pocket(who)] : []), ...waiting().map(c => small(c.id, people.get(c.id)))], chair: v ? small(v.case, people.get(v.case)) : pocket(who), friends: friends(save), nap: save.eve && save.eve.pal });      // nap: who came along last night, asleep on Mason
   /* for the practice's sheet (ui/screens.js): the one in the chair first. null: this hub has no cases */
   function list() {
     if (!ctx.cases.length) return null; const next = v && cases.next(v, ctx), on = v && people.get(v.case);
@@ -62,8 +64,8 @@ module.exports = function days(g) {
   }
   function bye(who) {
     const p = people.get(v.case), { end: e, case: id } = v, W = g.world(), s = e.gift && W.here('people') && W.sprite('thanks');
-    sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', boxed: !!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length, still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); g.things(); W.out(id, { gift: e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`, glad: e.well }); g.home(); } });
+    sheets.bye(page, { g: who, e, says: e.well ? p.thanks : p.later, right: e.each, well: e.pay - e.right * e.each, art: s ? W.still('thanks', s.a[e.gift][0], { amb: .5 }) : '', boxed: !!e.gift && save.far('thanks:' + e.gift) > THINGS[e.gift].start.length, still: W.calm, onDone: () => { if (g.phase() !== 'bye') return; v = null; save.setChair(null); sync.soon(); sound.play('door'); g.things(); if (!p.stays) W.out(id, { gift: e.gift && `${e.gift}:${save.far('thanks:' + e.gift)}`, glad: e.well }); g.home(); } });
     sound.play(e.well ? 'heal' : 'set'); sound.play('pay', 0, .3); g.to('bye'); sync.rewards(page);
   }
-  return { look, list, floor, face, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; }, /* what the ones still waiting came about */ get units() { return d ? [...new Set(waiting().flatMap(c => c.units))] : []; } };
+  return { look, list, floor, pocket, face, more, call, seat, carry: show, get busy() { return !!v; }, get sheet() { return now; }, get visit() { return v; }, get asking() { const next = v && cases.next(v, ctx); return next && next.q; }, get today() { return d; }, /* what the ones still waiting came about */ get units() { return d ? [...new Set(waiting().flatMap(c => c.units))] : []; } };
 };

@@ -3,7 +3,7 @@
      n   the perk's number, where it has one */
 'use strict';
 module.exports = {
-  rosa: { name: 'Rosa', job: 'Front desk', room: 'wait', cost: 400, text: 'Books a second patient each night. You pick which one to see.' },
+  rosa: { name: 'Rosa', job: 'Front desk', room: 'wait', cost: 400, text: 'Books a second patient when you go back to a place that’s healed. You pick which one to see.' },
   kit: { name: 'Kit', job: 'Pharmacist', room: 'pharmacy', cost: 500, tool: 'gel', text: 'Puts a Topical gel in Timmy’s bag every night.' },
   amara: { name: 'Amara', job: 'Imaging', room: 'xray', cost: 600, text: 'Shows which germs are waiting at every stop on the way down.' },
   theo: { name: 'Theo', job: 'Hygienist', room: 'hygiene', cost: 900, n: 1, text: 'Leaves one instrument at home, so the good ones turn up more often. You pick which.' },

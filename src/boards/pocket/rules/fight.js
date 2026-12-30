@@ -25,7 +25,7 @@ function create({ seed = 1, kit = null, charms = [], rooms = {}, staff = [], dep
   s.block = room(s, 'steri', 'block') + (has(s, 'cotton') ? num('cotton') : 0) + (mood === 'dry' ? MOODS.dry.n : 0) + helped(s, 'platelets');
   s.f.less = helped(s, 'fuso'); s.f.free = helped(s, 'toffee');
   if (kit === 'prosthodontist') s.f.given = 1;
-  foes.forEach((o, i) => { const f = s.foes[i]; if (GERM.of(f.id).role === 'small' && has(s, 'depressor')) f.loose = true; });
+  if (has(s, 'depressor')) s.foes.forEach(f => { if (GERM.of(f.id).role === 'small') f.loose = true; });
   if (depth >= 10) alive(s).filter(f => isBoss(f)).forEach(f => { f.anger += RAGE; f.raged = true; });
   s.foes.forEach(f => hook(s, f, 'start', []));
   return s;
@@ -66,12 +66,13 @@ const dusty = s => { const f = s.foes[0]; return f && f.id === 'dust' && !f.down
 function hook(s, f, name, ev, ...more) { const h = HABITS[f.id]; return h && h[name] ? h[name](s, f, ev, s.foes.indexOf(f), F, ...more) : undefined; }
 const after = (s, fn) => fn();
 
-/* a germ's move as it stands. ahead: 1 is the one after */
+const asleep = s => s.mood === 'sleepy' && s.turn === 1;
+/* a germ's move as it stands. ahead: 1 is the one after, as it will be then if nothing else changes */
 function intent(s, ahead = 0, i) {
   const f = i === undefined ? aim(s) || s.foes[0] : s.foes[i], moves = f.moves || GERM.of(f.id).moves, m = { hits: 1, tartar: 0, ...moves[(f.move + ahead) % moves.length] };
-  if (ahead === 0 && s.mood === 'sleepy' && s.turn === 1) return { ...m, id: 'sleep', name: 'Asleep', dmg: 0, hits: 0, tartar: 0 };
-  m.dmg *= f.pow; const h = HABITS[f.id]; if (h && h.move) h.move(s, f, m); if (!m.hits) return m;
-  m.dmg = Math.round(m.dmg) + (m.hits > 1 ? Math.ceil(f.anger / 2) : f.anger); m.dmg = Math.max(1, m.dmg); m.big = m.dmg * m.hits >= BIG;
+  if (ahead === 0 && asleep(s)) return { ...m, id: 'sleep', name: 'Asleep', dmg: 0, hits: 0, tartar: 0 };
+  m.dmg *= f.pow; const h = HABITS[f.id]; if (h && h.move) h.move(s, f, m, ahead); if (!m.hits) return m;
+  const anger = f.anger + 2 * Math.max(0, Math.min(ahead, s.turn + ahead - LATE)); m.dmg = Math.round(m.dmg) + (m.hits > 1 ? Math.ceil(anger / 2) : anger); m.dmg = Math.max(1, m.dmg) + (s.region === 'redline' && (s.turn + ahead) % 3 === 0 ? 1 : 0); m.big = m.dmg * m.hits >= BIG;
   if (ahead === 0) {
     if (s.exposed && f === alive(s)[0]) m.dmg = Math.round(m.dmg * (has(s, 'gum') ? num('gum') : 2));
     if (f.numb) m.dmg = Math.floor(m.dmg / 2);
@@ -82,7 +83,7 @@ function intent(s, ahead = 0, i) {
 /* how many moves ahead you can see: 0 is none */
 function sees(s, i) {
   const f = s.foes[i === undefined ? s.foes.indexOf(aim(s)) : i], g = GERM.of(f.id), lvl = s.rooms.xray || 0;
-  if (s.turn === 1 && (s.mood === 'fog' || (has(s, 'owl') && isBoss(f)))) return 0;
+  if (s.turn === 1 && (s.mood === 'fog' || (has(s, 'owl') && (isBoss(f) || f.x.owl)))) return 0;
   if ((f.id === 'echo' || s.region === 'echo') && !s.streak) return 0;
   return Math.max(has(s, 'appointment') ? num('appointment') : 1, (lvl && g.role === 'tough') || (lvl > 1 && !isBoss(f)) || lvl > 2 ? 2 : 1) + helped(s, 'echo') + (s.region === 'echo' && s.streak > 2 ? 1 : 0);
 }
@@ -111,7 +112,7 @@ function broke(s, f, ev) {
 /* one hit on a germ: its habit, Loose, then tartar, then health. pierce: straight through tartar. true: nothing changes the number */
 function wound(s, f, dmg, ev, o = {}) {
   if (f.down || dmg <= 0 || f.x.swept) return null; const i = s.foes.indexOf(f), h = { foe: i, tar: 0, dmg: 0, broke: false };
-  if (!o.true) { const hab = HABITS[f.id]; if (hab && hab.hit) dmg = hab.hit(s, f, dmg, o); if (f.loose) dmg *= 1.5; }
+  if (!o.true) { const hab = HABITS[f.id]; if (f.loose) dmg *= 1.5; if (hab && hab.hit) dmg = hab.hit(s, f, dmg, o); }
   dmg = Math.round(dmg);
   if (f.tartar > 0 && !o.pierce && dmg > 0) {
     const vs = o.tar || 1, soak = Math.min(f.tartar, Math.round(dmg * vs)); f.tartar -= soak; h.tar = soak; dmg -= Math.ceil(soak / vs); h.broke = f.tartar === 0;
@@ -184,13 +185,13 @@ function cost(s, c) {
   if (d.kind === 'set') { if (s.keep.etch || s.f.set) return 0; n += alive(s).filter(f => f.id === 'lacework' && f.x.web).length ? 1 : 0; }
   if (s.kit === 'hygienist' && s.t.played === 2) return 0;
   if (d.family === 'handpiece' && !s.t.handpiece) n -= sets(s, 'steady').length;
-  if (d.family === 'medicine' && s.f.med && !s.t.medicine) n = 0;
+  if (d.family === 'medicine' && s.f.med) n = 0;
   return Math.max(0, n - s.f.less - (s.f.free && n < 2 ? n : 0));
 }
 /* Toffee's: the other one it's stuck to, still in hand */
 const twin = (s, c) => s.stuck && s.stuck.includes(c.u) && s.foes.some(f => f.id === 'toffee' && !f.down) ? s.hand.find(x => x.u !== c.u && s.stuck.includes(x.u)) : null;
 function canPlay(s, i) {
-  const c = s.hand[i]; if (s.phase !== 'play' || s.over || s.choose || !c || covered(s, c)) return false; const t = twin(s, c); return cost(s, c) + (t ? def(t).cost : 0) <= s.energy;
+  const c = s.hand[i]; if (s.phase !== 'play' || s.over || s.choose || !c || covered(s, c) || c.id === 'bridge' && !s.last) return false; const t = twin(s, c); return cost(s, c) + (t ? def(t).cost : 0) <= s.energy;
 }
 function play(s, i, target) {
   if (!canPlay(s, i)) return []; swept(s); if (Number.isInteger(target) && s.foes[target] && !s.foes[target].down) s.target = target;
@@ -200,11 +201,12 @@ function one(s, c, ev, stuck) {
   const d = def(c), n = stuck ? Math.min(s.energy, d.cost) : cost(s, c); s.hand.splice(s.hand.indexOf(c), 1);
   if (!stuck) { if ((s.f.less && d.cost || s.f.free && d.cost === 1) && !c.free) ev.push({ k: 'help', id: s.helper && s.helper.id }); if (s.f.less && d.cost && !c.free) s.f.less = Math.max(0, s.f.less - d.cost); else if (s.f.free && d.cost === 1 && !c.free) s.f.free--; }
   if (d.kind === 'set' && d.cost && !c.free) { if (s.keep.etch) s.keep.etch = 0; else if (s.f.set) s.f.set--; } s.energy -= n;
-  s.t.played++; if (!s.t.families.includes(d.family)) s.t.families.push(d.family); if (d.family === 'medicine') s.t.medicine++;
-  const twice = s.t.played === 1 && d.kind !== 'set' && (has(s, 'second') || (s.mood === 'echo' && !s.f.echo)); s.f.echo = 1;
-  apply(s, c, ev); if (twice && !s.over && !s.choose) apply(s, c, ev);
+  s.t.played++; if (!s.t.families.includes(d.family)) s.t.families.push(d.family); if (d.family === 'medicine') { s.t.medicine++; if (d.cost && !c.free) s.f.med = 0; }
+  const second = has(s, 'second') && s.t.played === 1; let twice = d.kind !== 'set' && (second || s.mood === 'echo' && !s.f.echo);
+  apply(s, c, ev); if (twice && !s.choose) { s.f.echo = 1; if (!s.over) apply(s, c, ev); } else twice = false;      // one that asks for a pick doesn't, and doesn't use it up
+  const gone = twice && second && s.draw.length + s.hand.length + s.used.length + s.pile.length >= 5;
   s.f.uses[c.u] = (s.f.uses[c.u] || 0) + 1; s.tally[c.u] = (s.tally[c.u] || 0) + 1;
-  if (d.kind !== 'set' && !d.once && !c.brief && !c.once && !(twice && has(s, 'second'))) (d.back ? s.f.back || (s.f.back = []) : s.used).push(c);
+  if (d.kind !== 'set' && !d.once && !c.brief && !c.once && !gone) (d.back ? s.f.back || (s.f.back = []) : s.used).push(c);
   if (d.kind !== 'set' && c.id !== 'bridge') s.last = { u: c.u, id: c.id, up: c.up };
   if (!s.over) {
     for (const f of alive(s)) hook(s, f, 'played', ev, c.id && d);
@@ -234,7 +236,7 @@ function endTurn(s) {
     f.dose = Math.max(0, f.dose - (has(s, 'poison') ? num('poison') : 2)); ev.push({ k: 'tick', foe: hit.foe, hit, dose: f.dose }); fallen(s, f, ev, 'medicine');
   }
   if (s.region === 'enamel' && s.block && !sets(s, 'sealant').length) { const n = Math.min(2, s.block); s.block -= n; ev.push({ k: 'melt', n, block: s.block }); }
-  for (const f of alive(s)) if (!f.down) hook(s, f, 'end', ev);
+  for (const f of alive(s)) if (!f.down && (!asleep(s) || f.id === 'whitespot')) hook(s, f, 'end', ev);      // its own doing, all but the white spot's, which your Block does to it
   if (!check(s, ev)) {
     for (const f of alive(s)) { if (s.hp <= 0 || f.down) break; act(s, f, ev); }
     check(s, ev);
@@ -257,7 +259,8 @@ function begin(s, ev) {
 const guard0 = (s, n, ev) => { if (n) guard(s, n, ev, 'helper'); };
 /* a germ takes its turn */
 function act(s, f, ev) {
-  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = [], up = []; if (s.region === 'redline' && s.turn % 3 === 0 && m.dmg) m.dmg += 1; let stopped = 0;
+  const i = s.foes.indexOf(f), m = intent(s, 0, i), hits = [], up = []; let stopped = 0;
+  if (asleep(s)) { ev.push({ k: 'foe', foe: i, move: m, hits, tartar: f.tartar }); f.last = m; f.move++; return; }      // nothing it does otherwise, and nothing on it wears off
   for (let n = 0; n < m.hits && s.hp > 0; n++) {
     let d = m.dmg;
     if (!s.t.struck && sets(s, 'crown').length) d = Math.ceil(d / 2); s.t.struck = 1;
@@ -274,6 +277,7 @@ function act(s, f, ev) {
 /* ---------- for the page ---------- */
 /* an instrument's words with its numbers as they'd be if it were played now */
 function words(s, c, mark = x => x) {
+  if (c.id === 'crown' && sets(s, 'crown').length) return `${def(c).text} One is set already, and a second adds nothing.`;      // the only Set that isn't worth having twice
   const d = def(c), hit = d.fx.find(x => x[0] === 'hit'), dose = d.fx.find(x => x[0] === 'dose'), f = aim(s); let dmg = 0;
   if (hit) { dmg = size(s, { ...c, waiting: 1 }, d, hit, F) * (s.charged ? charge(s) : 1); if (has(s, 'perfect') && !s.block) dmg *= num('perfect'); if (f && f.loose) dmg *= 1.5; }
   // Charged doubles a Block or a heal too, so the words say so before it's played

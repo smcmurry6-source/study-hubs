@@ -2,7 +2,7 @@
    It heals from the front to the back, a layer for each story night: the wharf holds still and its lamps are lit, the towers across the water get their color back, and then the far shore. Until then it smokes, sparks and rattles.
    In the region's own script (regions/bridgeworks.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in porcelain, gold, water and stone; sore, and well */
 const SORE = [[34, 119], [7, 91], [13, 115], [20, 114]], HEALED = [[34, 120], [7, 90], [13, 117]];
 const SUN = hex('#ffd9a0'), GOLD = ['#fff3c4', '#ffd36b', '#e0a040'].map(hex), IRON = hex('#4a4260'), SMOKE = ['#6b5a72', '#83707f', '#54465e'].map(hex), SPARKS = ['#ffffff', '#ffe98a', '#ffb050'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), GREEN = [.3, .55, .36], CHIPS = ['#fff6e6', '#e6d6c4', '#cbb8b4'].map(hex), RUBBER = ['#ff8fb4', '#ffd0e0', '#d65a8c'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');
@@ -20,7 +20,7 @@ module.exports = function bridgeworks(w) {
   let level = 0, wrap = false, asleep = false, ridden = 0;
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = level ? 1 : clamp(heal * 1.4, 0, 1), top = Math.max(178, V.top - 26), P = .8, VY = .95;
-    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
     // the sun, going down for as long as anyone can remember, and long flat clouds across it
     { const x = X(18, .1), y = Y(142, .12), low = mix([.96, .5, .36], SUN, well); E.fx(1, x, y, -598, 150, 120, 0, 0, low, .3 + well * .2, true); E.fx(1, x, y, -597, 62, 62, 0, 0, low, .5, true); for (let r = -30; r < 31; r += 2) if (r < 4 || r % 6) E.fx(0, x, y + r, -596, Math.sqrt(961 - r * r), 1, 0, 0, mix(low, [1, .97, .82], .3 - r / 90), 1, false); }
     for (const c of CLOUDS) { const x = ((c.x + t * c.v + 390) % 780) - 390, col = mix([.42, .27, .4], [.98, .62, .52], well); E.fx(0, X(x, .12), Y(c.y, .14), -592, c.s, c.h * .5, 0, 0, col, .34, false); E.fx(0, X(x + c.s * .24, .12), Y(c.y + c.h, .14), -593, c.s * .6, c.h * .5, 0, 0, col, .26, false); }

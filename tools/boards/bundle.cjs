@@ -28,13 +28,14 @@ function bundle(entry, name, { has = new Set(), after = null, root = path.dirnam
 }
 // Strip horizontal padding at punctuation in the initial download. Use token
 // boundaries so dialogue, regular expressions and template text stay intact.
+const TIGHT = new Set([',', ':', '=', '{', '}', ';', '=>', '(', ')', '[', ']', '?', '&&', '||', '??', '===', '!==', '==', '!=', '<', '>', '<=', '>=', '*']);
 function compact(source) {
   const acorn = require('../bundle/vendor/acorn.cjs');
   const tokens = [];
   let out = '', last = 0, prev = '';
   for (const t of acorn.tokenizer(source, { ecmaVersion: 'latest' })) {
     const gap = source.slice(last, t.start), word = source.slice(t.start, t.end);
-    if (gap !== ' ' || ![',', ':', '=', '{', ';', '=>'].includes(prev) && !['=', '}', '=>'].includes(word)) out += gap;
+    if (gap !== ' ' || !TIGHT.has(prev) && !TIGHT.has(word)) out += gap;
     tokens.push(word);
     out += word;
     last = t.end;

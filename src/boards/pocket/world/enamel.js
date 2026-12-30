@@ -4,7 +4,7 @@
      env       the light over it, from the burrow's                 props where whoever you meet stands
      ways      how its germs attack (burrow.js WAYS): the ones only they have */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in snow, crystal and stone; sore, and well */
 const SORE = [[32, 78], [13, 79]], HEALED = [[32, 109], [13, 110], [34, 111]];
 const ACID = hex('#b9c069'), WHITE = hex('#f4f8ff'), SKY = ['#5ff0c0', '#54c8f0', '#9a8cf5', '#e48ad8'].map(hex), PETALS = ['#ffffff', '#dbeaff', '#cfe3ff', '#f3e6ff'].map(hex), WET = ['#d8e06a', '#a9c24a', '#f1f5a8'].map(hex), SUGAR = ['#ffffff', '#ffe9f0', '#ffd6e2'].map(hex);
@@ -18,7 +18,7 @@ module.exports = function enamel(w) {
   const rise = x => 3.4 * Math.sin(x * .019 + 2) + 2 * Math.sin(x * .053 - 1.6);
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time;
-    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
     // the stars, and the aurora, which hardly shows until somewhere down here is well
     for (const s of STARS) E.fx(0, X(s.x, .12), Y(s.y, .15), -600, s.s, s.s, 0, 0, WHITE, .35 + .45 * Math.max(0, Math.sin(t * 1.3 + s.p)), true);
     sky = lerp(sky, clamp(.16 + well * .84, 0, 1), 1 - Math.exp(-1.2 * dt)); for (let b = 0; b < 3; b++) for (let i = 0; i < 34; i++) {

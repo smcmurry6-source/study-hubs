@@ -12,7 +12,7 @@ const SHELVES = [
   { id: 'deep', of: 'depth', at: [1, 6, 12], text: 'Clear a night at Depth {n}.', one: 'Clear a night at Depth 1.', keep: 'anchor', name: 'Anchor' },
   { id: 'run', of: 'climb', at: [3, 5, 10], text: 'Clear {n} nights in a row.', keep: 'peak', name: 'Summit flag' },
   { id: 'friends', of: 'friends', at: [1, 5, 12], text: 'Make friends with {n} kinds of germ.', one: 'Make friends with a germ.', keep: 'boat', name: 'Friendship' },
-  { id: 'flowers', of: 'flowers', at: [3, 25, 75], text: 'Heal {n} bleeding places on the way down.', keep: 'flower', name: 'Path flower' },
+  { id: 'flowers', of: 'flowers', at: [3, 25, 75], text: 'Heal {n} bleeding places in Gumwood.', keep: 'flower', name: 'Path flower' },
   { id: 'cases', of: 'cases', at: [1, 25, 100], text: 'See {n} patients by day.', one: 'See your first patient by day.', keep: 'chart', name: 'Clipboard' },
   { id: 'good', of: 'good', at: [5, 25, 50], text: 'Get 60% or more right with {n} patients by day.', keep: 'heart', name: 'Kind heart' },
   { id: 'rooms', of: 'rooms', at: [3, 8, 12], text: 'Build {n} rooms.', keep: 'key', name: 'House key' },

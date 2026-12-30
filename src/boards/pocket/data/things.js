@@ -17,12 +17,14 @@ const kept = (name, art, needs, start, more) => ({ name, on: 'wall', w: 2, d: 1,
 /* and one for each shelf of milestones that has one: copper from the first, then silver, then gold (rules/place.js metal()) */
 const awards = Object.fromEntries(SHELVES.filter(s => s.keep).map(s => ['a-' + s.id, kept(s.name, s.keep, ['a:' + s.id, 1], null, { art: ['award', s.keep] })]));
 module.exports = {
+  // everybody talks about it from the start, so it's there from the start, and first to the only bit of that wall that's free at every level. It has stopped at ten past four until film 4 (world/clinic.js hands())
+  'k-clock': kept('The waiting-room clock', 'clock', ['open', 32], 'wait l 7 1', { move: [4, 3], clock: true }),
   drawing: { name: 'Drawing', on: 'wall', w: 2, d: 1, turns: 3, art: ['thanks', 'drawing'], most: 12, start: ['wait l 7 1', 'op l 0 1', 'op b 7 1'] },
   letter: { name: 'Letter', on: 'wall', w: 2, d: 1, turns: 3, art: ['thanks', 'letter'], most: 12, start: ['wait l 4 1', 'wait l 4 0', 'op l 2 1', 'op b 0 1'] },
   plant: { name: 'Plant', on: 'floor', w: 1, d: 1, turns: 2, art: ['thanks', 'plant'], most: 12, start: ['wait f 7 7', 'op f 14 8', 'wait f 14 14', 'yard f 17 3'] },
   'k-gumwood': kept('The Red Complex’s flag', 'flag', ['story:gumwood', 3], 'op b 9 1'), 'k-enamel': kept('Sugar from the old mine', 'crystal', ['story:enamel', 3]), 'k-canals': kept('The ferry’s spare lifebuoy', 'buoy', ['story:canals', 3]), 'k-bridgeworks': kept('A cable car on its tower', 'car', ['story:bridgeworks', 3]), 'k-papilla': kept('A cutting off the one that hums', 'hum', ['story:papilla', 3]), 'k-echo': kept('An echo, in a shell', 'answer', ['story:echo', 3]), 'k-redline': kept('A bell pull, off the night train', 'bell', ['story:redline', 3]), 'k-fair': kept('A very small carousel', 'carousel', ['story:fair', 3]),
   'k-winter': kept('Snow globe', 'winter', ['won:winter', 1], 'op l 8 1'), 'k-spring': kept('Pressed blossom', 'spring', ['won:spring', 1], 'op l 14 1'), 'k-summer': kept('Jar of summer', 'summer', ['won:summer', 1], 'op l 14 0'), 'k-fall': kept('Pressed leaf', 'fall', ['won:fall', 1], 'op l 9 0'),
-  'k-clock': kept('The waiting-room clock', 'clock', ['home4', 1], 'wait l 3 1', { move: [4, 3], clock: true }), 'k-diploma': kept('Your diploma', 'diploma', ['open', 32], 'op b 9 1'), 'k-jar': kept('The savings jar', 'jar', ['open', 32], 'wait l 14 0'),
+  'k-diploma': kept('Your diploma', 'diploma', ['open', 32], 'op b 9 1'), 'k-jar': kept('The savings jar', 'jar', ['open', 32], 'wait l 14 0'),
   ...Object.fromEntries(Object.keys(GERMS).filter(id => GERMS[id].role === 'small').map(id => ['pal-' + id, kept(`${GERMS[id].name}, in clay`, 'pal', ['friend:' + id, 1], STARTS[id], { pal: id })])),
   ...awards,
 };

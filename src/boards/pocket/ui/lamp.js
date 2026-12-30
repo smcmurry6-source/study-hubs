@@ -28,8 +28,11 @@ function draw(which) {
   }
   return c.toDataURL();
 }
+/* whatever is over the map (this, or what somebody gave: gave.js), the stops you can go to next are in view, down to the last one */
+function inView(sheet) { const b = sheet && sheet.querySelector('.dp-mapbody'), s = b && b.querySelector('.dp-stop[aria-pressed=true]'); if (s) b.scrollTop += Math.max(0, s.getBoundingClientRect().bottom + 12 - b.getBoundingClientRect().bottom); }
 /* over the map, or nothing: whose turn it is. has(k): a part of the story that's been; list: talk.json's */
-function lamp(sheet, has, list, day) {
+function lamp(sheet, has, list, day) { over(sheet, has, list, day); inView(sheet); }
+function over(sheet, has, list, day) {
   if (!has('home1') || !sheet) return; const on = has('lamps'), f = document.createElement('figure'), i = new Image(); f.className = 'dp-lamp'; i.src = draw(on ? day : 7); i.alt = on ? ALT[day] : ATTIC; i.width = W * 2; i.height = H * 2; f.append(i);
   if (on && list) { const t = document.createElement('figcaption'); t.textContent = list[day]; f.append(t); } else f.style.justifyContent = 'center'; sheet.querySelector('.dp-map').before(f);
 }

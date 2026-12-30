@@ -5,7 +5,7 @@ module.exports = {
   hygiene: { scaling: [1, 1, 1], more: [0, 1, 1], polish: [0, 0, 1] },      // Scaling does 1 more; offered more often; one free upgrade
   xray: { see: ['tough', 'all', 'boss'] },                                 // whose next two moves show
   pharmacy: { dose: [1, 1, 2], free: [0, 1, 1] },                          // Dose starts higher; one free Medicine a night
-  break: { health: [1, 2, 3] },
+  break: { health: [2, 4, 6] },
   lab: { upgrade: [0, 1, 1], starts: [3, 3, 5] },                          // an upgrade before you go; how many to choose one more starting instrument from
   kids: { reroll: [1, 2, 3] },
   surgery: { charms: [1, 2, 2], carry: [0, 0, 1] },                        // more of a tough germ's charms to choose from; keep one for the next night
