@@ -283,6 +283,7 @@ ctx.fillStyle='rgba(43,31,67,.18)';ctx.fillRect(0,0,canvas.width,canvas.height);
 const due=[];let freeAt=0;E.cost=0;
 E.sent=now=>{const s=g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE,0);g.flush();if(s)due.push({s,at:now});};
 E.waiting=now=>{
+while(due.length&&now - due[0].at>1000){const d=due.shift();g.deleteSync(d.s);freeAt=now;}
 while(due.length&&g.clientWaitSync(due[0].s,0,0)!==g.TIMEOUT_EXPIRED){const d=due.shift();g.deleteSync(d.s);E.cost +=(Math.min(!d.waited&&now - d.at<40?17:500,now - Math.max(d.at,freeAt))- E.cost)*.2;freeAt=now;}
 if(due.length)due[0].waited=true;
 return due.length;
@@ -297,7 +298,7 @@ const unpack=text=>{
 const c=text.split(',').map(t=>t.split(' ').map(Number));let p=[0,0,0,0,0,0];
 return c[0].map((x,i)=>{const y=p[1]+ c[1][i],w=p[2]+ c[2][i],h=p[3]+ c[3][i];return p=[x +(c[1][i]?0:p[0]+ p[2]+ 2),y,w,h,w -(c[4][i]+ p[2]- p[4]),h -(c[5][i]+ p[3]- p[5])];});
 };
-const A={"sheets":{"pocket":{"w":1536,"h":862},"burrow":{"w":760,"h":862,"s":{"ground":{"f":"0,588,760,160,380,124","z":[-200,120]},"village":{"f":"0,222,720,190,360,20","z":[-200,120]},"far":{"f":"-2,0,640,220,320,20","z":[-260,80]},"ceil":{"f":"0,414,700,171,350,81","z":[-200,120]},"fore":{"f":"0,750,760,110,380,40","z":[-200,120]}}},"clinic":{"w":1024,"h":206,"s":{"op":{"f":"-2,0,168,134,86,88","z":[-300,340]},"wait":{"f":"168,0,164,134,82,88","z":[-300,340]},"plot":{"f":"334 318 356 458,0 136 36 -172,42 34 -4 -47,39 -8 -16 19,8 28 -3 -18,58 -13 3 3","z":[-300,340]},"folk0":{"f":"40 28 0 58 321 0 738 436 0 756 1 0 472 0 -433 486 510 0 -456 0 416,136 36 0 -36 0 0 -136 136 0 -136 0 0 136 0 0 -136 136 0 0 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,32 -2 0 2 -1 0 2 -2 0 2 0 0 -2 0 1 2 -3 0 1 0 -1,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":"506 134 0 526 271 0 170 401 0 -436 854 0 0 0 206 380 531 0 624 0 0,0 136 0 -136 0 0 136 0 0 0 -136 0 0 0 136 -136 0 0 136 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,34 -2 0 2 -1 0 -1 -1 0 1 1 0 0 0 -1 4 -3 0 -2 0 0,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":"224 64 0 242 443 0 972 742 0 990 0 0 738 0 -555 544 816 0 -578 0 538,136 36 0 -36 0 0 -136 136 0 -136 136 0 0 0 0 -136 136 0 0 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,32 -2 0 2 -1 0 2 -2 0 2 0 0 -2 0 1 2 -3 0 1 0 -1,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":"894 100 0 922 184 1 402 136 0 -192 164 1 950 0 0 128 682 0,136 36 0 -36 36 0 -172 0 0 0 0 0 136 0 36 0 -172 0,26 0 0 0 1 0 -1 0 0 0 1 0 -1 0 0 0 0 0,31 -1 0 1 -2 0 6 -1 0 1 -1 0 -3 0 0 -1 4 0,12 0 0 0 0 0 2 0 0 0 1 0 -3 0 0 0 2 0,3 0 0 0 -1 0 6 0 0 0 0 0 -4 0 0 -1 5 0","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":"244 0 0 0,172 0 0 0,26 0 0 0,17 0 0 0,13 0 0 0,6 0 0 0","z":[-100,100]},"fire":{"f":"454 -24 36 -36 -48 36,172 0 0 0 0 0,10 0 0 0 0 0,13 1 -3 2 2 -3,11 0 0 0 0 0,4 0 0 0 0 0","z":[-100,100]}}},"rooms":{"w":1024,"h":958,"s":{"opx":{"f":"0 0,138 -138,168 0,134 1,86 0,88 0","z":[-300,340]},"waitx":{"f":"170 170,138 -138,164 0,134 1,82 0,88 0","z":[-300,340]},"steri":{"f":"336 0 336,138 0 -138,168 0 0,134 0 1,86 0 0,88 0 0","z":[-300,340]},"xray":{"f":"676 0 506,138 0 -138,168 0 0,134 0 1,86 0 0,88 0 0","z":[-300,340]},"pharm":{"f":"836 0 0,410 126 0,164 0 0,113 0 0,82 0 0,88 0 0","z":[-300,340]},"surg":{"f":"0 0 676,274 0 -274,166 0 0,134 0 1,84 0 0,88 0 0","z":[-300,340]},"libr":{"f":"336 0 844,274 0 -274,166 0 0,134 0 1,84 0 0,88 0 0","z":[-300,340]},"hygi":{"f":"664 -498 0,536 0 0,164 0 0,108 3 0,82 0 0,88 0 0","z":[-300,340]},"opr2":{"f":"830 0 0,536 116 0,164 0 0,108 0 0,82 0 0,88 0 0","z":[-300,340]},"dlab":{"f":"0 0 0,762 0 0,164 0 0,102 0 0,82 0 0,88 0 0","z":[-300,340]},"kidr":{"f":"498 664 0,762 -110 0,164 0 0,97 8 0,82 0 0,88 0 0","z":[-300,340]},"brkr":{"f":"332 0 0,652 0 -242,164 0 0,106 0 18,82 0 0,88 0 0","z":[-300,340]},"terr":{"f":"332 0 0,410 0 0,166 0 0,118 0 0,84 0 0,88 0 0","z":[-300,340]},"gard":{"f":"742 0 166,762 104 -456,164 0 0,90 0 30,82 0 0,88 0 0","z":[-300,340]},"wreck":{"f":"672 166 698 566 -244 840 288 664 646 -242,274 592 -104 104 0 -592 592 -104 104 0,166 -46 -79 37 1 85 -53 -79 46 1,134 -53 14 -41 9 71 -54 17 -43 9,84 -11 -53 56 -40 46 -46 -25 65 -40,88 -13 -10 -13 20 16 -13 -10 -13 20","z":[-300,340]}}},"gumwood":{"w":1536,"h":1698},"people":{"w":1024,"h":438},"yard":{"w":1240,"h":1000,"s":{"lawn":{"f":"-2,0,1240,890,700,650","z":[-900,900]},"pinet":{"f":"192 1,892 0,43 -1,56 0,22 -1,4 0","z":[-100,100]},"oak":{"f":"140 264 -459,892 0 0,50 -5 11,57 -7 16,25 -3 7,5 0 0","z":[-100,100]},"bare":{"f":"282 202 -446,892 0 0,32 -4 7,56 -9 14,15 -1 5,5 0 0","z":[-100,100]},"bush":{"f":"806 0,892 0,24 2,20 0,12 1,6 -1","z":[-100,100]},"lamp2":{"f":"504,892,12,49,6,2","z":[-100,100]},"fence":{"f":"714,892,48,36,47,23","z":[-100,100]},"sign":{"f":"548,892,24,39,12,6","z":[-100,100]},"mailbox":{"f":"788,892,16,21,8,2","z":[-100,100]},"lighth":{"f":"0,892,42,105,22,22","z":[-100,100]},"boat":{"f":"574 0 0 1 -363 -68 34 1,892 0 0 0 0 0 0 0,32 0 1 0 -1 0 1 0,38 0 0 0 14 1 -1 0,15 0 1 0 -1 0 1 0,10 0 1 1 -2 0 1 1","z":[-100,100],"a":{"fish":[0,4],"sail":[4,4]}},"brolly":{"f":"764,892,22,22,11,5","z":[-100,100]},"bird":{"f":"886 -39 42 -28 -42,892 0 0 0 0,11 -1 2 0 0,10 1 -4 2 2,5 -1 1 0 0,2 0 -2 0 4","z":[-100,100],"a":{"peck":[0,2],"fly":[2,3]}}}},"winter":{"w":512,"h":222},"spring":{"w":512,"h":38},"summer":{"w":512,"h":166},"fall":{"w":512,"h":130}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4","1c124033226b54399a7a5cc4a384e0c8aef2e6d6fbfff8ff","4a2a5c7c4a80b073a0d99dbbf3c5d0fde3e2fff4f0ffffff","2c0e3e541a5e832a78b44490dc6aa6f598bdffc8d6ffeef0","3a16286b2a31a24a32d2752ff0a03cfdc961ffe79cfffbdc","2a0620560c348c1640c02a45e4514cf98a64ffc091fff0cc","4a1a347e3446b75d55e08f6cf7bd88ffe0aefff3d4fffdf2","1e042040082e6c0f3a9a1d40c73c46e86a55fca076ffd6a8","2c0a305a144694215acc3b68ee6878ff9c92ffcdb8fff2e4","2a12384c2050783866a85a78d0838aeeb0a2fdd8c2fff6ea","2e203854404a85684fb5965cd8be78eedd9ffaf2cbfffdee","2e0f2c5e223496443ac86f43eb9f58fbcb80ffeab5fffbe6","4a1a3a7e3450b85a6ce08688f6afa6ffd0c2ffe8dcfff8f2","32143a562448823c58ac5a68d0807eecaa9cfcd2c0fff0e4","143a381f5c4835875a5cb26c90d482c2ec9fe6f9c6fbffe8","2c3358434c74606a90808aaca2abc4c0c7d8dce0eaf4f5f9","18223e26365a3950785270947290ae98b0c6c2d0deecf0f5","163a3c235c493b855063ab5593cb62bfe27ce2f3a4fafbd4","15383f20574c357d5458a25986c365b2dc7cdbf0a2f8fad2","11333b1a50462b744b48955072b356a1cd67d0e58cf4f7c4","10313c184c48286e4d428f526aad5898c868c8e08af1f5c0","1f2f3c36503f5c75428a9a47b5b752d8d06ef0e79cfffad4","2a2f3a4a4e40767043a39447c9b354e5cf74f7e6a2fffad8","5a2a588a4474bb678fe08fa9f7b7c1ffd6d6ffece6ffffff","4c1c507c3068b04a80d86c94f293abffbcc4ffdcd8fff6ee","45183a772d3cad4b39db7038f59a48ffc168ffe296fff7cc","3a1236681e3e9c2f40cb4a42ea7150fb9f6effcb99ffefcc","4a2a3a7e4e3cb27c3cdea944f7cf5cffe883fff6b4fffde0","2e1a3050303a7a4c40a26c4ac59159deb574f2d69cfff2cc","0f2f38174b44246c493b8c4c62aa5094c75cc7e07ef0f4b8","1340401e604832844c54a44e82c258b2da6cdcee96f8f9cc","1230581c4a7c2a699c4089b664a9c993c8d9c6e4e9f4fcfa","4a5c946c84b692abd2b8cee6d6e6f3ebf5fbfafdffffffff","181a3a262b5638406e50597f6f7a98949fb4c0cad6eef3f4","2f6ea64a8fc26bb0d890cbe6b4e0efd2eff5ecfafaffffff","5a4a868a5f92c07c90ea9f86ffc48affdca2fff0c4fffae6","3a2a146b4a1aa37420d6a32cf5cd45ffe676fff6b0fffdea","3a1a1c6e2e20a84e24dc7a2ef8a548ffcb78ffe8b0fff8e2","2a2352443a806a5fb09389d4bcb3ecdcd6f8f2effdffffff","1e184633296e5143967566bc9d8fdac4baefe6e0faffffff","0c24381344581b6c782c979054bfa28bdfb4c6f5cdf2fff0","081a300d3148144f621e737a38978c68b9a0a4dcbcdcf6e0","5a5c808486a6abadc6cccde0e4e4f0f3f3f9fcfcffffffff","34365c50537e7276a0969bbeb9bed8d6daeaeceff7ffffff","2a203648384e6c5764927a7cb59e94d2c0aeeaddcafbf5e6","3a1a246a30289c5030c9783ee8a254f9c87cffe6b0fff8e0","46509c6a7cc494aae2bfd0f5e2e6fcf8effbfff8f6ffffff","1c3a802a63b43f95d862c2ee94e2f8c4f4fcecfdffffffff","28245c3d3f8a5865b47b90d4a4b9eacbdaf6ebf2fcffffff","1a1c302e30404a4a486b6a4e8f8d5cb5b276d9d7a0f6f4d2","121428201f34363340524c48746a54998c68c2b48cece0bc","1d1c362f2e4e47466764637f858497a8a7b2cccbd0f0eff0","10141e1b24282b3a304355386373468a955cb8be84e8eabc","2a2858454684666cae8e98cfb7c3e6d9e1f4f1f3fbffffff","0a24500f3f7017638f2690ac4cbcc28adfd4c6f5e6f6fffa","3a1a486a2c5c9c476acb6c76ee9a86ffc4a2ffe4c8fff8ea","1f1a26382f3a584b4d7b6b62a08e78c3b393e1d6b8f7f1de","5a3f668f6a86c59aa0ebc5b4fbe2c8fff3defffcf2ffffff","1c16383826595f3d7a8d5a93b981a6dcadb8f5dacbfff8ea","160f2e2b1b484a2c6370427c996291c28ba8e6bcc2fce8dc","1c0a2234122f52203c733247954a54b56a68d39486efc8ae","360c36641a4a962c56c84562ec6e72ff9d8effcbb4fff0dd","1d142633223a4d35496b4c588c6a6aad8d84cdb3a4ebdccb","38092a6a1030a21e36d63a3cf76a46ffa05affd07efff2c0","0a0d24141c3e22305c3650835b7fb48cb4dcc4e2f8ffffff"],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
+const A={"sheets":{"pocket":{"w":1536,"h":862},"burrow":{"w":760,"h":862,"s":{"ground":{"f":"0,588,760,160,380,124","z":[-200,120]},"village":{"f":"0,222,720,190,360,20","z":[-200,120]},"far":{"f":"-2,0,640,220,320,20","z":[-260,80]},"ceil":{"f":"0,414,700,171,350,81","z":[-200,120]},"fore":{"f":"0,750,760,110,380,40","z":[-200,120]}}},"clinic":{"w":1024,"h":206,"s":{"op":{"f":"-2,0,168,134,86,88","z":[-300,340]},"wait":{"f":"168,0,164,134,82,88","z":[-300,340]},"plot":{"f":"334 318 356 458,0 136 36 -172,42 34 -4 -47,39 -8 -16 19,8 28 -3 -18,58 -13 3 3","z":[-300,340]},"folk0":{"f":"40 28 0 58 321 0 738 436 0 756 1 0 472 0 -433 486 510 0 -456 0 416,136 36 0 -36 0 0 -136 136 0 -136 0 0 136 0 0 -136 136 0 0 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,32 -2 0 2 -1 0 2 -2 0 2 0 0 -2 0 1 2 -3 0 1 0 -1,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk1":{"f":"506 134 0 526 271 0 170 401 0 -436 854 0 0 0 206 380 531 0 624 0 0,0 136 0 -136 0 0 136 0 0 0 -136 0 0 0 136 -136 0 0 136 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,34 -2 0 2 -1 0 -1 -1 0 1 1 0 0 0 -1 4 -3 0 -2 0 0,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"folk2":{"f":"224 64 0 242 443 0 972 742 0 990 0 0 738 0 -555 544 816 0 -578 0 538,136 36 0 -36 0 0 -136 136 0 -136 136 0 0 0 0 -136 136 0 0 0 0,15 1 0 -1 3 0 -3 1 0 -1 3 0 0 -3 0 4 -1 0 0 0 17,32 -2 0 2 -1 0 2 -2 0 2 0 0 -2 0 1 2 -3 0 1 0 -1,8 0 0 0 1 0 -2 1 0 -1 2 0 0 -1 -1 1 0 0 2 0 6,3 -1 0 1 0 0 0 -1 0 1 1 0 -1 0 0 3 -3 0 0 0 -3","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"idleB":[14,1],"sit":[15,1],"workF":[16,2],"workB":[18,2],"lie":[20,1]}},"tims":{"f":"894 100 0 922 184 1 402 136 0 -192 164 1 950 0 0 128 682 0,136 36 0 -36 36 0 -172 0 0 0 0 0 136 0 36 0 -172 0,26 0 0 0 1 0 -1 0 0 0 1 0 -1 0 0 0 0 0,31 -1 0 1 -2 0 6 -1 0 1 -1 0 -3 0 0 -1 4 0,12 0 0 0 0 0 2 0 0 0 1 0 -3 0 0 0 2 0,3 0 0 0 -1 0 6 0 0 0 0 0 -4 0 0 -1 5 0","z":[-100,100],"a":{"walkF":[0,6],"walkB":[6,6],"idleF":[12,2],"wave":[14,2],"workB":[16,2]}},"cat":{"f":"244 0 0 0,172 0 0 0,26 0 0 0,17 0 0 0,13 0 0 0,6 0 0 0","z":[-100,100]},"fire":{"f":"454 -24 36 -36 -48 36,172 0 0 0 0 0,10 0 0 0 0 0,13 1 -3 2 2 -3,11 0 0 0 0 0,4 0 0 0 0 0","z":[-100,100]}}},"rooms":{"w":1024,"h":958,"s":{"opx":{"f":"0 0,138 -138,168 0,134 1,86 0,88 0","z":[-300,340]},"waitx":{"f":"170 170,138 -138,164 0,134 1,82 0,88 0","z":[-300,340]},"steri":{"f":"336 0 336,138 0 -138,168 0 0,134 0 1,86 0 0,88 0 0","z":[-300,340]},"xray":{"f":"676 0 506,138 0 -138,168 0 0,134 0 1,86 0 0,88 0 0","z":[-300,340]},"pharm":{"f":"836 0 0,410 126 0,164 0 0,113 0 0,82 0 0,88 0 0","z":[-300,340]},"surg":{"f":"0 0 676,274 0 -274,166 0 0,134 0 1,84 0 0,88 0 0","z":[-300,340]},"libr":{"f":"336 0 844,274 0 -274,166 0 0,134 0 1,84 0 0,88 0 0","z":[-300,340]},"hygi":{"f":"664 -498 0,536 0 0,164 0 0,108 3 0,82 0 0,88 0 0","z":[-300,340]},"opr2":{"f":"830 0 0,536 116 0,164 0 0,108 0 0,82 0 0,88 0 0","z":[-300,340]},"dlab":{"f":"0 0 0,762 0 0,164 0 0,102 0 0,82 0 0,88 0 0","z":[-300,340]},"kidr":{"f":"498 664 0,762 -110 0,164 0 0,97 8 0,82 0 0,88 0 0","z":[-300,340]},"brkr":{"f":"332 0 0,652 0 -242,164 0 0,106 0 18,82 0 0,88 0 0","z":[-300,340]},"terr":{"f":"332 0 0,410 0 0,166 0 0,118 0 0,84 0 0,88 0 0","z":[-300,340]},"gard":{"f":"742 0 166,762 104 -456,164 0 0,90 0 30,82 0 0,88 0 0","z":[-300,340]},"wreck":{"f":"672 166 698 566 -244 840 288 664 646 -242,274 592 -104 104 0 -592 592 -104 104 0,166 -46 -79 37 1 85 -53 -79 46 1,134 -53 14 -41 9 71 -54 17 -43 9,84 -11 -53 56 -40 46 -46 -25 65 -40,88 -13 -10 -13 20 16 -13 -10 -13 20","z":[-300,340]}}},"gumwood":{"w":1536,"h":2180},"people":{"w":1024,"h":438},"yard":{"w":1240,"h":1000,"s":{"lawn":{"f":"-2,0,1240,890,700,650","z":[-900,900]},"pinet":{"f":"192 1,892 0,43 -1,56 0,22 -1,4 0","z":[-100,100]},"oak":{"f":"140 264 -459,892 0 0,50 -5 11,57 -7 16,25 -3 7,5 0 0","z":[-100,100]},"bare":{"f":"282 202 -446,892 0 0,32 -4 7,56 -9 14,15 -1 5,5 0 0","z":[-100,100]},"bush":{"f":"806 0,892 0,24 2,20 0,12 1,6 -1","z":[-100,100]},"lamp2":{"f":"504,892,12,49,6,2","z":[-100,100]},"fence":{"f":"714,892,48,36,47,23","z":[-100,100]},"sign":{"f":"548,892,24,39,12,6","z":[-100,100]},"mailbox":{"f":"788,892,16,21,8,2","z":[-100,100]},"lighth":{"f":"0,892,42,105,22,22","z":[-100,100]},"boat":{"f":"574 0 0 1 -363 -68 34 1,892 0 0 0 0 0 0 0,32 0 1 0 -1 0 1 0,38 0 0 0 14 1 -1 0,15 0 1 0 -1 0 1 0,10 0 1 1 -2 0 1 1","z":[-100,100],"a":{"fish":[0,4],"sail":[4,4]}},"brolly":{"f":"764,892,22,22,11,5","z":[-100,100]},"bird":{"f":"886 -39 42 -28 -42,892 0 0 0 0,11 -1 2 0 0,10 1 -4 2 2,5 -1 1 0 0,2 0 -2 0 4","z":[-100,100],"a":{"peck":[0,2],"fly":[2,3]}}}},"winter":{"w":512,"h":222},"spring":{"w":512,"h":38},"summer":{"w":512,"h":166},"fall":{"w":512,"h":130}},"ramps":["","443a6e6d5f979b8bb6c5b6cde5daddf8f0e8fffcf4ffffff","3c2f585c4a7484708fa894a5c9b7b6e2d3c6f2e7d6fff8ea","0d2a3a12424d17616021847436a7895fc7a096e2bdd2f7dc","5b3a4e8a5c62b98a7adcb797f1d8b2fbebccfff7e2ffffff","2a152848243a6d3a4593564fb8775bd79d6dedc48bfbe4b2","1d0f22331a304d28396b3b4488524fa56e5dc39073dfb48f","3d1c306d3338a0553acd8240eaae4dfbd36bffec9cfffbdb","1d2340343f635264887a90ada5bbcdcbdde5eaf6f6ffffff","120a1e1a10292317353021434430565e467080668fa88fb3","b9aec9d3c9dce8e1ecf6f2f6ffffffffffffffffffffffff","7b3350a94e63d06f77ec918bf9ada0ffc7b5ffdccbfff0e2","2b0d2345153066203d8c304ab34657d36467ea8a80fab4a2","1b2b522a4a7c3f73a861a0cb8fc9e4bfe6f3e4f8fbffffff","2b14264c243375393b9d5641c17a4cdea162f2c988ffe9bd","0d2b3612474a1c6a5535905a5fb45e93d469c7ec85f2fcb8","1b3f422a64544a8b6177b06ca7d07bd0e793ecf6b8fdffe2","0a22300f3a4216574c2675514394566db25d9dcd70cfe694","102a2c1b47382f66404e864577a44ca5c259d0dc77f1f2a8","0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc","33263f5441587a616aa08578c2a98addcaa3f1e6c4fffbe8","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","6b55789a8296c7b1b0e8d8c6fbf0d9fffaeaffffffffffff","6c4f5e987474c49f8ae4c7a3f7e4bdfff4d6fffcebffffff","2e1032521c427c2d53a84664cd6777e88e8ff9b6a9ffdcc8","220b2a3a1438571f47762f55964565b46077cf818ce6a7a5","4216386f244b9f3a5ccb5a6ce9827efbac96ffd0b2fff0d6","3e1031701b3ba62c42d64a48f27557ffa06dffca92fff0c8","1225481b40692663873c8ba161b3b592d5c7c5efdaf0fff0","2f1a2e51303c7a4e4aa37458c89d6be4c485f6e2abfffad8","8a3b2ec2632fee9238ffbb4dffd977ffeeaafffbd9ffffff","38243f5b4058836471aa8a88cbafa0e4d0b8f5e9d2fffbee","3c47845d6fad8398cfabc0e6cfdef5e8f1fcf8fcffffffff","4a23387a3f45a96350d08b60eab37af8d49bffebc2fff9e4","1f2450303c74455997617cb686a3d0afc8e5d6e7f4f4fcff","16364023554f377a63569f7982c093b0dab0d8efcff6ffee","431a3b702b4ba04559c96867e59079f7b893ffdcb7fff5de","311a3054303f7d4b4aa46a54c78f64e2b57cf4d79dfff3cc","45446e6a6c929296b2b6bccdd5dbe2ebf0f0fafdf8ffffff","28305c3f4d7e5d709f8296bba9bbd3cedbe7ebf3f7ffffff","0d2440143c521f585c3177634f966a79b476a9d08ddbeab4","1f123038203e573349784c5498695fb68b70d2b089ebd6ad","1c1d402b2f5b3f477658638f7682a797a4bebcc7d5e3eaee","33142f58233f81384aa75353c6735edf9870f1c08cffe6b8","142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff","40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2","5a2a3e8b4a4cb9705cde9b74f4c093ffdcb3fff0d3fffaec","1a0f222e1a30472a3d643f49845954a47862c49e7ae2c89e","5d4a668b7682b8a59bdacbb4f0e6cdfbf5e2fffdf3ffffff","45202f7a3b35af5e3ada8745f5b05cffd282ffebb4fffbe4","3a163864234a93365abf5167df7676f3a18cffcba9ffeed0","5b23508d3a6bbd5a83e18198f7abadffcfc4ffeaddffffff","2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff","2a124043205c61357583508ca873a3cd9dbbeccbd4ffeef0","3c1c346235408d5548b47a57d49f6fecc491fbe3bbfff8e2","25122a40212f613638845142a77052c6946ce1bb92f5e0c0","161f4a243a7238599a567fbd80a6d8adcbecd8eaf8f8ffff","4b3a5a77627ca5909accb9b3e9dbcaf9f0dffffbf0ffffff","260a2e4a12387c1d3fb03343dd5a48f58c58ffc07cffeebb","3d18386e2b48a5484fd2705aefa06cfdc98cffe6b4fffbe2","1c0726380c305e15388a2440b83e46dc684ef39a62ffcf90","141a4822356f335a984b86ba72b2d3a3d7e5d2f0f0f8ffff","26346a3d5a925c86b583afd0acd1e4d0e9f0ecfaf8ffffff","1014401a2a602848823a6ca25895c085bcd8b6dde8e6f8f4","1c124033226b54399a7a5cc4a384e0c8aef2e6d6fbfff8ff","4a2a5c7c4a80b073a0d99dbbf3c5d0fde3e2fff4f0ffffff","2c0e3e541a5e832a78b44490dc6aa6f598bdffc8d6ffeef0","3a16286b2a31a24a32d2752ff0a03cfdc961ffe79cfffbdc","2a0620560c348c1640c02a45e4514cf98a64ffc091fff0cc","4a1a347e3446b75d55e08f6cf7bd88ffe0aefff3d4fffdf2","1e042040082e6c0f3a9a1d40c73c46e86a55fca076ffd6a8","2c0a305a144694215acc3b68ee6878ff9c92ffcdb8fff2e4","2a12384c2050783866a85a78d0838aeeb0a2fdd8c2fff6ea","2e203854404a85684fb5965cd8be78eedd9ffaf2cbfffdee","2e0f2c5e223496443ac86f43eb9f58fbcb80ffeab5fffbe6","4a1a3a7e3450b85a6ce08688f6afa6ffd0c2ffe8dcfff8f2","32143a562448823c58ac5a68d0807eecaa9cfcd2c0fff0e4","143a381f5c4835875a5cb26c90d482c2ec9fe6f9c6fbffe8","2c3358434c74606a90808aaca2abc4c0c7d8dce0eaf4f5f9","18223e26365a3950785270947290ae98b0c6c2d0deecf0f5","163a3c235c493b855063ab5593cb62bfe27ce2f3a4fafbd4","15383f20574c357d5458a25986c365b2dc7cdbf0a2f8fad2","11333b1a50462b744b48955072b356a1cd67d0e58cf4f7c4","10313c184c48286e4d428f526aad5898c868c8e08af1f5c0","1f2f3c36503f5c75428a9a47b5b752d8d06ef0e79cfffad4","2a2f3a4a4e40767043a39447c9b354e5cf74f7e6a2fffad8","5a2a588a4474bb678fe08fa9f7b7c1ffd6d6ffece6ffffff","4c1c507c3068b04a80d86c94f293abffbcc4ffdcd8fff6ee","45183a772d3cad4b39db7038f59a48ffc168ffe296fff7cc","3a1236681e3e9c2f40cb4a42ea7150fb9f6effcb99ffefcc","4a2a3a7e4e3cb27c3cdea944f7cf5cffe883fff6b4fffde0","2e1a3050303a7a4c40a26c4ac59159deb574f2d69cfff2cc","0f2f38174b44246c493b8c4c62aa5094c75cc7e07ef0f4b8","1340401e604832844c54a44e82c258b2da6cdcee96f8f9cc","1230581c4a7c2a699c4089b664a9c993c8d9c6e4e9f4fcfa","4a5c946c84b692abd2b8cee6d6e6f3ebf5fbfafdffffffff","181a3a262b5638406e50597f6f7a98949fb4c0cad6eef3f4","2f6ea64a8fc26bb0d890cbe6b4e0efd2eff5ecfafaffffff","5a4a868a5f92c07c90ea9f86ffc48affdca2fff0c4fffae6","3a2a146b4a1aa37420d6a32cf5cd45ffe676fff6b0fffdea","3a1a1c6e2e20a84e24dc7a2ef8a548ffcb78ffe8b0fff8e2","2a2352443a806a5fb09389d4bcb3ecdcd6f8f2effdffffff","1e184633296e5143967566bc9d8fdac4baefe6e0faffffff","0c24381344581b6c782c979054bfa28bdfb4c6f5cdf2fff0","081a300d3148144f621e737a38978c68b9a0a4dcbcdcf6e0","5a5c808486a6abadc6cccde0e4e4f0f3f3f9fcfcffffffff","34365c50537e7276a0969bbeb9bed8d6daeaeceff7ffffff","2a203648384e6c5764927a7cb59e94d2c0aeeaddcafbf5e6","3a1a246a30289c5030c9783ee8a254f9c87cffe6b0fff8e0","46509c6a7cc494aae2bfd0f5e2e6fcf8effbfff8f6ffffff","1c3a802a63b43f95d862c2ee94e2f8c4f4fcecfdffffffff","28245c3d3f8a5865b47b90d4a4b9eacbdaf6ebf2fcffffff","1a1c302e30404a4a486b6a4e8f8d5cb5b276d9d7a0f6f4d2","121428201f34363340524c48746a54998c68c2b48cece0bc","1d1c362f2e4e47466764637f858497a8a7b2cccbd0f0eff0","10141e1b24282b3a304355386373468a955cb8be84e8eabc","2a2858454684666cae8e98cfb7c3e6d9e1f4f1f3fbffffff","0a24500f3f7017638f2690ac4cbcc28adfd4c6f5e6f6fffa","3a1a486a2c5c9c476acb6c76ee9a86ffc4a2ffe4c8fff8ea","1f1a26382f3a584b4d7b6b62a08e78c3b393e1d6b8f7f1de","5a3f668f6a86c59aa0ebc5b4fbe2c8fff3defffcf2ffffff","1c16383826595f3d7a8d5a93b981a6dcadb8f5dacbfff8ea","160f2e2b1b484a2c6370427c996291c28ba8e6bcc2fce8dc","1c0a2234122f52203c733247954a54b56a68d39486efc8ae","360c36641a4a962c56c84562ec6e72ff9d8effcbb4fff0dd","1d142633223a4d35496b4c588c6a6aad8d84cdb3a4ebdccb","38092a6a1030a21e36d63a3cf76a46ffa05affd07efff2c0","0a0d24141c3e22305c3650835b7fb48cb4dcc4e2f8ffffff"],"mat":{"ENAMEL":1,"ENAMEL2":2,"TEAL":3,"CREAM":4,"WOOD":5,"WOODD":6,"BRASS":7,"STEEL":8,"INK":9,"WHITE":10,"PINK":11,"MOUTH":12,"GLASS":13,"LEATHER":14,"SLIME":15,"BELLY":16,"SPOT":17,"MOSS":18,"LEAF":19,"STONE":20,"CORAL":21,"EYEW":22,"TOOTHY":23,"GUM":24,"GUMD":25,"TUFT":26,"CAPR":27,"CAPT":28,"ROPE":29,"AMBERG":30,"PATH":31,"SNOW":32,"WALLW":33,"WALLB":34,"WALLG":35,"WALLR":36,"FLOORW":37,"TILE":38,"TILEB":39,"PINE":40,"BARK":41,"ASPH":42,"BRICK":43,"BLUEG":44,"CLOTH1":45,"SKIN1":46,"HAIR":47,"PAPER":48,"CATF":49,"RUG":50,"FLOW":51,"LILAC":52,"WATER":53,"SKIN2":54,"SKIN3":55,"CLOTH2":56,"BONE":57}};
 for(const n in A.sheets)for(const k in A.sheets[n].s||{})A.sheets[n].s[k].f=unpack(A.sheets[n].s[k].f);
 module.exports=A;
 });
@@ -497,7 +498,7 @@ let prop=null,aimed=-1;const PROPS={camp:{x:48,light:[-22,14],w:58,k:.75,r:170},
 async function arrive(who,fast){reset();prop=who?{who,...PROPS[who],t:rand(0,4),hop:0}:null;w.home();if(fast)return;await runIn();w.home();if(prop){tween(300,k=>{prop&&(prop.hop=Math.sin(k*PI)*5);});cheer(1);}await wait(120);}
 async function sleep(){const at=T.home + 18;setA(T,'run',12);await tween(260,k=>{T.x=lerp(T.home,at,k);},'lin');setA(T,'nap',3);sfx('snore',T.x,120);w.flash=.5;w.flashC=[.1,.06,.16];await wait(1100);burst(T.x,30,14,{k:2,c:C.mint,v:40,up:40,g:-30,s:4,s1:.5,life:.9,add:true,floor:null,z:90});await wait(200);const a=T.x;cheer(2);await tween(300,k=>{T.x=lerp(a,T.home,k);});await wait(200);}
 async function got(){cheer(3);glow(T.x,74,C.gold,46,.5);ring(T.x,74,C.gold,40,.45);await wait(420);}
-async function goOn(){T.shieldTo=0;steps(620,5);const a=T.x;setA(T,'run',14);await tween(620,k=>{T.x=lerp(a,190,k*k);if(Math.random()<.35)puffs(T.x - 8,2,1,{s:2.4,s1:4.5});},'lin');w.flash=.7;w.flashC=[.08,.04,.1];}
+async function goOn(ms=620){T.shieldTo=0;steps(ms,Math.round(ms / 124));const a=T.x,off=Math.max(190,V.right / 2 + 40);setA(T,'run',14);await tween(ms,k=>{T.x=lerp(a,off,k*k);if(Math.random()<.35)puffs(T.x - 8,2,1,{s:2.4,s1:4.5});},'lin');w.fade(480);}
 function postcard(on){if(on){reset();w.span={more:150,x:0};T.x=-52;w.wide=true;}else{w.span=null;w.wide=false;}w.home();}
 async function quiet(on){if(!on){place.quiet(false);w.flash=1;w.flashC=[.05,.03,.08];return;}reset();const said=place.quiet(true);w.span={more:34,x:24};await runIn();w.home();return said;}
 const land=id=>{if(!made[id]){const p=made[id]=PLACES[id](w);Object.assign(PROPS,p.props);if(p.ways)Object.assign(WAYS,p.ways({T,all:G,on,pose,setA,frames,near,back,goo,rest,setPlates,sparkle,falling,WAYS}));}return made[id];},go=id=>{place=land(id);};
@@ -513,7 +514,7 @@ function drawFight(dt){
 const X=(x,p=1)=>V.ax +(x - V.x*p)+ V.jx,Y=(y,p=1)=>V.ay -(y - V.y*p)+ V.jy,fl=i=>1 + .07*Math.sin(w.time*9 + i*7)*Math.sin(w.time*5.3 + i*3);
 heal=lerp(heal,healTo,1 - Math.exp(-1.3*dt));T.shield=lerp(T.shield,T.shieldTo,1 - Math.exp(-12*dt));const mad=G.some(g=>g.on&&g.rage&&!g.baby);
 const well=place.draw({X,Y,dt,heal,fl});
-const B=place.back||w.E,dark=place.lamps?place.dark:DARK;(place.lamps||LAMPS).forEach(([x,y],i)=>{const a=calm?0:Math.sin(w.time*.9 + i*1.7)*.05,L=Math.max(y + 60,V.top + 10)- y,px=X(x,.96)+ Math.sin(a)*L,py=Y(y,.96);for(let k=0;k<L + 14;k += 8)B.fx(0,Math.floor(X(x,.96)+ Math.sin(a)*(L - k))+ .5,Math.floor(py - k)- 3.5,-12,.5,4,0,0,k % 16?[.24,.12,.18]:[.3,.16,.2],1,false);B.spr('lamp',0,px,py,-10,{rot:a});if(i!==dark||place.oil)B.light(px,py + 13,44,172,.62*fl(i)*(1 - well*(place.glare||.12)),C.warm,.17);if(i===dark)place.ribbon(px,py,a);});
+const B=place.back||w.E,dark=place.lamps?place.dark:DARK;(place.lamps||LAMPS).forEach(([x,y],i)=>{const L=Math.max(y + 60,V.top + 10)- y,n=calm?0:Math.round(Math.sin(w.time*.9 + i*1.7)*Math.min(3,L*.03)),hung=Math.round(X(x,.96)),px=hung + n,py=Math.round(Y(y,.96));for(let k=0;k<L + 14;k += 8)B.fx(0,hung + Math.round(n*Math.max(0,1 - k / L))+ .5,py - k - 3.5,-12,.5,4,0,0,k % 16?[.24,.12,.18]:[.3,.16,.2],1,false);B.spr('lamp',0,px,py,-10);if(i!==dark||place.oil)B.light(px,py + 13,44,172,.62*fl(i)*(1 - well*(place.glare||.12)),C.warm,.17);if(i===dark)place.ribbon(px,py,0);});
 w.E.light(X(T.x + 16),Y(T.y + 46),96,135,T.set==='nap'?.1:.26,[1.25,1.1,.85],T.set==='nap'?0:.04);if(!place.lamps){B.light(X(134),Y(16),74,78,.5,C.teal,.11);B.light(X(-108),Y(14),74,70,.42,C.fire,.08);w.E.light(X(-2),Y(-44),120,170,.3,[1.2,.7,.8],0);}
 for(const F of on())w.E.light(X(F.x),Y(30*F.k),90,110*F.k,F.rage?.35:.14,F.rage?C.fire:F.L.glow,F.rage?.1:.04);
 if(beamK){w.E.light(X(T.x + 60),Y(44),80,210,.8*beamK,C.cool,.16);const F=beamAt,x0=X(T.x + 40),x1=X(F.x - 14*F.k);w.E.fx(6,(x0 + x1)/ 2,Y(45),95,(x1 - x0)/ 2,13*beamK*(1 + .1*Math.sin(w.time*60)),0,w.time % 1,C.blue,1,false);w.E.fx(1,x0,Y(45),96,26*beamK,26*beamK,0,0,C.white,1,true);w.E.fx(1,x1,Y(45),96,30*beamK,30*beamK,0,0,C.blue,.8,true);}
@@ -612,7 +613,7 @@ const step=(a,b,x)=>{const k=clamp((x - a)/(b - a),0,1);return k*k*(3 - 2*k);},m
 const LAWN={winter:[M.SNOW,M.SNOW,95],spring:[81,80,81],summer:[83,82,83],fall:[85,84,85]};
 const LEAVES={bloom:[[86,87],[87,86],[86,86]],spring:[81,80],summer:[92,93],fall:[[88,90],[89,88],[90,93],[91,88],[88,89]]};
 const{TREES,BUSHES,POSTS}=require("world/lawn.js");
-const DAY={winter:{bg:[.75,.82,.93],warm:[.97,1,1.05]},spring:{bg:[.72,.87,.88],warm:[1.01,1.01,.99]},summer:{bg:[.6,.83,.87],warm:[1.05,1.01,.94]},fall:{bg:[.88,.81,.72],warm:[1.07,.98,.9]}},NIGHT=[.1,.12,.27],DUSK=[.82,.52,.54];
+const DAY={winter:{bg:[.5,.6,.8],warm:[.89,.89,.92]},spring:{bg:[.58,.76,.79],warm:[.94,.93,.9]},summer:{bg:[.48,.71,.77],warm:[.97,.92,.85]},fall:{bg:[.74,.66,.58],warm:[.98,.9,.82]}},NIGHT=[.1,.12,.27],DUSK=[.82,.52,.54];
 module.exports=function yard(w){
 const{V,calm}=w,FALL=Array.from({length:170},(_,i)=>[rnd(i),rnd(i + 200),.5 + rnd(i + 400),rnd(i + 600)*TAU]);
 let sky=null,read=-1,walkers=[],drops=[];
@@ -672,7 +673,7 @@ const dressed=n=>{const o='out' + n.replace('folk','').replace('kid','k');return
 function brolly(put,f,y=0){if(look().wet.rain>.15)put('brolly',f.x,f.z,0,{map:[[M.CLOTH1,(f.look&&f.look[0]&&f.look[0][1])||M.CORAL]],bias:.06},y + 21);}
 function weather(dt,P){
 if(calm)return;const E=w.E,{wet,s}=look(),t=w.time,gone=(k,i)=>i / FALL.length>k,X=V.ax - V.x,Y=V.ay + V.y;
-if(wet.snow>.04)FALL.forEach((f,i)=>{if(gone(wet.snow,i))return;const x=(f[0]*E.vw + t*7*f[2]+ Math.sin(t + f[3])*5 + X + 4000)% E.vw,y=(f[1]*E.vh + t*17*f[2]+ Y + 4000)% E.vh;E.fx(0,x,y,900,f[2]>1.15?1:.5,f[2]>1.15?1:.5,0,0,C.white,f[2]>1?.8:.5,false);});
+if(wet.snow>.04)FALL.forEach((f,i)=>{if(gone(wet.snow*(1 - sky.light*.45),i))return;const x=(f[0]*E.vw + t*7*f[2]+ Math.sin(t + f[3])*5 + X + 4000)% E.vw,y=(f[1]*E.vh + t*17*f[2]+ Y + 4000)% E.vh;E.fx(0,x,y,900,f[2]>1.15?1:.5,f[2]>1.15?1:.5,0,0,C.white,(f[2]>1?.8:.5)*(1 - sky.light*.35),false);});
 if(wet.rain>.06){const c=sky.light>.4?[.86,.94,1]:[.5,.62,.9];FALL.forEach((f,i)=>{if(gone(wet.rain*1.1,i))return;const v=250*(.8 + f[2]*.4),x=(f[0]*E.vw - t*v*.22 + X + 9e5)% E.vw,y=(f[1]*E.vh + t*v + Y + 4000)% E.vh;E.fx(0,x,y,900,.5,3 + f[2]*2,.22,0,c,.42,false);});for(let i=0;i<7;i++){const k=(t*1.7 + rnd(i))% 1,n=Math.floor(t*1.7 + rnd(i)),x=-180 + rnd(n + i*31)*740,p=P(x,0,(x>112?340:232)+ rnd(n + i*57)*(x>112?80:190));E.fx(3,p[0],p[1],p[2]+ 1,5*k + 1,2.4*k + .5,0,k,c,.5*(1 - k),false);}}
 if(wet.fog>.1)for(let i=0;i<26;i++){const back=i % 5===4,x=((rnd(i)*1080 + t*(3 + rnd(i + 9)*4))% 1080)- 340,p=P(x,back?14:rnd(i + 5)*12,back?-60 - rnd(i + 20)*120:280 + rnd(i + 20)*350);E.fx(1,p[0],p[1],back?p[2]:880,100 + rnd(i + 2)*70,17 + rnd(i + 3)*14,0,0,mix([.2,.23,.4],[.95,.93,.9],sky.light),Math.min(.62,wet.fog*.7),false);}
 drops=drops.filter(d=>(d.t += dt)<d.l);for(const d of drops){d.x +=(9 + 14*wet.wind)*dt + Math.sin(t*2.4 + d.p)*11*dt;d.y +=(11 + 3*Math.sin(t*3 + d.p))*dt;E.fx(0,d.x + X,d.y + Y,d.z + d.t*6,1.5,.5 + .7*Math.abs(Math.sin(t*3 + d.p)),d.p + t*1.6,0,d.c,Math.min(1,(d.l - d.t)*2),false);}if(drops.length>60)drops.splice(0,drops.length - 60);
@@ -681,8 +682,8 @@ if(s.name==='summer'&&sky.high<1&&sky.high>-40)for(let i=0;i<26;i++){const a=Mat
 function light(c,far){
 const{light:k,gold,dull,dir,s,high}=look(),day=DAY[s.name],was=DAY[s.was],tone=f=>mix(was[f],day[f],s.turned),v=[(dir[0]- dir[2])*Math.SQRT1_2,dir[1]*.866 -(dir[0]+ dir[2])*.3536,(dir[0]+ dir[2])*.6124 + dir[1]*.5],sunny=.47*step(-4,11,high)*(1 - .62*dull),byDay=sunny>.12;
 const bg=mix(mix(NIGHT,tone('bg'),k),DUSK,gold*.55),warm=mix([1,1,1],tone('warm'),k),grade=mix(warm,[1.17,.97,.84],gold*.8),gray=dull*k*.5;
-return{practice:true,up:[0,.866,.5],amb:[lerp(.13,.25 + gray*.16,k)+ gold*.035,.07,0,0],moon:byDay?[...v,sunny]:[-.45,.72,.53,.13 + .06*gold],moonC:byDay?[...mix([1.1,1.02,.86],[1.6,.92,.5],gold),1]:[...mix([.6,.8,1.35],[1.3,.75,.8],gold),1],sun:byDay?[.72*(1 - dull*.8),70,0,0]:[0,0,0,0],
-fog:[-1000,1,0,0],fogC:[0,0,0,1],bg0:bg,bg1:bg,edge:[c[0]+ 8,w.E.vh - c[1]+ 4,far,1],warm:mix(grade,[.93,.97,1.02],gray),vig:lerp(.42,.16,k),bloom:lerp(.55,.3,k)};
+return{practice:true,up:[0,.866,.5],amb:[lerp(.13,.19 + gray*.1,k)+ gold*.035,.07,0,0],moon:byDay?[...v,sunny]:[-.45,.72,.53,.13 + .06*gold],moonC:byDay?[...mix([1.1,1.02,.86],[1.6,.92,.5],gold),1]:[...mix([.6,.8,1.35],[1.3,.75,.8],gold),1],sun:byDay?[.72*(1 - dull*.8),70,0,0]:[0,0,0,0],
+fog:[-1000,1,0,0],fogC:[0,0,0,1],bg0:bg,bg1:bg,edge:[c[0]+ 8,w.E.vh - c[1]+ 4,far,1],warm:mix(grade,[.93,.97,1.02],gray),vig:lerp(.42,.26,k),bloom:lerp(.55,.22,k)};
 }
 return{look,greens,draw,weather,light,dressed,brolly,ground};
 };
@@ -697,8 +698,8 @@ steri:{art:'steri',skin:['WALLB','TILEB'],cell:[1,0],side:1,lamps:[[52,36,46,112
 xray:{art:'xray',skin:['LILAC','TILEB'],cell:[2,0],side:1,lamps:[[50,36,50,112,.7,cool,.05],[84,32,12,60,.5,C.cool,.12],[14,22,44,50,.4,C.cool,.12,2]],staff:[['folk1',98,19,'work',2,44]],desk:['amara',[[68,32],[98,32],[98,19]],'work',2],seat:['quill',[[50,84],[50,76]],'idle',2,[64,76]],visit:{x:42,z:58,set:'idle',dir:2,ms:[1900,2800],zap:[36,26,48]}},
 surgery:{art:'surg',skin:['TEAL','TILE'],cell:[3,0],side:1,lamps:[[38,34,30,112,.9,day,.1],[86,26,40,46,.4,C.cool,.08],[61,34,30,76,.5,day,.08,3]],staff:[['folk0',46,62,'work',2,7]]},
 library:{art:'libr',skin:['WALLW','FLOORW'],cell:[4,0],lamps:[[42,24,46,104,.85,C.warm,.1],[43,34,14,64,.35,C.warm,0],[94,28,66,66,.6,C.warm,.18,2],[46,40,47,70,.5,C.fire,.18,3]],staff:[['folk1',18,18,'work',2,50]],visit:{x:43,z:13,y:4,set:'sit',dir:0,by:[[65,22],[43,20]],ms:[5000,9000]},seat:['linwood',[[68,50],[60,50]],'idle',3,[74,50]]},
-pharmacy:{art:'pharm',skin:['','FLOORW'],cell:[1,1],side:1,lamps:[[44,34,50,108,.85,C.warm,.05],[98,30,98,56,.75,[.6,1.4,.7],.2],[93,24,63,52,.6,[1.1,.7,1.3],.2,3]],staff:[['folk0',27,34,'work',0,10]],desk:['kit',[[68,32],[27,32],[27,34]],'work',0],seat:['nell',[[68,50],[60,50]],'idle',3,[60,66]],visit:{x:30,z:60,set:'idle',dir:2,ms:[2000,3600]}},
-hygiene:{art:'hygi',skin:['','TILE'],cell:[2,1],side:1,lamps:[[36,36,48,112,.85,day,.06],[93,18,14,54,.5,C.cool,.16,2],[88,28,46,50,.35,C.warm,0]],staff:[['folk1',22,63,'work',2,5]],desk:['theo',[[22,84],[22,63]],'work',2],seat:['marlo',[[68,28],[60,28]],'idle',2,[74,28]],visit:{x:31,z:46,y:3,set:'lie',dir:0,by:[[34,65]],ms:[9000,16000],one:1}},
+pharmacy:{art:'pharm',skin:['','FLOORW'],cell:[2,1],side:1,lamps:[[44,34,50,108,.85,C.warm,.05],[98,30,98,56,.75,[.6,1.4,.7],.2],[93,24,63,52,.6,[1.1,.7,1.3],.2,3]],staff:[['folk0',27,34,'work',0,10]],desk:['kit',[[68,32],[27,32],[27,34]],'work',0],seat:['nell',[[68,50],[60,50]],'idle',3,[60,66]],visit:{x:30,z:60,set:'idle',dir:2,ms:[2000,3600]}},
+hygiene:{art:'hygi',skin:['','TILE'],cell:[1,1],side:1,lamps:[[36,36,48,112,.85,day,.06],[93,18,14,54,.5,C.cool,.16,2],[88,28,46,50,.35,C.warm,0]],staff:[['folk1',22,63,'work',2,5]],desk:['theo',[[22,84],[22,63]],'work',2],seat:['marlo',[[68,28],[60,28]],'idle',2,[74,28]],visit:{x:31,z:46,y:3,set:'lie',dir:0,by:[[34,65]],ms:[9000,16000],one:1}},
 op2:{art:'opr2',skin:['','FLOORW'],cell:[3,1],side:1,lamps:[[36,36,48,112,.85,C.warm,.06],[96,25,38,46,.4,[.7,1.3,.8],.12,2],[12,18,100,68,.7,C.fire,.24,3]],staff:[['folk0',22,63,'work',2,19]],seat:['juno',[[68,58],[61,58]],'idle',3,[74,58]],visit:{x:31,z:46,y:3,set:'lie',dir:0,by:[[34,65]],ms:[9000,16000],one:1}},
 lab:{art:'dlab',skin:['','TILEB'],cell:[4,1],lamps:[[40,36,42,108,.85,C.warm,.06],[18,12,38,60,.8,C.fire,.24,2],[92,22,52,52,.5,C.cool,.14,3]],staff:[['folk1',30,24,'work',2,56]],desk:['wes',[[68,24],[30,24]],'work',2],seat:['gus',[[68,60],[61,60]],'work',3,[74,60]]},
 kids:{art:'kidr',skin:['','FLOORW'],cell:[1,2],lamps:[[54,36,54,116,.9,C.warm,.06],[95,16,72,50,.5,C.warm,.16,3]],staff:[['kid0',48,50,'wave',0],['kid1',44,76,'idle',1]],seat:['pip',[[68,40],[60,40]],'wave',0,[74,40]],visit:{x:58,z:64,set:'wave',dir:3,ms:[2500,5000]}},
@@ -799,7 +800,7 @@ await goTo(f,[x + a,z],...l.reverse(),...side.reverse(),[BASKET[0],BASKET[2]]);b
 const flat=()=>sky&&sky.light>.4&&w.E.on('flatcat'),lies=()=>has('steri')?[136,80]:[48,200];
 const paper=put=>{if(w.E.on('keep'))put('keep',...TABLE,w.E.SPR.keep.a.molar[0],{bias:.05});},notice=put=>{if(w.E.on('notice'))put('notice',NOTICE[0],0,NOTICE[1],0,{sx:-1,bias:.05});};
 function drawCat(put,f=cat){
-if(!f||!w.E.on('floss'))return put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time*1.6)% 4);if(flat()&&f.set==='bed'){const[x,z]=lies();return put('flatcat',x,0,z,Math.floor(w.time*1.1)% 4);}const{set,x,y,z,dir}=f;
+if(!f||!w.E.on('floss')||!w.E.SPR.floss)return put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time*1.6)% 4);if(flat()&&f.set==='bed'){const[x,z]=lies();return put('flatcat',x,0,z,Math.floor(w.time*1.1)% 4);}const{set,x,y,z,dir}=f;
 if(set==='bed'){put('cat',BASKET[0],0,BASKET[2],Math.floor(w.time*1.6)% 4);if(w.nap)put(looks.pal(w.nap),BASKET[0]- 2,9,BASKET[2],Math.floor(w.time*.8)% 2,{sx:.6,sy:.6,map:looks.of(w.nap).map,bias:.12});return;}put('floss',BASKET[0],0,BASKET[2],w.E.SPR.floss.a.basket[0]);if(set==='gone')return;
 const a=w.E.SPR.floss.a[set==='sit'?'sit':dir>1?'walkB':'walkF'];put('floss',x,y,z,a[0]+ Math.floor(set==='sit'?w.time*1.3:y>0?w.time*9:(f.walk||0)*.225)% a[1],{sx:dir % 2?-1:1,bias:.06});
 }
@@ -821,7 +822,7 @@ fuso:{name:'Fuso',latin:'F. nucleatum',region:'gumwood',role:'small',hp:44,tarta
 moves:[m('link','Link up',5,1,{tartar:5,share:1}),m('spear','Spear',9),m('swing','Swing',4,2)]},
 calculus:{name:'Old Calculus',region:'gumwood',role:'tough',hp:74,tartar:12,n:6,habit:'Grows 6 tartar at the end of any turn you don’t break through.',hello:'I was soft once, you know.',
 moves:[m('slab','Slab',9),m('grind','Grind',5,2),m('fall','Rockfall',14)]},
-redcomplex:{name:'The Red Complex',region:'gumwood',role:'boss',hp:58,tartar:6,n:2,habit:'Three on one raft. When one falls, the others hit 2 harder.',hello:'Three of us, one of you. Count again.',parts:['redtrep','redtan'],extra:m('raft','Rock the raft',10,1,{tartar:5,share:1}),
+redcomplex:{name:'The Red Complex',region:'gumwood',role:'boss',hp:58,tartar:6,n:2,habit:'Three on one raft. They float in it because fresh air makes them ill. When one falls, the others hit 2 harder.',hello:'Three of us, one of you. Count again.',parts:['redtrep','redtan'],extra:m('raft','Rock the raft',10,1,{tartar:5,share:1}),
 moves:[m('bite','Bite',6),m('harden','Harden',2,1,{tartar:6}),m('chomp','Big chomp',10)]},
 mutans:{name:'Mutans',latin:'S. mutans',region:'enamel',role:'small',hp:45,tartar:0,habit:'Any Block you have left, it eats: 1 health for every 2.',hello:'Something sweet’s come down. Oh. It’s you.',help:{text:'Right answers melt {n} tartar.',n:[2,3,4,6]},
 moves:[m('acid','Acid',3,3),m('stick','Stick',7),m('brew','Brew',11)]},
@@ -893,6 +894,22 @@ mirrormaze:{name:'Mirror Maze',region:'fair',role:'tough',hp:76,tartar:0,n:.2,ha
 moves:[m('glint','Glint',6),m('double','Double',3,2),m('shatter','Shatter',10)]},
 ringmaster:{name:'The Ringmaster',region:'fair',role:'boss',hp:170,tartar:6,n:2,habit:'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.',hello:'Every seat’s free tonight! Not that one.',extra:m('encore','Encore',8,3),
 moves:[m('whip','Crack the whip',8),m('juggle','Juggle',3,3),m('finale','Big finish',14)]},
+gumboil:{name:'The Gumboil',region:'gumwood',role:'tough',hp:76,tartar:0,n:14,habit:'Fills up every turn, and on the third it bursts: 12 to you, past your Block. 14 damage in one turn drains it.',hello:'Don’t press. Everybody wants to press.',
+moves:[m('throb','Throb',7),m('squirt','Squirt',4,2),m('gush','Gush',12)]},
+groove:{name:'The Deep Groove',region:'enamel',role:'tough',hp:66,tartar:4,n:8,habit:'Food packs into it at the end of your turn: 8 tartar, less 1 for each Block you have.',hello:'Is that a crumb? Drop it. I’ll find it.',
+moves:[m('munch','Munch',4,2),m('crumbs','Crumbs',3,3),m('crunch','Crunch',13)]},
+brokenfile:{name:'The Broken File',region:'canals',role:'tough',hp:68,tartar:0,n:.5,habit:'Your first instrument each turn gets stuck in it. If that’s an attack, it does half.',hello:'I only went round the bend for a minute.',
+moves:[m('poke','Poke',8),m('twist','Twist',4,2),m('fling','Fling',14)]},
+highspot:{name:'The High Spot',region:'bridgeworks',role:'tough',hp:80,tartar:0,n:2,habit:'Grows taller each turn, and hits 2 harder for it. A Handpiece takes it down again.',hello:'You’ll notice me every time you close.',
+moves:[m('tap','Tap, tap',4,2),m('rock','Rock',7),m('topple','First contact',11)]},
+blister:{name:'The Big Blister',region:'papilla',role:'tough',hp:72,tartar:0,n:12,habit:'A bubble soaks up the first 12 damage. Popped, it’s full again two turns later.',hello:'I come and go. Mostly I come.',
+moves:[m('bounce','Bounce',8),m('squirt','Squirt',4,2),m('flop','Belly flop',14)]},
+drysocket:{name:'The Dry Socket',region:'echo',role:'tough',hp:74,tartar:0,n:3,habit:'Aches when your turn ends: 3 to you, past your Block. A Medicine that turn packs it, and it doesn’t.',hello:'Do you feel a draft? I AM the draft.',
+moves:[m('draft','Draft',3,3),m('splinter','Splinter',9),m('throb','Throb',13)]},
+clot:{name:'The Clot',region:'redline',role:'tough',hp:80,tartar:4,n:5,habit:'Thickens when things stand still: 5 tartar for each energy you don’t spend.',hello:'Nobody’s going anywhere. Me neither.',
+moves:[m('jam','Jam',9),m('halt','Halt',5,2),m('plug','Plug',14)]},
+jawbreaker:{name:'The Jawbreaker',region:'fair',role:'tough',hp:76,tartar:0,n:12,habit:'Layer under layer: no hit does more than 12.',hello:'Nobody’s ever got to the middle. Not even me.',
+moves:[m('crack','Crack',4,2),m('roll','Roll',9),m('stopper','Gobstop',13)]},
 };
 const PARTS={
 redtrep:{name:'Trep',of:'redcomplex',hp:44,tartar:0,n:2,moves:[m('drill','Corkscrew',2,2),m('twist','Twist',5)]},
@@ -1246,7 +1263,7 @@ function frame(now){
 if(closed||w.E.dead)return;
 raf=requestAnimationFrame(frame);
 const real=clamp((now - last)/ 1000,0,.12);last=now;
-let dt=advance(w,real*w.pace);w.time += dt;owed += dt;
+const dt=advance(w,real*w.pace);w.time += dt;owed += dt;
 if(mode==='fight'&&!w.film)B.advance(dt);
 for(let i=0;i<tweens.length;i++){const t=tweens[i];t.t += dt*1000;const k=t.d?Math.min(1,t.t / t.d):1;if(t.f)t.f(k);if(k>=1){t.done=true;t.r();}}
 tweens=tweens.filter(t=>!t.done);w.moveBits(dt);
@@ -1255,23 +1272,32 @@ if(!calm)follow(V,1 - Math.exp(-(V.quick>0?18:7)*real*Math.max(1,w.pace*.6)));V.
 w.shakeK=Math.max(0,w.shakeK - real*26*Math.max(1,w.pace));w.flash=Math.max(0,w.flash - real*2.6*w.pace);w.ab=Math.max(0,w.ab - real*9);w.punch=lerp(w.punch,0,1 - Math.exp(-7*real));
 V.jx=w.shakeK>.3?rand(-1,1)*w.shakeK*.6:0;V.jy=w.shakeK>.3?rand(-1,1)*w.shakeK*.6:0;
 const left=w.E.waiting(now);
+if(w.veiled&&!w.film){owed=0;return;}
 if(!canDraw(now - drawn,cpu,w.E.simple,left,w.E.cost))return;
 const started=performance.now();
+try{paint(now);failed=0;}catch(e){if(!failed++)console.error(e);if(failed===8&&w.film&&api.onbroken)api.onbroken();}
+cpu +=(Math.min(80,performance.now()- started)- cpu)*.25;
+}
+let failed=0;
+function paint(now){
 const dpr=scale(V.dpr,w.E.cost);
 const width=Math.round(W*dpr),height=Math.round(H*dpr);
 if(cv.width!==width)cv.width=width;
 if(cv.height!==height)cv.height=height;
-drawn=now;dt=owed;owed=0;
+const dt=owed;drawn=now;owed=0;
 const fx=V.ax - V.x,fy=mode==='fight'?V.ay + V.y:V.ay - V.y,rx=Math.floor(fx)- fx,ry=Math.floor(fy)- fy,k0=[V.ax,V.ay,V.y];
 V.ax += rx + 1;V.ay += ry + 1;V.top=V.ay;V.right=Math.ceil(W / V.s)+ 3;w.E.begin(V.right,Math.ceil(H / V.s)+ 3);
 if(mode!=='fight'&&K.sky().s.name!==dressing)season();
-let env;if(mode==='fight')env=w.film?w.film.draw(dt):B.drawFight(dt);else{const y=V.y;V.y=-y;env=K.drawPractice(dt);V.y=y;}
-[V.ax,V.ay,V.y]=k0;
+let env;try{if(mode==='fight')env=w.film?w.film.draw(dt):B.drawFight(dt);else{V.y=-V.y;env=K.drawPractice(dt);}}finally{[V.ax,V.ay,V.y]=k0;}
 const c=mode==='fight'?view({x:B.middle(),y:40}):{x:V.ax*V.s,y:V.ay*V.s};
 w.E.end({...env,gx:Math.floor(fx),gy:Math.floor(fy),t:w.time,scale:V.s*dpr,ox:1 + rx,oy:1 + ry,zoom:calm?1:1 + w.punch,zx:c.x*dpr,zy:c.y*dpr,ab:calm?0:w.ab,flash:calm?0:w.flash,flashC:w.flashC});
 w.E.sent(now);for(const f of ticks)f();
-cpu +=(Math.min(80,performance.now()- started)- cpu)*.25;
 }
+let veil=null,veiled=-1e9;
+w.fade=(ms=620)=>{
+const now=performance.now();if(calm||closed||!w.E||w.E.dead||w.E.simple||!drawn||drawn<0||now - veiled<120||document.hidden)return;veiled=now;
+try{const c=document.createElement('canvas'),k=Math.min(1,1400 / Math.max(cv.width,cv.height));paint(now);c.width=Math.round(cv.width*k);c.height=Math.round(cv.height*k);c.getContext('2d').drawImage(cv,0,0,c.width,c.height);c.className='dp-veil';c.setAttribute('aria-hidden','true');if(veil)veil.remove();veil=c;cv.after(c);const go=c.animate([{opacity:1},{opacity:0}],{duration:ms / Math.max(1,w.pace),easing:'ease-in-out',fill:'forwards'}),off=()=>{c.remove();if(veil===c)veil=null;};go.finished.then(off,off);}catch(e){}
+};
 const B=burrow(w),K=clinic(w);w.sky=K.sky;w.land=B.land;w.practice=K.drawPractice;
 let dressing=null,glance=0;
 function season(){const n=K.sky().s.name;if(dressing!==n){dressing=n;w.E.use(n);}return Promise.all(['yard',n].map(x=>w.E.load(x))).then(()=>{if(dressing===n)w.E.use(n);},()=>{dressing=null;});}
@@ -1281,7 +1307,7 @@ if(step)V.quick=.4;else if(!V.snap){V.tx=V.x;V.ty=V.y;V.near=V.s / base;}
 }
 const api={
 season,get sky(){return K.sky();},get film0(){return w.film;},art,...B.api,
-showRooms:K.showRooms,build:K.build,wreck:K.wreck,mended:K.mended,dress:K.dress,things:K.things,land:K.land,seat:K.seat,unseat:K.unseat,out:K.out,sprite:n=>w.E.SPR[n],wait:w.wait,later:w.later,onresize:null,onsound:null,
+showRooms:K.showRooms,build:K.build,wreck:K.wreck,mended:K.mended,dress:K.dress,things:K.things,land:K.land,seat:K.seat,unseat:K.unseat,out:K.out,sprite:n=>w.E.SPR[n],wait:w.wait,later:w.later,onresize:null,onsound:null,onbroken:null,
 at:(x,y,back=1)=>({page:view({x:x + V.x*(1 - back),y:y - V.y*(1 - back)})}),
 project:p=>p.page||view(p),settle:p=>view(p,true),free(r){const[x,y]=middle(),still=mode!=='fight'&&V.near===1&&(V.tx===x&&V.ty===y||!box().home&&starter(r,K.reach()));w.area=r;if(still)home();},
 pan(dx,dy,step){grab(step);const s=base*V.near;lookAt(V.tx - dx / s,V.ty - dy / s,s);if(!step){V.x=V.tx;V.y=V.ty;}},
@@ -1315,8 +1341,8 @@ spot:(x,y)=>K.spot(x / V.s - V.ax + V.x,y / V.s - V.ay + V.y),
 wide(on){V.wide=on;if(!on){glance=0;home();}},
 glance(){if(calm)return;const g=glance={},[x,y]=K.street();V.tx=x;V.ty=y;V.near=1.25;w.wait(3400).then(()=>{if(glance===g&&mode!=='fight'){glance=0;home();}});},
 wear(f){w.fit=f&&f(w);},weather(f){w.air=f&&f(w);},help(){if(w.fit)w.fit.hop();},
-film(f){mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s){w.E.add(n,s);return w.E.load(n);},
-scene(m){if(m===mode&&!w.film)return;if(w.film){w.film=null;if(w.E.has('decor'))w.E.use('decor');}mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m==='fight'?where:'people');w.E.use(m==='fight'?'burrow':'rooms');if(m!=='fight')season();w.clearBits();V.close=0;home();V.snap=true;w.flash=.6;w.flashC=[.08,.04,.1];},
+film(f){w.fade();mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s){w.E.add(n,s);return w.E.load(n);},
+fade:ms=>w.fade(ms),veil(on){w.veiled=on;},scene(m){if(m===mode&&!w.film)return;w.fade();if(w.film){w.film=null;if(w.E.has('decor'))w.E.use('decor');}mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m==='fight'?where:'people');w.E.use(m==='fight'?'burrow':'rooms');if(m!=='fight')season();w.clearBits();V.close=0;home();V.snap=true;w.flash=0;},
 tick(f){ticks.push(f);},get pace(){return w.pace;},get calm(){return calm;},setSpeed(s){w.pace=s;},
 close(){
 if(closed)return;closed=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();tweens=[];sized.disconnect();
@@ -1390,6 +1416,7 @@ const ICONS={
 on:['....k......','...kk...k..','kkkkk.k..k.','kkkkk..k.k.','kkkkk..k.k.','kkkkk.k..k.','...kk...k..','....k......'],
 off:['....k......','...kk......','kkkkk.k..k.','kkkkk..kk..','kkkkk..kk..','kkkkk.k..k.','...kk......','....k......'],
 close:['kk.....kk','kkk...kkk','.kkk.kkk.','..kkkkk..','...kkk...','..kkkkk..','.kkk.kkk.','kkk...kkk','kk.....kk'],
+door:['kkkkkk....','k....k....','k....k.k..','k....k.kk.','k..kkkkkkk','k..kkkkkkk','k....k.kk.','k....k.k..','k....k....','kkkkkk....'],
 closer:['...kkk...','...kkk...','...kkk...','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','...kkk...','...kkk...','...kkk...'],
 further:['.........','.........','.........','kkkkkkkkk','kkkkkkkkk','kkkkkkkkk','.........','.........','.........'],
 house:['....k....','...kkk...','..kkkkk..','.kkkkkkk.','kkkkkkkkk','.kkkkkkk.','.kkk.kkk.','.kkk.kkk.','.kkk.kkk.'],
@@ -1436,7 +1463,7 @@ const SHELL=`
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <section id="dp-place" aria-label="Your things" hidden></section>
 <p id="dp-now" hidden></p>
-<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
+<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('door')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer','Closer'],['further','Further away'],['pot','Move your things'],['house','Back to how it was']].map(([k,t])=>`<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
 <label><input id="dp-simple" type="checkbox"> Simple graphics next time you open the game</label>
@@ -1529,6 +1556,7 @@ area.onscroll=refreshCue;
 scrollWatch.observe(area);
 area.addEventListener('load',refreshCue,true);
 }
+if($('toPrac')){const x=Object.assign(document.createElement('button'),{type:'button',id:'dp-shut',innerHTML:icon('close'),title:'Close'});x.setAttribute('aria-label','Close this menu');x.onclick=()=>$('toPrac')?.click();p.firstChild.prepend(x);}
 settle(p);void p.offsetWidth;p.hidden=false;$('play').hidden=$('home').hidden=$('now').hidden=true;p.focus({preventScroll:true});layout();return p;
 }
 function home(now,list){
@@ -1600,13 +1628,13 @@ a.t.el.style.transform=`translate(${Math.round(a.x - a.w / 2)}px,${a.y}px)`;
 }
 }
 function popup(at,text,cls=''){
-const p=W.settle(at),b=document.createElement('b');b.className=cls&&'dp-' + cls;b.textContent=text;
+const p=W.settle(at),b=document.createElement('b');b.className=cls&&'dp-' + cls;b.textContent=text;const cash=cls==='cash';if(cash)b.innerHTML=`<span>${text}</span>` +(W.calm?'':Array.from({length:9},(_,i)=>`<i style="--x:${(i - 4)*17 +(Math.random()*12 - 6)}px;--up:${-62 - Math.random()*54}px;--d:${i*28}ms"></i>`).join(''));
 $('pops').append(b);
 const pad=b.offsetWidth*.625 + 5,right=clear().right - pad;
 const x=Math.max(pad,Math.min(right,p.x + Math.random()*70 - 35));
 b.style.left=x + 'px';b.style.top=Math.max(b.offsetHeight,p.y + Math.random()*30 - 15)+ 'px';
 b.style.setProperty('--dx',Math.max(pad - x,Math.min(right - x,Math.random()*90 - 45))+ 'px');
-setTimeout(()=>b.remove(),1000);
+setTimeout(()=>b.remove(),cash?1700:1000);
 }
 let shouted=0;
 function shout(t,cls=''){const n=++shouted;$('shout').innerHTML=`<span class="${cls&&'dp-' + cls}">${esc(t)}</span>`;setTimeout(()=>{if(n===shouted)$('shout').innerHTML='';},1200);}
@@ -1854,6 +1882,14 @@ toffee:{turn(s,f){s.stuck=s.hand.length>1&&f.hp>0?[s.hand[0].u,s.hand[1].u]:null
 ticket:{hit(s,f,d,o){if(o.first)f.x.found=next(s)<f.n;return f.x.found?d:d*.5;},wear:(s,f)=>f.x.found?1:0},
 firsttooth:{hit:(s,f,d,o)=>o.card?d*((f.x.seen||[]).includes(o.card)?f.n:.75):d,played(s,f,ev,i,F,c){f.x.seen=[...new Set([...(f.x.seen||[]),c.id])];}},
 mirrormaze:{move(s,f,m,ahead){if(ahead)m.more=1;else m.dmg += Math.min(9,Math.floor((s.dealt||0)*f.n / m.hits));}},
+gumboil:{turn(s,f){f.x.got=0;},hurt(s,f,ev,i,F,n){f.x.got=(f.x.got||0)+ n;if(f.x.got>=f.n&&f.x.full&&f.hp>0){f.x.full=0;say(ev,f,i,'drained');}},end(s,f,ev,i,F){if((f.x.got||0)>=f.n)return;f.x.full=(f.x.full||0)+ 1;if(f.x.full<3)return say(ev,f,i,f.x.full>1?'about to burst':'filling up');f.x.full=0;say(ev,f,i,'burst!');F.sting(s,12,ev);},wear:(s,f)=>f.x.full||0},
+groove:{end(s,f,ev,i){const n=f.n - s.block;if(n>0){grown(s,f,n);say(ev,f,i,'food packed in',{tartar:f.tartar});}else say(ev,f,i,'sealed');},wear:(s,f)=>f.tartar?1:0},
+brokenfile:{hit:(s,f,d,o)=>o.card&&s.t.played<2?d*f.n:d,played(s,f,ev,i,F,c){if(s.t.played===1&&f.hp>0&&c.fx.some(x=>x[0]==='hit'))say(ev,f,i,'it got stuck');}},
+highspot:{move(s,f,m,ahead){m.dmg += Math.floor(f.n*Math.min(6,(f.x.tall||0)+ ahead)/ m.hits);},after(s,f){f.x.tall=Math.min(6,(f.x.tall||0)+ 1);},played(s,f,ev,i,F,c){if(c.family==='handpiece'&&f.x.tall&&f.hp>0){f.x.tall=0;say(ev,f,i,'ground down');}},wear:(s,f)=>Math.min(2,f.x.tall||0)},
+blister:{start(s,f){f.x.full=f.n;},hit(s,f,d){const n=Math.min(f.x.full,d);f.x.full -= n;if(n&&!f.x.full)f.x.back=2;return d - n;},touched(s,f,ev,i){if(!f.x.full&&!f.x.flat&&f.hp>0){f.x.flat=1;say(ev,f,i,'popped');}},turn(s,f,ev,i){if(!f.x.full&&f.x.back--<=0){f.x.full=f.n;f.x.flat=0;say(ev,f,i,'filled up again');}},wear:(s,f)=>f.x.full?0:1},
+drysocket:{played(s,f,ev,i,F,c){if(c.family==='medicine'&&s.t.medicine===1&&f.hp>0)say(ev,f,i,'packed');},end(s,f,ev,i,F){if(!s.t.medicine){say(ev,f,i,'aches');F.sting(s,f.n,ev);}},wear:s=>s.t.medicine?1:0},
+clot:{end(s,f,ev,i){if(s.energy>0){grown(s,f,f.n*s.energy);say(ev,f,i,'thickened',{tartar:f.tartar});}}},
+jawbreaker:{hit:(s,f,d)=>Math.min(d,f.n)},
 ringmaster:{
 wear:(s,f)=>f.x.act||0,
 move(s,f,m,ahead){if(third(f)===0)m.dmg += Math.floor((s.turn + ahead - 1)/ m.hits);},
@@ -2394,7 +2430,7 @@ m:[['Leo','Mateo','Eli','Owen','Jamal','Felix','Noah','Ravi','Caleb','Hugo','The
 };
 const BUILDS={f:[['pigtails',0,11],['long',9,49],['curls',12,99],['bob',16,74],['bun',24,99],['perm',58,99]],m:[['mop',0,17],['short',13,69],['fade',12,99],['beard',26,99],['balding',52,99]]};
 const SKIN=[46,46,54,54,37,55],HAIR=[47,47,9,5,41,49,21],GRAY=[38,38,8,10],TOPS=[45,56,3,51,52,44,7,50,19,28,43,40],TROUSERS=[56,47,9,14,20,43];
-const GIFTS={letter:['a letter','A letter for the wall'],plant:['a plant','A plant for the waiting room'],drawing:['a drawing','A drawing for the wall']};
+const GIFTS={letter:['a letter','A thank-you letter to hang on your wall'],plant:['a plant','A plant for the waiting room'],drawing:['a drawing','A drawing to hang on your wall']};
 const SAYS={
 adult:{thanks:['Thank you for taking your time with me. This is for your wall.','You explained every bit of it. I wrote you something.','Nobody has ever gone through it that carefully. Here, it’s not much.','I was nervous all week. I didn’t need to be. This is for you.'],later:['Thank you for being straight with me. I’ll see them, and then I’ll come back.','A second pair of eyes sounds right to me. See you again soon.','I’m glad you told me. I’ll be back in a few days.']},
 child:{thanks:['I drew Timmy! He’s the big one.','This is for you. I made it in the waiting room.','Can Timmy put this on the wall? Really high up?'],later:['Okay. Can I say bye to Timmy first?','Will Timmy be here next time? Then I’ll come back.']},
@@ -2601,8 +2637,8 @@ xray:{name:'X-ray room',cost:at(450),text:['See a tough germ’s next two moves,
 pharmacy:{name:'Pharmacy',cost:at(600),text:['Your medicine starts 1 stronger on every germ.','Your medicine starts 1 stronger, and your first one each night is free.','Your medicine starts 2 stronger, and your first one each night is free.']},
 break:{name:'Break room',cost:at(600),text:['Timmy sets out with 2 more health.','Timmy sets out with 4 more health.','Timmy sets out with 6 more health.']},
 op2:{name:'Second operatory',cost:at(1000),text:['One more patient comes in every day.','Two more patients come in every day.','Two more patients come in every day, and every visit pays 25% more.']},
-library:{name:'Library',cost:at(1250),text:['Read a section of your notes before a night, and its unit’s right answers pay $5 more.','Read a section before a night, and its unit’s right answers pay $8 more.','Read two sections before a night, and both units’ right answers pay $8 more.']},
-lab:{name:'Dental lab',cost:at(1500),text:['Choose one more instrument, of three, before you go down.','Choose one more instrument, of three. One you carry sets out polished.','Choose one more instrument, of five. One you carry sets out polished.']},
+lab:{name:'Dental lab',cost:at(1250),text:['Choose one more instrument, of three, before you go down.','Choose one more instrument, of three. One you carry sets out polished.','Choose one more instrument, of five. One you carry sets out polished.']},
+library:{name:'Library',cost:at(1500),text:['Read a section of your notes before a night, and its unit’s right answers pay $5 more.','Read a section before a night, and its unit’s right answers pay $8 more.','Read two sections before a night, and both units’ right answers pay $8 more.']},
 terrarium:{name:'Terrarium',cost:at(1800),text:['A home for two friends. They get better at helping even on the nights they stay in.','Room for four friends, and a waterfall.','Room for six friends, mushrooms that glow, and a house in a tree.']},
 kids:{name:'Kids’ corner',cost:at(2100),text:['Once a night, see other instruments to choose from.','Twice a night, see other instruments to choose from.','Three times a night, see other instruments to choose from.']},
 surgery:{name:'Surgery suite',cost:at(2500),text:['Tough germs drop three charms to choose from, not two.','Tough germs drop four charms to choose from.','Tough germs drop four charms to choose from. Win, and keep one for the next night.']},
@@ -2663,6 +2699,28 @@ shaggy:{hp:1.58,pow:1.44},wisdom:{hp:1.00,pow:1.57},storm:{hp:1.34,pow:1.06},rin
 },
 };
 });
+def("data/patients.js",function(module,require){
+'use strict';
+module.exports={
+gumwood:{ends:['gumboil','calculus'],who:'marlo',name:'Marlo',what:'Marlo keeps the lighthouse, and has a deep pocket in Gumwood.',clear:'Flowers are coming up all the way down.',again:'The Red Complex has grown back. It does that.',
+nights:['The upper path tonight. The Gumboil’s at the end of it, and it fills up every turn. Hit it hard enough in one, and it drains.','Deeper down tonight. Old Calculus sits at the end of it, bigger than he should be.','All the way to the bottom tonight, where it’s flooded and no air gets in. The Red Complex floats there: three, on one raft.']},
+enamel:{ends:['groove','whitespot'],who:'dot',name:'Dot',what:'Dot bakes for the whole town, and has a sore tooth in Enamel Heights.',clear:'It’s snowing, and it’s only snow.',better:'That tooth feels better',rule:['Acid snow','At the end of your turn it melts 2 of your Block. A Set Sealant keeps it off.'],again:'The Cavity has opened up again. Someone’s been at the cookies.',
+nights:['The snow up there fizzes tonight. The Deep Groove’s at the end, and food packs into it. Your Block keeps it out.','Down past the mine tonight. White Spot is out there, and hitting him hardly helps. Your Block does.','Into the mine tonight, where the Cavity is. It gets deeper as you go. Anything you Set in it plugs it.']},
+canals:{ends:['brokenfile','fourthcanal'],who:'juno',name:'Captain Juno',what:'Juno runs the ferry on no sleep, and has a sore tooth in the Canals.',clear:'The water’s gone clear. You can see right to the bottom.',better:'That tooth’s gone quiet',rule:['Hidden canal','One stop on the way down has a side canal. Look for ripples: there’s money or a charm in it.'],pic:'captain',again:'The Old Lodger has moved back in. He says he never left.',
+nights:['Wisps on the water. Numb ones can’t zap you. The Broken File’s at the end: don’t start a turn by hitting it.','Behind the wall tonight. The Fourth Canal is at the end, and it hides. Two kinds of instrument in one turn will find it.','Right to the end tonight, where the Old Lodger lives. He comes back, so have more than one way to hit him.']},
+bridgeworks:{ends:['highspot','dentures'],who:'gus',name:'Gus',what:'Gus fixes the town’s clocks, and wakes up tired with a sore jaw at the Bridgeworks.',clear:'The lamps are lit all along the wharf, and nothing’s rattling.',better:'That jaw’s had a rest',rule:['Cable car','Once a night, ride it over the next stop to the one after. What you rode over comes after that.'],again:'Bruxa has started up again. She’d be mortified if she knew.',
+nights:['Something’s loose at the Bridgeworks tonight. The High Spot’s at the end. It’s taller every turn, and a Handpiece takes it down.','Up along the towers tonight. The Dentures are at the end, and they’ll take your leftover Block and wear it.','Down to the wharf’s end tonight, where Bruxa grinds in her sleep. Wake her gently: Numb and Block calm her faster than hitting.']},
+papilla:{ends:['crater','blister'],who:'fern',name:'Fern',what:'Fern grows impossible plants, and has something at Papilla Meadows that she didn’t plant.',clear:'The meadow’s up to your knees in flowers, and it’s humming.',better:'That’s the weeding done',rule:['The mushroom','It opens every third turn. A red cap heals you, a purple one doses every germ, a blue one Blocks.'],again:'Old Shaggy is muddy again. He says it was an accident.',
+nights:['White coats in the grass tonight. Many small hits wipe them off. The Crater’s at the end, and it mostly hurts itself.','Through the houses tonight. A Scaling cuts the webs. The Big Blister’s at the end: pop its bubble, then hit it flat.','Right across the meadow tonight, to Old Shaggy. Everyone runs from him. Bring something that scrapes.']},
+echo:{ends:['nerve','drysocket'],who:'quill',name:'Professor Quill',what:'Quill does the late show on the radio, and has an ache in Echo Caverns.',clear:'There’s a light on in every window, and somebody’s practicing the organ.',better:'That’s the ache gone',rule:['The dark','Each right answer in a row lights more of it, and more of what a germ will do. A wrong one puts the lights out.'],again:'Old Wisdom has nodded off across the way again. He says he was here first.',
+nights:['Dark tonight. Get a few right in a row to see what’s coming. The Nerve’s at the end. When it glows, don’t touch it.','Between the churches tonight. The Dry Socket’s at the end, and its ache goes past your Block. One Medicine a turn settles it.','Right to the back tonight, where Old Wisdom’s lying on his side. He comes out in four pieces, one at a time.']},
+redline:{ends:['gauge','clot'],who:'nell',name:'Nell',what:'Nell runs the night train, keeps her pills in a tackle box, and has gums that won’t stop growing.',clear:'Every lamp down the line is green, and the train’s running on time.',better:'That’s settled right down',rule:['The train','It stops at a station every third turn. You get 1 more energy, and each germ hits 1 harder.'],again:'The Storm’s off down the line again with nobody driving. The schedule has taken it badly.',
+nights:['All aboard. The Gauge is in the last car. Hits of 16 or more push its needle up, so keep them smaller.','Past Liver Junction. One medicine a turn, or a Mix-up’s your problem too. The Clot’s last: spend all your energy.','There’s a train on the line tonight with nobody driving. The Storm has three cars. Unhook them, and be quick about it.']},
+fair:{ends:['mirrormaze','jawbreaker'],who:'pip',name:'Pip',what:'Pip is seven, wants to be a dentist or a shark, and knows where there’s free candy.',clear:'The music’s going forward, and there’s a line at every stall.',better:'That’s one very brave shark',rule:['The stalls','At each stop there’s one bet, if you want it. The odds are on the sign, and the sign’s true.'],again:'The Ringmaster’s got the hat on again. It’s only for the show.',
+nights:['Every light’s on tonight, and nobody’s there. The Mirror Maze is at the end. A fifth of what you do to it comes back.','Head behind the stalls tonight. The Jawbreaker’s at the end, and it’s all layers. A lot of small hits beat one big one.','Into the big tent tonight. The Ringmaster has three acts, and you’ve met each of them before, in somebody else’s boss.']},
+finale:{last:1,name:'Dr. Linwood’s',what:'Dr. Abe Linwood. Last seen: eleven years ago. He knows.',again:'Sweet is in the bag.',better:'That’s all of the dust',tune:'linwood',nights:[],rule:['The Dust','Each turn it settles on one of your instruments, and a right answer blows it off. Block and Numb keep it off your hand, and healing clears it. It has no attack, and tonight can’t be lost.']},
+};
+});
 def("rules/path.js",function(module,require){
 'use strict';
 const{next}=require("rules/rng.js"),{taught}=require("data/lessons.js");
@@ -2693,14 +2751,14 @@ module.exports={make,straight};
 def("rules/night.js",function(module,require){
 'use strict';
 const{DEF,BAG}=require("data/instruments.js"),{taught}=require("data/lessons.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{GERMS,FIRST,byRegion}=require("data/germs.js");
-const MOODS=require("data/moods.js"),DEPTHS=require("data/depths.js"),ROOM=require("data/night-rooms.js"),TRADES=require("data/encounters.js"),{scenes}=require("data/scenes.js"),B=require("data/balance.js"),STAFF=require("data/staff.js");
+const MOODS=require("data/moods.js"),DEPTHS=require("data/depths.js"),ROOM=require("data/night-rooms.js"),TRADES=require("data/encounters.js"),{scenes}=require("data/scenes.js"),B=require("data/balance.js"),PATIENTS=require("data/patients.js"),STAFF=require("data/staff.js");
 const fights=require("rules/fight.js"),path=require("rules/path.js"),{next,shuffle}=require("rules/rng.js"),LAST='finale';
 const HEALTH=60,CAMP=.3,GIFT=25,PRICE={instrument:50,charm:120,rare:180,remove:40},PAY=fights.PAY;
 function create({seed=1,region='gumwood',story=0,kit='student',depth=0,mood=null,rooms={},helper=null,pool=Object.keys(DEF),solace=false,carried=null,teach=0,staff=[],gentle=false,want=null}={}){
 const K=KITS[kit],n={
 v:1,seed:seed | 0,teach,region,story,kit,depth,mood,rooms:{...rooms},staff:staff.slice(),helper,pool:pool.slice(),charms:carried?[carried]:[],uid:0,bag:[],tally:{},coin:0,
 max:0,hp:0,stage:'path',at:-1,way:0,trail:[],path:null,fight:null,offer:null,shop:null,meeting:null,after:null,family:null,
-asked:0,right:0,best:0,streak:0,stops:0,earned:{tips:0},spent:0,lost:0,won:null,friends:[],polish:room({rooms},'hygiene','polish'),rolls:room({rooms},'kids','reroll'),trim:staff.includes('theo')?STAFF.theo.n:0,flowers:0,swapped:false,met:null,read:null,
+asked:0,right:0,best:0,streak:0,stops:0,earned:{tips:0},spent:0,lost:0,won:null,friends:[],polish:room({rooms},'hygiene','polish'),rolls:room({rooms},'kids','reroll'),trim:staff.includes('theo')?STAFF.theo.n:0,flowers:0,swapped:false,met:null,read:null,tough:Math.imul(seed ^ 0x5bd1e995,0x9e3779b1)>>> 31,
 };
 if(want)n.want=want;if(gentle)n.gentle=true;
 n.max=Math.min(K.health,depth>=3?K.health -(HEALTH - DEPTHS[2].n):K.health)+ room(n,'break','health');n.hp=n.max;
@@ -2751,18 +2809,19 @@ return n;
 function someone(n){
 const can=s=>s.offers.filter(id=>taught(n.teach,TRADES[id].after||'path')),all=scenes(n.region).filter(s=>can(s).length>1),fresh=all.filter(s=>!(n.met||[]).includes(s.id));
 const rare=room(n,'garden','rare')?s=>can(s).some(id=>RARE(TRADES[id].win)):()=>false,k=room(n,'garden','pair')?3:2,best=l=>l.some(rare)?l.filter(rare):l;
-const s=shuffle(n,best(fresh.length?fresh:all))[0],got=shuffle(n,can(s)),from=(rare(s)?got.sort((a,b)=>RARE(TRADES[b].win)- RARE(TRADES[a].win)):got).slice(0,k);n.met=[...(n.met||[]),s.id];
+const s=shuffle(n,best(fresh.length?fresh:all))[0],mixed=shuffle(n,can(s)),got=[...mixed.filter(id=>fair(n,id)),...mixed.filter(id=>!fair(n,id))],from=(rare(s)?got.sort((a,b)=>RARE(TRADES[b].win)- RARE(TRADES[a].win)):got).slice(0,k);n.met=[...(n.met||[]),s.id];
 return{scene:s.id,from:s.offers.filter(id=>from.includes(id)),asked:null};
 }
 const RARE=w=>w.charm||w.instrument?1:0;
 function helperN(n,id){return fights.helped({helper:n.helper,mood:n.mood},id);}
+const first2=n=>(n.story===1||n.story===2)&&!!(PATIENTS[n.region]||{}).ends,last=n=>first2(n)?PATIENTS[n.region].ends[n.story - 1]:byRegion(n.region,'boss')[0];
+function tough(n,i){const two=byRegion(n.region,'tough');if(first2(n))return two.find(id=>id!==last(n));return two[((n.tough||0)+ n.path.stops.slice(0,i).filter(st=>st[0].kind==='tough').length)% two.length];}
 function foes(n,kind){
 const own=id=>({hp:1,pow:1,...B.germ[id]}),R=B.rested,rested=Math.min(R.most,Math.max(R.least,1 +(R.usual - n.asked)*(n.depth?R.depth:R.each))),deep=1 + B.stop*n.at,tale=(n.story?B.story[n.story - 1]:1)*(B.teach[n.teach]||1)*(n.gentle?B.gentle:1),one=(id,role,g={hp:1,pow:1})=>({id,scale:B[role].hp*(role==='boss'?rested:1)*own(id).hp*g.hp*tale*(role==='boss'?1:deep),pow:B[role].pow*own(id).pow*g.pow*tale*(role==='boss'?1:deep)});
-const[tough]=byRegion(n.region,'tough'),[boss]=byRegion(n.region,'boss');
 if(n.teach===1)return[{...FIRST}];if(n.region===LAST)return[{id:'dust',n:kind==='boss'?4:0}];
-if(kind==='tough')return[one(tough,'tough')];
+if(kind==='tough')return[one(tough(n,n.at),'tough')];
 if(kind==='boss'){
-const list=n.story===1||n.story===2?[{...one(tough,'tough'),scale:rested*tale*own(tough).hp*B.guest[n.story - 1].hp,pow:tale*own(tough).pow*B.guest[n.story - 1].pow}]:[one(boss,'boss')];
+const end=last(n),list=first2(n)?[{...one(end,'tough'),scale:rested*tale*own(end).hp*B.guest[n.story - 1].hp,pow:tale*own(end).pow*B.guest[n.story - 1].pow}]:[one(end,'boss')];
 if(n.depth>=12)list.push(one(shuffle(n,byRegion(n.region,'small')).find(id=>id!=='raft'),'small',B.group[2]));return list;
 }
 const who=n.path.stops[n.at][n.way].who||group(n);return who.map(id=>one(id,'small',who.length>1?B.group[who.length]:undefined));
@@ -2779,7 +2838,7 @@ return s;
 function settle(n){
 const s=n.fight;if(n.stage!=='fight'||!s.over)return n;const kind=n.path.stops[n.at][n.way].kind;
 if(s.grew)n.max += s.grew;n.hp=Math.min(n.max,s.hp);n.asked += s.asked;n.right += s.right;n.best=Math.max(n.best,s.best);n.streak=s.streak;n.tally=s.tally;n.coin=s.coin;n.lost += s.stolen;n.earned.tips += s.tips;if(room(n,'pharmacy','free')&&!s.f.med)n.dosed=1;
-s.friends.forEach(id=>{if(!n.friends.includes(id))n.friends.push(id);});n.fight=null;n.offer=null;
+s.friends.forEach(id=>{if(!n.friends.includes(id))n.friends.push(id);});n.fight=null;n.offer=null;n.knew={...n.knew,...Object.fromEntries(n.bag.filter(c=>n.tally[c.u]).map(c=>[c.u,c.id]))};
 if(s.over==='lose'){n.won=false;n.stage='over';return n;}
 cleared(n);if(n.region===LAST){n.stops += 3;if(kind!=='boss'){n.stage='path';return n;}}if(kind==='boss'){n.won=true;n.stage='over';n.offer=room(n,'surgery','carry')&&n.charms.length?n.charms.slice():null;return n;}
 if(kind==='tough'&&n.charms.includes('lunchbox'))heal(n,CHARMS.lunchbox.n);
@@ -2842,14 +2901,14 @@ const sum=lines.reduce((a,l)=>a + l[1],0);if(more)lines.push(['Tonight’s extra
 return{lines,total:Math.max(n.right*PAY.right - n.spent,lines.reduce((a,l)=>a + l[1],0),0)};
 }
 function soFar(n){const s=n.fight;return pay(s?{...n,right:n.right + s.right,best:Math.max(n.best,s.best),lost:n.lost + s.stolen,earned:{tips:n.earned.tips + s.tips}}:n);}
-module.exports={soFar,some,create,ways,cable,go,settle,take,reroll,polish,trim,studied,wear,camp,buy,sell,leave,fair,meet,reply,offer,bet,STALLS,money,pay,foes};
+module.exports={soFar,some,create,ways,cable,go,settle,take,reroll,polish,trim,studied,wear,camp,buy,sell,leave,fair,meet,reply,offer,bet,STALLS,money,pay,foes,last,tough};
 });
 def("ui/screens.js",function(module,require){
 'use strict';
 const{esc,pic,count}=require("ui/kit.js"),{DEF,FAMILIES,say}=require("data/instruments.js"),STAFF=require("data/staff.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),ROOMS=require("data/rooms.js"),WORDS=require("data/words.js");
 const TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),GERM=require("data/germs.js"),{scene}=require("data/scenes.js"),nights=require("rules/night.js"),NIGHT=require("data/night-rooms.js");
 const def=c=>DEF[c.id][c.up?1:0];
-const row=({at,art,name,text,side='',cls='',off=false,more=''})=>`<button type="button" class="dp-big ${cls}" ${at} ${off?'disabled':''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
+const row=({at,art,name,text,note='',side='',cls='',off=false,more=''})=>`<button type="button" class="dp-big ${cls}" ${at} ${off?'disabled':''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span>${note}</div>${side}</button>`;
 const energy=n=>`<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`,price=n=>`<div class="dp-price">$${n}</div>`;
 const list=rows=>`<div class="dp-cards3">${rows.join('')}</div>`,lesson=t=>t?`<p class="dp-new"><b>New</b>${esc(t)}</p>`:'',lead=t=>`<p class="dp-lead">${t}</p>`;
 const foot=(...b)=>`<div class="dp-foot">${b.join('')}</div>`,go=(id,t,more='')=>`<button type="button" class="dp-go" id="dp-${id}" ${more}>${t}</button>`,plain=(id,t)=>`<button type="button" class="dp-plain" id="dp-${id}">${t}</button>`;
@@ -2859,22 +2918,11 @@ const all=texts.join(' '),on=Object.keys(WORDS).filter(w=>new RegExp(`\\b${w}\\b
 const health=n=>`Timmy has ${n.hp} of ${n.max} health.`;
 const twice=(b,text,then)=>{let at=0;b.onclick=()=>{if(at){if(performance.now()- at>700)then();return;}at=performance.now();b.textContent=text;b.style.pointerEvents='none';setTimeout(()=>{b.style.pointerEvents='';},710);};};
 const each=(p,key,f)=>p.querySelectorAll(`[data-${key}]`).forEach(b=>{b.onclick=()=>f(b.dataset[key]);});
-function tonight(page,save,t,{pack,onPlace,onTap,onPair,onGo,onBack,onRead}){
-const first=t.night===1,mood=!t.pair&&t.mood&&MOODS[t.mood],helps=[...save.rooms.filter(r=>NIGHT[r]).map(r=>ROOMS[r].text[save.levels[r]- 1]),...save.staff.map(id=>`${STAFF[id].name}: ${STAFF[id].text}`)];
-const p=page.sheet(`<div class="dp-body">${first?'<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
-:`<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story||t.last?t.what:`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1]||t.again}`)}
-${t.places.length>1?`<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r=>`<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id===t.at}">${r.name}</button>`).join('')}</div>`:''}
-${t.solace?'<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>':''}
-${t.back?'<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>':''}
-${t.rule?`<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>`:''}
-${mood?`${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>`:''}
-${t.pair?`${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g,i)=>`<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${i===t.two}"><div class="dp-pic dp-room">${g.face?`<img src="${g.face}" alt="">`:''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>`:''}
-${pack?pack.html:''}
-${t.carry?`<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>`:''}
-${t.book?`<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more?plain('read','Go to the library'):''}</div>`:''}
-${helps.length?`<p class="dp-helps"><b>Your practice helps</b>${helps.map(t=>`<span>${esc(t)}</span>`).join('')}</p>`:''}</div>
-${foot(go('down',first?'Send Timmy down':'Go down'),plain('toPrac',first?'Look around first':'Back to the practice'))}`,'Tonight');
-if(pack)pack.wire(p,onTap);each(p,'at',onPlace);each(p,'pair',i=>{onPair(+i);p.querySelectorAll('[data-pair]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pair===i));});page.$('down').onclick=onGo;page.$('toPrac').onclick=onBack;if(page.$('read'))page.$('read').onclick=onRead;
+function tonight(page,save,t,{onGo,onBack}){
+const first=t.night===1;
+page.sheet(`<div class="dp-body">${first?'<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.'):`<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story||t.last?t.what:`Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1]||t.again}`)}</div>
+${foot(go('down',first?'Send Timmy down':'Light the lamp and go'),plain('toPrac',first?'Look around first':'Back to the practice'))}`,'Tonight');
+page.$('down').onclick=onGo;page.$('toPrac').onclick=onBack;
 }
 function resume(page,night,number,given,{onCarry,onEnd,onBack}){
 const s=night.fight,on=s&&s.foes.filter(f=>!f.down).map(f=>esc(f.name)),left=night.path.stops.length - 1 - night.at;
@@ -2894,12 +2942,12 @@ const CAR=' The cable car goes there first, once a night. What it goes over come
 const BEND=['Round the bend','You can’t see from here what it is.'],RIPPLES=' Ripples! There’s a side canal here.';
 let looked='';
 function map(page,n,{text,gave,art,sky,trail,W,sound,again,onGo,onPolish,onTrim,onStalls}){
-const stops=n.path.stops.map(st=>st[0]),next=n.at + 1,H=stops.length,car=nights.cable(n)?next + 1:-1,tale=n.story===1||n.story===2,end=GERM.byRegion(n.region,tale?'tough':'boss')[0];let at=next;
+const stops=n.path.stops.map(st=>st[0]),next=n.at + 1,H=stops.length,car=nights.cable(n)?next + 1:-1,end=nights.last(n);let at=next;
 const bent=(s,i)=>n.region==='canals'&&i>next + 1&&s.kind!=='boss',known=(s,i)=>bent(s,i)?BEND:s.kind==='boss'?[GERM.GERMS[end].name,STOPS.boss[1]]:STOPS[s.kind];
 const stop=(s,i)=>`<button type="button" class="dp-stop ${i===next?'dp-can':i===car?'dp-car':i<next?'dp-been':''}" data-stop="${i}" aria-label="${esc(known(s,i)[0])}, stop ${i + 1} of ${H}${i===next?', next':i===car?', by cable car':i<next?', done':''}${s.bleeding?', bleeding':''}${s.side?', ripples by it':''}" aria-pressed="false"></button>`;
 const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at<0?'The way down':next===H - 1?'The last stop':'Further down'}</h2>${sky?`<p class="dp-sky">${esc(sky)}</p>`:''}${gave||''}${lesson(text)}<div class="dp-map" style="--high:${trail?trail.high(H):H*56}">${art?`<img src="${art}" alt="">`:''}${stops.map(stop).join('')}</div></div>
 <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere','Go')}${onPolish?plain('freePol','Polish an instrument, on the house'):''}${onTrim?plain('trim','Leave one at home with Theo'):''}${onStalls?plain('stalls','Try a stall'):''}</div>`,'The way down');if(onStalls)page.$('stalls').onclick=onStalls;if(onTrim)page.$('trim').onclick=onTrim;if(onPolish)page.$('freePol').onclick=onPolish;
-const is=[n.region,H,n.at,n.bag[0].u,n.asked,n.path.stops.flat().map(s=>s.kind)].join(),way=trail&&trail.trail(p.querySelector('.dp-map'),n,{W,sound,again,bent,boss:end,tough:GERM.byRegion(n.region,'tough')[0],small:GERM.byRegion(n.region,'small')[0],fresh:looked!==is});looked=is;
+const is=[n.region,H,n.at,n.bag[0].u,n.asked,n.path.stops.flat().map(s=>s.kind)].join(),way=trail&&trail.trail(p.querySelector('.dp-map'),n,{W,sound,again,bent,boss:end,tough:i=>nights.tough(n,i),small:GERM.byRegion(n.region,'small')[0],fresh:looked!==is});looked=is;
 (way?way.spots:stops.map((s,i)=>[50,(i + .5)/ H*100,20,60 / H])).forEach(([x,y,w,h],i)=>{const b=p.querySelector(`[data-stop="${i}"]`);b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;if(!way)b.innerHTML=bent(stops[i],i)?'?':pic(stops[i].kind);});
 function show(i){
 const s=stops[i],[name,says]=known(s,i),b=page.$('goThere');at=i;p.querySelectorAll('.dp-stop').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.stop===i));
@@ -2942,7 +2990,7 @@ row({at:'data-sell',art:'lunchbox',name:'Take one off my hands',text:s.gone?'Don
 each(p,'buy',k=>onBuy(+k));p.querySelector('[data-sell]').onclick=onSell;page.$('leaveShop').onclick=onLeave;
 }
 function encounter(page,n,{onMeet,onLeave}){
-const s=scene(n.meeting.scene),p=page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id,k)=>{const t={...TRADES[id],...s.as[id]},can=nights.fair(n,id);return row({at:`data-meet="${k}"`,art:t.pic,name:t.name,text:t.text +(!can?' You can’t spare that right now.':id==='rest'&&n.hp>=n.max?' Timmy’s at full health already.':''),cls:can?'':'dp-poor',off:!can});}))}</div>${foot(plain('walkOn','Wave and walk on'))}`,'Someone to meet');
+const s=scene(n.meeting.scene),p=page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id,k)=>{const t={...TRADES[id],...s.as[id]},can=nights.fair(n,id),c=t.cost||{},why=can?'':c.money>nights.money(n)?`You have $${nights.money(n)} tonight: $${c.money - nights.money(n)} short.`:c.health>=n.hp?`Timmy has ${n.hp} health, and it costs ${c.health}.`:'Every instrument is as good as it gets.';return row({at:`data-meet="${k}"`,art:t.pic,name:t.name,text:t.text +(can&&id==='rest'&&n.hp>=n.max?' Timmy’s at full health already.':''),note:why?`<span class="dp-shut">${esc(why)}</span>`:'',side:c.money?price(c.money):'',cls:can?'':'dp-poor dp-locked',off:!can});}))}</div>${foot(plain('walkOn','Wave and walk on'))}`,'Someone to meet');
 each(p,'meet',k=>onMeet(+k));page.$('walkOn').onclick=onLeave;
 }
 const MOOD=kind=>/glad|laugh/.test(kind)?2:/worried|sorry|sad/.test(kind)?4:0;
@@ -2957,19 +3005,10 @@ if(who&&!still)for(let i=1,k=Math.min(16,4 + words.length / 9);i<=k;i++)setTimeo
 }
 page.$('more').onclick=next;page.$('skipTalk').onclick=onDone;next();page.layout();
 }
-function pay(page,sound,{e,n,missed,to,at,still,onDone,onKeep}){
-const cues=missed.filter(q=>q.cue).slice(0,6),more=[];
-if(e.tool)more.push(row({at:'data-found',art:e.tool,name:DEF[e.tool][0].name,text:`${say(e.tool)} It can turn up from tomorrow night.`,side:'<div class="dp-rare">New</div>',cls:'dp-show',off:true}));
-for(const k of e.kept||[])more.push(`<div class="dp-big dp-show"><div class="dp-pic">${e.pic?e.pic(k):''}</div><div><b>${esc(THINGS[k].name)}</b><span>To keep. It’s up in your practice, and you can move it anywhere.</span></div><div class="dp-rare">Yours</div></div>`);
-const friends=e.friends.map(id=>GERM.of(id).name),story=e.story===3?`${at.where} is clear. ${at.clear}`:e.story?`${at.where}: ${e.story} of 3 paths clear.`:'';
-const keep=e.won&&n.offer||[],p=page.sheet(`<div class="dp-body"><h2>${e.won?at.better||'The gums feel better':'Timmy needs a nap'}</h2>${lead(e.won?`${n.right} of ${count(n.asked,'question')} right, and home with ${n.hp} health.${story?' ' + story:''}`:`${n.right} of ${count(n.asked,'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
-<div class="dp-pay">${e.pay.lines.map(l=>`<div><span>${esc(l[0])}</span><span>${l[1]<0?'−':''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
-${friends.length?`<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>`:''}${e.grew||''}${more.length?list(more):''}
-${keep.length?`<h3 id="dp-keepH">${keep.length>1?'Keep one charm for the next night':'Kept for the next night'}</h3><div class="dp-cards3" role="group" aria-labelledby="dp-keepH">${keep.map((id,i)=>row({at:`data-keep="${id}"`,art:id,name:CHARMS[id].name,text:CHARMS[id].text,more:`aria-pressed="${!i}"`})).join('')}</div>`:''}
-${cues.length?`<div class="dp-miss"><b>Worth remembering</b>${cues.map(q=>`<p>${esc(q.cue)}</p>`).join('')}</div>`:''}</div>${foot(go('on',esc(to)))}`,e.won?'Pocket cleared':'The end of the night');
-page.$('on').onclick=onDone;each(p,'keep',id=>{onKeep(id);p.querySelectorAll('[data-keep]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.keep===id));});
-const el=page.$('sum');let k=still?15:0;sound.play('pay');
-(function tick(){if(!el.isConnected)return;const f=Math.min(1,++k / 16);el.textContent='$' + Math.round(e.pay.total*f);if(k % 2)sound.play('coin',k >> 1);if(f<1)setTimeout(tick,45);})();
+function pay(page,sound,{e,n,to,at,onDone}){
+page.sheet(`<div class="dp-body"><h2>${e.won?at.better||'The gums feel better':'Timmy needs a nap'}</h2>${lead(`${n.right} of ${count(n.asked,'question')} right.${e.won?` Home with ${n.hp} health.`:' You keep everything your answers earned.'}`)}
+<div class="dp-pay">${e.pay.lines.map(l=>`<div><span>${esc(l[0])}</span><span>${l[1]<0?'−':''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum">$${e.pay.total}</span></div></div></div>${foot(go('on',esc(to)))}`,e.won?'Pocket cleared':'The end of the night');
+page.$('on').onclick=onDone;sound.play('pay');
 }
 function about(f,sees){
 const g=GERM.of(f.id),habit=g.habit||GERM.of(g.of).habit,moves=f.moves||g.moves;
@@ -2983,7 +3022,7 @@ const sofa=wait.length?list(wait.map(g=>someone({at:`data-call="${esc(g.id)}" ${
 const p=page.sheet(`<div class="dp-body">${on?`<h2>In the chair</h2>${list([someone({at:'data-carry',g:on,text:on.text,cls:'dp-built'})])}`:''}${on&&!wait.length?'':`<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper','Read The Harbor Molar')}</div></div>${foot(plain('toPrac','Back to the practice'))}`,'The waiting room');
 each(p,'call',onCall);if(on)p.querySelector('[data-carry]').onclick=onCarry;if(page.$('another'))page.$('another').onclick=onMore;page.$('paper').onclick=onPaper;page.$('toPrac').onclick=onBack;
 }
-module.exports={tonight,resume,talk,map,pick,charm,choose,camp,peddler,encounter,pay,about,waiting,foot,plain,lesson,twice,each,lead,list,price};
+module.exports={go,tonight,resume,talk,map,pick,charm,choose,camp,peddler,encounter,pay,about,waiting,foot,plain,lesson,twice,each,lead,list,price};
 });
 def("learn/notes.js",function(module,require){
 'use strict';
@@ -3404,35 +3443,14 @@ box.keep();if(n===null||sent===box.rev||going||busy()||ahead()||!fits())return;a
 beacon('put_game_save',{p_visitor:who(),p_save:packed(box.data),p_n:n});n=null;
 }
 async function rewards(page){
-const pay=page.el.querySelector('.dp-pay');
-if(going)await going;
-if(!shut&&!busy()&&await flush())window.shBoardsRewards?.(pay);
+const find=s=>page.el.querySelector(s),sheet=find('.dp-pay')?.closest('.dp-sheet');
+if(going)await going;if(shut||busy()||!await flush())return;
+for(let i=0;i<40&&find('.dp-lit1,.dp-fly');i++)await new Promise(r=>setTimeout(r,200));
+window.shBoardsRewards?.(sheet?.querySelector('.dp-hold1:not([hidden])>*')||sheet?.querySelector('.dp-pay'));
 }
 return{start:flush,soon,back,leave,rewards,close(){leave();shut=true;if(timer)stop(timer);timer=null;}};
 }
 module.exports={GIFT,text,size,packed,KEY,V,MOST,fresh,read,parse,merge,money,open,sync};
-});
-def("data/patients.js",function(module,require){
-'use strict';
-module.exports={
-gumwood:{who:'marlo',name:'Marlo',what:'Marlo keeps the lighthouse, and has a deep pocket in Gumwood.',clear:'Flowers are coming up all the way down.',again:'The Red Complex has grown back. It does that.',
-nights:['The upper path tonight. Old Calculus sits at the end of it, bigger than he should be.','Deeper down tonight. Old Calculus grew back, and he remembers you.','All the way to the bottom tonight, where the Red Complex lives: three of them, on one raft.']},
-enamel:{who:'dot',name:'Dot',what:'Dot bakes for the whole town, and has a sore tooth in Enamel Heights.',clear:'It’s snowing, and it’s only snow.',better:'That tooth feels better',rule:['Acid snow','At the end of your turn it melts 2 of your Block. A Set Sealant keeps it off.'],again:'The Cavity has opened up again. Someone’s been at the cookies.',
-nights:['The snow up there fizzes tonight. White Spot is out in it, and hitting him hardly helps. Your Block does.','Down past the mine tonight. White Spot is back, a little less there than before.','Into the mine tonight, where the Cavity is. It gets deeper as you go. Anything you Set in it plugs it.']},
-canals:{who:'juno',name:'Captain Juno',what:'Juno runs the ferry on no sleep, and has a sore tooth in the Canals.',clear:'The water’s gone clear. You can see right to the bottom.',better:'That tooth’s gone quiet',rule:['Hidden canal','One stop on the way down has a side canal. Look for ripples: there’s money or a charm in it.'],pic:'captain',again:'The Old Lodger has moved back in. He says he never left.',
-nights:['Wisps on the water tonight, and they zap whatever touches them. Numb ones don’t. The Fourth Canal is at the end, and it hides.','Behind the wall tonight. The Fourth Canal has hidden itself again. Two kinds of instrument in one turn will find it.','Right to the end tonight, where the Old Lodger lives. He comes back, so have more than one way to hit him.']},
-bridgeworks:{who:'gus',name:'Gus',what:'Gus fixes the town’s clocks, and wakes up tired with a sore jaw at the Bridgeworks.',clear:'The lamps are lit all along the wharf, and nothing’s rattling.',better:'That jaw’s had a rest',rule:['Cable car','Once a night, ride it over the next stop to the one after. What you rode over comes after that.'],again:'Bruxa has started up again. She’d be mortified if she knew.',
-nights:['Something’s loose at the Bridgeworks tonight. The Dentures are at the end, and they’ll take your leftover Block and wear it.','Up along the towers tonight. The Dentures are back in, and they’ve been practicing.','Down to the wharf’s end tonight, where Bruxa grinds in her sleep. Wake her gently: Numb and Block calm her faster than hitting.']},
-papilla:{who:'fern',name:'Fern',what:'Fern grows impossible plants, and has something at Papilla Meadows that she didn’t plant.',clear:'The meadow’s up to your knees in flowers, and it’s humming.',better:'That’s the weeding done',rule:['The mushroom','It opens every third turn. A red cap heals you, a purple one doses every germ, a blue one Blocks.'],again:'Old Shaggy is muddy again. He says it was an accident.',
-nights:['White coats in the grass tonight. Many small hits wipe them off. The Crater’s at the end, and it mostly hurts itself.','Through the houses tonight, and there are webs up. A Scaling cuts them. The Crater’s back, and it’s sorry.','Right across the meadow tonight, to Old Shaggy. Everyone runs from him. Bring something that scrapes.']},
-echo:{who:'quill',name:'Professor Quill',what:'Quill does the late show on the radio, and has an ache in Echo Caverns.',clear:'There’s a light on in every window, and somebody’s practicing the organ.',better:'That’s the ache gone',rule:['The dark','Each right answer in a row lights more of it, and more of what a germ will do. A wrong one puts the lights out.'],again:'Old Wisdom has nodded off across the way again. He says he was here first.',
-nights:['Dark tonight. Get a few right in a row to see what’s coming. The Nerve’s at the end. When it glows, don’t touch it.','Between the churches tonight. The Nerve’s back, and it’s been told about you. It glows every third turn.','Right to the back tonight, where Old Wisdom’s lying on his side. He comes out in four pieces, one at a time.']},
-redline:{who:'nell',name:'Nell',what:'Nell runs the night train, keeps her pills in a tackle box, and has gums that won’t stop growing.',clear:'Every lamp down the line is green, and the train’s running on time.',better:'That’s settled right down',rule:['The train','It stops at a station every third turn. You get 1 more energy, and each germ hits 1 harder.'],again:'The Storm’s off down the line again with nobody driving. The schedule has taken it badly.',
-nights:['All aboard. The Gauge is in the last car. Hits of 16 or more push its needle up, so keep them smaller.','Past Liver Junction tonight. The Gauge is back on board. Watch for Mix-ups: one medicine a turn, or it’s your problem too.','There’s a train on the line tonight with nobody driving. The Storm has three cars. Unhook them, and be quick about it.']},
-fair:{who:'pip',name:'Pip',what:'Pip is seven, wants to be a dentist or a shark, and knows where there’s free candy.',clear:'The music’s going forward, and there’s a line at every stall.',better:'That’s one very brave shark',rule:['The stalls','At each stop there’s one bet, if you want it. The odds are on the sign, and the sign’s true.'],again:'The Ringmaster’s got the hat on again. It’s only for the show.',
-nights:['Every light’s on tonight, and nobody’s there. The Mirror Maze is at the end. A fifth of what you do to it comes back.','Head behind the stalls tonight. The Mirror Maze rearranged itself. Don’t hit it for a turn, and it’s got nothing to give back.','Into the big tent tonight. The Ringmaster has three acts, and you’ve met each of them before, in somebody else’s boss.']},
-finale:{last:1,name:'Dr. Linwood’s',what:'Dr. Abe Linwood. Last seen: eleven years ago. He knows.',again:'Sweet is in the bag.',better:'That’s all of the dust',tune:'linwood',nights:[],rule:['The Dust','Each turn it settles on one of your instruments, and a right answer blows it off. Block and Numb keep it off your hand, and healing clears it. It has no attack, and tonight can’t be lost.']},
-};
 });
 def("rules/tonight.js",function(module,require){
 'use strict';
@@ -3460,7 +3478,7 @@ peddler:n=>isObj(n.shop)&&Number.isFinite(n.shop.remove)&&Array.isArray(n.shop.g
 encounter:n=>isObj(n.meeting)&&Array.isArray(n.meeting.from)&&n.meeting.from.length>0&&n.meeting.from.every(id=>own(TRADES,id))&&(!SCENES[n.region]||[undefined,scene(n.meeting.scene).id].includes(n.meeting.scene))&&(!n.meeting.asked||own(TRADES,n.meeting.asked))&&(!n.meeting.owes||isObj(n.meeting.owes)),
 };
 function nightOk(n){
-n.staff=n.staff||[];n.trim=n.trim||0;if(n.fight){n.fight.staff=n.fight.staff||[];if(isObj(n.fight.f)){n.fight.f.set=n.fight.f.set||0;n.fight.f.lost=n.fight.f.lost||0;}}
+n.staff=n.staff||[];n.trim=n.trim||0;n.tough=n.tough||0;if(n.fight){n.fight.staff=n.fight.staff||[];if(isObj(n.fight.f)){n.fight.f.set=n.fight.f.set||0;n.fight.f.lost=n.fight.f.lost||0;}}
 for(const x of[n,n.fight])if(x&&x.helper&&!(isObj(x.helper)&&own(GERMS,x.helper.id)&&GERMS[x.helper.id].help&&whole(x.helper.nights,0,1e6)))x.helper=null;
 if(!like(NIGHT,n)||!own(STAGE,n.stage)||!(n.hp>0&&n.hp<=n.max)||!own(KITS,n.kit)||(n.mood!==null&&!own(MOODS,n.mood))||!own(PATIENTS,n.region))return false;
 if(!whole(n.teach,0,99)||!whole(n.story,0,3)||!whole(n.depth,0,12)||!n.bag.length||!n.bag.every(held)||!n.charms.every(c=>own(CHARMS,c)))return false;
@@ -3522,11 +3540,12 @@ const unitsOf=id=>{if(id==='finale')return REGIONS.flatMap(r=>r.units);const r=R
 const ACTS=[['gumwood'],['enamel','canals'],['bridgeworks','papilla','echo'],['redline'],['fair']];
 const AFTER={echo:['bridgeworks','papilla']};
 const opened=far=>{const now=ACTS.findIndex(a=>a.some(r=>far(r)<3));return ACTS.flatMap((a,i)=>a.filter(r=>now<0||far(r)>0||i<=now&&(AFTER[r]||[]).every(x=>far(x)>2)));};
+const closing=far=>{const open=opened(far),now=ACTS.findIndex(a=>a.some(r=>far(r)<3));return now<0?[]:ACTS.slice(now,now + 2).flatMap((a,i)=>a.filter(r=>!open.includes(r)).map(id=>({id,after:i?ACTS[now].filter(r=>far(r)<3):AFTER[id].filter(r=>far(r)<3)})));};
 function gaps(units){
 const n={};REGIONS.forEach(r=>r.units.forEach(u=>{n[u]=(n[u]||0)+ 1;}));
 return{homeless:units.filter(u=>!n[u]),twice:Object.keys(n).filter(u=>n[u]>1)};
 }
-module.exports={REGIONS,ACTS,AFTER,opened,unitsOf,gaps};
+module.exports={REGIONS,ACTS,AFTER,opened,closing,unitsOf,gaps};
 });
 def("rules/friends.js",function(module,require){
 'use strict';
@@ -3630,7 +3649,7 @@ const world=require("world/index.js"),player=require("sound/later.js"),openPage=
 const days=require("day.js"),casesOf=require("learn/cases.js"),sheet=require("ui/question.js"),hands=require("ui/hand.js"),screens=require("ui/screens.js"),notes=require("learn/notes.js"),{day:byDay}=require("data/day-rooms.js"),NIGHT=require("data/night-rooms.js"),chatting=require("chat.js"),talking=require("rules/talk.js"),placed=require("rules/place.js"),{person}=require("data/people.js"),STAFF=require("data/staff.js"),looking=require("ui/around.js"),placing=require("ui/things.js"),{icon,apple}=require("ui/kit.js");
 const rules=require("rules/fight.js"),memory=require("rules/memory.js"),nights=require("rules/night.js"),queue=require("learn/queue.js"),bankOf=require("learn/bank.js"),saves=require("save.js"),tonight=require("rules/tonight.js"),finis=require("rules/finale.js"),friends=require("rules/friends.js"),server=require("server.js");
 const{heard,tint}=require("data/seasons.js");
-const{DEF}=require("data/instruments.js"),{LESSONS,taught,FOUND}=require("data/lessons.js"),GERM=require("data/germs.js"),MOODS=require("data/moods.js"),ROOMS=require("data/rooms.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{REGIONS,opened,unitsOf,gaps}=require("data/regions.js"),{scene:sceneOf}=require("data/scenes.js"),PATIENTS=require("data/patients.js"),PLACES=require("world/places.js");
+const{DEF}=require("data/instruments.js"),{LESSONS,taught,FOUND}=require("data/lessons.js"),GERM=require("data/germs.js"),MOODS=require("data/moods.js"),ROOMS=require("data/rooms.js"),THINGS=require("data/things.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{REGIONS,opened,closing,unitsOf,gaps}=require("data/regions.js"),{scene:sceneOf}=require("data/scenes.js"),PATIENTS=require("data/patients.js"),PLACES=require("world/places.js");
 const rewards=require("night-rewards.js");
 const ID='deep-pocket',LAST='finale',QUIET=['path','pick','charm','camp','peddler','encounter'];
 module.exports=function open(root,engine,url){
@@ -3654,8 +3673,8 @@ catch(e){$('simple').checked=!$('simple').checked;page.say('Could not save graph
 const hears=()=>save.sound;
 const outside=()=>W&&W.sky?{...heard(W.sky),color:tint(W.sky)}:{};
 let R='gumwood',picked=null;const TALE=()=>'story:' + R,FLOWERS=()=>'flowers:' + R,TURN=()=>'heard:' + R,who1=()=>PATIENTS[R],NAME=()=>(REGIONS.find(r=>r.id===R)||who1()).name,told=(k,when,r=R)=>`told:${r}:${k}:${when}`,far=r=>save.far('story:' + r);
-const places=()=>opened(far);let gone=false,fed=false,shy=false;
-function where(){const l=places(),left=((save.tonight||{}).night||{}).region;R=Object.hasOwn(PATIENTS,left||'')?left:!gone&&finis.night(save)?LAST:l.includes(picked)?picked:l.find(r=>far(r)% 3)||l.find(r=>!far(r))||l[save.fights % l.length];}
+const places=()=>opened(far),due=()=>{const l=places();return l.find(r=>far(r)% 3)||l.find(r=>!far(r));};let gone=false,fed=false,shy=false;
+function where(){const l=places(),left=((save.tonight||{}).night||{}).region;R=Object.hasOwn(PATIENTS,left||'')?left:!gone&&finis.night(save)?LAST:l.includes(picked)?picked:due()||l[save.fights % l.length];}
 const script=async(r=R)=>{if(!PLACES[r])await engine.loadScript(url(r + '.js'));},fetched=async(r=R)=>{await script(r);await W.region(r);};
 const tune=()=>who1().tune||R,below=()=>{sound.grown(save.far(TALE()));sound.air(tune());sound.song(tune(),save.far(TURN()));};
 function radio(id){if(!sets||!sound.here)return;const all=Object.keys(sets).filter(k=>{const s=sets[k];return[...s.things,s.paper,s.floor].every(t=>save.goods[t[0]]);}).map(k=>'radio_' + k),now=id&&all.find(k=>!tunes.includes(k));tunes=all;sound.radio(all,now);if(now)page.shout('A new tune on the radio!','gold');}
@@ -3682,7 +3701,7 @@ if(n.won){
 save.won();if(R===LAST)finis.mark(save,'last',Date.now());if(n.story)save.mark(TALE(),n.story);e.tool=FOUND.find(id=>!save.has('tool:' + id))||null;if(e.tool)save.mark('tool:' + e.tool);
 const A=engine.state.arcade;if(A&&A.best){A.best[ID]=Math.max(A.best[ID]||0,save.wins);engine.save();}
 }else save.setSolace(true);if(n.won&&n.offer)save.setCarry(n.offer[0]);
-if(n.flowers)save.mark(FLOWERS(),save.far(FLOWERS())+ n.flowers);n.friends.forEach(id=>save.mark('friend:' + id,save.far('friend:' + id)+ 1));const again=!!(n.won&&eve&&!eve.won&&eve.r===R&&eve.who===who),run=memory.slept(save,n,{again,eve,season:W.sky&&W.sky.s.name,hour:W.sky?W.sky.hour:12,now:at});save.setEve({won:!!n.won,run,who,friends:n.friends.slice(0,3),bloom:!!n.flowers,again,r:R,pal:n.helper?n.helper.id:undefined,late:W.sky&&W.sky.hour<5?1:undefined,boss:R!==LAST&&!n.story&&n.path.stops[n.at][n.way].kind==='boss'?1:undefined});e.kept=placed.kept(save).filter(k=>!had.includes(k));if(more2())e.grew=more2().packing.grew(W,n,was,nightsWith(),deep)+ goals.night(n,Q.asked,missed.map(q=>q.id));
+if(n.flowers)save.mark(FLOWERS(),save.far(FLOWERS())+ n.flowers);n.friends.forEach(id=>save.mark('friend:' + id,save.far('friend:' + id)+ 1));const again=!!(n.won&&eve&&!eve.won&&eve.r===R&&eve.who===who),run=memory.slept(save,n,{again,eve,season:W.sky&&W.sky.s.name,hour:W.sky?W.sky.hour:12,now:at});save.setEve({won:!!n.won,run,who,friends:n.friends.slice(0,3),bloom:!!n.flowers,again,r:R,pal:n.helper?n.helper.id:undefined,late:W.sky&&W.sky.hour<5?1:undefined,boss:R!==LAST&&!n.story&&n.path.stops[n.at][n.way].kind==='boss'?1:undefined});e.kept=placed.kept(save).filter(k=>!had.includes(k));if(more2()){const up=goals.pinned();const got=goals.night(n,Q.asked,missed.map(q=>q.id));e.grew=[...more2().packing.grew(W,n,was,nightsWith(),deep),...got];e.more=got.more;e.jobs=goals.pinned().filter(j=>j.what!=='day').map(j=>[j,(up.find(u=>u.id===j.id)||j).n]);}
 e.pic=k=>things.pic(k);e.bonus=finishNight();sync.soon();
 }
 const lesson=id=>{if(!taught(n?n.teach:number,id)||save.has('seen:' + id))return '';save.mark('seen:' + id);return LESSONS[id].text;};
@@ -3759,7 +3778,8 @@ if(scene.own)return scene.own.hello();const i=S.foes.findIndex(f=>!f.down&&!save
 await page.bubble(()=>W.foePos(4.1,i),GERM.of(f.id).hello,1700);W.aim(scene.show.at);
 }
 const WHO={camp:()=>'camp',peddler:()=>'snail',encounter:()=>sceneOf(n.meeting.scene).sprite};
-let passed={};function ripples(){if(passed.n===n&&passed.stops!==n.stops){const s=n.path.stops[n.at][n.way],charm=n.side||n.stage==='charm'&&n.offer.length===1;if(s.side){page.shout('A side canal!','gold');page.popup(W.timPos(3),charm?'There’s a charm in it':'There’s $40 in it','note');sound.play('ripple');}}passed={n,stops:n.stops};}
+const coins=()=>[2,4,5,7].forEach((k,i)=>sound.play('coin',k,i*.09));
+let passed={};function ripples(){if(passed.n===n&&passed.stops!==n.stops){const s=n.path.stops[n.at][n.way],charm=n.side||n.stage==='charm'&&n.offer.length===1;if(s.side){page.shout('A side canal!','gold');page.popup(W.timPos(3),charm?'There’s a charm in it':'+$40',charm?'note':'cash');sound.play('ripple');if(!charm)coins();}}passed={n,stops:n.stops};}
 const rode=()=>{W.car();page.shout('Up and over!','gold');sound.play('cablecar');};
 async function stop({back,came}={}){
 if(closed)return;now=null;page.quiet();ripples();if(came&&n.at===2&&n.story&&!save.has('view:' + R + n.story)){await postcard();if(closed)return;}const deep=came&&n.depth>6&&WHO[n.stage]&&R!==LAST&&!save.has('q:' + R);if(deep){await quiet();if(closed)return;}if(n.stage==='over')return weekly?endWeek():ending();sound.place(n.stage);if(n.stage==='fight')return fight(back);
@@ -3771,6 +3791,12 @@ save.mark('view:' + R + n.story);setPhase('act');W.postcard(true);page.el.datase
 }
 async function watch(ms){let go;const tap=new Promise(r=>{go=r;});page.el.addEventListener('pointerdown',go);document.addEventListener('keydown',go);await Promise.race([W.wait(ms),tap]);page.el.removeEventListener('pointerdown',go);document.removeEventListener('keydown',go);}
 async function quiet(){save.mark('q:' + R);setPhase('act');const said=await W.quiet(true);if(closed)return;page.el.dataset.quiet=R;page.say(said);await watch(7000);if(closed)return;delete page.el.dataset.quiet;W.quiet(false);}
+const NEXT={camp:'A place to rest',peddler:'The peddler',encounter:'Someone to meet'};
+async function onward(k){
+const go=window.BoardsPocketTrip&&window.BoardsPocketTrip.onward;if(!go||W.calm)return null;const s=n.path.stops[n.at][n.way],id=n.fight&&n.fight.foes[0]?n.fight.foes[0].id:'',G=id&&GERM.of(id),still=(name,f,o)=>{try{return W.still(name,f,{...o,canvas:true,tag:'on' +(o&&o.map||'')});}catch(e){return null;}},r=W.sprite('timA'),foe=G?foes(id,s.kind):null;
+const T1=go(page.el,url,{id:R,name:NAME(),say:G?s.kind==='boss'?`${G.name}, at the bottom`:G.name +(n.fight.foes.length>1?', and not alone':''):NEXT[s.kind]||'Further down',at:n.at,of:n.path.stops.length,run:r?[9,10,11,12,13,14].map(f=>still('timA',f)):[],foot:r?r.f[9].slice(4):[0,0],foe,car:!!k,pace:W.pace});page.say(`Walking on through ${NAME()}.`);await T1.walked;return T1;
+function foes(id,kind){const L=W.look(id),big=kind!=='germ',f=still(big?L.sheet||'gerS':L.small||'baby',0,{map:L.map});if(!f)return null;const c=document.createElement('canvas'),q=c.getContext('2d');c.width=f.width;c.height=f.height;q.drawImage(f,0,0);q.globalCompositeOperation='source-atop';q.globalAlpha=.5;q.fillStyle='#0a0720';q.fillRect(0,0,c.width,c.height);return c;}
+}
 function did(name='tap',i){sound.play(name,i);settle();if(n.flowers&&!['fight','camp','peddler','encounter'].includes(n.stage)){W.bloom();sound.play('bloom',0,.15);}}
 const again=()=>STAGE[n.stage]();
 async function off(){setPhase('act');$('panel').hidden=true;page.layout();await W.goOn();}
@@ -3791,7 +3817,7 @@ path(){
 if(R===LAST)return straight();
 if(!more2()&&!plain){const night=n,on=()=>{if(!closed&&phase==='path'&&n===night)again();};plain=true;page.fetching(more()).then(on,on);return;}
 now=screens.map(page,n,{gave,trail:more2()&&more2().trail,sky:more2()?more2().packing.tonight(n):n.mood?MOODS[n.mood].name:'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path')||(n.path.stops.flat().some(s=>s.kind==='tough')?lesson('tough'):''),W,sound,again,
-onGo:async(k,walk)=>{if(phase!=='path')return;now=gave=null;const way=walk();nights.go(n,k);did();if(k)rode();await Promise.all([way,k?null:W.goOn()]);if(closed)return;setPhase('act');$('panel').hidden=true;page.layout();stop({came:true});},
+onGo:async(k,walk)=>{if(phase!=='path')return;now=gave=null;const way=walk();nights.go(n,k);did();if(k)rode();await Promise.all([way,k?null:W.goOn(1310)]);if(closed)return;setPhase('act');$('panel').hidden=true;page.layout();const walk1=await onward(k);if(closed)return;stop({came:true});if(walk1)walk1.open();},
 onPolish:polishes()?()=>{if(phase!=='path')return;sound.play('tap');polish1('Back to the path',again);}:null,
 onTrim:trims()?()=>{if(phase!=='path')return;sound.play('tap');trim1('Back to the path',again);}:null,
 onStalls:R==='fair'&&n.betAt!==n.at&&nights.money(n)>=10?()=>{now=null;window.BoardsPocket_fair.stalls({page,n,sound,phase:()=>phase,did,again});}:null});if(more2()&&chat.words)more2().lamp($('panel'),k=>save.has(k),chat.words.lamps,new Date().getDay());},
@@ -3813,7 +3839,7 @@ onSell:()=>{sound.play('tap');screens.choose(page,n,{title:'Take which one?',lin
 onLeave:()=>{if(phase!=='peddler')return;nights.leave(n);did();next();}});
 },
 encounter(){
-const m=n.meeting,done=async(before,k,c)=>{did('card');if(n.meeting&&(n.meeting.owes||n.meeting.asked))return again();if(!weekly)memory.chose(save,met,k,Date.now());gave=more2()&&more2().gave(n,k,n.hp - before,c,(t,how)=>page.popup(W.timPos(2.2),t,how));sound.play(n.hp>before?'heal':k==='tip'?'spend':'set');W.got();await bye(k);if(!closed)stop();};met=m.scene;
+const m=n.meeting,done=async(before,k,c)=>{did('card');if(n.meeting&&(n.meeting.owes||n.meeting.asked))return again();if(!weekly)memory.chose(save,met,k,Date.now());gave=more2()&&more2().gave(n,k,n.hp - before,c,(t,how)=>page.popup(W.timPos(2.2),t,how));if(k==='tip')coins();else sound.play(n.hp>before?'heal':'set');W.got();await bye(k);if(!closed)stop();};met=m.scene;
 const walk=async()=>{did();await bye('no');if(!closed)stop();};
 if(m.owes)return screens.choose(page,n,{title:m.owes.remove?'Leave which one?':'Which one?',line:m.owes.remove?m.owes.instrument?'Hand one over, and pick a better one.':'It stays behind for the rest of tonight.':'It stays better for the rest of tonight.',act:m.owes.remove?'Hand it over':'Polish it',better:!m.owes.remove,back:'Never mind',onBack:()=>{if(phase!=='encounter')return;nights.offer(n,null);walk();},onTake:u=>{if(phase!=='encounter')return;const c=n.bag.find(c=>c.u===u);nights.offer(n,u);done(n.hp,m.took,c);}});
 if(m.asked)return riddle();
@@ -3831,7 +3857,7 @@ sheet.tell(page,engine,{q,pick,shown,ok,sure:false,head:ok?'Right!':'Not this ti
 }
 async function ending(){
 $('hud').hidden=$('play').hidden=true;if(R===LAST){await finale('evening');if(closed)return;}sound.song(e.won?'theme':'night');const won=e;
-screens.pay(page,sound,{e,n,missed,at:{where:NAME(),...who1()},onKeep:id=>{sound.play('pick');save.setCarry(id);},to:'Back to your practice',still:W.calm,onDone:async()=>{if(phase!=='end'||e!==won)return;setPhase('act');const t=await ride({home:won,clear:far(R)>2});if(t)await t.covered;if(closed)return;$('panel').hidden=true;if(e.story)await tell(e.story,'after');if(closed)return;home();}});setPhase('end');sync.rewards(page);
+try{await page.fetching(more());}catch(x){}if(closed||e!==won)return;(more2()||screens).pay(page,sound,{W,url,e,n,missed,at:{where:NAME(),...who1()},onKeep:id=>{sound.play('pick');save.setCarry(id);},to:'Back to your practice',still:W.calm,onDone:async()=>{if(phase!=='end'||e!==won)return;setPhase('act');const t=await ride({home:won,clear:far(R)>2});if(t)await t.covered;if(closed)return;$('panel').hidden=true;if(e.story)await tell(e.story,'after');if(closed)return;home();}});setPhase('end');sync.rewards(page);
 const pay=page.el.querySelector('.dp-pay');
 won.bonus.then(r=>{
 const text=rewards.receipt(r);
@@ -3876,7 +3902,7 @@ try{await t.go(script,!first&&fetched);}catch(e){trip=null;t.drop();return lost(
 function plan(){
 const night=save.fights + 1,teach=night>10?0:night,far=save.far(TALE()),last=R===LAST,story=night>1&&far<3&&!last?far + 1:0,pals=memory.friends(save).map(id=>({id,nights:save.far('with:' + id)})),moods=Object.keys(MOODS).filter(k=>k!=='friends'||pals.length);
 const back=memory.returned(save),at=(night*7 + 3)% moods.length,mood=night>1&&!story&&!back&&!last&&taught(teach,'mood')?moods[at]:null,pair=mood&&save.staff.includes('rosa')?[mood,moods[(at + 1 + night %(moods.length - 1))% moods.length]]:null,names=[];
-return{night,teach,story,at:R,where:NAME(),...who1(),places:last?[]:places().map(id=>({id,name:REGIONS.find(r=>r.id===id).name})),mood,pair:pair&&pair.map((mood,i)=>{const p=person([],{seed:`night:${night}:${i}`},names);names.push(p.name);return{mood,name:p.name,p};}),kits:taught(teach,'kit')?Object.keys(KITS).filter(k=>!KITS[k].region||save.far('story:' + KITS[k].region)>2):['student'],pals,was:save.pack,deep:far>2&&!story&&!last&&taught(teach,'depth')?kit=>save.far(`depth:${R}:${kit}`)+ 1:null,back:back&&!last,solace:save.solace&&!last&&taught(teach,'charm'),carry:save.carry&&Object.hasOwn(CHARMS,save.carry)?save.carry:null,book:books(night)};
+return{night,teach,story,at:R,where:NAME(),...who1(),places:last?[]:places().map(id=>({id,name:REGIONS.find(r=>r.id===id).name,far:save.far('story:' + id),next:id===due()})),closed:last?[]:closing(id=>save.far('story:' + id)),mood,pair:pair&&pair.map((mood,i)=>{const p=person([],{seed:`night:${night}:${i}`},names);names.push(p.name);return{mood,name:p.name,p};}),kits:taught(teach,'kit')?Object.keys(KITS).filter(k=>!KITS[k].region||save.far('story:' + KITS[k].region)>2):['student'],pals,was:save.pack,deep:far>2&&!story&&!last&&taught(teach,'depth')?kit=>save.far(`depth:${R}:${kit}`)+ 1:null,back:back&&!last,solace:save.solace&&!last&&taught(teach,'charm'),carry:save.carry&&Object.hasOwn(CHARMS,save.carry)?save.carry:null,book:books(night)};
 }
 const teaching=()=>save.fights>9?0:save.fights + 1;
 const pool=()=>Object.keys(DEF).filter(id=>DEF[id][0].first||save.has('tool:' + id));
@@ -3889,8 +3915,8 @@ const onBack=()=>{if(phase!=='title')return;sound.play('tap');home(true);};
 const was=tonight.unpack(save.tonight);if(!was&&save.tonight)save.night(null);
 if(was)screens.resume(page,was.night,save.fights,was.given,{onCarry:()=>carry(was),onEnd:()=>{save.night(null);sync.soon();sound.play('tap');lobby();},onBack});
 else{
-const t=plan(),some=t.kits.length>1||t.pals.length||t.deep,P=more2();if(packed)t.was=packed.choice();t.two=booked[0]===t.night?booked[1]:0;const pack=P&&some?P.packing.pack(W,t,lesson):null;packed=pack;number=t.teach;t.lessons={mood:t.mood&&(P||!some)?lesson('mood'):''};if(!P&&some)more().then(()=>page.lifted).then(()=>{if(!closed&&phase==='title')lobby();},()=>{});
-if(t.pair)t.pair.forEach(g=>{g.face=day.face(g.p)('calm');});screens.tonight(page,save,t,{pack,onPlace:id=>{if(phase!=='title')return;sound.play('page');picked=id;lobby();page.$('at-' + id).focus();},onTap:()=>sound.play('pick'),onPair:i=>{booked=[t.night,t.two=i];},onGo:()=>begin(t.pair?{...t,mood:t.pair[t.two].mood}:t,pack?pack.choice():{}),onRead:()=>{if(phase!=='title')return;sound.play('tap');library(lobby);},onBack});
+const t=plan(),some=t.kits.length>1||t.pals.length||t.deep,P=more2();if(packed)t.was=packed.choice();t.two=booked[0]===t.night?booked[1]:0;const pack=P&&some?P.packing.pack(W,t,lesson):null;packed=pack;number=t.teach;t.lessons={mood:t.mood&&(P||!some)?lesson('mood'):''};if(!P&&t.night>1)more().then(()=>page.lifted).then(()=>{if(!closed&&phase==='title')lobby();},()=>{});
+if(t.pair)t.pair.forEach(g=>{g.face=day.face(g.p)('calm');});(P&&t.night>1?P:screens).tonight(page,save,t,{pack,W,url,sound,onPlace:id=>{if(phase!=='title')return;sound.play('page');picked=id;lobby();page.$('at-' + id).focus();},onTap:()=>sound.play('pick'),onPair:i=>{booked=[t.night,t.two=i];},onGo:()=>begin(t.pair?{...t,mood:t.pair[t.two].mood}:t,pack?pack.choice():{}),onRead:()=>{if(phase!=='title')return;sound.play('tap');library(lobby);},onBack});
 }
 setPhase('title');
 }

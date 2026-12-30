@@ -156,7 +156,7 @@ function won(kind, charms = [], o = {}) { const n = stop(kind, o, charms); n.hp 
 test('forty charms, sixteen of them rare', () => { eq([keys(CHARMS).length, keys(CHARMS).filter(k => CHARMS[k].rare).length], [40, 16]); ok(Object.values(CHARMS).every(c => c.name && c.text)); eq(keys(CHARM).sort(), keys(CHARMS).sort()); });
 for (const id of keys(CHARM)) test('charm: ' + CHARMS[id].text, CHARM[id]);
 
-/* ---------- the forty germs ---------- */
+/* ---------- the forty-eight germs ---------- */
 const round = (s, right = true) => { const ev = F.endTurn(s); if (!s.over) F.answer(s, right, false); return ev; };
 const GERM = {
   gingi() { const s = germ('gingi'), seen = []; for (let i = 0; i < 4; i++) { seen.push(F.intent(s).id); s.hp = 60; round(s); } eq(seen, ['bite', 'spit', 'harden', 'chomp']); ok(s.foes[0].tartar > 4); },
@@ -198,13 +198,27 @@ const GERM = {
   ticket() { let hit = 0; for (let i = 0; i < 300; i++) { const s = germ('ticket', {}, { seed: i }); s.foes[0].tartar = 0; hit += lost(s, () => use(s, 'scaler')) === 6; } ok(Math.abs(hit / 300 - GERMS.ticket.n) < .12, hit / 300); },
   firsttooth() { const s = germ('firsttooth'); eq(lost(s, () => use(s, 'light')), 7); eq(lost(s, () => use(s, 'light')), 14); },
   mirrormaze() { const s = germ('mirrormaze', { hp: 500 }), a = F.intent(s, 1).dmg; use(s, 'diamond'); use(s, 'diamond'); round(s); ok(F.intent(s).dmg > a); },
+  gumboil() { const s = germ('gumboil', { hp: 500 }), f = s.foes[0], quietly = () => { s.hp = 60; s.block = 999; F.endTurn(s); const hp = s.hp; F.answer(s, true, false); return hp; }; eq([quietly(), f.x.full], [60, 1]); eq([quietly(), f.x.full], [60, 2]); eq([quietly(), f.x.full], [48, 0], 'past any Block'); quietly(); F.wound(s, f, 14, []); eq(f.x.full, 0, 'drained'); eq([quietly(), f.x.full], [60, 0]); },
+  groove() { const s = germ('groove'), f = s.foes[0]; f.tartar = 0; F.endTurn(s); eq(f.tartar, 8); F.answer(s, true, false); f.tartar = 0; s.block = 4; F.endTurn(s); eq(f.tartar, 4); F.answer(s, true, false); f.tartar = 0; s.block = 20; F.endTurn(s); eq(f.tartar, 0); },
+  brokenfile() { const s = germ('brokenfile'); eq([lost(s, () => use(s, 'scaler')), lost(s, () => use(s, 'scaler'))], [3, 6]); const c = germ('brokenfile'); use(c, 'dam'); eq(lost(c, () => use(c, 'scaler')), 6); },
+  highspot() { const s = germ('highspot'), a = F.intent(s, 1).dmg; s.block = 999; round(s); eq(F.intent(s).dmg, a); ok(a > GERMS.highspot.moves[1].dmg); use(s, 'drill'); eq(F.intent(s).dmg, GERMS.highspot.moves[1].dmg); },
+  blister() { const s = germ('blister', { hp: 500 }), f = s.foes[0]; eq([lost(s, () => use(s, 'scaler')), lost(s, () => use(s, 'scaler')), lost(s, () => use(s, 'scaler'))], [0, 0, 6]); const back = []; for (let i = 0; i < 3; i++) { s.hp = 60; round(s); back.push(f.x.full); } eq(back, [0, 0, 12]); },
+  drysocket() { const s = germ('drysocket'); s.block = 999; const hp = s.hp; F.endTurn(s); eq(s.hp, hp - 3); const c = germ('drysocket'); use(c, 'lido'); c.block = 999; const was = c.hp; F.endTurn(c); eq(c.hp, was); },
+  clot() { const s = germ('clot'), f = s.foes[0]; f.tartar = 0; s.energy = 2; F.endTurn(s); eq(f.tartar, 10); F.answer(s, true, false); f.tartar = 0; s.energy = 0; F.endTurn(s); eq(f.tartar, 0); },
+  jawbreaker() { const s = germ('jawbreaker'); eq(lost(s, () => use(s, 'diamond')), 12); eq(lost(s, () => use(s, 'scaler')), 6); },
   ringmaster() { const s = germ('ringmaster'), f = s.foes[0]; f.tartar = 0; s.turn = 5; const a = F.intent(s).dmg; s.turn = 1; ok(a > F.intent(s).dmg); F.wound(s, f, f.max * .4, [], { family: 'scaling' }); f.tartar = 0; eq(lost(s, () => use(s, 'scaler')), 4); F.wound(s, f, f.max * .4, []); s.block = 99; const hp = s.hp; ok(lost(s, () => F.endTurn(s)) >= 6); eq(s.hp, hp - 2); },
 };
-test('forty germs, five a region: three small, one tough, one boss, each whole', () => {
-  eq(keys(GERMS).length, 40); eq(keys(GERM).sort(), keys(GERMS).sort()); for (const r of regions) eq(['small', 'tough', 'boss'].map(k => byRegion(r, k).length), [3, 1, 1], r);
+test('forty-eight germs, six a region: three small, two tough, one boss, each whole', () => {
+  eq(keys(GERMS).length, 48); eq(keys(GERM).sort(), keys(GERMS).sort()); for (const r of regions) eq(['small', 'tough', 'boss'].map(k => byRegion(r, k).length), [3, 2, 1], r);
   for (const [id, g] of Object.entries({ ...GERMS, ...PARTS })) { if (id === 'dust') continue; ok(g.name && g.hp > 0 && g.moves.length >= 2 && g.moves.every(m => m.id && m.name && m.dmg > 0), id); if (PARTS[id]) continue; ok(g.habit, id); if (g.role === 'small') ok(g.help.text && g.help.n.length === 4, id); if (g.role === 'boss') ok(g.extra, id); }
 });
 for (const id of keys(GERM)) test(`germ: ${GERMS[id].name}. ${GERMS[id].habit}`, GERM[id]);
+test('a region’s two tough germs take turns: one ends each of its first two nights, the other is met on the way, and later ones never put the same one twice running', () => {
+  for (const r of regions) {
+    const two = byRegion(r, 'tough'), ends = [1, 2].map(story => { const n = N.create({ region: r, story, seed: 3 }), end = N.last(n), way = n.path.stops.map((_, i) => N.tough(n, i)); ok(way.every(id => id !== end && two.includes(id)), r); eq(N.foes(clone(n), 'boss')[0].id, end); return end; }); eq(ends.slice().sort(), two.slice().sort(), r);
+    const first = new Set(); for (let seed = 1; seed < 40; seed++) { const n = N.create({ region: r, story: 3, seed, mood: 'fullmoon' }), met = n.path.stops.flatMap((st, i) => st[0].kind === 'tough' ? [N.tough(n, i)] : []); first.add(met[0]); ok(met.every((id, i) => !i || id !== met[i - 1]), r); eq(N.last(n), byRegion(r, 'boss')[0]); } eq(first.size, 2, r);
+  }
+});
 test('a helper says so when it does its bit, and only then; and health lost is counted, not what was blocked', () => {
   const h = (id, o) => ready({ helper: { id, nights: 0 }, ...o }), helps = ev => ev.filter(e => e.k === 'help').map(e => e.id); let s = h('trep'); eq(helps(F.endTurn(s)), ['trep']); s.phase = 'play'; eq(helps(F.endTurn(s)), [], 'the first hit only');
   s = h('gingi'); eq(helps(F.endTurn(s)), []); s.phase = 'play'; eq(helps(F.endTurn(s)), ['gingi'], 'every third turn'); s = h('fuso', {}); s.hand = [{ u: 900, id: 'scaler', up: 0 }, { u: 901, id: 'scaler', up: 0 }]; s.energy = 9; eq([helps(F.play(s, 0)), helps(F.play(s, 0))], [['fuso'], []]); s = ready({}); eq(helps(F.endTurn(s)), []);

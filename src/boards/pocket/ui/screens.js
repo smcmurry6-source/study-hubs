@@ -6,7 +6,7 @@ const TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js
 
 const def = c => DEF[c.id][c.up ? 1 : 0];
 /* one thing to tap: its picture, its name and its words. side: a price, or what it costs to play */
-const row = ({ at, art, name, text, side = '', cls = '', off = false, more = '' }) => `<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' : ''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div>${side}</button>`;
+const row = ({ at, art, name, text, note = '', side = '', cls = '', off = false, more = '' }) => `<button type="button" class="dp-big ${cls}" ${at} ${off ? 'disabled' : ''} ${more}><div class="dp-pic">${pic(art)}</div><div><b>${esc(name)}</b><span>${esc(text)}</span>${note}</div>${side}</button>`;
 const energy = n => `<div class="dp-e" role="img" aria-label="costs ${n} energy">${n}</div>`, price = n => `<div class="dp-price">$${n}</div>`;
 const list = rows => `<div class="dp-cards3">${rows.join('')}</div>`, lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '', lead = t => `<p class="dp-lead">${t}</p>`;
 const foot = (...b) => `<div class="dp-foot">${b.join('')}</div>`, go = (id, t, more = '') => `<button type="button" class="dp-go" id="dp-${id}" ${more}>${t}</button>`, plain = (id, t) => `<button type="button" class="dp-plain" id="dp-${id}">${t}</button>`;
@@ -20,24 +20,12 @@ const twice = (b, text, then) => { let at = 0; b.onclick = () => { if (at) { if 
 const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b.onclick = () => f(b.dataset[key]); });
 
 /* ---------- tonight ---------- */
-/* t: tonight as main.js planned it; what its region says about itself is data/patients.js. places: where you can go, once there's more than one; onPlace(which). t.pair: Rosa's two, { name, face, mood }, and t.two, which of them; onPair(which). pack: his kit, who comes along and how deep (ui/pack.js), once there's a choice
-   t: tonight as main.js planned it. t.book: { says, more } from the Library, once it stands; more: there's something left to read */
-function tonight(page, save, t, { pack, onPlace, onTap, onPair, onGo, onBack, onRead }) {
-  const first = t.night === 1, mood = !t.pair && t.mood && MOODS[t.mood], helps = [...save.rooms.filter(r => NIGHT[r]).map(r => ROOMS[r].text[save.levels[r] - 1]), ...save.staff.map(id => `${STAFF[id].name}: ${STAFF[id].text}`)];
-  const p = page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.')
-    : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}
-    ${t.places.length > 1 ? `<div class="dp-sets" role="group" aria-label="Where tonight">${t.places.map(r => `<button type="button" id="dp-at-${r.id}" data-at="${r.id}" aria-pressed="${r.id === t.at}">${r.name}</button>`).join('')}</div>` : ''}
-    ${t.solace ? '<p class="dp-box">Last night was rough. Someone left Timmy a charm.</p>' : ''}
-    ${t.back ? '<p class="dp-box">Good to see you. Somebody swept the paths and left Timmy a charm, and it’s a quiet one tonight.</p>' : ''}
-    ${t.rule ? `<div class="dp-box" id="dp-rule"><b>${t.rule[0]}</b><div>${t.rule[1]}</div></div>` : ''}
-    ${mood ? `${lesson(t.lessons.mood)}<div class="dp-box"><b>Tonight: ${esc(mood.name)}</b><div>${esc(mood.text)}</div></div>` : ''}
-    ${t.pair ? `${lesson(t.lessons.mood)}<h2 class="dp-stem dp-ask" id="dp-pairH">Rosa booked two. Who will you see?</h2><div class="dp-cards3" role="group" aria-labelledby="dp-pairH">${t.pair.map((g, i) => `<button type="button" class="dp-big dp-person" data-pair="${i}" aria-pressed="${i === t.two}"><div class="dp-pic dp-room">${g.face ? `<img src="${g.face}" alt="">` : ''}</div><div><b>${esc(g.name)}</b><em>${esc(MOODS[g.mood].name)}</em><span>${esc(MOODS[g.mood].text)}</span></div></button>`).join('')}</div>` : ''}
-    ${pack ? pack.html : ''}
-    ${t.carry ? `<p class="dp-box"><b>${esc(CHARMS[t.carry].name)}</b> You kept it from last time. ${esc(CHARMS[t.carry].text)}</p>` : ''}
-    ${t.book ? `<div class="dp-box dp-book"><p>${esc(t.book.says)}</p>${t.book.more ? plain('read', 'Go to the library') : ''}</div>` : ''}
-    ${helps.length ? `<p class="dp-helps"><b>Your practice helps</b>${helps.map(t => `<span>${esc(t)}</span>`).join('')}</p>` : ''}</div>
-    ${foot(go('down', first ? 'Send Timmy down' : 'Go down'), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
-  if (pack) pack.wire(p, onTap); each(p, 'at', onPlace); each(p, 'pair', i => { onPair(+i); p.querySelectorAll('[data-pair]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pair === i)); }); page.$('down').onclick = onGo; page.$('toPrac').onclick = onBack; if (page.$('read')) page.$('read').onclick = onRead;
+/* t: tonight as main.js planned it. This is the first night's, with nothing on it to choose, and what's there until the second script brings the whole one (tonight.js) */
+function tonight(page, save, t, { onGo, onBack }) {
+  const first = t.night === 1;
+  page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.') : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}</div>
+    ${foot(go('down', first ? 'Send Timmy down' : 'Light the lamp and go'), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
+  page.$('down').onclick = onGo; page.$('toPrac').onclick = onBack;
 }
 /* a night was left in the middle */
 function resume(page, night, number, given, { onCarry, onEnd, onBack }) {
@@ -63,12 +51,12 @@ const CAR = ' The cable car goes there first, once a night. What it goes over co
 const BEND = ['Round the bend', 'You can’t see from here what it is.'], RIPPLES = ' Ripples! There’s a side canal here.';
 let looked = '';      // the last map there was: each night's first draws itself, and each stop done lights up, once
 function map(page, n, { text, gave, art, sky, trail, W, sound, again, onGo, onPolish, onTrim, onStalls }) {
-  const stops = n.path.stops.map(st => st[0]), next = n.at + 1, H = stops.length, car = nights.cable(n) ? next + 1 : -1, tale = n.story === 1 || n.story === 2, end = GERM.byRegion(n.region, tale ? 'tough' : 'boss')[0]; let at = next;
+  const stops = n.path.stops.map(st => st[0]), next = n.at + 1, H = stops.length, car = nights.cable(n) ? next + 1 : -1, end = nights.last(n); let at = next;
   const bent = (s, i) => n.region === 'canals' && i > next + 1 && s.kind !== 'boss', known = (s, i) => bent(s, i) ? BEND : s.kind === 'boss' ? [GERM.GERMS[end].name, STOPS.boss[1]] : STOPS[s.kind];
   const stop = (s, i) => `<button type="button" class="dp-stop ${i === next ? 'dp-can' : i === car ? 'dp-car' : i < next ? 'dp-been' : ''}" data-stop="${i}" aria-label="${esc(known(s, i)[0])}, stop ${i + 1} of ${H}${i === next ? ', next' : i === car ? ', by cable car' : i < next ? ', done' : ''}${s.bleeding ? ', bleeding' : ''}${s.side ? ', ripples by it' : ''}" aria-pressed="false"></button>`;
   const p = page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at < 0 ? 'The way down' : next === H - 1 ? 'The last stop' : 'Further down'}</h2>${sky ? `<p class="dp-sky">${esc(sky)}</p>` : ''}${gave || ''}${lesson(text)}<div class="dp-map" style="--high:${trail ? trail.high(H) : H * 56}">${art ? `<img src="${art}" alt="">` : ''}${stops.map(stop).join('')}</div></div>
     <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere', 'Go')}${onPolish ? plain('freePol', 'Polish an instrument, on the house') : ''}${onTrim ? plain('trim', 'Leave one at home with Theo') : ''}${onStalls ? plain('stalls', 'Try a stall') : ''}</div>`, 'The way down'); if (onStalls) page.$('stalls').onclick = onStalls; if (onTrim) page.$('trim').onclick = onTrim; if (onPolish) page.$('freePol').onclick = onPolish;
-  const is = [n.region, H, n.at, n.bag[0].u, n.asked, n.path.stops.flat().map(s => s.kind)].join(), way = trail && trail.trail(p.querySelector('.dp-map'), n, { W, sound, again, bent, boss: end, tough: GERM.byRegion(n.region, 'tough')[0], small: GERM.byRegion(n.region, 'small')[0], fresh: looked !== is }); looked = is;
+  const is = [n.region, H, n.at, n.bag[0].u, n.asked, n.path.stops.flat().map(s => s.kind)].join(), way = trail && trail.trail(p.querySelector('.dp-map'), n, { W, sound, again, bent, boss: end, tough: i => nights.tough(n, i), small: GERM.byRegion(n.region, 'small')[0], fresh: looked !== is }); looked = is;
   // without the second script it's a list of small pictures, straight down
   (way ? way.spots : stops.map((s, i) => [50, (i + .5) / H * 100, 20, 60 / H])).forEach(([x, y, w, h], i) => { const b = p.querySelector(`[data-stop="${i}"]`); b.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`; if (!way) b.innerHTML = bent(stops[i], i) ? '?' : pic(stops[i].kind); });
   function show(i) {
@@ -119,7 +107,7 @@ function peddler(page, n, { text, money, onBuy, onSell, onLeave }) {
   each(p, 'buy', k => onBuy(+k)); p.querySelector('[data-sell]').onclick = onSell; page.$('leaveShop').onclick = onLeave;
 }
 function encounter(page, n, { onMeet, onLeave }) {
-  const s = scene(n.meeting.scene), p = page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = { ...TRADES[id], ...s.as[id] }, can = nights.fair(n, id); return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: t.text + (!can ? ' You can’t spare that right now.' : id === 'rest' && n.hp >= n.max ? ' Timmy’s at full health already.' : ''), cls: can ? '' : 'dp-poor', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
+  const s = scene(n.meeting.scene), p = page.sheet(`<div class="dp-body"><h2>${esc(s.name)}</h2>${lead(`${esc(s.says)} ${health(n)}`)}${list(n.meeting.from.map((id, k) => { const t = { ...TRADES[id], ...s.as[id] }, can = nights.fair(n, id), c = t.cost || {}, why = can ? '' : c.money > nights.money(n) ? `You have $${nights.money(n)} tonight: $${c.money - nights.money(n)} short.` : c.health >= n.hp ? `Timmy has ${n.hp} health, and it costs ${c.health}.` : 'Every instrument is as good as it gets.'; return row({ at: `data-meet="${k}"`, art: t.pic, name: t.name, text: t.text + (can && id === 'rest' && n.hp >= n.max ? ' Timmy’s at full health already.' : ''), note: why ? `<span class="dp-shut">${esc(why)}</span>` : '', side: c.money ? price(c.money) : '', cls: can ? '' : 'dp-poor dp-locked', off: !can }); }))}</div>${foot(plain('walkOn', 'Wave and walk on'))}`, 'Someone to meet');
   each(p, 'meet', k => onMeet(+k)); page.$('walkOn').onclick = onLeave;
 }
 
@@ -140,21 +128,11 @@ function talk(page, { name, lines, face, still, onLine, onDone }) {
 }
 
 /* ---------- the end of a night ---------- */
-/* e: how it ended (main.js wrap). missed: the questions missed tonight; their cues are the hub's own */
-/* onKeep(id): which of tonight's charms goes along next time, when there's a Surgery suite to keep it in. The first one does until another is tapped */
-function pay(page, sound, { e, n, missed, to, at, still, onDone, onKeep }) {
-  const cues = missed.filter(q => q.cue).slice(0, 6), more = [];
-  if (e.tool) more.push(row({ at: 'data-found', art: e.tool, name: DEF[e.tool][0].name, text: `${say(e.tool)} It can turn up from tomorrow night.`, side: '<div class="dp-rare">New</div>', cls: 'dp-show', off: true }));
-  for (const k of e.kept || []) more.push(`<div class="dp-big dp-show"><div class="dp-pic">${e.pic ? e.pic(k) : ''}</div><div><b>${esc(THINGS[k].name)}</b><span>To keep. It’s up in your practice, and you can move it anywhere.</span></div><div class="dp-rare">Yours</div></div>`);
-  const friends = e.friends.map(id => GERM.of(id).name), story = e.story === 3 ? `${at.where} is clear. ${at.clear}` : e.story ? `${at.where}: ${e.story} of 3 paths clear.` : '';
-  const keep = e.won && n.offer || [], p = page.sheet(`<div class="dp-body"><h2>${e.won ? at.better || 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(e.won ? `${n.right} of ${count(n.asked, 'question')} right, and home with ${n.hp} health.${story ? ' ' + story : ''}` : `${n.right} of ${count(n.asked, 'question')} right. You keep everything your answers earned, and tomorrow night Timmy sets out again.`)}
-    <div class="dp-pay">${e.pay.lines.map(l => `<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' : ''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum" aria-label="$${e.pay.total}">$0</span></div></div>
-    ${friends.length ? `<p class="dp-box"><b>${friends.join(' and ')} made friends with Timmy tonight.</b></p>` : ''}${e.grew || ''}${more.length ? list(more) : ''}
-    ${keep.length ? `<h3 id="dp-keepH">${keep.length > 1 ? 'Keep one charm for the next night' : 'Kept for the next night'}</h3><div class="dp-cards3" role="group" aria-labelledby="dp-keepH">${keep.map((id, i) => row({ at: `data-keep="${id}"`, art: id, name: CHARMS[id].name, text: CHARMS[id].text, more: `aria-pressed="${!i}"` })).join('')}</div>` : ''}
-    ${cues.length ? `<div class="dp-miss"><b>Worth remembering</b>${cues.map(q => `<p>${esc(q.cue)}</p>`).join('')}</div>` : ''}</div>${foot(go('on', esc(to)))}`, e.won ? 'Pocket cleared' : 'The end of the night');
-  page.$('on').onclick = onDone; each(p, 'keep', id => { onKeep(id); p.querySelectorAll('[data-keep]').forEach(b => b.setAttribute('aria-pressed', b.dataset.keep === id)); });
-  const el = page.$('sum'); let k = still ? 15 : 0; sound.play('pay');
-  (function tick() { if (!el.isConnected) return; const f = Math.min(1, ++k / 16); el.textContent = '$' + Math.round(e.pay.total * f); if (k % 2) sound.play('coin', k >> 1); if (f < 1) setTimeout(tick, 45); })();
+/* the plain one, for when the second script (pay.js) couldn't be fetched. e: how it ended (main.js wrap) */
+function pay(page, sound, { e, n, to, at, onDone }) {
+  page.sheet(`<div class="dp-body"><h2>${e.won ? at.better || 'The gums feel better' : 'Timmy needs a nap'}</h2>${lead(`${n.right} of ${count(n.asked, 'question')} right.${e.won ? ` Home with ${n.hp} health.` : ' You keep everything your answers earned.'}`)}
+    <div class="dp-pay">${e.pay.lines.map(l => `<div><span>${esc(l[0])}</span><span>${l[1] < 0 ? '−' : ''}$${Math.abs(l[1])}</span></div>`).join('')}<div class="dp-sum"><span>Earned</span><span id="dp-sum">$${e.pay.total}</span></div></div></div>${foot(go('on', esc(to)))}`, e.won ? 'Pocket cleared' : 'The end of the night');
+  page.$('on').onclick = onDone; sound.play('pay');
 }
 
 /* ---------- to look at, any time (the bag is ui/bag.js) ---------- */
@@ -174,4 +152,4 @@ function waiting(page, people, { onCall, onCarry, onMore, onBack, onPaper }) {
   const p = page.sheet(`<div class="dp-body">${on ? `<h2>In the chair</h2>${list([someone({ at: 'data-carry', g: on, text: on.text, cls: 'dp-built' })])}` : ''}${on && !wait.length ? '' : `<h2>In the waiting room</h2>${sofa}`}<div class="dp-foot dp-inline">${plain('paper', 'Read The Harbor Molar')}</div></div>${foot(plain('toPrac', 'Back to the practice'))}`, 'The waiting room');
   each(p, 'call', onCall); if (on) p.querySelector('[data-carry]').onclick = onCarry; if (page.$('another')) page.$('another').onclick = onMore; page.$('paper').onclick = onPaper; page.$('toPrac').onclick = onBack;
 }
-module.exports = { tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, about, waiting, foot, plain, lesson, twice, each, lead, list, price };
+module.exports = { go, tonight, resume, talk, map, pick, charm, choose, camp, peddler, encounter, pay, about, waiting, foot, plain, lesson, twice, each, lead, list, price };

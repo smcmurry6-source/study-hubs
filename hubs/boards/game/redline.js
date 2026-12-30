@@ -90,6 +90,7 @@ const steam = (x, y, n, dir, far = 90) => burst(x, y, n, { k: 5, c: STEAM, v: fa
 const zap = (x0, y0, x1, y1, n = 9) => { let px = x0, py = y0; for (let i = 1; i <= n; i++) { const k = i / n, x = lerp(x0, x1, k) + (i < n ? rand(-6, 6) : 0), y = lerp(y0, y1, k) + (i < n ? rand(-9, 9) : 0); for (let j = 0; j < 4; j++) bit({ k: 0, x: lerp(px, x, j / 4), y: lerp(py, y, j / 4), s: 1.6, s1: .4, life: .3, c: BOLT[j % 3], z: 95, g: 0, add: true }); px = x; py = y; } burst(x1, y1, 7, { k: 2, c: BOLT, v: 140, g: 60, s: 4, s1: .5, life: .3, add: true, floor: null, z: 95 }); };
 const wall = async (F, hits, land, n, m, tartar) => { await frames(F, 'wind', [0, 1], 100); for (let i = 0; i < n; i++) { pose(F, 'stack', i % 3); sfx('stomp', F.x); shake(1.5); F.sy = .92; F.sx = 1.06; for (const s of [-1, 1]) burst(F.x + s * 30 * F.w, 8 + i * 18, 4, { c: BRICKS, v: 70, up: 40, s: 2, spin: true, life: .5, z: 92 }); await wait(120); } sfx('grow', F.x); ring(F.x, 42 * F.k, BRICKS[2], 70, .45); pose(F, 'stack', 2); await wait(140); for (let i = 0; i < hits.length; i++) { sfx('throw', F.x); await lob(F, 56 * F.k, 26, 210, { c: BRICKS, spin: true }); sfx('rock', T.x); burst(T.x + 8, 34, 9, { c: BRICKS, v: 110, up: 40, s: 2, spin: true, life: .6, z: 94 }); land(hits[i], i); await wait(110); } };
 return {
+async halt(F, hits, land) { const a = F.x, d = F.d, to = T.home + F.L.reach; pose(F, 'halt', 0); for (let j = 1; j < 3; j++) { await tween(170, k => { F.x = lerp(a, to, (j - 1 + k) / 2); F.d = lerp(d, 0, (j - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; sfx('stomp', F.x); shake(3); } for (let i = 0; i < hits.length; i++) { F.f = 0; await wait(60); F.f = 1; await wait(60); F.f = 2; F.sx = 1.08; sfx('braked', T.x + 20); ring(T.x + 22, 40, F.L.goo[0], 52, .3); ring(T.x + 22, 40, C.white, 34, .22); slash(T.x + 20, 42, PI, C.white, 42, .2); shake(5); land(hits[i], i); await wait(170); } await back(F, 380); },
 async stacking(F, hits, land) { await wall(F, hits, land, 3); },
 async plugging(F, hits, land) { await wall(F, hits, land, 4); },
 async shoving(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 120); F.ghost = 1; pose(F, 'shove', 0); sfx('dart', F.x); await tween(210, k => { near(F, k, F.home, T.home + F.L.reach, 0); if (k > .6) F.f = 1; }, 'in'); F.ghost = 0; F.f = 2; sfx('stomp', T.x); shake(6); T.sx = .82; T.sy = 1.12; for (let j = 0; j < 3; j++) burst(T.x + 20, 18 + j * 16, 4, { c: BRICKS, v: 120, up: 30, s: 2.2, spin: true, life: .6, z: 94 }); land(hits[i], i, true); await wait(180); await back(F, 300); } },
@@ -214,7 +215,7 @@ const n = ease(3.6, 7, t); return { who: lerp(92, 0, n), cam: [lerp(26, GAP[2], 
 };
 });
 def("regions/redline.json", function(module, require){
-module.exports = {"w":1536,"h":2738,"s":{"rground":{"f":[[342,996,760,162,380,88]],"z":[-200,120]},
+module.exports = {"w":1536,"h":3238,"s":{"rground":{"f":[[342,996,760,162,380,88]],"z":[-200,120]},
 "rfar":{"f":[[644,0,640,190,320,166]],"z":[-260,80]},
 "rceil":{"f":[[878,2412,640,70,320,40]],"z":[-200,120]},
 "rfore":{"f":[[0,2560,640,63,320,23]],"z":[-200,120]},
@@ -245,7 +246,9 @@ module.exports = {"w":1536,"h":2738,"s":{"rground":{"f":[[342,996,760,162,380,88
 "rgarland":{"f":[[260,2672,186,32,93,2],[448,2672,186,32,93,2],[824,2672,186,31,93,2],[636,2672,186,32,93,2]],"z":[-100,100]},
 "nell":{"f":[[800,2250,70,78,34,38],[872,2250,70,78,34,38],[944,2250,70,78,34,38],[1016,2250,70,78,34,38],[1088,2250,71,78,35,38],[1162,2250,70,78,34,38],[1234,2250,70,78,34,38],[1306,2250,71,78,35,38],[622,2250,70,79,34,39]],"z":[-100,100]},
 "rmappic":{"f":[[0,0,240,300,120,32]],"z":[-100,100]},
-"q_red":{"f":[[0,1896,124,92,66,87],[126,1896,124,92,66,87],[252,1896,124,92,66,87],[378,1896,124,92,66,87]],"z":[-100,100]}}}
+"q_red":{"f":[[0,1896,124,92,66,87],[126,1896,124,92,66,87],[252,1896,124,92,66,87],[378,1896,124,92,66,87]],"z":[-100,100]},
+"clot":{"f":[[478,2880,148,124,84,118],[934,2880,152,123,86,116],[628,2880,151,124,85,117],[0,2880,147,126,84,120],[1030,2738,145,127,83,121],[150,2880,149,125,84,119],[782,2880,150,124,85,118],[1088,2880,152,123,86,116],[1178,2738,145,127,83,121],[674,3008,167,120,88,113],[1006,3008,178,118,87,111],[320,3008,185,121,86,114],[530,2738,169,131,106,125],[702,2738,173,128,112,122],[508,3008,163,121,100,114],[1242,2880,153,123,91,116],[154,3008,163,122,86,115],[0,2738,174,139,89,133],[302,2880,173,125,95,118],[1326,2738,173,127,85,121],[1186,3008,159,118,89,111],[0,3008,151,123,85,117],[176,2738,175,135,96,129],[354,2738,174,132,98,126],[878,2738,149,128,81,122],[844,3008,159,120,90,113],[1348,3008,164,111,92,104],[0,3134,168,101,96,93]],"z":[-100,100],"a":{"gidle":[0,5],"gblink":[5,1],"numb":[6,3],"wind":[9,3],"bite":[12,4],"halt":[16,3],"ghurt":[19,3],"roar":[22,2],"die":[24,4]}},
+"clotling":{"f":[[252,3134,35,29,14,27],[170,3134,39,33,16,31],[212,3134,38,31,16,29],[290,3134,36,29,15,27]],"z":[-100,100]}}}
 });
 def("regions/redline-scenes.js", function(module, require){
 'use strict';
@@ -277,6 +280,7 @@ highlow: { voice: 'highlow', heard: ['slumped', 'hyped'], sheet: 'highlow', smal
 gauge: { voice: 'gauge', heard: ['settled', 'risen', 'risen'], sheet: 'gauge', small: 'gaugeling', k: 1.1, w: 1.02, hides: 1, map: swap(9, 10, 45), goo: colors(['#f58c58', '#dd5a48', '#fff6b4', '#c9ced8']), glow: [1.5, .8, .6], face: [-6, 78, 96], reach: 80, plates: [.95, 1], moves: { hiss: 'hissing', pound: 'pounding', rise: 'rising' } },
 storm: { ...IRON, voice: 'storm', sheet: 'storm', small: 'stormling', k: 1.24, w: .92, face: [22, 72, 120], reach: 66, train: 1, plates: [1, 1.15], moves: { steam: 'steaming', pistons: 'pistoning', ram: 'ramming', whistle: 'whistling' } },
 car: { ...IRON, voice: 'car', frees: 'uncoupled', sheet: 'car', small: 'stormling', k: .5, w: .46, face: [6, 24, 58], reach: 40, train: 1, plates: [.4, .4], moves: { rattle: 'rattling', sway: 'swaying' } },
+clot: { voice: 'platelets', sheet: 'clot', small: 'clotling', k: 1, w: 1.16, map: swap(68, 73, 126), goo: colors(['#d8465a', '#96283e', '#ffb0b4', '#5e1830']), glow: [1.5, .7, .8], face: [-6, 60, 94], reach: 76, plates: [1.1, .95], moves: { jam: 'bite', halt: 'halt', plug: 'chomp' } },
 };
 });
 def("regions/redline.js", function(module, require){

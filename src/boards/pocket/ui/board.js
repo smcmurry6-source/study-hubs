@@ -14,13 +14,13 @@ const CSS = `
 @media(max-aspect-ratio:1/1){.dp-game[data-phase=board] #dp-panel{max-height:82%;height:82%}}.dp-game [hidden].dp-new{display:none}
 @media(max-width:379px){.dp-game[data-phase=board] .dp-money h2{font-size:26px;white-space:nowrap}.dp-game[data-phase=board] .dp-tabs{grid-template-columns:.8fr 1.15fr 1fr;gap:9px}.dp-game[data-phase=board] .dp-tabs button{padding:5px 3px 7px;font-size:21px}}
 .dp-game .dp-cork{display:grid;gap:22px;margin:16px 0 4px;padding:24px 16px 20px;background:radial-gradient(#a4693f 1.4px,transparent 1.6px) 0 0/11px 9px,radial-gradient(#dba873 1.3px,transparent 1.5px) 5px 6px/13px 11px,#c48c5a;box-shadow:inset 0 0 0 5px var(--wood),inset 0 0 0 8px var(--wood2)}
-.dp-game .dp-note{position:relative;padding:17px 14px 13px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}
-.dp-game .dp-note:nth-child(3n+1){transform:rotate(-.7deg)}.dp-game .dp-note:nth-child(3n+2){background:#fff0c2;transform:rotate(.6deg)}.dp-game .dp-note:nth-child(3n){background:#e2f3ec;transform:rotate(-.3deg)}
-.dp-game .dp-note::before{content:"";position:absolute;left:50%;top:-8px;width:15px;height:15px;margin-left:-8px;background:var(--coral);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),inset 4px 4px 0 #ff9c8c}
-.dp-game .dp-noteTop{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}.dp-game .dp-noteTop .dp-pic{height:60px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-noteTop .dp-pic img{width:56px;height:52px;object-fit:contain;image-rendering:pixelated}.dp-game .dp-noteTop .dp-him{position:relative}
-.dp-game .dp-note h3{margin:0;font:400 25px/1.05 var(--pix);color:var(--plum)}.dp-game .dp-note small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
-.dp-game .dp-noteEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}.dp-game .dp-noteEnd strong{font:400 30px/1 var(--pix);color:var(--teal)}
-.dp-game .dp-noteEnd button{width:auto;min-height:44px;margin:0 3px;padding:5px 14px 8px;font-size:23px}
+.dp-game .dp-slip{position:relative;padding:17px 14px 13px;background:#fffaf0;box-shadow:3px 4px 0 #5d344055}
+.dp-game .dp-slip:nth-child(3n+1){transform:rotate(-.7deg)}.dp-game .dp-slip:nth-child(3n+2){background:#fff0c2;transform:rotate(.6deg)}.dp-game .dp-slip:nth-child(3n){background:#e2f3ec;transform:rotate(-.3deg)}
+.dp-game .dp-slip::before{content:"";position:absolute;left:50%;top:-8px;width:15px;height:15px;margin-left:-8px;background:var(--coral);box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),inset 4px 4px 0 #ff9c8c}
+.dp-game .dp-slipTop{display:grid;grid-template-columns:60px 1fr;gap:12px;align-items:center}.dp-game .dp-slipTop .dp-pic{height:60px;display:grid;place-items:center;overflow:hidden;background:#64234a}.dp-game .dp-slipTop .dp-pic img{width:56px;height:52px;object-fit:contain;image-rendering:pixelated}.dp-game .dp-slipTop .dp-him{position:relative}
+.dp-game .dp-slip h3{margin:0;font:400 25px/1.05 var(--pix);color:var(--plum)}.dp-game .dp-slip small{display:block;margin-top:4px;font-size:14px;color:var(--soft)}
+.dp-game .dp-slipEnd{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}.dp-game .dp-slipEnd strong{font:400 30px/1 var(--pix);color:var(--teal)}
+.dp-game .dp-slipEnd button{width:auto;min-height:44px;margin:0 3px;padding:5px 14px 8px;font-size:23px}
 .dp-game .dp-tally{flex:1;display:grid;gap:4px;font-size:14px;font-weight:800;color:var(--soft)}
 .dp-game .dp-far{display:block;height:9px;background:#e8cfa6;box-shadow:inset 0 0 0 2px #b58f66}.dp-game .dp-far i{display:block;height:100%;background:var(--teal)}
 .dp-game .dp-goal{display:grid;grid-template-columns:66px 1fr;gap:12px;align-items:center;padding:8px 10px 10px 8px;background:#fffaf0;box-shadow:inset 0 0 0 2px var(--line)}
@@ -64,16 +64,16 @@ module.exports = function board(g) {
   const still = (s, i) => { const S = W().here('people') && W().sprite('award'), m = METAL[i]; return S ? W().still('award', S.a[s.keep][0], { amb: .12, tag: s.keep + (i || 0), ...(m ? { map: m } : {}) }) : ''; };
   const won = m => m.tool ? m.had ? `${m.text} You had the ${DEF[m.tool][0].name} already, so here’s ${dollars(HAD)}.` : `${m.text} It can turn up from tomorrow night.` : `${m.text} ${m.i ? `It’s ${METALS[m.i + 1]} now.` : 'It’s in your box of things, to put up wherever you like.'}`;
   const named = m => m.tool ? DEF[m.tool][0].name : `${m.shelf.name}, in ${METALS[m.i + 1]}`;
-  const card = m => `<div class="dp-big dp-show"><div class="dp-pic">${m.tool ? pic(m.tool) : `<img src="${still(m.shelf, m.i + 1)}" alt="">`}</div><div><b>${esc(named(m))}</b><span>${esc(won(m))}</span></div><div class="dp-rare">Milestone</div></div>`;
+  const card = m => ({ sort: m.tool ? 'Milestone: an instrument' : 'Milestone', art: m.tool ? pic(m.tool) : `<img src="${still(m.shelf, m.i + 1)}" alt="">`, name: named(m), text: won(m) });
   function look() { const got = G.check(save, hub()); got.forEach(m => fresh.add(m.shelf.id)); if (got.length) sync.soon(); return got; }
   /* for the pay sheet: what tonight finished. The best three, and how many more */
-  function cards() { const got = look(); if (!got.length) return ''; const top = got.slice().sort((a, b) => b.i - a.i).slice(0, 3); return `<div class="dp-grew">${top.map(card).join('')}</div>${got.length > 3 ? `<p class="dp-lead">And ${count(got.length - 3, 'more milestone')}, on the notice board.</p>` : ''}`; }
+  function cards() { const got = look(), l = got.slice().sort((a, b) => b.i - a.i).slice(0, 3).map(card); l.more = got.length > 3 ? `And ${count(got.length - 3, 'more milestone')}, on the notice board.` : ''; return l; }
   /* a night is over. asked, missed: the questions' ids */
   function night(n, asked, missed) { const right = {}, no = new Set(missed); for (const q of engine.questions) if (asked.includes(q.id) && !no.has(q.id)) right[q.lec] = (right[q.lec] || 0) + 1; G.night(save, n, right); return cards(); }
   function visit(units, rows) { const right = {}; rows.forEach(r => { if (r.ok) right[r.q.lec] = (right[r.q.lec] || 0) + 1; }); G.visit(save, { units, right, ok: rows.filter(r => r.ok).length, of: rows.length }); }
   /* by day, back at the practice: whatever was finished somewhere else is said once, and it's on the board after that */
   function came() { const got = look(); if (!got.length) return; sound.play('built'); page.shout(got.length > 1 ? `${got.length} milestones!` : `${named(got[0])}!`, 'gold'); page.say(got.length > 1 ? `${got.length} milestones reached. They’re on the notice board.` : `Milestone: ${named(got[0])}. ${won(got[0])}`); if (got.some(m => m.shelf.keep)) g.things(); }
-  const ready = () => G.ready(save, hub());
+  const ready = () => G.ready(save, hub()), pinned = () => { const h = hub(); return ((save.board || {}).jobs || []).filter(Boolean).map(j => G.job(save, h, j)); };      // what's up there now, as it stands
 
   /* ---------- the sheet ---------- */
   function show() {
@@ -92,9 +92,11 @@ module.exports = function board(g) {
     if (id === 'use') return pic(x); if (id === 'family') return pic(Object.keys(DEF).find(k => DEF[k][0].family === x)); if (id === 'kit') return `<i class="dp-ico2">${WEAR.portrait(W(), x)}</i>`;
     if (id === 'pal' || id === 'befriend') return `<img src="${WEAR.face(W(), x || 'gingi')}" alt="">`; if (id === 'pet' && W().here('people')) return `<img src="${W().still('floss', W().sprite('floss').a.sit[0], { amb: .4 })}" alt="">`; return pic(JOBPIC[id]);
   }
+  /* how far along one is. What has to happen in one night says how near the best of them came, and when it counts: with nothing there it looked as if nobody was keeping track */
+  const far = (n, of, words) => `<div class="dp-tally"><span>${words}</span><span class="dp-far" aria-hidden="true"><i style="width:${n / of * 100}%"></i></span></div>`, tally = j => j.of > 1 ? far(j.n, j.of, `${j.n} of ${j.of}`) : j.best && j.tried ? far(...j.best, `Best night: ${j.best[0]} of ${j.best[1]}`) : `<div class="dp-tally"><span>${j.what === 'day' ? 'Counts when the visit’s over' : j.clear ? 'Counts when a night is won' : 'Counts when the night’s over'}</span></div>`;
   function jobs() {
     const h = hub(), b = G.board(save, h), can = G.canSwap(save, h), l = b.jobs.map(j => G.job(save, h, j));
-    box.innerHTML = `<div class="dp-cork">${l.map(j => `<article class="dp-note ${j.done ? 'dp-done' : ''}"><div class="dp-noteTop"><div class="dp-pic ${j.art[0] === 'kit' ? 'dp-him' : ''}">${art(j.art)}</div><div><h3>${esc(j.text)}</h3><small>${esc(j.says)}</small></div></div><div class="dp-noteEnd"><strong>${dollars(j.pay)}</strong>${j.done ? '' : j.of > 1 ? `<div class="dp-tally"><span>${j.n} of ${j.of}</span><span class="dp-far" aria-hidden="true"><i style="width:${j.n / j.of * 100}%"></i></span></div>` : ''}${j.done ? `<button type="button" class="dp-go" data-paid="${esc(j.id)}" aria-label="Done. Collect ${dollars(j.pay)}: ${esc(j.text)}">Done! Collect</button>` : can ? `<button type="button" class="dp-plain" data-swap="${esc(j.id)}" aria-label="Swap this one: ${esc(j.text)}">Swap</button>` : ''}</div></article>`).join('')}</div>
+    box.innerHTML = `<div class="dp-cork">${l.map(j => `<article class="dp-slip ${j.done ? 'dp-done' : ''}"><div class="dp-slipTop"><div class="dp-pic ${j.art[0] === 'kit' ? 'dp-him' : ''}">${art(j.art)}</div><div><h3>${esc(j.text)}</h3><small>${esc(j.says)}</small></div></div><div class="dp-slipEnd"><strong>${dollars(j.pay)}</strong>${j.done ? '' : tally(j)}${j.done ? `<button type="button" class="dp-go" data-paid="${esc(j.id)}" aria-label="Done. Collect ${dollars(j.pay)}: ${esc(j.text)}">Done! Collect</button>` : can ? `<button type="button" class="dp-plain" data-swap="${esc(j.id)}" aria-label="Swap this one: ${esc(j.text)}">Swap</button>` : ''}</div></article>`).join('')}</div>
       <p class="dp-lead">${can ? 'They stay up until you’ve done them. You can swap one a day.' : 'They stay up until you’ve done them. You’ve swapped one today.'}</p>`;
     const after = k => { const n = [...box.querySelectorAll('[data-paid],[data-swap]')]; (n[Math.min(k, n.length - 1)] || page.$('side0')).focus({ preventScroll: true }); };
     box.querySelectorAll('[data-paid]').forEach(x => { x.onclick = ev => { if (!on()) return; const k = l.findIndex(j => j.id === x.dataset.paid), paid = G.collect(save, hub(), x.dataset.paid); if (paid) { paidAt = ev.timeStamp; sync.soon(); sound.play('spend'); page.shout('+' + dollars(paid), 'gold'); const got = look(); page.say(`${dollars(paid)} earned. ${got.length ? `Milestone: ${named(got[0])}. ` : ''}Another one is up.`); } draw(); after(k); }; });
@@ -195,6 +197,6 @@ module.exports = function board(g) {
   /* ---------- how sure, by subject: counted on this device alone. It isn't worth the save's room, and it starts over when the save does ---------- */
   const born = () => Object.values(save.data.born).reduce((a, b) => a + b, 0), perUnit = () => { try { const x = JSON.parse(localStorage.getItem(SURE)); return x && x.b === born() && x.u && typeof x.u === 'object' ? Object.fromEntries(Object.entries(x.u).filter(([, v]) => Array.isArray(v) && v.length === 4 && v.every(Number.isFinite))) : {}; } catch (e) { return {}; } };
   function said(unit, sure, ok) { const u = perUnit(), v = u[unit] || (u[unit] = [0, 0, 0, 0]), i = sure ? 0 : 2; v[i]++; if (ok) v[i + 1]++; try { localStorage.setItem(SURE, JSON.stringify({ b: born(), u })); } catch (e) { /* a private window: only the totals, then */ } }
-  return { show, came, night, visit, said, ready, look, hub };
+  return { pinned, show, came, night, visit, said, ready, look, hub };
 };
 module.exports.CSS = CSS;

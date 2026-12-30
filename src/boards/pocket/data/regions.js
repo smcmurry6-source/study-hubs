@@ -19,9 +19,11 @@ const unitsOf = id => { if (id === 'finale') return REGIONS.flatMap(r => r.units
 const ACTS = [['gumwood'], ['enamel', 'canals'], ['bridgeworks', 'papilla', 'echo'], ['redline'], ['fair']];
 const AFTER = { echo: ['bridgeworks', 'papilla'] };
 const opened = far => { const now = ACTS.findIndex(a => a.some(r => far(r) < 3)); return ACTS.flatMap((a, i) => a.filter(r => now < 0 || far(r) > 0 || i <= now && (AFTER[r] || []).every(x => far(x) > 2))); };
+/* and the ones that open next, with what opens them: { id, after: the regions it waits for, once those are all of them } */
+const closing = far => { const open = opened(far), now = ACTS.findIndex(a => a.some(r => far(r) < 3)); return now < 0 ? [] : ACTS.slice(now, now + 2).flatMap((a, i) => a.filter(r => !open.includes(r)).map(id => ({ id, after: i ? ACTS[now].filter(r => far(r) < 3) : AFTER[id].filter(r => far(r) < 3) }))); };
 /* the units no region has yet, and the ones two regions claim */
 function gaps(units) {
   const n = {}; REGIONS.forEach(r => r.units.forEach(u => { n[u] = (n[u] || 0) + 1; }));
   return { homeless: units.filter(u => !n[u]), twice: Object.keys(n).filter(u => n[u] > 1) };
 }
-module.exports = { REGIONS, ACTS, AFTER, opened, unitsOf, gaps };
+module.exports = { REGIONS, ACTS, AFTER, opened, closing, unitsOf, gaps };

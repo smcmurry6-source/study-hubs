@@ -34,18 +34,53 @@ void model(vec3 p){float k=P[0];A(smin(ell(p-vec3(0,4,0),vec3(16,15,10)),ell(p-v
 #ifdef CAPS
 void model(vec3 c){c.yz=rot(P[0])*c.yz;c.xy=rot(P[1])*c.xy;A(cylY(c,8.,3.4),INK,.2);vec3 b=c-vec3(0,4.,0);b.xz=rot(.7)*b.xz;A(rbox(b,vec3(11.5,1.2,11.5),.6),INK,.38);A(sph(c-vec3(0,5.6,0),1.4),BRASS,.2);A(min(cap(c,vec3(0,5.6,0),vec3(11,5.,6),.8),cone(c,vec3(11,5.,6),vec3(15,-3.,8),.9,1.8)),BRASS,.2);}
 #endif
+#if defined(WHO2)||defined(NAP)
+/* their heads, for WHO2 and NAP. P: 3 mouth, 4 brows, 5 eyes shut */
+void heads(vec3 h,float w){
+  float sk=w<.5?SKIN3:SKIN1;A(smin(ell(h,vec3(11.6,12.,11)),ell(h-vec3(0,-6,2),vec3(8.5,6.5,8)),4.),sk,.08);A(ell(h-vec3(0,-2.6,11.4),vec3(2.6,2.4,2.8)),sk,.2);
+  #ifdef NAP
+  for(float s=-1.;s<2.;s+=2.){A(sph(h-vec3(s*11.6,-1,0),2.8),sk);A(ell(h-vec3(s*7.2,-3.6,8.4),vec3(2.6,1.9,1.6)),CORAL,.2);}      // what's on her face nap.py draws, a square at a time
+  #else
+  for(float s=-1.;s<2.;s+=2.){A(sph(h-vec3(s*11.6,-1,0),2.8),sk);vec3 e=h-vec3(s*4.5,1.2,10.2);if(P[5]>.5)A(max(abs(length(e.xy-vec2(0,1.6))-2.6)-.6,max(e.y-.6,abs(e.z)-1.5)),INK);else{A(ell(e,vec3(1.5,2.2,1.2)),INK,-.2);A(sph(e-vec3(-.5,.8,1.1),.6),WHITE,.6,.3);}A(cap(h,vec3(s*7.,6.+P[4]*.4,9.),vec3(s*2.6,6.2-P[4]*1.4,10.8),.9),w<.5?WHITE:HAIR,.1);A(ell(h-vec3(s*7.4,-4.4,8.2),vec3(2.4,1.7,1.6)),CORAL,.25);}
+  {vec3 m=h-vec3(0,-7.4,9.6);if(P[3]>.2)A(ell(m,vec3(3.,.6+2.*P[3],2.)),MOUTH,-.2);else A(max(abs(length(m.xy-vec2(0,3.2))-3.6)-.6,max(m.y+.1,abs(m.z)-2.)),MOUTH);}
+  #endif
+  if(w<.5){for(float i=0.;i<9.;i++){float t=PI*(i/8.)*1.0;A(sph(h-vec3(cos(t+PI)*8.4,-7.-sin(t)*5.4,5.4+sin(t)*3.4),3.4),WHITE,.02+.08*mod(i,2.));}for(float s=-1.;s<2.;s+=2.)A(torZ(h-vec3(s*4.6,1.2,11.6),3.8,.6),BRASS,.1);A(ell(h-vec3(0,10.6,-1),vec3(13.6,3.2,13.)),CORAL,-.1);A(ell(h-vec3(0,13.4,-1),vec3(15.5,4.8,14.)),CORAL,.02);A(torY(h-vec3(0,10.,-1),12.4,1.2),BRASS,.15);A(min(cap(h,vec3(0,17.6,-1),vec3(13.6,14.4,3),.8),cone(h,vec3(13.6,14.4,3),vec3(15,5,3.6),.9,2.)),BRASS,.25);}
+  else{A(max(ell(h-vec3(0,1,-1.5),vec3(13,13.6,12.)),max(h.z-3.,-(h.y+16.))),HAIR,.1*sin(h.y*1.2));
+  #ifndef NAP
+    A(cap(h,vec3(-10,-6,-2),vec3(-12,-19,0),3.2),HAIR,.15*sin(h.y*1.4));
+  #endif
+    A(ell(h-vec3(0,12.4,-.6),vec3(14.,5.6,13.)),WHITE,-.02);A(cylY(h-vec3(0,8.6,-.4),11.8,2.),INK,.2);A(max(ell(h-vec3(0,6.6,7.),vec3(11.,1.4,9.)),-h.z+4.),INK,.35);A(sph(h-vec3(0,9.4,11.4),2.),BRASS,.3);
+  #ifndef NAP
+    for(float s=-1.;s<2.;s+=2.)A(max(abs(length(h.xy-vec2(s*4.6,1.4))-3.6)-.45,max(h.y+1.,abs(h.z-10.)-1.4)),SKIN1,-.35);
+  #endif
+  }
+}
+#endif
 #ifdef WHO2
 /* a grown-up, standing. P: 0 who (0 the dean, 1 the ferry's captain), 1 right hand x, 2 y, 3 mouth, 4 brows, 5 eyes shut, 6 lean, 7 z of the hand */
 void model(vec3 p){float w=P[0];p.xy=rot(P[6])*p.xy;float a=atan(p.z,p.x);
   if(w<.5){A(max(cone(p,vec3(0,4,0),vec3(0,40,0),16.+.8*sin(a*9.),8.5),1.-p.y)*.85,CORAL,-.2+.1*sin(a*9.)+(abs(p.x)<4.&&p.z>0.?-.0:0.));A(max(abs(abs(p.x)-4.)-1.8,max(cone(p,vec3(0,4,0),vec3(0,40,0),16.9,9.4),2.-p.y))*.8,BRASS,.05);}
   else{A(cone(p,vec3(0,12,0),vec3(0,38,0),11.5,8.5),ASPH,-.06+(abs(p.x-3.)<.6&&p.z>0.?-.2:0.));for(float i=0.;i<3.;i++)A(sph(p-vec3(6.,16.+i*7.,10.-i*.6),1.2),BRASS,.3);for(float s=-1.;s<2.;s+=2.){A(cap(p,vec3(s*5.,11,0),vec3(s*5.4,2,0),4.2),INK,.1);A(ell(p-vec3(s*5.6,1.4,2),vec3(4.6,2.8,6.4)),WOODD);}A((length(vec2(length(p.xz)-6.5,p.y-41.))-3.6)*.9,CORAL,.12*sin(a*10.));}
   float sl=w<.5?1.:0.;vec3 hr=vec3(P[1],P[2],P[7]);A(cone(p,vec3(8.,36,1),hr,4.4,sl>.5?5.4:3.8),sl>.5?CORAL:ASPH,-.05);A(sph(p-hr-normalize(hr-vec3(8,36,1))*3.6,3.6),w<.5?SKIN3:SKIN1,.05);A(cone(p,vec3(-8.,36,1),vec3(-13,22,5),4.4,sl>.5?5.4:3.8),sl>.5?CORAL:ASPH,-.08);A(sph(p-vec3(-13.4,18.6,6),3.6),w<.5?SKIN3:SKIN1);
-  vec3 h=p-vec3(0,54,1);float sk=w<.5?SKIN3:SKIN1;A(smin(ell(h,vec3(11.6,12.,11)),ell(h-vec3(0,-6,2),vec3(8.5,6.5,8)),4.),sk,.08);A(ell(h-vec3(0,-2.6,11.4),vec3(2.6,2.4,2.8)),sk,.2);
-  for(float s=-1.;s<2.;s+=2.){A(sph(h-vec3(s*11.6,-1,0),2.8),sk);vec3 e=h-vec3(s*4.5,1.2,10.2);if(P[5]>.5)A(max(abs(length(e.xy-vec2(0,1.6))-2.6)-.6,max(e.y-.6,abs(e.z)-1.5)),INK);else{A(ell(e,vec3(1.5,2.2,1.2)),INK,-.2);A(sph(e-vec3(-.5,.8,1.1),.6),WHITE,.6,.3);}A(cap(h,vec3(s*7.,6.+P[4]*.4,9.),vec3(s*2.6,6.2-P[4]*1.4,10.8),.9),w<.5?WHITE:HAIR,.1);A(ell(h-vec3(s*7.4,-4.4,8.2),vec3(2.4,1.7,1.6)),CORAL,.25);}
-  {vec3 m=h-vec3(0,-7.4,9.6);if(P[3]>.2)A(ell(m,vec3(3.,.6+2.*P[3],2.)),MOUTH,-.2);else A(max(abs(length(m.xy-vec2(0,3.2))-3.6)-.6,max(m.y+.1,abs(m.z)-2.)),MOUTH);}
-  if(w<.5){for(float i=0.;i<9.;i++){float t=PI*(i/8.)*1.0;A(sph(h-vec3(cos(t+PI)*8.4,-7.-sin(t)*5.4,5.4+sin(t)*3.4),3.4),WHITE,.02+.08*mod(i,2.));}for(float s=-1.;s<2.;s+=2.)A(torZ(h-vec3(s*4.6,1.2,11.6),3.8,.6),BRASS,.1);A(ell(h-vec3(0,10.6,-1),vec3(13.6,3.2,13.)),CORAL,-.1);A(ell(h-vec3(0,13.4,-1),vec3(15.5,4.8,14.)),CORAL,.02);A(torY(h-vec3(0,10.,-1),12.4,1.2),BRASS,.15);A(min(cap(h,vec3(0,17.6,-1),vec3(13.6,14.4,3),.8),cone(h,vec3(13.6,14.4,3),vec3(15,5,3.6),.9,2.)),BRASS,.25);}
-  else{A(max(ell(h-vec3(0,1,-1.5),vec3(13,13.6,12.)),max(h.z-3.,-(h.y+16.))),HAIR,.1*sin(h.y*1.2));A(cap(h,vec3(-10,-6,-2),vec3(-12,-19,0),3.2),HAIR,.15*sin(h.y*1.4));A(ell(h-vec3(0,12.4,-.6),vec3(14.,5.6,13.)),WHITE,-.02);A(cylY(h-vec3(0,8.6,-.4),11.8,2.),INK,.2);A(max(ell(h-vec3(0,6.6,7.),vec3(11.,1.4,9.)),-h.z+4.),INK,.35);A(sph(h-vec3(0,9.4,11.4),2.),BRASS,.3);for(float s=-1.;s<2.;s+=2.)A(max(abs(length(h.xy-vec2(s*4.6,1.4))-3.6)-.45,max(h.y+1.,abs(h.z-10.)-1.4)),SKIN1,-.35);}
+  heads(p-vec3(0,54,1),w);
 }
+#endif
+#ifdef NAP
+/* the captain asleep on the quay, on her back with her head on a pillow, turned our way: the head is WHO2's own. She lies along x, head to the left, on y 0. P: 0 how far she's breathed in, 3 to 5 the head's */
+void sleeper(vec3 p){float br=P[0];
+  A(rbox(p-vec3(-37,5.,0),vec3(17,5.5,17),5.),WATER,.3-.12*smoothstep(6.,1.,p.y));
+  vec3 h=p-vec3(-34,24.+br*.5,4);h.xy=rot(.78)*h.xy;h/=1.22;heads(h,1.);
+  // the scarf, her shoulders and the arm that's out of the blanket
+  {vec3 s=p-vec3(-15.5,13.5+br*.4,2);s.xy=rot(1.3)*s.xy;A((length(vec2(length(s.xz)-7.,s.y))-4.2)*.9,CORAL,.12*sin(atan(s.z,s.x)*10.));}
+  A(ell(p-vec3(-4,11.+br*.6,0),vec3(13,10.,15)),ASPH,.02);
+  // the blanket, up over her middle and down to her feet
+  float t=p.x,hi=17.+br*1.6-7.*smoothstep(8.,40.,t)+2.6*exp(-pow((t-46.)/7.,2.)),wd=16.5-3.*smoothstep(6.,60.,t);float d=max(length(vec2(p.y/hi,p.z/wd))-1.,0.);d=(length(vec2(p.y/hi,p.z/wd))-1.)*10.;d=smax(d,abs(t-30.)-32.,3.);d=max(d,-p.y);
+  float st=mod(t+2.,17.);A(d*.75,t<1.6?CREAM:st<4.?CREAM:st<8.?CORAL:TEAL,.1*sin(t*.55)+.05);
+  A(cone(p,vec3(-5,17.+br,11),vec3(9,20.+br*1.6,14),4.2,3.6),ASPH,.06);A(ell(p-vec3(13.5,20.4+br*1.6,14),vec3(4.4,3.2,3.6)),SKIN1,.1);
+  for(float s=-1.;s<2.;s+=2.){A(cap(p,vec3(60,7,s*6.),vec3(66,8.,s*6.4),4.6),INK,.12);A(ell(p-vec3(68.5,11.,s*6.6),vec3(3.6,8.,4.6)),WOODD,.1);}
+}
+/* as small as it's drawn, so an eye is a line and not a smudge */
+void model(vec3 p){sleeper(p/.68);R.x*=.68;}
 #endif
 #ifdef LETTER
 /* signed by the whole town, with a key taped to it. P[0]: 0 the envelope, 1 the letter */

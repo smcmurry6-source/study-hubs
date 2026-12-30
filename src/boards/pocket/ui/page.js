@@ -25,7 +25,7 @@ const SHELL = `
 <nav id="dp-home" aria-label="Your practice" hidden></nav>
 <section id="dp-place" aria-label="Your things" hidden></section>
 <p id="dp-now" hidden></p>
-<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('close')}</button></div>
+<div id="dp-tools"><button id="dp-bagBtn" type="button" aria-label="Your bag" hidden>${icon('bag')}</button><button id="dp-mute" type="button" aria-label="Sound"></button><button id="dp-helpBtn" type="button" aria-label="How to play">?</button><button id="dp-exit" type="button" aria-label="Leave the game">${icon('door')}</button></div>
 <div id="dp-look" role="group" aria-label="Look around">${[['closer', 'Closer'], ['further', 'Further away'], ['pot', 'Move your things'], ['house', 'Back to how it was']].map(([k, t]) => `<button type="button" id="dp-look-${k}" aria-label="${t}">${icon(k)}</button>`).join('')}</div>
 <dialog id="dp-help" aria-labelledby="dp-helpH"><h2 id="dp-helpH">How to play</h2>
   <label><input id="dp-simple" type="checkbox"> Simple graphics next time you open the game</label>
@@ -132,6 +132,8 @@ module.exports = function page(root, icons, timmy) {
       scrollWatch.observe(area);
       area.addEventListener('load', refreshCue, true);
     }
+    /* a menu over the practice has an X of its own, in its own corner, and the way out of the game isn't there to be taken for it (pocket.css) */
+    if ($('toPrac')) { const x = Object.assign(document.createElement('button'), { type: 'button', id: 'dp-shut', innerHTML: icon('close'), title: 'Close' }); x.setAttribute('aria-label', 'Close this menu'); x.onclick = () => $('toPrac')?.click(); p.firstChild.prepend(x); }
     settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
@@ -221,13 +223,13 @@ module.exports = function page(root, icons, timmy) {
     }
   }
   function popup(at, text, cls = '') {
-    const p = W.settle(at), b = document.createElement('b'); b.className = cls && 'dp-' + cls; b.textContent = text;
+    const p = W.settle(at), b = document.createElement('b'); b.className = cls && 'dp-' + cls; b.textContent = text; const cash = cls === 'cash'; if (cash) b.innerHTML = `<span>${text}</span>` + (W.calm ? '' : Array.from({ length: 9 }, (_, i) => `<i style="--x:${(i - 4) * 17 + (Math.random() * 12 - 6)}px;--up:${-62 - Math.random() * 54}px;--d:${i * 28}ms"></i>`).join(''));
     $('pops').append(b);
     const pad = b.offsetWidth * .625 + 5, right = clear().right - pad;
     const x = Math.max(pad, Math.min(right, p.x + Math.random() * 70 - 35));
     b.style.left = x + 'px'; b.style.top = Math.max(b.offsetHeight, p.y + Math.random() * 30 - 15) + 'px';
     b.style.setProperty('--dx', Math.max(pad - x, Math.min(right - x, Math.random() * 90 - 45)) + 'px');
-    setTimeout(() => b.remove(), 1000);
+    setTimeout(() => b.remove(), cash ? 1700 : 1000);
   }
   let shouted = 0;
   function shout(t, cls = '') { const n = ++shouted; $('shout').innerHTML = `<span class="${cls && 'dp-' + cls}">${esc(t)}</span>`; setTimeout(() => { if (n === shouted) $('shout').innerHTML = ''; }, 1200); }

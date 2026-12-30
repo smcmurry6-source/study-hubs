@@ -251,6 +251,9 @@
     const due = []; let freeAt = 0; E.cost = 0;
     E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
     E.waiting = now => {
+      // Some phones never signal a fence that was waiting when the page was put away or memory ran short.
+      // Waiting for it would hold the last picture on the screen for good, so after a second it's let go.
+      while (due.length && now - due[0].at > 1000) { const d = due.shift(); g.deleteSync(d.s); freeAt = now; }
       while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(!d.waited && now - d.at < 40 ? 17 : 500, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
       // A fence that passed on the very next poll only tells us the display cadence.
       // At 30 Hz, treating that as 33 ms of GPU work cuts a healthy device down to 10 fps.

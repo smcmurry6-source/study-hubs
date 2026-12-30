@@ -4,7 +4,7 @@
    Home: the lift goes up, and the ground drops away.
    trip(el, url, o): el is where it goes. o: { id, name, who: data/patients.js's, story: which of its nights, back: he's been there tonight already, home: how the night ended (rules/night.js), clear: its story's done }. Answers { covered: a promise, nothing behind shows; go(its script, its pictures), arrive, opening, drop, hurry } */
 'use strict';
-const { RIDES, UP } = require('./data/loading.js'), { seasonOn } = require('./data/seasons.js');
+const onward = require('./onward.js'), { RIDES, UP } = require('./data/loading.js'), { seasonOn } = require('./data/seasons.js');
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }, inOut = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2;
 const WIDE = 900, HIGH = 280, GROUND = 208, TILE = 256;
 
@@ -39,7 +39,7 @@ const THINGS = {
 
 function scene(cv, calm, land, home, img, tim, state) {
   if (img && img.then) { const coming = img; img = undefined; coming.then(i => { img = i; }); }
-  const ctx = cv.getContext('2d'), { rock, what, in: tints, air: [air, falls, blown, many, glows] } = LANDS[land], top = TOPS[seasonOn(new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10))];
+  const ctx = cv.getContext('2d'), { rock, what, in: tints, air: [air, falls, blown, many, glows] } = LANDS[land], top = TOPS[seasonOn(new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10))], snowy = top === TOPS.winter;
   let W = 0, H = 0, S = 1, wall = null, edge = null, lip = null, t = 0, last = 0, fast = 1, way = 0, lamp = [0, 0], c = 0, deep = 0, leg = 0, at = 0, from = 0, liftY = 0, landed = 0, may = !home;
   const glow = (x, y, r, color, a) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, color.slice(0, 7) + '00'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); ctx.globalAlpha = 1; };
   function size() {
@@ -78,14 +78,21 @@ function scene(cv, calm, land, home, img, tim, state) {
     way = Math.max(way, [.1 + clamp(t / 1.1, 0, 1) * .15, .25 + k(1.05) * .5, .8, 1][Math.min(3, leg)]);
   }
 
+  /* where the rope comes from: a little winch house over the hole. The rope goes no higher than its wheel, so there's none left hanging over the practice */
+  function head(x, y) {
+    y -= 66; const box = (color, a, b, w, h) => { ctx.fillStyle = color; ctx.fillRect(x + a, y + b, w, h); }; for (const s of [-1, 1]) { box('#1c0f26', s * 60 - 4, -40, 8, 124); box('#8a5534', s * 60 - 3, -40, 6, 123); box('#c98a4e', s * 60 - 3, -40, 2, 123); for (let i = 0; i < 12; i++) box('#8a5534', s * (56 - i) - 1, -38 + 12 - i, 3, 3); }
+    box('#1c0f26', -68, -47, 136, 10); box('#8a5534', -67, -46, 134, 8); box('#c98a4e', -67, -46, 134, 2); for (let i = 0; i < 9; i++) { box('#1c0f26', -72 + i * 4, -50 - i * 3, 144 - i * 8, 4); box(i % 2 ? '#a8433f' : '#c9574a', -71 + i * 4, -50 - i * 3, 142 - i * 8, 3); } if (snowy) { box('#e9eefc', -36, -77, 72, 4); box('#b9c6ea', -34, -73, 68, 1); for (let i = 0; i < 7; i++) box('#e9eefc', -34 + i * 10, -73, 5, 1 + i % 3); }
+    box('#1c0f26', -9, -44, 18, 14); box('#e0a340', -7, -42, 14, 10); box('#7d5636', -4, -40, 8, 6); const a = calm ? 0 : t * 6; box('#fff0b0', Math.round(Math.cos(a) * 4) - 1, -38 + Math.round(Math.sin(a) * 3), 2, 2);
+  }
   function lift(x, y) {
-    const sway = calm ? 0 : Math.sin(t * 1.9) * .018; ctx.save(); ctx.translate(Math.round(x), Math.round(y)); ctx.rotate(sway); const box = (color, a, b, w, h) => { ctx.fillStyle = color; ctx.fillRect(a, b, w, h); };
+    const sway = calm ? 0 : Math.round(Math.sin(t * 1.5) * 1.4); ctx.save(); ctx.translate(Math.round(x) + sway, Math.round(y)); ctx.rotate(0); const box = (color, a, b, w, h) => { ctx.fillStyle = color; ctx.fillRect(a, b, w, h); };
     for (let q = -86; q > -y - 40; q -= 8) { box('#120a24', -3, q - 1, 6, 8); box(q % 16 ? '#b98a4a' : '#7d5636', -2, q, q % 16 ? 4 : 2, 6); }
     for (let q = 0; q < 1; q += .02) for (const s of [-1, 1]) box('#c79a5a', Math.round(s * lerp(0, 39, q)), Math.round(lerp(-80, -2, q)), 2, 2); box('#120a24', -7, -88, 14, 11); box('#f2b84b', -5, -86, 10, 7); box('#fff0b0', -4, -85, 4, 2);
     box('#1c0f26', -46, -3, 92, 13); box('#8a5534', -44, -1, 88, 6); box('#c98a4e', -44, -1, 88, 2); for (let q = -40; q < 44; q += 14) box('#5a3426', q, 1, 1, 4); box('#e0a340', -44, 5, 88, 2); box('#e0a340', -46, -3, 4, 11); box('#e0a340', 42, -3, 4, 11);
     if (tim) { const f = calm ? 0 : t % 3.6 < .13 ? 4 : Math.floor(t * 5) % 4, w = tim.width / 5, hop = landed && !home && !calm ? Math.abs(Math.sin((t - landed) * 9)) * 7 : 0; ctx.drawImage(tim, f * w, 0, w, tim.height, -46, -tim.height + 1 - hop | 0, w, tim.height); }
-    for (const s of [-1, 1]) { const a = s * 36 - 5; box('#1c0f26', a, -46, 10, 16); box('#e0a340', a + 1, -45, 8, 3); box('#ffcf5a', a + 2, -42, 6, 8); box('#fffbe0', a + 4, -40, 2, 5); box('#e0a340', a + 1, -34, 8, 3); }
-    ctx.globalCompositeOperation = 'lighter'; const f = calm ? 1 : .93 + .07 * Math.sin(t * 11); for (const s of [-1, 1]) glow(s * 36, -38, 40, '#ffb04a', .42 * f); glow(12, -46, 130, '#ff9d3f', .16 * f); glow(12, -47, 15, '#fff2c0', .5); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; lamp = [(x + 12) * S, (y - 46) * S];
+    /* a lantern at each end, on a hook of a post that stands on the boards */
+    for (const s of [-1, 1]) { const a = s * 30 - 5, q = s * 43; box('#1c0f26', q - 3, -58, 6, 58); box('#8a5534', q - 2, -57, 4, 56); box('#c98a4e', q - 2, -57, 1, 56); box('#1c0f26', Math.min(q, s * 28) - 1, -59, 17, 5); box('#c98a4e', Math.min(q, s * 28), -58, 15, 3); box('#e0a340', s * 30 - 1, -54, 2, 8); box('#1c0f26', a, -46, 10, 16); box('#e0a340', a + 1, -45, 8, 3); box('#ffcf5a', a + 2, -42, 6, 8); box('#fffbe0', a + 4, -40, 2, 5); box('#e0a340', a + 1, -34, 8, 3); }
+    ctx.globalCompositeOperation = 'lighter'; const f = calm ? 1 : .93 + .07 * Math.sin(t * 11); for (const s of [-1, 1]) glow(s * 30, -38, 40, '#ffb04a', .42 * f); glow(12, -46, 130, '#ff9d3f', .16 * f); glow(12, -47, 15, '#fff2c0', .5); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; lamp = [(x + 12) * S, (y - 46) * S];
   }
 
   function draw(_, p) {
@@ -100,7 +107,7 @@ function scene(cv, calm, land, home, img, tim, state) {
     }
     /* it's dark in there but for the lanterns */
     const y = liftY, dark = has ? clamp(at0 / H + .1, 0, 1) : top0 > 0 ? clamp(1 - top0 / H, 0, 1) : 1; if (dark > .02) { const g = ctx.createRadialGradient(mid, y - 40, 20, mid, y - 40, Math.max(190, W * .62)); g.addColorStop(0, '#0a072000'); g.addColorStop(.55, '#0a072030'); g.addColorStop(1, '#0a0720a0'); ctx.globalAlpha = dark; ctx.fillStyle = g; ctx.fillRect(0, Math.max(0, top0 + 14), W, (has ? at0 : H) - Math.max(0, top0 + 14)); ctx.globalAlpha = 1; }
-    if (y > -90 && top0 < H) lift(mid, y);
+    if (y > -90 && top0 < H) { ctx.save(); if (top0 > 0) { ctx.beginPath(); ctx.rect(0, top0 - 98, W, H); ctx.clip(); } lift(mid, y); ctx.restore(); if (top0 > -40) head(mid, top0); }
     /* the region's own weather. It goes by as he does */
     const from0 = Math.max(0, top0 + 20), n = calm ? 40 : Math.round(W * H / 1500 * many), w = (v, m) => ((v % m) + m) % m; if (glows) ctx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < n; i++) { const v = .5 + rnd(i + 400) * (i % 13 ? 1 : 2), x = w(rnd(i) * W + t * blown * v + (blown > 90 ? 0 : Math.sin(t + i) * 6), W) | 0, q = w(rnd(i + 200) * H + t * falls * v - c * (.7 + v * .3), H) | 0; if (q < from0) continue; const s = v > 1.7 ? 3 : v > 1 ? 2 : 1; ctx.globalAlpha = glows ? .25 + .75 * Math.abs(Math.sin(t * 1.4 + i)) : v > 1 ? .85 : .5; ctx.fillStyle = air[i % air.length]; ctx.fillRect(x, q, blown > 90 ? s * 5 : s, falls > 60 ? s * 4 : s); if (glows && s > 1) { ctx.globalAlpha *= .22; ctx.fillRect(x - 2, q - 2, s + 4, s + 4); } } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
@@ -131,3 +138,5 @@ module.exports = function trip(el, url, o) {
   return { ...t, covered, go, home: !!o.home };
 };
 module.exports.LANDS = LANDS;
+/* and the walk from one stop to the next */
+module.exports.onward = (el, url, o) => onward(el, url, o, { LANDS, THINGS, make, picture, clamp, lerp, rnd, WIDE, HIGH, GROUND });
