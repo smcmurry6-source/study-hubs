@@ -19,8 +19,6 @@
 
 ### The hand-off
 
-**Paused, December 30, 2026.** Sam: "The plan is being rewritten so dont launch a new session when this one merges". Launch nothing until the new plan is in, or Sam says go.
-
 Sam, 2026-12-29: "have each session launch the next ... upon merge". This is standing permission for one next session at a time.
 
 - **When:** your PR is merged into `claude/boards-hub`, its write-back is in, and no other bank session or bank PR is open. Never
@@ -44,6 +42,10 @@ Sam, 2026-12-29: "have each session launch the next ... upon merge". This is sta
 | Example QB-08-01 | commit and link | pharm, IDs from registry | counts of each | verdict path and build bytes | next unfilled decision |
 
 ## The order
+
+**Fewer review rounds since December 30, 2026** (Sam). Follow [REVIEW](REVIEW.md#independent-checks). The first batch run
+that way is the trial: its report gives its cost, rounds and helpers next to the
+[earlier batches](reports/QB-07.md#what-a-batch-costs), and its session tells Sam how they compare.
 
 *Revised December 29, 2026.* Sam set the direction: about 2,500 questions, close to Bootcamp's proportions, nothing good
 taken out, today's outline, and the best questions we can write.
@@ -152,7 +154,7 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-19-02).* [Nine added](reports/QB-19.md), four needing their image: 71 of 109, and 14 of the 25 image questions. Two image questions were dropped over doubtful pictures.
   *December 30, 2026 (QB-19-03).* [Ten added](reports/QB-19.md#qb-19-03), two needing their image: 81 of 109, and 16 of the 25 image questions.
   *December 30, 2026 (QB-19-04).* [Ten added](reports/QB-19.md#qb-19-04), two needing their image: 91 of 109, and 18 of the 25 image questions.
-  *December 30, 2026 (QB-19-05).* [Ten added](reports/QB-19.md#qb-19-05), three needing their image: 101 of 109, and 21 of the 25 image questions. **Next: QB-19-06**, the last eight, on hold while the plan is rewritten, [from here](reports/QB-19.md#for-the-next-session-qb-19-06).
+  *December 30, 2026 (QB-19-05).* [Ten added](reports/QB-19.md#qb-19-05), three needing their image: 101 of 109, and 21 of the 25 image questions. **Next: QB-19-06**, the last eight, [from here](reports/QB-19.md#for-the-next-session-qb-19-06).
 - [ ] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
   4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).

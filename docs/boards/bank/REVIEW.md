@@ -37,15 +37,20 @@ node tools/build-boards.js --unit "$unit"
 node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes 2 --out "$out"
 ```
 
-- Regenerate stale prompts if an item, cited fact or case changed. Each fresh checker gets only its own
+- **A batch gets one check, one audit, one round of fixes and one fresh read of what changed** (Sam, 2026-12-30: the
+  rounds cost more than they found). The order:
+  1. The check above (`--passes 2`: a second pass on high-risk items only).
+  2. Fix what it finds. Don't send those fixes to new checkers: the audit reads them.
+  3. The [batch audit](#the-batch-audit), once, on the whole batch.
+  4. Fix what it finds. That is the last rewrite.
+  5. One fresh reader checks only the questions the audit's findings changed (`--passes 1`, a new folder).
+- **No further rounds.** A question the last read still faults on its key, a source or a second defensible answer is
+  dropped and its ID retired. A finding that it's only guessable or awkwardly worded goes in the batch report, and the
+  question is published. Recheck a case's other questions only when one of them changed or was dropped.
+- Regenerate stale prompts if an item, cited fact or case changed before its read. Each fresh checker gets only its own
   `prompt-*.md` and writes its own verdicts. Keep the evidence. Collect with
   `node tools/boards/check-items.mjs --collect "$out"`. Inspect issues and factual disagreements before assigning
   `checked`. A clean lint or an empty verdict folder cannot establish correctness.
-- Stage 4 needs a second independent pass on high-risk items. After fixes, stage 4b needs **two fresh passes on
-  every changed item**. The tool's `--passes 2` automatically repeats only high-risk IDs. Run an additional
-  `--passes 1` preparation and collection in a separate folder with fresh checkers for changed IDs missing their
-  second pass. Verify the actual verdict count per ID. After the allowed additional fix round, drop failures and
-  retire their IDs. Recheck affected siblings and the case as a whole.
 - **An image question's checkers get the image.** The batch names the file and says to open it. (Before QB-07 they never did.) To check two units in one
   batch, pass `--items` a file that joins them, like `docs/boards/verify/qb-07-items.cjs`.
 - **Use few helpers with more in each.** Starting one costs about 100,000 tokens however little it reads. Give a checker 10 to 14 questions,
@@ -58,9 +63,9 @@ node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes
 
 ## The batch audit
 
-The two checks above aren't enough by themselves. On December 29, 2026 a full reread of 1,203 questions that had
+The check above isn't enough by itself. On December 29, 2026 a full reread of 1,203 questions that had
 passed them found problems in 199 (17%), 24 of them serious ([audit](../reviews/audit-2026-12-29.md)). So every batch gets
-one more read after it passes and before it is published:
+one more read after its check and before it is published:
 
 - A fresh reviewer who saw no earlier verdict reads each question the way the audit did: stem, choices, explanation,
   every why, cue, case and tags, against the cited facts. For an image item, give the reviewer the image.
@@ -72,13 +77,8 @@ one more read after it passes and before it is published:
   A question that is only a logic puzzle fails this too: it must need a fact from dentistry (`b-rad-0241`).
 - Never name a choice by its place ("the third choice"): the page shuffles them. Name what it says. `lint-items.mjs` fails on it.
   Choices in test terms ("higher sensitivity and lower specificity") give less away than choices in plain effects.
-- Fix every finding or record why not. A changed question gets two fresh passes again.
-- If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
-- Prepare it with `node tools/boards/check-items.mjs --prepare --audit --unit "$unit" --ids "$ids" --passes 1 --out "$out"`, which uses `audit-prompt.md`.
-- **When to stop.** Audit the batch, fix, then audit the changed questions once more. After that go on only for a finding about the key, a source
-  or a second defensible answer. Fix the rest, give them their two fresh passes and list them in the report. [QB-07](reports/QB-07.md#the-review) measured
-  it: the first audit found 1 medium problem in 14, the second 2 in 12 and the third 1 in 1, always a guessable or doubtful image question and never a wrong key. More audits
-  would keep finding some.
+- Fix every finding about the key, a source or a second defensible answer. Fix a guessability or wording finding when
+  the fix is plain, or note it. Changed questions get the one fresh read above. Never audit a batch a second time.
 - Record findings per ten questions in the batch report. QB-28 reads the trend.
 
 ## Images and cases
@@ -90,10 +90,11 @@ for original diagrams. Keep a source, rights record and intended finding for eve
 
 **Interpretation test.** A fresh reviewer identifies the finding from the asset and explains how it changes the answer.
 Hide it and check whether the text alone gives the answer away. If so, keep it out of the interpretation count.
-**Do this on every image question before it is published:** two fresh readers get the text without the image. It passes when neither
+**Do this once on every image question, on the first draft:** two fresh readers get the text without the image. It passes when neither
 can settle it and neither is over 65% sure. On December 30, 2026 only 4 of our 27 did ([QB-06](reports/QB-06.md)). The usual cause is a text that describes
 what the image should show ("wipes off", "different place every week", "a broad dark band"). Say where to look, never what is there.
-**Run it right after drafting**, before the checkers, and again on any item whose text changes:
+**Run it right after drafting**, before the checkers. A question that fails gets one rewrite and one rerun. One that still fails
+is published as long as its answer holds, noted in the report and left out of the image count:
 `node tools/boards/hidden.mjs --prepare --ids "$ids" --out docs/boards/verify/<batch>-h1`, one fresh reader per prompt, then `--score` the same folder.
 In QB-07 only 4 of 13 first drafts passed, and 13 of 13 did after rewriting. What worked:
 
@@ -104,7 +105,7 @@ In QB-07 only 4 of 13 first drafts passed, and 13 of 13 did after rewriting. Wha
 - Make every wrong choice something the patient could have. One choice nobody would pick makes the others easier, and so does a 3-to-1 split where the odd one out is right.
 - When size decides the answer, give a scale to measure against ("the canine roots are about 32 mm apart"), never the size. Stating the size took one question from 55% to 87% (`b-rad-0201`).
 - Drop an image that needs a second warning about what else is on it (`b-rad-0204`).
-- **Drop the image the second time a reader doubts what it shows.** Better wording can't fix a picture. QB-07 kept `b-rad-0195` for four rounds and dropped it anyway.
+- **Drop the image the first time a reader doubts what it shows.** Better wording can't fix a picture. QB-07 kept `b-rad-0195` for four rounds and dropped it anyway.
 
 Then record the result under `inUse` in `src/boards/image-inventory.json`, take the image off `reserved`, and run `node tools/boards/image-inventory.mjs`: CI fails otherwise.
 Keep each saved image's `limits`: they say what its question must state and which wrong choices it can't rule out.

@@ -48,7 +48,8 @@ after the required reading below. The checklist and its handoffs work across age
 
 ## 3. The checking pipeline is the same whoever drafts
 
-Sam's quality bar (`DECISIONS.md` 2026-12-05, `PLAN_V2.md`'s top note) does not depend on which agent drafts:
+Sam's quality bar (`DECISIONS.md` 2026-12-05, `PLAN_V2.md`'s top note) does not depend on which agent drafts. Question bank batches (QB) follow
+[the bank's review](bank/REVIEW.md#independent-checks) instead of steps 2 and 3, with fewer rounds.
 
 1. **Code checks first:** `node tools/boards/lint-items.mjs <items.js you changed>`, `node tools/build-boards.js --unit <unit>`,
    which also fails a ref to a fact that doesn't exist or is `unverified`.
