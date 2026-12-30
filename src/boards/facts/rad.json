@@ -2916,6 +2916,11 @@
     {
      "src": "aaomr-cbct-2008",
      "loc": "Practitioner responsibilities",
+     "quote": "It is the responsibility of the practitioner obtaining the CBCT images to interpret the findings of the examination"
+    },
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
      "quote": "an imaging report must accompany a CBCT scan"
     },
     {

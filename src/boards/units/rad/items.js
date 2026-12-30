@@ -13,7 +13,7 @@ const R5 = { on: '2026-12-20', by: 'verify', round: 5 };
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } };
-const QB1902 = { ...BASE, added: '2026-12-30', checked: null };
+const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 
 const items = [
   { ...BASE,
@@ -2339,15 +2339,15 @@ const items = [
   { ...QB1902, id: 'b-rad-0207', phase: 'prof',
     stem: "A dentist takes a cone beam CT scan to plan an implant at tooth 19. The scan runs from the chin to the base of the skull. The dentist has read the lower jaw, and the implant site is suitable. What should happen with the rest of the scan?",
     choices: [
-      'Nothing, because the scan was ordered for the implant site',
-      'It is read if the patient has symptoms in those areas',
+      'The dentist looks it over and reports on it if something is abnormal',
+      'An oral radiologist reads it, because a dentist may not',
       'A chart note says which part was reviewed and which was not',
-      'The dentist or a specialist reads it, and a report is written'],
+      'The dentist or a specialist reads it and reports on it, normal or not'],
     answer: 3,
-    ex: "Whoever takes the scan is responsible for having all of it interpreted, not only the site of interest. A dentist who can't read part of it sends it to an oral radiologist, and the report goes in the record. A chart note looks careful, but it doesn't shrink that duty, and a finding in the upper areas could still be missed.",
+    ex: "Whoever takes the scan is responsible for having all of it interpreted, not only the site of interest. A dentist who can read it all may do so, and one who can't sends it to an oral radiologist. Either way, a report goes in the record. A chart note looks careful, but it doesn't shrink that duty, and a finding in the upper areas could still be missed.",
     why: [
-      'The reason for the scan does not limit the duty. The scan shows those areas, so someone has to read them.',
-      'A finding outside the site may cause no symptoms, so waiting for them could miss it.',
+      'Reading it is right, but a written report goes with every scan, including a normal one.',
+      'A dentist who is able to read the whole scan may do it. A specialist is for the parts the dentist can\'t or won\'t read.',
       'A note records the gap but does not close it. The upper areas would still be unread.',
       'Correct. The whole volume needs to be interpreted, by this dentist or by someone who can, with a written report.'],
     cue: 'You took the whole scan, so the whole scan gets read.',
@@ -2372,7 +2372,7 @@ const items = [
     refs: ['RXS-19', 'ICR-10'], cc: 'CC44', fk: 'FK9', cog: 3, diff: 2, concept: 'refuses-needed-image', sec: 'rad-selection' },
 
   { ...QB1902, id: 'b-rad-0209', phase: 'dx',
-    stem: "Two clinics read bitewings with the same accuracy. Early enamel decay is present at 1 in 20 contacts at clinic A and at 8 in 20 at clinic B. A dentist at each clinic sees the same small enamel shadow. How does clinic B differ?",
+    stem: "Two clinics read bitewings equally well, for decayed and for sound contacts. Early enamel decay is present at 1 in 20 contacts at clinic A and at 8 in 20 at clinic B. A dentist at each clinic sees the same small enamel shadow. How does clinic B differ?",
     choices: [
       'The shadow is more likely to be a false alarm',
       'The shadow is more likely to be real decay',
@@ -2383,8 +2383,8 @@ const items = [
     why: [
       'This is backward. False alarms make up more of the positive readings where decay is rare, as at clinic A.',
       'Correct. The more common the decay, the more likely a positive reading is true.',
-      'That is sensitivity. The clinics read with the same accuracy, so it does not change.',
-      'That is specificity. The clinics read with the same accuracy, so it does not change.'],
+      'That is sensitivity. The clinics read equally well, so it does not change.',
+      'That is specificity. The clinics read equally well, so it does not change.'],
     cue: 'Same test, more disease: trust a positive more.',
     refs: ['SCR-5', 'SCR-3', 'CDX-3'], cc: 'CC7', fk: 'FK10', cog: 3, diff: 2, concept: 'bitewing-prevalence', sec: 'rad-reading' },
 

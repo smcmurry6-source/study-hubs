@@ -42,10 +42,10 @@
 "b-rad-0198": {"image":"img-rad-0027","reads":"decides","why":"What sits in the sinus is only on the image","hidden":"2 of 2 right without the image, at most 47% sure"},
 "b-rad-0199": {"image":"img-rad-0030","reads":"decides","why":"What the view cut off is only on the image","hidden":"2 of 2 right without the image, at most 65% sure"},
 "b-rad-0200": {"image":"img-rad-0007","reads":"decides","why":"Which root surface is cut into, and which area is largest, is only on the image","hidden":"0 of 2 right without the image, at most 29% sure"},
-"b-rad-0201": {"image":"img-rad-0012","reads":"decides","why":"What the opening looks like and how big it is against the root is only on the image","hidden":"2 of 2 right without the image, at most 56% sure"},
-"b-rad-0202": {"image":"img-rad-0013","reads":"decides","why":"How far down the root the pulp chamber runs is only on the image","hidden":"2 of 2 right without the image, at most 62% sure"},
-"b-rad-0205": {"image":"img-rad-0022","reads":"decides","why":"Which side the gap is on is only on the image","hidden":"2 of 2 right without the image, at most 52% sure"},
-"b-rad-0206": {"image":"img-rad-0024","reads":"decides","why":"Where the white spots sit is only on the image","hidden":"2 of 2 right without the image, at most 54% sure"}
+"b-rad-0201": {"image":"img-rad-0012","reads":"decides","why":"How wide the opening is against the canine distance, and whether it is dark, is only on the image","hidden":"2 of 2 right without the image, at most 55% sure"},
+"b-rad-0202": {"image":"img-rad-0013","reads":"decides","why":"How far down the root the pulp chamber runs is only on the image","hidden":"2 of 2 right without the image, at most 51% sure"},
+"b-rad-0205": {"image":"img-rad-0022","reads":"decides","why":"Which side the gap is on is only on the image","hidden":"2 of 2 right without the image, at most 57% sure"},
+"b-rad-0206": {"image":"img-rad-0024","reads":"decides","why":"Where the white spots sit is only on the image","hidden":"2 of 2 right without the image, at most 62% sure"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
