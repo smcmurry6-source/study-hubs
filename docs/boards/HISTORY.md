@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · General pathology, first batch (QB-10-01)
+
+Thirteen new general pathology questions, 1,877 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
+No key was wrong. Two that the setup gave away were rewritten after the audit. 5 helpers. The first batch of the gpath chain; next is QB-10-02. [Report](bank/reports/QB-10.md).
+
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118
