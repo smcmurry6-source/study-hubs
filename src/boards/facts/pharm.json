@@ -3602,7 +3602,7 @@
    "id": "DI-8",
    "status": "verified",
    "risk": "high",
-   "claim": "Lithium with NSAIDs: ibuprofen and other NSAIDs, COX-2 inhibitors included, raise lithium levels by lowering its renal clearance, and lithium toxicity has resulted. Toxic levels (1.5 mEq/L and up) sit close to the therapeutic range (0.8 to 1.2). Early signs are diarrhea, vomiting, drowsiness, muscle weakness and lack of coordination, then ataxia, blurred vision and giddiness; a fine hand tremor and mild thirst are common side effects early in treatment. A patient with early toxic signs stops lithium and the physician is told.",
+   "claim": "Lithium with NSAIDs: ibuprofen and other NSAIDs, COX-2 inhibitors included, raise lithium levels by lowering its renal clearance, and lithium toxicity has resulted. Toxic levels (1.5 mEq/L and up) sit close to the therapeutic range (0.8 to 1.2). Early signs are diarrhea, vomiting, drowsiness, muscle weakness and lack of coordination, then ataxia, blurred vision and giddiness; a fine hand tremor and mild thirst are common side effects early in treatment. A coarse tremor, ataxia and confusion are signs of intoxication. A patient with early toxic signs stops lithium and the physician is told.",
    "conditions": "The label says to monitor lithium closely with an NSAID, not that the pair is contraindicated. Don't key a serum level by itself.",
    "cites": [
     {
@@ -3634,6 +3634,11 @@
      "src": "dm-lithium-er",
      "loc": "Overdosage",
      "quote": "to watch for early toxic symptoms and to discontinue the drug and inform the physician should they occur"
+    },
+    {
+     "src": "lithium-kidney-2026",
+     "loc": "Clinical use",
+     "quote": "symptoms of intoxication—including coarse tremor, ataxia, confusion"
     }
    ],
    "units": [
@@ -3705,6 +3710,31 @@
     "pharm"
    ],
    "topic": "drug-claims",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ACE inhibitors with NSAIDs: in patients who are elderly, volume-depleted (including those on a diuretic) or have reduced kidney function, the pair can worsen kidney function and cause acute kidney failure, usually reversible. NSAIDs can also weaken the blood pressure effect.",
+   "conditions": "The label says to monitor kidney function, not that the pair is contraindicated.",
+   "cites": [
+    {
+     "src": "dm-lisinopril",
+     "loc": "7.3",
+     "quote": "coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "7.3",
+     "quote": "The antihypertensive effect of ACE inhibitors, including lisinopril, may be attenuated by NSAIDs"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
    "recorded": "2026-12-30"
   }
  ]

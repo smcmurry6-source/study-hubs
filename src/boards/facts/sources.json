@@ -10927,5 +10927,14 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13870440&rettype=xml",
     "kind": "xml",
     "date": "2026"
+  },
+  "lithium-kidney-2026": {
+    "title": "Lithium in Bipolar Disorder: Renal Mechanisms, Nephrotoxicity Phenotypes, and a Shared-Care Pathway for Clinicians",
+    "org": "International Journal of Molecular Sciences",
+    "citation": "Int J Mol Sci 2026. PMC13467549",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13467549/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13467549&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
   }
 }
