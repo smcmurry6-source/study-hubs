@@ -32,12 +32,12 @@ exams and Crown Harbor.
 - From QB-03 on, each session launches the next one after its PR merges ([the hand-off](BUILD.md#the-hand-off)).
 - Plan for today's exam outline and adjust later if it changes.
 - Use the official documents to choose the content. Don't use past course information.
+- **No dentist or faculty reader is available, so the work goes on without one** (December 30, 2026). REVIEW's checks and Sam's own
+  spot check are the review. Never say that a clinician has checked the questions.
 
 ## Sam's calls
 
-These are recommendations until Sam decides. Work doesn't wait for them.
-
-- **A dentist or faculty reader** for the 14 pilot questions (QB-07), then a sample of finished units (QB-26).
+None open. A new one goes here with a recommendation, and work doesn't wait for it.
 
 ## What counts as progress
 

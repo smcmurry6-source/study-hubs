@@ -134,7 +134,7 @@ about 17% of a 5-hour window, so about 13 to 19 windows for the rest, or 1.5 to 
   *Done when* the review trail, phone and desktop views, bytes per question and usage per batch are recorded, the time for
   the rest is worked out from them, and process fixes are in REVIEW. Credit the results to their parent rows once.
   *December 30, 2026.* [The report](reports/QB-07.md): 14 published, 1,745 in all, and every one that reads an image needs it. A batch took about 17% of a 5-hour window.
-  QB-19 is credited with ten and QB-23 with case A. A dentist's read of the 14 is still open. Next is QB-19-02.
+  QB-19 is credited with ten and QB-23 with case A. No dentist or faculty reader is available (Sam), so the bank carries on without one. Next is QB-19-02.
 
 ## Part 3 · Images and cases first
 
@@ -160,6 +160,7 @@ and move answers off the middle of its number scales.
   Part 4. Recheck altered cases as complete sets.
   *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.
   Explain any shortfall and assign follow-up. No credit for decorative pictures.
+  Also settle the [pilot's small notes](reports/QB-07.md#the-review), with two fresh passes for each changed question.
 
 ## Part 4 · The rest of the subjects
 
@@ -210,7 +211,8 @@ and move answers off the middle of its number scales.
   *Done when* a report gives section counts, primary mix, FK spread, image exposure, repeated cases across forms,
   and results for device, study, review and game paths. Fix failures and rerun the affected checks.
 - [ ] **QB-26 · Independent assessment and handoff.** Recount, reconcile the remaining blueprint differences,
-  seek independent clinical feedback through Sam on the finished units and prepare the existing ten-per-unit spot check.
+  and prepare the existing ten-per-unit spot check for Sam. No dentist or faculty reader is available (Sam, December 30, 2026), so the
+  packet says plainly that no clinician has read the questions. If one turns up, send them `reader-packet.js`'s PDF.
   *Done when* the review packet distinguishes automated results, reviewer findings and outstanding human checks,
   unresolved items have owners, and the [launch task](../../../vault/tasks/2026-12-05-boards-audit.md)
   has the accurate student-facing count. Preserve the existing release decision.
