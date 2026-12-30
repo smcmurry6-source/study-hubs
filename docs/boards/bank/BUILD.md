@@ -226,6 +226,8 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-10 · General pathology (+90).** Genetic and developmental disease, host defense, cancer biology (1.6) and
   blood chemistry (2.1). The bank already has more plain pathology than the exam, so check FK6 coverage in other units first.
+  - [x] 2026-12-30 · [QB-10-01](reports/QB-10.md). Thirteen added, one of them FK6. Now 52/129 standalones.
+    QB-10-02 starts at `b-gpath-0167`, [from here](reports/QB-10.md#for-the-next-session-qb-10-02).
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,

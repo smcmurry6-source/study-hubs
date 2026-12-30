@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · Pharmacology, second batch (QB-08-02)
 
-Fourteen new pharmacology questions and two repeats out, 1,914 in all with QB-13-02, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.
+Fourteen new pharmacology questions and two repeats out, 1,927 in all with QB-13-02 and QB-10-01, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.
 The audit found ten that could be guessed, and all were rewritten. The number scales are settled. 6 helpers. Next in the pharm chain is QB-08-03. [Report](bank/reports/QB-08.md#qb-08-02).
+
+### 2026-12-30 · General pathology, first batch (QB-10-01)
+
+Thirteen new general pathology questions, 1,915 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
+No key was wrong. Two that the setup gave away were rewritten after the audit. 5 helpers. The first batch of the gpath chain; next is QB-10-02. [Report](bank/reports/QB-10.md).
 
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
