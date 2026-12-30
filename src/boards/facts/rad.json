@@ -2356,8 +2356,8 @@
   {
    "id": "RXD-20",
    "topic": "Soft tissue calcifications",
-   "claim": "Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities. Submandibular gland stones appear near the mandibular body or in front of the angle.",
-   "conditions": "Positions on a panoramic image vary with head position.",
+   "claim": "Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities, and they usually cause no symptoms. Submandibular gland stones appear near the mandibular body or in front of the angle.",
+   "conditions": "Positions on a panoramic image vary with head position. Without symptoms they need no treatment (standard teaching).",
    "risk": "medium",
    "cites": [
     {
@@ -2374,6 +2374,11 @@
      "src": "soft-calc-pano-2023",
      "loc": "Table 1",
      "quote": "above or below the mandibular body, as well as mesial to the mandibular angle"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Discussion",
+     "quote": "Although tonsilloliths are usually asymptomatic"
     }
    ],
    "units": [
@@ -2635,7 +2640,7 @@
    "id": "RXI-18",
    "topic": "img-rad-0012",
    "claim": "This axial slice shows a normal incisive foramen with a heart shape, in the midline behind the upper central incisors.",
-   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Its size isn't given for this patient; by eye it is no wider than a central incisor root.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The source gives no size. By our estimate the opening is about 4 mm wide and the canine roots about 6 mm. Give the canine roots as a scale, not the opening's size (that gives the answer away), and don't compare it with the central incisor roots, which are narrower at this level.",
    "risk": "medium",
    "cites": [
     {
