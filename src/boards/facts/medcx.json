@@ -7253,13 +7253,18 @@
    "id": "AC-8",
    "status": "verified",
    "risk": "high",
-   "claim": "Taking two anticoagulants together raises the risk of serious bleeding. It can happen by accident when a patient moves from one to another. When it is unclear what a patient takes, ask the prescriber before dental treatment that will bleed, and delay treatment that is not urgent.",
+   "claim": "Taking two anticoagulants together raises the risk of serious bleeding, and so does an NSAID taken with one. It can happen by accident when a patient moves from one to another. When it is unclear what a patient takes, ask the prescriber before dental treatment that will bleed, and delay treatment that is not urgent.",
    "conditions": "FDA label for apixaban, SDCEP 2022 (Scottish guidance; its 3.2.1 says more than one anticoagulant or antiplatelet drug likely carries a higher bleeding risk than one) and a case report of accidental double treatment. The rules that let an extraction go ahead on warfarin (AC-1) or on a direct oral anticoagulant (AC-3) are for one of them at a time. The dentist does not choose which to stop.",
    "cites": [
     {
      "src": "dm-eliquis",
      "loc": "5.2 Bleeding",
      "quote": "Concomitant use of drugs affecting hemostasis increases the risk of bleeding."
+    },
+    {
+     "src": "dm-eliquis",
+     "loc": "5.2 Bleeding",
+     "quote": "These include aspirin and other antiplatelet agents, other anticoagulants, heparin, thrombolytic agents, selective serotonin reuptake inhibitors, serotonin norepinephrine reuptake inhibitors, and nonsteroidal anti-inflammatory drugs"
     },
     {
      "src": "sdcep-anticoag-2022",
@@ -7370,6 +7375,30 @@
     "pharm"
    ],
    "topic": "medication-history",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ACE-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ACE inhibitors such as lisinopril can cause angioedema: swelling of the face, lips, tongue or throat. It can come at any time during treatment and can be fatal if it blocks the airway.",
+   "conditions": "FDA label for lisinopril. It is an emergency when the tongue or throat swells. That the swelling is sudden is standard teaching, not in the quote.",
+   "cites": [
+    {
+     "src": "dm-lisinopril",
+     "loc": "5 Warnings and Precautions, Angioedema",
+     "quote": "Angioedema of the face, extremities, lips, tongue, glottis and/or larynx, including some fatal reactions, have occurred in patients treated with angiotensin converting enzyme inhibitors, including lisinopril, at any time during treatment."
+    }
+   ],
+   "see": [
+    "WRL-16"
+   ],
+   "units": [
+    "medcx",
+    "pharm",
+    "opath"
+   ],
+   "topic": "ace-inhibitor-angioedema",
    "recorded": "2026-12-30"
   }
  ]

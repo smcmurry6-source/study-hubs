@@ -10561,5 +10561,13 @@
     "url": "https://medlineplus.gov/druginfo/meds/a692044.html",
     "kind": "html",
     "date": "accessed 2026-12-30"
+  },
+  "dm-lisinopril": {
+    "title": "Lisinopril tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=43e2c8d1-3704-4323-bcaf-f582572b81f7",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43e2c8d1-3704-4323-bcaf-f582572b81f7.xml",
+    "kind": "spl",
+    "date": "2026-12-14"
   }
 }

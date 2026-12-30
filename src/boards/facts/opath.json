@@ -11778,11 +11778,6 @@
      "src": "medicine-antimalarial-pigment-2022",
      "loc": "Discussion",
      "quote": "Atypical cases of hyperpigmentation may rely on the biopsy to distinguish"
-    },
-    {
-     "src": "medlineplus-methotrexate",
-     "loc": "Side effects",
-     "quote": "If you experience any of the following symptoms, call your doctor right away: mouth sores"
     }
    ],
    "see": [
@@ -11794,7 +11789,10 @@
     "pharm"
    ],
    "topic": "antimalarial-pigment",
-   "recorded": "2026-12-30"
+   "recorded": "2026-12-30",
+   "errata": [
+    "2026-12-30: removed a methotrexate quote that did not belong here. The claim is unchanged."
+   ]
   },
   {
    "id": "WRL-19",
