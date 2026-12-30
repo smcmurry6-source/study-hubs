@@ -24,7 +24,7 @@ for the first run and the size issue for QB-02.
 
 Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. An [independent review](../tasks/2026-12-23-boards-game-deep-pocket.md) on 2026-12-30 went through all of it at desktop sizes. A region that has to wait for others in its act is in `AFTER` (`data/regions.js`); player-facing words say "click" or "pick", not "tap"; `tools/ci/game-play.js` fails if the whole game ever scrolls. Its late money goes to the harbor fund (`data/fund.js`, a fourth side of Build), whoever Timmy goes down for by name stays in the chair (`floor()` in `day.js`), and `pocket.js` is within 2 KB of its 180 KB limit, so new code goes in `more.js`. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
-**Professionalism** (2026-12-30). [QB-13-01](../../docs/boards/bank/reports/QB-13.md) brings prof to 98 standalones and 21 in cases. Keep 0128 retired. The bank report tracks the remaining 45 standalones.
+**Professionalism** (2026-12-30). [QB-13-02](../../docs/boards/bank/reports/QB-13.md) brings prof to 107 standalones and 21 in cases. Keep 0128 and 0223 retired. QB-13-03 starts at 0238 with 36 standalones remaining.
 
 **Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
 72, 36 and 72 checked questions respectively. The restored facial pain case uses

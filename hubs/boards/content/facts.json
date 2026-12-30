@@ -466,6 +466,7 @@
   "EDP-8": ["sls","siw"],
   "EDP-9": ["sls"],
   "EHR-1": ["ss9"],
+  "EHR-2": ["sxa"],
   "EHR-3": ["sor"],
   "EM-1": ["s5l"],
   "EM-10": ["sax"],
