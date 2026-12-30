@@ -11094,12 +11094,6 @@
     "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/plasma-hiv-1-rna-cd4-monitoring",
     "kind": "html"
   },
-  "medlineplus-cd4": {
-    "title": "CD4 Lymphocyte Count",
-    "org": "MedlinePlus, National Library of Medicine",
-    "url": "https://medlineplus.gov/lab-tests/cd4-lymphocyte-count/",
-    "kind": "html"
-  },
   "sslr-review-2025": {
     "title": "Serum Sickness-Like Reaction: A Narrative Review of Epidemiology, Immunopathogenesis, Diagnostic Challenges, and Therapeutic Approaches",
     "org": "Clinics and Practice",
@@ -11145,12 +11139,6 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13179826&rettype=xml",
     "kind": "xml",
     "date": "2026"
-  },
-  "medlineplus-endocarditis": {
-    "title": "Endocarditis",
-    "org": "MedlinePlus Medical Encyclopedia",
-    "url": "https://medlineplus.gov/ency/article/001098.htm",
-    "kind": "html"
   },
   "ambg-hbv-virginia-2012": {
     "title": "Outbreak of Hepatitis B Virus Infections Associated with Assisted Monitoring of Blood Glucose in an Assisted Living Facility, Virginia, 2010",
