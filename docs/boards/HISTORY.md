@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Professionalism, second batch (QB-13-02)
+
+Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
+
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118

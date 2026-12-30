@@ -263,7 +263,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-[QB-13-01](bank/reports/QB-13.md) supersedes the second-question draft count. Prof has 98 standalones and 21 case questions, none pending.
+[QB-13-02](bank/reports/QB-13.md) brings prof to 107 standalones and 21 case questions, none pending. See the report for QB-13-03.
 For Sam's sample, review 0103 on assent, the cognitive level of
 0112, the distinction between capacity and competence in 0113 and access to care in 0175.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
