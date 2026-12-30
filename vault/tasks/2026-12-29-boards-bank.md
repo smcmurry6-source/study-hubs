@@ -65,7 +65,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code retired 17 near-repeats in [#788](https://github.com/smcmurry6-source/study-hubs/pull/788) on Sam's OK. 1,731 published.
 - 2026-12-30. Claude Code did the image inventory in [#789](https://github.com/smcmurry6-source/study-hubs/pull/789) ([report](../../docs/boards/bank/reports/QB-06.md)). Only 4 of the 27 image questions need their image. Next is QB-07.
 - 2026-12-30. Claude Code did the pilot in [#790](https://github.com/smcmurry6-source/study-hubs/pull/790) ([report](../../docs/boards/bank/reports/QB-07.md)): 14 published, 1,745 in all. Next is QB-19-02.
-- 2026-12-30. Claude Code did QB-19-02 in PRLINK ([report](../../docs/boards/bank/reports/QB-19.md)): nine radiology questions, 1,754 in all. Next is QB-19-03.
+- 2026-12-30. Claude Code did QB-19-02 in [#791](https://github.com/smcmurry6-source/study-hubs/pull/791) ([report](../../docs/boards/bank/reports/QB-19.md)): nine radiology questions, 1,754 in all. Next is QB-19-03.
 
 ## Outcome
 
