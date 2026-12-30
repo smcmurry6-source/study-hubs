@@ -11507,7 +11507,7 @@
    "id": "DVC-27",
    "status": "verified",
    "risk": "high",
-   "claim": "Fanconi anemia is an inherited fault in DNA repair, usually autosomal recessive. Clues are short stature, light or dark skin patches, malformed thumbs or forearms, and low red cell, white cell and platelet counts. It raises the risk of oral squamous cell carcinoma, which appears unusually young and without the usual tobacco and alcohol history. Radiation and chemotherapy cause severe toxicity because the DNA damage is not repaired, while surgery is tolerated about as well as in other patients. So the cancer team needs to know before it chooses treatment.",
+   "claim": "Fanconi anemia is an inherited fault in DNA repair, usually autosomal recessive. Clues are short stature, light or dark skin patches, malformed thumbs or forearms, and low red cell, white cell and platelet counts. It raises the risk of oral squamous cell carcinoma, which appears unusually young and without the usual tobacco and alcohol history. Radiation and chemotherapy cause severe toxicity because the DNA damage is not repaired. Surgery has been the main treatment in reported patients. So the cancer team needs to know before it chooses treatment.",
    "conditions": "A cancer can be the first sign. The usual test looks for chromosome breakage in the patient's cells. Radiation and chemotherapy are sometimes still used, with changes: don't key them as never allowed. The multi-center study is small (level IV).",
    "cites": [
     {
@@ -11544,6 +11544,16 @@
      "src": "earo-fanconi-hnscc-2025",
      "loc": "Abstract",
      "quote": "Tailoring treatment strategies to minimize radiotherapy exposure"
+    },
+    {
+     "src": "earo-fanconi-hnscc-2025",
+     "loc": "Abstract",
+     "quote": "Surgical treatment was the primary treatment modality; however adjunct radiotherapy resulted in severe complications"
+    },
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "Affected individuals can also have irregular skin coloring"
     }
    ],
    "see": [
@@ -11594,6 +11604,16 @@
      "src": "crid-cowden-oral-2026",
      "loc": "Conclusion",
      "quote": "Persistent multifocal oral papillomatosis associated with systemic findings should raise suspicion for Cowden syndrome."
+    },
+    {
+     "src": "medicina-cowden-2024",
+     "loc": "Thyroid",
+     "quote": "Thyroid nodules are a common occurrence in CS patients"
+    },
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "Additional signs and symptoms can include an enlarged head"
     }
    ],
    "see": [
@@ -11786,7 +11806,7 @@
     {
      "src": "ijms-oral-cgvhd-2024",
      "loc": "3.4 Diagnosis",
-     "quote": "are considered sufficient to make a systemic diagnosis of cGVHD"
+     "quote": "lichen planus-like changes characterized by white lines and lacy-appearing lesions are considered sufficient to make a systemic diagnosis of cGVHD"
     },
     {
      "src": "ijms-oral-cgvhd-2024",

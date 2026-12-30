@@ -63,7 +63,7 @@
 "b-opath-0255":{"image":"img-opath-0016","reads":"decides","why":"The tongue jewelry beside the broken tooth is only in the photo","hidden":"2 of 2 right without the image, at most 58% sure, after one rewrite (68% before)"},
 "b-opath-0256":{"image":"img-opath-0017","reads":"decides","why":"That the palate is blue-gray is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"},
 "b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure"},
-"b-opath-0258":{"image":"img-opath-0019","reads":"decides","why":"That the lip has one ulcer is only in the photo","hidden":"PENDING"}
+"b-opath-0258":{"image":"img-opath-0019","reads":"helps","why":"The text says painless, a month and no injury; the ulcer itself is only in the photo","hidden":"2 of 2 right without the image, at most 66% sure, after one rewrite (77% before)"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},

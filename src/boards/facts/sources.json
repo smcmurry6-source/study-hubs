@@ -9850,5 +9850,14 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11476840&rettype=xml",
     "kind": "xml",
     "date": "2024"
+  },
+  "medicina-cowden-2024": {
+    "title": "Insights into Clinical Disorders in Cowden Syndrome: A Comprehensive Review",
+    "org": "Medicina (Kaunas)",
+    "citation": "Medicina (Kaunas). 2024;60(5):767. doi:10.3390/medicina60050767",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11123368/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11123368&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
   }
 }
