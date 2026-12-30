@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Radiology, second batch (QB-19-02)
+
+Nine new radiology questions, 1,754 in all: four that need their image and five in words. Two more image questions were dropped because fresh readers doubted the picture twice.
+No key was wrong. REVIEW now says to give a scale instead of a size, and to write wrong choices that do the job badly instead of not at all. [Report](bank/reports/QB-19.md).
+
 ### 2026-12-30 · The pilot (QB-07)
 
 14 new questions, 1,745 in all: ten radiology questions that need their image and one patient with four (`c-endo-0009`, a child who points to the wrong tooth).

@@ -50,6 +50,7 @@ node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes
   batch, pass `--items` a file that joins them, like `docs/boards/verify/qb-07-items.cjs`.
 - **Use few helpers with more in each.** Starting one costs about 100,000 tokens however little it reads. Give a checker 10 to 14 questions,
   write its prompt file before you start it, and give it its own scratch folder.
+  For one or two changed questions, go back to a helper that is still running and has never seen them or their answers.
 - If fresh checkers are unavailable, save the prompts and unchecked drafts, mark the report pending and leave
   the precise collection step for the next session. A writer never signs off their own draft.
 - For accepted work record `checked` with date, reviewer and round as specified in ANY_AGENT. Check that the
@@ -64,6 +65,7 @@ one more read after it passes and before it is published:
 - A fresh reviewer who saw no earlier verdict reads each question the way the audit did: stem, choices, explanation,
   every why, cue, case and tags, against the cited facts. For an image item, give the reviewer the image.
 - Ask first: **could a student answer this without knowing the material?** That was the most common flaw.
+  Look for a right answer that is the only responsible act among careless ones. At least two wrong choices should do the job, but wrongly (`b-rad-0207`).
 - Fix every finding or record why not. A changed question gets two fresh passes again.
 - If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
 - Prepare it with `node tools/boards/check-items.mjs --prepare --audit --unit "$unit" --ids "$ids" --passes 1 --out "$out"`, which uses `audit-prompt.md`.
@@ -94,6 +96,8 @@ In QB-07 only 4 of 13 first drafts passed, and 13 of 13 did after rewriting. Wha
 - Ask **which side, which surface or how far**. The words can't give those away.
 - Take out "look inside the root" when only one choice is inside the root. Point to the area, the same for every choice.
 - Make every wrong choice something the patient could have. One choice nobody would pick makes the others easier, and so does a 3-to-1 split where the odd one out is right.
+- When size decides the answer, give a scale to measure against ("the canine roots are about 32 mm apart"), never the size. Stating the size took one question from 55% to 87% (`b-rad-0201`).
+- Drop an image that needs a second warning about what else is on it (`b-rad-0204`).
 - **Drop the image the second time a reader doubts what it shows.** Better wording can't fix a picture. QB-07 kept `b-rad-0195` for four rounds and dropped it anyway.
 
 Then record the result under `inUse` in `src/boards/image-inventory.json`, take the image off `reserved`, and run `node tools/boards/image-inventory.mjs`: CI fails otherwise.
