@@ -3410,7 +3410,7 @@
   {
    "id": "RXD-37",
    "topic": "Calcified stylohyoid ligament on a panoramic image",
-   "claim": "A calcified stylohyoid ligament is a common chance finding on a panoramic image. It looks like a long, thin, tapering band running from the mastoid region across the ramus toward the hyoid bone. Most cause no symptoms and need no treatment. A few cause trouble swallowing or neck and head pain.",
+   "claim": "A calcified stylohyoid ligament is a common chance finding on a panoramic image. It looks like a long, thin, tapering band running from the mastoid region across the ramus toward the hyoid bone. Most cause no symptoms and need no treatment. A few cause trouble swallowing or neck and head pain, which is called Eagle syndrome.",
    "conditions": "The no-treatment quote covers soft tissue calcifications in general, not this one alone. A carotid calcification is the exception that needs a physician.",
    "risk": "medium",
    "cites": [
@@ -3438,6 +3438,11 @@
      "src": "calcifications-panoramic-2023",
      "loc": "Discussion",
      "quote": "In most of the instances this condition is asymptomatic"
+    },
+    {
+     "src": "radi-0035-styloid-2020",
+     "loc": "Introduction",
+     "quote": "it is still clinically important to differentiate the true symptomatic Eagle’s syndrome and the asymptomatic elongated and calcified stylohyoid complex."
     }
    ],
    "units": [

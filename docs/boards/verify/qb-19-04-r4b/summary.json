@@ -1,0 +1,180 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem's dentist is deciding whether to scan every treated tooth at one year, but the explanation never says what to do until such a study exists. RXS-7 (use CBCT only when lower-exposure images can't answer the question) is cited and used nowhere in the item.",
+          "suggestion": "Add one sentence: 'Until a study like this shows a benefit, don't scan every treated tooth; use a scan only when a lower-dose image can't answer the question.' Or drop RXS-7 from the citations."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key holds, but the explanation describes a band the student can't trace on this image. It says the band 'starts near the base of the skull and runs down and forward behind the ramus', and option A's why calls it 'one long, smooth band'. The part that can be seen begins about halfway down the ramus, where it comes out from in front of the bright upper neck bone, and runs from there to the jaw angle, thinning to a fine line in the last third. Above that, the neck bone covers its path; only a separate pointed spike is seen under the skull base. This matters because the visible upper end sits right beside the neck bones, which is exactly where the explanation, option A's why and the memory cue tell the student to expect carotid plaque.",
+          "suggestion": "Say what is visible: 'A long, narrow white band comes out from behind the shadow of the upper neck bones and runs down and forward, behind the ramus, to the jaw angle. Its upper part, up to the skull base, is hidden by the neck bones.' In option A's why, separate the two by shape and level: 'This is one long band that slants forward and ends at the jaw angle. Carotid plaque shows as short, uneven streaks or lumps lower down, below the angle.' Make the same correction in the screen-reader text."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The source names this an elongated styloid process, and the name students meet for the painful form is Eagle syndrome. Option D names only the ligament, and the explanation lists the symptoms (throat pain, trouble swallowing, pain on turning the head) without the name.",
+          "suggestion": "Option D: 'A calcified stylohyoid ligament: record it and leave it alone'. In the explanation, add '(Eagle syndrome)' after the symptoms."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says varnish can arrest these lesions but not that it has to be repeated, although the cited ADA record gives every 3-6 months. 'Treat with varnish and follow' can be read as a single application.",
+          "suggestion": "Add 'repeated every 3 to 6 months' after 'fluoride varnish' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Has decay in tooth 19 and no symptoms elsewhere' implies that tooth 19 hurts, which is never stated and isn't needed.",
+          "suggestion": "Write 'A 13-year-old with no symptoms has decay in tooth 19.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D makes two claims, that the dose is about the same and that the images are clearer. Its why answers only the first, so a student can't tell whether the second is true (a smaller beam makes less scatter, so contrast does improve).",
+          "suggestion": "Add to D's why: 'The images can be clearer, because a smaller beam makes less scatter, but the dose isn't about the same.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Ruling out D depends on the 80% having been measured in permanent teeth. The stem gives the label's scope and then says only that it found 80% 'in testing', without saying which teeth were tested; the explanation then states it as fact.",
+          "suggestion": "In the stem: '...covers bitewings and periapicals of permanent teeth, and says it found 80% of lesions when tested on them.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The options use 'flatter' and 'steeper' vertical angle, while the usual exam terms are decreased and increased vertical angulation. The explanation gives the formal term once, in parentheses, but a student sees the options first.",
+          "suggestion": "Option B: 'Retake it with less vertical angulation (a flatter beam)'. Option D: 'Retake it with more vertical angulation (a steeper beam)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says what to do if the edge still reads high after polishing but not what to do if the center does, although the center reading is what the whole argument rests on.",
+          "suggestion": "Change to 'If any spot still reads high, look at it again, but closed, hard edges and a clear bitewing already argue against decay. A laser reading alone is no reason to replace the filling.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
