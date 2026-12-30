@@ -3414,7 +3414,7 @@
    "id": "OPI-24",
    "status": "verified",
    "risk": "high",
-   "claim": "Disposing of leftover medicine (FDA): a take-back site or a prepaid mail-back envelope is best. When neither is available, flush a medicine that is on FDA's flush list; it holds drugs sought for misuse that can kill with one dose, including any product with hydrocodone, morphine, methadone, fentanyl or buprenorphine. Medicines not on the list go in the household trash, mixed with something unappealing such as used coffee grounds, in a closed container.",
+   "claim": "Disposing of leftover medicine (FDA): a take-back site or a prepaid mail-back envelope is best. When neither is available, flush a medicine that is on FDA's flush list; it holds drugs sought for misuse that can kill with one dose, including any product with hydrocodone, oxycodone, morphine, methadone, fentanyl or buprenorphine. Medicines not on the list go in the household trash, mixed with something unappealing such as used coffee grounds, in a closed container.",
    "conditions": "Flush only when a take-back option is not readily available: the stem must say so.",
    "cites": [
     {
@@ -3431,6 +3431,11 @@
      "src": "fda-flush-list",
      "loc": "Flush list",
      "quote": "Any drug that contains the word “hydrocodone” or “benzhydrocodone”"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "Any drug that contains the word “oxycodone”"
     },
     {
      "src": "fda-dispose-unused",
@@ -3602,7 +3607,7 @@
    "id": "DI-8",
    "status": "verified",
    "risk": "high",
-   "claim": "Lithium with NSAIDs: ibuprofen and other NSAIDs, COX-2 inhibitors included, raise lithium levels by lowering its renal clearance, and lithium toxicity has resulted. Toxic levels (1.5 mEq/L and up) sit close to the therapeutic range (0.8 to 1.2). Early signs are diarrhea, vomiting, drowsiness, muscle weakness and lack of coordination, then ataxia, blurred vision and giddiness; a fine hand tremor and mild thirst are common side effects early in treatment. A coarse tremor, ataxia and confusion are signs of intoxication. A patient with early toxic signs stops lithium and the physician is told.",
+   "claim": "Lithium with NSAIDs: ibuprofen and other NSAIDs, COX-2 inhibitors included, raise lithium levels by lowering its renal clearance, and lithium toxicity has resulted. Toxic levels (1.5 mEq/L and up) sit close to the therapeutic range (0.8 to 1.2). Early signs are diarrhea, vomiting, drowsiness, muscle weakness and lack of coordination, then ataxia, blurred vision and giddiness; a fine hand tremor and mild thirst are common side effects early in treatment. A coarse tremor, ataxia and confusion are signs of intoxication. A patient with early toxic signs stops lithium and the physician is told, because stopping it suddenly can bring back mania or depression.",
    "conditions": "The label says to monitor lithium closely with an NSAID, not that the pair is contraindicated. Don't key a serum level by itself.",
    "cites": [
     {
@@ -3639,6 +3644,11 @@
      "src": "lithium-kidney-2026",
      "loc": "Clinical use",
      "quote": "symptoms of intoxication—including coarse tremor, ataxia, confusion"
+    },
+    {
+     "src": "lithium-kidney-2026",
+     "loc": "Stopping lithium",
+     "quote": "abrupt lithium withdrawal may precipitate mania, mixed affective relapse, depressive relapse"
     }
    ],
    "units": [
