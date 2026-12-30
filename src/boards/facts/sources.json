@@ -10503,5 +10503,63 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5259933&rettype=xml",
     "kind": "xml",
     "date": "2017"
+  },
+  "dm-eliquis": {
+    "title": "Eliquis (apixaban)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/e9481622-7cc6-418a-acb6-c5450daae9b0.xml",
+    "kind": "spl",
+    "date": "2026-11-12"
+  },
+  "afp-dental-clearance-2021": {
+    "title": "Medical Clearance for Common Dental Procedures",
+    "org": "American Family Physician",
+    "citation": "Herrick KR, Terrio JM, Herrick C. Am Fam Physician 2021;104(5):476-483",
+    "url": "https://www.aafp.org/pubs/afp/issues/2021/1100/p476.html",
+    "kind": "html",
+    "date": "2021-11"
+  },
+  "uthsa-consult-2024": {
+    "title": "Factors to Keep in Mind When Seeking a Medical Recommendation",
+    "org": "UT Health San Antonio (dental ECHO teaching slides)",
+    "citation": "Landaeta C, Sreenivasan N. UT Health San Antonio, 2024",
+    "url": "https://wp.uthscsa.edu/echo/wp-content/uploads/sites/59/2024/01/Factors-to-keep-in-mind-when-seeking-a-medical-consul.pdf",
+    "kind": "pdf",
+    "date": "2024-01"
+  },
+  "psnet-medrec": {
+    "title": "Medication Reconciliation (PSNet primer)",
+    "org": "AHRQ Patient Safety Network",
+    "citation": "AHRQ PSNet. Medication Reconciliation. Patient Safety Primer",
+    "url": "https://psnet.ahrq.gov/primer/medication-reconciliation",
+    "kind": "html",
+    "date": "n.d."
+  },
+  "dscr-warfarin-duplication-2015": {
+    "title": "Warfarin and Rivaroxaban Duplication: A Case Report and Medication Error Analysis",
+    "org": "Drug Safety - Case Reports",
+    "citation": "Fusco JA, et al. Drug Saf Case Rep 2015;2(1):5",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5005698/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5005698&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "jisp-amlodipine-2009": {
+    "title": "Amlodipine-induced gingival overgrowth",
+    "org": "Journal of Indian Society of Periodontology",
+    "citation": "Triveni MG, Rudrakshi C, Mehta DS. J Indian Soc Periodontol 2009;13(3):160-163",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2848789/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2848789&rettype=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "medlineplus-amlodipine": {
+    "title": "Amlodipine",
+    "org": "MedlinePlus Drug Information, National Library of Medicine",
+    "citation": "MedlinePlus Drug Information: Amlodipine.",
+    "url": "https://medlineplus.gov/druginfo/meds/a692044.html",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
   }
 }

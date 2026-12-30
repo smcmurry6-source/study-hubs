@@ -7195,6 +7195,182 @@
    ],
    "topic": "medical-emergencies",
    "recorded": "2026-12-29"
+  },
+  {
+   "id": "AC-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When a patient is switched from warfarin to apixaban, warfarin is stopped and apixaban starts once the INR is below 2.0. The two are not meant to be taken together.",
+   "conditions": "FDA label for apixaban. The clinic that prescribes the drug makes the switch, never the dentist. The other direction (apixaban to warfarin) is different. That the two are not meant to overlap follows from the switching rule and the bleeding warning (AC-8).",
+   "cites": [
+    {
+     "src": "dm-eliquis",
+     "loc": "2.5 Converting from or to ELIQUIS",
+     "quote": "Warfarin should be discontinued and ELIQUIS started when the international normalized ratio (INR) is below 2.0."
+    }
+   ],
+   "see": [
+    "AC-7",
+    "AC-8"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "anticoagulants",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AC-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The INR is the test used to follow warfarin. Apixaban changes it only a little and unpredictably, so an INR cannot show how much apixaban is working.",
+   "conditions": "FDA label for apixaban; ADA for what the INR follows. A clearly raised INR in someone who has warfarin points to warfarin, not apixaban, but does not prove it: liver disease and other drugs raise it too. Rivaroxaban can raise it more.",
+   "cites": [
+    {
+     "src": "dm-eliquis",
+     "loc": "12.2 Pharmacodynamics",
+     "quote": "Changes observed in these clotting tests at the expected therapeutic dose, however, are small, subject to a high degree of variability, and not useful in monitoring the anticoagulation effect of apixaban."
+    },
+    {
+     "src": "ada-anticoag",
+     "loc": "Evidence: warfarin",
+     "quote": "International Normalized Ratio (INR; a measure of warfarin's therapeutic index)"
+    }
+   ],
+   "see": [
+    "AC-1",
+    "AC-3"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "anticoagulants",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AC-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Taking two anticoagulants together raises the risk of serious bleeding. It can happen by accident when a patient moves from one to another. When it is unclear what a patient takes, ask the prescriber before dental treatment that will bleed, and delay treatment that is not urgent.",
+   "conditions": "FDA label for apixaban, SDCEP 2022 (Scottish guidance; its 3.2.1 says more than one anticoagulant or antiplatelet drug likely carries a higher bleeding risk than one) and a case report of accidental double treatment. The rules that let an extraction go ahead on warfarin (AC-1) or on a direct oral anticoagulant (AC-3) are for one of them at a time. The dentist does not choose which to stop.",
+   "cites": [
+    {
+     "src": "dm-eliquis",
+     "loc": "5.2 Bleeding",
+     "quote": "Concomitant use of drugs affecting hemostasis increases the risk of bleeding."
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "3.2.1",
+     "quote": "taking more than one anticoagulant or antiplatelet drug are likely to have a higher bleeding risk than those on single drug therapies"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "4.3 Contacts and Referrals",
+     "quote": "If there is a lack of clarity regarding a patient’s medication or their medical condition, in order to assess their bleeding risk and to inform treatment planning, consult with the patient’s prescribing clinician."
+    },
+    {
+     "src": "dscr-warfarin-duplication-2015",
+     "loc": "Introduction",
+     "quote": "bleeding due to therapeutic duplication"
+    }
+   ],
+   "see": [
+    "AC-6"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "anticoagulants",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AC-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Removing one tooth simply is a low-bleeding procedure. Dentists routinely control the bleeding with pressure, packing or stitches in patients who take a blood thinner, so the drug usually continues.",
+   "conditions": "American Family Physician 2021 and SDCEP 2022 Table 1 (1 to 3 simple extractions with a small wound). For a patient on one anticoagulant at its usual dose.",
+   "cites": [
+    {
+     "src": "afp-dental-clearance-2021",
+     "loc": "Table 1, Cardiovascular",
+     "quote": "Dentists routinely manage bleeding in these patients using simple topical treatments, pressure packs, or sutures."
+    },
+    {
+     "src": "afp-dental-clearance-2021",
+     "loc": "Key recommendations",
+     "quote": "For simple cleanings or single tooth extractions, it is reasonable to continue oral anticoagulation and antiplatelet therapies at therapeutic doses."
+    }
+   ],
+   "see": [
+    "AC-1",
+    "AC-3",
+    "AC-5"
+   ],
+   "units": [
+    "medcx",
+    "oms"
+   ],
+   "topic": "anticoagulants",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "MCR-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A medical consult request names the dental treatment planned and the exact information wanted. The physician advises, and the dentist stays responsible for the dental treatment. A general request for clearance is rarely needed for minor dental surgery.",
+   "conditions": "American Family Physician 2021 and dental teaching slides from UT Health San Antonio. Telling the physician how much bleeding to expect is reasoning from these and AC-9: the physician weighs it against the risk of a clot.",
+   "cites": [
+    {
+     "src": "uthsa-consult-2024",
+     "loc": "Medical Consult Template",
+     "quote": "Dental Treatment Anticipated"
+    },
+    {
+     "src": "uthsa-consult-2024",
+     "loc": "Medical Consult Template",
+     "quote": "Information Requested"
+    },
+    {
+     "src": "afp-dental-clearance-2021",
+     "loc": "Introduction",
+     "quote": "Although dentists are ultimately responsible for the treatments they provide"
+    }
+   ],
+   "units": [
+    "medcx",
+    "prof"
+   ],
+   "topic": "medical-consult",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "MCR-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Medication reconciliation means comparing the lists of what a patient takes and settling every difference. Changes in care can leave a drug out, double a treatment or give the wrong dose.",
+   "conditions": "AHRQ patient safety primer. It is written mostly about hospitals; the national safety goal it quotes covers outpatient settings too.",
+   "cites": [
+    {
+     "src": "psnet-medrec",
+     "loc": "Background",
+     "quote": "may inadvertently omit needed medications, unnecessarily duplicate existing therapies, or contain incorrect dosages"
+    },
+    {
+     "src": "psnet-medrec",
+     "loc": "Current Context",
+     "quote": "in order to identify and resolve discrepancies"
+    }
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "medication-history",
+   "recorded": "2026-12-30"
   }
  ]
 }

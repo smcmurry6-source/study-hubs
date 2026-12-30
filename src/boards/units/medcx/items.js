@@ -3967,6 +3967,68 @@ const items = [
    concept: 'antiresorptive-risk-and-drug-holiday',
    sec: 'medcx-cancer-mronj'
  },
+
+  // ---------- c-medcx-0012: QB-23, case B (her own list has warfarin, the pharmacy's has apixaban) ----------
+  { ...BASE, added: '2026-12-30', id: 'b-medcx-0230', case: 'c-medcx-0012', phase: 'clear',
+    stem: 'The dentist can check her INR at the chair before calling anyone. What could the result best show?',
+    choices: ['Whether warfarin is still working in her body',
+      'Whether she has started taking the apixaban',
+      'Whether the extraction is safe, whichever list is right',
+      'Whether the pharmacy\'s list is complete'],
+    answer: 0,
+    ex: 'The INR is the test used to follow warfarin, so a clearly raised result would suggest that warfarin is still working. Apixaban moves the INR only a little and unpredictably, so no result can show whether she takes it. That is why "safe to extract" is the tempting mistake: the INR limits for an extraction assume that warfarin is her only blood thinner. The lists still have to be settled with her prescriber before treatment that depends on the difference.',
+    why: ['Correct. The INR follows warfarin, so a clearly raised result would point to it.',
+      'Apixaban changes the INR only slightly and unpredictably. A normal or a raised result could not show that she takes it.',
+      'The INR limits for an extraction are for a patient on warfarin. They say nothing about apixaban.',
+      'A blood test can hint at one drug. It cannot show what else is missing from a list.'],
+    cue: 'An INR follows warfarin. It can\'t speak for apixaban.',
+    refs: ['AC-7', 'AC-1', 'AC-8', 'MCR-2'],
+    cc: 'CC11', fk: 'FK6', fk2: ['FK8'], cog: 2, diff: 2, concept: 'inr-and-two-lists', sec: 'medcx-bleeding' },
+
+  { ...BASE, added: '2026-12-30', id: 'b-medcx-0231', case: 'c-medcx-0012', phase: 'dx',
+    stem: 'She first noticed the change in the image a few months ago. Which drug that is only on the pharmacy\'s list is its most likely cause?',
+    choices: ['Amlodipine', 'Apixaban', 'Hydroxychloroquine', 'Lisinopril'],
+    answer: 0,
+    ex: 'The gums are thick and lobed in both arches and cover part of the crowns. Calcium channel blockers such as amlodipine can do this, and plaque makes it worse. Clean the teeth and gums, and ask her prescriber whether another blood pressure drug would suit her. She keeps taking amlodipine until the prescriber decides. Lisinopril is tempting because it treats blood pressure too, but its mouth reaction is a white, lacy or sore patch rather than extra gum.',
+    why: ['Correct. Amlodipine is a calcium channel blocker, a group known to make gums overgrow.',
+      'Apixaban makes gums bleed more easily. It doesn\'t make them grow.',
+      'Long use can leave a blue-gray stain, most often on the hard palate. It doesn\'t add gum tissue.',
+      'ACE inhibitors are linked to lichenoid reactions, which look like white lines, redness or sores.'],
+    cue: 'Gums growing over the teeth: look for a calcium channel blocker.',
+    refs: ['GE-1', 'GE-2', 'PGL-14', 'WRL-16', 'AC-8'],
+    cc: 'CC27', fk: 'FK8', fk2: ['FK6'], cog: 2, diff: 2, concept: 'drug-left-off-list-gums', sec: 'medcx-history-asa' },
+
+  { ...BASE, added: '2026-12-30', id: 'b-medcx-0232', case: 'c-medcx-0012', phase: 'plan',
+    stem: 'The dentist writes to the clot clinic: "Which blood thinner should she take, and does it need to change for this extraction?" Which added line best helps the clinic answer?',
+    choices: ['"It is one simple extraction, and I can pack and stitch the socket to control bleeding."',
+      '"It is one simple extraction, and I would like her off blood thinners for two days before it."',
+      '"It is one simple extraction, and I will use a local anesthetic that contains epinephrine."',
+      '"It is one simple extraction, and the tooth has hurt for two weeks without any swelling."'],
+    answer: 0,
+    ex: 'The clinic has to weigh bleeding from the extraction against the risk of another clot. It knows her clots. Only the dentist can say that the wound is small and that bleeding can be controlled at the chair. Without that line the clinic may stop a drug she needs. Asking for two days off is tempting because it sounds careful, but one simple extraction usually doesn\'t call for it, and stopping raises her risk of a clot.',
+    why: ['Correct. It tells the clinic how much bleeding to expect and how it will be handled.',
+      'It asks for a pause that one simple extraction usually doesn\'t need, in a patient who has had two clots.',
+      'This matters for her blood pressure and heart. It doesn\'t help the clinic decide about a blood thinner.',
+      'This shows how urgent the tooth is. It leaves out the bleeding, which is what the clinic has to weigh.'],
+    cue: 'Tell the physician what only you know: how much it will bleed and how you will control it.',
+    refs: ['MCR-1', 'AC-9', 'AC-5', 'AC-3'],
+    cc: 'CC53', fk: 'FK10', fk2: ['FK9'], cog: 3, diff: 2, concept: 'consult-request-bleeding', sec: 'medcx-history-asa' },
+
+  { ...BASE, added: '2026-12-30', id: 'b-medcx-0233', case: 'c-medcx-0012', phase: 'plan',
+    stem: 'Her INR is 2.4. The clinic replies, "Five weeks ago we ordered apixaban to replace her warfarin." What does this mean for the extraction today?',
+    choices: ['Go ahead: an INR of 2.4 is within the range for an extraction on warfarin.',
+      'Go ahead: one simple extraction does not call for a change in apixaban.',
+      'Wait: she may be taking both drugs, and the clinic has to sort that out first.',
+      'Wait: apixaban has to be stopped for two days before a tooth is removed.'],
+    answer: 2,
+    ex: 'Warfarin should have stopped before the apixaban began. An INR of 2.4 five weeks later suggests that she still takes it, and the pharmacy has been filling the apixaban. Two blood thinners together raise her risk of serious bleeding anywhere in the body, so tell the clinic the INR now and let it decide which drug she takes. Going ahead is tempting because an INR of 2.4 and one simple extraction are each fine on a single blood thinner. Neither rule covers two at once. She has no swelling or fever, so the tooth can wait.',
+    why: ['That range is for a patient whose only blood thinner is warfarin.',
+      'That is true for a patient who takes apixaban alone. Her INR suggests that warfarin is still working too.',
+      'Correct. The INR suggests warfarin, and the pharmacy fills apixaban. The clinic needs to hear this today.',
+      'One simple extraction usually goes ahead on apixaban. The problem is the second drug, not the apixaban by itself.'],
+    cue: 'Each "safe to extract" rule is for one blood thinner. Check that it is only one.',
+    refs: ['AC-6', 'AC-7', 'AC-8', 'AC-1', 'AC-3'],
+    cc: 'CC8', cc2: ['CC11'], fk: 'FK6', fk2: ['FK8'], cog: 3, diff: 3, concept: 'two-anticoagulants-by-mistake', sec: 'medcx-bleeding' },
 ];
 
 const cases = [
@@ -4131,7 +4193,23 @@ const cases = [
     beats: {},
     added: '2026-12-20',
     checked: { on: '2026-12-20', by: 'verify', round: 2 }
-  }
+  },
+
+  { id: 'c-medcx-0012', units: ['medcx'],
+    box: { patient: 'Female, 54 years old',
+      cc: '"My bottom back tooth broke, and it hurts to chew." (2 weeks)',
+      hx: ['High blood pressure and rheumatoid arthritis; two blood clots in her leg, the last one 3 years ago, followed by a clot clinic',
+        'Her own list, on a card in her purse: metoprolol, warfarin',
+        'Her pharmacy\'s list: amlodipine, apixaban, hydroxychloroquine, lisinopril, metoprolol',
+        'She says her card is right; no known drug allergies',
+        'Drives a school bus; quit smoking 10 years ago'],
+      findings: ['BP 134/82, pulse 68; no fever',
+        'Tooth 19: broken below the gum, cannot be restored; no swelling',
+        'Tooth 9: old decay, to be treated later',
+        'Planned today: simple extraction of tooth 19',
+        'Complete blood count last month: normal'] },
+    stim: ['img-medcx-0001'], items: ['b-medcx-0230', 'b-medcx-0231', 'b-medcx-0232', 'b-medcx-0233'],
+    beats: {}, added: '2026-12-30', checked: null }
 ];
 
 module.exports = { items, cases };
