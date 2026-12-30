@@ -330,5 +330,4 @@ The [history](HISTORY.md) links all rounds.
   ids (LSN-2, ...) that mean nothing to a student, and a sub-heading is drawn larger than its section's title. Fix once in the
   converter or the hub's styles, in T-15.
 - UAB course calendar from D2 spring to D4 (unit order, cram windows).
-- A D4 or faculty member willing to look at high-risk questions.
 - Names: "Boards Hub: INBDE" is the working name.
