@@ -307,6 +307,7 @@
 {"row":"t-rad-065","source":"PMC9954968 Fig. 1 (osteopetrosis)","why":"Photographed off a screen, with a pattern of lines across it"},
 {"row":"t-rad-069","source":"PMC13430865 Fig. 3","why":"The same picture as img-rad-0018, already dropped"},
 {"row":"t-rad-109","source":"PMC7558969 Fig. 2; PMC12385527 Fig. 2; PMC10569899 Fig. 1; PMC13176755 Fig. 1","why":"arrow or bracket at the finding"},
+{"row":"t-rad-109","source":"PMC13191239 Fig. 2, panel A","why":"Read right without a hint, but only 243 px wide and faint: five checkers noted it, and the bone's own white flecks could be argued as tonsil stones. Replaced by PMC7459491 Fig. 1"},
 {"row":"t-rad-066","source":"PMC4707031 Fig. 3; PMC9965932 Fig. 5; PMC8501861 Fig. 2; PMC5789146 Fig. 4","why":"Small, dark or lettered"}
 ]
 }

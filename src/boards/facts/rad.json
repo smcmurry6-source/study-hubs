@@ -3391,14 +3391,14 @@
   {
    "id": "RXI-26",
    "topic": "img-rad-0035",
-   "claim": "This image shows a calcified stylohyoid ligament: a long, narrow band behind the ramus, running down and forward from the base of the skull.",
-   "conditions": "This image only. The source colors the band on a second copy of the same image. It is drawn from a study of images, with no symptoms reported for this patient, so an item gives its own history.",
+   "claim": "This image shows an elongated styloid process (a calcified stylohyoid complex): a long, narrow band behind the ramus that ends at the inner side of the jaw angle.",
+   "conditions": "This image only. The source's patient had throat and neck pain, and the process was taken out. An item gives its own history, and the picture doesn't show whether there are symptoms.",
    "risk": "medium",
    "cites": [
     {
-     "src": "radi-0035-stylohyoid-2026",
-     "loc": "Fig. 2",
-     "quote": "A, Native image. B, Colour-enhanced image with blue indicating stylohyoid ligament calcifications"
+     "src": "radi-0035-styloid-2020",
+     "loc": "Fig. 1",
+     "quote": "Cropped panoramic image showing pathologically elongated styloid process ending at the inner side of angle of mandible."
     }
    ],
    "units": [
@@ -3443,6 +3443,30 @@
    "units": [
     "rad",
     "anat"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-38",
+   "topic": "Airway shadows across the lower jaw on a panoramic image",
+   "claim": "Air in the mouth and throat shows as a dark band on a panoramic image. Where it crosses the ramus it can be mistaken for a fracture, and over the jaw angle it can be mistaken for a lesion.",
+   "conditions": "A dark line after an injury still needs an examination and a second view.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "airway-shadows-2025",
+     "loc": "Background",
+     "quote": "If it overlaps the mandibular ramus or the roots of the anterior teeth, it may be misinterpreted as a fracture or an apical lesion, respectively."
+    },
+    {
+     "src": "airway-shadows-2025",
+     "loc": "Background",
+     "quote": "the oropharyngeal airway can be mistaken for a lesion when superimposed over the mandibular angle"
+    }
+   ],
+   "units": [
+    "rad"
    ],
    "status": "verified",
    "recorded": "2026-12-30"

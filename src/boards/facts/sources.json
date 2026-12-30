@@ -9195,14 +9195,23 @@
     "kind": "xml",
     "date": "2016"
   },
-  "radi-0035-stylohyoid-2026": {
-    "title": "Panoramic Soft Tissue Calcifications as Vascular Risk Markers in Diabetes: A Pilot Case–Control Study in Hungarians",
+  "radi-0035-styloid-2020": {
+    "title": "The Use of Cone Beam CT (CBCT) in Differentiation of True from Mimicking Eagle's Syndrome",
     "org": "Peer-reviewed article (PMC)",
-    "citation": "Lipták L, Lipták K, Hermann P, et al. Int Dent J. 2026;76:109584.",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191239/",
-    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13191239&rettype=xml",
+    "citation": "Tijanić M, Burić N, Burić K. Int J Environ Res Public Health. 2020;17(16):5654.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7459491/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7459491&rettype=xml",
     "kind": "xml",
-    "date": "2026"
+    "date": "2020"
+  },
+  "airway-shadows-2025": {
+    "title": "Segmentation of airways and soft tissues on panoramic radiographs using artificial intelligence technology",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Şahan Keskin A, Eninanç İ. BMC Oral Health. 2025;25:876.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12128294/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12128294&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
   },
   "tmj-incidental-2018": {
     "title": "Incidental Findings in TMJ Imaging",

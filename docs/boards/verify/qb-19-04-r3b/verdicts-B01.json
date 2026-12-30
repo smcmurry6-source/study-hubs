@@ -1,0 +1,118 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem gives no location ('Something in the soft tissue has calcified'), and the image also shows several short white flecks over the ramus and angle (bone pattern). That is close to how why C describes tonsil stones ('a cluster of small white spots over the ramus'), so a student can point to them in defense of C. The long band behind the ramus is still clearly the main finding, so D holds.",
+        "suggestion": "Say in the stem that the calcification is behind the ramus (A, B and D can all be argued there), or add one sentence to why C: the faint flecks over the ramus are the bone's own pattern."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The image file is only 243 x 278 pixels. The band can be read when enlarged, but it is soft, and it runs close to the bright back edge of the ramus, which a student on a phone could trace instead.",
+        "suggestion": "Recut the crop from a larger copy of the source figure if one exists, or crop tighter on the area behind the ramus."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says the image was 'taken to plan implants', but the crop shows an upper implant already in place.",
+        "suggestion": "Write 'taken to plan more implants'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK3 is physics and chemistry applied to technologies and materials. This item tests recognizing a calcified anatomic structure and its significance.",
+        "suggestion": "Consider FK6 (pathology) or an anatomy tag, unless the bank files all image reading under FK3."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Ruling out A depends on there being no shadow under the filling, but the box says 'no shadow near the filling'. A strict reader can say the area beneath it was not described.",
+        "suggestion": "Change the finding to 'Bitewing: no shadow under or beside the filling'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'High over the middle of a filling = stained filling' is broader than the explanation. The conclusion also needs the visible stain, the closed hard edges and the clear bitewing; decay beneath a filling can raise the reading over its middle too.",
+        "suggestion": "Soften it: 'High over the middle of a stained filling: suspect the stain. Polish, then measure.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why D count only the premolars ('Both premolars are in, so this crown is one too many'). The canine is outside the image and the stem never says it has erupted, so a careful student could ask whether this is a displaced lower canine. The missing root argues against it at 13, and canine isn't an option, so the key is safe.",
+        "suggestion": "Add a clause to the explanation: a canine would have most of its root by age 13, and this crown has none."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Has decay in tooth 19 and no other complaint' treats decay as a complaint.",
+        "suggestion": "Write 'A 13-year-old has decay in tooth 19 and no symptoms elsewhere.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK3 is physics and chemistry applied to technologies and materials. This item tests recognizing a developmental extra tooth.",
+        "suggestion": "Consider FK6 (pathology), unless the bank files all image reading under FK3."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B says only 'some evidence against decay' and also examines the tooth, so it is close to D. A student can argue that software trained on other teeth still carries a little information. The label mismatch and why B ('no known weight') make D better, but B's error could be plainer.",
+        "suggestion": "Tie B to the misused number: 'Count the missing mark as evidence against decay, since it finds 80% of lesions, and examine the tooth'. Then check that B isn't far longer than the rest."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "In 'They also place 40% more fillings, nearly all of them for enamel lesions with unbroken surfaces', 'them' can mean all of the year's fillings or only the added ones. The key is the same either way.",
+        "suggestion": "Write 'They also place 40% more fillings, and nearly all of the added ones are for enamel lesions with unbroken surfaces.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  }
+]
