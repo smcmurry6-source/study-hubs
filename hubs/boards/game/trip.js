@@ -147,7 +147,7 @@ for (const s of [-1, 1]) { const a = s * 36 - 5; box('#1c0f26', a, -46, 10, 16);
 ctx.globalCompositeOperation = 'lighter'; const f = calm ? 1 : .93 + .07 * Math.sin(t * 11); for (const s of [-1, 1]) glow(s * 36, -38, 40, '#ffb04a', .42 * f); glow(12, -46, 130, '#ff9d3f', .16 * f); glow(12, -47, 15, '#fff2c0', .5); ctx.restore(); ctx.globalCompositeOperation = 'source-over'; lamp = [(x + 12) * S, (y - 46) * S];
 }
 function draw(_, p) {
-if (!size()) return; const now = performance.now(), dt = last ? Math.min(.1, (now - last) / 1000) * fast : 0; last = now; if (calm) { if (!home) deep = deep || 900; c = goal(); liftY = foot(); way = 1; } else for (let k = dt; k > 0; k -= .05) move(Math.min(k, .05), p);
+if (!size()) return; const now = performance.now(), dt = last ? Math.min(.6, (now - last) / 1000) * fast : 0; last = now; if (calm) { if (!home) deep = deep || 900; c = goal(); liftY = foot(); way = 1; } else for (let k = dt; k > 0; k -= .05) move(Math.min(k, .05), p);
 ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); const top0 = Math.round(-c), at0 = Math.round(deep - c), mid = W / 2 | 0; state(top0 <= -14, way, home && leg > 2);
 const tile = (a, b) => { a = Math.max(0, a); b = Math.min(H, b); if (b <= a) return; let y = a, v = (((a + c) % TILE) + TILE) % TILE | 0; while (y < b) { const h = Math.min(TILE - v, b - y); ctx.drawImage(wall, 0, v, W, h, 0, y, W, h); y += h; v = 0; } };
 const has = deep && img && at0 < H; tile(top0 + 14, has ? at0 : H); if (top0 > -30) ctx.drawImage(edge, 0, top0);
@@ -173,7 +173,7 @@ scene: async cv => { const place = picture(url(`trip-${id}.webp`)), tim = await 
 if ((now || calm) && !once) once = setTimeout(hidden, o.home ? 320 : 0); if (up) box.classList.add('is-up'); const k = way > .55 ? 2 : way > .3 ? 1 : 0; if (k > said) t.says(lines[said = k]);
 }); if (been.has(way1)) s.hurry(1.5); been.add(way1); return s; } });
 const behind = [...el.children].filter(q => q !== box && !q.inert && q.tagName !== 'CANVAS'); behind.forEach(q => { q.inert = true; }); t.opening.then(() => behind.forEach(q => { q.inert = false; }));
-setTimeout(hidden, 4000); setTimeout(() => { box.classList.add('is-long'); }, 7000); box.addEventListener('click', e => { if (!e.target.closest('.dpl-tip')) t.hurry(); }); const key = e => { if (!box.isConnected) return removeEventListener('keydown', key, true); if (/^(Enter| )$/.test(e.key)) { t.hurry(); e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', key, true);
+setTimeout(hidden, 4000); setTimeout(() => { box.classList.add('is-long'); }, 7000); box.addEventListener('click', e => { if (!e.target.closest('.dpl-tip')) t.hurry(); }); const key = e => { if (/^(Enter| )$/.test(e.key)) { t.hurry(); e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', key, true); t.opening.then(() => removeEventListener('keydown', key, true));
 const go = (...jobs) => Promise.race([(async () => { await covered; const [first, then] = jobs; await first(); t.step('script'); if (then) await then(); t.step('in'); })(), new Promise((_, no) => setTimeout(() => no(new Error('It took too long')), 90000))]);
 return { ...t, covered, go, home: !!o.home };
 };

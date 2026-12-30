@@ -184,7 +184,7 @@ module.exports = function load(el, url, o = {}) {
   }
   /* between one thing and the next the bar leans toward the next, slower and slower: it's never ahead of it */
   function frame(t) {
-    if (over || !el.isConnected) return; requestAnimationFrame(frame); if (t - last < 30) return; const dt = Math.min(.1, (t - last) / 1000); last = t;
+    if (over || !el.isConnected) return; requestAnimationFrame(frame); if (t - last < 30) return; const dt = Math.min(.6, (t - last) / 1000); last = t;
     const goal = here >= 0 ? 1 : Math.max(at, Math.min(shown + dt * .03, at + (after(at) - at) * .7)); shown = Math.max(shown, Math.min(view && view.way ? view.way() : 1, shown + (goal - shown) * Math.min(1, dt * 7))); if (goal === 1 && shown > .995) shown = 1; show(shown);
     if (performance.now() > next && here < 0) another(); if (view && !calm) paint();
   }

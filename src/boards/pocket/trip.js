@@ -89,7 +89,7 @@ function scene(cv, calm, land, home, img, tim, state) {
   }
 
   function draw(_, p) {
-    if (!size()) return; const now = performance.now(), dt = last ? Math.min(.1, (now - last) / 1000) * fast : 0; last = now; if (calm) { if (!home) deep = deep || 900; c = goal(); liftY = foot(); way = 1; } else for (let k = dt; k > 0; k -= .05) move(Math.min(k, .05), p);
+    if (!size()) return; const now = performance.now(), dt = last ? Math.min(.6, (now - last) / 1000) * fast : 0; last = now; if (calm) { if (!home) deep = deep || 900; c = goal(); liftY = foot(); way = 1; } else for (let k = dt; k > 0; k -= .05) move(Math.min(k, .05), p);
     ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(0, 0, W, H); const top0 = Math.round(-c), at0 = Math.round(deep - c), mid = W / 2 | 0; state(top0 <= -14, way, home && leg > 2);
     /* the wall, from the grass down to the roof of the place, and under its floor */
     const tile = (a, b) => { a = Math.max(0, a); b = Math.min(H, b); if (b <= a) return; let y = a, v = (((a + c) % TILE) + TILE) % TILE | 0; while (y < b) { const h = Math.min(TILE - v, b - y); ctx.drawImage(wall, 0, v, W, h, 0, y, W, h); y += h; v = 0; } };
@@ -125,7 +125,7 @@ module.exports = function trip(el, url, o) {
     }); if (been.has(way1)) s.hurry(1.5); been.add(way1); return s; } });
   /* nothing behind it can be reached from the keyboard till it opens */
   const behind = [...el.children].filter(q => q !== box && !q.inert && q.tagName !== 'CANVAS'); behind.forEach(q => { q.inert = true; }); t.opening.then(() => behind.forEach(q => { q.inert = false; }));
-  setTimeout(hidden, 4000); /* there's a way out, if it's slow */ setTimeout(() => { box.classList.add('is-long'); }, 7000); box.addEventListener('click', e => { if (!e.target.closest('.dpl-tip')) t.hurry(); }); const key = e => { if (!box.isConnected) return removeEventListener('keydown', key, true); if (/^(Enter| )$/.test(e.key)) { t.hurry(); e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', key, true);
+  setTimeout(hidden, 4000); /* there's a way out, if it's slow */ setTimeout(() => { box.classList.add('is-long'); }, 7000); box.addEventListener('click', e => { if (!e.target.closest('.dpl-tip')) t.hurry(); }); const key = e => { if (/^(Enter| )$/.test(e.key)) { t.hurry(); e.preventDefault(); e.stopPropagation(); } }; addEventListener('keydown', key, true); /* once it opens, a key is the game's again */ t.opening.then(() => removeEventListener('keydown', key, true));
   /* what has to come in, one after the other, once nothing behind shows */
   const go = (...jobs) => Promise.race([(async () => { await covered; const [first, then] = jobs; await first(); t.step('script'); if (then) await then(); t.step('in'); })(), new Promise((_, no) => setTimeout(() => no(new Error('It took too long')), 90000))]);
   return { ...t, covered, go, home: !!o.home };
