@@ -75,7 +75,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Sam asked for fewer review rounds, same 2,500 goal. REVIEW changed; the next batch is the trial (compare its cost).
 
 - 2026-12-30. The pause is over: the new review is in (#797) and the chain restarts at QB-19-06.
-- 2026-12-30. Claude Code did QB-19-06 in [#PRNUM](https://github.com/smcmurry6-source/study-hubs/pull/PRNUM) ([report](../../docs/boards/bank/reports/QB-19.md#qb-19-06)): eight radiology questions, 1,792 in all. QB-19 is done. Next is QB-20-01.
+- 2026-12-30. Claude Code did QB-19-06 in [#798](https://github.com/smcmurry6-source/study-hubs/pull/798) ([report](../../docs/boards/bank/reports/QB-19.md#qb-19-06)): eight radiology questions, 1,792 in all. QB-19 is done. Next is QB-20-01.
 
 ## Outcome
 
