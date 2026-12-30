@@ -61,7 +61,7 @@ async function open(browser, { width, height, still, dark, before, sounds }) {
 async function anew(p, loud = false) {
   await p.waitForSelector('#dp-new'); if (!loud && await p.getAttribute('#dp-mute', 'aria-pressed') === 'true') await p.click('#dp-mute'); await p.click('#dp-new'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 }); await p.click('#dp-around'); await phase(p, 'home'); await p.click('#dp-tonight'); await phase(p, 'title');
 }
-const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want);
+const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want, { timeout: 60000 });      // a minute, not 20 s: a crowded CI machine can be fifteen times slower than this one, and a ride is a lot to draw (BUG-222)
 
 /* what slides in has slid in, however slow the machine (two animation frames, so one just added has started) */
 // and until the glass that catches the end of a double click is gone (ui/page.js shield)
