@@ -1,0 +1,97 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the longest option and the only one that carries its own justification ('as the beam is now smaller'). It is also the only option that keeps something unchanged rather than taking a protective step, so it stands out in a LEAST item.",
+        "suggestion": "Match the form of the others, e.g. 'Use the adult exposure time with the smaller beam'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks for an 'additional step', but keeping the adult time is a setting left alone, not an added step.",
+        "suggestion": "Ask 'Which practice is LEAST consistent with limiting exposure while obtaining the needed views?'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key depends on the roots diverging, but RXI-3 records only 'displacing the roots', with no direction. The claims that both roots keep their length and that the image's lower edge cuts off the lesion are also not in the record. The image is not in the batch, so this review could not confirm them; the key is consistent with the record.",
+        "suggestion": "Confirm divergence, root length and the cropped lower border against the published image, and add them to RXI-3 as image observations."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-10, RXD-3 and EN-17 (diagnosis, cyst pattern, pulp test limits) support nothing in this image-description item.",
+        "suggestion": "Cite RXI-3 only."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box does not state that swelling and a sinus tract are absent. No abscess option is offered, so the key is unaffected, but the working diagnosis would be more complete with this negative finding.",
+        "suggestion": "Add 'No swelling or sinus tract' to Current Findings if the source case supports it."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "B is defensible as written. It says a root tip overlapping the lesion 'must be localized' but not that angled periapical views are still untried. Buccolingual localization before surgical referral is a commonly accepted reason to consider CBCT, so a student can reasonably read B as an unmet three-dimensional need. The rationale rejects B only by adding a fact missing from the option (an angled view can do it). 'A root tip' is also unclear: an incisor apex or a retained fragment.",
+        "suggestion": "State the untried lower-exposure step in B, e.g. 'An incisor apex overlaps the lesion on the only periapical view taken so far.' Then align the explanation and B's why line."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why line says repositioning the receptor 'would provide' the missing coverage. For a broad lesion below the mandibular incisor apices, a repositioned periapical view may still miss the lower border; an occlusal or panoramic view may be needed. No cited fact supports the certainty.",
+        "suggestion": "Say 'a repositioned periapical or another lower-exposure view could show the missing border'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's rationale could imply that CBCT will settle whether the source is pulpal. The guideline allows considering it when the diagnosis is in doubt, but imaging alone does not establish tissue diagnosis (the condition on the set's own RXD records).",
+        "suggestion": "Add that CBCT may clarify the lesion's relation to the roots but does not replace pulp testing or histology."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Heat-tolerant' in the stem points to the only heat-based option, C. The qualifier is needed for a single best answer and the item is tagged level 1, so this is acceptable but makes it very easy.",
+        "suggestion": "Leave the qualifier in; for a harder item, ask why high-level disinfection is not enough for this holder."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The item refers to 'the' receptor holder, but neither the box nor the stem introduces one, and nothing in the case is needed to answer it.",
+        "suggestion": "Write 'a reusable, heat-tolerant intraoral receptor holder used for this patient's radiograph', or run it as a standalone item."
+      }
+    ]
+  }
+]

@@ -1,0 +1,194 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and D are the only options about spoken agreement, and D is a qualified version of B, so a test-wise student can narrow to that pair and pick the qualified one.",
+    "suggestion": "Acceptable as is. If edited, make A about writing as well, e.g. 'A signed form is needed, because AAPD requires one for any change', so three options contest oral versus written."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never says the updated discussion and agreement should be recorded in the chart, so a reader could take oral consent as needing no record.",
+    "suggestion": "Add a short clause: 'Either way, document the discussion and her agreement in the chart.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box line 'Comfortable with a familiar assistant' maps directly onto the opening of B ('Keep his assistant'), and no other option mentions staff. A ('one long', 'all the equipment') and D ('every visit') are extreme.",
+    "suggestion": "Give a distractor the familiar assistant too, e.g. A: 'Keep his assistant and introduce all the equipment in one visit', so the choice turns on gradual exposure."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation discusses only A. C is the more tempting distractor, since AAPD supports nitrous oxide for anxious patients, and is handled only in its why line.",
+    "suggestion": "Add one sentence saying nitrous oxide can help an anxious patient, but does not replace stepwise familiarization with the sound."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the 'show' step including sound. That is in the BEH-13 claim, but the quotes printed cover only 'tell', 'do' and the purpose, not 'show'.",
+    "suggestion": "Add the AAPD quote for the demonstration step (visual, auditory, olfactory and tactile aspects) to BEH-13."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem never says what is being done when he signals. B ('Finish the last few seconds') and the explanation ('treatment pauses') assume a procedure that is not in the box or stem.",
+    "suggestion": "Name the step, e.g. 'While the groove of tooth 30 is being cleaned, he gives the agreed stop signal and says \"Hurts\" while sitting still.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is where the options converge: 'Pause' appears in A, C and D, and 'ask where it hurts' in B and C. C is the only option with both, so it can be picked by overlap.",
+    "suggestion": "Reword B to drop the shared phrase, e.g. 'Finish the last few seconds, then praise him for sitting still', and update its why line."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The BEH-18 quote is cut off mid-sentence ('is a critical component of pain'), so as printed it does not show the point about assessment used in the why line for A.",
+    "suggestion": "Extend the quote to include the rest of the phrase."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation can read as if the guideline ranks glass ionomer above resin. The panel could not show any material superior; the preference for a hydrophilic material is situational advice.",
+    "suggestion": "Add a clause: 'The panel found no sealant type superior overall, so the choice turns on isolation.'"
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem says 'ADA/AAPD guidance' without a year, though the item rests on one specific guideline.",
+    "suggestion": "Write 'the 2016 ADA/AAPD sealant guideline', or name it in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says 'With no proxy paperwork on file' and only D contains 'proxy'. The stem names the missing document and the key says to get it, so D can be chosen by word match without knowing who may authorize care.",
+    "suggestion": "Take the word out of the stem: 'The aunt offers to sign for the elective filling. What does the AAPD advise before going ahead?' Put 'No parent authorization on file' in the box if that fact is needed, and word D as 'Get written or telephone authorization from a parent'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Telephone consent is offered with no conditions. ICR-18 says all elements of informed consent are presented, the call is documented and a witness is advisable.",
+    "suggestion": "Add: 'On the phone, cover every element of informed consent, chart the call and ideally have a witness confirm it.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says he cannot consent independently but never states that a parent's permission is still required alongside his assent.",
+    "suggestion": "End with: 'A parent still has to give permission for the filling.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's 'qualifies for no self-consent exception' rules out C outright, and A and D are plainly passive, so B is the only option that involves him.",
+    "suggestion": "Keep the qualifier, which is needed for accuracy, and strengthen D, e.g. 'Explain the plan to him, then ask only his parent to agree'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Gagging interrupts the examination despite normal nasal breathing' implies that nasal breathing should prevent gagging. The two facts are independent.",
+    "suggestion": "Write 'Gagging interrupts the examination. He breathes normally through his nose.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 looks high: the box shows the untreated B12 deficiency and two options point to 'the deficiency', so it is one step of recall.",
+    "suggestion": "Set difficulty to 2, or say 'his medical history' instead of 'the deficiency' in the options."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'cut back' in B repeats 'cutting back' from the box, and no other option uses it.",
+    "suggestion": "Use other words in the key, e.g. 'What might be better for you if you drank fewer of these?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The item tests motivational interviewing, but the explanation never names it, so students cannot connect the scenario to the term.",
+    "suggestion": "Name it: 'In motivational interviewing, the patient voices his own reasons for change.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The setting is missing. The findings record an unrestricted jaw opening, so a clinician appears to be seeing him, yet the stem asks what the patient should do and the key is to 'call the dentist who prescribed it'. If he is in a dental chair, the best step is to stop the splint and examine or adjust it, which no option offers. It is also unclear whether the reader is the prescriber.",
+    "suggestion": "Set it as a phone call and ask for the advice given: 'He phones a dental office that did not make the splint. What should he be told to do?' Move the jaw opening and relief on removal to history as his own report ('He says he can open fully')."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box does not say how long he has had the splint. If it was delivered this week, a student can argue for an adjustment period (B or C).",
+    "suggestion": "Add the timing, e.g. 'Has worn the splint for three months'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem names no source, though the answer comes from public guidance on TMD appliances and clinicians do vary on early soreness.",
+    "suggestion": "Name the issuing body in the stem or explanation, as the other items do with AAPD."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 2 is high for a one-step safety instruction that most students could answer without dental knowledge.",
+    "suggestion": "Set difficulty to 1."
+   }
+  ]
+ }
+]

@@ -1,0 +1,200 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option B is the only choice described as having no complaints; A, C and D each name a problem (undercuts, ulceration, a denture that cannot seat), so a student can find the exception by picking the harmless one.",
+        "suggestion": "Make another choice sound mild too, e.g. A: 'A symptom-free lobulated palatal torus with deep undercuts in an edentulous patient'. This also matches the explanation's remark that the lobulated torus can be symptom-free."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A never says a denture is planned, yet its why line leans on the denture. Relieving the denture over a torus is a standard alternative, and the fact record says not to key relief versus removal.",
+        "suggestion": "Add 'who needs a new denture' to A, or let A's why line rest only on deep undercuts and multiple nodules being a listed indication."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Fluoride, water and sugar-free gum are familiar correct advice and honey is plainly sugar, so difficulty 2 looks high. The phase tag is also blank although this is a preventive care item.",
+        "suggestion": "Set difficulty 1 and phase prev (or tx)."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why line says the normal cold response and lack of percussion tenderness 'excludes' tooth 31. Pulp tests make irreversible pulpitis very unlikely; they do not exclude it absolutely.",
+        "suggestion": "Change 'which excludes it as the source' to 'which argues strongly against it as the source'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "In the set, R05's keyed option states that she 'shows no signs of infection', which helps rule out R03's option A for anyone who reads ahead or goes back.",
+        "suggestion": "Keep the items in this order and lock earlier answers if possible, or reword R05's key to 'No antibiotic; local care is enough'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only option with several treatment components (irrigation, dressing and analgesia); A and C each omit office care, and D is an operation. The most complete choice stands out.",
+        "suggestion": "Give one distractor equal completeness, e.g. C: 'Saline irrigation, a stronger analgesic, and an antibiotic', if R05 is adjusted so that it is not given away; otherwise leave it."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The printed quotes support irrigation, zinc oxide eugenol as one option and at-home analgesia, but no quote addresses home rinses alone or surgical closure, and the record is marked partial with weak evidence. 'Not the recommended care' is stated more firmly than the evidence shown.",
+        "suggestion": "Say 'are not part of the usual care described for an established dry socket', and add that evidence for any one dressing is weak."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option without an antibiotic, against three that prescribe one, and the stem's 'to be safe' hints that it is unnecessary. A testwise student can pick the odd one out.",
+        "suggestion": "Replace C with a second no-antibiotic option that has a wrong reason, e.g. 'No antibiotic, because it would make her oral contraceptive fail', and state in its why line that ordinary dental antibiotics such as amoxicillin are not shown to do this. Or drop 'to be safe'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'The condition lasts about 5 days on average' comes from one study (range 1 to 9 days, mean 4.8) but is stated as settled in the explanation and in C's why line.",
+        "suggestion": "Write 'about 5 days on average in one study (range 1 to 9)', and tell her to return if fever, swelling or pus develops."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The why lines for B, C and D are circular: each only repeats that Cochrane's measure is chlorhexidine. None says why ice, saltwater or peroxide is wrong, so a student who chose one learns nothing. The explanation also says the finding is 'not for saltwater, hydrogen peroxide or ice', but the cited record does not show whether the review assessed them.",
+        "suggestion": "Give each a real reason. B: cold packs are used for swelling and comfort, not to protect the clot. C: gentle saltwater rinses are aftercare, usually begun the day after surgery because early rinsing can disturb the clot, and are not the measure with the cited moderate-certainty evidence. D: a peroxide rinse has no support in the cited evidence for preventing dry socket. In the explanation, say only that the cited moderate-certainty finding is for chlorhexidine."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option with a drug and a concentration, and the only one that starts before the extraction, so it reads as the evidence-based choice.",
+        "suggestion": "Add a strength to D ('Hydrogen peroxide 1.5% rinses before and after the extraction') so timing and specificity match."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which measure did a Cochrane review find probably lowers her risk' is hard to parse, and it applies a trial-population result to her individually.",
+        "suggestion": "Reword: 'According to a 2022 Cochrane review, which measure probably reduces the risk of this complication after her next extraction?'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options converge on A: it shares the gauze step with D and 'look at and feel' with C. The word 'only' in D also flags it as incomplete.",
+        "suggestion": "Reword D to 'Draw it out by the tip with gauze, then view each side in a mirror', and vary C so it does not repeat the key's second half."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The point that separates A from D is feeling the tongue. The record's claim lists tongue palpation, but the only tongue quote printed covers the gauze; the palpation quote is for the floor of the mouth.",
+        "suggestion": "Add the NIDCR guide's tongue palpation sentence to the cited quotes."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Reports no sores or pain' is patient history but is listed under Current Findings.",
+        "suggestion": "Move it to Background and/or Patient History."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why line says a steroid course is not a supported step, but neither cited record mentions corticosteroids.",
+        "suggestion": "Add a supporting source, or reword: 'Her deficit is already improving, and the cited care pathway at this stage is follow-up testing, not a steroid course.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The phase tag is blank although the stem asks for management. The improving numbers are explicit, so difficulty 3 may be high.",
+        "suggestion": "Set phase tx and consider difficulty 2."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Option B, 'Its slow growth', is not a finding in the box. The box gives only a 2 cm lump present for 2 years and never says it has grown or how fast, yet the stem asks which finding suggests malignancy and the why line and explanation treat slow growth as given.",
+        "suggestion": "Add growth to the box, e.g. '\"There is a lump in front of my right ear that has slowly gotten bigger.\" (2 years)', or change B to 'Its 2-year duration' and adjust the why line."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Forehead wrinkles only on the left' does not say he was asked to raise his brows, and nothing says whether the weakness is new. An old facial palsy would weaken the inference.",
+        "suggestion": "Change to 'When he raises his eyebrows, only the left forehead wrinkles' and add 'No past facial weakness' to the history."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'His uneven forehead' is vague and can be read as a contour problem. It is also the only option starting with 'His'; the other three start with 'Its' and describe the mass, so the key stands out.",
+        "suggestion": "Use parallel wording without pronouns: 'Uneven forehead movement', 'Slow growth', 'Firm texture', 'Lack of pain'."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The key and explanation stop at letting the clot fill the socket and reviewing it. Nothing mentions sinus precautions (no nose blowing, no straws, no forceful rinsing, sneeze with the mouth open) or when to act if it fails. She has already been rinsing and had a nose-blowing test, so leaving out clot protection is incomplete, potentially unsafe teaching.",
+        "suggestion": "Change D to 'No flap: protect the clot with sinus precautions, and review healing', and add to the explanation what the precautions are and that sinus infection or a persisting opening calls for treatment or referral. Add a source for the precautions."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only nonsurgical option and the only one built as 'No flap: ...'; A, B and C are all operations. A and B also overlap, since closure today is closure within 24 hours, so both fail for the same reason.",
+        "suggestion": "Replace A with a nonsurgical distractor, e.g. 'Start an antibiotic and close the socket in 2 weeks', and drop the 'No flap:' lead-in from D."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The cited source also ties failed spontaneous closure to socket depth over 5 mm and to soft tissue damage at the gingival margin; the box gives neither. It also lists treated hypertension without a blood pressure reading.",
+        "suggestion": "Add 'gingival margins intact' and a blood pressure reading to Current Findings."
+      }
+    ]
+  }
+]

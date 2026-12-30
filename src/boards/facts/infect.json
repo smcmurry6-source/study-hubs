@@ -2293,7 +2293,7 @@
    "id": "BE-5",
    "status": "verified",
    "risk": "high",
-   "claim": "Under OSHA's Bloodborne Pathogens standard, once an exposure incident is reported the employer must immediately make available to the employee a confidential medical evaluation and follow-up, at no cost to the employee. It includes testing the source individual's blood for HBV and HIV as soon as feasible after consent, and post-exposure prophylaxis when medically indicated, following U.S. Public Health Service recommendations.",
+   "claim": "Under OSHA's Bloodborne Pathogens standard, once an exposure incident is reported the employer must immediately make available to the employee a confidential medical evaluation and follow-up, at no cost to the employee. It includes testing the source individual's blood for HBV and HIV as soon as feasible after consent, and post-exposure prophylaxis when medically indicated, following U.S. Public Health Service recommendations. If the employee agrees to a baseline blood draw but not yet to HIV testing, the sample is kept for at least 90 days.",
    "conditions": "Federal regulation, 29 CFR 1910.1030(f) (2024 CFR text). The other required elements in (f)(3) are documenting the route and circumstances, identifying the source, collecting and testing the employee's blood, counseling, and evaluating reported illnesses. If the employee consents to a baseline draw but not yet to HIV testing, the sample is kept at least 90 days. The standard names HBV and HIV for source testing; HCV testing comes from CDC guidance (BE-4).",
    "stem_names": [
     "OSHA"
@@ -2318,6 +2318,11 @@
      "src": "osha-bbp",
      "loc": "(f)(3) Post-exposure Evaluation and Follow-up",
      "quote": "(iv) Post-exposure prophylaxis, when medically indicated, as recommended by the U.S. Public Health Service;"
+    },
+    {
+     "src": "osha-bbp",
+     "loc": "(f)(3)(iii)(B)",
+     "quote": "If the employee consents to baseline blood collection, but does not give consent at that time for HIV serologic testing, the sample shall be preserved for at least 90 days."
     }
    ],
    "see": [
@@ -2329,7 +2334,10 @@
     "prof"
    ],
    "topic": "sharps-exposure",
-   "recorded": "2026-12-10"
+   "recorded": "2026-12-10",
+   "errata": [
+    "2026-12-30: the 90-day rule moved into the claim, with its quote."
+   ]
   },
   {
    "id": "BE-6",

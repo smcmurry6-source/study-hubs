@@ -1,0 +1,224 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The two substrates are not named in parallel: A and B say 'Peritubular dentin' while C and D say 'Intertubular collagen'. Anyone who knows only that a hybrid layer is resin in collagen can drop A and B without knowing which dentin supplies it, which is half of what the item tests.",
+        "suggestion": "Name all four the same way: 'Peritubular dentin' (A, B) and 'Intertubular dentin' (C, D). Leave the collagen reasoning to the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says intertubular dentin is 'up to 90% of circumpulpal dentin, ~30% mineral' with no basis given. Dentin is about 70% mineral by weight (EDP-4, cited under this same item), so the main dentin component being ~30% mineral reads as a contradiction. The figure can only make sense by volume, and the source quote does not say so.",
+        "suggestion": "Delete '~30% mineral' and say intertubular dentin is less mineralized and rich in type I collagen, while peritubular dentin is highly mineralized with little or no collagen."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3 is high for two recall facts; the patient box is not needed to answer.",
+        "suggestion": "Tag cognitive level 1 or 2."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Baseline lesion 4 mm' does not say when it was measured or whether the films are comparable. A 2 mm difference on periapical films can partly come from angulation, which gives a small defense for repeating the film (D).",
+        "suggestion": "Write 'Periapical lesion 4 mm at treatment; 6 mm today on a comparable film'."
+      },
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "Option A mentions only imaging, but the explanation and EN-91 call for clinical assessment and imaging.",
+        "suggestion": "Reword A to 'Find the cause clinically and with imaging, then weigh retreatment or surgery', keeping option lengths level."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Two why-line claims are not in the cited records: C (useful drug levels within hours) and D (amoxicillin is a usual first choice). EN-20 and EN-59 say not to key antibiotic choice from them. Both claims are correct and neither is the key.",
+        "suggestion": "Cite an antibiotic record for D (ODI-3 points to AB-3, AB-4 and AB-6), and soften or cite the timing in C."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why C defines peritubular dentin but never says whether the option's claim (more mineralized, conducts heat faster) is false or just not the reason.",
+        "suggestion": "Say directly that tubule-wall mineral is not what puts the primary pulp at risk; the short distance through enamel and dentin is."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why D does not say that an immature plexus belongs to teeth with incomplete roots. At age 6 that fits newly erupted tooth 30, not tooth S.",
+        "suggestion": "Add: 'An immature plexus is a feature of teeth with open apices, such as a newly erupted tooth 30'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option, and 'higher and nearer the surface' says the same thing twice.",
+        "suggestion": "Shorten B to 'Thinner enamel and dentin over pulp horns nearer the surface'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quotes support faster caries progression and superficial pulp horns. Thermal injury during preparation appears only in the MRP-10 claim, not in a quote.",
+        "suggestion": "Add a supporting quote to the record."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key compares survival with strict success, but no survival figure is among the EN-109 quotes; 86-93% appears only in the claim. The comparison itself is correct.",
+        "suggestion": "Add the survival row of the source's Table 3 to EN-109 as a quote."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why B defines survival as retention 'with no further intervention', the part EN-110 says not to key because definitions vary. That condition would also lower survival, so it does not help explain why survival is higher.",
+        "suggestion": "Use 'Survival counts any retained tooth, even one with a lesion, so it runs higher than success that needs full resolution'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem limits the item to the Ng et al. outcome reviews, but the lesion-size evidence for C (EN-111) is from their 2011 prospective study.",
+        "suggestion": "Use 'Based on outcome studies by Ng et al., which statement about primary root canal treatment is accurate?'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C are exact mirror images, so a test-wise student narrows the choice to those two.",
+        "suggestion": "Acceptable, since direction is the point tested; optionally give B or D a flow-direction claim as well."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Heat: mild ache' has no duration, and an ache to heat can suggest C-fiber or pulpal involvement.",
+        "suggestion": "Write 'heat: mild, brief discomfort' and add that the cold response does not linger."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A (surviving biofilm) is the strongest rival: EN-95 lists it as a leading cause of failure, and a missed MB2 canal is common in tooth 3. Only the word 'new' excludes it, with no earlier film described.",
+        "suggestion": "Add 'all canals, including MB2, filled; periapical tissues normal on the final film' to the findings."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation calls root fracture the tempting wrong answer, but the box rules it out (no crack, probing 2-3 mm). Surviving biofilm is the more tempting choice.",
+        "suggestion": "Discuss A as the tempting wrong answer, using the why-A reasoning."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Crown never placed', 'fractured temporary' and 'open marginal gaps' all point to the key.",
+        "suggestion": "Drop one, for example 'crown never placed'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The keyed cap (15 to under 30 kg: one-half cartridge, 0.2 mg) matches the label but appears only in the LA-44 claim. The quotes cover the age and weight minimums and the under-4 limit, not the cap.",
+        "suggestion": "Add the verbatim label sentence for the 15-30 kg maximum to LA-44, since a drug dose is keyed on it."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The item says '15 to 30 kg' throughout; LA-44 says 15 to under 30 kg, so a 30 kg child is placed wrongly.",
+        "suggestion": "Write '15 kg to under 30 kg' in the explanation, why lines and memory cue."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why C adds the under-age-4 study limit, which does not apply to a 7-year-old and blurs the reason C is wrong.",
+        "suggestion": "End why C after 'exceeds the half-cartridge maximum for her weight'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The chief complaint says 'Her lip and tongue' with no speaker named, although the patient is the child.",
+        "suggestion": "Add 'Mother reports,' or write 'My lip and tongue still feel really numb.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The success criterion for retreatment is never stated. The EN-109 quote gives 77% for retreatment under 'strict and loose criteria', against 75% strict and 85% loose for primary treatment. So retreatment is level with primary by strict criteria but about 8 points lower by loose criteria, and the open question 'how does success compare' has two answers.",
+        "suggestion": "Limit the stem to strict criteria: 'By strict criteria, how does the pooled success of nonsurgical retreatment compare with that of primary root canal treatment?' Then replace D, for example with a choice claiming retreatment success was too low to pool."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says these figures do not support retreatment doing worse than primary treatment, but leaves out that the 77% also applies to loose criteria, where primary treatment is about 85%. Students would learn that the two are equal whatever the criterion.",
+        "suggestion": "Add: 'By loose criteria the quoted retreatment figure is still about 77%, below the 85% for primary treatment.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The box plays no part in the answer, and tooth 14's necrosis and lesion and tooth 30's persistent lesion are findings listed under History.",
+        "suggestion": "Move them to Current Findings and tie the stem to her question about tooth 30."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why D and the explanation only assert that the lamina is the inferior one. They do not say why the superior lamina is wrong, though it is the main distractor.",
+        "suggestion": "Add that the superior lamina is elastic and normally stretches as the disc moves forward, while the inferior lamina is the collagenous band tying the disc to the condyle."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Most reducing clicks stay stable' is attached to the sentence about the superior lamina, where it does not belong.",
+        "suggestion": "Make it its own sentence."
+      }
+    ]
+  }
+]

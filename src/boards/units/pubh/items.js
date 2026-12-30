@@ -1511,23 +1511,13 @@ const items = [
    id: 'b-pubh-0177',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A dentist preparing a literature search on resin versus glass ionomer sealants structures the question using the PICOS format instead of the standard four-part PICO format. What element does the added letter S represent?',
-   choices: [
-     'Sample size',
-     'Setting of care',
-     'Severity grade',
-     'Study type'
-   ],
-   answer: 3,
+   stem: "A dentist writes this search question: “In children with deep fissures, do resin sealants prevent more caries over 2 years than glass ionomer sealants, judged from randomized trials?” Which part is the T of PICOT?",
+   choices: ["Children with deep fissures","Glass ionomer sealants","Over 2 years","Randomized trials"],
+   answer: 2,
    fixed: false,
-   ex: 'The standard four-part clinical question covers Patient or population (P), Intervention (I), Comparison (C), and Outcome (O). Common extensions add T for time frame (PICOT) or S for type of studies (PICOS) to narrow search results to suitable designs. The most tempting wrong answer is setting of care, which is useful context for applying evidence but is not what the S stands for in PICOS.',
-   why: [
-     'Sample size affects precision during appraisal, not the S component added to PICO.',
-     'Setting of care is a practical clinic detail, not what S represents in the PICOS acronym.',
-     'Severity grade may describe the patient group (P), rather than the added S element.',
-     'Correct. In the PICOS format, S stands for the type of studies sought to answer the clinical question.'
-   ],
-   cue: 'PICOT adds Time frame; PICOS adds Study type.',
+   ex: "PICO covers the patient or population, intervention, comparison and outcome. Adding T gives the time frame (PICOT), and adding S gives the type of study (PICOS). The tempting wrong answer reads T as trial.",
+   why: ["That is the population, the P.","That is the comparison, the C.","Correct. T is the time frame over which the outcome is measured.","That is the type of study, the S of PICOS. T does not stand for trial."],
+   cue: "T is time. S is the type of study.",
    refs: [
      'EBD-3'
    ],
@@ -1536,7 +1526,7 @@ const items = [
    },
    cc: 'CC41',
    fk: 'FK10',
-   cog: 1,
+   cog: 2,
    diff: 1,
    concept: 'pico-question',
    sec: 'pubh-ebd',
@@ -2065,23 +2055,13 @@ const items = [
    id: 'b-pubh-0194',
    lec: 'pubh',
    type: 'mcq',
-   stem: "Under the Dental Quality Alliance (DQA) 2026 specifications for Sealant Receipt on Permanent First Molars, which enrolled child turning 10 during the reporting year is excluded from the measure's denominator?",
-   choices: [
-     'Child with sealants on teeth 3 and 14 and two unsealed first molars',
-     'Child with tooth 19 extracted and three unsealed first molars',
-     'Child with four sound, unsealed permanent first molars',
-     'Child with restorations on all four permanent first molars'
-   ],
-   answer: 3,
+   stem: "A child enrolled in a dental plan turns 10 this year. Teeth 3 and 14 were sealed at age 7. Teeth 19 and 30 are sound and unsealed. How does the Dental Quality Alliance (DQA) 2026 measure of sealant receipt on permanent first molars count this child?",
+   choices: ["Excluded, because two of the first molars were already treated","Met for at least one sealant, but not for all four molars sealed","Not met for either rate, because two first molars are unsealed","Met for both rates, because the unsealed molars are sound"],
+   answer: 1,
    fixed: false,
-   ex: 'The DQA denominator includes children enrolled who turn 10 during the reporting year and excludes only those who have received treatment—such as restorations, extractions, endodontic, or prosthodontic care—on all four permanent first molars. The child with restorations on all four permanent first molars meets that exclusion. The most tempting wrong answer is the child with tooth 19 extracted, because an extraction sounds disqualifying, yet three untreated first molars remain eligible for sealants.',
-   why: [
-     'This child stays in the denominator and counts in the numerator for receiving at least one sealant, though not in the separate all-four-sealed rate.',
-     'Only one permanent first molar has been extracted; because exclusions require treatment on all four permanent first molars, this child remains in the denominator.',
-     'Four sound, unsealed permanent first molars represent children eligible for sealant placement, so this child stays in the denominator.',
-     'Correct. Prior restorative, extraction, endodontic, prosthodontic, or other care involving all four permanent first molars removes the child from the denominator.'
-   ],
-   cue: 'DQA sealant exclusion: all four first molars treated—partial treatment keeps the child in.',
+   ex: "The measure looks at children turning 10 in the reporting year and reports two rates: at least one permanent first molar ever sealed, and all four sealed. Two sealed molars meet the first only. The tempting wrong answer excludes the child, but the exclusion is for children whose four first molars have all been treated.",
+   why: ["Only children treated on all four first molars, such as with restorations, are excluded. Sealants are what the measure counts.","Correct. The measure reports two rates, and two sealed molars satisfy the first but not the second.","One sealed first molar is enough for the first rate.","Sound teeth do not count as sealed. The second rate needs sealants on all four."],
+   cue: "Two rates: at least one sealed, and all four sealed.",
    refs: [
      'QA-2'
    ],
@@ -2127,7 +2107,7 @@ const items = [
    id: 'b-pubh-0196',
    lec: 'pubh',
    type: 'mcq',
-   stem: 'A state dental program finds that preventive care rates differ sharply by race, household income, and rural versus urban residence despite similar clinical need. Redesigning outreach to close those gaps targets which Institute of Medicine aim from Crossing the Quality Chasm (2001)?',
+   stem: "Rural and urban children in a state dental program have similar needs and similar waits for a visit, yet rural children receive preventive care half as often. Which Institute of Medicine aim from Crossing the Quality Chasm (2001) does this gap most directly miss?",
    choices: [
      'Effective',
      'Equitable',
@@ -2136,13 +2116,8 @@ const items = [
    ],
    answer: 1,
    fixed: false,
-   ex: 'Equitable care means quality does not vary because of personal characteristics such as race, ethnicity, gender, geographic location, or socioeconomic status. Closing gaps tied to race, income, and rural versus urban residence directly targets equity. The most tempting wrong answer is effective care, which focuses on evidence-based care without underuse or overuse overall rather than eliminating disparities across groups.',
-   why: [
-     'Effective care requires evidence-based services that avoid both underuse and overuse in general, whereas this problem centers on unequal quality across demographic and geographic groups.',
-     'Correct. Equity calls for care whose quality does not vary by personal characteristics such as race, socioeconomic status, or geographic location.',
-     "Patient-centered care honors an individual patient's culture, values, preferences, and needs; it does not specifically define eliminating population-level gaps across groups.",
-     'Timely care reduces waits and harmful delays in receiving services rather than differences tied to race, income, or rural residence.'
-   ],
+   ex: "Equitable care has the same quality for everyone, whatever their race, gender, ethnicity, income or location. Need and waiting time are the same in both groups, so the difference follows where the children live. The tempting wrong answer is effective, because rural children are underserved, but the finding is the gap between groups.",
+   why: ["Effective care avoids underuse and overuse in general. Here the program delivers the care, but not evenly between groups.","Correct. Equitable care does not vary in quality with where a patient lives or other personal characteristics.","Patient-centered care responds to each patient’s preferences, needs and values, and nothing here says those were ignored.","Timely care reduces waits, and the waits here are similar."],
    cue: 'Equitable = same quality regardless of race, income, gender, or ZIP code.',
    refs: [
      'QA-1'

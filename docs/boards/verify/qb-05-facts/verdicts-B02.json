@@ -1,0 +1,224 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why A says the ADA advises avoiding nitrous oxide 'even in the second trimester'. The PG-5 record's condition says the ADA page does not distinguish risk by trimester, so the phrase attributes a trimester statement to the ADA that it does not make.",
+        "suggestion": "Change why A to: 'The usual plan includes nitrous oxide, which the ADA advises pregnant patients to avoid.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option C is the longest option and the only one with an explanatory tail ('with no added isolation measures needed'), which announces the teaching point.",
+        "suggestion": "Shorten C to 'Standard precautions, the same as for any other patient' or simply 'Standard precautions only'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "HEP-1 supports standard precautions for all patients but says nothing about double gloving, a dedicated operatory, contact precautions or viral load. Why lines A, B and D rest on inference and general knowledge (they are correct).",
+        "suggestion": "Add a CDC infection-control fact on transmission-based precautions, or word the why lines as following from 'standard precautions for all patients'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (host defense) fits poorly for cross-infection control of a bloodborne virus.",
+        "suggestion": "Consider FK7 (biology of microorganisms), the tag used on the other bloodborne-exposure items."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why D list 'tranexamic acid' without a route. In a patient with a mechanical mitral valve this should not be read as systemic tranexamic acid, which carries a thrombosis concern; the dental local measure is a topical rinse or soaked gauze.",
+        "suggestion": "Write 'tranexamic acid mouth rinse' or 'topical tranexamic acid' in both places."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The 3.5 cutoff is stated as a flat rule with no source, although AC-1 gives two figures (ADA therapeutic range 3.0 or less; AAOM 2016 uncomplicated extraction safe at 3.5). The first sentence ('under the 3.5 at or below which an uncomplicated extraction goes ahead') is also hard to parse.",
+        "suggestion": "Write: 'His INR this morning is 2.8. The American Academy of Oral Medicine considers an uncomplicated extraction safe at an INR up to 3.5, so it can go ahead without changing his warfarin.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests anticoagulant drug management, but the FK tag is FK6 (pathology and risk).",
+        "suggestion": "Consider FK8 (pharmacology), with FK6 secondary."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem names no guideline, while the key depends on the 2021 AHA recommendations (clindamycin dropped). A student using the older regimen could call C acceptable without seeing which standard applies.",
+        "suggestion": "Start the stem 'Under current American Heart Association recommendations, ...'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why C's reason (more frequent and severe reactions, including fatal C. difficile infection) is in the IE-6 claim, but the printed quote supports only that clindamycin is no longer recommended.",
+        "suggestion": "Add a verbatim quote for the C. difficile reason to IE-6."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests drug choice and allergy cross-reactivity, but the FK tag is FK6.",
+        "suggestion": "Consider FK8 (pharmacology)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem describes two different severities: 'oozing' and 'his mouth keeps filling with blood'. The second suggests brisk bleeding in a man on warfarin with an INR of 2.8. The stem also does not say whether he has already bitten on gauze, which most patients are sent home doing. If pressure was already tried, the item's own rationale (a patient on an anticoagulant seeks emergency care when pressure fails) makes A correct, so A is defensible as written.",
+        "suggestion": "State mild bleeding and no pressure yet, e.g. 'That evening he calls: the socket of tooth 30 has started to ooze and his saliva is blood-tinged. He feels well and has not put any pressure on it. What should he be told to do first?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option C is the longest and most detailed option (rolled, moistened, over the socket, 20 minutes).",
+        "suggestion": "Trim to 'Bite firmly on moistened gauze over the socket for 20 minutes'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Following SDCEP guidance' is an unexplained acronym for a Scottish program that a US dental student is unlikely to know, and first-line pressure does not depend on it.",
+        "suggestion": "Drop it from the stem and name the Scottish Dental Clinical Effectiveness Programme in the explanation as the source of the 20-minute figure."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Options B and C use 'her' although the stem never gives the hygienist's sex.",
+        "suggestion": "Use 'the hygienist' in the stem and options, or write the stem so the pronoun has a basis."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Why B states the 90-day sample hold, which is the keyed answer to R10. They are not in one case set, but a student who sees R06 first is handed R10.",
+        "suggestion": "Shorten why B to 'Her own blood is collected and tested only with her consent, and the evaluation cannot be made to wait for it.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option C's 'with little effect the other way' is a matter of degree. The measured A1C change is about 0.4 points, and R08's explanation calls it modest, so a student can argue that 'little effect' is fair. D is still the better answer.",
+        "suggestion": "Make C clearly false: 'Diabetes likely harmed your gums, but gum disease does not affect blood sugar'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box does not say whether the 5-6 mm pockets were measured before or after the scaling and root planing 3 months ago. The A1C (4 months ago) predates that treatment, and nothing in the box is needed to answer.",
+        "suggestion": "Label the pockets 'at today's re-evaluation' and add a current A1C, or trim the box."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Blood pressure is given without units ('BP 126/78'), unlike the case-set boxes.",
+        "suggestion": "Write 'BP 126/78 mm Hg'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (host defense) is the primary tag for an item on disease association and risk.",
+        "suggestion": "Make FK6 primary."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The 0.4-point figure is a pooled mean from trials, but the options and stem present it as what this patient will see.",
+        "suggestion": "Ask 'On average, what change in A1C can she expect after scaling and root planing?'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem is wordy ('the best answer to her question about what to expect on her A1C after...'), and blood pressure has no units.",
+        "suggestion": "Use the shorter stem above and write 'BP 128/82 mm Hg'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK5 (host defense) fits poorly for the effect of periodontal treatment on glycemic control.",
+        "suggestion": "Consider FK6."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options converge on the key: 'Extract today' is in A, B and D, and 'ask her obstetrician about pain relief' is in B, C and D. B is the only option with both majority elements plus a local anesthetic, so a testwise student can pick it without the content.",
+        "suggestion": "Vary the second half, e.g. give C 'prescribe ibuprofen until then', or give D ibuprofen as well."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says 'Periapical radiograph needed prior to extraction', which already settles that the tooth is to be extracted, and it never says the tooth is unrestorable.",
+        "suggestion": "Replace with 'Tooth 14: vertical fracture extending below the crest, unrestorable' and 'Periapical radiograph not yet taken'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Blood pressure has no units.",
+        "suggestion": "Write 'BP 118/74 mm Hg'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The decision is almost entirely about drug safety in pregnancy, but FK6 is primary and FK8 secondary.",
+        "suggestion": "Make FK8 primary."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item is direct recall of one number from the regulation, and the box is not needed to answer, but it is tagged cognitive level 2.",
+        "suggestion": "Tag it cognitive level 1."
+      }
+    ]
+  }
+]

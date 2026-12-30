@@ -1642,7 +1642,7 @@ const items = [
        'Accessing deeper pulp evokes intense dull, aching pain'
      ]
    },
-   stem: 'Which explanation best accounts for the pain despite the negative cold test?',
+   stem: "Which explanation best accounts for the pain on entering the deeper pulp despite the negative cold test?",
    choices: ["Pulpal C fibers tolerate hypoxia longer than A-delta fibers do","Composite and dentin insulate intact A-delta fibers from cold","A-beta fibers take over pain signals once the pulp is injured","Periapical nerves, not pulpal fibers, produce the deeper pain"],
    answer: 0,
    fixed: false,

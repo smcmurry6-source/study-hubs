@@ -454,6 +454,11 @@
      "src": "dm-carbocaine",
      "loc": "Warnings",
      "quote": "also contains potassium bisulfite, a sulfite that may cause allergic-type reactions"
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "4 Contraindications",
+     "quote": "SEPTOCAINE is contraindicated in patients who are hypersensitive to products containing sulfites."
     }
    ],
    "units": [
@@ -466,7 +471,10 @@
     "inbde",
     "adex"
    ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-10-04",
+   "errata": [
+    "2026-12-30: quote added: the articaine label contraindicates it in sulfite hypersensitivity."
+   ]
   },
   {
    "id": "LA-11",
@@ -1172,7 +1180,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "A middle superior alveolar block from the buccal vestibule near the maxillary second premolar anesthetizes both premolars and the mesiobuccal aspect of the first molar with adjacent buccal tissues; the MSA nerve may be absent.",
-   "conditions": "Source is a 2012 narrative continuing-education review, read in full. It says the MSA nerve is absent in many patients; when it is, the anterior superior alveolar injection anesthetizes the premolar region (lines 108-110). Do not key an item on the MSA block always working or on the nerve always being present.",
+   "conditions": "Source is a 2012 narrative continuing-education review, read in full. It says the MSA nerve is absent in many patients; when it is, the anterior superior alveolar injection anesthetizes the premolar region (lines 108-110). Do not key an item on the MSA block always working or on the nerve always being present. The same review gives the anterior superior alveolar injection's own coverage as canine to midline, so don't key it as the injection for a premolar.",
    "cites": [
     {
      "src": "local-anesthesia-techniques",
@@ -1183,13 +1191,21 @@
      "src": "local-anesthesia-techniques",
      "loc": "Techniques / Middle Superior Alveolar",
      "quote": "In many patients, the MSA nerve is absent"
+    },
+    {
+     "src": "local-anesthesia-techniques",
+     "loc": "Techniques / Middle Superior Alveolar",
+     "quote": "If this is the case, the anterior superior alveolar (ASA) injection will anesthetize the premolar region."
     }
    ],
    "units": [
     "anes"
    ],
    "topic": "injection-techniques",
-   "recorded": "2026-10-13"
+   "recorded": "2026-10-13",
+   "errata": [
+    "2026-12-30: quote added for the review's note on an absent nerve; no longer keyed (its own coverage list for that injection stops at the canine)."
+   ]
   },
   {
    "id": "LA-31",
