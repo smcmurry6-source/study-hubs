@@ -196,7 +196,7 @@ choice:()=>({...now}),
 const lines=d=>DEPTHS.slice(0,d).map(x=>`<li>${esc(x.text)}</li>`).join('');
 const tonight=n=>[n.mood&&MOODS[n.mood].name +(n.family?`: ${FAMILIES[n.family]}`:''),n.depth&&`Depth ${n.depth}`].filter(Boolean).join(' · ');
 const along=n=>`${n.helper?`<h3>Along with you</h3><p class="dp-lead"><b>${esc(GERM.of(n.helper.id).name)}.</b> ${esc(does(n.helper.id,n.helper.nights))}${n.mood==='friends'?' Double that tonight.':''}</p>`:''}${n.depth?`<h3>Depth ${n.depth}</h3><ol class="dp-all">${lines(n.depth)}</ol>`:''}`;
-function fireside(n){const{id,nights}=n.helper,l=PALS[id]||EVERYONE;return nights>=10?l[3 -(n.seed + nights)% 2]:l[(n.seed + nights)% 3];}
+function fireside(n){const{id,nights}=n.helper,l=PALS[id]||EVERYONE;return nights>=10?l[3 -((n.seed >>> 0)+ nights)% 2]:l[((n.seed >>> 0)+ nights)% 3];}
 function grew(W,n,before,after,deep){
 const out=[];for(const id in after){const a=before[id]||0,b=after[id];if(GERM.of(id).help.n[grown(b)]!==GERM.of(id).help.n[grown(a)])out.push(card(`<div class="dp-pic dp-pal"><img src="${WEAR.face(W,id)}" alt=""></div>`,`${GERM.of(id).name} got better at helping`,does(id,b),'Grew'));}
 if(n.won&&n.depth&&n.depth>deep)out.push(card(`<div class="dp-pic dp-him"><i>${WEAR.portrait(W,n.kit)}</i></div>`,`Depth ${n.depth} cleared`,n.depth<DEEPEST?`With the ${KITS[n.kit].name.toLowerCase()}’s kit. Depth ${n.depth + 1} is open: ${lower(DEPTHS[n.depth].text)}`:`With the ${KITS[n.kit].name.toLowerCase()}’s kit. There’s nothing deeper than this.`,'New'));
