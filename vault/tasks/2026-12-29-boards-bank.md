@@ -2,7 +2,7 @@
 type: task
 status: in-progress
 agent: Codex, Claude Code
-pr: PR_URL
+pr: https://github.com/smcmurry6-source/study-hubs/pull/790
 hub: boards
 created: 2026-12-29
 requested-by: Sam
@@ -64,7 +64,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code closed the audit's leftovers in [#787](https://github.com/smcmurry6-source/study-hubs/pull/787) ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
 - 2026-12-30. Claude Code retired 17 near-repeats in [#788](https://github.com/smcmurry6-source/study-hubs/pull/788) on Sam's OK. 1,731 published.
 - 2026-12-30. Claude Code did the image inventory in [#789](https://github.com/smcmurry6-source/study-hubs/pull/789) ([report](../../docs/boards/bank/reports/QB-06.md)). Only 4 of the 27 image questions need their image. Next is QB-07.
-- 2026-12-30. Claude Code did the pilot in PR_LINK ([report](../../docs/boards/bank/reports/QB-07.md)): 14 published, 1,745 in all. Next is QB-19-02.
+- 2026-12-30. Claude Code did the pilot in [#790](https://github.com/smcmurry6-source/study-hubs/pull/790) ([report](../../docs/boards/bank/reports/QB-07.md)): 14 published, 1,745 in all. Next is QB-19-02.
 
 ## Outcome
 
