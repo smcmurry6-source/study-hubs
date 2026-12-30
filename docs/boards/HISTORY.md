@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Crown Harbor: night pay back to what it was
+
+The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
+
 ### 2026-12-30 · Linked case B (QB-23-B)
 
 One new patient with four questions, 1,868 in all with QB-13-01: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.

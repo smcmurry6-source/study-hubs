@@ -179,6 +179,8 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   answer order. Near repeats can be removed"). [What was done](bank/reports/near-repeats.md).
 - **Crown Harbor's way down is one path, on an animated map** (Sam, 2026-12-30: "Lets exchange the choose your own path for a super cool animated map that only has one path"). This replaces the forks, and DP-20's advice to keep them.
   [What it did to the numbers](game/RULES.md).
+- **Night pay on the one path goes back to what it was** (Sam, 2026-12-30: "don't keep the extra 10 to 14%. Bring night pay back to what it was before"). The boss pays $40 instead of $100 on a night with a
+  peddler ([RULES.md](game/RULES.md), "One path").
 - **Codex may write QB-13 while the Claude chain carries on** (Sam, 2026-12-30: "Yes, do all three", to changing the one-session rule). This narrows
   the 2026-12-09 rule for the bank only: [one chain per agent](bank/BUILD.md#one-chain-per-subject) (since later that day, one chain per subject: three Claude chains and Codex).
 - **No person reads the questions** (Sam, 2026-12-30): the checkpoint at 2,000 and the ten-per-unit spot check are both
