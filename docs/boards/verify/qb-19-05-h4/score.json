@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0234",
+  "key": "C",
+  "sure": [
+   60,
+   61
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An unerupted third molar with no symptoms at age 20, plus a 'what next' question on a periapical film, suggests something blocking eruption (an odontoma) that needs a panoramic image to see fully before any surgery is planned.",
+   "An unerupted third molar with no symptoms at 20 suggests something blocking its path, and 'pieces of dental tissue in its way' describes an odontoma, a classic cause of failed eruption, with a panoramic image as the sensible next step when a periapical can't show the whole area."
+  ]
+ }
+]

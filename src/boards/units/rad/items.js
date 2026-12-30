@@ -16,7 +16,7 @@ const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: '
 const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 const QB1903 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 const QB1904 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
-const QB1905 = { ...BASE, added: '2026-12-30', checked: null };
+const QB1905 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
 
 const items = [
   { ...BASE,
@@ -2619,13 +2619,13 @@ const items = [
       'A calcified stylohyoid ligament: record it and leave it alone',
       'A salivary gland stone: press on the gland and check the flow'],
     answer: 2,
-    ex: "A long, narrow white band comes out from behind the upper neck bones and runs down and forward, behind the ramus, to the jaw angle. The neck bones hide its upper part. That is the path of the styloid process, which starts at the base of the skull, and the stylohyoid ligament. The two can calcify into one long band. It is usually found by chance in someone with no symptoms, and then it needs no treatment. Write it down, and think of it again if the patient ever has throat pain, trouble swallowing or neck pain (Eagle syndrome). Carotid plaque is the one not to miss, but it sits lower, beside the neck bones, in short lumps or streaks. The dark line across the ramus is air in the mouth and throat, which can look like a break.",
+    ex: "A long, narrow white band comes out from behind the upper neck bones and runs down and forward, behind the ramus, to the jaw angle. The neck bones hide its upper part. That is the path of the styloid process, which starts at the base of the skull, and the stylohyoid ligament. The process can be longer than usual and the ligament can calcify, so together they can look like one long band. It is usually found by chance in someone with no symptoms, and then it needs no treatment. Write it down, and think of it again if the patient ever has throat pain, trouble swallowing or neck pain (Eagle syndrome). Carotid plaque is the one not to miss, but it sits lower, beside the neck bones, in short lumps or streaks. The dark line across the ramus is air in the mouth and throat, which can look like a break.",
     why: [
       'The band passes the neck bones, but it is long and smooth, and it slants forward to the jaw angle. Carotid plaque shows as short, uneven streaks or lumps, lower down and beside the neck bones. The pale streaks at the lower left edge are inside a neck bone.',
       'Tonsil stones show as a cluster of small, bright white spots over the ramus, not as one long band behind it.',
       'Correct. The long band follows the line from the skull base to the hyoid bone. With no symptoms it needs no treatment.',
       'A stone is usually a round or oval lump, not a long band. Submandibular stones show near the body of the jaw or in front of its angle.'],
-    cue: 'Long band from the skull base = ligament. Short lumps beside the neck bones = artery.',
+    cue: 'Long band from the skull base = ligament. Short lumps or streaks beside the neck bones = artery.',
     refs: ['RXI-26', 'RXD-37', 'RXD-19', 'RXD-20', 'RXD-38'], cc: 'CC7', fk: 'FK6', cog: 3, diff: 2, concept: 'stylohyoid-calcification', sec: 'rad-pano' },
   { ...QB1904, id: 'b-rad-0224', phase: 'prev',
     stem: "A practice changes its technique, and each patient's dose from dental images falls by half. A patient asks what this does to the added risk of cancer and of a cataract from the images. Under the model used for radiation safety, what should the dentist say?",
@@ -2805,24 +2805,24 @@ const items = [
       'A cyst would be a rounded dark space around the crown. What lies below this crown is white, in separate pieces.',
       'Correct. The pieces block the way, and the image doesn\'t show the whole third molar yet.',
       'The two can look like one odd tooth. But a dark line separates the pieces from the large crown, and the cusps that show on it look normal.'],
-    cue: 'Tooth-like pieces in front of an unerupted tooth: see the whole area, then plan to remove them.',
+    cue: 'Tooth-like pieces in front of an unerupted tooth: see the whole area before anyone plans surgery.',
     refs: ['RXD-13', 'RXD-39', 'RXS-30', 'RXD-5'], cc: 'CC10', fk: 'FK4', cog: 3, diff: 2, concept: 'odontoma-third-molar', sec: 'rad-reading' },
 
   { ...QB1905, id: 'b-rad-0235', phase: 'prof',
-    stem: "A dentist takes a cone beam CT scan to plan one lower implant. The scanner has only a large field. Behind the tongue, the dentist notices soft tissue that looks thicker on one side, but was never trained to read that area. The patient feels fine. What does the dentist owe the patient for this part of the scan?",
+    stem: "A dentist takes a cone beam CT scan to plan one lower implant. The scanner has only a large field. Behind the tongue, the soft tissue looks thicker on one side, and the dentist isn't sure what that means. The patient feels fine. What should happen with this part of the scan?",
     choices: [
-      'A reading by an oral radiologist, with a written report',
-      'A note that this area was outside the purpose of the scan',
-      'A signed form saying the scan was read only for the implant',
-      'A comparison of this area when the next scan is taken'],
+      'An oral radiologist reads the scan and writes a report',
+      'The dentist writes down a best guess and tells the patient',
+      'The dentist repeats the scan in 6 months to see if it changes',
+      'The report says this area was outside the purpose of the scan'],
     answer: 0,
-    ex: "The dentist who takes a scan is responsible for all of it, not only the implant site. That doesn't mean reading every part alone. When an area is beyond the dentist's training, an oral radiologist reads the scan and writes a report, which can say whether the patient needs a doctor. A note about the purpose of the scan is tempting because it is honest. But the area was still exposed and seen, and nobody has read it.",
+    ex: "The American Academy of Oral and Maxillofacial Radiology says that whoever takes a scan is responsible for all of it, not only the implant site. When the dentist can't interpret an area, a specialist reads the scan and writes a report, which can say whether the patient needs a doctor. Tell the patient what was seen and why someone else is reading it. A note about the purpose of the scan is tempting because it is honest. But nobody would have read the area.",
     why: [
-      'Correct. The duty covers the whole scan. A specialist can do the part this dentist can\'t.',
-      'The purpose of the scan doesn\'t limit the duty to read it. The note records the gap and leaves it open.',
-      'A form doesn\'t move the duty to the patient, who would still not know that something was seen.',
-      'There may never be another scan. Until then nobody knows whether the thicker tissue matters.'],
-    cue: 'Your scan, but an area you can\'t read: a specialist reads it and reports.',
+      'Correct. The duty covers the whole scan, and a specialist can do the part this dentist can\'t.',
+      'Telling the patient is right. But a guess isn\'t a reading, and it could miss a problem or cause alarm over nothing.',
+      'This adds radiation and 6 months of waiting. The finding is on the first scan already, still unread.',
+      'The purpose of the scan doesn\'t limit the duty to read it. This records the gap and leaves it open.'],
+    cue: 'Your scan, but an area you can\'t interpret: a specialist reads it and reports.',
     refs: ['RXS-18'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'cbct-beyond-training', sec: 'rad-cbct' },
 
   { ...QB1905, id: 'b-rad-0236', phase: 'dx',
@@ -2877,20 +2877,20 @@ const items = [
     refs: ['RXS-29', 'RXS-7', 'RXS-3'], cc: 'CC10', fk: 'FK3', cog: 3, diff: 2, concept: 'cbct-field-and-voxel', sec: 'rad-cbct' },
 
   { ...QB1905, id: 'b-rad-0239', phase: 'prof',
-    stem: "Each month an office takes an x-ray of the same test block in both rooms, at the same settings. The image should show six steps. This month room 2's image shows six, but room 1's shows only four. Each room has its own sensor and its own x-ray unit. Which test best tells the office what to fix in room 1?",
+    stem: "Each month an office takes an x-ray of the same test block with the x-ray unit in room 1, at the settings used when it was installed. The first image showed six steps. This month's shows only four. The same sensor still shows six steps in room 2. On patients' images from room 1, fillings and bone look clear. What should the office do about room 1?",
     choices: [
-      'Repeat the test in room 1 with a longer exposure time',
-      'Repeat the test in room 1 at the same settings',
-      'Repeat the test in room 2 with room 1\'s sensor',
-      'Look at room 1\'s image on a different monitor'],
-    answer: 2,
-    ex: "Two parts could be at fault in room 1: the sensor or the x-ray unit. Moving the sensor to the good room separates them. If it shows only four steps there, the sensor is the problem. If it shows six, look at the x-ray unit in room 1. The longer exposure is the tempting choice. It might bring the steps back whichever part is failing, so it hides the fault, and patients could get more radiation. Find and fix the cause before room 1 is used on patients.",
+      'Raise the exposure time until six steps show, and log the new setting',
+      'Keep using it, and test it every week while patients\' images look clear',
+      'Keep using it, and compare later tests with this month\'s image',
+      'Stop using it until the cause is found and fixed, and log both'],
+    answer: 3,
+    ex: "The test image is meant to match the first one. At the same settings and with a sensor that works, four steps instead of six means that something about the unit has changed. Find the cause, fix it and log it. Raising the exposure is the tempting choice, because the steps may come back. But it hides the fault, and patients could get more radiation. Clear fillings and bone don't settle it: they are easy to see, while early decay takes the fine shades that the test just lost.",
     why: [
-      'The steps might come back with either fault, so this doesn\'t show which part to fix. It could also become extra dose for patients.',
-      'This checks that the result is real. It uses the same sensor and the same unit, so it can\'t tell them apart.',
-      'Correct. It changes one part and keeps the rest, so the result points to the sensor or to the x-ray unit.',
-      'A bad monitor can hide steps. But that would affect room 2\'s images on it too, and it says nothing about the sensor or the unit.'],
-    cue: 'Test image worse than the baseline: swap one part at a time to find the fault. Don\'t just turn up the exposure.',
+      'More exposure may bring the steps back without fixing anything. Patients would pay for the fault with extra radiation.',
+      'Large, bright things still show when fine shades are lost. Early decay could be missed on every image until then.',
+      'This makes the fault the new normal. Later tests would pass although the unit is still worse than when it was installed.',
+      'Correct. The unit no longer matches its own first test, so find out why before it is used on patients.'],
+    cue: 'Test image worse than the first one at the same settings: find the fault. Don\'t turn up the exposure or move the baseline.',
     refs: ['RXQ-43'], cc: 'CC55', fk: 'FK3', cog: 3, diff: 2, concept: 'phantom-find-fault', sec: 'rad-intraoral' },
 
   { ...QB1905, id: 'b-rad-0240', phase: 'prof',
@@ -2910,19 +2910,19 @@ const items = [
   { ...QB1905, id: 'b-rad-0241', phase: 'plan',
     stem: "A practice buys a camera that shows decay between back teeth with near-infrared light instead of x-rays. Four patients are due for bitewings today. All four gag on every sensor but can tolerate the camera. For which one can the camera best stand in for bitewings for now?",
     choices: [
-      'A 19-year-old with no fillings and no signs of disease',
+      'A 19-year-old with no fillings who drinks soda all day',
       'A 28-year-old with large fillings on both sides of most contacts',
       'A 37-year-old with a deep cavity between two molars',
       'A 52-year-old with new 5 mm pockets between the molars'],
     answer: 0,
     ex: "Match the tool to the question. The camera can show decay between teeth, but not the bone, the pulp or decay near the pulp. For the 19-year-old, the only question is new decay between unfilled teeth, which the camera can help answer. It can miss early decay, so try bitewings again at a later visit. The 28-year-old is the tempting choice, because the question there is also decay between teeth. But thick fillings block much of the light, so decay near them could be missed.",
     why: [
-      'Correct. The question is decay between unfilled teeth, which the camera can help with.',
+      'Correct. The question is new decay between unfilled teeth. Of the four questions, the camera can help most with this one.',
       'Light passes poorly through thick fillings, so the camera could miss decay next to them.',
       'The question is how close the decay is to the pulp. The camera doesn\'t show the pulp. A radiograph does.',
       'Pockets raise a question about the bone. The camera doesn\'t show bone. A radiograph does.'],
     cue: 'Can\'t get a bitewing? Near-infrared light can stand in when the question is decay between unfilled teeth, away from the pulp.',
-    refs: ['CDX-8', 'RXQ-45', 'RXQ-33'], cc: 'CC39', fk: 'FK3', cog: 3, diff: 2, concept: 'near-infrared-role', sec: 'rad-intraoral' },
+    refs: ['CDX-8', 'RXQ-45'], cc: 'CC39', fk: 'FK3', cog: 3, diff: 2, concept: 'near-infrared-role', sec: 'rad-intraoral' },
 ];
 
 const cases = [

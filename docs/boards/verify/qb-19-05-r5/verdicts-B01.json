@@ -1,0 +1,19 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The why lines for A and D end with 'A radiograph does', but the stem says all four patients gag on every sensor. The student is left without a workable way to get that radiograph.","suggestion":"Add a short phrase to the explanation, e.g. 'The others still need a radiograph, for example an extraoral one or a new try with help for the gagging.'"},
+{"check":"ambiguity","severity":"low","detail":"Option A gives only 'a deep cavity between two molars'; that the open question is its distance from the pulp is stated only in the why line. A student could argue the camera can show a cavity that large. The key still holds, because depth is the reason a deep lesion needs imaging.","suggestion":"Optional: 'A 37-year-old with a cavity between two molars that may be near the pulp'."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"C is the only option that gets the area read now. A waits for symptoms, and B and D are only paperwork, so a cautious student can pick C without knowing the whole-volume duty.","suggestion":"Optional: replace B with an active but inadequate step, e.g. 'A second scan of the area in six months to see if it changes'."},
+{"check":"rationale","severity":"low","detail":"The why for B faults the form because the patient 'would still not know that something was seen', but neither the key nor the explanation says the patient should be told about the finding.","suggestion":"Add to the explanation: 'Tell the patient what was seen and why a specialist is reading it.'"}
+]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The explanation says only two suspects are left, the sensor and the x-ray unit. The stem rules out the monitor but not a separate room computer, cable or image-processing setting, which could also cost steps.","suggestion":"Add to the stem that both rooms use the same software and image settings, e.g. 'all images go through one computer and monitor'."},
+{"check":"citation","severity":"low","detail":"RXQ-43 supports comparing with the baseline, finding the cause and logging it, but no quote supports swapping one part to isolate the fault. The logic is sound and follows from the stem, so the key isn't in doubt.","suggestion":"Leave the key; optionally add a source for component substitution, or note that this step is reasoning."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"The key is slightly the longest option, and 'in its way' echoes the stem's 'hasn't come in', so it is the option that most directly explains the missing tooth.","suggestion":"Shorten B to 'A third molar blocked by tooth-like pieces: take a panoramic image', or lengthen D slightly."},
+{"check":"ambiguity","severity":"low","detail":"I opened the image. It shows what the key says: a large crown with cusps down, one larger rounded dense piece below it overlapping the back of the second molar, and two small pieces beside it, with thin dark lines around them. The file is only 330 x 410 pixels, and the dark line between the crown and the larger piece, which is what rules out C, is thin at phone size.","suggestion":"Make sure the image can be enlarged on a phone, or use a larger copy if the source has one."},
+{"check":"tags","severity":"low","detail":"Difficulty 2 looks low: the student must separate a cut-off crown from overlapping odontoma pieces in an uncommon site and also choose the next step.","suggestion":"Consider difficulty 3."}
+]}
+]

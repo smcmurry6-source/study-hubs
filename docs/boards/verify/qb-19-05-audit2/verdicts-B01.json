@@ -1,0 +1,24 @@
+[
+ {"id":"R01","verdict":"pass","issues":[]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"This is a pure troubleshooting puzzle that needs no radiology. The stem lists the parts (own sensor, own x-ray unit, one shared monitor) and asks which test tells the office what to fix. Only A swaps a part between the good room and the bad room. B and C leave the same sensor and unit in place, and the stem itself rules out D (all images are read on one monitor, and room 2's image is fine there). A sharp person with no dental training gets A by common sense.","suggestion":"Make the decision depend on the cited quality-control rule (RXQ-43). For example, ask what the office should do about room 1 before the next patient, with tempting choices such as raising the exposure until six steps show, or carrying on because four steps are still readable and testing again next month, against the key: take room 1 out of use, find and correct the cause, and log it. If the swap test stays as the key, replace C and D with other swaps or checks that look useful but leave both suspects in play."},
+  {"check":"citation","severity":"low","detail":"The cited record supports comparing with the baseline, correcting the cause, logging it and the dose risk of overexposure. It has nothing on swapping one part to find the fault, which is what the key and the cue teach.","suggestion":"Add a source for isolating the fault, or move the key to the supported action (find the cause, correct it, log it)."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The stem says the dentist noticed something and 'was never trained to read that area', then asks what the dentist owes the patient. A is the only choice in which anybody reads the finding. B waits for symptoms, C writes a disclaimer and D has the patient sign one, so all three read as avoiding the problem. Common sense picks A without knowing the rule that the whole volume must be interpreted.","suggestion":"Use wrong choices in which the dentist does act in good faith. For example: 'The dentist's own best reading of the area, written in the chart', 'A repeat scan in 6 months to see whether the area has changed', and keep C as the scope error. Consider dropping 'was never trained to read that area' for a less direct cue, such as 'doesn't recognize what it is'."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"tags","severity":"low","detail":"CC10 is about selecting diagnostic tools, but the question asks the student to interpret an image and choose what to treat first. No tool is selected.","suggestion":"Use the clinical content area for interpreting diagnostic results (CC7) or for forming the treatment plan (CC12)."},
+  {"check":"citation","severity":"low","detail":"The cited records support removing an odontoma that blocks a tooth, but not two smaller claims in the explanation: that at 29 the canine is unlikely to come in by itself, and that braces should be planned before the surgery.","suggestion":"Add a source on managing a tooth held back by an odontoma in an adult, or trim those two claims."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"The choices converge on D: it shares its field with A and its voxel size with C, while B only keeps the starting setting. The stem's gloss, 'the smallest blocks of the image', also hints that smaller voxels show more detail. The student still has to weigh dose against detail, so this is polish.","suggestion":"Shorten the gloss to '(3D pixels)', or change B to a different real trade-off, such as a 5 × 5 cm field with 0.4 mm voxels to lower the dose further."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"tags","severity":"low","detail":"The item tests the inverse square law for x-rays, which is physics applied to a technology. FK10 (research methods, analysis and informatics) fits only because there is arithmetic.","suggestion":"Change the foundation knowledge tag to FK3."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"A and B share the same next step (panoramic image), so the 'what next' half of the question never separates the two closest choices. A student who misreads the pieces as a badly formed crown still chooses the right action.","suggestion":"Give B a different plausible action, such as 'take the tooth out', or accept that the item turns on the image reading and ask only what the image shows."}
+ ]}
+]

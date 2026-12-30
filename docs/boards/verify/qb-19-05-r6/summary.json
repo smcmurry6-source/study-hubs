@@ -1,0 +1,96 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says \"Patients would pay for the fault with extra radiation\" as a certainty, while the explanation says they \"could get more radiation\". The cause is unknown. If the tube's output has simply fallen, a longer exposure only restores the original dose. Extra dose follows with other faults, such as a drop in kVp.",
+          "suggestion": "In why B, change to \"Patients could get extra radiation because of the fault.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-43 supports finding, correcting and logging the cause, but no printed quote says to stop using the unit meanwhile. That part of C is sound practice for a loss of two of six steps, not something the cited record states.",
+          "suggestion": "Keep the key. Don't attribute taking the unit out of use to the source; if a record on taking failing equipment out of service exists, cite it."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"The same sensor still shows six steps in room 2\" doesn't say it is the same test block. A student has to assume that to clear the sensor and blame the unit.",
+          "suggestion": "\"With the same sensor and test block, room 2 still shows six steps.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "One-sided thickening behind the tongue can be an oropharyngeal tumor even when the patient feels fine, and cone beam CT shows soft tissue poorly. The key is still the best of the four for reading the scan, but the explanation leaves any medical follow-up to the report and never mentions examining the patient or not letting this wait.",
+          "suggestion": "Add one sentence to the explanation: \"Meanwhile, look at the throat and feel the neck, and don't let the reading wait, because a cone beam scan shows soft tissue poorly.\" Have it checked against a cited record first."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"The dentist isn't sure what that means\" points almost directly to the only option in which someone else reads the scan. D is the one distractor with real pull, so the item is likely easier than its tag.",
+          "suggestion": "Lower the difficulty to 1, or strengthen C, for example \"The dentist describes the area in the record and checks it at the next visit\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "key",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "The image's source calls this an elongated styloid process, and the option names only a calcified stylohyoid ligament. The explanation covers both and no other option fits, so the key holds, but a student who correctly reads a long styloid process doesn't see that name in the options.",
+          "suggestion": "Consider C as \"A long styloid process or calcified ligament: record it and leave it alone\", checking that it doesn't become clearly the longest option."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "I opened the image. The band is clear at full and phone size: it emerges from behind the upper neck bones and runs down and forward to the jaw angle, as described. The bright streaks at the lower left edge, over the neck bones, could draw a phone reader to D. Why D already addresses them, so the key isn't in doubt.",
+          "suggestion": "No change needed. If the item proves confusing, crop the lower left edge or point the stem to the area behind the ramus."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

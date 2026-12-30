@@ -1,0 +1,166 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says decay between unfilled teeth is \"what the camera does best\". The cited CDX-8 quote reports limited ability to detect enamel caries, and early enamel decay is the likeliest finding in an unfilled 19-year-old. The explanation does admit it can miss early decay, so the two lines differ in tone.",
+          "suggestion": "Change why D to \"The question is decay between unfilled teeth, which is the one question here the camera can help answer.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-33 (vertical over horizontal bitewings in periodontal disease) supports nothing in the key, the explanation or the why lines.",
+          "suggestion": "Drop RXQ-33; RXQ-45 already covers the bone-level point for option C."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only patient with nothing wrong, so a student could pick it as the odd one out. Option B still demands knowing the limit from fillings, so this doesn't break the item.",
+          "suggestion": "Optional: give D a neutral detail, such as \"no fillings, last bitewings two years ago\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem gives each room its own sensor and x-ray unit but never says where the images are viewed. Why D rejects the monitor because a bad one \"would affect room 2's images on it too\", which is true only if both images were read on the same monitor. If each room has its own screen, a bad room 1 monitor is a live cause, D is a defensible test, and the keyed swap would mislead: room 1's sensor would show six steps in room 2 and the office would blame a good x-ray unit.",
+          "suggestion": "Add to the stem: \"Both images are viewed on the same monitor with the same software.\" The explanation's \"Two parts could be at fault\" is then true, and why D can say \"Both images were read on the same monitor, and room 2's looked right on it.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-43 supports comparing with a baseline and finding the cause, but not the swap-one-part method that the key tests. The method is sound logic, only uncited.",
+          "suggestion": "Leave the item as it is, or add a source on isolating the sensor from the x-ray unit if one is at hand."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option in which anyone reads the area now; B, C and D all leave it unread, so the key can be reached by choosing the most careful action.",
+          "suggestion": "Optional: replace D with an active but insufficient step, such as \"A reading by the dentist of the implant site and the jaws only, with a written report\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R04 and R08 are both odontomas over an unerupted tooth, and both keys use the phrase \"dental tissue\". Seen close together, one cues the other.",
+          "suggestion": "Keep the two apart in any set or mock, or vary the wording of one key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"All the lower contacts are open\" is a little unusual on a premolar view whose horizontal angle was wrong enough to overlap two upper contacts. It is possible, because the upper and lower arches curve differently, and it keeps the question on the upper teeth, so the key holds.",
+          "suggestion": "Optional: say \"Every lower contact is open on at least one view.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Same finding and same key phrase (\"dental tissue\") as R04, so one item cues the other when they appear together.",
+          "suggestion": "Keep the two apart in any set or mock, or vary the wording of one key."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
