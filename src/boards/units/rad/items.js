@@ -2945,19 +2945,17 @@ const items = [
   { ...QB1906, id: 'b-rad-0243', phase: 'prof',
     stem: "A dentist refers a patient for an implant at tooth 30 and texts the surgeon a phone photo of one cone beam slice. The slice isn't lined up with the planned implant. The surgeon wants to turn the slice to match and then measure down to the nerve. What should the surgeon ask the dentist for?",
     choices: [
-      'A full-size TIFF of the slice with its ruler',
       'The STL model of the jaw made from the scan',
       'A PDF of slices 1 mm apart with rulers',
-      'The DICOM files from the scan',
-      'A new cone beam scan of the area'],
+      'A new cone beam scan of the area',
+      'The DICOM files from the scan'],
     answer: 3,
     ex: "The DICOM files hold the whole scanned volume. With them, the surgeon's software can cut a slice at any angle and measure on it. The PDF is the tempting choice because it covers the whole site at true size, but its slices are fixed at the angle someone else picked. Send the files through a secure system, not by text.",
     why: [
-      'It is sharper than the photo, but it is still one slice at the wrong angle.',
-      'An STL file holds only the surface of the model. It can fit a surgical guide, but there is no bone inside it to slice and measure.',
+      'An STL file holds only the outer surface of the jaw. It can help make a surgical guide, but the nerve canal doesn\'t show.',
       'It shows more of the site, but none of the slices can be turned.',
-      'Correct. The whole volume is there, so the slice can be turned to the implant and measured.',
-      'It would work, but it exposes the patient again when the scan already exists.'],
+      'It would work, but it exposes the patient again when the scan already exists.',
+      'Correct. The whole volume is there, so the slice can be turned to the implant and measured.'],
     cue: 'DICOM files hold the whole volume. A picture holds one slice, and an STL file holds only a surface.',
     refs: ['RXI-28', 'RXS-7'], cc: 'CC46', fk: 'FK10', cog: 2, diff: 2, concept: 'dicom-referral', sec: 'rad-cbct' },
 
@@ -2981,7 +2979,7 @@ const items = [
   { ...QB1906, id: 'b-rad-0245', phase: 'prof',
     stem: "A dentist wonders how well a near-infrared camera finds decay into dentin between back teeth. Before searching for studies, the dentist wants to write the question clearly. The patients and the camera are written down. Which comparison should the question name?",
     choices: [
-      'Opening the tooth; count the camera\'s misses and false alarms',
+      'Opening the tooth; count misses and false alarms',
       'Bitewings; count how often the camera and the x-ray agree',
       'Bitewings; count how many teeth in each group get filled',
       'No camera exam; count new cavities after two years'],
@@ -2996,55 +2994,38 @@ const items = [
     refs: ['RXQ-47'], cc: 'CC41', fk: 'FK10', cog: 2, diff: 2, concept: 'test-question-frame', sec: 'rad-reading' },
 
   { ...QB1906, id: 'b-rad-0246', img: 'img-rad-0039', phase: 'plan',
-    stem: "Pus has drained from the gum near teeth 8 and 9 for several months. Before this image was taken, a thin gutta-percha point was slid into the opening in the gum until it stopped. Follow the point to its tip. Where does this drainage start, and what must treatment include?",
+    stem: "Pus has drained from the gum near teeth 8 and 9 for several months. Before this image was taken, a thin gutta-percha point was slid into the opening in the gum until it stopped. Follow the point to its tip. Where does this drainage start, and what has to be done to close it?",
     choices: [
       'The tip of tooth 9\'s root; clean and fill that canal',
       'The tip of tooth 8\'s root; clean and fill that canal',
       'Partway up tooth 9\'s root; find and seal an opening there',
-      'The gum pocket beside tooth 9; clean the root surface'],
+      'The gum pocket between teeth 8 and 9; clean the roots'],
     answer: 2,
-    ex: "Tooth 9 is on the right of the image. The point runs up beside its crown and stops over the root about halfway up, well short of the root tip. A tract that starts there points to an opening in the side of the root, and here the authors found a perforation when they looked with a microscope. The dark area at the root tip is the tempting answer, and it is real: this canal needs treatment too. But filling the canal alone would leave the hole that feeds this tract.",
+    ex: "Tooth 9 is on the right of the image. The point crosses its crown and the edge of the white filling, then stops over the root about halfway up, well short of the root tip. A tract that starts there points to an opening in the side of the root, and here the authors found a perforation when they looked with a microscope. The dark area at the root tip is the tempting answer, and it is real: this canal needs treatment too. But filling the canal alone would leave the hole that feeds this tract. Probe the front of the root first, since a deep, narrow pocket there could lead a point to the same place.",
     why: [
       'There is a dark area at that root tip, and the canal does need treatment. But the point stops well short of it, so this tract starts lower down.',
       'The point never crosses the midline to tooth 8.',
       'Correct. The point stops at the middle of the root, so look for an opening there and seal it.',
-      'A point in a gum pocket would stop at the edge of the bone beside the root. This one ends over the middle of the root.'],
+      'A pocket between the teeth would lead the point to the bone between them. This one ends over the middle of tooth 9\'s root.'],
     cue: 'A traced tract that stops partway up a root means looking for an opening in its side.',
     refs: ['RXD-41', 'EN-107'], cc: 'CC20', fk: 'FK6', cog: 3, diff: 3, concept: 'tract-to-side-of-root', sec: 'rad-reading' },
 
   { ...QB1906, id: 'b-rad-0247', img: 'img-rad-0040', phase: 'plan',
-    stem: "A 16-year-old fell off a bike an hour ago. Tooth 9 lost about a third of its crown, and nobody has found the missing part. The lower lip is cut. This image shows only the soft tissue of the lower lip. What does the lip hold, and what comes next?",
+    stem: "A 16-year-old fell off a bike an hour ago. Tooth 9 lost about a third of its crown, and nobody has found the missing part. The lower lip is cut. This image shows only the soft tissue of the lower lip. What does the image show in the lip, and what comes next?",
     choices: [
       'One large piece of tooth; take it out and fit it to tooth 9',
       'Several small chips of tooth; flush the cut and image the lip again',
       'Gravel from the road; scrub the cut and look for the piece elsewhere',
       'Nothing but soft tissue; order a chest image to look for the piece'],
     answer: 0,
-    ex: "Near the middle of the lip is one solid, sharp-cornered piece as white as tooth, large enough to be the missing part of tooth 9. Take it out before closing the cut, and hold it against the tooth to see whether any part is still missing. If it is in good shape, it may be bonded back. The tiny marks scattered around it are flaws in the image. A chest image is for a part that can't be accounted for, or a patient who is coughing or short of breath.",
+    ex: "Near the middle of the lip is one solid, sharp-cornered piece, far denser than the lip around it and large enough to be the missing part of tooth 9. Take it out before closing the cut, and hold it against the tooth to see whether any part is still missing. If it is in good shape, it may be bonded back. The tiny marks scattered around it are flaws in the image. A chest image is for a part that can't be accounted for, or a patient who is coughing or short of breath.",
     why: [
       'Correct. One large piece is in the lip, and fitting it to the tooth shows whether all of it was found.',
       'The tiny scattered marks are flaws in the image, and most lie outside the lip. The piece to find is the single large one.',
-      'Gravel usually shows as several small, rounded bits. This is one large piece with sharp corners, as dense as tooth.',
+      'Gravel usually shows as several small, rounded bits. This is one large piece with sharp corners.',
       'This is the right step when the piece isn\'t in the lip. Here it is, near the middle of the image.'],
     cue: 'Broken tooth, missing piece, cut lip: image the lip, take out the piece and fit it to the tooth.',
     refs: ['RXD-42'], cc: 'CC17', fk: 'FK6', cog: 3, diff: 2, concept: 'fragment-in-lip', sec: 'rad-reading' },
-
-  { ...QB1906, id: 'b-rad-0248', img: 'img-rad-0041', phase: 'plan',
-    stem: "The explorer catches just under the gum on this lower first molar. The gum there bleeds a little, and the pocket is 4 mm deep. Look at the edges of the filling and at the roots. What is the explorer most likely catching on, and what should the dentist do?",
-    choices: [
-      'Calculus; scale again until the root feels smooth',
-      'Root decay; remove it and place a filling',
-      'Extra filling material; trim it flush with the tooth',
-      'Part of the tooth; clean around it and watch the site'],
-    answer: 3,
-    ex: "Look where the two roots meet. The spot there is smooth, round and as white as enamel. That fits an enamel pearl, a bead of enamel that is part of the tooth. Most need no treatment beyond keeping the area clean. But gum fibers don't attach to enamel, so attachment can be lost there more easily, and the site is worth checking at each visit. Calculus is the tempting answer, because it also catches an explorer, but it is usually rough and uneven on an image. A second image from another angle can confirm that the spot is on the root.",
-    why: [
-      'Calculus also catches an explorer, but this spot is round, smooth-edged and very dense. A pearl won\'t scale off.',
-      'Root decay would show as a dark, scooped-out area. The spot where the roots meet is white.',
-      'The filling is up in the crown. The white spot is separate from it, down where the roots meet.',
-      'Correct. It fits an enamel pearl, so keep the area clean and check it at each visit.'],
-    cue: 'Smooth, round, enamel-white spot at a furcation: an enamel pearl. Clean around it and watch the site.',
-    refs: ['RXD-43'], cc: 'CC7', fk: 'FK4', cog: 3, diff: 2, concept: 'enamel-pearl', sec: 'rad-reading' },
 
   { ...QB1906, id: 'b-rad-0249', img: 'img-rad-0042', phase: 'dx',
     stem: "A patient with periodontitis has a loose lower molar, the one in the center of this image. Follow the edge of the bone down both of its roots. How far does the bone loss go, and what should the dentist do next?",
@@ -3062,6 +3043,23 @@ const items = [
       'The furcation is open, and it should be probed. But the loss also runs down the outside of the left root to its tip.'],
     cue: 'Bone loss that reaches a root tip: test the pulp before planning gum treatment.',
     refs: ['RXD-44', 'PA-3'], cc: 'CC20', fk: 'FK6', cog: 3, diff: 2, concept: 'bone-loss-to-root-tip', sec: 'rad-reading' },
+
+  { ...QB1906, id: 'b-rad-0250', img: 'img-rad-0041', phase: 'plan',
+    stem: "A patient wants this impacted lower right third molar taken out. The second molar in front of it has never hurt. Look at the second molar where the two teeth meet. What should the dentist tell the patient before the surgery is planned?",
+    choices: [
+      'The second molar looks sound, so only the third molar needs to come out',
+      'The second molar has a small cavity, which can be filled after the surgery',
+      'The second molar has deep root damage, so it may have to come out too',
+      'The second molar looks sound, but the third molar has a cyst around its crown'],
+    answer: 2,
+    ex: "Where the third molar presses on it, the second molar has a dark hollow. It takes away the back of the crown and the upper part of the back root, and it reaches the pulp chamber. An impacted tooth can wear away its neighbor by pressure, often with no pain until late. When that happens, one of the two teeth is removed, and sometimes both. So test the second molar and work out whether it can be saved before planning the surgery. Decay in the same spot can look much the same, but the depth still decides the plan.",
+    why: [
+      'This is the plan when the second molar is whole. Here a large part of its back root is gone.',
+      'A small cavity would stay in the outer part of the tooth. This one runs down the root and reaches the pulp chamber.',
+      'Correct. The damage is deep enough that the patient should hear about losing the second molar before surgery.',
+      'A cyst would be a dark area around the third molar\'s crown, in the bone. The dark hollow here is inside the second molar.'],
+    cue: 'Impacted third molar against the second: check the second molar\'s root before deciding which tooth comes out.',
+    refs: ['RXD-45'], cc: 'CC32', fk: 'FK4', cog: 3, diff: 2, concept: 'second-molar-pressure-damage', sec: 'rad-reading' },
 ];
 
 const cases = [

@@ -9540,5 +9540,14 @@
     "url": "https://catalogofbias.org/biases/verification-bias/",
     "kind": "html",
     "date": "2019"
+  },
+  "resorption-class-2022": {
+    "title": "Tooth resorption-Part 2: A clinical classification",
+    "org": "PubMed Central",
+    "citation": "Abbott PV, Lin S. Dent Traumatol. 2022;38(4):267-285.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9543863/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9543863",
+    "kind": "xml",
+    "date": "2022"
   }
 }

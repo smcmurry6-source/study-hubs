@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The image supports the key, at 300 px too: the dark band encloses the left root tip, while bone still meets the right root over about its lower half. But RXD-44's only quote is a list of signs of an endo-periodontal lesion (deep pockets near the apex, altered pulp test). It does not say to test the pulp before planning periodontal treatment; that step is inferred.",
+    "suggestion": "Add a quote that tells the dentist to assess pulp vitality first, or mark the sequencing as an inference in the record."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'What does the lip hold' presupposes that the lip holds something, which weakens D ('Nothing but soft tissue') before the student looks at the image.",
+    "suggestion": "Ask 'What does the image show in the lip, and what comes next?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls the piece 'as white as tooth' and why A 'as dense as tooth', but no tooth is in the image to compare with, and the piece looks light gray with one whiter band.",
+    "suggestion": "Say 'far denser than the lip around it, with sharp corners and a whiter band that fits enamel'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Option D is not ruled out for the reason given. Why D says a point in a gum pocket 'would stop at the edge of the bone beside the root'. That holds only for a pocket on the mesial or distal side. A point in a deep facial pocket is projected over the root and can also end over its middle, so this 2D image cannot separate that from a midroot opening. The stem gives no probing depths, the fact that would settle it.",
+    "suggestion": "Add to the stem that probing depths around tooth 9 are 2 to 3 mm, and rewrite why D: 'Probing is normal, so there is no deep pocket for the point to follow, and it ends over the middle of the root.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'What must treatment include?' also fits B's action: the explanation says this canal needs treatment too. Only the first half of B makes it wrong.",
+    "suggestion": "Ask 'what must treatment include besides the root canal?' or 'what must be done to close this tract?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and the screen-reader text say the point runs up 'beside' the crown. In the image it crosses over the crown and along the edge of the white filling. A student at phone size may take it for a point inside the canal.",
+    "suggestion": "Say 'The point crosses over the crown and the edge of the white filling, and stops over the root about halfway up'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is slightly the longest option, and the only one that names errors ('misses and false alarms'), which echoes the stem's 'how well ... finds decay'.",
+    "suggestion": "Trim D to 'Opening the tooth; count misses and false alarms'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "reject",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "high",
+    "detail": "The image does not reliably show an enamel pearl. The pale area is bounded by the pulp chamber floor above, a root canal on each side and the furcation below, which is where the normal dentin of the furcation floor lies. Enlarged, it is a five-sided block with straight sides that follow the canals, not a smooth round bead. Its gray level (about 169 of 255) matches the root dentin beside it (about 166) and is darker than the dentin above the chamber (about 187) and the enamel on the right side of the crown (about 188), so 'as white as enamel' is not true of this image. The source article never mentions the spot, so nothing confirms the finding. Students would be taught to read normal anatomy as a pearl.",
+    "suggestion": "Drop this image. Rebuild the item on a published radiograph whose source names and confirms the enamel pearl."
+   },
+   {
+    "check": "distractor",
+    "severity": "high",
+    "detail": "D (root decay) can be defended from the image. At the left edge of the tooth, just below the enamel and just above the bone, there is a dark, scooped-looking area, exactly where an explorer 'just under the gum' would catch. It may be cervical burnout, but neither the explanation nor why D mentions it, and why D says decay 'would show as a dark, scooped-out area'.",
+    "suggestion": "Use an image without a cervical dark area, or state which surface catches and address burnout in the why line."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem's finding does not fit the image well. Bone comes right up to the lower edge of the spot, so there is no visible furcation loss, and the spot is well below the crown margin. The stem does not say the catch is on the facial or lingual side at the furcation, so the student cannot link the explorer to the spot.",
+    "suggestion": "In a rebuilt item, give the site of the catch (for example, midfacial at the furcation) and a probing depth that reaches the pearl on the image."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "This item has five options; the review standard here is four. E (one slice as a TIFF) and A (fixed slices in a PDF) are wrong for the same reason, a fixed angle.",
+    "suggestion": "Drop E, unless five options are intended for this item."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says an STL has 'no bone inside it to slice and measure'. An STL can be cut and measured on its surface; what it lacks is the inner gray-scale detail, including the nerve canal.",
+    "suggestion": "Say 'An STL file holds only the outer surface of the jaw, so the nerve canal does not show.'"
+   }
+  ]
+ }
+]

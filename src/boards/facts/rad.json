@@ -4060,7 +4060,7 @@
    "id": "RXD-44",
    "topic": "Bone loss that reaches a root tip",
    "claim": "When bone loss from the gum side reaches the tip of a root, test the pulp before planning periodontal treatment, because the pulp and the periodontium may both be diseased.",
-   "conditions": "One image cannot say which disease came first.",
+   "conditions": "Testing before planning is our inference: the source lists the pulp test among the signs that define a lesion of both. One image cannot say which disease came first.",
    "risk": "medium",
    "cites": [
     {
@@ -4073,6 +4073,36 @@
     "rad",
     "perio",
     "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-45",
+   "topic": "Second molar damaged by an impacted third molar",
+   "claim": "An impacted third molar can press on the second molar and cause it to lose root. It often gives no symptoms until the pulp is reached. One of the two teeth is removed, and sometimes both, depending on how deep the damage is.",
+   "conditions": "Decay on the back of the second molar can look much the same. Either way, how deep it goes decides whether the tooth can be kept.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "resorption-class-2022",
+     "loc": "6.5 External pressure resorption",
+     "quote": "If the resorption is caused by an impacted tooth then either the impacted tooth or the tooth that is resorbing should be extracted. In some cases, both teeth will need extraction"
+    },
+    {
+     "src": "resorption-class-2022",
+     "loc": "6.5 External pressure resorption",
+     "quote": "there are usually no symptoms associated with the tooth that is undergoing the pressure resorption, especially in the early stages"
+    },
+    {
+     "src": "resorption-class-2022",
+     "loc": "6.5 External pressure resorption",
+     "quote": "there will be loss of tooth structure with an adjacent impacted tooth impinging on the tooth undergoing resorption"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms"
    ],
    "status": "verified",
    "recorded": "2026-12-30"
