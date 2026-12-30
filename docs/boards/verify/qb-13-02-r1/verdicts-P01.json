@@ -1,0 +1,14 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C is the best response under the named NIA guidance. The explanation leaves out ABU-9's distinction between that guidance and the rules governing a dentist's disclosure of patient information.",
+        "suggestion": "Add a brief qualification to the explanation, such as “Dentists should follow state reporting requirements and applicable privacy rules when sharing patient information.”"
+      }
+    ]
+  }
+]

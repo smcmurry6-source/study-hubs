@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation for C says the dentist has performed this surgery successfully in patients. The stem specifies a clinical assessment but does not say whether it involved a patient or a simulation.",
+        "suggestion": "Say the dentist passed an assessment while placing an implant in a healed site in a patient without augmentation, or restrict the explanation to the skill assessed."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "The stem names workplace demeanor, and B is the only choice describing how the dentist speaks to staff. A and C check tooth numbers, and D reviews reports. A student can select B by identifying the category of behavior alone.",
+        "suggestion": "Make the alternatives different ways the dentist responds to staff concerns. For example, offer to hear concerns privately after the session, ask assistants to route concerns through a team lead, or ask that one designated assistant speak during the procedure. Keep B as the response that welcomes immediate questions from any team member."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation rules out C because the dentist lacks the skill to perform the bypass. A dentist who has yet to master a technique could still be competent to use it.",
+        "suggestion": "Specify that the dentist has never performed the bypass and cannot perform it safely with telephone guidance alone."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "A directs the dentist to disclose observations to APS. ABU-9 supports reporting suspicion to an authority and gives APS as an example, but the box supplies no basis for disclosing this patient's information. She is currently safe, and neither her agreement nor an applicable reporting law is stated. NIA guidance by itself does not authorize a dentist's disclosure.",
+        "suggestion": "Add that the patient agrees to the dentist sharing the concerns with the appropriate agency. Phrase A as reporting the suspected neglect to an appropriate authority, such as local APS. Keep the distinction between reporting suspicion and proving neglect."
+      }
+    ]
+  }
+]
