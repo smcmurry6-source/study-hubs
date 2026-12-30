@@ -1848,7 +1848,7 @@ const items = [
      'Variable region rearranges; epitope binding shifts'
    ],
    answer: 0,
-   fixed: true,
+   fixed: false,
    ex: "Class switching rearranges gene segments encoding the constant region, shifting the antibody's class and effector roles—such as IgG's ability to bind phagocyte receptors and cross the placenta. Because the variable region at the Fab tips stays unchanged, the new IgG still recognizes the same epitope. Selecting a variable-region shift confuses class switching with generating a brand-new antigen specificity.",
    why: [
      'Correct. Rearranging the constant region changes antibody class while preserving the variable Fab tip and original epitope recognition.',
@@ -1899,7 +1899,7 @@ const items = [
      'Pentameric antibody; IgM'
    ],
    answer: 0,
-   fixed: true,
+   fixed: false,
    ex: 'In selective IgA deficiency, secretory IgA is absent while IgG and IgM remain normal. Secretory IgA is assembled as a dimer of two monomers and helps trap microbes in mucus, including in saliva. IgG is the only antibody class that crosses the placenta for passive fetal immunity, making IgM the main distractor despite its normal level.',
    why: [
      'Correct. Secretory IgA is normally a dimer protecting mucosal secretions like saliva, and normal IgG crosses the placenta.',

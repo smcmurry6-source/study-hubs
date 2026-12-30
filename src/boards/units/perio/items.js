@@ -1374,7 +1374,7 @@ const items = [
          'Lower risk, most were lost',
          'Lower risk, most were retained' ],
       answer: 1,
-      fixed: true,
+      fixed: false,
       ex:
        'Most teeth rated hopeless remained present at 5 years in this maintenance cohort. A high loss rate relative to the best category can make it tempting to assume that most hopeless teeth were lost. That conclusion confuses the comparison between groups with the chance of loss within one group.',
       why:
@@ -1506,7 +1506,7 @@ const items = [
          'More visible inflammation and higher risk',
          'More visible inflammation and lower risk' ],
       answer: 0,
-      fixed: true,
+      fixed: false,
       ex:
        'Smoking can mute the visible gingival response to plaque while increasing the risk of periodontitis, so little redness in a smoker with heavy plaque is no evidence of lower risk.',
       why:

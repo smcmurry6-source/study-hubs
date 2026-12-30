@@ -134,7 +134,7 @@ b-medcx-0143
 b-medcx-0144
 b-medcx-0145
 b-medcx-0146
-b-medcx-0147
+b-medcx-0147 retired
 b-medcx-0149
 b-medcx-0150
 b-medcx-0151
@@ -366,7 +366,7 @@ b-prof-0118
 b-prof-0119
 b-prof-0120
 b-prof-0121
-b-prof-0122
+b-prof-0122 retired
 b-prof-0123
 b-prof-0124
 b-prof-0125
@@ -377,7 +377,7 @@ b-prof-0129
 b-prof-0130
 b-prof-0131
 b-prof-0132
-b-prof-0133
+b-prof-0133 retired
 b-prof-0134
 b-prof-0135
 b-prof-0136
@@ -388,7 +388,7 @@ b-prof-0140
 b-prof-0141
 b-prof-0142
 b-prof-0143
-b-prof-0144
+b-prof-0144 retired
 b-prof-0145
 b-prof-0146
 b-prof-0147
@@ -519,7 +519,7 @@ b-oper-0124
 b-oper-0125
 b-oper-0126
 b-oper-0128
-b-oper-0129
+b-oper-0129 retired
 b-oper-0130
 b-oper-0131
 b-oper-0132
@@ -537,7 +537,7 @@ b-oper-0143
 b-oper-0144
 b-oper-0145
 b-oper-0146
-b-oper-0147
+b-oper-0147 retired
 b-oper-0148
 b-oper-0149
 b-oper-0150
@@ -1013,7 +1013,7 @@ b-rad-0142
 b-rad-0143
 b-rad-0144
 b-rad-0145
-b-rad-0146
+b-rad-0146 retired
 b-rad-0147
 b-rad-0148
 b-rad-0164
@@ -1065,7 +1065,7 @@ b-pharm-0160
 b-pharm-0161
 b-pharm-0162
 b-pharm-0163
-b-pharm-0164
+b-pharm-0164 retired
 b-pharm-0165
 b-pharm-0166
 b-pharm-0167
@@ -1261,7 +1261,7 @@ b-anat-0148
 b-anat-0149
 b-anat-0150
 b-anat-0151
-b-anat-0152
+b-anat-0152 retired
 b-anat-0153
 b-anat-0154
 b-anat-0155
@@ -1276,7 +1276,7 @@ b-pharm-0182
 b-pharm-0183
 b-pharm-0184
 b-pharm-0185
-b-pharm-0186
+b-pharm-0186 retired
 b-pharm-0187
 b-medcx-0191
 b-medcx-0192
@@ -1296,7 +1296,7 @@ b-medcx-0205
 b-medcx-0206
 b-medcx-0207
 b-medcx-0208
-b-medcx-0209
+b-medcx-0209 retired
 b-medcx-0210
 b-medcx-0211
 b-medcx-0212
@@ -1332,7 +1332,7 @@ b-endo-0192
 b-endo-0193
 b-endo-0194
 b-endo-0195
-b-endo-0196
+b-endo-0196 retired
 b-endo-0197
 b-endo-0198
 b-endo-0199
@@ -1478,7 +1478,7 @@ b-oper-0201
 b-oper-0202
 b-oper-0203
 b-oper-0204
-b-oper-0205
+b-oper-0205 retired
 b-oper-0207
 b-oper-0208
 b-oper-0209
@@ -1494,12 +1494,12 @@ b-oper-0218
 b-oper-0219
 b-oper-0220
 b-oper-0221
-b-oper-0222
+b-oper-0222 retired
 b-oper-0223
 b-oper-0224
 b-oper-0225
 b-oper-0226
-b-oper-0227
+b-oper-0227 retired
 b-pros-0189
 b-pros-0190
 b-pros-0192
@@ -1634,7 +1634,7 @@ b-physio-0147
 b-physio-0148
 b-physio-0149
 b-physio-0150
-b-physio-0151
+b-physio-0151 retired
 b-micro-0165
 b-micro-0166
 b-micro-0167
@@ -1808,7 +1808,7 @@ b-oms-0176
 b-oms-0167
 b-oms-0181
 b-oms-0164
-b-oms-0166
+b-oms-0166 retired
 b-physio-0139
 b-physio-0145
 b-micro-0187

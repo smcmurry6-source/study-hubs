@@ -134,7 +134,7 @@ const items = [
       '100% oxygen for at least 5 minutes',
       'Room air for about 2 to 3 minutes',
       'Room air for at least 5 minutes'],
-    answer: 1, fixed: true,
+    answer: 1, fixed: false,
     ex: "After stopping nitrous oxide, the dentist should follow the AAPD recommendation to give at least 5 minutes of 100% oxygen and continue until he returns to his pretreatment state. Oxygen helps prevent diffusion hypoxia as nitrous oxide rapidly leaves the blood and dilutes the oxygen in the alveoli. Although recovery typically takes 2 to 3 minutes, stopping oxygen then would fall short of the recommended minimum. The dentist should discharge him only after he regains his usual level of responsiveness.",
     why: [
       "The usual recovery time of 2 to 3 minutes is shorter than the recommended minimum of 5 minutes on oxygen.",
@@ -1227,7 +1227,7 @@ const items = [
      'Amide followed by amide'
    ],
    answer: 1,
-   fixed: true,
+   fixed: false,
    ex: "Benzocaine is an ester-class topical anesthetic, whereas articaine is classed as an amide injectable even though it carries an extra ester linkage. The tempting wrong answer is ester followed by ester, a common slip caused by articaine's ester linkage. Amide followed by amide would match topical 5% lidocaine followed by articaine, not benzocaine.",
    why: [
      'Benzocaine is an ester, but articaine remains an amide-type anesthetic despite its extra ester linkage.',

@@ -75,8 +75,8 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **1,748
-  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md)). **The topic map is built**
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **1,731
+  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). Next is QB-06, the
   image inventory. See

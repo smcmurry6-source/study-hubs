@@ -881,24 +881,6 @@ const items = [
     checked: R1 },
 
   { ...BASE,
-    id: "b-rad-0146",
-    phase: "dx",
-    stem: "One earring on a panoramic training model produces a sharp image near the earlobe and a larger, fainter copy higher on the opposite side. Which earring position relative to the rotation center and projection type best explain the faint copy?",
-    choices: ["On the receptor side, forming a real image", "On the receptor side, forming a ghost image", "On the tube side, forming a ghost image", "On the tube side, forming a real image"],
-    answer: 2,
-    ex: "The higher, enlarged copy across the midline has the typical appearance of a ghost. This projection usually forms when the earring lies between the tube and the rotation center. A receptor-side real image can occasionally mimic a ghost, but this combination of clues favors the usual ghost geometry.",
-    why: ["A receptor-side real image can sometimes mimic a ghost. The sharp original and the higher, fainter copy together favor a ghost for the second projection.", "The copy has the appearance of a ghost, but an earring on the receptor side usually produces a real image.", "Correct. The tube-side position fits the usual geometry of an enlarged ghost projected higher on the opposite side.", "The tube-side position fits the copy, but a real image of the earring typically forms on the receptor side."],
-    cue: "For a typical ghost, place the object between the tube and the rotation center.",
-    refs: ["RXQ-27", "RXQ-28", "RXQ-29"],
-    cc: "CC6",
-    fk: "FK3",
-    cog: 3,
-    diff: 3,
-    concept: "ghost-geometry",
-    sec: "rad-pano",
-    checked: R1 },
-
-  { ...BASE,
     id: "b-rad-0147",
     phase: "dx",
     img: "img-rad-0006",
@@ -1649,7 +1631,7 @@ const items = [
      'More photons exit Slab A; the photon scatters at reduced energy as an electron leaves.'
    ],
    answer: 0,
-   fixed: true,
+   fixed: false,
    ex: "When composition, thickness, and the incident beam are held constant, denser material transmits fewer x-ray photons, so fewer photons exit Slab A. In photoelectric absorption, an electron takes the incident photon's energy and escapes when energy is sufficient, while the incident photon itself is absorbed. Scattering at reduced energy describes Compton scattering, so confusing the two interactions is the main trap.",
    why: [
      'Correct. Higher density reduces photon transmission across matched paths, and photoelectric absorption consumes the photon while ejecting an electron.',

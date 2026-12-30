@@ -1454,28 +1454,6 @@ const items = [
    checked: SECOND3
  },
  {
-   id: 'b-oms-0166',
-   lec: "oms",
-   type: "mcq",
-   stem: "A firm, healthy, fully erupted lower third molar lies in the line of a mandibular fracture and doesn't block reduction. What should be done with the tooth, and why?",
-   choices: ["Remove it; a tooth in the line raises the infection rate","Keep it; it may help stabilize the fractured segments","Remove it; third molars in the line routinely come out","Keep it; its removal is unsafe until the bone has healed"],
-   answer: 1,
-   fixed: false,
-   ex: "Healthy teeth in a mandibular fracture line have not raised infection rates and may help stabilize the segments, so they can usually be kept. A tooth is removed when it blocks reduction, is mobile, is broken, has drainage or a periapical radiolucency, or is involved in an infected fracture. The most tempting wrong answer removes it to prevent infection, but a healthy tooth hasn't been shown to add that risk.",
-   why: ["Healthy teeth in the fracture line have not raised infection rates, so this isn't a reason to remove one.","Correct. A healthy tooth in the line has not raised infection rates and may help stabilize the segments.","Being a third molar isn't a reason by itself. It comes out for a problem, such as mobility, drainage or blocking reduction.","Keeping it is right, but not for this reason. A tooth in the line that is loose, broken, infected or in the way is removed as part of treating the fracture."],
-   cue: "Tooth in the fracture line: remove it if it blocks reduction, drains, is loose or broken, or has a periapical radiolucency. A healthy one stays.",
-   refs: ["MFX-8"],
-   ov: {"inbde":"DoD2018/CG2026"},
-   cc: "CC18",
-   fk: "FK2",
-   cog: 2,
-   diff: 2,
-   concept: "tooth-in-fracture-line",
-   sec: "oms-trauma",
-   added: "2026-12-27",
-   checked: QB03R7
- },
- {
    id: 'b-oms-0167',
    lec: "oms",
    type: "mcq",
@@ -2047,7 +2025,7 @@ const items = [
      'Restricted upward gaze and tachycardia'
    ],
    answer: 2,
-   fixed: true,
+   fixed: false,
    ex: 'A child with blunt globe trauma, an intact orbital rim, no bruising or hemorrhage, and an aligned floor with the inferior rectus protruding into the maxillary sinus on coronal CT has a white-eyed (trapdoor) orbital blowout fracture. Because the fractured floor fragment recoils into place and incarcerates the inferior rectus, it severely restricts upward (superior) gaze and can trigger the oculocardiac reflex, slowing heart rate (bradycardia). The most tempting wrong answer is restricted upward gaze with tachycardia, assuming pain or stress speeds the pulse; however, trapdoor incarceration of the inferior rectus is the leading traumatic cause of the oculocardiac reflex, producing bradycardia rather than tachycardia. Downward-gaze choices mismatch the superior-gaze limitation characteristic of this injury.',
    why: [
      'Although bradycardia matches the oculocardiac reflex from inferior rectus incarceration, trapdoor orbital floor fractures restrict upward (superior) gaze, not downward gaze.',

@@ -853,7 +853,7 @@ const items = [
      'Higher urinary phosphate loss and lower bone density'
    ],
    answer: 3,
-   fixed: true,
+   fixed: false,
    ex: 'Parathyroid hormone blocks phosphate reabsorption in the proximal convoluted tubule, increasing phosphate loss in urine. At the same time, sustained excess PTH promotes osteoclast-mediated bone resorption, releasing calcium and phosphate from matrix and reducing bone density. The tempting wrong answer keeps bone density higher by mistaking calcium conservation for net bone buildup.',
    why: [
      'Both directions are reversed: PTH wastes phosphate in urine and reduces bone density.',
@@ -1263,56 +1263,6 @@ const items = [
    phase: 'dx',
    added: '2026-12-26',
    checked: SECOND2
- },
- {
-   id: 'b-physio-0151',
-   lec: 'physio',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 29 years old',
-     cc: '"Now I can tell exactly which tooth hurts." (2 days)',
-     hx: [
-       'Deep decay in tooth 30; poorly localized ache last week',
-       'No medications; no drug allergies; nonsmoker'
-     ],
-     findings: [
-       'Sharp, well-localized pain to palpation and biting on tooth 30',
-       'Adjacent teeth nontender'
-     ]
-   },
-   stem: 'Which mechanism best explains why the pain shifted from poorly localized to precisely located at tooth 30?',
-   choices: [
-     'Inflammation reached proprioceptive fibers in the periodontal ligament',
-     'Pulpal proprioceptive fibers became sensitized by deeper caries',
-     'Transseptal fibers transmitted pain impulses from tooth 31',
-     "Sharpey's fibers transformed into sensory pain receptors"
-   ],
-   answer: 0,
-   fixed: false,
-   ex: 'Dental pulp contains pain fibers but lacks proprioceptive fibers, so pulpal pain is poorly localized. Once inflammation exits the apex into the surrounding periodontal ligament—which houses mechanoreceptors and proprioceptive nerve fibers—pain to palpation and biting becomes well localized. The tempting wrong answer attributes localization to pulpal proprioceptors, which the pulp lacks.',
-   why: [
-     'Correct. The periodontal ligament contains proprioceptive fibers that enable precise localization once periapical tissue becomes inflamed.',
-     'Dental pulp has pain fibers but lacks proprioceptive fibers.',
-     'Transseptal fibers are collagen bundles connecting adjacent teeth across the crest, not the source of periapical localization.',
-     "Sharpey's fibers are mineralized terminal ends of collagen bundles embedded in cementum and alveolar bone, not sensory receptors."
-   ],
-   cue: 'Pulp = pain only (hard to localize). PDL = proprioceptors (pinpoints the tooth).',
-   refs: [
-     'PDL-6',
-     'PDL-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC9',
-   fk: 'FK1',
-   cog: 2,
-   diff: 1,
-   concept: 'ligament-load',
-   sec: 'physio-collagen',
-   phase: 'dx',
-   added: '2026-12-26',
-   checked: SECOND1
  },
 ];
 

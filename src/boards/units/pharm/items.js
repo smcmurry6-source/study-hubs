@@ -1219,30 +1219,6 @@ const items = [
   phase: 'plan',
   checked: { on: '2026-12-21', by: 'verify', round: 4 } },
 
-{ ...base, id: 'b-pharm-0164', added: '2026-12-21',
-  case: 'c-pharm-0010',
-  stem: 'For a restoration, the dentist plans slow injection and blood pressure monitoring. How might amitriptyline alter the pressor effects of two dental vasoconstrictors?',
-  choices: [ 'Enhanced response to epinephrine and usual response to levonordefrin',
-    'Usual response to epinephrine and enhanced response to levonordefrin',
-    'Enhanced response to epinephrine and enhanced response to levonordefrin',
-    'Usual response to epinephrine and usual response to levonordefrin' ],
-  answer: 2,
-  ex: 'Amitriptyline is a tricyclic antidepressant that inhibits norepinephrine reuptake. It can amplify the rise in blood pressure from injected epinephrine. Expecting the usual response to levonordefrin overlooks animal studies in which tricyclics enhanced the pressor effects of both drugs. Whether this interaction occurs with chronic tricyclic use remains uncertain.',
-  why: [ 'The concern about epinephrine is warranted, but switching to levonordefrin may still produce an exaggerated rise in blood pressure.',
-    'Levonordefrin acts mainly on blood pressure, but tricyclics can also intensify and prolong the pressor effect of epinephrine.',
-    'Correct. Tricyclic antidepressants can enhance the pressor effects of both agents, so either warrants caution.',
-    'Her resting blood pressure does not rule out a drug interaction. Both agents can produce an exaggerated response with amitriptyline.' ],
-  cue: 'With tricyclics, consider an exaggerated blood pressure response to either vasoconstrictor.',
-  refs: [ 'VC-3', 'VC-5' ],
-  cc: 'CC27',
-  cc2: [ 'CC8' ],
-  cog: 3,
-  diff: 3,
-  concept: 'vasoconstrictor-drug-interactions',
-  sec: 'pharm-drugs-change-care',
-  phase: 'plan',
-  checked: { on: '2026-12-21', by: 'verify', round: 3 } },
-
 { ...base, id: 'b-pharm-0165', added: '2026-12-21',
   case: 'c-pharm-0010',
   stem: 'During a discussion of dry mouth, she asks about drugs that stimulate saliva. Which pair consists of two oral sialogogues?',
@@ -1357,7 +1333,7 @@ const items = [
   stem: 'Before prescribing oral midazolam for dental anxiety, a dentist reviews medications that affect CYP3A activity. Which concurrent medication is LEAST likely to raise the plasma concentration of midazolam?',
   choices: [ 'Clarithromycin', 'Erythromycin', 'Itraconazole', 'Rifampin' ],
   answer: 3,
-  fixed: true,
+  fixed: false,
   ex: 'Rifampin strongly induces CYP3A, lowering exposure to midazolam, a sensitive CYP3A substrate. Erythromycin is a weaker inhibitor than clarithromycin, but both raise midazolam levels.',
   why: [ 'Clarithromycin strongly inhibits CYP3A, slowing midazolam metabolism and increasing its concentration.',
     'Erythromycin inhibits CYP3A moderately. Its weaker inhibition still favors a rise in midazolam concentration.',
@@ -1882,51 +1858,6 @@ const items = [
    checked: SECOND1
  },
  {
-   id: 'b-pharm-0186',
-   lec: 'pharm',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 31 years old',
-     cc: '"My teeth are crumbling; jaw aches." (4 months)',
-     hx: [
-       'Used methamphetamine 6 hours ago',
-       'No prescribed drugs; no drug allergies',
-       'Smokes 1 pack daily'
-     ],
-     findings: [
-       'BP 146/92, pulse 102',
-       'Rampant caries, worn cusps, tender masseters',
-       'No swelling, fever, or acute abscess'
-     ]
-   },
-   stem: "What is the usual minimum wait after his last methamphetamine use before elective dental care?",
-   choices: ["At least 8 hours after the last use","At least 12 hours after the last use","At least 24 hours after the last use","At least 72 hours after the last use"],
-   answer: 2,
-   fixed: true,
-   ex: "Methamphetamine is a sympathomimetic that acts for about 8-12 hours, and the usual wait before elective care is 24 hours after the last stimulant use. Epinephrine in local anesthetic or retraction cord may be contraindicated right after use. The most tempting wrong answer is 12 hours, which matches the drug's duration rather than the recommended wait.",
-   why: ["This is only the low end of the drug's 8-12 hour duration and falls well short of the usual 24-hour wait.","The drug can act for about 12 hours, but the usual wait before elective care is longer than that.","Correct. A 24-hour wait after the last stimulant use is the usual interval before elective care.","Three days is longer than needed; the usual minimum is 24 hours."],
-   cue: 'Recent stimulant use: elective care usually waits 24 hours.',
-   refs: [
-     'SU-1',
-     'VC-7'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: "CC25",
-   cc2: [
-     'CC26'
-   ],
-   fk: 'FK8',
-   cog: 3,
-   diff: 2,
-   concept: 'methamphetamine-associated-oral-findings',
-   sec: 'pharm-substance-tobacco',
-   phase: 'plan',
-   added: '2026-12-26',
-   checked: SECOND2
- },
- {
    id: 'b-pharm-0187',
    lec: 'pharm',
    type: 'mcq',
@@ -2083,10 +2014,9 @@ const cases = [
         'Scant saliva in the floor of the mouth',
         'White plaques wipe away from the buccal mucosa, leaving red areas' ] },
   stim: [],
-  items: [ 'b-pharm-0164', 'b-pharm-0165', 'b-pharm-0166' ],
+  items: [ 'b-pharm-0165', 'b-pharm-0166' ],
   beats:
-   { 'b-pharm-0164': 'You review her medication list before planning dental care.',
-     'b-pharm-0165': 'She asks what might help with the dryness.',
+   { 'b-pharm-0165': 'She asks what might help with the dryness.',
      'b-pharm-0166': 'She wants to review her medication instructions before leaving.' },
   added: '2026-12-21',
   checked: { on: '2026-12-21', by: 'verify', round: 3 } },

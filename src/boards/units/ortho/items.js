@@ -1067,7 +1067,7 @@ const items = [
      'Lip bumper; remove once target width is reached'
    ],
    answer: 2,
-   fixed: true,
+   fixed: false,
    ex: 'A lip bumper is a fixed space-regaining appliance capable of recovering lost arch perimeter after mesial drift of tooth 30, and that gained space must be held until adjacent permanent teeth finish erupting or comprehensive treatment starts. Choosing a band and loop with the same retention endpoint is tempting because it is a familiar fixed appliance, but it is a passive maintainer designed to preserve space rather than recover lost width. Stopping retention as soon as target width appears risks losing the recovered space.',
    why: [
      'The retention timing fits, but a band and loop is a passive unilateral maintainer and cannot actively regain lost space.',
@@ -1168,7 +1168,7 @@ const items = [
      'Upper mesiobuccal cusp distal to lower groove; incisors retroclined'
    ],
    answer: 1,
-   fixed: true,
+   fixed: false,
    ex: 'In Angle Class II molar relationships, the upper first molar’s mesiobuccal cusp sits mesial to the lower first molar’s mesiobuccal groove. With clear skeletal and dental Class II findings and uniform upper incisor inclination, division 2 features retroclined upper incisors. Pairing the mesial molar landmark with proclined incisors describes division 1 instead.',
    why: [
      'The mesial molar relationship fits Class II, but uniformly proclined upper incisors characterize division 1 rather than division 2.',
@@ -1576,7 +1576,7 @@ const items = [
      'Separate capsule; permits anterior translation'
    ],
    answer: 1,
-   fixed: true,
+   fixed: false,
    ex: 'The articular disc divides the temporomandibular joint into two compartments within a single shared capsule. Because the effusion lies between the glenoid fossa and the superior disc surface, it occupies the superior compartment, where anterior translation occurs as opening widens. Selecting hinge rotation assigns the movement of the lower compartment between the disc and condyle.',
    why: [
      'Both spaces do share one capsule, but condylar hinge rotation occurs in the lower compartment below the disc.',
