@@ -202,6 +202,8 @@ and move answers off the middle of its number scales.
   adrenal crisis, thyroid storm, very high blood pressure with symptoms. Then sleep apnea, heart failure, cancer care and HIV. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
 - [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
+  - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
+    QB-13-02 starts at `b-prof-0228`. Rerun the prof map and reserve at least 39 of the remaining 45 for Practice and Profession.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
