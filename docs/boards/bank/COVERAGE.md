@@ -140,7 +140,7 @@ There are 124 cases with 490 questions, more than Bootcamp's share, so only eigh
 exam uses 200 case questions, so whole cases start repeating after about two and a half papers. Cases with an image come
 first when that is revisited.
 
-**Images are the bank's weakest part:** 10 standalones and seven cases have one. Aim for at least **25 cases and 50 standalones
+**Images are the bank's weakest part:** 10 standalones and seven cases have one, but only 2 and 2 need it ([QB-06](reports/QB-06.md)). Aim for at least **25 cases and 50 standalones
 that can't be answered without reading the image**: 25 new standalones in rad, 15 in opath, 10 elsewhere, the eight new cases,
 and images added to existing text cases for the rest. Count a case once however many of its questions share the image.
 Put the image work ahead of the text batches (see [the order](BUILD.md#the-order)).

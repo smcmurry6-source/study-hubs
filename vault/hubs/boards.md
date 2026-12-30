@@ -78,8 +78,9 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **1,731
   published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
-  fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). Next is QB-06, the
-  image inventory. See
+  fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are
+  inventoried** ([QB-06](../../docs/boards/bank/reports/QB-06.md)): `node tools/boards/image-inventory.mjs` lists which image is saved for which question and
+  what is missing, and CI fails when a published image question isn't in it. Next is QB-07, the pilot. See
   `docs/boards/reviews/` on the branch (`audit-2026-12-29.md`, `second-questions-2026-12-29.md`,
   [task](../tasks/done/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear

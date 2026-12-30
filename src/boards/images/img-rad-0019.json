@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0019",
+  "file": "img-rad-0019.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic radiograph of a child with displaced developing teeth. Large, hazy, partly dark areas widen both sides of the back of the lower jaw; any partitions inside them are barely visible.",
+  "shows": "Cherubism in both jaws in a 7-year-old boy, with an SH3BP2 mutation in the family (c.1244G>A) and typical histology.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119308/",
+  "figure": "Fig. 1, panel d: orthopantomogram, multiple radiolucencies in mandible and maxilla",
+  "title": "A c.1244G>A (p.Arg415Gln) mutation in SH3BP2 gene causes cherubism in a Turkish family: Report of a family with review of the literature",
+  "author": "Sekerci AE, Balta B, Hu Y, et al.",
+  "date": "2014",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Cropped to panel d without its letter; converted to WebP.",
+  "credit": "Sekerci AE et al., CC BY 2.5",
+  "sha256": "cd6a0e3efd3901fdf8da8dd2995b6aa17e6d712c7b26415f28f9101be957793d",
+  "width": 664,
+  "height": 284
+}

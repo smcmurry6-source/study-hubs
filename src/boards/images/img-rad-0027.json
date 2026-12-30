@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0027",
+  "file": "img-rad-0027.webp",
+  "kind": "cbct",
+  "label": "Panoramic CBCT view of the maxillary sinuses",
+  "alt": "Panoramic cone beam CT view of both maxillary sinuses. A smooth, evenly gray dome rises from the sinus floor on the image left; the bony floor beneath it is continuous. The other sinus is mostly black.",
+  "shows": "Antral pseudocyst (retention pseudocyst) on the floor of the right maxillary sinus, about 22.5 x 22.7 mm, seen again and removed at sinus surgery.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11122721/",
+  "figure": "Fig. 2, panel b: CBCT, dome-shaped antral pseudocyst in the right maxillary sinus",
+  "title": "A Clinical Approach for the Removal of a Large Antral Pseudocyst with Simultaneous Maxillary Sinus Augmentation: A Case Series",
+  "author": "Park WB, Shin J, Shin S, et al.",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to panel b without its letter; resized; converted to WebP.",
+  "credit": "Park WB et al., CC BY 4.0",
+  "sha256": "befbc1258a658df5fd795d8adf22d4d64f76f362ef707c3e3a8120c03a2b1e56",
+  "width": 1000,
+  "height": 383
+}

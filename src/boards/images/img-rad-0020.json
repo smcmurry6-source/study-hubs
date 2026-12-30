@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0020",
+  "file": "img-rad-0020.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic radiograph of a child late in the mixed dentition. An unerupted tooth lies below the primary second molar on the image's left; below the primary second molar on the image's right there is only bone.",
+  "shows": "Missing lower left second premolar (35 / #20) under a retained primary second molar (75 / #K). The lower right second premolar (45 / #29) is present under 85 (#T) for comparison. Upper second premolars (15 and 25 / #4 and #13) are also missing. Agenesis is stated by the source and borne out by treatment and 10-year follow-up.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11132790/",
+  "figure": "Fig. 1, panoramic panel: start of treatment, 11.2-year-old",
+  "title": "Multidisciplinary Treatment: Follow-Up of Dental Autotransplantation for 10 Years",
+  "author": "Camargo ES, Silva RR, Rodrigues ÁOLJ, et al.",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the panoramic panel; resized to 1000 px; converted to WebP.",
+  "credit": "Camargo ES et al., CC BY 4.0",
+  "sha256": "cd908ca2a687c6cdfa0ff6515117667f808790c4c38c60a5d64e3feedb76e46b",
+  "width": 1000,
+  "height": 615
+}

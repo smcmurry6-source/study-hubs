@@ -1,0 +1,22 @@
+{
+  "id": "img-endo-0001",
+  "file": "img-endo-0001.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, maxillary left anterior",
+  "alt": "Periapical radiograph of the maxillary left front teeth in a mixed dentition. A dark area lies in the bone between and above the roots of the central and lateral incisors; the lateral incisor has an unusual outline inside its crown and root and a wide root end.",
+  "shows": "Tooth 22 (Universal #10): dens invaginatus, open apex, large periapical lucency. Left to right: 21 (#9), 22 (#10), a small tooth read by eye as primary canine 63 (H), unerupted 23 (#11). Confirmed by sensibility tests (only 22/#10 did not respond), CBCT, surgery with histology (periapical cyst) and bone healing at 1 and 3 years.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12721750/",
+  "figure": "Figure 2: periapical radiograph of the maxillary left lateral incisor",
+  "title": "Microsurgical Intervention for Dens Invaginatus in an Immature Tooth: A Case Report With Long‐Term Follow‐Up",
+  "author": "Al-Nahlawi T, Moradipour Z, Assadian H",
+  "date": "2025",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the article PDF's larger original; frame cropped off; resized; converted to WebP.",
+  "credit": "Al-Nahlawi T et al., CC BY 4.0",
+  "sha256": "8fb88c19487d66913d21ba68d69a2f314deacb9961889774da9241cb854f4d46",
+  "width": 725,
+  "height": 1000
+}

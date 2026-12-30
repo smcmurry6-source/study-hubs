@@ -10,6 +10,8 @@ real one (IDG p. 20): a radiograph, a clinical photo or a photomicrograph. Diagr
   no-derivatives, "free to read", publisher-only or unlicensed. Read the license on the source itself (for a PMC article,
   the `<license>` element of its JATS XML from E-utilities' `efetch.fcgi?db=pmc&id=<n>&rettype=xml`), never from a search
   result. **Never an AI-made radiograph or photo** (`docs/boards/DECISIONS.md`).
+- **Saved and missing:** `src/boards/image-inventory.json` says which decision each image is for, its limits, and what was turned down
+  (`node tools/boards/image-inventory.mjs`). Check its `rejected` list before you search. `node tools/boards/find-images.mjs` searches PMC's figure captions by license.
 - **Sources:** PMC open-access articles under CC BY (most case reports in open journals), Wikimedia Commons, NLM Open-i
   (a search over PMC's figures: still check the article's own license).
 - **Clean it:** crop to one panel; take off panel letters, tooth numbers and any text that names the diagnosis (keep R/L

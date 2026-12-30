@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0016",
+  "file": "img-rad-0016.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic view of the permanent teeth. The crowns are rounded and narrow sharply at the neck, and no dark pulp space can be seen inside the teeth. Several molars have bright fillings or a crown, and both lower wisdom teeth are impacted.",
+  "shows": "Dentinogenesis imperfecta: obliterated pulps, bulbous posterior crowns, short anterior roots, enamel of normal thickness. DSPP c.2525delG, p.(Ser842Thrfs*472), with an autosomal dominant pedigree.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9141616/",
+  "figure": "Fig. 12, panel C: panorex of the proband (III:1), family 9",
+  "title": "The Modified Shields Classification and 12 Families with Defined DSPP Mutations",
+  "author": "Simmer JP, Zhang H, Moon SJH, et al.",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel C, leaving out the panel letter and the gene text; resized; converted to WebP.",
+  "credit": "Simmer JP et al., CC BY 4.0",
+  "sha256": "2e14583639fc9c95f1109a306f08c7629239976505bfd0fa04753994fc7ed57f",
+  "width": 1000,
+  "height": 351
+}

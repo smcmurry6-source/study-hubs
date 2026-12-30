@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0008",
+  "file": "img-rad-0008.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Cropped panoramic radiograph of the teeth and lower jaw. A rounded dark area with a thin white border sits between the roots of two teeth at the front of the lower jaw on the image right, and those roots point away from each other.",
+  "shows": "Odontogenic keratocyst (the pigmented variant) between the roots of the mandibular left lateral incisor (FDI 32, Universal 23) and the unerupted mandibular left canine (FDI 33, Universal 22), roots displaced. Confirmed by histology after excision; no recurrence and bone repaired at 24 months.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6343978/",
+  "figure": "Fig. 1, panel B: panoramic radiograph, well-circumscribed radiolucent lesion displacing the roots of the lateral incisor and the unerupted canine",
+  "title": "Pigmented odontogenic keratocyst: Report of a rare case and review of the literature",
+  "author": "Rodrigues-Fernandes CI, Bonan PRF, Carvalho EJdA, et al.",
+  "date": "2018",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Cropped to panel B without its letter; converted to WebP.",
+  "credit": "Rodrigues-Fernandes CI et al., CC BY 2.5",
+  "sha256": "61079fa76ca6bd7058d1e3d0000cece2e097d40873ef76555e2dd8a03fde6154",
+  "width": 728,
+  "height": 418
+}

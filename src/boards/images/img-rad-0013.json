@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0013",
+  "file": "img-rad-0013.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph, cropped to the left molars",
+  "alt": "Cropped panoramic view of the left posterior teeth. The lower molar with a bright filling has a tall, wide dark space that runs from below the crown far down the root, and its root seems to divide only near the tip; the molar in front of it has two roots that part high up.",
+  "shows": "Hypertaurodont mandibular left second molar (FDI 37 / Universal 18), the restored tooth in the middle, next to the first molar (FDI 36 / Universal 19) with an ordinary furcation. The source measured teeth with the Shifman and Chanannel index and outlines this tooth in panel d as the hypertaurodontic one.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10531910/",
+  "figure": "Fig. 4, panel b: hypertaurodontic tooth on a panoramic radiograph (contemporary population)",
+  "title": "Prevalence of Taurodontism in Contemporary and Historical Populations from Radom: A Biometric Analysis of Radiological Data",
+  "author": "Pach J, Regulski PA, Tomczyk J, et al.",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to part of panel b (panel letter outside the crop) from the publisher's full-size figure; resized; converted to WebP.",
+  "credit": "Pach J et al., CC BY 4.0",
+  "sha256": "56e4ce8a9ec2af79942b547ea6c5d82434fd87b6269e05a8db0e08d6a31fd9d7",
+  "width": 1000,
+  "height": 833
+}
