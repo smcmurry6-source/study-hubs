@@ -1,0 +1,280 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says polishing 'usually brings the reading back down' and a clean composite 'reads low' as if this were clinical experience. The cited fact (RXQ-37) is one laboratory study of disks stained with red wine, read with one device.",
+          "suggestion": "Hedge it: 'In a lab study, polishing brought most stained readings back below the cutoff.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says the reading is 'just as high at the center'. The box only says both spots are above the cutoff, not that they are equal.",
+          "suggestion": "Write 'The reading is also above the cutoff at the center of the filling, where there is no edge to decay.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The chief complaint is a brown filling, and D is the only option that treats the stain, so a student can pick it without reading the center-versus-edge clue.",
+          "suggestion": "Optional: use a complaint unrelated to color (a routine checkup) and leave the stain in the findings."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('Examine the tooth and decide...') would be the right move even for an in-label patient, because the software is only a second reader. A student can key it without noticing the age and primary-tooth mismatch the item is meant to test.",
+          "suggestion": "Optional: tie A to the label, for example 'Set the software's result aside, because it wasn't tested on teeth like this one, and examine the tooth', and lengthen one distractor to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "style",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why A is wrong for half of option A. The option says 'a salivary gland stone', which includes the parotid. The parotid gland lies over and behind the ramus, the same region as this band, so 'A stone in the gland or its duct sits below or in front of the jaw angle, not beside the upper ramus' is true only of the submandibular gland.",
+          "suggestion": "Either make option A 'A submandibular gland stone: ...', or rewrite the why on shape: 'A submandibular stone sits below or in front of the jaw angle. A parotid stone can lie over the ramus, but it is a small lump, not a long band from the skull base.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The most eye-catching soft tissue shadow in the crop is the rounded gray ear lobe just below the band, beside the neck bones and behind the jaw angle. That is close to where the explanation places carotid plaque. The stem says only 'something in the soft tissue has calcified', and neither the explanation nor why B says what the gray shadow is, so a student who judged that shadow gets no correction. Only the screen-reader text mentions it.",
+          "suggestion": "Add to the explanation: 'The soft gray shadow just below the band is the ear lobe, not a calcification.' Optionally point the stem to 'a long white-edged structure behind the ramus' only if students miss it, since that gives part of the finding away."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The image is only 243 x 278 pixels. The band is still visible at phone width as a pair of thin lines, but it is faint and blurs when enlarged on a laptop.",
+          "suggestion": "Use a larger crop from the source figure if one is available."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts cover only the stylohyoid ligament. Nothing printed supports where why A, B and D place salivary stones, carotid plaque and tonsil stones.",
+          "suggestion": "Cite the facts on carotid calcification, sialoliths and tonsilloliths on a panoramic image."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'No symptoms' in the stem points to the only option that does nothing. D's action (refer to remove an asymptomatic tonsil stone) is also wrong by itself, and its why doesn't say so.",
+          "suggestion": "Give D a defensible action, for example 'A tonsil stone: record it and ask about bad breath', so the choice rests on the image."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0229",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why B says 'Both people have five times the retakes in room 2'. That is false as a count: Ana has 6 in room 2 against 5 in room 1, and Ben has 24 against 2. Only the rate is about five times higher (2.8% to 15% and 3.3% to 15%). The item exists to teach rates over counts, so its key line can't mix them up.",
+          "suggestion": "Write 'Both people's retake rate is about five times as high in room 2 (15% against about 3%), so look for a fault in that room.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The room could also differ in its patients (children or gaggers sent to room 2), which the stem doesn't exclude. The key is still the best first step.",
+          "suggestion": "Add 'Patients are sent to whichever room is free.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The image can be read as option B. The developing crown overlaps the root of the tooth at the left edge, so the visible root stops about halfway down, right at the follicle, well short of its neighbor's root. That is what a baby molar resorbing over a late premolar looks like, and at 13 it is plausible. The canine is also outside the frame, so the image can't show that 'no normal tooth is missing here', and the crown shows one tall point with a small shoulder, which leaves D open too.",
+          "suggestion": "Add exam facts to the stem that settle both, for example 'No baby teeth remain, and tooth 22 is in place.' The student still has to recognize a forming crown and count the premolars."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why B rests on something the image doesn't show: 'a permanent premolar with one long root'. The root can't be followed past the top of the developing crown, so its length isn't visible.",
+          "suggestion": "Use what can be seen: 'The tooth above has a premolar's crown, about the size of the one behind it, and a single root with one canal down the middle. A baby molar has a wider crown and two roots that split just below it. The extra crown hides the end of this root.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D contrasts a canine's 'one point' with this crown, but this crown's outline is also dominated by one tall point.",
+          "suggestion": "Rest D on position and on the canine already being in the mouth, and drop the 'one point' contrast or say 'this crown has a second, lower cusp on its left side'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports the odontoma description in why A or the canine description in why D.",
+          "suggestion": "Cite an odontoma appearance fact, and one on impacted canines if D stays."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The arithmetic checks out (about 180 against 47 microsieverts, ratio 0.26). The 171 and 35 figures hold only for F-speed film or phosphor plates, and the stem states them as general values.",
+          "suggestion": "Write 'With phosphor plates, an 18-image full-mouth series gives about 171 microsieverts...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that repeats the stem's 'enamel lesions' and 'unbroken'.",
+          "suggestion": "Reword B as 'Set a rule: fluoride varnish and follow-up unless the surface is broken', or use 'enamel lesion' in C as well."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D says to keep the fillings, which is the problem itself, so few students will consider it.",
+          "suggestion": "Replace it with a tempting fix, for example 'Stop using the software and go back to reading bitewings without it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says the crown is 'unchanged', but the stem says the crown looks short and never says it is intact in the mouth. A worn or broken edge could shorten the crown.",
+          "suggestion": "Add 'The crown is whole in the mouth' to the stem, or write 'with the same root end shape and a whole crown'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The keyed fix is right among the options, but the explanation doesn't say that a paralleling view is the better retake for length, although RXQ-11 supports it and the stem's 23 mm image came from one.",
+          "suggestion": "Add one line: 'If a holder fits, a paralleling view is the more reliable retake.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0224",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C ('Neither cancer nor a cataract is expected at either dose') is true as worded. Even under the linear no-threshold model, the added risk from a dental series is roughly 1 in 100,000 or less, so no cancer is 'expected' in this patient. C doesn't contradict A, and it is what many dentists would tell the patient. Its why reads it as 'this gives cancer a threshold', which the option doesn't say. The first half of D has the same problem.",
+          "suggestion": "Word the distractors as risk claims the model rejects. C: 'There is no added risk of cancer or a cataract at either dose.' D: 'There is no added cancer risk at either dose, and cataract risk falls by about half.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A and B say 'Cancer risk falls by about half', which a patient could hear as total cancer risk. Only the added risk from the images halves, as the explanation says.",
+          "suggestion": "Write 'The added cancer risk falls by about half' in A and B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
