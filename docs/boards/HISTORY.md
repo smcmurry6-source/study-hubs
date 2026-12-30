@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Endodontics, first batch (QB-15-01)
+
+Twelve new endodontics questions in words, 1,876 in all: conflicting pulp tests, a normal radiograph over a dead tooth, a patient on apixaban, one with a pacemaker, one with dementia, and two on reading studies.
+The audit found three that could be guessed, and all were rewritten. 4 helpers. Next in this chain is QB-15-02. [Report](bank/reports/QB-15.md).
+
 ### 2026-12-30 · Professionalism, first batch (QB-13-01)
 
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118

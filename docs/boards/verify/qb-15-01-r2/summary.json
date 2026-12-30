@@ -1,0 +1,204 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives only the favorable side of the cited record. EN-130 also reports a 2024 cost model in which root canal treatment keeps the tooth about a year longer, which matters for an item about what to tell the patient. 'Leaves the healthy pulp in the roots' also overstates: the root pulp is judged, not proven, healthy.",
+          "suggestion": "Add a short clause such as 'one cost model found a root canal may keep the tooth slightly longer', and write 'leaves the pulp in the roots, which is judged healthy enough to keep'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The why lines for B and D reject them only because the brochure does not mention position or patient health. That does not show they could not account for the gap; the stem's 'most likely' carries the item.",
+          "suggestion": "Say that even if those differences exist, the brochure compares two different outcomes, so the figures would differ even in identical patients."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient took a friend's leftover amoxicillin and the feedback never comments on it, so an unsafe habit passes without a word.",
+          "suggestion": "Add one sentence to the explanation: advise him not to take leftover or shared antibiotics."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D cannot be right on its face: it involves the same plate as B but is twice as wide, so B always beats it as 'easiest to miss'. C is nearly in the same position. The real choice is A against B, and A is also the only option without 'breaking through'.",
+          "suggestion": "Make the perforating options closer in size (for example 2 mm lingual, 3 mm buccal, 4 mm buccal), or reword one so the three distractors do not repeat the same phrase."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0214",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option C is rejected for an incomplete reason that can mislead. Its why line says 'Retest first, so any scan has a target', and the explanation only calls the retest simpler. Both imply that a cone-beam scan is a sound way to find a fine crack once a tooth is singled out. Cone-beam scans often fail to show a fine crack, especially next to a metal crown (tooth 30 is crowned) and with no bone loss, as here. That is the main reason C is wrong, and none of the cited records covers it.",
+          "suggestion": "Rewrite the why line for C: 'A crack is possible, but a cone-beam scan often misses a fine one, especially beside a crown, and no tooth has been singled out yet. Retest first.' Adjust the matching sentence in the explanation and cite a record on the limits of cone-beam imaging for cracks."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The trial measured masking one hour after the dose, but this patient is tested two hours after. The explanation gives both times without saying the two-hour case is an inference.",
+          "suggestion": "Add 'the trial did not test later times, but the drug is still active at two hours'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0205",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is where the options converge: 'The effect is unproven' appears in A and B, and 'don't prescribe' in B and C. A test-wise student can pick B as the option sharing the most parts.",
+          "suggestion": "Break the overlap, for example reword D to 'The effect is unproven: prescribe only if the pain gets worse' or reword the opening of A."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D answers only 'infection may spread'. It never addresses the first half, 'the trial is too small to use', which is the evidence-reading skill the item tests.",
+          "suggestion": "Add: 'A small trial lowers certainty, but it is still evidence, and its size is no argument for prescribing.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R09 and R11 rest on the same ADA recommendation for the same two-day wait, so the feedback on either one gives away the prescribing decision in the other.",
+          "suggestion": "Keep them apart in any fixed set or mock."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Same diagnosis, two-day wait and ADA recommendation as R09, so the feedback on one answers much of the other.",
+          "suggestion": "Keep R09 and R11 out of the same fixed set or mock."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

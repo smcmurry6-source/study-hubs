@@ -3121,6 +3121,34 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-134",
+   "topic": "endo-tests",
+   "claim": "A routine cone-beam scan does not rule out a crack. In a laboratory study of 18 teeth with 63 crack lines, routine scanning showed only four. A 2021 review says some narrow root fractures cannot be detected on cone-beam scans, while some wide cracks in the crown can.",
+   "conditions": "Both read as abstracts. The laboratory cracks were made by freezing and heating extracted teeth, so do not key a detection rate for patients. The review's statement about missed fractures is about narrow vertical root fractures, not cracks in general.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cbct-crack-lines-2021",
+     "loc": "Results",
+     "quote": "There were 63 crack lines in all 18 teeth. 45 crack lines were visible on ES2 images as against four on the RS and ES1 images"
+    },
+    {
+     "src": "cbct-cracked-teeth-2021",
+     "loc": "Abstract",
+     "quote": "some narrow fractures on the roots of VRFs could not be detected by CBCT, and some wide cracks on the crown of cracked teeth could be detected by CBCT"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad"
+   ],
+   "see": [
+    "EN-29"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

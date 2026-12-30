@@ -10692,5 +10692,23 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13602466&rettype=xml",
     "kind": "xml",
     "date": "2026"
+  },
+  "cbct-cracked-teeth-2021": {
+    "title": "Diagnosis of cracked teeth using cone-beam computed tomography: literature review and clinical experience",
+    "org": "Dentomaxillofacial Radiology",
+    "citation": "Dentomaxillofac Radiol 2021. doi:10.1259/dmfr.20200407",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33237813/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33237813%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2021"
+  },
+  "cbct-crack-lines-2021": {
+    "title": "Comparison of diagnosis of cracked tooth using contrast-enhanced CBCT and micro-CT",
+    "org": "Dentomaxillofacial Radiology",
+    "citation": "Dentomaxillofac Radiol 2021;50(7):20210003. doi:10.1259/dmfr.20210003",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33877874/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33877874%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2021"
   }
 }
