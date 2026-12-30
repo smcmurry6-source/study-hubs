@@ -1,0 +1,281 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0191",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 is research methods and informatics; this is a weight-based dose calculation, which is pharmacology.",
+          "suggestion": "Tag FK8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0197",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the odd one out: A, B and D are all pills in the same form (\"... mg by mouth an hour before the visit\"), and C is the only one given only in the chair. The stem asks about risk \"after she gets home\", and the findings clear nitrous oxide specifically (breathes easily through her nose, no lung disease, normal B12). A student who knows nothing about these drugs in older adults can still pick C.",
+          "suggestion": "Give one wrong choice nitrous oxide too, so the hood is no longer unique: change D to \"Nitrous oxide and oxygen, plus zolpidem 5 mg an hour before\" (or A to nitrous oxide plus diazepam 5 mg), with a why line saying the pill still goes home with her. Move the B12 result out of the history or into a general \"recent blood tests normal\" line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"Wears off within minutes\" for an 82-year-old rests on LA-74, which is pediatric guidance (recovery 2 to 3 minutes).",
+          "suggestion": "Add an adult source for recovery time, or note the source is pediatric in the record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0193",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C shares a feature with every other choice (a prescription, \"to be filled\", \"if swelling or pus appears\"), so it can be guessed by overlap.",
+          "suggestion": "Optional: reword B so it does not repeat C's trigger, for example \"No prescription, and a recheck by phone in 2 days\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He relapsed within a week on a patch alone, and the explanation does not mention that adding gum or a lozenge to the patch works better than the patch alone, so a student may take the patch alone as the full plan.",
+          "suggestion": "Add one sentence: a fast-acting form such as gum or a lozenge can be added for urges (cite TOB-3)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0195",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 is research methods and informatics; adding up acetaminophen from two products is pharmacology.",
+          "suggestion": "Tag FK8."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He took the liquid \"since yesterday\" on top of 4,000 mg a day, so he has already gone over the maximum, but the explanation speaks only of what would happen.",
+          "suggestion": "Add a short line that he has already been over the limit and should be told the signs of liver injury and when to get medical care."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0194",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The timeline gives the answer without any drug knowledge. Doxylamine is the only medicine with a start date (every night for 5 months), it matches the 4 months of symptoms and the caries new since 6 months ago, and it is the only drug named in two choices. A student who has never heard of its anticholinergic effect picks \"stop the one that started then\" (C) over swapping it for another sleep aid (B).",
+          "suggestion": "Give the other drugs matching dates so timing alone cannot decide, for example losartan \"started 5 months ago\" and the levothyroxine dose \"changed 6 months ago\". Then reword the explanation and C's why line to rest on the anticholinergic action, with timing only as support."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK1 does not fit an adverse drug effect.",
+          "suggestion": "Tag FK8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0196",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line calls the tea the \"likely trigger\", but HERB-1's conditions say the amount of salicylic acid formed is small; the link here is suspected, not shown.",
+          "suggestion": "Say \"leaves a possible trigger in place\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He says \"I don't take pills\", and the keyed advice is a drug he may refuse; nothing students read deals with that.",
+          "suggestion": "Add a clause to the explanation: ask why he avoids pills, and offer liquid acetaminophen if that is the barrier."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The decision turns on salicylate and NSAID cross-reaction, not behavioral science (FK9).",
+          "suggestion": "Tag FK8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Worries that a second nicotine product would be an overdose\" hints that the answer is to add a second nicotine product, which weakens C and D.",
+          "suggestion": "Optional: drop that line from the history and keep the reassurance in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0200",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line says loperamide \"is unsafe until C. difficile is ruled out or treated\". The guideline says only that antimotility drugs given without considering or treating C. difficile have led to bad outcomes.",
+          "suggestion": "Say \"loperamide should be held until C. difficile is ruled out or treated\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0199",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D can be picked by common sense. A (try the suspect drug alone at home) is plainly reckless, B drops the label untested, and C changes nothing, so \"refer her for an allergy evaluation\" is the only careful choice, and it echoes \"allergy label\" in the stem. The history also points there (no details recalled, no infection today, surgery not until spring). The fact worth testing, that penicillin allergy fades, is not needed.",
+          "suggestion": "Test the fact instead: keep the case and ask what she can be told about her allergy, with D as \"Most people with a true penicillin allergy tolerate it again after 10 years, so testing is worthwhile\" against choices such as \"it is lifelong\", \"each year without the drug makes a reaction more likely\" and \"testing is useful only within a year of the reaction\". If the present stem stays, replace A with a plausible plan, such as \"Keep the label, and use azithromycin instead of clindamycin\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C's why line says clindamycin has \"a higher risk\" of C. difficile infection without saying than what, and no quoted passage makes the comparison.",
+          "suggestion": "Name the comparison (\"than amoxicillin\") and cite a source for it, or say \"a drug with a boxed warning for C. difficile infection\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0198",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The alert software is only the setting; choosing the pair is a drug interaction question, so FK10 fits poorly.",
+          "suggestion": "Tag FK8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
