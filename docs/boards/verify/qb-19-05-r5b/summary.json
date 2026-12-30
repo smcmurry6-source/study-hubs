@@ -1,0 +1,115 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the camera can miss early decay, but the why line for option C doesn't mention this limit. A student who reads only the why lines could think the camera fully answers the question in an unfilled mouth.",
+          "suggestion": "Add to C's why line: 'It can still miss early decay, so bitewings are tried again later.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says the dentist 'was never trained to read that area', and C is the only option in which anyone reads it. A test-wise student can get there without knowing that the duty covers the whole volume. D is still a real misconception, so the item works.",
+          "suggestion": "Optional: make one distractor an active step that still leaves the area unread by a qualified person, such as comparing it with a new scan in six months."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXS-18 supports the duty to interpret the whole volume, referral to a specialist and the report. It doesn't directly address a signed form (option B), so that why line rests on general professional knowledge. The record also says that the statement sets no legal standard of care, while the stem and whys speak of what is 'owed' and of a 'duty'.",
+          "suggestion": "Cite a fact on waivers for B if one exists. Otherwise keep the wording as professional responsibility, not law."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The academy of oral radiology' is a vague name for the source.",
+          "suggestion": "Write 'The American Academy of Oral and Maxillofacial Radiology'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-43 supports comparing with a baseline and finding and correcting the cause. It doesn't describe swapping the sensor between rooms, so the key rests on troubleshooting logic. The logic is sound and the stem gives every fact it needs.",
+          "suggestion": "No change to the item needed. Add a source for the swap test if one is available."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'If it shows six, look at the x-ray unit in room 1' treats the unit as the only suspect left. A sensor that works in room 2 could also point to room 1's cable connection or computer.",
+          "suggestion": "Optional: 'look at the x-ray unit (and the sensor's connection) in room 1'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line covers only what lies below the crown. The image also has a gray area beside the crown at the left edge, where the image is cut off, and a student could take it for a cyst or follicle.",
+          "suggestion": "Add: 'The gray area at the left edge is cut off, so this image can't show a cyst there. The panoramic image will show that side.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The upper third molar on this side' refers to a side that the stem never names, before the radiograph has been mentioned.",
+          "suggestion": "Write 'The upper third molar on the side shown hasn't come in', or mention the radiograph first."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

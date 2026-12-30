@@ -1,0 +1,178 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only option D says x-rays can't be taken ('gags on every sensor') and that the camera is tolerated ('but not on the camera'). The stem asks who should get the camera instead of bitewings, so a student can pick D from that clause alone, knowing nothing about what near-infrared light can and can't show. The real discriminators (bone, thick fillings, depth near the pulp) never have to be used, and the strong distractor B is not tested against D. D is also the longest option.",
+          "suggestion": "Move the barrier into the stem for everyone, e.g. 'Four patients are due for bitewings today. All four gag on every sensor but can tolerate the camera. For which one is the camera the most reasonable stand-in?' Then shorten D to 'A 19-year-old with no fillings and no symptoms', and adjust the explanation and D's why line, which now rest on 'bitewings can't be done today'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C is about depth near the pulp, which a periapical radiograph would normally answer; the why line only says what the camera doesn't show, not what does.",
+          "suggestion": "Add to C's why: 'A periapical or bitewing radiograph shows the pulp.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Room 2's own result this month is never stated. The student must infer that its sensor and unit gave six steps before the swap; the step matters for ruling out a poor room 2 sensor.",
+          "suggestion": "Write 'This month room 2's image shows six, but room 1's shows only four.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key (D) is the longest option, and 'before using it again' makes it sound the most careful.",
+          "suggestion": "Trim D to 'Have the x-ray unit in room 1 checked before its next use' or lengthen C, e.g. 'Replace the sensor that belongs to room 1 with a new one'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Turned forward or back' for horizontal angulation is a little unclear: it could be read as moving the tube toward or away from the patient, and the memory cue says 'sideways' instead.",
+          "suggestion": "Use one phrase throughout, e.g. 'with the beam's horizontal angle changed' versus 'with the beam's vertical angle changed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why says the dark band is 'a little wider on one side'. On the image the band on the lateral incisor side is clearly darker and wider than on the other side, so it is the best argument for D. The cited record (RXD-5) also says a small cyst can look like a normal follicle, so the image alone doesn't exclude one.",
+          "suggestion": "Say 'clearly wider on one side, but still narrow and following the crown', and add that the tissue around the crown can be checked at the same surgery."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the 0.3 mm small-field scan 'exposes the least' but never says outright that smaller voxels can raise the dose, which is the trade-off that makes D tempting.",
+          "suggestion": "Add: 'Smaller voxels can need more exposure, and here the detail is worth it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue's 'Never closer than 6 feet' is absolute, while the cited record says the 6-foot minimum comes from one state's rule and to check the local rule.",
+          "suggestion": "Change to 'Usual minimum: 6 feet; check your state's rule.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three of the four options end in 'take a panoramic image', so the next-step half barely tests anything: B drops out as the odd one, and the item is really only the finding.",
+          "suggestion": "Vary the steps, e.g. C 'plan its removal from this image', or ask only for the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

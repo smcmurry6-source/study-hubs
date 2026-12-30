@@ -1,0 +1,232 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and D's why line rest on 'growth is judged by comparing the same kind of image over time'. None of the cited facts (CDX-8, RXQ-45, RXQ-33) says this. D is the closest distractor, because its question is also only about proximal decay, so its rejection should be sourced.",
+          "suggestion": "Add a fact on monitoring lesions with comparable serial bitewings, or cite an existing one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0237",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation names the wrong option. It says 'The second choice is tempting. How common decay is doesn't change the share it finds, but how early the decay is does.' The second choice (B) says both figures stay the same. The reasoning given (prevalence leaves sensitivity alone but lowers the share of true alarms) leads to A, the first choice. The line looks left over from an earlier option order.",
+          "suggestion": "Name the option by content: 'It is tempting to say it still finds 95% and only the alarms get worse, because how common decay is doesn't change the share it finds. But how early the decay is does.' Avoid ordinal references altogether."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says how the study teeth differed but not what that does to the two figures.",
+          "suggestion": "Add: 'so it will miss more decay, and more of its alarms will be false.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks only 'What should the dentist do next?', but every option opens with a location ('It is in the cheek or lip: ...'), so the options don't answer the question as worded. R10 asks both parts.",
+          "suggestion": "Ask 'Where is the spot, and what should the dentist do next?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says 'That leaves the x-ray unit in room 1'. The swap clears the sensors and the monitor, but not anything else that stays in room 1, such as its sensor interface or acquisition computer. No option offers these, so the key stands, and its why line already says 'likely'.",
+          "suggestion": "Add to the stem that both rooms use the same laptop and sensor connection, or soften the explanation to 'That points to the x-ray unit in room 1.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-43 supports comparing with the baseline and finding, correcting and logging the cause. It doesn't directly support taking the unit out of use in the meantime.",
+          "suggestion": "Cite a source on taking a failing unit out of service, if there is one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line calls the dark band beside the crown 'narrow'. On the image the band on one side of the canine crown is clearly wider than on the other, and at phone size a student may take it for an early cyst. RXD-5 itself says small cysts can resemble a normal follicle.",
+          "suggestion": "Say: 'The dark band is a little wider on one side but still follows the crown, like the normal sac. A cyst would be a wider, rounded dark space. Either way, the white mass is what blocks the tooth.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The explanation says 'The third choice is tempting because it keeps the dose lowest'. The third choice (C) is the 10 x 10 cm field with the picture cropped, which has the larger field and does not lower the dose. This contradicts C's own why line ('The patient has already had the larger field') and teaches that cropping afterward saves dose. The option meant is B (5 x 5 cm, 0.3 mm), the low-dose scan that can't show the canal.",
+          "suggestion": "Name the option by content: 'The small field with 0.3 mm voxels is tempting because it keeps the dose lowest, but a scan that can't show the canal gives dose without an answer.' Avoid ordinal references."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has five options (A to E). The house format is a single best answer with four.",
+          "suggestion": "Drop one distractor. A (neither view) is the weakest, since two contacts are plainly described as hidden. Keep B, C, D and E so that view and angle are both still tested."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Bitewings show both arches, but the stem reports only the upper contacts (teeth 2 to 6). The key depends on the molar view having 'nothing left to add'. If lower molar contacts were overlapped there, that view would need a retake too and D would be right.",
+          "suggestion": "Add to the stem: 'All the lower contacts are open on at least one view.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says the contacts from 4 to 6 are overlapped 'on the only view that shows them', but the stem never says the molar view leaves them out. Molar bitewings often include the second premolar.",
+          "suggestion": "Add that the molar view does not reach the contact between teeth 4 and 5."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-35 is about cone cuts, and there is no cone cut in this item.",
+          "suggestion": "Remove RXQ-35, or replace it with a fact on retaking bitewings when a contact can't be read."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'What is the shortest distance that does this?' has an exact answer of about 8.5 feet (3 x the square root of 8), which isn't offered. 9 feet is only the shortest of the choices.",
+          "suggestion": "Ask 'Which of these is the shortest distance from the patient's head that does this?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support the finding (odontoma, blocked eruption, cyst versus follicle), but none supports the keyed next step, a wider image before surgery is planned.",
+          "suggestion": "Add a fact on panoramic or other wider imaging when a periapical doesn't show the whole lesion or unerupted tooth."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "RXD-13 says small tooth-like odontomas favor the front of the upper jaw, but this one is behind the second molar. The explanation doesn't mention that the site is less typical, so a student who knows the pattern may doubt the answer.",
+          "suggestion": "Add a short line: 'This kind is more common in the front of the upper jaw, but it can form here too.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

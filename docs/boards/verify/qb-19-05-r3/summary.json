@@ -1,0 +1,178 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Option D is the only one that says x-rays can't be taken and that the camera is tolerated ('gags on every sensor but not on the camera'). The stem asks who should get the camera instead of x-rays, so a reader who knows nothing about what near-infrared light can and can't show still picks D. The content being tested (no bone, no pulp, poor transmission through thick fillings) isn't needed.",
+          "suggestion": "Move the barrier into the stem so it applies to all four, e.g. 'None of these four patients can tolerate a sensor today, but all accept the camera. For which one can the camera best stand in for bitewings for now?' Then make D 'A 19-year-old with no fillings, due for a check for decay between the back teeth', and adjust the explanation and D's why line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes support 'may be preferred if radiography is not feasible' and the limits at the pulp and thick fillings. 'Decay can hide beside them' and 'could miss decay next to them' (option B) are inferences from impaired light transmission, not quoted findings.",
+          "suggestion": "Keep the hedged wording ('could miss'); no key change needed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D is the longest option and the only one with a safety clause ('before using it again').",
+          "suggestion": "Shorten to 'Have the x-ray unit in room 1 checked before more patients', parallel with B, or lengthen C slightly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The image clearly shows an oval opacity inside the arch, separated from the lingual cortex, so the key holds. But no cited record covers the torus distractor (D), which the explanation calls the tempting choice.",
+          "suggestion": "Cite an existing fact record on mandibular tori if there is one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'turn the beam sideways', while the options say 'turned forward or back'. A student could wonder whether these are the same movement.",
+          "suggestion": "Use one phrase in both places, and name it once in the explanation: 'the horizontal angle (turning the beam forward or back)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The image shows the bumpy opaque mass over the canine tip and tight crowns, as described. Orthodontists often open space before the surgery, and the explanation itself says to plan braces first, so 'first problem to treat' leaves option A a small foothold. It fails only because of 'let it come in' with the mass still there.",
+          "suggestion": "Ask 'What is holding the canine back, and what should be done about it?', or keep the stem and say in A's why line that space may be opened as part of the plan but can't bring the tooth in while the mass is there."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says flatly that the 0.3 mm scan 'can't show the canal', while D's why line says a canal 'can be missed'. The cited support is also hedged (0.1 mm improved accuracy 'in certain situations').",
+          "suggestion": "Change the explanation to 'a scan that may not show the canal could give dose without an answer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Three of the four options end in 'take a panoramic image', so the next-step half of the question separates only B, and B's 'check again in a year with this view' reads as the odd one out.",
+          "suggestion": "Vary the next steps so they do some work, or ask only what the image shows and teach the panoramic step in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The larger piece and the dark line between it and the third molar crown are visible, but the small pieces are close in gray level to the bone around them. At phone size a student could read the cluster as part of an odd crown (option C).",
+          "suggestion": "Make sure the image can be enlarged on the card, or serve a slightly higher-contrast or closer crop."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only healthy patient ('no fillings and no signs of disease'); A, B and C each carry a visible problem. A student can pick the simplest patient without knowing what near-infrared light can't show.",
+        "suggestion": "Optional: make D less obviously the easy case, e.g. 'A 19-year-old with no fillings who drinks soda all day'. The question there is still decay between unfilled teeth."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXQ-33 (vertical over horizontal bitewings in periodontal disease) supports nothing in the key, the explanation or a why line. RXQ-45 already covers bone level.",
+        "suggestion": "Drop RXQ-33 from this item."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says each room has its own sensor and x-ray unit but never says where the images are viewed. The why for D ('that would affect room 2's images on it too') holds only if both images were read on the same monitor. If each room has its own monitor, room 1's monitor is a third suspect: D becomes a sensible, dose-free test, and a six-step result from A (read in room 2) would wrongly blame the x-ray unit.",
+        "suggestion": "Add to the stem: 'Both images are viewed on the same monitor.' Then shorten the why for D to: 'Both images were read on the same monitor, and room 2's shows six steps, so the monitor isn't the problem.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "A is the only option in which anyone reads the area. B, C and D all leave the finding unread, so the item can be answered on common sense alone.",
+        "suggestion": "Optional: replace D with a more tempting action, e.g. 'A call to the patient's doctor if symptoms start', or have the dentist read the area alone with a textbook."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The item states a flat duty ('owe', 'is responsible for all of it'). The cited 2008 AAOMR opinion statement says it doesn't set a legal standard of care.",
+        "suggestion": "Add a few words to the explanation: 'The oral radiology academy's position is that the dentist who takes a scan is responsible for all of it.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The image fits the key: a lobulated, tooth-dense mass with a thin dark rim sits on the canine's cusp tip, and the crowns above touch. But A's action (opening space) is a real part of the treatment and is often started before the surgery. The why for A says only that the mass would remain.",
+        "suggestion": "Add to the why for A: 'Braces may open the space too, but the canine still can't pass the mass.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options form a two-by-two grid in which B repeats the startup settings, so 'smallest field, smallest voxel' can be picked as the best of both without weighing dose against detail.",
+        "suggestion": "Acceptable as is. The explanation already deals with the dose trade-off in A."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ends 'then plan to remove them', as if removal were settled. The explanation only says to image before anyone plans surgery, and this patient has no symptoms.",
+        "suggestion": "Change the cue to: 'Tooth-like pieces in front of an unerupted tooth: see the whole area before planning surgery.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and B share the same next step, so only the reading of the image separates them, and C and D fall to either half. The 'what next' half never decides the item by itself.",
+        "suggestion": "Acceptable, because the image finding is the point of the item."
+      }
+    ]
+  }
+]

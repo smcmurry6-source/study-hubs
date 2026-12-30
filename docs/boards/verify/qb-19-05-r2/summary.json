@@ -1,0 +1,185 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue gives only half of the reasoning. It says near-infrared light can stand in when the question is decay between unfilled teeth, and drops the condition that makes A right: bitewings can't be done today. Read alone, it suggests the camera may replace bitewings in any patient without fillings, which CDX-8 says it doesn't.",
+          "suggestion": "Change the cue to: 'Can't get a bitewing? Near-infrared light can stand in when the question is decay between unfilled teeth, away from the pulp.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation treats the 5% false-alarm rate as carried over unchanged. RXQ-44 also says perfectly healthy controls make false positives look too rare, so that rate may be worse in recall patients (stained or defective but sound surfaces). This only strengthens D.",
+          "suggestion": "Optional: add 'The false-alarm rate may also be higher than 5%, because the sound teeth in the study were all clearly healthy.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-43 supports comparing with the baseline and finding and correcting the cause. No printed quote supports taking the unit out of use until then, which is the action in key A.",
+          "suggestion": "Add a quote on suspending use until the fault is corrected, or word A as 'Have the x-ray unit in room 1 checked and fixed before using it again' and mark the stop as a reasonable precaution."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Clear the path first, then plan for the tooth' (cue) can be read as removing the mass and planning the canine afterward. In a 29-year-old who wants the canine brought in, the orthodontic plan is made before surgery, and the canine is often exposed and bonded at the same operation.",
+          "suggestion": "Cue: 'Dense, bumpy mass over an unerupted tooth: the mass has to come out before the tooth can move.' In the explanation, add that the plan for moving the canine is made before the surgery."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXD-39's claim that an odontoma that blocks a tooth is removed goes further than its quotes, which name removal only for 'large odontomas' and separately say odontomas may obstruct eruption.",
+          "suggestion": "Add a quote that ties removal to an impacted or blocked tooth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B is the longest option (69 characters against 43 to 57).",
+          "suggestion": "Shorten the shared wording in B and C, for example 'with the beam turned forward or back'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Key D is clearly the longest option (79 characters against 58 to 63) and the only one whose next step is more imaging. The image plainly cuts off the third molar, so a student can pick 'take a wider image' without recognizing the small pieces. A and C both commit to surgery on a tooth that can't be fully seen, and are easy to drop for that reason alone.",
+          "suggestion": "Give a second option the same next step and even out the lengths, for example C 'A third molar with a badly formed crown: take a wider image' and D 'Small pieces of dental tissue in the way: take a wider image'. The finding then has to be read to separate C from D. Update C's why line to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says the large crown 'has a normal shape', but the left edge of the image cuts that crown off, so its whole shape can't be judged. The explanation itself says the image cuts off the third molar.",
+          "suggestion": "Say 'the part of the crown that shows has normal cusps'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and image description call all the pieces small. The largest one is roughly half the width of the second molar crown and partly overlaps the back of that tooth, so a student may take it for part of the second molar or for an extra tooth.",
+          "suggestion": "Add to the explanation: 'The largest piece partly overlaps the back of the second molar.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-rad-0232",
+  "key": "D",
+  "sure": [
+   53,
+   61
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless, never-erupted canine in an adult with a 'first problem to treat' suggests something blocking its path, classically an odontoma, and 'have it examined' reads like the careful, complete answer.",
+   "A painless, never-erupted canine in an adult with a 'first problem to treat' suggests something blocking its path, and an odontoma is the classic obstruction that is removed and sent for examination."
+  ]
+ },
+ {
+  "id": "b-rad-0233",
+  "key": "B",
+  "sure": [
+   48,
+   48
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Taking an occlusal film to locate a white spot over healthy lower premolars is the classic work-up for a submandibular duct stone, and the choice names specific next steps (swelling at meals, feeling along the duct).",
+   "Taking a lower occlusal film to locate a white spot over healthy premolar roots is the classic workup for a submandibular duct stone, though a torus or dense bone island also fits the words."
+  ]
+ },
+ {
+  "id": "b-rad-0234",
+  "key": "C",
+  "sure": [
+   46,
+   52
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptom-free 20-year-old with an unerupted third molar and a question about what lies behind the second molar suggests an obstruction, and 'small pieces of dental tissue in its way' is the most specific finding offered.",
+   "An unerupted upper third molar in a symptom-free 20-year-old, with the very specific option of small pieces of dental tissue in its way, points to a compound odontoma needing a wider image."
+  ]
+ }
+]

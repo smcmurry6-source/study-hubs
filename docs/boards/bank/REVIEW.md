@@ -69,6 +69,8 @@ one more read after it passes and before it is published:
   Read the stem for the same thing: if it states both rules, or the finding that a choice then names, ask for the step it doesn't hand over (`b-rad-0214`).
   Check that the stem doesn't rule a choice out by itself (`b-rad-0226`), that every choice deals with the finding asked about (`b-rad-0225`)
   and that no telling word is shared by the stem and the right answer alone (`b-rad-0223`).
+  A question that is only a logic puzzle fails this too: it must need a fact from dentistry (`b-rad-0241`).
+- Never name a choice by its place ("the third choice"): the page shuffles them. Name what it says. `lint-items.mjs` fails on it.
   Choices in test terms ("higher sensitivity and lower specificity") give less away than choices in plain effects.
 - Fix every finding or record why not. A changed question gets two fresh passes again.
 - If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
