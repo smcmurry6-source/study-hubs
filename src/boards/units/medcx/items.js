@@ -4,6 +4,8 @@ const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-0
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/medcx-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/medcx-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/medcx-second-r3)', round: 3 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const BASE = {
   lec: 'medcx', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -238,7 +240,7 @@ const items = [
     cue: 'In CKD, avoid routine NSAIDs, even at low doses or paired with acetaminophen; acetaminophen alone is the alternative.',
     refs: ["CKD-2","CKD-3","CH-12","CH-15"], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
     concept: 'ckd-medication-and-analgesic-choice', sec: 'medcx-kidney-liver-endocrine',
-    checked: { on: '2026-12-06', by: 'claude checker x2, stage 4b (verify/medcx-r2)', round: 2 } },
+    checked: QB05D },
 
   { ...BASE, id: 'b-medcx-0120', case: 'c-medcx-0006', phase: 'plan',
     stem: 'She has asthma, and aspirin has caused her wheezing before. Which interpretation of today’s episode is best?',
@@ -1332,7 +1334,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: { on: '2026-12-20', by: 'verify', round: 1 },
+    checked: QB05C,
     id: 'b-medcx-0165',
     case: 'c-medcx-0005',
     phase: 'plan',
@@ -2223,7 +2225,7 @@ const items = [
     type: 'mcq',
     ov: { inbde: 'DoD2018/CG2026' },
     added: '2026-12-20',
-    checked: { on: '2026-12-20', by: 'verify', round: 4 },
+    checked: QB05D,
     id: 'b-medcx-0188',
     case: 'c-medcx-0005',
     phase: 'plan',
@@ -4108,7 +4110,7 @@ const cases = [
         'Tooth 30 has a nonrestorable crown and periapical radiolucency',
         'Temperature 37.1°C'] },
     stim: [], items: [ 'b-medcx-0165', 'b-medcx-0188', 'b-medcx-0119' ],
-    beats: {}, added: ADDED, checked: { on: '2026-12-20', by: 'verify', round: 4 } },
+    beats: {}, added: ADDED, checked: QB05D },
 
   { id: 'c-medcx-0006', units: ['medcx'],
     box: { patient: 'Female, 34 years old',

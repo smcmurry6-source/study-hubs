@@ -11,6 +11,8 @@ const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-19', by: 'verify', round: 5 };
 const R8 = { on: '2026-12-19', by: 'verify', round: 8 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
 
 const items = [
   { ...BASE,
@@ -51,7 +53,7 @@ const items = [
     concept: "sugar-fates",
     sec: "micro-pathogens",
     hy: "Separate the building material for plaque from the acid that attacks enamel.",
-    checked: R8 },
+    checked: QB05B },
 
   { ...BASE,
     id: "b-micro-0164",
@@ -1183,7 +1185,7 @@ const items = [
     diff: 2,
     concept: "sterility-endpoint",
     sec: "micro-sterility",
-    checked: R1 },
+    checked: QB05C },
 
   { ...BASE,
     id: "b-micro-0159",

@@ -8,6 +8,10 @@ const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-0
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/oms-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r3)', round: 3 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const R1x1 = {"on":"2026-12-16","by":"claude checker x1, stage 4 (verify/oms-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-16","by":"claude checker x2, stage 4 (verify/oms-r1)","round":1};
 const R2 = {"on":"2026-12-16","by":"claude checker x2, stage 4b (verify/oms-r2)","round":2};
@@ -46,7 +50,7 @@ const items = [
     id: "b-oms-0102",
     case: "c-oms-0001",
     phase: "plan",
-    checked: R1x2,
+    checked: QB05C,
     stem: "Given the root and canal findings on his panoramic radiograph, what is the best next imaging step before surgery on tooth 17 is planned?",
     choices: ["Repeat the panoramic radiograph in 6 months to see whether the signs change","A periapical radiograph of tooth 17 to confirm the two panoramic signs","No further imaging; the two signs already confirm root contact with the canal","A cone-beam CT to show the canal's position against the roots in three planes"],
     answer: 3,
@@ -68,7 +72,7 @@ const items = [
     id: "b-oms-0103",
     case: "c-oms-0001",
     phase: "plan",
-    checked: R1x2,
+    checked: QB05B,
     stem: "Further imaging confirms his roots lie in direct contact with the canal; tooth 17 is not mobile and has no acute infection. Which procedure does AAOMS say to consider to remove the source of his pericoronitis while limiting the risk to the inferior alveolar nerve?",
     choices: ["Coronectomy of tooth 17","Surgical removal with lingual flap retraction","Operculectomy over tooth 17","Surgical removal with the crown and roots sectioned"],
     answer: 0,
@@ -89,7 +93,7 @@ const items = [
     id: "b-oms-0104",
     case: "c-oms-0001",
     phase: "fu",
-    checked: R1x2,
+    checked: QB05C,
     stem: "No nerve injury was seen during the surgery. One week later he reports that his left lower lip and chin have been numb ever since. What is the best next step?",
     choices: ["Arrange microsurgical repair now, before the nerve can scar","Reassure him, and test sensation if it lasts 3 months","Test and record sensation now, and follow it over the next weeks","Follow his own reports, and test sensation if they worsen"],
     answer: 2,
@@ -151,7 +155,7 @@ const items = [
     id: "b-oms-0107",
     case: "c-oms-0002",
     phase: "fu",
-    checked: R1x2,
+    checked: QB05C,
     stem: "That evening he calls: the socket of tooth 30 has started to ooze and his saliva is tinged with blood. So far he has done nothing for it. Following SDCEP guidance, what should he be told to do first?",
     choices: ["Rinse vigorously with warm salt water until the oozing stops","Lie flat and hold an ice pack on his cheek for about an hour","Bite firmly on a rolled, moistened gauze over the socket for 20 minutes","Go to the emergency department now to have the socket packed"],
     answer: 2,
@@ -333,7 +337,7 @@ const items = [
     id: "b-oms-0116",
     case: "c-oms-0005",
     phase: "tx",
-    checked: R1x2,
+    checked: QB05D,
     stem: "After her socket is treated, she asks for an antibiotic to be safe. Which is the best response?",
     choices: ["Amoxicillin for 5 days, because bone is exposed in the socket","Metronidazole for 5 days, because the socket has a foul odor","Amoxicillin to start only if the pain lasts 2 more days","No antibiotic, because she shows no signs of infection"],
     answer: 3,
@@ -354,7 +358,7 @@ const items = [
     id: "b-oms-0117",
     case: "c-oms-0005",
     phase: "prev",
-    checked: R1x2,
+    checked: QB05D,
     stem: "Tooth 17 is to come out next month. Which measure did a Cochrane review find probably lowers her risk of the same complication at that socket?",
     choices: ["Warm saltwater rinses before surgery and from 24 hours after","Hydrogen peroxide rinses before surgery and from 24 hours after","Chlorhexidine rinses before surgery and from 24 hours after","Ice packs on the cheek before surgery and for 24 hours after"],
     answer: 2,
@@ -711,7 +715,7 @@ const items = [
   { ...BASE,
     id: "b-oms-0135",
     phase: "tx",
-    checked: R2,
+    checked: QB05B,
     pbox: {"patient":"Female, 46 years old","cc":"\"Water came out of my nose when I rinsed.\" (since the extraction today)","hx":["Hypertension; amlodipine 5 mg daily","Tooth 3 extracted today for nonrestorable caries","No known drug allergies"],"findings":["BP 128/78 mmHg; temperature 98.4 °F (36.9 °C)","Blood bubbles at the socket on a gentle nose-blowing test","On examination: a communication about 1.5 mm across at the socket floor; gingival margins intact","Panoramic radiograph: no root or fragment in the sinus","No nasal discharge or sinus tenderness"]},
     stem: "What is the best management of the communication at the tooth 3 socket?",
     choices: ["Close it with a buccal advancement flap within 24 hours","Start an antibiotic, and close the socket in two weeks","Protect the clot, have her avoid nose blowing, and recheck","Open a lateral antrostomy to explore the sinus floor"],
@@ -854,7 +858,7 @@ const items = [
     id: "b-oms-0142",
     phase: "plan",
     fmt: "except",
-    checked: R2,
+    checked: QB05D,
     stem: "Each of the following is an indication to remove a torus EXCEPT one. Which is the EXCEPTION?",
     choices: ["A palatal torus with mucosa that ulcerates repeatedly","A mandibular torus that keeps a complete denture from seating","A large mandibular torus found at a dentate patient's routine exam","A lobulated palatal torus with deep undercuts in an edentulous patient"],
     answer: 2,
@@ -1051,7 +1055,7 @@ const items = [
    concept: 'nerve-injury-followup',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: SECOND2
+   checked: QB05A
  },
  {
    id: 'b-oms-0154',
@@ -1140,7 +1144,7 @@ const items = [
    concept: 'post-extraction-bleeding-first-step',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: SECOND1
+   checked: QB05B
  },
  {
    id: 'b-oms-0156',
@@ -1396,7 +1400,7 @@ const items = [
    concept: 'trauma-primary-survey',
    sec: 'oms-trauma',
    added: '2026-12-27',
-   checked: SECOND3
+   checked: QB05D
  },
  {
    id: 'b-oms-0164',

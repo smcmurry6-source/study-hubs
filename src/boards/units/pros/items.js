@@ -16,6 +16,9 @@ const R3 = {"on":"2026-12-15","by":"claude checker x2, stage 4b (verify/pros-r3)
 const R5 = { on: '2026-12-16', by: 'verify', round: 5 };
 const R6 = { on: '2026-12-16', by: 'verify', round: 6 };
 const R8 = { on: '2026-12-18', by: 'verify', round: 8 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const BASE = {
   lec: 'pros', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -331,7 +334,7 @@ const items = [
     id: "b-pros-0116",
     case: "c-pros-0004",
     phase: "plan",
-    checked: R2,
+    checked: QB05D,
     stem: "He asks how a single implant crown compares with a conventional three-unit bridge for tooth 30. Which answer fits systematic reviews of 5-year survival and what each option does to teeth 29 and 31?",
     choices: ["High survival for the implant but not the bridge; the bridge costs teeth 29 and 31 sound structure","High survival for the implant but not the bridge; the bridge protects teeth 29 and 31 with crowns","High survival for both; the bridge costs teeth 29 and 31 sound structure","High survival for both; the bridge protects teeth 29 and 31 with crowns"],
     answer: 2,
@@ -392,7 +395,7 @@ const items = [
     id: "b-pros-0119",
     case: "c-pros-0004",
     phase: "plan",
-    checked: R2,
+    checked: QB05C,
     stem: "Which statement about his smoking and his diabetes fits the pooled meta-analysis data on implant failure?",
     choices: ["Smoking raises implant failure; pooled results on diabetes disagree","Diabetes raises implant failure; pooled results on smoking disagree","Smoking and diabetes each raise implant failure consistently","Neither smoking nor diabetes raises implant failure significantly"],
     answer: 0,
@@ -411,7 +414,7 @@ const items = [
     id: "b-pros-0120",
     case: "c-pros-0004",
     phase: "tx",
-    checked: R2,
+    checked: QB05C,
     stem: "At the implant, the crown's margin will sit 3 mm below the mucosa. Which retention design and reason fit best?",
     choices: ["Screw-retained, for retrievability and no residual cement","Cement-retained, for better esthetics without an occlusal access hole","Screw-retained, for a crown that is less likely to work loose","Cement-retained with provisional cement, so the crown can be removed"],
     answer: 0,
@@ -1248,7 +1251,7 @@ const items = [
   { ...BASE,
     id: "b-pros-0162",
     phase: "tx",
-    checked: R1x1,
+    checked: QB05D,
     stem: "The mesial and distal walls of a crown preparation on tooth 30 each taper 12 degrees from the path of placement. The recommended total occlusal convergence is 10 to 20 degrees. Which describes this preparation?",
     choices: ["Converges 24 degrees: above the range, with less retention","Converges 12 degrees: within the range, with adequate retention","Converges 24 degrees: above the range, with more retention","Converges 6 degrees: below the range, with a risk of undercuts"],
     answer: 0,
@@ -1832,7 +1835,7 @@ const items = [
    concept: 'implant-failure-risk-factors',
    sec: 'pros-implants',
    added: '2026-12-26',
-   checked: SECOND2
+   checked: QB05B
  },
  {
    id: 'b-pros-0194',

@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · The audit's leftovers closed (QB-05)
+
+61 questions reworded, 13 facts corrected and 461 tags changed on a second reader's word. No key was wrong. Two implant questions rejected diabetes
+as a risk, and a 2022 meta-analysis disagrees, so both changed. `node tools/boards/guess-rate.mjs` shows how often guessing works in
+each unit. The topic map lost one row it couldn't source (1,803). [Report](bank/reports/QB-05.md).
+
 ### 2026-12-30 · The topic map (QB-04)
 
 `src/boards/topics.json` lists 1,804 decisions a general dentist makes, with every published question on one and 674 not tested yet.

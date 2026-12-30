@@ -4,6 +4,10 @@ const BASE = { lec: 'peds', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added:
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/peds-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/peds-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/peds-second-r3)', round: 3 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
+const QB05E = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r5, r5b)', round: 5 };
 
 const items = [
   { ...BASE,
@@ -133,10 +137,10 @@ const items = [
     case: "c-peds-0002",
     phase: "tx",
     stem: "During a cleaning at a later visit, he gives the agreed stop signal and says “Hurts” while sitting still. Which response follows AAPD guidance?",
-    choices: ["Pause, and tell him that he is feeling pressure, not pain","Pause, and ask his father whether he is really in pain","Finish the last few seconds, then ask where it hurts","Pause, acknowledge the pain and ask where it hurts"],
+    choices: ["Pause, acknowledge him, and explain that the feeling is pressure","Pause, acknowledge him, and ask his father to judge the pain","Pause, acknowledge him, and use distraction to finish the step","Pause, acknowledge him, and ask where it hurts before going on"],
     answer: 3,
-    ex: "He has used the agreed signal and reported pain, so treatment pauses at once and his report is taken seriously. Sitting still does not rule out pain. Calling it pressure is tempting because it can sound reassuring, but it contradicts what he just said.",
-    why: ["Pausing is right, but this overrides his own report. A child’s description of his pain is a critical part of assessing it.","Pausing is right, but he can report his own pain. Asking his father first passes over what he just said.","Asking where it hurts is right, but finishing the step breaks the promise behind the stop signal.","Correct. Stop promptly, let him know he was heard and assess the pain before going on."],
+    ex: "He has used the agreed signal and reported pain, so treatment pauses at once and his report is taken seriously. Sitting still does not rule out pain. Going straight to distraction is tempting because he is calm, but the pain he reported has to be assessed before treatment goes on.",
+    why: ["Pausing is right, but this overrides his own report. A child’s description of his pain is a critical part of assessing it.","Pausing is right, but he can report his own pain. Asking his father first passes over what he just said.","Distraction is a recognized technique, but using it to finish skips over the pain he just reported. The pain is assessed first.","Correct. Stop promptly, let him know he was heard and assess the pain before going on."],
     cue: "Honor the signal even when the child stays still.",
     refs: ["BEH-14", "BEH-18"],
     cc: "CC19",
@@ -146,13 +150,13 @@ const items = [
     concept: "pause-and-listen",
     sec: "peds-behavior",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
+    checked: QB05E
   },
   { ...BASE,
     id: "b-peds-0108",
     case: "c-peds-0002",
     phase: "prev",
-    stem: "If preventive care proceeds today, which option best fits ADA/AAPD guidance for tooth 30?",
+    stem: "At a later visit he accepts suction and sits comfortably, but the groove of tooth 30 still cannot be kept dry. Which preventive option best fits ADA/AAPD guidance?",
     choices: ["Apply fluoride varnish alone", "Place a glass ionomer sealant", "Place a resin-based sealant", "Monitor until a noncavitated lesion appears"],
     answer: 1,
     ex: "A sound molar groove in a child qualifies for sealing. The overlapping gingiva makes it hard to keep the groove dry, favoring a more hydrophilic material such as glass ionomer. Conventional resin may offer better retention when a dry field is achievable.",
@@ -166,7 +170,7 @@ const items = [
     concept: "sealant-selection",
     sec: "peds-prevention",
     hy: "Integrate lesion integrity and the ability to keep the surface dry.",
-    checked: {"on": "2026-12-15", "by": "verify", "round": 2}
+    checked: QB05E
   },
   { ...BASE,
     id: "b-peds-0109",
@@ -427,7 +431,7 @@ const items = [
     concept: "proxy-permission",
     sec: "peds-adolescents",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+    checked: QB05B
   },
   { ...BASE,
     id: "b-peds-0122",
@@ -489,7 +493,7 @@ const items = [
     concept: "teen-motivation",
     sec: "peds-adolescents",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+    checked: QB05A
   },
   { ...BASE,
     id: "b-peds-0125",
@@ -711,7 +715,7 @@ const items = [
     concept: "changed-treatment",
     sec: "peds-pulp",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+    checked: QB05D
   },
   { ...BASE,
     id: "b-peds-0136",
@@ -892,7 +896,7 @@ const items = [
     concept: "dentition-stage",
     sec: "peds-space",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+    checked: QB05A
   },
   { ...BASE,
     id: "b-peds-0145",

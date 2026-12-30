@@ -1,0 +1,108 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The item can be answered by matching text, with no knowledge of pain history. The box answers all three distractors almost word for word: B in the chief complaint ('aches more when I chew'), C in 'No analgesic use' and D in 'No ... numbness'. A is the only option left, so the student never has to know that spread is a core part of a pain history.",
+    "suggestion": "Use at least two distractors that the record also leaves unanswered but that add less to a pain history, and ask 'Which question adds the most to her pain history?' Or remove one or two of the answers from the box (for example analgesic use) and make the stem ask for the core feature still missing."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks 'which left-sided structures are ... sources', but the key is one structure ('Masseter alone').",
+    "suggestion": "Write 'which left-sided structure or structures'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line A says only what pulp chamber size fails to show. It does not say that the other half of the option, root development, is right, as line C does for bone coverage.",
+    "suggestion": "Write 'Root development is right, but pulp chamber size does not show how much bone covers the tooth.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'No shortage elsewhere' leaves open whether there is spare space elsewhere in the arch that could offset the 2 mm. Why line A mentions 'adequate space elsewhere' but does not settle this.",
+    "suggestion": "Write 'with no shortage or excess elsewhere in the arch'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Two later stems in the set give this answer to a student who can go back: R07 mentions choosing a space maintainer, and R08 opens 'After the lost space is regained, a band-and-loop space maintainer is cemented'.",
+    "suggestion": "Make sure the set does not let a student change an earlier answer, or accept this as normal case progression."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The word 'arch' in the appliance's name hints at a bilateral design, which weakens A and B.",
+    "suggestion": "Acceptable for a level 1 recall item; no change required."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A band-and-loop on tooth 19 needs a tooth at the front of the space for the loop to rest on. The box lists tooth 30 and the primary canines but never says whether tooth L or tooth 21 is present.",
+    "suggestion": "Add 'tooth 21 has erupted' (or 'tooth L is present') to the findings."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line B gives tracheotomy as the example of a surgical airway. In an adult emergency the usual surgical airway is a cricothyrotomy; tracheotomy is generally the slower, more controlled procedure.",
+    "suggestion": "Write 'a surgical airway, usually a cricothyrotomy in an emergency', or drop the example."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is blank ('-').",
+    "suggestion": "Set it to tx, or confirm that blank is intended."
+   }
+  ]
+ }
+]

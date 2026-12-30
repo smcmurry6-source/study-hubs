@@ -9,6 +9,7 @@ const OV = { inbde: 'DoD2018/CG2026' }, ADDED = '2026-12-05';
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pharm-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pharm-second-r3)', round: 3 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const base = { lec: 'pharm', type: 'mcq', ov: OV, fk: 'FK8', added: ADDED, checked: null };
 const HY = {
   cyp3a: 'CYP3A inhibitors can raise the levels of several medicines used in dentistry and medical care.',
@@ -145,7 +146,7 @@ const items = [
   fk: "FK6",
   refs: ['PG-1', 'PG-5', 'IE-2', 'IE-4'], cc: "CC18", cc2: ['CC8'], cog: 2, diff: 1,
   concept: 'dental-care-and-medicine-safety-in-pregnancy', sec: 'pharm-pregnancy', phase: 'plan',
-  checked: { on: CHECKED_ON, by: BY2, round: 1 } },
+  checked: QB05B },
 
 // ======================================================================================= case c-pharm-0003
 { ...base, id: 'b-pharm-0109', case: 'c-pharm-0003',

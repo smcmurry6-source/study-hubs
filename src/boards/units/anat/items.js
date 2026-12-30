@@ -6,6 +6,8 @@ const ADDED = '2026-12-16';
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/anat-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anat-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anat-second-r3)', round: 3 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const R1x1 = {"on":"2026-12-17","by":"checker x1, stage 4 (verify/anat-r1; not high-risk)","round":1};
 const R1x2 = {"on":"2026-12-17","by":"checker x2, stage 4 (verify/anat-r1)","round":1};
 const R2 = {"on":"2026-12-17","by":"checker x2, stage 4b (verify/anat-r2)","round":2};
@@ -410,7 +412,7 @@ const items = [
     concept: "lingual-nerve-floor-course",
     sec: "anat-cn-v-vii",
     hy: "Highest-risk surgical nerve in dentistry: hugs the mandibular third-molar lingual plate and crest, then loops lateral, inferior, and medial around Wharton's duct in the oral floor.",
-    checked: R1x2
+    checked: QB05D
   },
   { ...BASE,
     id: "b-anat-0120",
@@ -2683,7 +2685,7 @@ const items = [
    concept: 'dentin-types-and-hybrid-layer',
    sec: 'anat-tooth-dev-hist',
    added: '2026-12-27',
-   checked: SECOND1
+   checked: QB05C
  },
  {
    id: 'b-anat-0195',

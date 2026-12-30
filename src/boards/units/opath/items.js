@@ -5,6 +5,8 @@ const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-0
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/opath-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/opath-second-r3)', round: 3 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
 
 const items = [
   { ...BASE,
@@ -1354,7 +1356,7 @@ const items = [
     diff: 1,
     concept: "visual-tactile-exam",
     sec: "opath-cancer",
-    checked: {"on":"2026-12-22","by":"verify","round":1} },
+    checked: QB05A },
   { ...BASE,
     id: "b-opath-0174",
     phase: "dx",
@@ -1538,7 +1540,7 @@ const items = [
     diff: 1,
     concept: "salivary-malignancy-signs",
     sec: "opath-salivary",
-    checked: {"on":"2026-12-22","by":"verify","round":1} },
+    checked: QB05C },
   { ...BASE,
     id: "b-opath-0184",
     phase: "plan",
@@ -2330,7 +2332,7 @@ const items = [
    concept: 'sjogren-dry-mouth-care',
    sec: 'opath-salivary',
    added: '2026-12-27',
-   checked: SECOND2
+   checked: QB05A
  },
  {
    id: 'b-opath-0205',

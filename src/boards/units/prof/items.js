@@ -16,6 +16,9 @@ const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/prof-r1; 
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/prof-r1)', round: 1 };
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/prof-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/prof-r3)', round: 3 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
 const BASE = {
   lec: 'prof', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -648,7 +651,7 @@ const items = [
   { ...BASE,
     id: "b-prof-0132",
     phase: "prof",
-    checked: R2,
+    checked: QB05C,
     stem: "A father signs a consent form for his son’s crown at the front desk. The dentist plans to explain the crown to the father later that morning, before treatment. Under AAPD guidance, what is the status of the father’s consent right now?",
     choices: ["Given, because he signed before treatment began","Not yet given, because the discussion has not taken place","Given, provided the form lists the risks of a crown","Not yet given, because the dentist has not signed the form"],
     answer: 1,
@@ -1298,7 +1301,7 @@ const items = [
   { ...BASE,
     id: "b-prof-0167",
     phase: "prof",
-    checked: R1x1,
+    checked: QB05A,
     stem: "A dentist examines a patient, plans the treatment and authorizes a hygienist to scale the teeth next Tuesday, when the dentist will be away from the office. State law allows this. Which level of supervision is it?",
     choices: ["Direct","General","Indirect","Personal"],
     answer: 1,
@@ -2003,7 +2006,7 @@ const items = [
    concept: 'access-request-deadline',
    sec: 'prof-privacy',
    added: '2026-12-27',
-   checked: SECOND2
+   checked: QB05B
  },
  {
    id: 'b-prof-0191',

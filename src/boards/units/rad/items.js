@@ -10,6 +10,8 @@ const R2 = { on: '2026-12-20', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-20', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-20', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-20', by: 'verify', round: 5 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 
 const items = [
   { ...BASE,
@@ -107,7 +109,7 @@ const items = [
     diff: 2,
     concept: "root-displacement",
     sec: "rad-reading",
-    checked: R3 },
+    checked: QB05D },
 
   { ...BASE,
     id: "b-rad-0106",
@@ -166,7 +168,7 @@ const items = [
     diff: 3,
     concept: "additional-view",
     sec: "rad-cbct",
-    checked: R4 },
+    checked: QB05B },
 
   { ...BASE,
     id: "b-rad-0109",
@@ -707,7 +709,7 @@ const items = [
     concept: "limit-beam",
     sec: "rad-selection",
     hy: "Distinguish field size from exposure time.",
-    checked: R1 },
+    checked: QB05D },
 
   { ...BASE,
     id: "b-rad-0137",
@@ -1167,7 +1169,7 @@ const items = [
     concept: "pregnancy-role",
     sec: "rad-safety",
     hy: "Separate patient advice from staff protection.",
-    checked: R2 },
+    checked: QB05B },
  {
    id: 'b-rad-0167',
    lec: "rad",

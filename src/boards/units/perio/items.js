@@ -18,6 +18,8 @@ const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/perio-r1)
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/perio-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker, stage 4b (verify/perio-r3)', round: 3 };
 const R4 = { on: CHECKED_ON, by: 'claude checker, stage 4b (verify/perio-r4)', round: 4 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 
 const HY = {
   gingivitis: 'Health, gingivitis and extent use related but distinct bleeding thresholds.',
@@ -298,7 +300,7 @@ const items = [
     refs: ['RAD-1'], cc: 'CC22', fk: "FK3", cog: 2, diff: 2,
     concept: 'periodontal-radiograph-selection', sec: 'perio-radiographs', hy: HY.radSelect },
 
-  { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: R4,
+  { ...BASE, id: 'b-perio-0122', case: 'c-perio-0006', phase: 'dx', checked: QB05D,
     stem: "She asks whether tooth 3 is \"a lost cause\" because of its furcation. Which statement about the prognosis of the tooth is best supported?",
     choices: ["The Class II furcation outweighs the rest and favors extraction","The tooth's findings count; her smoking counts only for her periodontitis grade","The tooth's findings and her smoking count, as they stood at diagnosis","The tooth's findings and her smoking count, as they stand at each review"],
     answer: 3,
@@ -1723,7 +1725,7 @@ const items = [
       cc2: [ 'CC36' ],
       hy: 'Reevaluation determines whether residual pockets need step 3 or supportive care.' },
 
-  { ...BASE, added: '2026-12-21', checked: { on: '2026-12-21', by: 'verify', round: 1 }, id: 'b-perio-0184',
+  { ...BASE, added: '2026-12-21', checked: QB05A, id: 'b-perio-0184',
       phase: 'plan',
       pbox:
        { patient: 'Female, 52 years old',
@@ -2020,7 +2022,7 @@ const items = [
    sec: "perio-peri-implant",
    phase: "fu",
    added: "2026-12-26",
-   checked: QB03R7
+   checked: QB05A
  },
  {
    id: 'b-perio-0193',
@@ -2321,7 +2323,7 @@ const cases = [
         'Implant 30: no bleeding or suppuration; probing depth 4 mm, unchanged; bone level unchanged from baseline',
         'Tooth 3: probing depth 5 mm, CAL 6 mm, Class II furcation involvement on the buccal',
         'Other teeth: probing depths 2-4 mm; bleeding on probing at 8% of sites'] },
-    stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: R4 },
+    stim: [], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: QB05D },
 
   { id: 'c-perio-0007', units: ['perio'],
     box: { patient: 'Male, 55 years old', cc: '"I\'m here for my regular gum maintenance visit." (scheduled visit)',

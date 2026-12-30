@@ -11,6 +11,8 @@ const R2 = { on: '2026-12-18', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-18', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-18', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-18', by: 'verify', round: 5 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 
 const items = [
   { ...BASE,
@@ -354,7 +356,7 @@ const items = [
     diff: 2,
     concept: "alveolar-exchange",
     sec: "physio-flow",
-    checked: R1 },
+    checked: QB05D },
 
   { ...BASE,
     id: "b-physio-0118",
@@ -509,7 +511,7 @@ const items = [
     diff: 2,
     concept: "tubular-transport",
     sec: "physio-handling",
-    checked: R1 },
+    checked: QB05A },
 
   { ...BASE,
     id: "b-physio-0126",

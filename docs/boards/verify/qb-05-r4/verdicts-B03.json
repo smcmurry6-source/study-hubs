@@ -1,0 +1,128 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "CVO-6 defines tidal volume and anatomical dead space, but it does not give the alveolar ventilation relation ((tidal volume - dead space) x rate) that the key and the worked numbers use. The physiology is correct.",
+    "suggestion": "Add or cite a fact record that states alveolar ventilation = (tidal volume - dead space) x rate."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says 'Mother consented to pulp therapy and a crown' without saying how, so a reader cannot tell whether the practice already uses written consent. The key does not depend on it.",
+    "suggestion": "Write 'Mother signed consent for pulp therapy and a crown on tooth S'; this also makes option C a fairer distractor."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the 3 mm loss is 'beyond initial remodeling' but never says why, so option D is dismissed only on bleeding and depth.",
+    "suggestion": "Add that early remodeling is small and happens soon after placement and loading, so 3 mm of further loss measured from the crown-placement baseline 3 years later is not remodeling."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem says 'the ADA/FDA radiograph selection guide' with no year, while the fact record is explicitly tied to the 2012 edition. If newer ADA imaging recommendations are in circulation, the undated name is ambiguous.",
+    "suggestion": "Name the edition in the stem or explanation: 'the 2012 ADA/FDA guide'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Fixed' and '3-year schedule' make B stand out as the only rigid, non-individualized option; the other three all name a purpose or site.",
+    "suggestion": "Give one consistent option a neutral time element, or drop 'fixed' from B ('A full-mouth series every 3 years at recall')."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The patient smokes 3 cigarettes a day, while one supporting source uses heavy smoking as its predictor. The explanation does not say that the effect at this level is likely smaller.",
+    "suggestion": "Optional: add 'even light smoking is worth weighing, and heavier smoking counts more'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box says 'Comfortable with a familiar assistant' and only the key mentions the assistant ('Keep his assistant'), so matching words finds the answer.",
+    "suggestion": "Put the assistant in one distractor too, for example A: 'Do one long desensitization visit with his assistant and all the equipment'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem's first sentence ('The team uses short phrases with him') does no work for any option.",
+    "suggestion": "Delete it or replace it with a relevant fact."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the 'show' step, but none of the three BEH-13 quotes contains it; they cover tell, do and the objective. The claim text does cover it.",
+    "suggestion": "Add the verbatim AAPD phrase describing the demonstrations (show) to BEH-13."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "With an agreed stop signal and the word 'Hurts' in the stem, 'acknowledge the pain and ask where it hurts' is easy to pick; difficulty 2 looks high.",
+    "suggestion": "Tag difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box says his last exam stopped at suction, and R06 teaches that he needs several visits to get used to it. The stem only says 'If preventive care proceeds today', so nothing shows he can sit for a sealant. Option C (varnish alone, quick and needing no suction) is then a defensible interim choice, and the sealant-over-varnish recommendation is conditional with low-quality evidence.",
+    "suggestion": "State cooperation in the stem: 'At a later visit he accepts suction and sits comfortably for care, but the groove of tooth 30 still cannot be kept dry. Which preventive option best fits ADA/AAPD guidance?'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says the guideline 'conditionally favors sealing' but does not say varnish is a reasonable interim step when a sealant cannot be placed.",
+    "suggestion": "Add 'varnish can be used in the meantime if he cannot accept a sealant'."
+   }
+  ]
+ }
+]

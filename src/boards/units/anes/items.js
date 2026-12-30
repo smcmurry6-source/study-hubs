@@ -14,6 +14,7 @@ const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/anes-r1)'
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r3)', round: 3 };
 const R5 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r5)', round: 5 };
+const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const BASE = {
   lec: 'anes', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -1054,7 +1055,7 @@ const items = [
    concept: 'psa-msa-first-molar',
    sec: 'anes-techniques',
    added: '2026-12-26',
-   checked: SECOND3
+   checked: QB05D
  },
  {
    id: 'b-anes-0150',

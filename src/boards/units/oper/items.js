@@ -19,6 +19,7 @@ const R4 = {"on":"2026-12-13","by":"claude checker x2, stage 4b (verify/oper-r4)
 
 const R6 = { on: "2026-12-16", by: "verify", round: 6 };
 const R7 = { on: "2026-12-16", by: "verify", round: 7 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 
 const BASE = {
   lec: 'oper', type: 'mcq',
@@ -883,7 +884,7 @@ const items = [
   { ...BASE,
     id: "b-oper-0143",
     phase: "tx",
-    checked: R1x1,
+    checked: QB05B,
     stem: "Saliva wets the etched enamel margin and dentin of a Class V preparation on tooth 12 before the adhesive goes on. In laboratory studies, what does this do to the bond strength of the composite?",
     choices: ["Lowers it at the enamel but not the dentin, as dentin bonds best moist","Lowers it at the dentin but not the enamel, as enamel has no collagen","Changes it at neither one, as the adhesive displaces the saliva","Lowers it at both of them, as saliva interferes with each bond"],
     answer: 3,

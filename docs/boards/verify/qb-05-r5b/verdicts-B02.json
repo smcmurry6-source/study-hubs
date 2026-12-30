@@ -1,0 +1,55 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('one long visit with all the equipment') and B ('every visit') are extreme, while C repeats the box's familiar assistant, so test-taking sense alone favors C.",
+    "suggestion": "Soften A, e.g. 'Introduce suction and the handpiece together at one visit'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited facts do not mention nitrous oxide, so D's why line rests only on its absence from the desensitization guidance.",
+    "suggestion": "Cite a nitrous oxide behavior-guidance fact, or keep the why line to 'it does not prepare him for the sound step by step'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'The team uses short phrases with him' has no bearing on the question and is not used in the explanation.",
+    "suggestion": "Delete the sentence."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The claim in BEH-13 covers the 'show' step (visual, auditory, olfactory and tactile), but the printed quotes cover only 'tell' and 'do'. The key depends on 'show'.",
+    "suggestion": "Add the verbatim AAPD quote for the demonstration step to BEH-13."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Cannot be kept dry' is stronger than the guideline's 'dry isolation is difficult' and the box's wording. Glass ionomer tolerates some moisture but still needs reasonable control.",
+    "suggestion": "Change to 'but the groove of tooth 30 is still difficult to keep dry'."
+   }
+  ]
+ }
+]

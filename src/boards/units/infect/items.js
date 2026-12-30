@@ -13,6 +13,7 @@ const R1x1 = { on: CHECKED_ON, by: 'claude checker x1, stage 4 (verify/infect-r1
 const R1x2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4 (verify/infect-r1)', round: 1 };
 const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/infect-r2)', round: 2 };
 const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/infect-r3)', round: 3 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const BASE = {
   lec: 'infect', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -234,7 +235,7 @@ const items = [
   { ...BASE,
     id: "b-infect-0112",
     phase: "prev",
-    checked: R1x1,
+    checked: QB05B,
     stem: "After a routine exam, a dentist takes off her gloves and finds a smear of the patient's blood on the intact skin of her wrist. Which is the appropriate next step?",
     choices: ["Use an alcohol-based hand rub until her hands are dry","Wash with soap and water, either plain or antimicrobial","Wipe off the blood, then use an alcohol-based hand rub","Wash with antimicrobial soap, as plain soap is not enough"],
     answer: 1,

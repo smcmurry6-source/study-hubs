@@ -9,6 +9,7 @@ const R2 = { on: '2026-12-19', by: 'verify', round: 2 };
 const R3 = { on: '2026-12-19', by: 'verify', round: 3 };
 const R4 = { on: '2026-12-19', by: 'verify', round: 4 };
 const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
+const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
 
 const items = [
   { ...BASE,
@@ -287,7 +288,7 @@ const items = [
     diff: 2,
     concept: "oxidative-injury",
     sec: "gpath-injury",
-    checked: R4 },
+    checked: QB05A },
 
   { ...BASE,
     id: "b-gpath-0115",

@@ -14,6 +14,8 @@ const R2 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r2)',
 const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r3)', round: 3 };
 const R4 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r4)', round: 4 };
 const R5 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/endo-r5)', round: 5 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
 const BASE = {
   lec: 'endo', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -1654,7 +1656,7 @@ const items = [
    sec: 'endo-biology',
    phase: 'dx',
    added: '2026-12-26',
-   checked: SECOND2
+   checked: QB05B
  },
  {
    id: 'b-endo-0188',
@@ -2140,7 +2142,7 @@ const items = [
    sec: 'endo-outcomes',
    phase: 'fu',
    added: '2026-12-26',
-   checked: SECOND3
+   checked: QB05C
  },
  {
    id: 'b-endo-0199',

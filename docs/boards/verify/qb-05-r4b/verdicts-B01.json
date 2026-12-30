@@ -1,0 +1,132 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B is half right: at tooth 32 the nerve often is on the lingual plate, so a student can feel B also explains the risk. It is wrong only for the 'as far forward as the first molar' part. The why line does say so, so the key holds.",
+        "suggestion": "Optional: have B's why line say outright that the nerve can touch the plate at the third molar but does not follow it to the first molar."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Both results' and 'Neither result' work much like all/none of the above, though here they complete a logical two-by-two set.",
+        "suggestion": "Acceptable; if edited, name the values in each option (for example 'Platelets only, at 82,000/mm³')."
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The item tests recall of cutoffs from an archived guide. It labels the guide as archived and says other sources differ, so it does not present them as current, but the value is mostly recall.",
+        "suggestion": "Keep the 'archived' label in the stem, explanation and cue."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option D and the explanation say 'within his total daily limit' but never say what the limit is or who sets it for a patient on chemotherapy with CKD.",
+        "suggestion": "Add to the explanation that the daily maximum comes from the label or his medical team and counts every acetaminophen-containing product."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A never says the torus causes no symptoms; the student infers it from 'found at a routine exam'. The why line relies on that inference.",
+        "suggestion": "Optional: 'A large, symptom-free mandibular torus found at a dentate patient's routine exam'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "This stand-alone item is printed under the chemotherapy case-set box, although its options describe other patients.",
+        "suggestion": "Confirm it is not shown with that patient box."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "No cited fact addresses surgical closure, so the why line for A rests on the condition being self-limiting and managed locally. That is sound teaching but not directly sourced. 'Lasting about 5 days' is one study's average (range 1 to 9 days).",
+        "suggestion": "Say 'about 5 days on average' in A's why line, as R08 does."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The keyed dressing is described without saying it is reviewed and removed or replaced; the explanation only says 'reviewed and repeated as needed'.",
+        "suggestion": "Optional: add that the dressing is changed or removed at review."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three options prescribe an antibiotic and only B declines, and the stem's 'to be safe' hints that the request is unnecessary.",
+        "suggestion": "Optional: change the stem to 'she asks for an antibiotic'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why line A offer 0.2% chlorhexidine gel in the socket without the caution in DSO-5 (cited in this set) that chlorhexidine placed in the socket has been linked to two fatal hypersensitivity reactions.",
+        "suggestion": "Drop the gel from the teaching text, or add 'ask about chlorhexidine allergy; rare fatal reactions have followed use in the socket'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Which measure did a Cochrane review find probably lowers her risk' is hard to parse, and the review did not study her.",
+        "suggestion": "'According to a 2022 Cochrane review, which measure probably lowers the risk of the same complication at that socket?'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Assume all three superior alveolar nerves are present' is needed for accuracy, but it points toward the middle superior alveolar nerve.",
+        "suggestion": "Acceptable, since the key depends on it; no change needed."
+      }
+    ]
+  }
+]

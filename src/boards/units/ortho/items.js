@@ -6,6 +6,10 @@ const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-0
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/ortho-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/ortho-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/ortho-second-r3)', round: 3 };
+const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
+const QB05C = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r3, r3b)', round: 3 };
+const QB05E = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r5, r5b)', round: 5 };
+const QB05F = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r6, r6b)', round: 6 };
 const R1x1 = {"on": "2026-12-15", "by": "Codex checker x1, stage 4 (verify/ortho-r1)", "round": 1};
 const R2x2 = {"on": "2026-12-15", "by": "Codex checker x2, stage 4b (verify/ortho-r2)", "round": 2};
 const R3x2 = {"on": "2026-12-15", "by": "Codex checker x2, stage 4b (verify/ortho-r3)", "round": 3};
@@ -204,7 +208,7 @@ const items = [
     diff: 1,
     concept: "maintainer-design",
     sec: "ortho-space",
-    checked: R1x1 },
+    checked: QB05B },
 
   { ...BASE,
     id: "b-ortho-0111",
@@ -223,7 +227,7 @@ const items = [
     diff: 2,
     concept: "appliance-recall",
     sec: "ortho-space",
-    checked: R1x1 },
+    checked: QB05E },
 
   { ...BASE,
     id: "b-ortho-0112",
@@ -307,11 +311,11 @@ const items = [
     id: "b-ortho-0116",
     case: "c-ortho-0005",
     phase: "dx",
-    stem: "Which question would fill a gap in her pain history?",
-    choices: ["“Does chewing make the ache worse?”","“Does the ache spread anywhere?”","“Have you had any numbness with it?”","“Have you taken anything for the ache?”"],
+    stem: "Which question adds a core part of a pain history that her record lacks?",
+    choices: ["“How long has your cheek been aching?”","“Does the ache spread anywhere?”","“Does anyone in your family have a clicking jaw?”","“What makes the ache worse?”"],
     answer: 1,
-    ex: "A pain history covers where the pain is, when it occurs, what changes it and whether it spreads. Her record already gives the left cheek, three weeks and chewing, and it rules out numbness and pain relievers. It does not say whether the ache travels. The tempting choice is chewing, which matters, but she has already said so.",
-    why: ["A trigger is a core detail, but the record already says that chewing makes it worse.","Correct. Whether pain spreads is a core part of the history, and nothing in the record says whether hers does.","Worth asking, but the record already says she has no numbness.","Worth asking, but the record already says she has used no pain reliever."],
+    ex: "A pain history covers where the pain is, when it occurs, what changes it and whether it spreads. Her record already gives the left cheek, three weeks and chewing. It does not say whether the ache travels. Asking again about time or triggers repeats what is known, and a relative’s jaw does not describe her pain.",
+    why: ["How long is a core part of the history, but her record already says 3 weeks.","Correct. Whether pain spreads is a core part of the history, and nothing in the record says whether hers does.","Her record lacks this too, but a relative’s clicking jaw is family history. It does not describe her pain.","What changes the pain is a core part of the history, but her record already says that chewing makes it worse."],
     cue: "Site, timing, triggers, spread: ask for the piece that is missing.",
     refs: ["OFP-7"],
     cc: "CC35",
@@ -320,7 +324,7 @@ const items = [
     diff: 1,
     concept: "pain-history",
     sec: "ortho-pain",
-    checked: R2x2 },
+    checked: QB05F },
 
   { ...BASE,
     id: "b-ortho-0117",
@@ -340,7 +344,7 @@ const items = [
     concept: "familiar-pain-location",
     sec: "ortho-tmd",
     hy: "Use familiar pain and its location to distinguish joint and muscle pain.",
-    checked: R2x2 },
+    checked: QB05B },
 
   { ...BASE,
     id: "b-ortho-0118",
@@ -360,7 +364,7 @@ const items = [
     concept: "reversible-care",
     sec: "ortho-tmd",
     hy: "Choose a reversible first step and reassess painful appliances.",
-    checked: R2x2 },
+    checked: QB05B },
 
   { ...BASE,
     id: "b-ortho-0119",
@@ -767,7 +771,7 @@ const items = [
     diff: 1,
     concept: "active-care-and-retention",
     sec: "ortho-movement",
-    checked: R3x2 },
+    checked: QB05B },
 
   { ...BASE,
     id: "b-ortho-0140",
@@ -922,7 +926,7 @@ const items = [
     concept: "reversible-care",
     sec: "ortho-tmd",
     hy: "Choose a reversible first step and reassess painful appliances.",
-    checked: R3x2 },
+    checked: QB05C },
 
   { ...BASE,
     id: "b-ortho-0148",
@@ -1835,8 +1839,8 @@ const cases = [
     stim: [], items: ["b-ortho-0105", "b-ortho-0106", "b-ortho-0107"], beats: {}, added: ADDED, checked: R2x2 },
 
   { id: "c-ortho-0003", units: ['ortho'],
-    box: {"patient": "Female, 10 years old", "cc": "“Can we save room for her new tooth?” (Parent, three months)", "hx": ["Healthy", "Tooth K extracted for caries eight months ago."], "findings": ["Cooperative. Good oral hygiene", "Tooth 19 has drifted mesially. Tooth 30 and the primary mandibular canines are present", "A radiograph shows unerupted tooth 20."]},
-    stim: [], items: ["b-ortho-0108", "b-ortho-0109", "b-ortho-0110", "b-ortho-0111"], beats: {}, added: ADDED, checked: R1x1 },
+    box: {"patient": "Female, 10 years old", "cc": "“Can we save room for her new tooth?” (Parent, three months)", "hx": ["Healthy", "Tooth K extracted for caries eight months ago."], "findings": ["Cooperative. Good oral hygiene", "Tooth 19 has drifted mesially. Tooth L, tooth 30 and the primary mandibular canines are present", "A radiograph shows unerupted tooth 20."]},
+    stim: [], items: ["b-ortho-0108", "b-ortho-0109", "b-ortho-0110", "b-ortho-0111"], beats: {}, added: ADDED, checked: QB05E },
 
   { id: "c-ortho-0004", units: ['ortho'],
     box: {"patient": "Male, 12 years old", "cc": "“My top teeth stick out.” (Two years)", "hx": ["Healthy", "No previous orthodontic treatment", "Plays the clarinet."], "findings": ["On both sides, the lower first permanent molar’s mesiobuccal groove lies distal to the opposing upper molar’s mesiobuccal cusp", "All four upper incisors are proclined", "Cephalometric analysis shows mandibular retrusion and a normally positioned maxilla."]},
