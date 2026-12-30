@@ -2396,6 +2396,11 @@
      "src": "endo-outcomes-bdj-2025",
      "loc": "Table 3",
      "quote": "Root canal retreatment Clinical and radiographic success Ng et al. 2008 77% strict and loose criteria"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 3",
+     "quote": "Tooth survival Ng et al. 2010 86% 2-3 years 93% 4-5 years 87% 8-10 years"
     }
    ],
    "units": [
@@ -2791,7 +2796,7 @@
   {
    "id": "EN-124",
    "topic": "endo-planning",
-   "claim": "SDCEP (2022) sorts dental procedures by bleeding risk for patients on anticoagulants. Nonsurgical (orthograde) root canal treatment is unlikely to cause bleeding. Simple extraction of 1 to 3 teeth and draining a swelling inside the mouth are low risk. Raising a flap, including for surgery at the root end, is higher risk. For a direct oral anticoagulant, unlikely and low-risk care goes ahead without interruption; for a higher-risk procedure, the patient misses (apixaban, dabigatran) or delays (rivaroxaban, edoxaban) that morning's dose.",
+   "claim": "SDCEP (2022) sorts dental procedures by bleeding risk for patients on anticoagulants. Nonsurgical (orthograde) root canal treatment is unlikely to cause bleeding. Simple extraction of 1 to 3 teeth and draining a swelling inside the mouth are low risk. Raising a flap, including for surgery at the root end, is higher risk. For a direct oral anticoagulant, unlikely and low-risk care goes ahead without interruption; for a higher-risk procedure, the patient misses (apixaban, dabigatran) or delays (rivaroxaban, edoxaban) that morning's dose. After a missed apixaban or dabigatran dose, the evening dose is taken at its usual time, at least 4 hours after bleeding is controlled.",
    "conditions": "Scottish guidance; name it when a stem turns on the missed or delayed dose. Its DOAC recommendations are conditional, on very low certainty evidence. The ADA (AC-3) says any change to the drug is made in consultation with and on the advice of the patient's physician: explanations must say so. Never key stopping a drug on the dentist's own authority.",
    "risk": "high",
    "cites": [
@@ -2819,6 +2824,11 @@
      "src": "sdcep-anticoag-2022",
      "loc": "Section 5 recommendations",
      "quote": "advise them to miss (apixaban, dabigatran) or delay (rivaroxaban, edoxaban) their morning dose on the day of their dental treatment"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Section 5, restarting",
+     "quote": "having missed the morning dose, the patient should take their evening dose of DOAC at the usual time as long as no earlier than 4 hours after haemostasis has been achieved"
     }
    ],
    "units": [
@@ -2955,7 +2965,7 @@
   {
    "id": "EN-129",
    "topic": "endo-planning",
-   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C- or S-shaped canal, a root 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm root and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
+   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C- or S-shaped canal, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
    "conditions": "A consensus of Chinese experts; the AAE's own difficulty form (minimal, moderate, high) could not be opened, so do not quote it. The final call depends on the dentist's own skill and experience.",
    "risk": "medium",
    "cites": [
@@ -2973,6 +2983,11 @@
      "src": "endo-difficulty-consensus-2024",
      "loc": "Root canal curvatures",
      "quote": "severely curved root canals (more than 30 degrees of root canal curvature)"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Difficulty table, item 17",
+     "quote": "□<16 or 25–30 mm"
     }
    ],
    "units": [
