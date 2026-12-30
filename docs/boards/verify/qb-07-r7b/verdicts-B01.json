@@ -1,0 +1,48 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B only describes condensing osteitis at a root end. It never answers the option's own claim, that large dense masses such as osteomas are benign and could be left alone; the reason that is wrong here is the syndrome link, which appears only in the explanation.",
+        "suggestion": "Add to B: 'The masses themselves are benign, but two of them with unerupted teeth point to a syndrome that affects the bowel.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks about teeth 8 and 9, but D speaks only of tooth 9 and does not say the area spares tooth 8. A's reading (reaches both roots) makes D's first clause true as well, so the A/D split rests on an unstated 'only'. The image supports the key: the dark area lies along the distal side of tooth 9's root, and trabecular bone is visible between teeth 8 and 9.",
+        "suggestion": "Reword D: 'It reaches only tooth 9's root: leave that pulp alone and retest it later.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "On the image the dark canal above the fold gives way to a hazy gray band between the root walls near the end. At phone size a student could take that band for a closed end and choose A. The walls do stay apart to the end and the source confirms an open apex, so the key holds, but neither the explanation nor A's why says what to look for.",
+        "suggestion": "Add to the explanation or to A's why: 'Follow the two root walls up: they stay apart and never meet at a tip, unlike the narrow tip of tooth 9.'"
+      }
+    ]
+  }
+]

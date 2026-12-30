@@ -12,7 +12,7 @@ const R4 = { on: '2026-12-20', by: 'verify', round: 4 };
 const R5 = { on: '2026-12-20', by: 'verify', round: 5 };
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
-const PILOT = { ...BASE, added: '2026-12-30', checked: null };
+const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } };
 
 const items = [
   { ...BASE,
