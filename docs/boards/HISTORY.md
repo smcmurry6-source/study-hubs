@@ -3,9 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
-### 2026-12-30 · Crown Harbor: night pay back to what it was
+### 2026-12-30 · Endodontics, second batch (QB-15-02)
 
-The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
+Twelve new endodontics questions, 1,927 in all: a patient who can't stand the dental dam, telling a patient about a broken file, a plan that pays only for extraction, a radiograph of a premolar that lost an extra cusp, and three on numbers.
+The audit found four that could be guessed, and all were rewritten. The last read passed all twelve. 6 helpers. Next in this chain is QB-15-03. [Report](bank/reports/QB-15.md#qb-15-02).
 
 ### 2026-12-30 · General pathology, first batch (QB-10-01)
 
@@ -15,6 +16,10 @@ No key was wrong. Two that the setup gave away were rewritten after the audit. 5
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
+
+### 2026-12-30 · Crown Harbor: night pay back to what it was
+
+The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
 
 ### 2026-12-30 · Endodontics, first batch (QB-15-01)
 

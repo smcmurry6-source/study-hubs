@@ -1,0 +1,281 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0220",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem hands over the whole argument: it says the pulp was removed and then asks which result is needed 'because the endodontist can no longer repeat the test'. A (cold) is the only choice that tests the pulp; B, C and D are all things done to the gum or the outside of the tooth, so A can be picked as the odd one out without knowing what belongs in a referral.",
+          "suggestion": "Drop the 'because the endodontist can no longer repeat the test' clause and do not spell out that the pulp was removed. For example: 'She started root canal treatment on tooth 30 last week (pulpectomy, dressing) ... Her note lists the reason, the treatment and today's radiograph. Which first-visit finding is most important to add?' Leave the 'cannot be repeated' reasoning to the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The pulp diagnosis rests on that first result' is a little strong: the diagnosis also rests on symptoms, the heat or electric test and the radiograph.",
+          "suggestion": "Say 'The pulp diagnosis rests largely on that first result.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "At 300 px the lucency at tooth 29 is clear, but the root end of tooth 28 fades into the bone, so 'looks normal' can only be read as 'no dark area'.",
+          "suggestion": "In the explanation and in the why lines for A and D, say 'there is no dark area at the end of tooth 28' instead of 'looks normal'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The screen-reader text states the dark area around the second premolar, which gives that reader the tooth half of the answer. The visible label gives nothing away.",
+          "suggestion": "Acceptable for access; if a neutral version is wanted, describe the bone at both root ends in the same detail without naming which one is the finding first."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says outright which group is on top of the ratio, and the choice between B or D and a reversed reading depends on it.",
+          "suggestion": "Write 'The risk ratio for one visit against two or more was 0.93 ...'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's advice that the choice can rest on time, symptoms and whether the canals can be dried is not in the cited record.",
+          "suggestion": "Cite a record for it or cut the sentence to 'The patient should know about the early pain.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A, 'An extra root would show as more roots, not as fused ones', is too absolute. An extra lingual root can lie behind the distal root on a straight-on radiograph, which is why the choice itself mentions an angled view.",
+          "suggestion": "Say 'An extra lingual root can hide behind another root, but it does not make the roots look fused into one cone.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0224",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the tooth can be restored and that the dentist recommends a root canal and a crown. D is the only choice that repeats that recommendation, and the only one that leaves the decision to her; A, B and C all contradict the dentist's own advice. A reader with no dental knowledge picks D by matching the stem and by tone.",
+          "suggestion": "Take the recommendation out of the stem ('She asks about a root canal or an extraction') and make the choices differ on a fact, not on tone: for example, give C the same respectful ending ('Either is a sound choice for a tooth like this, so it is up to you') and have D state the evidence ('Guidelines favor keeping a tooth that can be restored, but it is up to you')."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The lead-in asks which answer is 'accurate', but D's second half is advice ('I'd save this tooth'), not a statement that can be accurate or not.",
+          "suggestion": "Ask 'Which is the best reply?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0217",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem supplies the finding (not clearly better by the third practice canal), and D is plainly the most cautious plan: known files on the patient, practice outside the mouth. A, B and C all put unfamiliar files in a patient on Monday, so D is the odd one out, and B is refuted by the stem's own words. No course knowledge is needed.",
+          "suggestion": "Test the point the study makes about experience. For example, give the design only and ask what it supports for a dentist with ten years on another system, with choices such as 'general rotary experience replaces training', 'three practice canals are enough', 'only students need training' and the key 'she needs a learning period whatever her experience'. Or keep the plan format but make at least two choices keep the new files out of the patient on Monday."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Three practice canals were not enough for dentists new to a system' reads as settled. The record is 15 operators, some of them students, in plastic blocks, and it warns against keying a number of canals. The stem also calls all of them 'dentists'.",
+          "suggestion": "Say 'In this small bench study, three practice canals brought no clear improvement, even for endodontists', and in the stem write 'operators new to a file system, from students to endodontists'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The keyed reply A never says the broken piece is still in the tooth. 'A file tip broke in one root. I cleaned past it' can be heard as 'it is gone'. The why line for C faults C because 'she would not know there is metal in her root', and after hearing A she still might not know. The model answer for honest disclosure is therefore incomplete and disagrees with the item's own reasoning.",
+          "suggestion": "Change A to 'A file tip broke and is still in one root. I cleaned past it, so your chances are just as good.' Then lengthen B or D slightly so that A is not the longest (for example D: 'A file tip broke and is still in one root. That makes it likely the treatment will fail.')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The choices and explanation say only 'water'. For an irrigant going into an open-apex canal, students should picture a clean diluent.",
+          "suggestion": "Write 'sterile water' in the stem once ('to be diluted with sterile water')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited review had very large spreads, and its record says to say 'on average'. The why line for A does so, but the cue ('The worst pain is usually before the root canal') and choice A ('usually hurts less by the next day') turn averages into the usual person's course.",
+          "suggestion": "Make the cue 'On average, pain is worst before the root canal, not after it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0219",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation offers extraction without saying why it is acceptable here, though the cited guideline (EN-99) prefers root canal or vital pulp treatment over extraction for a restorable tooth with pulpitis. A student could take away that the two are equal.",
+          "suggestion": "Add 'Saving the tooth is still preferred if he can tolerate the dam.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation switches between 'positive', 'catches', 'fail to respond' and 'fail the test' for the same result, which is hard to follow because a positive test here is no response.",
+          "suggestion": "Use 'no response' throughout: 'only about 2 of the 18 teeth that give no response are dead'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0227",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says an unbroken 2 mm filling let saliva in, and C is simply the choice with the thickest filling (2, 3, 4 and 2 mm). A student who has never heard the 3.5 mm figure picks 'thickest' by common sense; B is beaten by C on any threshold, so the fact is never tested.",
+          "suggestion": "Add a reason not to go to the extreme, so that the threshold decides. For example: 'She wants as much cotton over the canals as possible while the filling still seals. How should the 6 mm be divided?' with 1 mm cotton and 5 mm filling, 2 and 4 (key), 3 and 3, and 4 and 2."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The filling failed because it was too thin, not because it broke' is stated as certain. The figure comes from a small dye-leakage study in extracted teeth, and an unbroken surface does not rule out a gap at the margin.",
+          "suggestion": "Say 'The filling most likely leaked because it was too thin.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
