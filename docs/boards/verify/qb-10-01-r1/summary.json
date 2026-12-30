@@ -1,0 +1,393 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The contraindication comes from the label for the swallowed tablet only (GBC-1's own condition says it does not cover a mouth rinse or soaked gauze). The item says 'tablets' throughout but never tells the student that the limit is on the systemic drug, so 'No tranexamic acid tablets' may be over-read as no topical use.",
+          "suggestion": "Add a short clause to D's why line: 'This label warning is about the swallowed drug, not a rinse or soaked gauze.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient asks whether it is safe to pull the teeth, and the stem asks how the plan changes, but the explanation only says what not to give. A student could finish unsure whether the extractions can go ahead.",
+          "suggestion": "Add one sentence to the explanation: 'The extractions can go ahead with the usual local measures (pressure, packing, sutures).'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The label contraindication covers swallowed tablets only (GBC-1 condition). The options say 'tablets', but the explanation does not say that the limit was not written for a rinse or soaked gauze, so students may overextend it.",
+          "suggestion": "Add: 'The warning is on the swallowed tablets; it was not written for a rinse or a soaked gauze.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D has a grain of truth the why line skips: creatinine often stays inside the normal range until a good part of filtering is lost, even with ordinary muscle. D is still wrong because of 'only once the kidneys fail'.",
+          "suggestion": "D's why: 'Creatinine can lag at first, but it rises long before the kidneys fail. In her it started from a low level.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C's why line (lisinopril can raise creatinine slightly) is correct but no cited fact supports it.",
+          "suggestion": "Cite a lisinopril label fact, or shorten to 'Lisinopril does not do this.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B ('Older kidneys still clear creatinine fully') contradicts the stem, which states that her kidneys filter poorly, so it can be crossed out without knowing where creatinine comes from. D is also weak.",
+          "suggestion": "Replace B with a live misconception that fits the stem, such as 'Her kidneys reabsorb creatinine after filtering it'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'She should not take ibuprofen on the strength of a normal creatinine' can be misread as the normal creatinine being the reason to avoid it. It also never states the reason: an NSAID can harm kidneys that already filter poorly, and she takes lisinopril.",
+          "suggestion": "Reword: 'A normal creatinine does not make ibuprofen safe for her: it can harm kidneys that already filter poorly. Adjust the high filling and choose acetaminophen.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says to read the eGFR, while the explanation and GBC-5 say that a creatinine-based eGFR also reads too high in someone this frail.",
+          "suggestion": "Cue: 'Frail and thin: a normal creatinine can hide weak kidneys, and even the eGFR may read high.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0159",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'Lifelong gum, nose and period bleeding', but this patient has healthy gums and no gum bleeding; her clues are nosebleeds, heavy periods and oozing after an extraction.",
+          "suggestion": "Change the cue to 'Lifelong nose, period and extraction bleeding + normal screens: measure von Willebrand factor.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D can be partly defended: a low hematocrit after a bleed makes many home meters read somewhat high. The effect is far too small to turn a true 5.9% picture into 190 to 270 mg/dL, and the why line's 'this far above the truth' covers it, but the box gives no hemoglobin or hematocrit.",
+          "suggestion": "Add a finding such as 'Hemoglobin back to normal this week', or a laboratory plasma glucose that matches the meter."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks what the two results 'show together', but the second half of the key (he could catch it again) is background knowledge, not something the results show.",
+          "suggestion": "Reword the stem: 'Which statement about him is correct, given last month's two results?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He asks whether to put hepatitis C on the form, and the explanation never answers.",
+          "suggestion": "Add one sentence: he should still list it as past, treated hepatitis C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line says 'sealants do not make the gums bleed', but the box plans a rubber dam, and a clamp can injure the gum. The reason that holds is that he has no qualifying heart condition and his shunt drains to the belly.",
+          "suggestion": "Replace with: 'He has no heart condition that calls for antibiotics first, and a shunt that drains to the belly does not call for them either.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-2 lists the cardiac conditions only; no cited fact says that a ventriculoperitoneal shunt needs no prophylaxis, which is what rules out the most tempting distractor.",
+          "suggestion": "Add a fact on nonvalvular devices or ventriculoperitoneal shunts and dental prophylaxis."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Rubber dam' in the last finding is echoed only in the key ('a dam').",
+          "suggestion": "Say 'Sealants planned with the usual isolation' in the box, or leave it as a fair clue."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says 'sealants do not make the gums bleed', but the box plans a rubber dam, and a clamp on a first molar can press on or nick the gum. The first half of the line (no qualifying heart condition) is the real reason and is enough. The line also never mentions the shunt, which is what makes A tempting.",
+          "suggestion": "Replace with: 'Antibiotics first are for certain heart conditions, and he has none. A shunt that drains to the belly is not a reason for them.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Three claims go past the printed facts: that a first latex reaction can be severe (explanation), that sealants release only traces of bisphenol A (why C), and that a shunt draining to the belly needs no prophylaxis (IE-2 lists heart conditions only and is silent on shunts). All three are correct to my knowledge.",
+          "suggestion": "Cite a fact record for the shunt and for bisphenol A, or trim those lines to what GIM-4 and IE-2 say."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C's why line says he has 'no rash or wheeze', but the box rules out only fever, cough, rash and pain; wheeze is never mentioned.",
+          "suggestion": "Add 'wheeze' to the box's negatives or drop it from the why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "This is a possible adrenal crisis, but the explanation only says hydrocortisone 'replaces' cortisol. GIM-3 says it is given at once, intravenously, with saline.",
+          "suggestion": "Add: 'In a crisis it is given into a vein at once, with saline.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says he 'has no rash or wheeze'. The box rules out fever, cough, rash and pain, but says nothing about wheeze.",
+          "suggestion": "Change the box line to 'No fever, cough, wheeze, rash or pain', or change why A to 'has no rash'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says only that hydrocortisone 'replaces' cortisol. With a pressure of 86/52 and glucose of 58 this is an emergency, and GIM-3 says it is treated at once with intravenous corticosteroid and saline.",
+          "suggestion": "Add: 'This is an emergency: it is given into a vein at once, with saline.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Nothing in the box or stem involves dental care or a dentist's decision; it reads as an emergency medicine item.",
+          "suggestion": "Set it in a dental visit (for example, he came for a loose filling and was sent on to the emergency department) without changing the findings."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0162",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation leaves a contradiction. It blames low vitamin K for the shortage of factor VII, then says factor IX needs vitamin K too and that a shortage of IX would lengthen the aPTT. A student is left asking why her aPTT is normal if vitamin K is low. The missing step is that factor VII has the shortest life in the blood, so it falls first, while II, IX and X are still high enough for a normal aPTT; a severe shortage lengthens both tests (GBC-4's condition). Without it, 'Long PT, normal aPTT: think vitamin K' can also be learned as always true.",
+          "suggestion": "Add to the explanation: 'Factor VII lasts only hours in the blood, so it runs low first. The other vitamin K factors last longer, so the aPTT is still normal; if the shortage gets worse, it lengthens too.' Match A's why: 'it is the first to fall when vitamin K is short.' Add a cited fact for factor VII's short half-life."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says only 'flat brown skin patches', with no number. The criterion for neurofibromatosis type 1 rests on several (six or more), and one or two are common in healthy people. The many soft bumps still carry the diagnosis.",
+          "suggestion": "Write 'More than six flat brown skin patches since early childhood'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0166",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why line B says the epinephrine in local anesthetics is safe in malignant hyperthermia. That is true, but GGD-4 only covers the local anesthetics themselves; neither its claim nor its quotes mention epinephrine.",
+          "suggestion": "Add the source's epinephrine/vasoconstrictor line to GGD-4, or cut 'and so is the epinephrine in them'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'one copy of the gene is enough'. Everyone carries copies of the gene; what matters is one changed copy (autosomal dominant).",
+          "suggestion": "Write 'one changed copy of the gene is enough'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why A says the epinephrine in local anesthetic is also safe, and why B says propofol is often used in place of the vapors. Both are correct, but the printed quotes cover only local anesthetics and propofol being safe.",
+          "suggestion": "Add a supporting quote for epinephrine to GGD-4, or cut the clause."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'only a start before pregnancy protects the tube'. This overstates GGD-3, which says folic acid works if it is taken around the time of closure (days 21 to 28 after conception) and is therefore started a month ahead. Read literally, it teaches that starting in the first days or weeks after conception is useless, which is poor advice for someone with a just-discovered unplanned pregnancy. Why line A ('it has to be started before conception') has the same absolute. The key itself is right: at 10 weeks she is well past closure by either dating method.",
+          "suggestion": "Explanation: 'but it protects the tube only if she is already taking it when the tube closes, which is why it is started at least a month before conception.' Why line A: 'Folic acid is continued that long, but starting at week 10 is too late for the neural tube.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C is the only option with an absolute word ('always inherited'), so a test-wise student can drop it without the content.",
+          "suggestion": "Change C to 'No, because spina bifida comes from inherited genes, not diet'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Her baby's risk is still low' is true for someone with no family history, but GGD-3 gives no baseline risk.",
+          "suggestion": "Add a baseline prevalence quote to the record, or tie the sentence to the box: 'With no family history, her baby's risk is still low.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem's 'first' has no referent. With 'extraction planned today' in the box, it can be read as 'confirm in a laboratory before extracting', which would delay a needed extraction in a patient whose three earlier extractions and two births were uneventful. The explanation says only that the result 'should not change treatment by itself'; it never uses that history, says whether today's extraction goes ahead, or answers her question about changing the plan.",
+          "suggestion": "Stem: 'Which fact best supports confirming this result in a clinical laboratory before it changes her care?' Add to the explanation: 'Her own history is reassuring, so this unconfirmed result is no reason to change today's extraction; refer her to her physician for confirmatory testing.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 40% figure is given without GGD-2's own condition: it comes from samples sent to one laboratory for confirmation, not from all home-test results. 'In one laboratory's study' only partly says so, and a student may remember 40% as the general error rate.",
+          "suggestion": "Write 'Among samples sent to one laboratory for confirmation, 40% of the variants in the raw data were false positives', and add that this is not the error rate of every home test."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Raw data' appears in the box and, among the options, only in the key. The effect is small because option B echoes 'saliva' and option C echoes the kit.",
+          "suggestion": "Change D to 'Home results often list variants that are not really there'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

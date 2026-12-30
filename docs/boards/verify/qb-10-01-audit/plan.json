@@ -1,0 +1,27 @@
+{
+  "kind": "unit",
+  "unit": "gpath",
+  "itemsFile": "src/boards/units/gpath/items.js",
+  "highRisk": [
+    "b-gpath-0157",
+    "b-gpath-0158",
+    "b-gpath-0160",
+    "b-gpath-0163",
+    "b-gpath-0166"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 13,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 13,
+  "prepared": "2026-12-30"
+}
