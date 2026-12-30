@@ -1,0 +1,109 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options converge on B: 'stop allopurinol' appears in B and C, and 'emergency department' in A and B, so the option sharing both repeated parts is the key. A student still has to weigh the clues, so this is minor.",
+    "suggestion": "If editing, vary one distractor, e.g. C 'Keep both drugs going, and book a dermatologist for this week'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue says 'no sweat' and the explanation 'he can't cool himself', but the disease is hypohidrotic: the cited facts say reduced sweating, and why line D says 'barely sweats'.",
+    "suggestion": "Cue: 'Few pointed teeth, sparse hair and little sweat'. Explanation: 'so he can't cool himself well'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The claims that rickets and an underactive thyroid delay teeth (explanation, why A and C) are correct but no cited fact supports them.",
+    "suggestion": "Add a fact record for delayed eruption in hypothyroidism and rickets, or mark it as standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says sun damage leaves the lip 'pale, dry and scaly', but the cited fact OPM-14 also lists erythema and ulceration. A student could take redness as ruling out actinic cheilitis.",
+    "suggestion": "Say 'leaves the lip dry and scaly, with pale or red patches and a blurred border. It does not make many separate red spots.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation warns against waiting for symptoms but never says that new eye symptoms between reviews need prompt care, so A's symptoms could look unimportant.",
+    "suggestion": "Add: 'If her eyes turn red, gritty or blurred between visits, she should be seen promptly.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "All four options name celiac disease or its testing (B, C and D directly, A as 'her celiac testing'), so the diagnosis is supplied and the item mainly tests one rule: keep eating gluten until testing is done. Cognitive level 3 is generous.",
+    "suggestion": "Tag it cognitive level 2, or leave the disease name out of the options."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option A speaks of 'all of her celiac testing' although nothing in the box says testing is planned, and neither the key nor the explanation says the dentist refers her for it.",
+    "suggestion": "Option A: 'Hold off until her physician has finished testing for celiac disease'; or add to the explanation that the dentist refers her to her physician."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation uses iron that stays low as a sign of celiac disease; the cited facts list iron deficiency only as a separate cause of mouth ulcers.",
+    "suggestion": "Cite a source for iron deficiency that does not respond to tablets as a presentation of celiac disease."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option with an absolute claim ('rules out bone disease'), which makes it easy to discard.",
+    "suggestion": "Change D to 'Alkaline phosphatase is normal, which makes bone disease unlikely'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Two why lines go beyond the cited facts: problems around birth causing enamel pits or thin patches (A), and tetracycline not leaving teeth see-through and worn (D). Both are correct standard teaching.",
+    "suggestion": "Add a fact record for enamel hypoplasia after preterm birth and one for tetracycline tooth staining."
+   }
+  ]
+ }
+]

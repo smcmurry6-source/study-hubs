@@ -8,6 +8,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118
 and revised the privacy notice dates in 0204. [Review and remaining work](bank/reports/QB-13.md).
 
+### 2026-12-30 · Oral pathology, first batch (QB-20-01)
+
+Ten new oral pathology questions, 1,802 in all: three that need their photo, all new images, and seven in words, on inherited disease, immune disease and when to refer.
+One answer that let a patient stop gluten too early was reworded before publishing. Second batch with fewer review rounds: 9 helpers. [Report](bank/reports/QB-20.md).
+
 ### 2026-12-30 · Radiology, last batch (QB-19-06)
 
 Eight new radiology questions, 1,792 in all: four that need their image, all new images, and four in words. Radiology's bank work (QB-19) is done.

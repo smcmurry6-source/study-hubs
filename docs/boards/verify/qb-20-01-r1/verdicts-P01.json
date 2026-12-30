@@ -1,0 +1,28 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why line for B only argues against herpes; it never says that keeping allopurinol going is itself the dangerous half of that option.","suggestion":"Add to B: 'It also leaves him taking the likely cause.'"},
+ {"check":"rationale","severity":"low","detail":"The box lists lisinopril, but nothing says what to do with it. ULV-25 says unsuspected long-term drugs are kept, and a student may take away 'stop everything'.","suggestion":"Add one clause to the explanation: lisinopril, taken for 6 years, is not the suspect and is not stopped by the dentist."},
+ {"check":"giveaway","severity":"low","detail":"'Emergency department' appears in C and D and 'stop allopurinol' in A and C, so the key is where the two repeated elements meet.","suggestion":"Optional: acceptable for a stop/keep by where-to-send grid; no change needed unless the options are rewritten."}
+]},
+{"id":"R02","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"The key (D) and the explanation disagree on when the diet may start. D says hold off 'until blood has been drawn for a tTG-IgA test', which lets her go gluten-free the day after the draw. The explanation says she changes her diet 'only once testing is finished', and ULV-22's own conditions say a positive result usually leads to a small-bowel biopsy, which a gluten-free diet can also spoil. As worded, the key teaches a stopping point that is too early. The why line for D and the memory cue ('test tTG-IgA first, change the diet after') repeat it.","suggestion":"Reword D to 'Hold off until celiac testing is finished, starting with a tTG-IgA test'. In the explanation add that a positive blood test usually leads to a bowel biopsy, which also needs her to be eating gluten. Change the why for D and the cue to 'finish celiac testing before changing the diet'. Lengthen a distractor to match so D does not become the longest option."},
+ {"check":"citation","severity":"low","detail":"'Many people with celiac disease have no bowel symptoms' (explanation) and 'can show only in the mouth or the blood count' (why B) are correct, but none of the printed quotes support them, and they are the whole case against B.","suggestion":"Add a source quote on celiac disease without digestive symptoms, or note it as standard teaching in the fact record."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The why lines for A (low white cells show as gum inflammation and loose teeth) and D (rickets delays teeth) are accurate, but no cited record covers either.","suggestion":"Cite a neutropenia and a rickets fact, or mark both as standard teaching."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"'The eyes can be inflamed and scarring while the patient notices little' is the reason B is wrong, but the ULV-24 quotes only show eye signs at the first review and later onset, not that the signs were symptom-free.","suggestion":"Add a quote on early or symptom-free eye disease, or soften to 'some patients already have eye signs at their first eye exam, so do not wait for symptoms'."}
+]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says to refer for the bubble test and to give antibiotic cover until the lungs are checked, but leaves unclear whether the extraction must wait for the test.","suggestion":"Add a clause: if the extraction can't wait for the test, treat her as if the channel is there and give antibiotic cover."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation ends 'Reading both values as normal is the tempting error', but the printed adult ranges do not lead there: 5.6 mg/dL is above 2.8 to 4.5. A student who applies the adult ranges gets a normal enzyme and a HIGH phosphate, which is option D. Option A needs the adult range for one value and the child range for the other.","suggestion":"Replace the last sentence with: 'Read against the adult ranges, the enzyme looks normal and the phosphate looks high, which is the trap.'"},
+ {"check":"rationale","severity":"low","detail":"'The teeth lack the cementum that holds them' is stated flatly and is not in the cited quotes; cementum is absent or deficient.","suggestion":"Say 'the roots have too little cementum to hold them' and add a source for it."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A is the only option without a referral; the other three share the same opening, so A stands out as the odd one and can be discounted by format.","suggestion":"Optional: make a second option a no-referral choice, for example 'Photograph the spots and compare them at the next checkup'."}
+]}
+]

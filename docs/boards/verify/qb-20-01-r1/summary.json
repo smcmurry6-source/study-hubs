@@ -1,0 +1,336 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C ('does not lower platelets or clotting factors') and the explanation's 'a normal oxygen reading [doesn't] rule them out' are true, but no cited record states either; DVC-19 only says most lung AVMs are asymptomatic.",
+          "suggestion": "Add a fact record for normal coagulation studies in HHT and for normal oxygen saturation not excluding a lung AVM, or note both as standard teaching."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The bank asks about HHT in R01, R04 (option C) and R06. R01's box prints 'nosebleeds' and 'small red spots on the lips' beside the diagnosis, which answers R06 for anyone who sees R01 first.",
+          "suggestion": "Keep R01 and R06 apart in any fixed set or mock."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to refer for the bubble test and to give antibiotic cover until the lungs are checked, but leaves unclear whether the extraction must wait for the test.",
+          "suggestion": "Add a clause: if the extraction can't wait for the test, treat her as if the channel is there and give antibiotic cover."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C says cutting now 'risks bleeding and a lip scar'. That is sound, but STM-19 only supports surgery being mainly for residual change after involution.",
+          "suggestion": "Add a source for the risks of early excision, or mark it as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0250",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option D tells her to hold off only 'until blood has been drawn'. A positive tTG-IgA normally leads to a small-bowel biopsy (ULV-22 conditions), which also needs her to be eating gluten. The explanation says she changes her diet 'only once testing is finished', so the key's endpoint is too early and disagrees with it. A student could learn that gluten can stop after the blood draw.",
+          "suggestion": "Reword D: 'Hold off until celiac testing, starting with a tTG-IgA blood test, is finished', and trim or lengthen the others to match. Say in the explanation that a positive result usually leads to a biopsy, also done while eating gluten."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D ('the blood draw comes before any change in diet') and the memory cue ('test tTG-IgA first, change the diet after') repeat the same too-early endpoint.",
+          "suggestion": "Cue: 'Suspected celiac disease: keep eating gluten until all the testing is done.' Change the why line for D the same way."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The IgA-deficiency exception (IgG-based tests) is behind 'for most patients' but is never explained.",
+          "suggestion": "Optional: add 'people who lack IgA need a different test'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key (D) and the explanation disagree on when the diet may start. D says hold off 'until blood has been drawn for a tTG-IgA test', which lets her go gluten-free the day after the draw. The explanation says she changes her diet 'only once testing is finished', and ULV-22's own conditions say a positive result usually leads to a small-bowel biopsy, which a gluten-free diet can also spoil. As worded, the key teaches a stopping point that is too early. The why line for D and the memory cue ('test tTG-IgA first, change the diet after') repeat it.",
+          "suggestion": "Reword D to 'Hold off until celiac testing is finished, starting with a tTG-IgA test'. In the explanation add that a positive blood test usually leads to a bowel biopsy, which also needs her to be eating gluten. Change the why for D and the cue to 'finish celiac testing before changing the diet'. Lengthen a distractor to match so D does not become the longest option."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Many people with celiac disease have no bowel symptoms' (explanation) and 'can show only in the mouth or the blood count' (why B) are correct, but none of the printed quotes support them, and they are the whole case against B.",
+          "suggestion": "Add a source quote on celiac disease without digestive symptoms, or note it as standard teaching in the fact record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0246",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for A (an untreated child with Addison disease 'would be ill long before six years had passed') is reasonable but not in PGL-6, which lists symptoms and no time course.",
+          "suggestion": "Mark it as standard teaching, or soften to 'would be expected to be ill by now'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option without a referral; the other three share the same opening, so A stands out as the odd one and can be discounted by format.",
+          "suggestion": "Optional: make a second option a no-referral choice, for example 'Photograph the spots and compare them at the next checkup'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0252",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says to leave lisinopril alone, although it is in the box and ULV-25 says unsuspected long-term drugs are kept.",
+          "suggestion": "Add: 'Lisinopril, taken for 6 years, is not suspected and stays.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B only argues against herpes; it never says that keeping allopurinol going is itself the dangerous half of that option.",
+          "suggestion": "Add to B: 'It also leaves him taking the likely cause.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box lists lisinopril, but nothing says what to do with it. ULV-25 says unsuspected long-term drugs are kept, and a student may take away 'stop everything'.",
+          "suggestion": "Add one clause to the explanation: lisinopril, taken for 6 years, is not the suspect and is not stopped by the dentist."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Emergency department' appears in C and D and 'stop allopurinol' in A and C, so the key is where the two repeated elements meet.",
+          "suggestion": "Optional: acceptable for a stop/keep by where-to-send grid; no change needed unless the options are rewritten."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0245",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R01's box pairs hereditary hemorrhagic telangiectasia with nosebleeds and red lip spots, which gives this item's answer to anyone who meets R01 first.",
+          "suggestion": "Keep the two items apart in any fixed set or mock."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0251",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Soon' is not defined in A or C, so the student gets no working time frame.",
+          "suggestion": "Optional: say in the explanation that the referral is made now, at the diagnosis, and that new eye symptoms make it urgent."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'While the patient notices little' is not in the quotes: ULV-24 reports eye signs at the first review, not that those patients had no symptoms.",
+          "suggestion": "Reword to 'eye signs may already be there at the first eye exam', or add a source for silent disease."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The eyes can be inflamed and scarring while the patient notices little' is the reason B is wrong, but the ULV-24 quotes only show eye signs at the first review and later onset, not that the signs were symptom-free.",
+          "suggestion": "Add a quote on early or symptom-free eye disease, or soften to 'some patients already have eye signs at their first eye exam, so do not wait for symptoms'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C can be partly defended: some forms of hypohidrotic ectodermal dysplasia come with immunodeficiency, and the box says nothing about infections.",
+          "suggestion": "Add 'no frequent infections' to the history."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Dry after running in the play area' closely matches B's 'when he is active', so a reader can link dry skin to cooling without recognizing the syndrome.",
+          "suggestion": "Reword the finding, for example 'Skin of the forehead and palms dry on a hot afternoon', or change B to 'Keep him cool in hot weather and during play'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (low white cells show as gum inflammation and loose teeth) and D (rickets delays teeth) are accurate, but no cited record covers either.",
+          "suggestion": "Cite a neutropenia and a rickets fact, or mark both as standard teaching."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A is weak: 48 U/L sits near the bottom of the printed adult range, so few students would call it high.",
+          "suggestion": "Replace with a more tempting reading, such as 'Alkaline phosphatase is normal, which rules out a bone disease'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'The report prints only adult ranges' tells the student that the adult range misleads, which counts against B and D before any knowledge is used.",
+          "suggestion": "Drop that sentence, since the box already labels both ranges as adult, and ask 'Which interpretation is right?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The teeth lack the cementum that holds them' is correct but is not in DVC-24's claim or quotes.",
+          "suggestion": "Add a source line for the cementum defect."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends 'Reading both values as normal is the tempting error', but the printed adult ranges do not lead there: 5.6 mg/dL is above 2.8 to 4.5. A student who applies the adult ranges gets a normal enzyme and a HIGH phosphate, which is option D. Option A needs the adult range for one value and the child range for the other.",
+          "suggestion": "Replace the last sentence with: 'Read against the adult ranges, the enzyme looks normal and the phosphate looks high, which is the trap.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The teeth lack the cementum that holds them' is stated flatly and is not in the cited quotes; cementum is absent or deficient.",
+          "suggestion": "Say 'the roots have too little cementum to hold them' and add a source for it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0247",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says the front teeth 'have looked much like this since they came in', but the explanation and the why line for B rest on the teeth having worn down ('worn very short', 'wear them down like this'). If they came in looking like this, the short upper middle teeth are not worn, and the finding that separates this from tetracycline staining is lost. The photograph also shows a mixed dentition: the lower incisors still have mamelons and look newly erupted, so the front teeth did not all come in together.",
+          "suggestion": "Say only that the color is long-standing: 'The front teeth in the photograph have been this color since they came in.' The student then reads the wear from the image."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for D (early birth can leave pits or thin patches in enamel) has no cited record.",
+          "suggestion": "Add a fact on preterm birth and enamel hypoplasia, or mark it as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
