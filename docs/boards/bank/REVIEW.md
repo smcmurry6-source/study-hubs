@@ -60,6 +60,9 @@ one more read after it passes and before it is published:
 - Ask first: **could a student answer this without knowing the material?** That was the most common flaw.
 - Fix every finding or record why not. A changed question gets two fresh passes again.
 - If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
+- **When to stop** (suggested by [QB-03](reports/QB-03.md), until QB-07 measures it): four audits there kept finding new "guessable"
+  questions. Audit the batch, fix, then audit the changed questions once more. After that go on only for a finding about the key, a source
+  or a second defensible answer. Fix the rest, give them their two fresh passes and list them in the report.
 - Record findings per ten questions in the batch report. QB-28 reads the trend.
 
 ## Images and cases

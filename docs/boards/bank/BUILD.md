@@ -48,17 +48,17 @@ taken out, today's outline, and the best questions we can write.
 
 | Step | Briefs | Passed questions after it |
 |---|---|---:|
-| 1. Make room, finish the drafts | QB-02, QB-03 | 1,717 |
-| 2. Choose the content | QB-04, QB-05, QB-06 | 1,717 |
-| 3. Pilot | QB-07 | about 1,731 |
-| 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,870 |
-| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,070 |
+| 1. Make room, finish the drafts | QB-02, QB-03 | 1,748 |
+| 2. Choose the content | QB-04, QB-05, QB-06 | 1,748 |
+| 3. Pilot | QB-07 | about 1,762 |
+| 4. Images and cases | QB-19, QB-20, QB-23, QB-24 | about 1,900 |
+| 5. The practice, patients and drugs | QB-12, QB-13, QB-14, QB-08, QB-09 | about 2,090 |
 | 6. **Checkpoint at 2,000** | QB-28 | |
 | 7. Foundations, then clinical dentistry | QB-10, QB-11, QB-21, QB-22, QB-15, QB-16, QB-17, QB-18 | 2,500 |
 | 8. Test the whole bank | QB-25, QB-26 | |
 | 9. Each year, and after launch | QB-27 | |
 
-**What it takes.** 783 new questions is about 80 writing batches. Expect rework: of the 547 second questions, 219 passed
+**What it takes.** 752 new questions is about 75 writing batches. Expect rework: of the 547 second questions, 219 passed
 their first check, and 33 never passed. No one has measured what a batch costs yet, so QB-07 does, and the report turns that into
 5-hour usage windows for the rest before step 4 starts.
 
@@ -92,10 +92,12 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   2,500. Keep the guard. Record any shared engine work in its own PR per [the hub note](../../../vault/hubs/boards.md).
   *December 29, 2026.* [The report](reports/QB-02.md): 1,451,540 bytes with nothing missing, and the 39 fit. Sam raised the limit to
   2,200,000, loading as before, with `core.json` held under 80,000. At 2,500 that leaves about 200,000 to 290,000. Next is QB-03.
-- [ ] **QB-03 · Finish the drafts.** #776 gave every draft a result. Publish the 39 that wait once QB-02 makes room.
+- [x] **QB-03 · Finish the drafts.** #776 gave every draft a result. Publish the 39 that wait once QB-02 makes room.
   Fix each of the 32 that did not pass and check it again (two passes), or drop it with a reason and retire its ID. A
   repaired one counts toward its unit's new questions.
   *Done when* no original draft is unresolved and the report gives the passed count per unit.
+  *December 30, 2026.* [The report](reports/QB-03.md): the 39 are published, 31 of the 32 were fixed and published, and one was
+  dropped. The hub has 1,748 questions and no drafts. Next is QB-04.
 
 ## Part 2 · Decide what each new question should teach
 
@@ -131,9 +133,9 @@ their first check, and 33 never passed. No one has measured what a batch costs y
 [goal and P&P share](COVERAGE.md#by-unit). It is done when its batches pass [REVIEW](REVIEW.md), the report lists the
 decisions, IDs and remaining gaps, and the count meets the goal or has a quality reason. Recount after each unit.
 
-- [ ] **QB-19 · Radiology (+59).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
+- [ ] **QB-19 · Radiology (+57).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
   caries, bone and lesions, then the next imaging decision. Include laser caries detection (3.3) and quality checks (CC55).
-- [ ] **QB-20 · Oral pathology (+66).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
+- [ ] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
   4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
@@ -148,15 +150,15 @@ decisions, IDs and remaining gaps, and the count meets the goal or has a quality
 
 ### The practice, patients and drugs
 
-- [ ] **QB-12 · Complex patients (+11).** Medical emergencies (CC16): recognize, act, and what changes the next step. Read the six
+- [ ] **QB-12 · Complex patients (+9).** Medical emergencies (CC16): recognize, act, and what changes the next step. Read the six
   questions that touch CC16 by a second tag first. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
-- [ ] **QB-13 · Professionalism (+54).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
+- [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
   histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
-- [ ] **QB-09 · Anesthesia and pain (+29).** Technique, dose, risk, complications and emergencies.
+- [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
 - [ ] **QB-28 · Checkpoint at 2,000.** When the passed count crosses 2,000, stop and look before writing on. This checks
@@ -168,22 +170,22 @@ decisions, IDs and remaining gaps, and the count meets the goal or has a quality
 
 - [ ] **QB-10 · General pathology (+121).** Genetic and developmental disease, host defense, cancer biology (1.6) and
   blood chemistry (2.1). The bank already has more plain pathology than the exam, so check FK6 coverage in other units first.
-- [ ] **QB-11 · Microbiology and immunity (+15).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
+- [ ] **QB-11 · Microbiology and immunity (+14).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
-- [ ] **QB-21 · Anatomy (+31) and physiology (+20).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
+- [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
-- [ ] **QB-22 · Research (+3).** Health informatics (10.4). Other research decisions (FK10) are written in clinical units,
+- [ ] **QB-22 · Research (+2).** Health informatics (10.4). Other research decisions (FK10) are written in clinical units,
   where the evidence is about a treatment. Verify all calculations.
 
 ### Clinical dentistry
 
-- [ ] **QB-15 · Endodontics (+94).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
+- [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
-- [ ] **QB-16 · Prosthodontics (+76).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
+- [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
-- [ ] **QB-17 · Operative and prevention (+44).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
+- [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
-- [ ] **QB-18 · Smaller gaps (+23).** Separate batches for surgery (+13), ortho (+5, TMD or growth), perio (+3, charting)
+- [ ] **QB-18 · Smaller gaps (+14).** Separate batches for surgery (+7), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
 
 ## Part 5 · Test, hand off, keep it current

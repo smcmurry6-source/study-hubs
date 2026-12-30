@@ -75,8 +75,8 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The questions were audited and the second questions checked on 2026-12-29**: 1,678 published. 39 more passed
-  (orthodontics, periodontics) and fit since QB-02 ([sizes and growth](../../docs/boards/bank/reports/QB-02.md)), so QB-03 publishes them; 32 drafts did not pass. See
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **1,748
+  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md)). Next is QB-04, the topic map. See
   `docs/boards/reviews/` on the branch (`audit-2026-12-29.md`, `second-questions-2026-12-29.md`,
   [task](../tasks/done/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear

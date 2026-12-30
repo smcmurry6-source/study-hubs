@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-23)
+# Boards hub: what the next session does (handoff, updated 2026-12-30)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -9,13 +9,12 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built. Most second questions are published ([report](reviews/second-questions-2026-12-29.md)):
-39 passed and wait to be published (QB-03) and 32 did not pass. The [bank plan](bank/BUILD.md) separates checked questions from
-projections. The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 1,748 are published and none wait
+([QB-03](bank/reports/QB-03.md)). The original launch checklist still applies.
 
-**Next is QB-03.** QB-02 made room for the 39 ([report](bank/reports/QB-02.md)) and Sam raised the size limit to 2.2 MB, enough for 2,500. The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
-[topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Run
-`node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
+**Next is QB-04, the topic map.** Follow [the order](bank/BUILD.md#the-order) and [TOPICS](bank/TOPICS.md). It ends with Sam looking at
+the top 30 decisions. The size limit is 2.2 MB, enough for 2,500 ([QB-02](bank/reports/QB-02.md)). Run `node tools/boards/bank-report.mjs`
+for current counts and `node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
 Once its PR merges, each bank session [launches the next](bank/BUILD.md#the-hand-off) (Sam, 2026-12-29).
 
 ## The game is Crown Harbor now (2026-12-28)

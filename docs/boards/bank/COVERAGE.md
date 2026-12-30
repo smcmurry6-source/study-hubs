@@ -23,20 +23,19 @@ For the subjects, give each **standalone** one row by its home unit, and count e
 row only. For the exam's targets, count **all** questions once by their primary clinical content (`cc`) and foundation
 knowledge (`fk`) tags. A patient box alone does not make a question part of a case.
 
-"Passed" is 1,678 published questions and 39 that passed and wait for QB-03 (26 ortho, 13 perio). Another 32 drafts did
-not pass; a repaired one counts toward its unit's new questions.
+"Passed" is the 1,748 questions published after [QB-03](reports/QB-03.md) (December 30, 2026). No drafts are left.
 
 | Subject | Units | Bootcamp | Scaled to 2,500 | Passed | Goal | To add |
 |---|---|---:|---:|---:|---:|---:|
-| Fields of dentistry | endo, pros, oper, oms, perio, peds, ortho | 816 | 708 | 438 | 675 | 237 |
-| Oral pathology and radiology | opath, rad | 326 | 283 | 150 | 275 | 125 |
-| Medicine | gpath, micro | 291 | 253 | 104 | 240 | 136 |
-| Pharmacology | pharm, anes | 281 | 244 | 104 | 230 | 126 |
-| Clinical management | medcx, prof, infect | 361 | 313 | 217 | 290 | 73 |
-| Anatomy and physiology | anat, physio | 212 | 184 | 119 | 170 | 51 |
-| Research and community health | pubh | 86 | 75 | 92 | 95 | 3 |
+| Fields of dentistry | endo, pros, oper, oms, perio, peds, ortho | 816 | 708 | 454 | 675 | 221 |
+| Oral pathology and radiology | opath, rad | 326 | 283 | 155 | 275 | 120 |
+| Medicine | gpath, micro | 291 | 253 | 105 | 240 | 135 |
+| Pharmacology | pharm, anes | 281 | 244 | 107 | 230 | 123 |
+| Clinical management | medcx, prof, infect | 361 | 313 | 220 | 290 | 70 |
+| Anatomy and physiology | anat, physio | 212 | 184 | 121 | 170 | 49 |
+| Research and community health | pubh | 86 | 75 | 93 | 95 | 2 |
 | Questions in shared cases | any | 508 | 441 | 493 | 525 | 32 |
-| **Total** | | **2,881** | **2,501** | **1,717** | **2,500** | **783** |
+| **Total** | | **2,881** | **2,501** | **1,748** | **2,500** | **752** |
 
 Research and cases together run about 100 over Bootcamp's scaled numbers, and nothing good comes out, so the other six
 goals sit about 5% under theirs. Sam supplied Bootcamp's counts. They say how much practice to offer, not how good a question is or
@@ -50,27 +49,27 @@ subject. An endodontic question can test weighing evidence or knowing when to re
 
 | Brief | Unit | Passed | Goal | To add | P&P | Where the new ones go first |
 |---|---|---:|---:|---:|---:|---|
-| QB-15 | endo | 58 | 152 | 94 | 24 | Conflicting tests, trauma, retreatment, prognosis, referral |
-| QB-16 | pros | 69 | 145 | 76 | 20 | Complete plans (CC12), lab communication (CC56), failures |
-| QB-17 | oper | 85 | 129 | 44 | 18 | Prevention (CC52), erosion and wear, materials, lasers |
-| QB-18 | oms | 50 | 63 | 13 | 5 | Trauma forces, referral, imaging |
+| QB-15 | endo | 59 | 152 | 93 | 24 | Conflicting tests, trauma, retreatment, prognosis, referral |
+| QB-16 | pros | 72 | 145 | 73 | 19 | Complete plans (CC12), lab communication (CC56), failures |
+| QB-17 | oper | 88 | 129 | 41 | 17 | Prevention (CC52), erosion and wear, materials, lasers |
+| QB-18 | oms | 56 | 63 | 7 | 5 | Trauma forces, referral, imaging |
 | QB-18 | perio | 55 | 58 | 3 | 1 | Charting, prevention products |
 | QB-18 | peds | 66 | 68 | 2 | 1 | Development, prevention |
-| QB-18 | ortho | 55 | 60 | 5 | 0 | TMD (CC35), growth |
-| QB-20 | opath | 99 | 165 | 66 | 15 | Inherited and developmental disease, immune disease, photos |
-| QB-19 | rad | 51 | 110 | 59 | 18 | Films to read, image quality, laser caries detection |
+| QB-18 | ortho | 58 | 60 | 2 | 0 | TMD (CC35), growth |
+| QB-20 | opath | 102 | 165 | 63 | 15 | Inherited and developmental disease, immune disease, photos |
+| QB-19 | rad | 53 | 110 | 57 | 18 | Films to read, image quality, laser caries detection |
 | QB-10 | gpath | 39 | 160 | 121 | 13 | Genetic, developmental, immune and blood-chemistry topics |
-| QB-11 | micro | 65 | 80 | 15 | 8 | Vaccines, normal flora, resistance |
+| QB-11 | micro | 66 | 80 | 14 | 7 | Vaccines, normal flora, resistance |
 | QB-08 | pharm | 53 | 150 | 97 | 26 | Drug classes, interactions, evidence for drug claims |
-| QB-09 | anes | 51 | 80 | 29 | 10 | Technique, dose, complications, emergencies |
-| QB-12 | medcx | 79 | 90 | 11 | 1 | Medical emergencies (CC16) |
-| QB-13 | prof | 91 | 145 | 54 | 51 | Consent, records, supervision, self-assessment, ergonomics |
+| QB-09 | anes | 54 | 80 | 26 | 10 | Technique, dose, complications, emergencies |
+| QB-12 | medcx | 81 | 90 | 9 | 1 | Medical emergencies (CC16) |
+| QB-13 | prof | 92 | 145 | 53 | 50 | Consent, records, supervision, self-assessment, ergonomics |
 | QB-14 | infect | 47 | 55 | 8 | 8 | Disaster planning (CC48), exposure |
 | QB-21 | anat | 82 | 113 | 31 | 5 | Embryology, tooth morphology, occlusion |
-| QB-21 | physio | 37 | 57 | 20 | 3 | Blood gases, acid-base, fluids, pressure |
-| QB-22 | pubh | 92 | 95 | 3 | 3 | Informatics |
+| QB-21 | physio | 39 | 57 | 18 | 3 | Blood gases, acid-base, fluids, pressure |
+| QB-22 | pubh | 93 | 95 | 2 | 2 | Informatics |
 | QB-23 | cases | 493 | 525 | 32 | 10 | Eight cases built around an image |
-| | **Total** | **1,717** | **2,500** | **783** | **240** | |
+| | **Total** | **1,748** | **2,500** | **752** | **235** | |
 
 `gpath` is the largest addition by share. The bank already has more general pathology (FK6) than the exam, so its new
 questions go to genetic and developmental disease (FK4), host defense (FK5) and blood chemistry (FK2), not more of the same.
@@ -86,22 +85,22 @@ and [test specifications](https://jcnde.ada.org/-/media/project/ada-organization
 
 | Component | Passed | Share now | Exam | To add | At 2,500 |
 |---|---:|---:|---:|---:|---:|
-| Diagnosis and Treatment Planning, CC1-15 | 576 | 33.5% | 36.2% | 330 | 36.2% |
-| Oral Health Management, CC16-38 | 873 | 50.8% | 42.0% | 213 | 43.4% |
-| Practice and Profession, CC39-56 | 268 | 15.6% | 21.8% | 240 | 20.3% |
+| Diagnosis and Treatment Planning, CC1-15 | 585 | 33.5% | 36.2% | 321 | 36.2% |
+| Oral Health Management, CC16-38 | 890 | 50.9% | 42.0% | 196 | 43.4% |
+| Practice and Profession, CC39-56 | 273 | 15.6% | 21.8% | 235 | 20.3% |
 
 | Foundation knowledge | Passed | Share now | Exam | To add | At 2,500 |
 |---|---:|---:|---:|---:|---:|
-| FK1 Structure and function | 373 | 21.7% | 12.2% | 28 | 16.0% |
+| FK1 Structure and function | 380 | 21.7% | 12.2% | 21 | 16.0% |
 | FK2 Physics and chemistry of biology | 29 | 1.7% | 6.8% | 85 | 4.6% |
-| FK3 Technologies and materials | 190 | 11.1% | 8.0% | 45 | 9.4% |
-| FK4 Genetic and developmental | 73 | 4.3% | 10.6% | 130 | 8.1% |
-| FK5 Host defense | 94 | 5.5% | 9.0% | 90 | 7.4% |
-| FK6 Pathology | 347 | 20.2% | 11.8% | 55 | 16.1% |
-| FK7 Microorganisms | 167 | 9.7% | 10.6% | 70 | 9.5% |
-| FK8 Pharmacology | 191 | 11.1% | 10.6% | 85 | 11.0% |
-| FK9 Behavior, ethics, law | 164 | 9.6% | 10.6% | 85 | 10.0% |
-| FK10 Research and informatics | 89 | 5.2% | 9.8% | 110 | 8.0% |
+| FK3 Technologies and materials | 194 | 11.1% | 8.0% | 41 | 9.4% |
+| FK4 Genetic and developmental | 73 | 4.2% | 10.6% | 130 | 8.1% |
+| FK5 Host defense | 92 | 5.3% | 9.0% | 92 | 7.4% |
+| FK6 Pathology | 359 | 20.5% | 11.8% | 43 | 16.1% |
+| FK7 Microorganisms | 169 | 9.7% | 10.6% | 68 | 9.5% |
+| FK8 Pharmacology | 195 | 11.2% | 10.6% | 81 | 11.0% |
+| FK9 Behavior, ethics, law | 166 | 9.5% | 10.6% | 83 | 10.0% |
+| FK10 Research and informatics | 91 | 5.2% | 9.8% | 108 | 8.0% |
 
 FK1 and FK6 stay over because nothing good comes out. The practice exam already balances the three components on each paper.
 QB-04 checks these splits against the topic map before writing starts and may move them.
