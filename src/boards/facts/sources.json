@@ -10504,6 +10504,87 @@
     "kind": "xml",
     "date": "2017"
   },
+  "openrn-challenge": {
+    "title": "Nursing Management and Professional Concepts, 2e, 7.6 Teams and Teamwork",
+    "org": "Open RN, WisTech Open",
+    "url": "https://wtcs.pressbooks.pub/nursingmpc/chapter/7-6-teams-and-teamwork/",
+    "kind": "html",
+    "date": "2024-08-31",
+    "citation": "Open RN, WisTech Open · Nursing Management and Professional Concepts, 2e, 7.6 Teams and Teamwork (2024-08-31)"
+  },
+  "who-surgery-checklist": {
+    "title": "Surgical Safety Checklist",
+    "org": "WHO",
+    "url": "https://www.who.int/docs/default-source/patient-safety/9789241598590-eng-checklist.pdf",
+    "kind": "pdf",
+    "date": "2009",
+    "citation": "WHO · Surgical Safety Checklist (2009)"
+  },
+  "cfr-164-312": {
+    "title": "45 CFR § 164.312 · Technical safeguards",
+    "org": "HHS via Cornell LII",
+    "url": "https://www.law.cornell.edu/cfr/text/45/164.312",
+    "kind": "html",
+    "date": "2013-01-25",
+    "citation": "HHS via Cornell LII · 45 CFR § 164.312 · Technical safeguards (2013-01-25)"
+  },
+  "li-ehr-allergy-2022": {
+    "title": "Improving allergy documentation: A retrospective electronic health record system-wide patient safety initiative",
+    "org": "Journal of Patient Safety",
+    "citation": "Li L, Foer D, Hallisey RK, et al. J Patient Saf. 2022 Jan 1;18(1):e108–e114. doi:10.1097/PTS.0000000000000711.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7704710/",
+    "kind": "html",
+    "date": "2022-01-01"
+  },
+  "ahrq-psnet-alert-fatigue": {
+    "title": "Alert Fatigue",
+    "org": "Agency for Healthcare Research and Quality (AHRQ)",
+    "citation": "UC Davis PSNet Editorial Team. PSNet Patient Safety Primer. 2019. Reviewed December 15, 2024.",
+    "url": "https://psnet.ahrq.gov/primer/alert-fatigue",
+    "kind": "html",
+    "date": "2024-12-15"
+  },
+  "tsou-ehr-copy-2017": {
+    "title": "Safe Practices for Copy and Paste in the EHR: Systematic Review, Recommendations, and Novel Model for Health IT Collaboration",
+    "org": "Applied Clinical Informatics",
+    "citation": "Tsou AY, Lehmann CU, Michel J, Solomon R, Possanza L, Gandhi T. Appl Clin Inform. 2017 Jan 11;8(1):12–34. doi:10.4338/ACI-2016-09-R-0150.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5373750/",
+    "kind": "html",
+    "date": "2017-01-11"
+  },
+  "gupta-ergonomics-2014": {
+    "title": "Ergonomics in Dentistry",
+    "org": "International Journal of Clinical Pediatric Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4144062/",
+    "kind": "html",
+    "date": "2014-04-26",
+    "citation": "Gupta A et al. Int J Clin Pediatr Dent 2014;7(1):30–34. doi:10.5005/jp-journals-10005-1229"
+  },
+  "colak-loupes-2025": {
+    "title": "The effect of dental loupes on postural ergonomics during non-surgical periodontal therapy",
+    "org": "Scientific Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12738782/",
+    "kind": "html",
+    "date": "2025-12-24",
+    "citation": "Çolak R, Gül İ, Küçükoğlu Çolak M. Sci Rep 2025;15:44439. doi:10.1038/s41598-025-28124-0"
+  },
+  "pazos-galilean-2022": {
+    "title": "Effect of magnification factor by Galilean loupes on working posture of dental students in simulated clinical procedures: associations between direct and observational measurements",
+    "org": "PeerJ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8918149/",
+    "kind": "html",
+    "date": "2022-03-10",
+    "citation": "Pazos JM et al. PeerJ 2022;10:e13021. doi:10.7717/peerj.13021"
+  },
+  "dong-scaling-2006": {
+    "title": "The effects of periodontal instrument handle design on hand muscle load and pinch force",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16873329/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:16873329%20AND%20SRC:MED&resultType=core&format=xml",
+    "kind": "xml",
+    "date": "2006-08",
+    "citation": "Dong H et al. J Am Dent Assoc 2006;137(8):1123–1130. doi:10.14219/jada.archive.2006.0352"
+  },
   "dm-nighttime-coldflu": {
     "title": "Nighttime Cold & Flu liquid (acetaminophen, dextromethorphan, doxylamine), over the counter",
     "org": "FDA label (DailyMed)",
@@ -10610,13 +10691,6 @@
     "url": "https://www.ema.europa.eu/en/medicines/herbal/salicis-cortex",
     "kind": "html",
     "date": "2017"
-  },
-  "psnet-alert-fatigue": {
-    "title": "Alert Fatigue (Patient Safety Primer)",
-    "org": "AHRQ PSNet",
-    "url": "https://psnet.ahrq.gov/primer/alert-fatigue",
-    "kind": "html",
-    "date": "2019"
   },
   "jama-penicillin-2019": {
     "title": "Evaluation and Management of Penicillin Allergy: A Review",

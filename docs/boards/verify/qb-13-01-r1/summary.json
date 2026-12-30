@@ -1,0 +1,175 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0227",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem supplies the regulatory requirement in 'track access by individual users.' B is the only option that assigns an account to a person. Matching 'individual users' to 'each employee' answers the question without knowing what the Security Rule requires.",
+          "suggestion": "Keep the audit scenario and ask 'At what level does the HIPAA Security Rule require the office to assign a unique sign-in identifier?' Phrase B as 'Each employee authorized to access the charts' to limit it to system users."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0220",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B is the only option that supplies an allergen code, but the visible allergy and missing warning alone do not establish that this patient's entry lacks the code. 'Would restore' assumes the cause.",
+          "suggestion": "Ask which change is most likely to restore the match, or state that review of the entry shows an empty allergen code field."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0225",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "D is an implicit all-of-the-above answer. A, B and C exhaust the pairs, and every entry in every distractor really does require verification. The only comprehensive option stands out in a safety question.",
+          "suggestion": "Ask how to verify the imported note. Use four parallel actions that differ in the basis for accepting information, such as relying on the prior signature, checking only software alerts, comparing with previous notes, or checking each entry against current findings and history."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0204",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D is correct, but the explanation says to use the later of creation or 'last use.' A notice might last be distributed well before it stops being in effect. That wording could lead to premature disposal under 45 CFR 164.530(j)(2).",
+          "suggestion": "State that the six years run from creation or the last day the notice was in effect, whichever is later. Retain March 1, 2028."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D is correct, but the explanation gives “last use” as the second date. A practice may last distribute a notice months before it ceases to be in effect. Using the distribution date could lead to premature disposal under 45 CFR 164.530(j)(2).",
+          "suggestion": "Replace the second sentence with “Count six years from the date the notice was created or the date it was last in effect, whichever is later.”"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D both avoid a report, but B uses 'defer' and 'limit help' while D alone uses the favorable 'respect her refusal.' That wording adds a tone cue to the intended two-part decision.",
+          "suggestion": "Use the same reporting language in B and D and the same repeat-screening language in A and B. For example, B could read 'Honor her refusal and schedule repeat screening.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0219",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

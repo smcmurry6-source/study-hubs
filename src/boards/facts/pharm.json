@@ -3132,7 +3132,7 @@
    "claim": "Alert fatigue: clinicians become desensitized to safety alerts and override most computerized order-entry warnings, even critical ones that warn of potentially severe harm.",
    "cites": [
     {
-     "src": "psnet-alert-fatigue",
+     "src": "ahrq-psnet-alert-fatigue",
      "loc": "Background",
      "quote": "Clinicians generally override the vast majority of CPOE warnings, even \"critical\" alerts that warn of potentially severe harm"
     }
