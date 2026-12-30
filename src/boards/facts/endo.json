@@ -2396,6 +2396,11 @@
      "src": "endo-outcomes-bdj-2025",
      "loc": "Table 3",
      "quote": "Root canal retreatment Clinical and radiographic success Ng et al. 2008 77% strict and loose criteria"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 3",
+     "quote": "Tooth survival Ng et al. 2010 86% 2-3 years 93% 4-5 years 87% 8-10 years"
     }
    ],
    "units": [
@@ -2784,6 +2789,363 @@
     "endo",
     "rad",
     "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-124",
+   "topic": "endo-planning",
+   "claim": "SDCEP (2022) sorts dental procedures by bleeding risk for patients on anticoagulants. Nonsurgical (orthograde) root canal treatment is unlikely to cause bleeding. Simple extraction of 1 to 3 teeth and draining a swelling inside the mouth are low risk. Raising a flap, including for surgery at the root end, is higher risk. For a direct oral anticoagulant, unlikely and low-risk care goes ahead without interruption; for a higher-risk procedure, the patient misses (apixaban, dabigatran) or delays (rivaroxaban, edoxaban) that morning's dose. After a missed apixaban or dabigatran dose, the evening dose is taken at its usual time, at least 4 hours after bleeding is controlled.",
+   "conditions": "Scottish guidance; name it when a stem turns on the missed or delayed dose. Its DOAC recommendations are conditional, on very low certainty evidence. The ADA (AC-3) says any change to the drug is made in consultation with and on the advice of the patient's physician: explanations must say so. Never key stopping a drug on the dentist's own authority.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Table 1, unlikely to cause bleeding",
+     "quote": "Endodontics - orthograde"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Table 1, low risk",
+     "quote": "Incision and drainage of intraoral swellings"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Table 1, higher risk",
+     "quote": "Periradicular surgery"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Section 5 recommendations",
+     "quote": "treat without interrupting their anticoagulant medication"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Section 5 recommendations",
+     "quote": "advise them to miss (apixaban, dabigatran) or delay (rivaroxaban, edoxaban) their morning dose on the day of their dental treatment"
+    },
+    {
+     "src": "sdcep-anticoag-2022",
+     "loc": "Section 5, restarting",
+     "quote": "having missed the morning dose, the patient should take their evening dose of DOAC at the usual time as long as no earlier than 4 hours after haemostasis has been achieved"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30",
+   "see": [
+    "AC-3"
+   ],
+   "stem_names": [
+    "SDCEP"
+   ]
+  },
+  {
+   "id": "EN-125",
+   "topic": "endo-tests",
+   "claim": "In a 2018 pooled review of 28 studies, sensitivity for a nonvital pulp was 0.87 for cold and 0.72 for the electric test; specificity was 0.84 for cold and 0.93 for the electric test. So about 28% of nonvital pulps still seemed to respond to the electric test, and about 7% of vital pulps did not respond.",
+   "conditions": "A positive test here means NO response (disease is a nonvital pulp). A 2022 review pooled different figures (electric 0.79 and 0.74, cold 0.79 and 0.82) from fewer studies, so give the figures in the stem and never key from memory which test is better. The percentages are 1 minus the quoted values.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "mainkar-pulp-tests-2018",
+     "loc": "Results",
+     "quote": "The pooled estimates of sensitivity for CPT, EPT, HPT, LDF, and PO were 0.87, 0.72, 0.78, 0.98, and 0.97, respectively. Those of specificity were 0.84, 0.93, 0.67, 0.95, and 0.95, respectively."
+    },
+    {
+     "src": "pulp-tests-meta-2022",
+     "loc": "Discussion",
+     "quote": "EPT has low sensitivity and high specificity"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30",
+   "data": {
+    "ept": {
+     "sens": 0.72,
+     "spec": 0.93
+    },
+    "cold": {
+     "sens": 0.87,
+     "spec": 0.84
+    }
+   }
+  },
+  {
+   "id": "EN-126",
+   "topic": "endo-tests",
+   "claim": "A normal periapical radiograph does not rule out bone loss at a root tip. In an early cadaver study, changes confined to spongy (cancellous) bone showed only when the cortical plate was perforated. In a 2021 systematic review the sensitivity of digital periapical radiographs for endodontic disease was 27% to 60%, with a specificity of 99%.",
+   "conditions": "Only three studies met the review's criteria, two of them on cadavers. Later laboratory work finds some lesions confined to spongy bone can show, so key which lesion is MOST likely to be missed, never \"cannot be seen\". This is no reason to scan every patient: EN-42 and the ESE guideline keep periapicals first.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-pa-cbct-sr-2021",
+     "loc": "Introduction",
+     "quote": "these radiolucent changes could be detected radiographically only if there was cortical bone perforation"
+    },
+    {
+     "src": "endo-pa-cbct-sr-2021",
+     "loc": "Abstract",
+     "quote": "The reported sensitivity for digital PA radiography ranged from 27% to 60%, specificity was 99%"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-127",
+   "topic": "endo-tests",
+   "claim": "Ibuprofen taken before a visit can hide the signs used to find the sore tooth. In a blinded trial, one hour after 800 mg, tenderness to palpation was masked in 40% of affected vital teeth, and percussion and cold pain in 25% each, with no masking after placebo.",
+   "conditions": "One trial, 42 patients, vital teeth with symptomatic irreversible pulpitis and symptomatic apical periodontitis; less masking when nonvital teeth were counted. It measured one hour only: do not key how long to wait. Trials disagree on whether biting-force tests are masked, so do not key that.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "read-ibuprofen-mask-2014",
+     "loc": "Results",
+     "quote": "masking palpation 40%, percussion 25%, and cold 25% on affected teeth"
+    },
+    {
+     "src": "read-ibuprofen-mask-2014",
+     "loc": "Conclusions",
+     "quote": "Analgesics taken before the dental appointment can affect endodontic diagnostic testing results"
+    }
+   ],
+   "units": [
+    "endo",
+    "pharm"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-128",
+   "topic": "endo-access-anatomy",
+   "claim": "Of the electronic devices used in root canal care, electrosurgery is the one to leave out for a patient with a pacemaker. Bench tests found no effect on pacing from apex locators or from the electric pulp tester (some background noise only), while diathermy (electrosurgery current) made pacing irregular and then stopped it.",
+   "conditions": "Bench studies of a few devices. A 2010 JADA bench study found no change with its electrosurgical unit or pulp tester but did with an ultrasonic scaler and a curing light, so never offer those two as safe choices. The ADA (CD-1) names electrosurgery as the highest potential for interference and advises proper use and distance. Do not key that any device is risk-free.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "pacemaker-eal-ept-2015",
+     "loc": "Abstract",
+     "quote": "The tested EALs do not interfere with cardiac pacemaker function"
+    },
+    {
+     "src": "pacemaker-eal-ept-2015",
+     "loc": "Abstract",
+     "quote": "Use of Diathermy interfered with the normal pacing, leading to complete inhibition of the pacing system"
+    },
+    {
+     "src": "jada-cied-devices-2010",
+     "loc": "Results",
+     "quote": "electric pulp tester, high- and low-speed handpieces, and an amalgamator did not alter pacing function"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30",
+   "see": [
+    "CD-1"
+   ]
+  },
+  {
+   "id": "EN-129",
+   "topic": "endo-planning",
+   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C- or S-shaped canal, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
+   "conditions": "A consensus of Chinese experts; the AAE's own difficulty form (minimal, moderate, high) could not be opened, so do not quote it. The final call depends on the dentist's own skill and experience.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Difficulty table, items 15 and 16",
+     "quote": "C/S-shaped curve canal"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Referral",
+     "quote": "one factor that makes RCT extremely difficult, a referral to an endodontic expert is recommended"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Root canal curvatures",
+     "quote": "severely curved root canals (more than 30 degrees of root canal curvature)"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Difficulty table, item 17",
+     "quote": "□<16 or 25–30 mm"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-130",
+   "topic": "endo-vpt-planning",
+   "claim": "In mature permanent teeth with irreversible pulpitis, a 2026 pooled review of 5 randomized trials (832 people) found successful healing about as likely after full pulpotomy as after root canal treatment (risk ratio 1.00, 95% CI 0.81 to 1.24) and similar pain at 7 days. A 2024 cost model found root canal treatment costs more over a lifetime (about 311 US dollars) and keeps the tooth about a year longer.",
+   "conditions": "Carefully selected teeth, and follow-up is still short: root canal treatment stays the reference treatment. The cost figure is from a model, so key only that pulpotomy costs less, never an amount. Bleeding must be controlled (EN-101).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "pulpotomy-rct-meta-2026",
+     "loc": "Abstract",
+     "quote": "the likelihood of successful healing was similar"
+    },
+    {
+     "src": "pulpotomy-rct-meta-2026",
+     "loc": "Abstract",
+     "quote": "full pulpotomy can achieve short-term pain and healing outcomes comparable with RCT in carefully selected mature permanent teeth"
+    },
+    {
+     "src": "pulpotomy-cost-2024",
+     "loc": "Abstract",
+     "quote": "root canal treatment was associated with additional health benefit but at an increased cost"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30",
+   "see": [
+    "EN-100",
+    "EN-101"
+   ]
+  },
+  {
+   "id": "EN-131",
+   "topic": "endo-outcomes",
+   "claim": "Implant and root canal figures often measure different things. Survival means the implant or tooth is still there, whatever its condition. Root canal success usually also asks for no symptoms and healed bone at the root tip on the radiograph. A 2007 systematic review found the success criteria so different that comparing success rates directly was futile, while long-term survival of the two was similar.",
+   "conditions": "Do not key which treatment lasts longer: a 2025 review cites a later review in which root-filled teeth fell behind implants after three years. Key only the mismatch of measures. Name no author in a stem.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "torabinejad-outcomes-2007",
+     "loc": "Results",
+     "quote": "success criteria differed greatly among treatment types, rendering direct comparison of success rates futile"
+    },
+    {
+     "src": "torabinejad-outcomes-2007",
+     "loc": "Results",
+     "quote": "Long-term survival rates for ISCs and RCTs were similar"
+    },
+    {
+     "src": "endo-vs-implant-bdj-2025",
+     "loc": "Outcome",
+     "quote": "is present at the follow-up examination, but its condition is not specified"
+    }
+   ],
+   "units": [
+    "endo",
+    "pros",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30",
+   "see": [
+    "EN-109"
+   ]
+  },
+  {
+   "id": "EN-132",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "A 2019 Cochrane review of antibiotics for irreversible pulpitis found one trial of 40 people. Pain ratings with penicillin and placebo ran closely together, the certainty of the evidence was low, and the review concluded there is not enough evidence to say whether antibiotics reduce the pain.",
+   "conditions": "Insufficient evidence is not proof of no effect. The decision not to prescribe comes from the ADA guideline (AB-1), which weighs likely negligible benefit against potentially large harms.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cochrane-abx-pulpitis-2019",
+     "loc": "Authors' conclusions",
+     "quote": "there is insufficient evidence to determine whether antibiotics reduce pain or not compared to not having antibiotics"
+    },
+    {
+     "src": "cochrane-abx-pulpitis-2019",
+     "loc": "Results",
+     "quote": "involving 40 participants"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Abstract",
+     "quote": "With likely negligible benefits and potentially large harms"
+    }
+   ],
+   "units": [
+    "endo",
+    "pharm",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30",
+   "see": [
+    "AB-1"
+   ]
+  },
+  {
+   "id": "EN-133",
+   "topic": "endo-tests",
+   "claim": "When dementia keeps a person from describing pain reliably, watching for pain behavior, such as a change in facial expression, is the recommended way to assess it. Family caregivers notice signs such as refusing food, but they asked that dental pain be assessed by professionals.",
+   "conditions": "A 2026 scoping review citing practice recommendations; the tools it lists are for general use and none is a test of a single tooth. Using repeated, mixed-order percussion while watching the face applies this to one tooth: that is our application, not the review's wording.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dementia-orofacial-pain-2026",
+     "loc": "Pain assessment tools",
+     "quote": "observational pain assessment is the standard of care for individuals with dementia who cannot verbally communicate their discomfort"
+    },
+    {
+     "src": "dementia-orofacial-pain-2026",
+     "loc": "Pain recognition by caregivers",
+     "quote": "food refusal, altered facial expression and sleep disturbance"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-134",
+   "topic": "endo-tests",
+   "claim": "A routine cone-beam scan does not rule out a crack. In a laboratory study of 18 teeth with 63 crack lines, routine scanning showed only four. A 2021 review says some narrow root fractures cannot be detected on cone-beam scans, while some wide cracks in the crown can.",
+   "conditions": "Both read as abstracts. The laboratory cracks were made by freezing and heating extracted teeth, so do not key a detection rate for patients. The review's statement about missed fractures is about narrow vertical root fractures, not cracks in general.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cbct-crack-lines-2021",
+     "loc": "Results",
+     "quote": "There were 63 crack lines in all 18 teeth. 45 crack lines were visible on ES2 images as against four on the RS and ES1 images"
+    },
+    {
+     "src": "cbct-cracked-teeth-2021",
+     "loc": "Abstract",
+     "quote": "some narrow fractures on the roots of VRFs could not be detected by CBCT, and some wide cracks on the crown of cracked teeth could be detected by CBCT"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad"
+   ],
+   "see": [
+    "EN-29"
    ],
    "status": "verified",
    "recorded": "2026-12-30"
