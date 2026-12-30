@@ -7,6 +7,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
 
+### 2026-12-30 · Endodontics, first batch (QB-15-01)
+
+Twelve new endodontics questions in words, 1,893 in all: conflicting pulp tests, a normal radiograph over a dead tooth, a patient on apixaban, one with a pacemaker, one with dementia, and two on reading studies.
+The audit found three that could be guessed, and all were rewritten. 4 helpers. Next in this chain is QB-15-02. [Report](bank/reports/QB-15.md).
+
 ### 2026-12-30 · Pharmacology, first batch (QB-08-01)
 
 Thirteen new pharmacology questions, 1,881 in all, which takes pharmacology to 65 of the 149 planned: pain relievers, quitting smoking, drugs to avoid in older adults, an old penicillin label and diarrhea after clindamycin.
