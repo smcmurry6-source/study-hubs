@@ -1,0 +1,98 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why A says 'sealants do not make the gums bleed', but the box plans a rubber dam, and a clamp on a first molar can press on or nick the gum. The first half of the line (no qualifying heart condition) is the real reason and is enough. The line also never mentions the shunt, which is what makes A tempting.",
+        "suggestion": "Replace with: 'Antibiotics first are for certain heart conditions, and he has none. A shunt that drains to the belly is not a reason for them.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Three claims go past the printed facts: that a first latex reaction can be severe (explanation), that sealants release only traces of bisphenol A (why C), and that a shunt draining to the belly needs no prophylaxis (IE-2 lists heart conditions only and is silent on shunts). All three are correct to my knowledge.",
+        "suggestion": "Cite a fact record for the shunt and for bisphenol A, or trim those lines to what GIM-4 and IE-2 say."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The patient asks whether it is safe to pull the teeth, and the stem asks how the plan changes, but the explanation only says what not to give. A student could finish unsure whether the extractions can go ahead.",
+        "suggestion": "Add one sentence to the explanation: 'The extractions can go ahead with the usual local measures (pressure, packing, sutures).'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The label contraindication covers swallowed tablets only (GBC-1 condition). The options say 'tablets', but the explanation does not say that the limit was not written for a rinse or soaked gauze, so students may overextend it.",
+        "suggestion": "Add: 'The warning is on the swallowed tablets; it was not written for a rinse or a soaked gauze.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B ('Older kidneys still clear creatinine fully') contradicts the stem, which states that her kidneys filter poorly, so it can be crossed out without knowing where creatinine comes from. D is also weak.",
+        "suggestion": "Replace B with a live misconception that fits the stem, such as 'Her kidneys reabsorb creatinine after filtering it'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'She should not take ibuprofen on the strength of a normal creatinine' can be misread as the normal creatinine being the reason to avoid it. It also never states the reason: an NSAID can harm kidneys that already filter poorly, and she takes lisinopril.",
+        "suggestion": "Reword: 'A normal creatinine does not make ibuprofen safe for her: it can harm kidneys that already filter poorly. Adjust the high filling and choose acetaminophen.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says to read the eGFR, while the explanation and GBC-5 say that a creatinine-based eGFR also reads too high in someone this frail.",
+        "suggestion": "Cue: 'Frail and thin: a normal creatinine can hide weak kidneys, and even the eGFR may read high.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why A says the epinephrine in local anesthetic is also safe, and why B says propofol is often used in place of the vapors. Both are correct, but the printed quotes cover only local anesthetics and propofol being safe.",
+        "suggestion": "Add a supporting quote for epinephrine to GGD-4, or cut the clause."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why A says he 'has no rash or wheeze'. The box rules out fever, cough, rash and pain, but says nothing about wheeze.",
+        "suggestion": "Change the box line to 'No fever, cough, wheeze, rash or pain', or change why A to 'has no rash'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says only that hydrocortisone 'replaces' cortisol. With a pressure of 86/52 and glucose of 58 this is an emergency, and GIM-3 says it is treated at once with intravenous corticosteroid and saline.",
+        "suggestion": "Add: 'This is an emergency: it is given into a vein at once, with saline.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Nothing in the box or stem involves dental care or a dentist's decision; it reads as an emergency medicine item.",
+        "suggestion": "Set it in a dental visit (for example, he came for a loose filling and was sent on to the emergency department) without changing the findings."
+      }
+    ]
+  }
+]

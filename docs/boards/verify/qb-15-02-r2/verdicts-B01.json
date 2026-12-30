@@ -1,0 +1,108 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A says the test 'can never be repeated' because 'the pulp has been removed'. The stem says only that the root canal was started and a dressing was placed in the canals, and EN-36 says an opened tooth may still answer pulp tests depending on how far treatment went. The key holds (a cold result now says nothing about the pulp before treatment), but the stated reason is more absolute than the cited record.",
+    "suggestion": "In why A use the explanation's reason: 'With the canals opened and dressed, a cold test now can't show how the pulp was before treatment.' Or say in the stem that she removed the pulp and cleaned the canals."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The film shows the root end of tooth 29 wide open, a second visible clue that the pulp died early, and the source describes it (blunderbuss canal). The explanation never mentions it, so a student may wonder what the wide canal means.",
+    "suggestion": "Add one sentence: 'Its root end is still wide open, which suggests the pulp died before the root finished forming.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Failure is about as likely either way' is slightly stronger than an interval that includes 1 can show on its own. Here the interval is fairly narrow (0.81 to 1.07) and the explanation words it correctly, so D is still the only fitting summary.",
+    "suggestion": "Optional: word that half as 'No clear difference in failure' in C and D."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Guidelines favor keeping a tooth like this' rests on a European guideline (EN-98); the explanation says so, the option does not. The key is still right for a US dentist.",
+    "suggestion": "No change needed in the option; keep 'European guidelines' in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "EN-135 supports a learning period and shows three canals were not clearly enough. The switching criterion in D ('free of errors') is a sensible inference, not something the study tested; the paper's own advice is focused training before first use on a patient. The other three options are clearly worse, so the key stands.",
+    "suggestion": "In the explanation add the authors' advice: 'The authors advise focused training before the first patient', and present the error-free criterion as the practical way to apply it."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Your chances are just as good' is supported by EN-108 for a bypassed instrument, but the explanation does not mention follow-up, which a patient told about a retained piece would expect.",
+    "suggestion": "Optional: add 'and it is checked at recall visits' after 'it goes in the chart'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A quotes averages while the option says 'usually'. The review pools groups with large standard deviations; the explanation's 'on average' and why C cover this, so the key is sound.",
+    "suggestion": "Optional: add 'some people do hurt more for a day or two' to the explanation, not only to why C."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A says opening the tooth 'uses the same files and irrigant'. An emergency pulpotomy, the likeliest reading of 'open the tooth to stop the pain', may use only a bur and irrigant and no canal files. A is still wrong: contamination and airway risk remain and the dam is expected for the first visit too.",
+    "suggestion": "Reword why A: 'Opening the tooth still means burs, small instruments and irrigant over an unprotected throat, and saliva in the pulp space.'"
+   }
+  ]
+ }
+]

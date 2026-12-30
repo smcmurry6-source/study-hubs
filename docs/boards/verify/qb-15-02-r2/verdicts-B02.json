@@ -1,0 +1,32 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's rounded counts (2 of 18) give 11%, while the exact figure is 0.0174/0.1742 = 10.0%. 'Roughly 10%' is right and no other option is near.",
+    "suggestion": "Optional: none needed, or say '2 of 18, or roughly 1 in 10'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Cavit is named only for the old filling, which has just leaked; the stem does not say the new temporary is Cavit too. The 3.5 to 4 mm figure is for that material (EN-143's own condition says to name the type), and a student who assumes a change of material could defend 3 mm in C. 'One more temporary' and 'the filling' make Cavit the natural reading, so the key stands.",
+    "suggestion": "Say 'needs one more Cavit temporary' in the stem, and 'Cavit' instead of 'this material' in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue 'thin cotton, thick filling' taken literally points to A (1 mm and 5 mm).",
+    "suggestion": "Change the cue to 'Cavit needs about 4 mm: measure that first, then fit the cotton.'"
+   }
+  ]
+ }
+]

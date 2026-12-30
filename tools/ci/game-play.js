@@ -61,15 +61,15 @@ async function open(browser, { width, height, still, dark, before, sounds }) {
 async function anew(p, loud = false) {
   await p.waitForSelector('#dp-new'); if (!loud && await p.getAttribute('#dp-mute', 'aria-pressed') === 'true') await p.click('#dp-mute'); await p.click('#dp-new'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 }); await p.click('#dp-around'); await phase(p, 'home'); await p.click('#dp-tonight'); await phase(p, 'title');
 }
-const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want);
+const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want, { timeout: 60000 });      // a minute, not 20 s: a crowded CI machine can be fifteen times slower than this one, and a ride is a lot to draw (BUG-222)
 /* setting off for the next stop: the map, the walk, whoever's there dropping in and saying so. About 7 seconds, and 17 at the 3 pictures a second a busy runner draws */
 const arrive = p => p.waitForFunction(() => window.game && window.game.phase === 'question', null, { timeout: 60000 });
 /* the camera has stopped, however slow the machine: the same place twice, a fifth of a second apart */
 const parked = async (p, id) => { const at = () => p.evaluate(id => { const o = window.game.world.over(id).page; return `${Math.round(o.x * 4)},${Math.round(o.y * 4)}`; }, id); await p.waitForTimeout(400); for (let i = 0, was = ''; i < 60; i++) { const now = await at(); if (now === was) return; was = now; await p.waitForTimeout(200); } throw new Error(`the camera never stops at ${id}`); };
 
 /* what slides in has slid in, however slow the machine (two animation frames, so one just added has started) */
-// and until the glass that catches the end of a double click is gone (ui/page.js shield), and Timmy's headlamp has done its work and a night's end has settled (ui/oper.js, ui/pay.js), and a ride has opened on it
-const over = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return (!g || g.hidden) && !document.querySelector('.dp-lit1, .dp-shrink, .dp-show, .dpl.is-trip'); });
+// and until the glass that catches the end of a double click is gone (ui/page.js shield), and Timmy's headlamp has done its work and a night's end has settled (ui/oper.js, ui/pay.js), and a ride, or the boat in after a reload, has opened on it
+const over = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return (!g || g.hidden) && !document.querySelector('.dp-lit1, .dp-shrink, .dp-show, .dpl'); }, null, { timeout: 60000 });
 const settled = p => over(p).then(() => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0))).then(() => over(p));
 
 /* what's on screen, whole and on top: null when it's fine. Everything outside a list that scrolls has to be in reach as it is */

@@ -1,0 +1,111 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and why A say \"the ADA's advice is\" at least 24 hours, but the cited page says the dentist \"may consider\" refusing or postponing. The key is unaffected, since D is the only option that matches the page.",
+        "suggestion": "In why A and the last sentence of the explanation, write \"the ADA suggests at least 24 hours\" (the explanation already says \"may postpone\" earlier)."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option B is a guideline plus a one-page summary plus a signature, but why B rejects it as \"sending out a guideline alone\". A signature is a form of commitment, which is itself a CDC core element. D is still clearly best supported, so the key stands.",
+        "suggestion": "Drop the summary and signature from B (\"Send each dentist the ADA guideline on antibiotics for dental pain and swelling\"), or have why B say that no trial supports the add-ons."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Nothing cited under the item tests patient leaflets, so why C rests on absence of evidence. The wording is careful enough to stand.",
+        "suggestion": "Optional: say \"the review's strong evidence is for feedback to the dentist\"."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The 20-kg cutoff belongs to the cited emergency kit, but why C and the memory cue state it for injectable glucagon in general. Other injectable products use different cutoffs (25 kg on one kit, 45 kg with an age band on a ready-to-use product). All give 0.5 mg to this 18-kg 5-year-old, so the key holds.",
+        "suggestion": "In the cue and why C, say \"on this kit's label\", and add \"cutoffs differ by product, so read the kit\"."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "She wears an insulin pump that is still delivering insulin at a glucose of 36 mg/dL, and the explanation lists the emergency steps without mentioning it.",
+        "suggestion": "Add a sentence: \"Have her mother suspend or disconnect the pump\", with a source."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "\"(today)\" after the chief complaint is a leftover fragment, and \"intramuscularly\" is repeated in all four options.",
+        "suggestion": "Delete \"(today)\"; put \"intramuscular\" in the stem and leave only the doses in the options."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "\"Which first choice for pain is best for her?\" is awkward, and only option A gives a duration.",
+        "suggestion": "Use \"Which is the best first choice for her pain?\" and drop \"for 3 days\" from A (\"with her lithium held while she takes it\")."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The keyed regimen is exactly the 4,000-mg daily maximum. The explanation says so but does not warn about acetaminophen in other products.",
+        "suggestion": "Add: \"Tell her to take no other product that contains acetaminophen.\""
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says detoxification \"lowers his tolerance\". This is true, but the cited quotes give only the raised risks, not the mechanism.",
+        "suggestion": "Keep it if a source is added; otherwise cut \"it lowers his tolerance and\"."
+      }
+    ]
+  }
+]

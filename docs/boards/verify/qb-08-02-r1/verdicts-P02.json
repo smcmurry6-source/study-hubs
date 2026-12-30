@@ -1,0 +1,50 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says lisinopril raises her risk of kidney injury with ibuprofen. That is true, but no printed fact covers ACE inhibitors with NSAIDs.",
+    "suggestion": "Cite a record for the NSAID and ACE inhibitor interaction, or name only age and kidney disease."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D brings in 'a 3-day course', but neither the box nor the stem says how long the trial or her treatment lasts.",
+    "suggestion": "Add the trial's length to the box, or drop '3-day' from D."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The trial's details sit under Current Findings, though they aren't findings about her, and 'She is old' is blunt.",
+    "suggestion": "Move the trial into the stem or label it 'Article:', and write 'She is 78'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key says only 'report any change in mood', while the label, the explanation and C's why line say to stop the drug and call.",
+    "suggestion": "Change C to 'so he can take it, and stop it and call if his mood changes' and lengthen D to match."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line covers only the outdated handout and doesn't say why bupropion isn't the safer choice.",
+    "suggestion": "Add that in the same trial bupropion was no safer for psychiatric events and helped fewer people quit."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Dating the handout 2012 signals that it is outdated and favors C and D over A and B.",
+    "suggestion": "Acceptable, since spotting an old source is part of the skill; remove the date for a harder item."
+   }
+  ]
+ }
+]

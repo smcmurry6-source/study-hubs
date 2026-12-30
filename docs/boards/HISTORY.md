@@ -6,9 +6,34 @@ session adds its entry at the top. Grep it; don't read it whole.
 ### 2026-12-30 · Crown Harbor: Sam's playtest
 
 Everything on Sam's two lists: going down from an operatory and the end of a night in the arena it was won in, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+
+### 2026-12-30 · General pathology, second batch (QB-10-02)
+
+Thirteen new general pathology questions, 1,952 in all: a blue tongue against blue fingers, a "fainter" who passed out while swimming, a crusted lip years after a transplant, a shared fingerstick pen, and topiramate in early pregnancy.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. The last read passed all nine it saw. 4 helpers. Next in this chain is QB-10-03. [Report](bank/reports/QB-10.md#qb-10-02).
+
+### 2026-12-30 · Pharmacology, second batch (QB-08-02)
+
+Fourteen new pharmacology questions and two repeats out, 1,939 in all with the batches merged before it, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.
+The audit found ten that could be guessed, and all were rewritten. The number scales are settled. 6 helpers. Next in the pharm chain is QB-08-03. [Report](bank/reports/QB-08.md#qb-08-02).
+
+### 2026-12-30 · Endodontics, second batch (QB-15-02)
+
+Twelve new endodontics questions, 1,927 in all: a patient who can't stand the dental dam, telling a patient about a broken file, a plan that pays only for extraction, a radiograph of a premolar that lost an extra cusp, and three on numbers.
+The audit found four that could be guessed, and all were rewritten. The last read passed all twelve. 6 helpers. Next in this chain is QB-15-03. [Report](bank/reports/QB-15.md#qb-15-02).
+
+### 2026-12-30 · General pathology, first batch (QB-10-01)
+
+Thirteen new general pathology questions, 1,915 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
+No key was wrong. Two that the setup gave away were rewritten after the audit. 5 helpers. The first batch of the gpath chain; next is QB-10-02. [Report](bank/reports/QB-10.md).
+
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
+
+### 2026-12-30 · Crown Harbor: night pay back to what it was
+
+The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
 
 ### 2026-12-30 · Endodontics, first batch (QB-15-01)
 

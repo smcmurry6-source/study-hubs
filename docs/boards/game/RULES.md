@@ -247,11 +247,12 @@ One kind, earned only by answering.
 |---|---|
 | A right answer, at night or in the clinic | $25 |
 | Best run of 3 or more tonight | $10 for each |
-| A stop cleared / the boss | $20 / $100 |
+| A stop cleared | $20 |
+| The boss | $40; $100 with no peddler about (the first six nights, Low tide, the last night) |
 | A case finished by day, with 60% or more right | $60 |
 | Moods, Depths and rooms | up to about half again |
 
-A usual night brings home $450 to $600, and two daytime cases about $250. What it buys is in [CLINIC.md](CLINIC.md). Game money
+A usual night brings home $400 to $500 before moods, Depths and rooms, and two daytime cases about $250. What it buys is in [CLINIC.md](CLINIC.md). Game money
 is separate from the site's XP and Shiny Gold Crowns, and neither buys the other. Progress, not money, earns pieces for Timmy's place ([REWARDS.md](REWARDS.md)). Answers in the game pay the site's usual
 XP, and a finished night pays the usual once-a-day arcade bonus, so a night in the game is never worth less than the bank.
 
@@ -331,7 +332,17 @@ Measured December 27, 2026. The old simulator registered only Gumwood, so other 
 | 70% | 78.1% → 80.0% | 53.4% → 54.8% | 22.8% → 20.6% | 65% → 62% | $430 → $490 |
 | 85% | 91.3% → 90.5% | 76.6% → 75.0% | 46.1% → 45.9% | 50% → 55% | $476 → $530 |
 
-All of it is within the targets above. **A night pays about 10 to 14% more,** because nobody can walk round the tough germ or the third fight any more. The rooms add what they did (level 1, 9.4 points before and after; 6,000 nights, which is also what the test plays now, since 2,000 strayed too far).
+All of it is within the targets above. The last column is before the boss's prize changed (below). The rooms add what they did (level 1, 9.4 points before and after; 6,000 nights, which is also what the test plays now, since 2,000 strayed too far).
+
+**What a night brings home was put back** (Sam, later on 2026-12-30: "Bring night pay back to what it was before"). It had gone up 11 to 13% on usual nights. Only 2 to 3% of that was earning more. The rest was spending less: the peddler is met as often as before (3 nights in 4), but with the camp always last he comes earlier, before there's much to spend ($71 a night, from $117). So the boss's prize is $40 instead of $100 on a night with a peddler (`PRIZE` in `rules/night.js`). It's paid last, so nothing else about a night changes. The first six nights, Low tide and the last night have no peddler, never went up, and keep the $100. Forks, then one path at $100, then now, 6,000 nights each:
+
+| Right | Story boss | Depth 6 | Depth 12 |
+|---|---|---|---|
+| 55% | $395, $440, **$400** | $604, $636, **$609** | $687, $673, **$664** |
+| 70% | $433, $489, **$440** | $716, $786, **$738** | $852, $876, **$852** |
+| 85% | $476, $532, **$477** | $820, $916, **$848** | $1,054, $1,134, **$1,080** |
+
+Every mood is within about 2% of what it was, but for Tangled roots: $480 from $402, for a night three questions longer.
 
 **A second tough germ** (2026-12-30). Eight new ones, tuned until each is about as hard as the one it stands beside. 1,000 nights a cell: the story's bosses are cleared 50, 66, 80 and 91% of the time at 40, 55, 70 and 85% right (51, 67, 80 and 91 before), and Depth 6 13, 27, 52 and 75% (13, 29, 55 and 75).
 
