@@ -9,7 +9,7 @@ aqua, jade, deep = '#92ffe4', '#2ab796', '#126378'
 red, rose, blue, steel = '#d3424e', '#ff8a71', '#89aec8', '#4d6086'
 
 # Hand-pixelled shapes live on a 24-unit grid. The CSS displays them at 1x or 2x.
-atlas = Image.new('RGBA', (24 * 8, 24))
+atlas = Image.new('RGBA', (24 * 9, 24))
 def tile(i):
     global d
     d = ImageDraw.Draw(atlas)
@@ -132,6 +132,16 @@ for x,y,c,hair in [(13,4,gold,bronze),(2,6,jade,plum)]:
     bevel(x+1,y,9,10,hair)
     bevel(x+2,y+3,7,7,sun)
     for a in [3,7]: box(x+a,y+5,1,2,ink)
+# The moon, in the sun's place once it's dark.
+tile(8)
+far = lambda x, y, a, b: ((x - a) ** 2 + (y - b) ** 2) ** .5
+for y in range(24):
+    for x in range(24):
+        if far(x, y, 10.5, 12.5) < 9.6 and far(x, y, 15, 8.5) >= 7.6:
+            deepest = min(9.6 - far(x, y, 10.5, 12.5), far(x, y, 15, 8.5) - 7.6)
+            box(x, y, 1, 1, blue if deepest < 1.2 else sun if deepest < 2.4 else ivory)
+shine(17,7)
+box(21,13,1,1,sun)
 atlas.save(out/'desk.webp',lossless=True)
 
 # Repeatable enamel faces and brass trim with stepped corners and inset rivets.

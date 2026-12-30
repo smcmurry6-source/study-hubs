@@ -6,7 +6,7 @@ const FIX = [
   { name: 'Planks and glass', text: 'So the windows are windows again.', done: 'There’s a harbor out there.', cost: 80, at: [10, 26, 150] },
   { name: 'Cobwebs and plaster', text: 'The spiders have been told.', done: 'Mostly plaster now.', cost: 20, at: [50, 14, 170] },
   { name: 'Power and water', text: 'For the lights, the tools and the kettle.', done: 'Everything hums a little.', cost: 100, at: [80, 20, 100] },
-  { name: 'A secondhand chair', text: 'It goes up. It mostly goes down.', done: 'It squeaks, but it’s yours.', cost: 150, at: [46, 8, 50] },
+  { name: 'A secondhand chair', text: 'The lever says UP. The chair has read it.', done: 'It squeaks, but it’s yours.', cost: 150, at: [46, 8, 50] },
 ];
 const STEPS = {
   fix: ['Five hundred dollars', 'It will go fast. Start wherever you like.'],
@@ -15,9 +15,9 @@ const STEPS = {
   sign: ['Ready?', 'Nobody comes in while the sign says Closed. Turn it, and you’re a dentist.'],
   marlo: ['Your first patient', 'Marlo keeps the lighthouse, and he’s holding his jaw. Patients come with questions. Your answers are how you treat them.'],
   asks: 'Pick one. How sure are you?',
-  paid: ['The first dollars', 'Marlo put them in the jar on his way out. These are yours to spend.'],
-  lamp: ['The old headlamp', 'It lit up by itself. Marlo has a gum pocket 7 mm deep, and something grumpy has moved into it. Take the lamp, and Timmy can go down and see.'],
-  day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order, as often as you like.'],
+  paid: ['The first dollars', 'Marlo put them in the jar, and lay back down. It still hurts. The money’s yours to spend.'],
+  lamp: ['The old headlamp', 'It lit up by itself. Marlo’s in the chair with a gum pocket 7 mm deep, and something grumpy has moved in. Take the lamp, and Timmy can go see.'],
+  day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order. Whatever you leave keeps till tomorrow.'],
 };
 const SAY = {
   rosa: 'There you are. I never left, you know. It’s my own broom.',

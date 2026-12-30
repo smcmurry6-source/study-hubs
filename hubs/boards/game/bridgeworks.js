@@ -28,7 +28,7 @@ module.exports = { candy };
 });
 def("world/bridgeworks.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js"), { candy } = require("world/candy.js");
 const SORE = [[34, 119], [7, 91], [13, 115], [20, 114]], HEALED = [[34, 120], [7, 90], [13, 117]];
 const SUN = hex('#ffd9a0'), GOLD = ['#fff3c4', '#ffd36b', '#e0a040'].map(hex), IRON = hex('#4a4260'), SMOKE = ['#6b5a72', '#83707f', '#54465e'].map(hex), SPARKS = ['#ffffff', '#ffe98a', '#ffb050'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), GREEN = [.3, .55, .36], CHIPS = ['#fff6e6', '#e6d6c4', '#cbb8b4'].map(hex), RUBBER = ['#ff8fb4', '#ffd0e0', '#d65a8c'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');
 const HUNG = [[-430, 130, 0], [-248, 122, 9], [-76, 131, 7], [158, 72, 9], [236, 124, 3], [430, 140, 8]], CARS = [[0, 0], [.47, 1], [.75, 2]];
@@ -42,7 +42,7 @@ const GULLS = Array.from({ length: 6 }, (_, i) => ({ x: rand(-300, 300), y: rand
 let level = 0, wrap = false, asleep = false, ridden = 0;
 function draw({ X, Y, dt, heal, fl }) {
 const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = level ? 1 : clamp(heal * 1.4, 0, 1), top = Math.max(178, V.top - 26), P = .8, VY = .95;
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 { const x = X(18, .1), y = Y(142, .12), low = mix([.96, .5, .36], SUN, well); E.fx(1, x, y, -598, 150, 120, 0, 0, low, .3 + well * .2, true); E.fx(1, x, y, -597, 62, 62, 0, 0, low, .5, true); for (let r = -30; r < 31; r += 2) if (r < 4 || r % 6) E.fx(0, x, y + r, -596, Math.sqrt(961 - r * r), 1, 0, 0, mix(low, [1, .97, .82], .3 - r / 90), 1, false); }
 for (const c of CLOUDS) { const x = ((c.x + t * c.v + 390) % 780) - 390, col = mix([.42, .27, .4], [.98, .62, .52], well); E.fx(0, X(x, .12), Y(c.y, .14), -592, c.s, c.h * .5, 0, 0, col, .34, false); E.fx(0, X(x + c.s * .24, .12), Y(c.y + c.h, .14), -593, c.s * .6, c.h * .5, 0, 0, col, .26, false); }
 layer('bfar', 3, X(0, .35), Y(30, .5), -560); layer('bvillage', 2, X(0, P), Y(0, VY), 0); layer('bground', 1, X(0), Y(0), 0); layer('bceil', 3, X(0, .62), Y(top, .8), -90); layer('bfore', 1, X(0, 1.35), Y(-76, 1.3), 330, { bias: -.16 });
@@ -211,14 +211,14 @@ module.exports = [
 as: { swap: { name: 'Trade them a sandwich' }, rest: { name: 'Sit in the middle' }, bargain: { name: 'Walk out and get it' } },
 bye: { swap: 'It’s egg. We’ve been fighting over EGG?', rest: 'Oh, that’s level. That’s very level.', bargain: 'Quick! While he’s up! No, while I’m up!', no: 'If you go, we’ll have to talk to each other.' } },
 { id: 'hopeful4', sprite: 'hopeful4', name: 'A germ with a toolbox', says: '“I’m the new crown,” it says. “It’s temporary. They did say that.”', offers: ['riddle', 'tip', 'drawer'], keep: ['tip'], asks: 'It has to know this to be made permanent',
-as: { riddle: { name: 'Help it study' }, tip: { name: 'Sign its time sheet', text: 'It’s so pleased it gives you $40. That’s its whole week.' }, drawer: { name: 'Hold the ladder' } },
-bye: { tip: 'Four jobs! That’s nearly a career!', drawer: 'I’ve never been up this high in a company.', right: 'It hammers that into the lid.', wrong: 'It hammers that in too, and bends a nail.', no: 'It’s only till they find one that fits.' } },
+as: { riddle: { name: 'Help it study' }, tip: { name: 'Sign its time sheet', text: 'It’s so pleased it gives you $40. That’s its whole week.' }, drawer: { name: 'Lend it a real tool' } },
+bye: { tip: 'Another job! That’s nearly a career!', drawer: 'A REAL one! What does it do? Don’t tell me.', right: 'It hammers that into the lid.', wrong: 'It hammers that in too, and bends a nail.', no: 'It’s only till they find one that fits.' } },
 { id: 'box4', sprite: 'box4', name: 'A locked box, on a hook', says: '“I’m going abroad,” says the box. “Password, or I go without you.”', offers: ['bargain', 'riddle', 'polish'], keep: ['bargain'], asks: 'The crane has started to turn',
 as: { riddle: { name: 'Shout one up' }, bargain: { name: 'Jump for the lid' }, polish: { name: 'Oil the hook' } },
 bye: { bargain: 'Now we’re both luggage!', polish: 'Ooh. I’ve stopped squeaking. I miss it.', right: 'It’s impressed. It’s hard to tell from below.', wrong: 'No. And you’ve made me spin.', no: 'I’ll write. Somebody will have to open me first.' } },
 { id: 'diver', sprite: 'diver', name: 'A diver, up for air', says: '“It’s all crowns down there,” says the helmet. “And one boot. And this.”', offers: ['drawer', 'tip', 'swap'], keep: ['swap'],
-as: { drawer: { name: 'Look through the net' }, tip: { name: 'Hold the air hose', text: 'You don’t stand on it once. That’s worth $40, he says.' }, swap: { name: 'Trade for the shark' } },
-bye: { drawer: 'Keep it. I’ve got the other one on.', tip: 'The last fellow whistled through it.', swap: 'He was no trouble. He’s got a name on his foot.', no: 'Back down I go. I left the light on.' } },
+as: { drawer: { name: 'Leave one in the net' }, tip: { name: 'Hold the air hose', text: 'You don’t stand on it once. That’s worth $40, he says.' }, swap: { name: 'Trade for the shark' } },
+bye: { drawer: 'I’ll put it with the boot. They can talk.', tip: 'The last fellow whistled through it.', swap: 'He was no trouble. He’s got a name on his foot.', no: 'Back down I go. I left the light on.' } },
 { id: 'polisher', sprite: 'polisher', name: 'Someone with a handkerchief', says: '“It’s for a king,” she says, rubbing. “He’s late. You can’t say that to a king.”', offers: ['polish', 'rest', 'tip'], keep: ['polish'],
 as: { polish: { name: 'Do the high bits' }, rest: { name: 'Hear about the king' }, tip: { name: 'Hold the stepladder', text: 'She pays you $40, out of what the king owes her.' } },
 bye: { polish: 'Look at that! You can see the whole hill in it.', rest: 'And THAT’S why nobody’s seen him. Too big.', tip: 'I’ll put it on his bill.', no: 'If you see a very large hat box, that’s ours.' } },

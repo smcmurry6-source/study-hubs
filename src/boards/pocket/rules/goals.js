@@ -51,7 +51,7 @@ const uses = n => Object.entries(n.tally || {}).map(([u, k]) => [(n.bag.find(c =
 /* what a night did for a job: n is the night, over; x: what the job is about; right: { unit: how many } */
 const NIGHT = {
   use: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (id === x ? k : 0), 0) >= 2, family: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (DEF[id][0].family === x ? k : 0), 0) >= 8, kit: (n, x) => n.won && n.kit === x, charms: n => n.won && n.charms.length > 2, healthy: n => n.won && n.hp * 2 >= n.max,
-  tough: n => kinds(n).some((k, i) => k === 'tough' && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => n.spent > 0, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
+  tough: n => kinds(n).some((k, i) => k === 'tough' && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => !!n.bought, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
 };
 /* and a patient. units: what they were about; ok: how many were right, of how many */
 const DAY = { see: (v, x) => v.units.includes(x), whole: v => v.ok === v.of, right: (v, x) => v.right[x] || 0 };

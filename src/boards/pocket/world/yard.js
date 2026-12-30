@@ -37,8 +37,8 @@ module.exports = function yard(w) {
   /* what grows in the garden and the wreck, as the lawn is now */
   const greens = () => { const { s } = look(), at = o => turned(o) ? s.name : s.was, g = LAWN[at(.1)], b = at(.45); return [[M.MOSS, g[0]], [M.LEAF, b === 'winter' ? M.SNOW : b === 'fall' ? 90 : LEAVES[b][0]], [M.TUFT, b === 'winter' ? 95 : b === 'fall' ? 88 : b === 'spring' ? 87 : M.TUFT]]; };
 
-  /* P(x, y, z): a place in the practice, in the picture. begun: the first room has been bought, and somebody put the sign up straight */
-  function draw(P, dt, begun) {
+  /* P(x, y, z): a place in the practice, in the picture. begun: the first room has been bought, and somebody put the sign up straight. town: what the harbor fund has done */
+  function draw(P, dt, begun, town = []) {
     const E = w.E, { s, wet } = look(), t = w.time, on = n => E.on(n), put = (n, x, z, f = 0, o, y = 0, near = 0) => { const p = P(x, y, z); if (p[0] > -90 && p[0] < E.vw + 90 && p[1] > -40 && p[1] < E.vh + 120) E.spr(n, f, p[0], p[1], p[2] + near, o); };
     const snow = s.name === 'winter' ? s.turned : s.was === 'winter' ? 1 - s.turned : 0, cap = (o, to) => (s.name === 'winter' ? turned(o) : s.was === 'winter' && !turned(o)) ? null : [[M.SNOW, to]];
     { const p = P(0, 0, 0), now = LAWN[s.name], old = LAWN[s.was], k = i => turned([.1, .45, .8][i]) ? now[i] : old[i]; E.spr('lawn', 0, p[0], p[1], p[2] - 9, { show: 2, map: [[M.LEAF, k(0)], [M.MOSS, k(1)], [M.PINE, k(2)], wet.rain > .15 ? [M.ASPH, 96] : sky.light > .35 ? [M.BLUEG, 94] : null].filter(Boolean) }); }
@@ -48,13 +48,15 @@ module.exports = function yard(w) {
       if (s.name === 'spring' && a.c && a.c !== LEAVES.spring && s.day > 9 && on('petals')) put('petals', x + 4, z + 7, 0, { map: [[M.LEAF, 86], [M.TUFT, 86], [M.AMBERG, 87]] }, .4);
       if (!calm && w.area && Math.random() < dt * (.03 + .1 * wet.wind) && a.c && (s.name === 'fall' || a.c[0] > 85 && a.c[0] < 88)) { const p = P(x, 34, z); drops.push({ x: p[0] - V.ax + V.x + rand(-16, 16), y: p[1] - V.ay - V.y, z: p[2] + 14, t: 0, l: rand(3, 5), c: color(pick(a.c)), p: rand(0, 6) }); }
     });
-    BUSHES.forEach(([x, z], i) => { const c = turned(.2 + rnd(i) * .7) ? s.name : s.was, g = c === 'winter' ? [M.PINE, M.SNOW] : c === 'spring' ? LEAVES.spring : c === 'summer' ? LEAVES.summer : [[92, 90], [90, 93], [93, 88]][i % 3]; put('bush', x, z, i % 2, { map: [[M.LEAF, g[0]], [M.TUFT, g[1]]] }); });
+    const bush = (x, z, i) => { const c = turned(.2 + rnd(i) * .7) ? s.name : s.was, g = c === 'winter' ? [M.PINE, M.SNOW] : c === 'spring' ? LEAVES.spring : c === 'summer' ? LEAVES.summer : [[92, 90], [90, 93], [93, 88]][i % 3]; put('bush', x, z, i % 2, { map: [[M.LEAF, g[0]], [M.TUFT, g[1]]] }); }; BUSHES.forEach(([x, z], i) => bush(x, z, i));
     for (let i = 0; i < 12; i++) { const x = -258 + i * 63 + (i > 4 ? 28 : 0); put('fence', x, 362, 0, { map: cap(.15 + rnd(i) * .7, M.WHITE) }); }
-    const lamps = POSTS.map(([x, z], i) => { put('lamp2', x, z, 0, { map: cap(.3 + rnd(i) * .5, M.INK), bias: sky.lamp * .1 }); return P(x, 40, z); });
+    const boat = (kind, x, z, i) => { const a = E.SPR.boat && E.SPR.boat.a[kind]; if (a) put('boat', x, z, a[0] + Math.floor(t * 1.6 + i) % a[1], { map: [[M.CORAL, [M.CORAL, M.TEAL, M.BLUEG][i % 3]]] }, -27); };
+    const post = ([x, z], i) => { put('lamp2', x, z, 0, { map: cap(.3 + rnd(i) * .5, M.INK), bias: sky.lamp * .1 }); return P(x, 40, z); }, lamps = POSTS.map(post);
+    if (town.length && window.BoardsPocketMore) window.BoardsPocketMore.town(w, { P, put, tree, bush, boat, ground, sky, post }, town);
     put('sign', 100, 292, 0, { map: cap(.5, M.WOOD), rot: begun ? 0 : .13 }); put('mailbox', 48, 354, 0, { map: cap(.4, M.CORAL) });
     /* the harbor */
     { const p = P(-20, -27, 554), up = 78; E.spr('lighth', 0, p[0], p[1], p[2], { map: cap(.6, M.CORAL) }); if (sky.lamp > .3) { const q = P(-20, up - 27, 554); E.light(q[0], q[1], q[2] + 8, 120, (.6 + .6 * Math.max(0, Math.sin(t * .8))) * sky.lamp, C.warm, .5 * sky.lamp); } }
-    const boat = (kind, x, z, i) => { const a = E.SPR.boat && E.SPR.boat.a[kind]; if (a) put('boat', x, z, a[0] + Math.floor(t * 1.6 + i) % a[1], { map: [[M.CORAL, [M.CORAL, M.TEAL, M.BLUEG][i % 3]]] }, -27); }, along = (v, i) => ((t * v + i * 290) % 1060) - 290;
+    const along = (v, i) => ((t * v + i * 290) % 1060) - 290;
     boat('fish', 270, 482, 0); if (s.name !== 'winter' && wet.fog < .7) boat('fish', along(4, 1), 524, 1); if (s.name === 'summer' || (s.name === 'spring' && s.day > 6)) { boat('sail', along(6, 2), 560, 2); if (s.name === 'summer') { boat('sail', 520 - along(5, 0), 604, 4); boat('sail', along(3, 1.4), 644, 5); } }
     if (on('ice')) for (let i = 0; i < 5; i++) if (turned(.3 + i * .15)) put('ice', -232 + i * 126 + (i > 2 ? 88 : 0), 441, 0, null, -26.5);
     /* what the season leaves about */

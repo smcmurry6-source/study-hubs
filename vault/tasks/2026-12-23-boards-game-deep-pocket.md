@@ -250,7 +250,25 @@ at the first unticked brief, on `claude/boards-hub`.
 
 - [x] Boards Home entrance, About, Ask Timmy, sound bank credits, privacy and event notes.
 
-- [ ] Replace the old title drawn at the end of the fifth film in `world/every-film.js` with Crown Harbor before launch. The private showcase handles it in the edit.
+- [x] Replace the old title drawn at the end of the fifth film in `world/every-film.js` with Crown Harbor before launch (2026-12-30, the review).
 - [x] The Canals' boat no longer has the quay and a pole showing through it, in the film and the Raft fight (Sam, 2026-12-29)
 - [x] Looked through the game for the same fault: the Red Complex's raft no longer sinks into the bank, and no cable car crosses the Bridgeworks tea room (Sam, 2026-12-29)
 - [ ] The showcase video still has the old Canals boat, and maybe the old Red Complex raft: shoot those shots again (`tools/pocket/showcase/`) if Sam wants a new cut
+
+- [x] 2026-12-30. **An independent review of the whole game** (Sam: "make sure the story, game functions, and everything makes sense and is good"; "primarily played on desktop not phone").
+  Read every line of the story and the rules, played every part on a laptop, and looked at every film, map, boss, room, season and germ's moves at desktop sizes. What it changed:
+  - *Story:* Echo Caverns opens only after the Bridgeworks and Papilla Meadows, whose notes it talks about (`AFTER` in `data/regions.js`, [WORLD.md](../../docs/boards/game/WORLD.md)). Dozens of lines that went on being said after they stopped being true, or came before
+    what they're about, know the story now; a few new ones for after the end.
+  - *Rules:* a germ's next move is what's shown, on every turn; Sleepy means it does nothing; the free medicine, Bridge, Second chair, Loose, money and what's offered do what they say. Eight new tests in `tools/ci/game-rules.test.js`, which all fail on the old rules.
+  - *Screens:* a double click can't end a night, start over or buy twice; Escape at home does nothing; tonight's choices are kept; a film seen again goes back to the almanac; no more 18 pixel jump when a sheet opens; the regions fill an ultrawide window; "click" where it said "tap".
+- [x] 2026-12-30. **The rest of that review** (Sam: "You get the headlamp to go down in marlos pocket after he leaves. That doesnt make sense. Do all of your fixes and improvements too except for end this night being a loss"; then "Merge when ready"). PR #785.
+  - *Marlo stays in the chair.* The headlamp goes on over him, and anyone Timmy goes down for by name is in the chair as he leaves ([OPENING.md](../../docs/boards/game/OPENING.md)). The same fault elsewhere: the clock everyone talks about is on the wall, stopped, from the first day.
+  - *Late money:* the harbor fund, nine things for the town and $500 repairs without end ([CLINIC.md](../../docs/boards/game/CLINIC.md)).
+  - *The break room* gives 2, 4 and 6 more health for $600, $1,200 and $2,100 ([RULES.md](../../docs/boards/game/RULES.md)).
+  - *Undo:* the last purchase can be given back at full price until Build is left.
+  - *Said on the screen:* what the story is waiting for, how to aim when there's more than one germ, and that a second Crown adds nothing.
+- [x] 2026-12-30. **What you get from people on the way down, and the box that jumped** (Sam: "I dont understand what you get from the tooth fairy interaction or the mushroom picker. Also, the red box that goes around a button when its
+  indicating you to click it kind of bugs out and makes some pixels float up and down with it"). Every trade says what it's for, says so when a rest would do nothing, and leaves a line at the top of the path with what came of it
+  (`ui/gave.js`). End turn, Build and the path's stops brighten in place instead of hopping or growing; the loose pixels were End turn's yellow background at its frame's round corners. Hairlines in the cards' and sheets' frames at
+  125% and 150% zoom are gone too. New part `game-play.js --only trades`, and every screen is checked for a button that moves while it's pointed out.
+- [x] Sam's call: after a losing night, "End this night" from the practice drops it without counting as a loss. **Left as it is** (Sam, 2026-12-30)

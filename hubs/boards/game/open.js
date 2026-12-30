@@ -159,17 +159,17 @@ def("data/help.js", function(module, require){
 'use strict';
 module.exports = [
 ['Answer a question', 'to start each turn. Right gives 3 energy. Wrong gives 1.'],
-['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: its next attack does double.'],
-['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, tap the one you mean.'],
+['Say how sure you are.', 'Sure and right heals 8 and charges your next instrument: it does double. Sure and wrong leaves you exposed: the front germ’s next attack does double.'],
+['Spend energy on instruments', ', then end your turn. The bubble over a germ’s head shows what it does next. With more than one germ, click the one you mean, or use the left and right arrow keys.'],
 ['Answer several right in a row', 'and every hit gets stronger, up to 4 more.'],
-['What you miss comes back', 'a few questions later. Get it right that time for 4 energy and a charged instrument.'],
+['What you miss comes back', 'a few questions later. Get it right that time for extra energy and a charged instrument.'],
 ['Don’t dawdle.', 'After seven turns the germs get angrier every turn.'],
 ['By day, patients come in.', 'Read the box, answer all their questions, then go over them together. $25 for each one right, and $60 more when most of them are.'],
-['Look around your practice.', 'Drag to move. Pinch, scroll or tap + and − to come closer or see all the way to the harbor. Tap a room to open it. It has the same season and time of day as you do.'],
-['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Tap one to pick it up, drag it or tap a square, turn it, and put it down.'],
-['Every room can be made better,', 'twice. Tap Build to see what each one does.'],
+['Look around your practice.', 'Drag to move. Scroll, pinch or use + and − to come closer or see all the way to the harbor. Click a room to open it. It has the same season and time of day as you do.'],
+['Put things where you like.', 'The button with the plant lists what’s yours. Build has a catalog of 120 more. Pick one up, drag it or click a square, turn it, and put it down.'],
+['Every room can be made better,', 'twice. Build shows what each one does.'],
 ['Read the paper.', 'The Harbor Molar is on the waiting-room table, and there’s a new one after every night.'],
-['Say hello.', 'Tap anyone you know in the practice, or Mason, the cat. Hire people under Build. Each one helps at night too.'],
+['Say hello.', 'Click anyone you know in the practice, or Mason, the cat. Hire people under Build. Each one helps at night too.'],
 ];
 });
 def("data/firstday.js", function(module, require){
@@ -179,7 +179,7 @@ const FIX = [
 { name: 'Planks and glass', text: 'So the windows are windows again.', done: 'There’s a harbor out there.', cost: 80, at: [10, 26, 150] },
 { name: 'Cobwebs and plaster', text: 'The spiders have been told.', done: 'Mostly plaster now.', cost: 20, at: [50, 14, 170] },
 { name: 'Power and water', text: 'For the lights, the tools and the kettle.', done: 'Everything hums a little.', cost: 100, at: [80, 20, 100] },
-{ name: 'A secondhand chair', text: 'It goes up. It mostly goes down.', done: 'It squeaks, but it’s yours.', cost: 150, at: [46, 8, 50] },
+{ name: 'A secondhand chair', text: 'The lever says UP. The chair has read it.', done: 'It squeaks, but it’s yours.', cost: 150, at: [46, 8, 50] },
 ];
 const STEPS = {
 fix: ['Five hundred dollars', 'It will go fast. Start wherever you like.'],
@@ -188,9 +188,9 @@ hang: ['One more thing', 'Timmy carried his diploma all the way here. Hang it an
 sign: ['Ready?', 'Nobody comes in while the sign says Closed. Turn it, and you’re a dentist.'],
 marlo: ['Your first patient', 'Marlo keeps the lighthouse, and he’s holding his jaw. Patients come with questions. Your answers are how you treat them.'],
 asks: 'Pick one. How sure are you?',
-paid: ['The first dollars', 'Marlo put them in the jar on his way out. These are yours to spend.'],
-lamp: ['The old headlamp', 'It lit up by itself. Marlo has a gum pocket 7 mm deep, and something grumpy has moved into it. Take the lamp, and Timmy can go down and see.'],
-day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order, as often as you like.'],
+paid: ['The first dollars', 'Marlo put them in the jar, and lay back down. It still hurts. The money’s yours to spend.'],
+lamp: ['The old headlamp', 'It lit up by itself. Marlo’s in the chair with a gum pocket 7 mm deep, and something grumpy has moved in. Take the lamp, and Timmy can go see.'],
+day: ['So that’s the job', 'Every day has the same three things in it. Do them in any order. Whatever you leave keeps till tomorrow.'],
 };
 const SAY = {
 rosa: 'There you are. I never left, you know. It’s my own broom.',
@@ -273,7 +273,7 @@ const CSS = `
 .dp-game .dp-band p{font:400 31px/1.06 var(--pix);text-wrap:balance}.dp-game .dp-band p b{display:block;margin-bottom:4px;font:400 22px/1 var(--pix);color:var(--amber)}.dp-game .dp-band p.dp-told{color:#f3d9c0}
 .dp-game .dp-band p:not(:empty){animation:dp-line .24s steps(4)}@keyframes dp-line{0%{transform:translateY(9px);opacity:0}}
 .dp-game .dp-band div{display:flex;gap:12px}.dp-game .dp-band button{min-width:48px;height:48px;padding:0 15px 4px;background:#3a2350;color:#fff7e6;font:400 25px/1 var(--pix);box-shadow:-3px 0 0 #0d0615,3px 0 0 #0d0615,0 -3px 0 #0d0615,0 3px 0 #0d0615}
-.dp-game .dp-band #dp-on{color:var(--amber);animation:dp-nudge 1.2s steps(2) infinite}
+.dp-game .dp-band #dp-on{color:var(--amber);animation:dp-on 1.2s steps(2) infinite}@keyframes dp-on{50%{color:#fff7e6}}
 .dp-game .dp-dip{position:absolute;inset:0;background:#0d0615;pointer-events:none!important;opacity:0;animation:dp-dip .7s linear}@keyframes dp-dip{0%,20%{opacity:1}100%{opacity:0}}
 @media(max-aspect-ratio:1/1){.dp-game .dp-band{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px 16px 14px}.dp-game .dp-band p{font-size:29px}.dp-game .dp-band div{justify-content:space-between}}
 @media(max-width:379px){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band{padding:10px 13px 12px}}
@@ -288,7 +288,7 @@ const CSS = `
 .dp-game .dp-fix{grid-template-columns:1fr auto!important;padding:9px 13px 11px!important}.dp-game .dp-fix:disabled{opacity:1}.dp-game .dp-fix:disabled .dp-price{color:var(--teal);font-size:24px}
 .dp-game .dp-know{justify-self:center;font-size:15px}.dp-game .dp-foot.dp-solo{padding-top:2px}
 .dp-game[data-phase=opening] #dp-panel{max-height:68%}@media(min-aspect-ratio:1/1){.dp-game[data-phase=opening] #dp-panel{max-height:none}}
-.dp-game #dp-home button.dp-lit{outline:4px solid var(--amber);outline-offset:4px;animation:dp-nudge 1s steps(2) infinite}`;
+.dp-game #dp-home button.dp-lit{outline:4px solid var(--amber);outline-offset:-4px;animation:dp-ask 1.2s steps(2) infinite}`;
 function buttonFeedback(el) {
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const rebounds = new WeakMap();
@@ -415,7 +415,7 @@ return stage.env ? stage.env(env, well, false) : env;
 prepare(0);
 if (!any() && far() < 1) fetched().catch(() => { });
 }
-const nav = html => { box.querySelector('.dp-first').innerHTML = html; page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
+const nav = html => { page.shield(); box.querySelector('.dp-first').innerHTML = html; page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
 function menu() {
 const mine = any() || far() >= 1, some = mine || far() > 0;
 nav(some ? btn('continue', 'dp-go', 'Continue') + `<div>${btn('new', 'dp-lock', 'New game')}${mine ? btn('watch', 'dp-lock', 'Watch the opening') : ''}</div>` : btn('new', 'dp-go', 'New game'));
@@ -450,15 +450,16 @@ function next() { if (on !== 'film') return; if (beat < last()) show(beat + 1); 
 function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < last()) { show(last(), true); turn++; wait(1900, over); } else over(); }
 function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
 const out = () => { set(null); film = null; g.inside(false); g.home(); };
-function watch() { play(0, out, true); }
+const returned = back => { out(); if (back && g.phase() === 'home') back(); };
+function watch(back) { play(0, () => returned(back), true); }
 async function staged(r, region) {
-sound.grown(3); sound.air(region); try { await Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { })]); } catch (e) { return false; } if (!el.isConnected) return false;
+sound.grown(3); sound.air(region); try { await page.fetching(Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { })])); } catch (e) { return false; } if (!el.isConnected) return false;
 g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
 }
-const again1 = async (r, region) => { if (await staged(r, region)) out(); };
+const again1 = async (r, region, back) => { if (await staged(r, region)) returned(back); };
 const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
 function rooms() { const off = i => !(fixed() >> i & 1), both = [off(1) && 1, off(2) && 2, off(0) && 3, off(2) && 4, off(3) && 9].filter(Boolean); W.wreck(fixed() === 31 ? {} : { op: off(4) ? [0, ...both] : both, wait: off(2) ? [0, ...both] : both }, true); }
-const floor = more => ({ waiting: [], chair: null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
+const floor = more => ({ waiting: [], chair: far() > 34 ? day.pocket('marlo') : null, staff: far() > 33 ? ['rosa'] : [], regulars: [], ...more });
 function enter() { film = null; g.inside(true); W.wide(false); W.scene('practice'); rooms(); W.showRooms(save.levels, floor()); W.people().then(() => { if (el.isConnected) things.refresh(); }, () => { }); sound.air('practice'); sound.song(W.sky.part); }
 function begin() { if (save.fights) { set(null); return g.go(); } enter(); step(); }
 const sheet = (html, foot, label, know = true) => { page.sheet(`<div class="dp-body">${html}</div><div class="dp-foot ${foot ? '' : 'dp-solo'}">${foot}${know ? btn('know', 'dp-plain dp-know', 'I know how this works') : ''}</div>`, label); if (know) tap('know', knows); }, words = s => `<h2>${esc(s[0])}</h2><p class="dp-lead">${esc(s[1])}</p>`;
@@ -499,7 +500,7 @@ function marlo() {
 day.look(); if (day.busy) return day.carry(); W.closer([46, 10, 178], 1.7); W.showRooms(save.levels, floor({ waiting: [{ id: null, n: REGULARS.marlo.n, look: REGULARS.marlo.map }] }), true); sound.play('door', 0, .2);
 sheet(words(STEPS.marlo), btn('next', 'dp-go', 'Ask him in'), 'Marlo'); $('next').focus({ preventScroll: true }); tap('next', () => { const id = asks(); if (!id) { mark(35); return step(); } sound.play('tap'); W.rest(); day.seat(cases.visit(null, { seed: 'marlo', name: 'Marlo' }, [id])); });
 }
-function paid() { if (!save.money) save.earn(20); mark(35); set('step'); W.showRooms(save.levels, floor(), true); sound.play('coin', 4); sound.play('coin', 6, .22); sheet(`<div class="dp-jar"><h2>${esc(STEPS.paid[0])}</h2><strong>$${save.money}</strong></div><p class="dp-lead">${esc(STEPS.paid[1])}</p>`, btn('next', 'dp-go', 'Carry on'), 'The first dollars', false); tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); }
+function paid() { if (!save.money) save.earn(20); mark(35); set('step'); W.rest(); W.showRooms(save.levels, floor(), true); sound.play('coin', 4); sound.play('coin', 6, .22); sheet(`<div class="dp-jar"><h2>${esc(STEPS.paid[0])}</h2><strong>$${save.money}</strong></div><p class="dp-lead">${esc(STEPS.paid[1])}</p>`, btn('next', 'dp-go', 'Carry on'), 'The first dollars', false); tap('next', () => { sound.play('page'); step(); }); $('next').focus({ preventScroll: true }); }
 function evening() {
 if (W.sky.part === 'morning') g.hour({ hour: EVENING[W.sky.s.name] }); sound.song('evening'); W.closer([62, 22, 44], 1.7); sheet(words(STEPS.lamp), btn('around', 'dp-plain', 'Look around first'), 'The headlamp', false); tap('around', () => { sound.play('tap'); set(null); g.hour(null); W.wreck({}); g.inside(false); g.home(); });
 sound.play('light', 0, .5); light('lamp', `${pic('hlamp', 1, .1)}<span>The headlamp</span>`, 'Take the headlamp, and go down', [82, 20, 20], () => { sound.play('light'); down(); });
@@ -511,7 +512,7 @@ sheet(`<h2>${esc(STEPS.day[0])}</h2><p class="dp-lead">${esc(STEPS.day[1])}</p><
 tap('next', () => { sound.play('tap'); mark(36); set(null); g.home(); const b = $('build'); if (b) { b.classList.add('dp-lit'); b.addEventListener('click', () => b.classList.remove('dp-lit')); } });
 }
 W.tick(() => { follow(); if (on === 'step' && g.phase() === 'place' && !things.holding) hung(); });
-addEventListener('resize', () => { if (on === 'film') size(); });
+addEventListener('resize', function fit() { if (!el.isConnected) removeEventListener('resize', fit); else if (on === 'film') size(); });
 return {
 title, watch, staged, replay: again1, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
 again() { if (on === 'title') title(); },

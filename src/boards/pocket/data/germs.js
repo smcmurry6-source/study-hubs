@@ -83,7 +83,7 @@ const GERMS = {
   storm: { name: 'The Storm', region: 'redline', role: 'boss', hp: 112, tartar: 4, n: 8, habit: 'An engine and three cars. The engine takes a tenth less for each car. From the eighth turn it hits twice as hard.', hello: 'Can’t stop! Haven’t stopped! What IS a stop?', parts: ['car', 'car', 'car'], extra: m('whistle', 'Whistle', 8, 2),
     moves: [m('steam', 'Steam', 7), m('pistons', 'Pistons', 3, 3), m('ram', 'Ram', 12)] },
   /* ---- The Night Fair ---- */
-  toffee: { name: 'Toffee', region: 'fair', role: 'small', hp: 44, tartar: 0, habit: 'Sticks two of your instruments together: play both or neither.', hello: 'Free! It’s all free! Don’t pull that.', help: { text: 'Once a fight, your {n} cheapest instruments are free.', n: [1, 2, 2, 3] },
+  toffee: { name: 'Toffee', region: 'fair', role: 'small', hp: 44, tartar: 0, habit: 'Sticks two of your instruments together: play both or neither.', hello: 'Free! It’s all free! Don’t pull that.', help: { text: 'Instruments that cost 1 are free, {n} times a fight.', n: [1, 2, 2, 3] },
     moves: [m('stretch', 'Stretch', 6), m('pull', 'Pull', 3, 2), m('snap', 'Snap', 11)] },
   ticket: { name: 'Ticket Taker', region: 'fair', role: 'small', hp: 38, tartar: 0, n: .75, habit: 'Behind a curtain. Your attacks find it 3 times in 4; the rest do half.', hello: 'Pick a curtain. Three to one. I never lie.', help: { text: 'The peddler has {n} more things.', n: [1, 1, 2, 3] },
     moves: [m('stub', 'Tear a stub', 7), m('shuffle', 'Shuffle', 3, 3), m('reveal', 'Reveal', 11)] },

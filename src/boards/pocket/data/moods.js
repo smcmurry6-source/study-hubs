@@ -7,7 +7,7 @@ module.exports = {
   lowtide: { name: 'Low tide', text: 'No peddler, and at least two camps.' },
   fullmoon: { name: 'Full moon', text: 'Tough germs everywhere, with two charms each.' },
   tangled: { name: 'Tangled roots', text: 'Three ways at every fork.' },
-  echo: { name: 'Echo', text: 'The first instrument in each fight plays twice.' },
+  echo: { name: 'Echo', text: 'In each fight, the first instrument that isn’t Set plays twice.' },
   dry: { name: 'Dry mouth', n: 4, text: 'Camps heal a third less. Start each fight with Block 4.' },
   visitors: { name: 'Visitors', text: 'Germs come in pairs, each one smaller.' },
   cleaning: { name: 'Spring cleaning', text: 'Take one instrument out of your bag for free at each camp.' },

@@ -28,7 +28,7 @@ module.exports = { candy };
 });
 def("world/fair.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js"), { candy } = require("world/candy.js");
 const SORE = [[24, 53], [50, 102], [43, 79], [13, 104]], HEALED = [[24, 54], [50, 126], [43, 43], [13, 110]];
 const PINKS = ['#ffffff', '#ff9c86', '#ffd977', '#96e2bd', '#d2c5e8'].map(hex), GOLD = ['#fff6b4', '#ffe883', '#ffffff'].map(hex), TOFFEE = ['#ffd282', '#f5b05c', '#da8745'].map(hex), PAPERS = ['#fffbee', '#ffd9c4', '#f3a18c'].map(hex), TEARS = ['#ffffff', '#b3e6fa', '#7fcaf0'].map(hex), GLINTS = ['#ffffff', '#c4f4fc', '#94e2f8'].map(hex);
 const MINT = hex('#fbeee4'), SICK = hex('#c9c0d8'), ROSE = hex('#e8757c'), PLUM = hex('#8a6fb0'), GREEN = [.3, .5, .42], PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');
@@ -42,7 +42,7 @@ let level = 0, wrap = false, asleep = false, clear = false, turned = 0, who = nu
 function draw({ X, Y, dt, heal, fl }) {
 const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, top = Math.max(186, V.top - 16), P = .8, VY = .95, on = level ? 1 : clamp(heal * 1.4, 0, 1);
 spin = lerp(spin, on > .5 ? 1 : -1, 1 - Math.exp(-.9 * dt)); if (!w.calm) turned += dt * .13 * spin;
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 for (const s of STARS) { const k = .45 + .55 * Math.sin(t * 1.3 + s.p); E.fx(0, X(s.x, .08), Y(s.y, .1), -597, s.s, s.s, 0, 0, C.white, (.25 + .4 * well) * k, true); }
 { const x = X(84, .25), y = Y(128, .25), c = mix(SICK, MINT, well), d = mix(PLUM, ROSE, well); E.fx(1, x, y, -596, 74, 74, 0, 0, c, .2 + well * .14, true); for (let r = -21; r < 22; r++) E.fx(0, x, y + r, -594, Math.round(Math.sqrt(462 - r * r)), .5, 0, 0, c, 1, false); for (let i = 0; i < 6; i++) for (let j = 1; j < 8; j++) { const a = i * TAU / 6 + j * .13 + turned * .5, r = j * 2.75; E.fx(0, x + Math.cos(a) * r, y + Math.sin(a) * r, -593, 1.7, .5 + r * .25, a, 0, d, .92, false); } E.fx(0, x - 8, y - 12, -592, 3.4, 1, -.6, 0, C.white, .7, false); }
 layer('ffar', 3, X(0, .35), Y(22, .5), -560); if (V.top > 210) for (const i of [-1, 1]) E.light(X(i * 130, .35), Y(120, .5), -560, 150, .12 + .1 * well, on ? C.warm : [.9, .8, 1.4], .03);

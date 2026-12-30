@@ -96,8 +96,8 @@ module.exports = {
   ]),
   tracks: talk([
     [null, 'linwood:calm', 'In the first snow there are two sets of boot prints and a very thin line between them.'],
-    ['you', 'linwood:calm', 'Did you walk him home?'],
-    [L, 'linwood:glad', 'He walked me.'],
+    ['you', 'linwood:calm', 'Did you walk Sweet home?'],
+    [L, 'linwood:glad', 'Sweet walked me.'],
     [S, 'sweet:up', 'Then he walked me back.'],
     [null, 'sweet:calm', 'There’s a small road between the two houses by breakfast.'],
   ]),

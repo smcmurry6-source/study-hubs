@@ -3,7 +3,7 @@
 module.exports = [
   { id: 'health', n: .25, text: 'Germs have 25% more health.' },
   { id: 'tough', n: .33, text: 'Tough germs hit a third harder.' },
-  { id: 'start', n: 45, text: 'Start with 45 health.' },
+  { id: 'start', n: 45, text: 'Start with 15 less health.' },
   { id: 'longer', text: 'One more fight on the path.' },
   { id: 'newmove', text: 'Bosses have a new move.' },
   { id: 'camps', n: .15, text: 'Camps heal 15%.' },

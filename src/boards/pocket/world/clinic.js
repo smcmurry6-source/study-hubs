@@ -93,7 +93,8 @@ module.exports = function clinic(w) {
   function evict() { const b = PT.busy; if (b && !guests.includes(b)) { b.dead = true; b.on = false; } if (b) PT.busy = null; }
   /* asked in: up from the sofa and into the chair. The camera goes with them; nothing waits for either */
   async function seat(id) {
-    const g = guests.find(g => g.id === id && !g.going); if (!g) return; const c = iso(46, 14, 58); V.tx = c[0]; V.ty = c[1]; V.close = 1.5; if (g.set === 'lie') return; g.called = true; g.trip = {}; PT.next = g;
+    const g = guests.find(g => g.id === id && !g.going); if (!g) return; if (PT.busy && PT.busy.id === 'pocket') unseat('pocket');      // whoever's here for tonight gives up the chair
+    const c = iso(46, 14, 58); V.tx = c[0]; V.ty = c[1]; V.close = 1.5; if (g.set === 'lie') return; g.called = true; g.trip = {}; PT.next = g;
     try { if (!g.on) { g.on = true; g.x = DOOR; g.z = 212; } await goTo(g, ...up(g)); while (PT.busy) await linger(g, 200, 200); PT.busy = g; await goTo(g, ...BY); inChair(g); } catch (e) { quit(e); } finally { if (PT.next === g) PT.next = null; }
   }
   /* not now, then: back to the sofa */
@@ -120,7 +121,7 @@ module.exports = function clinic(w) {
   function drawPractice(dt, cast) {
     const P = (x, y, z) => { const p = iso(x, y, z); return [V.ax - V.x + p[0] + V.jx, V.ay + V.y + p[1] + V.jy, p[2]]; }, fk = () => 1 + .14 * Math.sin(w.time * 11) * Math.sin(w.time * 7.3) + .05 * Math.sin(w.time * 23); zap = Math.max(0, zap - dt * 2.2);
     const sky = Y.look(), { s } = sky, warmth = 1 - .84 * sky.light, cold = s.name !== 'summer', glass = sky.light < .3 ? null : [[M.BLUEG, sky.gold > .45 ? 98 : 97]], green = Y.greens(), shade = -.05 * sky.light, on = n => w.E.on(n), put = (n, x, y, z, f = 0, o) => { const q = P(x, y, z); w.E.spr(n, f, q[0], q[1], q[2], o); };
-    Y.draw(P, dt, IDS.some(id => !ROOM[id].more && (has(id) || rising && rising.id === id)));
+    Y.draw(P, dt, IDS.some(id => !ROOM[id].more && (has(id) || rising && rising.id === id)), who.town);
     const lamps = [], soft = warmth / (1 + .04 * IDS.filter(has).length);      // next door's light comes over the low walls, so a full house needs less of it in each room
     for (const id of IDS) {
       const r = ROOM[id], up = rising && rising.id === id ? rising : null, a = has(id) || up ? art(id, up ? up.to : levels[id]) : null, p = P(r.x, 0, r.z), pic = (n, f, o, z = 0) => w.E.spr(n, f, p[0], p[1], p[2] + z, o); if (p[0] < -95 || p[0] > w.E.vw + 95 || p[1] < -110 || p[1] > w.E.vh + 90) continue;
@@ -163,14 +164,14 @@ module.exports = function clinic(w) {
   const placed = () => put.filter(t => !(coming.has(t.id) || held && held.id === t.id || wrecked[t.spot.room] || rising && rising.id === t.spot.room));
   /* which picture of it: [sprite, frame, 1 or -1 for the mirror, rotation]. A quarter turn is the mirror, a half is its back */
   function frame(kind, side, turn) {
-    const t = THINGS[kind], [n, a] = t.art, s = w.E.SPR[n]; if (!s || !w.E.on(n)) return null; const f = (a ? s.a[a][0] : 0) + (t.back && turn > 1 ? t.back : 0) + (t.move && !calm ? Math.floor(w.time * t.move[1]) % t.move[0] : 0);
+    const t = THINGS[kind], [n, a] = t.art, s = w.E.SPR[n]; if (!s || !w.E.on(n)) return null; const f = (a ? s.a[a][0] : 0) + (t.back && turn > 1 ? t.back : 0) + (t.clock && !who.ticks ? 1 : t.move && !calm ? Math.floor(w.time * t.move[1]) % t.move[0] : 0);
     return [n, f, side === 'b' || side !== 'l' && turn % 2 ? -1 : 1, (side === 'l' || side === 'b') && turn ? (turn === 1 ? .1 : -.1) : 0];
   }
   /* a floor thing's second way round is its mirror; a picture hangs straight, or a little crooked. On the far wall it's the left one's, mirrored */
   function thing(P, { kind, side, turn, at, metal }, lift, z, o) { const f = frame(kind, side, turn); if (!f) return null; const q = P(...at), wall = side === 'l' || side === 'b'; w.E.spr(f[0], f[1], q[0], q[1] - lift, q[2] + z, { map: THINGS[kind].pal ? tint(THINGS[kind].pal) : metal || null, bias: wall ? -.06 : .08, sx: f[2], rot: f[3], ...o }); if (THINGS[kind].clock) hands(q[0], q[1] - lift, q[2] + z, side === 'b' ? 1 : -1); return q; }
-  /* the right time, on a face that hangs on the left wall (to: -1) or the far one: along it, a step is two across and one down */
+  /* the right time, or ten past four until it's been started again (who.ticks), on a face that hangs on the left wall (to: -1) or the far one: along it, a step is two across and one down */
   function hands(x, y, z, to) {
-    const d = new Date(), m = d.getMinutes() / 60; for (const [turn, long] of [[(d.getHours() + m) / 12, 1.7], [m, 2.8]]) for (let r = 0; r <= long; r += .5) { const u = Math.sin(turn * PI * 2) * r * 1.4; w.E.fx(0, x - to * 3 + u, y - 6.6 + u * to / 2 - Math.cos(turn * PI * 2) * r * .87, z + 11, .5, .5, 0, 0, [.16, .08, .22], 1, false); }
+    const d = new Date(), m = who.ticks ? d.getMinutes() / 60 : 1 / 6; for (const [turn, long] of [[((who.ticks ? d.getHours() : 4) + m) / 12, 1.7], [m, 2.8]]) for (let r = 0; r <= long; r += .5) { const u = Math.sin(turn * PI * 2) * r * 1.4; w.E.fx(0, x - to * 3 + u, y - 6.6 + u * to / 2 - Math.cos(turn * PI * 2) * r * .87, z + 11, .5, .5, 0, 0, [.16, .08, .22], 1, false); }
   }
   function stood(P) {
     for (const t of placed()) { const fresh = popped && popped.id === t.id ? Math.max(0, 1 - (w.time - popped.t) * 1.4) : 0; thing(P, { ...t, side: t.spot.side, turn: t.spot.turn, at: t.at }, calm ? 0 : Math.round(Math.sin(fresh * PI) * 5), t.spot.side === 'r' ? .7 : 1.4, { flash: fresh * .7 }); }
@@ -207,5 +208,5 @@ module.exports = function clinic(w) {
   function picture(id, l) { const a = l ? art(id, l) : ['plot', 0], [n, f] = a || ['plot', 0], q = w.E.SPR[n].f[f]; return w.E.still(n, f, { crop: [q[4] - 62, q[5] - 28, 124, 104], amb: .24, key: .72 }); }
   /* which room is there: at (x, y) in the scene, from the middle of the view. null: the yard */
   const spot = (x, y) => { const a = x / R2, b = y / R2 * 2, X = (a + b) / 2, Z = (b - a) / 2; return IDS.find(id => { const r = ROOM[id]; return X >= r.x && X < r.x + SIZE && Z >= r.z && Z < r.z + SIZE; }) || null; };
-  return { spot, frame, tint, known, foot: at => iso(...at), dress(o) { wears = o; }, things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, mended, reach, picture, seat, unseat, out, drawPractice };
+  return { spot, frame, tint, known, foot: at => iso(...at), dress(o) { wears = o; }, things(list) { put = list.filter(t => t.spot).map(t => ({ ...t, at: footing(t.spot, t.kind) })); }, hold(h) { held = h; }, land, street: () => iso(90, 0, 346), sky: Y.look, showRooms, build, wreck, mended, reach, picture, seat, unseat, seated: () => PT.busy && PT.busy.id, out, drawPractice };
 };

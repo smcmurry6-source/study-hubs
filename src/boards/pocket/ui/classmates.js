@@ -58,7 +58,7 @@ module.exports = function classmates(g) {
   function doors(inbox) {
     if (inbox && !mail?.ok) return failed();
     const l = inbox ? mail.gifts : town.doors;
-    const p = sheet(inbox ? 'Your doorstep' : 'Visit a clinic', note(inbox ? l.length ? 'Gifts stay here for 90 days. Tap one to visit.' : 'No gifts here yet.' : l.length ? 'Look around and leave a gift. One per person each day.' : 'No other clinics are open yet.') +
+    const p = sheet(inbox ? 'Your doorstep' : 'Visit a clinic', note(inbox ? l.length ? 'Gifts stay here for 90 days. Pick one to visit.' : 'No gifts here yet.' : l.length ? 'Look around and leave a gift. One per person each day.' : 'No other clinics are open yet.') +
       '<div class="dp-cards3">' + l.map((x, i) => {
         const [icon, label] = inbox ? gifts[x.gift - 1] : ['living','Visit'];
         return button('door' + i, `<div class="dp-pic">${pic(icon)}</div><div><b>${esc(x.name)}</b><span>${label}${inbox ? ' · ' + esc(x.d) : ''}</span></div>`, 'dp-big');
@@ -71,7 +71,7 @@ module.exports = function classmates(g) {
     if (!live(t)) return;
     if (!door?.ok || !sets) return failed('That clinic couldn’t open. Try another door.');
     const c = clinic.visit(door.clinic, sets);
-    W.showRooms(c.levels, { staff: c.staff, friends: [] }); W.dress(c.dress); W.things(c.list); W.wide(true); W.rest(); sound.play('door');
+    W.showRooms(c.levels, { staff: c.staff, friends: [], ticks: save.has('home4') }); W.dress(c.dress); W.things(c.list); W.wide(true); W.rest(); sound.play('door');
     const back = () => { g.stand(); W.rest(); menu(); };
     function look(text) {
       turn++; W.wide(true);

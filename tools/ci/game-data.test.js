@@ -44,7 +44,7 @@ test('one new idea a night: the lessons come in order, short, and no two on the 
 test('the acts open one after another, and a region that has been begun stays open', () => {
   const { ACTS, opened } = data('regions.js'), at = (o, more = {}) => opened(r => ({ ...Object.fromEntries(o.map(r => [r, 3])), ...more })[r] || 0); eq(ACTS.flat(), REGIONS.map(r => r.id), 'every region is in one act');
   eq(at([]), ['gumwood']); eq(at([], { gumwood: 2 }), ['gumwood']); eq(at(['gumwood']), ['gumwood', 'enamel', 'canals']); eq(at(['gumwood', 'canals'], { enamel: 2 }), ['gumwood', 'enamel', 'canals']);
-  eq(at(ACTS.slice(0, 2).flat()), ACTS.slice(0, 3).flat()); eq(at([...ACTS.slice(0, 2).flat(), 'papilla', 'echo']), ACTS.slice(0, 3).flat()); eq(at(ACTS.slice(0, 3).flat()), ACTS.slice(0, 4).flat(), 'The Red Line before The Night Fair'); eq(at(ACTS.slice(0, 4).flat()), ACTS.flat());
+  const two = ACTS.slice(0, 2).flat(); eq(at(two), [...two, 'bridgeworks', 'papilla'], 'Echo Caverns after the other two'); eq(at([...two, 'papilla'], { bridgeworks: 2 }), [...two, 'bridgeworks', 'papilla']); eq(at([...two, 'bridgeworks', 'papilla']), ACTS.slice(0, 3).flat()); eq(at([...two, 'papilla'], { echo: 1 }), ACTS.slice(0, 3).flat(), 'begun, it stays open'); eq(at(ACTS.slice(0, 3).flat()), ACTS.slice(0, 4).flat(), 'The Red Line before The Night Fair'); eq(at(ACTS.slice(0, 4).flat()), ACTS.flat());
   eq(at(['gumwood'], { fair: 1, echo: 3 }), ['gumwood', 'enamel', 'canals', 'echo', 'fair'], 'a save from when Gumwood opened everything');
 });
 test('every germ is whole, and the five in each region fill its places', () => {
@@ -245,4 +245,10 @@ test('what he takes down: every kit has its color and hat, every friend its word
 test('past Depth 6, every region has a picture on its own sheet, and says what it is of', () => {
   const S = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets, dir = path.join(root, 'src/boards/pocket/regions'); eq(fs.readdirSync(dir).filter(f => /-quiet\.js$/.test(f)).length, REGIONS.length);
   for (const { id } of REGIONS) { const Q = require(path.join(dir, id + '-quiet.js')), sheet = id === 'gumwood' ? S.gumwood : require(path.join(dir, id + '.json')), s = sheet.s[Q.key]; ok(s, `${id}: ${Q.key} is on its sheet`); (Q.order || []).forEach(k => ok(k < s.f.length, `${id}: frame ${k}`)); for (const t of Q.say.match(/[^.]+\./g)) line(t.trim(), `${id}'s picture`, 140); ok(!/Linwood|Sweet\b|Timmy/.test(Q.say), `${id}: no names, since the picture gives none`); }
+});
+test('the harbor fund: everything has somewhere to stand, a picture, and words from whoever asked for it', () => {
+  const { TOWN } = data('fund.js'), { WORDS, MENDS } = data('fund-words.js'), { REGULARS, STAFF } = data('town.js'), here = require(path.join(root, 'src/boards/pocket/world/atlas.js')).sheets, decor = require(path.join(root, 'src/boards/pocket/world/decor.json')), sprites = new Set([...Object.values(here).flatMap(s => Object.keys(s.s)), ...Object.keys(decor.s || {})]), things = data('decor.js');
+  eq(keys(TOWN), keys(WORDS)); const costs = Object.values(TOWN).map(t => t.cost); eq(costs, costs.slice().sort((a, b) => a - b), 'the cheapest first'); const sets = Object.values(things.SETS || things).flatMap(s => s.things || []).map(t => 'd_' + t[0]);
+  for (const k in TOWN) { const [name, who, ask, thanks] = WORDS[k], t = TOWN[k]; ok(/^[A-Z]/.test(name) && name.length <= 30, name); ok(who === 'rosa' || REGULARS[who] || (STAFF || {})[who], who); line(ask, k, 90); line(thanks, k, 90); ok(t.at.length === 3 && t.put.length, k); for (const [n, x, z] of t.put) { ok(['tree', 'bush'].includes(n) || sprites.has(n) || sets.includes(n), `${k}: ${n}`); ok(x > -300 && x < 900 && z > 40 && z < 600, `${k}: ${n} is in the picture`); } }
+  ok(MENDS.length >= 12 && new Set(MENDS).size === MENDS.length); MENDS.forEach(t => line(t, 'a repair', 80));
 });

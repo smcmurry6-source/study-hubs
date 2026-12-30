@@ -2,7 +2,7 @@
    It heals from the front to the back, a layer for each story night: the meadow, then the houses and the frogs, then the hills. Until then it's dry and mauve, and what blows across it is seed.
    A mushroom grows in the grass beside Timmy, and does something for him every third turn (rules/fight.js begin): sprout(). In the region's own script (regions/papilla.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require('./kit.js'), { candy } = require('./candy.js');
 /* baked in grass, gum, coral and glass; sore, and well */
 const SORE = [[26, 53], [24, 76], [21, 107], [13, 79]], HEALED = [[26, 86], [24, 75], [21, 21], [13, 13]];
 const MOON = hex('#fff3d6'), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#d2c5e8', '#ffb9a0'].map(hex), GREEN = [.36, .6, .36], SEED = ['#a8929c', '#cdb9b8', '#8a7488'].map(hex), SPORE = ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), THREAD = ['#ffffff', '#ece5f6', '#d2c5e8'].map(hex), FUR = ['#784c54', '#98695f', '#d2b089'].map(hex), EMBER = ['#ffeebb', '#ffc07c', '#f58c58'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');
@@ -16,7 +16,7 @@ module.exports = function papilla(w) {
   let level = 0, wrap = false, asleep = false, grown = null, sung = 0;
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = level ? 1 : clamp(heal * 1.4, 0, 1), top = Math.max(182, V.top - 20), P = .8, VY = .95;
-    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
     // the moon, with a face if you're in the mood, and more stars than anybody needs
     { const x = X(-26, .1), y = Y(150, .12), c = mix([.78, .6, .66], MOON, well); E.fx(1, x, y, -598, 96, 96, 0, 0, c, .22 + well * .16, true); for (let r = -23; r < 24; r++) E.fx(0, x, y + r, -596, Math.round(Math.sqrt(552 - r * r)), .5, 0, 0, mix(c, [.86, .74, .82], .14 + (r + 23) / 150), 1, false); for (const [a, b, s] of [[-8, -7, 4], [7, 2, 5.4], [-4, 11, 3], [11, -11, 2.4]]) E.fx(5, x + a, y + b, -595, s, s * .8, 0, .1, mix(c, [.6, .5, .66], .42), .8, false); }
     for (const s of STARS) { const k = .45 + .55 * Math.sin(t * 1.3 + s.p); E.fx(0, X(s.x, .08), Y(s.y, .1), -597, s.s, s.s, 0, 0, MOON, (.3 + .5 * well) * k, true); }

@@ -28,7 +28,7 @@ module.exports = { candy };
 });
 def("world/echo.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js"), LOOK = require("world/looks.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js"), { candy } = require("world/candy.js"), LOOK = require("world/looks.js");
 const SORE = [[20, 41], [25, 47], [57, 78], [13, 79]], HEALED = [[20, 42], [25, 56], [57, 57], [13, 110]];
 const FILM = ['#ffffff', '#c4f4fc', '#94e2f8', '#62c2ee'].map(hex), PALE = ['#ffffff', '#cbdaf6', '#c4f4fc', '#e6e0fa'].map(hex), GREEN = [.3, .46, .62], BONE = ['#fffcf4', '#e2d3c6', '#c9b7b6'].map(hex), DUSK = ['#a873a3', '#83508c', '#613575'].map(hex), SPARK = ['#ffffff', '#fff6b4', '#94e2f8'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86'), NIGHT = [.02, .025, .075];
 const mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k)), rise = x => 2.6 * Math.sin(x * .021 + .4) + 1.2 * Math.sin(x * .06 - 1) + 1;
@@ -43,7 +43,7 @@ const dim = () => clamp(1 - lit / .8, 0, 1);
 function draw({ X, Y, dt, heal, fl }) {
 const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = level ? 1 : clamp(heal * 1.4, 0, 1), top = Math.max(186, V.top - 20), P = .8, VY = .95;
 lit = lerp(lit, fighting ? Math.max([0, .42, .64, .84, 1][Math.min(row, 4)], clamp(heal * 1.5, 0, 1)) : .8, 1 - Math.exp(-(row ? 5 : 2.2) * dt)); const on = at => clamp((lit - at) * 5, 0, 1);
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 for (const [s, a] of [[150, .1], [84, .16], [30, .3]]) E.fx(1, X(30, .2), Y(62, .24), -598, s * 1.3, s, 0, 0, mix([.4, .44, .7], [.5, .8, 1.2], well), a * (.35 + .65 * lit) * (1 + .06 * Math.sin(t * .8)), true);
 layer('xfar', 3, X(0, .35), Y(18, .5), -560); layer('xfar', 3, X(0, .35), Y(18, .5) - 398, -561, { sy: -1 }); layer('xvillage', 2, X(0, P), Y(0, VY), 0); layer('xground', 1, X(0), Y(0), 0); layer('xceil', 3, X(0, .62), Y(top, .8), -90); layer('xfore', 1, X(0, 1.35), Y(-78, 1.3), 330, { bias: -.16 });
 for (const [x, y, r, kind, at] of LIT) { const k = on(at); if (k > .02) E.light(X(x), Y(y), kind ? 70 : 88, r, (kind ? .4 * fl(x) : .3 + .22 * well) * k, kind ? C.warm : [.6, 1.05, 1.5], .06 * k); }
@@ -232,12 +232,12 @@ bye: { polish: 'It said it BACK! To ME!', swap: 'Listen. Listen. No. Still falli
 as: { riddle: { name: 'Say something clever' }, tip: { name: 'Do a shift for it', text: 'You repeat things for an hour. It gives you half its pay. $40.' }, rest: { name: 'Say nothing for a bit' } },
 bye: { tip: 'You added a word! We don’t add words.', rest: 'That’s the nicest thing anyone’s not said.', right: 'It says it twice. It’s quite proud.', wrong: 'It says that twice, too. Sorry.', no: 'Good night. Good night. That’s me done.' } },
 { id: 'box6', sprite: 'box6', name: 'A locked box, upside down', says: '“The bats do it,” says the box. “I thought it might loosen something.” It did. There’s a sock.', offers: ['bargain', 'riddle', 'drawer'], keep: ['bargain'], asks: 'All the blood’s gone to its lid, and it has thought of one',
-as: { riddle: { name: 'Ask it the right way up' }, bargain: { name: 'Give it a good shake' }, drawer: { name: 'Look at what fell out' } },
-bye: { bargain: 'Whoa! WHOA! Oh, that was in there?', drawer: 'So THAT’S what I had in me. A sock.', right: 'Something opens. The bats clap, quietly.', wrong: 'No. And now I’m dizzy.', no: 'Mind the bat. No, that one. No. That one.' } },
+as: { riddle: { name: 'Ask it right side up' }, bargain: { name: 'Give it a good shake' }, drawer: { name: 'Add to the sock' } },
+bye: { bargain: 'Whoa! WHOA! Oh, that was in there?', drawer: 'Now I’ve got TWO things. I’m a collection.', right: 'Something opens. The bats clap, quietly.', wrong: 'No. And now I’m dizzy.', no: 'Mind the bat. No, that one. No. That one.' } },
 { id: 'optician', sprite: 'optician', name: 'An optician', says: '“Better one, or better two?” says the spider. “I’m a bat,” says the bat. “Better one, then.”', offers: ['swap', 'polish', 'drawer'], keep: ['polish'],
-as: { swap: { name: 'Try on some frames' }, polish: { name: 'Have your lamp cleaned' }, drawer: { name: 'Look in the odd lenses' } },
-bye: { swap: 'Very you. Seven of me think so.', polish: 'There. You can see how dark it is.', drawer: 'I’ve eight eyes and two lenses. Help yourself.', no: 'Next! Mind the bat. She can’t see you.' } },
-{ id: 'jigsaw', sprite: 'jigsaw', name: 'A mole with a skeleton', says: '“There was no picture on the lid,” says the mole. It has five legs, and there’s a bone over.', offers: ['tip', 'bargain', 'rest'], keep: ['tip'],
+as: { swap: { name: 'Try on some frames' }, polish: { name: 'Have your lamp cleaned' }, drawer: { name: 'Give her one to read' } },
+bye: { swap: 'Very you. Seven of me think so.', polish: 'There. You can see how dark it is.', drawer: 'Too small. Too small. Too small. Ah. Dental.', no: 'Next! Mind the bat. She can’t see you.' } },
+{ id: 'jigsaw', sprite: 'jigsaw', name: 'A mole with a skeleton', says: '“There was no picture on the lid,” says the mole. It has five legs, and there’s a bone left over.', offers: ['tip', 'bargain', 'rest'], keep: ['tip'],
 as: { tip: { name: 'Find where it goes', text: 'It goes in the tail. There’s a tail now. The mole gives you $40.' }, bargain: { name: 'Take the spare bone' }, rest: { name: 'Do the edges together' } },
 bye: { tip: 'A TAIL. I’d been so worried.', bargain: 'If it falls over, it was you.', rest: 'It’s all edges, when you think about it.', no: 'It’s a dog. Or two dogs. Good night.' } },
 ];

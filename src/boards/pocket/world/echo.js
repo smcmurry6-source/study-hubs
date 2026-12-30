@@ -2,7 +2,7 @@
    It's dark. Each right answer in a row lights more of it, and more of what a germ will do (rules/fight.js sees): sprout(), which act.js calls with how many in a row. One wrong, and the candles go out.
    It heals from the front to the back, a layer for each story night. In the region's own script (regions/echo.js). */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js'), LOOK = require('./looks.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require('./kit.js'), { candy } = require('./candy.js'), LOOK = require('./looks.js');
 /* baked in stone, gum, bone and glass; sore, and well */
 const SORE = [[20, 41], [25, 47], [57, 78], [13, 79]], HEALED = [[20, 42], [25, 56], [57, 57], [13, 110]];
 const FILM = ['#ffffff', '#c4f4fc', '#94e2f8', '#62c2ee'].map(hex), PALE = ['#ffffff', '#cbdaf6', '#c4f4fc', '#e6e0fa'].map(hex), GREEN = [.3, .46, .62], BONE = ['#fffcf4', '#e2d3c6', '#c9b7b6'].map(hex), DUSK = ['#a873a3', '#83508c', '#613575'].map(hex), SPARK = ['#ffffff', '#fff6b4', '#94e2f8'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86'), NIGHT = [.02, .025, .075];
@@ -19,7 +19,7 @@ module.exports = function echo(w) {
   function draw({ X, Y, dt, heal, fl }) {
     const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = level ? 1 : clamp(heal * 1.4, 0, 1), top = Math.max(186, V.top - 20), P = .8, VY = .95;
     lit = lerp(lit, fighting ? Math.max([0, .42, .64, .84, 1][Math.min(row, 4)], clamp(heal * 1.5, 0, 1)) : .8, 1 - Math.exp(-(row ? 5 : 2.2) * dt)); const on = at => clamp((lit - at) * 5, 0, 1);
-    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
     // the light at the end that nobody has walked to
     for (const [s, a] of [[150, .1], [84, .16], [30, .3]]) E.fx(1, X(30, .2), Y(62, .24), -598, s * 1.3, s, 0, 0, mix([.4, .44, .7], [.5, .8, 1.2], well), a * (.35 + .65 * lit) * (1 + .06 * Math.sin(t * .8)), true);
     layer('xfar', 3, X(0, .35), Y(18, .5), -560); layer('xfar', 3, X(0, .35), Y(18, .5) - 398, -561, { sy: -1 }); layer('xvillage', 2, X(0, P), Y(0, VY), 0); layer('xground', 1, X(0), Y(0), 0); layer('xceil', 3, X(0, .62), Y(top, .8), -90); layer('xfore', 1, X(0, 1.35), Y(-78, 1.3), 330, { bias: -.16 });

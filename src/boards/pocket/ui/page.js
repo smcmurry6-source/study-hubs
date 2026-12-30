@@ -13,6 +13,7 @@ const SHELL = `
 <div id="dp-tags" role="group" aria-label="Which germ your instruments go to" hidden></div>
 <div id="dp-pops" aria-hidden="true"></div>
 <div id="dp-shout" aria-hidden="true"></div>
+<div id="dp-shield" hidden></div>
 <p class="sr" id="dp-said" role="status"></p>
 <section id="dp-panel" tabindex="-1" hidden></section>
 <div id="dp-hots" role="group" aria-label="Things to look at" hidden></div>
@@ -52,7 +53,8 @@ module.exports = function page(root, icons) {
   for (const b of all('#dp-tools button,#dp-look button')) b.title = b.getAttribute('aria-label');
   const wide = () => el.clientWidth > el.clientHeight && (el.clientWidth > 820 || (el.clientWidth >= 480 && el.clientHeight <= 500));
 
-  const carsBelow = () => el.clientWidth >= 1100 && el.clientHeight >= 690 && wide() && !$('tags').hidden && tags.some(t => t.car);
+  /* The Storm's cars have their tags under their wheels, off the engine's face: on a laptop, and on a tall phone while the hand is up */
+  const carsBelow = () => (wide() ? el.clientWidth >= 1100 && el.clientHeight >= 690 : el.clientHeight >= 740 && !$('play').hidden && $('panel').hidden) && !$('tags').hidden && tags.some(t => t.car);
   const handInset = () => wide() && el.clientHeight > 500 ? 26 : 0;
   /* tell the world which part of the screen nothing covers */
   function layout() {
@@ -70,7 +72,7 @@ module.exports = function page(root, icons) {
       r.h = Math.max(150, h - pl.offsetHeight - top + handInset());
       if (wide() && h <= 500) r.w -= $('hint').offsetWidth;
     }
-    if (carsBelow()) r.h -= 96;
+    if (carsBelow()) r.h -= wide() ? 96 : 58;
     if (!$('place').hidden) r.h = Math.max(150, h - $('place').offsetHeight - top);
     if (!$('home').hidden) r.h = Math.max(150, h - $('home').offsetHeight - top - (wide() ? 0 : 6));
     const name = !W.film0 && el.querySelector('.dp-name'); if (name) { r.y = name.offsetTop + name.offsetHeight; r.h = Math.max(150, h - r.y - name.nextSibling.offsetHeight); }      // between the title and its buttons
@@ -88,6 +90,17 @@ module.exports = function page(root, icons) {
     const n = ++held; let seen = 0; p.style.pointerEvents = 'none';
     const look = () => { if (n !== held) return; const left = Math.max(seen, tapped) + LULL - performance.now(); if (left > 0) setTimeout(look, left); else p.style.pointerEvents = ''; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
   }
+  /* the same for what isn't a sheet (the practice's buttons, the hand, the title's): glass over all of it until the taps have stopped. Keys go through */
+  let glass = 0;
+  function shield(ms = LULL) {
+    const n = ++glass, g = $('shield'); let seen = 0; g.hidden = false;
+    const look = () => { if (n !== glass) return; const left = Math.max(seen, tapped) + ms - performance.now(); if (left > 0) setTimeout(look, left); else g.hidden = true; }; requestAnimationFrame(() => { seen = performance.now(); look(); });
+  }
+  /* something that has to be fetched before the game goes on. After half a second it says so, and one that never comes is given up on: whoever asked has another way */
+  async function fetching(job, words = 'One moment…', most = 25000) {
+    let up = null, late; const slow = setTimeout(() => { if (el.isConnected) up = sheet(`<div class="dp-body"><p class="dp-lead" role="status">${esc(words)}</p></div>`, 'One moment').firstChild; }, 500);
+    try { return await Promise.race([job, new Promise((_, no) => { late = setTimeout(() => no(new Error('It took too long')), most); })]); } finally { clearTimeout(slow); clearTimeout(late); if (up && up.isConnected) { $('panel').hidden = true; layout(); } }
+  }
   /* the sheet stays up, but it's done with: nothing on it can be tapped */
   const hold = on => { $('panel').inert = on; el.classList.toggle('dp-held', on); };
   // Keep the cue outside the scrollport so it never hides an answer.
@@ -100,8 +113,9 @@ module.exports = function page(root, icons) {
     b.dataset.up = area.scrollHeight - area.clientHeight - area.scrollTop < 3;
     b.textContent = b.dataset.up === 'true' ? 'Back to top ↑' : 'Scroll for more ↓';
   }
+  let opened = 0;
   function sheet(html, label) {
-    scrollWatch.disconnect();
+    scrollWatch.disconnect(); opened = performance.now();
     const p = $('panel'); p.hidden = true; p.classList.remove('dp-turn'); hold(false); p.innerHTML = '<div class="dp-sheet">' + html + '</div>'; if (label) p.setAttribute('aria-label', label); else p.removeAttribute('aria-label');
     if ($('sure')) for (const [id, key] of [['sure', 'S'], ['unsure', 'N']]) {
       const button = $(id);
@@ -122,9 +136,10 @@ module.exports = function page(root, icons) {
     settle(p); void p.offsetWidth; p.hidden = false; $('play').hidden = $('home').hidden = $('now').hidden = true; p.focus({ preventScroll: true }); layout(); return p;
   }
 
-  /* the practice with nothing over it. now: the day and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */
+  /* the practice with nothing over it. now: the day, whether it's dark out, and the money. list: [{ id, name, more, n (how many wait), go }], the first one big */
   function home(now, list) {
-    $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
+    if ($('home').hidden) shield();
+    $('panel').hidden = $('play').hidden = true; hold(false); $('now').innerHTML = `<span${now.dark ? ' class="dp-moon"' : ''}>${esc(now.day)}</span><b>$${now.money.toLocaleString('en-US')}</b>`; const nav = $('home'), had = nav.contains(document.activeElement) && document.activeElement.id;
     nav.innerHTML = list.map((b, i) => `<button type="button" id="dp-${b.id}" aria-keyshortcuts="${i + 1}" class="${i ? 'dp-plain' : 'dp-go'}"><span>${esc(b.name)}</span><small>${esc(b.more)}</small>${b.n ? `<i>${b.n}</i>` : ''}</button>`).join(''); list.forEach(b => { $(b.id).onclick = b.go; });
     nav.hidden = $('now').hidden = false; if (had && $(had.slice(3))) $(had.slice(3)).focus({ preventScroll: true }); else if (!nav.contains(document.activeElement)) el.focus({ preventScroll: true }); layout();
   }
@@ -144,14 +159,14 @@ module.exports = function page(root, icons) {
     const name = foe.name.replace('The ', ''); if ($('foeName').textContent !== name) { $('foeName').textContent = name; $('aboutBtn').setAttribute('aria-label', `About ${foe.name}`); } if ($('faceFoe').src !== face) $('faceFoe').src = face;
     set($('myChips'), (show.block ? chip('b', `Block ${show.block}`) : '') + (S.streak ? chip('g', `${S.streak} in a row: +${Math.min(show.most, S.streak)}`) : '') + (S.charged ? chip('g', 'Charged') : '') + (S.exposed ? chip('r', 'Exposed') : '')
       + show.sets.map(c => `<span class="dp-chip dp-set" role="img" aria-label="${esc(c.name)} is set" title="${esc(c.text)}">${pic(c.id)}</span>`).join(''));
-    set($('foeChips'), (f.tartar ? chip('t', `Tartar ${f.tartar}`) : '') + (f.dose ? chip('d', `Dose ${f.dose}`) : '') + (f.numb ? chip('n', 'Numb') : '') + (f.loose ? chip('l', 'Loose') : '') + (f.rage ? chip('r', 'Extra grumpy') : ''));
+    set($('foeChips'), (f.tartar ? chip('t', `Tartar ${f.tartar}`) : '') + (f.dose ? chip('d', `Dose ${f.dose}`) : '') + (f.numb ? chip('n', f.numb > 1 ? `Numb ${f.numb}` : 'Numb') : '') + (f.loose ? chip('l', 'Loose') : '') + (f.rage ? chip('r', 'Extra grumpy') : ''));
     most = S.foes.map(f => f.max); tags.forEach(t => { left(t); t.el.setAttribute('aria-pressed', t.i === show.at); });
   }
   function jolt(who) { const p = el.querySelector('.dp-plate.dp-' + who); p.classList.remove('dp-hit'); void p.offsetWidth; p.classList.add('dp-hit'); }
 
   /* what they do next. list: for each germ, { name, moves: [this one, the one after], calm }, or null when it's down; no moves: it can't be seen.
      One germ has a bubble; two or more have a tag each, and tapping one is how you say which you mean */
-  const n = x => !x.hits ? 'Nothing' : x.hits > 1 ? `${x.dmg} × ${x.hits}` : String(x.dmg), told = m => !m ? 'its move is hidden' : !m.hits ? m.does ? `${m.name}: ${m.does.toLowerCase()}` : m.name : `${m.name}: ${count(m.hits, 'hit').replace('1 hit', 'one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` : ''}`;
+  const n = x => !x.hits ? 'Nothing' : (x.hits > 1 ? `${x.dmg} × ${x.hits}` : String(x.dmg)) + (x.more ? '+' : ''), told = m => !m ? 'its move is hidden' : !m.hits ? m.does ? `${m.name}: ${m.does.toLowerCase()}` : m.name : `${m.name}: ${count(m.hits, 'hit').replace('1 hit', 'one hit')} of ${m.dmg} damage${m.tartar ? `, and grows ${m.tartar} tartar` : ''}`;
   let lone = -1;
   /* a tag follows its germ as the scene moves, so it takes the aim as the finger goes down: by the time it's up, the tag can have slid away */
   function intents(list, at) {
@@ -190,7 +205,8 @@ module.exports = function page(root, icons) {
     // the cars without pushing the first car's target off the train and onto Timmy.
     const at = tags.filter(t => !t.el.hidden).map(t => {
       const below = t.car && carsBelow(), p = W.project(W.foePos(below ? 0 : 4.3, t.i)), h = t.el.offsetHeight;
-      if (below) p.y = Math.min(p.y + h + 14, $('play').hidden ? el.clientHeight - 12 : $('play').offsetTop - 10);
+      if (below) p.y = Math.min(p.y + h + (wide() ? 14 : 10), $('play').hidden ? el.clientHeight - 12 : $('play').offsetTop - 10);
+      else if (t.car && !wide()) p.y -= 32;    // over a question: clear of Timmy's head, and of the engine's eyes
       return { t, x: p.x, y: over(p.y, h), h, w: t.el.offsetWidth };
     }).sort((a, b) => a.x - b.x);
     const overlaps = (a, b) => a.y < b.y + b.h + 6 && b.y < a.y + a.h + 6;
@@ -220,7 +236,7 @@ module.exports = function page(root, icons) {
   const say = t => { $('said').textContent = t; };
 
   return {
-    el, $, all, wide, layout, clear, also, sheet, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, get lifted() { return lifted; }, popup, shout, say, up, told,
+    el, $, all, wide, layout, clear, also, sheet, shield, fetching, home, hold, hud, jolt, intents, quiet, bubble, hush, mine: k => whose === k, get speaking() { return !!voice; }, get lifted() { return lifted; }, get fresh() { return performance.now() - opened < 400; }, popup, shout, say, up, told,
     set onAim(f) { onAim = f; },
     phase(p) { el.dataset.phase = p; if (p !== 'home') $('home').hidden = $('now').hidden = true; if (p !== 'place') $('place').hidden = true; layout(); },
     world(world) { W = world; W.onresize = layout; W.tick(follow); layout(); },

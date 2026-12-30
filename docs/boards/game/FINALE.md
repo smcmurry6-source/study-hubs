@@ -390,7 +390,7 @@ The last one.
 - **Pip** to **Sweet:** “Can I have a turn on your stilts?” “They’re shelves now.” “Can I have a turn on your shelves?”
 - **Dr. Linwood** to **Rosa:** “Is there any soup?” “There’s a table, Abe. You can sit at it.”
 - **Fern** to **Dr. Linwood:** “There’s a fern in your attic.” “It’s eleven years old. I talk to it.” “I know. It told mine.”
-- **Captain Juno** to **Sweet:** “I had that tune off somebody under this window.” “Which way around?” “The right way. It was a good evening.”
+- **Captain Juno** to **Sweet:** “I got that tune under this window, when I was a girl.” “Which way around?” “The right way. It was a good evening.”
 - **Sweet** to **Marlo:** “Did you see me, up the hill?” “I put you down as ‘company.’” “Is that good?” “It’s the best page in the book.”
 
 ### Things to read, and things that have changed
@@ -976,10 +976,10 @@ Small ads. Each is the last word of something that has been running all along:
 **3. The good ones.** The morning after a night that ends past midnight, or a week later.
 
 - *Amara has the whole week’s pictures up on the light box. They’re only the ones with nothing wrong.*
-- **Amara:** Nobody ever asks to see these. That one’s Juno. There’s a gull in it. I’ve stopped asking.
+- **Amara:** Nobody ever asks to see these. That one’s Marlo. There’s a gull in it. I’ve stopped asking.
 - **Amara:** My dad had a picture taken, once. He waited two weeks for somebody to call. It was fine. Nobody thought to say.
 - **You:** Have you got everybody’s number?
-- *They call all of them. It takes until lunch. Gus says thank you very much, and asks what time it is.*
+- *They call all of them. It takes until lunch. Marlo says thank you very much, and asks if they’d like the gull back.*
 
 **4. Only an M.** A week after that, once Nell’s first night is won.
 
@@ -1101,6 +1101,9 @@ LORE.md promises these, and they aren't built. One a region, on a quiet stop, th
 ## Building it: five briefs
 
 A proposal, split the way DP-11 to DP-17 were. Each is about a session, and says what it needs from the one before.
+
+**What it's waiting for** (2026-12-30). When the next part isn't due yet, the game says so: on the button down before the last night ("Play a night, and see who comes by", "The mail comes after tonight") and in small print on the notice board after film 3 ("More story tomorrow", "More story in 3 days", "More story on Sunday",
+"More story next season"). `next()` in `rules/finale.js`; it says nothing when something is due now, or when there's no more.
 
 | Brief | What's in it | Needs |
 |---|---|---|

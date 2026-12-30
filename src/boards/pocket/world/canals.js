@@ -4,7 +4,7 @@
      wet       what splashes here                             ride  how far up a boat is, at x
    w.crew is the boat a Raft comes in ({ x, dx, away }): burrow.js puts them in it, and it's drawn here, half behind them and half in front. The quay and its poles go back while it's there (afloat.js), and film()'s boat says there's one in the film. */
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require('./kit.js'), { candy } = require('./candy.js'), afloat = require('./afloat.js');
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require('./kit.js'), { candy } = require('./candy.js'), afloat = require('./afloat.js');
 /* baked in stone, water and brick; sore, and well */
 const SORE = [[34, 114], [13, 115]], HEALED = [[34, 116], [13, 117], [43, 118]];
 const MOON = hex('#f3efd2'), PALE = hex('#cfe6f2'), MURK = ['#6f8a5e', '#8fa66b', '#53704f'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), BOLT = ['#ffffff', '#ffe98a', '#a9ecff'].map(hex), WORDS = ['#3c3357', '#5d4f7e', '#8a7bb0'].map(hex), PAPER = hex('#f6f1e2'), FOLD = hex('#c9c6d6'), CUT = [.7, .72, .9], POLE = ['#2e7d74', '#cfd6e6', '#d98f3f'].map(hex);
@@ -21,7 +21,7 @@ module.exports = function canals(w) {
   const rise = x => 1.4 * Math.sin(x * .019 + 2) + .8 * Math.sin(x * .053), ride = x => w.calm ? 0 : Math.sin(w.time * 1.3) * 1.5 + (x - 65) * .012 * Math.sin(w.time * .9), pure = heal => level ? 1 : clamp(heal * 1.4, 0, 1);
   function draw({ X, Y, dt, heal, fl }) {
     water.set(w.crew || filmed); const E = water.E, far = water.far(), V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = pure(heal);
-    const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+    const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
     // the stars, and the moon that does most of the lighting
     for (const s of STARS) E.fx(0, X(s.x, .1), Y(s.y, .12), -600, s.s, s.s, 0, 0, PALE, .3 + .45 * Math.max(0, Math.sin(t * 1.2 + s.p)), true);
     { const x = X(-26, .1), y = Y(212, .12); E.fx(1, x, y, -596, 86, 86, 0, 0, PALE, .3 + well * .14, true); E.fx(1, x, y, -595, 36, 36, 0, 0, MOON, .5, true); E.fx(7, x, y, -594, 17, 17, 0, 0, MOON, 1, false); for (const [a, b, s] of [[-5, 4, 3], [5, -3, 2.4], [2, 8, 1.7], [-7, -6, 1.6]]) E.fx(7, x + a, y - b, -592, s, s, 0, 0, [.8, .77, .66], .55, false); }

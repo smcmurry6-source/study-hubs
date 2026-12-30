@@ -101,8 +101,8 @@ drift: talk([
 ]),
 tracks: talk([
 [null, 'linwood:calm', 'In the first snow there are two sets of boot prints and a very thin line between them.'],
-['you', 'linwood:calm', 'Did you walk him home?'],
-[L, 'linwood:glad', 'He walked me.'],
+['you', 'linwood:calm', 'Did you walk Sweet home?'],
+[L, 'linwood:glad', 'Sweet walked me.'],
 [S, 'sweet:up', 'Then he walked me back.'],
 [null, 'sweet:calm', 'There’s a small road between the two houses by breakfast.'],
 ]),
@@ -122,7 +122,7 @@ const { clamp, lerp, C } = require("world/kit.js"), LOOK = require("world/looks.
 const ON = ['finale', 'opening', 'every'], LANE = ['finale', 'burrow', 'opening', 'every'], PEN = [.3, .2, .42], ROPE = [.93, .42, .42], AT = [.9, 1.8, 2.7, 3.6, 4.5],
 BLINKED = [0, .375, .75, 1.875, 2.25], LONG = [.3, .3, .9, .3, 1.5];
 const TIDY = { B: ['110', '101', '110', '101', '110'], a: ['000', '011', '101', '101', '011'], c: ['00', '11', '10', '10', '11'], k: ['100', '101', '110', '101', '101'], t: ['010', '111', '010', '010', '011'], o: ['000', '111', '101', '101', '111'], m: ['00000', '11110', '10101', '10101', '10101'], r: ['00', '11', '10', '10', '10'], w: ['00000', '10101', '10101', '10101', '01010'], T: ['111', '010', '010', '010', '010'], S: ['011', '100', '010', '001', '110'], '.': ['0', '0', '0', '0', '1'], ' ': ['00', '00', '00', '00', '00'] };
-const BIG = { D: ['1110', '1001', '1001', '1001', '1001', '1001', '1110'], E: ['1111', '1000', '1000', '1110', '1000', '1000', '1111'], P: ['1110', '1001', '1001', '1110', '1000', '1000', '1000'], O: ['0110', '1001', '1001', '1001', '1001', '1001', '0110'], C: ['0111', '1000', '1000', '1000', '1000', '1000', '0111'], K: ['1001', '1010', '1100', '1000', '1100', '1010', '1001'], T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'] };
+const BIG = { C: ['0111', '1000', '1000', '1000', '1000', '1000', '0111'], R: ['1110', '1001', '1001', '1110', '1100', '1010', '1001'], O: ['0110', '1001', '1001', '1001', '1001', '1001', '0110'], W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'], N: ['1001', '1101', '1101', '1011', '1011', '1001', '1001'], H: ['1001', '1001', '1001', '1111', '1001', '1001', '1001'], A: ['0110', '1001', '1001', '1111', '1001', '1001', '1001'], B: ['1110', '1001', '1001', '1110', '1001', '1001', '1110'] };
 module.exports = () => {
 const { stage, say, see, TOP } = PLACES.finale.film.lend;
 const written = (k, font, l, x, y, z, s, c, o = 1) => { let at = x; for (const ch of l) { const rows = font[ch]; rows.forEach((r, q) => { for (let m = 0; m < r.length; m++) if (r[m] === '1') { let e = m; while (r[e + 1] === '1') e++; k.box(at + (m + (e - m + 1) / 2) * s, y - (q + .5) * s, z, (e - m + 1) * s / 2, s / 2, c, o); m = e; } }); at += (rows[0].length + 1) * s; } return at; }, wide = (font, l, s) => [...l].reduce((n, ch) => n + (font[ch][0].length + 1) * s, -s);
@@ -193,7 +193,7 @@ if (out > 0) HOMES.forEach(([x, n, id], q) => { const a = clamp(out * 2.4 - rnd(
 return { ...NIGHT, amb: [.13 + .09 * up, .06, 0, 0], moon: [.35, .72, -.6, .2 + .05 * up], moonC: [.7, .85, 1.3, 1], fog: [-60, 520, 1, 0], fogC: [.09 + .05 * up, .07 + .03 * up, .16, 1], bg0: [.06, .04, .11], bg1: [.06, .04, .11], bloom: .74 };
 }, L = 12, lantern = (n, on) => { put('glantern', n, L, -2, 14, { bias: .04 }); shade(L - 19, -2, 14, 12); if (on) { const f = 1 + (k.still ? 0 : .04 * Math.sin(w.time * 9)); E.fx(1, X(L + 8), Y(69), 60, 46 * on, 46 * on, 0, 0, C.gold, .42 * on, true); light(L + 8, 70, 50, 190 * on, 1.15 * on * f, WARM, .2 * on); light(L + 8, 24, 90, 150, .5 * on * f, WARM); } }, stool = (a, n) => { put('stool', at('stool', a, n), L + 36, -8, 34, { bias: .08, sx: -1 }); shade(L + 36, -8, 34, 12); };
 const water = y => { const f = k.still ? 0 : Math.floor(w.time * 2.4) % 4; for (let q = -2; q < 3; q++) { put('sea', (f + 1) % 4, q * 320 + 60, y, -200, { map: SEA, bias: -.14 }, .5); put('sea', f, q * 320 - (k.still ? 0 : w.time * 8 % 320), y - 18, 20, { map: SEA }); } box(V.x, y - 170, 60, E.vw, 140, [.055, .05, .14], 1); };
-const name = (o, y) => { const s = Math.min(4.6, E.vw / 38), step = s * 8.6; for (const [n, l] of ['DEEP', 'POCKET'].entries()) { const x = V.x - wide(BIG, l, s) / 2 - (E.vh > E.vw && E.vh < E.vw * 1.9 ? E.vw * .09 : 0) , yy = y - n * step; for (const [dx, dy] of [[-1.5, 0], [1.5, 0], [0, 1.5], [0, -1.5], [0, -3.5]]) written(k, BIG, l, x + dx, yy + dy, 880, s, [.17, .08, .16], o); written(k, BIG, l, x, yy - 1.5, 890, s, n ? [.93, .57, .22] : [.79, .65, .72], o); written(k, BIG, l, x, yy, 895, s, n ? [1, .85, .47] : [1, .97, .89], o); } };
+const name = (o, y) => { const s = Math.min(4.6, E.vw / 38), step = s * 8.6; for (const [n, l] of ['CROWN', 'HARBOR'].entries()) { const x = V.x - wide(BIG, l, s) / 2 - (E.vh > E.vw && E.vh < E.vw * 1.9 ? E.vw * .09 : 0) , yy = y - n * step; for (const [dx, dy] of [[-1.5, 0], [1.5, 0], [0, 1.5], [0, -1.5], [0, -3.5]]) written(k, BIG, l, x + dx, yy + dy, 880, s, [.17, .08, .16], o); written(k, BIG, l, x, yy - 1.5, 890, s, n ? [.93, .57, .22] : [.79, .65, .72], o); written(k, BIG, l, x, yy, 895, s, n ? [1, .85, .47] : [1, .97, .89], o); } };
 const NIGHTLY = { ...INDOORS, amb: [.17, .09, 0, 0] };
 return {
 hook(t) {
