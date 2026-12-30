@@ -12,7 +12,7 @@
 'use strict';
 const { DEF, BAG } = require('../data/instruments.js'), { taught } = require('../data/lessons.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, FIRST, byRegion } = require('../data/germs.js');
 const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), { scenes } = require('../data/scenes.js'), B = require('../data/balance.js'), STAFF = require('../data/staff.js');
-const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js'), LAST = 'finale';      // the region that isn't one: the night in Linwood's mouth (rules/dust.js). No path to choose, and halfway a camp
+const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js'), LAST = 'finale';      // the region that isn't one: the night in Linwood's mouth (rules/dust.js). No map of it, and halfway a camp
 const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY;
 
 /* pool: the instruments found so far (all of them if it isn't said). story: 1, 2 or 3, a region's upper, middle and boss night; 0 later.
@@ -53,8 +53,7 @@ function some(n, k) {
 }
 /* is there anything tonight for a charm to work on? For the few that need something: a stop of a kind that's still ahead, or an instrument in the bag */
 function useful(n) {
-  const kinds = new Set(), bag = f => n.bag.some(c => f(DEF[c.id][0], c.id)); let at = n.at < 0 ? n.path.stops[0].map((_, k) => k) : [];
-  if (n.at >= 0) at = (n.path.stops[n.at][n.way] || { to: [] }).to; for (let i = n.at + 1; i < n.path.stops.length; i++) { const row = n.path.stops[i], l = n.region === 'bridgeworks' ? row : [...new Set(at)].map(k => row[k]); l.forEach(s => kinds.add(s.kind)); at = l.flatMap(s => s.to); }
+  const kinds = new Set(n.path.stops.slice(n.at + 1).flat().map(s => s.kind)), bag = f => n.bag.some(c => f(DEF[c.id][0], c.id));
   const need = { lunchbox: () => kinds.has('tough'), nametag: () => kinds.has('peddler'), mittens: () => kinds.has('camp'), twin: () => bag((d, id) => id === 'veneer'), living: () => n.kit === 'prosthodontist' || bag(d => d.kind === 'set') }; return id => !need[id] || need[id]();
 }
 function charmsFor(n, k, only) {
@@ -65,11 +64,11 @@ function charmsFor(n, k, only) {
 function charm(n, k, only) { const from = charmsFor(n, k, only); if (from.length) { n.offer = from; n.after = n.stage === 'charm' ? n.after : null; n.stage = 'charm'; } else if (n.stage !== 'path') { n.after = null; n.stage = 'path'; } }
 
 /* ---------- the path ---------- */
-/* Bridgeworks' cable cars: once a night, any stop at the next level */
+/* one way down, so 0, and Bridgeworks' cable car: once a night, 1 is over the next stop to the one after. What it went over comes next */
 function ways(n) { if (n.stage !== 'path') return []; const to = n.path.stops[n.at + 1]; return n.at < 0 ? to.map((_, k) => k) : n.path.stops[n.at][n.way].to.slice(); }
-const cable = n => n.region === 'bridgeworks' && !n.swapped && n.stage === 'path' && n.at >= 0;
+const cable = n => n.region === 'bridgeworks' && !n.swapped && n.stage === 'path' && n.at >= 0 && n.at + 3 < n.path.stops.length;
 function go(n, k) {
-  const ok = ways(n).includes(k), far = !ok && cable(n) && n.path.stops[n.at + 1][k]; if (!ok && !far) return n; if (far) n.swapped = true;
+  if (k === 1 && cable(n)) { const l = n.path.stops, i = n.at + 1; [l[i], l[i + 1]] = [l[i + 1], l[i]]; n.swapped = true; k = 0; } if (!ways(n).includes(k)) return n;
   n.at++; n.way = k; n.trail.push(k); const stop = n.path.stops[n.at][k];
   if (['germ', 'tough', 'boss'].includes(stop.kind)) { n.fight = begin(n, stop.kind); n.stage = 'fight'; }
   else if (stop.kind === 'camp') { n.stage = 'camp'; n.camps = (helperN(n, 'firsttooth') ? 1 : 0); if (n.mood === 'cleaning') n.free = 1; }

@@ -43,7 +43,7 @@ tools/pocket/   bake/ (sprites), music/ (score and render), sim.js, player.js (m
 - **The lawn is flat and exact** (`show: 2`): a sheet's depth has too few steps for a picture that wide, so the shader works the ground's out from its material (lawn, street, water), and it sits 9
   units back so floors, feet and puddles are always over it. A new ground material needs a line there.
 - **The sun's shadows** are found in the picture, pixel by pixel (`uSun`): what isn't on the screen throws none.
-- **Four scripts:** `pocket.js` (180 KB at most), `more.js` (66 since 2026-12-30, 62 used), `sound.js` (12: the sound's player, asked for as the game opens and never waited for; `sound/later.js` in the first script keeps what was asked of it until it's here) and, before the title, `open.js` (24): the title and the opening ([OPENING.md](OPENING.md), "As built"). `tools/build-boards.js` fails over a limit.
+- **Four scripts:** `pocket.js` (180 KB at most), `more.js` (70 since 2026-12-30, when the map moved in, 68 used), `sound.js` (12: the sound's player, asked for as the game opens and never waited for; `sound/later.js` in the first script keeps what was asked of it until it's here) and, before the title, `open.js` (24): the title and the opening ([OPENING.md](OPENING.md), "As built"). `tools/build-boards.js` fails over a limit.
 - **Things to notice** (`data/notice.js`, `ui/notice.js`) are in the practice too, since DP-10b: places in a room's own units, asked after people and before rooms when the picture is tapped, with a button each for a keyboard.
 - **Data is data.** A new instrument, germ, charm, encounter or room is an entry in `data/`, checked by a schema test, and only
   something truly new needs code. Every entry names its picture and sound; the test fails on a missing one.
@@ -122,7 +122,7 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 66 KB of its own (62 used on 2026-12-30: the harbor fund went in, and its words are packed like the first script's) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 70 KB of its own (68 used on 2026-12-30: the harbor fund went in, then the animated map, `ui/trail.js`, and its words are packed like the first script's) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |

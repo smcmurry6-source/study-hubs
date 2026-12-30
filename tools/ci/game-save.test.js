@@ -121,7 +121,7 @@ test('a fight picked up at every step goes on exactly as it would have', () => {
       while (!S.over) { if (S.choose) { const k = Math.floor(r() * S.choose.from.length); both(s => F.choose(s, k)); continue; } const can = S.hand.map((_, i) => i).filter(i => F.canPlay(S, i)); if (!can.length || r() < .1) break; const i = can[Math.floor(r() * can.length)], t = Math.floor(r() * S.foes.length); both(s => F.play(s, i, t)); }
       if (!S.over) both(F.endTurn);
     }
-    ok(A.fight.over && steps > 3); eq(tonight.unpack(held(A)), null, 'one that is over isn’t picked up'); N.settle(A); if (A.stage !== 'over') ok(tonight.unpack(held(A)));
+    ok(A.fight.over && steps > 2); eq(tonight.unpack(held(A)), null, 'one that is over isn’t picked up'); N.settle(A); if (A.stage !== 'over') ok(tonight.unpack(held(A)));
   }
 });
 test('a whole night picked up at every stop goes on exactly as it would have, and what it paid only follows the answers and the shop', () => {

@@ -150,7 +150,7 @@ const CHARM = {
   owl() { const n = N.create({ story: 3 }), a = N.foes(clone(n), 'boss')[0]; n.charms.push('owl'); n.at = n.path.stops.length - 2; n.way = 0; n.stage = 'path'; N.go(n, N.ways(n)[0]); const f = n.fight.foes[0]; ok(a && Math.abs(f.hp / f.max - .85) < .01); eq(F.sees(n.fight, 0), 0); },
 };
 /* a night at a stop of a kind, for what happens there */
-function stop(kind, o = {}, charms = []) { const n = N.create(o); n.charms = charms; n.path.stops[0] = [{ kind, to: [0, 1] }]; n.earned.tips = 1000; return N.go(n, 0); }
+function stop(kind, o = {}, charms = []) { const n = N.create(o); n.charms = charms; n.path.stops[0] = [{ kind, to: [0] }]; n.earned.tips = 1000; return N.go(n, 0); }
 const shop = charms => stop('peddler', {}, charms).shop, rest = (charms, o) => { const n = stop('camp', o, charms); n.hp = 10; return N.camp(n, 'rest').hp; };
 function won(kind, charms = [], o = {}) { const n = stop(kind, o, charms); n.hp = n.fight.hp = 20; n.fight.over = 'win'; return N.settle(n); }
 test('forty charms, sixteen of them rare', () => { eq([keys(CHARMS).length, keys(CHARMS).filter(k => CHARMS[k].rare).length], [40, 16]); ok(Object.values(CHARMS).every(c => c.name && c.text)); eq(keys(CHARM).sort(), keys(CHARMS).sort()); });
@@ -229,9 +229,9 @@ const MOOD = {
   fog() { const s = start({ mood: 'fog' }); eq(F.sees(s), 0); s.turn = 2; eq(F.sees(s), 1); },
   payday() { const a = N.create({ mood: 'payday' }); a.right = 4; eq(N.pay(a).total, 150); eq(F.intent(start({ mood: 'payday' })).dmg, 12); },
   sugar() { const s = start({ mood: 'sugar' }); eq(F.intent(s).dmg, 13); F.answer(s, true, false); eq(s.energy, 4); },
-  lowtide() { for (let i = 0; i < 60; i++) { const k = N.create({ seed: i, mood: 'lowtide' }).path.stops; ok(!k.flat().some(x => x.kind === 'peddler') && k.filter(s => s.some(x => x.kind === 'camp')).length >= 2); } },
+  lowtide() { for (let i = 0; i < 60; i++) { const k = N.create({ seed: i, mood: 'lowtide' }).path.stops; ok(!k.flat().some(x => x.kind === 'peddler') && k.flat().filter(x => x.kind === 'camp').length === 2); } },
   fullmoon() { ok(N.create({ mood: 'fullmoon' }).path.stops.slice(1).flat().every(x => x.kind !== 'germ')); eq(won('tough', [], { mood: 'fullmoon' }).after.length, 2); },
-  tangled() { ok(N.create({ mood: 'tangled' }).path.stops.slice(0, -1).every(s => s.length === 3)); },
+  tangled() { for (let seed = 0; seed < 60; seed++) { const all = N.create({ seed, mood: 'tangled' }).path.stops.flat(); eq([all.length, all.filter(x => x.kind === 'camp').length], [8, 2]); ok(all.filter(x => ['germ', 'tough'].includes(x.kind)).length >= 3); } },
   echo() { const s = ready({ mood: 'echo' }); eq([lost(s, () => use(s, 'scaler')), lost(s, () => use(s, 'scaler'))], [12, 6]); },
   dry() { eq(rest([], { mood: 'dry' }), 22); eq(start({ mood: 'dry' }).block, 4); },
   visitors() { eq(stop('germ', { mood: 'visitors' }).fight.foes.length, 2); },
@@ -268,12 +268,16 @@ test('a section read in the Library pays for its unit\u2019s right answers, and 
 });
 
 /* ---------- a night ---------- */
-test('every path is five stops and a boss, two or three ways at each, with two or three fights and two or three quiet ones', () => {
+test('every path is one way down: five stops and a boss, with two or three fights and two or three quiet ones, a tough germ on it, and a camp for the last quiet stop', () => {
   for (const region of regions) for (let seed = 0; seed < 150; seed++) {
-    const { stops } = pathOf.make({ seed }, { region }); eq(stops.length, 6); eq(stops[5].map(x => x.kind), ['boss']);
-    const walk = (i, k, f, q) => { const x = stops[i][k], fight = ['germ', 'tough'].includes(x.kind); if (x.kind === 'boss') { ok(f >= 2 && f <= 3 && q >= 2 && q <= 3, `${f} fights, ${q} quiet`); return; } ok(x.to.length, 'no dead end'); x.to.forEach(t => walk(i + 1, t, f + fight, q + !fight)); };
-    stops.slice(0, 5).forEach((s, i) => { ok(s.length >= 2 && s.length <= 3); s.forEach((_, k) => { ok(!i || stops[i - 1].some(x => x.to.includes(k)), 'every stop can be reached'); }); }); stops[0].forEach((_, k) => walk(0, k, 0, 0)); ok(stops[4].some(x => x.kind === 'camp'), 'a camp before the boss');
+    const { stops } = pathOf.make({ seed }, { region }), kinds = stops.map(st => st[0].kind), fights = kinds.filter(k => ['germ', 'tough'].includes(k)).length; eq(stops.map(st => st.length), Array(6).fill(1), 'nothing to choose'); eq(stops.map(st => st[0].to), [[0], [0], [0], [0], [0], []]);
+    eq([kinds.indexOf('boss'), kinds[0], kinds[4], kinds.filter(k => k === 'tough').length], [5, 'germ', 'camp', 1]); ok(fights === 2 || fights === 3, `${fights} fights`);
   }
+});
+test('a night saved when the path had forks goes on as one path: the way he came, and the first of the ways on', () => {
+  const at = (kind, ...to) => ({ kind, to }), old = () => [[at('germ', 0, 1), at('germ', 1)], [at('camp', 0), at('peddler', 1, 2)], [at('germ', 0), at('tough', 1), at('germ', 0)], [at('camp', 0), at('encounter', 0)], [{ kind: 'boss', to: [] }]], kinds = n => n.path.stops.map(st => st.map(s => s.kind).join());
+  const n = { at: 1, way: 1, trail: [1, 1], path: { stops: old() } }; pathOf.straight(n); eq([kinds(n), n.way, n.trail], [['germ', 'peddler', 'tough', 'encounter', 'boss'], 0, [0, 0]]); ok(n.path.stops.every((st, i) => st[0].to.length === (i < 4 ? 1 : 0)));
+  const top = { at: -1, way: 0, trail: [], path: { stops: old() } }; pathOf.straight(top); eq(kinds(top), ['germ', 'camp', 'germ', 'camp', 'boss']); const was = clone(top); pathOf.straight(top); eq(top, was, 'and one that is straight is left alone');
 });
 test('the same seed and choices always give the same night, saved at every step or not', () => {
   const run = (seed, cut) => { const real = JSON.stringify, n = P.night({ seed, region: regions[seed % 8], kit: keys(KITS)[seed % 6], depth: seed % 13, mood: keys(MOODS)[seed % 16], helper: { id: 'gingi', nights: 4 }, rooms: { lab: 3, garden: 3 } }, { p: .7 }, cut && { fight(n) { Object.assign(n, clone(n)); } }); return real(n); };
@@ -313,7 +317,7 @@ test('the regions’ own rules', () => {
   { const h = start({ region: 'redline', foes: [{ id: 'highlow' }] }), g = start({ region: 'redline', foes: [{ id: 'gauge' }] }); eq([F.hook(h, h.foes[0], 'wear'), F.hook(g, g.foes[0], 'wear')], [1, 0], 'High comes first, and the needle starts at nothing'); g.foes[0].x.needle = 2; h.foes[0].move++; eq([F.hook(h, h.foes[0], 'wear'), F.hook(g, g.foes[0], 'wear')], [0, 2]); }
   { const t = start({ region: 'fair', foes: [{ id: 'ticket' }] }), r = start({ region: 'fair', foes: [{ id: 'ringmaster' }] }), w = s => F.hook(s, s.foes[0], 'wear'); eq([w(t), w(r)], [0, 0], 'the shutter’s down, and it’s the first act'); t.foes[0].x.found = true; for (const k of [1, 2]) { F.wound(r, r.foes[0], r.foes[0].tartar + r.foes[0].max * .36, []); eq(w(r), k, `act ${k + 1}`); } eq(w(t), 1); }
   s = start({ region: 'papilla' }); for (let i = 0; i < 2; i++) { F.answer(s, true, false); F.endTurn(s); } ok(s.hp > 0 && s.turn === 3); s = start({ region: 'echo' }); eq(F.sees(s), 0); s.streak = 3; eq(F.sees(s), 2);
-  const n = N.create({ region: 'bridgeworks' }); N.go(n, 0); n.stage = 'path'; ok(N.cable(n)); for (let seed = 0; seed < 9; seed++) { eq(N.create({ seed, region: 'canals' }).path.stops.flat().filter(x => x.side).length, 1); } ok(Array.from({ length: 9 }, (_, seed) => N.create({ seed }).path.stops.flat().some(x => x.bleeding)).filter(Boolean).length > 6);
+  const n = N.create({ region: 'bridgeworks' }); N.go(n, 0); n.stage = 'path'; ok(N.cable(n)); eq(N.ways(n), [0]); const [, over, to, then] = n.path.stops.map(st => st[0].kind); N.go(n, 1); eq([n.at, n.swapped, ...n.path.stops.slice(1, 4).map(st => st[0].kind), N.cable(n)], [1, true, to, over, then, false], 'over the next stop, which comes after'); { const e = N.create({ region: 'bridgeworks' }); e.stage = 'path'; e.at = e.path.stops.length - 3; ok(!N.cable(e), 'never over the last stop to the boss'); } for (let seed = 0; seed < 9; seed++) { eq(N.create({ seed, region: 'canals' }).path.stops.flat().filter(x => x.side).length, 1); } ok(Array.from({ length: 9 }, (_, seed) => N.create({ seed }).path.stops.flat().some(x => x.bleeding)).filter(Boolean).length > 6);
   const f = N.create({ region: 'fair' }); f.earned.tips = 100; N.bet(f, 0); eq(f.spent, N.STALLS[0].stake); N.bet(f, 0); eq(f.spent, N.STALLS[0].stake, 'one a stop'); f.at++; N.bet(f, 1); eq(f.spent, N.STALLS[0].stake + N.STALLS[1].stake, 'and another at the next'); for (const b of N.STALLS) ok(b.pays * b.odds >= b.stake * .9 && b.pays * b.odds <= b.stake * 1.1, 'a fair game');
 });
 test('the pay follows right answers, and never loses what they earned', () => {
@@ -387,7 +391,7 @@ test('the targets hold', async t => {
 });
 test('honesty pays with every charm, no pair runs away, and the practice adds only so much', async () => {
   const c = keys(CHARMS), n = 480, best = [['loupes', 'coin'], ['razor', 'beam'], ['bib', 'coin'], ['textbook', 'living'], ['molar', 'beam']], rooms = l => Object.fromEntries(keys(ROOM).map(k => [k, l]));
-  const got = await sim.all([...c.flatMap(id => ['honest', 'always', 'never'].map(sure => ({ n, opts: { wear: [id] }, who: { p: .6, sure } }))), ...best.map(wear => ({ n, opts: { depth: 6, wear }, who: { p: .7 } })), { n: NIGHTS, opts: {}, who: { p: .6 } }, { n: NIGHTS, opts: { rooms: rooms(1) }, who: { p: .6 } }, { n: NIGHTS, opts: { rooms: rooms(3) }, who: { p: .6 } }, { n: NIGHTS, opts: { staff: ['kit', 'amara', 'theo', 'ines', 'wes'] }, who: { p: .6 } }]), pc = i => sim.pc(got[i]);
+  const got = await sim.all([...c.flatMap(id => ['honest', 'always', 'never'].map(sure => ({ n, opts: { wear: [id] }, who: { p: .6, sure } }))), ...best.map(wear => ({ n, opts: { depth: 6, wear }, who: { p: .7 } })), { n: 3 * NIGHTS, opts: {}, who: { p: .6 } }, { n: 3 * NIGHTS, opts: { rooms: rooms(1) }, who: { p: .6 } }, { n: 3 * NIGHTS, opts: { rooms: rooms(3) }, who: { p: .6 } }, { n: 3 * NIGHTS, opts: { staff: ['kit', 'amara', 'theo', 'ines', 'wes'] }, who: { p: .6 } }]), pc = i => sim.pc(got[i]);
   c.forEach((id, i) => ok(pc(i * 3) >= Math.max(pc(i * 3 + 1), pc(i * 3 + 2)) - 5, `${id}: ${[0, 1, 2].map(k => pc(i * 3 + k).toFixed(1))}`)); best.forEach((p, i) => ok(pc(c.length * 3 + i) < 97, p.join(' and '))); const at = c.length * 3 + best.length; ok(pc(at + 1) - pc(at) < 8 + SLACK, `rooms add ${pc(at + 1) - pc(at)}`); ok(pc(at + 2) - pc(at) < 16 + SLACK, `finished rooms add ${pc(at + 2) - pc(at)} (CLINIC.md)`); ok(pc(at + 3) - pc(at) > 3 - SLACK && pc(at + 3) - pc(at) < 13 + SLACK, `the staff add ${pc(at + 3) - pc(at)}, without Rosa, who only lets you choose (CLINIC.md)`);
 });
 test('the first night: a new student at 70% wins most of the time, and it gets harder', () => {

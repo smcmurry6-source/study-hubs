@@ -14,7 +14,7 @@ module.exports = {
   kit: { what: 'night', each: 'kits', n: 1, pay: 70, text: 'Clear a night with the {x}’s kit.', says: 'Somebody’s aunt', from: 9 },
   charms: { what: 'night', n: 1, pay: 60, text: 'Clear a night carrying 3 charms.', says: 'The peddler', from: 5 },
   healthy: { what: 'night', n: 1, pay: 60, text: 'Clear a night with at least half your health left.', says: 'Ines' },
-  tough: { what: 'night', n: 1, pay: 60, text: 'Take the way past a tough germ, and beat it.', says: 'A worried gum', from: 5 },
+  tough: { what: 'night', n: 1, pay: 60, text: 'Beat a tough germ.', says: 'A worried gum', from: 5 },
   meet: { what: 'night', n: 1, pay: 50, text: 'Stop for somebody on the way down.', says: 'Nobody, it says', from: 3 },
   buy: { what: 'night', n: 1, pay: 50, text: 'Buy something from the peddler.', says: 'The peddler', from: 7 },
   pal: { what: 'night', each: 'pals', n: 1, pay: 60, text: 'Clear a night with {x} along.', says: 'Something very small', from: 6 },

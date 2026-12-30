@@ -1317,7 +1317,7 @@ glance(){if(calm)return;const g=glance={},[x,y]=K.street();V.tx=x;V.ty=y;V.near=
 wear(f){w.fit=f&&f(w);},weather(f){w.air=f&&f(w);},help(){if(w.fit)w.fit.hop();},
 film(f){mode='fight';owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.clearBits();w.film=null;w.film=f(w);w.E.use('opening');return w.film;},sheet(n,s){w.E.add(n,s);return w.E.load(n);},
 scene(m){if(m===mode&&!w.film)return;if(w.film){w.film=null;if(w.E.has('decor'))w.E.use('decor');}mode=m;owed=w.stopT=w.shakeK=w.punch=w.ab=0;w.E.use(m==='fight'?where:'people');w.E.use(m==='fight'?'burrow':'rooms');if(m!=='fight')season();w.clearBits();V.close=0;home();V.snap=true;w.flash=.6;w.flashC=[.08,.04,.1];},
-tick(f){ticks.push(f);},setSpeed(s){w.pace=s;},
+tick(f){ticks.push(f);},get pace(){return w.pace;},get calm(){return calm;},setSpeed(s){w.pace=s;},
 close(){
 if(closed)return;closed=true;cancelAnimationFrame(raf);timers.forEach(clearTimeout);timers.clear();tweens=[];sized.disconnect();
 const E=w.E;if(E){const lost=E.dead;E.dead=true;if(!lost)E.free();}
@@ -1760,7 +1760,7 @@ payday:{name:'Payday',pay:.5,n:1.15,text:'Half again as much money. Germs hit 15
 sugar:{name:'Sugar rush',n:1,text:'You have 1 more energy each turn. Germs hit a third harder.'},
 lowtide:{name:'Low tide',text:'No peddler, and at least two camps.'},
 fullmoon:{name:'Full moon',text:'Tough germs everywhere, with two charms each.'},
-tangled:{name:'Tangled roots',text:'Three ways at every fork.'},
+tangled:{name:'Tangled roots',text:'The long way round: one more fight, and one more camp.'},
 echo:{name:'Echo',text:'In each fight, the first instrument that isn’t Set plays twice.'},
 dry:{name:'Dry mouth',n:4,text:'Camps heal a third less. Start each fight with Block 4.'},
 visitors:{name:'Visitors',text:'Germs come in pairs, each one smaller.'},
@@ -2635,7 +2635,7 @@ drawer:{pic:'lunchbox',name:'Lighten your bag',text:'Leave one instrument here t
 def("data/lessons.js",function(module,require){
 'use strict';
 const LESSONS={
-path:{from:2,text:'Pick your way down. You can see every stop, and every way ends at the same germ.'},
+path:{from:2,text:'There’s one way down, and Timmy lights it as he goes. Pick any stop to see what’s there.'},
 aim:{from:2,text:'There’s more than one. Click the germ you mean, or use the arrow keys.'},
 pick:{from:2,text:'It’s yours for the rest of tonight, and turns up in your hand with the others.'},
 camp:{from:3,text:'A camp. Sleep to heal, or make one instrument better. One or the other.'},
@@ -2679,32 +2679,27 @@ def("rules/path.js",function(module,require){
 const{next}=require("rules/rng.js"),{taught}=require("data/lessons.js");
 const F='fight',Q='quiet',X='either',SHAPES=[[F,Q,F,X,Q],[F,X,Q,F,Q],[F,Q,X,F,Q]];
 function make(s,{depth=0,mood=null,region=null,garden=0,teach=0}={}){
-const roll=n=>Math.floor(next(s)*n),shape=SHAPES[roll(SHAPES.length)].slice();
+const roll=n=>Math.floor(next(s)*n),shape=SHAPES[roll(SHAPES.length)].map(what=>what===X?[F,Q][roll(2)]:what);
 if(depth>=4)shape.splice(3,0,F);
+if(mood==='tangled')shape.splice(2,0,F,'rest');
 if(garden)shape.splice(shape.length - 1,0,'extra');
-const camps=taught(teach,'camp'),tough=taught(teach,'tough'),kinds=(mood==='lowtide'?['camp','encounter']:['camp','peddler','encounter']).filter(k=>k==='encounter'||taught(teach,k));
-let fights=0;const stops=shape.map((what,i)=>{
-const n=mood==='tangled'?3:2 + roll(2),last=i===shape.length - 1;let out;
-if(what==='extra')out=Array(n).fill('encounter');
-else if(what===F){fights++;out=Array(n).fill('germ');if(fights===2||mood==='fullmoon'){const at=roll(n);if(tough)out[at]='tough';}if(fights===2&&depth>=11)out=out.map(()=>'tough');else if(fights===3&&depth>=11)out[roll(n)]='tough';}
-else{
-const bag=kinds.slice();out=Array.from({length:n},()=>bag.length?bag.splice(roll(bag.length),1)[0]:kinds[roll(kinds.length)]);
-if(what===X){out[roll(n)]='germ';if(out.every(k=>k==='germ'))out[0]=kinds[0];}
-if(camps&&(last||mood==='lowtide')&&!out.includes('camp'))out[out.findIndex(k=>k!=='germ')]='camp';
-}
-if(mood==='fullmoon'&&i)out=out.map(k=>k==='germ'?'tough':k);
-return out.map(kind=>({kind,to:[]}));
-});
-stops.push([{kind:'boss',to:[]}]);
-for(let i=0;i + 1<stops.length;i++){
-const a=stops[i],b=stops[i + 1];
-a.forEach((node,x)=>{const at=a.length>1?x*(b.length - 1)/(a.length - 1):(b.length - 1)/ 2;b.forEach((_,y)=>{if(mood==='tangled'||Math.abs(at - y)<=1)node.to.push(y);});});
-}
-if(region==='canals'){const i=roll(stops.length - 1);stops[i][roll(stops[i].length)].side=true;}
-if(region==='gumwood')stops.forEach(st=>{if(st[0].kind!=='boss'&&next(s)<.5)st[roll(st.length)].bleeding=true;});
+const camps=taught(teach,'camp'),tough=taught(teach,'tough'),kinds=(mood==='lowtide'?['encounter']:['peddler','encounter']).filter(k=>k==='encounter'||taught(teach,k)),end=shape.lastIndexOf(Q);
+let fights=0,bag=[],early=mood==='lowtide';const stops=shape.map((what,i)=>{
+if(what===F){fights++;return tough&&(fights===2||fights===3&&depth>=11||fights>1&&mood==='fullmoon')?'tough':'germ';}
+if(what==='extra')return 'encounter';if(camps&&(i===end||what==='rest'))return 'camp';
+if(camps&&early){early=false;return 'camp';}
+if(!bag.length)bag=kinds.slice();return bag.splice(roll(bag.length),1)[0];
+}).concat('boss').map((kind,i,l)=>[{kind,to:i<l.length - 1?[0]:[]}]);
+if(region==='canals')stops[roll(stops.length - 1)][0].side=true;
+if(region==='gumwood')stops.forEach(([x])=>{if(x.kind!=='boss'&&next(s)<.35)x.bleeding=true;});
 return{stops};
 }
-module.exports={make};
+function straight(n){
+const{stops}=n.path;if(stops.every(st=>st.length===1))return;let k=0;
+n.path.stops=stops.map((st,i)=>{if(i<=n.at)k=i===n.at?n.way:n.trail[i];else k=i?stops[i - 1][k].to[0]:0;return[st[k]];});
+n.path.stops.forEach((st,i)=>{st[0]={...st[0],to:i<stops.length - 1?[0]:[]};});n.trail=n.trail.map(()=>0);n.way=0;
+}
+module.exports={make,straight};
 });
 def("rules/night.js",function(module,require){
 'use strict';
@@ -2744,8 +2739,7 @@ out.push({id:pool.splice(i,1)[0],up:next(n)<.06*Math.max(0,n.at)?1:0});
 return out;
 }
 function useful(n){
-const kinds=new Set(),bag=f=>n.bag.some(c=>f(DEF[c.id][0],c.id));let at=n.at<0?n.path.stops[0].map((_,k)=>k):[];
-if(n.at>=0)at=(n.path.stops[n.at][n.way]||{to:[]}).to;for(let i=n.at + 1;i<n.path.stops.length;i++){const row=n.path.stops[i],l=n.region==='bridgeworks'?row:[...new Set(at)].map(k=>row[k]);l.forEach(s=>kinds.add(s.kind));at=l.flatMap(s=>s.to);}
+const kinds=new Set(n.path.stops.slice(n.at + 1).flat().map(s=>s.kind)),bag=f=>n.bag.some(c=>f(DEF[c.id][0],c.id));
 const need={lunchbox:()=>kinds.has('tough'),nametag:()=>kinds.has('peddler'),mittens:()=>kinds.has('camp'),twin:()=>bag((d,id)=>id==='veneer'),living:()=>n.kit==='prosthodontist'||bag(d=>d.kind==='set')};return id=>!need[id]||need[id]();
 }
 function charmsFor(n,k,only){
@@ -2755,9 +2749,9 @@ return out;
 }
 function charm(n,k,only){const from=charmsFor(n,k,only);if(from.length){n.offer=from;n.after=n.stage==='charm'?n.after:null;n.stage='charm';}else if(n.stage!=='path'){n.after=null;n.stage='path';}}
 function ways(n){if(n.stage!=='path')return[];const to=n.path.stops[n.at + 1];return n.at<0?to.map((_,k)=>k):n.path.stops[n.at][n.way].to.slice();}
-const cable=n=>n.region==='bridgeworks'&&!n.swapped&&n.stage==='path'&&n.at>=0;
+const cable=n=>n.region==='bridgeworks'&&!n.swapped&&n.stage==='path'&&n.at>=0&&n.at + 3<n.path.stops.length;
 function go(n,k){
-const ok=ways(n).includes(k),far=!ok&&cable(n)&&n.path.stops[n.at + 1][k];if(!ok&&!far)return n;if(far)n.swapped=true;
+if(k===1&&cable(n)){const l=n.path.stops,i=n.at + 1;[l[i],l[i + 1]]=[l[i + 1],l[i]];n.swapped=true;k=0;}if(!ways(n).includes(k))return n;
 n.at++;n.way=k;n.trail.push(k);const stop=n.path.stops[n.at][k];
 if(['germ','tough','boss'].includes(stop.kind)){n.fight=begin(n,stop.kind);n.stage='fight';}
 else if(stop.kind==='camp'){n.stage='camp';n.camps=(helperN(n,'firsttooth')?1:0);if(n.mood==='cleaning')n.free=1;}
@@ -2908,24 +2902,24 @@ peddler:['The peddler','Instruments and charms, for what you’ve earned tonight
 };
 const names=who=>{const l=[...new Set(who)].map(id=>{const k=who.filter(x=>x===id).length,n=GERM.of(id).name;return k>1?`${n} ×${k}`:n;});return l.length>1?l.slice(0,-1).join(', ')+ ' and ' + l.at(-1):l[0];};
 const YOUR={germ:'Fight the germs',tough:'Fight the tough germ',camp:'Go to the camp',peddler:'Visit the peddler',encounter:'Go and say hello',boss:'Face it'};
-const CAR=' No path goes there, but the cable car does, once a night.';
+const CAR=' The cable car goes there first, once a night. What it goes over comes after.';
 const BEND=['Round the bend','You can’t see from here what it is.'],RIPPLES=' Ripples! There’s a side canal here.';
-function map(page,n,{text,gave,art,sky,onGo,onPolish,onTrim,onStalls}){
-const stops=n.path.stops,ways=nights.ways(n),next=n.at + 1,H=stops.length,cars=nights.cable(n)?stops[next].map((_,k)=>k).filter(k=>!ways.includes(k)):[],all=[...ways,...cars].sort((a,b)=>a - b),x=(i,k)=>(k + .5)/ stops[i].length*100,y=i=>(i + .5)/ H*100;let pickAt=null;
-const line=(i,a,b,cls)=>`<line x1="${x(i,a)}" y1="${y(i)}" x2="${x(i + 1,b)}" y2="${y(i + 1)}" class="${cls}"/>`,been=i=>i>=0&&i<=n.at?n.trail[i]:-1;
-const lines=stops.flatMap((st,i)=>st.flatMap((s,a)=>s.to.map(b=>line(i,a,b,been(i)===a&&been(i + 1)===b?'dp-been':i===n.at&&a===n.way?'dp-can':i<n.at?'dp-past':''))));
-if(cars.length)lines.push(...cars.map(k=>line(n.at,n.way,k,'dp-wire')));
-const tale=n.story===1||n.story===2,boss=GERM.GERMS[tale?GERM.byRegion(n.region,'tough')[0]:GERM.byRegion(n.region,'boss')[0]].name;
-const bent=(s,i)=>n.region==='canals'&&i>next + 1&&s.kind!=='boss',known=(s,i)=>bent(s,i)?BEND:STOPS[s.kind];
-const stop=(s,i,k)=>`<button type="button" class="dp-stop dp-${bent(s,i)?'bend':s.kind} ${s.side?'dp-ripple ':''}${i===next&&ways.includes(k)?'dp-can':i===next&&cars.includes(k)?'dp-car':i<=n.at?k===been(i)?'dp-been':'dp-past':''}" data-stop="${i}:${k}" style="left:${x(i,k)}%;top:${y(i)}%" aria-label="${known(s,i)[0]}, stop ${i + 1} of ${H}${i===next&&ways.includes(k)?', you can go here next':i===next&&cars.includes(k)?', by cable car':i<=n.at?k===been(i)?', you were here':', behind you':''}${s.bleeding?', bleeding':''}${s.side?', ripples by it':''}" aria-pressed="false">${bent(s,i)?'<b aria-hidden="true">?</b>':pic(s.kind==='boss'&&tale?'tough':s.kind)}${s.side?'<s></s><s></s>':''}${s.bleeding?'<u></u>':''}</button>`;
-const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at<0?'The way down':next===H - 1?'The last stop':'Which way?'}</h2>${sky?`<p class="dp-sky">${esc(sky)}</p>`:''}${gave||''}${lesson(text)}<div class="dp-map" style="--rows:${H}">${art?`<img src="${art}" alt="">`:''}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines.join('')}</svg>${stops.flatMap((st,i)=>st.map((s,k)=>stop(s,i,k))).join('')}</div></div>
+let looked='';
+function map(page,n,{text,gave,art,sky,trail,W,sound,again,onGo,onPolish,onTrim,onStalls}){
+const stops=n.path.stops.map(st=>st[0]),next=n.at + 1,H=stops.length,car=nights.cable(n)?next + 1:-1,tale=n.story===1||n.story===2,end=GERM.byRegion(n.region,tale?'tough':'boss')[0];let at=next;
+const bent=(s,i)=>n.region==='canals'&&i>next + 1&&s.kind!=='boss',known=(s,i)=>bent(s,i)?BEND:s.kind==='boss'?[GERM.GERMS[end].name,STOPS.boss[1]]:STOPS[s.kind];
+const stop=(s,i)=>`<button type="button" class="dp-stop ${i===next?'dp-can':i===car?'dp-car':i<next?'dp-been':''}" data-stop="${i}" aria-label="${esc(known(s,i)[0])}, stop ${i + 1} of ${H}${i===next?', next':i===car?', by cable car':i<next?', done':''}${s.bleeding?', bleeding':''}${s.side?', ripples by it':''}" aria-pressed="false"></button>`;
+const p=page.sheet(`<div class="dp-body dp-mapbody"><h2>${n.at<0?'The way down':next===H - 1?'The last stop':'Further down'}</h2>${sky?`<p class="dp-sky">${esc(sky)}</p>`:''}${gave||''}${lesson(text)}<div class="dp-map" style="--high:${trail?trail.high(H):H*56}">${art?`<img src="${art}" alt="">`:''}${stops.map(stop).join('')}</div></div>
 <div class="dp-foot"><p class="dp-about" id="dp-stopSays" aria-live="polite"></p>${go('goThere','Go')}${onPolish?plain('freePol','Polish an instrument, on the house'):''}${onTrim?plain('trim','Leave one at home with Theo'):''}${onStalls?plain('stalls','Try a stall'):''}</div>`,'The way down');if(onStalls)page.$('stalls').onclick=onStalls;if(onTrim)page.$('trim').onclick=onTrim;if(onPolish)page.$('freePol').onclick=onPolish;
-function show(i,k){
-const s=stops[i][k],can=i===next&&ways.includes(k),car=i===next&&cars.includes(k),[name,says]=known(s,i);pickAt=can||car?k:null;p.querySelectorAll('.dp-stop').forEach(b=>b.setAttribute('aria-pressed',b.dataset.stop===`${i}:${k}`));
-page.$('stopSays').innerHTML=`<b>${esc(s.kind==='boss'?boss:name)}</b> ${s.who&&s.kind!=='boss'&&!bent(s,i)?`Amara saw ${esc(names(s.who))}.`:esc(says)}${s.bleeding?' It’s bleeding here: clear it, and it heals into flowers.':''}${s.side?RIPPLES:''}${car?CAR:''}`;const b=page.$('goThere');b.disabled=!can&&!car;b.textContent=can?YOUR[s.kind]:car?'Take the cable car':i<=n.at?'You’re past that':'Not from here';
+const is=[n.region,H,n.at,n.bag[0].u,n.asked,n.path.stops.flat().map(s=>s.kind)].join(),way=trail&&trail.trail(p.querySelector('.dp-map'),n,{W,sound,again,bent,boss:end,tough:GERM.byRegion(n.region,'tough')[0],small:GERM.byRegion(n.region,'small')[0],fresh:looked!==is});looked=is;
+(way?way.spots:stops.map((s,i)=>[50,(i + .5)/ H*100,20,60 / H])).forEach(([x,y,w,h],i)=>{const b=p.querySelector(`[data-stop="${i}"]`);b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;if(!way)b.innerHTML=bent(stops[i],i)?'?':pic(stops[i].kind);});
+function show(i){
+const s=stops[i],[name,says]=known(s,i),b=page.$('goThere');at=i;p.querySelectorAll('.dp-stop').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.stop===i));
+page.$('stopSays').innerHTML=`<b>${esc(name)}</b> ${s.who&&s.kind!=='boss'&&!bent(s,i)?`Amara saw ${esc(names(s.who))}.`:esc(says)}${s.bleeding?' It’s bleeding here: clear it, and it heals into flowers.':''}${s.side?RIPPLES:''}${i===car?CAR:''}`;b.disabled=i!==next&&i!==car;b.textContent=i===next?YOUR[s.kind]:i===car?'Take the cable car':i<next?'You’re past that':'Not yet';
 }
-each(p,'stop',v=>show(...v.split(':').map(Number)));page.$('goThere').onclick=()=>pickAt!==null&&onGo(pickAt);show(next,ways[0]);
-return{step(d){const at=Math.max(0,all.indexOf(pickAt));const k=all[(at + d + all.length)% all.length];show(next,k);p.querySelector(`[data-stop="${next}:${k}"]`).focus({preventScroll:true});}};
+each(p,'stop',v=>show(+v));show(next);
+page.$('goThere').onclick=()=>{if(at===next||at===car){const k=at - next;p.querySelectorAll('button').forEach(b=>{b.disabled=true;});onGo(k,()=>way&&way.walk(k));}};
+return{step(d){show((at + d + H)% H);p.querySelector(`[data-stop="${at}"]`).focus({preventScroll:true});}};
 }
 function pick(page,n,{text,title,onTake,onReroll}){
 const p=page.sheet(`<div class="dp-body"><h2>${title}</h2>${lesson(text)}${list(n.offer.map((o,k)=>row({at:`data-take="${k}"`,art:o.id,name:def(o).name,text:say(o.id,o.up),side:energy(def(o).cost),cls:'dp-' + def(o).family})))}${gloss(n.offer.map(o=>say(o.id,o.up)))}</div>
@@ -3439,7 +3433,7 @@ enamel:{who:'dot',name:'Dot',what:'Dot bakes for the whole town, and has a sore 
 nights:['The snow up there fizzes tonight. White Spot is out in it, and hitting him hardly helps. Your Block does.','Down past the mine tonight. White Spot is back, a little less there than before.','Into the mine tonight, where the Cavity is. It gets deeper as you go. Anything you Set in it plugs it.']},
 canals:{who:'juno',name:'Captain Juno',what:'Juno runs the ferry on no sleep, and has a sore tooth in the Canals.',clear:'The water’s gone clear. You can see right to the bottom.',better:'That tooth’s gone quiet',rule:['Hidden canal','One stop on the way down has a side canal. Look for ripples: there’s money or a charm in it.'],pic:'captain',again:'The Old Lodger has moved back in. He says he never left.',
 nights:['Wisps on the water tonight, and they zap whatever touches them. Numb ones don’t. The Fourth Canal is at the end, and it hides.','Behind the wall tonight. The Fourth Canal has hidden itself again. Two kinds of instrument in one turn will find it.','Right to the end tonight, where the Old Lodger lives. He comes back, so have more than one way to hit him.']},
-bridgeworks:{who:'gus',name:'Gus',what:'Gus fixes the town’s clocks, and wakes up tired with a sore jaw at the Bridgeworks.',clear:'The lamps are lit all along the wharf, and nothing’s rattling.',better:'That jaw’s had a rest',rule:['Cable car','Once a night, ride it to a stop on the other side of the path: any stop on the next row.'],again:'Bruxa has started up again. She’d be mortified if she knew.',
+bridgeworks:{who:'gus',name:'Gus',what:'Gus fixes the town’s clocks, and wakes up tired with a sore jaw at the Bridgeworks.',clear:'The lamps are lit all along the wharf, and nothing’s rattling.',better:'That jaw’s had a rest',rule:['Cable car','Once a night, ride it over the next stop to the one after. What you rode over comes after that.'],again:'Bruxa has started up again. She’d be mortified if she knew.',
 nights:['Something’s loose at the Bridgeworks tonight. The Dentures are at the end, and they’ll take your leftover Block and wear it.','Up along the towers tonight. The Dentures are back in, and they’ve been practicing.','Down to the wharf’s end tonight, where Bruxa grinds in her sleep. Wake her gently: Numb and Block calm her faster than hitting.']},
 papilla:{who:'fern',name:'Fern',what:'Fern grows impossible plants, and has something at Papilla Meadows that she didn’t plant.',clear:'The meadow’s up to your knees in flowers, and it’s humming.',better:'That’s the weeding done',rule:['The mushroom','It opens every third turn. A red cap heals you, a purple one doses every germ, a blue one Blocks.'],again:'Old Shaggy is muddy again. He says it was an accident.',
 nights:['White coats in the grass tonight. Many small hits wipe them off. The Crater’s at the end, and it mostly hurts itself.','Through the houses tonight, and there are webs up. A Scaling cuts them. The Crater’s back, and it’s sorry.','Right across the meadow tonight, to Old Shaggy. Everyone runs from him. Bring something that scrapes.']},
@@ -3455,7 +3449,7 @@ finale:{last:1,name:'Dr. Linwood’s',what:'Dr. Abe Linwood. Last seen: eleven y
 def("rules/tonight.js",function(module,require){
 'use strict';
 const{DEF}=require("data/instruments.js"),{GERMS,PARTS}=require("data/germs.js"),CHARMS=require("data/charms.js"),TRADES=require("data/encounters.js"),KITS=require("data/kits.js"),MOODS=require("data/moods.js"),PATIENTS=require("data/patients.js"),{SCENES,scene}=require("data/scenes.js");
-const fights=require("rules/fight.js"),nights=require("rules/night.js"),queue=require("learn/queue.js");
+const fights=require("rules/fight.js"),nights=require("rules/night.js"),path=require("rules/path.js"),queue=require("learn/queue.js");
 const V=2,isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x),own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k),whole=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
 const FIGHT=fights.create(),NIGHT=nights.create(),KINDS=['germ','tough','camp','peddler','encounter','boss'];
 const pack=({night,q,asked,given,missed})=>JSON.parse(JSON.stringify({v:V,night,q,asked,given,missed}));
@@ -3484,7 +3478,7 @@ if(!like(NIGHT,n)||!own(STAGE,n.stage)||!(n.hp>0&&n.hp<=n.max)||!own(KITS,n.kit)
 if(!whole(n.teach,0,99)||!whole(n.story,0,3)||!whole(n.depth,0,12)||!n.bag.length||!n.bag.every(held)||!n.charms.every(c=>own(CHARMS,c)))return false;
 const at=n.path&&n.path.stops;if(!Array.isArray(at)||!at.length||!whole(n.at,-1,at.length - 1))return false;
 if(!at.every((stop,i)=>Array.isArray(stop)&&stop.length&&stop.every(s=>isObj(s)&&KINDS.includes(s.kind)&&(!s.who||Array.isArray(s.who)&&s.who.length>0&&s.who.length<4&&s.who.every(id=>own(GERMS,id)))&&Array.isArray(s.to)&&s.to.every(k=>whole(k,0,(at[i + 1]||[]).length - 1)))))return false;
-if(n.at>=0&&!at[n.at][n.way])return false;
+if(n.at>=0&&!at[n.at][n.way])return false;path.straight(n);
 if(n.met!==undefined&&n.met!==null&&!Array.isArray(n.met))return false;if(n.read&&!(Array.isArray(n.read.units)&&Number.isFinite(n.read.pay)&&Number.isFinite(n.read.sum)))return false;n.pool=n.pool.filter(id=>own(DEF,id));if(!STAGE[n.stage](n))return false;return Number.isFinite(nights.soFar(n).total);
 }
 function unpack(raw){
@@ -3803,8 +3797,13 @@ async function straight(){
 if(n.at<0&&polishes())return polish1('Not tonight',()=>{if(phase!=='path')return;n.polish=0;again();});if(trims())return trim1('Not tonight',()=>{if(phase!=='path')return;n.trim=0;again();});
 nights.go(n,0);settle();await off();stop({came:true});
 }
+let plain=false;
 const STAGE={
-path(){if(R===LAST)return straight();now=screens.map(page,n,{gave,sky:more2()?more2().packing.tonight(n):n.mood?MOODS[n.mood].name:'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path')||(n.path.stops.flat().some(s=>s.kind==='tough')?lesson('tough'):''),onGo:async k=>{if(phase!=='path')return;const by=n.swapped;gave=null;nights.go(n,k);did();await off();if(n.swapped&&!by)rode();stop({came:true});},
+path(){
+if(R===LAST)return straight();
+if(!more2()&&!plain){const night=n,on=()=>{if(!closed&&phase==='path'&&n===night)again();};plain=true;page.fetching(more()).then(on,on);return;}
+now=screens.map(page,n,{gave,trail:more2()&&more2().trail,sky:more2()?more2().packing.tonight(n):n.mood?MOODS[n.mood].name:'',art:W.map(Math.min(3,save.far(TALE()))),text:lesson('path')||(n.path.stops.flat().some(s=>s.kind==='tough')?lesson('tough'):''),W,sound,again,
+onGo:async(k,walk)=>{if(phase!=='path')return;now=gave=null;const way=walk();nights.go(n,k);did();if(k)rode();await Promise.all([way,k?null:W.goOn()]);if(closed)return;setPhase('act');$('panel').hidden=true;page.layout();stop({came:true});},
 onPolish:polishes()?()=>{if(phase!=='path')return;sound.play('tap');polish1('Back to the path',again);}:null,
 onTrim:trims()?()=>{if(phase!=='path')return;sound.play('tap');trim1('Back to the path',again);}:null,
 onStalls:R==='fair'&&n.betAt!==n.at&&nights.money(n)>=10?()=>{now=null;window.BoardsPocket_fair.stalls({page,n,sound,phase:()=>phase,did,again});}:null});if(more2()&&chat.words)more2().lamp($('panel'),k=>save.has(k),chat.words.lamps,new Date().getDay());},

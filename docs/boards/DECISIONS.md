@@ -177,3 +177,5 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   effort, "upon merge"). How, and when to stop: [the hand-off](bank/BUILD.md#the-hand-off).
 - **Near-repeats may come out, and choices may be reordered where their order means nothing** (Sam: "Go with your recommendation on
   answer order. Near repeats can be removed"). [What was done](bank/reports/near-repeats.md).
+- **Crown Harbor's way down is one path, on an animated map** (Sam, 2026-12-30: "Lets exchange the choose your own path for a super cool animated map that only has one path"). This replaces the forks, and DP-20's advice to keep them.
+  [What it did to the numbers](game/RULES.md).
