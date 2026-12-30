@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Pharmacology, second batch (QB-08-02)
+
+Fourteen new pharmacology questions and two repeats out, 1,914 in all with QB-13-02, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.
+The audit found ten that could be guessed, and all were rewritten. The number scales are settled. 6 helpers. Next in the pharm chain is QB-08-03. [Report](bank/reports/QB-08.md#qb-08-02).
+
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
