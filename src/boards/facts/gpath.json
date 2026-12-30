@@ -2666,7 +2666,7 @@
   {
    "id": "GIM-10",
    "topic": "Fingerstick devices and hepatitis B",
-   "claim": "A pen-type fingerstick device used on more than one person can spread hepatitis B even when the lancet is changed each time, because blood gets on the barrel. A glucose meter can also carry blood. The fix is a single-use, auto-disabling lancet for each person, and a meter cleaned and disinfected between people.",
+   "claim": "A pen-type fingerstick device used on more than one person can spread hepatitis B even when the lancet is changed each time, because blood gets on the barrel. In a Virginia outbreak in 2010, staff changed the lancet each time but shared the device. A glucose meter can also carry blood. The fix is a single-use, auto-disabling lancet for each person, and a meter cleaned and disinfected between people.",
    "conditions": "The Virginia outbreak report gave each resident a separate meter. Cleaning between people is the minimum when a meter is shared, and only when its maker's instructions allow sharing.",
    "risk": "high",
    "cites": [
@@ -2674,6 +2674,11 @@
      "src": "ambg-hbv-virginia-2012",
      "loc": "Discussion of transmission",
      "quote": "Even if the lancet in a fingerstick device is changed after each use, contamination of the device barrel can result in blood exposure among subsequent patients"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Results, infection control",
+     "quote": "A new lancet was inserted for each fingerstick, but the fingerstick device, which is intended for personal use, was used for multiple residents"
     },
     {
      "src": "ambg-hbv-virginia-2012",
