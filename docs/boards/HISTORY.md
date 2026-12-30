@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · General pathology, first batch (QB-10-01)
 
-Thirteen new general pathology questions, 1,894 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
+Thirteen new general pathology questions, 1,906 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
 No key was wrong. Two that the setup gave away were rewritten after the audit. 5 helpers. The first batch of the gpath chain; next is QB-10-02. [Report](bank/reports/QB-10.md).
+
+### 2026-12-30 · Endodontics, first batch (QB-15-01)
+
+Twelve new endodontics questions in words, 1,893 in all: conflicting pulp tests, a normal radiograph over a dead tooth, a patient on apixaban, one with a pacemaker, one with dementia, and two on reading studies.
+The audit found three that could be guessed, and all were rewritten. 4 helpers. Next in this chain is QB-15-02. [Report](bank/reports/QB-15.md).
 
 ### 2026-12-30 · Pharmacology, first batch (QB-08-01)
 

@@ -10961,5 +10961,131 @@
     "kind": "html",
     "date": "2018-02",
     "citation": "McDonald LC, et al. Clin Infect Dis 2018;66(7):e1-e48"
+  },
+  "mainkar-pulp-tests-2018": {
+    "title": "Diagnostic Accuracy of 5 Dental Pulp Tests: A Systematic Review and Meta-analysis",
+    "org": "Journal of Endodontics",
+    "citation": "Mainkar A, Kim SG. J Endod 2018. doi:10.1016/j.joen.2018.01.021",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29571914/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:29571914%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2018"
+  },
+  "pulp-tests-meta-2022": {
+    "title": "Diagnostic Accuracy of Pulp Vitality Tests and Pulp Sensibility Tests for Assessing Pulpal Health in Permanent Teeth: A Systematic Review and Meta-Analysis",
+    "org": "International Journal of Environmental Research and Public Health",
+    "citation": "Int J Environ Res Public Health 2022;19(15):9599. doi:10.3390/ijerph19159599",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9367848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9367848&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "endo-pa-cbct-sr-2021": {
+    "title": "Endodontic disease detection: digital periapical radiography versus cone-beam computed tomography-a systematic review",
+    "org": "Journal of Medical Imaging",
+    "citation": "J Med Imaging (Bellingham) 2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7904533/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7904533&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "read-ibuprofen-mask-2014": {
+    "title": "Effect of Ibuprofen on masking endodontic diagnosis",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2014. doi:10.1016/j.joen.2014.05.004",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25069908/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:25069908%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2014"
+  },
+  "pacemaker-eal-ept-2015": {
+    "title": "Interference of apex locator, pulp tester and diathermy on pacemaker function",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2015. doi:10.4103/0972-0707.148868",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4313472/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4313472&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "jada-cied-devices-2010": {
+    "title": "Interference of cardiac pacemaker and implantable cardioverter-defibrillator activity during electronic dental device use",
+    "org": "Journal of the American Dental Association",
+    "citation": "J Am Dent Assoc 2010. doi:10.14219/jada.archive.2010.0224",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20436099/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20436099%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2010"
+  },
+  "endo-difficulty-consensus-2024": {
+    "title": "Expert consensus on difficulty assessment of endodontic therapy",
+    "org": "International Journal of Oral Science",
+    "citation": "Int J Oral Sci 2024. doi:10.1038/s41368-024-00285-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10907570/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10907570&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "pulpotomy-rct-meta-2026": {
+    "title": "The Effectiveness of Full Pulpotomy Versus Root Canal Therapy for Mature Teeth With Irreversible Pulpitis: A Systematic Review and Meta-Analysis",
+    "org": "Cureus",
+    "citation": "Cureus 2026. doi:10.7759/cureus.114339",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42724711/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:42724711%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2026"
+  },
+  "pulpotomy-cost-2024": {
+    "title": "Irreversible pulpitis in mature permanent teeth: a cost-effectiveness analysis of pulpotomy versus root canal treatment",
+    "org": "BMC Oral Health",
+    "citation": "Naved N, Umer F. BMC Oral Health 2024;24:285. doi:10.1186/s12903-024-04052-9",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38418999/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:38418999%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2024"
+  },
+  "torabinejad-outcomes-2007": {
+    "title": "Outcomes of root canal treatment and restoration, implant-supported single crowns, fixed partial dentures, and extraction without replacement: a systematic review",
+    "org": "Journal of Prosthetic Dentistry",
+    "citation": "J Prosthet Dent 2007. doi:10.1016/s0022-3913(07)60102-4",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17936128/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:17936128%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2007"
+  },
+  "cochrane-abx-pulpitis-2019": {
+    "title": "Antibiotic use for irreversible pulpitis",
+    "org": "Cochrane Database of Systematic Reviews",
+    "citation": "Cochrane Database Syst Rev 2019;CD004969. doi:10.1002/14651858.CD004969.pub5",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31145805/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:31145805%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2019"
+  },
+  "dementia-orofacial-pain-2026": {
+    "title": "Scoping review on orofacial pain management in older adults with dementia",
+    "org": "Peer-reviewed scoping review (open access, PMC)",
+    "citation": "PMID 42399802; PMC13602466, 2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13602466/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13602466&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cbct-cracked-teeth-2021": {
+    "title": "Diagnosis of cracked teeth using cone-beam computed tomography: literature review and clinical experience",
+    "org": "Dentomaxillofacial Radiology",
+    "citation": "Dentomaxillofac Radiol 2021. doi:10.1259/dmfr.20200407",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33237813/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33237813%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2021"
+  },
+  "cbct-crack-lines-2021": {
+    "title": "Comparison of diagnosis of cracked tooth using contrast-enhanced CBCT and micro-CT",
+    "org": "Dentomaxillofacial Radiology",
+    "citation": "Dentomaxillofac Radiol 2021;50(7):20210003. doi:10.1259/dmfr.20210003",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33877874/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33877874%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2021"
   }
 }
