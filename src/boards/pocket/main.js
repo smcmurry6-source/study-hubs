@@ -270,11 +270,11 @@ module.exports = function open(root, engine, url) {
   /* ---------- the story ---------- */
   /* a scene of it, in the practice, with whoever it's about in the chair, unless it's been read: k is which night, when is 'before' or 'after'. The very last is a film (world/ending.js), or these words when it can't be fetched. Its words are in the second script: without that, the night goes on, and it's told another time */
   async function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return; try { await page.fetching(more()); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await page.fetching(fetched()).catch(() => { /* its film comes with it: in words, then */ }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(T.who); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };
+    if (!k || save.has(told(k, when)) || closed) return; try { await page.fetching(more()); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await page.fetching(fetched()).catch(() => { /* its film comes with it: in words, then */ }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; await setting(T.who); if (closed) return; const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };
     if (reel && await intro.staged(reel, R)) return closed || read(); await speak(T.name, lines, (kind, on) => W.still(T.pic || T.who, faces[kind][on ? 1 : 0])); if (!closed) read();
   }
-  /* the practice with nobody waiting, for a scene. who: lies in the chair, and is nowhere else */
-  const setting = who => { setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); const f = floor(); W.showRooms(save.levels, { ...f, regulars: f.regulars.filter(id => id !== who), waiting: [], chair: day.pocket(who) }); things.refresh(); sound.start(); landed(); };
+  /* the practice with nobody waiting, for a scene. who: lies in the chair, and is nowhere else. Done when the ride home has opened on it, so none of the scene goes by behind it */
+  const setting = who => { setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); const f = floor(); W.showRooms(save.levels, { ...f, regulars: f.regulars.filter(id => id !== who), waiting: [], chair: day.pocket(who) }); things.refresh(); sound.start(); return landed(); };
   /* a scene in words: done when it's been read, or skipped */
   function speak(name, lines, face) {
     W.scene('practice'); sound.air('practice', outside); sound.song('story');
@@ -283,14 +283,14 @@ module.exports = function open(root, engine, url) {
   /* the end of the story, a part at a time (rules/finale.js says when, regions/finale.js has it). Gives the part that was seen, or null. What can't be fetched is told another time: gone, so it isn't asked for again today */
   async function finale(when) {
     const k = intro && !gone ? finis.due(save, when, Date.now()) : null; if (!k) return null; const id = k in finis.LATER || Object.values(finis.SEASONAL).includes(k) ? 'every' : LAST; setPhase('act'); $('panel').hidden = true; page.layout();
-    try { await page.fetching(Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched(id)), W.people()])); } catch (e) { gone = true; return null; } if (closed) return null; setting(); const F = window['BoardsPocket_' + id], T = F.WORDS[k], reel = more2().endings(id).find(f => f.id === k);
+    try { await page.fetching(Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched(id)), W.people()])); } catch (e) { gone = true; return null; } if (closed) return null; await setting(); if (closed) return null; const F = window['BoardsPocket_' + id], T = F.WORDS[k], reel = more2().endings(id).find(f => f.id === k);
     if (reel) { if (!await intro.staged(reel, id)) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
     finis.mark(save, k, Date.now()); if (k === 'home5') picked = 'gumwood'; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
   }
   /* somebody has something to say that isn't about tonight: one of the friendship scenes (rules/friends.js says whose and when). Without its words, another day */
   async function friend(when) {
     const d = friends.due(save, when, Date.now(), chat.all()); setPhase('act'); $('panel').hidden = true; page.layout(); let L; try { [, L] = await page.fetching(Promise.all([more(), W.lines(), W.people()])); } catch (e) { shy = true; return; } if (closed) return;
-    setting(); const { m = '', l } = L.friends[d.id][d.n - 1], names = { null: chat.name(d.id) }; l.forEach(([w]) => { if (w && w !== 'you') names[w] = chat.name(w); });
+    await setting(); if (closed) return; const { m = '', l } = L.friends[d.id][d.n - 1], names = { null: chat.name(d.id) }; l.forEach(([w]) => { if (w && w !== 'you') names[w] = chat.name(w); });
     await speak(names, l.map(([w, t], i) => [w, w && w !== 'you' ? w : d.id, t, i ? undefined : m]), chat.pic); if (closed) return; friends.mark(save, d, Date.now()); fed = true; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part);
   }
   const calls = when => !fed && !shy && !save.tonight && friends.due(save, when, Date.now(), chat.all());

@@ -3840,23 +3840,23 @@ const line=document.createElement('p');line.setAttribute('role','status');line.t
 });
 }
 async function tell(k,when){
-if(!k||save.has(told(k,when))||closed)return;try{await page.fetching(more());}catch(e){return;}const end=k + when==='3after'&&intro;if(end)await page.fetching(fetched()).catch(()=>{});if(closed)return;const{STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces||FACES;setting(T.who);const reel=end&&more2().endings(R),read=()=>{save.mark(told(k,when),when==='after'?memory.first(Date.now()):1);setPhase('act');$('panel').hidden=true;page.layout();if(when==='after'){fed=true;sound.song(W.sky.part);}};
+if(!k||save.has(told(k,when))||closed)return;try{await page.fetching(more());}catch(e){return;}const end=k + when==='3after'&&intro;if(end)await page.fetching(fetched()).catch(()=>{});if(closed)return;const{STORY,FACES}=more2().tale,T=STORY[R],lines=T.nights[k - 1][when],faces=T.faces||FACES;await setting(T.who);if(closed)return;const reel=end&&more2().endings(R),read=()=>{save.mark(told(k,when),when==='after'?memory.first(Date.now()):1);setPhase('act');$('panel').hidden=true;page.layout();if(when==='after'){fed=true;sound.song(W.sky.part);}};
 if(reel&&await intro.staged(reel,R))return closed||read();await speak(T.name,lines,(kind,on)=>W.still(T.pic||T.who,faces[kind][on?1:0]));if(!closed)read();
 }
-const setting=who=>{setPhase('act');page.quiet();$('hud').hidden=$('play').hidden=true;W.wide(false);W.scene('practice');inside=true;day.look();const f=floor();W.showRooms(save.levels,{...f,regulars:f.regulars.filter(id=>id!==who),waiting:[],chair:day.pocket(who)});things.refresh();sound.start();landed();};
+const setting=who=>{setPhase('act');page.quiet();$('hud').hidden=$('play').hidden=true;W.wide(false);W.scene('practice');inside=true;day.look();const f=floor();W.showRooms(save.levels,{...f,regulars:f.regulars.filter(id=>id!==who),waiting:[],chair:day.pocket(who)});things.refresh();sound.start();return landed();};
 function speak(name,lines,face){
 W.scene('practice');sound.air('practice',outside);sound.song('story');
 return new Promise(done=>{screens.talk(page,{name,lines,face,still:W.calm,onLine:i=>{if(i)sound.play('page');const m=lines[i][3];if(m!==undefined)sound.mood(m);},onDone:()=>{if(phase==='talk')done();}});setPhase('talk');});
 }
 async function finale(when){
 const k=intro&&!gone?finis.due(save,when,Date.now()):null;if(!k)return null;const id=k in finis.LATER||Object.values(finis.SEASONAL).includes(k)?'every':LAST;setPhase('act');$('panel').hidden=true;page.layout();
-try{await page.fetching(Promise.all([more(),fetched(LAST).then(()=>id===LAST||fetched(id)),W.people()]));}catch(e){gone=true;return null;}if(closed)return null;setting();const F=window['BoardsPocket_' + id],T=F.WORDS[k],reel=more2().endings(id).find(f=>f.id===k);
+try{await page.fetching(Promise.all([more(),fetched(LAST).then(()=>id===LAST||fetched(id)),W.people()]));}catch(e){gone=true;return null;}if(closed)return null;await setting();if(closed)return null;const F=window['BoardsPocket_' + id],T=F.WORDS[k],reel=more2().endings(id).find(f=>f.id===k);
 if(reel){if(!await intro.staged(reel,id)){gone=true;return null;}}else await speak(T.names,T.lines,F.face(W));if(closed)return null;
 finis.mark(save,k,Date.now());if(k==='home5')picked='gumwood';sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);return k;
 }
 async function friend(when){
 const d=friends.due(save,when,Date.now(),chat.all());setPhase('act');$('panel').hidden=true;page.layout();let L;try{[,L]=await page.fetching(Promise.all([more(),W.lines(),W.people()]));}catch(e){shy=true;return;}if(closed)return;
-setting();const{m='',l}=L.friends[d.id][d.n - 1],names={null:chat.name(d.id)};l.forEach(([w])=>{if(w&&w!=='you')names[w]=chat.name(w);});
+await setting();if(closed)return;const{m='',l}=L.friends[d.id][d.n - 1],names={null:chat.name(d.id)};l.forEach(([w])=>{if(w&&w!=='you')names[w]=chat.name(w);});
 await speak(names,l.map(([w,t],i)=>[w,w&&w!=='you'?w:d.id,t,i?undefined:m]),chat.pic);if(closed)return;friends.mark(save,d,Date.now());fed=true;sync.soon();setPhase('act');$('panel').hidden=true;page.layout();sound.song(W.sky.part);
 }
 const calls=when=>!fed&&!shy&&!save.tonight&&friends.due(save,when,Date.now(),chat.all());
