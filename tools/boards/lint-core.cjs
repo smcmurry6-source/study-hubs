@@ -181,6 +181,8 @@ function lintItems(L, { all, cases }, { facts, sources }, opts = {}) {
     if (!neg && it.fmt) err(id, 'fmt', `fmt ${it.fmt} set but the stem has no capitalized EXCEPT/NOT/LEAST`);
     if (/\b(except|not|least)\b/.test(it.stem || '') && /which|what/i.test(it.stem || '') && !neg && /\bnot\b.*\?$/.test(it.stem || '')) warn(id, 'fmt', 'lowercase negative in the question: capitalize it and set fmt, or reword');
     // 5 cue
+    // the page shuffles the choices, so "the third choice" would point at the wrong one ("first choice" is left alone: it also means the usual drug)
+    if (!it.fixed) for (const s of [it.ex, it.cue, ...(it.why || [])]) if (/\bthe (second|third|fourth|fifth) (choice|option|answer)\b/i.test(s || '')) err(id, 'choice-order', 'names a choice by its place, but choices are shuffled: say what it says instead');
     if ((it.diff === 3 || it.cog === 3) && !it.cue) err(id, 'cue', 'cue required when diff or cog is 3');
     // 6 refs
     const refs = it.refs || [];

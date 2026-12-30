@@ -16,6 +16,7 @@ const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: '
 const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 const QB1903 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 const QB1904 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
+const QB1905 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
 
 const items = [
   { ...BASE,
@@ -2618,13 +2619,13 @@ const items = [
       'A calcified stylohyoid ligament: record it and leave it alone',
       'A salivary gland stone: press on the gland and check the flow'],
     answer: 2,
-    ex: "A long, narrow white band comes out from behind the upper neck bones and runs down and forward, behind the ramus, to the jaw angle. The neck bones hide its upper part. That is the path of the styloid process, which starts at the base of the skull, and the stylohyoid ligament. The two can calcify into one long band. It is usually found by chance in someone with no symptoms, and then it needs no treatment. Write it down, and think of it again if the patient ever has throat pain, trouble swallowing or neck pain (Eagle syndrome). Carotid plaque is the one not to miss, but it sits lower, beside the neck bones, in short lumps or streaks. The dark line across the ramus is air in the mouth and throat, which can look like a break.",
+    ex: "A long, narrow white band comes out from behind the upper neck bones and runs down and forward, behind the ramus, to the jaw angle. The neck bones hide its upper part. That is the path of the styloid process, which starts at the base of the skull, and the stylohyoid ligament. The process can be longer than usual and the ligament can calcify, so together they can look like one long band. It is usually found by chance in someone with no symptoms, and then it needs no treatment. Write it down, and think of it again if the patient ever has throat pain, trouble swallowing or neck pain (Eagle syndrome). Carotid plaque is the one not to miss, but it sits lower, beside the neck bones, in short lumps or streaks. The dark line across the ramus is air in the mouth and throat, which can look like a break.",
     why: [
       'The band passes the neck bones, but it is long and smooth, and it slants forward to the jaw angle. Carotid plaque shows as short, uneven streaks or lumps, lower down and beside the neck bones. The pale streaks at the lower left edge are inside a neck bone.',
       'Tonsil stones show as a cluster of small, bright white spots over the ramus, not as one long band behind it.',
       'Correct. The long band follows the line from the skull base to the hyoid bone. With no symptoms it needs no treatment.',
       'A stone is usually a round or oval lump, not a long band. Submandibular stones show near the body of the jaw or in front of its angle.'],
-    cue: 'Long band from the skull base = ligament. Short lumps beside the neck bones = artery.',
+    cue: 'Long band from the skull base = ligament. Short lumps or streaks beside the neck bones = artery.',
     refs: ['RXI-26', 'RXD-37', 'RXD-19', 'RXD-20', 'RXD-38'], cc: 'CC7', fk: 'FK6', cog: 3, diff: 2, concept: 'stylohyoid-calcification', sec: 'rad-pano' },
   { ...QB1904, id: 'b-rad-0224', phase: 'prev',
     stem: "A practice changes its technique, and each patient's dose from dental images falls by half. A patient asks what this does to the added risk of cancer and of a cataract from the images. Under the model used for radiation safety, what should the dentist say?",
@@ -2755,6 +2756,173 @@ const items = [
       'This tests accuracy: whether the dark areas are really there. It doesn\'t show whether finding them helps.'],
     cue: 'Finding more and treating more aren\'t the same as patients doing better.',
     refs: ['RXQ-42', 'RXS-7'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'imaging-outcome-study', sec: 'rad-cbct' },
+
+  { ...QB1905, id: 'b-rad-0232', img: 'img-rad-0036', phase: 'plan',
+    stem: "A 29-year-old's lower canine has never come in, and the patient would like it brought into place. There is no pain. This periapical radiograph shows the area. What is the first problem to treat?",
+    choices: [
+      'The root of a baby tooth: take it out and wait',
+      'A cyst around the crown: take out the canine and the cyst',
+      'Too little room between the other teeth: open space and let it come in',
+      'A mass of dental tissue: take it out and have it examined'],
+    answer: 3,
+    ex: "A bumpy white mass, dense like tooth, sits right over the tip of the canine. A thin dark rim surrounds it. That pattern fits an odontoma, a benign mass of enamel and dentin that can hold a tooth back. It comes out first, and a pathologist confirms what it is. There is also little room, and at 29 the canine is unlikely to come in by itself, so braces will probably be needed too. Plan them before the surgery, with an image that shows the whole canine, since this one cuts it off. But the tooth can't move until the mass is out.",
+    why: [
+      'The mass is wide and bumpy, with no root shape or root canal. A baby canine root is narrow and tapers.',
+      'The dark band is wider on one side, but it is still narrow and follows the crown, like the normal sac of an unerupted tooth. Even a small cyst wouldn\'t explain the white mass over the tip.',
+      'Room is short, but opening space alone leaves the mass over the tip of the canine.',
+      'Correct. The mass blocks the way out, so it is removed first and checked under a microscope.'],
+    cue: 'Dense, bumpy mass over an unerupted tooth: the mass comes out before the tooth can move.',
+    refs: ['RXD-39', 'RXD-13', 'RXD-5'], cc: 'CC10', fk: 'FK4', cog: 3, diff: 2, concept: 'odontoma-blocks-canine', sec: 'rad-reading' },
+
+  { ...QB1905, id: 'b-rad-0233', img: 'img-rad-0037', phase: 'dx',
+    stem: "A panoramic image shows a white spot over the roots of the lower premolars. The teeth and gums there are healthy. To see where the spot lies, the dentist takes this occlusal radiograph of the lower jaw. Where is the spot, and what should the dentist do next?",
+    choices: [
+      'Within the bone: note it and compare it on later images',
+      'In the floor of the mouth: ask about swelling at meals and feel the area',
+      'On the inner surface of the bone: explain that it is a bony bump and leave it alone',
+      'In the cheek or lip: ask about past injury and feel for a broken piece of tooth'],
+    answer: 1,
+    ex: "This view looks up at the jaw from below, so it shows what is inside the arch and what is outside. The oval white spot is inside the arch, and a dark strip separates it from the bone. So it lies in the soft tissue of the floor of the mouth, where the duct of the submandibular gland runs. A stone is the likely cause. Ask about swelling at meals, and feel the floor of the mouth from back to front. A bony bump is the tempting choice, but it would be joined to the bone.",
+    why: [
+      'A spot within the bone would sit between the inner and outer edges of the white band. This one is separate from the band.',
+      'Correct. The spot is separate from the bone and on the tongue side of it. That fits a stone in the duct.',
+      'A bump of bone (a torus) grows from the inner surface. Here a dark strip lies between the spot and the bone.',
+      'The cheek and lip are outside the arch. This spot is inside it.'],
+    cue: 'On a view from below: joined to the bone is bone. Apart from it, inside the arch, think of a duct stone.',
+    refs: ['RXD-40', 'SAL-7'], cc: 'CC10', fk: 'FK3', cog: 3, diff: 2, concept: 'occlusal-view-stone', sec: 'rad-reading' },
+
+  { ...QB1905, id: 'b-rad-0234', img: 'img-rad-0038', phase: 'dx',
+    stem: "A 20-year-old has no symptoms. The upper third molar on this side hasn't come in. What does this periapical radiograph show behind the second molar, and what should the dentist do next?",
+    choices: [
+      'A third molar that is still coming in normally: check again in a year',
+      'A third molar with a cyst around its crown: plan to remove both',
+      'A third molar with pieces of dental tissue in its way: take a panoramic image',
+      'A third molar with a badly formed crown: take a panoramic image'],
+    answer: 2,
+    ex: "The third molar's crown is at the edge of the image, with its cusps pointing down. Just below it are one larger rounded piece, partly over the back of the second molar, and at least two small ones beside it. They are dense like teeth, with thin dark lines around them. That fits an odontoma made of tooth-like pieces, and it lies in the third molar's path. Pieces like these are more common in the front of the upper jaw, but they can form here too. This image cuts off the third molar and may miss other pieces, so take a panoramic image before anyone plans surgery.",
+    why: [
+      'The pieces lie between the third molar and the gum. Waiting a year won\'t clear them.',
+      'A cyst would be a rounded dark space around the crown. What lies below this crown is white, in separate pieces.',
+      'Correct. The pieces block the way, and the image doesn\'t show the whole third molar yet.',
+      'The two can look like one odd tooth. But a dark line separates the pieces from the large crown, and the cusps that show on it look normal.'],
+    cue: 'Tooth-like pieces in front of an unerupted tooth: see the whole area before anyone plans surgery.',
+    refs: ['RXD-13', 'RXD-39', 'RXS-30', 'RXD-5'], cc: 'CC10', fk: 'FK4', cog: 3, diff: 2, concept: 'odontoma-third-molar', sec: 'rad-reading' },
+
+  { ...QB1905, id: 'b-rad-0235', phase: 'prof',
+    stem: "A dentist takes a cone beam CT scan to plan one lower implant. The scanner has only a large field. Behind the tongue, the soft tissue looks thicker on one side, and the dentist isn't sure what that means. The patient feels fine. What should happen with this part of the scan?",
+    choices: [
+      'An oral radiologist reads the scan and writes a report',
+      'The dentist writes down a best guess and tells the patient',
+      'The dentist repeats the scan in 6 months to see if it changes',
+      'The report says this area was outside the purpose of the scan'],
+    answer: 0,
+    ex: "The American Academy of Oral and Maxillofacial Radiology says that whoever takes a scan is responsible for all of it, not only the implant site. When the dentist can't interpret an area, a specialist reads the scan and writes a report, which can say whether the patient needs a doctor. Tell the patient what was seen and why someone else is reading it. A note about the purpose of the scan is tempting because it is honest. But nobody would have read the area.",
+    why: [
+      'Correct. The duty covers the whole scan, and a specialist can do the part this dentist can\'t.',
+      'Telling the patient is right. But a guess isn\'t a reading, and it could miss a problem or cause alarm over nothing.',
+      'This adds radiation and 6 months of waiting. The finding is on the first scan already, still unread.',
+      'The purpose of the scan doesn\'t limit the duty to read it. This records the gap and leaves it open.'],
+    cue: 'Your scan, but an area you can\'t interpret: a specialist reads it and reports.',
+    refs: ['RXS-18'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'cbct-beyond-training', sec: 'rad-cbct' },
+
+  { ...QB1905, id: 'b-rad-0236', phase: 'dx',
+    stem: "An adult with straight teeth and no third molars has two bitewings on the right side today, the only images on file. On the molar view, the contact between teeth 2 and 3 is open and the contact between teeth 3 and 4 is overlapped. On the premolar view, the contact between teeth 3 and 4 is open, but the contacts between teeth 4 and 5 and teeth 5 and 6 are overlapped. The molar view ends at tooth 4. All the lower contacts are open. Which views should be retaken, and how?",
+    choices: [
+      'Both views, with a different horizontal angle',
+      'Both views, with a different vertical angle',
+      'Only the premolar view, with a different horizontal angle',
+      'Only the premolar view, with a different vertical angle'],
+    answer: 2,
+    ex: "Go contact by contact and ask whether it is open on any image. Teeth 2 and 3 are open on the molar view, and teeth 3 and 4 are open on the premolar view. So the molar view has nothing left to add. The contacts from 4 to 6 are overlapped on the only view that shows them, and decay there could be hidden. Retake that one view. When straight teeth overlap, the horizontal angle was off: the beam came too much from the front or from the back. Aim it straight through the contacts.",
+    why: [
+      'The overlap between teeth 3 and 4 is real, but the premolar view already shows that contact. A second molar view adds dose and no answer.',
+      'The molar view has nothing left to add. And the vertical angle changes how long the teeth look, not whether contacts overlap.',
+      'Correct. Only the contacts from 4 to 6 are still hidden, and a better horizontal angle opens them.',
+      'This is the right view, but the vertical angle changes how long the teeth look. The contacts would still overlap.'],
+    cue: 'Retake for a contact only if no current image shows it open. For straight teeth, fix the horizontal angle.',
+    refs: ['RXQ-14', 'RXQ-18', 'RXS-3'], cc: 'CC7', fk: 'FK3', cog: 3, diff: 3, concept: 'overlap-seen-elsewhere', sec: 'rad-intraoral' },
+
+  { ...QB1905, id: 'b-rad-0237', phase: 'prof',
+    stem: "A sales sheet says a light-based tool finds 95% of decayed teeth and gives a false alarm on only 5% of sound ones. In its study, half the teeth had deep cavities and half had no decay at all. A dentist wants to use it on recall patients, where decay is less common and mostly early. Compared with the study, what should the dentist expect there?",
+    choices: [
+      'It finds about 95% of the decay, and the same share of its alarms are real',
+      'It finds about 95% of the decay, but a smaller share of its alarms are real',
+      'It finds less than 95% of the decay, but a larger share of its alarms are real',
+      'It finds less than 95% of the decay, and a smaller share of its alarms are real'],
+    answer: 3,
+    ex: "Two things change. First, the kind of decay: deep cavities are easier to find than early ones, so a tool tested on deep cavities will miss more in recall patients. Second, how common decay is: when most teeth are sound, false alarms make up more of all the alarms. It is tempting to keep the 95% and lower only the share of real alarms. How common decay is doesn't change the share it finds, but how early the decay is does.",
+    why: [
+      'Neither stays the same. Early decay is harder to find, and when decay is less common, more of the alarms are false.',
+      'It is right about the alarms. But 95% came from deep cavities, and early decay is harder to find.',
+      'It is right that more decay is missed. But with more sound teeth, false alarms are a larger share, so fewer alarms are real.',
+      'Correct. Earlier decay is harder to find, and less common decay means more of the alarms are false.'],
+    cue: 'Tested on deep cavities, used on early decay: expect more misses. Rarer decay: more of the alarms are false.',
+    refs: ['RXQ-44', 'SCR-5'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 3, concept: 'spectrum-and-prevalence', sec: 'rad-reading' },
+
+  { ...QB1905, id: 'b-rad-0238', phase: 'plan',
+    stem: "During root canal treatment on tooth 14, the dentist can't find one of the canals. Two periapical radiographs from different angles don't help, so a cone beam CT scan is planned. The scanner starts up set to a 10 × 10 cm field with 0.3 mm voxels (the smallest blocks of the image). Which plan is best?",
+    choices: [
+      'A 10 × 10 cm field with 0.3 mm voxels, with the picture cropped to the tooth',
+      'A 10 × 10 cm field with 0.1 mm voxels',
+      'A 5 × 5 cm field with 0.3 mm voxels',
+      'A 5 × 5 cm field with 0.1 mm voxels'],
+    answer: 3,
+    ex: "Set the field and the detail separately. The question is about one tooth, so a small field covers it and exposes less of the patient. The missing canal is narrow, so the scan needs small voxels, about 0.1 mm. The small field with 0.3 mm voxels is tempting because it exposes the least, but a scan that misses the canal gives dose without an answer. Finer voxels may need more exposure, which is worth it when the question needs the detail.",
+    why: [
+      'Cropping happens after the exposure. The patient has already had the larger field, and the detail is still coarse.',
+      'The detail is right, but the field takes in parts of the jaws that have nothing to do with tooth 14.',
+      'The field is right, but a canal narrower than a voxel can be missed. Then the scan would be wasted.',
+      'Correct. The field is as small as the question, and the detail is fine enough for a narrow canal.'],
+    cue: 'Looking for a hidden canal in one tooth: small field, small voxels.',
+    refs: ['RXS-29', 'RXS-7', 'RXS-3'], cc: 'CC10', fk: 'FK3', cog: 3, diff: 2, concept: 'cbct-field-and-voxel', sec: 'rad-cbct' },
+
+  { ...QB1905, id: 'b-rad-0239', phase: 'prof',
+    stem: "Each month an office takes an x-ray of the same test block with the x-ray unit in room 1, at the settings used when it was installed. The first image showed six steps. This month's shows only four. The same sensor still shows six steps in room 2. On patients' images from room 1, fillings and bone look clear. What should the office do about room 1?",
+    choices: [
+      'Raise the exposure time until six steps show, and log the new setting',
+      'Keep using it, and test it every week while patients\' images look clear',
+      'Keep using it, and compare later tests with this month\'s image',
+      'Stop using it until the cause is found and fixed, and log both'],
+    answer: 3,
+    ex: "The test image is meant to match the first one. At the same settings and with a sensor that works, four steps instead of six means that something about the unit has changed. Find the cause, fix it and log it. Raising the exposure is the tempting choice, because the steps may come back. But it hides the fault, and patients could get more radiation. Clear fillings and bone don't settle it: they are easy to see, while early decay takes the fine shades that the test just lost.",
+    why: [
+      'More exposure may bring the steps back without fixing anything. Patients would pay for the fault with extra radiation.',
+      'Large, bright things still show when fine shades are lost. Early decay could be missed on every image until then.',
+      'This makes the fault the new normal. Later tests would pass although the unit is still worse than when it was installed.',
+      'Correct. The unit no longer matches its own first test, so find out why before it is used on patients.'],
+    cue: 'Test image worse than the first one at the same settings: find the fault. Don\'t turn up the exposure or move the baseline.',
+    refs: ['RXQ-43'], cc: 'CC55', fk: 'FK3', cog: 3, diff: 2, concept: 'phantom-find-fault', sec: 'rad-intraoral' },
+
+  { ...QB1905, id: 'b-rad-0240', phase: 'prof',
+    stem: "An office has no barrier for the operator, who stands out of the beam, 3 feet from the patient's head. A meter at that spot reads 8 units of scattered x-rays a week. The office wants the operator to get 1 unit a week or less. By estimate, which of these is the shortest distance from the patient's head that does this?",
+    choices: ['6 feet', '9 feet', '12 feet', '24 feet'],
+    fixed: true,
+    answer: 1,
+    ex: "X-rays weaken with the square of the distance. Three times as far (9 feet) gives 1/9 of the reading: 8 ÷ 9 is about 0.9 units, just under the limit. Twice as far (6 feet) gives 1/4, or 2 units. That meets the usual 6-foot minimum (check your state's rule) but not this office's limit. The 24-foot choice treats 8 times less as 8 times farther. Three feet is already too close with no barrier. This is an estimate, so measure again at the new spot.",
+    why: [
+      'Six feet is the usual minimum with no barrier. But twice as far cuts the reading to 1/4, which is 2 units.',
+      'Correct. Three times as far cuts the reading to 1/9, about 0.9 units.',
+      'Four times as far gives 1/16, or 0.5 units. That works, but 9 feet is enough.',
+      'This would be right if the reading fell in step with distance. It falls with the square, so 9 feet is enough.'],
+    cue: 'With no barrier: twice as far, a quarter of the dose. Three times as far, a ninth.',
+    refs: ['RXS-28'], cc: 'CC47', fk: 'FK10', cog: 3, diff: 2, concept: 'inverse-square-distance', sec: 'rad-intraoral' },
+
+  { ...QB1905, id: 'b-rad-0241', phase: 'plan',
+    stem: "A practice buys a camera that shows decay between back teeth with near-infrared light instead of x-rays. Four patients are due for bitewings today. All four gag on every sensor but can tolerate the camera. For which one can the camera best stand in for bitewings for now?",
+    choices: [
+      'A 19-year-old with no fillings who drinks soda all day',
+      'A 28-year-old with large fillings on both sides of most contacts',
+      'A 37-year-old with a deep cavity between two molars',
+      'A 52-year-old with new 5 mm pockets between the molars'],
+    answer: 0,
+    ex: "Match the tool to the question. The camera can show decay between teeth, but not the bone, the pulp or decay near the pulp. For the 19-year-old, the only question is new decay between unfilled teeth, which the camera can help answer. It can miss early decay, so try bitewings again at a later visit. The 28-year-old is the tempting choice, because the question there is also decay between teeth. But thick fillings block much of the light, so decay near them could be missed.",
+    why: [
+      'Correct. The question is new decay between unfilled teeth. Of the four questions, the camera can help most with this one.',
+      'Light passes poorly through thick fillings, so the camera could miss decay next to them.',
+      'The question is how close the decay is to the pulp. The camera doesn\'t show the pulp. A radiograph does.',
+      'Pockets raise a question about the bone. The camera doesn\'t show bone. A radiograph does.'],
+    cue: 'Can\'t get a bitewing? Near-infrared light can stand in when the question is decay between unfilled teeth, away from the pulp.',
+    refs: ['CDX-8', 'RXQ-45'], cc: 'CC39', fk: 'FK3', cog: 3, diff: 2, concept: 'near-infrared-role', sec: 'rad-intraoral' },
 ];
 
 const cases = [

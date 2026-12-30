@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0036",
+  "file": "img-rad-0036.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower canine area",
+  "alt": "Lower front teeth and a premolar with a white filling. Below them, the pointed crown of an unerupted tooth. Just above its tip is a rounded, bumpy white mass with a thin dark rim.",
+  "shows": "A complex odontoma between the lower lateral incisor and the first premolar of a 29-year-old man. It lies over the tip of the impacted canine. The crowns above touch, so there is little room as well.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10670178/",
+  "figure": "Figure 6: periapical radiograph of the lower canine area",
+  "title": "Clinicoradiopathologic Analysis of Odontomas: A Retrospective Study of 242 Cases",
+  "author": "DeColibus KA, Rasner DS, Okhuaihesuyi O, Owosho AA",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Converted to grayscale WebP. Not cropped or enlarged.",
+  "credit": "DeColibus KA, Rasner DS, Okhuaihesuyi O, Owosho AA, CC BY 4.0",
+  "sha256": "ce59a9d240d93fbb98ba9a4fd29e2d798c1d8a31e732e0d2e0fbed73354aaccf",
+  "width": 728,
+  "height": 999
+}

@@ -1,0 +1,276 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for D ('The report comes first') and the explanation's claim that the report decides whether and how soon a doctor is needed are not in RXS-18, which only says the dentist is responsible for the whole volume and may use a specialist. The order is sound judgment, not a cited rule.",
+          "suggestion": "Soften D's why: 'A doctor may be needed, but one slice can't show the size or the other side, and it comes with no reading.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A scan for one lower implant would not normally reach the soft tissue near the skull base, so the scan was larger than the question needed. A careful student may wonder about that, and it sits oddly beside items that teach the smallest field.",
+          "suggestion": "Say why the area is on the scan, e.g. 'The scanner has only a large field' or 'takes a large-field scan to plan several implants'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Option C and the explanation rest on 'the camera doesn't show bone'. It is true, but none of the cited claims or quotes says it: RXQ-45 covers only the pulp and deep decay, and RXQ-33 covers vertical bitewings.",
+          "suggestion": "Add a source for near-infrared transillumination not showing the bone level, or extend RXQ-45."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls the camera 'a fair substitute' without the limit in CDX-8: reviews disagree on how well it finds enamel decay, and it doesn't replace bitewings. A student could leave thinking the 19-year-old never needs a bitewing.",
+          "suggestion": "Add: 'It can miss early enamel decay, so try bitewings again at a later visit.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0237",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'The second choice is tempting', then corrects the idea that sensitivity stays at 95% while the alarms get less reliable. That is option A, the first choice. The second choice (B) says both stay the same, so the correction doesn't fit it: a student who picked A is not addressed and one who picked B is confused.",
+          "suggestion": "Describe the choice instead of its position: 'It is tempting to change only the alarms and keep the 95%. How common decay is doesn't change the share it finds, but how early the decay is does.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'Rarer decay: expect more false alarms' can be read as a higher false-alarm rate (lower specificity). The point is that a larger share of the alarms are false.",
+          "suggestion": "'Rarer decay: more of the alarms are false.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B's why says the study teeth differed in two ways but never says what each difference does, so it doesn't tell the student why each half of B is wrong.",
+          "suggestion": "'Early decay is harder to find, so it finds less than 95%. Decay is also less common, so fewer of the alarms are real.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks only 'What should the dentist do next?', but every option starts with where the spot is ('It is in...'). The question and the options don't match.",
+          "suggestion": "Ask 'Where is the spot, and what should the dentist do next?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Swelling at meals' and 'feel along the duct' are the classic words for a salivary stone, and an occlusal view for a white spot is the classic setup, so a test-wise student can favor D before looking at the image. The other three options are still plausible without it.",
+          "suggestion": "In D, use 'ask about swelling at meals and feel the floor of the mouth', without naming the duct."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'That leaves the x-ray unit in room 1' is slightly too strong. The swaps clear the sensors and the monitor, but not a room 1 computer, cable or capture software. A is still the best option, and A's why correctly says 'likely fault'.",
+          "suggestion": "Add to the stem 'Both rooms use the same laptop and software', or write 'That points to the x-ray unit in room 1' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never says the patient wants the canine brought into place. In a symptom-free 29-year-old whose crowns touch, opening space before a combined surgery and exposure is a real sequence, so A gets some support. The visible mass that needs a diagnosis still makes D best.",
+          "suggestion": "Add 'The patient would like the canine brought in', and make A clearly the only step: 'Too little room between the other teeth: open space with braces and let the canine come in'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quoted text supports removing 'large odontomas' and says odontomas can impact teeth. That space comes only after the mass is out is not in any cited fact.",
+          "suggestion": "Add a source for removing an odontoma before orthodontic traction of the impacted tooth, or word A's why as 'Opening space alone leaves the mass over the tip of the canine.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The explanation says 'The third choice is tempting because it keeps the dose lowest'. The third choice is C, the 10 x 10 cm field that is only cropped afterward, which does not lower the dose at all. The low-dose choice is B (5 x 5 cm, 0.3 mm), the second one. As written it teaches that cropping the picture saves dose and contradicts C's own why ('The patient has already had the larger field').",
+          "suggestion": "Name the setting, not its position: 'The small field with 0.3 mm voxels is tempting because it keeps the dose lowest, but a scan that can't show the canal gives dose without an answer.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing says that smaller voxels often need more exposure, which is the real trade-off between B and D and the reason B tempts.",
+          "suggestion": "Add: 'Finer detail can take a little more exposure, and here the question needs it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "style",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "The item has five options (A to E). The format is single best answer with four. A ('Neither view, because the bone levels show') is the weakest and falls outside the neat which-view by which-angle set.",
+          "suggestion": "Delete A and keep B, C, D and E as the four options. Re-letter the key and move A's teaching point into the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key depends on checking every contact, but the stem leaves some out. It doesn't say whether the molar view shows the contact between teeth 4 and 5, though the explanation says the premolar view is 'the only view that shows them'. It also says nothing about the lower contacts, which are on the same bitewings: if any were closed on the molar view, D would be right.",
+          "suggestion": "Add to the stem: 'The molar view doesn't reach past tooth 4. All the lower contacts are open.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXQ-35 (cone cuts) has nothing to do with this item, and no cited fact states the rule it tests: don't retake a view when another image already shows the contact open.",
+          "suggestion": "Drop RXQ-35 and cite a source on retakes, or keep RXS-3 as the basis and say so."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'What is the shortest distance from the patient's head that does this?' has an exact answer of about 8.5 feet, which isn't an option. Students who calculate it must round up to 9.",
+          "suggestion": "Ask 'Which of these is the shortest distance from the patient's head that does this?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem shows an operator with no barrier standing 3 feet away as routine. The explanation mentions the usual 6-foot minimum but never says that 3 feet already breaks it.",
+          "suggestion": "Add: 'Three feet is already too close with no barrier.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B end in the same action ('take a wider image'), which hints that this action is right and narrows the choice to two. A is also the longest option.",
+          "suggestion": "Give B its own action, e.g. 'plan to remove the tooth and the cyst', and trim A to 'A third molar with small tooth-like pieces in its way: take a wider image'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "At phone size the cluster is low in contrast, sits at the left edge and partly overlaps the root of the second molar. The dark line between it and the third molar's crown, which D depends on, is thin.",
+          "suggestion": "Offer the image enlarged or crop it closer to the left half, keeping the third molar's cusps and the second molar in view."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
