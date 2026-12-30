@@ -1,0 +1,30 @@
+{
+ "R01": {
+  "item": "b-opath-0305",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-opath-0306",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R03": {
+  "item": "b-opath-0311",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R04": {
+  "item": "b-opath-0301",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ }
+}

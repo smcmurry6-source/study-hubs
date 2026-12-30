@@ -10251,5 +10251,257 @@
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/dac32a9b-05b8-42c2-9a29-d885a9279456.xml",
     "kind": "spl",
     "date": "2026-11-11"
+  },
+  "jcm-salivary-sarcoid-2025": {
+    "title": "Salivary Gland Sarcoidosis: Systematic Review of Case Reports and Case Series",
+    "org": "Journal of clinical medicine",
+    "citation": "Abouseif N, et al. J Clin Med 2025;14(21)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12608476/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12608476&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "cro-heerfordt-2016": {
+    "title": "Two Cases of Heerfordt's Syndrome: A Rare Manifestation of Sarcoidosis",
+    "org": "Case reports in otolaryngology",
+    "citation": "Fujiwara K, et al. Case Rep Otolaryngol 2016;2016:3642735",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4739221/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4739221&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "ijd-oral-ulcer-tree-2016": {
+    "title": "Diagnostic Features of Common Oral Ulcerative Lesions: An Updated Decision Tree",
+    "org": "International journal of dentistry",
+    "citation": "Mortazavi H, et al. Int J Dent 2016;2016:7278925",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5066016/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5066016&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "bmcoh-olp-iron-2025": {
+    "title": "Salivary iron and Candida colonization in oral lichen planus patients undergoing topical steroid therapy",
+    "org": "BMC oral health",
+    "citation": "Prachayakul A, et al. BMC Oral Health 2025;25(1):589",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12008899/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12008899&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "ijerph-olp-topical-2023": {
+    "title": "Efficacy of Topical Treatments for the Management of Symptomatic Oral Lichen Planus: A Systematic Review",
+    "org": "International journal of environmental research and public health",
+    "citation": "Serafini G, et al. Int J Environ Res Public Health 2023;20(2)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9859481/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9859481&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "jomfp-strawberry-2020": {
+    "title": "Strawberry gingivitis - First sign of Wegener's granulomatosis",
+    "org": "Journal of oral and maxillofacial pathology : JOMFP",
+    "citation": "Dhalkari CD, et al. J Oral Maxillofac Pathol 2020;24(1):172-175",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269271/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7269271&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "ohpd-gpa-2020": {
+    "title": "Granulomatosis with Poliangeitis (Wegener's Granulomatosis): Orofacial Manifestations. Systematic Review and Case Report",
+    "org": "Oral health & preventive dentistry",
+    "citation": "Apoita-Sanz M, et al. Oral Health Prev Dent 2020;18(4):929-943",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11654590/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11654590&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "jisp-ssc-2012": {
+    "title": "Oral and periodontal manifestations associated with systemic sclerosis: A case series and review",
+    "org": "Journal of Indian Society of Periodontology",
+    "citation": "Jagadish R, et al. J Indian Soc Periodontol 2012;16(2):271-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3459512/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3459512&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "oooo-ssc-radiograph-2015": {
+    "title": "The Canadian Systemic Sclerosis Oral Health Study IV: oral radiographic manifestations in systemic sclerosis compared with the general population",
+    "org": "Oral surgery, oral medicine, oral pathology and oral radiology",
+    "citation": "Dagenais M, et al. Oral Surg Oral Med Oral Pathol Oral Radiol 2015;120(2):104-11",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4501825/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4501825&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "crdm-wsn-2020": {
+    "title": "Oral White Sponge Nevus: An Exceptional Differential Diagnosis in Childhood",
+    "org": "Case reports in dermatological medicine",
+    "citation": "Elfatoiki FZ, et al. Case Rep Dermatol Med 2020;2020:9296768",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7471808/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7471808&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "crid-pls-2013": {
+    "title": "Genetic mapping in papillon-lefèvre syndrome: a report of two cases",
+    "org": "Case reports in dentistry",
+    "citation": "Thakare KS, et al. Case Rep Dent 2013;2013:404120",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3834890/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3834890&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "fi-pls-2026": {
+    "title": "Case Report: Papillon-Lefèvre syndrome beyond keratoderma: two index presentations and sibling screening in two families",
+    "org": "Frontiers in immunology",
+    "citation": "Karabag Citlak H, et al. Front Immunol 2026;17:1888482",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13447139/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13447139&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cureus-mrs-2026": {
+    "title": "Melkersson-Rosenthal Syndrome (MRS): A Case Report",
+    "org": "Cureus",
+    "citation": "Belatik I, et al. Cureus 2026;18(8):e114327",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13559775/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13559775&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ijgm-mrs-2020": {
+    "title": "Management Strategies of Melkersson-Rosenthal Syndrome: A Review",
+    "org": "International journal of general medicine",
+    "citation": "Dhawan SR, et al. Int J Gen Med 2020;13:61-65",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7049838/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7049838&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fmed-pathergy-2021": {
+    "title": "Pathergy Phenomenon",
+    "org": "Frontiers in medicine",
+    "citation": "Ergun T. Front Med (Lausanne) 2021;8:639404",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8185024/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8185024&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "wjg-bht-2014": {
+    "title": "Black hairy tongue syndrome",
+    "org": "World journal of gastroenterology",
+    "citation": "Gurvits GE, et al. World J Gastroenterol 2014;20(31):10845-50",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4138463/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4138463&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "cureus-bht-2024": {
+    "title": "A Case Report of a Co-Amoxiclav-Induced Black Hairy Tongue",
+    "org": "Cureus",
+    "citation": "Fahdawi A, et al. Cureus 2024;16(4):e58657",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11105807/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11105807&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "biomolecules-peds-2021": {
+    "title": "Prepubertal Periodontitis in a Patient with Combined Classical and Periodontal Ehlers-Danlos Syndrome",
+    "org": "Biomolecules",
+    "citation": "Stock F, et al. Biomolecules 2021;11(2)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7912441/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7912441&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "medlineplus-sarcoidosis": {
+    "title": "Sarcoidosis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000076.htm",
+    "kind": "html",
+    "date": "2025-04-10"
+  },
+  "medlineplus-gpa": {
+    "title": "Granulomatosis with polyangiitis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000135.htm",
+    "kind": "html",
+    "date": "2025-10-09"
+  },
+  "medlineplus-scleroderma": {
+    "title": "Scleroderma",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000429.htm",
+    "kind": "html",
+    "date": "2026-04-25"
+  },
+  "medlineplus-sle": {
+    "title": "Systemic lupus erythematosus",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000435.htm",
+    "kind": "html",
+    "date": "2025-01-28"
+  },
+  "medlineplus-behcet": {
+    "title": "Behçet disease",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/behcet-disease/",
+    "kind": "html",
+    "date": "2017-06-01"
+  },
+  "medlineplus-ai": {
+    "title": "Amelogenesis imperfecta",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/amelogenesis-imperfecta/",
+    "kind": "html",
+    "date": "2025-12-03"
+  },
+  "medlineplus-b12-anemia": {
+    "title": "Vitamin B12 deficiency anemia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000574.htm",
+    "kind": "html",
+    "date": "2026-01-29"
+  },
+  "medlineplus-lch": {
+    "title": "Langerhans cell histiocytosis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/langerhans-cell-histiocytosis/",
+    "kind": "html",
+    "date": "2017-10-01"
+  },
+  "medlineplus-cyclic-neutropenia": {
+    "title": "Cyclic neutropenia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/cyclic-neutropenia/",
+    "kind": "html",
+    "date": "2018-10-01"
+  },
+  "jcm-crohn-oral-2024": {
+    "title": "Specific Oral Manifestations in Adults with Crohn's Disease",
+    "org": "Journal of Clinical Medicine (MDPI)",
+    "citation": "Cagir Y, et al. J Clin Med 2024;13(13)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11242232/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11242232&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "abd-behcet-2017": {
+    "title": "Behçet's disease: review with emphasis on dermatological aspects",
+    "org": "Anais Brasileiros de Dermatologia",
+    "citation": "Scherrer MAR, et al. An Bras Dermatol 2017;92(4):452-464",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5595589/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5595589&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "jcytol-sialosis-2017": {
+    "title": "Sialosis: Cytomorphological significance in the diagnosis of an uncommon entity",
+    "org": "Journal of Cytology",
+    "citation": "Jagtap SV, et al. J Cytol 2017;34(1):51-52",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5259933/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5259933&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
   }
 }

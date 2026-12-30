@@ -41,7 +41,7 @@ Sam, 2026-12-30: Claude and Codex may write bank questions at the same time, eac
 
 | Chain | Takes | Leaves alone |
 |---|---|---|
-| Claude | [The order](#the-order), from QB-20 | QB-13 and the `prof` unit, until QB-13 is ticked |
+| Claude | [The order](#the-order), from QB-23 | QB-13 and the `prof` unit, until QB-13 is ticked |
 | Codex | QB-13 only, one batch and one PR at a time | Every other unit and brief |
 
 - **Your unit's files are yours:** its items, facts, notes, IDs and report. The topic map, sources, ID list, built hub files,
@@ -175,13 +175,14 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-19-04).* [Ten added](reports/QB-19.md#qb-19-04), two needing their image: 91 of 109, and 18 of the 25 image questions.
   *December 30, 2026 (QB-19-05).* [Ten added](reports/QB-19.md#qb-19-05), three needing their image: 101 of 109, and 21 of the 25 image questions.
   *December 30, 2026 (QB-19-06).* [Eight added](reports/QB-19.md#qb-19-06), four needing their image: 109 of 109, and all 25 image questions. **QB-19 is done. Next: QB-20-01**, [from here](reports/QB-19.md#for-the-next-session-qb-20-01).
-- [ ] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
+- [x] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
   4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
   *December 30, 2026 (QB-20-01).* [Ten added](reports/QB-20.md), three needing their image: 112 of 165, and 3 of the 15 image questions.
   *December 30, 2026 (QB-20-02).* [Eleven added and three repeats retired](reports/QB-20.md#qb-20-02), two needing their image: 120 of 165, and 5 of the 15 image questions.
   *December 30, 2026 (QB-20-03).* [Eleven added](reports/QB-20.md#qb-20-03), two needing their image: 131 of 165, and 7 of the 15 image questions.
   *December 30, 2026 (QB-20-04).* [Twelve added](reports/QB-20.md#qb-20-04), three needing their image: 143 of 165, and 10 of the 15 image questions.
-  *December 30, 2026 (QB-20-05).* [Eleven added](reports/QB-20.md#qb-20-05), four needing their image: 154 of 165, and 14 of the 15 image questions. **Next: QB-20-06**, [from here](reports/QB-20.md#for-the-next-session-qb-20-06).
+  *December 30, 2026 (QB-20-05).* [Eleven added](reports/QB-20.md#qb-20-05), four needing their image: 154 of 165, and 14 of the 15 image questions.
+  *December 30, 2026 (QB-20-06).* [Twelve added](reports/QB-20.md#qb-20-06), two needing their image: 166 of 165, and 16 of the 15 image questions. **QB-20 is done. Next: QB-23, case B**, [from here](reports/QB-20.md#for-the-next-session-qb-23-case-b).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.

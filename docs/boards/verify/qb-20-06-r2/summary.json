@@ -1,0 +1,256 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0304",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only imaging result and the longest option; A, B and C are all blood results, so D stands out by form.",
+          "suggestion": "Make a second option an imaging or gland finding (for example, 'Stones in both parotid ducts on a CT scan'), or shorten D to 'Swollen lung-root nodes on chest X-ray'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says diabetes does not explain the eyes or the fever but leaves out the facial weakness, the finding a student may try to blame on diabetes.",
+          "suggestion": "Add that it would not explain the weak face, eyes and fever together."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0302",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem is awkward: in 'would fit it best', 'it' has to be traced back to an unnamed disease in the sentence before.",
+          "suggestion": "'One disease may explain all of his sores. Which of these reports would best support that disease?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0311",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Neither cited fact supports why B (pitted nails, psoriatic arthritis of the jaw joint) or why C (osteoarthritis, bony finger bumps). Both are correct standard teaching.",
+          "suggestion": "Add a fact record for each, or mark them as standard teaching."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A's 'Thick ... skin' overlaps with how scleroderma skin is usually described (thickened). 'Scaly' and 'palms' still make it wrong, but why A does not say so.",
+          "suggestion": "In why A, add that scleroderma skin is tight and smooth, not scaly."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0305",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0309",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'The two sets form years apart, so one illness can't mark every tooth.' That is not accurate: primary enamel is still finishing until about 10 to 12 months of age, while the permanent first molars and incisors start to mineralize between birth and about 4 months. At 9 months, the age this item gives for the pneumonia, both sets are forming enamel. The conclusion holds, but for another reason: enamel forms over many years, so a one-week illness marks only the parts forming that week.",
+          "suggestion": "Replace with: 'Enamel for the two sets forms over many years, from before birth to the teens, so one short illness can't mark every tooth.' This also matches why D."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Fluorosis mainly affects the permanent teeth' (explanation and why A) carries the argument against option A, but FLU-9 as printed does not say it.",
+          "suggestion": "Add a source quote on fluorosis in primary versus permanent teeth."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0313",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The image fits the key: a black, matted coat on the back and middle of the tongue with pink edges. Toward the front it breaks up into separate dark specks, which a student could read as pigmented spots that need a biopsy (D).",
+          "suggestion": "Add to why D that the dark specks near the front are the same stained papillae."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0306",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "BF-4 supports diabetes only as a periodontitis risk factor, not the tiredness and weight loss in the explanation and why D. No cited fact supports why B (liver disease and bleeding).",
+          "suggestion": "Add a fact record for the symptoms of diabetes and one for bleeding in liver disease."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0301",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why D (leukemia does not usually punch separate round holes in the jaw) and why B (iron deficiency) rest on no cited fact. Both are correct.",
+          "suggestion": "Add a supporting record or mark them as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0310",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation counts the lines fanning out from the patch as evidence for lupus, while option C ('The fine white lines') is keyed wrong. Why C handles this, but a student who picked C for the fanning pattern has a partial case.",
+          "suggestion": "Say in the explanation that lines are seen in both diseases, and that the one-sided site is what departs from the criteria for lichen planus."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue goes straight from one red and white palate patch to lupus and drops the biopsy, although a lasting one-sided red and white patch also needs cancer ruled out.",
+          "suggestion": "End the cue with 'think lupus, and biopsy it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0308",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says the disease usually attacks the baby teeth first, but the box says nothing about her baby teeth or how long the skin has been this way. The photograph still settles the answer.",
+          "suggestion": "Add a neutral history line such as 'Her skin has looked like this since she was a toddler', or say in the explanation that the early loss of baby teeth is a question to ask."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0312",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0303",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says herpes 'comes back on mucosa that is bound to bone' without limiting it to inside the mouth or to healthy patients. The lip is the most common site, and ULV-9 says other lining can be involved when immunity is low.",
+          "suggestion": "'...and, inside a healthy person's mouth, comes back on mucosa that is bound to bone, in a tight cluster.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why B (a delayed allergy leaves a wider red, sore area) rests on no cited fact.",
+          "suggestion": "Add a record for contact allergy in the mouth or mark it as standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
