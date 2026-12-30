@@ -11087,5 +11087,175 @@
     "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33877874%20AND%20SRC:MED&resultType=core&format=json",
     "kind": "html",
     "date": "2021"
+  },
+  "hhs-hiv-monitoring": {
+    "title": "Plasma HIV-1 RNA (Viral Load) and CD4 Count Monitoring",
+    "org": "HHS Panel on Antiretroviral Guidelines for Adults and Adolescents",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/plasma-hiv-1-rna-cd4-monitoring",
+    "kind": "html"
+  },
+  "medlineplus-cd4": {
+    "title": "CD4 Lymphocyte Count",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/lab-tests/cd4-lymphocyte-count/",
+    "kind": "html"
+  },
+  "sslr-review-2025": {
+    "title": "Serum Sickness-Like Reaction: A Narrative Review of Epidemiology, Immunopathogenesis, Diagnostic Challenges, and Therapeutic Approaches",
+    "org": "Clinics and Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564296/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12564296&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-serum-sickness": {
+    "title": "Serum sickness",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/000820.htm",
+    "kind": "html",
+    "date": "2026-01-20"
+  },
+  "transplant-lip-cancer-2018": {
+    "title": "Risk of lip cancer after solid organ transplantation in the United States",
+    "org": "American Journal of Transplantation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6310619/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6310619&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "scd-fever-ed-2023": {
+    "title": "Risk of Bacteremia in Febrile Children and Young Adults With Sickle Cell Disease in a Multicenter Emergency Department Cohort",
+    "org": "JAMA Network Open",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10282882/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10282882&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "afp-endocarditis-2012": {
+    "title": "Infectious Endocarditis: Diagnosis and Treatment",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2012/0515/p981.html",
+    "kind": "html",
+    "date": "2012-05-15"
+  },
+  "cne-preabx-2026": {
+    "title": "Crucial Role of Pre-antimicrobial Cultures and Histopathological Correlation in the Diagnosis of Culture-Negative Endocarditis: A Case Report",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13179826/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13179826&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "medlineplus-endocarditis": {
+    "title": "Endocarditis",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/001098.htm",
+    "kind": "html"
+  },
+  "ambg-hbv-virginia-2012": {
+    "title": "Outbreak of Hepatitis B Virus Infections Associated with Assisted Monitoring of Blood Glucose in an Assisted Living Facility, Virginia, 2010",
+    "org": "PLoS ONE",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3530571/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3530571&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "acmg-referral-2007": {
+    "title": "Indications for genetic referral: a guide for healthcare providers",
+    "org": "Genetics in Medicine (American College of Medical Genetics)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3110962/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3110962&rettype=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "smmci-orphanet-2006": {
+    "title": "Solitary median maxillary central incisor (SMMCI) syndrome",
+    "org": "Orphanet Journal of Rare Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1464380/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1464380&rettype=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "medlineplus-marfan": {
+    "title": "Marfan syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/marfan-syndrome/",
+    "kind": "html"
+  },
+  "medlineplus-marfan-ency": {
+    "title": "Marfan syndrome",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/000418.htm",
+    "kind": "html",
+    "date": "2026-04-28"
+  },
+  "nhlbi-long-qt": {
+    "title": "Long QT Syndrome",
+    "org": "National Heart, Lung, and Blood Institute",
+    "url": "https://www.nhlbi.nih.gov/health/long-qt-syndrome",
+    "kind": "html"
+  },
+  "lqts-management-2016": {
+    "title": "Management of Patients with Long QT Syndrome",
+    "org": "Korean Circulation Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5099327/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5099327&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "dm-topamax": {
+    "title": "TOPAMAX (topiramate) prescribing information",
+    "org": "Janssen, on DailyMed",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=21628112-0c47-11df-95b3-498d55d89593",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/21628112-0c47-11df-95b3-498d55d89593.xml",
+    "kind": "spl",
+    "date": "2026-10-06"
+  },
+  "medlineplus-topiramate": {
+    "title": "Topiramate",
+    "org": "MedlinePlus Drug Information",
+    "url": "https://medlineplus.gov/druginfo/meds/a697012.html",
+    "kind": "html"
+  },
+  "tof-cyanosis-2018": {
+    "title": "Delayed Presentation of Tetralogy of Fallot with Isolated Cyanosis",
+    "org": "Case Reports in Pediatrics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6031205/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6031205&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-cyanosis": {
+    "title": "Blue discoloration of the skin",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/003215.htm",
+    "kind": "html",
+    "date": "2025-04-01"
+  },
+  "medlineplus-clubbing": {
+    "title": "Clubbing of the fingers or toes",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/003282.htm",
+    "kind": "html"
+  },
+  "ash-iron-2026": {
+    "title": "American Society of Hematology 2026 guidelines for diagnosis of iron deficiency",
+    "org": "Blood Advances",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13743953/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13743953&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ods-iron": {
+    "title": "Iron: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+    "kind": "html"
+  },
+  "nci-alcohol": {
+    "title": "Alcohol and Cancer Risk Fact Sheet",
+    "org": "National Cancer Institute",
+    "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet",
+    "kind": "html"
   }
 }
