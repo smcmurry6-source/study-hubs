@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-rad-0246",
+  "key": "C",
+  "sure": [
+   39,
+   29
+  ],
+  "picked": [
+   "C",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "'Follow the point to its tip' and 'what must treatment include' hint at an unexpected origin, and 'find and seal an opening' is the most specific choice, though either root tip is the usual finding.",
+   "Months of drainage traced with a gutta-percha point usually leads to a root tip, and tooth 9 appears in three choices, though 'follow the point to its tip' hints at a surprise such as a mid-root opening or the neighboring tooth."
+  ]
+ },
+ {
+  "id": "b-rad-0247",
+  "key": "A",
+  "sure": [
+   66,
+   74
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "The missing piece, the swollen cut lip and a soft-tissue image of the lip all point to a fragment in the lip, with 'feels nothing hard' as the trap.",
+   "A missing chip, a swollen cut lip and a soft-tissue image of the lip are the classic setup for a tooth fragment in the lip, and 'feels nothing hard' reads as the trap the image corrects."
+  ]
+ },
+ {
+  "id": "b-rad-0248",
+  "key": "D",
+  "sure": [
+   74,
+   80
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "A hard spot at the furcation of a symptom-free molar with healthy gum sounds like an enamel pearl, which is left alone and monitored.",
+   "Something hard at the furcation of a molar with healthy gum and no symptoms suggests an enamel pearl, which is left alone and monitored."
+  ]
+ },
+ {
+  "id": "b-rad-0249",
+  "key": "B",
+  "sure": [
+   21,
+   14
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A loose molar with periodontitis and the instruction to follow the bone edge down both roots suggest bone loss around both root tips and a hopeless tooth.",
+   "A loose molar with periodontitis and the instruction to follow the bone edge down both of its roots suggest bone loss around both root tips and a hopeless tooth."
+  ]
+ }
+]
