@@ -97,7 +97,7 @@ item 1). So when ChatGPT drafts and a Claude session checks, or the reverse, tha
 
 ## 5. Hard limits (the same for every agent)
 
-- **One boards session at a time** (`NEXT.md` rule 2), except the bank's [one chain per agent](bank/BUILD.md#one-chain-per-agent). Before you start, check the open PRs into `claude/boards-hub` and
+- **One boards session at a time** (`NEXT.md` rule 2), except the bank's [one chain per subject](bank/BUILD.md#one-chain-per-subject). Before you start, check the open PRs into `claude/boards-hub` and
   don't take a unit or part that another one is doing. Claude and ChatGPT sessions can overlap only on different units.
 - **The repo is public.** No keys or tokens (an OpenRouter key goes in your environment, never a file). No lecture
   material, no prep-company or released INBDE items, no copied textbook text (`src/boards/facts/README.md`). Fact

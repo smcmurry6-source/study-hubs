@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 5
     outputs:
       reuse: ${{ steps.reuse.outputs.reuse }}
+      game: ${{ steps.game.outputs.full }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,6 +43,11 @@ jobs:
           PR_HEAD_REF: ${{ github.head_ref }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: node tools/ci/reuse.js check.yml smoke
+      - name: Questions only? Then Crown Harbor isn't played all the way through
+        id: game
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: node tools/ci/game-scope.js
 
   fast:
     runs-on: ubuntu-latest
@@ -158,9 +164,15 @@ jobs:
         run: node tools/ci/smoke.js
       - name: Deep Pocket, played by a script in the hub on a laptop and two phones
         if: ${{ !cancelled() && startsWith(matrix.part, 'game') }}
-        run: node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || 4 }}/4
+        env:
+          FULL: ${{ needs.scope.outputs.game }}
+          PART: ${{ matrix.part }}
+        run: |
+          if [ "$FULL" != no ]; then node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || 4 }}/4
+          elif [ "$PART" = game ]; then node tools/ci/game-play.js --only longest
+          else echo "Only questions changed: the long-question fit check runs in the first game job."; fi
       - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
-        if: ${{ !cancelled() && matrix.part == 'game' }}
+        if: ${{ !cancelled() && matrix.part == 'game' && needs.scope.outputs.game != 'no' }}
         run: node tools/ci/game-music.js
       - name: Preview safety (no production requests, noindex, fixtures)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
