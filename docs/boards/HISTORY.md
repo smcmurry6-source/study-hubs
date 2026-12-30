@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Crown Harbor: loading screens, the supply bag, and Timmy's own face
+
+Three asks from Sam. Opening the game is a night crossing to the harbor, with its name in lights. Every trip has a loading screen of its own (`trip.js`): the ground rises over your practice and Timmy rides a lantern lift
+down past that region's own walls until the place itself comes up under him, and coming home runs the other way, from there up to your practice as it is. The supply bag bursts open and packs itself into a roll
+(`ui/bag.js`). Timmy's face shows whenever he's the one talking. New limits: `load.js` 16 KB, `trip.js` 14 KB, `more.js` from 70 to 78 KB.
+
 ### 2026-12-30 · Oral pathology, first batch (QB-20-01)
 
 Ten new oral pathology questions, 1,802 in all: three that need their photo, all new images, and seven in words, on inherited disease, immune disease and when to refer.

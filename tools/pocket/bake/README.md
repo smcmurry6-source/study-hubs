@@ -33,6 +33,10 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | The opening's own pictures: the hall, the ferry, the front of the practice, the letter, the headlamp, the jar | `opening.glsl`, jobs in `openjobs.js`; the diploma and jar you keep are `KEEP` in `clinic.glsl` (sheet `people`) | `node openjobs.js`, `python3 pack.py opening`, which writes `world/opening.json` |
 | Only colors | `mats.js` | `python3 pack.py` |
 | A small picture of an instrument, a charm or a stop | `icons.glsl`, a new one's name comes from `data/` | `node icons.js [icons3,...]`, `python3 icons.py --sheet out.png` to look at them |
+| The supply bag as it opens, eight frames | `bag.glsl` | `node bag.js && python3 bag.py`, into `game/bag.webp` |
+| The loading screen's harbor, boat and lighthouse | `load.js` | `node load.js && python3 load.py`, into `game/load.webp` and `world/load.json` |
+| Timmy's face when he talks | `timmy.glsl` | `node timtalk.js && python3 timtalk.py`, into `game/timmy.webp` |
+| The place behind each ride down or home, and Timmy on the lift | nothing by hand: it's photographed from the built game. Run it again when a region's look changes | `node trip.js [region ...] && python3 trip.py`, into `game/trip-<region>.webp` and `trip.webp` |
 
 The jobs are listed in `full.js` and `icons.js`; run slow ones side by side. `pack.py <sheet>` writes `hubs/boards/game/<sheet>.webp` and `<sheet>-shape.webp` and prints their sizes; `pack.py decor` writes `src/boards/pocket/world/decor.json` too; with no
 name it writes `src/boards/pocket/world/atlas.js`. `icons.py` writes `hubs/boards/game/icons.webp` and `src/boards/pocket/data/pictures.js`. Then

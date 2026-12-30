@@ -42,11 +42,10 @@ const SHELL = `
   <p class="dp-lead">Timmy will wait right here. Open the game again and you carry on from this very moment. Every answer and every dollar is saved.</p>
   <div class="dp-foot dp-two dp-quit"><button type="button" class="dp-go" id="dp-stay">Keep playing</button><button type="button" class="dp-lock dp-sure" data-back>Leave</button></div></dialog>
 <dialog id="dp-about" aria-labelledby="dp-aboutH"><div id="dp-aboutIn"></div><button type="button" class="dp-go" id="dp-aboutClose">Got it</button></dialog>
-<dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" class="dp-go" id="dp-bagClose">Close the bag</button></dialog>
-<div id="dp-load" role="status"><p>Lighting the lanterns…</p></div>`;
+<dialog id="dp-bag" aria-labelledby="dp-bagH"><div id="dp-bagIn"></div><button type="button" id="dp-bagClose" aria-label="Close the bag">${icon('close')}</button></dialog>`;
 
-module.exports = function page(root, icons) {
-  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Crown Harbor'); el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); root.replaceChildren(el);
+module.exports = function page(root, icons, timmy) {
+  const el = document.createElement('div'); el.className = 'dp-game'; el.tabIndex = -1; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', 'Crown Harbor'); el.dataset.phase = 'load'; el.innerHTML = SHELL; el.style.setProperty('--icons', `url("${icons}")`); el.style.setProperty('--timmy', `url("${timmy}")`); root.prepend(el);
   const $ = id => el.querySelector('#dp-' + id), all = s => [...el.querySelectorAll(s)], watch = new ResizeObserver(() => layout());
   let W = null;
   /* the sheet sits beside the scene, not under it: a laptop, or a phone on its side */

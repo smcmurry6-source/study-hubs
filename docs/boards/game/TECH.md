@@ -122,8 +122,9 @@ suite is `tools/release/game.js`, and `rls.js` checks what is closed).
 
 | | Limit |
 |---|---|
-| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 70 KB of its own (68 used on 2026-12-30: the harbor fund went in, then the animated map, `ui/trail.js`, and its words are packed like the first script's) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
+| Code and words, gzipped | 180 KB, loaded when the game opens. *About 177 used at DP-10c, with comments left out of the built file (`bare()` in `tools/boards/bundle.cjs`).* A second script, `more.js`, has 78 KB of its own (76 used on 2026-12-30: the harbor fund went in, then the animated map, `ui/trail.js`, then the supply bag, `ui/bag.js`, and its words are packed like the first script's) and comes once the game is open: it takes shared modules from the first (`BoardsPocketParts`) |
 | First open to playable, on a phone on 4G | 4 seconds, with a drawn loading scene |
+| The loading screens | `load.js` 16 KB (the night crossing, first of all to arrive, and the frame the rides share) and `trip.js` 14 KB, fetched behind the practice. A ride also needs its region's picture, 75 to 105 KB. If the script isn't there in 1.2 seconds, plain words show instead |
 | Added to the hub's own first load | 0 |
 | A region's art / the one song of its two that a night plays | 700 KB / 1.6 MB, and up to 0.5 MB more for the parts that react, fetched when needed |
 | Frame rate on a mid-range 2021 phone | 60, never under 40. Drops bloom, then half the lights, then resolution by itself (DP-21). In since DP-01: the engine asks when each frame is really drawn (a fence; the page's clock can't tell); over 30 ms, it draws fewer, and the fight's clock runs on |
