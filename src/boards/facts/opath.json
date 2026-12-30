@@ -11182,7 +11182,7 @@
    "id": "DVC-24",
    "status": "verified",
    "risk": "high",
-   "claim": "Early loss of primary teeth before age 5, with the whole root still present, suggests hypophosphatasia. The key laboratory finding is alkaline phosphatase below the reference range for the patient's age and sex: growing children normally run higher than adults, so a value that is normal for an adult can be low for a child.",
+   "claim": "Early loss of primary teeth before age 5, with the whole root still present, suggests hypophosphatasia: the cementum forms poorly, so the attachment is weak. The key laboratory finding is alkaline phosphatase below the reference range for the patient's age and sex: growing children normally run higher than adults, so a value that is normal for an adult can be low for a child.",
    "conditions": "Low alkaline phosphatase has other causes and is a required criterion, not a full diagnosis: it needs other criteria or genetic testing. The JADA article says elsewhere that burosumab corrects 'hypophosphatasia': that is a slip for X-linked hypophosphatemia, so don't use the line.",
    "cites": [
     {
@@ -11199,6 +11199,11 @@
      "src": "bone-reports-odonto-hpp-2016",
      "loc": "Discussion",
      "quote": "As physiological ALP is normally higher in childhood, it is critical that an age- and gender-specific reference range is used for its interpretation"
+    },
+    {
+     "src": "jpda-hpp-dental-2022",
+     "loc": "Cementum",
+     "quote": "Early exfoliation of primary teeth is caused by poor mineralization of cementum due to low ALP activity"
     },
     {
      "src": "jada-rare-skeletal-2026",
@@ -11337,8 +11342,8 @@
    "id": "ULV-22",
    "status": "verified",
    "risk": "high",
-   "claim": "When celiac disease is suspected, the blood test tTG-IgA comes first for most patients, and it must be done while the patient is still eating gluten: a gluten-free diet started first can turn the result falsely negative.",
-   "conditions": "Patients with IgA deficiency need IgG-based tests. A positive test leads to referral, usually for small-bowel biopsy. 'Falsely negative' is our wording for 'can affect test results'.",
+   "claim": "When celiac disease is suspected, the blood test tTG-IgA comes first for most patients, and it must be done while the patient is still eating gluten: a gluten-free diet started first can turn the result falsely negative. If the blood test suggests celiac disease, biopsies of the small intestine confirm it, so gluten stays in the diet until all the testing is done.",
+   "conditions": "Patients with IgA deficiency need IgG-based tests. 'Falsely negative' is our wording for 'can affect test results'.",
    "cites": [
     {
      "src": "niddk-celiac-tests",
@@ -11349,6 +11354,11 @@
      "src": "niddk-celiac-tests",
      "loc": "tTG tests",
      "quote": "The tTG-IgA test is the preferred celiac disease serologic test for most patients."
+    },
+    {
+     "src": "niddk-celiac-tests",
+     "loc": "Biopsies",
+     "quote": "If serologic tests suggest that a patient could have celiac disease, health care professionals should then order intestinal biopsies to confirm the diagnosis."
     },
     {
      "src": "niddk-celiac-dx",
@@ -11371,13 +11381,18 @@
    "id": "ULV-23",
    "status": "verified",
    "risk": "medium",
-   "claim": "Celiac disease can show in the mouth as symmetrical enamel defects of the permanent teeth, often the incisors and molars, and as canker sores. The enamel defects are permanent and don't improve on a gluten-free diet.",
+   "claim": "Celiac disease can show in the mouth as symmetrical enamel defects of the permanent teeth, often the incisors and molars, and as canker sores. Enamel defects can be the only sign of the disease. The enamel defects are permanent and don't improve on a gluten-free diet.",
    "conditions": "Not every enamel defect is celiac disease. Whether the ulcers are true recurrent aphthous stomatitis is debated (ULV-6).",
    "cites": [
     {
      "src": "niddk-celiac-enamel",
      "loc": "Enamel defects",
      "quote": "The imperfections are symmetrical and often appear on the incisors and molars."
+    },
+    {
+     "src": "niddk-celiac-enamel",
+     "loc": "Enamel defects",
+     "quote": "dental enamel defects might be the only presenting manifestations of celiac disease"
     },
     {
      "src": "niddk-celiac-enamel",
@@ -11405,7 +11420,7 @@
    "id": "ULV-24",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients with mucous membrane pemphigoid of the mouth should see an ophthalmologist and stay under review: in one series of 30, 9 (30%) already had eye signs at the first eye review, and others developed them later. Eye disease can scar and take sight.",
+   "claim": "Patients with mucous membrane pemphigoid of the mouth should see an ophthalmologist and stay under review: in one series of 30, 9 (30%) already had eye signs at the first eye review, and others developed them later. Early eye signs can be slight. Eye disease can scar and take sight.",
    "conditions": "One small UK series; use the direction, not the figures, in a stem.",
    "cites": [
     {
@@ -11417,6 +11432,11 @@
      "src": "bjo-oral-mmp-eye-2006",
      "loc": "Results",
      "quote": "despite having had no evidence of ocular involvement at presentation"
+    },
+    {
+     "src": "jeadv-mmp-part1-2021",
+     "loc": "Ocular involvement in MMP",
+     "quote": "these inflammatory signs may be intermittent, relapsing and sometimes minimal"
     },
     {
      "src": "jeadv-mmp-part1-2021",
