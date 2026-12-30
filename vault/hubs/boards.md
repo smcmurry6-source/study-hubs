@@ -81,7 +81,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are
   inventoried** ([QB-06](../../docs/boards/bank/reports/QB-06.md)): `node tools/boards/image-inventory.mjs` lists which image is saved for which question and
   what is missing, and CI fails when a published image question isn't in it. **The pilot is done** ([QB-07](../../docs/boards/bank/reports/QB-07.md)): an image question is tested without its image
-  before anyone checks it, and has to be clear 300 px wide. Next is QB-19-06, the last radiology batch, which needs four new images. See
+  before anyone checks it, and has to be clear 300 px wide. The next batch, QB-19-06, is on hold while the plan is rewritten. See
   `docs/boards/reviews/` on the branch (`audit-2026-12-29.md`, `second-questions-2026-12-29.md`,
   [task](../tasks/done/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear

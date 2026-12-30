@@ -12,7 +12,7 @@ For bank work, start with [the plan](bank/README.md) and take the next available
 The 19 original units are built and every drafted question is settled: 1,784 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [39 more](bank/reports/QB-19.md) in). The original launch checklist still applies.
 
-**Next is QB-19-06, the last radiology batch,** [from here](bank/reports/QB-19.md#for-the-next-session-qb-19-06). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
+**On hold: Sam is having the plan rewritten (December 30, 2026), so start no batch until the new one is in.** In the old plan the next was QB-19-06, the last radiology batch, [from here](bank/reports/QB-19.md#for-the-next-session-qb-19-06). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
 lists the saved images and what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
 [QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Sam settled its two open calls ([what changed](bank/reports/near-repeats.md)). The [topic map](bank/TOPICS.md#using-it) is built:

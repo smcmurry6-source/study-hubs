@@ -68,7 +68,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-19-02 in [#791](https://github.com/smcmurry6-source/study-hubs/pull/791) ([report](../../docs/boards/bank/reports/QB-19.md)): nine radiology questions, 1,754 in all. Next is QB-19-03.
 - 2026-12-30. Claude Code did QB-19-03 in [#792](https://github.com/smcmurry6-source/study-hubs/pull/792) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,764 in all. Next is QB-19-04.
 - 2026-12-30. Claude Code did QB-19-04 in [#794](https://github.com/smcmurry6-source/study-hubs/pull/794) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,774 in all. Next is QB-19-05.
-- 2026-12-30. Claude Code did QB-19-05 in [#796](https://github.com/smcmurry6-source/study-hubs/pull/796) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,784 in all. Next is QB-19-06.
+- 2026-12-30. Claude Code did QB-19-05 in [#796](https://github.com/smcmurry6-source/study-hubs/pull/796) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,784 in all. QB-19-06 is on hold: Sam is having the plan rewritten.
 
 ## Outcome
 
