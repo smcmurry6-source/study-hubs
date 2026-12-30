@@ -13141,7 +13141,7 @@
    "id": "ULV-30",
    "status": "verified",
    "risk": "medium",
-   "claim": "Behcet disease inflames small blood vessels. Mouth ulcers usually come first; about 75% of patients also get ulcers on the genitals (often the scrotum or labia), and more than half get uveitis, which can blind if untreated. A small red bump or pustule 24 to 48 hours after a clean needle prick (pathergy) is characteristic of it.",
+   "claim": "Behcet disease inflames small blood vessels. Mouth ulcers usually come first; about 75% of patients also get ulcers on the genitals (often the scrotum or labia), which tend to scar, and more than half get uveitis, which can blind if untreated. A small red bump or pustule 24 to 48 hours after a clean needle prick (pathergy) is characteristic of it.",
    "conditions": "MedlinePlus Genetics and a 2021 review. Pathergy also occurs in a few other diseases and is missing in many patients, so a negative test does not rule Behcet disease out.",
    "cites": [
     {
@@ -13168,6 +13168,11 @@
      "src": "fmed-pathergy-2021",
      "loc": "Introduction",
      "quote": "Although such response can be seen in several other diseases, it is a characteristic feature of Behçet's disease"
+    },
+    {
+     "src": "abd-behcet-2017",
+     "loc": "Diagnosis",
+     "quote": "recurrent genital ulceration (leaving scars)"
     }
    ],
    "see": [
@@ -13548,6 +13553,105 @@
     "opath"
    ],
    "topic": "b12-tongue",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-26",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Crohn disease can show in the mouth: canker-like ulcers most often, and more rarely lasting lip swelling, swollen gums, tags of tissue and a lumpy, cobblestone lining. Some patients also have grooves in an inflamed tongue.",
+   "conditions": "A 2024 single-center study. A grooved tongue or a swollen lip alone does not rule Crohn disease in or out.",
+   "cites": [
+    {
+     "src": "jcm-crohn-oral-2024",
+     "loc": "Introduction",
+     "quote": "cobblestoning, lip swelling, and glossitis with fissuring"
+    },
+    {
+     "src": "jcm-crohn-oral-2024",
+     "loc": "Discussion",
+     "quote": "commonly presents with chronic diffuse swelling of the lips or lower part of the face, oral ulceration, hyperplastic gingivitis, and mucosal tags"
+    }
+   ],
+   "see": [
+    "ULV-6",
+    "DVC-37"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "crohn-mouth",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-32",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In cyclic neutropenia the neutrophil count falls about every 21 days for 3 to 5 days, with fever, mouth ulcers, a sore throat and red gums.",
+   "conditions": "MedlinePlus Genetics. Present from birth or soon after.",
+   "cites": [
+    {
+     "src": "medlineplus-cyclic-neutropenia",
+     "loc": "Description",
+     "quote": "neutropenia recurs every 21 days and lasts about 3 to 5 days"
+    },
+    {
+     "src": "medlineplus-cyclic-neutropenia",
+     "loc": "Description",
+     "quote": "often develop open sores (ulcers) in the mouth and colon"
+    }
+   ],
+   "see": [
+    "ULV-7"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "cyclic-neutropenia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "FOB-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Langerhans cell histiocytosis often affects the skin too, as blisters, reddish bumps or a rash.",
+   "conditions": "MedlinePlus Genetics.",
+   "cites": [
+    {
+     "src": "medlineplus-lch",
+     "loc": "Description",
+     "quote": "Granulomas also frequently occur in the skin, appearing as blisters, reddish bumps, or rashes"
+    }
+   ],
+   "see": [
+    "FOB-13"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "lch-skin",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-20",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Sialadenosis is a swelling of the salivary glands, most often the parotids, without infection or tumor. It comes with other problems such as diabetes, alcoholism or an eating disorder.",
+   "conditions": "A 2017 case series. The swelling is usually painless and on both sides (standard teaching, not quoted).",
+   "cites": [
+    {
+     "src": "jcytol-sialosis-2017",
+     "loc": "Introduction",
+     "quote": "It is usually associated with various underlying disorders that include diabetes, alcoholism, malnutrition, anorexia nervosa, bulimia"
+    }
+   ],
+   "see": [
+    "SGL-19"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "sialadenosis",
    "recorded": "2026-12-30"
   }
  ]

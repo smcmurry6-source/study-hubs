@@ -10462,5 +10462,46 @@
     "url": "https://medlineplus.gov/ency/article/000574.htm",
     "kind": "html",
     "date": "2026-01-29"
+  },
+  "medlineplus-lch": {
+    "title": "Langerhans cell histiocytosis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/langerhans-cell-histiocytosis/",
+    "kind": "html",
+    "date": "2017-10-01"
+  },
+  "medlineplus-cyclic-neutropenia": {
+    "title": "Cyclic neutropenia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/cyclic-neutropenia/",
+    "kind": "html",
+    "date": "2018-10-01"
+  },
+  "jcm-crohn-oral-2024": {
+    "title": "Specific Oral Manifestations in Adults with Crohn's Disease",
+    "org": "Journal of Clinical Medicine (MDPI)",
+    "citation": "Cagir Y, et al. J Clin Med 2024;13(13)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11242232/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11242232&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "abd-behcet-2017": {
+    "title": "Behçet's disease: review with emphasis on dermatological aspects",
+    "org": "Anais Brasileiros de Dermatologia",
+    "citation": "Scherrer MAR, et al. An Bras Dermatol 2017;92(4):452-464",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5595589/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5595589&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "jcytol-sialosis-2017": {
+    "title": "Sialosis: Cytomorphological significance in the diagnosis of an uncommon entity",
+    "org": "Journal of Cytology",
+    "citation": "Jagtap SV, et al. J Cytol 2017;34(1):51-52",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5259933/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5259933&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
   }
 }
