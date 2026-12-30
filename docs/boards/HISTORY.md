@@ -7,6 +7,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 Everything on Sam's two lists: the lamp menu and the night's results as drawn scenes, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
 
+### 2026-12-30 · Professionalism, first batch (QB-13-01)
+
+Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118
+and revised the privacy notice dates in 0204. [Review and remaining work](bank/reports/QB-13.md).
+
 ### 2026-12-30 · Oral pathology, sixth batch (QB-20-06), and QB-20 is done
 
 Twelve new oral pathology questions, 1,856 in all, which takes oral pathology to 166 of the 165 planned: two that need their photo (thick, yellow soles beside loose teeth, a black hairy tongue) and ten in words, from the blood result in myeloma to white cheeks since childhood.
@@ -959,7 +964,6 @@ outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sa
 84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
 
-
 ## First: the move onto the engine (2026-11-22)
 
 Sam said yes to moving boards onto the hub engine before it ships (`vault/decisions.md` on `main`, 2026-11-22; the task is
@@ -988,7 +992,6 @@ lose it when next edited.
 
 What follows is the earlier handoff (2026-10-14, after Session 7); where it talks about rebuilding
 `hubs/boards/index.html`, the generated page, read it as rebuilding `hubs/boards/content/` (T-07).
-
 
 Start here. Branch `claude/boards-hub`, draft PR #70. Read, in order: `DECISIONS.md`, `PLAN_V2.md` (approved), then
 only the parts of `BUILD_SPEC.md` and `research/*.md` the current step needs (grep headings; never read big files
