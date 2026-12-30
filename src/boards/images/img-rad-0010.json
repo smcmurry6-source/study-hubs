@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0010",
+  "file": "img-rad-0010.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic radiograph with an L marker. The lower jaw behind the premolars on the image right is enlarged and holds several rounded dark areas divided by thin white lines; no molars are present there.",
+  "shows": "Conventional ameloblastoma, acanthomatous pattern, of the left mandibular ramus and posterior body (the article's case 3, HRAS V8M); confirmed by histology.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13248253/",
+  "figure": "Fig. 3, panel b: soap-bubble radiolucent lesion with well-defined, non-sclerotic margins",
+  "title": "BRAF and RAS mutations in Vietnamese patients with ameloblastoma",
+  "author": "Hoang KA, Nguyen CTK, Ho CQ, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel b without its letter and the neighboring panel; converted to WebP.",
+  "credit": "Hoang KA et al., CC BY 4.0",
+  "sha256": "0aae2980fb9d09eaa33843637a9854e53140a1c5ff4f6936eeef91d285c66f6b",
+  "width": 843,
+  "height": 496
+}

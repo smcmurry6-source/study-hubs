@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0007",
+  "file": "img-rad-0007.webp",
+  "kind": "radiograph",
+  "label": "Vertical bitewing radiograph",
+  "alt": "Vertical bitewing of upper and lower back teeth. Between the upper teeth, dark rounded areas lie on the root side of the contacts, above the crown edges.",
+  "shows": "Proximal root caries just below the contacts on the patient's left: distal of the upper second premolar (25 / #13) and mesial and distal of the upper first molar (26 / #14). The source names 'the mesial and distal surfaces of the maxillary teeth and distal of the mandibular first molar' (36 / #19). Confirmed by comparison with a matching bitewing of the same teeth 3 years earlier on which these surfaces look sound; 26 (#14) then had root canal treatment and a crown for it.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11325015/",
+  "figure": "Fig. 5, right panel ('After', December 2009): vertical bitewings of the left first molars",
+  "title": "Development of Root Caries Associated With the Use of Sugar-Free Nicotine Lozenges: A Long-Term Case Report",
+  "author": "Ehrhardt C, Mäkinen KK, Cobb CM",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the 'After' panel, right edge trimmed so the printed arrow and its tip fall outside the picture; converted to WebP. Not enlarged.",
+  "credit": "Ehrhardt C et al., CC BY 4.0",
+  "sha256": "48000824bde9bf0251ebdec1c28f5b5abea3a077c739782b56935da23c81d408",
+  "width": 340,
+  "height": 546
+}

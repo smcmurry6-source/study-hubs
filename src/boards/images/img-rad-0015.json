@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0015",
+  "file": "img-rad-0015.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic view with a large, dense white mass at each angle of the lower jaw, the one on the image right larger; a tooth lies unerupted in the lower left premolar area and more unerupted teeth in the upper left.",
+  "shows": "Multiple jaw osteomas (large bilateral masses near the gonions, diffuse mandibular sclerosis) with delayed or failed eruption in Gardner syndrome. APC c.4609dup, p.(Thr1537Asnfs*7) found in the family; mother and grandfather affected; an osteoma of the sister was confirmed on histology.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8466590/",
+  "figure": "Fig. 3, panel b: panoramic radiograph of patient III.2",
+  "title": "Novel Mutation in APC Gene Associated with Multiple Osteomas in a Family and Review of Genotype-Phenotype Correlations of Extracolonic Manifestations in Gardner Syndrome",
+  "author": "Antohi C, Haba D, Caba L, et al.",
+  "date": "2021",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the image embedded in the article's PDF, where the page's arrows are a separate layer and so aren't in the image; cropped inside its black frame; converted to WebP.",
+  "credit": "Antohi C et al., CC BY 4.0",
+  "sha256": "8ee0c20453f16ccb5433952e17641c12c0aa9840e0b1a287e1c3459bc2023518",
+  "width": 818,
+  "height": 310
+}

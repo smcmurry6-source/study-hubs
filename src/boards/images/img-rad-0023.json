@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0023",
+  "file": "img-rad-0023.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (part)",
+  "alt": "Part of a panoramic radiograph showing one side of a mostly toothless lower jaw. Irregular vertical white streaks lie in the soft tissue behind and below the angle of the jaw, beside the neck vertebrae.",
+  "shows": "Carotid artery calcification on the patient's left, two roughly parallel irregular lines outlining the vessel, below and behind the mandibular angle.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6796463/",
+  "figure": "Fig. 2, panel a: bilateral vessel-outlining carotid artery calcifications",
+  "title": "Bilateral vessel-outlining carotid artery calcifications in panoramic radiographs: an independent risk marker for vascular events",
+  "author": "Garoff M, Ahlqvist J, Edin LT, et al.",
+  "date": "2019",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to the left half of panel a without its letter; converted to WebP.",
+  "credit": "Garoff M et al., CC BY 4.0",
+  "sha256": "134bfb4be3cffefa90e94d00985111bd054976f89a5b7ed701599de25d0a9bf6",
+  "width": 520,
+  "height": 385
+}

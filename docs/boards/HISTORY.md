@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · The image inventory (QB-06)
+
+With the image hidden, two readers answered 27 and 26 of our 27 image questions right, so only 4 count as reading an image. 18 new licensed images are saved
+for new questions, 17 in radiology and one film for case A, each read blind first. `src/boards/image-inventory.json` holds them, the 44 slots still
+missing, and what was turned down. No question changed. [Report](bank/reports/QB-06.md).
+
 ### 2026-12-30 · Near-repeats out, answer order settled
 
 Sam: "Go with your recommendation on answer order. Near repeats can be removed". 17 near-repeats are retired, which leaves 1,731

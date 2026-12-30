@@ -1,0 +1,22 @@
+{
+  "id": "img-endo-0003",
+  "file": "img-endo-0003.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, maxillary left anterior",
+  "alt": "Periapical radiograph of the maxillary left front teeth. A dark area surrounds the root end of the central incisor and extends toward the small lateral incisor; the central incisor has a second outline inside its root.",
+  "shows": "Tooth 21 (Universal #9): Type II dens invaginatus with talon cusp and periapical lucency; 22 (#10) is peg-shaped. Cold, heat and EPT all negative on 21 (#9); CBCT; healed at 2 years after root canal treatment.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13093328/",
+  "figure": "Figure 2: initial radiographic view",
+  "title": "Conservative Endodontic Management of Type II Dens Invaginatus With Talon Cusp in a Maxillary Central Incisor: A 2‐Year Follow‐Up Case Report",
+  "author": "Namaei Ghasemi S, Molaei P",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the article PDF's original; converted to WebP.",
+  "credit": "Namaei Ghasemi S et al., CC BY 4.0",
+  "sha256": "3c13f67f4fa6f3194f39bcdbc6e5fdb6a0949825222c8580df4c1e575d0d0f97",
+  "width": 709,
+  "height": 921
+}

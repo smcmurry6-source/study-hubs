@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0021",
+  "file": "img-rad-0021.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic radiograph of a child in the mixed dentition. A developing tooth lies below the primary second molar on the image's right; none is seen below the primary second molar on the image's left.",
+  "shows": "Missing lower right second premolar (45 / #29) under a primary second molar (85 / #T); 35 (#20) is present on the other side. Upper lateral incisors (12 and 22 / #7 and #10) are also missing. The source states the agenesis again on the radiograph at 10 years and treated her to age 13.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4445232/",
+  "figure": "Fig. 2: initial panoramic radiograph",
+  "title": "Orthodontic management of bilateral maxillary canine-first premolar transposition and bilateral agenesis of maxillary lateral incisors: a case report",
+  "author": "Di Palma E, Di Giuseppe B, Tepedino M, Chimenti C",
+  "date": "2015",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the image; resized to 1000 px; converted to WebP.",
+  "credit": "Di Palma E et al., CC BY 4.0",
+  "sha256": "aa8adeae1ee3bb688fcd1693c597c05c0dd97a9ad208cbb19ca8da593335af63",
+  "width": 1000,
+  "height": 488
+}

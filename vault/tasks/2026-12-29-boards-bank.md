@@ -2,7 +2,7 @@
 type: task
 status: in-progress
 agent: Codex, Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/786
+pr: https://github.com/smcmurry6-source/study-hubs/pull/789
 hub: boards
 created: 2026-12-29
 requested-by: Sam
@@ -32,7 +32,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-03. The 39 waiting questions published and the 32 that did not pass resolved: 31 fixed, one dropped ([report](../../docs/boards/bank/reports/QB-03.md)).
 - [x] QB-04. The [topic map](../../docs/boards/bank/reports/QB-04.md): 1,804 decisions, 674 of them not tested yet.
 - [x] QB-05. The [audit's leftovers](../../docs/boards/bank/reports/QB-05.md): 61 questions reworded, 461 tags corrected, each leftover fixed or owned.
-- [ ] QB-06–07. Image inventory, verified pilot with its cost measured.
+- [x] QB-06. The [image inventory](../../docs/boards/bank/reports/QB-06.md): 18 checked images saved, 44 open image slots with owners.
+- [ ] QB-07. The pilot, with its cost measured.
 - [ ] QB-19, QB-20, QB-23, QB-24. Images and cases.
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [ ] QB-28. The quality checkpoint at 2,000.
@@ -62,7 +63,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
   additions out of general pathology. Next is QB-05.
 - 2026-12-30. Claude Code closed the audit's leftovers in [#787](https://github.com/smcmurry6-source/study-hubs/pull/787) ([report](../../docs/boards/bank/reports/QB-05.md)). No answer key was wrong. Next is QB-06.
 - 2026-12-30. Claude Code retired 17 near-repeats in [#788](https://github.com/smcmurry6-source/study-hubs/pull/788) on Sam's OK. 1,731 published.
+- 2026-12-30. Claude Code did the image inventory in [#789](https://github.com/smcmurry6-source/study-hubs/pull/789) ([report](../../docs/boards/bank/reports/QB-06.md)). Only 4 of the 27 image questions need their image. Next is QB-07.
 
 ## Outcome
 
-The plan, inventory, room, drafts and topic map are done. Follow BUILD for the rest.
+The plan, inventory, room, drafts, topic map and image inventory are done. Follow BUILD for the rest.

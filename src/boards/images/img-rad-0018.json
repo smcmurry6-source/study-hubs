@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0018",
+  "file": "img-rad-0018.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic radiograph of a child with many developing teeth and an R marker. Both sides of the back of the lower jaw show large dark areas crossed by thin lines, with thin outer borders and tooth buds pushed out of place.",
+  "shows": "Cherubism (the article's case 8): bilateral multilocular radiolucencies of the posterior mandible, thinned and expanded cortices, displaced developing teeth. Histopathology was a condition for inclusion; the patient's brother (case 9) is also affected.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13430865/",
+  "figure": "Fig. 3: case 8, bilateral multilocular radiolucent lesions of the posterior mandible",
+  "title": "Cherubism, emphasizing diagnosis, therapeutic management strategies, and outcomes: a case series",
+  "author": "Aminishakib P, Hosseini SM, Mohammadi F, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Converted to WebP.",
+  "credit": "Aminishakib P et al., CC BY 4.0",
+  "sha256": "be3261a38be971e7f6e178d499ba02cccfc3510a5006be98605d785279caefac",
+  "width": 896,
+  "height": 433
+}

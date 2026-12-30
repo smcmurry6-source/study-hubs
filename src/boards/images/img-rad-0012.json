@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0012",
+  "file": "img-rad-0012.webp",
+  "kind": "cbct",
+  "label": "Axial CBCT section of the upper jaw",
+  "alt": "Axial cone beam CT section through the front of the upper jaw. A small heart-shaped dark opening with a white border lies in the midline just behind the two central incisor roots.",
+  "shows": "Normal incisive foramen with a heart shape, behind the maxillary central incisors (FDI 11 and 21, Universal 8 and 9). One of the shapes described in a CBCT study of normal incisive canal and foramen anatomy.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13629566/",
+  "figure": "Fig. 1, panel C: incisive foramen, heart shape",
+  "title": "Morphometric analysis of the incisive canal and foramen using CBCT: a cross-sectional study of the Saudi subpopulation",
+  "author": "Assiri HA, Alqarni A, Alqahtani AMA, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to panel C without its letter; converted to WebP.",
+  "credit": "Assiri HA et al., CC BY 4.0",
+  "sha256": "4099975cf47071b84be3bb76720feef65ec6247c21e164b41b95af62f4e9d481",
+  "width": 621,
+  "height": 520
+}

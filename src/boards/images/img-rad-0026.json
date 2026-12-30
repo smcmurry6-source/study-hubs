@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0026",
+  "file": "img-rad-0026.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (part)",
+  "alt": "Part of a panoramic radiograph showing the ramus and angle of the lower jaw. A small cluster of white spots is projected over the ramus near the top edge of the picture.",
+  "shows": "Tonsilloliths superimposed on the right mandibular ramus; the space below and behind the angle is clear.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8214591/",
+  "figure": "Fig. 4: tonsilloliths superimposed on the right mandibular ramus",
+  "title": "Incidental findings detected with panoramic radiography: prevalence calculated on a sample of 2017 cases treated at a major Italian trauma and cancer centre",
+  "author": "Ghassemzadeh S, Sbricoli L, Frigo AC, et al.",
+  "date": "2020",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to leave out the arrow above the finding; converted to WebP.",
+  "credit": "Ghassemzadeh S et al., CC BY 4.0",
+  "sha256": "a7abbdc8002bdc584d20f8ecfd5f230526a08f23d743044aec0def2e19700d42",
+  "width": 589,
+  "height": 463
+}

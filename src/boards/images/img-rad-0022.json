@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0022",
+  "file": "img-rad-0022.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph",
+  "alt": "Panoramic view of a mixed dentition. There is a dark gap in the upper left front of the jaw between the incisor and the back teeth, with no lateral incisor there; an unerupted canine crown lies just beside the gap.",
+  "shows": "Left alveolar cleft with agenesis of the maxillary left lateral incisor (FDI 22 / Universal 10); the maxillary left canine (FDI 23 / Universal 11) is unerupted beside the defect.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6174020/",
+  "figure": "Fig. 2: panoramic radiograph showing agenesis of the left lateral incisor",
+  "title": "Nonsyndromic cleft lip and/or palate: A multicenter study of the dental anomalies involved",
+  "author": "Menezes C, de Arruda JA, Silva LV, et al.",
+  "date": "2018",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Converted to WebP.",
+  "credit": "Menezes C et al., CC BY 2.5",
+  "sha256": "2f37726f9fbd34a44cb5b4a575a8333810c1d218c03ff1560342c13c1945eb78",
+  "width": 934,
+  "height": 525
+}

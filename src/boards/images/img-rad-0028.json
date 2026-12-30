@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0028",
+  "file": "img-rad-0028.webp",
+  "kind": "cbct",
+  "label": "Sagittal CBCT section of the maxillary sinus",
+  "alt": "Sagittal cone beam CT section through a maxillary sinus and upper teeth. A small, smooth, evenly gray dome sits on the sinus floor above a premolar root; the teeth have no fillings and no dark areas at their root tips.",
+  "shows": "Mucous retention pseudocyst on the sinus floor above unrestored maxillary premolars, by the figure's caption.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11178950/",
+  "figure": "Fig. 1, panel D: mucous retention pseudocyst",
+  "title": "Retrospective CBCT analysis of maxillary sinus pathology prevalence in the Saudi Arabian population",
+  "author": "Altwaijri A, Kolarkdoi SH, Alotaibi KZ, et al.",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to part of panel D without its letter; converted to WebP.",
+  "credit": "Altwaijri A et al., CC BY 4.0",
+  "sha256": "2073da6a0b7299372b22170f32805098cadee3f4a9a9eb5e704de09e463d95b6",
+  "width": 632,
+  "height": 837
+}

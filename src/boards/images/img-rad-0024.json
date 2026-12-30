@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0024",
+  "file": "img-rad-0024.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (part)",
+  "alt": "Part of a panoramic radiograph showing the ramus of the lower jaw. A cluster of small, irregular white spots is projected over the ramus, a little above the angle.",
+  "shows": "Calcifications of the tonsillar region (tonsilloliths) projected over the left mandibular ramus.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9813191/",
+  "figure": "Fig. 3, panel B: calcification foci, tonsillar region",
+  "title": "Peculiarities in the panoramic radiograph of patients with secondary hyperparathyroidism due to terminal renal disease: a radiologic controlled comparative study",
+  "author": "Moest T, Jahn AE, Heller K, et al.",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to the upper part of panel B, without its letter; converted to WebP.",
+  "credit": "Moest T et al., CC BY 4.0",
+  "sha256": "038261fc0da124080536b0a8d67485b3c7ccc787663de19b4ba79ab112c499b4",
+  "width": 628,
+  "height": 590
+}

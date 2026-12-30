@@ -120,12 +120,14 @@ their first check, and 33 never passed. No one has measured what a batch costs y
   *December 30, 2026.* [The report](reports/QB-05.md): 61 questions reworded, 461 tags corrected, no wrong key found. `guess-rate.mjs`
   prints the report line. Sam then answered both open calls:
   [17 near-repeats came out and 22 questions now shuffle](reports/near-repeats.md), which leaves 1,731. Next is QB-06.
-- [ ] **QB-06 · Inventory images.** Follow [image review](REVIEW.md#images-and-cases). Inspect the seven cases and ten
+- [x] **QB-06 · Inventory images.** Follow [image review](REVIEW.md#images-and-cases). Inspect the seven cases and ten
   standalones, then source licensed images for the visual decisions on the topic map. Reserve a modality, license, unit,
   case or item and reviewer for each. Stop at enough for the pilot and the first radiology batches; keep sourcing alongside step 4.
   *Done when* the inventory separates linked from interpretation-dependent items, assigns the shortfall
   and records rejected or blocked assets and safe replacements.
-- [ ] **QB-07 · Pilot.** One batch of ten from QB-19 (images) and case A from QB-23, taken through the whole of
+  *December 30, 2026.* [The report](reports/QB-06.md): only 4 of the 27 questions that show an image need it. 18 checked images are saved, 17 for
+  radiology and one for case A, with 9 spares. 44 image slots are still open, each with an owner. Next is QB-07.
+- [ ] **QB-07 · Pilot.** Start from the [images saved for it](reports/QB-06.md#for-the-pilot). One batch of ten from QB-19 (images) and case A from QB-23, taken through the whole of
   [REVIEW](REVIEW.md), the batch audit included. Test them in study, a timed block and Crown Harbor.
   **Ask Sam for a dentist or faculty member to read these 14** before the big batches copy their habits. If no one is
   available, say so and carry on.
@@ -141,13 +143,13 @@ unit's `node tools/boards/guess-rate.mjs` row in the report. While it is open, s
 and move answers off the middle of its number scales.
 
 - [ ] **QB-19 · Radiology (+57).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
-  caries, bone and lesions, then the next imaging decision. Include laser caries detection (3.3) and quality checks (CC55).
+  caries, bone and lesions, then the next imaging decision. 17 images are saved and [9 are still to find](reports/QB-06.md#still-missing). Include laser caries detection (3.3) and quality checks (CC55).
 - [ ] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
   4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.
-- [ ] **QB-24 · Improve existing visual practice.** Add images to existing text cases where reading one is the real task, until the
+- [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
   *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.

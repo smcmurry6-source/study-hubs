@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0029",
+  "file": "img-rad-0029.webp",
+  "kind": "cbct",
+  "label": "CBCT, axial slice of the maxilla",
+  "alt": "Axial CBCT slice of the front of the maxilla. Several roots have bright centers; one has very bright metal with light and dark bands spreading from it.",
+  "shows": "Source describes dark streaks between dental implants as beam hardening. The dark band through the root with the dense metal is my own reading of the same effect.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8994570/",
+  "figure": "Figure 2: dark streaks between dental implants in CBCT",
+  "title": "The Impact of Cone-Beam Computed Tomography Exposure Parameters on Peri-Implant Artifacts: A Literature Review",
+  "author": "Sawicki P, Zawadzki PJ, Regulski P",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped to the front part of the arch, leaving out the arrows; converted to WebP.",
+  "credit": "Sawicki P et al., CC BY 3.0",
+  "sha256": "347433e40adc7a10670b5c2227002cfc37f5d54d0afdf6f9d09a214d76222855",
+  "width": 740,
+  "height": 343
+}

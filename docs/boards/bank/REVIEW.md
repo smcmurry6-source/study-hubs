@@ -76,6 +76,13 @@ for original diagrams. Keep a source, rights record and intended finding for eve
 
 **Interpretation test.** A fresh reviewer identifies the finding from the asset and explains how it changes the answer.
 Hide it and check whether the text alone gives the answer away. If so, keep it out of the interpretation count.
+**Do this on every image question before it is published:** two fresh readers get the text without the image. It passes when neither
+can settle it and neither is over 65% sure. On December 30, 2026 only 4 of our 27 did ([QB-06](reports/QB-06.md)). The usual cause is a text that describes
+what the image should show ("wipes off", "different place every week", "a broad dark band"). Say where to look, never what is there.
+Then record the result under `inUse` in `src/boards/image-inventory.json`, take the image off `reserved`, and run `node tools/boards/image-inventory.mjs`: CI fails otherwise.
+Keep each saved image's `limits`: they say what its question must state and which wrong choices it can't rule out.
+**A new image** gets a blind read first: a fresh reader writes what they see before being told. Drop it when they miss the finding and it stays doubtful once shown,
+when something else on it stands out more, or when it can't be read at 350 px wide. Look with `node tools/boards/find-images.mjs`.
 Check legibility at phone size and zoom, left/right markers, tooth numbering, credit text and accessibility.
 A linked image may serve several items. Count the patient once. Run `node tools/ci/boards-images.test.js` and
 `node tools/boards/check-image-licenses.mjs` for the relevant IDs. Carry credits through to T-15.
