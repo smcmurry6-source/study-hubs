@@ -2965,7 +2965,7 @@
   {
    "id": "EN-129",
    "topic": "endo-planning",
-   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C- or S-shaped canal, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
+   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C-shaped canal system, a canal that curves in a C or an S, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
    "conditions": "A consensus of Chinese experts; the AAE's own difficulty form (minimal, moderate, high) could not be opened, so do not quote it. The final call depends on the dentist's own skill and experience.",
    "risk": "medium",
    "cites": [
@@ -2973,6 +2973,11 @@
      "src": "endo-difficulty-consensus-2024",
      "loc": "Difficulty table, items 15 and 16",
      "quote": "C/S-shaped curve canal"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Difficulty table, item 15, hardest column",
+     "quote": "C-shaped canal system"
     },
     {
      "src": "endo-difficulty-consensus-2024",
@@ -3146,6 +3151,279 @@
    ],
    "see": [
     "EN-29"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-135",
+   "topic": "endo-planning",
+   "claim": "Skill with one rotary nickel-titanium file system does not carry over by itself to another. In a small 2022 bench study, 15 operators new to a system (students, general dentists and endodontists) each prepared three curved plastic canals. General dentists made no fewer errors than students, and nobody was clearly better by the third canal. The authors advise focused training before the system is first used on a patient.",
+   "conditions": "Bench study in plastic blocks, five operators a group, so do not key an error rate or a number of practice canals that is enough. Key only that a learning period is needed whatever the experience. The paper does not say how much rotary experience the general dentists had.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "Even for endodontists, three blocks do not appear to provide enough of a learning period, as performance did not improve significantly between the first and third trials."
+    },
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "invest in some form of focused training before employing the system for the first time on patients"
+    },
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "Competence in using certain NiTi instrumentation systems does not automatically translate into using others."
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "see": [
+    "ETH-4"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-136",
+   "topic": "endo-access-anatomy",
+   "claim": "A C-shaped canal system is most often found in mandibular second molars, and more often in East Asian groups (up to about 45% in Korean studies). Fused roots or a single wide root on the radiograph is a clue. A thin web joins the canals, and files may not reach all of it, so irrigation, helped by ultrasonics, matters more.",
+   "conditions": "A 2014 narrative review; its sources disagree on how well a plain radiograph shows a C-shape, and two separate-looking roots do not rule one out. Prevalence varies widely between studies: key no percentage. The consensus in EN-129 lists the C-shaped canal system in its hardest grade.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "c-shaped-canal-review-2014",
+     "loc": "Incidence",
+     "quote": "East Asian population groups like Chinese (0.6%-41.27%) and Koreans (31.3%-45.5%) display a high prevalence of this variant."
+    },
+    {
+     "src": "c-shaped-canal-review-2014",
+     "loc": "Preoperative radiographic diagnosis",
+     "quote": "a C-shaped root in a mandibular second molar may present radiographically as a single-fused root"
+    },
+    {
+     "src": "c-shaped-canal-review-2014",
+     "loc": "Management",
+     "quote": "it is doubtful that intracanal instruments can reach and debride the entire portion of the continuum, making irrigation procedures more significant"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-129",
+    "EN-71"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-137",
+   "topic": "endo-planning",
+   "claim": "The ADA guidelines for referring patients say the referring dentist should send the specialist appropriate information. It may include the reason for the referral or diagnosis, medical and dental history that bears on it, images, treatment needed afterward, how urgent it is and what the patient has already been told.",
+   "conditions": "ADA General Guidelines for Referring Dental Patients (2007), printed in the ADA booklet Dental Records (2010). The list is a suggestion (\"could include, but is not limited to\"), not a rule. It does not name pulp tests: that an opened tooth can no longer be tested, so the first results have to come from the referring dentist, is our reasoning from EN-36 and EN-13.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Communication from the Referring Dentist to the Specialist or Consulting Dentist",
+     "quote": "dentist should convey appropriate information to the specialist or consulting dentist"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Communication from the Referring Dentist to the Specialist or Consulting Dentist",
+     "quote": "Reason for the referral/diagnosis"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Communication from the Referring Dentist to the Specialist or Consulting Dentist",
+     "quote": "Contributory dental history"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-138",
+   "topic": "endo-access-anatomy",
+   "claim": "A 2022 expert consensus on revitalization (regenerative endodontics) lists sodium hypochlorite at 1.5% to 3%, 20 mL per canal over 5 minutes, at the first visit, with the needle kept 1 to 2 mm short of the root end.",
+   "conditions": "A consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document itself could not be opened. Dilution arithmetic (strength times volume) is standard and needs no citation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Procedure table, first appointment",
+     "quote": "Irrigation with 1.5~3% NaOCl (20 mL per canal, 5 min)"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-139",
+   "topic": "endo-outcomes",
+   "claim": "A 2022 Cochrane review compared root canal treatment finished in one visit with treatment over two or more visits. Failure on the radiograph after at least a year was no different (risk ratio 0.93, 95% CI 0.81 to 1.07; moderate certainty). Pain within one week was reported more often after a single visit (risk ratio 1.55, 95% CI 1.14 to 2.09; moderate certainty).",
+   "conditions": "Read as the PubMed abstract. The pain result is for pain at any time in the first week; pain up to 72 hours after filling and pain at one week were not different, with lower certainty. Name Cochrane and give the figures when a stem turns on them.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cochrane-endo-visits-2022",
+     "loc": "Main results",
+     "quote": "radiological failure (RR 0.93, 95% CI 0.81 to 1.07"
+    },
+    {
+     "src": "cochrane-endo-visits-2022",
+     "loc": "Main results",
+     "quote": "participants reporting pain within one week in single-visit groups compared to multiple visit groups (RR 1.55, 95% CI 1.14 to 2.09"
+    },
+    {
+     "src": "cochrane-endo-visits-2022",
+     "loc": "Authors' conclusions",
+     "quote": "no evidence to suggest that one treatment regimen (single-visit or multiple-visit RoCT) is more effective than the other"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-140",
+   "topic": "endo-errors",
+   "claim": "Patients want to be told promptly when a file breaks in a canal. In a 2025 interview study of 17 patients who had a broken file, those who were not told in time reacted much more strongly than those told promptly, and many felt deceived.",
+   "conditions": "A small qualitative study in China. It supports telling the patient, not any figure. The duty to be truthful is ETH-7; the outlook is EN-108.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "file-separation-patients-2025",
+     "loc": "Discussion",
+     "quote": "Patients who were not informed on time had a much stronger psychological reaction than those who were informed promptly"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "see": [
+    "ETH-7",
+    "EN-108"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-141",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "Pain is common before root canal treatment and falls quickly after it. In a 2011 pooled review, 81% of patients had pain before treatment, 40% a day later and 11% a week later. Average severity on a 100-point scale fell from 54 to 24 to 5. Extra anesthetic injections were often needed.",
+   "conditions": "Read as the PubMed abstract; the studies varied widely (large standard deviations). Say \"on average\": some patients do hurt more for a day or two. It is about pain after treatment, not pain during it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-pain-review-2011",
+     "loc": "Results",
+     "quote": "81 (28%), 40 (24%), and 11 (14%), respectively"
+    },
+    {
+     "src": "endo-pain-review-2011",
+     "loc": "Conclusions",
+     "quote": "dropped substantially within 1 day of treatment, and continued to drop to minimal levels in 7 days"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-142",
+   "topic": "endo-pulpal-dx",
+   "claim": "Dens evaginatus is a small extra cusp (tubercle), usually on the biting surface of a premolar, with a dentin core that holds a thin extension of the pulp. When it wears or breaks off, bacteria can reach the pulp soon after the tooth erupts, so the pulp can die with no caries. It is seen mainly in people of Asian descent, most often in the mandibular second premolar, and often on both sides.",
+   "conditions": "The 2006 review was read as its abstract. Studies differ on how common it is.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dens-evaginatus-review-2006",
+     "loc": "Abstract",
+     "quote": "Tubercles have an enamel layer covering a dentin core containing a thin extension of pulp."
+    },
+    {
+     "src": "dens-evaginatus-review-2006",
+     "loc": "Abstract",
+     "quote": "susceptible to pulp exposure from wear or fracture because of malocclusion, leading to pulpal complications soon after eruption"
+    },
+    {
+     "src": "dens-evaginatus-endo-2024",
+     "loc": "Introduction",
+     "quote": "with the second mandibular premolar having the highest prevalence"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-143",
+   "topic": "endo-restoration",
+   "claim": "A temporary filling such as Cavit has to be thick enough to seal between root canal visits. In a laboratory study at least 3.5 mm was needed to stop dye leaking past it, and a 2024 review reports a study in which 4 mm sealed well for three weeks.",
+   "conditions": "Both rest on small studies, the first in extracted teeth. The review says a resin temporary (TERM) sealed at 1 to 3 mm in one bench study, so key a thickness only for a Cavit-type filling, and name the type.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cavit-thickness-1978",
+     "loc": "Abstract",
+     "quote": "at least a 3.5 mm. thickness of Cavit should be used in order to prevent leakage"
+    },
+    {
+     "src": "endo-temporaries-review-2024",
+     "loc": "Cavit",
+     "quote": "thickness of 4 mm offered the most effective seal over a three-week temporization period"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-144",
+   "topic": "img-endo-0002",
+   "claim": "This image shows a mandibular right second premolar (tooth 29) with a wide canal, a wide-open root end and a large apical lucency. The tooth had a dens evaginatus and a sinus tract.",
+   "conditions": "This image only. The extra cusp cannot be seen on it. That tooth 28 has no apical lucency was read by eye. The source gives no test results for teeth 28 and 30, so ask about the image before any tests.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endoi-0002-evaginatus-2010",
+     "loc": "Case report",
+     "quote": "presence of blunderbuss canal, and large periapical radiolucency with respect to right mandibular second premolar"
+    },
+    {
+     "src": "endoi-0002-evaginatus-2010",
+     "loc": "Case report",
+     "quote": "revealed sinus opening in relation to the right lower second premolar"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad"
    ],
    "status": "verified",
    "recorded": "2026-12-30"

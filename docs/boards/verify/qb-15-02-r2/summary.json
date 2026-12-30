@@ -1,0 +1,228 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0220",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says the test 'can never be repeated' because 'the pulp has been removed'. The stem says only that the root canal was started and a dressing was placed in the canals, and EN-36 says an opened tooth may still answer pulp tests depending on how far treatment went. The key holds (a cold result now says nothing about the pulp before treatment), but the stated reason is more absolute than the cited record.",
+          "suggestion": "In why A use the explanation's reason: 'With the canals opened and dressed, a cold test now can't show how the pulp was before treatment.' Or say in the stem that she removed the pulp and cleaned the canals."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The film shows the root end of tooth 29 wide open, a second visible clue that the pulp died early, and the source describes it (blunderbuss canal). The explanation never mentions it, so a student may wonder what the wide canal means.",
+          "suggestion": "Add one sentence: 'Its root end is still wide open, which suggests the pulp died before the root finished forming.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Failure is about as likely either way' is slightly stronger than an interval that includes 1 can show on its own. Here the interval is fairly narrow (0.81 to 1.07) and the explanation words it correctly, so D is still the only fitting summary.",
+          "suggestion": "Optional: word that half as 'No clear difference in failure' in C and D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0224",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Guidelines favor keeping a tooth like this' rests on a European guideline (EN-98); the explanation says so, the option does not. The key is still right for a US dentist.",
+          "suggestion": "No change needed in the option; keep 'European guidelines' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-135 supports a learning period and shows three canals were not clearly enough. The switching criterion in D ('free of errors') is a sensible inference, not something the study tested; the paper's own advice is focused training before first use on a patient. The other three options are clearly worse, so the key stands.",
+          "suggestion": "In the explanation add the authors' advice: 'The authors advise focused training before the first patient', and present the error-free criterion as the practical way to apply it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Your chances are just as good' is supported by EN-108 for a bypassed instrument, but the explanation does not mention follow-up, which a patient told about a retained piece would expect.",
+          "suggestion": "Optional: add 'and it is checked at recall visits' after 'it goes in the chart'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A quotes averages while the option says 'usually'. The review pools groups with large standard deviations; the explanation's 'on average' and why C cover this, so the key is sound.",
+          "suggestion": "Optional: add 'some people do hurt more for a day or two' to the explanation, not only to why C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0219",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says opening the tooth 'uses the same files and irrigant'. An emergency pulpotomy, the likeliest reading of 'open the tooth to stop the pain', may use only a bur and irrigant and no canal files. A is still wrong: contamination and airway risk remain and the dam is expected for the first visit too.",
+          "suggestion": "Reword why A: 'Opening the tooth still means burs, small instruments and irrigant over an unprotected throat, and saliva in the pulp space.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation's rounded counts (2 of 18) give 11%, while the exact figure is 0.0174/0.1742 = 10.0%. 'Roughly 10%' is right and no other option is near.",
+          "suggestion": "Optional: none needed, or say '2 of 18, or roughly 1 in 10'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Cavit is named only for the old filling, which has just leaked; the stem does not say the new temporary is Cavit too. The 3.5 to 4 mm figure is for that material (EN-143's own condition says to name the type), and a student who assumes a change of material could defend 3 mm in C. 'One more temporary' and 'the filling' make Cavit the natural reading, so the key stands.",
+          "suggestion": "Say 'needs one more Cavit temporary' in the stem, and 'Cavit' instead of 'this material' in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'thin cotton, thick filling' taken literally points to A (1 mm and 5 mm).",
+          "suggestion": "Change the cue to 'Cavit needs about 4 mm: measure that first, then fit the cotton.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

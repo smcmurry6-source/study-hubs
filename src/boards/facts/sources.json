@@ -11088,6 +11088,114 @@
     "kind": "html",
     "date": "2021"
   },
+  "niti-new-system-experience-2022": {
+    "title": "Conservative preparation of curved root canals using novel nickel-titanium instruments: influence of operator experience",
+    "org": "Heliyon",
+    "citation": "Heliyon 2022;8:e11939. doi:10.1016/j.heliyon.2022.e11939",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9720524/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9720524&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "c-shaped-canal-review-2014": {
+    "title": "C-shaped root canal configuration: A review of literature",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2014; PMC4127687",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4127687/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4127687&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "ada-dental-records-2010": {
+    "title": "Dental Records (with the ADA General Guidelines for Referring Dental Patients)",
+    "org": "American Dental Association",
+    "citation": "ADA Council on Dental Practice, Division of Legal Affairs. Dental Records. 2010. Copy hosted by the AAPD.",
+    "url": "https://www.aapd.org/globalassets/media/safety-toolkit/dental-records-ada.pdf",
+    "fetch": "https://www.aapd.org/globalassets/media/safety-toolkit/dental-records-ada.pdf",
+    "kind": "pdf",
+    "date": "2010"
+  },
+  "regen-endo-consensus-2022": {
+    "title": "Expert consensus on regenerative endodontic procedures",
+    "org": "International Journal of Oral Science",
+    "citation": "Int J Oral Sci 2022; PMC9712432",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9712432/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9712432&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "cochrane-endo-visits-2022": {
+    "title": "Single versus multiple visits for endodontic treatment of permanent teeth",
+    "org": "Cochrane Database of Systematic Reviews",
+    "citation": "Cochrane Database Syst Rev 2022;12:CD005296. doi:10.1002/14651858.CD005296.pub4",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36512807/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36512807&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "file-separation-patients-2025": {
+    "title": "Perceptions and experiences of patients with endodontic instrument separation: a qualitative study",
+    "org": "BMC Oral Health",
+    "citation": "BMC Oral Health 2025; PMC12625300",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12625300/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12625300&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "endo-pain-review-2011": {
+    "title": "Pain prevalence and severity before, during, and after root canal treatment: a systematic review",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2011;37(4):429-38. doi:10.1016/j.joen.2010.12.016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21419285/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21419285&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "dens-evaginatus-review-2006": {
+    "title": "Dens evaginatus: literature review, pathophysiology, and comprehensive treatment regimen",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2006;32(1):1-9. doi:10.1016/j.joen.2005.10.009",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16410059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16410059&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "dens-evaginatus-endo-2024": {
+    "title": "Endodontic characteristics of mandibular premolar with dens evaginatus: a retrospective study",
+    "org": "Restorative Dentistry & Endodontics",
+    "citation": "Restor Dent Endod 2024; PMC11377877",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11377877/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11377877&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "endoi-0002-evaginatus-2010": {
+    "title": "Successful apexification with resolution of the periapical lesion using mineral trioxide aggregate and demineralized freeze-dried bone allograft",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2010; PMC2936089",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936089/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2936089&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "cavit-thickness-1978": {
+    "title": "Sealing quality of a temporary filling material",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol 1978;46(1):123-30. doi:10.1016/0030-4220(78)90446-2",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/277870/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=277870&retmode=xml",
+    "kind": "xml",
+    "date": "1978"
+  },
+  "endo-temporaries-review-2024": {
+    "title": "Overview of Interim and Temporary Restorations of Teeth During Endodontic Treatment",
+    "org": "Cureus",
+    "citation": "Cureus 2024. doi:10.7759/cureus.60591",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11185024/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11185024&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
   "fda-juul-authorization": {
     "title": "FDA Authorizes Marketing of Tobacco- and Menthol-Flavored JUUL E-Cigarette Products",
     "org": "FDA",
