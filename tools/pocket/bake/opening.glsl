@@ -130,9 +130,12 @@ void model(vec3 p){float k=2.*PI/320.;float y=2.6*sin(p.x*k*5.+P[0])+1.6*sin(p.x
 #ifdef HARBOR
 /* Crown Harbor from the water: cliffs square and white like teeth, and a town with its lamps lit */
 void hs(vec3 p,float w,float h,float s){float m=mod(s,3.);A(rbox(p-vec3(0,h*.5,0),vec3(w,h*.5,8),.8),m<1.?WALLW:m<2.?WALLB:WALLR,-.05);vec3 r=p-vec3(0,h,0);A(max(max(r.y-13.+abs(r.x)*13./(w+2.),-r.y-.5),abs(r.z)-10.)*.7,m<1.?ASPH:BRICK,mod(r.y,3.)<1.?-.15:.05);rb(p,vec3(w*.4,h+2.,-4),vec3(w*.4+4.,h+16.,2),.4,BRICK,-.1);for(float i=0.;i<4.;i++){vec2 c=vec2(mod(i,2.)*2.-1.,floor(i/2.));if(h11(s*7.+i)<.34)continue;vec3 v=p-vec3(c.x*w*.46,h*.3+c.y*h*.4,8);A(rbox(v,vec3(2.1,2.8,1.),.4),AMBERG,.3,1.);}}
+/* what a house stands on: a deck, and posts all the way down the front of the teeth to the water, tied across and braced. y: how high the deck is, from the water. f: the front of the teeth from here */
+void stilts(vec3 p,float w,float y,float f){rb(p,vec3(-w-3.,-2.4,-10),vec3(w+3.,.3,f+3.),.4,WOOD,.12);for(float s=-1.;s<2.;s+=2.){float a=s*(w+.6);A(cap(p,vec3(a,-2,f),vec3(a,-y,f),1.45),WOODD,.14);A(cap(p,vec3(a,-13,f+.6),vec3(s*(w-7.5),-3,f+.6),1.),WOODD,.2);}
+  for(float h=15.;h<y-4.;h+=13.){A(cap(p,vec3(-w-1.6,-h,f+.8),vec3(w+1.6,-h,f+.8),1.05),WOOD,.0);if(h+13.<y-4.||h<20.)A(cap(p,vec3(-w-.6,-h,f+.4),vec3(w+.6,-min(h+13.,y-2.),f+.4),.85),WOODD,.12);}}
 void model(vec3 p){
   for(float i=0.;i<9.;i++){float x=-196.+i*49.,h=34.+10.*h11(i+1.)-(i>3.&&i<7.?14.:0.);vec3 q=p-vec3(x,h*.5-10.,-30.+8.*h11(i));float d=rbox(q,vec3(24.,h*.5+10.,22.),9.);d=smin(d,min(sph(q-vec3(-11,h*.5+7.,0),10.),sph(q-vec3(11,h*.5+7.,0),10.)),6.);A(d*.85,ENAMEL2,.1*(fbm(p*.09)-.5)-.12-.16*smoothstep(10.,-10.,p.y));}
-  for(float i=0.;i<9.;i++){float x=-150.+i*31.+8.*h11(i),y=i<3.?38.:i<7.?20.:32.;if(abs(p.x-x)<26.)hs(p-vec3(x,y+3.*h11(i+4.),-12.-6.*h11(i+2.)),9.+3.*h11(i+3.),17.+9.*h11(i+6.),i);}
+  for(float i=0.;i<9.;i++){float x=-150.+i*31.+8.*h11(i),y=i<3.?38.:i<7.?20.:32.;if(abs(p.x-x)<26.){vec3 q=p-vec3(x,y+3.*h11(i+4.),-12.-6.*h11(i+2.));float w=9.+3.*h11(i+3.);hs(q,w,17.+9.*h11(i+6.),i);stilts(q,w,y+3.*h11(i+4.)+9.,13.+6.*h11(i+2.));}}
   // the pier
   rb(p,vec3(-40,1,-4),vec3(70,4,14),.6,WOOD,.0);for(float i=0.;i<6.;i++)A(cap(p,vec3(-36.+i*20.,-10,12),vec3(-36.+i*20.,8,12),1.5),WOODD);for(float i=0.;i<3.;i++){A(cap(p,vec3(-26.+i*40.,4,4),vec3(-26.+i*40.,20,4),.8),WOODD);A(sph(p-vec3(-26.+i*40.,21.5,4),2.3),AMBERG,.4,1.);}
   // the lighthouse, out on its rock

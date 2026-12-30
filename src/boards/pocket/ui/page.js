@@ -66,7 +66,9 @@ module.exports = function page(root, icons, timmy) {
       hand.classList.toggle('dp-lots', hand.childElementCount > limit);
     }
     const top = hd.hidden ? (wide() ? 0 : 56) : hd.getBoundingClientRect().bottom - el.getBoundingClientRect().top - (wide() ? 40 : 0), r = { x: 0, y: top, w, h: h - top, home: !$('home').hidden && wide() };
-    if (!pn.hidden) { if (wide()) r.w = Math.max(260, pn.offsetLeft + 4); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
+    const scene = !pn.hidden && pn.querySelector('.dp-arena');
+    if (scene) { const a = scene.getBoundingClientRect(), b = el.getBoundingClientRect(); Object.assign(r, { x: a.left - b.left, y: a.top - b.top, w: a.width, h: Math.max(120, a.height) }); }
+    else if (!pn.hidden) { if (wide()) r.w = Math.max(260, pn.offsetLeft + 4); else r.h = Math.max(120, h - pn.offsetHeight - 8 - top); }
     else if (!pl.hidden) {
       r.h = Math.max(150, h - pl.offsetHeight - top + handInset());
       if (wide() && h <= 500) r.w -= $('hint').offsetWidth;

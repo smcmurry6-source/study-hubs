@@ -5,7 +5,7 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-30 · Crown Harbor: Sam's playtest
 
-Everything on Sam's two lists: the lamp menu and the night's results as drawn scenes, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+Everything on Sam's two lists: going down from an operatory and the end of a night in the arena it was won in, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).

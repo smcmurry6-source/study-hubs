@@ -67,7 +67,7 @@ module.exports = {
   // Size limits: the build fails over these.
   CONTENT_GZIP_LIMIT: 2_200_000,               // sum of separately gzipped files in content/ (Sam, 2026-12-29: 1.5 MB to 2.2 MB for 2,500 questions; bank/reports/QB-02.md)
   CORE_GZIP_LIMIT: 80_000,                     // and core.json alone, the only content file Home waits for
-  GAME_MORE_LIMIT: 94 * 1000,                 // and its second script, fetched behind the first look (src/boards/pocket/more.js)
+  GAME_MORE_LIMIT: 102 * 1000,                // and its second script, fetched behind the first look (src/boards/pocket/more.js). 94 until going down became an operatory and a night's end was played out where it was fought (2026-12-30), 99.7 used
   GAME_LOAD_LIMIT: 16 * 1000,                 // the loading screen, which comes before all of it (src/boards/pocket/load.js)
   GAME_TRIP_LIMIT: 14 * 1000,                 // the rides down to a region and home again (src/boards/pocket/trip.js), fetched behind the practice
   GAME_OPEN_LIMIT: 24 * 1000,                 // its third, the title and the opening (src/boards/pocket/open.js)

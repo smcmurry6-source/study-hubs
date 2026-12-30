@@ -24,8 +24,8 @@ const each = (p, key, f) => p.querySelectorAll(`[data-${key}]`).forEach(b => { b
 function tonight(page, save, t, { onGo, onBack }) {
   const first = t.night === 1;
   page.sheet(`<div class="dp-body">${first ? '<h1 class="dp-h">The first night</h1>' + lead('Marlo’s in the chair with a 7 mm gum pocket, and a grumpy germ has moved into it. Send Timmy down with a headlamp and a warm scarf to clear it out.') : `<h1 class="dp-h">Night ${t.night}</h1>` + lead(`${t.story || t.last ? t.what : `Patient ${save.level} needs you in ${t.where}.`} ${t.nights[t.story - 1] || t.again}`)}</div>
-    ${foot(go('down', first ? 'Send Timmy down' : 'Light the lamp and go'), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
-  page.$('down').onclick = onGo; page.$('toPrac').onclick = onBack;
+    ${foot(go('down', first ? 'Send Timmy down' : 'Headlamp on, and in'), plain('toPrac', first ? 'Look around first' : 'Back to the practice'))}`, 'Tonight');
+  page.$('down').onclick = () => onGo(); page.$('toPrac').onclick = onBack;
 }
 /* a night was left in the middle */
 function resume(page, night, number, given, { onCarry, onEnd, onBack }) {

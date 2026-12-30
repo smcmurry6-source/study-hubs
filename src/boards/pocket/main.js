@@ -318,7 +318,7 @@ module.exports = function open(root, engine, url) {
   }
   async function landed() { const t = trip; if (!t) return; trip = null; t.arrive().catch(() => t.drop()); await t.opening; if (!closed && !t.home) sound.play('land'); }
   async function rideDown(first, o) {
-    const t = await ride(o); if (closed) return false; if (!t) return arrived(first);
+    const t = await ride(o); if (closed) return false; if (!t) { $('panel').hidden = true; return arrived(first); } t.covered.then(() => { if (!closed) $('panel').hidden = true; });
     try { await t.go(script, !first && fetched); } catch (e) { trip = null; t.drop(); return lost(); } return !closed;
   }
 
@@ -344,7 +344,7 @@ module.exports = function open(root, engine, url) {
     if (was) screens.resume(page, was.night, save.fights, was.given, { onCarry: () => carry(was), onEnd: () => { save.night(null); sync.soon(); sound.play('tap'); lobby(); }, onBack });
     else {
       const t = plan(), some = t.kits.length > 1 || t.pals.length || t.deep, P = more2(); if (packed) t.was = packed.choice(); t.two = booked[0] === t.night ? booked[1] : 0; const pack = P && some ? P.packing.pack(W, t, lesson) : null; packed = pack; number = t.teach; t.lessons = { mood: t.mood && (P || !some) ? lesson('mood') : '' }; if (!P && t.night > 1) more().then(() => page.lifted).then(() => { if (!closed && phase === 'title') lobby(); }, () => { /* he goes as he is */ });
-      if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); (P && t.night > 1 ? P : screens).tonight(page, save, t, { pack, W, url, sound, onPlace: id => { if (phase !== 'title') return; sound.play('page'); picked = id; lobby(); page.$('at-' + id).focus(); }, onTap: () => sound.play('pick'), onPair: i => { booked = [t.night, t.two = i]; }, onGo: () => begin(t.pair ? { ...t, mood: t.pair[t.two].mood } : t, pack ? pack.choice() : {}), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack });
+      if (t.pair) t.pair.forEach(g => { g.face = day.face(g.p)('calm'); }); (P && t.night > 1 ? P : screens).tonight(page, save, t, { pack, W, url, sound, onPlace: id => { if (phase !== 'title') return; sound.play('page'); picked = id; lobby(); page.$('at-' + id).focus(); }, onTap: () => sound.play('pick'), onPair: i => { booked = [t.night, t.two = i]; }, onGo: go => begin(t.pair ? { ...t, mood: t.pair[t.two].mood } : t, pack ? pack.choice() : {}, go), onRead: () => { if (phase !== 'title') return; sound.play('tap'); library(lobby); }, onBack });
     }
     setPhase('title');
   }
@@ -354,8 +354,12 @@ module.exports = function open(root, engine, url) {
   /* down there */
   function down() { inside = false; chat.night(); more().catch(() => { /* nothing to notice, tonight */ }); W.go(R); W.oil(save.has('home5')); if (R === LAST) W.sprout('layer', 0); W.well(save.far(TALE()), save.far(FLOWERS())); W.wrapper(save.has(told(1, 'after')) && !save.has('wrap:' + R)); W.scene('fight'); W.reset(); }
   const music = () => { sound.start(); sound.play('lock'); below(); $('panel').hidden = true; };
-  async function begin(t, { kit = 'student', helper = null, depth = 0 }) {
-    if (phase !== 'title') return; if (R !== LAST) save.mark(TURN(), save.far(TURN()) + 1); music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (t.teach !== 1 && t.story && !save.has(told(t.story, 'before'))) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; below(); } if (!await rideDown(t.teach === 1, { story: t.story })) return;
+  /* go: the page he's leaving from plays the headlamp and him going in, and is dark by the end (ui/oper.js). With something to be said first, or from the first night's plain page, it's put up for that alone. It stays until the ride has covered it */
+  async function dive(t, kit, pal, go) {
+    sound.start(); below(); if (go) return go(); await Promise.race([more().catch(() => 0), new Promise(f => setTimeout(f, 1500))]); if (closed) return; const P = more2(); if (P) await P.dive(page, { W, url, sound, at: R, where: t.where, kit, pal: pal && pal.id }); else $('panel').hidden = true;
+  }
+  async function begin(t, { kit = 'student', helper = null, depth = 0 }, go) {
+    if (phase !== 'title') return; if (R !== LAST) save.mark(TURN(), save.far(TURN()) + 1); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (t.teach !== 1 && t.story && !save.has(told(t.story, 'before'))) { go = null; music(); if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; } await dive(t, kit, pal, go); if (closed) return; if (!await rideDown(t.teach === 1, { story: t.story })) return;
     down(); picked = null; n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: R, story: t.story, kit, depth, helper: pal && { ...pal }, mood: t.mood, rooms: Object.fromEntries(Object.entries(save.levels).filter(([r]) => NIGHT[r])), staff: save.staff, pool: pool(), solace: t.solace, gentle: t.back, carried: t.carry, teach: t.teach, want: ((save.board || {}).jobs || []).map(j => j && /^use:/.test(j.id) && j.id.slice(4)).find(Boolean) || null }); if (t.kits.length > 1 || t.pals.length || t.deep) save.setPack({ kit, helper: helper || '', depth }); packed = null; dressed();
     { const r = notes.forNight(save.read, t.night), more = byDay(save.levels, 'library', 'pay'); if (r && more) n.read = { units: r.units.slice(), pay: more, sum: 0 }; } save.setCarry(null);
     if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
@@ -422,7 +426,7 @@ module.exports = function open(root, engine, url) {
     if (!still && finis.due(save, 'day', Date.now()) && intro && !gone) return finale('day').then(() => { if (!closed) home(); }); if (!still) { if (calls('day')) return friend('day').then(() => { if (!closed) home(); }); fed = false; } stand(); if (!still) friends.meet(save, Date.now(), chat.all()); W.wide(true); const was = save.tonight && tonight.unpack(save.tonight), t = was ? null : plan(), who = day.list(), wait = who ? who.waiting.length : 0, can = Object.keys(ROOMS).map(k => save.next(k)).filter(Boolean), some = can.filter(x => save.money >= x.cost).length, { s, part } = W.sky;
     const go = f => () => { if (phase !== 'home') return; sound.start(); sound.play('tap'); f(); };
     page.home({ day: today(), dark: W.sky.part === 'night', money: save.money }, [
-      { id: 'tonight', name: was ? 'Carry on tonight' : 'Light the lamp', more: was ? `Night ${save.fights}, right where you left it` : intro && finis.HINT[finis.due(save, 'evening', Date.now())] || R === LAST && finis.HINT.seat || !save.has('home3') && finis.next(save, Date.now()) || [t.story || !save.fights ? t.name : `Patient ${save.level}`, t.where, t.pair ? 'Rosa booked two' : t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '), go: go(was ? lobby : evening) },
+      { id: 'tonight', name: was ? 'Carry on tonight' : 'Go down tonight', more: was ? `Night ${save.fights}, right where you left it` : intro && finis.HINT[finis.due(save, 'evening', Date.now())] || R === LAST && finis.HINT.seat || !save.has('home3') && finis.next(save, Date.now()) || [t.story || !save.fights ? t.name : `Patient ${save.level}`, t.where, t.pair ? 'Rosa booked two' : t.mood && MOODS[t.mood].name].filter(Boolean).join(' · '), go: go(was ? lobby : evening) },
       ...(who ? [{ id: 'see', name: who.chair ? 'In the chair' : 'See a patient', more: who.chair ? `Carry on with ${who.chair.name}` : wait ? `${wait} waiting` : 'All seen today', n: who.chair ? 0 : wait, go: go(waiting) }] : []),
       { id: 'build', name: 'Build', more: sides.town() && !save.has('seen:fund') ? 'New: the harbor fund' : !can.length ? Object.keys(STAFF).some(id => !save.staff.includes(id)) ? 'People and the town' : 'The harbor fund' : some ? `${some} you can afford` : `Next: $${Math.min(...can.map(x => x.cost)).toLocaleString('en-US')}`, go: go(() => rooms()) },
       ...(taught(teaching(), 'board') ? [{ id: 'goals', name: 'Notice board', more: goals && goals.ready() ? 'Something’s finished' : save.has('home3') && finis.next(save, Date.now()) || 'Jobs and the almanac', n: goals ? goals.ready() : 0, go: go(() => board()) }] : [])]);

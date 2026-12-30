@@ -32,11 +32,12 @@ here into pixel sprites that keep their depth, surface direction, material and g
 | The ten wallpapers and ten floors | `decorpaper.py`, which draws them flat | `python3 pack.py decor` |
 | The opening's own pictures: the hall, the ferry, the front of the practice, the letter, the headlamp, the jar | `opening.glsl`, jobs in `openjobs.js`; the diploma and jar you keep are `KEEP` in `clinic.glsl` (sheet `people`) | `node openjobs.js`, `python3 pack.py opening`, which writes `world/opening.json` |
 | Each region's second tough germ | `toughs.glsl`, all eight; poses in `frames.js` | `node full.js <job>`, then `python3 pack.py grow <region> <quality> <shape quality>`, which adds to a sheet without the rest of its renders, and `python3 pack.py` |
-| The lamp menu's three lanterns, lit and unlit | `lamps.glsl` | `node lamps.js && python3 lamps.py`, into `game/lamps.webp` |
+| The operatory he goes down from: the room, the lamp and tray, each region's patient in the chair, Timmy at his headlamp | `oper.glsl` (with `cast.glsl`, `timmy.glsl`) | `node oper.js && python3 oper.py`, into `game/oper*.webp` and `chair-<region>.webp`; the X-rays he picks from: `python3 films.py` |
+| The end of a night, in the arena: a podium and pedestals for each region, and its sign | `win.glsl` | `node win.js [part of a name] && python3 win.py`, into `game/stands.webp`, `sign-<region>.webp` and `world/stands.json` |
 | Captain Juno asleep on the ferry | `nap.py`, from Juno's own renders | `node openjobs.js nap && python3 nap.py`, into `world/nap.json` |
 | Only colors | `mats.js` | `python3 pack.py` |
 | A small picture of an instrument, a charm or a stop | `icons.glsl`, a new one's name comes from `data/` | `node icons.js [icons3,...]`, `python3 icons.py --sheet out.png` to look at them |
-| The supply bag as it opens, eight frames | `bag.glsl` | `node bag.js && python3 bag.py`, into `game/bag.webp` and `bag-small.webp` |
+| The supply bag as it opens, eight frames | `bag.glsl` | `node bag.js && python3 bag.py`, into `game/bag.webp` |
 | The loading screen's harbor, boat and lighthouse | `load.js` | `node load.js && python3 load.py`, into `game/load.webp` and `world/load.json` |
 | Timmy's face when he talks | `timmy.glsl` | `node timtalk.js && python3 timtalk.py`, into `game/timmy.webp` |
 | The place behind each ride down or home, and Timmy on the lift | nothing by hand: it's photographed from the built game. Run it again when a region's look changes | `node trip.js [region ...] && python3 trip.py`, into `game/trip-<region>.webp` and `trip.webp` |

@@ -76,7 +76,7 @@ module.exports = async function open(o) {
     // Simulation continues even when drawing is backlogged. Poll before reading
     // cost so a newly completed GPU frame counts toward this decision.
     const left = w.E.waiting(now);
-    if (w.veiled && !w.film) { owed = 0; return; }      // a page is drawing over all of it (ui/stage.js)
+    if (w.veiled && !w.film) { owed = 0; return; }      // a page is drawing over all of it (ui/oper.js)
     if (!canDraw(now - drawn, cpu, w.E.simple, left, w.E.cost)) return;
     const started = performance.now();
     try { paint(now); failed = 0; } catch (e) { if (!failed++) console.error(e); if (failed === 8 && w.film && api.onbroken) api.onbroken(); }      // a film that can't be drawn is over, not a picture that never changes
@@ -164,8 +164,8 @@ module.exports = async function open(o) {
     /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
-    film(f) { w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); },
-    fade: ms => w.fade(ms), veil(on) { w.veiled = on; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
+    film(f) { w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
+    fade: ms => w.fade(ms), veil(on) { w.veiled = on; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
     tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();
