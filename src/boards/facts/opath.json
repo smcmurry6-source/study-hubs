@@ -11863,7 +11863,7 @@
    "id": "SGL-15",
    "status": "verified",
    "risk": "high",
-   "claim": "Tumors of the sublingual gland are uncommon, but most of them are malignant. So a firm lump in the floor of the mouth beside the tongue is treated as possible cancer until tissue shows otherwise.",
+   "claim": "Tumors of the sublingual gland are uncommon, but most of them are malignant, unlike parotid tumors, which are mostly benign. The smaller the salivary gland, the more likely its tumor is malignant. So a firm lump in the floor of the mouth beside the tongue is treated as possible cancer until tissue shows otherwise.",
    "conditions": "The plain-words version of SGL-7, for questions that don't quote a percentage. 'Treated as possible cancer until tissue shows otherwise' is our practice point.",
    "cites": [
     {
