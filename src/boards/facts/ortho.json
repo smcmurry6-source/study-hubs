@@ -862,13 +862,18 @@
    "id": "OSC-8",
    "status": "verified",
    "risk": "medium",
-   "claim": "With a missing maxillary canine bulge, asymmetric eruption or peg laterals, investigate possible canine impaction. Panoramic signs include abnormal angulation and overlap of the lateral root.",
+   "claim": "With a missing maxillary canine bulge, asymmetric eruption or peg laterals, investigate possible canine impaction. Panoramic signs include abnormal angulation and overlap of the lateral root. A panoramic image can raise the suspicion, and CBCT gives greater localization of an impacted canine.",
    "conditions": "Consider developmental stage. Overlap alone does not prove root damage.",
    "cites": [
     {
      "src": "ortho-aapd",
      "loc": "pp. 502–503, Ectopic eruption",
      "quote": "Maxillary canine impaction should be suspected when the canine bulge is not palpable, asymmetric canine eruption is evident, or peg shaped lateral incisors are present. 84,86-89 Panoramic radiographs may demonstrate that the canine has an abnormal inclination and/or overlaps the lateral incisor root."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Localized disturbances in eruption / Ectopic eruption (canines)",
+     "quote": "CBCT will provide greater localization"
     }
    ],
    "units": [

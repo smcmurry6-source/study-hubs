@@ -1,0 +1,29 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation and the why line for A say dried fruit is often preserved with sulfites. That is true, and it is the history clue that separates sulfite from the other ingredients, but neither LA-10 nor LA-65 says it.", "suggestion": "Add a fact record for sulfites in dried fruit, or mark the sentence as general knowledge."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The why line for B rests on 'no rapid breathing was reported', but the box lists pertinent negatives only for allergy (rash, hives, swelling, wheezing). Pallor and quick relief on reclining still make D the best answer, so the key is safe.", "suggestion": "Add 'no fast breathing or tingling' to the 1998 history so B is ruled out by a stated finding."},
+    {"check": "giveaway", "severity": "low", "detail": "D is the longest option and the only one with a trailing cause phrase ('brought on by stress').", "suggestion": "Shorten D to 'A stress-induced vasovagal response', parallel to B."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The key depends on two causes of a false negative (bevel against the vessel wall, small-gauge needle). In LA-37 they appear only in the Conditions note; neither the claim nor any verbatim quote states them.", "suggestion": "Add the review's verbatim sentence on the bevel and small-gauge needles to LA-37."},
+    {"check": "rationale", "severity": "low", "detail": "The why line for D says flatly that with a 25-gauge needle 'blood comes back more easily'. This is standard teaching, but studies comparing dental needle gauges have not consistently shown a difference, and blood can be aspirated through a 30-gauge needle.", "suggestion": "Soften to 'so it is less likely to miss blood', matching the 'can fail' wording used elsewhere in the item."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Hold it' could mean pause and reassess or cancel for today. The cited ADA text only says modifications to the fasting times should be considered, and the explanation says her aspiration risk is reassessed. B is still the only option with a correct action and reason.", "suggestion": "Use 'Hold it for now' in B and C, or say in the explanation that holding means not starting until the risk has been reassessed, with postponement likely given her symptoms."},
+    {"check": "style", "severity": "low", "detail": "The findings give no reason for extracting tooth 30, so the planned procedure is unexplained.", "suggestion": "Add a short finding, such as 'Tooth 30: nonrestorable caries, no swelling'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says 'no vasoconstrictor' without qualification, while the why lines and VC-7 say epinephrine 'may be contraindicated' right after cocaine use.", "suggestion": "Change the cue to 'avoid a vasoconstrictor'."}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The why lines for A (useful levels within hours) and D (amoxicillin is a usual first choice) are correct but are not supported by EN-20, EN-59 or ODI-3.", "suggestion": "Cite the antibiotic-choice record for D and a pharmacokinetic source for A."}
+  ]},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the allergist's testing 'can rule out allergy', but LA-65 supports this for the local anesthetic. The why line for C keeps sulfite as a possible cause, and a negative test to lidocaine alone would not settle that.", "suggestion": "Add that the referral should name the exact cartridge used, so both the anesthetic and the sulfite can be evaluated."}
+  ]}
+]

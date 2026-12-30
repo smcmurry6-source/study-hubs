@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"copy","severity":"low","detail":"In the stem, \"What should be done with it?\" follows \"tooth 17 and its relation to the mandibular canal\", so \"it\" can be read as the tooth instead of the radiograph.","suggestion":"\"What should be done with this image?\""},
+ {"check":"copy","severity":"low","detail":"The why line for D ends \"the root tips about 4 mm above it\", but the canal has not been named in that line, so \"it\" has nothing to refer to.","suggestion":"\"...shows the root tips about 4 mm above the canal.\""},
+ {"check":"giveaway","severity":"low","detail":"\"Teeth 17 and 18: ... both clearly imaged\" makes the diagnostic-quality judgment for the student, and that judgment is the point of the question.","suggestion":"Drop \"both clearly imaged\" and describe what is seen instead, e.g. \"root outlines and the canal's upper border are visible around tooth 17\"."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says equal AUCs \"mean equal overall discriminating power\". These are estimates from studies, and the cited fact's conditions say comparing AUCs needs a statistical test, so equality is slightly overstated.","suggestion":"\"so equal AUCs point to similar overall discriminating power\", and change C to \"is about the same\"; or state in the stem that both were measured in the same patients."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"D (\"add an antibiotic, and debride again\") is only half refuted. Its why line deals with the antibiotic and never says why repeat debridement is wrong. A student can defend D: surgery is barred by poor hygiene and the site is still inflamed, so repeating nonsurgical care while coaching looks reasonable. None of the cited facts addresses repeat debridement or adjunctive antibiotics.","suggestion":"Either cite a fact on antibiotics or repeat nonsurgical therapy in peri-implantitis and use it in D's why line, or replace D with an option the cited facts rule out, e.g. \"Coach home care, and recheck in 1 year, since bone is stable\" (the endpoints are still missed)."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and D (\"No...\") fall to common sense: a stem asking what guidance says about joint checks in a child with arthritis is unlikely to be answered \"no\", and both use absolute reasoning. The question is then a choice between B and C, though that choice does need the material.","suggestion":"Make one \"No\" option a \"Yes\" with a different plausible error, e.g. \"Yes: damage can be silent. If imaging is needed, a panoramic image is enough to rule it out.\""},
+ {"check":"copy","severity":"low","detail":"The cue uses \"JIA\", which is never spelled out with its abbreviation in the stem, explanation or why lines.","suggestion":"Write \"juvenile idiopathic arthritis (JIA)\" in the explanation."},
+ {"check":"tags","severity":"low","detail":"Phase \"plan\" fits poorly: the question is about screening and choosing a diagnostic study.","suggestion":"Consider phase dx."}
+]},
+{"id":"R05","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Answerable without the material. A, B and D each let the laboratory proceed without the dentist's agreement in some way, and C is the only strict option. A student who has never seen the position picks the most protective choice when asked which step \"meets\" a professional body's position.","suggestion":"Use wrong choices that are equally strict but name the wrong requirement, e.g. stem \"What must the first laboratory have before it sends the case?\" with \"The dentist's express consent\" (key), \"The patient's signed consent\", \"A materials certificate from the second laboratory\" and \"A signed order from the first laboratory to the second\"."}
+]},
+{"id":"R06","verdict":"fix","issues":[
+ {"check":"rationale","severity":"medium","detail":"The explanation's last sentence, \"complete absorption rules out loss at the intestine\", is not true: a drug can be fully absorbed into the intestinal wall and still be metabolized there before it reaches portal blood. The cited fact (PK-4) covers hepatic first pass only and says not to key gut-wall metabolism. The sentence also doesn't answer choice A, which is about slow absorption, not loss.","suggestion":"\"The most tempting wrong answer is slow absorption, but slow absorption only delays the drug's arrival; it doesn't reduce how much gets in when absorption is complete.\""},
+ {"check":"tags","severity":"low","detail":"FK1 (structure and function) is a poor fit for a question on bioavailability and first-pass metabolism.","suggestion":"Tag the pharmacology foundation knowledge area (FK8)."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"D says \"false positives are likelier here\". A student who knows that the false positive rate (1 - specificity) doesn't change with prevalence may reject it. What rises at low prevalence is the chance that a given positive finding is false.","suggestion":"\"...since a shadow is likelier to be a false positive here\"."},
+ {"check":"rationale","severity":"low","detail":"The why line for D never explains its own reason (false positives at low prevalence), and \"so it is followed with the clinical findings\" is unclear.","suggestion":"\"Correct. Where caries is uncommon, a shadow in enamel is more likely to be a false positive, so it is followed over time, not filled.\""},
+ {"check":"tags","severity":"low","detail":"FK1 (structure and function) doesn't fit a question on how prevalence and overlap affect reading bitewings.","suggestion":"Consider FK10 (research methods and test interpretation) or FK3 (imaging technology)."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"tags","severity":"low","detail":"Difficulty 3 looks high: the other three choices are a mild muscle finding and two textbook features of the condition the stem names, and B is the only neurologic deficit.","suggestion":"Consider difficulty 2."}
+]}
+]

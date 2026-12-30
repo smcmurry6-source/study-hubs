@@ -1327,8 +1327,8 @@
    "id": "LA-37",
    "status": "verified",
    "risk": "high",
-   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel: reposition the needle until aspiration draws no blood, and only then inject. A negative aspiration can be a false negative, so it does not rule out an intravascular injection.",
-   "conditions": "Two sources: a narrative review (Decloux and Ouanounou, Int Dent J 2021) for aspirating and for false negatives (a bevel against the vessel wall or a small-gauge needle), and the articaine label for what to do when blood returns (reposition until none returns). The label does not say how far to move the needle or whether to change a bloody cartridge: do not key either. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record.",
+   "claim": "Aspirate before depositing anesthetic. Blood visible in the cartridge means the needle tip may be in a vessel: reposition the needle until aspiration draws no blood, and only then inject. A negative aspiration can be a false negative (the bevel can draw the vessel wall over itself, or the needle gauge can be too small), so it does not rule out an intravascular injection.",
+   "conditions": "Two sources: a narrative review (Decloux and Ouanounou, Int Dent J 2021) for aspirating and for false negatives (a bevel against the vessel wall or a small-gauge needle), and the articaine label for what to do when blood returns (reposition until none returns). The label does not say how far to move the needle or whether to change a bloody cartridge: do not key either. The case report (intravascular-dental) could be read only as an abstract and is dropped. Do not key an item on a specific response to symptoms or toxicity from this record. The review names the two causes without comparing gauges: don't key how much more reliable one gauge is than another.",
    "cites": [
     {
      "src": "local-anesthesia-review",
@@ -1344,6 +1344,11 @@
      "src": "local-anesthesia-review",
      "loc": "Complications / Intravascular injections",
      "quote": "there is a false negative aspiration (that is, no blood is visualised in the cartridge)"
+    },
+    {
+     "src": "local-anesthesia-review",
+     "loc": "Complications / Intravascular injections",
+     "quote": "the bevel of the needle being positioned in such a way that the action of aspiration draws the wall of the vascular structure to the bevel instead of blood, or because the gauge of needle was too small"
     },
     {
      "src": "dm-septocaine",

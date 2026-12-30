@@ -1,0 +1,36 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why C only says the bite 'is the one described for bilateral breaks'. It never teaches what a unilateral condylar fracture looks like, which is the finding that separates C from A (early contact on the injured side, chin deviating to that side on opening, open bite on the opposite side).","suggestion":"Add to why C: 'One broken condyle usually gives early contact on that side only, with the chin deviating toward it on opening.'"},
+ {"check":"citation","severity":"low","detail":"The key rests on 'bilateral angle or condyle fractures can give premature posterior contacts with an anterior open bite'. MFX-6 states this as a claim, but none of the verbatim quotes printed under it contains that sentence.","suggestion":"Add the source's sentence on bilateral fractures and anterior open bite to MFX-6's quotes."}
+]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box doesn't say how deep the two incisional biopsies went. For a movable submucosal nodule, a defender of D can argue that both samples were too superficial. A still wins because a 9 mm low-suspicion lesion can be removed whole, but the point is left open.","suggestion":"Change the history line to 'Two incisional biopsies into the nodule (3 months and 6 weeks ago): nonspecific changes, no diagnosis'."},
+ {"check":"distractor","severity":"low","detail":"B ('Wide excision with a cancer margin') is weak: the box gives no cancer diagnosis, so the option's own wording rules it out.","suggestion":"Reword to 'Wide excision with a 1 cm margin' so the student has to supply the reason it is wrong."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The quotes establish the dry dormant core, the cortex, the coat and the resistance separately; none states that the dry core and layers cause the resistance, which is what the stem asks. The teaching itself is correct.","suggestion":"Add a quote that links low core water content and the cortex/coat to heat and chemical resistance."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"No time frame is given for the loss, although ridge resorption is time dependent (most of it falls within the first year).","suggestion":"If the source supports it, add 'over the following year' to the stem or the explanation."},
+ {"check":"citation","severity":"low","detail":"The stem applies the 'up to about half' figure to tooth 7, but EXO-12 gives it for single-tooth extractions in general and says incisor areas resorb less than molar areas. 'Up to' keeps B correct and C wrong, but the site-specific use goes slightly past the source.","suggestion":"Use a maxillary molar or premolar site, or say in the explanation that the figure is an upper limit for single extractions in general and that molar sites lose more than incisor sites."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The box gives a platelet count of 42,000/µL, below the traditional 50,000/µL level, but the explanation never interprets it; only why A mentions it, as 'adds to concern'. A student may leave unsure what to do with the number.","suggestion":"Add one sentence to the explanation: 'His platelet count is below the traditional 50,000/µL level, which is a reason to talk with his physician, not an automatic bar to the extraction.'"}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation stops at flap closure and doesn't mention the sinus precautions (no nose blowing, sneeze with the mouth open) or referral if the dentist doesn't do flap closures, both part of managing this patient.","suggestion":"Add a short sentence on sinus precautions and prompt referral when needed, if a cited record supports it."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A is the only option that names disease; B, C and D describe sound teeth or a neutral position, so a student may pick A as the only abnormal finding. C still tests a real misconception.","suggestion":"Replace B with an abnormal-sounding finding that isn't a removal reason in the source, such as 'It has a chipped enamel edge' or 'It has generalized gingival bleeding'; check it against the 'fractured' and 'mobile' criteria first."},
+ {"check":"rationale","severity":"low","detail":"The memory cue's list leaves out involvement in an infected fracture, which the explanation and MFX-8 both include.","suggestion":"Add 'is part of an infected fracture' to the cue, or shorten the cue to 'diseased, loose, broken or in the way: remove; healthy: keep'."}
+]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The stem describes an evenly white lesion without dysplasia, while the site figures come from all leukoplakias pooled. The explanation discloses this, but the site ranking for this exact subgroup is an extrapolation.","suggestion":"Keep the disclosure, or simplify the stem to 'At which of these sites does an oral leukoplakia carry the highest risk of malignant transformation?'"}
+]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why B gives the certainty for each product against placebo (moderate) but not for the gel-versus-rinse comparison, which DSO-4 records as low-certainty (2 trials). 'Not shown better' could be read as proof that they are equal.","suggestion":"Change the second sentence to 'Two trials compared them (low-certainty evidence) and did not show the gel to be better, which isn't proof that they are equal.'"},
+ {"check":"rationale","severity":"low","detail":"Why D says rinsing 'after' the extraction helps without a time. The Cochrane regimen starts about 24 hours after; rinsing straight away could disturb the clot.","suggestion":"Write 'Rinsing before the extraction, from 24 hours after it, or both'."},
+ {"check":"style","severity":"low","detail":"BP is written '118/72 mmHg' here but 'mm Hg' in R03 and R06.","suggestion":"Use 'mm Hg'."}
+]}
+]

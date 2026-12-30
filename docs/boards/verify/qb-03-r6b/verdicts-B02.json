@@ -1,0 +1,20 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The finding 'Bitewing shows tooth 3 tipped mesially under distal contour of tooth A' drops its articles and does not say plainly that tooth 3 is caught there, which the stem's 'free itself' assumes.","suggestion":"Write 'Bitewing shows tooth 3 tipped mesially and caught under the distal contour of tooth A.'"}]},
+{"id":"R03","verdict":"pass","issues":[]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The antifungal's name, route and length are not given. Option C can be argued if the first course was short or topical, because hyperplastic candidiasis at the commissure of a smoker may need systemic treatment. B is still best: a non-wipeable, initially red-and-white plaque that persists needs histology either way.","suggestion":"Name an adequate first course in the box, e.g. 'Now, 3 weeks after completing a 2-week course of fluconazole, taken as directed'."},
+ {"check":"rationale","severity":"low","detail":"In the memory cue, 'Candida on a smear doesn't clear it' is ambiguous: 'clear' can be read as 'cure', and the clause about a course of antifungals then reads as a claim about healing.","suggestion":"Reword: 'Red-and-white plaque: biopsy it early. A smear showing Candida does not rule out dysplasia, and neither does a partial response to antifungals.'"}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The paired options converge on the key: 'functional shift' appears in B and C and 'now' appears in A and C, so C is the only option that shares both repeated elements.","suggestion":"Break the overlap, e.g. change D's timing to 'now, by referring him for jaw surgery planning', or give A a different timing."},
+ {"check":"ambiguity","severity":"low","detail":"'Midline shifts rightward from initial contact into habitual occlusion' does not say which midline moves.","suggestion":"Write 'Lower midline shifts to the right from first contact into full closure.'"}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Add the most to his pain history' leaves the purpose undefined, and the reason D wins (evaluating a possible TMD) appears only in the explanation.","suggestion":"Anchor the stem: 'A temporomandibular disorder is suspected. Which question would add the most to his pain history?'"}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"OSC-8 supports suspecting impaction and the panoramic signs, but its quote does not say that further imaging is used to localize the canine or to check the lateral incisor's root. That is the keyed action in C and in its why line. It is clinically correct (tube-shift periapicals or CBCT), but uncited here.","suggestion":"Add a fact record that supports localizing imaging (tube-shift periapical radiographs or limited CBCT) for a suspected impacted maxillary canine."},
+ {"check":"distractor","severity":"low","detail":"The stem asks for the next step for tooth 11, but option B is treatment of tooth 10, so it does not fit the stem and is easy to discard.","suggestion":"Reword the stem to 'What is the most appropriate next step?'"}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and C share the same first half and differ only on arch length, so the choice narrows to that pair, and C reads as the more complete version.","suggestion":"Vary A, e.g. 'Reassure the parent, and assess arch length once the premolars erupt'. This also matches A's why line, which mentions premolars although the option does not."},
+ {"check":"tags","severity":"low","detail":"Phase 'prev' does not fit: the keyed action is examination and space assessment, not prevention.","suggestion":"Change the phase tag to dx."}]}
+]
