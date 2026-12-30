@@ -1,0 +1,94 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Set check: R04's options C (\"the INR points to warfarin\") and D (\"the INR points to too much apixaban\") put the point R01 tests into words, so a student who can move back through the set can use R04 to confirm R01's key B. Nothing in R01's own stem or options gives it away.",
+          "suggestion": "Keep the order. If the case set lets students go back and change answers, lock R01 once they move on; otherwise no edit is needed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"The change in the image\" could mean the gums or the rough brown surface on the upper front tooth; the photo shows both. No option explains the brown tooth, so the key C still holds, but the student only learns which finding was meant from the explanation.",
+          "suggestion": "Say \"She says the change in her gums came on slowly.\" That names the site without naming the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0232",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The dentist's note asks only \"Does her blood thinner need to change beforehand?\" The open question in this case is which blood thinner she takes: her card says warfarin and her pharmacy says apixaban. \"Her blood thinner\" assumes there is one, and the note never asks the clinic to settle it. The explanation concedes the point (\"The clinic has to do that first\"), so the item presents as a model a consult that leaves out its most important question. That conflicts with MCR-1 (name the exact information wanted) and AC-8 (ask the prescriber when it is unclear what she takes). Key A is still the best of the four lines.",
+          "suggestion": "Put that question in the note: \"The dentist sends the clot clinic both lists and writes: 'Which blood thinner should she be taking? I plan one simple extraction. Does that drug need to change beforehand?' Which added line would best help the clinic answer the second question?\" Then drop or shorten the last two sentences of the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0233",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Contradicts R03. R03 says the dentist already sent the clinic both lists and today's INR. R04's why line for C then says \"The clinic needs to hear this today\" and the explanation says to call it back, as if the clinic did not know. It also strengthens distractor B: a student can argue that the clinic saw the INR of 2.4 and the card listing warfarin, answered that she was switched to apixaban, and raised no concern, so the extraction can go ahead under the single-drug rule.",
+          "suggestion": "Take \"and today's INR\" out of R03's stem, so the INR is news to the clinic in R04. Or keep it and have R04 say the reply does not mention the INR, with the why for C changed to \"The clinic's reply does not explain the INR, so ask again today.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to treat the pain without an NSAID but does not say what to use. She has had pain on chewing for 2 weeks and is being sent home without the extraction, and regular higher doses of acetaminophen can raise the INR in a patient on warfarin.",
+          "suggestion": "Name it: \"Until then, use acetaminophen, not an NSAID, for the pain, and ask the clinic about the dose.\" Add a cited fact for the acetaminophen and warfarin point if the caution is included."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

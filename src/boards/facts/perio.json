@@ -2389,6 +2389,45 @@
    "errata": [
     "2026-12-30: the abscess precaution, already quoted, is now in the claim."
    ]
+  },
+  {
+   "id": "GE-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Amlodipine can make the gums overgrow: firm, lobed, pink gum that covers part of the crowns, often with some redness from plaque. Cleaning comes first, and the dentist asks the physician about a different drug. The patient keeps taking amlodipine until the prescriber says otherwise.",
+   "conditions": "FDA label (gingival hyperplasia is listed as an uncommon reaction), one case report (a 50-year-old woman; the physician changed the drug and the gums shrank over three months, with surgery for the rest) and MedlinePlus.",
+   "cites": [
+    {
+     "src": "dm-amlodipine",
+     "loc": "6.1",
+     "quote": "pancreatitis, vomiting, gingival hyperplasia"
+    },
+    {
+     "src": "jisp-amlodipine-2009",
+     "loc": "Case report",
+     "quote": "Gingiva was pink in colour with erythematous area and lobulated surface."
+    },
+    {
+     "src": "jisp-amlodipine-2009",
+     "loc": "Case report",
+     "quote": "Patient's physician was consulted regarding drug substitution or withdrawal of the drug."
+    },
+    {
+     "src": "medlineplus-amlodipine",
+     "loc": "How should this medicine be used?",
+     "quote": "Do not stop taking amlodipine without talking to your doctor."
+    }
+   ],
+   "see": [
+    "GE-1"
+   ],
+   "units": [
+    "perio",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "drug-gingival-enlargement",
+   "recorded": "2026-12-30"
   }
  ]
 }
