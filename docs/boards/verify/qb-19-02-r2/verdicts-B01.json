@@ -1,0 +1,63 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says a repeat scan 'still leaves the first scan unread', but the stem says the dentist can read the lower jaw, and C's why line says 'most of the first one'. The two lines don't quite agree.",
+    "suggestion": "Say 'still leaves the upper part of the first scan unread' in the explanation, and match C's why line."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem, explanation and why lines say 'biting edge(s)' for molars and premolars. These teeth have chewing (occlusal) surfaces, and 'edge' suggests incisors. The image description already says 'chewing surfaces'.",
+    "suggestion": "Use 'chewing surface' throughout."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says the opening 'is clearly narrower than the 6 mm canine roots'. The image doesn't clearly show that for both canines. Measured on the file, the opening is about 48 px at its widest. The canine root on the left of the image is roughly 50-54 px across horizontally and about 42-47 px across its short axis (about 65-70 px along its long axis); the one on the right is plainly larger, about 60 by 77 px, though its edge is hard to separate from the bone around it. Using the stem's 6 mm scale on the left root gives an opening of about 5.3-5.8 mm, or more than 6 mm on the short axis. That sits at the 6 mm cyst cutoff, which the cited record (RXD-30) says not to key near, and lets a careful student defend B on size. 'About 6 mm wide' also doesn't say which dimension of an oval root is meant. The key A still holds on the bordered heart shape, vital incisors, lack of symptoms and undisturbed roots.",
+    "suggestion": "Remove the canine scale from the stem and 'clearly narrower than the 6 mm canine roots' from the explanation. Rest the answer on the heart shape, intact white border, vital symptom-free incisors and unspread roots, and add that normal width varies, so size alone doesn't decide. Reword B's why line to match ('This opening is smaller'). If a scale is kept, name one root and one dimension that is clearly larger than the opening."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ }
+]

@@ -13,6 +13,7 @@ const R5 = { on: '2026-12-20', by: 'verify', round: 5 };
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } };
+const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 
 const items = [
   { ...BASE,
@@ -2265,6 +2266,162 @@ const items = [
       'The outline of this root stays smooth. The dark space beside it is the normal gap above the bone.'],
     cue: 'Follow the outline of the root. A scooped-out edge suggests decay; a smooth edge beside a dark gap is usually just the gap.',
     refs: ['RXI-17', 'CDX-10'], unnamed: { 'CDX-10': 'No figure is used. Every source has the dentist look at and gently feel the root before treating.' }, cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
+
+  // ---------- QB-19-02: four questions that need their image, then five in words ----------
+  { ...QB1902, id: 'b-rad-0201', img: 'img-rad-0012', phase: 'dx',
+    stem: "An adult has no symptoms, and the upper central incisors respond normally to cold. This cone beam CT slice was taken to plan an implant farther back. On it, the two canine roots are about 32 mm apart, center to center. Look at the midline just behind the central incisors. What is there, and what comes next?",
+    choices: [
+      'A cyst of the nerve canal: refer for removal and a tissue exam',
+      'An extra unerupted tooth: refer for removal before the implant',
+      'The normal opening of the nerve canal: no treatment is needed',
+      'A solid patch of dense bone: no treatment is needed'],
+    answer: 2,
+    ex: "The small heart-shaped opening with a thin white border is the incisive foramen, where the nerve and vessels to the front of the palate come through. It spans about an eighth of the distance between the canines, or 4 mm, and the teeth around it are undisturbed. A nasopalatine duct cyst starts in the same place and can be heart-shaped too, which makes it tempting. But it is suspected when the opening is wider than about 6 mm, and it tends to push the roots apart. Normal width varies, so 6 mm is a guide and not a firm cutoff.",
+    why: [
+      'A duct cyst starts here too, but it is usually wider than 6 mm and tends to spread the incisor roots. This opening is about 4 mm and the roots are undisturbed.',
+      'An extra tooth would show as a white shape with enamel. This is a dark opening with a white border.',
+      'Correct. A small midline opening behind healthy incisors, with the roots undisturbed, is the incisive foramen.',
+      'Dense bone would show as a solid white patch. This is a dark opening with only a thin white border.'],
+    cue: 'Midline opening behind live incisors: small with undisturbed roots is normal, large with spread roots suggests a cyst.',
+    refs: ['RXI-18', 'RXD-30', 'OCY-19'], cc: 'CC5', fk: 'FK4', cog: 2, diff: 2, concept: 'normal-incisive-foramen', sec: 'rad-landmarks' },
+
+  { ...QB1902, id: 'b-rad-0202', img: 'img-rad-0013', phase: 'plan',
+    stem: "An adult's lower molar with the bright white filling needs root canal treatment. Look inside the tooth. What should the dentist plan for?",
+    choices: [
+      'Deep canal openings: search far down the root',
+      'A hardened pulp chamber: remove the blockage in small steps',
+      'Open root ends: place a plug at each tip before filling',
+      'Ordinary canal openings: search just below the neck of the tooth'],
+    answer: 0,
+    ex: "The dark space inside this molar is tall and wide. It starts below the filling and runs far down the root. It doesn't narrow at the neck, and there is no split where the molar in front has one. The root seems to divide only near its tip, though that is faint here. This shape is taurodontism. The floor of the pulp chamber is low, so the canal openings are deep and hard to see, and good light and magnification help. Most molars divide much higher, like the one in front.",
+    why: [
+      'Correct. The pulp chamber runs far down the root, so its floor and the canal openings are deep.',
+      'A hardened chamber would look gray or white like the rest of the tooth. This one is a tall dark space.',
+      'The dark space is wide in the upper root but narrows before the tips, so this is not a root that is still forming.',
+      'That fits a molar whose roots part close to the crown, like the one in front. This one shows no split that high.'],
+    cue: 'Tall chamber, no narrowing at the neck, late split: the canal openings are deep.',
+    refs: ['RXI-19', 'RXD-31'], cc: 'CC28', fk: 'FK4', cog: 3, diff: 2, concept: 'taurodont-access', sec: 'rad-lesions' },
+
+  { ...QB1902, id: 'b-rad-0205', img: 'img-rad-0022', phase: 'plan',
+    stem: "A child has a cleft through one side of the upper jawbone that has never been grafted. The unerupted canine beside it has about half of its root. The image is shown the usual way, facing the patient. What should the cleft team plan?",
+    choices: [
+      "A graft on the patient's right, before that canine erupts",
+      "A graft on the patient's right, after that canine erupts",
+      "A graft on the patient's left, before that canine erupts",
+      "A graft on the patient's left, after that canine erupts"],
+    answer: 2,
+    ex: "The right side of the image is the patient's left. There the bone has a dark gap, the lateral incisor is missing and the canine waits high beside it, its crown overlapping a premolar. A graft placed while that canine's root is about a quarter to two thirds formed gives it bone to erupt through. Letting the canine come in first is tempting because its position is then known, but a graft placed after it erupts succeeds less often.",
+    why: [
+      "The timing is right, but this swaps the sides. The gap is on the right of the image, which is the patient's left.",
+      "This swaps the sides, and waiting for the canine misses the best time for the graft.",
+      'Correct. The gap and the missing lateral incisor are on the patient\'s left, and the graft should be in place before the canine erupts.',
+      'The side is right, but grafts placed after the canine erupts succeed less often.'],
+    cue: 'Cleft in the bone: graft while the canine is still up there.',
+    refs: ['RXI-22', 'RXD-34'], cc: 'CC12', fk: 'FK4', cog: 3, diff: 2, concept: 'alveolar-cleft-graft', sec: 'rad-pano' },
+
+  { ...QB1902, id: 'b-rad-0206', img: 'img-rad-0024', phase: 'dx',
+    stem: "An adult with no symptoms had a panoramic image before an extraction. This part shows the back of the lower jaw. Find the white marks. Which reading is most likely, and what is the next step?",
+    choices: [
+      'Calcified neck artery: ask the physician to review stroke risk',
+      'Tonsil stones: leave them alone unless they cause trouble',
+      'A cluster of small toothlike pieces: refer for removal',
+      'The hyoid bone: normal, so no follow-up is needed'],
+    answer: 1,
+    ex: "A cluster of small, uneven white lumps lies over the ramus. The tonsil sits just inside the ramus, so on a panoramic image its stones are drawn on top of the bone. They usually cause no symptoms, and then they need no treatment. A calcified neck artery is the finding not to miss, but it shows lower and farther back, beside the neck bones.",
+    why: [
+      'A calcified artery shows as streaks or lumps beside the neck bones, behind and below the jaw angle. These lumps are over the ramus.',
+      'Correct. A cluster of small uneven lumps over the ramus is most likely tonsil stones.',
+      'Toothlike pieces grow inside the bone, usually near the teeth, with a dark rim around the group. This cluster has no dark rim and lies over the back of the ramus.',
+      'The hyoid is one solid shape below the jaw, not a cluster over the ramus.'],
+    cue: 'Over the ramus, think tonsil. Beside the neck bones, think artery.',
+    refs: ['RXI-23', 'RXD-20', 'RXD-19'], cc: 'CC9', fk: 'FK6', cog: 2, diff: 2, concept: 'tonsil-stones', sec: 'rad-pano' },
+
+  { ...QB1902, id: 'b-rad-0207', phase: 'prof',
+    stem: "A dentist takes a cone beam CT scan to plan an implant at tooth 19. The scan runs from the chin to the base of the skull. The dentist has read the lower jaw, and the implant site is suitable. What should happen with the rest of the scan?",
+    choices: [
+      'The dentist looks it over and reports on it if something is abnormal',
+      'An oral radiologist reads it, because a dentist may not',
+      'A chart note says which part was reviewed and which was not',
+      'The dentist or a specialist reads it and reports on it, normal or not'],
+    answer: 3,
+    ex: "Whoever takes the scan is responsible for having all of it interpreted, not only the site of interest. A dentist who can read it all may do so, and one who can't sends it to an oral radiologist. Either way, a report goes in the record. A chart note looks careful, but it doesn't shrink that duty, and a finding in the upper areas could still be missed.",
+    why: [
+      'Reading it is right, but a written report goes with every scan, including a normal one.',
+      'A dentist who is able to read the whole scan may do it. A specialist is for the parts the dentist can\'t or won\'t read.',
+      'A note records the gap but does not close it. The upper areas would still be unread.',
+      'Correct. The whole volume needs to be interpreted, by this dentist or by someone who can, with a written report.'],
+    cue: 'You took the whole scan, so the whole scan gets read.',
+    refs: ['RXS-18'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'cbct-whole-volume', sec: 'rad-cbct' },
+
+  { ...QB1902, id: 'b-rad-0208', phase: 'prof',
+    pbox: { patient: 'Male, 52 years old', cc: '"Just pull it. No x-rays. I\'ll sign whatever you want." (today)', hx: ['Hypertension, controlled with lisinopril', 'No dental images in 9 years', 'No known allergies'], findings: ['Blood pressure 132/78 mm Hg', 'Tooth 30: fractured below the gum, not restorable', 'No swelling or fever'] },
+    stem: "The dentist explains why an image is needed before this extraction and what could go wrong without one. He understands and still says no. What should the dentist do?",
+    choices: [
+      'Remove the tooth after he signs a release of liability',
+      'Remove the tooth and chart that he understood the risks',
+      'Decline to remove it, chart his refusal and offer a referral',
+      'Prescribe an antibiotic and bring the image up again later'],
+    answer: 2,
+    ex: "A patient may refuse an image, but that doesn't oblige the dentist to operate without information the dentist believes is essential. A signed form doesn't release the dentist from the standard of care, so this extraction shouldn't go ahead. The dentist records the refusal and the discussion and can offer another dentist's opinion. A signed release is tempting because it looks like protection.",
+    why: [
+      'A signed form records his choice. It does not release the dentist from the standard of care.',
+      'Understanding the risks makes his refusal informed. Charting that does not make surgery without a needed image acceptable.',
+      'Correct. Respect the refusal, record it, and don\'t do surgery that needs the image. Another dentist can give an opinion.',
+      'He has no swelling or fever, so an antibiotic does not treat the problem. It only delays the decision.'],
+    cue: 'He can refuse the image. You can refuse the surgery.',
+    refs: ['RXS-19', 'ICR-10'], cc: 'CC44', fk: 'FK9', cog: 3, diff: 2, concept: 'refuses-needed-image', sec: 'rad-selection' },
+
+  { ...QB1902, id: 'b-rad-0209', phase: 'dx',
+    stem: "Two clinics read bitewings equally well, for decayed and for sound contacts. Early enamel decay is present at 1 in 20 contacts at clinic A and at 8 in 20 at clinic B. A dentist at each clinic sees the same small enamel shadow. How does clinic B differ?",
+    choices: [
+      'The shadow is more likely to be a false alarm',
+      'The shadow is more likely to be real decay',
+      'Bitewings catch a larger share of the real decay',
+      'Bitewings clear a larger share of the sound contacts'],
+    answer: 1,
+    ex: "Where decay is common, more of the positive readings are true ones, so the same shadow is more likely to be real at clinic B. That is a higher positive predictive value. How often bitewings catch decay (sensitivity) and clear sound contacts (specificity) belongs to the test, and the stem says these are the same. At clinic A the same shadow is more often a false alarm. At either clinic, a shadow in enamel alone doesn't mean a filling is needed.",
+    why: [
+      'This is backward. False alarms make up more of the positive readings where decay is rare, as at clinic A.',
+      'Correct. The more common the decay, the more likely a positive reading is true.',
+      'That is sensitivity. The clinics read equally well, so it does not change.',
+      'That is specificity. The clinics read equally well, so it does not change.'],
+    cue: 'Same test, more disease: trust a positive more.',
+    refs: ['SCR-5', 'SCR-3', 'CDX-3'], cc: 'CC7', fk: 'FK10', cog: 3, diff: 2, concept: 'bitewing-prevalence', sec: 'rad-reading' },
+
+  { ...QB1902, id: 'b-rad-0210', phase: 'dx',
+    stem: "A 40-year-old with cerebral palsy has a toothache and needs one periapical image. A sensor holder keeps the sensor in place, but the head moves each time the image is lined up. The patient's adult sister and a dental assistant are in the room. Neither is pregnant, and both offer to help. Who should steady the patient's head?",
+    choices: [
+      'The assistant, wearing a protective apron',
+      'The assistant, standing out of the direct beam',
+      'The sister, with no apron because the dose is small',
+      'The sister, wearing a protective apron'],
+    answer: 3,
+    ex: "When a holder isn't enough, a relative or friend steadies the patient, wearing a protective apron and keeping out of the direct beam. Staff don't take this role, because they would be exposed again and again with other patients. The assistant seems the safest pick because of the training, but one exposure for a relative is a much smaller risk than a routine for staff.",
+    why: [
+      'An apron lowers the dose, but staff should not be the ones to hold patients. A willing relative is here.',
+      'Standing out of the beam helps, but scatter still reaches the assistant, visit after visit.',
+      'The dose is small, but the helper gets no benefit from it, so the helper wears an apron.',
+      'Correct. A willing relative, protected by an apron, steadies the head for this one exposure.'],
+    cue: 'A relative steadies, with an apron. Staff step back.',
+    refs: ['RXS-20'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 1, concept: 'steadying-a-patient', sec: 'rad-safety' },
+
+  { ...QB1902, id: 'b-rad-0211', phase: 'plan',
+    pbox: { patient: 'Female, 19 years old', cc: '"There is a dark line on my back tooth." (2 months)', hx: ['No medical conditions', 'Two teas a day', 'No fillings; last visit 8 months ago'], findings: ['Tooth 30, after cleaning and drying: brown groove, hard, no break in the enamel, no gray shadow beneath', 'Bitewings: no shadow in tooth 30', 'Laser fluorescence, tooth 30: above the maker\'s cutoff for decay in dentin'] },
+    stem: "What should the dentist do about tooth 30, and why?",
+    choices: [
+      'Fill it, because the laser finds decay that the eye can\'t see',
+      'Fill it, because a dark groove means decay has reached dentin',
+      'Don\'t fill it, because stain can raise the laser reading',
+      'Don\'t fill it, because clear bitewings make groove decay unlikely'],
+    answer: 2,
+    ex: "Stain raises a laser fluorescence reading, and cleaning often leaves the stain in the groove. The groove is hard with no break in the enamel, so the high number is likely a false alarm. Watch the groove and check it again at recall. If the dentist thinks early decay is likely, a sealant is reasonable while the surface is unbroken. A filling isn't. The clear bitewings fit this plan, but they are weak at showing early decay in a groove, so they can't rule it out by themselves.",
+    why: [
+      'The laser adds to the exam and doesn\'t replace it. Stain can push the reading up with no decay there.',
+      'Color alone doesn\'t show depth. This groove is hard and unbroken, which argues against decay in dentin.',
+      'Correct. The brown groove can explain the high reading, and the exam shows no sign of decay that needs a filling.',
+      'The choice is right but the reason isn\'t. Bitewings are much better between teeth than in grooves.'],
+    cue: 'High laser number on a brown, hard groove: suspect the stain first.',
+    refs: ['RXQ-34', 'CDX-3', 'CDX-1', 'NRT-3'], unnamed: { 'NRT-3': 'The sealant is only an aside in the explanation, and the ADA 2016 and 2018 guidelines both recommend it' }, cc: 'CC7', fk: 'FK3', cog: 3, diff: 2, concept: 'laser-false-alarm', sec: 'rad-reading' },
 ];
 
 const cases = [

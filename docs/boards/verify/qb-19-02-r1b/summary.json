@@ -1,0 +1,211 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The erupted central incisor at the edge of the gap is tilted into it and looks a little like a canine, while the real canine sits high beside the gap and overlaps a premolar crown. 'The canine beside it' could be matched to the wrong tooth. The side and the key don't change.",
+          "suggestion": "Say 'The unerupted canine beside it has about half of its root.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says the gap is 'on the left' with no owner, right after an explanation that turns on image right versus patient left.",
+          "suggestion": "Write 'on the patient's left'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0211",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation offers only watching the groove. A student may ask about a sealant, which is also a reasonable nonrestorative choice for a stained, unbroken groove. No option depends on it.",
+          "suggestion": "Optional: add that a sealant is another choice if her decay risk is high."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The tall, wide dark chamber is easy to see, also at phone size, but the split near the tip is only faintly visible in this low-contrast crop. The explanation and the why line for A state it as plainly seen.",
+          "suggestion": "Lead with the tall chamber and the missing high split, and say the root 'seems to divide only near its tip'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are exact opposites, so a test-wise student can guess that the key is one of the two. A and B still test a real confusion (sensitivity and specificity).",
+          "suggestion": "Acceptable as it is; if edited, replace C with an option on negative predictive value going the wrong way."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0201",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Size is what separates A from B: a nasopalatine duct cyst can also be in the midline, heart-shaped, bordered, symptom-free and beside vital incisors. The slice has no scale and the stem gives no size, although the image's printed limits say to give it (about 4 mm) in words. A student can defend B as a small, early cyst.",
+          "suggestion": "Give the size in the stem, for example 'The dark opening there is about 4 mm wide.' If the size can't be sourced for this patient (RXI-18 says it isn't given), add another separating fact instead, such as no change from an older scan."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'It is no wider than a nearby root' doesn't hold for the roots a student will compare. On the file the opening is about 48 px wide; the central incisor roots are about 30 and 39 px. Only the canine root (about 70 px) is wider. RXI-18's condition ('no wider than a central incisor root') has the same error.",
+          "suggestion": "Drop the root comparison and use the stated size, or say 'narrower than the canine root'. Correct the condition in RXI-18 too."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0206",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for B rejects toothlike pieces because 'These are faint, uneven spots.' In the image the cluster is the brightest thing in the view (its peak gray level is the maximum of the whole crop) and it is made of small, rounded, crowded pieces. There is no enamel in the crop to compare it with. The reason given contradicts what the student sees and makes B look better, not worse.",
+          "suggestion": "Remove 'faint' and the enamel comparison. For example: 'An odontoma sits inside the bone, usually near the teeth, with a dark rim around the group. These spots have no rim and are only projected over the ramus.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The image is blurry and has no CT to confirm it, and its limits say to ask for the most likely reading. The stem asks which 'fit best'.",
+          "suggestion": "Write 'Which reading is most likely, and what is the next step?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The head moves during every attempt' can be read as several exposures already made.",
+          "suggestion": "Write 'the head moves each time the assistant lines up the image'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Only option A mentions staying out of the direct beam, so the why lines could suggest that the sister needn't.",
+          "suggestion": "Add to the explanation that the helper also stays out of the direct beam and shouldn't be pregnant."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0204",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The brightest, widest white areas in the image are the strips between the teeth, which are overlaps. A student could read them as thick enamel and pick B or C, and 'only a thin line around each crown' doesn't explain them.",
+          "suggestion": "Add: 'The brighter strips between the teeth are only overlap of neighboring crowns.' In the stem, 'Look at the biting edge of each crown' would point to the clearest place."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

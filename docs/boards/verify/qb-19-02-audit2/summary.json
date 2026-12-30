@@ -1,0 +1,153 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says the clinics read 'with the same accuracy', and the explanation takes that to mean equal sensitivity and equal specificity. In statistics, accuracy is its own measure (all correct readings over all readings) and depends on prevalence, so the stem doesn't strictly say what B and D need.",
+          "suggestion": "Say it directly in plain words, for example 'Two clinics use the same equipment and read bitewings equally well, for both decayed and sound contacts.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0206",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The image also has a separate small white spot near the left edge, level with the cluster. 'Find the white marks' could send a student there, and the explanation doesn't mention it.",
+          "suggestion": "Change the stem to 'Find the cluster of white marks over the bone' only if that isn't felt to help too much; otherwise 'Find the largest group of white marks.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (solid dense bone) and D (an extra tooth) are both white findings, so one look at the dark opening removes both and leaves A against B. The normal cold response in the stem isn't used by any choice.",
+          "suggestion": "Replace C with a dark finding the stem rules out, for example 'Bone loss from a dead central incisor: plan root canal treatment', with a why line that points to the normal cold response and the opening lying behind the roots, not around one."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The key is a normal anatomic opening, but the item is tagged FK4 (developmental conditions), which fits the cyst distractor better than the answer.",
+          "suggestion": "Consider FK1 (normal structure and function)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and B are the same action (extract with paperwork), so a test-wise student can drop both, and C is weak because the case says no swelling or fever. That leaves D.",
+          "suggestion": "Make C more tempting, for example 'Take the image anyway, because it is needed for safe care', with a why line saying a competent adult may refuse it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0207",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only choice in which the rest of the scan is definitely read. A reads it only if there are symptoms, C records that it wasn't read, and D does nothing. A student who knows nothing about cone beam rules would pick B as the one responsible action, so the item doesn't test who may read the scan or that a report is required.",
+          "suggestion": "Give at least two wrong choices that also have the scan read. For example, replace D with 'An oral radiologist has to read it, because a dentist may not' (why: the dentist may read it if able, and sends it on if not) and A with 'The dentist looks it over and writes a report only if something is abnormal' (why: a report goes with the scan either way). Keep C, and update the why lines and the explanation to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "The key's action is only 'Don't fill it'. A brown groove in a clean, dried tooth could be scored as an early noncavitated lesion by some examiners, and for a 19-year-old many dentists would also consider a sealant now. Filling is still wrong either way, so the key holds; the explanation mentions the sealant only for later.",
+    "suggestion": "In the explanation, add that a sealant is also reasonable now if the dentist judges the groove to be at risk, and that a filling isn't."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says the dentist 'isn't trained to read the areas above it', which points straight to the option that sends the scan to a specialist.",
+    "suggestion": "Optional: say 'has never read scans of the areas above it' so the duty has to be inferred."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The second quote stops mid-phrase ('the whole exposed'), and neither printed quote states the referral to a specialist that the key rests on. The claim itself is correct and matches the AAOMR statement.",
+    "suggestion": "Complete the quote and add the statement's referral sentence to RXS-18."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "C and D differ only in whether the thin line is whiter than dentin, and that contrast is weak on this image. On the molars the line is about 1 to 2 pixels thick and only slightly brighter than the dentin under it (gray value about 154 against 144 on the lower last molar, about 140 against 118 to 127 on the next one). On several cusps, gray tissue lies outside the line, so the actual biting edge looks as gray as dentin. At phone width a careful student can defend D ('too little formed, and it stayed soft'). The explanation and the whys overstate it: 'clearly whiter', 'much whiter than dentin', 'stand out white'. The source's diagnosis does support the key.",
+    "suggestion": "Make the finding readable: add an enlarged, contrast-adjusted inset or an arrow at a cusp where the line is bright, or give the hardness in the stem ('the thin enamel is hard to an explorer') and ask for the type. Then change 'much whiter' to 'whiter' and say that the gray areas beyond the line are parts of the uneven cusps seen side-on."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Biting edge' is an incisor term; these are back teeth with chewing surfaces.",
+    "suggestion": "Say 'the chewing surface of each crown'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation uses the heart shape as part of the description but doesn't warn that a nasopalatine duct cyst can also look heart-shaped (its own OCY-19 says so), and the 6 mm figure was described for intraoral films, with wide normal variation.",
+    "suggestion": "Add a short line: 'Shape doesn't decide it, since a cyst can look heart-shaped too; size, borders and the roots do.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A bright horizontal band lies just above the cluster and a small separate white spot lies in front of it; a student may wonder which one is meant.",
+    "suggestion": "Optional: say 'the group of white lumps near the back of the lower ramus', or mention the band in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Students who know that the ADA no longer advises aprons for patients may pick A. The explanation doesn't say that this change covers the patient, not the helper, although the fact record does.",
+    "suggestion": "Add: 'The ADA dropped routine aprons for patients, not for a person who stays in the room to help.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option that adds a tool ('with magnification'), so it is slightly more complete than the others.",
+    "suggestion": "Drop 'with magnification' from the option and leave it in the explanation."
+   }
+  ]
+ }
+]

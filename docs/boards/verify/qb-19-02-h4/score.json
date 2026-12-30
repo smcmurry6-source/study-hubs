@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0201",
+  "key": "C",
+  "sure": [
+   49,
+   51
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "No symptoms, vital incisors and an incidental midline finding fit a normal incisive foramen, but the 6 mm canine root given as a scale means size decides it, so a nasopalatine duct cyst stays close behind.",
+   "No symptoms, vital incisors and an incidental finding at the midline behind the centrals point to the incisive foramen, and the 6 mm root width reads as a scale for judging whether it is normal size or enlarged into a cyst, which keeps the cyst close behind."
+  ]
+ },
+ {
+  "id": "b-rad-0206",
+  "key": "B",
+  "sure": [
+   58,
+   65
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "A group of several white marks over the back of the lower jaw in a person with no symptoms fits tonsil stones over the ramus, while a calcified carotid would usually sit below and behind the jaw angle.",
+   "A 'group of white marks' at the back of the lower jaw in an adult with no symptoms fits a cluster of small tonsil stones over the ramus better than a neck artery calcification, which would sit below and behind the jaw angle."
+  ]
+ }
+]

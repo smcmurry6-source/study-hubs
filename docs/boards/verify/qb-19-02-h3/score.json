@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-rad-0201",
+  "key": "C",
+  "sure": [
+   87,
+   84
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "No symptoms, vital incisors, a midline spot just behind the central incisors and a width of about 4 mm (under the 6 mm cutoff) all describe a normal incisive foramen.",
+   "No symptoms, vital central incisors, a midline spot just behind them and a width of only about 4 mm (under the usual 6 mm cutoff) all describe a normal incisive foramen."
+  ]
+ },
+ {
+  "id": "b-rad-0204",
+  "key": "B",
+  "sure": [
+   38,
+   34
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Being told to compare the biting edge with the tooth beneath, and that the bright bands are only overlap, hints that the enamel is no brighter than dentin, though a thin hard layer would fit the same words.",
+   "Being told to compare the biting edge with the tooth beneath, and that the bright bands are only overlap, suggests enamel of full thickness that is no brighter than dentin, though a thin bright layer is also possible."
+  ]
+ },
+ {
+  "id": "b-rad-0205",
+  "key": "C",
+  "sure": [
+   55,
+   54
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A canine with about half its root formed is the classic time to graft before it erupts; the side is not given in words, so I leaned left because left clefts are more common.",
+   "An unerupted canine with about half its root is the classic time for a graft before eruption; the side is not given in the words, so I leaned left only because left clefts are more common."
+  ]
+ },
+ {
+  "id": "b-rad-0206",
+  "key": "B",
+  "sure": [
+   74,
+   73
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "White marks lying over the bone at the back of the lower jaw in an adult with no symptoms suggest tonsil stones projected over the ramus, while a neck artery or the hyoid would sit off the bone.",
+   "Several white marks lying over the bone at the back of the lower jaw in a person with no symptoms fits tonsil stones projected over the ramus, while neck artery calcification would sit behind and below the jaw."
+  ]
+ }
+]

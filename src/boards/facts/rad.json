@@ -2356,8 +2356,8 @@
   {
    "id": "RXD-20",
    "topic": "Soft tissue calcifications",
-   "claim": "Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities. Submandibular gland stones appear near the mandibular body or in front of the angle.",
-   "conditions": "Positions on a panoramic image vary with head position.",
+   "claim": "Tonsil stones usually appear over the ramus, most often as clusters of small irregular opacities, and they usually cause no symptoms. Submandibular gland stones appear near the mandibular body or in front of the angle.",
+   "conditions": "Positions on a panoramic image vary with head position. Without symptoms they need no treatment (standard teaching).",
    "risk": "medium",
    "cites": [
     {
@@ -2374,6 +2374,11 @@
      "src": "soft-calc-pano-2023",
      "loc": "Table 1",
      "quote": "above or below the mandibular body, as well as mesial to the mandibular angle"
+    },
+    {
+     "src": "soft-calc-pano-2023",
+     "loc": "Discussion",
+     "quote": "Although tonsilloliths are usually asymptomatic"
     }
    ],
    "units": [
@@ -2627,6 +2632,363 @@
    "units": [
     "rad",
     "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-18",
+   "topic": "img-rad-0012",
+   "claim": "This axial slice shows a normal incisive foramen with a heart shape, in the midline behind the upper central incisors.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The source gives no size. By our estimate the opening is about 4 mm wide if the canine roots are about 32 mm apart, center to center. Give that distance as a scale, not the opening's size (that gives the answer away), and don't compare it with a single root.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0012-foramen-2026",
+     "loc": "Figure 1",
+     "quote": "Incisive foramen shapes."
+    },
+    {
+     "src": "radi-0012-foramen-2026",
+     "loc": "Figure 1",
+     "quote": "(C) Heart shape."
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-19",
+   "topic": "img-rad-0013",
+   "claim": "This image shows a severely taurodont lower left second molar, the one with the bright filling: its pulp chamber runs far down and the root divides near the tip.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. Don't ask for the degree, and don't call the first molar sound.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0013-tauro-2023",
+     "loc": "Figure 4",
+     "quote": "hypertaurodontic teeth, with corresponding outlines shown below"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-22",
+   "topic": "img-rad-0022",
+   "claim": "This child's panoramic image shows a gap in the bone of the upper left front jaw, no upper left lateral incisor, and an unerupted canine beside the gap.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. The left cleft is read from the image and from Figure 1, which shows a repaired left cleft. Give the canine's root length in words.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0022-cleft-2018",
+     "loc": "Figure 2",
+     "quote": "Panoramic radiograph showing agenesis of the left lateral incisor"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-23",
+   "topic": "img-rad-0024",
+   "claim": "This image shows tonsil stones as a cluster of small white spots over the ramus.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. No CT confirms it, so ask for the most likely reading.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0024-tonsil-2022",
+     "loc": "Figure 3",
+     "quote": "tonsillar region ( B )"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-30",
+   "topic": "Normal landmarks",
+   "claim": "The incisive foramen opens in the midline of the palate just behind the upper central incisors. A duct cyst is traditionally suspected when it is wider than 6 mm, though normal width varies a lot.",
+   "conditions": "Don't key a size near 6 mm. A small, bordered opening with vital incisors and no symptoms needs no treatment (standard teaching).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0012-foramen-2026",
+     "loc": "Introduction",
+     "quote": "opens at the incisive foramen located near the maxillary central incisors on the palatal side"
+    },
+    {
+     "src": "npd-canal-2024",
+     "loc": "Introduction",
+     "quote": "should be suspected when the incisive foramen is wider than 6 mm on intraoral radiography"
+    },
+    {
+     "src": "npd-canal-2024",
+     "loc": "Introduction",
+     "quote": "high variability of the incisive foramen width in normal nasopalatine canals"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "anat"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-31",
+   "topic": "Developmental tooth shape",
+   "claim": "A taurodont tooth has a tall pulp chamber whose floor sits far down the root, and no narrowing at the neck. In root canal treatment the canal openings lie deep, so search for them with magnification and good light.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tauro-review-2008",
+     "loc": "Abstract",
+     "quote": "An enlarged pulp chamber, apical displacement of the pulpal floor, and no constriction at the level of the cementoenamel junction are the characteristic features."
+    },
+    {
+     "src": "tauro-endo-2025",
+     "loc": "Abstract",
+     "quote": "deeply located orifices, and complex root canal system"
+    },
+    {
+     "src": "tauro-endo-2025",
+     "loc": "Discussion",
+     "quote": "Utilizing magnification lights and doing a thorough examination of the pulp chamber floor"
+    }
+   ],
+   "units": [
+    "rad",
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-32",
+   "topic": "Hereditary dentin disorders",
+   "claim": "In dentinogenesis imperfecta the crowns can look rounded with narrow necks, and the pulp chambers and canals are often partly or fully closed. If such a tooth develops an abscess, root canal treatment is difficult and sometimes impossible.",
+   "conditions": "The picture varies between teeth and patients. Dentin dysplasia can look similar.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Clinical description",
+     "quote": "Crowns may appear bulbous with marked cervical constriction."
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Clinical description",
+     "quote": "or, more often, be partially or totally obliterated"
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Management",
+     "quote": "Obliteration of the pulp chambers and root canals in teeth that develop abscesses makes endodontic therapy difficult if not impossible."
+    }
+   ],
+   "units": [
+    "rad",
+    "endo",
+    "opath",
+    "peds",
+    "pros"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-33",
+   "topic": "Hereditary enamel disorders",
+   "claim": "Amelogenesis imperfecta affects all the teeth in one of two broad ways: too little enamel (hypoplastic), or enamel that is poorly mineralized. The contrast between enamel and dentin on an intraoral radiograph shows whether mineral is lacking.",
+   "conditions": "Mixed forms exist. In the hypoplastic form the thin enamel stays whiter than dentin; in a poorly mineralized form the two look alike (standard teaching, supported by the contrast quote).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "amelogenesis-imperfecta-2007",
+     "loc": "Abstract",
+     "quote": "The enamel may be hypoplastic, hypomineralised or both"
+    },
+    {
+     "src": "amelogenesis-imperfecta-2007",
+     "loc": "Diagnosis",
+     "quote": "Intra-oral radiographs will reveal the relative contrast between enamel and dentine in cases where mineralisation may have been affected."
+    },
+    {
+     "src": "amelogenesis-imperfecta-2007",
+     "loc": "Clinical description",
+     "quote": "or the enamel may be of normal thickness but poorly mineralised"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oper",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-34",
+   "topic": "Alveolar cleft",
+   "claim": "A bone graft for a cleft through the upper alveolus is usually placed at about 8 to 11 years, before the canine erupts, when its root is about a quarter to two thirds formed. Grafting after the canine erupts succeeds less often.",
+   "conditions": "Some centers graft earlier, before the lateral incisor erupts. Grafting in infancy was mostly abandoned because it disturbed growth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "alveolar-graft-2009",
+     "loc": "Timing",
+     "quote": "between the eighth and eleventh years when the root of the permanent canine has been formed about a quarter to two thirds its length"
+    },
+    {
+     "src": "alveolar-graft-2009",
+     "loc": "Late secondary bone grafting",
+     "quote": "Bone grafting has a lower success rate when performed after canine eruption compared to before the eruption."
+    },
+    {
+     "src": "alveolar-graft-2025",
+     "loc": "Introduction",
+     "quote": "ideally before the eruption of the permanent canines, and represents the current standard"
+    }
+   ],
+   "units": [
+    "rad",
+    "anat",
+    "ortho",
+    "oms",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-34",
+   "topic": "Laser caries detection",
+   "claim": "Stain, deep grooves and debris raise a laser fluorescence reading and cause false alarms. A stained groove can read higher than a clean one of the same depth, and cleaning may not remove the stain.",
+   "conditions": "",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "laser-stain-2010",
+     "loc": "Discussion",
+     "quote": "The median DIAGNOdent score in a stained fissure can be 5 to 7 units higher"
+    },
+    {
+     "src": "laser-stain-2010",
+     "loc": "Discussion",
+     "quote": "Stains in fissures are unlikely to be removed by pumice or a rubber cup before DIAGNOdent assessment."
+    },
+    {
+     "src": "laser-stain-2010",
+     "loc": "Discussion",
+     "quote": "thereby increasing the rate of false-positives in caries assessment"
+    }
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-18",
+   "topic": "Cone beam CT",
+   "claim": "Whoever obtains a cone beam CT scan is responsible for interpreting it, which means the whole volume and not only the site of interest. A dentist who can't or won't review all of it sends it to a specialist, and a report goes in the record.",
+   "conditions": "AAOMR 2008 opinion statement. It says it doesn't set a legal standard of care.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
+     "quote": "It is the responsibility of the practitioner obtaining the CBCT images to interpret the findings of the examination"
+    },
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
+     "quote": "an imaging report must accompany a CBCT scan"
+    },
+    {
+     "src": "aaomr-cbct-2008",
+     "loc": "Practitioner responsibilities",
+     "quote": "Qualified specialist OMFRs may be able to assist diagnostically when practitioners are unwilling to accept the responsibility to review the whole exposed tissue volume"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-19",
+   "topic": "Refusing radiographs",
+   "claim": "When a patient refuses a radiograph the dentist believes is essential, the dentist explains the risks and records the refusal. The ADA uses this as its example of when to consider sending the patient to another dentist.",
+   "conditions": "Whether to keep the patient is the dentist's choice. ICR-10 covers why a signed form doesn't release the dentist.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-informed-refusal",
+     "loc": "Informed Consent/Refusal",
+     "quote": "carefully document the refusal and inform the patient of the potential health issues involved"
+    },
+    {
+     "src": "ada-informed-refusal",
+     "loc": "Informed Consent/Refusal",
+     "quote": "the patient who refuses a radiograph you believe essential to proper diagnosis and treatment"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-20",
+   "topic": "Holding a patient",
+   "claim": "Dental staff don't hold a sensor in a patient's mouth. If a patient must be steadied during the exposure, a relative or friend does it and wears a protective apron, with protective gloves if holding the sensor.",
+   "conditions": "EPA Federal Guidance Report 14 (2014). The apron is for the helper: the ADA no longer advises shielding the patient (RXS-6).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Dental procedures",
+     "quote": "Dental personnel should not hold image receptors in patients"
+    },
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Dental procedures",
+     "quote": "If a patient has to be restrained during exposure, a relative or friend of the patient should do so."
+    },
+    {
+     "src": "epa-fgr14-2014",
+     "loc": "Dental procedures",
+     "quote": "This individual should be provided with a radiation protective apron"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof",
+    "peds"
    ],
    "status": "verified",
    "recorded": "2026-12-30"

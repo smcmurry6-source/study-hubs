@@ -1,0 +1,69 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0209",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C are exact opposites, and the stem's 'read bitewings equally well, for decayed and for sound contacts' rules out B and D, so a careful reader is left with a two-way choice. That choice still tests the concept (which way positive predictive value moves with prevalence).",
+          "suggestion": "Optional: leave as is, or replace A with a claim about negative readings, such as 'A clear bitewing is more reliable', which is also false at clinic B because negative predictive value falls."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's last sentence (an enamel-only shadow doesn't mean a filling is needed) is correct, but none of the printed facts states it; CDX-3 only warns of overtreatment from false positives at low prevalence.",
+          "suggestion": "Cite a fact on non-restorative care of enamel-only proximal lesions, or drop the sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B and D differ only in whether a normal scan also gets a report, but the memory cue covers only reading the whole scan, so it doesn't help a student who picked D.",
+          "suggestion": "Extend the cue: 'You took the whole scan, so the whole scan gets read and reported.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation states the duty flatly. The cited source is a 2008 AAOMR opinion statement that says it doesn't set a legal standard of care, and neither printed quote directly states that the person who takes the scan is responsible for the whole volume; the second only implies it.",
+          "suggestion": "Attribute it ('AAOMR guidance says whoever takes the scan...') and add the source's direct sentence on responsibility for the whole volume to RXS-18."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A chin-to-skull-base field is larger than a single implant site at tooth 19 normally needs, and the explanation passes over that, so it could look like routine practice.",
+          "suggestion": "Optional: add 'A smaller field would usually be enough for one implant site.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

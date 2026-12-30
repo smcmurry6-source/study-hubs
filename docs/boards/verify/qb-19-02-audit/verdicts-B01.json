@@ -1,0 +1,121 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only hedged choice ('can raise'); A, B and D make flat claims ('rule out', 'means', 'can't see'). Once the exam findings settle 'don't fill', the absolute 'rule out' in A steers a test-wise student to C. The bitewing limit still has to be known to reject A with confidence.",
+    "suggestion": "Soften A, for example 'Don't fill it, because clear bitewings make groove decay unlikely', and check that A's why line still says bitewings are weak for early groove decay."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The memory cue says 'no waist', but the explanation never says what the waist is (the usual narrowing at the neck, which RXD-31 lists as absent in this shape).",
+    "suggestion": "Add to the explanation: 'and it doesn't narrow at the neck', or change the cue to 'no narrowing at the neck'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Find the group of white marks' tells the reader it is a group, which rules out C (the hyoid is 'one solid shape' by its own why line) before the image is read.",
+    "suggestion": "Point by place instead: 'Look at the bright white area just above the jaw angle.' That also separates it from the broad pale band higher on the ramus."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "CC9 seems a loose fit: the task is reading an incidental finding and deciding whether it needs follow-up. The batch doesn't define the codes, so this is from memory of the published list.",
+    "suggestion": "Check whether CC5 (normal range versus significant deviation) or CC7 (interpret diagnostic results) fits better."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue ('small and bordered is normal') and A's why line use the white border as a sign of normal, but a nasopalatine duct cyst is also well defined and corticated (OCY-19 quote). Size and root position separate the two here, not the border.",
+    "suggestion": "Cue: 'Midline opening behind live incisors: small with roots in line is normal, large with spread roots suggests a cyst.' In A's why line, lead with 'A small opening in the midline, with the roots undisturbed'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 6 mm figure is given with no caution, though RXD-30 says normal width varies a lot. A student could take it as a firm cutoff.",
+    "suggestion": "Add a few words: 'Normal width varies, so 6 mm is a guide, not a firm cutoff.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The keyed finding is normal anatomy, so CC4 (abnormality and prognosis) and FK4 (developmental conditions) look off. The batch doesn't define the codes, so this is from memory of the published list.",
+    "suggestion": "Consider CC5 (recognize the normal range) and FK1 (normal structure)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D bundles three good actions (decline, chart, refer), and it is the only choice that mentions the record or another dentist. It reads as the most careful answer. B stays tempting because the patient offers to sign, so the item still works.",
+    "suggestion": "Put charting in another choice too, for example A: 'Remove the tooth and chart that he understood the risks'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem announces the answer. It says the dentist 'isn't trained to read the areas above', and B is the only choice in which anyone reads them; A, C and D all leave them unread. Common sense gives B without knowing the rule being tested, that whoever takes the scan answers for the whole volume.",
+    "suggestion": "Take the training gap out of the stem and test the duty. For example: 'The scan runs from the chin to the base of the skull. The dentist has read the lower jaw and the implant site is suitable. What does the dentist still owe for the rest of the scan?' Choices: 'Nothing more, because the scan was ordered for the implant site' / 'A full reading, by the dentist or a specialist, with a report' / 'A reading only if the patient has symptoms there' / 'A chart note that only the implant site was reviewed'. Rewrite the why lines to match and keep the lengths even."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The real contest is C (sister, apron) against B (assistant, apron), and the stem settles it: only the sister is cleared as 'an adult ... who isn't pregnant and offers to help', while nothing is said about the assistant. A student who doesn't know the staff rule can pick the sister because the stem vouches for her.",
+    "suggestion": "Give both the same clearance: 'The patient's adult sister and a dental assistant are in the room. Neither is pregnant, and both offer to help.' Then only the rule about staff decides it. B's why line ('A willing relative is here') still holds."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's 'unerupted canine beside it' is echoed by 'before that canine erupts' in B and D, which hints at the timing half. The root stage is needed to decide, and the side still has to be read from the image.",
+    "suggestion": "Name the canine in the late choices too, for example 'after that canine erupts' in A and C in place of 'after jaw growth ends', and adjust the explanation's line about waiting for growth."
+   }
+  ]
+ }
+]
