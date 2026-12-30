@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-opath-0277",
+  "key": "C",
+  "sure": [
+   64,
+   61
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A soft, painless lower-lip bump present for two years in an older outdoor worker suggests a venous lake or other vascular lesion, and pressing on it before cutting fits that, while softness argues against cancer.",
+   "A soft, painless lower lip bump present for two years in an older outdoor worker, with a request to cut it today, suggests a venous lake or other vascular lesion that should be pressed and imaged before anyone cuts it."
+  ]
+ },
+ {
+  "id": "b-opath-0278",
+  "key": "B",
+  "sure": [
+   63,
+   62
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "The pizza and toothpaste look like decoys, and 'look at the whole palate' with normal teeth in a 58-year-old with diabetes hints at a one-sided pattern stopping at the midline, which is shingles.",
+   "The pizza and the new toothpaste read like planted distractors, and 'look at the whole palate' with normal teeth and a two-day onset hints at one-sided lesions that stop at the midline, as in shingles."
+  ]
+ },
+ {
+  "id": "b-opath-0279",
+  "key": "C",
+  "sure": [
+   70,
+   72
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "A symptom-free teenager with an incidental finding under vital lower back teeth and no expansion fits a simple bone cyst, which is opened and explored, and 'any lining' hints at an empty cavity.",
+   "A symptom-free teenager with vital teeth, no expansion and an incidental finding under the back teeth fits a simple bone cyst, which is opened and explored, and 'send any lining' also covers a keratocyst."
+  ]
+ }
+]
