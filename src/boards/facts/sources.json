@@ -9721,5 +9721,134 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9260292&rettype=xml",
     "kind": "xml",
     "date": "2022"
+  },
+  "ada-oral-piercing": {
+    "title": "Oral Piercing/Jewelry (Oral Health Topics)",
+    "org": "ADA",
+    "citation": "American Dental Association. Oral Health Topics: Oral Piercing/Jewelry.",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/oral-piercing-jewelry",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
+  },
+  "covello-piercing-2020": {
+    "title": "Piercing and Oral Health: A Study on the Knowledge of Risks and Complications",
+    "org": "International Journal of Environmental Research and Public Health",
+    "citation": "Covello F, Salerno C, Giovannini V, et al. Int J Environ Res Public Health. 2020;17(2):613. doi:10.3390/ijerph17020613",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7013412/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7013412&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "medlineplus-fanconi-anemia": {
+    "title": "Fanconi anemia",
+    "org": "MedlinePlus Genetics, US National Library of Medicine",
+    "citation": "MedlinePlus Genetics. Fanconi anemia.",
+    "url": "https://medlineplus.gov/genetics/condition/fanconi-anemia/",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
+  },
+  "crid-fanconi-oscc-2021": {
+    "title": "Oral Squamous Cell Carcinoma in a Patient with Fanconi Anemia",
+    "org": "Case Reports in Dentistry",
+    "citation": "Huuhka M, Turunen A. Case Rep Dent. 2021;2021:5571649. doi:10.1155/2021/5571649",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8245229/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8245229&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "earo-fanconi-hnscc-2025": {
+    "title": "Fanconi anemia patients with head and neck squamous cell carcinoma - a multi-center study",
+    "org": "European Archives of Oto-Rhino-Laryngology",
+    "citation": "Yosefof E, et al. Eur Arch Otorhinolaryngol. 2025;282(9). PMC12423260",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12423260/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12423260&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-cowden": {
+    "title": "Cowden syndrome",
+    "org": "MedlinePlus Genetics, US National Library of Medicine",
+    "citation": "MedlinePlus Genetics. Cowden syndrome.",
+    "url": "https://medlineplus.gov/genetics/condition/cowden-syndrome/",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
+  },
+  "crid-cowden-oral-2026": {
+    "title": "Oral Manifestations of Cowden Syndrome in a Young Patient: A Case Report With Clinical, Histological, and Genetic Findings",
+    "org": "Case Reports in Dentistry",
+    "citation": "Podda GM, et al. Case Rep Dent. 2026;2026:7101797. doi:10.1155/crid/7101797",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677132/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13677132&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cdc-sti-2021": {
+    "title": "Sexually Transmitted Infections Treatment Guidelines, 2021",
+    "org": "CDC, MMWR Recommendations and Reports",
+    "citation": "Workowski KA, Bachmann LH, Chan PA, et al. MMWR Recomm Rep. 2021;70(4):1-187. doi:10.15585/mmwr.rr7004a1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8344968/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8344968&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "jmcr-lip-syphilis-2020": {
+    "title": "Sonographic appearance of syphilitic induration mimicking squamous cell carcinoma in the lower lip: a case report",
+    "org": "Journal of Medical Case Reports",
+    "citation": "Asai S, Kaneko A, Matsuda T, et al. J Med Case Rep. 2020;14:211. doi:10.1186/s13256-020-02547-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7641852/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7641852&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "jced-oral-kaposi-2022": {
+    "title": "Oral Kaposi Sarcoma in two patients living with HIV despite sustained viral suppression: New clues",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Messeca C, Balanger M, Geoffroy F, et al. J Clin Exp Dent. 2022. doi:10.4317/jced.59610",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9094728/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9094728&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "nci-pdq-kaposi": {
+    "title": "Kaposi Sarcoma Treatment (PDQ), Health Professional Version",
+    "org": "National Cancer Institute",
+    "citation": "PDQ Adult Treatment Editorial Board. Kaposi Sarcoma Treatment (PDQ), Health Professional Version.",
+    "url": "https://www.cancer.gov/types/soft-tissue-sarcoma/hp/kaposi-treatment-pdq",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
+  },
+  "medicine-antimalarial-pigment-2022": {
+    "title": "Oral pigmentation as an adverse effect of chloroquine and hydroxychloroquine use: A scoping review",
+    "org": "Medicine (Baltimore)",
+    "citation": "Medicine (Baltimore). 2022. PMC10684193",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10684193/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10684193&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "medlineplus-methotrexate": {
+    "title": "Methotrexate",
+    "org": "MedlinePlus Drug Information, National Library of Medicine",
+    "citation": "MedlinePlus Drug Information: Methotrexate.",
+    "url": "https://medlineplus.gov/druginfo/meds/a682019.html",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
+  },
+  "medlineplus-lisinopril": {
+    "title": "Lisinopril",
+    "org": "MedlinePlus Drug Information, National Library of Medicine",
+    "citation": "MedlinePlus Drug Information: Lisinopril.",
+    "url": "https://medlineplus.gov/druginfo/meds/a692051.html",
+    "kind": "html",
+    "date": "accessed 2026-12-30"
+  },
+  "ijms-oral-cgvhd-2024": {
+    "title": "Oral Chronic Graft-Versus-Host Disease: Pathogenesis, Diagnosis, Current Treatment, and Emerging Therapies",
+    "org": "International Journal of Molecular Sciences",
+    "citation": "Int J Mol Sci. 2024;25(19):10411. PMC11476840",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11476840/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11476840&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
   }
 }

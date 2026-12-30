@@ -19,14 +19,15 @@ export function bank() {
 /* the words a student sees, with nothing about what the image shows */
 export function sheet(ids, { items, cases }) {
   const out = [], shown = new Set();
+  const box = b => [`Patient: ${b.patient}`, `Chief complaint: ${b.cc}`, `History: ${b.hx.join('; ')}`, `Findings: ${b.findings.join('; ')}`];
   for (const id of ids) {
     const q = items.find(i => i.id === id); if (!q) throw new Error('no question ' + id);
     const c = q.case && cases.find(x => x.id === q.case);
     if (c && !shown.has(c.id)) {
-      shown.add(c.id); const b = c.box;
-      out.push(`## Patient (the questions marked ${c.id} share it)`, `Patient: ${b.patient}`, `Chief complaint: ${b.cc}`, `History: ${b.hx.join('; ')}`, `Findings: ${b.findings.join('; ')}`, ...(c.stim?.length ? ['(An image is shown with this patient.)'] : []), '');
+      shown.add(c.id);
+      out.push(`## Patient (the questions marked ${c.id} share it)`, ...box(c.box), ...(c.stim?.length ? ['(An image is shown with this patient.)'] : []), '');
     }
-    out.push(`### ${id}${c ? ` (${c.id})` : ''}`, ...(q.img ? ['(An image is shown with this question.)'] : []), q.stem, ...q.choices.map((t, i) => `${'ABCDE'[i]}. ${t}`), '');
+    out.push(`### ${id}${c ? ` (${c.id})` : ''}`, ...(q.img ? ['(An image is shown with this question.)'] : []), ...(q.pbox ? box(q.pbox) : []), q.stem, ...q.choices.map((t, i) => `${'ABCDE'[i]}. ${t}`), '');
   }
   return out.join('\n');
 }

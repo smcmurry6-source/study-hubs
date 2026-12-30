@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0017",
+  "file": "img-opath-0017.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Roof of the mouth seen from below. Two smoky, blue-gray to dark patches with blurred edges lie on the hard palate, one on each side of the middle.",
+  "shows": "Blue-gray, diffuse pigment of the hard palate caused by chloroquine (article's caption for Figure 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5794129/",
+  "figure": "Figure 1: Clinical aspect of hyperpigmentation of hard palate induced by chloroquine therapy",
+  "title": "Hyperpigmentation of hard palate induced by chloroquine therapy",
+  "author": "de Andrade BAB, Padron-Alvarado NA, Muñoz-Campos EM, et al.",
+  "date": "2017",
+  "license": {
+    "name": "CC BY 2.5",
+    "url": "https://creativecommons.org/licenses/by/2.5/"
+  },
+  "changes": "Cropped to the palate and teeth; not resized; converted to WebP.",
+  "credit": "de Andrade BAB et al., CC BY 2.5",
+  "sha256": "d6c57210138fbde8d20707705713c53f094ce017f49f4aee78d86c5a085b48a6",
+  "width": 642,
+  "height": 385
+}

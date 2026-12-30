@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0016",
+  "file": "img-opath-0016.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Open mouth with the tongue lifted to the palate. A round metal ball sits in the middle of the underside of the tongue. The biting edge of one upper front tooth is notched.",
+  "shows": "Fractured upper central incisor beside a tongue piercing (article's caption for Figure 3).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7013412/",
+  "figure": "Figure 3: Fractured upper central incisor",
+  "title": "Piercing and Oral Health: A Study on the Knowledge of Risks and Complications",
+  "author": "Covello F, Salerno C, Giovannini V, et al.",
+  "date": "2020",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the mouth; not resized; converted to WebP.",
+  "credit": "Covello F et al., CC BY 4.0",
+  "sha256": "224a897483d34830eb1c9725d70d315fef8b756a8ac83ccba607fcba83c31746",
+  "width": 553,
+  "height": 338
+}

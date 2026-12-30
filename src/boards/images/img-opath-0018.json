@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0018",
+  "file": "img-opath-0018.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Roof of the mouth. A large, lumpy, shiny, deep purple-red mass fills most of the palate, and similar swellings cover the gingiva behind and above the front teeth.",
+  "shows": "Confluent, outward-growing Kaposi sarcoma of the hard palate in a man with HIV (article's caption for Figure 2).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3447356/",
+  "figure": "Figure 2: Exophytic confluent oral HIV-KS lesion on the hard palate",
+  "title": "Oral HIV-Associated Kaposi Sarcoma: A Clinical Study from the Ga-Rankuwa Area, South Africa",
+  "author": "Khammissa RAG, Pantanowitz L, Feller L.",
+  "date": "2012",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped to the mouth; not resized; converted to WebP.",
+  "credit": "Khammissa RAG et al., CC BY 3.0",
+  "sha256": "dd77dccb900445028c973db041df9685e9ad76c4569196c37e7ca4bc9119aa7e",
+  "width": 528,
+  "height": 495
+}

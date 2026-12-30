@@ -11502,6 +11502,366 @@
    ],
    "topic": "sjs-first-action",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Fanconi anemia is an inherited fault in DNA repair, usually autosomal recessive. Clues are short stature, light or dark skin patches, malformed thumbs or forearms, and low red cell, white cell and platelet counts. It raises the risk of oral squamous cell carcinoma, which appears unusually young and without the usual tobacco and alcohol history. Radiation and chemotherapy cause severe toxicity because the DNA damage is not repaired, while surgery is tolerated about as well as in other patients. So the cancer team needs to know before it chooses treatment.",
+   "conditions": "A cancer can be the first sign. The usual test looks for chromosome breakage in the patient's cells. Radiation and chemotherapy are sometimes still used, with changes: don't key them as never allowed. The multi-center study is small (level IV).",
+   "cites": [
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "People with Fanconi anemia often have growth problems before or after birth that often result in short stature."
+    },
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "skeletal problems that often include malformed thumbs or forearms"
+    },
+    {
+     "src": "medlineplus-fanconi-anemia",
+     "loc": "Description",
+     "quote": "clotting problems due to low numbers of platelets (thrombocytopenia)"
+    },
+    {
+     "src": "crid-fanconi-oscc-2021",
+     "loc": "Introduction",
+     "quote": "the patients are unusually young at disease presentation"
+    },
+    {
+     "src": "crid-fanconi-oscc-2021",
+     "loc": "Discussion",
+     "quote": "chemotherapy (CTx) and radiation therapy (XRT) are complicated due to their high toxicity, driven by the defective DNA repair in FA"
+    },
+    {
+     "src": "earo-fanconi-hnscc-2025",
+     "loc": "Introduction",
+     "quote": "FA patients often experience severe adverse effects from these treatments, mainly from radiotherapy"
+    },
+    {
+     "src": "earo-fanconi-hnscc-2025",
+     "loc": "Abstract",
+     "quote": "Tailoring treatment strategies to minimize radiotherapy exposure"
+    }
+   ],
+   "see": [
+    "DVC-16",
+    "OCA-9"
+   ],
+   "units": [
+    "opath",
+    "gpath",
+    "medcx"
+   ],
+   "topic": "fanconi-anemia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cowden syndrome (PTEN hamartoma tumor syndrome) is an inherited, autosomal dominant tendency to form benign growths called hamartomas. Many small papules on the gingiva, tongue and lips, with papules on the face, are typical, and biopsies of them come back benign. Benign thyroid nodules and a large head are other clues. The risk of breast, thyroid and uterine (endometrial) cancer is raised, and so is that of kidney and colorectal cancer. Finding it early lets the patient join cancer screening.",
+   "conditions": "About 25% of Cowden syndrome comes from a PTEN variant per MedlinePlus; case reports call PTEN testing the way to confirm it. Don't key the percentage. The thyroid cancer here is follicular or papillary, not the medullary type of MEN2B (STM-15).",
+   "cites": [
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "multiple noncancerous, tumor-like growths called hamartomas and an increased risk of developing certain cancers"
+    },
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "These growths are most commonly found on the skin and mucous membranes"
+    },
+    {
+     "src": "medlineplus-cowden",
+     "loc": "Description",
+     "quote": "Other cancers that have been identified in people with Cowden syndrome include kidney cancer"
+    },
+    {
+     "src": "crid-cowden-oral-2026",
+     "loc": "Introduction",
+     "quote": "facial papules, acral keratoses, and characteristic oral papillomatous lesions that may involve multiple intraoral sites such as the gingiva, lips, and tongue"
+    },
+    {
+     "src": "crid-cowden-oral-2026",
+     "loc": "Introduction",
+     "quote": "most notably breast, thyroid, endometrial, and renal malignancies"
+    },
+    {
+     "src": "crid-cowden-oral-2026",
+     "loc": "Conclusion",
+     "quote": "Persistent multifocal oral papillomatosis associated with systemic findings should raise suspicion for Cowden syndrome."
+    }
+   ],
+   "see": [
+    "STM-15",
+    "STM-8"
+   ],
+   "units": [
+    "opath",
+    "gpath"
+   ],
+   "topic": "cowden-syndrome",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Jewelry in the tongue chips and cracks teeth and strips gingiva away from the lower front teeth. In one study 22% of people with oral piercings had a tooth broken by theirs, mostly from playing with it so that it kept hitting the teeth. The ADA advises against oral piercing because of these risks and discourages wearing oral jewelry long term.",
+   "conditions": "A shorter bar is advised once early swelling settles, to lessen damage; no source says a shorter or plastic bar removes the risk. ADA page: 44% of people with a tongue piercing had recession and 26% tooth damage in one systematic review.",
+   "cites": [
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "Piercings of the tongue and other oral sites are associated with increased risk of tooth fracture, chipping or wear/abrasion, gingival recession and potentially traumatic lacerations."
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "are the main cause of damage to the dentition"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "long-term wearing of oral jewelry is discouraged"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "ADA policy",
+     "quote": "advises against the practices of cosmetic intraoral/perioral piercing"
+    },
+    {
+     "src": "ada-oral-piercing",
+     "loc": "Dental considerations",
+     "quote": "which will help minimize damage or irritation to oral tissues"
+    },
+    {
+     "src": "covello-piercing-2020",
+     "loc": "Results",
+     "quote": "caused by continuous playing with the piercing, which led to dental elements being repeatedly hit"
+    }
+   ],
+   "see": [],
+   "units": [
+    "opath",
+    "oper",
+    "perio"
+   ],
+   "topic": "oral-piercing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Primary syphilis is classically one painless ulcer (chancre) where the infection entered, and it can be on the lip. A diagnosis needs two kinds of blood test, a nontreponemal one (RPR or VDRL) and a treponemal one. One kind alone can be falsely negative in primary syphilis. A firm lip ulcer can look just like squamous cell carcinoma, so syphilis tests belong in the workup even in a healthy young patient.",
+   "conditions": "Chancres can also be several, atypical or painful. An ulcer that the tests don't explain, or that stays, still needs a biopsy (ULV-1). A suspected or confirmed case goes to the patient's physician or a sexual health clinic, and it is reportable.",
+   "cites": [
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Syphilis",
+     "quote": "Primary syphilis classically presents as a single painless ulcer or chancre at the site of infection but can also present with multiple, atypical, or painful lesions"
+    },
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Diagnostic considerations",
+     "quote": "A presumptive diagnosis of syphilis requires use of two laboratory serologic tests"
+    },
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Diagnostic considerations",
+     "quote": "can result in false-negative results among persons tested during primary syphilis"
+    },
+    {
+     "src": "jmcr-lip-syphilis-2020",
+     "loc": "Conclusion",
+     "quote": "This case highlights the need for prompt examinations for possible underlying infective causes, such as syphilis, when seeing a painless induration with ulcer in the lip."
+    }
+   ],
+   "see": [
+    "ULV-20",
+    "ULV-1"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "syphilis-testing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "PGL-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A lasting dark or purple patch or nodule on the palate, tongue or gingiva is biopsied, because it may be Kaposi sarcoma, and it raises the question of HIV. In a patient with HIV, the HIV physician needs to know as well: antiretroviral treatment is part of treating the tumor, and early disease often shrinks with it alone. Kaposi sarcoma can still appear while HIV is well controlled.",
+   "conditions": "Look-alikes are purpura, bacillary angiomatosis and pyogenic granuloma, so the diagnosis is made under the microscope.",
+   "cites": [
+    {
+     "src": "jced-oral-kaposi-2022",
+     "loc": "Discussion",
+     "quote": "especially on palate, tongue or gingiva must be biopsied and raise suspicion of underlying HIV infection"
+    },
+    {
+     "src": "nci-pdq-kaposi",
+     "loc": "AIDS-associated KS treatment",
+     "quote": "close collaboration between oncologists and HIV specialists is vital"
+    },
+    {
+     "src": "nci-pdq-kaposi",
+     "loc": "AIDS-associated KS treatment",
+     "quote": "show tumor regression with antiretroviral therapy alone"
+    },
+    {
+     "src": "nci-pdq-kaposi",
+     "loc": "General information",
+     "quote": "KS can still appear during antiretroviral therapy with complete suppression of HIV"
+    }
+   ],
+   "see": [
+    "PGL-10",
+    "PGL-12"
+   ],
+   "units": [
+    "opath",
+    "micro"
+   ],
+   "topic": "kaposi-next-step",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "PGL-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Long use of hydroxychloroquine or its relative chloroquine can color the mouth, most often the hard palate, and most often bluish gray. In the reported cases it appeared after years of treatment. Clinical assessment with the drug history usually settles it; an unusual case needs a biopsy to tell it from melanoma.",
+   "conditions": "44 reported cases (scoping review); the average time to appear was 4.9 years. Color may fade after the drug is stopped or lowered, but not always. The drug is not stopped by the dentist: the prescriber decides.",
+   "cites": [
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Abstract",
+     "quote": "The hard palate was the anatomic region most affected with pigmentation (66%)."
+    },
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Abstract",
+     "quote": "most of the lesions (44%) were bluish-gray"
+    },
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Abstract",
+     "quote": "Hyperpigmentation was detected after a long period of treatment with chloroquine or hydroxychloroquine."
+    },
+    {
+     "src": "medicine-antimalarial-pigment-2022",
+     "loc": "Discussion",
+     "quote": "Atypical cases of hyperpigmentation may rely on the biopsy to distinguish"
+    },
+    {
+     "src": "medlineplus-methotrexate",
+     "loc": "Side effects",
+     "quote": "If you experience any of the following symptoms, call your doctor right away: mouth sores"
+    }
+   ],
+   "see": [
+    "PGL-5",
+    "PGL-9"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "antimalarial-pigment",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a donor stem cell transplant, white lacy lines in the mouth like those of lichen planus are enough by themselves to diagnose chronic graft-versus-host disease; a biopsy helps only when the features are less clear. The mouth can be the only site. Topical steroid rinses are the usual first treatment for the mouth. The risk of oral squamous cell carcinoma is raised, so the mouth is checked regularly.",
+   "conditions": "The rule that the lines are sufficient comes from the 2014 NIH consensus criteria as reported in this review. Telling the transplant team is our practice point: this is a systemic diagnosis that they treat. Topical steroids can bring on candidiasis.",
+   "cites": [
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "3.4 Diagnosis",
+     "quote": "are considered sufficient to make a systemic diagnosis of cGVHD"
+    },
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "3.4 Diagnosis",
+     "quote": "When diagnostic features are not prominent, a biopsy of the oral mucosa may be helpful to establish the diagnosis"
+    },
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "3.4 Diagnosis",
+     "quote": "these may present in isolation or all at the same time"
+    },
+    {
+     "src": "ijms-oral-cgvhd-2024",
+     "loc": "4.5 Oral cancer risk",
+     "quote": "Patients with oral cGVHD have an increased risk of developing oral squamous cell carcinoma"
+    }
+   ],
+   "see": [
+    "WRL-17",
+    "OPM-1",
+    "TX-2"
+   ],
+   "units": [
+    "opath",
+    "medcx"
+   ],
+   "topic": "oral-gvhd",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Lisinopril is not stopped without the prescriber's advice, even when the patient feels well.",
+   "conditions": "Use it with WRL-16: the dentist who suspects a drug-induced lichenoid reaction contacts the prescriber rather than stopping the drug.",
+   "cites": [
+    {
+     "src": "medlineplus-lisinopril",
+     "loc": "How to use",
+     "quote": "Do not stop taking lisinopril without talking to your doctor."
+    }
+   ],
+   "see": [
+    "WRL-16"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "lisinopril-stopping",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SGL-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Tumors of the sublingual gland are uncommon, but most of them are malignant. So a firm lump in the floor of the mouth beside the tongue is treated as possible cancer until tissue shows otherwise.",
+   "conditions": "The plain-words version of SGL-7, for questions that don't quote a percentage. 'Treated as possible cancer until tissue shows otherwise' is our practice point.",
+   "cites": [
+    {
+     "src": "nci-pdq-salivary-hp",
+     "loc": "General Information: Anatomy",
+     "quote": "Approximately 20% to 25% of parotid tumors, 35% to 40% of submandibular tumors, 50% of palate tumors, and more than 90% of sublingual gland tumors are malignant."
+    }
+   ],
+   "see": [
+    "SGL-7",
+    "OCA-15"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "sublingual-tumor",
+   "recorded": "2026-12-30"
   }
  ]
 }

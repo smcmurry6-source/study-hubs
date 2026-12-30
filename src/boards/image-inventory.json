@@ -59,7 +59,11 @@
 "b-rad-0250":{"image":"img-rad-0041","reads":"decides","why":"The damage to the second molar is only on the image","hidden":"2 of 2 right without the image, at most 62% sure, before the audit took a hint out of the stem"},
 "b-opath-0245":{"image":"img-opath-0013","reads":"decides","why":"Whether the spots are red vessels or brown pigment is only in the photo","hidden":"1 of 2 right without the image, at most 46% sure"},
 "b-opath-0246":{"image":"img-opath-0014","reads":"decides","why":"Whether the lip has brown spots, red spots or normal color is only in the photo","hidden":"2 of 2 right without the image, at most 63% sure, after one rewrite (77% before)"},
-"b-opath-0247":{"image":"img-opath-0015","reads":"decides","why":"That the teeth are amber, see-through and worn is only in the photo","hidden":"0 of 2 right without the image, at most 28% sure"}
+"b-opath-0247":{"image":"img-opath-0015","reads":"decides","why":"That the teeth are amber, see-through and worn is only in the photo","hidden":"0 of 2 right without the image, at most 28% sure"},
+"b-opath-0255":{"image":"img-opath-0016","reads":"decides","why":"The tongue jewelry beside the broken tooth is only in the photo","hidden":"PENDING"},
+"b-opath-0256":{"image":"img-opath-0017","reads":"decides","why":"That the palate is blue-gray is only in the photo","hidden":"PENDING"},
+"b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"PENDING"},
+"b-opath-0258":{"image":"img-opath-0019","reads":"decides","why":"That the lip has one ulcer is only in the photo","hidden":"PENDING"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
@@ -90,10 +94,6 @@
 {"row":"t-opath-103","slots":1,"brief":"QB-20","kind":"photo","instead":"Vascular gum overgrowth close up: no face"},
 {"row":"t-opath-112","slots":1,"brief":"QB-20","kind":"photo","instead":"A lip or palate lesion with radiating white lines"},
 {"row":"t-opath-113","slots":1,"brief":"QB-20","kind":"photo","instead":"Strawberry gums; severe leukemia gums are not a safe swap"},
-{"row":"t-opath-119","slots":1,"brief":"QB-20","kind":"photo","instead":"Recession behind lower incisors with the barbell out of view, or in it"},
-{"row":"t-opath-121","slots":1,"brief":"QB-20","kind":"photo","instead":"Mucous patches or a lip ulcer with serology reported"},
-{"row":"t-opath-122","slots":1,"brief":"QB-20","kind":"photo","instead":"Biopsy-proven palatal lesion"},
-{"row":"t-opath-125","slots":1,"brief":"QB-20","kind":"photo","instead":"Even blue-gray palate with the drug named in the article"},
 {"row":"t-opath-127","slots":1,"brief":"QB-20","kind":"photo","instead":"Biopsy-proven palatal ulcer"},
 {"row":"t-opath-106","slots":1,"brief":"QB-20","kind":"radiograph","instead":"A film with round calcifications in soft tissue, away from the salivary ducts"},
 {"row":"t-opath-118","slots":1,"brief":"QB-20","kind":"radiograph","instead":"A periapical series with even widening"},
@@ -348,6 +348,13 @@
 {"row":"t-opath-092","source":"PMC3606756 fig1","why":"Small panels"},
 {"row":"t-opath-089","source":"PMC11143263 Fig1","why":"Small panels"},
 {"row":"t-opath-088","source":"PMC3442425","why":"Faces with bars over the eyes"},
-{"row":"t-opath-071","source":"PMC13428193 FIG1 and FIG2","why":"Periapical cemento-osseous dysplasia: small lettered panels with red arrows"}
+{"row":"t-opath-071","source":"PMC13428193 FIG1 and FIG2","why":"Periapical cemento-osseous dysplasia: small lettered panels with red arrows"},
+{"row":"t-opath-098","source":"PMC4181722 Fig1","why":"Small, and the thick skin of the palms is hard to see"},
+{"row":"t-opath-127","source":"PMC9884392 FIG2","why":"Tiny, with an arrow"},
+{"row":"t-opath-122","source":"PMC12823766 Fig2","why":"Tiny composite"},
+{"row":"t-opath-122","source":"PMC10892696 f003","why":"Blurry: a blind reader was 68% sure, with bleeding or a deep infection next; caption letters look swapped"},
+{"row":"t-opath-119","source":"PMC10177791 f003","why":"Tiny panels"},
+{"row":"t-opath-096","source":"PMC13450576 fig1, PMC11551572 fig0002 and PMC12107773 Fig3","why":"The pebbly bumps can't be read at 300 px, or the panels show faces"},
+{"row":"t-opath-097","source":"PMC9952746 f001","why":"Small lettered panels"}
 ]
 }
