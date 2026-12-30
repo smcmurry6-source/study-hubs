@@ -2321,7 +2321,7 @@
   {
    "id": "GBC-4",
    "topic": "Vitamin K deficiency and the clotting tests",
-   "claim": "Vitamin K deficiency prolongs the PT while the PTT and platelet count stay normal. The PT tests factors VII, X, V, prothrombin and fibrinogen. The PTT tests all factors except VII and XIII. A long PT with a normal PTT therefore points to factor VII. Broad-spectrum antibiotics raise the bleeding risk in vitamin K deficiency.",
+   "claim": "Vitamin K deficiency prolongs the PT while the PTT and platelet count stay normal. The PT tests factors VII, X, V, prothrombin and fibrinogen. The PTT tests all factors except VII and XIII. A long PT with a normal PTT therefore points to factor VII, which has a short half-life and falls first in early vitamin K deficiency. Broad-spectrum antibiotics raise the bleeding risk in vitamin K deficiency.",
    "conditions": "This is the early or moderate picture. A severe deficiency lowers II, IX and X enough to prolong the PTT as well.",
    "risk": "medium",
    "cites": [
@@ -2334,6 +2334,16 @@
      "src": "merck-excess-bleeding",
      "loc": "Testing",
      "quote": "Prothrombin time (PT) screens for abnormalities in the extrinsic and common pathways of coagulation (plasma factors VII, X, V, prothrombin [II], and fibrinogen)."
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "Prolonged PT with normal platelets and aPTT suggests factor VII deficiency."
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "the short half-life of factor VII in plasma causes factor VII to decrease to low levels more rapidly than other vitamin K–dependent coagulation factors in patients beginning warfarin anticoagulation or in patients with early vitamin K deficiency"
     },
     {
      "src": "merck-excess-bleeding",
