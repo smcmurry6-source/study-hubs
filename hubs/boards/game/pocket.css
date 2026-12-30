@@ -140,20 +140,12 @@
 .dp-game .dp-gloss{margin-top:12px;display:grid;gap:3px;font-size:14px;color:var(--soft)}.dp-game .dp-gloss b,.dp-game .dp-about b{color:var(--plum);font-weight:900}
 .dp-game .dp-sheet .dp-box{margin:12px 0 0}.dp-game .dp-box b{font:400 23px/1.1 var(--pix)}
 .dp-game .dp-helps{margin-top:14px;display:grid;gap:2px;font-size:14px;color:var(--soft)}.dp-game .dp-helps b{color:var(--plum)}
-.dp-game .dp-map{position:relative;height:calc(var(--rows)*clamp(68px,9.2vh,82px));margin:10px 3px 3px;background:#3a1a3c;isolation:isolate;box-shadow:-3px 0 0 #48243a,3px 0 0 #48243a,0 -3px 0 #48243a,0 3px 0 #48243a}
-.dp-game .dp-map>img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated;opacity:.8}
-.dp-game .dp-map svg{position:absolute;inset:0;width:100%;height:100%}
-.dp-game .dp-map line{stroke:#f3d7a4;stroke-width:4;stroke-dasharray:4 7;vector-effect:non-scaling-stroke}
-.dp-game .dp-map .dp-past{stroke:#9c7088}.dp-game .dp-map .dp-can{stroke:var(--amber);stroke-width:5;stroke-dasharray:9 6}.dp-game .dp-map .dp-been{stroke:#57cbaf;stroke-width:5;stroke-dasharray:none}
-.dp-game .dp-stop{--s:48px;position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;padding:0;display:grid;place-items:center;background:#7a3558;box-shadow:-3px 0 0 #b58f66,3px 0 0 #b58f66,0 -3px 0 #b58f66,0 3px 0 #b58f66}
-.dp-game .dp-stop.dp-can{background:#93365a;box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),0 0 0 7px var(--amber);animation:dp-beckon 1.4s steps(3) infinite}
-@keyframes dp-beckon{50%{box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),0 0 0 7px #fff3cf}}
-.dp-game .dp-map .dp-wire{stroke:#d4f6ff;stroke-width:3;stroke-dasharray:2 5}.dp-game .dp-stop.dp-car{box-shadow:-3px 0 0 var(--dark),3px 0 0 var(--dark),0 -3px 0 var(--dark),0 3px 0 var(--dark),0 0 0 6px #d4f6ff}
-.dp-game .dp-stop.dp-past{opacity:.42}.dp-game .dp-stop.dp-been{background:var(--teal)}
-.dp-game .dp-stop[aria-pressed=true]{outline:4px solid var(--plum);outline-offset:7px}
-.dp-game .dp-stop.dp-bend{background:#3f3a63}.dp-game .dp-stop.dp-bend>b{color:#b9b3dc;font:400 32px/1 var(--pix)}
-.dp-game .dp-stop s{position:absolute;z-index:-1;inset:-10px;border:4px solid #d4f6ff;border-radius:50%;animation:dp-ripple 2.4s steps(8) infinite}.dp-game .dp-stop s+s{animation-delay:-1.2s}@keyframes dp-ripple{0%{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
-.dp-game .dp-stop u{position:absolute;right:-5px;top:-5px;width:15px;height:15px;background:#e4344a;box-shadow:inset 3px 3px 0 #ff9a9a,-2px 0 0 #48243a,2px 0 0 #48243a,0 -2px 0 #48243a,0 2px 0 #48243a}
+.dp-game .dp-map{position:relative;height:calc(var(--high)*clamp(1.22px,.16vh,1.5px));margin:10px 3px 3px;background:#3a1a3c;isolation:isolate;overflow:hidden;box-shadow:-3px 0 0 #48243a,3px 0 0 #48243a,0 -3px 0 #48243a,0 3px 0 #48243a}
+.dp-game .dp-map>img{position:absolute;z-index:-1;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.dp-game .dp-map>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.dp-game .dp-stop{position:absolute;min-width:44px;min-height:44px;transform:translate(-50%,-50%);padding:0;background:none}
+.dp-game .dp-stop[aria-pressed=true]{--c:#fff3cf;background:linear-gradient(var(--c),var(--c)) 0 0/12px 3px,linear-gradient(var(--c),var(--c)) 0 0/3px 12px,linear-gradient(var(--c),var(--c)) 100% 0/12px 3px,linear-gradient(var(--c),var(--c)) 100% 0/3px 12px,linear-gradient(var(--c),var(--c)) 0 100%/12px 3px,linear-gradient(var(--c),var(--c)) 0 100%/3px 12px,linear-gradient(var(--c),var(--c)) 100% 100%/12px 3px,linear-gradient(var(--c),var(--c)) 100% 100%/3px 12px;background-repeat:no-repeat}
+.dp-game .dp-stop.dp-can{--c:var(--amber)}.dp-game .dp-stop.dp-car{--c:#d4f6ff}
 .dp-game .dp-foot .dp-about{min-height:44px;font-size:15px;line-height:1.35}
 .dp-game .dp-face2{flex:none;align-self:flex-start;width:252px;height:252px;margin:0 0 -9px 14px;image-rendering:pixelated;filter:drop-shadow(0 0 0 #241430) drop-shadow(6px 0 0 rgba(36,20,48,.35))}
 .dp-game .dp-talk{min-height:148px}.dp-game #dp-more{grid-column:2}.dp-game .dp-who{display:inline-block;margin-bottom:6px;padding:1px 9px 4px;background:var(--plum);color:#fff7e6;font:400 24px/1 var(--pix)}
@@ -215,7 +207,8 @@
 .dp-game .dp-plate b{display:block}
 .dp-game #dp-panel{left:11px;right:11px;top:auto;bottom:11px;width:auto;max-height:63%}
 .dp-game[data-phase=path] #dp-panel{max-height:82%}.dp-game[data-phase=path] #dp-hud{padding-top:0}
-.dp-game .dp-map{height:calc(var(--rows)*68px)}.dp-game .dp-stop{width:48px;height:48px;margin:-24px 0 0 -24px}.dp-game .dp-tag{padding:2px 5px 4px;font-size:16px}.dp-game .dp-tag strong{font-size:24px}
+.dp-game .dp-map{height:calc(var(--high)*clamp(1.12px,.14vh,1.3px))}
+.dp-game .dp-tag{padding:2px 5px 4px;font-size:16px}.dp-game .dp-tag strong{font-size:24px}
 .dp-game:is([data-phase=title],[data-phase=practice],[data-phase=verdict],[data-phase=pick],[data-phase=charm],[data-phase=camp],[data-phase=peddler],[data-phase=encounter],[data-phase=talk],[data-phase=end],[data-phase=meet],[data-phase=chart],[data-phase=rounds],[data-phase=bye],.dp-held) #dp-panel{max-height:70%}
 .dp-game .dp-body{padding:12px 12px 8px}.dp-game .dp-foot{padding:8px 12px 13px}.dp-game .dp-stem{font-size:17px}.dp-game .dp-choice{font-size:15px}.dp-game .dp-choices{gap:11px;margin-top:12px}
 .dp-game #dp-intent{padding:3px 9px 5px;font-size:18px}.dp-game #dp-intent strong{display:inline;font-size:23px;margin-left:6px}
@@ -315,7 +308,7 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 .dp-game #dp-row{grid-template-columns:54px 1fr 104px}
 }
 @media(max-width:820px) and (max-height:700px){
-.dp-game #dp-panel{max-height:66%}.dp-game[data-phase=path] #dp-panel{max-height:88%}.dp-game .dp-map{height:calc(var(--rows)*57px)}.dp-game .dp-stop{width:44px;height:44px;margin:-22px 0 0 -22px}.dp-game .dp-foot .dp-about{font-size:14px;line-height:1.25}
+.dp-game #dp-panel{max-height:66%}.dp-game[data-phase=path] #dp-panel{max-height:88%}.dp-game .dp-foot .dp-about{font-size:14px;line-height:1.25}
 .dp-game .dp-card .dp-art{height:42px;align-content:center}.dp-game .dp-card b{font-size:18px;margin-top:3px}.dp-game .dp-card span{font-size:12px;line-height:1.15;min-height:0}
 .dp-game #dp-hand{gap:12px 11px}.dp-game #dp-play{gap:8px;padding-bottom:12px}.dp-game #dp-energy{width:44px;height:44px;font-size:32px}.dp-game #dp-end{min-height:44px}
 .dp-game .dp-lock{min-height:44px;padding:6px 8px 7px}.dp-game .dp-verdict{padding:8px 14px 9px;font-size:27px}

@@ -38,7 +38,9 @@ The only special words in the game. Tapping one anywhere explains it.
 
 ## A night
 
-Six stops, two or three ways to go at each fork, and you can see the whole path before you start.
+Six stops on one path, and you can see all of it before you start. There's nothing to choose on the way: the choices are what you take, trade, buy and play. (Until 2026-12-30 there were two or three ways to go at each fork. Sam: "Lets exchange the choose your own path for a super cool animated map that only has one path".)
+
+There's always a tough germ on it, once those have been met, and the last quiet stop is always a camp. How the map looks: [ART_AND_SOUND.md](ART_AND_SOUND.md), "The map".
 
 | Stop | What happens | Questions |
 |---|---|---|
@@ -49,7 +51,7 @@ Six stops, two or three ways to go at each fork, and you can see the whole path 
 | **Encounter** | A short scene with a choice (40 at launch, five a region). Some ask a question | 0 to 1 |
 | **Boss** | Each region's own | 5 to 6 |
 
-A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: about 16 questions, and 14 to 18 in about 62% of cleared boss nights at 70% right. The boss has a little
+A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: about 16 questions, and 14 to 18 in about 62% of cleared boss nights at 70% right (it was the same with forks). The boss has a little
 more health after a quick way down, and less after a long one. A region's first two nights end with its tough germ, grown to a boss's size. Timmy starts with 60 health and
 carries it from stop to stop.
 
@@ -216,7 +218,7 @@ From the second visit to a region, tonight's mood is shown on the patient's card
 
 Fog (moves hidden on turn one) · Payday (half again as much money, germs hit 15% harder) · Sugar rush (1 more energy,
 germs hit a third harder) · Low tide (no peddler, two camps) · Full moon (tough germs everywhere, two charms each) · Tangled roots
-(three ways at every fork) · Echo (the first instrument each fight that isn't Set plays twice) · Dry mouth (camps heal less, Block 4 at the
+(the long way round: one more fight, and one more camp) · Echo (the first instrument each fight that isn't Set plays twice) · Dry mouth (camps heal less, Block 4 at the
 start of each fight) · Visitors (germs come in pairs, each smaller) · Spring cleaning (one free removal at each camp) ·
 Lantern festival (every encounter pays) · Sleepy (first turn of each fight, germs do nothing at all, and nothing on them wears off) · Windy (hand of 6, one is lost
 each turn) · Old friends (helpers do double) · Family night (one family of instruments is offered twice as often; the path and the bag say which) · Heavy
@@ -309,7 +311,7 @@ And, checked in CI on every rules change:
 
 Measured December 27, 2026. The old simulator registered only Gumwood, so other regions borrowed its encounters. Both columns below use all eight regions and the same seeds. The first column uses the original game settings.
 
-**Keep the forks.** At Depth 0, each question short of nine before the boss adds 9.5% to its starting health, up from 6%. Each extra question subtracts the same amount. The 75% floor and 150% ceiling stay. Depths keep 6% because they add fights. Nothing changes health during the fight. The tutorial and finale still have their own rules.
+**Keep the forks** (Sam took them out on 2026-12-30: "One path", below). At Depth 0, each question short of nine before the boss adds 9.5% to its starting health, up from 6%. Each extra question subtracts the same amount. The 75% floor and 150% ceiling stay. Depths keep 6% because they add fights. Nothing changes health during the fight. The tutorial and finale still have their own rules.
 
 | Right | Story boss clears before → after | Clears with 14–18 questions before → after | Questions after, 5th / median / 95th percentile |
 |---|---|---|---|
@@ -318,7 +320,18 @@ Measured December 27, 2026. The old simulator registered only Gumwood, so other 
 | 70% | 80.6% → 78.8% | 57.7% → 61.7% | 12 / 16 / 21 |
 | 85% | 92.3% → 90.7% | 44.0% → 52.0% | 10 / 14 / 19 |
 
-2,000 nights per row with the regular simulator. The trade is a tighter spread at 70% and 85% for slightly fewer wins, within the existing tolerance. **The 90% length goal is still unmet.** Keep the choice of route and let strong builds finish early. Time the long nights with people in DP-21 before considering changes to the path.
+2,000 nights per row with the regular simulator. The trade is a tighter spread at 70% and 85% for slightly fewer wins, within the existing tolerance. **The 90% length goal is still unmet.** Let strong builds finish early.
+
+**One path** (2026-12-30). With the forks gone, no number was changed. 2,000 nights a cell, on the same seeds before and after:
+
+| Right | Story boss | Depth 6 | Depth 12 | 14–18 questions | Pay a night |
+|---|---|---|---|---|---|
+| 40% | 50.1% → 51.1% | 15.8% → 13.0% | 3.3% → 2.7% | 34% → 28% | $348 → $382 |
+| 55% | 67.2% → 66.5% | 32.7% → 29.1% | 9.3% → 8.2% | 53% → 49% | $396 → $440 |
+| 70% | 78.1% → 80.0% | 53.4% → 54.8% | 22.8% → 20.6% | 65% → 62% | $430 → $490 |
+| 85% | 91.3% → 90.5% | 76.6% → 75.0% | 46.1% → 45.9% | 50% → 55% | $476 → $530 |
+
+All of it is within the targets above. **A night pays about 10 to 14% more,** because nobody can walk round the tough germ or the third fight any more. The rooms add what they did (level 1, 9.4 points before and after; 6,000 nights, which is also what the test plays now, since 2,000 strayed too far).
 
 **Keep the six staff jobs and the level 3 benefits.** The historical `--staff` benchmark at 60% right, 6,000 seeds per condition, starts at 70.3% before and 69.9% after. All six add 10.9 → 11.1 percentage points, level 3 rooms add 17.0 → 16.6 and both together add 23.3 → 23.0. This benchmark gives Rosa her pick of two moods and estimates the Surgery suite's carryover. The actual game offers moods only on replays. The rooms are still slightly above the original 16-point aim. A complete practice is intentionally forgiving at the usual depth. The price and time to build it, plus optional Depths, make that a reasonable reward. Keep the tests and their existing tolerances.
 

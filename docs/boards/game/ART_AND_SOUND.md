@@ -61,6 +61,12 @@ the person; only its name and wording do (a test compares them). Each has one pa
 The plain wording in `encounters.js` says what the trade is for (one instrument fewer means the others turn up more often), and once it's made `ui/gave.js` says what came of it at the top of
 the path, until the next stop: what you got, and what that leaves you with. A charm, or an instrument traded for, is picked on a sheet of its own. It stays put while the map scrolls under it, so the next stops are always in view (`inView` in `ui/lamp.js`). `game-play.js --only trades` makes every trade.
 
+**The map** (`ui/trail.js`, in the second script; since 2026-12-30). One path, drawn on a canvas over the region's map picture, which the night is multiplied over so that light brings its own colors back.
+The stones light behind Timmy and the lamps come on as he passes them. Whoever is at each stop stands there, in their own frames: germs fidget, a tough germ and the boss tower over the rest, a camp has its fire, the peddler is a snail, and somebody to meet
+is only a shape until you get there. It draws itself once a night (1.5 s), and he walks to the next stop (about a second) while the street above goes by. A cleared bleeding point comes up in flowers, the Canals keep what's round the bend under a "?", and Bridgeworks' cable car
+flies him over a stop. What's in the air and the colors of each region are in `LOOK`. Motion reduced: the same picture, still. Without the second script it's a plain list of stops (`map` in `ui/screens.js`).
+`look.js walk` shoots all of it moving.
+
 **What's asked for next.** The button to press has a gold ring that brightens where it is (`dp-ask`, `dp-beckon` in `ui/pocket.css`). It never hops, and its ring never grows: that sheared against
 whatever was next to it, and left loose pixels at the corners. `wrong()` in `game-play.js` fails on any button that moves while it's pointed out. Paper goes under every ivory frame, inside its gold,
 because at 125% or 150% zoom the nine pieces of a frame leave hairlines between them.

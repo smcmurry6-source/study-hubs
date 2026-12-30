@@ -208,8 +208,14 @@ module.exports = function open(root, engine, url) {
     if (n.at < 0 && polishes()) return polish1('Not tonight', () => { if (phase !== 'path') return; n.polish = 0; again(); }); if (trims()) return trim1('Not tonight', () => { if (phase !== 'path') return; n.trim = 0; again(); });
     nights.go(n, 0); settle(); await off(); stop({ came: true });
   }
+  let plain = false;
   const STAGE = {
-    path() { if (R === LAST) return straight(); now = screens.map(page, n, { gave, sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), onGo: async k => { if (phase !== 'path') return; const by = n.swapped; gave = null; nights.go(n, k); did(); await off(); if (n.swapped && !by) rode(); stop({ came: true }); },
+    path() {
+      if (R === LAST) return straight();
+      // the map is drawn by the second script. If that won't come, there's a plain one
+      if (!more2() && !plain) { const night = n, on = () => { if (!closed && phase === 'path' && n === night) again(); }; plain = true; page.fetching(more()).then(on, on); return; }
+      now = screens.map(page, n, { gave, trail: more2() && more2().trail, sky: more2() ? more2().packing.tonight(n) : n.mood ? MOODS[n.mood].name : '', art: W.map(Math.min(3, save.far(TALE()))), text: lesson('path') || (n.path.stops.flat().some(s => s.kind === 'tough') ? lesson('tough') : ''), W, sound, again,
+      onGo: async (k, walk) => { if (phase !== 'path') return; now = gave = null; const way = walk(); nights.go(n, k); did(); if (k) rode(); await Promise.all([way, k ? null : W.goOn()]); if (closed) return; setPhase('act'); $('panel').hidden = true; page.layout(); stop({ came: true }); },
       onPolish: polishes() ? () => { if (phase !== 'path') return; sound.play('tap'); polish1('Back to the path', again); } : null,
       onTrim: trims() ? () => { if (phase !== 'path') return; sound.play('tap'); trim1('Back to the path', again); } : null,
       onStalls: R === 'fair' && n.betAt !== n.at && nights.money(n) >= 10 ? () => { now = null; window.BoardsPocket_fair.stalls({ page, n, sound, phase: () => phase, did, again }); } : null }); if (more2() && chat.words) more2().lamp($('panel'), k => save.has(k), chat.words.lamps, new Date().getDay()); },

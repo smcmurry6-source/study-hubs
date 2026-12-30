@@ -2,7 +2,7 @@
    instrument, a charm or a germ it holds may be gone. Then it's dropped, and what it had earned was already paid. */
 'use strict';
 const { DEF } = require('../data/instruments.js'), { GERMS, PARTS } = require('../data/germs.js'), CHARMS = require('../data/charms.js'), TRADES = require('../data/encounters.js'), KITS = require('../data/kits.js'), MOODS = require('../data/moods.js'), PATIENTS = require('../data/patients.js'), { SCENES, scene } = require('../data/scenes.js');
-const fights = require('./fight.js'), nights = require('./night.js'), queue = require('../learn/queue.js');
+const fights = require('./fight.js'), nights = require('./night.js'), path = require('./path.js'), queue = require('../learn/queue.js');
 const V = 2, isObj = x => !!x && typeof x === 'object' && !Array.isArray(x), own = (o, k) => typeof k === 'string' && Object.hasOwn(o, k), whole = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 const FIGHT = fights.create(), NIGHT = nights.create(), KINDS = ['germ', 'tough', 'camp', 'peddler', 'encounter', 'boss'];
 /* asked: the question on the sheet, { id, comeback, why, of }, or null between questions. given: what's been paid so far */
@@ -35,7 +35,7 @@ function nightOk(n) {
   if (!whole(n.teach, 0, 99) || !whole(n.story, 0, 3) || !whole(n.depth, 0, 12) || !n.bag.length || !n.bag.every(held) || !n.charms.every(c => own(CHARMS, c))) return false;
   const at = n.path && n.path.stops; if (!Array.isArray(at) || !at.length || !whole(n.at, -1, at.length - 1)) return false;
   if (!at.every((stop, i) => Array.isArray(stop) && stop.length && stop.every(s => isObj(s) && KINDS.includes(s.kind) && (!s.who || Array.isArray(s.who) && s.who.length > 0 && s.who.length < 4 && s.who.every(id => own(GERMS, id))) && Array.isArray(s.to) && s.to.every(k => whole(k, 0, (at[i + 1] || []).length - 1))))) return false;
-  if (n.at >= 0 && !at[n.at][n.way]) return false;
+  if (n.at >= 0 && !at[n.at][n.way]) return false; path.straight(n);
   if (n.met !== undefined && n.met !== null && !Array.isArray(n.met)) return false; if (n.read && !(Array.isArray(n.read.units) && Number.isFinite(n.read.pay) && Number.isFinite(n.read.sum))) return false; n.pool = n.pool.filter(id => own(DEF, id)); if (!STAGE[n.stage](n)) return false; return Number.isFinite(nights.soFar(n).total);
 }
 function unpack(raw) {

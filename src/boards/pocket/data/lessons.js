@@ -3,7 +3,7 @@
    follows: it comes up by itself, once that has happened */
 'use strict';
 const LESSONS = {
-  path: { from: 2, text: 'Pick your way down. You can see every stop, and every way ends at the same germ.' },
+  path: { from: 2, text: 'There’s one way down, and Timmy lights it as he goes. Pick any stop to see what’s there.' },
   aim: { from: 2, text: 'There’s more than one. Click the germ you mean, or use the arrow keys.' },
   pick: { from: 2, text: 'It’s yours for the rest of tonight, and turns up in your hand with the others.' },
   camp: { from: 3, text: 'A camp. Sleep to heal, or make one instrument better. One or the other.' },

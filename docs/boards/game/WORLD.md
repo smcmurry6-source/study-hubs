@@ -38,7 +38,7 @@ thing that only happens there:
 | Gumwood | Bleeding points glow on the path. Clear them and flowers grow there for good |
 | Enamel Heights | Acid snow: Block melts by 2 at the end of a turn, except under a Sealant |
 | The Canals | The path bends out of sight. One extra canal is hidden each night, with a prize in it |
-| Bridgeworks | Cable cars: once a night, swap to the other side of the path |
+| Bridgeworks | Cable cars: once a night, ride over the next stop to the one after. What you rode over comes after that |
 | Papilla Meadows | Things grow: a mushroom on the field does something new every third turn |
 | Echo Caverns | It is dark. Each right answer in a row lights more of the room, and more of what a germ will do |
 | The Red Line | The train keeps moving: every third turn a station gives both sides something |

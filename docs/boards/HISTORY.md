@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Crown Harbor: one path, on an animated map
+
+The night's map has one way down instead of two or three at each stop. It draws itself, Timmy walks it, and the lamps come on behind him; whoever is ahead is standing there. A tough germ is on every path now, "Tangled roots" is a longer night,
+and the cable car rides over the next stop. A night pays 10 to 14% more; how often it's won is about the same. Old saves carry on. `more.js`'s limit went from 66 to 70 KB.
+
 ### 2026-12-30 · Radiology, third batch (QB-19-03)
 
 Ten new radiology questions, 1,764 in all: two that need their image, both new images, and eight in words. A third image was dropped because its blind reader wasn't sure of it.
