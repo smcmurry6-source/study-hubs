@@ -1,0 +1,155 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation and why D dismiss the subgroup because the trial had 'weak methods', but the stem never says so. The student can still reject D without it (one subgroup, no test of nonusers).",
+    "suggestion": "Optional: add a short clause to the stem, such as 'NCI also notes serious gaps in its methods', or say in the explanation that NCI made that criticism."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "In the photograph the ulcers are all on the patient's right, but faint redness crosses the midline raphe toward the back of the palate. 'Stop at the midline' is true of the sores, less exactly of the redness; the screen-reader text says the red area ends at about the midline and the other side looks normal.",
+    "suggestion": "Say 'the sores stop at the midline' (the explanation already does) and, in the screen-reader text, let the sores rather than the red area end there."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The key rests on a CDC age cutoff, and both cited records say to check it again before an age is keyed. The cited CDC page is dated September 2024. I know of no change to catch-up through 26, but I could not check it here.",
+    "suggestion": "Confirm the current CDC adult schedule on the day of release and record the date checked."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Many of these patients never smoked' is correct but no printed fact or quote supports it.",
+    "suggestion": "Add a source for it or drop the clause."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The result decides what the operation should be' assumes surgery; HPV-related throat cancer is often treated with radiation, with or without chemotherapy.",
+    "suggestion": "Say 'the result decides what the treatment should be'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation reasons from 'a test of a few genes', but the box does not say how many genes the test covers.",
+    "suggestion": "Say 'a gene test therefore says little about one person', or add 'checks a few genes' to the box."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The gray-white patch covers much of the top of the bump and at phone size can be read as a crust, scar or keratin, which pulls toward D. Only the explanation says it is the camera flash.",
+    "suggestion": "Add to Current Findings: 'Surface unbroken; the pale patch in the photograph is the camera flash'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B are direct opposites on the same test, which suggests to a test-wise student that the key is one of the two.",
+    "suggestion": "Acceptable as is; if edited, make A a different finding, such as a dark pigment that spreads onto the flat lip beside it."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue says 'expect bleeding', while the explanation and STM-23 support only 'it can bleed'.",
+    "suggestion": "End the cue with 'it is a vein, and it can bleed if cut'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why A says nystatin treats thrush 'without that problem', but no printed fact says that nystatin leaves warfarin alone; the records only name the azoles as the interacting drugs. The teaching itself is standard (very little oral nystatin is absorbed).",
+    "suggestion": "Add a fact quoting the nystatin label on minimal absorption from the gut."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why C calls every two years 'the usual pace before a first cyst'. That is only the European 2022 guideline. The item's own record DVC-31 also cites the US 2017 consensus: a yearly dental exam with a jaw film from age 8, cyst or no cyst. For US dental students the line teaches a disputed interval as settled. The key is not affected: both sources give yearly for this patient.",
+    "suggestion": "Rewrite why C: 'A European guideline uses this pace before a first cyst; a US group advises every year from age 8. He has had a cyst, so both give every year.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The last panoramic image has no date, so a student can't tell whether one is due now. The stem asks only for the pace, so the key still holds.",
+    "suggestion": "Write 'Panoramic image a year ago: healed, no new cysts'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A says flatly that 'braces do not hollow out the bone below them'. The printed facts do not state this, and one cited source is itself a case report of a traumatic bone cyst 'of possible iatrogenic origin'.",
+    "suggestion": "Soften it: 'Braces are not a known cause of a large space like this, and taking them off would not show what it is.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In the image the two premolar roots lean away from each other around the dark area, and the first molar's root tips are blurred. A student could read displacement or early resorption. The screen-reader text says the roots keep their 'position', which the image does not clearly show.",
+    "suggestion": "Drop 'and position' from the screen-reader text; consider adding 'no root shortening since the image before braces' to the findings."
+   }
+  ]
+ }
+]
