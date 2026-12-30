@@ -11420,7 +11420,7 @@
    "id": "ULV-24",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients with mucous membrane pemphigoid of the mouth should see an ophthalmologist and stay under review: in one series of 30, 9 (30%) already had eye signs at the first eye review, and others developed them later. Early eye signs can be slight. Eye disease can scar and take sight.",
+   "claim": "Patients with mucous membrane pemphigoid of the mouth should see an ophthalmologist and stay under review: in one series of 30, 9 (30%) already had eye signs at the first eye review, and two others developed them 19 and 48 months later. Early eye signs can be slight. Eye disease can scar and take sight.",
    "conditions": "One small UK series; use the direction, not the figures, in a stem.",
    "cites": [
     {
@@ -11431,7 +11431,7 @@
     {
      "src": "bjo-oral-mmp-eye-2006",
      "loc": "Results",
-     "quote": "despite having had no evidence of ocular involvement at presentation"
+     "quote": "patients developed ocular disease at 19 months and 48 months, respectively, despite having had no evidence of ocular involvement at presentation"
     },
     {
      "src": "jeadv-mmp-part1-2021",
