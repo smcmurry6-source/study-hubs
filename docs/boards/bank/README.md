@@ -34,6 +34,8 @@ exams and Crown Harbor.
 - Use the official documents to choose the content. Don't use past course information.
 - **No dentist or faculty reader is available, so the work goes on without one** (December 30, 2026). REVIEW's checks and Sam's own
   spot check are the review. Never say that a clinician has checked the questions.
+- **One check, one audit, one round of fixes** per batch, and an image dropped at the first real doubt (December 30, 2026;
+  [how](REVIEW.md#independent-checks)). The goal stays about 2,500.
 
 ## Sam's calls
 

@@ -36,6 +36,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-07. [The pilot](../../docs/boards/bank/reports/QB-07.md): 14 published, a batch costs about 17% of a 5-hour window.
 - [ ] QB-19, QB-20, QB-23, QB-24. Images and cases. (Done so far: 39 of QB-19 and case A of QB-23.)
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
+- [ ] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches.
 - [ ] QB-28. The quality checkpoint at 2,000.
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
 - [ ] QB-15–18. Clinical dentistry.
@@ -68,6 +69,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-19-02 in [#791](https://github.com/smcmurry6-source/study-hubs/pull/791) ([report](../../docs/boards/bank/reports/QB-19.md)): nine radiology questions, 1,754 in all. Next is QB-19-03.
 - 2026-12-30. Claude Code did QB-19-03 in [#792](https://github.com/smcmurry6-source/study-hubs/pull/792) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,764 in all. Next is QB-19-04.
 - 2026-12-30. Claude Code did QB-19-04 in [#794](https://github.com/smcmurry6-source/study-hubs/pull/794) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,774 in all. Next is QB-19-05.
+
+- 2026-12-30. Sam asked for fewer review rounds, same 2,500 goal. REVIEW changed; the next batch is the trial (compare its cost).
 
 ## Outcome
 

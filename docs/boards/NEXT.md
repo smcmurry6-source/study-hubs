@@ -44,7 +44,7 @@ them): **"merge, launch all at once. yes to all other recomendations"**, then **
 - **The pipeline** (`PLAN_V2.md`'s note at the top; any agent since 2026-12-15, `ANY_AGENT.md`): the session drafts; a fresh-context checker agent that never saw the drafting checks each batch of about 10
   with `checker-prompt.md` (two passes on high-risk items; stage 4b, two fresh passes, on every changed item); code checks
   first; Sam spot-checks 10 items a unit. Give each agent its own scratch folder and forbid it everything else
-  (Session 3's lesson).
+  (Session 3's lesson). **Bank batches use fewer rounds** (2026-12-30): [the bank's review](bank/REVIEW.md#independent-checks).
 - **INBDE formats only:** `core.json`'s `"itemStyle": "inbde"` (the converter writes it); `tools/ci/smoke.js`'s
   `inbdeProblems()` on `main` fails a true/false, two-statement, numbered, "which is false" or non-multiple-choice item and
   fewer than 3 or more than 5 options. The site's format minimums don't apply here.

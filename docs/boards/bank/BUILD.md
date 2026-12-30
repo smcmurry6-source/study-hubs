@@ -43,6 +43,10 @@ Sam, 2026-12-29: "have each session launch the next ... upon merge". This is sta
 
 ## The order
 
+**Fewer review rounds since December 30, 2026** (Sam). Follow [REVIEW](REVIEW.md#independent-checks). The first batch run
+that way is the trial: its report gives its cost, rounds and helpers next to the
+[earlier batches](reports/QB-07.md#what-a-batch-costs), and its session tells Sam how they compare.
+
 *Revised December 29, 2026.* Sam set the direction: about 2,500 questions, close to Bootcamp's proportions, nothing good
 taken out, today's outline, and the best questions we can write.
 
