@@ -2695,7 +2695,7 @@ def("rules/night.js",function(module,require){
 const{DEF,BAG}=require("data/instruments.js"),{taught}=require("data/lessons.js"),CHARMS=require("data/charms.js"),KITS=require("data/kits.js"),{GERMS,FIRST,byRegion}=require("data/germs.js");
 const MOODS=require("data/moods.js"),DEPTHS=require("data/depths.js"),ROOM=require("data/night-rooms.js"),TRADES=require("data/encounters.js"),{scenes}=require("data/scenes.js"),B=require("data/balance.js"),STAFF=require("data/staff.js");
 const fights=require("rules/fight.js"),path=require("rules/path.js"),{next,shuffle}=require("rules/rng.js"),LAST='finale';
-const HEALTH=60,CAMP=.3,GIFT=25,PRICE={instrument:50,charm:120,rare:180,remove:40},PAY=fights.PAY;
+const HEALTH=60,CAMP=.3,GIFT=25,PRICE={instrument:50,charm:120,rare:180,remove:40},PAY=fights.PAY,PRIZE=40;
 function create({seed=1,region='gumwood',story=0,kit='student',depth=0,mood=null,rooms={},helper=null,pool=Object.keys(DEF),solace=false,carried=null,teach=0,staff=[],gentle=false,want=null}={}){
 const K=KITS[kit],n={
 v:1,seed:seed | 0,teach,region,story,kit,depth,mood,rooms:{...rooms},staff:staff.slice(),helper,pool:pool.slice(),charms:carried?[carried]:[],uid:0,bag:[],tally:{},coin:0,
@@ -2837,7 +2837,7 @@ function studied(n,unit){if(n.read&&n.read.units.includes(unit))n.read.sum += n.
 function pay(n){
 const more=(n.mood==='payday'?MOODS.payday.pay:0)+ .08*n.depth +(n.charms.includes('change')?CHARMS.change.n:0),lines=[[`${n.right} right ${n.right===1?'answer':'answers'}`,n.right*PAY.right]];
 if(n.best>=3)lines.push([`Best run of ${n.best}`,n.best*PAY.run]);
-if(n.stops&&n.teach!==1)lines.push([`${n.stops} ${n.stops===1?'stop':'stops'} cleared`,n.stops*PAY.stop]);if(n.won)lines.push(['Pocket cleared',PAY.boss]);if(n.read&&n.read.sum)lines.push(['From what you read',n.read.sum]);if(n.earned.tips)lines.push(['Found on the way',n.earned.tips]);
+if(n.stops&&n.teach!==1)lines.push([`${n.stops} ${n.stops===1?'stop':'stops'} cleared`,n.stops*PAY.stop]);if(n.won)lines.push(['Pocket cleared',taught(n.teach,'peddler')&&n.region!==LAST&&n.mood!=='lowtide'?PRIZE:PAY.boss]);if(n.read&&n.read.sum)lines.push(['From what you read',n.read.sum]);if(n.earned.tips)lines.push(['Found on the way',n.earned.tips]);
 const sum=lines.reduce((a,l)=>a + l[1],0);if(more)lines.push(['Tonight’s extra',Math.round(sum*more)]);if(n.lost)lines.push(['Taken by gremlins',-n.lost]);if(n.spent)lines.push(['Spent on the way',-n.spent]);
 return{lines,total:Math.max(n.right*PAY.right - n.spent,lines.reduce((a,l)=>a + l[1],0),0)};
 }

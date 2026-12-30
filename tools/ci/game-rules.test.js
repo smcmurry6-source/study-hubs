@@ -322,7 +322,7 @@ test('the regions’ own rules', () => {
 });
 test('the pay follows right answers, and never loses what they earned', () => {
   const s = F.create(); s.right = 5; s.best = 4; s.over = 'win'; eq(F.pay(s), { lines: [['5 right answers', 125], ['Best run of 4', 40], ['Pocket cleared', 100]], total: 265 });
-  const n = N.create({}); n.right = 12; n.best = 6; n.stops = 5; n.won = true; eq(N.pay(n).total, 300 + 60 + 100 + 100); n.won = false; n.lost = 5000; eq(N.pay(n).total, 300);
+  const n = N.create({}); n.right = 12; n.best = 6; n.stops = 5; n.won = true; eq(N.pay(n).total, 300 + 60 + 100 + 40); for (const o of [{ teach: 6 }, { region: 'finale' }, { mood: 'lowtide' }]) eq(N.pay({ ...n, ...o }).total, 300 + 60 + 100 + 100, 'with no peddler, the boss pays what it did'); eq(N.pay({ ...n, teach: 7 }).total, 500); n.won = false; n.lost = 5000; eq(N.pay(n).total, 300);
 });
 test('eight special words, each explained', () => { eq(keys(WORDS).length, 8); ok(Object.values(WORDS).every(w => (w.text || w).length > 10)); });
 

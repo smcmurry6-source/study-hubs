@@ -2039,3 +2039,16 @@ b-endo-0221
 b-endo-0223
 b-endo-0222
 b-endo-0227
+b-gpath-0167
+b-gpath-0175
+b-gpath-0178
+b-gpath-0171
+b-gpath-0174
+b-gpath-0173
+b-gpath-0168
+b-gpath-0169
+b-gpath-0170
+b-gpath-0172
+b-gpath-0176
+b-gpath-0177
+b-gpath-0179

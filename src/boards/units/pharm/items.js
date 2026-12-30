@@ -2509,7 +2509,7 @@ const items = [
   refs: ['AS-1', 'CNV-14', 'OPI-19', 'OPI-20'], cc: 'CC14', cc2: ['CC26'], fk: 'FK5', cog: 2, diff: 2, concept: 'carbamazepine-hla-b1502', sec: 'pharm-drugs-change-care', phase: 'plan', checked: QB08_3 },
 ];
 
-const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: QB08_3 };
+const caseBase = { units: ['pharm'], stim: [], beats: {}, added: ADDED, checked: null };
 const cases = [
 { ...caseBase, id: 'c-pharm-0001',
   box: { patient: 'Female, 58 years old', cc: '"The back tooth aches when I chew." (4 days)',

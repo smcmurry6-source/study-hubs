@@ -2492,6 +2492,492 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-5",
+   "topic": "CD4 count and viral load in HIV",
+   "claim": "In a person with HIV, the viral load shows how well treatment is controlling the virus. The CD4 count shows how strong the immune system is. Most opportunistic infections occur when the CD4 count is under 200 cells/mm3.",
+   "conditions": "Some opportunistic infections occur at higher counts. A slow CD4 rise with a suppressed viral load is rarely a reason to change the drugs.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "Plasma HIV-1 RNA (Viral Load) Monitoring",
+     "quote": "Viral load is the most important indicator of initial and sustained response to ART"
+    },
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "CD4 Count Monitoring",
+     "quote": "The CD4 count is the most important laboratory indicator of immune function in people with HIV"
+    },
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "CD4 Count Monitoring",
+     "quote": "most OIs occur in people with CD4 counts <200 cells/mm"
+    },
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "CD4 Count Monitoring",
+     "quote": "a poor CD4 response in a person with viral suppression is rarely an indication for modifying an ARV regimen"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-6",
+   "topic": "Serum sickness-like reaction to amoxicillin",
+   "claim": "Fever, rash and joint pain about one to two weeks after starting a drug suggest a serum sickness-like reaction. Cefaclor and amoxicillin are the antibiotics reported most. The drug is stopped and not used again. The common delayed drug rash is flat or slightly bumpy, and can come with mild fever but not with other signs of illness.",
+   "conditions": "Antihistamines and NSAIDs treat mild cases. It is not classed as an IgE (type I) allergy, and its mechanism is not settled, so do not key an item on immune complexes for this drug reaction.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "sslr-review-2025",
+     "loc": "Diagnosis",
+     "quote": "typically within one to two weeks, who present with at least two of the following: fever, rash, and joint involvement"
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "3. Epidemiology, antibiotics",
+     "quote": "the most reported antibiotics related to SSLR are cefaclor and amoxicillin"
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Treatment",
+     "quote": "The first step in treatment is discontinuation of the suspected causative agent"
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Pathogenesis",
+     "quote": "it is not generally classified as a type I hypersensitivity reaction"
+    },
+    {
+     "src": "medlineplus-serum-sickness",
+     "loc": "Causes",
+     "quote": "serum sickness develops 7 to 21 days after the first exposure to a medicine"
+    },
+    {
+     "src": "medlineplus-serum-sickness",
+     "loc": "Treatment",
+     "quote": "The medicine that caused the problem should be stopped. Avoid using that medicine or antiserum in the future."
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Differential diagnosis",
+     "quote": "Patients with exanthematous drug eruption present with a maculopapular rash spreading from the trunk to the extremities and may have mild fever without other signs of systemic disease"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-7",
+   "topic": "Lip cancer after organ transplant",
+   "claim": "People who have had a solid organ transplant get invasive lip cancer about 15 times as often as the general population. Most lip cancers are squamous cell carcinoma, and sunlight adds to the risk. Their regular skin cancer checks should include the lip.",
+   "conditions": "A raised risk does not mean a given lip sore is cancer. The biopsy decides.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "transplant-lip-cancer-2018",
+     "loc": "Discussion",
+     "quote": "corresponding to a 15-fold higher incidence compared with the general population"
+    },
+    {
+     "src": "transplant-lip-cancer-2018",
+     "loc": "Introduction",
+     "quote": "are predominantly squamous cell carcinomas (SCCs)"
+    },
+    {
+     "src": "transplant-lip-cancer-2018",
+     "loc": "Conclusion",
+     "quote": "Transplant recipients should receive regular skin cancer screening which should include examination of the lip"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-8",
+   "topic": "Fever in sickle cell disease",
+   "claim": "Sickle cell disease damages the spleen, so a bloodstream infection can kill quickly. US guidelines recommend prompt emergency department evaluation for a fever above 38.5 °C (101.3 °F), with blood cultures and antibiotics.",
+   "conditions": "The rule holds even when another source of fever seems likely. Bloodstream infection is now found in only about 1 in 100 of these visits.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Introduction",
+     "quote": "guidelines in the US recommend prompt emergency department (ED) evaluation for fever higher than 38.5 °C"
+    },
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Introduction",
+     "quote": "including the collection of laboratory studies, blood cultures, and the administration of antibiotics"
+    },
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Introduction",
+     "quote": "due to the functional asplenia"
+    },
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Key Points",
+     "quote": "bacteremia was present in 1.1% of the encounters"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-9",
+   "topic": "Suspecting endocarditis with a prosthetic valve",
+   "claim": "Endocarditis should be suspected in anyone with an unexplained fever, night sweats or signs of general illness who has a prosthetic heart valve. Blood cultures are drawn before antibiotics start, because earlier antibiotics are the most common reason the cultures come back negative.",
+   "conditions": "A patient who is very ill is treated at once in the hospital. A dentist does not diagnose endocarditis and does not prescribe for the fever.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "afp-endocarditis-2012",
+     "loc": "Diagnosis",
+     "quote": "Endocarditis should be suspected in any patient with unexplained fevers, night sweats, or signs of systemic illness, particularly if any of the following risk factors are present"
+    },
+    {
+     "src": "cne-preabx-2026",
+     "loc": "Abstract",
+     "quote": "the critical importance of obtaining blood cultures before initiating antibiotic therapy"
+    },
+    {
+     "src": "cne-preabx-2026",
+     "loc": "Introduction",
+     "quote": "most commonly attributed to prior antibiotic exposure before blood culture collection"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-10",
+   "topic": "Fingerstick devices and hepatitis B",
+   "claim": "A pen-type fingerstick device used on more than one person can spread hepatitis B even when the lancet is changed each time, because blood gets on the barrel. In a Virginia outbreak in 2010, staff changed the lancet each time but shared the device. A glucose meter can also carry blood. The fix is a single-use, auto-disabling lancet for each person, and a meter cleaned and disinfected between people.",
+   "conditions": "The Virginia outbreak report gave each resident a separate meter. Cleaning between people is the minimum when a meter is shared, and only when its maker's instructions allow sharing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Discussion of transmission",
+     "quote": "Even if the lancet in a fingerstick device is changed after each use, contamination of the device barrel can result in blood exposure among subsequent patients"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Results, infection control",
+     "quote": "A new lancet was inserted for each fingerstick, but the fingerstick device, which is intended for personal use, was used for multiple residents"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Discussion of transmission",
+     "quote": "Fingerstick devices and blood glucose meters frequently become contaminated with blood"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Public health response",
+     "quote": "adoption of single-use, auto-disabling lancets and separate glucose meters for each resident"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Discussion",
+     "quote": "Inadequate cleaning and disinfection of glucose meters between residents could have also played a role in transmission"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-5",
+   "topic": "One upper central incisor in the midline",
+   "claim": "A single upper central incisor exactly in the midline, in both baby and adult teeth, can be part of a syndrome of midline defects (solitary median maxillary central incisor syndrome). About half of affected children are short, and growth hormone may be needed. Nasal narrowing at birth is common.",
+   "conditions": "It can also be an isolated finding. The tooth itself is mostly an esthetic problem.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Abstract",
+     "quote": "Short stature is present in half the children"
+    },
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Abstract",
+     "quote": "Short stature may require growth hormone therapy"
+    },
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Abstract",
+     "quote": "SMMCI tooth itself is mainly an aesthetic problem"
+    },
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Etiology",
+     "quote": "one of the three forms of congenital nasal obstruction was present in over 90% of babies"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-6",
+   "topic": "When to refer a child to genetics",
+   "claim": "The American College of Medical Genetics lists reasons to refer a child to genetics. They include one or more major or minor anomalies, unusual facial features that are not familial, and an unusual growth pattern such as short stature.",
+   "conditions": "The list is a guide for referral, not a diagnosis. The authors say it is not complete.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "acmg-referral-2007",
+     "loc": "Pediatric table",
+     "quote": "A single major, or multiple major and/or minor anomalies"
+    },
+    {
+     "src": "acmg-referral-2007",
+     "loc": "Pediatric table",
+     "quote": "An unusual growth pattern such as overgrowth, short stature, or hemihypertrophy"
+    },
+    {
+     "src": "acmg-referral-2007",
+     "loc": "Pediatric table",
+     "quote": "Dysmorphic features that are not familial"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-7",
+   "topic": "Marfan syndrome signs and the aorta",
+   "claim": "Marfan syndrome shows as a tall, slender build, long fingers, an arm span longer than the height, a highly arched palate with crowded teeth, and a dislocated lens. The aorta can stretch and tear, which can be fatal, so an echocardiogram of the aorta is done and repeated.",
+   "conditions": "The signs raise suspicion. They do not make the diagnosis. Mitral valve prolapse in Marfan syndrome is not a reason for antibiotics before dental care (IE-3).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-marfan",
+     "loc": "Description",
+     "quote": "The two primary features of Marfan syndrome are vision problems caused by a dislocated lens (ectopia lentis) in one or both eyes and defects in the large blood vessel"
+    },
+    {
+     "src": "medlineplus-marfan",
+     "loc": "Description",
+     "quote": "Aortic aneurysm and dissection can be life threatening"
+    },
+    {
+     "src": "medlineplus-marfan-ency",
+     "loc": "Symptoms",
+     "quote": "Highly arched palate and crowded teeth"
+    },
+    {
+     "src": "medlineplus-marfan-ency",
+     "loc": "Exams and Tests",
+     "quote": "An echocardiogram or another test should be done every year to look at the base of the aorta"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-8",
+   "topic": "Long QT syndrome behind a faint",
+   "claim": "Long QT syndrome can cause fainting or sudden death, set off by exercise (swimming above all), strong emotion or a sudden loud noise. A relative who died suddenly without explanation raises the risk. An ECG is the test used most to find it.",
+   "conditions": "The QT interval can be normal on one ECG, so several may be needed. Most faints with a needle are simple faints.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nhlbi-long-qt",
+     "loc": "Symptoms",
+     "quote": "Drowning or near drowning, which may be due to fainting while swimming"
+    },
+    {
+     "src": "nhlbi-long-qt",
+     "loc": "Risk factors",
+     "quote": "unexplained fainting or seizures, drowning or near drowning, or unexplained sudden death"
+    },
+    {
+     "src": "nhlbi-long-qt",
+     "loc": "Diagnosis",
+     "quote": "An EKG is the most common test used to diagnose LQTS"
+    },
+    {
+     "src": "lqts-management-2016",
+     "loc": "Abstract",
+     "quote": "Syncope and sudden death are frequently associated with physical and emotional stress"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-9",
+   "topic": "Topiramate in early pregnancy",
+   "claim": "Topiramate taken in the first trimester raises the baby's risk of cleft lip and cleft palate. Stopping it suddenly can bring on seizures, even in people who have never had one. A patient who becomes pregnant on it calls the prescriber right away and does not stop it alone.",
+   "conditions": "Oral clefts form early, often before a woman knows she is pregnant. The prescriber decides whether to taper, switch or continue.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-topamax",
+     "loc": "5.7 Fetal Toxicity",
+     "quote": "infants exposed to topiramate in utero have an increased risk of major congenital malformations, including but not limited to cleft lip and/or cleft palate (oral clefts)"
+    },
+    {
+     "src": "dm-topamax",
+     "loc": "5.8 Withdrawal of Antiepileptic Drugs",
+     "quote": "should be gradually withdrawn to minimize the potential for seizures or increased seizure frequency"
+    },
+    {
+     "src": "medlineplus-topiramate",
+     "loc": "Special precautions",
+     "quote": "call your doctor right away, but do not stop taking topiramate before talking to your doctor"
+    },
+    {
+     "src": "medlineplus-topiramate",
+     "loc": "How to use",
+     "quote": "you may have severe seizures, even if you have not had seizures in the past"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-6",
+   "topic": "Central and peripheral cyanosis",
+   "claim": "A blue tongue and lips (central cyanosis) mean the blood leaving the heart is short of oxygen, and need prompt evaluation for a heart or lung cause. Blue fingers with a pink tongue (peripheral cyanosis) mean slow flow through the small vessels, as in the cold or Raynaud phenomenon. Clubbed fingers often go with long-standing heart or lung disease.",
+   "conditions": "Serious illness such as sepsis can also cause peripheral cyanosis. In dark skin, look at the lips, gums and nail beds. Methemoglobinemia is a separate cause of a blue color.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "tof-cyanosis-2018",
+     "loc": "Discussion",
+     "quote": "Peripheral cyanosis is present in the distal extremities"
+    },
+    {
+     "src": "tof-cyanosis-2018",
+     "loc": "Discussion",
+     "quote": "classically presents on the mucous membranes or tongue. Central cyanosis is never physiologic and requires immediate evaluation, particularly for a cardiopulmonary etiology"
+    },
+    {
+     "src": "tof-cyanosis-2018",
+     "loc": "Discussion",
+     "quote": "slow blood flow through distal capillary beds"
+    },
+    {
+     "src": "medlineplus-clubbing",
+     "loc": "Causes",
+     "quote": "Clubbing often occurs in heart and lung diseases that reduce the amount of oxygen in the blood"
+    },
+    {
+     "src": "medlineplus-cyanosis",
+     "loc": "Causes",
+     "quote": "cold temperatures or strong emotions cause blood vessel spasms, which block blood flow to the fingers, toes, ears, and nose"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-7",
+   "topic": "Ferritin during inflammation",
+   "claim": "Ferritin rises with inflammation or infection, so a normal ferritin does not rule out iron deficiency in someone with active inflammatory disease. The American Society of Hematology suggests testing transferrin saturation along with ferritin in adults with anemia of inflammation. A low ferritin does confirm iron deficiency.",
+   "conditions": "In that setting, iron deficiency may be considered when transferrin saturation is under 20% or ferritin is under 100 ng/mL.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ash-iron-2026",
+     "loc": "Recommendation 5",
+     "quote": "suggests performing both serum ferritin and transferrin saturation (TSAT) rather than serum ferritin alone"
+    },
+    {
+     "src": "ash-iron-2026",
+     "loc": "Recommendation 5, conclusions",
+     "quote": "serum ferritin may be falsely “normal” or “elevated” because it is an acute-phase reactant"
+    },
+    {
+     "src": "ash-iron-2026",
+     "loc": "Recommendation 5, remarks",
+     "quote": "iron deficiency may be considered when (1) TSAT <20% or (2) serum ferritin <100 ng/mL"
+    },
+    {
+     "src": "ods-iron",
+     "loc": "Iron and chronic disease",
+     "quote": "although low serum ferritin levels indicate iron deficiency, these levels tend to be higher in patients with infection or inflammation"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "NEO-17",
+   "topic": "Alcohol flushing and cancer risk",
+   "claim": "Some people, many of East Asian descent, have a slow form of the enzyme that clears acetaldehyde, a product of alcohol that can damage DNA. Their faces flush when they drink. Those who drink even moderate amounts anyway have a higher risk of esophageal and head and neck cancer than people with the normal enzyme who drink the same amount.",
+   "conditions": "People who carry the variant and do not drink do not have the added risk. Not everyone who flushes has the variant.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "nci-alcohol",
+     "loc": "Genetic variants",
+     "quote": "have a form of this enzyme that causes acetaldehyde to build up when they drink alcohol"
+    },
+    {
+     "src": "nci-alcohol",
+     "loc": "Genetic variants",
+     "quote": "who can tolerate the unpleasant effects of acetaldehyde and consume even moderate amounts of alcohol have a higher risk of alcohol-related esophageal and head and neck cancers than individuals with the normal enzyme who drink similar amounts of alcohol"
+    },
+    {
+     "src": "nci-alcohol",
+     "loc": "Genetic variants",
+     "quote": "These increased risks are not observed in people who carry the variant but do not drink alcohol"
+    },
+    {
+     "src": "nci-alcohol",
+     "loc": "How alcohol affects cancer risk",
+     "quote": "acetaldehyde can damage both DNA and proteins"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }
