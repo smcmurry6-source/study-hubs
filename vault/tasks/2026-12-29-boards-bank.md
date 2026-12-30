@@ -88,7 +88,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-20-06 in [#809](https://github.com/smcmurry6-source/study-hubs/pull/809) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-06)): twelve oral pathology questions, 1,856 in all. QB-20 is done. Next is QB-23, case B.
 
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per subject](../../docs/boards/bank/BUILD.md#one-chain-per-subject)).
-- 2026-12-30. Claude Code did QB-15-01 in PRLINK ([report](../../docs/boards/bank/reports/QB-15.md)): twelve endodontics questions, 1,876 in all. Next in that chain is QB-15-02.
+- 2026-12-30. Claude Code did QB-15-01 in [#816](https://github.com/smcmurry6-source/study-hubs/pull/816) ([report](../../docs/boards/bank/reports/QB-15.md)): twelve endodontics questions, 1,876 in all. Next in that chain is QB-15-02.
 
 ## Outcome
 
