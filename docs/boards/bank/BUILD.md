@@ -191,6 +191,7 @@ and move answers off the middle of its number scales.
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.
   *December 30, 2026 (the pilot).* Case A is done: [`c-endo-0009`](reports/QB-07.md), four questions. Seven cases to go, starting with B.
+  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go, starting with C, [from here](reports/QB-23.md#for-the-next-session-case-c).
 - [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
@@ -249,9 +250,9 @@ questions"). Nothing stops at 2,000.
   *Done when* a report gives section counts, primary mix, FK spread, image exposure, repeated cases across forms,
   and results for device, study, review and game paths. Fix failures and rerun the affected checks.
 - [ ] **QB-26 · Independent assessment and handoff.** Recount, reconcile the remaining blueprint differences,
-  and prepare the existing ten-per-unit spot check for Sam. No dentist or faculty reader is available (Sam, December 30, 2026), so the
-  packet says plainly that no clinician has read the questions. If one turns up, send them `reader-packet.js`'s PDF.
-  *Done when* the review packet distinguishes automated results, reviewer findings and outstanding human checks,
+  and write the handoff. No one reads the questions: there is no dentist or faculty reader, and Sam dropped their own spot check
+  (December 30, 2026). The handoff says so plainly. If one turns up, send them `reader-packet.js`'s PDF.
+  *Done when* the handoff gives the automated results and reviewer findings, says no person has read the questions,
   unresolved items have owners, and the [launch task](../../../vault/tasks/2026-12-05-boards-audit.md)
   has the accurate student-facing count. Preserve the existing release decision.
 - [ ] **QB-27 · After launch, and yearly.** The hub launches once, after QB-26 (Sam, 2026-12-29). The yearly check runs before then

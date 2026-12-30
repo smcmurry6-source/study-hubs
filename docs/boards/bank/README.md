@@ -32,8 +32,8 @@ exams and Crown Harbor.
 - From QB-03 on, each session launches the next one after its PR merges ([the hand-off](BUILD.md#the-hand-off)).
 - Plan for today's exam outline and adjust later if it changes.
 - Use the official documents to choose the content. Don't use past course information.
-- **No dentist or faculty reader is available, so the work goes on without one** (December 30, 2026). REVIEW's checks and Sam's own
-  spot check are the review. Never say that a clinician has checked the questions.
+- **No dentist or faculty reader is available, so the work goes on without one** (December 30, 2026). REVIEW's checks are the whole
+  review: Sam dropped their own spot check too. Never say that a clinician or any person has checked the questions.
 - **One check, one audit, one round of fixes** per batch, and an image dropped at the first real doubt (December 30, 2026;
   [how](REVIEW.md#independent-checks)). The goal stays about 2,500.
 

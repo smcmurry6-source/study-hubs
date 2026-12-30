@@ -62,7 +62,7 @@ Sam's quality bar (`DECISIONS.md` 2026-12-05, `PLAN_V2.md`'s top note) does not 
    round, drop the item and retire its id (`tools/question-ids/boards.txt`).
 4. Only an item that passed gets `checked: { on, by: 'verify', round }`. **Unchecked items and cases are never published**
    (`tools/build-boards.js` filters them), so a draft in `items.js` is safe to merge.
-5. Sam spot-checks 10 items a unit later (`node tools/boards/item-sheet.js <unit> --sample 10`).
+5. There is no spot check: Sam dropped it (2026-12-30). No person reads the questions, so nothing may say one did.
 
 **If your tool can't start a fresh-context checker**, stop after step 1. Commit the drafts with `checked: null`, write the
 batches and prompts (step 2), push, and say in the PR and in `NEXT.md`'s open list for the unit: "stage 4 not run, prompts

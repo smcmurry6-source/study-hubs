@@ -77,19 +77,20 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **1,877
-  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md), [8 more in professionalism](../../docs/boards/bank/reports/QB-13.md) and [13 in general pathology](../../docs/boards/bank/reports/QB-10.md)). **The topic map is built**
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **1,881
+  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) and [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md) and [linked case B](../../docs/boards/bank/reports/QB-23.md) and [professionalism](../../docs/boards/bank/reports/QB-13.md) and [13 in general pathology](../../docs/boards/bank/reports/QB-10.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are
   inventoried** ([QB-06](../../docs/boards/bank/reports/QB-06.md)): `node tools/boards/image-inventory.mjs` lists which image is saved for which question and
   what is missing, and CI fails when a published image question isn't in it. **The pilot is done** ([QB-07](../../docs/boards/bank/reports/QB-07.md)): an image question is tested without its image
-  before anyone checks it, and has to be clear 300 px wide. Radiology and oral pathology are done, and the next batch is QB-23, case B, with fewer review rounds ([REVIEW](../../docs/boards/bank/REVIEW.md)). See
+  before anyone checks it, and has to be clear 300 px wide. Radiology, oral pathology and linked cases A and B are done, with fewer review rounds ([REVIEW](../../docs/boards/bank/REVIEW.md)). See
   `docs/boards/reviews/` on the branch (`audit-2026-12-29.md`, `second-questions-2026-12-29.md`,
   [task](../tasks/done/2026-12-29-boards-check-drafts.md)).
 - **Any agent can work on it** (Sam, 2026-12-15, using ChatGPT: "Be sure the repo instructions for the boards hub are clear
   for it to use and contribute"; Codex shipped ortho's part A and Chairside before that). Much of `docs/boards/` was written
   for Claude Code. `docs/boards/ANY_AGENT.md` on the branch says what its Claude-specific steps mean for another agent. The
-  checking bar stays: code checks, fresh-context checkers that never saw the drafting, and Sam's spot check.
+  checking bar stays: code checks, and fresh-context checkers that never saw the drafting. No person reads the
+  questions (Sam dropped their spot check, 2026-12-30), so nothing may say one did.
 - **How a boards session runs** (Sam, 2026-12-09, [decisions](../decisions.md)): default effort, one boards session at a time (for the bank, since 2026-12-30, [three Claude chains and Codex, each on its own subjects](../../docs/boards/bank/BUILD.md#one-chain-per-subject)),
   a small main context with helper agents drafting and fixing, and the session merges its own PR into `claude/boards-hub`.
   The rules are in `docs/boards/NEXT.md` on the branch ("How a boards session runs"), now a short handoff; what each session

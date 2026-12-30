@@ -38,7 +38,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
 - [ ] QB-13-02 onward. Add 45 more prof standalones, at least 39 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
-- [ ] QB-23, QB-24. Cases and images. (Done so far: case A of QB-23.)
+- [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
@@ -85,9 +85,10 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-20-04 in [#807](https://github.com/smcmurry6-source/study-hubs/pull/807) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-04)): twelve oral pathology questions, 1,833 in all. Next is QB-20-05.
 - 2026-12-30. Claude Code did QB-20-05 in [#808](https://github.com/smcmurry6-source/study-hubs/pull/808) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-05)): eleven oral pathology questions, 1,844 in all. Next is QB-20-06.
 - 2026-12-30. Claude Code did QB-20-06 in [#809](https://github.com/smcmurry6-source/study-hubs/pull/809) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-06)): twelve oral pathology questions, 1,856 in all. QB-20 is done. Next is QB-23, case B.
+- 2026-12-30. Claude Code did case B of QB-23 in [#812](https://github.com/smcmurry6-source/study-hubs/pull/812) ([report](../../docs/boards/bank/reports/QB-23.md)): four linked questions about two drug lists that disagree, 1,868 in all with QB-13-01. Case C is next, at the end of the general pathology chain.
 
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per subject](../../docs/boards/bank/BUILD.md#one-chain-per-subject)).
-- 2026-12-30. Claude Code (the gpath chain) did QB-10-01 in [#814](https://github.com/smcmurry6-source/study-hubs/pull/814) ([report](../../docs/boards/bank/reports/QB-10.md)): thirteen general pathology questions, 1,877 in all. Next is QB-10-02.
+- 2026-12-30. Claude Code (the gpath chain) did QB-10-01 in [#814](https://github.com/smcmurry6-source/study-hubs/pull/814) ([report](../../docs/boards/bank/reports/QB-10.md)): thirteen general pathology questions, 1,881 in all. Next is QB-10-02.
 
 ## Outcome
 
