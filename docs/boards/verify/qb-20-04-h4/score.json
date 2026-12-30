@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-opath-0277",
+  "key": "C",
+  "sure": [
+   61,
+   60
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "An older outdoor worker with a smooth, painless, unchanged lip bump for two years, and a caution before cutting it, suggests a venous lake that blanches on diascopy; lip biting hints at a mucocele instead.",
+   "An older outdoor worker with a smooth, nontender lower-lip bump unchanged for two years sounds like a venous lake, which blanches under a glass slide; the lip biting reads as a lure toward mucocele or fibroma."
+  ]
+ },
+ {
+  "id": "b-opath-0278",
+  "key": "B",
+  "sure": [
+   49,
+   57
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Burning that began a day after the hot pizza rather than at once, with several tempting irritants listed as distractors, suggests recurrent intraoral herpes on the palate, though a pizza burn also fits.",
+   "The burning began a day after the hot pizza rather than at once, and the normal teeth, no fever and no rash read like rule-outs for a herpes-type palatal eruption, with the pizza and cinnamon toothpaste as lures."
+  ]
+ },
+ {
+  "id": "b-opath-0279",
+  "key": "D",
+  "sure": [
+   43,
+   43
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptom-free finding in a healthy 15-year-old's posterior mandible with vital, firm teeth suggests a simple bone cyst, which is explored surgically, though a dense bone island that is only watched fits the words almost as well.",
+   "A healthy 15-year-old with an incidental finding in the posterior mandible and vital, firm teeth fits a simple bone cyst, which is surgically explored, though a harmless dense bone island that is just watched is nearly as likely."
+  ]
+ }
+]

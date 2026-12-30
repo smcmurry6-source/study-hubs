@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-opath-0277",
+  "key": "C",
+  "sure": [
+   61,
+   57
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A soft, painless lower-lip bump present for two years in an older outdoor worker suggests a venous lake, and pressing to see whether it empties is the test for one; lip biting reads as a mucocele decoy.",
+   "A soft, painless, two-year lower lip bump in an older outdoor worker sounds like a venous lake, and pressing to see whether it empties only makes sense for a vascular lesion; the lip biting reads as a mucocele decoy."
+  ]
+ },
+ {
+  "id": "b-opath-0278",
+  "key": "B",
+  "sure": [
+   66,
+   63
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Two days of burning plus the stated normal kidney tests point to an antiviral for zoster or recurrent herpes, while the pizza and cinnamon toothpaste read as decoys.",
+   "The normal kidney tests matter only for prescribing valacyclovir, and the hot pizza and new cinnamon toothpaste read as decoys for recurrent herpes on the palate, with pizza as a possible trigger."
+  ]
+ },
+ {
+  "id": "b-opath-0279",
+  "key": "D",
+  "sure": [
+   50,
+   48
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A symptom-free teenager with an incidental finding around vital lower back teeth fits a simple bone cyst, which is opened and explored, though osteosclerosis that is only watched is also possible.",
+   "A symptom-free teenager with vital, firm lower back teeth fits a simple bone cyst, which is opened and explored, though a harmless dense bone area that is just watched fits the same words."
+  ]
+ }
+]

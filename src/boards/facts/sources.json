@@ -10072,5 +10072,30 @@
     "url": "https://medlineplus.gov/ency/article/000858.htm",
     "kind": "html",
     "date": "undated (checked 2026-12-30)"
+  },
+  "aaohns-neck-mass-2017": {
+    "title": "Clinical Practice Guideline: Evaluation of the Neck Mass in Adults (abstract)",
+    "org": "American Academy of Otolaryngology-Head and Neck Surgery Foundation, via PubMed",
+    "citation": "Pynnonen MA, Gillespie MB, Roman B, et al. Otolaryngol Head Neck Surg. 2017;157(2_suppl):S1-S30. PMID 28891406",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28891406/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28891406&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017-09"
+  },
+  "dm-miconazole-buccal": {
+    "title": "Oravig (miconazole) buccal tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=dc2427ff-e566-4b48-b289-9e51c011250a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/dc2427ff-e566-4b48-b289-9e51c011250a.xml",
+    "kind": "spl",
+    "date": "2026-01-09"
+  },
+  "dm-amlodipine": {
+    "title": "Norvasc (amlodipine besylate) tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=7367289c-b0b0-466a-83e2-558e2985c29f",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/7367289c-b0b0-466a-83e2-558e2985c29f.xml",
+    "kind": "spl",
+    "date": "2025-12-10"
   }
 }

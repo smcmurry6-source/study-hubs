@@ -12448,11 +12448,50 @@
    "recorded": "2026-12-30"
   },
   {
+   "id": "OCA-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "An adult neck lump that has been there for 2 weeks or more with no history of infection, or that is firm or wider than 1.5 cm, is at increased risk of being cancer. The next steps are an exam that shows the throat, base of tongue and larynx, a contrast CT or MRI of the neck, and a needle sample instead of open biopsy. Antibiotics are not given routinely without signs of infection.",
+   "conditions": "US ear, nose and throat guideline (2017), for ages 18 and up; written for dentists too. Read from the abstract. Not for lumps known to come from the teeth, jaw, thyroid or salivary glands.",
+   "cites": [
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract, action statement 1",
+     "quote": "the mass has been present for ≥2 weeks without significant fluctuation"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract, action statement 6",
+     "quote": "a targeted physical examination (including visualizing the mucosa of the larynx, base of tongue, and pharynx)"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract, action statement 7",
+     "quote": "Clinicians should perform fine-needle aspiration (FNA) instead of open biopsy"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Abstract",
+     "quote": "unless there are signs and symptoms of bacterial infection"
+    }
+   ],
+   "see": [
+    "OCA-19",
+    "BX-10",
+    "BX-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "adult-neck-mass-workup",
+   "recorded": "2026-12-30"
+  },
+  {
    "id": "WRL-23",
    "status": "verified",
    "risk": "high",
-   "claim": "When someone on warfarin has already been given fluconazole, the clotting time (INR) can rise and bleeding has been reported. It has to be checked closely, and the warfarin dose may need to change.",
-   "conditions": "FDA fluconazole label. The label asks for careful monitoring, not for stopping either drug: the prescriber decides.",
+   "claim": "When someone on warfarin has already been given fluconazole, the clotting time (INR) can rise and bleeding has been reported. It has to be checked closely, and the warfarin dose may need to change. Miconazole raises the effect of warfarin too, buccal tablets included.",
+   "conditions": "FDA labels for fluconazole and for miconazole buccal tablets (Oravig). They ask for careful monitoring, not for stopping either drug: the prescriber decides.",
    "cites": [
     {
      "src": "dm-fluconazole",
@@ -12463,6 +12502,11 @@
      "src": "dm-fluconazole",
      "loc": "Precautions, drug interactions",
      "quote": "Dose adjustment of warfarin may be necessary"
+    },
+    {
+     "src": "dm-miconazole-buccal",
+     "loc": "7.1 Warfarin",
+     "quote": "Concomitant administration of miconazole and warfarin has resulted in enhancement of anticoagulant effect"
     }
    ],
    "see": [
@@ -12478,11 +12522,59 @@
    "recorded": "2026-12-30"
   },
   {
+   "id": "WRL-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Amlodipine, a blood pressure drug, does not change how warfarin affects the clotting test.",
+   "conditions": "FDA label for amlodipine. Used beside WRL-23 to tell a drug that raises the INR from one that does not.",
+   "cites": [
+    {
+     "src": "dm-amlodipine",
+     "loc": "12.3 Pharmacokinetics, Drug interactions",
+     "quote": "Co-administered amlodipine does not affect the exposure to atorvastatin, digoxin, ethanol and the warfarin prothrombin response time"
+    }
+   ],
+   "see": [
+    "WRL-23",
+    "DI-2"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "amlodipine-warfarin",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-25",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Almost no nystatin is absorbed when it is swallowed, so it acts on the surface of the mouth and not through the blood.",
+   "conditions": "FDA label for nystatin oral suspension. That it therefore spares warfarin is our reading: the label does not name warfarin.",
+   "cites": [
+    {
+     "src": "dm-nystatin",
+     "loc": "Clinical Pharmacology, Pharmacokinetics",
+     "quote": "Gastrointestinal absorption of nystatin is insignificant"
+    }
+   ],
+   "see": [
+    "AF-1",
+    "WRL-23"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "nystatin-not-absorbed",
+   "recorded": "2026-12-30"
+  },
+  {
    "id": "ULV-28",
    "status": "verified",
    "risk": "high",
    "claim": "Shingles is treated with an antiviral pill, which works best when started within 72 hours of the first pain or burning. It eases pain and shortens the illness. Shingles that reaches the eye can cause permanent blindness without emergency care.",
-   "conditions": "MedlinePlus. The oral picture (one-sided, stopping at the midline) is ULV-11.",
+   "conditions": "MedlinePlus counts the 72 hours from the first pain or burning; the valacyclovir label says it is most effective within 48 hours of the rash. The dose is lowered in kidney disease. The oral picture (one-sided, stopping at the midline) is ULV-11.",
    "cites": [
     {
      "src": "medlineplus-shingles",
@@ -12493,6 +12585,16 @@
      "src": "medlineplus-shingles",
      "loc": "When to Contact a Medical Professional",
      "quote": "Shingles that affects the eye may lead to permanent blindness if you do not receive emergency medical care"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Indications and Usage, Herpes Zoster",
+     "quote": "indicated for the treatment of herpes zoster (shingles) in immunocompetent adults"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Warnings and Precautions",
+     "quote": "reduce dosage in patients with renal impairment"
     }
    ],
    "see": [
