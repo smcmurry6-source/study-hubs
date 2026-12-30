@@ -819,4 +819,3 @@ Read only this file. Write only findings.md beside it. Check each standalone aga
   "topic": "hipaa-security-rule",
   "recorded": "2026-12-11"
 }
-

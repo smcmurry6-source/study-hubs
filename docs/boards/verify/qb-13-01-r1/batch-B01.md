@@ -325,4 +325,3 @@ D. The senior assistant to repeat both challenges
   - Nursing Management and Professional Concepts, 2e, 7.6 Teams and Teamwork (Two-Challenge Rule and CUS): "When this rule is adopted as a policy by a health care organization, it empowers all team members to pause care if they sense or discover an essential safety breach."
   - Nursing Management and Professional Concepts, 2e, 7.6 Teams and Teamwork (Two-Challenge Rule and CUS): "The decision-maker being challenged is expected to acknowledge the concern has been heard."
   - Nursing Management and Professional Concepts, 2e, 7.6 Teams and Teamwork (Two-Challenge Rule and CUS): "if the safety issue still isn’t addressed after the second statement or the use of “CUS” assertive statements, the team member should take a stronger course of action and utilize the agency’s chain of command."
-

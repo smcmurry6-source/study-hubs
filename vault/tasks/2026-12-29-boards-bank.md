@@ -36,6 +36,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-07. [The pilot](../../docs/boards/bank/reports/QB-07.md): 14 published, a batch costs about 17% of a 5-hour window.
 - [x] QB-19. [Radiology](../../docs/boards/bank/reports/QB-19.md): 57 added, 25 of them needing their image.
 - [ ] QB-20, QB-23, QB-24. Images and cases. (Done so far: case A of QB-23.)
+- [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
+- [ ] QB-13-02 onward. Add 45 more prof standalones, at least 39 in Practice and Profession.
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - [ ] QB-28. The quality checkpoint at 2,000.

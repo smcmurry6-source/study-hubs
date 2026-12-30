@@ -297,4 +297,3 @@ D. Raise the backrest and tip the chin up
   - Ergonomics in Dentistry (Patient Positioning): "Supine positioning of the patient in the chair is usually the most effective way to help to maintain neutral posture."
   - Ergonomics in Dentistry (Patient Positioning): "For treating the maxillary second and third molars, the maxillary plane should be 25° beyond the vertical."
   - Ergonomics in Dentistry (Back Problems): "combined motions of lumbar flexion with rotation increase risk to the lumbar disk."
-
