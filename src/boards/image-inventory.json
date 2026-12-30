@@ -73,8 +73,8 @@
 "b-opath-0290":{"image":"img-opath-0027","reads":"decides","why":"That the sore is one deep crater, not a cluster, is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure"},
 "b-opath-0291":{"image":"img-opath-0028","reads":"decides","why":"That the tongue has a raised, bumpy growth is only in the photo","hidden":"2 of 2 right without the image, at most 54% sure"},
 "b-opath-0292":{"image":"img-opath-0029","reads":"decides","why":"That there is a lump, not only puffy gums, is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (66% before)"},
-"b-opath-0308":{"image":"img-opath-0030","reads":"decides","why":"The thick, yellow soles are only in the photo","hidden":"2 of 2 right without the image, at most 54% sure, after two rewrites (82% at first)"},
-"b-opath-0313":{"image":"img-opath-0032","reads":"decides","why":"That the coat is black and matted is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after two rewrites (87% at first)"}
+"b-opath-0308":{"image":"img-opath-0030","reads":"decides","why":"The thick, yellow soles are only in the photo","hidden":"1 of 2 right without the image, at most 48% sure of the right answer, after rewrites (82% at first)"},
+"b-opath-0313":{"image":"img-opath-0032","reads":"decides","why":"That the coat is black and matted is only in the photo","hidden":"2 of 2 right without the image, at most 50% sure, after rewrites (87% at first)"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},

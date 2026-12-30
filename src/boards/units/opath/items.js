@@ -12,7 +12,7 @@ const QB2002 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 
 const QB2003 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 const QB2004 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 const QB2005 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
-const QB2006 = { ...BASE, added: '2026-12-30', checked: null };
+const QB2006 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -4938,7 +4938,7 @@ const items = [
     choices: ['A virus she has carried for years', 'Canker sores set off by stress', 'Lost blood flow where the needle went in', 'An allergy to the numbing medicine'],
     answer: 0,
     ex: "Tiny ulcers in a tight cluster on one side of the hard palate are typical of herpes that has come back inside the mouth. The virus rests in the nerve, and an injury to the mouth can wake it. The sores heal by themselves. Canker sores are tempting because one kind also comes as many tiny ulcers, but they favor loose lining such as the lips and cheeks, not the hard palate.",
-    why: ['Correct. Herpes simplex rests in the trigeminal ganglion and comes back on mucosa that is bound to bone, in a tight cluster.', 'One kind of canker sore comes as many tiny ulcers, but canker sores favor the loose lining of the lips, cheeks and tongue, not the hard palate.', 'This usually makes one larger, deeper sore on the palate, not ten tiny, shallow ones.', 'A delayed allergy can start a day or two later, but it leaves a wider red, sore area, not a tight cluster of pinhead ulcers.'],
+    why: ['Correct. Herpes simplex rests in the trigeminal ganglion and, inside a healthy person\'s mouth, comes back on mucosa that is bound to bone, in a tight cluster.', 'One kind of canker sore comes as many tiny ulcers, but canker sores favor the loose lining of the lips, cheeks and tongue, not the hard palate.', 'This usually makes one larger, deeper sore on the palate, not ten tiny, shallow ones.', 'A delayed allergy can start a day or two later, but it leaves a wider red, sore area, not a tight cluster of pinhead ulcers.'],
     cue: 'Tiny cluster on the hard palate after dental work: herpes waking up.',
     refs: ['ULV-31', 'ULV-9', 'ULV-3', 'ULV-19'], cc: 'CC4', fk: 'FK7', cog: 2, diff: 2, concept: 'recurrent-intraoral-herpes', sec: 'opath-ulcer' },
 
@@ -4950,7 +4950,7 @@ const items = [
     choices: ['Anti-SSA (Ro) antibodies in the blood', 'New mumps antibodies in the blood', 'Swollen nodes at the lung roots on chest X-ray', 'An A1C well above the normal range'],
     answer: 2,
     ex: "Swollen parotid glands, inflamed eyes, a weak face and a low fever together are a rare but classic form of sarcoidosis. Swollen lymph nodes at the roots of the lungs strongly support it, and a biopsy showing granulomas confirms it. Sjogren disease is tempting because it also swells both parotids and dries the mouth, but it does not explain the inflamed eyes, the weak face and the fever together.",
-    why: ['These antibodies fit Sjogren disease. It can swell the parotids and dry the mouth and eyes, but it rarely causes a weak face and a fever as well.', 'Mumps swells the parotids painfully and settles in a week or two. Hers have been swollen without pain for two months.', 'Correct. Swollen nodes at the lung roots tie the glands, the eyes and the facial nerve together as sarcoidosis.', 'Diabetes can come with swollen parotids that do not hurt. It does not inflame the eyes or bring a fever every evening.'],
+    why: ['These antibodies fit Sjogren disease. It can swell the parotids and dry the mouth and eyes, but it rarely causes a weak face and a fever as well.', 'Mumps swells the parotids painfully and settles in a week or two. Hers have been swollen without pain for two months.', 'Correct. Swollen nodes at the lung roots tie the glands, the eyes and the facial nerve together as sarcoidosis.', 'Diabetes can come with swollen parotids that do not hurt. It would not explain the weak face, the inflamed eyes and the fever together.'],
     cue: 'Parotids + eyes + facial palsy: image the chest for sarcoidosis.',
     refs: ['SGL-19', 'SGL-4', 'SGL-3', 'SGL-20'], cc: 'CC9', fk: 'FK5', cog: 3, diff: 3, concept: 'sarcoidosis-parotid', sec: 'opath-salivary' },
 
@@ -4985,7 +4985,7 @@ const items = [
     stem: 'Which disease best explains the skin and the loose teeth?',
     choices: ['Langerhans cell histiocytosis', 'Periodontal Ehlers-Danlos syndrome', 'Papillon-Lefevre syndrome', 'Cyclic neutropenia'],
     answer: 2,
-    ex: "The soles are thick, yellow and rough. With severe gum disease at 13, that is Papillon-Lefevre syndrome. It usually attacks the baby teeth first, then the permanent ones. Faults in the cathepsin C gene leave neutrophils with enzymes that can't be switched on, so good brushing alone doesn't stop it. Periodontal Ehlers-Danlos syndrome is tempting because she has bruises and it also brings early gum disease, but its skin sign is brown stains on the shins, not thick soles.",
+    ex: "The soles are thick, yellow and rough. With severe gum disease at 13, that is Papillon-Lefevre syndrome. It usually attacks the baby teeth first, so ask whether she lost those early. Faults in the cathepsin C gene leave neutrophils with enzymes that can't be switched on, so good brushing alone doesn't stop it. Periodontal Ehlers-Danlos syndrome is tempting because she has bruises and it also brings early gum disease, but its skin sign is brown stains on the shins, not thick soles.",
     why: ['This can loosen teeth by eating away the jawbone. Its skin sign is a rash or reddish bumps, not thick, hard soles.', 'This also causes severe gum disease early. Its skin sign is brown staining on the shins. A few bruises are normal in a child who plays soccer.', 'Correct. Thick, scaly soles and palms with severe gum disease in a child fit this syndrome.', 'This lowers the white blood cells again and again and can cause fevers and mouth ulcers. She has no fevers, and it does not thicken the soles.'],
     cue: 'Loose teeth in a child: look at the palms and soles.',
     refs: ['DVC-34', 'DVC-38', 'FOB-13', 'FOB-21', 'ULV-32'], cc: 'CC22', fk: 'FK4', cog: 2, diff: 3, concept: 'papillon-lefevre', sec: 'opath-developmental' },
@@ -4997,8 +4997,8 @@ const items = [
     stem: 'What is the most likely cause of the enamel defects?',
     choices: ['A fault in a gene that builds enamel', 'Too much fluoride in the well water', 'The pneumonia at 9 months of age', 'Celiac disease that nobody has found'],
     answer: 0,
-    ex: "The same thin, pitted enamel on every tooth in both sets points to amelogenesis imperfecta, an inherited enamel disease. The two sets form years apart, so one illness can't mark every tooth. Parents can look normal when the faulty gene is recessive or new. The well water is tempting because severe fluorosis also leaves pitted enamel, but fluorosis mainly affects the permanent teeth, and severe fluorosis is rare in the United States.",
-    why: ['Correct. A gene fault can affect every tooth in both sets. Normal parents do not rule it out.', 'Severe fluorosis can pit the enamel, but it is rare and mainly affects the permanent teeth. Baby teeth with the same surface argue against it.', 'An illness marks only the part of each tooth that was forming then: a band on some teeth, not every tooth in both sets.', 'Celiac disease can cause matching defects on permanent teeth, often the incisors and molars. It does not explain baby teeth that came in the same way.'],
+    ex: "The same thin, pitted enamel on every tooth in both sets points to amelogenesis imperfecta, an inherited enamel disease. Enamel for the two sets forms over many years, from before birth to the teens, so one short illness can't mark every tooth. Parents can look normal when the faulty gene is recessive or new. The well water is tempting because severe fluorosis also leaves pitted enamel, but severe fluorosis is rare in the United States, and it seldom marks the baby teeth this way.",
+    why: ['Correct. A gene fault can affect every tooth in both sets. Normal parents do not rule it out.', 'Severe fluorosis can pit the enamel, but it is rare. Baby teeth with the same surface argue against it.', 'An illness marks only the part of each tooth that was forming then: a band on some teeth, not every tooth in both sets.', 'Celiac disease can cause matching defects on permanent teeth, often the incisors and molars. It does not explain baby teeth that came in the same way.'],
     cue: 'Same bad enamel in both sets of teeth: think inherited.',
     refs: ['DVC-35', 'FLU-9', 'ULV-23'], cc: 'CC4', fk: 'FK4', cog: 3, diff: 2, concept: 'inherited-vs-acquired-enamel', sec: 'opath-developmental' },
 
@@ -5011,7 +5011,7 @@ const items = [
     answer: 3,
     ex: "Lichen planus is typically on both sides of the mouth, with lacy white lines in the cheeks. One red patch on one side of the palate, with white lines fanning out from it and nothing in the cheeks, looks more like lupus, and her aching fingers fit that too. She needs a biopsy, which also rules out cancer, and a physician who will test for lupus. The red center is tempting because lichen planus is best known for white lines, but its sore form is red as well.",
     why: ['Lichen planus can be red and raw too. This is its erosive form.', 'White lines are the best-known sign of lichen planus. Lines that fan out from a red center hint at lupus, but the lines alone can\'t tell the two apart.', 'Red, raw lichen planus also stings with spicy food.', 'Correct. Lichen planus is typically on both sides and more or less even. A single patch on one side needs another explanation.'],
-    cue: 'Lichen planus usually comes in pairs. One palate patch with a white fringe: think lupus.',
+    cue: 'Lichen planus usually comes in pairs. One palate patch with a white fringe: think lupus, and biopsy it.',
     refs: ['WRL-18', 'WRL-13', 'WRL-11', 'WRL-29'], cc: 'CC4', fk: 'FK5', cog: 3, diff: 2, concept: 'oral-lupus-vs-olp', sec: 'opath-white-red' },
 
   { ...QB2006, id: 'b-opath-0311', phase: 'dx',
@@ -5022,7 +5022,7 @@ const items = [
     choices: ['Thick, scaly skin on the palms', 'Shiny skin that is hard to pinch', 'Small pits in the fingernails', 'Bony bumps at the finger joints'],
     answer: 1,
     ex: "Even widening of the ligament space around many firm teeth, a mouth opening that keeps shrinking and heartburn fit systemic sclerosis, also called scleroderma. It stiffens the skin of the face and fingers, so the mouth can't open as wide and the fingers look tight. Bony finger joints are tempting because arthritis can limit the jaw too, and one of her joints clicks, but it does not widen the space around the teeth.",
-    why: ['Thick, scaly palms with loose teeth suggest Papillon-Lefevre syndrome. Her teeth are firm.', 'Correct. Systemic sclerosis tightens the skin of the fingers and face and can widen the ligament space around many teeth.', 'Pitted nails suggest psoriasis. Its arthritis can stiffen the jaw joint, but it does not widen the ligament space.', 'These suggest osteoarthritis. It can affect the jaw joint, but it does not widen the ligament space around the teeth.'],
+    why: ['Thick, scaly palms with loose teeth suggest Papillon-Lefevre syndrome. Her teeth are firm, and the skin in systemic sclerosis is tight and smooth, not scaly.', 'Correct. Systemic sclerosis tightens the skin of the fingers and face and can widen the ligament space around many teeth.', 'Pitted nails suggest psoriasis. Its arthritis can stiffen the jaw joint, but it does not widen the ligament space.', 'These suggest osteoarthritis. It can affect the jaw joint, but it does not widen the ligament space around the teeth.'],
     cue: 'Even, wide ligament spaces + a shrinking mouth: feel the fingers for tight skin.',
     refs: ['FOB-20', 'DVC-34'], cc: 'CC7', fk: 'FK5', cog: 3, diff: 3, concept: 'systemic-sclerosis-pdl', sec: 'opath-bone' },
 
@@ -5046,7 +5046,7 @@ const items = [
     choices: ['Have it biopsied this week', 'Rinse with nystatin for two weeks', 'Take vitamin B12 tablets every day', 'Brush the tongue every day'],
     answer: 3,
     ex: "The photograph shows black hairy tongue. The tiny surface papillae have grown long and trapped dark color, helped along by smoking. It is harmless: brushing the tongue and cutting back on smoking usually clear it. Recheck it in a few weeks. Nystatin is tempting because a steroid inhaler can bring on thrush, but thrush is white or red, not black and hairy.",
-    why: ['A dark flat spot that stays in one place would need this. A dark, matted coat on top of the tongue is overgrown papillae, and it clears over a few weeks of brushing.', 'A steroid inhaler can cause thrush, but it leaves white flecks or a red surface, not a black, hairy one.', 'Low vitamin B12, which years of metformin can cause, can turn the tongue red and swollen. It does not grow a black coat.', 'Correct. Brushing sheds the long papillae and the color that they hold.'],
+    why: ['A dark flat spot that stays in one place would need this. A dark, matted coat on top of the tongue is overgrown papillae, and it clears over a few weeks of brushing. The dark specks near the front are the same stained papillae.', 'A steroid inhaler can cause thrush, but it leaves white flecks or a red surface, not a black, hairy one.', 'Low vitamin B12, which years of metformin can cause, can turn the tongue red and swollen. It does not grow a black coat.', 'Correct. Brushing sheds the long papillae and the color that they hold.'],
     cue: 'Black, hairy tongue: brush it, then recheck.',
     refs: ['WRL-30', 'WRL-5', 'WRL-7', 'WRL-31'], cc: 'CC23', fk: 'FK6', cog: 2, diff: 1, concept: 'black-hairy-tongue', sec: 'opath-pigmented' },
 ];
