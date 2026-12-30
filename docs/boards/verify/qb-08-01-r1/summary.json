@@ -1,0 +1,519 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The arithmetic is right (18 kg x 10 mg/kg = 180 mg = 9 mL), but 'the largest single dose for her weight' can send a student to the guideline's weight-band table, which gives 150 mg (7.5 mL) at 16.4-21.7 kg. 7.5 mL is not an option, so the key stands, but neither the stem nor the explanation separates the mg/kg ceiling from the weight-band dose.",
+          "suggestion": "Stem: '...how much of the suspension is the largest single dose in the guideline's mg/kg range?' Add to the explanation that the weight-band dose for her is 150 mg (7.5 mL), below this ceiling."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "fk FK10 (research methods and analysis) does not fit a weight-based drug dose; this is pharmacology.",
+          "suggestion": "Consider FK8."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks for 'the largest single dose for her weight' under the guideline, but the guideline also has a weight-band table that gives 150 mg (7.5 mL) at 16.4-21.7 kg (stated in RX-9's conditions). A student who knows the table, or the similar dose by weight printed on the bottle at home, gets 7.5 mL and finds no such option. The stem never says it means the top of the mg/kg range, which RX-9's conditions ask for.",
+          "suggestion": "Reword: 'Using the top of the 2023 ADA guideline's mg/kg range for ibuprofen, how much of the suspension is one dose for her?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation teaches 9 mL with no word that the guideline's own weight-band table gives a lower usual dose, 150 mg or 7.5 mL, at 18 kg. A reader could take the ceiling as the routine dose to tell a parent.",
+          "suggestion": "Add one sentence: '9 mL is the ceiling; the guideline's weight-band table gives 150 mg (7.5 mL) for a child this size.' Consider adding the every 6-8 hours interval and the 40 mg/kg daily maximum."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0197",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the odd one out: A, B and D are all pills taken an hour before, and only C is given 'during the visit'. 'No ... vitamin B12 deficiency' and 'Breathes easily through her nose' also point to nitrous oxide, although they are needed to rule out its contraindications.",
+          "suggestion": "Fold these into a broader history line (for example 'No lung, kidney or liver disease; vitamin B12 level normal') and place nasal breathing among other exam findings."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says only that zolpidem is on a list to avoid. It gives no reason, though the cited fact does (delirium, falls and fractures similar to benzodiazepines).",
+          "suggestion": "D: 'Zolpidem can cause delirium, falls and fractures in older adults much as benzodiazepines do, and it is also on the Beers list to avoid.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue lists only what to skip and never names the keyed choice.",
+          "suggestion": "Add 'nitrous oxide wears off before she leaves'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says zolpidem is 'also on the list of drugs for older adults to avoid', but no list has been named anywhere in the explanation or the other why lines. It also doesn't say what harm zolpidem does, which is what the stem asks about.",
+          "suggestion": "Write: 'Zolpidem can cause delirium, falls and fractures in older adults, much as benzodiazepines do; the 2023 AGS Beers Criteria say to avoid it.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that isn't an oral drug taken an hour before the visit, and the stem's 'after she gets home' points to the one choice given only 'during the visit'.",
+          "suggestion": "Acceptable as is; dropping 'during the visit' from B would soften the cue."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The rapid recovery from nitrous oxide is supported only by a pediatric guidance document, while the patient is 82. The fact is true for adults too.",
+          "suggestion": "Add an adult or general source for recovery time if one is on file."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0193",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B is defensible. Recommendation 2A itself says no antibiotic when definitive care is not immediately available, with referral and interim monitoring, which is close to B ('No prescription, and a call to the dentist if swelling or pus appears'). The delayed prescription applies only when treatment is 'not feasible'. The box gives an appointment in 3 weeks, so treatment can be read as delayed rather than not feasible, and nothing in the item or the cited fact says where the line falls.",
+          "suggestion": "State the condition in the box or stem, for example: 'No definitive treatment is feasible: no equipment here, and he cannot reach a dental office for at least 3 weeks', or start the stem 'Definitive treatment is not feasible for him now.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B ('suits a patient who can be treated within days') and the explanation ('can be arranged soon') imply a time cutoff that the cited fact does not contain.",
+          "suggestion": "B: 'This fits when he can be referred for definitive treatment and monitored meanwhile. When that treatment is not feasible, the guideline provides a prescription to hold.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to fill the prescription if swelling develops but not that he also needs to be seen. For a man 3 hours from care, swelling, fever, or trouble swallowing or breathing needs urgent care, not only a filled prescription.",
+          "suggestion": "Add one sentence: 'If swelling appears he should also contact a dentist, and fever or trouble swallowing or breathing means emergency care.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D can be defended. The guideline separates care that is 'not immediately available' (no antibiotic, refer, interim monitoring) from care that is 'not feasible' (delayed prescription). He has a possible appointment in 3 weeks, so a careful student can read this as delayed but available care and choose D. The box never says treatment isn't feasible, and the cited record gives no time cutoff.",
+          "suggestion": "Make it plainly not feasible in the box, e.g. 'Seen at a screening event with no treatment equipment; no dentist in reach can treat him, and he can't travel for care', or put it in the stem: 'Definitive treatment is not feasible for him. Under the 2019 ADA guideline...'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D ('suits a patient who can be treated within days') and the explanation ('can be arranged soon') state a time rule that AB-2 and its quotes don't contain. This invented cutoff is the only reason given for rejecting D.",
+          "suggestion": "Use the guideline's terms: 'No prescription fits when treatment is only delayed and he can be referred and monitored; when it isn't feasible, the guideline provides a delayed prescription.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The keyed plan tells him to fill the prescription if swelling appears but, unlike D, never says to contact a dentist then. For a patient 3 hours from care, swelling, fever, or trouble swallowing or breathing needs prompt assessment, not only an antibiotic.",
+          "suggestion": "Add to the explanation: 'If swelling starts he fills it and calls right away; fever or trouble swallowing or breathing means emergency care.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation refers to 'the cravings that ended his last try', but the box says only that he went back to smoking within a week, not why.",
+          "suggestion": "Say '...and could leave him with stronger cravings', or add 'because of cravings' to the history."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a 14-mg start could leave him with 'the cravings that ended his last try', but the box only says he went back to smoking within a week, not why.",
+          "suggestion": "Write 'could leave him with stronger cravings', or add 'strong cravings' to the history line about last year's try."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0195",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Bupropion can cause seizures, and they were more frequent in people with bulimia or anorexia nervosa' does not say it was among people taking the drug.",
+          "suggestion": "'...and seizures were more frequent in people with bulimia or anorexia nervosa who took it.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The only oral finding, lingual enamel loss on the maxillary incisors, draws attention to the bulimia and so to the key.",
+          "suggestion": "Optional: add an unrelated finding, such as gingival inflammation or tobacco stain."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B is wrong because of last year's bleeding ulcer, but no quote under RX-7 shows that a prior ulcer or GI bleed raises NSAID risk. The quotes cover cardiovascular events, CABG, aspirin and warfarin only.",
+          "suggestion": "Add the label's boxed-warning quote on GI bleeding and ulceration, with the line on prior peptic ulcer disease or GI bleeding."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "fk FK10 (research methods and analysis) does not fit an acetaminophen duplication question.",
+          "suggestion": "Consider FK8."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue's ending, 'add up every product before you count to 4,000 mg', is hard to follow.",
+          "suggestion": "Write: 'Acetaminophen hides in cold and sleep remedies: add up every product, and keep the total at or below 4,000 mg a day.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0194",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem asks for a medicine change, so phase 'dx' does not match, and fk FK1 (normal structure and function) is a weak fit for an anticholinergic side effect.",
+          "suggestion": "Consider phase plan and FK8."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A ('not the anticholinergic on her list') assumes the answer and says nothing of losartan itself.",
+          "suggestion": "A: 'Losartan has no anticholinergic action, and changing it leaves the likely cause in place.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0192",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only option in which the combination helps more patients than ibuprofen alone; A, B and C all have it lower. A student who knows only that ibuprofen with acetaminophen works better than ibuprofen alone, or that a lower NNT is better, can pick D without converting an NNT.",
+          "suggestion": "Make at least one distractor favor the combination with wrong numbers. For example, replace A with '84 with the combination; 75 with ibuprofen alone' (100 minus 10 times the NNT), and rewrite its why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for A does not produce option A: 100 minus 63 is 37, not 38 (38 comes from rounding 100 - 62.5). It also calls these 'the patients who would not gain', without saying that some of them would have had relief on placebo anyway.",
+          "suggestion": "If A stays: 'This subtracts the right figures from 100 (100 - 62.5 is about 38; 100 - 40 = 60), which counts the patients who get no extra benefit over placebo.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B calls ibuprofen alone 'the treatment that helps fewer patients'. The cited fact warns that the NNTs come from separate reviews with no direct statistical comparison.",
+          "suggestion": "Say 'the higher NNT means fewer extra patients helped compared with placebo', and note in the explanation that each NNT is against placebo, not head to head."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0196",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The why line for B says he has needed more albuterol 'since he began it', but the box never says when he began the tea; '(5 days)' could be the toothache alone.",
+          "suggestion": "History: 'Three cups of the tea a day for the past 5 days.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Asking about home remedies without judgment is how the tea came to light' contradicts the box, where he volunteers the tea in his chief complaint.",
+          "suggestion": "Replace with 'Ask every patient about herbal remedies; many don't think of them as medicines.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He says he doesn't take pills, and his asthma has been less controlled this week. The explanation addresses neither.",
+          "suggestion": "Mention that acetaminophen comes as a liquid, and that he should contact his physician if he still needs albuterol more often after stopping the tea."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence of the explanation says asking about home remedies without judgment 'is how the tea came to light', but he volunteers the tea in his chief complaint.",
+          "suggestion": "Delete the sentence, or change it to 'Ask every patient about teas and herbal remedies; many don't count them as medicines.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The why line for D says he has needed more albuterol 'since he began' the tea, but the box doesn't say when he began it; '5 days' follows the chief complaint and could mean the toothache.",
+          "suggestion": "Change the history line to 'Three cups of the tea a day for the past 5 days'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He says 'I don't take pills', yet the keyed plan is a drug and the explanation never deals with his preference. It also leaves out that a few aspirin-sensitive patients react to acetaminophen (about 7% in RES-5) and that rising albuterol use needs follow-up before tomorrow's visit.",
+          "suggestion": "Add a short sentence: acetaminophen comes as a liquid, he should stop it if he wheezes, and his asthma should be checked before treatment tomorrow."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0190",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Not an overdose, when the gum is used as labeled' is loose: the gum label's regular dosing schedule is written for gum as the only product, while the key uses it as needed on top of a patch.",
+          "suggestion": "'...the pairing is a standard treatment, not an overdose, when she uses the gum for urges and stays under the label's daily limit of 24 pieces.' Add that she should cut back if she gets nausea, dizziness or a racing heartbeat."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The second half of the why line for A (a second patch acts too slowly for an urge) is true but not in the cited facts, which support only one patch at a time.",
+          "suggestion": "Add a supporting fact on the patch's slow onset, or rest the line on the label instruction alone."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key combines the parts the other options share: 'keep the patch' is in A, C and D, and '2-mg nicotine gum when an urge comes' is in B and D, so a test-wise student can converge on D.",
+          "suggestion": "Acceptable; replacing A or C with an option that doesn't keep the patch (such as moving down to the 14-mg patch) would weaken the pattern."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation reassures her that the pairing isn't an overdose 'when the gum is used as labeled' but gives no limit, though TOB-3 has one.",
+          "suggestion": "Add 'no more than 24 pieces a day' to the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0200",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key rests on 'unexplained' diarrhea, but the box never excludes a laxative or another new drug. It rules out only sick contacts. Lisinopril is listed and could make a student wonder about it, though it is an unlikely cause.",
+          "suggestion": "Change the last finding to 'Drinking fluids; no laxatives or new foods; no one else at home is ill', and make the blood pressure line 'lisinopril 10 mg daily for years'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The options are a two-by-two set. Waiting 'another week' (A and B) is easy to dismiss with six watery stools a day after clindamycin, so in practice the item is a choice between C and D on loperamide alone.",
+          "suggestion": "Optional: shorten the wait in A and B, for example 'see his physician if it lasts three more days', so the timing half also has to be reasoned out."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-6 is about clindamycin for endocarditis prophylaxis. Nothing in the key, explanation or why lines uses it; AB-9 supports the whole item.",
+          "suggestion": "Drop IE-6, or add a sentence that uses it (clindamycin's C. difficile risk)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The cited testing threshold applies to unexplained diarrhea. The box rules out sick contacts but says nothing about laxatives or another new medicine, a standard exclusion before C. difficile testing. The key still holds.",
+          "suggestion": "Add to the findings: 'No laxatives or new medicines'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-6 is about clindamycin for endocarditis prophylaxis. The item is about a treatment course, and nothing in the key, explanation or why lines uses IE-6. Its printed quote also doesn't show the record's single-dose or 15% claims. AB-9 supports the item alone.",
+          "suggestion": "Drop IE-6 from this item's citations."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue drops the threshold that the explanation teaches, so it reads as if any loose stool after an antibiotic needs a C. difficile test.",
+          "suggestion": "Change it to: 'Three or more loose stools a day, up to months after an antibiotic: test for C. difficile, and hold the loperamide.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0199",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A rejects the dose because she would be 'alone at home', but option A says only 'at home'.",
+          "suggestion": "Change the why line's ending to 'not at home', or the option to 'Have her take one amoxicillin capsule at home, on her own'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C says clindamycin carries a higher C. difficile risk. IE-6's claim says this, but its printed quote says only that clindamycin is no longer recommended for prophylaxis, and it concerns prophylaxis rather than treatment of infections.",
+          "suggestion": "Cite AB-9 (the clindamycin boxed warning) as well, or add the quote about C. difficile to IE-6."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C is close to a real, accepted pathway (direct oral amoxicillin challenge for a low-risk history) and is wrong only because of 'at home'. The why line says so, but the explanation speaks only of 'testing', so students may think a skin test is always needed.",
+          "suggestion": "In the explanation, change 'Testing can show' to 'An evaluation, by skin test or a supervised amoxicillin dose, can show'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0198",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for C says 'clarithromycin is the macrolide that causes trouble with some statins'. That is not the only one: erythromycin also inhibits CYP3A4, raises simvastatin, lovastatin and atorvastatin levels, and is contraindicated with simvastatin and lovastatin. A student could conclude that erythromycin is safe with a statin.",
+          "suggestion": "Write: 'Azithromycin doesn't raise atorvastatin levels; clarithromycin and erythromycin are the macrolides that do, and both are contraindicated with simvastatin and lovastatin.' Add a fact record for erythromycin, or limit the line to 'clarithromycin, unlike azithromycin, does interact with some statins'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The staff click past most of them' suggests that assistants or front-desk staff handle prescribing alerts. The prescriber is the one who overrides an order alert, and DI-6 is about clinicians.",
+          "suggestion": "Change to 'that the dentists click past most of them'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says 'when most alerts are trivial, people stop reading them'. DI-6 supports desensitization and overriding of most alerts, even critical ones, but does not say that most are trivial.",
+          "suggestion": "Write: 'When alerts are constant, clinicians override most of them, even the critical ones, so the harmful pair has to be recognized on its own merits.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which alert should hold the order until it is changed or the patient's physician is consulted?' is awkward: 'it' could mean the alert or the order.",
+          "suggestion": "Write: 'For which alert should the dentist stop and change the drug or call the patient's physician before prescribing?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
