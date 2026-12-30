@@ -9941,5 +9941,136 @@
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2627a485-05b5-4dab-ac20-dc840e5c469d.xml",
     "kind": "spl",
     "date": "2026-12-24"
+  },
+  "plosone-venous-lake-2018": {
+    "title": "Dermoscopy of venous lake on the lips: A comparative study with labial melanotic macule",
+    "org": "PLoS One",
+    "citation": "Lee JS, Mun JH. PLoS One. 2018;13(10):e0206768. doi:10.1371/journal.pone.0206768",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6209377/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6209377&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "ijscr-venous-lake-2021": {
+    "title": "Venous Lakes of the Lips Successfully Treated With a Sclerosing Agent 1% polidocanol: analysis of 25 report cases",
+    "org": "International Journal of Surgery Case Reports",
+    "citation": "Cebeci D, Karasel S, Yasar S. Int J Surg Case Rep. 2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7776749/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7776749&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "ijerph-lip-vascular-2020": {
+    "title": "Aesthetic Treatment Outcomes of Capillary Hemangioma, Venous Lake, and Venous Malformation of the Lip Using Different Surgical Procedures and Laser Wavelengths",
+    "org": "International Journal of Environmental Research and Public Health",
+    "citation": "Nammour S, El Mobadder M, Namour M, et al. Int J Environ Res Public Health. 2020;17:8665",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700507/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7700507&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "headface-bone-cyst-2006": {
+    "title": "Traumatic bone cyst of the mandible of possible iatrogenic origin: a case report and brief review of the literature",
+    "org": "Head & Face Medicine",
+    "citation": "Xanthinaki AA, Choupis KI, Tosios K, et al. Head Face Med. 2006",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1660580/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1660580&rettype=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "bjorl-bone-cyst-2012": {
+    "title": "Traumatic bone cyst of the mandible: a review of 26 cases",
+    "org": "Brazilian Journal of Otorhinolaryngology",
+    "citation": "Martins-Filho PRS, de Santana Santos T, de Araujo VLC, et al. Braz J Otorhinolaryngol. 2012",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9443853/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9443853&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "aapd-oral-pathology-2025": {
+    "title": "Management Considerations for Pediatric Oral Pathology (Best Practices)",
+    "org": "American Academy of Pediatric Dentistry",
+    "citation": "American Academy of Pediatric Dentistry. Management considerations for pediatric oral pathology. The Reference Manual of Pediatric Dentistry. 2025:545-50.",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_oralpathology.pdf",
+    "kind": "pdf",
+    "date": "2025"
+  },
+  "bjd-bcns-guideline-2022": {
+    "title": "A guideline for the clinical management of basal cell naevus syndrome (Gorlin-Goltz syndrome)",
+    "org": "British Journal of Dermatology",
+    "citation": "Verkouteren BJA, Cosgun B, Reinders MGHC, et al. Br J Dermatol. 2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298899/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9298899&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ccr-gorlin-surveillance-2017": {
+    "title": "Cancer Surveillance in Gorlin Syndrome and Rhabdoid Tumor Predisposition Syndrome",
+    "org": "Clinical Cancer Research",
+    "citation": "Foulkes WD, Kamihara J, Evans DGR, et al. Clin Cancer Res. 2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7309678/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7309678&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "ams-follicle-2018": {
+    "title": "Histopathological Evaluation of Dental Follicle Associated with Radiographically Normal Impacted Mandibular Third Molars",
+    "org": "Annals of Maxillofacial Surgery",
+    "citation": "Haidry N, Singh M, Mamatha NS, et al. Ann Maxillofac Surg. 2018",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6327824/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6327824&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "bmcoh-follicle-2022": {
+    "title": "The radiological and histological investigation of the dental follicle of asymptomatic impacted mandibular third molars",
+    "org": "BMC Oral Health",
+    "citation": "Li K, Xu W, Zhou T, et al. BMC Oral Health. 2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9791750/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9791750&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "nci-hpv-vaccine": {
+    "title": "Human Papillomavirus (HPV) Vaccines",
+    "org": "National Cancer Institute",
+    "citation": "National Cancer Institute. Human Papillomavirus (HPV) Vaccines, fact sheet.",
+    "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/infectious-agents/hpv-vaccine-fact-sheet",
+    "kind": "html",
+    "date": "undated (checked 2026-12-30)"
+  },
+  "jamaoto-antibiotics-hnc-2023": {
+    "title": "Association Between Antibiotic Prescribing and Time to Diagnosis of Head and Neck Cancer",
+    "org": "JAMA Otolaryngology-Head & Neck Surgery",
+    "citation": "Gallogly JA, Armstrong AT, Brinkmeier JV, et al. JAMA Otolaryngol Head Neck Surg. 2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10450587/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10450587&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "iao-hpv-opc-delay-2024": {
+    "title": "Diagnostic Delay in HPV-Related Oropharyngeal Squamous Cell Carcinoma",
+    "org": "International Archives of Otorhinolaryngology",
+    "citation": "McGarey PO, Hamdi O, Donaldson L, et al. Int Arch Otorhinolaryngol. 2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10843923/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10843923&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ada-genetics-oral-health": {
+    "title": "Genetics and Oral Health",
+    "org": "ADA (Oral Health Topics)",
+    "citation": "American Dental Association. Genetics and Oral Health. Oral Health Topics.",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/genetics-and-oral-health",
+    "kind": "html",
+    "date": "2023-10-24"
+  },
+  "medlineplus-shingles": {
+    "title": "Shingles",
+    "org": "MedlinePlus, National Library of Medicine",
+    "citation": "MedlinePlus Medical Encyclopedia: Shingles.",
+    "url": "https://medlineplus.gov/ency/article/000858.htm",
+    "kind": "html",
+    "date": "undated (checked 2026-12-30)"
   }
 }

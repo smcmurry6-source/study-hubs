@@ -12183,6 +12183,328 @@
    ],
    "topic": "erythroplakia-first-biopsy",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "STM-23",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A venous lake is a common benign widened vein, seen as a soft, compressible, dark blue to purple bump on the head and neck, most often on the lower lip of older adults. It usually causes no symptoms but can bleed after minor injury. It can be mistaken for a pigmented lesion, melanoma included. The diagnosis is clinical, and color Doppler ultrasound can add the size, depth and flow before treatment.",
+   "conditions": "Treatment is optional and mostly for looks (laser, sclerosing injection or excision). That a small one bleeds heavily when cut is not quoted: say that it can bleed.",
+   "cites": [
+    {
+     "src": "plosone-venous-lake-2018",
+     "loc": "Introduction",
+     "quote": "VL typically presents as soft, compressible, dark-blue to violaceous papules or nodules on the head and neck, especially on the lower lips of elderly people"
+    },
+    {
+     "src": "plosone-venous-lake-2018",
+     "loc": "Introduction",
+     "quote": "VL on the lips can be confused with pigmented lesions such as labial melanotic macule (LMM) or oral malignant melanoma (OMM)"
+    },
+    {
+     "src": "ijscr-venous-lake-2021",
+     "loc": "Introduction",
+     "quote": "sometimes they can bleed in case of any minor trauma or injure"
+    },
+    {
+     "src": "ijerph-lip-vascular-2020",
+     "loc": "2. Material and Methods",
+     "quote": "color Doppler ultrasonography was used to obtain additional information related to the vascularization"
+    }
+   ],
+   "see": [
+    "STM-16",
+    "PGL-12"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "venous-lake",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCY-20",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Teeth beside a simple (traumatic) bone cyst usually respond normally to pulp tests and are not loose, moved or resorbed. Most give no symptoms and are found on routine films. Treatment is surgery to open the cavity and scrape its bone walls, which also confirms the diagnosis.",
+   "conditions": "A case report with review (2006) and a series of 26 (2012). Exceptions happen, so the pulp test supports the diagnosis but does not prove it.",
+   "cites": [
+    {
+     "src": "headface-bone-cyst-2006",
+     "loc": "Discussion",
+     "quote": "usually vital and there is no mobility, displacement or resorption of their roots"
+    },
+    {
+     "src": "bjorl-bone-cyst-2012",
+     "loc": "Discussion",
+     "quote": "The treatment of choice for traumatic bone cysts is surgery for curettage of the bone walls"
+    },
+    {
+     "src": "bjorl-bone-cyst-2012",
+     "loc": "Results",
+     "quote": "The treatment in all cases consisted of surgery to explore the cavity and curettage of the bone walls"
+    }
+   ],
+   "see": [
+    "OCY-15",
+    "RXD-8"
+   ],
+   "units": [
+    "opath",
+    "rad"
+   ],
+   "topic": "simple-bone-cyst-vital",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCY-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Around an unerupted crown, an even dark space narrower than about 2.5 to 3 mm is read as a normal follicle. A wider space, 2.5 to 3 mm or more depending on the source, is read as possible disease such as a dentigerous cyst.",
+   "conditions": "Cutoffs differ: 2.5 mm in one paper, 3 mm in another. Keep a question well away from them (2 mm or less against 5 mm or more). Tissue changes can exist even around a normal-looking follicle, so it still needs routine follow-up.",
+   "cites": [
+    {
+     "src": "ams-follicle-2018",
+     "loc": "Discussion",
+     "quote": "pericoronal radiolucency of smaller than 2.5 mm in width is nonpathologic"
+    },
+    {
+     "src": "bmcoh-follicle-2022",
+     "loc": "Methods",
+     "quote": "an area larger than that is regarded as a radiographically pathologic state"
+    }
+   ],
+   "see": [
+    "OCY-4",
+    "RXD-5"
+   ],
+   "units": [
+    "opath",
+    "rad"
+   ],
+   "topic": "normal-follicle",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-30",
+   "status": "verified",
+   "risk": "low",
+   "claim": "An eruption cyst (eruption hematoma) is a soft tissue swelling over the crown of an erupting tooth, normal in color to blue-black or brown depending on the blood in it. The tooth erupts through it, so no treatment is needed. If it keeps growing and causes discomfort, its roof can be removed.",
+   "conditions": "AAPD 2025 best practice. Most often over first permanent molars and maxillary incisors.",
+   "cites": [
+    {
+     "src": "aapd-oral-pathology-2025",
+     "loc": "Eruption cyst",
+     "quote": "range from normal to blue-black or brown, depending on the amount of blood in the cystic fluid"
+    },
+    {
+     "src": "aapd-oral-pathology-2025",
+     "loc": "Eruption cyst",
+     "quote": "the tooth erupts through the lesion, no treatment is necessary"
+    },
+    {
+     "src": "aapd-oral-pathology-2025",
+     "loc": "Eruption cyst",
+     "quote": "the roof of the cyst may be removed surgically"
+    }
+   ],
+   "see": [
+    "OCY-5"
+   ],
+   "units": [
+    "opath",
+    "peds"
+   ],
+   "topic": "eruption-cyst-care",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-31",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In Gorlin (nevoid basal cell carcinoma) syndrome from a PTCH1 variant, jaw keratocysts are looked for with a panoramic radiograph from age 8, and every year after the first keratocyst. Radiation is otherwise kept low because the skin is prone to cancer: images that will not change treatment are avoided. Cone-beam CT is kept for planning surgery.",
+   "conditions": "European 2022 guideline (every 2 years before the first keratocyst, yearly after it, until about 22) and a US 2017 consensus (yearly dental exam with a jaw film from age 8). Both are graded weak or consensus. MRI is an option where available. Harm from low-dose dental films is unproven. SUFU carriers do not need jaw screening.",
+   "cites": [
+    {
+     "src": "bjd-bcns-guideline-2022",
+     "loc": "Table 3",
+     "quote": "After the first OKC, follow‐up with an OPG is recommended annually"
+    },
+    {
+     "src": "bjd-bcns-guideline-2022",
+     "loc": "7.1.1",
+     "quote": "Radiological examination for diagnostic criteria without therapeutic consequences should be avoided as much as possible"
+    },
+    {
+     "src": "bjd-bcns-guideline-2022",
+     "loc": "Odontogenic keratocysts",
+     "quote": "For preoperative planning of the OKC, a cone‐beam computed tomography (CT) scan"
+    },
+    {
+     "src": "ccr-gorlin-surveillance-2017",
+     "loc": "Recommendations",
+     "quote": "annual dental exams with jaw X-ray starting at age 8"
+    }
+   ],
+   "see": [
+    "OCY-17",
+    "OCY-7"
+   ],
+   "units": [
+    "opath",
+    "rad"
+   ],
+   "topic": "gorlin-jaw-imaging",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DVC-32",
+   "status": "verified",
+   "risk": "low",
+   "claim": "The ADA says that genetic tests for caries or periodontitis risk have limited use now, because many genes, habits and surroundings act together. Clinical measurements remain the best way to assess both diseases.",
+   "conditions": "ADA Oral Health Topic, October 2023. A gene test for a single-gene disease is a different matter.",
+   "cites": [
+    {
+     "src": "ada-genetics-oral-health",
+     "loc": "Key points",
+     "quote": "clinical measurements remain the best approach for assessment of caries and periodontal disease at this time"
+    },
+    {
+     "src": "ada-genetics-oral-health",
+     "loc": "Periodontitis",
+     "quote": "found no evidence that the tests provides any benefit outside of standard dental care"
+    }
+   ],
+   "see": [
+    "DVC-29"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "gene-test-risk",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCA-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "HPV vaccination is recommended for everyone through age 26 who was not fully vaccinated earlier. Someone who may already have HPV should still get it at those ages, because it can protect against types not yet met. It does not treat an existing infection. Protection is greatest before any sexual contact. From 27 through 45 it is not routine, but a choice made with a clinician.",
+   "conditions": "NCI fact sheet, which gives the CDC recommendation. Check it again before an age is keyed: vaccine advice changes. The sentence about people already infected is written about women with abnormal Pap results.",
+   "cites": [
+    {
+     "src": "nci-hpv-vaccine",
+     "loc": "Who should get HPV vaccination?",
+     "quote": "HPV vaccination is recommended for all persons through age 26 for those who were not adequately vaccinated earlier"
+    },
+    {
+     "src": "nci-hpv-vaccine",
+     "loc": "Already infected",
+     "quote": "because the vaccine may protect them against high-risk HPV types that they have not yet acquired"
+    },
+    {
+     "src": "nci-hpv-vaccine",
+     "loc": "Already infected",
+     "quote": "will not cure them of current HPV infections"
+    }
+   ],
+   "see": [
+    "OCA-13",
+    "OCA-11"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "hpv-catch-up",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OCA-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A neck mass is the most common first sign of HPV-positive throat (oropharyngeal) cancer. Antibiotics given before the diagnosis of head and neck cancer went with a longer time to diagnosis.",
+   "conditions": "US cohort of 7,811 patients (time to diagnosis 21% longer with an antibiotic) and one US center (neck mass in 85% of p16-positive cancers). An association, not proof of cause. An antibiotic is reasonable when there are signs of infection. A normal mouth does not clear the tonsils and tongue base.",
+   "cites": [
+    {
+     "src": "iao-hpv-opc-delay-2024",
+     "loc": "Results",
+     "quote": "presented more often with neck mass (85.1 versus 57.3%"
+    },
+    {
+     "src": "jamaoto-antibiotics-hnc-2023",
+     "loc": "Key Points",
+     "quote": "received an antibiotic within 3 months of HNC diagnosis, resulting in a statistically significant 21.1% longer time to HNC diagnosis"
+    }
+   ],
+   "see": [
+    "OCA-11",
+    "OCA-12",
+    "BX-11",
+    "BX-10"
+   ],
+   "units": [
+    "opath"
+   ],
+   "topic": "neck-mass-antibiotic",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "WRL-23",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When someone on warfarin has already been given fluconazole, the clotting time (INR) can rise and bleeding has been reported. It has to be checked closely, and the warfarin dose may need to change.",
+   "conditions": "FDA fluconazole label. The label asks for careful monitoring, not for stopping either drug: the prescriber decides.",
+   "cites": [
+    {
+     "src": "dm-fluconazole",
+     "loc": "Precautions, drug interactions",
+     "quote": "Careful monitoring of prothrombin time in patients receiving fluconazole and coumarin-type anticoagulants is recommended"
+    },
+    {
+     "src": "dm-fluconazole",
+     "loc": "Precautions, drug interactions",
+     "quote": "Dose adjustment of warfarin may be necessary"
+    }
+   ],
+   "see": [
+    "DI-2",
+    "CDN-23",
+    "AF-2"
+   ],
+   "units": [
+    "opath",
+    "pharm"
+   ],
+   "topic": "fluconazole-warfarin-inr",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ULV-28",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Shingles is treated with an antiviral pill, which works best when started within 72 hours of the first pain or burning. It eases pain and shortens the illness. Shingles that reaches the eye can cause permanent blindness without emergency care.",
+   "conditions": "MedlinePlus. The oral picture (one-sided, stopping at the midline) is ULV-11.",
+   "cites": [
+    {
+     "src": "medlineplus-shingles",
+     "loc": "Treatment",
+     "quote": "The medicines are most effective when started within 72 hours of when you first feel pain or burning"
+    },
+    {
+     "src": "medlineplus-shingles",
+     "loc": "When to Contact a Medical Professional",
+     "quote": "Shingles that affects the eye may lead to permanent blindness if you do not receive emergency medical care"
+    }
+   ],
+   "see": [
+    "ULV-11",
+    "VRL-3"
+   ],
+   "units": [
+    "opath",
+    "endo"
+   ],
+   "topic": "zoster-antiviral",
+   "recorded": "2026-12-30"
   }
  ]
 }

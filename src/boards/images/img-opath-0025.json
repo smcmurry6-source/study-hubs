@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0025",
+  "file": "img-opath-0025.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (part)",
+  "alt": "Part of a panoramic radiograph of the lower left jaw, with braces on the teeth. A large dark area lies under the premolars and molars, and its upper edge rises between their roots. The roots keep their length and position.",
+  "shows": "Traumatic (simple) bone cyst of the left mandibular body (article's caption for Figure 2).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9443853/",
+  "figure": "Figure 2: Panoramic radiograph showing a translucent unilocular image in the body of the left mandible",
+  "title": "Traumatic bone cyst of the mandible: a review of 26 cases",
+  "author": "Martins-Filho PRS, de Santana Santos T, de Araújo VLC, et al.",
+  "date": "2012",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped; contrast raised; converted to WebP.",
+  "credit": "Martins-Filho PRS et al., CC BY 4.0",
+  "sha256": "cc0dda34f7405c3d75d12cf97888b7e4f457b8306baf10bad5c5f6161f132afd",
+  "width": 510,
+  "height": 385
+}

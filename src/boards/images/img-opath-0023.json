@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0023",
+  "file": "img-opath-0023.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Lower lip and open mouth. On the outer lip, left of the patient's midline, is a smooth, rounded, dark purple bump about as wide as one lower front tooth or slightly wider. Its surface is unbroken.",
+  "shows": "Venous malformation (venous lake type) of the lower lip vermilion (article's caption for Figure 7: \"Clinical aspect of the lesion VM on the lower lip\").",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7700507/",
+  "figure": "Figure 7: Clinical aspect of the lesion VM on the lower lip",
+  "title": "Aesthetic Treatment Outcomes of Capillary Hemangioma, Venous Lake, and Venous Malformation of the Lip Using Different Surgical Procedures and Laser Wavelengths (Nd:YAG, Er,Cr:YSGG, CO2, and Diode 980 nm)",
+  "author": "Nammour S, El Mobadder M, Namour M, et al.",
+  "date": "2020",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped; converted to WebP.",
+  "credit": "Nammour S et al., CC BY 4.0",
+  "sha256": "fc66bf100303549e321de9a72a5748984dcd9126dd833a52c095837c39bb1138",
+  "width": 390,
+  "height": 350
+}
