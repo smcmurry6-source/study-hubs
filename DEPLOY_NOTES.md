@@ -32,6 +32,11 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-30 (Inbox, keyboard navigation and Boards)** — Inbox labels follow the hub and dashboard names.
+  Tab stays in the name window, Settings and the phone chat. Tours return focus to Take the tour or the dashboard
+  menu. Arcade links on hubs without games open More. The Boards card gives 2,500 questions as a goal.
+  Check hubs validates new changelog messages with the After merge parser before they ship.
+
 - **2026-12-29 (shared, Learn)** — A typed answer's numbers now have to be exact: typing "1.5" is no longer marked right where the answer is "15", and a minus sign or a ratio's order (2:3, not 3:2) counts (BUG-218).
 - **2026-12-14 (Boards T-14, shared engine, Codex)** — Hubs can offer timed standalone and case blocks alongside
   the usual mock. Each case stays together. The countdown continues across a reload and submits at zero.

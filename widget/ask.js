@@ -172,7 +172,19 @@
     bX.addEventListener("click", function(){ close(); });
     bNew.addEventListener("click", function(){ track("new"); newChat(); });
     bPast.addEventListener("click", function(){ if (P.past.hidden) showPast(); else hidePast(); });
-    panel.addEventListener("keydown", function(e){ if (e.key === "Escape") { e.stopPropagation(); close(); } });
+    panel.addEventListener("keydown", function(e){
+      if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+      if (e.key !== "Tab" || !phone()) return;
+      var f = [].filter.call(panel.querySelectorAll("button, textarea, input, select, a[href], [tabindex]"), function(el){
+        return el.tabIndex >= 0 && !el.disabled && el.getClientRects().length;
+      });
+      var at = document.activeElement;
+      if (at === panel || at === (e.shiftKey ? f[0] : f[f.length - 1])) {
+        e.preventDefault();
+        (e.shiftKey ? f[f.length - 1] : f[0]).focus();
+      }
+    });
+    window.addEventListener("resize", function(){ panel.setAttribute("aria-modal", String(phone())); });
     form.addEventListener("submit", function(e){ e.preventDefault(); send0(); });
     input.addEventListener("keydown", function(e){
       /* Enter sends on a keyboard; Shift+Enter is a new line. A phone's Return key adds a line (it has the send button) */

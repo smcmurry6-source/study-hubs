@@ -46,6 +46,8 @@ change would). Run them locally before pushing; the smoke test needs Playwright
 (`PLAYWRIGHT_PATH`/`CHROMIUM_PATH` env vars point it at a preinstalled copy). The lint reads a hub from its content JSON
 (`hubs/<hub>/content/`).
 
+- For a committed changelog entry, `node tools/after-merge/test.js origin/main` checks the added lines the way
+  Check hubs does. Use `<hub> | <message>` with at most 400 characters in the message.
 - After changing a hub's content (`hubs/<hub>/content/*.json`): `node tools/hub-next/build.mjs`, and commit what it
   rewrites (the question index, High yield, the layout). After changing the About page: `node tools/timmy/build.mjs`
   (Ask Timmy's site help). "Check hubs" runs both with `--check`, with the site art's and the figure builds'.

@@ -1118,12 +1118,7 @@
     function hold(){ if (!win.contains(document.activeElement)) try { win.focus({ preventScroll: true }); } catch (e) {} }
     function key(e){
       if (e.key === "Escape") { e.preventDefault(); o.dismiss(); return; }
-      if (e.key !== "Tab") return;
-      var f = Array.prototype.filter.call(win.querySelectorAll("button, textarea, input, select, a[href]"), function(el){ return !el.disabled && el.offsetParent !== null; });
-      if (!f.length) { e.preventDefault(); return; }
-      var at = document.activeElement;
-      if (e.shiftKey && (at === f[0] || at === win || !win.contains(at))) { e.preventDefault(); f[f.length - 1].focus(); }
-      else if (!e.shiftKey && (at === f[f.length - 1] || !win.contains(at))) { e.preventDefault(); f[0].focus(); }
+      trapTab(e, win);
     }
     document.addEventListener("keydown", key);
     box.addEventListener("click", function(e){ if (e.target === box || e.target.closest(".survey-x")) o.dismiss(); });
@@ -1473,12 +1468,20 @@
   /* ====================================================================
      DIALOGS: your name, Settings
      ==================================================================== */
+  function trapTab(e, win){
+    if (e.key !== "Tab") return;
+    var f = qa("button, textarea, input, select, a[href], [tabindex]", win).filter( function(el){ return el.tabIndex >= 0 && !el.disabled && el.getClientRects().length; });
+    if (!f.length) { e.preventDefault(); return; }
+    var at = document.activeElement;
+    if (e.shiftKey && (at === f[0] || at === win || !win.contains(at))) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (at === f[f.length - 1] || !win.contains(at))) { e.preventDefault(); f[0].focus(); }
+  }
   function dialog(labelId, html, back){
     var d = document.createElement("div"); d.className = "dx-dlg";
     d.innerHTML = '<div class="dx-dlgcard" role="dialog" aria-modal="true" aria-labelledby="' + labelId + '"><button class="dx-ib dx-x" type="button" aria-label="Close">' + icon("close", 20) + "</button>" + html + "</div>";
     root.appendChild(d);
     function close(){ d.remove(); document.removeEventListener("keydown", key); try{ if (back) back.focus(); }catch(e){} }
-    function key(e){ if (e.key === "Escape") close(); }
+    function key(e){ if (e.key === "Escape") close(); else trapTab(e, d); }
     document.addEventListener("keydown", key);
     d.addEventListener("click", function(e){ if (e.target === d || e.target.closest(".dx-x")) close(); });
     setTimeout(function(){ try{ (q("input", d) || q(".dx-x", d)).focus(); }catch(e){} }, 30);

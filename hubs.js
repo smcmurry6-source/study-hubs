@@ -480,7 +480,7 @@ window.SH_DASH_DATA = {
    "when": "INBDE · about August 2028",
    "desc": "One hub for the whole INBDE, built the way your course hubs are, and opened all at once when every unit is ready.",
    "points": [
-    ["questions", "About 1,200 questions written for this site, in the INBDE's own style: one best answer from 3 to 5 choices"],
+    ["questions", "Our goal is 2,500 questions written for this site in the INBDE's own style, with one best answer from 3 to 5 choices"],
     ["notes", "Notes for all 19 units"],
     ["arcade", "Chairside, a new game played with the questions"],
     ["calendar", "A daily plan to exam day, and timed exam blocks"]
