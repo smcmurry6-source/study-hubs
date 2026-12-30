@@ -17,7 +17,7 @@ const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 
 const QB1903 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 const QB1904 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
 const QB1905 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 6 } };
-const QB1906 = { ...BASE, added: '2026-12-30', checked: null };
+const QB1906 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,

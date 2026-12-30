@@ -54,9 +54,9 @@
 "b-rad-0233": {"image":"img-rad-0037","reads":"decides","why":"Where the spot lies is only on the image","hidden":"2 of 2 right without the image, at most 49% sure"},
 "b-rad-0234": {"image":"img-rad-0038","reads":"decides","why":"What lies beside the third molar is only on the image","hidden":"2 of 2 right without the image, at most 61% sure"},
 "b-rad-0246":{"image":"img-rad-0039","reads":"decides","why":"Where the point ends is only on the image","hidden":"1 of 2 right on the first test, neither on the second, at most 39% sure"},
-"b-rad-0247":{"image":"img-rad-0040","reads":"decides","why":"What the lip holds is only on the image","hidden":"2 of 2 right without the image, at most 49% sure (second test, after one rewrite)"},
-"b-rad-0249":{"image":"img-rad-0042","reads":"decides","why":"Which root has lost its bone, and how far, is only on the image","hidden":"0 of 2 right without the image, at most 21% sure"},
-"b-rad-0250":{"image":"img-rad-0041","reads":"decides","why":"The damage to the second molar is only on the image","hidden":"2 of 2 right without the image, at most 62% sure"}
+"b-rad-0247":{"image":"img-rad-0040","reads":"decides","why":"What the lip holds is only on the image","hidden":"2 of 2 right without the image, at most 49% sure, before the audit reworded the stem and two choices"},
+"b-rad-0249":{"image":"img-rad-0042","reads":"decides","why":"Which root has lost its bone, and how far, is only on the image","hidden":"0 of 2 right without the image, at most 21% sure, before a small rewording of the right answer"},
+"b-rad-0250":{"image":"img-rad-0041","reads":"decides","why":"The damage to the second molar is only on the image","hidden":"2 of 2 right without the image, at most 62% sure, before the audit took a hint out of the stem"}
 },
 "reserved": [
 {"id":"img-endo-0002","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 29 (FDI 45): wide canal, open root end and an apical lucency","limits":"Case A backup, best for pain in the wrong place. Only 483 px. Neighbors' tests aren't reported. Don't rest necrosis on electric testing alone in an open-apex tooth: give the sinus tract. The extra cusp can't be seen on the film.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (85% sure)"},
