@@ -36,7 +36,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-07. [The pilot](../../docs/boards/bank/reports/QB-07.md): 14 published, a batch costs about 17% of a 5-hour window.
 - [x] QB-19. [Radiology](../../docs/boards/bank/reports/QB-19.md): 57 added, 25 of them needing their image.
 - [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
-- [x] [QB-13-02](../../docs/boards/bank/reports/QB-13.md). 9 new professionalism standalones, 7 in Practice and Profession.
+- [x] [QB-13-02](../../docs/boards/bank/reports/QB-13.md) ([#817](https://github.com/smcmurry6-source/study-hubs/pull/817)). 9 new professionalism standalones, 7 in Practice and Profession.
 - [ ] QB-13-03 onward. Add 36 more prof standalones, at least 32 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
