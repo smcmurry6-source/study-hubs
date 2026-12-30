@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0020",
+  "file": "img-opath-0020.webp",
+  "kind": "photo",
+  "label": "Clinical photograph",
+  "alt": "Roof of the mouth seen in a mirror, with some teeth missing. The back half of the hard palate carries many small, round, slightly raised bumps, each with a red dot at its center.",
+  "shows": "Nicotine stomatitis of the hard palate (article's caption for Figure 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11201228/",
+  "figure": "Figure 1: Patient with nicotine stomatitis",
+  "title": "The association between nicotine stomatitis and waterpipe smoking",
+  "author": "Dashti H, Sundaram D",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Border cropped; not resized; converted to WebP.",
+  "credit": "Dashti H, Sundaram D, CC BY 4.0",
+  "sha256": "c67e4bf06f79fba94ba211fd82e09898f68a2990fffbb86943369fb169a9e829",
+  "width": 657,
+  "height": 449
+}

@@ -1,0 +1,200 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The history bullet 'Her son began filling her pill box two weeks ago' announces a dosing mistake, and A is the only choice that answers the new bruises ('check her blood') or stops anything. B and D ignore the bruises. A student who doesn't know that methotrexate is weekly can still pick A by common sense, so the point being tested (weekly, not daily) is bypassed.",
+    "suggestion": "Drop the son bullet, or make it neutral ('Uses a weekly pill box'), and keep 'methotrexate and folic acid in every day's slot' as the only clue. Make another choice respond to the bruises without stopping the drug, e.g. replace D with 'Ask her physician for a platelet count, and keep her medicines the same until it is back'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'More folic acid ... does not undo an overdose' is right, but it leaves out that a related drug, leucovorin (folinic acid), is the rescue treatment. A student who knows that may think the line is wrong.",
+    "suggestion": "Add: 'The rescue drug is leucovorin (folinic acid), given by her physicians, not extra folic acid.' Cite a source for it."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK2 (physics and chemistry in biology) is a weak fit. The item turns on infection in the spaces under the tongue and the airway.",
+    "suggestion": "Retag as FK1 (structure and function) or FK6 (pathology)."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C is the generic safest answer: it is the only choice that involves his physicians and the only one that prepares for a problem, in a child with seizures and strange purple gum. A student who has never heard of Sturge-Weber syndrome picks it as the most careful option. It also names the finding being tested ('heavy bleeding').",
+    "suggestion": "Make every choice a comparable plan with his physicians, so that the hazard has to be worked out. For example: 'Plan with his physicians for heavy bleeding from the gum'; 'Plan with his physicians for a seizure drug that does not enlarge the gum'; 'Plan with his physicians for clotting tests, then a routine extraction if normal'; 'Plan with his physicians for a biopsy of the gum first'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'First' in C repeats 'before tooth A is taken out' in the stem.",
+    "suggestion": "End C at 'ready'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'One of them tests positive' follows 'About 2 in every 1,000 patients with a normal exam have oral cancer', so 'them' can be read as one of the patients with cancer.",
+    "suggestion": "Write 'A patient with a normal exam tests positive. About how likely is it that this patient has oral cancer?'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The numerical choices are in no order (10%, 0.2%, 2%, 90%).",
+    "suggestion": "List them from smallest to largest if the display order can be fixed."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D repeats two history bullets: 'Not sure whether it is still growing' and 'The look does not bother her' come back as 'only if it grows or bothers her'. The other choices are extremes: A allows no more visits at all, and C is wide surgery for a biopsy-proven benign lesion. The moderate choice wins without reading the radiograph, which is the point of the question.",
+    "suggestion": "Cut 'The look does not bother her' and shorten D to 'Follow it with radiographs, and operate only if there is a reason to'. Replace C with a plausible rival, e.g. 'Remove the affected bone and graft it, since the biopsy could not tell the two apart', and soften A to 'No treatment; return only if she notices a change'."
+   },
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "D says to reshape the bone if it grows. The cited record FOB-18 says that growing or painful lesions need a new look and often a biopsy, and that reshaping is best once growth has ended. New growth at 27 should first raise concern for a change in the lesion. The why line for A says this ('New growth or pain would need another look'), so the parts disagree.",
+    "suggestion": "Take growth out of the trigger for reshaping: 'Follow it; reshape the bone later only for looks or function'. Add to the explanation: 'New growth or pain in an adult needs new imaging and often another biopsy.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'So the border on the radiograph decides' is stronger than the record, which says that the radiograph helps decide.",
+    "suggestion": "Write 'so the border on the radiograph is the best guide'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The opening is awkward: 'A 24-year-old's mother has Gorlin syndrome. The daughter has no signs of it' makes the reader work out who the patient is.",
+    "suggestion": "Write 'A 24-year-old woman has no signs of Gorlin syndrome, but her mother has it. Her physician offers her a gene test.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item tests a law, not a genetic disease. FK4 fits only the background.",
+    "suggestion": "Retag as FK9 (behavioral science, ethics and jurisprudence)."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The photograph also shows a broad, flat red area at the back of the palate, and at 300 px it stands out as much as the dots do. The why line for D says that thrush can be 'a flat red area', so a student who picks the inhaler has something real to point to. The red-dotted bumps are still visible at that size and still make A best.",
+    "suggestion": "Point the stem at the finding ('the small bumps in the center of the photograph' gives too much; 'the spots near the midline' is enough), or crop the image closer to the dots."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "medium",
+    "detail": "A sends him for samples 'from the center of the area', and the findings put the ulcer in the center. That teaches students to biopsy the middle of an ulcer. The cited record BX-6 warns that biopsies from necrotic areas fail; the useful tissue is the firm, living tissue at the ulcer's edge. The explanation adds to this by blaming a sample 'from its edge'.",
+    "suggestion": "Change A to 'Refer him this week for new samples from the firm, ulcerated part'. In the explanation, say that the first sample came from the outer edge of the whole area, and add: 'Sample the firm tissue beside the ulcer, not the dead tissue in its middle.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem gives the answer away: the biopsy came 'from the front edge', the ulcer is 'in the center', the report says 'in this sample', and A then offers 'the center'. Matching edge to center needs no knowledge. D is not a real rival for a firm, fixed ulcer.",
+    "suggestion": "Give the site of the first biopsy neutrally ('one 4 mm sample from the front of the area') and drop 'in this sample' from the report. Take the site out of A ('Refer him this week for a repeat biopsy'). Replace D with something more tempting, such as 'Treat the ulcer with a steroid gel and recheck him in two weeks'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'It does not move freely' could mean the tongue or the firm area.",
+    "suggestion": "Write 'the area feels fixed to the tissue under it'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says that a biopsy today 'would be right if the ulcer ... had no cause'. That is overstated: a soft five-day ulcer with no obvious cause, such as a canker sore, is watched for a short time and not biopsied the same day. The cited record OBR-2 says that a lesion that isn't suspicious can be watched at a short interval.",
+    "suggestion": "Write 'It would be right if the ulcer were firm, or had lasted more than two weeks with no cause or after its cause was removed.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only choice with both a set visit and a next step if the ulcer stays, so it reads as the most complete plan. A combines two weaknesses (a steroid and six weeks).",
+    "suggestion": "Give A the same shape as D: 'Smooth the cusp; see him in six weeks and biopsy it if not healed'. Then only the timing separates them."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The dates alone answer it: dry for 'two months', hydrochlorothiazide 'for 8 years', oxybutynin 'started 10 weeks ago'. A student who has never heard of oxybutynin picks D by matching dates, and the explanation says so ('Match the start of the dryness to the start of the drug'). Nothing about its anticholinergic effect is needed.",
+    "suggestion": "Have two drugs start at the same time, e.g. 'Oxybutynin and atorvastatin, both started 10 weeks ago', and replace A with 'Ask her physician about replacing atorvastatin'. The student then has to know which one dries the mouth."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Hydrochlorothiazide ... is also linked to dry mouth' is not in any cited record (XE-1 names urologic drugs, antidepressants and psycholeptics).",
+    "suggestion": "Cite a source for diuretics, or cut the claim."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK5 (host defense and immunology) fits only the Sjogren distractor. The item tests a drug's adverse effect.",
+    "suggestion": "Retag as FK8 (pharmacology)."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The why line for A says that enlarged vessels 'look blue-purple and soft', but some vascular lesions are bright red, and nothing in the stem rules one out. A student could defend A from the photograph.",
+    "suggestion": "Add 'does not turn pale when pressed' to the findings and use it in the why line for A."
+   }
+  ]
+ }
+]

@@ -9,10 +9,10 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 1,810 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [18 in oral pathology](bank/reports/QB-20.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 1,821 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [29 in oral pathology](bank/reports/QB-20.md) in). The original launch checklist still applies.
 
-**Radiology is done and oral pathology is under way. Next is QB-20-03,** [from here](bank/reports/QB-20.md#for-the-next-session-qb-20-03). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
+**Radiology is done and oral pathology is under way. Next is QB-20-04,** [from here](bank/reports/QB-20.md#for-the-next-session-qb-20-04). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
 lists the saved images and what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
 [QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Sam settled its two open calls ([what changed](bank/reports/near-repeats.md)). The [topic map](bank/TOPICS.md#using-it) is built:

@@ -1,0 +1,194 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The key (B) turns on 'A hospital dental visit', but the cited record STM-21 says in its conditions: 'Some extractions have been done under local anesthesia with pressure alone: don't key a hospital as the only safe place.' None of the quotes names a hospital; they support assessing the gum, planning with physicians and having local and systemic hemostasis ready. The explanation says the care is planned with his physicians, which the key leaves out.",
+    "suggestion": "Reword B to what the sources support, e.g. 'A plan with his physicians, with control of heavy bleeding ready', and keep the hospital as one possible setting in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation states as fact that 'his blood clots normally', but nothing in the box says so (no bleeding history, no aspirin status, and some children with Sturge-Weber syndrome take low-dose aspirin).",
+    "suggestion": "Add 'No bleeding problems; takes no aspirin' to the History, or write 'his clotting is probably normal'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C talks about phenytoin but never says that his own drug, levetiracetam, is not one of the usual causes of gum enlargement, which is the direct reason C is wrong.",
+    "suggestion": "Add: 'Levetiracetam, which he takes, is not a usual cause.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Hydrochlorothiazide ... is also linked to dry mouth' and 'Sjogren disease ... begins slowly' are both true but no cited record says either (XE-1 lists urologic drugs, antidepressants and psycholeptics only).",
+    "suggestion": "Cite a record that covers diuretics and dry mouth, or mark these as standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "ULV-1 and OBR-1 both say to name the source when an item uses the two-week figure (UK NICE uses three weeks). The item doesn't. The key is safe because no option offers three weeks.",
+    "suggestion": "Add to the explanation: 'US guidance uses two weeks.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D says to biopsy 'if it is still there in two weeks'. An ulcer that is clearly shrinking at two weeks would usually be watched to closure, and D doesn't say that he is seen at a booked visit, which is the reason given for rejecting A.",
+    "suggestion": "Use 'Smooth the cusp; see him in two weeks and biopsy it if it has not healed'; lengthen a distractor to match."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The whole item turns on whether the border is clear or blended, and the image (450 px wide) is not decisive on that. The gray mass ends fairly abruptly at the front, just behind the premolar, with a visible light-to-dark step, and at 300 px this reads as an edge. A bright curved line at the lower border near the angle can also be taken for a rim. A student can honestly read 'clear border' and choose D, helped by a box that fits ossifying fibroma (woman, 27, lower premolar-molar area).",
+    "suggestion": "Say in the explanation where to look and what the traps are: no thin dark or white line surrounds the gray bone, it runs through the whole back of the jaw and up the ramus, and the curved white structure at the lower border is not its rim. Better still, use a sharper or larger crop, or add a finding that supports the reading (e.g. a CT report that no capsule or rim is seen)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Operate only if it grows' sits beside 'Not sure whether it is still growing', and she already complains that the jaw looks fuller, so 'troubles her' is arguably met. The keyed plan is still the best of the four.",
+    "suggestion": "Add 'It does not bother her' to the History, or make B 'follow it with radiographs; reshape it only if it grows or bothers her'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option that repeats the box's 'firm' and 'ulcer' findings, so it can be matched by wording.",
+    "suggestion": "Use 'for new samples from the center of the area'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box gives no neck node finding for a lesion that looks like cancer, which a careful exam would record.",
+    "suggestion": "Add 'No neck nodes felt' or an enlarged node to Current Findings."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'It sits against the gum, not the palate' and 'cinnamon ... mostly on the cheeks and tongue' are standard teaching but are not quoted in the cited records (WRL-22 says so for the sites).",
+    "suggestion": "No change needed beyond marking them as standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A student who misreads '2 in every 1,000' as 2% and answers with the prevalence lands on the key, C. The classic prevalence error (0.2%) is not offered.",
+    "suggestion": "Replace B (50%) with 0.2%, the prevalence itself, or change the prevalence to 5 in 1,000 (answer about 4%) so that the misreading no longer gives the key."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The 2 in 1,000 figure is for all patients, but this patient has no symptoms and a normal exam, so the true chance before the test is lower. 2% is still the closest option.",
+    "suggestion": "Say 'About 2 in every 1,000 patients like this one have oral cancer', and drop the separate normal-exam detail or keep it as part of that group."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says false alarms outnumber real cancers 'about 50 to 1'; the worked numbers give 99.8 to 1.8, about 55 to 1.",
+    "suggestion": "Write 'about 55 to 1' or 'more than 50 to 1'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Numeric options are out of order (10, 50, 2, 90).",
+    "suggestion": "List them in ascending order if the engine doesn't shuffle them."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation ends 'The other callers' signs still deserve a visit soon', but there is one caller who gives all four answers. The sentence also contradicts the why lines and the cited aftercare facts, which call the soreness, swelling and whitish-yellow fluid expected or part of normal healing.",
+    "suggestion": "Replace it with something like: 'The other three answers describe normal healing; tell her what to watch for and to call if they get worse.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B gives no degree of swelling, and STM-22 says that severe swelling after a piercing can itself block the airway. A tongue swollen enough to carry tooth marks could be argued to need urgent care.",
+    "suggestion": "Make B clearly mild: 'My tongue is a bit swollen, but I can swallow and talk normally.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why D says the airway can close 'within hours'; none of the quoted sources gives that time.",
+    "suggestion": "Write 'can block the airway quickly'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The last sentence, that finding the syndrome early 'means regular checks for jaw cysts and skin cancer', is right but the cited records describe the features, not surveillance.",
+    "suggestion": "Cite a surveillance source or drop the sentence."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why D rejects enlarged vessels because this is 'a bright red patch with a rough surface', and the image description says the same. Opened at full size and enlarged, the patch is a flat, even, saturated red with a jagged outline and no visible roughness. The stated clue is not in the picture.",
+    "suggestion": "Drop 'rough surface' from why D and the image description; use 'a flat, bright red patch with a sharp, irregular outline'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In the photograph the patch looks much like fresh blood or a raw erosion, more so at 300 px, and the box doesn't exclude blood in or on the tissue. That leaves D (vessels) and a simple bleed less firmly ruled out than the why line says.",
+    "suggestion": "Add to Current Findings: 'The area does not wipe off, bleed or turn pale when pressed.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why B's claim that lichen planus nearly always shows white lines, usually on both cheeks, has no support in the cited records (OPM-10 only lists it in the differential).",
+    "suggestion": "Cite a lichen planus record."
+   }
+  ]
+ }
+]

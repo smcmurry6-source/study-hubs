@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0266",
+  "key": "C",
+  "sure": [
+   61,
+   57
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless hard-palate change in someone who quit smoking years ago but drinks very hot tea daily suggests heat-caused nicotinic stomatitis, with the nicotine pouches as a decoy, though the unrinsed steroid inhaler keeps palatal candidiasis a real rival.",
+   "A painless hard-palate change in someone who quit smoking years ago but drinks very hot tea daily suggests heat-related nicotinic stomatitis, though the unrinsed steroid inhaler keeps palatal candidiasis a real rival."
+  ]
+ },
+ {
+  "id": "b-opath-0267",
+  "key": "A",
+  "sure": [
+   66,
+   55
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "A jaw that has looked fuller for years with no symptoms and unclear growth in a 27-year-old fits fibrous dysplasia that is followed, but the age, female sex, and lower posterior site also fit ossifying fibroma; C and D pair a border with the wrong plan.",
+   "A slow, painless fullness over years in a young adult with uncertain growth leans toward fibrous dysplasia and observation, but the words leave the border open, so shelling out an ossifying fibroma stays plausible."
+  ]
+ }
+]
