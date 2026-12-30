@@ -8,6 +8,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 The night's map has one way down instead of two or three at each stop. It draws itself, Timmy walks it, and the lamps come on behind him; whoever is ahead is standing there. A tough germ is on every path now, "Tangled roots" is a longer night,
 and the cable car rides over the next stop. A night pays 10 to 14% more; how often it's won is about the same. Old saves carry on. `more.js`'s limit went from 66 to 70 KB.
 
+### 2026-12-30 · Radiology, fourth batch (QB-19-04)
+
+Ten new radiology questions, 1,774 in all: two that need their image, both new images, and eight in words. One image was swapped partway for a bigger, clearer one.
+No key was wrong. Most audit findings were giveaways again, so REVIEW names three more to look for. It took 31 helpers, up from 22. [Report](bank/reports/QB-19.md#qb-19-04).
+
 ### 2026-12-30 · Radiology, third batch (QB-19-03)
 
 Ten new radiology questions, 1,764 in all: two that need their image, both new images, and eight in words. A third image was dropped because its blind reader wasn't sure of it.

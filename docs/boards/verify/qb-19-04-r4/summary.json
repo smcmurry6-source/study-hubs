@@ -1,0 +1,185 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D are the same sentence except for 'retreated' / 'lost', so a test-wise student can drop A and B without knowing why they fall short. The choice between C and D still tests the point (treatment change against patient outcome), so the item holds.",
+          "suggestion": "Optional: vary the shared wording, for example C 'Compare how many teeth are retreated in 5 years, with scans or periapicals chosen by chance'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RXS-7 (use CBCT only when lower-exposure methods can't answer the question) is cited, but no line of the explanation or the whys uses it.",
+          "suggestion": "Drop RXS-7, or add one clause: a scan also gives more dose, so it has to earn its place with a benefit to patients."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The arithmetic checks out (2.8% and 3.3% in room 1, 15% and 15% in room 2; 26 against 11 retakes, 220 images each). The two named causes, a tube head that drifts and a worn aiming ring, are sound but none of the cited facts names them; RXQ-40 only says a remedy can be person- or institution-specific.",
+          "suggestion": "Keep the wording and mark it as an example ('could cause'), or cite a fact on tube head drift."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The image supports the key: a long, narrow, smooth band slants down and forward behind the ramus to the inner side of the jaw angle. But the explanation (and the screen-reader text) says it 'starts near the base of the skull'. In the picture the stretch below the skull base is overlapped by the top neck bones, and the part that stands clear begins at the edge of a vertebra, about halfway down the ramus. A student who picked A because the band seems to come off the neck bones isn't answered, and the cue 'beside the neck bones = artery' adds to it. RXI-26 describes only the course behind the ramus and the end at the jaw angle.",
+          "suggestion": "Add a clause: 'Its upper part is hidden behind the top neck bones here; it comes into clear view about halfway down the ramus and runs to the jaw angle.' Match the screen-reader text."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option D names a normal structure ('The stylohyoid ligament') while A to C name a finding, and the image's source calls it an elongated styloid process. The explanation covers both, so the key isn't in doubt.",
+          "suggestion": "D: 'A calcified stylohyoid ligament: record it and leave it alone'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says the early finds 'are the ones that can be stopped without drilling', which implies that a lesion reaching dentin always needs a filling. Whether the surface is broken decides that, not depth alone: NRT-4 covers noncavitated approximal lesions without limiting them to enamel.",
+          "suggestion": "'...it would also throw away the early finds, which can be stopped without drilling while the surface is unbroken.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The numbers are right (180 and 47 microsieverts, a ratio of 0.26). But 'cuts the dose of each image to about one fifth' is stated as a general fact, and RXS-27's condition says it comes from one phantom study and that other studies and settings give other numbers. The key holds even with a smaller saving (at 40% of the round dose per image, the series would still give about half).",
+          "suggestion": "'In one often-cited study, a rectangular collimator cut the dose of a series to about one fifth.' Optionally add that the key holds with smaller savings too."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The sentence 'about 171 microsieverts for 18 images with a round collimator is about 180 for 19, and about 35 for 18 images with a rectangular one is about 47 for 24' packs eight numbers and is hard to follow on a phone.",
+          "suggestion": "Shorten it: 'In figures: about 180 microsieverts for 19 images with the round collimator, about 47 for 24 with the rectangular one.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation and why D rest on the 80% coming from permanent teeth only, but the stem says only that the label covers permanent teeth and that the software 'found 80% of lesions in testing'. A student has to infer which teeth were tested. The key doesn't depend on it, because primary teeth are off the label either way.",
+          "suggestion": "Stem: '...and says it found 80% of lesions when tested on those teeth.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D each carry a 'because' clause that states a false conclusion (early decay has started, the stain shows a leak) against the box's closed, hard edges and clear bitewing, so they are easier to drop than A and B, which give no reason.",
+          "suggestion": "Drop both clauses: C 'Seal the stained edge of the filling', D 'Replace the filling'. The whys already explain them."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -34,7 +34,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-05. The [audit's leftovers](../../docs/boards/bank/reports/QB-05.md): 61 questions reworded, 461 tags corrected, each leftover fixed or owned.
 - [x] QB-06. The [image inventory](../../docs/boards/bank/reports/QB-06.md): 18 checked images saved, 44 open image slots with owners.
 - [x] QB-07. [The pilot](../../docs/boards/bank/reports/QB-07.md): 14 published, a batch costs about 17% of a 5-hour window.
-- [ ] QB-19, QB-20, QB-23, QB-24. Images and cases. (Done so far: 29 of QB-19 and case A of QB-23.)
+- [ ] QB-19, QB-20, QB-23, QB-24. Images and cases. (Done so far: 39 of QB-19 and case A of QB-23.)
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [ ] QB-28. The quality checkpoint at 2,000.
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
@@ -67,6 +67,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did the pilot in [#790](https://github.com/smcmurry6-source/study-hubs/pull/790) ([report](../../docs/boards/bank/reports/QB-07.md)): 14 published, 1,745 in all. Next is QB-19-02.
 - 2026-12-30. Claude Code did QB-19-02 in [#791](https://github.com/smcmurry6-source/study-hubs/pull/791) ([report](../../docs/boards/bank/reports/QB-19.md)): nine radiology questions, 1,754 in all. Next is QB-19-03.
 - 2026-12-30. Claude Code did QB-19-03 in [#792](https://github.com/smcmurry6-source/study-hubs/pull/792) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,764 in all. Next is QB-19-04.
+- 2026-12-30. Claude Code did QB-19-04 in [#794](https://github.com/smcmurry6-source/study-hubs/pull/794) ([report](../../docs/boards/bank/reports/QB-19.md)): ten radiology questions, 1,774 in all. Next is QB-19-05.
 
 ## Outcome
 

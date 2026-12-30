@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-rad-0223",
+  "key": "C",
+  "sure": [
+   17,
+   17
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "An adult with no symptoms and an incidental soft tissue calcification on a panoramic image is the classic carotid plaque setup with a referral, but nothing in the words gives its position or shape, so a tonsil stone stays a close second.",
+   "An incidental soft-tissue calcification on a panoramic image of an adult with no symptoms is the classic setup for carotid plaque and the only choice where finding it changes care, but 'no symptoms' fits a tonsil stone or a calcified stylohyoid ligament just as well, so the words alone don't settle it."
+  ]
+ }
+]

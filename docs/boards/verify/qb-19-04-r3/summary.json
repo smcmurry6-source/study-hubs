@@ -1,0 +1,176 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says an apex locator then 'confirms' the length, which makes the retaken radiograph sound like the main measurement. The cited record (EN-73) says the apex locator is the more accurate of the two for finding the apical constriction.",
+          "suggestion": "Change to: 'The working length itself is then set with an apex locator, and last year's 23 mm is a cross-check.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The board term for the correction, 'decrease the vertical angulation', never appears. The item uses only 'flatter' and 'lower the vertical angle'.",
+          "suggestion": "Add it once in the explanation: 'lower the vertical angle (decrease the vertical angulation)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The file is only 243 x 278 px, so it is enlarged and soft on a phone. The band can still be followed behind the ramus, but the stem doesn't say where to look, and there is a short bright spot near the condylar neck that nothing in the item explains. A student could fix on that spot instead of the band.",
+          "suggestion": "Use a larger crop from the source if there is one. Otherwise name the area in the stem ('Something in the soft tissue behind the ramus has calcified'), which still leaves artery, gland stone and ligament to tell apart."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation lists the later symptoms (throat pain, trouble swallowing, pain on turning the head) but never gives the name students will meet, Eagle syndrome.",
+          "suggestion": "Add '(Eagle syndrome)' after the symptoms, with a cited fact for the name."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box doesn't say which surface the composite is on. The 'center and edge' laser readings only make sense on a surface the tip can reach, and a clear bitewing is weaker evidence against shallow decay under an occlusal filling than beside a proximal one.",
+          "suggestion": "Write 'Tooth 30: occlusal composite filling, stained brown all over; edges closed and hard'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue drops the condition the whole item depends on. 'Count the teeth above it. If none is missing, the one below is extra' is false whenever a baby tooth is above: a normal premolar forming under a primary molar also has no gap above it. The stem has to say 'No baby teeth remain' for exactly this reason, so the cue on its own teaches a wrong rule for mixed dentition.",
+          "suggestion": "Change the cue to: 'Count the permanent teeth above it. If none is missing, the one below is extra.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says tooth 19 has decay, but no clear decay can be seen on that molar in this radiograph. A student may hunt for it or doubt which tooth is 19, and the two-premolar count depends on knowing which molar is 19.",
+          "suggestion": "Say the decay was found on examination ('has a small area of decay on the chewing surface of tooth 19'), or drop it and say the image was taken of the tooth 19 area."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'They also place 40% more fillings, nearly all of them for enamel lesions with unbroken surfaces' can be read as nearly all of the practice's fillings, not nearly all of the added ones.",
+          "suggestion": "Write 'They also place 40% more fillings, and nearly all of the added ones are for enamel lesions with unbroken surfaces.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Ana and Ben are never introduced, so the reader has to guess that they are the staff who take the images.",
+          "suggestion": "Start with 'An office logs a month of bitewings taken by two assistants, Ana and Ben.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

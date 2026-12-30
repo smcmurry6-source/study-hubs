@@ -67,6 +67,8 @@ one more read after it passes and before it is published:
 - Ask first: **could a student answer this without knowing the material?** That was the most common flaw.
   Look for a right answer that is the only responsible act among careless ones. At least two wrong choices should do the job, but wrongly (`b-rad-0207`).
   Read the stem for the same thing: if it states both rules, or the finding that a choice then names, ask for the step it doesn't hand over (`b-rad-0214`).
+  Check that the stem doesn't rule a choice out by itself (`b-rad-0226`), that every choice deals with the finding asked about (`b-rad-0225`)
+  and that no telling word is shared by the stem and the right answer alone (`b-rad-0223`).
   Choices in test terms ("higher sensitivity and lower specificity") give less away than choices in plain effects.
 - Fix every finding or record why not. A changed question gets two fresh passes again.
 - If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.

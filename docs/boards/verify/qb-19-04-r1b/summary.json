@@ -1,0 +1,270 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says 'Polishing usually brings the reading back down' as if shown in patients. RXQ-37 is a laboratory study of disks stained with red wine on one device; this patient's stain is from coffee.",
+          "suggestion": "Add 'In a lab study, polishing brought stained composite back below the cutoff.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Polishing paste left on the surface can itself raise a laser fluorescence reading, so 'Polish the filling, then measure it again' skips a step.",
+          "suggestion": "Say in the explanation: rinse and dry well after polishing, then measure."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The task is working out whether a high reading is a false positive, which is diagnosis; it is tagged phase plan.",
+          "suggestion": "Consider phase dx."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and C are word-for-word twins except for the outcome, so a test-wise student drops A and D and has a 50:50 choice. The contrast is the point of the item, so this is tolerable.",
+          "suggestion": "Optional: vary the wording of B, for example 'Record how often dentists change the plan after seeing a scan'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the safe 'dentist decides' answer and would be right even if the software were cleared for this child, because it is only a second reader. A student can pick it without noticing the age and tooth mismatch, so the item is easier than difficulty 2 suggests.",
+          "suggestion": "Put the reason in the key and in one distractor, for example A 'Examine the tooth and ignore the result, because the software wasn't tested on baby teeth' against 'Examine the tooth, but count the software's result as evidence against decay'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for A says a stone in 'the gland or its duct' sits below or in front of the jaw angle, not beside the upper ramus. That is true only of the submandibular gland. A parotid stone projects over or just behind the ramus, which is where this band lies, and option A says only 'salivary gland stone'. The location reason is therefore wrong; what rules a stone out is the shape.",
+          "suggestion": "Rewrite the why: 'A stone is a single round or oval lump. A submandibular one sits below or in front of the jaw angle, and a parotid one over or behind the ramus. Neither makes a long band from the skull base.' Or make option A 'A submandibular gland stone'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives no place to look, and the most obvious soft tissue shadow at phone size is the gray ear lobe just below the band. The explanation never says what that shadow is. The image is only 243 x 278 pixels, so the band is thin and soft when enlarged.",
+          "suggestion": "Add to the explanation 'The soft gray shadow below the band is the ear lobe', and use a larger copy of the crop if the source has one."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The why for D explains only the look of a tonsil stone. The action in D is wrong too: a tonsil stone with no symptoms doesn't need removal.",
+          "suggestion": "Add 'and one that causes no symptoms is left alone too.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support C, but nothing printed supports the locations given for carotid plaque, gland stones or tonsil stones in the why lines.",
+          "suggestion": "Cite a fact record on how the common panoramic soft tissue calcifications look and where they sit."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation concludes 'the person makes no difference, and the room does', but the stem doesn't rule out that room 2 gets harder patients, such as young children, which would raise retakes with no fault in the equipment. B is still the best first step.",
+          "suggestion": "Add to the stem 'Both rooms see the same mix of patients.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0222",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "B can be defended from the image. The white crown covers the lower part of the root of the tooth at the left edge, so that tooth looks as if it has a short, wide root ending on the new crown, with a white strip flaring to the left. That is the classic picture of a baby molar with its premolar underneath. The why for B rests on 'a permanent premolar with one long root', and that long root can't be seen. The stem says nothing about which teeth are in, so a careful student can choose B.",
+          "suggestion": "Add an exam finding to the stem: 'All of the permanent teeth except the third molars are in.' The image is still needed to tell a tooth crown from an odontoma. Change the why for B to rest on that finding and on age: the normal lower premolar crowns are finished years before 13, so a crown with no root at 13 is not a normal premolar running late."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why for D says a canine crown 'has one point. This crown is wide.' On the image the new crown rises to one main point with only a small shoulder low on its left side, so it could be read as a canine. The image also stops at the first premolar, so it can't show whether tooth 22 is in place. The two reasons given don't rule D out.",
+          "suggestion": "With the added finding that all the permanent teeth are in, write: 'The canine is already in. Its root would also be nearly finished at 13, and this crown has no root yet.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for D places the crown 'under the premolars'. On the image it sits under the first premolar only.",
+          "suggestion": "Say 'under the first premolar'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The 171 and 35 microsievert figures are for F-speed film or phosphor plates (RXS-27), and the stem gives them for any 18-image series.",
+          "suggestion": "Add 'with phosphor plates' to the first sentence."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The arithmetic is right (46.7 ÷ 180.5 = 0.26), but the explanation takes the long way for an exam without much time.",
+          "suggestion": "Add the shortcut: one fifth × 24/19 is about one quarter."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'enamel lesions with unbroken surfaces' comes back in B only, as 'unbroken enamel lesions', and B is the only option that changes the treatment.",
+          "suggestion": "Say 'Treat these lesions with fluoride varnish and follow them', or add a second treatment option, such as sealing over them with a small filling."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Fix the problem' doesn't say what the problem is. A reader could take it to be the software finding too much, which leads to A.",
+          "suggestion": "Ask 'Which change would best cut the unneeded fillings and still keep the benefit of the software?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "RXQ-18 applies only when the receptor is placed correctly, and the stem doesn't say so. A badly placed or tilted receptor can shorten the image too. The key holds, because no option offers a receptor fix.",
+          "suggestion": "Add 'The receptor was in the right place' to the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0224",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C ('Neither cancer nor a cataract is expected at either dose') is true in ordinary language: nobody expects a cancer from dental images, and the explanation itself calls the added risk very small. It doesn't contradict A. 'Expected' means 'zero risk' for the cataract and 'not zero but unlikely' for cancer, so a student who knows the model can defend C.",
+          "suggestion": "State the wrong idea outright. C: 'Neither risk changes, because both doses are below the threshold for both effects.' D: 'Cancer risk doesn't change, because the dose is below its threshold, and cataract risk falls by about half.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says the switch to rectangular collimation cuts the dose by half, while R07 and RXS-27 give a cut to about one fifth. A student who sees both may take one as an error.",
+          "suggestion": "Drop the cause ('A practice changes its technique and each patient's dose falls by half'), or say that the half counts all of the patient's dental images, panoramics included."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

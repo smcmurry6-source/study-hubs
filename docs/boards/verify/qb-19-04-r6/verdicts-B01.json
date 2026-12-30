@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue says only \"Short lumps beside the neck bones = artery\", but RXD-19 describes carotid calcification as \"a vertical line or nodular mass\", and the explanation and why D both say streaks or lumps. A student who keeps only the cue could dismiss a linear calcification beside C3-C4, the finding the item calls the one not to miss.",
+        "suggestion": "Change the cue to: \"Long band from the skull base = ligament. Short lumps or streaks beside the neck bones = artery.\""
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "\"The two can calcify into one long band\" is loose: the styloid process is already bone. It is the ligament that calcifies and continues the line of the process.",
+        "suggestion": "\"The ligament can calcify and join the process as one long band.\""
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option A says \"salivary gland stone\", but why A gives a location only for submandibular stones. A parotid stone can project over or behind the ramus, close to this band, so location alone does not rule it out; the shape argument does, and that sentence (\"usually a round or oval lump\") has no cited record behind it (RXD-20 covers only location for gland stones).",
+        "suggestion": "Name the gland in option A (\"A submandibular gland stone: ...\") so the location reason is complete, or add a few words on parotid stones and cite the shape claim."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why D states that the pale streaks at the lower left edge \"are inside a neck bone\". On the enlarged image they do lie within the shadow of the neck bones, behind the visible front edge, so this is a fair reading, but no cited record or image note says so, and one 2D view cannot prove that something is inside the bone.",
+        "suggestion": "Say what the view shows: \"The pale streaks at the lower left edge lie over the neck bones, not in the soft tissue in front of them.\" Record that reading in the image's note."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Why C opens with \"Correct.\", which the hub's rule on whys says to leave out because the list draws its own marks.",
+        "suggestion": "Start with \"The long band follows the line from the skull base to the hyoid bone.\""
+      }
+    ]
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0035",
+  "file": "img-rad-0035.webp",
+  "kind": "radiograph",
+  "label": "Part of a panoramic radiograph, right side",
+  "alt": "Right side of a panoramic image. One lower molar with a metal crown is left at the back. A long narrow white band comes out from behind the upper neck bones and runs down and forward, behind the ramus, to the inner side of the jaw angle. A dark line crosses the ramus at a slant.",
+  "shows": "An elongated styloid process (a calcified stylohyoid complex) on the patient's right side, as the source's caption names it. A fresh reader named it without a hint. The dark slanting line across the ramus is the airway (our reading and the reader's); the source names no fracture. The source's patient had throat and neck pain, so a question that says otherwise is giving its own history.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7459491/",
+  "figure": "Figure 1: the cropped panoramic image",
+  "title": "The Use of Cone Beam CT (CBCT) in Differentiation of True from Mimicking Eagle's Syndrome",
+  "author": "Tijanić M, Burić N, Burić K",
+  "date": "2020",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the ramus and the area behind it; converted to grayscale WebP. Not enlarged.",
+  "credit": "Tijanić M et al., CC BY 4.0",
+  "sha256": "d1a2b926978ba23d441ba7d21365f62477d88e9b291d07e143a1531052c49677",
+  "width": 420,
+  "height": 466
+}

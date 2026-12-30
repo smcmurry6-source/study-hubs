@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Key D holds, but the strongest real-world alternative is never addressed: an undistorted paralleling image at 23 mm already exists, and an apex locator could give the length without another exposure (cited fact EN-73 says a working length radiograph may not be needed when readings are consistent). It isn't an option, so the key is safe, but a careful student may ask why the tooth is exposed again.",
+    "suggestion": "Add a clause to the explanation: a current, undistorted preoperative image is needed to see today's root and canal, and last year's 23 mm is only a cross-check."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The arithmetic checks (180.2 before, 46.5 after, ratio 0.258). A is a real error (extra images left out), but C (one half) and D (the same) don't come from any calculation slip, so in practice the item is a choice between A and B.",
+    "suggestion": "Optional: base one of them on a real slip, or leave as is, since the 'why' lines for C (about 46 images) and D (more than 90 images) are correct."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says 'gives about 171 microsieverts' without naming the quantity; microsieverts here are effective dose.",
+    "suggestion": "Say 'gives an effective dose of about 171 microsieverts'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The image shows what the key says: a tubular band with white edges behind the ramus, running down and forward and ending above the jaw angle. But the file is only 243 x 278 pixels, the band is faint, and the brighter ear lobe shadow lies right under it. The stem gives no location, so on a phone some students will judge the wrong structure.",
+    "suggestion": "Use a larger or higher-resolution crop if the source has one, or show the outlined band with the explanation after the answer."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line A separates carotid plaque by its place 'beside the neck bones', but in this crop the upper end of the band also lies right in front of the vertebrae. Position alone doesn't rule out A here; the shape (long, tubular, white-edged), the slant toward the hyoid and the level above the jaw angle do.",
+    "suggestion": "In why A, lead with shape and level: 'This is one long band with white edges that slants forward and ends above the jaw angle.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says the patient has no symptoms, and C's action is to ask about bad breath and throat pain, so C can be crossed out without the image.",
+    "suggestion": "Give C a neutral action, such as 'A tonsil stone: record it and leave it alone', or 'look at the tonsils'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'It is often calcified, usually by chance' says the calcification happens by chance. The cited fact says it is usually found by chance.",
+    "suggestion": "Write 'It is often calcified, and is usually found by chance in someone with no symptoms.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The box never says what the filling is made of. The explanation and why line C rest on it being a composite ('A clean composite reads low, but a stained one can read above the cutoff'), and the cited study (RXQ-37) covers only tooth-colored materials. If a student pictures an amalgam on tooth 30, stain fluorescence doesn't explain a high reading at the center, and the bitewing says less about decay under the metal.",
+    "suggestion": "In Findings write 'Tooth 30: brown stain over the composite filling; edges closed and hard'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The history lists only 'Black coffee all day', the finding is 'brown stain', and C is the only option that removes stain, so the item can be answered by matching stain to polish without reading the laser pattern.",
+    "suggestion": "Drop the coffee line or add a neutral history detail; the center-and-edge pattern is enough to reach the key."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line A leans on the bitewing to exclude decay under the filling. A radiopaque filling can hide decay directly beneath it, so a clear bitewing lowers the chance but doesn't exclude it.",
+    "suggestion": "Say 'would usually show a shadow on the bitewing or a soft edge'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The image supports the key: two premolars and two molars are erupted, with a rootless crown in a dark follicle under the first premolar. But the crown overlaps the end of that premolar's root, which looks cut short at that level. A student may ask whether the root is being resorbed, and the explanation only says 'If the extra tooth isn't harming its neighbors' without saying how that is judged here.",
+    "suggestion": "Add a sentence: the overlap on a flat image doesn't prove root damage; if it is suspected, a small 3D scan checks it."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and D are the only pair naming the same thing (a premolar), and the stem's 'No baby teeth remain' points straight at counting premolars.",
+    "suggestion": "Acceptable as is; the fact is needed to exclude a normal unerupted premolar."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and D open with the same words, 'Examine the tooth, and', which tells a test-wise student that the answer is one of those two.",
+    "suggestion": "Reword one of them, for example B: 'Count the missing mark as some evidence against decay, and examine the tooth'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B is the best distractor and could be argued: some of the software's performance probably carries over to primary teeth. The why line answers this properly (the weight of the missing mark is unknown), so D stays the single best answer.",
+    "suggestion": "No change needed; keep the 'no known weight' wording."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation offers only varnish 'for example'. The cited ADA guidance also lists resin infiltration and sealants for approximal noncavitated lesions, ranked after varnish, and rates the evidence low certainty.",
+    "suggestion": "Optional: add 'Resin infiltration or a sealant is another choice if varnish isn't practical.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Why line C, 'it will have to be replaced one day', is absolute.",
+    "suggestion": "Write 'and it may need to be replaced later'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The numbers check (2.8% and 3.3% in room 1; 15% and 15% in room 2; 26 retakes against 11 in all). But 'the person makes no difference, and the room does' is firmer than one month's log allows, with room 1 rates resting on 5 and 2 retakes.",
+    "suggestion": "Write 'So the log shows no real difference between the two people, but a large one between the rooms.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never gives the terms the exam uses: stochastic, deterministic (tissue reaction) and linear no-threshold model. A student can get this right and still miss an item that uses those words.",
+    "suggestion": "Name them once: 'Cancer is a chance (stochastic) effect... the linear no-threshold model...' and 'A cataract is a tissue (deterministic) effect'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The lead-in 'which answer is correct?' is vague.",
+    "suggestion": "Ask 'Under the linear no-threshold model used for radiation safety, what should the dentist say?'"
+   }
+  ]
+ }
+]
