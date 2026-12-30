@@ -2227,21 +2227,21 @@ const items = [
     refs: ['EN-121', 'EN-24', 'EN-34', 'EN-82'], cc: 'CC7', fk: 'FK6', cog: 3, diff: 3, concept: 'lucency-beside-vital-tooth', sec: 'endo-apical-dx' },
 
   { ...BASE, added: '2026-12-30', checked: null, id: 'b-endo-0203', case: 'c-endo-0009', phase: 'dx',
-    stem: 'Look inside the crown and root of tooth 10. Which explanation for its lost response to cold does the image support?',
+    stem: 'Which reading of tooth 10 on the image best explains why it does not respond to cold?',
     choices: [
-      'A dark line crosses the root: a crack let bacteria in.',
+      'The canal has filled in: the fall set off hard tissue growth.',
       'The inside looks normal: the fall cut off the blood supply.',
       'The canal balloons out: an inflamed pulp dissolved its wall.',
       'A white-edged fold runs into the root: bacteria had a way in.'],
     answer: 3,
-    ex: "A white-edged fold runs from the crown up into the root. This is dens invaginatus, a tooth that folded in on itself as it formed. Bacteria can pass through gaps in the enamel lining of a fold like this, so the pulp can die with no cavity. The fall is the tempting explanation, and a tooth can lose its response for a while after an injury. But the image shows a path for bacteria that was there before she fell, and a large dark area at the root end.",
+    ex: "A white-edged fold runs from the crown up into the root. This is dens invaginatus, a tooth that folded in on itself as it formed. Bacteria can pass through gaps in the enamel lining of a fold like this, so the pulp can die with no cavity. The fall is the tempting explanation, and a tooth can lose its response for a while after an injury. But the image shows a path for bacteria that was there before she fell. The large dark area around the root end also argues against a tooth that is only slow to respond after an injury.",
     why: [
-      'A crack this wide would be a sharp dark line with the pieces slightly apart. The soft dark band at the neck is normal: tooth 9 has one at the same level, where the enamel ends.',
+      'A canal can fill in after an injury, and the tooth may then stop responding. Here the canal is still wide and dark above the fold.',
       'A fall can kill a pulp and leave the inside of the tooth looking normal. This tooth has a white-edged shape inside it.',
       'Internal resorption makes the canal balloon into a smooth dark oval. This shape has a white edge that can be followed up from the crown.',
       'Correct. The infolded enamel gives bacteria a path to the pulp without a cavity.'],
     cue: 'No cavity and no response: look inside the crown for another way in.',
-    refs: ['EN-121', 'EN-122', 'EN-81', 'EN-82'], cc: 'CC4', fk: 'FK7', cog: 3, diff: 3, concept: 'infolded-tooth-necrosis', sec: 'endo-pulpal-dx' },
+    refs: ['EN-121', 'EN-122', 'EN-81', 'EN-82', 'EN-26'], cc: 'CC4', fk: 'FK7', cog: 3, diff: 3, concept: 'infolded-tooth-necrosis', sec: 'endo-pulpal-dx' },
 
   { ...BASE, added: '2026-12-30', checked: null, id: 'b-endo-0204', case: 'c-endo-0009', phase: 'plan',
     stem: 'The dentist does root canals in front teeth and has made her comfortable for today. Look at the whole root of tooth 10. What is the best plan, and why?',

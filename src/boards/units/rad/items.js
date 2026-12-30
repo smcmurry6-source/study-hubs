@@ -2172,12 +2172,12 @@ const items = [
       'None: small white areas at the root ends suggest a reaction to inflamed pulps.',
       'Gastroenterology: large dense masses suggest a syndrome with bowel polyps.'],
     answer: 3,
-    ex: "A large, dense mass sits at each jaw angle, and several teeth in front of the wisdom teeth have not erupted. Large osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, whose bowel polyps can become cancer, so the bowel needs to be checked. Leaving dense bone alone is tempting because it is often harmless, but these are large masses away from any root end.",
+    ex: "A large, dense mass sits at each jaw angle, and several teeth in front of the wisdom teeth have not erupted. Large osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, whose bowel polyps almost always become cancer if they are not treated, so the bowel needs to be checked. Leaving dense bone alone is tempting because it is often harmless, but these are large masses away from any root end.",
     why: [
       'Overactive parathyroid glands can cause dark giant cell lesions and thinned bone. These masses are dense and white.',
       'Several jaw cysts would suggest Gorlin syndrome, and cysts are dark. These masses are white.',
       'That describes condensing osteitis, which sits at the root end of a tooth with a pulp problem. These masses are at the jaw angles.',
-      'Correct. Osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, and its bowel polyps can become cancer.'],
+      'Correct. Osteomas at both jaw angles with unerupted teeth suggest Gardner syndrome, and untreated bowel polyps almost always become cancer.'],
     cue: 'Several dense jaw masses plus unerupted teeth: think of the bowel.',
     refs: ['RXI-11', 'RXD-23', 'FOB-17', 'FOB-7', 'OCY-17', 'EN-12'], cc: 'CC9', fk: 'FK4', cog: 3, diff: 3, concept: 'jaw-osteomas-referral', sec: 'rad-lesions' },
 
@@ -2250,20 +2250,20 @@ const items = [
     refs: ['RXI-16', 'RXQ-33', 'RXQ-14', 'RXQ-16'], cc: 'CC10', fk: 'FK3', cog: 2, diff: 2, concept: 'crest-out-of-view', sec: 'rad-intraoral' },
 
   { ...PILOT, id: 'b-rad-0200', img: 'img-rad-0007', phase: 'dx',
-    stem: "Several teeth on this left vertical bitewing have crowns or large restorations. Look at each root just past the edge of the restoration. Where should the dentist check for root decay first?",
+    stem: "The upper and lower first molars on this left vertical bitewing have large restorations. Look at the roots just past the edges. Which surface shows the largest area of root decay?",
     choices: [
       'Upper first molar, on its distal side',
-      'Lower first molar, on its mesial side',
-      'Lower second premolar, on its distal side',
-      'Nowhere: the dark areas are normal gaps between roots'],
+      'Upper first molar, on its mesial side',
+      'Lower first molar, on its distal side',
+      'Lower first molar, on its mesial side'],
     answer: 0,
-    ex: "The distal side of the upper first molar's root is scooped out just past the crown, so the dark area cuts into the outline of the root. The gap between the lower teeth is dark too, which makes those surfaces tempting, but the root outlines beside it stay smooth. Look at the spot and feel it gently with an explorer before you treat it, because an image can miss or mimic root decay.",
+    ex: "A wide scoop cuts into the distal side of the upper first molar's root, just past the restoration. It is the largest area but not the only one. The mesial side of the same root is tempting because it is dark too, and the upper premolar facing it and the distal side of the lower first molar show smaller areas. Look at each spot and feel it gently before you treat it, because an image can miss or mimic root decay.",
     why: [
-      "Correct. The dark area cuts into the root's outline just past the crown, which is where root decay starts around a restoration.",
-      'The space beside it is dark, but the outline of this root stays smooth.',
-      'This root also keeps a smooth outline. The dark space next to it is the gap above the bone.',
-      'A normal gap leaves the root outlines smooth. The upper first molar has a scooped-out edge.'],
-    cue: 'Follow the outline of the root. Decay cuts into it, and a gap leaves it smooth.',
+      "Correct. This is the widest and deepest dark area that cuts into a root.",
+      "There is decay here too, but it is smaller and fainter than on the distal side.",
+      'This surface has a small area just past the restoration. The one on the upper molar is much larger.',
+      'The outline of this root stays smooth. The dark space beside it is the normal gap above the bone.'],
+    cue: 'Follow the outline of the root. A scooped-out edge suggests decay; a smooth edge beside a dark gap is usually just the gap.',
     refs: ['RXI-17', 'CDX-10'], unnamed: { 'CDX-10': 'No figure is used. Every source has the dentist look at and gently feel the root before treating.' }, cc: 'CC7', fk: 'FK1', cog: 2, diff: 2, concept: 'root-caries-surface', sec: 'rad-reading' },
 ];
 

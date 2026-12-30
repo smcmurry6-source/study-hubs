@@ -2085,7 +2085,7 @@
    "id": "RXI-9",
    "topic": "img-rad-0011",
    "claim": "This occlusal image shows a well-defined lucency in the anterior maxilla. It was a nasopalatine duct cyst with vital incisors.",
-   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on.",
+   "conditions": "This image only. No diagnosis from the image alone unless the item gives the words the source rests on. That the pale band across the dark area is the nasal septum was read by eye.",
    "risk": "medium",
    "cites": [
     {
@@ -2469,7 +2469,7 @@
    "id": "RXD-24",
    "topic": "Syndromes seen on a panoramic image",
    "claim": "Cleidocranial dysplasia: underdeveloped or absent collarbones let the shoulders come together in front of the body. Primary teeth are lost late, permanent teeth erupt late and there are extra teeth.",
-   "conditions": "Findings vary within a family. A normal parent does not rule it out.",
+   "conditions": "Findings vary within a family. A normal parent does not rule it out. Referral for genetic evaluation is standard teaching, not in the cited page.",
    "risk": "medium",
    "cites": [
     {

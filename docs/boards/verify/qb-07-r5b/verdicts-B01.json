@@ -1,0 +1,125 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key holds: the scooped distal root surface of the upper first molar is the largest and clearest defect. But the film also shows decay on the upper first molar's mesial side, the upper second premolar's distal side and the lower first molar's distal side (all named by the source), and the explanation never says so. A student who spots the notch between the upper premolar and molar is left thinking it was normal.",
+    "suggestion": "Add one sentence: 'Smaller dark areas on the other side of this molar and on the tooth in front of it need the same check; this one is the largest.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option A: enlarged, the lower second premolar's distal neck shows a faint gray zone, so 'keeps a smooth outline' is right but a careful student may query it.",
+    "suggestion": "In A's why, add that a faint gray band at the neck with an unbroken outline is not a cut into the root."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and D's why say the polyps 'can become cancer'. The cited record (FOB-17) is much stronger: without colectomy they almost always do.",
+    "suggestion": "Say the polyps 'almost always become cancer if untreated', which also shows why the referral matters."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the dark area lying against tooth 9's root and not reaching tooth 8. The image bears this out, but no cited record says it: EN-121 mentions only a large apical lucency at tooth 10.",
+    "suggestion": "Add to EN-121's conditions that the spread to tooth 9's near root surface, and the normal bone between teeth 8 and 9, were read by eye."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Only the edge of tooth 8 is on the film and its root end can't be seen, so the image alone doesn't fully clear it.",
+    "suggestion": "In A's why, note that only the near side of tooth 8 shows and that the bone beside it looks normal."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The last sentence offers the large dark area as evidence against the fall. A pulp killed by trauma and then infected can also produce one; it argues only against a temporary loss of response.",
+    "suggestion": "Reword: 'The large dark area also argues against a temporary loss of response', and keep the fold as the reason to favor A."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The image record's limit says to put the missing collarbones in the text; the stem doesn't, and the item asks for that sign instead. The key is still the only defensible choice, since it asks what to look for and no option names a diagnosis.",
+    "suggestion": "Keep the item, and amend the image's limit to allow asking which sign to check for, so the record and the item agree."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and A's why identify the pale band over the dark area as the nasal septum. That is a sound reading, but no cited record states it, and it is what rules out option A.",
+    "suggestion": "Record on RXI-9 that the band was read by eye as the septum."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The options in R10 (and R11) have no final period, while the other items' options do.",
+    "suggestion": "Punctuate the options the same way across the set."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option A: the lateral incisor's root end is hard to make out where it meets the dark area, so 'root ends shortened' can't be ruled out on this film. The why line admits this, and B is still clearly the best reading because both roots visibly lean apart.",
+    "suggestion": "No change is required. To close the gap, make A 'Sharp edge, root ends mostly gone: long-standing pressure', which the image plainly contradicts."
+   }
+  ]
+ }
+]
