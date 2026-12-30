@@ -9176,5 +9176,168 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8171136&rettype=xml",
     "kind": "xml",
     "date": "2021"
+  },
+  "radi-0034-extra-premolar-2012": {
+    "title": "Asymptomatic Nonsyndromic Multiple Supernumerary Premolars",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Gupta S, Goswami M. Int J Clin Pediatr Dent. 2012;5(1):84-86.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4093632/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4093632&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "extra-premolars-2016": {
+    "title": "Late-Developing Supernumerary Premolars: Analysis of Different Therapeutic Approaches",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Paduano S, Rongo R, Lucchese A, et al. Case Rep Dent. 2016;2016:2020489.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5059562/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5059562&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "radi-0035-stylohyoid-2026": {
+    "title": "Panoramic Soft Tissue Calcifications as Vascular Risk Markers in Diabetes: A Pilot Case–Control Study in Hungarians",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Lipták L, Lipták K, Hermann P, et al. Int Dent J. 2026;76:109584.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191239/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13191239&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "tmj-incidental-2018": {
+    "title": "Incidental Findings in TMJ Imaging",
+    "org": "Book chapter (PMC)",
+    "citation": "Orhan K. In: Rozylo-Kalinowska I, Orhan K, eds. Imaging of the Temporomandibular Joint. 2018.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7115005/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7115005&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "calcifications-panoramic-2023": {
+    "title": "A retrospective diagnostic study of prevalence of orofacial calcifications using panoramic radiograph: To insinuate the unseen",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Annapoorani S, Thambi JRJ, Christy WW. J Clin Exp Dent. 2023;15:e289.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10155943/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10155943&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "nrc-deterministic": {
+    "title": "Glossary: Deterministic effect",
+    "org": "US Nuclear Regulatory Commission",
+    "url": "https://www.nrc.gov/reading-rm/basic-ref/glossary/deterministic-effect",
+    "kind": "html",
+    "date": "2026"
+  },
+  "nrc-stochastic": {
+    "title": "Glossary: Stochastic effects",
+    "org": "US Nuclear Regulatory Commission",
+    "url": "https://www.nrc.gov/reading-rm/basic-ref/glossary/stochastic-effects",
+    "kind": "html",
+    "date": "2026"
+  },
+  "epa-radiation-health": {
+    "title": "Radiation Health Effects",
+    "org": "US Environmental Protection Agency",
+    "url": "https://www.epa.gov/radiation/radiation-health-effects",
+    "kind": "html",
+    "date": "2026"
+  },
+  "radiation-awareness-2025": {
+    "title": "Evaluation of patients’ knowledge and awareness of the harmful effects of radiation at two dental faculties: a questionnaire-based study",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Öner Talmaç AG, Keser G, Namdar Pekiner F. BMC Oral Health. 2025;25.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12744399/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12744399&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "laser-materials-2008": {
+    "title": "Effect of dental material fluorescence on DIAGNOdent readings",
+    "org": "PubMed (abstract)",
+    "citation": "Hitij T, Fidler A. Acta Odontol Scand. 2008;66(1):13-7.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18320413/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18320413&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "ai-caries-rct-2021": {
+    "title": "Artificial intelligence for caries detection: randomized trial",
+    "org": "PubMed (abstract)",
+    "citation": "Mertens S, Krois J, Cantu AG, et al. J Dent. 2021;115:103849.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34656656/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34656656&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "fda-k210365": {
+    "title": "510(k) K210365: Second Opinion, indications for use",
+    "org": "US Food and Drug Administration",
+    "url": "https://www.accessdata.fda.gov/cdrh_docs/pdf21/K210365.pdf",
+    "kind": "pdf",
+    "date": "2022-03-04"
+  },
+  "ai-fda-review-2026": {
+    "title": "FDA-Approved AI Solutions in Dental Imaging: A Narrative Review of Applications, Evidence, and Outlook",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Shujaat S, Aljadaan H, Alrashid H, et al. Int Dent J. 2026;76(1):109315.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12775797/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12775797&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ludlow-dose-2008": {
+    "title": "Patient risk related to common dental radiographic examinations: the impact of 2007 International Commission on Radiological Protection recommendations regarding dose calculation",
+    "org": "PubMed (abstract)",
+    "citation": "Ludlow JB, Davies-Ludlow LE, White SC. J Am Dent Assoc. 2008;139(9):1237-43.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18762634/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18762634&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "reject-rates-2021": {
+    "title": "Reject Rates of Radiographic Images in Dentomaxillofacial Radiology: A Literature Review",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Yeung AWK, Wong NSM. Int J Environ Res Public Health. 2021;18(15):8076.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8345626/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8345626&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "repeat-analysis-2017": {
+    "title": "Repeat analysis of intraoral digital imaging performed by undergraduate students using a complementary metal oxide semiconductor sensor: An institutional case study",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Yusof MYPM, Rahman NLA, Asri AAA, et al. Imaging Sci Dent. 2017;47(4):233.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5738505/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5738505&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "confounding-2012": {
+    "title": "How to control confounding effects by statistical analysis",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Pourhoseingholi MA, Baghestani AR, Vahedi M. Gastroenterol Hepatol Bed Bench. 2012;5(2):79.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4017459/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4017459&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "imaging-efficacy-1991": {
+    "title": "The efficacy of diagnostic imaging",
+    "org": "PubMed (abstract)",
+    "citation": "Fryback DG, Thornbury JR. Med Decis Making. 1991;11(2):88-94.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1907710/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1907710&retmode=xml",
+    "kind": "xml",
+    "date": "1991"
+  },
+  "cbct-endo-efficacy-2015": {
+    "title": "The Diagnostic Efficacy of Cone-beam Computed Tomography in Endodontics: A Systematic Review and Analysis by a Hierarchical Model of Efficacy",
+    "org": "PubMed (abstract)",
+    "citation": "Rosen E, Taschieri S, Del Fabbro M, Beitlitum I, Tsesis I. J Endod. 2015;41(7):1008-14.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25843753/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25843753&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
   }
 }

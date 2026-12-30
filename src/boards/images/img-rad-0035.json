@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0035",
+  "file": "img-rad-0035.webp",
+  "kind": "radiograph",
+  "label": "Part of a panoramic radiograph, right side",
+  "alt": "Right side of a panoramic image of a jaw with no back teeth and one upper implant. Behind the ramus, a long narrow band with white edges runs down and forward from the base of the skull to near the back edge of the ramus. A soft gray shadow lies just below it.",
+  "shows": "A calcified stylohyoid ligament on the patient's right side. The source colors this band on a second copy of the same image and names it a stylohyoid ligament calcification. The gray shadow below it is the ear lobe (our reading, and the blind reader's). The source also marks a suspected carotid calcification on the left side, which is outside this crop.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13191239/",
+  "figure": "Fig. 2, panel A: the native panoramic image",
+  "title": "Panoramic Soft Tissue Calcifications as Vascular Risk Markers in Diabetes: A Pilot Case–Control Study in Hungarians",
+  "author": "Lipták L, Lipták K, Hermann P, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the right side of panel A, the unmarked copy; converted to grayscale WebP. Not enlarged.",
+  "credit": "Lipták L et al., CC BY 4.0",
+  "sha256": "dd9f5447ed3cc7b2ff149d4b4a9645f2f45b679104347a7a897aa56f8d568cb6",
+  "width": 243,
+  "height": 278
+}
