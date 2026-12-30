@@ -8,6 +8,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 Added nine standalones on records, safety, ergonomics, partner violence and access controls. Retired 0128 in favor of case question 0118
 and revised the privacy notice dates in 0204. [Review and remaining work](bank/reports/QB-13.md).
 
+### 2026-12-30 · Oral pathology, sixth batch (QB-20-06), and QB-20 is done
+
+Twelve new oral pathology questions, 1,856 in all, which takes oral pathology to 166 of the 165 planned: two that need their photo (thick, yellow soles beside loose teeth, a black hairy tongue) and ten in words, from the blood result in myeloma to white cheeks since childhood.
+A thirteenth was dropped because Crohn disease could be defended as a second answer. 16 helpers. Next is QB-23, case B. [Report](bank/reports/QB-20.md#qb-20-06).
+
 ### 2026-12-30 · Oral pathology, fifth batch (QB-20-05)
 
 Eleven new oral pathology questions, 1,844 in all: four that need their image (a Stafne defect, a palate sore after an injection, cancer in lichen planus, a pregnancy gum lump) and seven in words, from a doughy lump under the tongue to weakness that isn't Bell palsy.

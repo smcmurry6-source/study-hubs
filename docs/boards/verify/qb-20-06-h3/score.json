@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-opath-0308",
+  "key": "C",
+  "sure": [
+   54,
+   52
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Severe periodontitis in a young patient plus a skin finding is the classic Papillon-Lefevre pairing, and the leg bruises explained by soccer read like a decoy for periodontal Ehlers-Danlos, though they could be its real clue; no fevers argues against cyclic neutropenia.",
+   "Skin findings plus severe periodontitis with red gums in an otherwise well young teenager is the classic Papillon-Lefevre pairing, and the leg bruises, explained away by soccer, read like a lure toward periodontal Ehlers-Danlos, though they could be a real clue to it."
+  ]
+ },
+ {
+  "id": "b-opath-0313",
+  "key": "D",
+  "sure": [
+   61,
+   58
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The inhaler, metformin and smoking each point to a different distractor (candidiasis, B12 deficiency, cancer), while a symptomless tongue noticed by his wife in a smoker with an otherwise normal mouth suggests hairy or coated tongue, treated by brushing.",
+   "The inhaler points to nystatin, metformin to B12 and smoking to biopsy, so each looks like a planted lure, while a symptomless tongue that only his wife noticed in a smoker fits hairy tongue, treated by brushing."
+  ]
+ }
+]

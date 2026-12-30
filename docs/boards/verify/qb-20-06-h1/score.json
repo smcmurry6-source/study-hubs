@@ -1,0 +1,53 @@
+[
+ {
+  "id": "b-opath-0307",
+  "key": "A",
+  "sure": [
+   62,
+   57
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Persistent firm, non-tender lip swelling that ignores antihistamines is granulomatous cheilitis, so the photo is probably a fissured tongue (Melkersson-Rosenthal, past facial palsy), though cobblestoned mucosa would point to Crohn disease instead.",
+   "Persistent firm, nontender lip swelling unresponsive to allergy pills suggests orofacial granulomatosis, so the photograph decides between a fissured tongue (Melkersson-Rosenthal, facial palsy) and cobblestoned mucosa (Crohn disease); I lean to the fissured tongue."
+  ]
+ },
+ {
+  "id": "b-opath-0308",
+  "key": "C",
+  "sure": [
+   82,
+   77
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "Early loss of baby teeth, then loose permanent incisors and first molars despite good hygiene, plus a lifelong skin finding, suggests palmoplantar keratosis with Papillon-Lefevre syndrome.",
+   "Early loss of baby teeth, then loose permanent teeth with deep pockets despite good hygiene, plus a skin finding present since early childhood, suggests palmoplantar keratoderma with Papillon-Lefevre syndrome."
+  ]
+ },
+ {
+  "id": "b-opath-0313",
+  "key": "D",
+  "sure": [
+   78,
+   87
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "A recent antibiotic, smoking and heavy coffee with a painless tongue change and an otherwise normal mouth suggest hairy tongue, which is treated by brushing and cutting back on the causes.",
+   "A painless tongue change after a recent antibiotic in a smoker who drinks a lot of coffee, with the rest of the mouth normal, points to hairy tongue, treated by brushing and cutting back on smoking."
+  ]
+ }
+]

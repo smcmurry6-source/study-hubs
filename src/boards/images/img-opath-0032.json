@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0032",
+  "file": "img-opath-0032.webp",
+  "kind": "photo",
+  "label": "Clinical photo, tongue",
+  "alt": "A tongue held out, seen from the front. A black, matted, rough coat covers the back of the tongue and runs forward on both sides of the middle. The edges and tip are pink.",
+  "shows": "Black hairy tongue after amoxicillin with clavulanate, which cleared in about three weeks (article's Figure 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11105807/",
+  "figure": "Figure 1: black hairy tongue at first presentation",
+  "title": "A Case Report of a Co-Amoxiclav-Induced Black Hairy Tongue",
+  "author": "Fahdawi A, Aung ZY, Iqbal MS",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped; converted to WebP.",
+  "credit": "Fahdawi A et al., CC BY 4.0",
+  "sha256": "85394f823e918ba5f13a0ae43030b55cf7e1014118c48539c0865d0ca2abdc40",
+  "width": 390,
+  "height": 520
+}
