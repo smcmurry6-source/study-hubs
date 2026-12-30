@@ -3,6 +3,8 @@
 // and nitrous oxide best practices (named in the stem) and the cited reviews; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-10';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/anes-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/anes-second-r3)', round: 3 };
@@ -178,7 +180,7 @@ const items = [
 
   // ---------- c-anes-0003: an older adult's "Novocaine allergy" on nortriptyline ----------
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0137", checked: { on: '2026-12-22', by: 'verify', round: 3 },
+    id: "b-anes-0137", checked: QB03R7,
     case: "c-anes-0003",
     phase: "dx",
     stem: "What most likely caused her symptoms at the 1998 visit?",
@@ -204,45 +206,45 @@ const items = [
     sec: "anes-complications",
     hy: "True amide allergy is exceedingly rare; most reactions are psychogenic or to another cartridge component." },
 
-  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: { on: '2026-12-22', by: 'verify', round: 3 },
-    stem: "After weighing alternatives, the dentist determines that a vasoconstrictor is necessary. The dentist will inject the lowest effective dose slowly and monitor blood pressure and pulse closely. Which pattern of risk for an exaggerated blood pressure response should the dentist consider because of her medication history?",
+  { ...BASE, id: 'b-anes-0111', case: 'c-anes-0003', phase: 'plan', checked: QB03R7,
+    stem: "Compared with a patient who takes no medications, how does her risk of an exaggerated blood pressure response to each vasoconstrictor differ?",
     choices: [
       "Increased for epinephrine, unchanged for levonordefrin",
       "Unchanged for epinephrine, increased for levonordefrin",
       "Increased for epinephrine, increased for levonordefrin",
       "Unchanged for epinephrine, unchanged for levonordefrin"],
     answer: 2,
-    ex: "Nortriptyline is a tricyclic antidepressant that blocks norepinephrine reuptake. It can intensify and prolong the response to injected epinephrine, and switching to levonordefrin does not avoid the risk, because tricyclics enhance its effects too. Although the interaction may be less likely at her low dose, severe, prolonged hypertension is possible with epinephrine. Avoid combining epinephrine with a tricyclic when possible and use the planned precautions if the combination is unavoidable.",
+    ex: "Nortriptyline is a tricyclic antidepressant that blocks norepinephrine reuptake. It can intensify and prolong the response to injected epinephrine, and switching to levonordefrin does not avoid the risk, because tricyclics enhance its effects too. Severe, prolonged hypertension is possible with epinephrine. Avoid the combination when possible. If it can't be avoided, inject the lowest effective dose slowly and monitor blood pressure and pulse.",
     why: [
       "Switching away from epinephrine may seem protective, but tricyclics can also amplify the rise in blood pressure with levonordefrin.",
       "Levonordefrin acts mainly on blood pressure, but epinephrine also carries a warning about severe, prolonged hypertension with tricyclics.",
       "Correct. Nortriptyline can enhance the blood pressure response to either vasoconstrictor.",
-      "Her low nortriptyline dose may make an interaction less likely, but it does not rule out an exaggerated response to either agent."],
+      "Tricyclics can intensify the blood pressure response to both agents, so neither risk is unchanged."],
     cue: "With a tricyclic, levonordefrin is no way around epinephrine. If a vasoconstrictor is needed, inject the lowest effective dose slowly and monitor BP and pulse.",
     refs: ["VC-5", "VC-3"], cc: 'CC19', fk: 'FK8', cog: 3, diff: 2,
     concept: 'tca-vasoconstrictor-choice', sec: 'anes-vasoconstrictors', hy: 'TCAs and SNRIs can amplify vasoconstrictor effects.' },
 
-  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: { on: '2026-12-22', by: 'verify', round: 3 },
-    stem: "Which root of tooth 14 is most likely to keep its pulpal sensation after a posterior superior alveolar block alone?",
-    choices: ["The mesiobuccal root","The distobuccal root","The palatal root","The distobuccal and palatal roots"],
+  { ...BASE, id: 'b-anes-0112', case: 'c-anes-0003', phase: 'tx', checked: QB03R7,
+    stem: "After a posterior superior alveolar block alone, where in tooth 14 is pulpal sensation most likely to remain?",
+    choices: ["In the mesiobuccal root","In the distobuccal root","In the palatal root","In all three of the roots"],
     answer: 0,
     ex: "Tooth 14 is the maxillary left first molar, where a posterior superior alveolar block may spare the pulp in the mesiobuccal root. When the middle superior alveolar nerve is present, a block of that nerve covers this area. The fractured mesiopalatal cusp may draw attention to the palatal root, but the posterior superior alveolar block usually anesthetizes the pulp in that root. Anesthesia of the palatal gingiva is a separate consideration.",
-    why: ["Correct. The PSA block can leave out the first molar's mesiobuccal root, which an MSA block reaches when that nerve is present.","The distobuccal root is within the PSA block's coverage; the root it can leave out is the mesiobuccal.","The fractured cusp is on the palatal side, but the PSA block usually anesthetizes the pulp of this root; palatal gingiva is separate.","The PSA block usually anesthetizes both of these pulps; the one it can miss is in the mesiobuccal root."],
+    why: ["Correct. The PSA block can leave out the first molar's mesiobuccal root, which an MSA block reaches when that nerve is present.","The distobuccal root is within the PSA block's coverage; the root it can leave out is the mesiobuccal.","The fractured cusp is on the palatal side, but the PSA block usually anesthetizes the pulp of this root; palatal gingiva is separate.","The PSA block usually anesthetizes the distobuccal and palatal pulps; the one it can miss is in the mesiobuccal root."],
     cue: 'PSA: the maxillary molars, though it can miss the first molar\'s mesiobuccal root; an MSA block covers that when the nerve is there.',
     refs: ['LA-29', 'LA-30'], cc: 'CC19', fk: 'FK1', cog: 2, diff: 2,
     concept: 'psa-msa-first-molar', sec: 'anes-techniques' },
 
 
   { ...BASE, added: "2026-12-21",
-    id: "b-anes-0138", checked: { on: '2026-12-22', by: 'verify', round: 3 },
+    id: "b-anes-0138", checked: QB03R7,
     case: "c-anes-0003",
     phase: "tx",
-    stem: "The dentist aspirates before injecting for her nerve block and sees no blood, although the needle tip is inside a vessel. Which most plausibly explains this?",
-    choices: ["The vasoconstrictor narrowing the vessel around the tip","Rapid arterial flow sweeping blood past the needle tip","Blood clotting in the needle before it reaches the cartridge","The bevel resting against the wall of the vessel"],
+    stem: "During her nerve block, the needle tip enters a vessel, but aspiration draws no blood. Which setup makes this false-negative result most likely?",
+    choices: ["30-gauge needle, bevel free in the vessel", "25-gauge needle, bevel against the vessel wall", "25-gauge needle, bevel free in the vessel", "30-gauge needle, bevel against the vessel wall"],
     answer: 3,
-    ex: "A clear aspiration does not prove that the tip is outside a vessel. With the bevel against the vessel wall, drawing back can pull the wall over the opening so that no blood enters, and the result is falsely negative. The tempting wrong answer blames the vasoconstrictor, but little or no solution has been deposited when the dentist aspirates.",
-    why: ["Little or no solution has been deposited when the dentist aspirates, so the vasoconstrictor has not acted to keep blood out.","With an open tip inside the stream, drawing back should draw blood in; the known trap is a wall covering the opening.","The recognized reasons for a false negative are a bevel against the wall or a small-gauge needle, not clotting.","Correct. With the bevel against the vessel wall, drawing back can close the opening, so no blood appears although the tip is inside."],
-    cue: "A negative aspiration can miss a vessel: bevel on the wall, or a fine needle.",
+    ex: "A clear aspiration does not prove that the tip is outside a vessel. With the bevel against the vessel wall, drawing back can pull the wall over the opening so that no blood enters, and a thin needle can also fail to draw blood. A 30-gauge needle is thinner than a 25-gauge one, because a higher gauge number means a thinner needle. The most tempting wrong answer has the bevel against the wall but reads 25 gauge as the thinner needle.",
+    why: ["Only one of the two causes is present. The needle is thin, but with the bevel free in the vessel, nothing covers its opening.", "Only one of the two causes is present. The wall can cover the bevel, but 25 gauge is the wider of these two needles.", "Neither cause is present: this is the wider needle, with nothing covering its opening.", "Correct. The vessel wall can cover the opening, and 30 gauge is the thinner needle. Each is a named cause of a false negative."],
+    cue: "A negative aspiration can miss a vessel: bevel on the wall, or a thin needle (a high gauge number).",
     refs: ["LA-37"],
     cc: "CC19",
     fk: "FK1",
@@ -996,41 +998,26 @@ const items = [
  },
  {
    id: 'b-anes-0147',
-   lec: 'anes',
-   type: 'mcq',
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   pbox: {
-     patient: 'Female, 46 years old, 66 kg (145 lb)',
-     cc: '"My lower left back crown feels loose." (2 weeks)',
-     hx: [
-       'Hyperlipidemia; atorvastatin 20 mg daily',
-       'Reports hives and wheezing 5 minutes after lidocaine with epinephrine in 2021 (US clinic)',
-       'Elementary teacher; walks her dog daily'
-     ],
-     findings: [
-       'BP 124/78, pulse 74',
-       'Tooth 19: fractured lingual cusp; normal cold test',
-       'No pain or swelling; elective crown planned'
-     ]
-   },
-   stem: 'What is the best next step before her elective crown preparation?',
-   choices: ["Refer to an allergist for testing before any injection","Inject plain 3% mepivacaine and monitor her closely","Give an oral antihistamine, then inject 2% lidocaine","Record an allergy to all amides and plan general anesthesia"],
+   lec: "anes",
+   type: "mcq",
+   ov: {"inbde":"DoD2018/CG2026"},
+   pbox: {"patient":"Female, 46 years old, 66 kg (145 lb)","cc":"\"A piece of my lower left back tooth chipped off.\" (2 weeks)","hx":["Hyperlipidemia; atorvastatin 20 mg daily","Reports hives and wheezing 5 minutes after lidocaine with epinephrine in 2021 (US clinic)","Elementary teacher; walks her dog daily"],"findings":["BP 124/78, pulse 74","Tooth 19: fractured lingual cusp; normal cold test","No pain or swelling; crown planned"]},
+   stem: "What is the best next step before her crown preparation?",
+   choices: ["Refer her for skin testing, then a challenge if needed","Give a small test dose of plain mepivacaine in the chair","Premedicate with an antihistamine, then use lidocaine","Record a sulfite allergy, and use plain solutions from now on"],
    answer: 0,
    fixed: false,
-   ex: 'True allergy to an amide anesthetic is exceedingly rare, but hives with wheezing soon after an injection cannot be dismissed. Because the crown is elective, she should see an allergist or immunologist, whose testing can rule out allergy before re-exposure. The most tempting wrong answer is plain mepivacaine, which avoids sulfite but assumes the cause without testing.',
-   why: ["Correct. Hives and wheezing make allergy possible, so intradermal testing, and a challenge if needed, should come before elective re-exposure.","Plain mepivacaine avoids sulfite, but the cause of the reaction is untested and the crown is elective.","This re-exposes her to the suspected product before anyone knows what caused the reaction.","True amide allergy is exceedingly rare and testable, so labeling the whole class without testing is premature."],
-   cue: 'Suspected anesthetic allergy and elective care: test first.',
+   ex: "True allergy to an amide anesthetic is exceedingly rare, but hives with wheezing soon after an injection cannot be dismissed. With no pain or swelling, the crown can wait, so she should see an allergist or immunologist, whose testing can rule out allergy before re-exposure. The most tempting wrong answer is a test dose of plain mepivacaine, which avoids sulfite but exposes her to another amide before the cause is known.",
+   why: ["Correct. Hives and wheezing make allergy possible, so an allergist's intradermal testing, and a challenge if needed, should come before she is given it again.","A plain solution avoids sulfite, but this exposes her to another amide before anyone knows the cause. Testing belongs with an allergist who can treat a reaction.","Premedicating doesn't show whether she is allergic, and it gives her the suspected drug again before anyone knows.","Sulfite is one possible cause, but nothing has shown it. Labeling her without testing could leave the real cause in use."],
+   cue: "Suspected anesthetic allergy and elective care: test first.",
    refs: ["LA-65","LA-10"],
-   cc: 'CC27',
-   fk: 'FK8',
+   cc: "CC27",
+   fk: "FK8",
    cog: 3,
    diff: 2,
-   concept: 'allergy-versus-psychogenic-reaction',
-   sec: 'anes-complications',
-   added: '2026-12-26',
-   checked: SECOND2
+   concept: "allergy-versus-psychogenic-reaction",
+   sec: "anes-complications",
+   added: "2026-12-26",
+   checked: QB03R7
  },
  {
    id: 'b-anes-0148',
@@ -1068,49 +1055,6 @@ const items = [
    sec: 'anes-techniques',
    added: '2026-12-26',
    checked: SECOND3
- },
- {
-   id: 'b-anes-0149',
-   lec: 'anes',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 36 years old',
-     cc: '"My lower right back tooth aches with cold." (1 week)',
-     hx: [
-       'Seasonal rhinitis',
-       'Cetirizine 10 mg daily as needed',
-       'No known drug allergies',
-       'Former swimmer'
-     ],
-     findings: [
-       'BP 118/74, pulse 70',
-       'Tooth 30: deep distal caries; brief cold response',
-       'Plan: inferior alveolar block, 2% lidocaine with epinephrine'
-     ]
-   },
-   stem: 'Before the inferior alveolar block, the dentist aspirates through a 27-gauge long needle and sees no blood in the cartridge. Which statement is most accurate?',
-   choices: ["A vessel is still possible; blood can fail to be drawn back","A vessel is ruled out; the cartridge shows no trace of blood","A vessel is ruled out; a long needle aspirates reliably","A vessel is still possible; epinephrine delays the backflow"],
-   answer: 0,
-   fixed: false,
-   ex: 'A negative aspiration does not exclude an intravascular tip; a bevel resting against the vessel wall, for instance, can keep blood from appearing. The most tempting wrong answer is that a clear cartridge rules out a vessel.',
-   why: ["Correct. An aspiration can be falsely negative, for example when the bevel rests against the vessel wall.","Seeing no blood does not rule out an intravascular tip, because false negatives occur.","A negative aspiration is not proof with any needle; the tip can still lie in a vessel.","A vessel is indeed possible, but the reason is wrong: a vasoconstrictor slows absorption into the blood rather than holding blood out of the needle."],
-   cue: 'No blood is not proof: a negative aspiration can be false.',
-   refs: [
-     'LA-37',
-     'VC-9',
-     'LA-20'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC19',
-   fk: 'FK1',
-   cog: 2,
-   diff: 2,
-   concept: 'aspiration-false-negative',
-   sec: 'anes-techniques',
-   added: '2026-12-26',
-   checked: null
  },
  {
    id: 'b-anes-0150',
@@ -1510,70 +1454,49 @@ const items = [
  },
  {
    id: 'b-anes-0158',
-   lec: 'anes',
-   type: 'mcq',
-   fmt: 'except',
-   pbox: {
-     patient: 'Female, 16 years old',
-     cc: `"I'm allergic to numbing shots." (2 years)`,
-     hx: [
-       'Mild asthma; albuterol inhaler rarely',
-       'Wheezing after eating dried apricots',
-       'Chest tightness after an epinephrine-containing dental injection',
-       'Tonsillectomy at age 7'
-     ],
-     findings: [
-       'Weight 55 kg (121 lb); BP 110/70, pulse 74',
-       'Tooth 13: mesio-occlusal caries into dentin; normal cold response'
-     ]
-   },
-   stem: 'Under AAPD guidance, each of the following statements about her reported reaction and her anesthetic options is accurate EXCEPT one. Which is the EXCEPTION?',
-   choices: ["A cartridge preservative can cause reactions that mimic drug allergy","Sulfite-sensitive people can have asthma attacks from some cartridges","Sulfite sensitivity is a different problem from allergy to the drug","Articaine with epinephrine suits a patient with sulfite sensitivity"],
+   lec: "anes",
+   type: "mcq",
+   pbox: {"patient":"Female, 16 years old","cc":"\"Numbing shots make me wheeze.\" (2 years)","hx":["Mild asthma; albuterol inhaler rarely","Has only had dental cartridges with epinephrine; skin tests to lidocaine and articaine were negative","Wheezing after eating dried apricots","Tonsillectomy at age 7"],"findings":["Weight 55 kg (121 lb); BP 110/70, pulse 74","Tooth 13: mesio-occlusal caries into dentin; normal cold response"]},
+   stem: "Which ingredient of the cartridges most likely explains the wheezing?",
+   choices: ["Articaine hydrochloride","Epinephrine","Methylparaben","Sodium metabisulfite"],
    answer: 3,
    fixed: false,
-   ex: 'Dental cartridges with epinephrine contain a bisulfite or metabisulfite antioxidant, which can provoke allergy-like symptoms, including asthma, in sulfite-sensitive people. Articaine with epinephrine carries that antioxidant too, so the AAPD indicates a solution without a vasoconstrictor. The most tempting wrong pick is the statement separating sulfite sensitivity from drug allergy, which is true.',
-   why: ["True: the metabisulfite antioxidant can cause allergic-type reactions that patients may blame on the anesthetic.","True: the bisulfite antioxidant in epinephrine-containing cartridges can set off asthma in sensitive people.","True: reacting to the preservative is not the same as being allergic to the anesthetic molecule itself.","Correct. This is false: cartridges with epinephrine carry a sulfite antioxidant, including those that hold articaine."],
-   cue: 'Sulfite concern: epinephrine cartridges are out; use a plain solution.',
-   refs: [
-     'VC-11',
-     'LA-10'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC19',
-   fk: 'FK8',
+   ex: "Epinephrine and levonordefrin are protected by a sulfite antioxidant, so any cartridge with a vasoconstrictor can bring on asthma in a sulfite-sensitive person, whichever anesthetic drug it holds. Dried fruit is often preserved with sulfites, which fits her history. Plain 3% mepivacaine has no vasoconstrictor and is labeled sulfite free. The most tempting wrong answer is methylparaben, a preservative that has been taken out of US dental cartridges.",
+   why: ["Her skin test to articaine was negative, and a true allergy to an amide anesthetic is exceedingly rare.","Epinephrine relaxes the airways. It can cause a racing heart and tremor, but not wheezing.","Dental cartridges sold in the US no longer contain methylparaben.","Correct. This antioxidant protects the epinephrine, and it can set off asthma in sulfite-sensitive people. Dried apricots are often preserved with sulfites too."],
+   cue: "The sulfite travels with the vasoconstrictor, not with the anesthetic drug. Choose a plain solution.",
+   refs: ["LA-10","LA-65"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC19",
+   fk: "FK8",
    cog: 3,
    diff: 2,
-   concept: 'sulfite-sensitivity-plain-anesthetic',
-   sec: 'anes-vasoconstrictors',
-   added: '2026-12-26',
-   checked: null
+   concept: "sulfite-sensitivity-plain-anesthetic",
+   sec: "anes-vasoconstrictors",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-anes-0159',
-   lec: 'anes',
-   type: 'mcq',
-   pbox: {"patient":"Male, 33 years old","cc":"\"I broke a front tooth and it really hurts.\" (1 hour)","hx":["No medical conditions; takes no medications","No known drug allergies","Snorted cocaine about 2 hours ago","Drinks 2 cups of coffee daily"],"findings":["BP 148/92, pulse 106, respirations 18","Tooth 8: crown fracture with exposed pulp; painful","Probing depths 2-3 mm"]},
-   stem: 'The painful fracture cannot wait, and the dentist avoids epinephrine-containing anesthetic and retraction cord. Which other option may also be contraindicated right after his cocaine use?',
-   choices: ["Nitrous oxide inhalation sedation","Plain 3% mepivacaine injection","Oral ibuprofen for pain control","Oral amoxicillin as antibiotic cover"],
+   lec: "anes",
+   type: "mcq",
+   pbox: {"patient":"Male, 33 years old","cc":"\"I broke a front tooth and it really hurts.\" (1 hour)","hx":["No medical conditions; takes no medications","No known drug allergies","Snorted cocaine about 2 hours ago","Drinks 2 cups of coffee daily"],"findings":["BP 148/92, pulse 106, respirations 18; alert, no chest pain","Tooth 8: crown fracture with exposed pulp; painful","Teeth 29 and 30: small occlusal caries, no symptoms; fillings were booked for today"]},
+   stem: "The dentist decides that the exposed pulp must be treated today. Which plan is best?",
+   choices: ["Treat tooth 8 with 3% plain mepivacaine; do the fillings another day","Treat tooth 8 with 3% plain mepivacaine; do the fillings today too","Treat tooth 8 with lidocaine and epinephrine; do the fillings another day","Treat tooth 8 with lidocaine and epinephrine; do the fillings today too"],
    answer: 0,
    fixed: false,
-   ex: 'Right after cocaine use, epinephrine-containing local anesthetic and retraction cord may be contraindicated, and so may nitrous oxide. Elective care can usually wait until 24 hours after use, but a painful fracture still needs treatment today. The most tempting wrong answer is plain 3% mepivacaine, which contains no vasoconstrictor.',
-   why: ["Correct. Nitrous oxide is listed with epinephrine-containing products as possibly contraindicated right after cocaine use.","Plain mepivacaine has no vasoconstrictor and is not among the items flagged after cocaine use.","Ibuprofen is not among the items flagged after recent cocaine use.","Amoxicillin is not among the items flagged after recent cocaine use."],
-   cue: 'Just used cocaine: no epinephrine, and be wary of nitrous oxide.',
+   ex: "Cocaine already drives up his blood pressure and pulse, and epinephrine could add to that, so the urgent care is done with a solution that has no vasoconstrictor, with his vital signs watched. Care that can wait should wait at least 24 hours after his last use. The most tempting wrong answer adds the fillings because the plain solution adds no vasoconstrictor, but elective care is put off whatever anesthetic is used.",
+   why: ["Correct. A plain solution avoids adding a vasoconstrictor to cocaine's effects, and the symptom-free teeth can wait at least 24 hours after his last use.","The anesthetic choice is right, but fillings on symptom-free teeth are elective and should wait at least 24 hours after his last use.","Putting off the fillings is right, but epinephrine may be contraindicated right after cocaine, which already raises blood pressure and pulse.","Both parts are wrong: epinephrine may be contraindicated right after cocaine use, and the fillings can wait."],
+   cue: "Just used cocaine: urgent care only, no vasoconstrictor. Elective care waits at least 24 hours.",
    refs: ["VC-7","LA-10"],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC19',
-   fk: 'FK8',
-   cog: 2,
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC19",
+   fk: "FK8",
+   cog: 3,
    diff: 2,
-   concept: 'recent-stimulant-use',
-   sec: 'anes-vasoconstrictors',
-   added: '2026-12-26',
-   checked: null
+   concept: "recent-stimulant-use",
+   sec: "anes-vasoconstrictors",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-anes-0160',
@@ -1953,31 +1876,26 @@ const items = [
  },
  {
    id: 'b-anes-0168',
-   lec: 'anes',
-   type: 'mcq',
-   pbox: {"patient":"Female, 52 years old","cc":"\"I want this molar out while sedated.\" (2 months)","hx":["No other conditions; weekly GLP-1 agonist","Nausea and early fullness since a recent dose increase","No known drug allergies","Editor; non-smoker","Elective extraction of tooth 30"],"findings":["BP 126/82, pulse 76; BMI 31","Dry toast 7 hours ago; water 3 hours ago","Planned: adult moderate sedation"]},
-   stem: 'Under the ADA moderate sedation guideline and ASA fasting recommendations, what is the best approach before her sedation?',
-   choices: ["Delay the start and reassess her aspiration risk","Start the sedation as planned with monitoring","Wait 1 more hour, then start the planned sedation","Give an oral antacid, then start the planned sedation"],
+   lec: "anes",
+   type: "mcq",
+   pbox: {"patient":"Female, 52 years old","cc":"\"I want this molar out while sedated.\" (2 months)","hx":["Obesity; weekly semaglutide injection, dose raised last month","Some nausea and early fullness this week","No known drug allergies","Editor; non-smoker"],"findings":["BP 126/82, pulse 76; BMI 31","Dry toast 7 hours ago; water 3 hours ago","Planned: elective extraction of tooth 30, adult moderate sedation"]},
+   stem: "Considering the ADA's fasting guidance for moderate sedation, what should be done about today's sedation, and why?",
+   choices: ["Hold it; her drug can keep food in the stomach longer","Hold it; a light meal such as toast needs a full 8-hour fast","Start it; she has met the fasting times for food and water","Start it; her drug matters only if she injected it today"],
    answer: 0,
    fixed: false,
-   ex: 'She has met the usual ASA minimums of 2 hours for clear liquids and 6 hours for a light meal, but meeting them does not guarantee an empty stomach. A GLP-1 agonist delays gastric emptying, so changes to the usual times should be considered, and her nausea and fullness add to the concern. The most tempting wrong answer is starting as planned because both minimums are met.',
-   why: ["Correct. A GLP-1 agonist delays gastric emptying, so the usual fasting times should be reconsidered and her risk reassessed before sedation.","Meeting the 2-hour and 6-hour minimums does not guarantee an empty stomach, especially with a drug that slows emptying, and monitoring does not remove that risk.","The 8-hour figure applies to fried or fatty food or meat; dry toast is a light meal, and reaching 8 hours would not settle the concern from her drug.","An antacid is not a substitute for reconsidering fasting when a drug delays gastric emptying."],
-   cue: "GLP-1 agonist: meeting 2 h and 6 h is not enough; rethink fasting.",
-   refs: [
-     'LA-80',
-     'LA-48'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC19',
-   fk: 'FK8',
+   ex: "She has met the usual minimums of 2 hours for clear liquids and 6 hours for a light meal, but those apply to healthy patients and don't guarantee an empty stomach. Semaglutide is a GLP-1 agonist, which slows stomach emptying, and her nausea and fullness add to the concern, so her aspiration risk is reassessed before any sedation. The most tempting wrong answer starts because both times are met.",
+   why: ["Correct. A GLP-1 agonist slows stomach emptying, so the usual fasting times may not be enough, and her symptoms add to the concern.","Holding is right, but the reason isn't: a light meal needs 6 hours. Fried or fatty food or meat may need 8 hours or more.","The usual times don't guarantee an empty stomach, and they should be reconsidered with a drug that slows stomach emptying.","The dose is weekly, but a GLP-1 agonist slows stomach emptying, which is why fasting plans should be reconsidered."],
+   cue: "GLP-1 agonist: meeting 2 h and 6 h may not be enough; rethink fasting.",
+   refs: ["LA-80","LA-48"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC19",
+   fk: "FK8",
    cog: 3,
    diff: 2,
-   concept: 'moderate-sedation-fasting-and-preparation',
-   sec: 'anes-nitrous-sedation',
-   added: '2026-12-26',
-   checked: null
+   concept: "moderate-sedation-fasting-and-preparation",
+   sec: "anes-nitrous-sedation",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-anes-0169',
@@ -2091,12 +2009,12 @@ const cases = [
   { id: 'c-anes-0003', units: ['anes'],
     box: { patient: 'Female, 66 years old, 61 kg (134 lb)', cc: '"My upper left back tooth broke on a popcorn kernel." (1 week)',
       hx: ['Hypertension, controlled; nerve pain since shingles; knee osteoarthritis',
-        'Lisinopril 20 mg daily; nortriptyline 25 mg at bedtime; acetaminophen as needed',
+        'Lisinopril 20 mg daily; nortriptyline 75 mg at bedtime; acetaminophen as needed',
         'Says she is allergic to "Novocaine": in 1998, as the needle went in, before any solution was injected, she felt lightheaded, nauseated and sweaty and turned pale; it passed within minutes as she lay back, with no medication; no rash, hives, swelling or wheezing',
         'Retired bookkeeper; never smoked'],
       findings: ['BP 128/78, pulse 76',
         'Tooth 14: mesiopalatal cusp fractured under a large MOD amalgam; brief response to cold; not tender to percussion; crown preparation planned'] },
-    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: { on: '2026-12-22', by: 'verify', round: 3 } },
+    stim: [], items: ["b-anes-0137", "b-anes-0111", "b-anes-0112", "b-anes-0138"], beats: {}, added: ADDED, checked: QB03R7 },
 
 ];
 

@@ -1,0 +1,194 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The findings answer the question. 'Bracket on tooth 11 remains bonded to enamel' rules out both B (attachment on the tooth) and D (gluing the bracket), which are nearly the same idea, and 'Archwire spans teeth 10 through 12' rules out C. A reader who knows nothing about ligation is left with A, and a missing 'tiny rubber piece' suggests a tie anyway.",
+    "suggestion": "Drop the bracket and archwire findings or keep only one, and replace D (a rubber piece obviously doesn't glue metal) with a real misconception about modules, such as 'Moving the tooth by pulling it toward its neighbor' (what an elastic chain does) or 'Cushioning the bracket against biting force'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The question is about what each part of an appliance does, not about development or body structure, so FK1 is a loose fit.",
+    "suggestion": "Consider the foundation area on the physics and chemistry of materials and technologies (FK3)."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key is 'further imaging to localize tooth 11', but the explanation and A's why line say only that possible impaction should be investigated. Neither says what localization adds: a panoramic image can't reliably show whether the canine lies facial or palatal to the lateral root, or whether that root is resorbed. The cited fact also supports 'investigate', not the specific imaging step.",
+    "suggestion": "Add one sentence on why a panoramic image alone isn't enough to localize the tooth, and cite a record that supports localization imaging."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B treats root resorption on tooth 10 although nothing in the findings reports any resorption, so it is easy to discard.",
+    "suggestion": "Replace it with a more tempting error, such as 'Reassure, since tooth H will guide tooth 11 into place'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The chief complaint speaks of 'Her' tooth but doesn't say who is speaking, unlike the other child cases.",
+    "suggestion": "Add '(mother, 5 months)' or similar."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says the surfaces 'align evenly' and the choices offer 'flush', 'mesial step' or 'distal step', so plain English removes A and D. Of the two 'flush' choices, B makes an overreaching claim (establishes skeletal Class I) and C is the only hedged one (Class I or Class II). It can be answered without knowing the terminal plane.",
+    "suggestion": "Test the prognosis among parallel choices, for example: 'Class I molars are assured', 'Class II molars are assured', 'Class III molars are expected', 'Either Class I or Class II molars may follow'. Or describe a mesial or distal step by position so that the label has to be worked out."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line drifts into cephalometric records, which doesn't help a student see why B is wrong.",
+    "suggestion": "End it after 'primary molar occlusion does not establish skeletal class'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The task is to identify an occlusal relationship and what it means; nothing is being prevented.",
+    "suggestion": "Use phase dx instead of prev."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The memory cue leaves out mandibular prognathism, one of the choices and the best-known Class III contributor, and 'forward shift' doesn't say of what.",
+    "suggestion": "Reword: 'Class II: upper jaw forward or lower jaw back. Class III: upper jaw back, lower jaw forward, or a forward mandibular shift.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B, 'Dental malposition', is so general that it could contribute to any malocclusion, so it is quickly dismissed as the exception.",
+    "suggestion": "Make it specific if a supporting fact exists, for example retroclined maxillary incisors."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Common sense picks B. It is the only choice that names 'the swelling', the main finding, and a red, warm, swollen area near the ear with no dental cause plainly calls for a physician. C and D carry wording that marks them as delays: 'before deciding on any referral' and 'recall him in two weeks'.",
+    "suggestion": "Trim the choices to parallel, neutral actions: 'Start a soft diet and jaw exercises', 'Refer for medical evaluation', 'Order TMJ imaging', 'Prescribe an antibiotic'. Or ask which finding makes TMD unlikely, with jaw pain on chewing, a normal temperature and similar findings as the other choices."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key says 'promptly', but the cited record says it is a reason to investigate and not a triage timetable.",
+    "suggestion": "Drop 'promptly' or cite a source for the urgency."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "TMD-13 (splints) is cited, but no choice or explanation mentions a splint.",
+    "suggestion": "Remove TMD-13."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The point is recognizing signs of other disease, which fits general and disease-specific pathology better than FK1.",
+    "suggestion": "Consider FK6."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The false statement can be found by elimination. D restates the finding that tooth 3 is tipped mesially under tooth A, B is shown by the bitewing already used in the case, and C is hedged ('can occur in some'), so it is almost surely true. A is the only comparative claim left, and it is odd that one-sided involvement would be worse.",
+    "suggestion": "Ask directly which feature is associated with persistence, with parallel choices such as bilateral occurrence (key), unilateral occurrence, minimal primary root resorption and slight impaction. If the NOT format stays, take the mesial tipping and the bitewing out of the findings and make the true statements equally firm."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The last sentence of the explanation joins two unrelated points with 'while' and is hard to follow.",
+    "suggestion": "Split it: 'A reverses that risk factor. C is tempting to reject because the molar looks trapped, but some do free themselves.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem asks how to apply the AAO age-seven guidance, but the keyed action (manage or refer now for the shift) rests on AAPD guidance about functional shifts. The AAO record covers only an orthodontic visit by age seven, and only D deals with the age at all, so the question and its key don't match.",
+    "suggestion": "Ask 'What is the most appropriate next step?' and leave the AAO target to the explanation, or keep the AAO stem and make every choice a reading of the target (a latest screening age, a minimum age, a treatment deadline, and so on)."
+   },
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The father asking 'whether care must wait until age seven' signals that the answer is no, which removes D. A then repeats the 'shift' from the findings and is broad enough ('manage or refer') to cover any reasonable care, so it wins on common sense.",
+    "suggestion": "Delete the father's question and make A as specific as the others, for example 'Refer him now for evaluation of the functional shift'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "In B, 'primary-tooth shifts' reads as teeth drifting, not as a mandibular shift on closure.",
+    "suggestion": "Use 'Reassure, since shifts in the primary dentition tend to self-correct' or name the mandibular shift."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A colleague at a case discussion of fixed braces can't 'see' direct lamina dura removal at a compressed ligament site; that is a microscopic finding.",
+    "suggestion": "Say 'viewing a histologic section from a compressed periodontal ligament site, a colleague notes direct removal of lamina dura'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Purely' in the stem hints that the conclusion is inaccurate, and C ('mainly by undermining from the start') conflicts with the direct removal already described. The student still needs to know the two mechanisms to choose D.",
+    "suggestion": "Change 'produce purely frontal resorption' to 'move teeth by frontal resorption', and reword C to 'Inaccurate, because direct removal follows undermining rather than vessel patency' or a similar mechanism error."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "At age 7 an anterior open bite can simply be incisors that are still erupting, and the case doesn't say how far they have erupted. No choice offers this, so the key stands.",
+    "suggestion": "Add 'permanent central incisors fully erupted' to the findings."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue 'duration beats brief force' is muddled; the cited point is that how long a force lasts matters more than how strong it is.",
+    "suggestion": "Reword: 'Open bite and posterior crossbite can outlast the habit; how long a force lasts matters more than how strong it is.'"
+   }
+  ]
+ }
+]

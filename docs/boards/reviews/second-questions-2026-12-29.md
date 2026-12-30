@@ -12,6 +12,9 @@ answer-length edits) and `-r3`, `-r3b` (after the second fixes). Pull request #7
 | Did not pass, still drafts (`checked: null`) | 32 |
 | Removed (`b-ortho-0162`: its records support only one study's observations) | 1 |
 
+*December 30, 2026:* [QB-03](../bank/reports/QB-03.md) published the 39 and 31 of the 32, and dropped `b-anes-0149`. The lists below are
+as they stood on December 29.
+
 The first check passed 219 of 547, asked for fixes on 324 and rejected 4.
 
 ## By unit

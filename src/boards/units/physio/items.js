@@ -1,6 +1,8 @@
 // Physiology, biochemistry, nutrition and genetics (U2).
 const BASE = { lec: 'physio', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/physio-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/physio-second-r2)', round: 2 };
 
@@ -757,44 +759,25 @@ const items = [
  },
  {
    id: 'b-physio-0139',
-   lec: 'physio',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 34 years old',
-     cc: '"My jaw aches after chewing tough bread." (3 weeks)',
-     hx: [
-       'Volunteered in a skeletal muscle lab study',
-       'No medications; nonsmoker'
-     ],
-     findings: [
-       'Isolated mitochondria have intact inner membranes (no proton leak)',
-       'Abundant NADH and FADH2 supplied; oxygen removed from the chamber'
-     ]
-   },
-   stem: 'Which describes mitochondrial electron flow and ATP synthase activity several minutes after oxygen is removed?',
+   lec: "physio",
+   type: "mcq",
+   stem: "Isolated mitochondria with intact inner membranes are given pyruvate, malate, ADP and phosphate, and then all of the oxygen is removed. Several minutes later, which statement best describes electron transport and ATP synthase in them?",
    choices: ["Electron flow stops, and ATP synthase stops making ATP","Electron flow stops, but ATP synthase keeps making ATP","Electron flow continues, but ATP synthase stops making ATP","Electron flow continues, and ATP synthase keeps making ATP"],
    answer: 0,
    fixed: false,
-   ex: 'Oxygen is the final electron acceptor of the transport chain. Without it, electron flow stops, so protons are no longer pumped across the inner membrane and ATP synthase loses the gradient that drives it. The tempting wrong answer keeps ATP synthase working because NADH and FADH2 remain abundant, overlooking that electrons cannot move without oxygen.',
-   why: ["Correct. Without oxygen as the final acceptor, electron flow stops, proton pumping ends, and ATP synthase loses its driving force.","ATP synthase depends on protons flowing down a gradient built by electron transfer, which has stopped.","Oxygen is the final electron acceptor, so the chain cannot keep passing electrons without it.","Supplying NADH and FADH2 is not enough, because the chain still needs oxygen at its end."],
-   cue: 'No O2 -> ETC stops -> no H+ pumping -> no gradient -> ATP synthase stops.',
-   refs: [
-     'ATP-8',
-     'ATP-9',
-     'ATP-10'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC5',
-   fk: 'FK1',
+   ex: "Oxygen is the final electron acceptor of the transport chain. Without it, electron flow stops, so protons are no longer pumped across the inner membrane and ATP synthase loses the gradient that drives it. The tempting wrong answer keeps ATP synthase working because ADP and phosphate are still there, overlooking that it runs on the proton gradient.",
+   why: ["Correct. Without oxygen as the final acceptor, electron flow stops, proton pumping ends, and ATP synthase loses its driving force.","ATP synthase depends on protons flowing down a gradient built by electron transfer, which has stopped.","Oxygen is the final electron acceptor, so the chain cannot keep passing electrons without it.","Supplying fuel is not enough, because the chain still needs oxygen at its end to keep electrons moving."],
+   cue: "No oxygen: electron transport stops, proton pumping stops, the gradient fades and ATP synthase stops.",
+   refs: ["ATP-8","ATP-9","ATP-10"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC5",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'oxidative-phosphorylation',
-   sec: 'physio-energy',
-   phase: 'dx',
-   added: '2026-12-26',
-   checked: null
+   concept: "oxidative-phosphorylation",
+   sec: "physio-energy",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-physio-0140',
@@ -1023,32 +1006,25 @@ const items = [
  },
  {
    id: 'b-physio-0145',
-   lec: 'physio',
-   type: 'mcq',
-   pbox: {"patient":"Female, 51 years old","cc":"\"My wisdom tooth hurts.\" (3 days)","hx":["Scheduled for outpatient extraction","Drug under study is completely absorbed in the small intestine"],"findings":["The liver removes about 90% of the drug under study on its first pass","Tooth 32: partly erupted, with tender overlying gingiva"]},
-   stem: 'How does the bioavailability of an oral dose of this drug compare with that of an intravenous (IV) dose?',
-   choices: ["Oral is about 10%; IV is 100%","Oral is 100%; IV is 100%","Oral is about 90%; IV is 100%","Oral is about 10%; IV is about 10%"],
+   lec: "physio",
+   type: "mcq",
+   stem: "A drug taken by mouth is completely absorbed from the small intestine, yet its bioavailability is only about 10%. Given intravenously (IV), the same drug is 100% bioavailable. What best explains the difference?",
+   choices: ["The liver metabolizes most of it before it reaches systemic blood","The kidneys excrete most of it before it reaches the tissues","Plasma proteins bind most of it before it reaches its receptors","The intestine absorbs most of it too slowly to be effective"],
    answer: 0,
    fixed: false,
-   ex: 'Bioavailability is the unaltered fraction of drug that reaches the systemic circulation, so an IV dose is immediately 100%. An oral dose absorbed from the small intestine travels by portal blood to the liver, which here removes about 90% before it reaches systemic blood. The tempting wrong answer gives both routes 100% because absorption is complete.',
-   why: ["Correct. IV drug is 100% bioavailable, and with about 90% removed on the first pass, only about 10% of the oral dose reaches systemic blood.","Complete absorption does not guarantee bioavailability; the liver can metabolize an absorbed drug before it reaches systemic blood.","About 90% is the share the liver removes on the first pass, not the share that gets through.","IV drug enters systemic blood directly, so it counts as 100% bioavailable even if the liver metabolizes it later."],
-   cue: 'IV = 100% bioavailable (skips first pass). Complete oral absorption can still give low bioavailability.',
-   refs: [
-     'PK-4',
-     'RCL-8'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC8',
-   fk: 'FK1',
+   ex: "Bioavailability is the fraction of a dose that reaches the systemic circulation unaltered. A drug absorbed from the small intestine travels by portal blood to the liver, which here removes about 90% of it on the first pass. An IV dose enters systemic blood directly, so it is 100% bioavailable. The most tempting wrong answer is slow absorption, but slow absorption only delays the peak. It doesn't lose drug that is completely absorbed.",
+   why: ["Correct. Blood from the intestine goes to the liver first, where most of this drug is metabolized before it reaches the systemic circulation. An IV dose skips that first pass.","The kidneys act on drug that has already reached systemic blood, whether it was given by mouth or IV.","Protein binding happens in systemic blood after either route, so it can't explain a difference between them.","Slow absorption delays the peak. This drug is still completely absorbed, so slowness doesn't explain the missing 90%."],
+   cue: "IV = 100% bioavailable (skips first pass). Complete oral absorption can still give low bioavailability.",
+   refs: ["PK-4","RCL-8"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC8",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'first-pass',
-   sec: 'physio-handling',
-   phase: 'plan',
-   added: '2026-12-26',
-   checked: null
+   concept: "first-pass",
+   sec: "physio-handling",
+   added: "2026-12-26",
+   checked: QB03R7
  },
  {
    id: 'b-physio-0146',

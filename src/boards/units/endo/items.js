@@ -3,6 +3,7 @@
 // guidance (2017) and the ADA's antibiotic (2019) and analgesic guidelines; every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-09';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/endo-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/endo-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/endo-second-r3)', round: 3 };
@@ -1281,49 +1282,28 @@ const items = [
  },
  {
    id: 'b-endo-0179',
-   lec: 'endo',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 38 years old',
-     cc: '"My upper gum swelled and hurts to bite." (2 days)',
-     hx: [
-       'Healthy; no medications or drug allergies',
-       'Mail carrier; never smoked'
-     ],
-     findings: [
-       'BP 120/76, pulse 72; temperature 36.9 °C (98.4 °F)',
-       'Localized fluctuant swelling over tooth 14; no lymphadenopathy',
-       'Tooth 14: restorable, cold-negative, percussion-tender; MB apical radiolucency'
-     ]
-   },
-   stem: 'He asks for pills instead of having tooth 14 treated. Under ADA guidance, which reason best explains why local treatment comes first?',
+   lec: "endo",
+   type: "mcq",
+   pbox: {"patient":"Male, 38 years old","cc":"\"My upper gum swelled and hurts to bite.\" (2 days)","hx":["Healthy; no medications or drug allergies","Mail carrier; never smoked"],"findings":["BP 120/76, pulse 72; temperature 36.9 °C (98.4 °F)","Localized fluctuant swelling over tooth 14; no lymphadenopathy","Tooth 14: restorable, cold-negative, percussion-tender; radiolucency at the mesiobuccal root apex"]},
+   stem: "He asks for antibiotic pills instead of having tooth 14 treated. Which reason best explains why local treatment comes first?",
    choices: ["The necrotic pulp lacks a blood supply to carry oral drugs into the canal","Bacteria causing apical abscesses are usually resistant to oral amoxicillin","Oral drugs would clear the canal infection but leave the pus in place","Oral drugs take several days to reach useful levels in the jawbone"],
    answer: 0,
    fixed: false,
-   ex: 'A necrotic pulp has no blood supply, so oral antibiotics reach only the surrounding tissues and not the canal. Source control by debridement and drainage comes first, and adjunctive antibiotics are not effective for a localized abscess once adequate local care is done. The tempting wrong answer is that the bacteria resist amoxicillin, yet amoxicillin is first-line when antibiotics are indicated.',
-   why: ["Correct. A necrotic canal has no circulation, so an oral drug cannot get inside; debridement and drainage remove the source.","Amoxicillin is a first-line choice when antibiotics are indicated for apical abscess, so resistance is not the reason.","An oral drug cannot reach the bloodless canal, so it cannot clear the infection there.","Waiting for drug levels is not the issue; the drug still has no route into the necrotic canal."],
-   cue: 'No blood in a necrotic canal = no oral drug inside it; drain and debride the source first.',
-   refs: [
-     'EN-20',
-     'EN-59',
-     'AB-3',
-     'ODI-3'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC17',
-   cc2: [
-     'CC20'
-   ],
-   fk: 'FK7',
+   ex: "A necrotic pulp has no blood supply, so oral antibiotics reach only the surrounding tissues and not the canal. Source control by debridement and drainage comes first, and adjunctive antibiotics are not effective for a localized abscess once adequate local care is done. The tempting wrong answer is that the bacteria resist amoxicillin, but no oral drug, however well it kills them, gets into the canal.",
+   why: ["Correct. A necrotic canal has no circulation, so an oral drug cannot get inside; debridement and drainage remove the source.","Resistance is not the reason, since amoxicillin is a usual first choice when an antibiotic is needed. Even a drug that kills these bacteria cannot reach them inside a canal with no blood supply.","An oral drug cannot reach the bloodless canal, so it cannot clear the infection there.","Useful levels come within hours, not days. The problem is that the drug has no route into the necrotic canal."],
+   cue: "No blood in a necrotic canal = no oral drug inside it; drain and debride the source first.",
+   refs: ["EN-20","EN-59","ODI-3"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC17",
+   cc2: ["CC20"],
+   fk: "FK7",
    cog: 2,
    diff: 2,
-   concept: 'abscess-drainage-first',
-   sec: 'endo-emergency',
-   phase: 'tx',
-   added: '2026-12-26',
-   checked: null
+   concept: "abscess-drainage-first",
+   sec: "endo-emergency",
+   phase: "tx",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-endo-0180',

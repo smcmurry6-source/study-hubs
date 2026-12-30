@@ -1,0 +1,23 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Warm, red, swollen preauricular skin for 3 weeks can be infectious (parotid, joint or skin), yet neither key A nor the explanation says how soon he should be seen. The key is still the best of the four.","suggestion":"Add 'promptly' in the explanation (for example 'refer him promptly for medical evaluation'), without naming a set number of days."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem already describes frontal resorption and then asks 'what else', so option A (frontal resorption with flow kept) can be dropped from the wording alone. B, C and D still need the mechanism.","suggestion":"Optional: ask 'Which additional process is commonly found...' and accept A as the 'one route only' error, or leave as is."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The stem asks about change 'over the years', but key B covers only the period to the permanent dentition; the later adult increase appears only in the explanation. B stays the only accurate option because C and D misstate the adult course.","suggestion":"Narrow the stem to 'as his permanent teeth come in and afterward', or otherwise name the period."},
+ {"check":"giveaway","severity":"low","detail":"Option C's 'stays that way for life' is an absolute that test-wise students will reject without knowing the content.","suggestion":"Soften to 'and then it usually stays stable in adult life'."}]},
+{"id":"R04","verdict":"pass","issues":[]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says that erupted lower molars (option C) 'only shows that tooth 3 is late'. Lower first molars often erupt somewhat before the uppers, so at age 6 this does not by itself show that tooth 3 is late. The why line for C puts it correctly.","suggestion":"Change to 'which can be normal and says nothing about whether tooth 3 will free itself'."}]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The chief complaint ('His chin slides to the right when biting') nearly names the shift, which makes A and D easier to discard. The timing choice between B and C is still tested.","suggestion":"Use a less diagnostic complaint, such as 'His bite looks crooked.'"},
+ {"check":"ambiguity","severity":"low","detail":"'Midline shifts rightward' does not say which midline.","suggestion":"Write 'Lower dental midline shifts rightward from initial contact into habitual occlusion'."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says Class III 'needs the lower molars ahead of the upper ones', while the why line for A says 'well ahead'. The lower first molar is also slightly ahead in Class I, so the explanation's wording does not separate Class III from Class I.","suggestion":"Use 'well ahead of the upper ones' in the explanation too."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"OSC-8 supports suspecting and investigating impaction and the caution about overlap, but no printed quote says that further imaging is used to localize the canine or check the root of tooth 10. The teaching is standard and correct; only the direct support is missing.","suggestion":"Add a fact record on localizing an impacted canine (tube-shift periapical radiographs or limited CBCT) and name those methods in the explanation."},
+ {"check":"distractor","severity":"low","detail":"Option A (treat tooth 10 for root damage) is weak because the box reports no damage to tooth 10.","suggestion":"Optional: replace with a more tempting action, such as reassuring the parent that the tooth is only late."}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option D asks about pain at the temple and key B asks about pain in the head, so they overlap slightly. D still fails because the box already records that the pain does not spread.","suggestion":"Change D to 'Does the ache ever travel to your ear or neck?'"}]}
+]

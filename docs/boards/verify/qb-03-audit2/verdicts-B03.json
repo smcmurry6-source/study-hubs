@@ -1,0 +1,33 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Choice B's why line ('etching is a bonding step, not a way to clean off cement') is reasonable, but IND-16 says nothing about etching; it supports only cleaning the preparation thoroughly before bonding.","suggestion":"Lean on the supported part: 'The cement has to be cleaned off thoroughly before any bonding step, and etching is one of those steps.'"},
+ {"check":"style","severity":"low","detail":"The chief complaint 'I'm back to get my permanent molar crown bonded' does not sound like a patient, and 'permanent molar crown' can be misread as a crown for a permanent molar.","suggestion":"Use 'I'm here to get my final crown.'"}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The case starts with a red-and-white plaque in a smoker that was treated with an antifungal for weeks before any biopsy. OBR-2 says red-and-white lesions are suspicious from the start and are biopsied or referred when recognized. The explanation passes over this, so a student could conclude that an antifungal trial routinely comes before biopsy of such a lesion.","suggestion":"Add one sentence: 'A red-and-white plaque is suspicious from the start, so biopsy was already justified at the first visit; the antifungal result does not remove that need.'"},
+ {"check":"style","severity":"low","detail":"Choice D ('Stop smoking and reassess in 6 months') is worded as an order to the patient, while A, B and C are actions by the dentist.","suggestion":"Use 'Advise quitting smoking; recheck in 6 months'."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation says 'That is why the ridge is planned for at the time of extraction when an implant will follow.' The stem never mentions an implant, and EXO-12 does not support this sentence.","suggestion":"Replace it with a line tied to the stem, such as 'This expected loss is the reason to consider grafting the socket at extraction', or delete it."},
+ {"check":"copy","severity":"low","detail":"The question line 'which best describes the most ridge width that may be lost, and where?' is awkward and takes a second reading.","suggestion":"Use 'If the socket were left ungrafted, up to how much of the ridge width could be lost, and which side would lose more?' and shorten the choices to 'About half; more on the facial side', and so on."}
+]},
+{"id":"R04","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"The stem rules out every wrong choice, so the key can be reached by elimination with only the meaning of the words. Two incisional biopsies that gave no diagnosis rule out C, and the word 'Third' stresses the repetition. Brush cytology (A) is plainly a weaker sample than the biopsies that already failed. 'Won't go away' for 5 months with no diagnosis rules out D. Excision is the only untried way to get tissue, and the student never has to use the point being taught: whole-lesion removal is acceptable here because the lesion is small and not suspicious.","suggestion":"Make the choices test that judgment. Replace A with 'Wide excision with a cancer-type margin' (wrong because nothing suggests malignancy), and reword C as 'Deeper incisional biopsy of the lesion'. Keep B as 'Conservative excision of the whole lesion', and rewrite the why lines to match."},
+ {"check":"style","severity":"low","detail":"A 9 mm soft, movable lump is better called a nodule than a papule; oral pathology texts commonly keep 'papule' for smaller raised lesions.","suggestion":"Change 'pale papule' to 'pale nodule'."},
+ {"check":"style","severity":"low","detail":"'Diabetes on metformin' does not give the type, and 'mmHg' is spelled 'mm Hg' in the other cases in this batch.","suggestion":"Write 'Type 2 diabetes; metformin 500 mg twice daily' and 'BP 126/78 mm Hg; pulse 72/min'."}
+]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"'Its lateral border raised the risk (RR 2.09)', in the explanation and in choice C's why line, gives a relative risk without saying what it is compared with.","suggestion":"State it in words, such as 'lesions on its lateral border had about twice the risk (RR 2.09) of the comparison group', after confirming the comparison group in the source."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"The stem names the approach ('selective caries removal in a moderately deep lesion'). That goes most of the way to ruling out B, which is nonselective, and C, which is a different technique for deep lesions. Choice D's 'both tacky walls' also hints that something is wrong with it. The student still has to know the marginal endpoint to choose A over D.","suggestion":"Ask 'According to current consensus guidance, what is the best next step?' and reword D as 'Restore the tooth now without further excavation'."},
+ {"check":"rationale","severity":"low","detail":"Choice B's why line says going to hard dentin on the pulpal wall 'raises the risk of pulp exposure' with no qualifier. RST-8 ties that risk to deep cavities, and this lesion is moderately deep.","suggestion":"Use 'now regarded as overtreatment; the deeper the cavity, the more it risks exposing the pulp.'"},
+ {"check":"tags","severity":"low","detail":"FK3 (physics and chemistry of materials and technologies) is a loose fit: the item tests how carious dentin is judged and where excavation stops, not a material.","suggestion":"Consider FK6 (pathology) if the hub's tagging rules allow it."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Choice B's why line says a lateral antrostomy is also used to 'clear sinus disease'. OAC-6 supports it only for retrieving a displaced root or tooth.","suggestion":"Limit the line to 'gives access to retrieve a displaced root or tooth; none is present here', or cite a record for the sinus-disease use."},
+ {"check":"rationale","severity":"low","detail":"Choice C's why line uses 'under about 2 mm' and the explanation uses 'about 3 to 5 mm' without saying they are different thresholds, so a student may read them as conflicting.","suggestion":"Say it once in the explanation: 'Openings under about 2 mm usually heal by themselves; sources call for surgical closure somewhere above 3 to 5 mm.'"},
+ {"check":"copy","severity":"low","detail":"'Panoramic radiograph: no sinus root fragment' is clipped and unclear.","suggestion":"Use 'Panoramic radiograph: no root fragment in the sinus'."}
+]}
+]

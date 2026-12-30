@@ -6,6 +6,7 @@
 // round and four after a second (docs/boards/verify/pubh-r2, pubh-r3).
 const ADDED = '2026-12-11';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pubh-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pubh-second-r3)', round: 3 };
@@ -2202,31 +2203,26 @@ const items = [
  },
  {
    id: 'b-pubh-0198',
-   lec: 'pubh',
-   type: 'mcq',
-   fmt: 'not',
-   stem: "Two diagnostic assays for periodontitis each have an area under the receiver operating characteristic (ROC) curve of 0.84. In Nahm's account of ROC curves, which statement is NOT supported by that finding?",
-   choices: ["Both assays discriminate better than chance would","Both assays have the same sensitivity at a given cutoff","Both assays have equal global discrimination across cutoffs","Both assays fall short of perfect discrimination"],
+   lec: "pubh",
+   type: "mcq",
+   stem: "Two diagnostic assays for periodontitis each have an area under the receiver operating characteristic (ROC) curve of 0.84. Which conclusion is best supported?",
+   choices: ["Their sensitivity is the same at the cutoffs their makers chose","Their overall power to tell diseased from healthy is the same","Their positive predictive value is the same in any one clinic","They each classify about 84% of patients correctly"],
    answer: 1,
    fixed: false,
-   ex: "AUC summarizes discrimination across all cutoffs, so equal AUCs do not mean equal sensitivity or specificity at any one cutoff; one assay may be more sensitive and the other more specific. An AUC of 0.84 is above the 0.5 of chance and below the 1.0 of a perfect test. The most tempting wrong pick is equal global discrimination, which is exactly what equal AUCs do show.",
-   why: ["Supported: an AUC of 0.5 marks no discrimination, so 0.84 indicates performance above chance.","Correct. This is not supported: AUC says nothing about sensitivity at a particular cutoff, and tests with similar AUCs can differ.","Supported: the AUC is a global measure of discriminating power, and both assays have the same value.","Supported: a perfect test has an AUC of 1.0, which 0.84 does not reach."],
-   cue: 'Same AUC = same global score, NOT same sensitivity and specificity at a cutoff.',
-   refs: [
-     'SCR-10',
-     'SCR-9'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC43',
-   fk: 'FK10',
+   ex: "AUC summarizes discrimination across all cutoffs, from 0.5 for chance to 1.0 for a perfect test, so equal AUCs mean equal overall discriminating power. They don't mean equal sensitivity or specificity at any one cutoff: one assay may be more sensitive and the other more specific. The most tempting wrong answer reads 0.84 as 84% of patients classified correctly.",
+   why: ["AUC says nothing about sensitivity at a particular cutoff, and tests with similar AUCs can differ there.","Correct. The AUC is a global measure of discriminating power across all cutoffs, and both assays have the same value.","A predictive value depends on sensitivity and specificity at one cutoff, as well as on how common the disease is. Equal AUCs don't fix those.","The AUC isn't a percentage of correct results. That share depends on the cutoff and on how many patients have the disease."],
+   cue: "Same AUC = same overall score, not the same sensitivity, specificity or percent correct at a cutoff.",
+   refs: ["SCR-10","SCR-9"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC43",
+   fk: "FK10",
    cog: 2,
    diff: 2,
-   concept: 'cutoff-and-roc',
-   sec: 'pubh-tests',
-   added: '2026-12-27',
-   checked: null
+   concept: "cutoff-and-roc",
+   sec: "pubh-tests",
+   added: "2026-12-27",
+   checked: QB03R6,
+   unnamed: {"SCR-10":"The item rests on the definition of AUC (0.5 chance, 1.0 perfect, a global measure), which both sources share; the author's grade labels aren't used."}
  },
  {
    id: 'b-pubh-0199',

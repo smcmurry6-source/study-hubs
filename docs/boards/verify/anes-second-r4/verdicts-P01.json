@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "Why line A says the articaine label 'rules it out for people with sulfite hypersensitivity'. That is true of the current label, but the quotes printed under LA-10 only show the general sulfite warning text from section 4, not the contraindication sentence itself.", "suggestion": "Add the label's contraindication sentence (hypersensitivity to products containing sulfites) as a quote on LA-10."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the most tempting wrong answer adds the fillings 'because the anesthetic is safe'. This describes the student's reasoning, but it can be read as the site calling an anesthetic safe two hours after cocaine use; the facts support only that plain mepivacaine has no vasoconstrictor.", "suggestion": "Change to 'because the plain anesthetic adds no vasoconstrictor'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The stem credits the decision to the ADA guideline, but the quoted text only says modifications to the fasting times 'should be considered' with GLP-1 agonists; it does not say to hold sedation. Holding is a sound inference for an elective case with active nausea and early fullness, and D is still the single best answer because B and C ignore the drug and symptoms and A misstates the light-meal time.", "suggestion": "Reword the stem, e.g. 'Considering the ADA's fasting guidance for moderate sedation, which decision about today's sedation is best, and why?'"},
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says meeting 2 h and 6 h 'is not enough', as an absolute. Why line D and the cited fact say the usual times may not be enough and that changes should be considered.", "suggestion": "Change the cue to 'GLP-1 agonist: meeting 2 h and 6 h may not be enough; rethink fasting.'"}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "B, C and D all open with 'Hold the needle there and inject', so A is the odd one out in wording and in action: it is the only option that moves the needle, and the only one that does not go straight to injecting where blood was just seen. A student can pick A from the pattern or common sense. No option tests the other half of the rule, that aspiration must be repeated after the needle is moved.", "suggestion": "Balance the options two and two. Keep A. Replace B with 'Reposition the needle and inject slowly without aspirating again' (why: the new position could also be in a vessel, so aspiration has to be clear before any solution is given). Keep C and D. LA-37 already supports this."}
+  ]}
+]

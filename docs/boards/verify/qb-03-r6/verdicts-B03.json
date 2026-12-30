@@ -1,0 +1,21 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option C's 'until tooth 28 is in place' is looser than the cited end point ('erupted into the correct position'), and it is the only thing separating C from B's 'cleared the bone'.","suggestion":"Change C to 'Adjust or remake it, and keep it working until tooth 28 has erupted into position'; watch that C does not become clearly the longest option."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box says 'Orthodontic records confirm narrow maxilla', yet the stem has the dentist only now recommending an orthodontic assessment, so the sequence of care is slightly inconsistent.","suggestion":"Change the finding to 'Exam and study casts show a narrow maxilla; growth remaining', or change the stem to 'When discussing palatal expansion with the parent, ...'."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The why for C says stepwise removal leaves soft dentin under a temporary restoration in a deep lesion. The deep-lesion soft-dentin point is the part of RST-7 marked partial, and no printed quote describes the temporary restoration. The statement itself is clinically correct and the key does not depend on it.","suggestion":"Add a fact that defines stepwise removal to this item's citations."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"All four options open with the same words, 'Take records and', which adds reading without separating the choices.","suggestion":"Move it to the stem ('After records are taken, which plan is most appropriate under AAPD guidance?') and shorten the options to 'Regain space first', 'Place a passive space maintainer', 'Recheck in twelve months' and 'Expose with traction now'."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box does not say which antifungal was used, for how long, or whether it was taken as directed. A student could defend D by arguing that the first course was too short for hyperplastic candidiasis. Biopsy is still the best answer for a persistent, initially red-and-white plaque.","suggestion":"Change the finding to 'Now, 3 weeks after a full 2-week antifungal course taken as directed: a uniform white plaque remains'."}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option A's 'at 9 months' has no reference point: it could mean 9 months after the extraction or 9 months from today.","suggestion":"Write 'Hold the space and expose tooth 8 in 3 months', which is the same date counted from this visit."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation and the why for B say only that arch length 'can' be checked now, which matches the source but does not say why B is the worse plan. The why for B also mentions waiting for the premolars, which option B never says.","suggestion":"Tie it to this patient: 'Crowding is the parent's concern and the incisors are in, so arch length is assessed at this visit'. Change B to '...but leave arch length until the premolars erupt'."},
+ {"check":"tags","severity":"low","detail":"Phase 'prev' is a poor fit: the item tests examination and space assessment, not prevention.","suggestion":"Use the exam or assessment phase tag if the scheme has one, otherwise '-'."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why lines for B, C and D only repeat the classification and give no reason for it.","suggestion":"Say what each is anchored to, e.g. C: 'One banded tooth carries a loop across the space on the same side, so it is unilateral'."}]},
+{"id":"R10","verdict":"pass","issues":[]}
+]

@@ -18,6 +18,8 @@ Use the current INBDE-only formats and Crown Harbor rules where old briefs refer
    full quote check for Part A. Trace a correction to every affected note, item and draft. Document blocked sources.
    Keep unsupported items out of the build. Write original questions. Never copy prep material, recalled exam items or coursework.
 4. Use one best answer, 3–5 choices, a reason for every choice, a short cue and fact IDs.
+   Don't put a paper's authors in a stem: students can't know them. When a cited fact has `stem_names` and every source gives
+   the same answer, say why in the item's `unnamed` ([fact records](../../../src/boards/facts/README.md)).
    Use EXCEPT, NOT or LEAST for negatives. Check each unit after changes for at most 20% level 1 and at least
    20% level 3. Inspect near duplicates, answer giveaways and implausible distractors. Keep new items and cases
    `checked: null` until the independent checks pass.
@@ -58,6 +60,9 @@ one more read after it passes and before it is published:
 - Ask first: **could a student answer this without knowing the material?** That was the most common flaw.
 - Fix every finding or record why not. A changed question gets two fresh passes again.
 - If more than one question in ten has a medium or high finding, or any key is wrong, audit the whole batch again after the fixes.
+- **When to stop** (suggested by [QB-03](reports/QB-03.md), until QB-07 measures it): four audits there kept finding new "guessable"
+  questions. Audit the batch, fix, then audit the changed questions once more. After that go on only for a finding about the key, a source
+  or a second defensible answer. Fix the rest, give them their two fresh passes and list them in the report.
 - Record findings per ten questions in the batch report. QB-28 reads the trend.
 
 ## Images and cases

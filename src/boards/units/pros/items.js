@@ -3,6 +3,8 @@
 // (docs/boards/verify/pros-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-15';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/pros-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/pros-second-r3)', round: 3 };
@@ -1758,41 +1760,26 @@ const items = [
  },
  {
    id: 'b-pros-0191',
-   lec: 'pros',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 47 years old',
-     cc: '"How long will each replacement last?" (4 months)',
-     hx: [
-       'Mild asthma; albuterol inhaler as needed',
-       'Mandibular left first molar extracted for fracture'
-     ],
-     findings: [
-       'BP 120/74 mm Hg; healed molar site',
-       'Adjacent teeth carry small occlusal amalgams'
-     ]
-   },
-   stem: 'Based on the systematic review by Pjetursson and Sailer, what should she be told about 5-year survival of an implant crown compared with a tooth-supported bridge?',
-   choices: ["It is similar or higher for the implant crown, though problems can still occur","It is similar or higher for the implant crown, and surviving means problem-free","It is clearly higher for the bridge, though problems can still occur","It is clearly higher for the bridge, and surviving means problem-free"],
-   answer: 0,
+   lec: "pros",
+   type: "mcq",
+   pbox: {"patient":"Female, 47 years old","cc":"\"Which one will last longer?\" (deciding this week)","hx":["Mild asthma; albuterol inhaler as needed","Mandibular left first molar extracted 4 months ago; choosing an implant crown or a bridge"],"findings":["BP 120/74 mm Hg; healed molar site","Adjacent teeth carry small occlusal amalgams"]},
+   stem: "She reads that one systematic review put 5-year survival of implant crowns at about 98%, and another put tooth-supported bridges at about 94%. What do these figures tell her?",
+   choices: ["About 98 of 100 implant crowns had no problems in 5 years","About 6 of 100 bridges were no longer in place at 5 years","About 6 of 100 bridges needed a repair within 5 years","Implant crowns had fewer complications than bridges"],
+   answer: 1,
    fixed: false,
-   ex: 'Systematic reviews report 5-year survival of 98.3% for metal-ceramic implant single crowns and 94.4% for multiple-unit tooth-supported FDPs. Survival means the prosthesis is still in place, not that it has been free of complications. The most tempting wrong answer reads survival as problem-free service.',
-   why: ["Correct. Five-year survival is at least as high for implant crowns, and a surviving restoration may still have had complications.","The comparison is right, but survival counts restorations still in place, not ones free of problems.","The reviews do not show the tooth-supported bridge clearly outperforming the implant crown.","Both parts are wrong: the bridge does not clearly do better, and survival is not freedom from complications."],
-   cue: 'Five years: implant crown at least matches a tooth-supported bridge; survival is not complication-free.',
-   refs: [
-     'PDX-16'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC29',
-   fk: 'FK1',
+   ex: "Survival means the restoration is still in place, whether or not it has had complications. So 94% survival means that about 6 in 100 bridges were lost by 5 years. It doesn't show how many of either type chipped, loosened or needed a repair. The most tempting wrong answer reads 98% survival as 98% free of problems.",
+   why: ["Survival counts whether the crown is still in place. A crown that chipped and was repaired still counts as surviving.","Correct. Survival means the restoration is still in place, so 94% survival means about 6 in 100 were lost.","A repaired bridge that is still in place counts as surviving, so repairs aren't in the 6%.","Survival doesn't count complications, and the two figures come from separate reviews."],
+   cue: "Survival = still in the mouth, repaired or not. It isn't a complication rate.",
+   refs: ["PDX-16"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC29",
+   fk: "FK10",
    cog: 2,
    diff: 2,
-   concept: 'implant-vs-fpd-single-tooth',
-   sec: 'pros-planning',
-   added: '2026-12-26',
-   checked: null
+   concept: "implant-vs-fpd-single-tooth",
+   sec: "pros-planning",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-pros-0192',
@@ -1953,30 +1940,25 @@ const items = [
  },
  {
    id: 'b-pros-0197',
-   lec: 'pros',
-   type: 'mcq',
-   pbox: {"patient":"Male, 54 years old","cc":"\"I need my back crown replaced.\" (3 weeks)","hx":["Hypercholesterolemia; atorvastatin 20 mg daily","Practice in Florida; maxillary left molar crown fractured"],"findings":["BP 124/78 mm Hg; tooth prepared for zirconia crown","Final impression ready for the laboratory"]},
-   stem: 'Under Florida\'s dental laboratory statute, how must the written prescription for the new crown be kept?',
-   choices: ["The dentist keeps the original and the laboratory keeps a copy","The dentist keeps the original and the patient receives a copy","The laboratory keeps the original and the dentist keeps a copy","The laboratory keeps the original and the patient receives a copy"],
-   answer: 2,
-   fixed: true,
-   ex: 'In Florida, a dentist using a dental laboratory gives it a written prescription that the dentist has dated and signed; the dentist keeps a copy, and the laboratory keeps the original for 4 years. The most tempting wrong answer has the dentist keeping the original.',
-   why: ["This reverses the arrangement: the laboratory holds the original and the dentist holds a copy.","The statute has the laboratory keep the original and the dentist keep a copy; it does not send a copy to the patient.","Correct. Florida has the dentist keep a copy while the laboratory keeps the original for 4 years.","The laboratory does keep the original, but the copy the statute names stays with the dentist, not the patient."],
-   cue: 'Florida lab order: the lab keeps the signed original, the dentist keeps a copy.',
-   refs: [
-     'LAB-3'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC56',
-   fk: 'FK3',
+   lec: "pros",
+   type: "mcq",
+   stem: "A dental laboratory is behind schedule and wants a second laboratory to make a dentist's zirconia crown. Per the American College of Prosthodontists, what does it need before it sends the case out?",
+   choices: ["The patient's signed consent","The dentist's express consent","The second laboratory's materials certificate","A signed order from it to the second laboratory"],
+   answer: 1,
+   fixed: false,
+   ex: "The laboratory works from the dentist's signed written order, and the dentist stays responsible for the materials and the patient's needs. The American College of Prosthodontists says a laboratory should not send any work to another laboratory without the dentist's express consent. The most tempting wrong answer is a signed order between the laboratories, which leaves the dentist out.",
+   why: ["The patient's consent is for the dentist to obtain, and the position doesn't make it the laboratory's condition for sending work out.","Correct. The dentist who ordered the work has to agree before it goes to another laboratory.","A certificate of the materials used goes back to the dentist with the finished crown. It doesn't permit sending the case out.","The signed order for the work comes from the dentist. One laboratory writing to another doesn't replace the dentist's agreement."],
+   cue: "The lab works from the dentist's order: no outsourcing without the dentist's consent.",
+   refs: ["LAB-2","LAB-1"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC56",
+   fk: "FK9",
    cog: 1,
    diff: 1,
-   concept: 'lab-prescription',
-   sec: 'pros-lab',
-   added: '2026-12-26',
-   checked: null
+   concept: "lab-prescription",
+   sec: "pros-lab",
+   added: "2026-12-26",
+   checked: QB03R7
  },
  {
    id: 'b-pros-0198',
@@ -2447,44 +2429,26 @@ const items = [
  },
  {
    id: 'b-pros-0210',
-   lec: 'pros',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 54 years old',
-     cc: '"My cracked lower molar needs a crown." (1 month)',
-     hx: [
-       'Hyperlipidemia treated with atorvastatin 20 mg daily',
-       'Fractured distolingual cusp on an existing amalgam restoration'
-     ],
-     findings: [
-       'Tooth 19 prepared for a single crown; supragingival margins on sound dentin',
-       'Occlusocervical height: 5.0 mm; buccolingual diameter: 10.0 mm',
-       'Total occlusal convergence: 24 degrees; no axial undercuts'
-     ]
-   },
-   stem: 'Which modification best improves retention of the tooth 19 preparation?',
-   choices: ["Reduce total occlusal convergence to 10-20 degrees","Add mesial and distal grooves to the axial walls","Extend the finish line below the gingival crest","Widen the finish line to a broader shoulder all around"],
+   lec: "pros",
+   type: "mcq",
+   pbox: {"patient":"Male, 54 years old","cc":"\"My cracked lower molar needs a crown.\" (1 month)","hx":["Hyperlipidemia treated with atorvastatin 20 mg daily","Distolingual cusp of tooth 19 fractured next to an old amalgam"],"findings":["Tooth 19 prepared for a single crown; supragingival margins on sound dentin","Occlusocervical height: 5.0 mm; buccolingual diameter: 10.0 mm","Total occlusal convergence: 24 degrees; no axial undercuts"]},
+   stem: "Which change would best improve the retention of this preparation?",
+   choices: ["Make the opposing axial walls more nearly parallel","Gain wall height by placing the margin subgingivally","Round the line angles where walls and top surface meet","Widen the finish line to a broad shoulder all around"],
    answer: 0,
    fixed: false,
-   ex: 'Tooth 19 meets the 4 mm molar height minimum and has a height-to-diameter ratio of 0.50, above 0.4, but its 24 degrees of convergence exceeds the recommended 10-20 degrees. Bringing the walls into that range addresses the actual deficit. The most tempting wrong answer adds grooves: they are listed for over-tapered preparations, but at 20 degrees or more they gave no significant retention gain.',
-   why: ["Correct. Height (5.0 mm) and height-to-diameter ratio (0.50) are adequate, so the 24-degree convergence is the fault to fix.","Grooves are listed as aids past 20 degrees, but added to preparations that tapered they gave no significant retention gain, so correct the taper itself.","Height is already adequate, so moving the margin subgingivally does not address the excess taper.","A different finish line design leaves the axial wall convergence, which is the deficit, unchanged."],
-   cue: 'Over-tapered molar prep: correct the taper to 10-20 degrees first; added grooves did not significantly improve retention.',
-   refs: [
-     'TPR-6',
-     'TPR-7',
-     'TPR-16'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC31',
-   fk: 'FK3',
+   ex: "The preparation meets the 4 mm molar height minimum, and its height-to-diameter ratio is 0.50, above 0.4. Its 24 degrees of convergence is outside the recommended 10 to 20 degrees, so the taper is the fault to correct. The most tempting wrong answer gains height, which this preparation doesn't lack. Grooves or boxes are listed as aids past 20 degrees, but in laboratory studies they added no significant retention at that taper, so they don't replace correcting it.",
+   why: ["Correct. Height and height-to-diameter ratio are adequate, so the 24-degree convergence is the fault to fix.","Longer walls can add retention, but at 5.0 mm they already pass the 4 mm minimum for molars. The taper is the part out of range.","Rounding the edges leaves the taper of the axial walls, the actual fault, as it is.","A different finish line leaves the convergence of the axial walls, the actual fault, unchanged."],
+   cue: "Check height (4 mm molar), ratio (over 0.4), then taper (10 to 20 degrees). Fix the one that fails.",
+   refs: ["TPR-6","TPR-7"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC31",
+   fk: "FK3",
    cog: 3,
    diff: 2,
-   concept: 'auxiliary-features-limits',
-   sec: 'pros-fixed-prep',
-   added: '2026-12-26',
-   checked: null
+   concept: "auxiliary-features-limits",
+   sec: "pros-fixed-prep",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-pros-0211',

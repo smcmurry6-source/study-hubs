@@ -1,0 +1,247 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why C rely on quick recovery on lying back, but none of the printed quotes (SYN-2, SYN-3, SYN-11) says that a supine position brings quick recovery; SYN-3 only says some symptoms can last for hours.",
+          "suggestion": "Add the syncope record that covers supine positioning and rapid recovery to the cited facts."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The box phrase 'before any solution was injected' removes B and D for the same reason, so the real choice is A or C.",
+          "suggestion": "Acceptable, since the timing is the teaching point. Set difficulty to 1 if first-try results are very high."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The shared box gives nortriptyline 25 mg for nerve pain. The item's own source, VC-5, says low TCA doses (10-25 mg, as for chronic pain) may not show the interaction. A well-read student can therefore defend C (unchanged for both) from the cited record, and the explanation has to concede that the interaction 'may be less likely at her low dose'. A stays the best answer because of the VC-3 label warning, but the case uses the one dose range where the keyed effect is in doubt.",
+          "suggestion": "Raise the shared-box dose above that range (e.g., nortriptyline 75 mg at bedtime, a usual neuralgia dose), then delete the low-dose caveats from the explanation and why C. No other item in the set depends on the dose."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says the dentist will use the lowest effective dose, inject slowly and monitor BP and pulse closely. This signals that the risk is raised and weakens C, and it repeats the memory cue.",
+          "suggestion": "Shorten the stem to: 'The dentist determines that a vasoconstrictor is necessary. How does her medication history affect the risk of an exaggerated blood pressure response to each agent?' Keep the precautions in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Tricyclics enhance its effects too' is stated as settled for levonordefrin, but the only printed quote for levonordefrin and TCAs is from dog studies; the VC-3 label quote is for an epinephrine product.",
+          "suggestion": "Say 'tricyclics can enhance its effects too', or cite the TCA warning in the label for mepivacaine with levonordefrin."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks 'Which root' (singular), but D names two roots. D also contains A and C, so if D were right, A and C would be partly right; a test-wise student can drop it.",
+          "suggestion": "Change the stem to 'Which root or roots of tooth 14 most likely keep pulpal sensation after a posterior superior alveolar block alone?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The keyed mechanism (bevel against the vessel wall) and the small-gauge needle appear only in LA-37's conditions note. The printed quotes show that false negatives occur, not why.",
+          "suggestion": "Add the review's verbatim sentence on the bevel and the small-gauge needle to LA-37."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D rejects clotting only because it is not on the list of recognized reasons, which does not teach why it is wrong.",
+          "suggestion": "Add the reason: aspiration follows within seconds of needle placement, too soon for a clot to block the needle."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0124",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "He has BP 150/94 and pulse 108, yet the explanation gives 24 hours as the only condition. The source says 'at least 24 h', and care should still depend on no further use and acceptable vital signs that day.",
+          "suggestion": "Add: 'Recheck his blood pressure and pulse and confirm no further use before starting.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "A is a conditional choice ('Today, if...') among three plain time intervals, so it stands out.",
+          "suggestion": "Acceptable because it tests a real misconception; no change needed unless the options are rewritten."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The answer is a recalled interval (24 hours after stimulant use), with little analysis of the box.",
+          "suggestion": "Set cognitive level to 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box says one cartridge was 'given' and that the symptoms came 'during injection', so it is unclear whether the full cartridge went in. The injection type is not named either, although the key depends on an intra-arterial route.",
+          "suggestion": "Reword: 'Inferior alveolar block with one 1.7 mL cartridge of 4% articaine with epinephrine 1:100,000; dizziness, tinnitus, blurred vision and tremors began as the injection was finishing.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and D are both allergic mechanisms and fall to the same clue (no hives, wheezing or swelling).",
+          "suggestion": "Consider replacing A with another plausible mechanism, such as slow metabolism of the anesthetic."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is blank ('-').",
+          "suggestion": "Set a phase; dx fits a question about the cause of a reaction."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0147",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway",
+        "style",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box contradicts itself. The chief complaint is a loose crown on the lower left, but the findings for tooth 19 list only a fractured lingual cusp with a normal cold test and never mention an existing crown or its looseness. A loose crown for 2 weeks also undercuts 'elective', the fact the key depends on.",
+          "suggestion": "Match the complaint to the findings, e.g., \"A piece of my lower left back tooth chipped off.\" (2 weeks), and keep 'Tooth 19: fractured lingual cusp; brief response to cold'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says the option re-exposes her to 'the suspected product', but the 2021 product was lidocaine with epinephrine and A says only '2% lidocaine'. If read as plain, it lacks the sulfite.",
+          "suggestion": "Write A as 'Give an oral antihistamine, then inject 2% lidocaine with epinephrine', or change the why line to 'a suspected drug'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Elective' appears in both the box and the stem, which points toward deferring care.",
+          "suggestion": "Leave it in the box only: 'What is the best next step before her crown preparation?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'(US clinic)' is an unexplained aside; the methylparaben point it seems to support is not used in the explanation.",
+          "suggestion": "Delete '(US clinic)'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is blank ('-').",
+          "suggestion": "Set phase to plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0123",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B rejects levonordefrin only because it is a vasoconstrictor. It never says that the cartridge contains a bisulfite, which is the actual hazard, and the explanation mentions only epinephrine cartridges. LA-10 supports the missing point.",
+          "suggestion": "Change why B to: 'Cartridges with levonordefrin also contain a bisulfite antioxidant, so switching vasoconstrictors does not avoid the risk.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

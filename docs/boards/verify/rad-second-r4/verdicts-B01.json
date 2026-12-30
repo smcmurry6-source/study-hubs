@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box and options A and C say only \"canal\". The mandibular canal is never named, and beside \"apices\" and \"roots\" it could briefly be read as a root canal.", "suggestion": "Write \"mandibular canal\" at its first mention in Current Findings."},
+    {"check": "distractor", "severity": "low", "detail": "Options A and B also start with \"Keep it\", and either would still involve using the image to assess tooth 17, so C is separated only by implication (no added imaging).", "suggestion": "Make C exclusive, e.g. \"Keep it, and assess tooth 17 and the canal from it alone\"."},
+    {"check": "ambiguity", "severity": "low", "detail": "The strongest defense of B is that a partially erupted third molar with \"lower back tooth\" pain raises the question of distal caries or bone loss on tooth 18, which a periapical view shows better. The box is silent on tooth 18. The stated task (assess tooth 17) still makes C best.", "suggestion": "Optionally add a finding such as \"Tooth 18 sound, no probing depths over 3 mm\"."},
+    {"check": "ambiguity", "severity": "low", "detail": "Grainy digital noise confined to one upper corner is not very realistic, since noise from low exposure usually affects the image more broadly.", "suggestion": "Consider \"Mild grainy digital noise, most visible in the upper corners\"."},
+    {"check": "citation", "severity": "low", "detail": "RXS-9 (exposure creep) supports nothing said in the explanation, the why lines or the cue.", "suggestion": "Drop RXS-9, or add a clause saying that raising exposure to remove noise is not justified here."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "A is the only hedged option (\"for now\", \"may be\"). B, C and D make firm clear or restore calls, so a test-wise student leans to A.", "suggestion": "Soften one distractor, e.g. C: \"Tooth 3 can be cleared for now, since its visible surfaces look sound\"."},
+    {"check": "rationale", "severity": "low", "detail": "\"Watched\" could be read as doing nothing. The explanation says a real noncavitated lesion can be managed without a filling but never says how, although cited NRT-4 names 5% sodium fluoride varnish first for approximal lesions.", "suggestion": "Add to the explanation: \"for example with 5% sodium fluoride varnish\"."},
+    {"check": "ambiguity", "severity": "low", "detail": "The overlapped contact and the enamel shadow are not labeled as bitewing findings in the box; only the stem implies it.", "suggestion": "Write \"Bitewings: overlapped contact, teeth 13 and 14\" and \"Bitewings: faint mesial enamel shadow, tooth 3\"."},
+    {"check": "style", "severity": "low", "detail": "\"(2 years)\" after a checkup complaint is unclear: it reads as a symptom duration rather than the time since the last visit.", "suggestion": "Remove it and add \"Last dental visit 2 years ago\" to the history."},
+    {"check": "citation", "severity": "low", "detail": "RXQ-14 (overlap suggests a horizontal angulation error) is cited, but the explanation and why lines never mention the cause of the overlap.", "suggestion": "Drop RXQ-14 or mention horizontal angulation in why B."}
+  ]}
+]

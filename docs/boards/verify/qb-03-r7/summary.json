@@ -1,0 +1,273 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 7,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Options A and D say \"ectopic second molars\" without naming the dentition, in a child whose box stresses that all primary molars are present. The why line for A has to supply \"permanent\".",
+          "suggestion": "Write \"Screen for ectopic second permanent molars\" in A and D, and lengthen the parallel half to keep option lengths even (e.g. \"Palpate for unerupted permanent teeth\")."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0147",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say whether she has asthma. That bears on both the wheezing and option A, because sulfite sensitivity is seen more often in people with asthma. The key holds either way.",
+          "suggestion": "Add \"no asthma\" to the History line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue reads as the full removal list but leaves out involvement in an infected fracture, which the explanation and MFX-8 both include.",
+          "suggestion": "Add \"or the fracture is infected\" to the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D is the longest option and the only one with a trailing cause phrase (\"brought on by stress\").",
+          "suggestion": "Shorten D to \"A stress-induced vasovagal response\", parallel with B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The levonordefrin half of the key rests on VC-5, whose direct evidence is dog studies, and VC-3 quotes only labels for epinephrine-containing products. The claim is correct and matches standard teaching, but its cited support is thinner than the flat wording \"tricyclics enhance its effects too\" suggests.",
+          "suggestion": "Cite the tricyclic interaction warning from the label of mepivacaine 2% with levonordefrin, or soften to \"tricyclics can enhance its effects too\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Separating B from D needs 30 gauge to be less reliable than 25 gauge for aspiration. The source says only that the gauge can be \"too small\", and LA-37 notes that it does not compare gauges. The item keys only the direction, not a size of difference, and B is still the best answer because it alone has both named causes.",
+          "suggestion": "Keep the explanation at \"each is a named cause\" and do not add any claim about how much more reliable 25 gauge is."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The item does not use the case: nothing in the patient box affects the answer, and \"her nerve block\" is the only link.",
+          "suggestion": "Acceptable as a recall item in the set; or run it as a standalone item with \"During a nerve block\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The pronoun 'it' carries the stem's question ('what does it need before it sends') and option D ('A signed order from it to the second laboratory'), with two laboratories in play, so D has to be read twice.",
+          "suggestion": "Name the actor in the stem ('what does the first laboratory need before sending the case out?') and make D 'Its own signed order to the second laboratory'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (braces or other bite treatment) and D (told the bite is off) are both occlusion-history questions ruled out by the same fact, so a student who knows it removes two options at once.",
+          "suggestion": "Optional: replace one with a question the record already answers, such as whether anything makes the ache better or worse."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0198",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation calls an A1C under 7% 'a common care goal'. That is correct, but DM-7, the only cited fact, does not state it.",
+          "suggestion": "Cite a fact record for the A1C goal, or drop the phrase 'a common care goal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "All four options open with 'Coach home care, and', which adds reading without discriminating, and in D 'until it is adequate' leaves 'it' to be traced back to home care.",
+          "suggestion": "Move the coaching into the stem ('Along with home-care coaching, what is the most appropriate next step...') and write D as 'Hold surgery until her home care is adequate'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key combines two EFP S3 guidelines: the endpoints come from the 2023 peri-implant guideline (PI-10) and the hygiene condition from the stage I-III periodontitis guideline (PT-10). The stem and explanation say only 'EFP S3 guidance'.",
+          "suggestion": "In the explanation, say that the hygiene condition comes from the EFP S3 periodontitis guideline, which names implant surgery."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says protein binding 'happens in systemic blood after either route'. Binding also begins in portal blood; the sound reason is that it occurs after both routes and bound drug still counts as having reached the circulation.",
+          "suggestion": "Change to 'Protein binding happens after either route, and bound drug still counts as bioavailable, so it can't explain the difference.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem names only the AAO, but the timing half of the key rests on AAPD guidance (OSC-10), which first appears in the explanation. The answer is still unique, since age seven is not a reason to wait.",
+          "suggestion": "Optional: ask 'Per the American Academy of Pediatric Dentistry, when should that be addressed?' after the AAO sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

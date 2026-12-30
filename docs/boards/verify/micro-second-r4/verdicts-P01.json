@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The key is correct, but the printed facts only partly document the rationale. SPO-4, SPO-5 and SPO-6 state separately that endospores are dehydrated, have a cortex and coat, and resist heat and chemicals; none says the dry core causes the resistance, which is what the stem asks and what why B asserts ('their resistance comes from being dry and dormant'). No printed fact supports the chitin (why A) or mycolic acid (why C) statements either. All of these are standard, accurate microbiology.",
+        "suggestion": "Add a fact record linking core dehydration (with the cortex and coat) to heat and chemical resistance, and one each for chitin in fungal cell walls and mycolic acid in mycobacterial walls."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue 'Kill it and the cycle works' and the explanation's 'shows directly that a sterilizer cycle works' are slightly absolute: a spore test directly checks killing in the cycle tested, and does not vouch for other loads.",
+        "suggestion": "Say 'Killing these spores is direct evidence that the tested cycle worked', and end the cue with 'Spores killed = that cycle worked.'"
+      }
+    ]
+  }
+]

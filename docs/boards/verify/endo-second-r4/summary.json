@@ -1,0 +1,64 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0179",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style",
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A and B, and the explanation's sentence on resistance, say only that the claim 'is not the reason'. They never say the claim itself is false, so a student could leave believing that apical abscess bacteria are usually amoxicillin-resistant, or that oral drugs take days to reach useful levels. The cited records do not address either claim.",
+          "suggestion": "Say each premise is untrue. B: 'Most of these bacteria are still susceptible to amoxicillin, and even a drug that kills them cannot reach them inside a canal with no blood supply.' A: 'Oral drugs reach useful levels in perfused tissue within hours, not days; the necrotic canal has no route in.' Add a supporting record for each if the site requires one."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'MB apical radiolucency' uses an unexplained abbreviation, and 'swelling over tooth 14' does not give the side (buccal or palatal).",
+          "suggestion": "Write 'radiolucency at the mesiobuccal root apex' and 'localized fluctuant buccal swelling at tooth 14'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests why a systemic drug cannot reach a necrotic canal (drug distribution), which fits pharmacology (FK8) at least as well as the microbiology tag FK7; only distractor B is about microorganisms.",
+          "suggestion": "Consider FK8 as the primary or an added foundation knowledge tag."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says only \"He asks for pills\". With a chief complaint of pain, that could mean pain pills. The options (amoxicillin in A, clearing the infection in B) make antibiotics clear, so the key is not in doubt, but the stem should not depend on the options.",
+          "suggestion": "Change the stem to \"He asks for antibiotic pills instead of having tooth 14 treated.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A and C say resistance and waiting time are \"not the reason\" or \"not the issue\" but never say the statements themselves are false. A student could leave believing that most of these bacteria resist amoxicillin, or that oral antibiotics need days to reach useful tissue levels (oral amoxicillin peaks within hours).",
+          "suggestion": "Add a short correction to each, with a supporting fact record: A, these bacteria are not usually resistant to amoxicillin; C, oral amoxicillin reaches its peak blood level within hours, not days."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests why an oral drug cannot reach its target (drug distribution), which is pharmacology as much as microbiology, but FK7 is the only foundation tag.",
+          "suggestion": "Consider adding FK8 (pharmacology) as a secondary foundation tag."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

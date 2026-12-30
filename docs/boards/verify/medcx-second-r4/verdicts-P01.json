@@ -1,0 +1,56 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B is the only hedged option ('case by case', 'no one count'), while A ('ruled out'), C ('Skip extra precautions') and D ('predicts') are flat claims, so a test-wise student can lean to B on tone. The options are otherwise parallel in length and form, and A and D are real traditional beliefs, so this does not give the item away.",
+        "suggestion": "Optional: soften C, e.g. 'Plan routine extraction care only, as cirrhosis rebalances his clotting'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "In the explanation, 'so he and his physician weigh blood products case by case' reads as the patient, not the dentist, making the decision with the physician.",
+        "suggestion": "Write 'so the dentist and his physician weigh blood products case by case'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The advice to 'consider a hospital or oral surgery setting' is clinically sound but none of LIV-1, LIV-2 or LIV-3 states it. The advice on local hemostatic measures rests only on the conditions note of LIV-2, not on a quote.",
+        "suggestion": "Add a source for the setting and local hemostasis advice, or keep it worded as general clinical judgment."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The platelet count and INR are undated. Current values matter in decompensated cirrhosis, though no option turns on this.",
+        "suggestion": "Write 'Labs this week: platelet count 42,000/µL; INR 1.8'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Physician's written guidance on file: BP limit 170/98' does not say that the limit is for dental treatment or how recent it is. A careful student could question whether it applies, although no option offers that reasoning and B stays the single best answer.",
+        "suggestion": "Write 'Physician's letter (last month): dental care acceptable up to BP 170/98'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The '(3 weeks)' after 'Here for my crown prep.' has no clear meaning, since the visit is a planned procedure and not a symptom with a duration.",
+        "suggestion": "Drop '(3 weeks)' or replace it with '(scheduled visit)'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem names 'the ADA outpatient hypertension guide', but the cited table is credited to the ADA Practical Guide on the ADA Hypertension Oral Health Topics page, so the stem's title does not match the source.",
+        "suggestion": "Write 'According to the ADA's blood pressure guidance for outpatient dental care, ...'."
+      }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "style",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem asks for a recalled interval ('usual minimum wait after his last methamphetamine use'), so it can be answered without the box. The '6 hours ago' detail and the vital signs are never applied, which makes cognitive level 3 look too high.",
+          "suggestion": "Either lower the cognitive level, or make the stem use the box, e.g. 'He asks to have elective fillings started today. What is the minimum additional wait?' with the options and why lines recalculated from 6 hours since last use (key: 18 more hours)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'minimum wait' and all four options repeat 'At least ... after the last use', which is redundant.",
+          "suggestion": "Shorten the options to '8 hours', '12 hours', '24 hours' and '72 hours'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The VC-7 quotes support the 24-hour interval and the 8-12 hour duration. The epinephrine retraction cord statement appears only in the VC-7 claim, not in a printed quote, and the 'may be contraindicated' quote comes from the source's cocaine section, while the explanation applies it to methamphetamine.",
+          "suggestion": "Add a verbatim quote for the retraction cord to VC-7, or drop the cord from the explanation. Say that the vasoconstrictor caution applies to recent stimulant use in general."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives the interval but never applies it to this patient (6 hours since use, BP 146/92, pulse 102), and it could be read as clearing him automatically at 24 hours.",
+          "suggestion": "Add one sentence: 'At 6 hours he is still within the drug's action, with raised blood pressure and pulse, so postpone elective care and recheck his vital signs at the next visit.' Change the memory cue to 'at least 24 hours'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

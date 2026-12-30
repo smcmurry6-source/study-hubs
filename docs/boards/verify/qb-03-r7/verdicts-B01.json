@@ -1,0 +1,22 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Options A and D say \"ectopic second molars\" without naming the dentition, in a child whose box stresses that all primary molars are present. The why line for A has to supply \"permanent\".","suggestion":"Write \"Screen for ectopic second permanent molars\" in A and D, and lengthen the parallel half to keep option lengths even (e.g. \"Palpate for unerupted permanent teeth\")."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box does not say whether she has asthma. That bears on both the wheezing and option A, because sulfite sensitivity is seen more often in people with asthma. The key holds either way.","suggestion":"Add \"no asthma\" to the History line."}
+]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The memory cue reads as the full removal list but leaves out involvement in an infected fracture, which the explanation and MFX-8 both include.","suggestion":"Add \"or the fracture is infected\" to the cue."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Key D is the longest option and the only one with a trailing cause phrase (\"brought on by stress\").","suggestion":"Shorten D to \"A stress-induced vasovagal response\", parallel with B."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The levonordefrin half of the key rests on VC-5, whose direct evidence is dog studies, and VC-3 quotes only labels for epinephrine-containing products. The claim is correct and matches standard teaching, but its cited support is thinner than the flat wording \"tricyclics enhance its effects too\" suggests.","suggestion":"Cite the tricyclic interaction warning from the label of mepivacaine 2% with levonordefrin, or soften to \"tricyclics can enhance its effects too\"."}
+]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Separating B from D needs 30 gauge to be less reliable than 25 gauge for aspiration. The source says only that the gauge can be \"too small\", and LA-37 notes that it does not compare gauges. The item keys only the direction, not a size of difference, and B is still the best answer because it alone has both named causes.","suggestion":"Keep the explanation at \"each is a named cause\" and do not add any claim about how much more reliable 25 gauge is."},
+ {"check":"style","severity":"low","detail":"The item does not use the case: nothing in the patient box affects the answer, and \"her nerve block\" is the only link.","suggestion":"Acceptable as a recall item in the set; or run it as a standalone item with \"During a nerve block\"."}
+]}
+]

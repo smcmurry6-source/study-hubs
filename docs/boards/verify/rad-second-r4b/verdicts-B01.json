@@ -1,0 +1,32 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RXQ-31 is about panoramic positioning errors that do not detract from diagnostic utility; the box describes an earring ghost and digital noise, not a positioning error. Keeping the image is sound by extension with RXS-3 (justify each exposure), but no cited fact says it directly for ghosts or noise. RXS-9 (exposure creep) and RXS-10 (positioning) support nothing stated in the explanation or why lines, except loosely the remark about jewelry and preparation.",
+        "suggestion": "Drop RXS-9, or use it in one clause (do not raise the exposure just to remove noise). Cite a fact on removing jewelry before exposure for the last clause of the explanation, in place of RXS-10."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The right-sided ghost implies a left earring, whose real image would fall on the left, the same side as tooth 17. The box does not mention it, so a careful reader may wonder whether it affects the target. The statement that the crown, apices and canal borders are traceable still settles the key.",
+        "suggestion": "Optionally add that the real earring image lies clear of the left mandible, for example: \"Left earring image clear of the mandible; faint, blurred ghost over the right maxilla.\""
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "C's best defense is that a periapical view shows finer detail than a panoramic image (caries on tooth 17 or the distal of tooth 18, periodontal ligament space) in a patient with pain. The box gives no sign of either and the swollen operculum explains the pain, so C is not equally correct, but the why line says only that the periapical would repeat the same landmarks and does not meet this argument.",
+        "suggestion": "Add to why C: finer detail would be worth the exposure only if a finding such as suspected caries or a periapical change raised a question the panoramic image left open."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Why D ends \"which is not shown here\", and the \"which\" has no clear referent.",
+        "suggestion": "Reword: \"CBCT is considered only when lower-exposure methods cannot answer the question; here the panoramic image shows the roots clear of the canal.\""
+      }
+    ]
+  }
+]

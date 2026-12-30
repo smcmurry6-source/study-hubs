@@ -3,6 +3,8 @@
 // (docs/boards/verify/oms-r1 on). Every key traces to the fact ids in `refs`.
 const ADDED = '2026-12-16';
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
+const QB03R7 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r7, r7b)', round: 7 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/oms-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/oms-second-r3)', round: 3 };
@@ -1339,39 +1341,26 @@ const items = [
  },
  {
    id: 'b-oms-0162',
-   lec: 'oms',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 23 years old',
-     cc: '"How do I avoid dry socket?" (surgery next week)',
-     hx: [
-       'Healthy; no medications or allergies',
-       'Planned surgical removal of impacted tooth 17'
-     ],
-     findings: [
-       'BP 118/72 mmHg, pulse 68/min; afebrile',
-       'Tooth 17: full bony impaction, no swelling or pus'
-     ]
-   },
-   stem: 'He asks about placing 0.2% chlorhexidine gel in the socket instead of rinsing. Based on a Cochrane review and Ghosh 2022, which statement about this option is accurate?',
-   choices: ["Not proven better than rinsing; rare severe allergy is reported with in-socket use","Proven better than rinsing; rare severe allergy is reported with in-socket use","Not proven better than rinsing; tooth staining is the main harm reported for the gel","Proven better than rinsing; tooth staining is the main harm reported for the gel"],
+   lec: "oms",
+   type: "mcq",
+   pbox: {"patient":"Male, 23 years old","cc":"\"How do I avoid dry socket?\" (surgery next week)","hx":["Healthy; no medications or allergies","Planned surgical removal of impacted tooth 17"],"findings":["BP 118/72 mmHg, pulse 68/min; afebrile","Tooth 17: full bony impaction, no swelling or pus"]},
+   stem: "He asks whether 0.2% chlorhexidine gel in the socket would protect him better than rinsing with chlorhexidine. What does the Cochrane review of dry socket support telling him?",
+   choices: ["Both probably lower his risk, and neither has proved better","Both probably lower his risk, but the gel has proved better","The gel lowers his risk, but rinsing has not been shown to","Rinsing lowers his risk, but the gel has not been shown to"],
    answer: 0,
    fixed: false,
-   ex: "Chlorhexidine rinses and 0.2% socket gel both probably reduce dry socket, but the gel has not been shown to work better than rinsing. Chlorhexidine placed in the socket has also been linked to rare fatal hypersensitivity reactions. The most tempting wrong answer is that the gel is superior because it stays where the problem occurs.",
-   why: ["Correct. The gel has not been shown superior to rinsing, and rare fatal hypersensitivity reactions are linked to chlorhexidine used in sockets.","Staying in the socket sounds advantageous, but superiority over rinsing has not been shown.","Superiority is indeed unproven, but staining is a minor effect described for the rinses, not the gel.","Both parts are wrong: superiority is unproven, and staining is described for the rinses."],
-   cue: 'Chlorhexidine gel: not proven better than rinse, and in-socket use carries a rare severe allergy risk.',
-   refs: ["DSO-4","DSO-5"],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC18',
-   fk: 'FK1',
-   cog: 3,
+   ex: "Chlorhexidine rinses and 0.2% gel placed in the socket each probably reduce dry socket, and the gel has not been shown to work better than rinsing. The most tempting wrong answer is that the gel is superior because it stays where the problem occurs.",
+   why: ["Correct. Moderate-certainty evidence supports each one. The few trials that compared them did not show the gel to be better.","Staying in the socket sounds like an advantage, but the gel has not been shown to be superior to rinsing.","Rinsing before the extraction, after it or both also probably lowers the risk.","Gel placed in the socket also probably lowers the risk compared with placebo."],
+   cue: "Dry socket: chlorhexidine rinse or gel probably helps, and neither has proved better.",
+   refs: ["DSO-4"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC18",
+   fk: "FK1",
+   cog: 2,
    diff: 2,
-   concept: 'dry-socket-prevention',
-   sec: 'oms-complications',
-   added: '2026-12-27',
-   checked: null
+   concept: "dry-socket-prevention",
+   sec: "oms-complications",
+   added: "2026-12-27",
+   checked: QB03R6
  },
  {
    id: 'b-oms-0163',
@@ -1422,45 +1411,27 @@ const items = [
  },
  {
    id: 'b-oms-0164',
-   lec: 'oms',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 8 years old',
-     cc: '"I landed on my chin on the steps." (2 hours ago)',
-     hx: [
-       'Fell forward onto concrete; no loss of consciousness',
-       'Healthy; no allergies; mixed dentition'
-     ],
-     findings: [
-       'Submental laceration; neck nontender; clear speech',
-       'Step between teeth 24 and 25; sublingual bruising',
-       'Early molar contacts; anterior open bite',
-       'Opening 20 mm; clear retromolar trigones bilaterally'
-     ]
-   },
-   stem: 'Based on Pickrell\'s review, which additional fracture pattern is most likely?',
+   lec: "oms",
+   type: "mcq",
+   pbox: {"patient":"Male, 8 years old","cc":"\"I landed on my chin on the steps.\" (2 hours ago)","hx":["Fell forward onto concrete; no loss of consciousness","Healthy; no allergies; mixed dentition"],"findings":["Submental laceration; neck nontender; clear speech","Step between teeth 24 and 25; sublingual bruising","Early molar contacts on both sides; anterior open bite","Opening 20 mm; no retromolar bruising on either side"]},
+   stem: "Which additional fracture pattern is most likely?",
    choices: ["Bilateral condylar fractures","Bilateral angle fractures","Unilateral condylar fracture","Unilateral angle fracture"],
    answer: 0,
    fixed: false,
-   ex: 'A chin impact can send force around the mandibular ring, so a further fracture should be sought. Early posterior contact with an anterior open bite suggests bilateral condylar or angle fractures; clear retromolar areas and the condyle\'s predominance in children favor the condyles. The most tempting wrong answer is bilateral angle fractures, which can produce the same bite.',
-   why: ["Correct. Early molar contact with an anterior open bite points to bilateral breaks, and clear retromolar areas in a child favor the condyles.","This bite can occur with angle fractures, but there is no retromolar bruising and the condyle is the commoner site in children.","The condyle is a common site, but this bite pattern is the one described for bilateral breaks.","A single angle fracture fits neither the bite pattern as well nor the clear retromolar areas."],
-   cue: 'Child\'s chin blow, anterior open bite, no retromolar bruising: both condyles.',
-   refs: [
-     'MFX-5',
-     'MFX-6',
-     'MFX-18'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC18',
-   fk: 'FK1',
+   ex: "A chin impact can send force around the mandibular ring, so a further fracture should be sought. Early posterior contact with an anterior open bite suggests bilateral condylar or angle fractures; the lack of retromolar bruising and the condyle's predominance in children favor the condyles. The most tempting wrong answer is bilateral angle fractures, which can produce the same bite.",
+   why: ["Correct. Early molar contact with an anterior open bite points to bilateral breaks, and the lack of retromolar bruising in a child favors the condyles.","This bite can occur with angle fractures, but there is no retromolar bruising and the condyle is the commoner site in children.","The condyle is a common site, but this bite pattern is the one described for bilateral breaks.","A single angle fracture doesn't explain this bite as well, and there is no retromolar bruising to suggest it."],
+   cue: "Child's chin blow, anterior open bite, no retromolar bruising: both condyles.",
+   refs: ["MFX-5","MFX-6","MFX-18"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC18",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'mandible-fracture-second-site',
-   sec: 'oms-trauma',
-   added: '2026-12-27',
-   checked: null
+   concept: "mandible-fracture-second-site",
+   sec: "oms-trauma",
+   added: "2026-12-27",
+   checked: QB03R6,
+   unnamed: {"MFX-18":"The item uses only that the condyle is the commonest site in children, which both reviews in the record support; no share is asked."}
  },
  {
    id: 'b-oms-0165',
@@ -1491,58 +1462,48 @@ const items = [
  },
  {
    id: 'b-oms-0166',
-   lec: 'oms',
-   type: 'mcq',
-   fmt: 'except',
-   stem: 'Each of the following findings, by itself, warrants removal of a tooth located in a mandibular fracture line EXCEPT one. Which is the EXCEPTION?',
-   choices: ["Mobility caused by periodontal disease","Drainage with periapical radiolucency","Interference with bony segment reduction","A large amalgam restoration in its crown"],
-   answer: 3,
+   lec: "oms",
+   type: "mcq",
+   stem: "A firm, healthy, fully erupted lower third molar lies in the line of a mandibular fracture and doesn't block reduction. What should be done with the tooth, and why?",
+   choices: ["Remove it; a tooth in the line raises the infection rate","Keep it; it may help stabilize the fractured segments","Remove it; third molars in the line routinely come out","Keep it; its removal is unsafe until the bone has healed"],
+   answer: 1,
    fixed: false,
-   ex: 'A healthy tooth in a fracture line is kept, since retaining it is not linked to more infection and it can help stabilize the segments. Removal is indicated when it blocks reduction, is involved in infection, is mobile, drains, shows a periapical radiolucency, or is itself fractured; a restoration is none of these. The most tempting wrong answer is periodontal mobility, which the mobility rule also covers.',
-   why: ["Mobility from periodontal disease, like mobility from the injury, is a reason to remove the tooth.","Drainage and a periapical radiolucency are accepted reasons to extract a tooth in the fracture line.","A tooth that keeps the segments from being reduced should be removed.","Correct. A restoration is not among the reasons for removal; a tooth that is firm and free of disease is kept and may help stabilize the segments."],
-   cue: 'Remove it if it blocks, drains, wobbles, or is broken; a filling is no reason.',
+   ex: "Healthy teeth in a mandibular fracture line have not raised infection rates and may help stabilize the segments, so they can usually be kept. A tooth is removed when it blocks reduction, is mobile, is broken, has drainage or a periapical radiolucency, or is involved in an infected fracture. The most tempting wrong answer removes it to prevent infection, but a healthy tooth hasn't been shown to add that risk.",
+   why: ["Healthy teeth in the fracture line have not raised infection rates, so this isn't a reason to remove one.","Correct. A healthy tooth in the line has not raised infection rates and may help stabilize the segments.","Being a third molar isn't a reason by itself. It comes out for a problem, such as mobility, drainage or blocking reduction.","Keeping it is right, but not for this reason. A tooth in the line that is loose, broken, infected or in the way is removed as part of treating the fracture."],
+   cue: "Tooth in the fracture line: remove it if it blocks reduction, drains, is loose or broken, or has a periapical radiolucency. A healthy one stays.",
    refs: ["MFX-8"],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC18',
-   fk: 'FK1',
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC18",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'tooth-in-fracture-line',
-   sec: 'oms-trauma',
-   added: '2026-12-27',
-   checked: null
+   concept: "tooth-in-fracture-line",
+   sec: "oms-trauma",
+   added: "2026-12-27",
+   checked: QB03R7
  },
  {
    id: 'b-oms-0167',
-   lec: 'oms',
-   type: 'mcq',
-   pbox: {"patient":"Female, 59 years old","cc":"\"This little bump in my cheek won't go away.\" (5 months)","hx":["Two prior incisional biopsies: nonspecific changes, no diagnosis","Diabetes on metformin 500 mg twice daily; never smoked"],"findings":["BP 126/78 mmHg, pulse 72/min; no neck nodes","Left buccal mucosa: 6 mm soft, movable, pale papule","No ulcer, induration, or red areas","Teeth 18 and 19 have smooth, intact restorations"]},
-   stem: 'Under ADA guidance and given two nondiagnostic incisional biopsies, which step is most appropriate?',
-   choices: ["A complete excisional biopsy of the lesion","Third incisional biopsy of the same lesion","Brush cytology of the entire lesion surface","Toluidine blue staining of the entire lesion"],
+   lec: "oms",
+   type: "mcq",
+   pbox: {"patient":"Female, 59 years old","cc":"\"This little bump in my cheek won't go away.\" (5 months)","hx":["Two incisional biopsies (3 months and 6 weeks ago): nonspecific changes, no diagnosis","Type 2 diabetes; metformin 500 mg twice daily; never smoked"],"findings":["BP 126/78 mm Hg, pulse 72/min; no neck nodes","Left buccal mucosa: 9 mm soft, movable, pale nodule, unchanged since the biopsies","No ulcer, induration, or red areas","Teeth 18 and 19 have smooth, intact restorations"]},
+   stem: "Which next step is most appropriate?",
+   choices: ["Excisional biopsy of the whole lesion","Deeper incisional biopsy of the lesion","Wide excision with a cancer margin","Another examination in 3 to 6 months"],
    answer: 0,
    fixed: false,
-   ex: 'Incisional biopsy is preferred for large or possibly malignant lesions, but when repeated incisional samples are nondiagnostic, excision should be considered so the whole lesion can be examined. This lesion is small, soft, and not suspicious, which makes complete removal reasonable. The most tempting wrong answer is a third incisional biopsy, which repeats the same sampling problem.',
-   why: ["Correct. After repeated incisional samples give no diagnosis, excising this small, low-suspicion lesion lets all of it be examined.","Another partial sample repeats the sampling limitation that has already failed twice.","Brush samples lack tissue architecture, and the ADA conditionally advises against cytology adjuncts.","The ADA conditionally recommends against vital staining, and a stain cannot give a tissue diagnosis."],
-   cue: 'Small, low-suspicion lesion and repeat nondiagnostic biopsies: excise it.',
-   refs: [
-     'BX-5',
-     'BX-2',
-     'BX-3',
-     'BX-4'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC32',
-   fk: 'FK6',
+   ex: "Incisional biopsy is preferred for large or possibly malignant lesions, but when repeated incisional samples give no diagnosis, excision should be considered so the whole lesion can be examined. This lesion is small, soft and not suspicious, which makes complete removal reasonable. The most tempting wrong answer is another incisional biopsy, which repeats the same sampling problem.",
+   why: ["Correct. After repeated incisional samples give no diagnosis, excising this small, low-suspicion lesion lets all of it be examined.","Another partial sample, even a deeper one, repeats the sampling limitation that has already failed twice.","A wide margin is planned for a diagnosed cancer. This lesion is soft, movable and unchanged, and it has no diagnosis yet.","Watching suits an innocuous lesion for a short interval. This one has lasted 5 months and still has no diagnosis."],
+   cue: "Small, low-suspicion lesion and repeat nondiagnostic biopsies: excise it.",
+   refs: ["BX-5","BX-4","OBR-2"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC32",
+   fk: "FK6",
    cog: 3,
    diff: 2,
-   concept: 'incisional-vs-excisional',
-   sec: 'oms-biopsy',
-   added: '2026-12-27',
-   checked: null
+   concept: "incisional-vs-excisional",
+   sec: "oms-biopsy",
+   added: "2026-12-27",
+   checked: QB03R6
  },
  {
    id: 'b-oms-0168',
@@ -1879,56 +1840,27 @@ const items = [
  },
  {
    id: 'b-oms-0176',
-   lec: 'oms',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 57 years old',
-     cc: '"Air rushed through when I rinsed." (today)',
-     hx: [
-       'Hyperlipidemia; atorvastatin 20 mg daily',
-       'Tooth 14 extracted today',
-       'No drug allergies'
-     ],
-     findings: [
-       'Temperature 98.4 °F (36.9 °C)',
-       'Bubbles on gentle nose-blowing test',
-       'Socket defect measures 6 mm',
-       'Panoramic radiograph: no sinus root fragment',
-       'No nasal discharge or sinus tenderness'
-     ]
-   },
-   stem: 'Based on Khandelwal 2017, how should this opening be managed?',
-   choices: [
-     'Monitor healing until the blood clot organizes',
-     'Close surgically with a flap within 24 hours',
-     'Defer surgical flap closure for 2 to 3 weeks',
-     'Open a lateral antrostomy to inspect the antrum'
-   ],
+   lec: "oms",
+   type: "mcq",
+   pbox: {"patient":"Male, 57 years old","cc":"\"Water came out of my nose when I rinsed.\" (today)","hx":["Hyperlipidemia; atorvastatin 20 mg daily","Tooth 14 extracted today","No drug allergies"],"findings":["Temperature 98.4 °F (36.9 °C)","Bubbles on gentle nose-blowing test","Opening into the sinus at the socket base: 8 mm","Panoramic radiograph: no root fragment in the sinus","No nasal discharge or sinus tenderness"]},
+   stem: "How should this opening be managed?",
+   choices: ["Monitor healing until the blood clot organizes","Close surgically with a flap within 24 hours","Defer surgical flap closure for 2 to 3 weeks","Open a lateral antrostomy to inspect the antrum"],
    answer: 1,
    fixed: false,
-   ex: "A 6 mm opening is too large to count on spontaneous closure: cited cutoffs run from about 3 to 5 mm (Khandelwal 2017 uses 4 mm), and nothing suggests sinus infection. Surgical flap closure within 24 hours helps prevent sinusitis and a chronic oroantral fistula. The most tempting wrong answer is deferring closure for 2 to 3 weeks, which raises the chance of infection and fistula.",
-   why: [
-     'Applying the rule for small defects leads here, but healing via clot organization applies to uninfected communications under 2 mm, not a 6 mm opening.',
-     'Correct. Because a 6 mm defect puts spontaneous closure at risk under Khandelwal 2017, surgical flap closure is recommended within 24 hours.',
-     'Waiting weeks to let soft tissue thicken is tempting, yet delaying closure past 24 hours raises the risk of sinusitis and a chronic oroantral fistula.',
-     'A lateral antrostomy (Caldwell-Luc) serves to retrieve a displaced sinus fragment, yet the panoramic radiograph shows no root inside the antrum.'
-   ],
-   cue: "Over 4 mm and no sinus infection: don't wait on the clot; close it within a day.",
-   refs: [
-     'OAC-3',
-     'OAC-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC18',
-   fk: 'FK1',
+   ex: "An 8 mm opening is too large to count on spontaneous closure: commonly cited cutoffs run from about 3 to 5 mm, and nothing suggests sinus infection. Surgical flap closure within 24 hours helps prevent sinusitis and a chronic oroantral fistula. The most tempting wrong answer is deferring closure for 2 to 3 weeks, which raises the chance of infection and fistula.",
+   why: ["Healing through clot organization applies to uninfected openings under about 2 mm, not to one of 8 mm.","Correct. An 8 mm opening is well past the cited cutoffs of about 3 to 5 mm, so it is unlikely to close by itself; with no sinus infection, a flap is placed within 24 hours.","Letting the soft tissue thicken is tempting, yet delaying closure raises the risk of sinusitis and a chronic oroantral fistula.","A lateral antrostomy (Caldwell-Luc) gives access to retrieve a displaced root or tooth. None is present here."],
+   cue: "A large opening and no sinus infection: don't wait on the clot; close it within a day.",
+   refs: ["OAC-3","OAC-6"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC18",
+   fk: "FK1",
    cog: 3,
    diff: 2,
-   concept: 'oac-size-management',
-   sec: 'oms-complications',
-   added: '2026-12-27',
-   checked: null
+   concept: "oac-size-management",
+   sec: "oms-complications",
+   added: "2026-12-27",
+   checked: QB03R6,
+   unnamed: {"OAC-3":"An 8 mm opening with no infection is well past every cutoff in the record (about 3 to 5 mm), and both reviews close it promptly."}
  },
  {
    id: 'b-oms-0177',
@@ -2077,30 +2009,25 @@ const items = [
  },
  {
    id: 'b-oms-0181',
-   lec: 'oms',
-   type: 'mcq',
-   stem: 'A dentist plans to graft the tooth 7 socket at extraction. According to Avila-Ortiz, if it were left ungrafted instead, which change in ridge width could follow?',
-   choices: ["Loss of up to about half, greater on the facial side","Loss of up to about half, greater on the palatal side","Loss of up to about a tenth, greater on the facial side","Loss of up to about a tenth, greater on the palatal side"],
+   lec: "oms",
+   type: "mcq",
+   stem: "A dentist plans to graft the tooth 7 socket at extraction. If it were left ungrafted instead, up to how much of the ridge width could be lost, and which side would lose more?",
+   choices: ["Up to about half, greater on the facial side","Up to about half, greater on the palatal side","Up to about a quarter, greater on the facial side","Up to about a quarter, greater on the palatal side"],
    answer: 0,
    fixed: false,
-   ex: 'Extracting one tooth can reduce ridge width by as much as roughly half, with the facial side losing more than the palatal side. Socket grafting limits this loss without preventing it, which matters when an implant is planned. The most tempting wrong answer places the greater loss on the palatal side.',
+   ex: "After one tooth is extracted, the ridge can lose up to about half of its width, and the facial side loses more than the palatal side. That expected loss is the reason to consider grafting at extraction. The most tempting wrong answer has the right amount but places the greater loss on the palatal side.",
    why: ["Correct. A single extraction can cost as much as about half the ridge width, with more lost facially than palatally.","The amount is right, but resorption is greater on the facial side than on the palatal side.","The side is right, but width loss can be far larger, reaching about half.","Both parts are off: loss can reach about half, and it is greater facially."],
-   cue: 'Ungrafted socket: up to half the width can go, more from the facial side.',
-   refs: [
-     'PPS-12',
-     'EXO-12'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC36',
-   fk: 'FK1',
+   cue: "Ungrafted socket: up to half the width can go, more from the facial side.",
+   refs: ["EXO-12"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC36",
+   fk: "FK1",
    cog: 2,
    diff: 2,
-   concept: 'ridge-preservation',
-   sec: 'oms-preprosthetic',
-   added: '2026-12-27',
-   checked: null
+   concept: "ridge-preservation",
+   sec: "oms-preprosthetic",
+   added: "2026-12-27",
+   checked: QB03R6
  },
  {
    id: 'b-oms-0182',

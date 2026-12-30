@@ -1,0 +1,87 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "0.5 mL is the top of the ADA range; unit doses for a full primary dentition are commonly about 0.25 mL, so a reader could take 0.5 mL as the usual amount for a 3-year-old. The arithmetic and the key (11.3 mg / 70 mg = 16%) hold.",
+        "suggestion": "Optionally add to the explanation that 0.5 mL is the upper end of the range, so this is a worst case."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box says orthodontic records already confirm a narrow maxilla, yet the stem has the dentist recommending an orthodontic assessment, as if none had been done.",
+        "suggestion": "Change the finding to 'Exam and study models show a narrow maxilla; growth remaining', or the stem to 'After recommending orthodontic treatment planning...'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The first visit showed a red-and-white, non-wipeable plaque in a smoker, which the cited OBR-2 treats as suspicious and biopsied at recognition. The explanation does not say so, and could be read as endorsing an antifungal trial before biopsy as the routine order.",
+        "suggestion": "Add a short clause to the explanation: a red-and-white plaque like this already warranted biopsy when first seen, and its persistence makes it more pressing."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The box has only the mandibular central incisors erupting; the lateral incisors are not mentioned. The usual mixed dentition space analyses (Moyers, Tanaka-Johnston) use the widths of all four permanent mandibular incisors, so a full arch-length assessment 'now' (key A) is not yet possible by those methods. That gives a knowledgeable student a fair argument for the 'assess arch length later' half of option D. A is still best, because D's early focus on ectopic canines is mistimed, but the box should not undercut the key.",
+        "suggestion": "Change the first finding to 'Permanent first molars and all four mandibular permanent incisors have erupted' (plausible at age 7, and it also makes the 'lower incisor crowding' finding coherent), and match the explanation's 'Erupting first molars and lower incisors' to it."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The crown is recorded as seating with closed margins while a layer of provisional cement is still on the dentin; clinically the preparation is cleaned before try-in, so the order looks odd.",
+        "suggestion": "Say 'a thin film of eugenol-free cement is seen on the dentin after try-in', or drop the seating finding."
+      }
+    ]
+  }
+]

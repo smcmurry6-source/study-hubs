@@ -1,0 +1,137 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why C say a suspicious lesion is biopsied when recognized, but in this case a red-and-white plaque (suspicious from the start per OBR-2) was treated with an antifungal for weeks first. A careful student may wonder whether the first visit was handled wrongly. The key is unaffected: biopsy is overdue now either way.",
+          "suggestion": "Add a short clause, e.g. 'A short antifungal course for the Candida was reasonable only because the lesion was rechecked promptly; what remains needs a biopsy now.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C are both long delays (3 and 6 months), so a student can discard them on the interval alone. The real-world competitor, another antifungal course, is not offered, which makes the item easier than its difficulty tag of 3.",
+          "suggestion": "Consider replacing A with 'Prescribe a second course of antifungal treatment', with a why line saying a persistent plaque after treatment needs histology, or lower the difficulty to 2."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'(3 months)' does not say whether it counts from the first visit or from today's visit 3 weeks after treatment. It does not change the answer.",
+          "suggestion": "Write '(3 months at the first visit)' or drop the duration."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'3 weeks after antifungal treatment' can mean 3 weeks after starting or 3 weeks after finishing the course, and the box does not say the course was completed. A careful student could wonder whether treatment was inadequate. The key is unaffected because no option offers a longer or different antifungal course.",
+          "suggestion": "Write 'Now, after a completed 3-week course of antifungal treatment: a uniform white plaque remains'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why B say suspicious lesions are biopsied when recognized, yet the box shows a 3-month red-and-white plaque in a smoker treated with antifungals first and not biopsied at the first visit. OBR-2 treats red-and-white lesions as suspicious from the start, so a student may ask why the biopsy was not already done.",
+          "suggestion": "Add a short clause to the explanation: a brief antifungal course can come first when Candida is confirmed, but it must not replace or long delay the biopsy."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0205",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is not used: the stem asks for a population percentage and can be answered without reading it. The normal findings (no gland swelling, no nodes) could also suggest that an individualized risk is wanted, although the stem's 'patients with Sjogren disease' settles that.",
+          "suggestion": "Drop the box and keep it as a stand-alone recall item, or have the stem ask what to tell this patient about the overall figure."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why lines for A, C and D only give arithmetic against the key (ten times, four times, ten times), so they teach nothing about why a student might choose them. The arithmetic is right.",
+          "suggestion": "Tie one or two to a likely mix-up, e.g. D: 'A high relative risk (7 to 19 times) does not mean that half of patients develop lymphoma.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No time frame is given. Published figures vary with follow-up (often about 5% to 10% over a lifetime), but only B is close to any of them, so the key stands.",
+          "suggestion": "Optional: 'develop B-cell non-Hodgkin lymphoma during the course of their disease'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The patient box is not needed: the stem asks for a population figure that can be answered without reading it. The chief complaint asks about this patient's own chance, while the key is the average for all patients with Sjogren disease; her lack of parotid swelling is a lower-risk finding that the item never mentions.",
+          "suggestion": "Either drop the box and keep a one-line recall item, or add a sentence to the explanation: 5% is the average for all patients, and persistent parotid enlargement (absent here) is a warning sign of higher risk."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'About twice the risk (RR 2.09)' and 'about doubled the risk' in why C give no comparison group.",
+          "suggestion": "Say 'about twice the risk of leukoplakia at other sites (RR 2.09)', after checking the comparator in the source."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem specifies an evenly white plaque without dysplasia, but the cited site figures are pooled for oral leukoplakia overall, not for homogeneous, non-dysplastic lesions. Ranking the tongue first is still sound; the exact 12.71% should not be read as this lesion's risk.",
+          "suggestion": "Add 'across all leukoplakias studied' to the 12.71% in the explanation, or drop the qualifiers from the stem."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Evenly white' describes color only and does not exclude a verrucous or multifocal lesion. Proliferative verrucous leukoplakia often involves the gingiva and has a very high transformation rate, which gives option A a thin defense.",
+          "suggestion": "Write 'A solitary, homogeneous leukoplakia shows no dysplasia on biopsy.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 12.71% and RR 2.09 are pooled over all leukoplakias, not those without dysplasia as in the stem, and the explanation gives the RR without a comparator. The quoted record also has no figures for gingiva, buccal mucosa or palate, so whys A, C and D rest on the tongue ranking first. This is enough to support the key.",
+          "suggestion": "Say 'about twice the risk of other sites' if the source supports that comparator, and note that the figures cover leukoplakia overall."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

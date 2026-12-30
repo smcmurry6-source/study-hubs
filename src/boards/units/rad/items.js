@@ -1,6 +1,7 @@
 // Oral radiology and imaging (U6).
 const BASE = { lec: 'rad', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-20' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/rad-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/rad-second-r3)', round: 3 };
@@ -1170,47 +1171,28 @@ const items = [
     checked: R2 },
  {
    id: 'b-rad-0167',
-   lec: 'rad',
-   type: 'mcq',
-   pbox: {
-     patient: 'Male, 34 years old',
-     cc: '"Just here for a checkup." (2 years)',
-     hx: [
-       'Low-caries-prevalence community',
-       'No prior restorations',
-       'Seasonal allergies'
-     ],
-     findings: [
-       'Blood pressure 118/74 mm Hg',
-       'Dried buccal and lingual surfaces appear sound',
-       'Overlapped contact, teeth 13 and 14',
-       'Faint mesial enamel shadow, tooth 3'
-     ]
-   },
-   stem: 'Which conclusion about the posterior bitewing findings is best supported?',
-   choices: ["Tooth 3 should be filled, as bitewings are suited to proximal caries","Tooth 3 should not be filled on the strength of this faint shadow alone","Teeth 13 and 14 may be taken as caries-free, as caries is uncommon here","Teeth 13 and 14 are likely caries-free, as their facial surfaces look sound"],
+   lec: "rad",
+   type: "mcq",
+   pbox: {"patient":"Male, 34 years old","cc":"\"Just here for a checkup.\" (today)","hx":["Low-caries-prevalence community","No prior restorations","Last dental visit 2 years ago; seasonal allergies"],"findings":["Blood pressure 118/74 mm Hg","Dried buccal and lingual surfaces appear sound","Bitewings: overlapped contact, teeth 13 and 14","Bitewings: mesial enamel shadow, tooth 3"]},
+   stem: "Which conclusion about his bitewings is best supported?",
+   choices: ["Tooth 3 can be restored now, since bitewings read contact areas well","Tooth 3 can be watched for now, since false positives are likelier here","Tooth 3 can be watched for now, since its visible surfaces look sound","Teeth 13 and 14 can be cleared, since no shadow is seen at that contact"],
    answer: 1,
    fixed: false,
-   ex: 'In a low-prevalence group, operative decisions from faint bitewing shadows raise the chance of treating false positives. Overlap at teeth 13 and 14 can hide lesions and suggests a horizontal angulation error, and sound facial surfaces say little about the contact. The most tempting wrong answer trusts the shadow because bitewings suit proximal surfaces, ignoring that their findings can still be false positives.',
-   why: ["Bitewings suit proximal surfaces, but their findings can still be false positives, especially where caries is uncommon.","Correct. In a low-prevalence group, treating on a faint bitewing finding risks overtreating a false positive, so it needs clinical context.","Low community prevalence does not clear a particular contact, and overlap there can partly or completely hide a lesion.","Visual exam covers the buccal and lingual surfaces; their appearance does not clear contacting surfaces that cannot be seen directly."],
-   cue: 'Low prevalence plus a faint shadow: watch for false positives, and never clear an overlapped contact.',
-   refs: [
-     'CDX-3',
-     'CDX-1',
-     'RXQ-14'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC7',
-   fk: 'FK1',
+   ex: "Where caries is uncommon, filling a tooth on a bitewing shadow in enamel risks treating a false positive. Even if the shadow is real, an early lesion that hasn't cavitated can be managed without a filling, for example with fluoride varnish. The most tempting wrong answer trusts the shadow because bitewings suit contact surfaces. Teeth 13 and 14 can't be cleared either, because the overlap can hide a lesion.",
+   why: ["Bitewings suit contact surfaces, but their findings can still be false positives, especially where caries is uncommon. Even a real enamel lesion that hasn't cavitated can be managed without a filling.","Correct. In a low-caries group, an enamel shadow alone doesn't justify a filling, so it is followed with the clinical findings.","Watching is right, but the reason isn't. The buccal and lingual surfaces say little about the contact surface, which can't be seen directly.","The overlap at that contact can hide a lesion, so seeing no shadow there doesn't clear it."],
+   cue: "Low prevalence plus a shadow in enamel: it could be a false positive, so follow it, don't fill it. Never clear an overlapped contact.",
+   refs: ["CDX-3","CDX-1","RXQ-14","NRT-4"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC7",
+   fk: "FK1",
    cog: 3,
-   diff: 3,
-   concept: 'proximal-site',
-   sec: 'rad-reading',
-   phase: 'dx',
-   added: '2026-12-26',
-   checked: null
+   diff: 2,
+   concept: "proximal-site",
+   sec: "rad-reading",
+   phase: "dx",
+   added: "2026-12-26",
+   checked: QB03R6,
+   unnamed: {"NRT-4":"Cited only for noncavitated contact lesions being managed without a filling; no product, ranking or interval is keyed."}
  },
  {
    id: 'b-rad-0168',
@@ -1397,29 +1379,27 @@ const items = [
  },
  {
    id: 'b-rad-0172',
-   lec: 'rad',
-   type: 'mcq',
-   pbox: {"patient":"Male, 21 years old","cc":"\"My lower back tooth hurts.\" (5 days)","hx":["Mild eczema","No prior mandibular trauma","No previous images on file"],"findings":["Blood pressure 116/72 mm Hg","Partially erupted tooth 17, swollen operculum","Panoramic radiograph just exposed to assess tooth 17","Tooth 17 crown, apices, and canal borders traceable; roots clear of the canal","Faint, blurred earring ghost over the right maxilla","Grainy digital noise in one upper corner"]},
-   stem: 'Which step is most appropriate?',
-   choices: ["Keep this image and add a CBCT scan of tooth 17 and the canal","Keep this image and use it as it is to assess tooth 17 and the canal","Retake it without the earring to clear the ghost from the maxilla","Keep this image but judge the canal only on an artifact-free one"],
+   lec: "rad",
+   type: "mcq",
+   pbox: {"patient":"Male, 21 years old","cc":"\"My lower back tooth hurts.\" (5 days)","hx":["Mild eczema","No prior mandibular trauma","Bitewings 3 months ago: no caries"],"findings":["Blood pressure 116/72 mm Hg","Partially erupted tooth 17, swollen operculum","Tooth 17: root tips end about 4 mm above the upper border of the mandibular canal","Blurred, enlarged earring image over the right maxilla","Grainy digital noise in the upper left corner","Teeth 17 and 18: no caries or periapical change; both clearly imaged"]},
+   stem: "A panoramic radiograph was just made to assess tooth 17 and its relation to the mandibular canal. What should be done with it?",
+   choices: ["Keep it, and add a CBCT scan of tooth 17 and the canal","Keep it, and add no other image of tooth 17","Keep it, and add a periapical view of tooth 17","Retake it without the earring to clear the ghost image"],
    answer: 1,
    fixed: false,
-   ex: 'ALARA asks that every exposure be justified, and an imperfect panoramic image need not be repeated when the target can still be assessed. Here tooth 17 and the canal are readable despite a distant earring ghost and a noisy corner. The most tempting mistake is retaking to get a clean image without the earring, which adds exposure for no diagnostic gain; removing jewelry belongs in preparation next time.',
-   why: ["CBCT adds exposure and is considered only when lower-exposure methods cannot answer the question, which is not shown here.","Correct. The tooth, its roots and the canal can be assessed, so the ghost and noise do not impair the task and no added exposure is justified.","A single earring can cast a faint opposite-side ghost; because it spares tooth 17, repeating adds radiation without benefit.","The canal borders are already traceable and both artifacts lie away from tooth 17, so there is no reason to wait for another image."],
-   cue: 'Judge the target before retaking; a distant ghost or noisy corner alone earns no extra exposure.',
-   refs: ["RXQ-31","RXQ-27","RXQ-29","RXS-3","RXS-7","RXS-9","RXS-10"],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC7',
-   fk: 'FK3',
+   ex: "ALARA asks that every exposure be justified, and an imperfect panoramic image need not be repeated when the target can still be assessed. Here tooth 17 and the canal are readable. The earring's ghost image lies on the other side, and the noise is in a corner. The most tempting mistake is retaking to get a clean image without the earring, which adds exposure for no diagnostic gain.",
+   why: ["CBCT adds exposure and is considered only when lower-exposure methods cannot answer the question. Here the panoramic image shows the root tips about 4 mm above it.","Correct. The tooth, its root tips and the upper border of the canal can be read, so the ghost image and the noise don't get in the way and no added exposure is justified.","A periapical view adds exposure to show what the panoramic image already shows: no caries or periapical change, and root tips clear of the canal.","The earring's ghost lies on the opposite side, well away from tooth 17, so a retake adds radiation without benefit."],
+   cue: "Judge the target before retaking; a distant ghost or noisy corner alone earns no extra exposure.",
+   refs: ["RXQ-31","RXQ-27","RXQ-29","RXS-3","RXS-7","RXS-10"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC7",
+   fk: "FK3",
    cog: 3,
-   diff: 3,
-   concept: 'diagnostic-utility',
-   sec: 'rad-pano',
-   phase: 'plan',
-   added: '2026-12-26',
-   checked: null
+   diff: 2,
+   concept: "diagnostic-utility",
+   sec: "rad-pano",
+   phase: "plan",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-rad-0173',

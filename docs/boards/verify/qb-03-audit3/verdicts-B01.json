@@ -1,0 +1,182 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The patient box says the symptoms began 'before any solution was injected', which removes B and D together by plain logic. Only A and C still need knowledge.",
+        "suggestion": "Replace one of the two allergy choices with a non-allergic competitor that the timing does not remove, such as a hypoglycemic episode or a panic attack."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "C is rejected only because rapid breathing 'was not reported', but the box never says her breathing was normal, and SYN-3 lists increased breathing as a presyncope sign too.",
+        "suggestion": "Add 'breathing was normal, no tingling' to the 1998 history, or rest the rejection of C on pallor and sweating rather than on what was not reported."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and why line C use quick recovery on reclining as evidence for presyncope. None of the cited facts says this; SYN-3 says pallor, nausea and sweating can last for hours.",
+        "suggestion": "Cite a fact on recovery when the patient is laid flat, or lean on the trigger, pallor and sweating only."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK8 (pharmacology) does not fit: the item asks the student to recognize a vasovagal reaction and the answer is that no drug was involved. Difficulty 2 is generous.",
+        "suggestion": "Retag to the pathology or systems-physiology foundation area and consider difficulty 1."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem says 'each vasoconstrictor' without naming any, so the student learns which two are meant only from the choices.",
+        "suggestion": "'...exaggerated blood pressure response to epinephrine and to levonordefrin?'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "'Compared with a patient who takes no medications, how does her risk ... differ?' assumes a difference, so C (unchanged for both) can be dropped without knowledge.",
+        "suggestion": "Ask neutrally: 'How do her medications affect her risk of an exaggerated blood pressure response to epinephrine and to levonordefrin?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says flatly that tricyclics enhance levonordefrin's effects. In VC-5 the evidence for levonordefrin is from dogs, and the authors note the interaction may not occur with chronic dosing.",
+        "suggestion": "Soften to 'tricyclics can enhance its effects too'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The stem asks 'Which root' (singular), but D names two roots, so D is out on grammar alone. D also contains A and C, which leaves B as the one root standing apart.",
+        "suggestion": "Ask 'Which part of tooth 14's pulp...' or 'Which root or roots...', or replace D with 'None; the block covers all three roots'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable by common sense: the stem asks when blood is least likely to come back, and B pairs the narrower tube with the covered opening, while every other choice has a wider or an open one. No knowledge of anesthesia is needed.",
+        "suggestion": "Ask what the clear aspiration means instead: for example, 'Aspiration draws no blood. What does this show?' with choices such as the tip is outside a vessel; the tip may still be in a vessel because the wall can cover the bevel; the needle is blocked and must be replaced; the tip is in a vein rather than an artery."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says 'a thin, small-gauge needle'. Gauge numbers run the other way: a thin needle has a HIGH gauge number (30 gauge is thinner than 25). A student could learn that a small gauge number means a thin needle.",
+        "suggestion": "'...and a thin needle (a higher gauge number, such as 30 gauge) can also fail to draw blood.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quotes under LA-37 establish only that false negatives happen. The two causes the key depends on (bevel on the wall, thin needle) appear only in the record's conditions note, and nothing cited compares needle widths or says the two effects add up.",
+        "suggestion": "Add the review's verbatim sentence naming the two causes, and avoid ranking combinations the source does not rank."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "'Setup' is an odd word for where the bevel lies inside a vessel.",
+        "suggestion": "'Which needle and bevel position make this false-negative result most likely?'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The patient box states 'sulfite sensitivity', and C is the only choice saying the cartridge simply contains a sulfite; A, B and D need a cross-reaction or a chemical conversion. 'Contains what she is sensitive to' wins with no knowledge of cartridges, and 'with epinephrine' in the stem echoes 'its vasoconstrictor' in C.",
+        "suggestion": "Drop 'sulfite sensitivity' from the allergist's line (keep 'no allergy to local anesthetic drugs' and the dried apricots) and ask which cartridge ingredient most likely causes the wheezing: sodium metabisulfite, methylparaben, epinephrine or articaine. Or keep the diagnosis and ask which cartridge is suitable, without spelling out which ones contain a sulfite."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for B and D (sulfur in the thiophene ring is not a sulfite; the ester is broken down to articainic acid) are true, but neither LA-10 nor LA-65 covers them.",
+        "suggestion": "Cite a fact record on articaine's structure and metabolism."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The box lists a recent dose increase, nausea and early fullness, and B repeats them ('her drug and symptoms can leave food in her stomach'). Fullness and nausea before sedation point to a full stomach by common sense, and B is the only choice that uses those findings; D is an easily dismissed denial.",
+        "suggestion": "Remove the symptoms from the box, or at least 'and symptoms' from B, and make the reasons compete: for example, hold because water needs 6 hours; hold because the usual times may not be enough with her drug; start because the usual times are met; start because only solid food matters."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem ties the answer to 'the ADA's fasting guidance', but the cited guideline says only that modifications 'should be considered' with GLP-1 agonists. It does not say to hold sedation. Holding is sound for an elective case with active symptoms, but it is a clinical judgment built on that guidance.",
+        "suggestion": "Word B as 'Hold it until her aspiration risk is reassessed; her drug slows stomach emptying', and drop 'Considering the ADA's fasting guidance' or say 'the usual fasting times'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "No finding explains why tooth 30 is being extracted.",
+        "suggestion": "Add a short reason, such as 'nonrestorable caries, no pain or swelling'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The two-by-two choices split easily: the box labels the fillings 'small' and 'no symptoms', and the stem says only the pulp 'must be treated today', so putting the fillings off is close to stated.",
+        "suggestion": "Drop 'small' and 'no symptoms' for one of the teeth, or change the stem to 'Which plan is best for today?' and leave the urgency to the findings."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cue 'no vasoconstrictor' is firmer than the explanation and why lines, which say epinephrine 'may be contraindicated'.",
+        "suggestion": "'Just used cocaine: urgent care only, and avoid epinephrine. Elective care waits at least 24 hours.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the only choice that does not inject something today; A, B and D all give an anesthetic to a patient who reported hives and wheezing. With 'elective' and 'no pain' in the box, 'refer for testing' wins on caution alone. A and B are weak: B records an allergy to all amides and then uses one.",
+        "suggestion": "Make the choices compete on knowledge: for example, refer for intradermal testing, then a challenge if needed; give a small test dose of plain mepivacaine in the dental chair; reassure her that amide allergy is too rare to need testing; record a sulfite allergy and use plain solutions from now on."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "'(US clinic)' reads as an odd stray detail; it matters only to the methylparaben history, which this question never uses.",
+        "suggestion": "Delete it."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 3, difficulty 2 overstates it as written, since only D competes with the key.",
+        "suggestion": "Difficulty 1 unless the choices are strengthened."
+      }
+    ]
+  }
+]

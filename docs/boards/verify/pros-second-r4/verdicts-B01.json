@@ -1,0 +1,14 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option A: a longer wall does add some retention even when the 4 mm minimum is already met, so the why line should say it is the lesser gain as well as not addressing the taper. B is still the single best answer: 5.0 mm height and a 0.50 ratio pass, and only the 24-degree convergence is out of range.", "suggestion": "Reword why A: 'More height would add a little, but at 5.0 mm the walls already pass the 4 mm molar minimum, and the excess taper would remain.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "copy", "severity": "low", "detail": "The explanation's 'should not outsource any work without the dentist's expressed consent' follows the ACP sentence almost word for word. It is attributed, so this is polish only.", "suggestion": "Paraphrase: 'The ACP says a laboratory needs the dentist's clear consent before it sends work to another laboratory.'"}
+  ]},
+  {"id": "R03", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation says 'So both options last well over 5 years'. This reads naturally as 'last much longer than 5 years', which 5-year survival figures cannot show. The item tests what survival figures do and do not say, so the rationale makes an overreach of the kind it warns against. The intended sense (they do well during the 5 years) is not the obvious one.", "suggestion": "Replace with: 'So most restorations of both types were still in place at 5 years, but these figures, which come from separate reviews, don't show which type has fewer problems.'"},
+    {"check": "citation", "severity": "low", "detail": "The key rests on the definition of survival (in place, not complication-free). In PDX-16 that appears only in the Conditions note; none of the verbatim quotes states it. The definition itself is correct.", "suggestion": "Add a quote that defines survival, from the same paper or one of the reviews it cites."},
+    {"check": "ambiguity", "severity": "low", "detail": "The stem says 'one systematic review' and 'another' without naming them or saying the implant figure is for metal-ceramic crowns, although the fact record says a stem must name its source. The key does not depend on this.", "suggestion": "Say 'about 98% for metal-ceramic implant crowns (2018 review)' and 'about 94% for tooth-supported bridges (2015 review)'."},
+    {"check": "giveaway", "severity": "low", "detail": "Option D's hedge, 'with or without problems', makes it the safest-sounding choice and is the only option that cannot overstate the data.", "suggestion": "Shorten D to 'Most of both types were still in place at 5 years' and leave the complications point to the explanation."}
+  ]}
+]

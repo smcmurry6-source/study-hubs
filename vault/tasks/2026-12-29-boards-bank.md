@@ -2,7 +2,7 @@
 type: task
 status: in-progress
 agent: Codex, Claude Code
-pr: https://github.com/smcmurry6-source/study-hubs/pull/783
+pr: https://github.com/smcmurry6-source/study-hubs/pull/784
 hub: boards
 created: 2026-12-29
 requested-by: Sam
@@ -29,7 +29,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-00. The plan, counts, work order, review process and resume prompt are in the repo.
 - [x] QB-01. [Reproducible inventory](../../docs/boards/bank/reports/QB-01.md) and tests.
 - [x] QB-02. [Tested size solution](../../docs/boards/bank/reports/QB-02.md) and growth estimate through 2,500 questions (#783).
-- [ ] QB-03. The 39 waiting questions published and the 32 that did not pass resolved.
+- [x] QB-03. The 39 waiting questions published and the 32 that did not pass resolved: 31 fixed, one dropped ([report](../../docs/boards/bank/reports/QB-03.md)).
 - [ ] QB-04–07. Topic map, audit leftovers, image inventory, verified pilot with its cost measured.
 - [ ] QB-19, QB-20, QB-23, QB-24. Images and cases.
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
@@ -52,7 +52,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 
 - 2026-12-29. Claude Code did QB-02's room and growth test in [#783](https://github.com/smcmurry6-source/study-hubs/pull/783) ([report](../../docs/boards/bank/reports/QB-02.md)). Nothing was taken out and
   the 39 fit. Sam raised the size limit to 2.2 MB for 2,500. Next is QB-03.
+- 2026-12-30. Claude Code finished the drafts in [#784](https://github.com/smcmurry6-source/study-hubs/pull/784) ([report](../../docs/boards/bank/reports/QB-03.md)): 70 more published, 1,748 in all. Next is QB-04.
 
 ## Outcome
 
-The plan and inventory are complete. QB-02 has made room for the waiting questions. Follow BUILD for the rest.
+The plan, inventory, room and drafts are done. Follow BUILD for the rest.

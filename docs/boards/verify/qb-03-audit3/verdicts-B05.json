@@ -1,0 +1,31 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"copy","severity":"low","detail":"The memory cue says Class III takes 'maxillary retrusion or forward shift'. It leaves out mandibular prognathism, the skeletal contributor in choice B, and does not say what shifts forward.","suggestion":"Class II: upper jaw forward or lower jaw back. Class III: lower jaw forward, upper jaw back, or a forward shift of the mandible on closure."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Choice A's 'stays that way for life' is an absolute that a test-wise student can cross out. B versus C still needs the material, so the item holds.","suggestion":"Soften A: 'It often eases as permanent teeth erupt, and then it tends to stay stable in adult life'."},
+ {"check":"ambiguity","severity":"low","detail":"The stem asks about change 'over the years', but keyed choice B covers only the years when permanent teeth erupt. The later increase in crowding appears only in the explanation.","suggestion":"Keep the choices and narrow the stem ('is likely to change over the coming years'), or add the later increase to B and rebalance the lengths."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"Choices B and D can be crossed out by reading alone: the history already says 'better with rest' and 'without spreading'. That leaves A against C, a question about childhood braces that common sense ranks below asking about other current pain. A careful reader with no knowledge of TMD history taking will usually pick A.","suggestion":"Keep at most one choice the record already answers. Replace the other with a plausible question the record does not answer but that adds little, such as 'Did you have your wisdom teeth removed as a teenager?', and reword C to a current bite belief: 'Do your back teeth seem to meet unevenly?'. Then update the why lines and the explanation."},
+ {"check":"tags","severity":"low","detail":"FK1 (structure and function) is a loose fit for a pain history that looks for coexisting pain conditions in suspected TMD.","suggestion":"Consider FK6, the tag used for the other facial pain item in this batch (R06)."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why line for B says 'anterior crossbite requires negative overjet', but neither the stem nor choice B mentions an anterior crossbite, so the line does not say directly what is wrong with 'positive'.","suggestion":"The 2 mm vertical gap is correctly named an anterior open bite, but lower incisors ahead of the upper incisors make the overjet negative, not positive."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"style","severity":"low","detail":"The chief complaint 'I wonder how her back teeth will fit' with a 2-week duration sounds written for the question, not like something a parent would say.","suggestion":"Use a natural reason for the visit, such as 'Will her adult teeth come in straight?' (mother), and drop the duration."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation gives no sense that a warm, red, swollen area in front of the ear should not wait. A student could read it as a routine referral.","suggestion":"Say 'refer him for prompt medical evaluation' in the explanation, without naming a diagnosis or a timetable."},
+ {"check":"style","severity":"low","detail":"The temperature is given only in Celsius (37.1 °C) for a US exam audience.","suggestion":"Write 98.8 °F (37.1 °C)."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The cue 'duration beats brief force' does not match the cited contrast, which is that the duration of a force matters more than its magnitude.","suggestion":"Open bite and posterior crossbite can outlast the habit; how long a force lasts matters more than how strong it is."},
+ {"check":"giveaway","severity":"low","detail":"The stem asks what explains 'these findings' (both of them), which leans toward the choices that cover both, and 'brief swallowing contact' weakens C. B is still a believable wrong belief, so the item holds.","suggestion":"Ask 'Which statement about her past habit and these findings is most accurate?' and describe the swallow neutrally: 'Tongue touches the incisors on swallowing; normal resting tongue posture'."},
+ {"check":"ambiguity","severity":"low","detail":"The complaint began 6 months ago, the same time the habit stopped. That can read as the open bite appearing after the habit ended.","suggestion":"Make the complaint longer, such as 1 year, so it began while the habit was active."}
+]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why lines for A and B say early care 'sometimes avoids surgery'. The cited source says only that it can 'potentially eliminate' future surgery and that this is not always possible.","suggestion":"Use 'may avoid surgery' in both lines, matching the explanation's 'may spare her surgery'."}
+]}
+]

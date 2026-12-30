@@ -1,6 +1,7 @@
 // Microbiology and immunology (U3).
 const BASE = { lec: 'micro', type: 'mcq', ov: { inbde: 'DoD2018/CG2026' }, added: '2026-12-18' };
 // The second question for each concept, checked before joining the hub.
+const QB03R6 = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-03-r5, r6, r6b)', round: 6 };
 const SECOND1 = { on: '2026-12-29', by: 'claude checker, stage 4 (verify/micro-second-r1; twice if high-risk)', round: 1 };
 const SECOND2 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r2)', round: 2 };
 const SECOND3 = { on: '2026-12-29', by: 'claude checker x2, stage 4b (verify/micro-second-r3)', round: 3 };
@@ -2071,33 +2072,26 @@ const items = [
  },
  {
    id: 'b-micro-0187',
-   lec: 'micro',
-   type: 'mcq',
-   stem: 'According to CDC, which feature makes these structures preferred over vegetative cells or fungal spores for testing sterilization?',
-   choices: ["A polysaccharide capsule that keeps steam out","A mycolic acid-rich wall that repels moist heat","A thick peptidoglycan wall with teichoic acids","A dehydrated core inside a cortex and a protein coat"],
-   answer: 3,
+   lec: "micro",
+   type: "mcq",
+   stem: "The CDC recommends testing sterilizers with biological indicators, which contain Geobacillus or Bacillus endospores. Which feature best explains why these spores are so hard to kill?",
+   choices: ["A dehydrated core inside a cortex and a protein coat","A thick outer wall built of rigid chitin fibers","An outer membrane rich in lipopolysaccharide","A waxy mycolic acid wall that keeps moisture out"],
+   answer: 0,
    fixed: false,
-   ex: 'Biological indicators use Bacillus or Geobacillus endospores because these dehydrated, inactive forms with a cortex and protein coat are highly resistant, so killing them shows directly that the cycle kills. The most tempting wrong answer is a thick peptidoglycan wall, which does not explain what sets a spore apart from a growing cell.',
-   why: ["Endospore resistance is tied to dehydration, a cortex and a protein coat, not to a capsule.","Sporulation gives these bacteria a cortex and protein coat around a dry core; a mycolic acid wall is not the source of resistance.","That kind of wall belongs to a growing cell; the endospore's resistance rests on its dry, dormant core, cortex and coat.","Correct. Endospores are dehydrated, inactive forms with a cortex and protein coat that resist heat, so killing them directly tests the cycle."],
-   cue: 'Kill the toughest spores to show the cycle works.',
-   refs: [
-     'SM-2',
-     'SPO-4',
-     'SPO-5',
-     'SPO-6'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: 'CC51',
-   fk: 'FK7',
+   ex: "An endospore is a dormant form: its dehydrated core sits inside a cortex and a protein coat, and it resists heat and chemicals that kill growing cells. Killing these spores is therefore direct evidence that the tested sterilizer cycle worked. The most tempting wrong answer is the chitin wall, but fungal spores are different structures, used for reproduction.",
+   why: ["Correct. The dry, dormant core inside its cortex and protein coat resists heat and chemicals that kill growing cells.","Chitin belongs to fungi. Bacterial endospores are a survival form, not the reproductive spores that fungi make.","That describes gram-negative bacteria. Endospore resistance comes from a dry, dormant core inside its cortex and coat.","A waxy mycolic acid wall belongs to mycobacteria, not to Bacillus or Geobacillus spores."],
+   cue: "Endospore: dry core, cortex, protein coat, no metabolism. Spores killed = that cycle worked.",
+   refs: ["SPO-4","SPO-5","SPO-6","SM-2"],
+   ov: {"inbde":"DoD2018/CG2026"},
+   cc: "CC51",
+   fk: "FK7",
    cog: 2,
    diff: 2,
-   concept: 'endospore-state',
-   sec: 'micro-sterility',
-   phase: 'prev',
-   added: '2026-12-26',
-   checked: null
+   concept: "endospore-state",
+   sec: "micro-sterility",
+   phase: "prev",
+   added: "2026-12-26",
+   checked: QB03R6
  },
  {
    id: 'b-micro-0188',

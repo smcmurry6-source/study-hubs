@@ -1,0 +1,340 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 7,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-ortho-0150",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation rejects canine extraction only because it costs arch length. It leaves out the reason that settles this boy's case and is already cited (DEV-6): mild lower incisor crowding tended to decrease from the early mixed to the permanent dentition, although it increased in some children.",
+          "suggestion": "Add a clause to the explanation or why C: 'and mild incisor crowding at this age often eases by the permanent dentition, though not always.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Which pair of steps fits best at this visit?' doesn't say whether the pair is an exam step or treatment. Options A and B pair two assessments, while C and D pair an assessment with an extraction.",
+          "suggestion": "Reword to 'Which pair of steps is most appropriate at this visit?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0147",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box dates the reaction to 2021 at a US clinic, which makes methylparaben an unlikely cause, but the explanation never uses this. A student may wonder about the preservative or why the detail is there.",
+          "suggestion": "Add one sentence: 'US dental cartridges have not contained methylparaben since the 1980s, so the anesthetic, the sulfite or another exposure needs sorting out by testing.' Otherwise drop '(US clinic)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue's list of removal reasons leaves out an infected fracture, which the explanation, why D and MFX-8 all include.",
+          "suggestion": "Add it to the cue: 'remove it if it blocks reduction, is loose or broken, drains, has a periapical radiolucency, or the fracture is infected.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key D is the longest option and the only one with a trailing cause ('brought on by stress'). The phrase also overlaps with 'Anxiety-induced' in B, and the explanation names needle insertion as the trigger, not stress.",
+          "suggestion": "Shorten D to 'A vasovagal response to the needle' or 'Vasovagal presyncope'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C fall to the same single fact in the box (symptoms began before any solution was injected), so the item is really a choice between B and D.",
+          "suggestion": "Acceptable as is, since both match her allergy label. To strengthen it, replace C with a different mechanism that fits an injection visit, such as a reaction to intravascular epinephrine."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Quick relief on lying back is used as a deciding clue, but none of the cited quotes covers recovery when supine. SYN-3 says pallor, nausea and sweating may persist for hours after syncope.",
+          "suggestion": "Cite a syncope record that covers supine positioning and prompt recovery."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0111",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The levonordefrin half of the key rests only on VC-5, whose evidence is dog studies and whose conditions note the interaction may not occur with chronic dosing. VC-3 covers only epinephrine-containing labels. The key is still right, because the stem asks about risk and product labeling for levonordefrin solutions carries a tricyclic warning.",
+          "suggestion": "Add a verified quote of the tricyclic warning from the mepivacaine with levonordefrin label, and extend the explanation's 'severe, prolonged hypertension' sentence to both agents if the quote supports it."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The dose (75 mg) matters because VC-5 says low doses of 10-25 mg for chronic pain may not show the effect, yet the explanation never mentions dose. A student could assume a nerve-pain dose is too low to matter and choose D.",
+          "suggestion": "Add: 'The effect is likely dose dependent, and 75 mg is above the 10-25 mg doses often used for pain.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'each vasoconstrictor' without naming the two, so the question can't be understood until the options are read.",
+          "suggestion": "Reword: 'how does her risk of an exaggerated blood pressure response to epinephrine and to levonordefrin differ?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem doesn't say the block was successful. A failed block would leave sensation in all three roots, which gives option A a thin defense.",
+          "suggestion": "Use 'After a successful posterior superior alveolar block alone, ...'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A, 'In all three of the roots', is awkwardly padded.",
+          "suggestion": "Change it to 'In all three roots'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B and D differ only by gauge, so the key ranks 30 gauge above 25 gauge for false negatives. LA-37 says its source names a too-small gauge as a cause without comparing gauges, and warns against keying how much more reliable one is. The direction follows from the source and standard teaching, so the key holds, but the size of any difference is not established.",
+          "suggestion": "Add to the explanation: 'How much gauge matters is uncertain, and no gauge makes a negative aspiration proof.' Or cite a source that compares gauges."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Nothing in the patient box is needed; 'During her nerve block' is the only link to the case set.",
+          "suggestion": "Acceptable as a recall item in the set, or move it out as a standalone question."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why C say further imaging shows whether the root of tooth 10 is damaged. OSC-8 supports localization by CBCT and warns that overlap does not prove root damage, but no printed quote says further imaging assesses the root. The statement is clinically correct.",
+          "suggestion": "Add a cited fact on CBCT assessing root resorption of adjacent incisors, or keep the lines to localization."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0197",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem's 'what does it need before it sends the case out' and option D's 'from it to the second laboratory' lean on 'it' with two laboratories in play, so D takes a second reading.",
+          "suggestion": "Stem: 'what does the first laboratory need before sending the case out?' D: 'A signed order between the two laboratories'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D are wrong for the same reason (bite and braces are not supported causes of TMD), so a student who knows that one fact drops both, and B is answered outright by the box line 'without spreading'. A is still the single best answer.",
+          "suggestion": "Replace C or D with another question the record already answers, such as 'Does anything make the ache better or worse?'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0198",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only choice that reads 'No, and'; A and C read 'No, but', which marks them as qualified answers.",
+          "suggestion": "Use neutral punctuation in all four, for example 'No; treating her gums now may help lower her A1C' and 'No; treating her gums is unlikely to affect A1C'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation calls an A1C under 7% 'a common care goal'. This is correct, but DM-7, the only fact cited, does not state it.",
+          "suggestion": "Cite the fact record that holds the A1C goal, or drop the phrase."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0192",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The hygiene condition comes from the EFP S3 guideline on stage I-III periodontitis (PT-10), while the surgical endpoints come from the separate 2023 peri-implant guideline (PI-10). The explanation presents both as one 'EFP S3 guidance'. The key is sound under both.",
+          "suggestion": "Say in the explanation that the endpoints come from the EFP peri-implant guideline and the hygiene condition from the EFP periodontitis guideline, which includes implant surgery."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "All four options open with 'Coach home care', which tells the student that hygiene is the problem and adds repeated reading.",
+          "suggestion": "Optional: move it to the stem ('Besides coaching home care, what is the most appropriate next step...') and start each option at its deciding action."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B sits awkwardly with the stem's 'completely absorbed', so it is weaker than the explanation's label 'most tempting wrong answer' suggests; A or D is about as likely to draw students.",
+          "suggestion": "Keep B, but consider naming protein binding or renal excretion as the most tempting wrong answer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why A and D reason that matching midlines at first contact argue against uneven jaw growth. This is correct, but the cited facts define only the functional shift and do not say how a skeletal asymmetry would look.",
+          "suggestion": "Add a cited fact on telling a functional shift from a skeletal asymmetry, or word the lines as following from the definition of a functional shift."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

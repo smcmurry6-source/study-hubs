@@ -1,0 +1,27 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"The stem asks which change 'could follow'. Read literally, option A (up to about a quarter, facial) could also follow, since a smaller loss sits inside 'up to about half'. B is still clearly the best answer because the options are framed as upper limits.","suggestion":"Ask for the limit: 'Which best describes how much ridge width can be lost, and where the loss is greater?'"},
+  {"check":"citation","severity":"low","detail":"The stem names tooth 7, but EXO-12 says incisor regions resorb less than molar regions, and its 'up to about half' figure is for single-tooth extractions in general. A student who knows the regional difference could lean toward A. Human data do not make B wrong for an anterior site, so the key stands.","suggestion":"Use a molar or premolar site, or say 'after a single-tooth extraction' without a tooth number."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The explanation ends with 'Trials of the gel recorded no adverse effects.' This matches Cochrane, but the DSO-4 conditions note rare fatal hypersensitivity reactions linked to intra-alveolar chlorhexidine. On its own the sentence can read as 'the gel is risk free.'","suggestion":"Add: 'but rare serious allergic reactions to chlorhexidine in a socket have been reported, so ask about chlorhexidine allergy.'"},
+  {"check":"rationale","severity":"low","detail":"The 'why' for D gives moderate certainty for each product but does not say that the direct gel-versus-rinse comparison is low certainty (RR 0.74, 95% CI 0.46 to 1.20). That is the reason 'neither has proved better' is not the same as 'they are equal.'","suggestion":"Add to D or the explanation: 'the head-to-head evidence is low certainty and showed no clear difference.'"}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"B is the strongest alternative: the lesion is stable, soft, movable and not suspicious, and OBR-2 allows short-interval observation of innocuous lesions. The why line rules it out by persistence and lack of a diagnosis, which is adequate, but it does not say that observation would leave the two nondiagnostic biopsies unresolved.","suggestion":"Add to B: 'Two nondiagnostic biopsies call for a better sample, not more waiting.'"}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"C is the only option phrased as a possibility ('could let') while A, B and D state a present finding, so the exception stands out by its wording.","suggestion":"State it as a condition too, e.g. 'It is sound but exposes the fracture to mouth bacteria.'"},
+  {"check":"ambiguity","severity":"low","detail":"C does not say the tooth is healthy, but the explanation and MFX-8 support keeping only a healthy tooth. Involvement in an already infected fracture is a reason for removal, so the missing qualifier matters slightly.","suggestion":"Put 'sound' or 'healthy' in option C, as in the rewording above."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"'Socket defect measures 6 mm' does not plainly say that the 6 mm is the opening into the sinus; a molar socket itself is wider than that. The size decides the answer, though the stem's 'this opening' lets the reader infer it.","suggestion":"Write 'Opening into the sinus at the socket base: about 6 mm across.'"},
+  {"check":"style","severity":"low","detail":"The chief complaint 'Air rushed through when I rinsed' is an unusual description; patients typically report fluid coming out of the nose on rinsing, or air passing when they blow the nose.","suggestion":"Use 'Water came out of my nose when I rinsed.'"}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"'Early molar contacts' does not say whether they are on both sides, and nothing is said about deviation on opening. A unilateral condylar fracture (A) typically gives early contact on the injured side with deviation toward it, so this is the finding that best separates A from B. The anterior open bite still makes B the best answer.","suggestion":"Write 'Early molar contacts on both sides; anterior open bite; no deviation on opening.'"},
+  {"check":"ambiguity","severity":"low","detail":"'Clear retromolar trigones bilaterally' is vague. The reasoning depends on the absence of bruising there.","suggestion":"Write 'No retromolar bruising on either side.'"},
+  {"check":"citation","severity":"low","detail":"The deciding sign (premature posterior contacts with an anterior open bite in bilateral angle or condyle fractures) is in the MFX-6 claim, but none of the quotes printed under it contains that statement.","suggestion":"Add the supporting quote from the 2021 review to MFX-6."},
+  {"check":"rationale","severity":"low","detail":"The why line for A says only that the pattern is 'described for bilateral breaks' and does not teach what a unilateral condylar fracture would look like.","suggestion":"Add: 'One broken condyle usually gives early contact on that side and deviation toward it on opening.'"}
+ ]}
+]

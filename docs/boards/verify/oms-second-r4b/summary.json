@@ -1,0 +1,109 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks which change 'could follow' with no time frame. Read literally, option D (up to about a quarter, facial) also 'could' follow in a given patient, and the item sets it at tooth 7 while cited fact EXO-12 says incisor regions resorb less than molar regions. B is still the best answer because the options state upper limits and the published maximum is about half.",
+          "suggestion": "Ask for the upper limit and give a time: 'If it were left ungrafted instead, which best describes the most ridge width that may be lost over the following year, and where?' Or drop the tooth number and say 'a single maxillary tooth'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the most tempting wrong answer 'places the greater loss on the palatal side', which describes both A and C.",
+          "suggestion": "Name it: 'The most tempting wrong answer has the right amount but places the greater loss on the palatal side.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0166",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed option D ('It could let mouth bacteria into the fracture') is only a non-reason if the tooth is healthy, and neither the stem nor D says so. The explanation and the D why line both rest on 'healthy teeth'. For a carious, infected or loose tooth, bacterial seeding of the fracture is a defensible reason to remove it, and the cited fact lists involvement in an infected fracture as an indication, so a careful student can defend D as a recognized reason.",
+          "suggestion": "Put the qualifier in the option, e.g. D: 'It is sound and firm, but its socket opens into the fracture'. Then update the D why line to match."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only hedged, speculative option ('could let'), while A, B and C are present-tense findings ('keeps', 'is mobile', 'shows'). It is a theoretical worry among observed findings, so a test-wise student can pick it as the odd one out without knowing the indications.",
+          "suggestion": "Make D a finding in the same form as the others; the rewording above fixes this too."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem states the negative twice ('EXCEPT one. Which is the EXCEPTION?'), and the options' 'It' has to be read back to 'a tooth' across that second sentence.",
+          "suggestion": "Use one negative: 'Which finding is NOT a recognized reason to remove a tooth that lies in a mandibular fracture line?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue lists blocks, drains, wobbles and broken but leaves out the periapical radiolucency, which is option C.",
+          "suggestion": "Add it: 'remove it if it blocks, drains, wobbles, is broken or has a periapical radiolucency'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The bite is the only finding that separates D from C, but 'Early molar contacts' does not say which side. A unilateral condylar fracture classically gives early contact on the injured side with the jaw deviating to that side on opening, and the box is silent on deviation. The anterior open bite still makes D the best answer.",
+          "suggestion": "Write 'Early molar contacts on both sides; anterior open bite', and optionally 'no deviation on opening'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Clear retromolar trigones' is vague, while the B why line and the memory cue rely on the absence of retromolar bruising.",
+          "suggestion": "Write 'no retromolar bruising on either side'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line is garbled ('fits neither the bite pattern as well nor the clear retromolar areas').",
+          "suggestion": "Use: 'A single angle fracture does not explain this bite as well, and there is no retromolar bruising to suggest it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

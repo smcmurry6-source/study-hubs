@@ -1,0 +1,36 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0198",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C, \"equal global discrimination across cutoffs\", can be misread as equal performance at every cutoff, which equal AUCs would not support either. The word \"global\" rescues the intended reading, so B remains the single best answer.",
+          "suggestion": "Reword C to \"Both assays have equal overall discrimination, summarized over all cutoffs\" or simply \"Both assays have the same overall discriminating power\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives point estimates only. SCR-10's own condition says comparing AUCs needs a statistical test, so a strict reader could say C (equal) and D (better than chance) are not established without confidence intervals.",
+          "suggestion": "Optionally specify the observed values, for example \"in the same study sample, each had an observed AUC of 0.84\", and phrase C as \"the same observed overall discrimination\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

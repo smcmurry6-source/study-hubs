@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · The drafts finished (QB-03)
+
+70 more questions are published, 1,748 in all, and no drafts are left. The 39 that waited for room are in, 31 of the 32 that hadn't
+passed were fixed, and `b-anes-0149` was dropped. Four audits kept finding guessable questions, so the
+[report](bank/reports/QB-03.md) suggests when to stop. The build is 1,484,431 of 2,200,000 bytes.
+
 ### 2026-12-29 · Room for the waiting questions (QB-02)
 
 The build is 44,135 gzipped bytes smaller (1,451,540) with nothing missing: questions are published in the order of the notes, and
