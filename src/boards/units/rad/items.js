@@ -14,6 +14,7 @@ const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const PILOT = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } };
 const QB1902 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
+const QB1903 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 5 } };
 
 const items = [
   { ...BASE,
@@ -2422,6 +2423,176 @@ const items = [
       'The choice is right but the reason isn\'t. Bitewings are much better between teeth than in grooves.'],
     cue: 'High laser number on a brown, hard groove: suspect the stain first.',
     refs: ['RXQ-34', 'CDX-3', 'CDX-1', 'NRT-3'], unnamed: { 'NRT-3': 'The sealant is only an aside in the explanation, and the ADA 2016 and 2018 guidelines both recommend it' }, cc: 'CC7', fk: 'FK3', cog: 3, diff: 2, concept: 'laser-false-alarm', sec: 'rad-reading' },
+
+  // ---------- QB-19-03: two questions that need their image, then eight in words ----------
+  { ...QB1903, id: 'b-rad-0212', img: 'img-rad-0032', phase: 'plan',
+    stem: "A 19-year-old has had a dull ache in the lower left jaw for several weeks. Look at the bone around the three lower molars. Which treatment best fits what you see?",
+    choices: [
+      'Removal of the third molar and the tissue around it',
+      'Root canal treatment of the second molar',
+      'Removal of the tissue at the second molar roots, keeping the tooth',
+      'Removal of the second molar and the tissue at its roots'],
+    answer: 3,
+    ex: "A round, dense mass with a thin dark rim covers the root ends of the second molar, and the roots run into it. That fits a cementoblastoma, a benign tumor that grows from the root. It is removed together with its tooth, because leaving either part makes it more likely to come back. Dense bone from an infected pulp is the tempting choice, but it blends into the bone around it, with no dark rim, and stays separate from the root. A pathologist confirms the diagnosis.",
+    why: [
+      'The third molar is tipped and stuck, but the bone around its crown looks close to normal. The large change is at the second molar roots.',
+      'This would suit bone made dense by an infected pulp. That bone has no dark rim and doesn\'t join the root, and this crown shows no deep decay or filling.',
+      'The ends of the roots disappear into the mass, which suggests it is fused to them. Keeping the tooth could leave tumor behind, so the usual treatment takes both.',
+      'Correct. Fusion to the roots and the thin dark rim point to a cementoblastoma, which comes out with its tooth.'],
+    cue: 'Dense mass, dark rim, roots running into it: tumor and tooth come out together.',
+    refs: ['RXD-35', 'RXD-11', 'OTU-11', 'EN-12'], cc: 'CC4', fk: 'FK6', cog: 3, diff: 2, concept: 'cementoblastoma-treatment', sec: 'rad-lesions' },
+
+  { ...QB1903, id: 'b-rad-0213', img: 'img-rad-0033', phase: 'dx',
+    stem: "This bitewing was taken to check the bone level between the back teeth in both jaws. Look at the bone around the upper and lower teeth. What should be done next?",
+    choices: [
+      'Keep it, because the edge of the bone can be read in both jaws',
+      'Retake it with the sensor a little higher and the beam moved up',
+      'Retake it with the sensor a little lower and the beam moved down',
+      'Retake it with the sensor in the same place and the beam turned forward'],
+    answer: 1,
+    ex: "The white band across the top is a cone cut: the x-ray beam missed that part of the sensor. It hides all of the upper bone, which is half of what this image was for, so it needs a retake. Moving the beam up uncovers the top of the sensor. The sensor also sits low, so seat it higher, or the upper bone may still be off the image. Keeping the image would be right if the band missed the area you needed, as a small corner cut often does.",
+    why: [
+      'Some lower bone can be seen, but the white band hides all of the upper bone.',
+      'Correct. The band is at the top, where the beam didn\'t reach, so the beam moves up. A higher sensor makes room for the upper bone.',
+      'This goes the wrong way. A lower sensor and beam would show even less of the upper jaw.',
+      'Turning the beam forward changes how the contacts overlap. It does not uncover the upper bone.'],
+    cue: 'Move the beam toward the blank band. Retake only if the band hides what you need.',
+    refs: ['RXQ-35', 'RXQ-15', 'RXS-3'], cc: 'CC7', fk: 'FK3', cog: 3, diff: 2, concept: 'cone-cut-retake', sec: 'rad-intraoral' },
+
+  { ...QB1903, id: 'b-rad-0214', phase: 'prof',
+    stem: "A new graduate moves to a state that requires a thyroid collar for patients under 18 when an image is taken with a sensor inside the mouth. The state has no rule for other images. A 14-year-old needs standard bitewings and a panoramic image. Following the law and current American Dental Association (ADA) guidance, for which images should the patient wear a collar?",
+    choices: [
+      'The bitewings and the panoramic image',
+      'Neither the bitewings nor the panoramic image',
+      'The bitewings only',
+      'The panoramic image only'],
+    answer: 2,
+    ex: "The state rule is law, and ADA guidance doesn't cancel it. Standard bitewings use a sensor inside the mouth, so the collar goes on. The rule doesn't cover a panoramic image, so ADA guidance applies there. It no longer recommends collars for any dental image, because one can block the beam and force a retake. A collar for both is the tempting choice, since covering a child for every image sounds safest.",
+    why: [
+      'The rule stops at images taken inside the mouth. For the panoramic image the ADA no longer advises a collar, which can block the beam.',
+      'This matches ADA guidance for both images, but it breaks the state rule for the bitewings.',
+      'Correct. Follow the state rule where it applies, and the ADA advice where it doesn\'t.',
+      'This is backward. The rule covers the bitewings, and a panoramic image is where a collar is likely to get in the way.'],
+    cue: 'Advice can change before the law does. Follow the law, and only as far as it reaches.',
+    refs: ['RXS-26', 'RXS-6'], cc: 'CC44', fk: 'FK9', cog: 3, diff: 2, concept: 'collar-state-rule', sec: 'rad-safety' },
+
+  { ...QB1903, id: 'b-rad-0215', phase: 'plan',
+    stem: "A 38-year-old has a checkup. The exam shows no decay, the gums are healthy, and the decay risk is low. The last bitewings, taken 14 months ago, were clear. The dental plan pays for bitewings every 12 months. If nothing changes, when are the next bitewings due under the 2026 American Dental Association (ADA) guidance?",
+    choices: [
+      'Today',
+      'In about 4 months',
+      'In about 1 year',
+      'In about 4 years'],
+    fixed: true,
+    answer: 2,
+    ex: "For an adult with no decay and low risk, bitewings are due 24 to 36 months after the last set. This patient is at 14 months, so waiting about a year lands inside that range. Taking them today is tempting because the plan would pay, but the patient's need sets the timing, not the coverage. A new symptom, new decay or a higher risk would bring the date forward.",
+    why: [
+      'The plan pays for it, but coverage isn\'t a reason to take an image. At 14 months this patient isn\'t due.',
+      'That would be 18 months after the last set. It is the longest wait for an adult with decay or a higher risk.',
+      'Correct. That is about 26 months after the last set, inside the 24 to 36 months for a low-risk adult.',
+      'That would be more than 5 years after the last set. Early decay between the teeth could grow unseen.'],
+    cue: 'Low-risk adult: bitewings every 2 to 3 years, whatever the plan pays for.',
+    refs: ['RXS-21', 'RXS-1'], cc: 'CC45', fk: 'FK9', cog: 3, diff: 2, concept: 'bitewing-interval-insurance', sec: 'rad-selection' },
+
+  { ...QB1903, id: 'b-rad-0216', phase: 'plan',
+    stem: "A practice owner asks for a cone beam CT scan of every new patient, to help pay for the scanner. An associate has examined four new patients and looked at their 2D images. Which patient has the best reason for a scan?",
+    choices: [
+      'A 13-year-old whose unerupted upper canine overlaps the root of the lateral incisor',
+      'A 24-year-old whose lower third molar needs removal, with bone between its roots and the nerve canal',
+      'A 45-year-old with nine fillings and possible new decay between two molars',
+      'A 60-year-old with 5 mm pockets and even bone loss around the molars'],
+    answer: 0,
+    ex: "A scan is for a question that the exam and 2D images can't answer. One 2D image can't reliably show whether an unerupted canine lies in front of the next root or behind it. Two images from different angles can suggest the side, but a scan shows the exact position and any root damage better. The third molar is the tempting choice, because a scan does help when a panoramic image shows the roots close to the nerve canal, but here bone separates them. Paying for the scanner is never a reason to scan.",
+    why: [
+      'Correct. Overlap raises two questions: where the canine lies and whether the root is harmed. The answers change treatment.',
+      'The 2D image already shows bone between the roots and the canal. A scan would add dose, not an answer.',
+      'Bitewings are the image for decay between teeth. Guidance doesn\'t support a scan for finding decay.',
+      'Probing and 2D images are enough for most gum disease. A scan is kept for planning complex cases.'],
+    cue: 'Examine first, then 2D. Scan only for the question that is left.',
+    refs: ['RXS-23', 'RXS-7', 'OSC-8', 'OSC-4'], cc: 'CC45', fk: 'FK9', cog: 3, diff: 2, concept: 'cbct-every-patient', sec: 'rad-cbct' },
+
+  { ...QB1903, id: 'b-rad-0217', phase: 'prof',
+    stem: "At a nursing home, a dentist uses a handheld x-ray unit, with its cone close to the patient's face and its backscatter shield near the open end of the cone. For an upper central incisor image, the beam has to meet the tooth at an angle from above. Which setup gives the beam this angle and protects the dentist best?",
+    choices: [
+      'Tilt the unit down and leave the shield where it is',
+      'Tilt the unit down and slide the shield back to see the cone better',
+      'Keep the unit level and have the patient tip the chin up',
+      'Keep the unit level and have the patient tip the chin down'],
+    answer: 3,
+    ex: "The shield protects a zone straight behind it. That zone covers the dentist best when the unit is level, close to the patient, and the shield is at the end of the cone. So the patient's head makes the angle: with the chin down, a level beam meets the upper front teeth from above. For an upper back tooth, the patient leans the head sideways, toward the unit. Tilting the unit is tempting because that is how a wall-mounted unit is aimed, but it tips the protected zone away from the dentist. Follow the maker's instructions for your unit.",
+    why: [
+      'This gives the angle, but tilting the unit tips the shield too, so its protected zone no longer covers the dentist well.',
+      'This gives the angle but loses protection twice. Tilting the unit moves the protected zone off the dentist, and sliding the shield back shrinks it.',
+      'The dentist is protected, but this head position makes the beam come from below. It suits a lower front tooth.',
+      'Correct. The head makes the angle, so the dentist stays behind a level unit and its shield.'],
+    cue: 'Handheld unit: tip the head, not the unit.',
+    refs: ['RXS-24'], cc: 'CC47', fk: 'FK3', cog: 3, diff: 3, concept: 'handheld-shield-zone', sec: 'rad-safety' },
+
+  { ...QB1903, id: 'b-rad-0218', phase: 'prof',
+    stem: "A parent asks how much radiation a panoramic image gives. The dentist's unit gives about 17 microsieverts. About how long does it take a person in the US to get the same dose from natural sources?",
+    choices: [
+      'About 2 days',
+      'About 2 weeks',
+      'About 2 months',
+      'About 2 years'],
+    fixed: true,
+    answer: 0,
+    ex: "Natural sources, such as radon and soil, give a person in the US about 3.1 millisieverts a year. That is 3,100 microsieverts, or about 8.5 a day. Then 17 ÷ 8.5 is 2 days. Guessing weeks or months is common, because natural background is higher than most people think. The comparison helps a parent picture the dose. The image still needs a reason.",
+    why: [
+      'Correct. Natural background is about 8.5 microsieverts a day, so 17 microsieverts is about 2 days of it.',
+      'Two weeks of natural background is about 120 microsieverts, seven times this dose.',
+      'Two months of natural background is about 500 microsieverts, 30 times this dose.',
+      'Two years of natural background is about 6,200 microsieverts, hundreds of times this dose.'],
+    cue: 'Natural background in the US: about 8.5 microsieverts a day.',
+    refs: ['RXS-25'], cc: 'CC13', fk: 'FK10', cog: 3, diff: 3, concept: 'dose-in-background-days', sec: 'rad-safety' },
+
+  { ...QB1903, id: 'b-rad-0219', phase: 'dx',
+    stem: "A dentist plans to add a laser fluorescence device to the visual exam of biting surfaces. A surface will be called decayed if either the exam or the device is positive. Compared with the exam alone, how will the two together perform?",
+    choices: [
+      'Higher sensitivity and lower specificity',
+      'Higher sensitivity and higher specificity',
+      'Lower sensitivity and higher specificity',
+      'The same sensitivity and lower specificity'],
+    answer: 0,
+    ex: "When either test can make the call, decay has two chances to be found, so fewer lesions are missed. That is higher sensitivity. A sound surface also has two chances to be called decayed by mistake, so there are more false alarms. That is lower specificity. Where decay is rare, most surfaces are sound, so the extra false alarms can lead to fillings nobody needs. Expecting both to improve is tempting, because two tests sound better than one.",
+    why: [
+      'Correct. Decay is missed less often, and sound surfaces are called decayed more often.',
+      'A second test under this rule can only add positive calls. It can\'t take away a false alarm the exam already made, so specificity can\'t rise.',
+      'This is what happens when both tests must be positive before a surface is called decayed.',
+      'The device will find some decay that the exam misses, so sensitivity rises too.'],
+    cue: 'Either positive: miss less, overcall more. Both positive: the reverse.',
+    refs: ['RXQ-36', 'SCR-2'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 3, concept: 'either-positive-rule', sec: 'rad-reading' },
+
+  { ...QB1903, id: 'b-rad-0220', phase: 'plan',
+    stem: "A healthy 4-year-old comes for a first dental visit. The exam finds no decay, and the dentist can see the sides of the primary molars that face each other. The parent expects x-rays. What should the dentist do?",
+    choices: [
+      'Take two bitewings today, as a baseline for later visits',
+      'Take a panoramic image today, to check the permanent teeth',
+      'Take none until the molars close up or a problem appears',
+      'Take none until the first permanent molars come in'],
+    answer: 2,
+    ex: "Bitewings are for the sides of teeth that can't be seen or probed. Here there is still open space between the molars, so the dentist can check those sides directly, and an image would not change the care. Look again at each checkup. Bitewings may be needed once the molars touch and hide the sides, or if a sign or symptom appears. Bitewings as a baseline are the tempting choice, but a first visit alone isn't a reason.",
+    why: [
+      'Bitewings are for surfaces the dentist can\'t see or probe. Here the open spaces let the sides be checked directly.',
+      'Nothing in the exam raises a question about the permanent teeth, so this image has no reason yet.',
+      'Correct. No image is needed today. Closed contacts, a sign or a symptom would change that, so check at each visit.',
+      'Age isn\'t the trigger. The primary molars may close up, or a problem may appear, well before the permanent molars come in.'],
+    cue: 'Open contacts and nothing wrong: no bitewings yet.',
+    refs: ['RXS-22', 'RXS-1', 'RXS-8'], cc: 'CC10', fk: 'FK3', cog: 3, diff: 2, concept: 'child-open-contacts', sec: 'rad-selection' },
+
+  { ...QB1903, id: 'b-rad-0221', phase: 'plan',
+    stem: "Before ordering a cone beam CT, a dentist uses a panoramic image to estimate the implant length for a lower first molar site. A metal ball 5 mm in diameter was held at the site. On the image, the ball is 6 mm tall and the bone from the crest to the nerve canal is 15 mm tall. The top of the implant will be level with the crest. The dentist wants to keep the standard safety distance from the canal. Which of these is the longest implant that fits?",
+    choices: ['8 mm', '10 mm', '11.5 mm', '13 mm'],
+    fixed: true,
+    answer: 1,
+    ex: "The ball shows how much the image enlarges this site: 6 ÷ 5 = 1.2. The real bone height is 15 ÷ 1.2 = 12.5 mm. Take away the standard 2 mm safety distance and 10.5 mm is left, so the 10 mm implant fits. The 13 mm choice is tempting because 15 minus 2 is 13, but that treats the enlarged image as the real size, and a 13 mm implant would enter the canal. This is an estimate. A cone beam CT is recommended for the final plan.",
+    why: [
+      'It would fit, but it isn\'t the longest that does. There is room for 10.5 mm.',
+      'Correct. 15 ÷ 1.2 = 12.5 mm of real bone, less 2 mm, leaves 10.5 mm.',
+      'This fits in 12.5 mm of bone but leaves only 1 mm above the canal, less than the standard 2 mm.',
+      'This is 15 minus 2, which treats the enlarged 15 mm as real. The real height is only 12.5 mm.'],
+    cue: 'Ball on the image ÷ real ball = magnification. Divide by it, then take off 2 mm.',
+    refs: ['RXI-24', 'IMP-9'], cc: 'CC7', fk: 'FK10', cog: 3, diff: 3, concept: 'panoramic-ball-correction', sec: 'rad-pano' },
 ];
 
 const cases = [

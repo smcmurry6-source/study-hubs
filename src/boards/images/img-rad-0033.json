@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0033",
+  "file": "img-rad-0033.webp",
+  "kind": "radiograph",
+  "label": "Bitewing radiograph",
+  "alt": "Bitewing of back teeth with a blank white band across the top. The band has a straight, slightly sloping edge and covers the upper bone, the upper roots and the upper part of the upper crowns. The lower teeth and some of the bone between them can be seen.",
+  "shows": "A bitewing with a cone cut across the top that the source scored as affecting its diagnostic value. The unexposed band hides the upper roots and the upper bone crest; the lower bone crest between the premolars can be seen.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492766/",
+  "figure": "Fig. 2, top row, score 2: cone cutting that affects diagnostic value on a bitewing",
+  "title": "Evaluating cone cut in rectangular collimation in intraoral radiography: application of ALADA and radiation stewardship",
+  "author": "Clark-Perry D, Berkhout WER, Sanderink GC, Slot DE",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to one bitewing without its caption; converted to WebP. Not enlarged.",
+  "credit": "Clark-Perry D et al., CC BY 4.0",
+  "sha256": "11734971d8cceca15ad9ffa1542c2b00e645d844284bcdc71e3be779704dd858",
+  "width": 465,
+  "height": 352
+}

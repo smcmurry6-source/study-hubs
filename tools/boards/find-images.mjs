@@ -71,7 +71,7 @@ async function main(argv) {
     const keys = [...(await (await get(`${BUCKET}?list-type=2&prefix=${a}.`)).text()).matchAll(/<Key>([^<]+)<\/Key>/g)].map(m => m[1]);
     fs.mkdirSync(out, { recursive: true });
     for (const name of f.files) {
-      const key = keys.filter(k => path.basename(k).replace(/\.\w+$/, '') === name.replace(/\.(jpe?g|png|gif|tiff?)$/i, '') && /\.(jpe?g|png|gif)$/i.test(k)).pop();
+      const key = keys.filter(k => path.basename(k).replace(/\.\w+$/, '') === name.replace(/\.(jpe?g|png|gif|tiff?|webp)$/i, '') && /\.(jpe?g|png|gif|webp)$/i.test(k)).pop();
       if (!key) { console.log(`${name}: not in the bucket`); continue; }
       const to = path.join(out, `${a}-${b}${f.files.length > 1 ? '-' + (f.files.indexOf(name) + 1) : ''}${path.extname(key)}`);
       fs.writeFileSync(to, Buffer.from(await (await get(BUCKET + key.split('/').map(encodeURIComponent).join('/'))).arrayBuffer()));

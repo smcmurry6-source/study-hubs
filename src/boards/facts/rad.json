@@ -2992,6 +2992,336 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-21",
+   "topic": "Bitewing timing at recall",
+   "claim": "For an adult with no clinical decay and no raised risk, recall bitewings are due 24 to 36 months after the last ones. How often to take images depends on the patient's need, not on what insurance pays or on convenience.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2; the same interval as 2012). With decay or raised risk the adult interval is 6 to 18 months. The intervals guide judgment; a new sign or symptom changes the answer.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, recall visit, no caries, adult",
+     "quote": "24- to 36-mo intervals"
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Recommendations for Imaging Frequency",
+     "quote": "The frequency of imaging should be determined on the basis of patient need and not insurance coverage or convenience."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-22",
+   "topic": "New child patient",
+   "claim": "A new child patient in the primary dentition with no evidence of disease and open contacts between the teeth may need no radiographs. Images are for proximal surfaces that can't be seen or probed.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2). A sign, a symptom or closed contacts changes the answer.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, new patient, primary dentition",
+     "quote": "Patients without evidence of disease and with open proximal contacts may not require a radiographic examination."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, new patient, primary dentition",
+     "quote": "posterior bite-wing radiographs if proximal surfaces cannot be visualized or probed"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Table 1, new patient, primary dentition",
+     "quote": "Patients without evidence of disease and with open proximal contacts may not require a radiographic exam at this time"
+    }
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-23",
+   "topic": "When a CBCT is justified",
+   "claim": "No image is taken before the clinical exam. CBCT is not supported for finding caries, and periodontal disease in general doesn't call for one. It may be considered when 2D images don't give enough information, for example to locate an impacted tooth. Third molars aren't screened with images without a clinical reason, and CBCT is considered for one only when a panoramic image suggests a raised risk to the inferior alveolar nerve.",
+   "conditions": "ADA and AAOMR, 2026 (Box 2, sections 1, 3 and 4).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 1.2",
+     "quote": "Radiographic screening shall not be performed before the clinical examination."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.1",
+     "quote": "The evidence does not support CBCT for caries detection."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 2.5",
+     "quote": "Management of periodontal disease, in general, does not warrant use of CBCT, although CBCT may be indicated for treatment planning of complex cases."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.2",
+     "quote": "When 2-dimensional imaging does not provide adequate information, such as during suspected pathosis, trauma, or localization of impacted teeth, CBCT may be considered."
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Third molars",
+     "quote": "When panoramic radiography indicates an increased risk of developing an inferior alveolar nerve injury"
+    }
+   ],
+   "units": [
+    "rad",
+    "oms",
+    "ortho",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-24",
+   "topic": "Handheld x-ray units",
+   "claim": "With a handheld unit the operator is best protected directly behind the backscatter shield, with the shield at the outer end of the cone, close to the patient, and the unit held level at mid-torso height. When an angle is needed, the patient tilts the head; the unit is not tilted. Tilting the unit, sliding the shield back or holding the unit away from the patient shrinks the protected zone. If the unit must be used without the shield, the operator wears a lead apron.",
+   "conditions": "Follow the maker's instructions and state rules. The maker's text says \"perpendicular to the operator\"; \"level\" is our wording for a standing operator. Which way the head tips is geometry. For front teeth the beam comes from the front, so the chin goes down for an upper view and up for a lower one. For back teeth the beam comes from the cheek, so the head leans sideways: toward the unit for an upper view (moving the head and not the unit is also taught in Bruhn and Lintag-Nguyen, Dimensions of Dental Hygiene 2018;5(10):30-31, a page that refuses scripts).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "the operator remains within the cone-shaped backscatter protection zone immediately behind the backscatter shield"
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "the backscatter shield is positioned at the outer end of the collimator cone"
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "the patient tilts their head when needed to accommodate exposures"
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1 Radiation Safety",
+     "quote": "Operation outside the protection zone (or with a diminished protective zone) requires proper precautions such as the use of lead aprons."
+    },
+    {
+     "src": "nomad-user-manual",
+     "loc": "2.1, figure of positions that reduce protection",
+     "quote": "Shield slid back Non-perpendicular MINIMIZED PROTECTION"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Hand-held X-ray Units",
+     "quote": "holding the device at mid-torso height"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Hand-held X-ray Units",
+     "quote": "keeping the cone as close to the patient’s face as practical"
+    },
+    {
+     "src": "ada-fda-radiographs-2012",
+     "loc": "Hand-held X-ray Units",
+     "quote": "If the hand-held device is operated without the ring shield in place, it is recommended that the operator wear a lead apron."
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-25",
+   "topic": "Natural background",
+   "claim": "People in the US get about 3.1 millisieverts a year from natural sources. That is about 8.5 microsieverts a day (3,100 divided by 365).",
+   "conditions": "A comparison for explaining a dose, not a statement about one person's risk. The total with man-made sources is about 6.2 mSv a year.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Radiation in Context",
+     "quote": "about half of this dose (i.e., 3.1 mSv) from natural sources (e.g., soil, radon)"
+    }
+   ],
+   "units": [
+    "rad",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXS-26",
+   "topic": "State rules on collars",
+   "claim": "The AAOMR (2023) and the ADA advise against thyroid collars for dental images, but some state rules still require one for certain images. A dentist follows the state rule until it changes. Where the rule doesn't reach, the profession's advice applies.",
+   "conditions": "Oregon is the example: its rule covers children and intraoral exposures, with an exemption for rectangular collimation. Give the rule in the stem; don't test which state has which rule.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "oregon-intraoral-xray-rule",
+     "loc": "(7)(d)",
+     "quote": "All pediatric patients shall wear a 0.25 millimeter lead equivalent thyroid collar to protect the thyroid during intraoral X-ray exposures."
+    },
+    {
+     "src": "aaomr-shielding-2023",
+     "loc": "Results",
+     "quote": "thyroid shielding not be used during intraoral, panoramic, cephalometric, and cone-beam computed tomographic imaging"
+    },
+    {
+     "src": "aaomr-shielding-2023",
+     "loc": "Practical implications",
+     "quote": "State and local authorities should be contacted to update regulations"
+    },
+    {
+     "src": "ada-radiographs-2026",
+     "loc": "Dental Imaging Safety",
+     "quote": "Adhering to all applicable federal, state and local regulations on radiation safety"
+    }
+   ],
+   "units": [
+    "rad",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-35",
+   "topic": "Cone cut that hides the target",
+   "claim": "A cone cut large enough to make the diagnostic area unreadable means the image is retaken. A small one that spares the area does not.",
+   "conditions": "The fix is to line the beam up with the receptor (RXQ-15: a cone cut is a beam and receptor that don't line up). The direction is geometry: the blank band is on the side the beam missed, so the beam moves toward it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Introduction",
+     "quote": "The occurrence of small cone cuttings does not necessarily affect the diagnostic quality."
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Introduction",
+     "quote": "it can make the diagnostic area of the radiograph unreadable. In this situation, the radiograph should be retaken"
+    }
+   ],
+   "units": [
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXQ-36",
+   "topic": "Two tests, positive if either is",
+   "claim": "When two tests are used together and either positive counts as disease, fewer cases are missed (sensitivity rises) and more healthy people or teeth are called diseased (specificity falls).",
+   "conditions": "Compared with one of the tests alone. The size of the change depends on how much the two tests agree.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "sequence-tests-2024",
+     "loc": "Discussion",
+     "quote": "could improve the sensitivity over and above a single FIT but it would be at the expense of the specificity"
+    },
+    {
+     "src": "parallel-testing-osu",
+     "loc": "Diagnostic Testing in Parallel",
+     "quote": "Parallel testing increases sensitivity and the negative predictive value, but reduces the specificity and the positive predictive value."
+    }
+   ],
+   "units": [
+    "rad",
+    "oper",
+    "pubh"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-24",
+   "topic": "Correcting panoramic magnification",
+   "claim": "A panoramic image enlarges what it shows, by an amount that differs from site to site. A metal ball of known size at the site gives the magnification: its image size divided by its true size. Dividing a measurement by that number gives the true length. This suits a first estimate: a panoramic image may be used for the first assessment before an implant, and CBCT is recommended for planning the surgery.",
+   "conditions": "Rate as the source defines it: (image size minus true size) divided by true size. The ball must sit at the site measured.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 7.1.1",
+     "quote": "Initial assessment before dental implants, panoramic radiography may be performed. However, for presurgical planning and placement of dental implants, CBCT is recommended"
+    },
+    {
+     "src": "opg-metal-balls-2013",
+     "loc": "Methods",
+     "quote": "dividing the radiological implant length by the implant's real length and the radiological ball height by the ball's real height"
+    },
+    {
+     "src": "opg-magnification-2017",
+     "loc": "Methods",
+     "quote": "magnification rate = (a1- a2)/a2 × 100%"
+    },
+    {
+     "src": "opg-magnification-2017",
+     "loc": "Background",
+     "quote": "estimate the real bone measurement based on the OPG measurement and the magnification rate"
+    },
+    {
+     "src": "opg-magnification-2017",
+     "loc": "Conclusion",
+     "quote": "The magnification rates of OPG at these teeth are different."
+    }
+   ],
+   "units": [
+    "rad",
+    "pros",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXD-35",
+   "topic": "Cementoblastoma treatment",
+   "claim": "A cementoblastoma can cause swelling and pain that root canal treatment does not help. It is removed completely together with the tooth it is fused to, which makes recurrence less likely.",
+   "conditions": "Imaging gives a likely diagnosis; the pathologist confirms it. OTU-11 has the tumor's other features.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cementoblastoma-3d-2021",
+     "loc": "Introduction",
+     "quote": "Management of cementoblastomas typically involves complete removal of the tumour and the associated tooth to reduce the likelihood of recurrence."
+    },
+    {
+     "src": "cementoblastoma-3d-2021",
+     "loc": "Case",
+     "quote": "root canal treatment had been performed, without any effect on the pain or swelling"
+    },
+    {
+     "src": "cementoblastoma-3d-2021",
+     "loc": "Fig. 1",
+     "quote": "a sclerotic, sharply delineated lesion with a low- attenuation halo, fused with the root of the adjacent mandibular molar tooth"
+    }
+   ],
+   "units": [
+    "rad",
+    "opath",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
   }
  ]
 }

@@ -1,0 +1,145 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem hands over the 2 mm safety distance, so only the scaling step (6 ÷ 5) is tested, and choice C (1 mm left above the canal) catches an arithmetic slip rather than a student who doesn't know the margin.",
+    "suggestion": "Optional: replace \"wants to stay at least 2 mm from the canal\" with \"wants to keep the standard safety distance from the canal\", so choice C tests the margin too. The key stays B."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The choices are not parallel. Only choice A says the cone stays close to the face, which is correct technique, while the keyed choice D says nothing about distance. A student who knows that close is right can be pulled to A by a detail D leaves out.",
+    "suggestion": "Put the distance in the stem (\"with its cone close to the patient's face and its backscatter shield near the open end of the cone\") and cut it from A: \"Tilt the unit down and leave the shield where it is\"."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "The keyed action may not be enough alone. The explanation admits that the sensor sits low and that the upper bone \"may still be off the image\" if only the beam moves. The image agrees: the bite tab is above the middle of the sensor. D is still clearly the best choice.",
+    "suggestion": "Put the full fix in the choice: D \"Retake it with the sensor a little higher and the beam moved up\", with B as its mirror, \"Retake it with the sensor a little lower and the beam moved down\"."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choices B and D both end \"to cover the whole sensor\", which tells the student that the beam missed part of the sensor before they read the white band for themselves.",
+    "suggestion": "Cut \"to cover the whole sensor\" from B and D, and \"to open the contacts\" from C so the choices stay parallel."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Someone who has never studied test accuracy can answer this by logic. The stem spells out the either-positive rule, and the choices translate sensitivity and specificity into plain outcomes. More ways to be called decayed must mean fewer missed and more overcalled, which is B. A and C contradict the stated rule. The terms the item is meant to teach appear only in the explanation.",
+    "suggestion": "Use the terms in the choices: A \"Higher sensitivity and higher specificity\", B \"Higher sensitivity and lower specificity\", C \"Lower sensitivity and higher specificity\", D \"The same sensitivity and lower specificity\". Keep the plain meaning in the explanation and the why lines."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "\"Few patients at a clinic have tooth decay\" is not needed to answer. It only sets up a remark in the explanation, so a student may look for a use for it.",
+    "suggestion": "Cut the sentence, or make it matter by also asking about the positive predictive value."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choices A, C and D all say there is something dense at the second molar, and A and C say it is at the roots. The student is told where to look and that it is dense, so the image is needed only for the dark rim and the fusion to the roots.",
+    "suggestion": "Name the treatment without the finding: A \"Removal of the second molar together with the tissue at its roots\", C \"Removal of the tissue at the second molar roots, keeping the tooth\", D \"Root canal treatment of the second molar\", B \"Removal of the third molar\"."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem supplies both doses, so this is a milli-to-micro conversion and a division by 365. Anyone who knows the metric prefixes gets A with no knowledge of dental radiation. The fact worth learning (background is about 8.5 microsieverts a day, so a panoramic image is a matter of days) is handed over in other units.",
+    "suggestion": "Take the 3.1 millisievert figure out of the stem and ask for the size of the comparison: \"The unit gives about 17 microsieverts. About how long does it take a person in the US to get the same dose from natural sources?\" with choices such as 2 days, 2 weeks, 2 months and 2 years. Keep the arithmetic in the explanation and rewrite the why lines for the new choices."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Choice C (20 days) comes only from a slipped decimal point, not from a misunderstanding a student is likely to have.",
+    "suggestion": "The rewrite above replaces it. If the calculation stays, use a wrong answer that comes from a real error in method."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choice D rules itself out: \"well clear of the nerve canal\" says there is nothing left to find, though the explanation calls it the tempting choice. C is then the only patient with an unanswered question about position (\"overlaps the root\").",
+    "suggestion": "Make D state the finding without the all-clear, for example \"A 24-year-old whose lower third molar needs removal; on the panoramic image, bone separates its roots from the nerve canal\", so the student has to judge that the risk isn't raised."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Common sense reaches the key. The stem piles up reassurance (healthy, no decay or other problem, low risk, open spaces), and \"The parent expects x-rays\" signals that the answer is to say no. Two choices begin \"Take none today\", and A is the flexible, careful one while D fixes an age. The deciding finding, open contacts, is just one item in the list and need not be noticed.",
+    "suggestion": "Cut \"or other problem\" and \"the decay risk is low\", and give the contacts as an exam finding to interpret: \"The exam finds no decay, and the dentist can see the sides of the primary molars that face each other.\" Make the two \"none\" choices equally firm: A \"Take none until the exam gives a reason\", D \"Take none until the first permanent molars come in\". Adjust D's why line to match."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue \"No bitewings until you can't\" is hard to read with its verb missing, and it leaves out the other triggers that the explanation gives (a sign or a symptom).",
+    "suggestion": "\"Open contacts and nothing wrong: no bitewings yet. Closed contacts, a sign or a symptom: think again.\""
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK3 (physics and chemistry of technologies) doesn't fit a decision about whether a child needs an image. R01 and R08 test the same kind of decision and carry FK9.",
+    "suggestion": "Use the same foundation knowledge tag as R01 and R08."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem's rule settles the bitewings alone, so A and D drop out with no outside knowledge. \"Where the state has no rule, the dentist follows current ... guidance\" then hints that the guidance differs from the rule. The choice between B and C still needs the ADA position.",
+    "suggestion": "Optional: shorten the second sentence to \"The state has no rule for other images.\" and ask \"Following the law and current American Dental Association (ADA) guidance, for which images should the patient wear a collar?\""
+   }
+  ]
+ }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Choice B's why line covers only the shield. It never says that B also tilts the unit, which is the other half of what is wrong with it, so a student could think B fails only because of the shield.",
+        "suggestion": "Add it: \"Tilting the unit already moves the protected zone off the dentist, and sliding the shield back shrinks it further.\""
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The upper crowns are cut off about halfway up and the sensor sits low, so by eye the upper bone crest would land at or just past the top edge of the sensor even with the beam covering all of it. The explanation treats seating the sensor higher as a maybe (\"if the upper bone still doesn't fit\"), and D's why line leaves it out. D is still clearly the best of the four choices.",
+        "suggestion": "Make it firmer: \"The sensor also sits low, so seat it higher for the retake too, or the upper bone may still be off the image.\""
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The screen-reader text says the band covers everything above the crowns of the upper teeth. On the image it also covers the upper part of those crowns.",
+        "suggestion": "Change to \"covers the upper bone, the roots and the upper part of the crowns of the upper teeth\"."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The choices hand over the image finding. A and C both say \"a growth at the second molar roots\", so without the image a student can tell where the lesion is and that it is a growth, and is left with a coin flip between taking the tooth and keeping it. No choice stands for the real look-alike at that site, dense bone reacting to an infected tooth (condensing osteitis), although the cited facts give root fusion as the feature that separates the two. B and D point to other teeth and fall away at one glance at the image.",
+        "suggestion": "Keep A and C, but replace D (or B) with a competing reading of the same dense area, such as \"Root canal treatment of the second molar, for dense bone caused by an infected pulp\", and use neutral wording in A and C (\"Removal of the dense area at the second molar roots, together with the tooth\" / \"..., keeping the tooth\"). Write the new why line from the root fusion and the dark rim."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "\"One 2D image can't show whether an unerupted canine lies in front of the next root or behind it\" is a little absolute: a single panoramic image can hint at the side, just not reliably. The cited facts support only that CBCT localizes better.",
+        "suggestion": "Change to \"One 2D image can't reliably show whether...\"."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem does the student's reasoning and announces A. It says no decay, no injury, low risk, space between the molars, and then that \"every side of each tooth can be seen and is clean and sound\". With nothing left to look for, common sense alone says no x-rays. Between the two \"none\" choices, the flexible one (A, \"decide again at each checkup\") beats the rigid one (D, \"until the first permanent molars have come in\") without any knowledge. The rule being tested, that open contacts let the sides be examined without bitewings, is given instead of asked.",
+        "suggestion": "Give only the finding: \"The exam finds no decay, the decay risk is low, and there are open spaces between the primary molars.\" Delete \"every side of each tooth can be seen and is clean and sound\" and let the explanation make that link. Make D less rigid, for example \"Take none today, and plan the first bitewings for age 6\"."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem supplies both rules, so this is a reading exercise. It says the state \"requires\" a collar when the sensor is inside the mouth, and that the ADA no longer recommends collars for \"any dental image\". Anyone who knows a bitewing goes in the mouth and that a law must be followed gets B without knowing anything about collars. C, the older habit of a collar for everything, is ruled out by the stem itself.",
+        "suggestion": "Keep the state rule but take out the ADA position, so the student has to know it: replace the second sentence with \"Where the state has no rule, the dentist follows current American Dental Association (ADA) guidance.\" C then becomes a real trap for anyone who still thinks collars are advised. State the ADA position in the explanation. Raise the difficulty to 2."
+      }
+    ]
+  }
+]
