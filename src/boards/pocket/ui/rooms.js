@@ -10,7 +10,7 @@ function rooms(page, art, save, { text, at, onBuild, onErase, onDecor, onPeople,
   const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(0)}<p class="dp-lead">${line}</p>${lesson(text)}
     ${part('', fresh)}${part('Make one better', more)}${part('Finished', done)}<div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
     ${foot(plain('toPrac', 'Back to the practice'))}`, 'Build');
-  each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; page.$('side2').onclick = onPeople; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
+  each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; page.$('side2').onclick = onPeople; twice(page.$('erase'), 'Click again to erase your money, rooms and finds. Your answers stay.', onErase);
   const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
 }
 module.exports = rooms;

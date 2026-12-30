@@ -20,7 +20,7 @@ const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, n
 function shop(page, sets, { save, still, lost, text, at, to, onSet, onBuy, onRooms, onPeople, onBack }) {
   const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : '<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
     ${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
-    <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decorations');
+    <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decor');
   page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('side2').onclick = onPeople; page.$('purse').textContent = dollars(save.money); if (!sets) return;
   const goods = save.goods, set = p.querySelector('.dp-goods');
   function show(k) {

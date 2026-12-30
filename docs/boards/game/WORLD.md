@@ -17,7 +17,7 @@ and Timmy has the keys. The headlamp is a little odd. Switch it on at night and 
 
 ## The eight regions
 
-All 19 INBDE units have a home. Gumwood comes first; after it, the regions of an act can be played in any order. A region leans toward its units; it never locks a question away ([LEARNING.md](LEARNING.md)).
+All 19 INBDE units have a home. Gumwood comes first; after it, the regions of an act can be played in any order, except Echo Caverns, which opens once the Bridgeworks and Papilla Meadows are well (2026-12-30): its three nights talk about the notes found in those, and the one down there is the last of them. A region leans toward its units; it never locks a question away ([LEARNING.md](LEARNING.md)).
 
 | # | Region | Looks and sounds like | Units | Questions today |
 |---|---|---|---|---|

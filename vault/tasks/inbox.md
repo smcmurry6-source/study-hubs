@@ -506,3 +506,4 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
 - [ ] **Boards: eleven published questions are still guessable or awkwardly worded** (2026-12-29 final check; the keys
   are right): `b-oms-0104`, `b-anat-0119`, `b-micro-0161`, `b-ortho-0111`, `b-ortho-0116`, `b-peds-0124`,
   `b-pubh-0127`, `b-rad-0136`, `b-anes-0112`, `b-infect-0107`, `b-oper-0106` (same report).
+- [ ] **Six test pictures sit at the top of the repo** (`flow-desk-*.png`, `flow-phone-*.png`, 420 KB): left there by the redesign's release (#359), nothing links to them, and they're published with the site. Delete them if Sam agrees (2026-12-30, found in Crown Harbor's review)

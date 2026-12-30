@@ -32,13 +32,14 @@ async function open(browser, { width, height, still, dark, before, sounds }) {
     return fs.existsSync(file) ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
   });
   const p = await ctx.newPage(), errors = [], events = [];
-  p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (/webgl context/i.test(m.text())) errors.push(m.text()); });
+  p.on('pageerror', e => errors.push(e.message)); p.on('console', m => { if (/webgl context|whole game scrolled/i.test(m.text())) errors.push(m.text()); });
   p.setDefaultTimeout(20000);
   await p.exposeFunction('observeAnswer', a => { events.push(a); });
   await p.addInitScript(() => {
     localStorage.setItem('sh_pref_celebrate', 'off'); localStorage.setItem('sh_pref_pet', 'off');
     const now = performance.now.bind(performance); window.readingTime = 0; performance.now = () => now() + window.readingTime;   // reading without waiting
     document.addEventListener('boards:answered', e => window.observeAnswer(e.detail));
+    document.addEventListener('scroll', e => { if (e.target.classList && e.target.classList.contains('dp-game')) console.error('the whole game scrolled'); }, true);      // a sheet finding its row takes nothing else with it
     // the game as it's made, so the test can read the fight, speed the scene up, or hand it another bank
     let made; Object.defineProperty(window, 'BoardsPocket', { get: () => made && ((r, e, u) => window.game = made(r, window.onlyThese ? { ...e, questions: window.onlyThese(e.questions) } : e, u)), set: f => { made = f; } });
   });
@@ -62,7 +63,8 @@ async function anew(p, loud = false) {
 const phase = (p, ...want) => p.waitForFunction(w => window.game && w.includes(window.game.phase), want);
 
 /* what slides in has slid in, however slow the machine (two animation frames, so one just added has started) */
-const settled = p => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0));
+// and until the glass that catches the end of a double click is gone (ui/page.js shield)
+const settled = p => p.waitForFunction(() => { const g = document.querySelector('#dp-shield'); return !g || g.hidden; }).then(() => p.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))).then(() => Promise.race([new Promise(r => setTimeout(r, 15000)), Promise.all(document.getAnimations().filter(a => a.effect && a.effect.getComputedTiming().endTime !== Infinity).map(a => a.finished.catch(() => 0)))])).then(() => 0)));
 
 /* what's on screen, whole and on top: null when it's fine. Everything outside a list that scrolls has to be in reach as it is */
 const wrong = p => p.evaluate(() => {
@@ -156,7 +158,7 @@ async function walk(browser, { width, height, still, dark }) {
     await again('waiting'); await p.keyboard.press('e'); await phase(p, 'question'); await again(); await answer(false, true, false); assert.equal((await state(p)).money, 25);
     await p.click('#dp-fight'); await phase(p, 'play'); await p.keyboard.press('1'); await again(); assert.equal(events.length, 2);
     // leaving by the button keeps it too, and it can be ended
-    await p.click('#dp-exit'); await p.click('#dp-leave [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.click('[data-game="deep-pocket"]'); await p.waitForSelector('#dp-give'); await p.waitForTimeout(400); await p.click('#dp-give'); await p.click('#dp-give'); await p.waitForSelector('#dp-down'); assert.equal(await p.evaluate(() => window.game.save.money), 25);
+    await p.click('#dp-exit'); await p.click('#dp-leave [data-back]'); await p.waitForSelector('[data-game="deep-pocket"]'); await p.click('[data-game="deep-pocket"]'); await p.waitForSelector('#dp-give'); await p.waitForTimeout(400); await p.dblclick('#dp-give'); assert.ok(await p.isVisible('#dp-carry'), 'a double click doesn’t end a night'); await p.waitForTimeout(800); await p.click('#dp-give'); await p.waitForSelector('#dp-down'); assert.equal(await p.evaluate(() => window.game.save.money), 25);
     const had = await p.evaluate(ids => ids.map(i => JSON.parse(localStorage['boards-state-v1']).seen[i].n), events.map(e => e.qid)); assert.deepEqual(had, [1, 1]);
     // nights to the end, until Today's set is done
     let wins = 0, played = 0, told = 0; for (let g = 0; g < 5; g++) {
@@ -500,7 +502,7 @@ async function opening(browser, { width, height, still, dark }) {
     // an older practice: home, never through any of it. Then it can be watched again
     const save = { v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 6, wins: 3 } }, bought: { 'steri:1': 200 }, best: { level: 4, 'story:gumwood': 1, 'told:gumwood:1:after': 1, ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) }, last: {}, clinic: { rooms: {} } };
     await get(s => { window.game.close(); localStorage['boards-pocket-v1'] = s; }, JSON.stringify(save)); await p.evaluate(url => { location.href = url; location.reload(); }, GAME).catch(() => {}); await p.waitForSelector('#dp-continue'); await look('returning'); assert.equal(await p.locator('.dp-first button').count(), 3); await tap('#dp-continue', true); await phase(p, 'home'); await p.waitForTimeout(300); assert.equal(await get(() => window.game.phase), 'home'); assert.equal(await far(), 36);
-    await p.click('#dp-goals'); await phase(p, 'board'); const again = p.locator('#dp-again'); await p.click('#dp-side2'); await p.click('[data-leaf="stories"]'); await again.scrollIntoViewIfNeeded(); await look('almanac'); await slow(); await again.click(); await p.waitForSelector('#dp-line', { state: 'attached' }); assert.equal(await beat(), 0); await fast(); await p.click('#dp-skip'); await phase(p, 'home'); assert.equal(await get(() => window.game.save.money), 700, 'nothing changes for having watched it');
+    await p.click('#dp-goals'); await phase(p, 'board'); const again = p.locator('#dp-again'); await p.click('#dp-side2'); await p.click('[data-leaf="stories"]'); await again.scrollIntoViewIfNeeded(); await look('almanac'); await slow(); await again.click(); await p.waitForSelector('#dp-line', { state: 'attached' }); assert.equal(await beat(), 0); await fast(); await p.click('#dp-skip'); await phase(p, 'board'); assert.ok(await p.locator('#dp-again').isVisible(), 'back on the page it was opened from'); assert.equal(await get(() => window.game.save.money), 700, 'nothing changes for having watched it');
     // a new practice asks first, and takes the place of the old one everywhere; answers are the hub's and stay
     await p.reload(); await p.waitForSelector('#dp-new'); const seen = await get(() => JSON.stringify(JSON.parse(localStorage['boards-state-v1']).seen)); await tap('#dp-new'); await p.waitForSelector('#dp-fresh'); await look('start-again'); await tap('#dp-keep', true); await p.waitForSelector('#dp-continue'); await tap('#dp-new'); await tap('#dp-fresh'); await p.waitForSelector('#dp-line', { state: 'attached' }); assert.deepEqual(await get(() => { const s = window.game.save; return [s.money, s.fights, s.rooms.length, s.far('story:gumwood')]; }), [0, 0, 0, 0]); assert.ok(await get(() => JSON.parse(localStorage['boards-pocket-v1']).born.t > 0), 'newer than the old one'); assert.equal(await get(() => JSON.stringify(JSON.parse(localStorage['boards-state-v1']).seen)), seen);
     // and a film that never comes is passed over
@@ -544,9 +546,9 @@ async function ending(browser, { width, height, still, dark }, R = 'gumwood') {
     // told once. Then from the almanac, as often as anybody likes, and Skip shows its last picture
     await p.reload(); await phase(p, 'home'); await p.waitForTimeout(400); assert.equal(await get(() => window.game.phase), 'home', 'only once by itself'); const was = await get(() => [window.game.save.money, { ...window.game.save.data.best }]);
     await p.click('#dp-goals'); await phase(p, 'board'); await p.click('#dp-side2'); await p.click('[data-leaf="stories"]'); const again = p.locator(`[data-end="${R}"]`); await again.scrollIntoViewIfNeeded(); await look('almanac'); if (keys) { await again.focus(); await p.keyboard.press('Enter'); } else await again.click();
-    await reel(); assert.equal(await beat(), 0); if (keys) await p.keyboard.press('Escape'); else await p.click('#dp-skip'); assert.equal(await beat(), ENDING.length - 1); await phase(p, 'home'); assert.deepEqual(await get(() => [window.game.save.money, { ...window.game.save.data.best }]), was, 'nothing changes for having watched it');
+    await reel(); assert.equal(await beat(), 0); if (keys) await p.keyboard.press('Escape'); else await p.click('#dp-skip'); assert.equal(await beat(), ENDING.length - 1); await phase(p, 'board'); assert.ok(await p.locator(`[data-end="${R}"]`).isVisible(), 'back on the page it was opened from'); assert.deepEqual(await get(() => [window.game.save.money, { ...window.game.save.data.best }]), was, 'nothing changes for having watched it');
     // the opening is still the opening
-    await p.click('#dp-goals'); await phase(p, 'board'); await p.click('#dp-side2'); await p.click('[data-leaf="stories"]'); await p.click('#dp-again'); await reel(); await p.waitForFunction(t => document.querySelector('#dp-said').textContent.includes(t), OPENING[0].alt); await p.click('#dp-skip'); assert.equal(await beat(), OPENING.length - 1); await phase(p, 'home');
+    await p.click('#dp-again'); await reel(); await p.waitForFunction(t => document.querySelector('#dp-said').textContent.includes(t), OPENING[0].alt); await p.click('#dp-skip'); assert.equal(await beat(), OPENING.length - 1); await phase(p, 'board');
     assert.deepEqual(errors, []); assert.deepEqual(bad, [], `the ending of ${R} at ${at}`); console.log(`${at}: how ${LAST[R].who}'s story ends, ${words} beats, closed in the middle, once by itself and again from the almanac`);
   } catch (e) { if (shots) await p.screenshot({ path: path.join(shots, `failed-ending-${R}-${width}.png`) }).catch(() => {}); console.error(at, 'ending', R, bad, errors, await get(() => [window.game.phase, window.game.intro && window.game.intro.on, window.game.intro && window.game.intro.beat]).catch(() => '')); throw e; } finally { await ctx.close(); }
 }
@@ -556,7 +558,7 @@ const FINALE = { ...require(src + 'regions/finale.js').WORDS, ...require(src + '
    On the smallest its pictures can't be fetched the first time, and it's a night like any other. The laptop does it by key. late: what comes after the last night instead, a day at a time */
 async function finale(browser, { width, height, still, dark }, late) {
   const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.DP_WHEN = { day: '2027-04-22', hour: 10 }; } }), at = `${width}px`, bad = [], get = (f, a) => p.evaluate(f, a), keys = width === 1366, FILMS = ['finale', 'every'].flatMap(ENDINGS), pace = x => get(x => window.game.world.setSpeed(x), x), beat = () => get(() => window.game.intro.beat), has = k => get(k => window.game.save.has(k), k), seen = async () => (await get(o => o.filter(k => window.game.save.has(k)), ORDER)).join(' ');
-  const look = async name => { await settled(p); if (shots) { await p.waitForTimeout(400); await p.screenshot({ path: path.join(shots, `${late ? 'after' : 'finale'}-${name}-${width}.png`) }); } bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); }, press = async (sel, key) => { if (keys && key) await p.keyboard.press(key); else await p.click(sel); }, down = () => p.click('#dp-tonight'), small = () => p.innerText('#dp-tonight');
+  const look = async name => { await settled(p); if (shots) { await p.waitForTimeout(400); await p.screenshot({ path: path.join(shots, `${late ? 'after' : 'finale'}-${name}-${width}.png`) }); } bad.push(...(await wrong(p)).map(w => `${name}: ${w}`)); assert.deepEqual(errors, [], name); }, press = async (sel, key) => { if (keys && key) { if (key === 'Enter') await p.waitForFunction(() => !window.game.fresh); /* one held from before a sheet came up doesn't count */ await p.keyboard.press(key); } else await p.click(sel); }, down = () => p.click('#dp-tonight'), small = () => p.innerText('#dp-tonight');
   const best = { ...FRIENDLY, level: 30, open: 36, 'season:spring': 9999, 'story:gumwood': 3, ...PAST, ...Object.fromEntries([1, 2, 3].flatMap(k => ['before', 'after'].map(w => [`told:gumwood:${k}:${w}`, 1]))), ...Object.fromEntries(['gumwood', 'enamel', 'canals', 'bridgeworks', 'papilla', 'echo', 'redline', 'fair'].map(r => ['wrap:' + r, 1])), ...Object.fromEntries(Object.keys(LESSONS).map(k => ['seen:' + k, 1])) }; [...ORDER, 'wait1'].forEach(k => delete best[k]);
   const save = { v: 4, born: { t: 0 }, purse: { d: { n: 1, earned: 900, fights: 60, wins: 40 } }, bought: { 'steri:1': 200 }, best, last: { sound: { at: Date.UTC(2026, 11, 23), v: false } }, clinic: { rooms: {} } };
   /* what's after the last night: it was won this evening. A day later is the clock a day on */
@@ -607,7 +609,8 @@ async function finale(browser, { width, height, still, dark }, late) {
     const page = async k => { await p.click('#dp-goals'); await phase(p, 'board'); await p.click('#dp-side2'); await p.click(`[data-leaf="${k}"]`); };
     await page('wraps'); assert.equal(await p.locator('.dp-gaps .dp-low').count(), 2); assert.match(await p.innerText('.dp-leaf'), /6 wrappers with a word inside/); assert.equal(await p.locator('.dp-pencil').count(), 1); await look('wraps');
     await p.click('[data-leaf="stories"]'); assert.equal(await p.locator('[data-end^="home"]').count(), 5); await p.locator('[data-end="home1"]').scrollIntoViewIfNeeded(); await look('films');
-    for (const [k, n] of [['home5', 4], ['home2', 1]]) { await p.click(`[data-end="${k}"]`); await reel(); await p.waitForFunction(t => document.querySelector('#dp-said').textContent.includes(t), FILMS[n].beats[0].alt); await p.click('#dp-skip'); await phase(p, 'home'); if (k === 'home5') await page('stories'); }
+    for (const [k, n] of [['home5', 4], ['home2', 1]]) { await p.click(`[data-end="${k}"]`); await reel(); await p.waitForFunction(t => document.querySelector('#dp-said').textContent.includes(t), FILMS[n].beats[0].alt); await p.click('#dp-skip'); await phase(p, 'board'); }
+    await p.click('#dp-toPrac'); await phase(p, 'home');
     // whoever's turn it is has a lamp in the window, on the way down
     await down(); await phase(p, 'title'); await p.click('#dp-down'); await phase(p, 'path'); await p.waitForSelector('.dp-lamp').catch(() => { throw new Error('no lamp in a window'); }); assert.match(await p.innerText('.dp-lamp figcaption'), /^(SUN|MON|TUE|WED|THU|FRI|SAT): /); await look('lamp');
   }

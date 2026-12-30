@@ -118,7 +118,7 @@ const CHARM = {
   kazoo() { const s = start(wear('kazoo')); eq(lost(s, () => F.answer(s, true, false)), 2); },
   papercrown() { const s = ready(wear('papercrown')); eq(lost(s, () => use(s, 'scaler')), 7); s.hp--; eq(lost(s, () => use(s, 'scaler')), 6); },
   bentprobe() { const s = ready({ ...wear('bentprobe'), foes: [{ ...DUMMY, tartar: 5 }] }); const n = s.hand.length; use(s, 'scaler'); eq(s.hand.length, n + 1); },
-  gum() { const s = start(wear('gum')); F.answer(s, false, true); eq(F.intent(s).dmg, 18); },
+  gum() { const s = start(wear('gum')); F.answer(s, false, true); eq(F.intent(s).dmg, 15); },
   duck() { const s = ready(wear('duck')); s.hp = 60; F.endTurn(s); eq(s.hp, 55); F.answer(s, false, false); F.endTurn(s); eq(s.hp, 45); },
   cotton() { eq(start(wear('cotton')).block, 6); },
   thermos() { const s = start(wear('thermos')); F.answer(s, true, false); eq(s.energy, 4); F.endTurn(s); F.answer(s, true, false); eq(s.energy, 3); },
@@ -322,6 +322,39 @@ test('the pay follows right answers, and never loses what they earned', () => {
 });
 test('eight special words, each explained', () => { eq(keys(WORDS).length, 8); ok(Object.values(WORDS).every(w => (w.text || w).length > 10)); });
 
+/* ---------- what a player is told is what happens (the review of 2026-12-30) ---------- */
+test('the move that’s shown for the turn after is the one that comes, for every germ, late in a fight and on the Red Line too', () => {
+  for (const id of keys(GERMS)) for (const region of [GERMS[id].region, 'redline']) {
+    const s = start({ ...real(id, { hp: 9000 }), region, charms: ['loupes'] }), f = s.foes[0]; f.max = 9000;
+    for (let t = 1; t < 11 && !f.down && !s.over; t++) {
+      s.hp = s.max = 9000; F.answer(s, true, false); s.hand = []; const told = F.intent(s, 1, 0); F.endTurn(s); if (f.down || s.over) break; const now = F.intent(s, 0, 0);
+      if (told.more) ok(now.dmg >= told.dmg, `${id} ${region} ${t}`); else eq([told.name, told.dmg, told.hits], [now.name, now.dmg, now.hits], `${id} ${region}, the turn after ${t}`);
+    }
+  }
+});
+test('Sleepy: nothing it does on the first turn, whichever germ it is, and nothing on it wears off', () => {
+  for (const id of keys(GERMS)) { const s = ready({ ...real(id), mood: 'sleepy' }), f = s.foes[0], hp = s.hp, was = [f.hp, f.tartar]; s.hand = []; s.block = 0; f.numb = 2; F.endTurn(s); eq([s.hp, f.hp, f.tartar, f.numb], [hp, ...was, 2], id); }
+});
+test('Bridge needs one before it; the free medicine is the first that costs anything', () => {
+  let s = ready(); s.last = null; s.hand.unshift({ u: 1, id: 'bridge', up: 0 }); ok(!F.canPlay(s, 0)); use(s, 'scaler'); ok(F.canPlay(s, s.hand.findIndex(c => c.id === 'bridge')));
+  s = ready(); s.f.med = 1; s.t.medicine = 0; const at = s.energy; use(s, 'lido', 1); ok(s.f.med, 'one that costs nothing doesn’t use it up'); use(s, 'abx'); eq([s.energy, s.f.med], [at, 0]); use(s, 'abx'); ok(s.energy < at);
+});
+test('Second chair takes nothing out of a bag that’s nearly empty', () => {
+  const s = ready({ charms: ['second'] }); s.draw = []; s.used = []; s.pile = []; s.hand = []; use(s, 'scaler'); eq(s.used.length, 1);
+});
+test('Loose never takes more of Old Wisdom than one piece; tartar and what goes through it are counted once', () => {
+  const s = ready(real('wisdom')), f = s.foes[0], piece = f.max / f.n; f.tartar = 0; f.loose = true; eq(lost(s, () => F.wound(s, f, 900, [])), f.max - Math.ceil((Math.ceil(f.max / piece) - 1) * piece)); const at = f.hp; f.tartar = 20; F.wound(s, f, 900, [], { pierce: 1 }); ok(at - f.hp <= Math.ceil(piece) && f.tartar === 20);
+});
+test('money never goes under nothing, and only what was bought counts as buying', () => {
+  const n = N.create({ seed: 3 }); n.spent = 25; eq(N.money(n), 0); ok(!n.bought); n.earned.tips = 500; n.stage = 'peddler'; n.shop = { remove: 40, goods: [{ what: 'instrument', id: 'abx', up: 0, price: 50 }] }; N.buy(n, 0); ok(n.bought && n.bag.some(c => c.id === 'abx'));
+});
+test('no charm is offered that nothing tonight can use', () => {
+  let twin = 0; for (let seed = 1; seed < 400; seed++) { const n = N.create({ seed, region: 'gumwood', solace: true }), o = n.offer; ok(n.stage === 'charm' && o.length); if (!n.bag.some(c => c.id === 'veneer')) ok(!o.includes('twin'), 'seed ' + seed); else twin++; if (!n.path.stops.flat().some(s => s.kind === 'peddler')) ok(!o.includes('nametag'), 'seed ' + seed); }
+});
+test('the instrument a job asks for turns up far more often, and isn’t promised', () => {
+  const seen = want => { let k = 0; for (let seed = 1; seed < 1500; seed++) { const n = N.create({ seed, region: 'gumwood', want }); N.go(n, N.ways(n)[0]); if (n.stage !== 'fight') continue; n.fight.over = 'win'; N.settle(n); if (n.stage === 'pick' && n.offer.some(c => c.id === 'planing')) k++; } return k; }, plain = seen(null), wanted = seen('planing'); ok(wanted > plain * 2 && plain > 0, `${plain} then ${wanted}`);
+});
+
 /* ---------- anything at all ---------- */
 test('6,000 fights with anything in the bag: each ends, and no number goes bad', () => {
   const r = { seed: 3 }, pick = a => a[Math.floor(next(r) * a.length)], ids = keys(DEF), small = keys(GERMS).filter(g => GERMS[g].role === 'small');
@@ -349,7 +382,8 @@ test('the targets hold', async t => {
   await t.test('honesty is never worse than always or never saying it, for every kit', () => hon.forEach(([kit, p], i) => { const [h, a, n] = [0, 1, 2].map(k => pc(base + 1 + fams.length + i * 3 + k)); ok(h >= Math.max(a, n) - SLACK, `${kit} at ${p * 100}%: ${h.toFixed(1)} against ${a.toFixed(1)} and ${n.toFixed(1)}`); }));
   await t.test('no instrument is taken under 5% of the time it is offered', () => { const off = {}, took = {}; got.slice(0, base).forEach(g => { for (const k in g.offered) { off[k] = (off[k] || 0) + g.offered[k]; took[k] = (took[k] || 0) + (g.taken[k] || 0); } }); keys(DEF).forEach(k => ok(took[k] / off[k] >= .05, `${k} ${took[k] / off[k]}`)); });
   await t.test('a night is 14 to 18 questions in the middle (not yet in 90% of nights)', () => { const a = got[2].asked, half = sim.at(a, .5); ok(half >= 14 && half <= 18, half); ok(a.filter(x => x >= 14 && x <= 18).length / a.length > .5); ok(sim.at(a, .95) <= 24); });
-  await t.test('knowing more helps about as much as playing well (not yet more)', () => { const know = pc(2) - pc(1), wits = pc(1) - pc(base); ok(know > 12 && know > wits - 5, `${know.toFixed(1)} against ${wits.toFixed(1)}`); });
+  // two differences, so twice the luck: 8,000 nights each (within about a point and a half)
+  await t.test('knowing more helps about as much as playing well (not yet more)', async () => { const [less, more, plain] = (await sim.all([{ p: .55 }, { p: .7 }, { p: .55, wits: 0, picks: 'sensible' }].map(who => ({ n: 8000, opts: {}, who })))).map(sim.pc), know = more - less, wits = less - plain; ok(know > 12 && know > wits - 5, `${know.toFixed(1)} against ${wits.toFixed(1)}`); });
 });
 test('honesty pays with every charm, no pair runs away, and the practice adds only so much', async () => {
   const c = keys(CHARMS), n = 480, best = [['loupes', 'coin'], ['razor', 'beam'], ['bib', 'coin'], ['textbook', 'living'], ['molar', 'beam']], rooms = l => Object.fromEntries(keys(ROOM).map(k => [k, l]));

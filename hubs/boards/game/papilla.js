@@ -28,7 +28,7 @@ module.exports = { candy };
 });
 def("world/papilla.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js"), { candy } = require("world/candy.js");
 const SORE = [[26, 53], [24, 76], [21, 107], [13, 79]], HEALED = [[26, 86], [24, 75], [21, 21], [13, 13]];
 const MOON = hex('#fff3d6'), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#d2c5e8', '#ffb9a0'].map(hex), GREEN = [.36, .6, .36], SEED = ['#a8929c', '#cdb9b8', '#8a7488'].map(hex), SPORE = ['#e4f8fb', '#bfe6f3', '#8fc9e4'].map(hex), THREAD = ['#ffffff', '#ece5f6', '#d2c5e8'].map(hex), FUR = ['#784c54', '#98695f', '#d2b089'].map(hex), EMBER = ['#ffeebb', '#ffc07c', '#f58c58'].map(hex), PAPER = hex('#f6f1e2'), INK = hex('#6a5f86');
 const GROWS = { block: [[27, 13], SPORE, '6 Block'], heal: [[27, 21], ['#ffc9a6', '#ffa381', '#f07a62'].map(hex), 'heal 5'], dose: [[27, 52], ['#ece5f6', '#d2c5e8', '#8c78bd'].map(hex), '4 dose each'] }, HERE = { x: -92, y: -3 };
@@ -40,7 +40,7 @@ const LINES = [[-62, 104, 2], [82, 100, 2], [212, 98, 3]], FOLK = [[-150, 1, 0],
 let level = 0, wrap = false, asleep = false, grown = null, sung = 0;
 function draw({ X, Y, dt, heal, fl }) {
 const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = level ? 1 : clamp(heal * 1.4, 0, 1), top = Math.max(182, V.top - 20), P = .8, VY = .95;
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 { const x = X(-26, .1), y = Y(150, .12), c = mix([.78, .6, .66], MOON, well); E.fx(1, x, y, -598, 96, 96, 0, 0, c, .22 + well * .16, true); for (let r = -23; r < 24; r++) E.fx(0, x, y + r, -596, Math.round(Math.sqrt(552 - r * r)), .5, 0, 0, mix(c, [.86, .74, .82], .14 + (r + 23) / 150), 1, false); for (const [a, b, s] of [[-8, -7, 4], [7, 2, 5.4], [-4, 11, 3], [11, -11, 2.4]]) E.fx(5, x + a, y + b, -595, s, s * .8, 0, .1, mix(c, [.6, .5, .66], .42), .8, false); }
 for (const s of STARS) { const k = .45 + .55 * Math.sin(t * 1.3 + s.p); E.fx(0, X(s.x, .08), Y(s.y, .1), -597, s.s, s.s, 0, 0, MOON, (.3 + .5 * well) * k, true); }
 layer('pfar', 3, X(0, .35), Y(26, .5), -560); layer('pvillage', 2, X(0, P), Y(0, VY), 0); layer('pground', 1, X(0), Y(0), 0); layer('pceil', 3, X(0, .62), Y(top, .8), -90); layer('pfore', 1, X(0, 1.35), Y(-78, 1.3), 330, { bias: -.16 });
@@ -204,8 +204,8 @@ module.exports = [
 as: { polish: { name: 'Paint the last board' }, swap: { name: 'Trade them a color' }, tip: { name: 'Judge the fence', text: 'You say it’s very even. They pay you $40 between them.' } },
 bye: { polish: 'I like it. So do I. Oh no.', swap: 'Green! On a FENCE!', tip: 'Even, he said. He meant mine.', no: 'He went around by MY end. You saw.' } },
 { id: 'hopeful5', sprite: 'hopeful5', name: 'A germ in a field', says: '“I’m meant to scare things,” it says. There’s a firefly on its arm. “It’s going badly.”', offers: ['riddle', 'rest', 'drawer'], keep: ['rest'], asks: 'It wants to sound like it knows something',
-as: { riddle: { name: 'Teach it to be scary' }, rest: { name: 'Keep it company' }, drawer: { name: 'Look in its pockets' } },
-bye: { rest: 'That’s two of you I haven’t scared.', drawer: 'That was in there when I got the coat.', right: 'It says that in a low voice. The firefly claps.', wrong: 'It says that anyway. Nothing leaves.', no: 'Boo. Sorry. Good night.' } },
+as: { riddle: { name: 'Teach it to be scary' }, rest: { name: 'Keep it company' }, drawer: { name: 'Give it something scary' } },
+bye: { rest: 'That’s two of you I haven’t scared.', drawer: 'I’ll wave it at them. Gently.', right: 'It says that in a low voice. The firefly claps.', wrong: 'It says that anyway. Nothing leaves.', no: 'Boo. Sorry. Good night.' } },
 { id: 'box5', sprite: 'box5', name: 'A locked box, planted', says: '“I told them I’m a locked box,” says the box. “They said, we’ll see in spring.”', offers: ['bargain', 'riddle', 'polish'], keep: ['bargain'], asks: 'The box has had time to think of a good one',
 as: { riddle: { name: 'Ask the roots' }, bargain: { name: 'Dig it up by hand' }, polish: { name: 'Water it, to be nice' } },
 bye: { bargain: 'Careful! I’d only just got comfortable!', polish: 'I don’t grow. But a bit more. There.', right: 'Something opens. It isn’t sure what.', wrong: 'No. And you’re standing on my leaf.', no: 'Come by in spring. I may be a wardrobe.' } },
@@ -213,8 +213,8 @@ bye: { bargain: 'Careful! I’d only just got comfortable!', polish: 'I don’t 
 as: { tip: { name: 'Sing the bass part', text: 'It’s one note, eleven times. They give you $40, which was his.' }, rest: { name: 'Sit in the front row' }, swap: { name: 'Trade for a baton' } },
 bye: { tip: 'He’s never sung it that awake.', rest: 'It’s the same song every night. Good song.', swap: 'Mind it. It points at people.', no: 'From the top! Quietly! He’s asleep!' } },
 { id: 'barber', sprite: 'barber', name: 'A snail with scissors', says: '“Just the ends?” says the snail. He began this haircut in March.', offers: ['drawer', 'polish', 'bargain'], keep: ['polish'],
-as: { drawer: { name: 'Sweep the floor' }, polish: { name: 'Hold the mirror' }, bargain: { name: 'Ask for a quick trim' } },
-bye: { drawer: 'Keep what you find. I found a bicycle.', polish: 'He says it’s too short. He always says that.', bargain: 'Quick? Hm. Well. I’ll try it.', no: 'I’ve a space on Thursday. I don’t know which.' } },
+as: { drawer: { name: 'Lend him a sharper one' }, polish: { name: 'Hold the mirror' }, bargain: { name: 'Ask for a quick trim' } },
+bye: { drawer: 'Ooh. We’ll be done by June.', polish: 'He says it’s too short. He always says that.', bargain: 'Quick? Hm. Well. I’ll try it.', no: 'I have an opening Thursday. I don’t know which.' } },
 ];
 });
 def("world/papilla-looks.js", function(module, require){

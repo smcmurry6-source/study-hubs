@@ -28,7 +28,7 @@ module.exports = { candy };
 });
 def("world/enamel.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js"), { candy } = require("world/candy.js");
 const SORE = [[32, 78], [13, 79]], HEALED = [[32, 109], [13, 110], [34, 111]];
 const ACID = hex('#b9c069'), WHITE = hex('#f4f8ff'), SKY = ['#5ff0c0', '#54c8f0', '#9a8cf5', '#e48ad8'].map(hex), PETALS = ['#ffffff', '#dbeaff', '#cfe3ff', '#f3e6ff'].map(hex), WET = ['#d8e06a', '#a9c24a', '#f1f5a8'].map(hex), SUGAR = ['#ffffff', '#ffe9f0', '#ffd6e2'].map(hex);
 const mix = (a, b, k) => a.map((v, i) => lerp(v, b[i], k));
@@ -41,7 +41,7 @@ let level = 0, wrap = false, sky = 0, turn, asleep = false; const HUB = [62, 133
 const rise = x => 3.4 * Math.sin(x * .019 + 2) + 2 * Math.sin(x * .053 - 1.6);
 function draw({ X, Y, dt, heal, fl }) {
 const E = w.E, V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time;
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 for (const s of STARS) E.fx(0, X(s.x, .12), Y(s.y, .15), -600, s.s, s.s, 0, 0, WHITE, .35 + .45 * Math.max(0, Math.sin(t * 1.3 + s.p)), true);
 sky = lerp(sky, clamp(.16 + well * .84, 0, 1), 1 - Math.exp(-1.2 * dt)); for (let b = 0; b < 3; b++) for (let i = 0; i < 34; i++) {
 const u = i / 33, x = (u - .5) * 520, a = Math.sin(u * 5 + t * .16 + wave[b]) + .6 * Math.sin(u * 11 - t * .11 + wave[b + 1]), y = 176 + b * 27 + a * 15, k = .55 + .45 * Math.sin(u * 17 + t * .5 + wave[b + 2]); E.fx(1, X(x, .18), Y(y, .2), -590 + b, 14, 34 + 16 * k, a * .12, 0, mix(SKY[b], SKY[b + 1], clamp(.5 + a * .4, 0, 1)), (.16 + .2 * k) * sky, true);

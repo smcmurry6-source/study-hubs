@@ -1,7 +1,7 @@
 /* What Timmy takes down with him: his kit, a friend and how deep (docs/boards/game/RULES.md). Three small choices on tonight's sheet, each only once there is one to make; what they're
    called on the way down; and what a night together did for them, on the pay sheet. In more.js. */
 'use strict';
-const { esc, count } = require('./kit.js'), KITS = require('../data/kits.js'), DEPTHS = require('../data/depths.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { LESSONS } = require('../data/lessons.js'), M = require('../rules/memory.js'), WEAR = require('../world/wear.js'), { PALS, EVERYONE } = require('../data/pals.js');
+const { esc, count } = require('./kit.js'), { FAMILIES } = require('../data/instruments.js'), KITS = require('../data/kits.js'), DEPTHS = require('../data/depths.js'), MOODS = require('../data/moods.js'), GERM = require('../data/germs.js'), { LESSONS } = require('../data/lessons.js'), M = require('../rules/memory.js'), WEAR = require('../world/wear.js'), { PALS, EVERYONE } = require('../data/pals.js');
 const { GROWS, grown } = M, DEEPEST = DEPTHS.length;
 const CSS = `
 .dp-game .dp-big .dp-pic.dp-him{position:relative;display:block;background:radial-gradient(circle at 50% 46%,#6b77b8 0 30%,#434b86 30% 56%,#2b2f5b 56%)}
@@ -19,7 +19,7 @@ const CSS = `
 `;
 const lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '';
 /* what a helper does now, in words, after so many nights; and how many more until it does more: 0 when it can't */
-const does = (id, nights) => { const h = GERM.of(id).help, n = h.n[grown(nights)]; return n === 99 ? 'The first hit on you each fight misses.' : h.text.replace('{n}', n); };
+const does = (id, nights) => { const h = GERM.of(id).help, n = h.n[grown(nights)]; return n === 99 ? 'The first hit on you each fight misses.' : h.text.replace('{n} times', n > 2 ? n + ' times' : n > 1 ? 'twice' : 'once').replace('{n}', n); };
 const until = (id, nights) => { const n = GERM.of(id).help.n, k = grown(nights); for (let i = k; i < GROWS.length; i++) if (n[i + 1] !== n[k]) return GROWS[i] - nights; return 0; };
 const since = (id, nights) => { const more = until(id, nights), had = nights ? `${count(nights, 'night')} together.` : 'Your first night together.'; return more ? `${had} Does more after ${nights ? `${more} more` : count(more, 'night')}.` : `${had} As good as it gets.`; };
 const pays = d => `Pays ${d * 8}% more.`;
@@ -50,7 +50,7 @@ function pack(W, t, said) {
 }
 const lines = d => DEPTHS.slice(0, d).map(x => `<li>${esc(x.text)}</li>`).join('');
 /* a line over the way down: tonight's mood, and how deep */
-const tonight = n => [n.mood && MOODS[n.mood].name, n.depth && `Depth ${n.depth}`].filter(Boolean).join(' · ');
+const tonight = n => [n.mood && MOODS[n.mood].name + (n.family ? `: ${FAMILIES[n.family]}` : ''), n.depth && `Depth ${n.depth}`].filter(Boolean).join(' · ');
 /* and in the bag: who's along, and what the Depth adds */
 const along = n => `${n.helper ? `<h3>Along with you</h3><p class="dp-lead"><b>${esc(GERM.of(n.helper.id).name)}.</b> ${esc(does(n.helper.id, n.helper.nights))}${n.mood === 'friends' ? ' Double that tonight.' : ''}</p>` : ''}${n.depth ? `<h3>Depth ${n.depth}</h3><ol class="dp-all">${lines(n.depth)}</ol>` : ''}`;
 /* what it says by the fire: the last one once you've had ten nights */

@@ -321,7 +321,7 @@ const STORY = {
       [N, 'short', 'I’m running hot. I’ve had every window on the train open. The passengers are in blankets.', 'funny'],
       [YOU, 'calm', 'Your pulse is a hundred and thirty, and you’re sitting down. Have you lost weight?', 'uneasy'],
       [N, 'lost', 'Two holes on the belt. I thought it was the stairs.'],
-      [YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve rung.', ''],
+      [YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve called.', ''],
       [N, 'sorry', 'You haven’t even looked at my teeth.'],
       [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the schedule.', 'sad'],
     ], after: [
@@ -358,7 +358,7 @@ const STORY = {
     ], after: [
       [YOU, 'calm', 'Four covers, set hard with a blue light. You held very still.'],
       [P, 'glad', 'I was being a rock.', 'funny'],
-      [P, 'pointing', 'The music up there’s backward. I can do it the right way around now, through the gap. Listen.', 'uneasy'],
+      [P, 'pointing', 'The music up there was backward. I can do it the right way around now, through the gap. Listen.', 'uneasy'],
       [null, 'calm', 'Five notes, with some spit in them. Under the front desk, Mason sat straight up.'],
       [P, 'away', 'When I did it for the tall man, he dropped his hat. He had to hold on to a horse.', 'sad'],
     ] },

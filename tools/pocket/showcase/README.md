@@ -2,7 +2,7 @@
 
 Eight minutes with the ending, for Sam to share with friends. **Keep all media outside the repo and off the site.**
 [Shot list](shots.md) · [Game brief](../../../docs/boards/game/BUILD.md). The title in the last scene of the original
-build was still Deep Pocket. The camera leaves that layer out and the edit puts the Crown Harbor title over the same street.
+build was still Deep Pocket. The camera leaves that layer out and the edit puts the Crown Harbor title over the same street. (The game has the right title since 2026-12-30: a new cut can keep the layer.)
 
 ## Rebuild
 

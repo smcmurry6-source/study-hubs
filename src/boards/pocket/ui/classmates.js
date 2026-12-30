@@ -58,7 +58,7 @@ module.exports = function classmates(g) {
   function doors(inbox) {
     if (inbox && !mail?.ok) return failed();
     const l = inbox ? mail.gifts : town.doors;
-    const p = sheet(inbox ? 'Your doorstep' : 'Visit a clinic', note(inbox ? l.length ? 'Gifts stay here for 90 days. Tap one to visit.' : 'No gifts here yet.' : l.length ? 'Look around and leave a gift. One per person each day.' : 'No other clinics are open yet.') +
+    const p = sheet(inbox ? 'Your doorstep' : 'Visit a clinic', note(inbox ? l.length ? 'Gifts stay here for 90 days. Pick one to visit.' : 'No gifts here yet.' : l.length ? 'Look around and leave a gift. One per person each day.' : 'No other clinics are open yet.') +
       '<div class="dp-cards3">' + l.map((x, i) => {
         const [icon, label] = inbox ? gifts[x.gift - 1] : ['living','Visit'];
         return button('door' + i, `<div class="dp-pic">${pic(icon)}</div><div><b>${esc(x.name)}</b><span>${label}${inbox ? ' · ' + esc(x.d) : ''}</span></div>`, 'dp-big');

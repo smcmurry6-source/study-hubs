@@ -29,6 +29,6 @@ module.exports = {
   right: { what: 'learn', each: 'units', n: 8, pay: 70, text: 'Get 8 questions right in {x}, by night or by day.', says: 'The Harbor Molar' },
   streak: { what: 'learn', n: 1, pay: 60, text: 'Get 5 right in a row in one night.', says: 'The lighthouse' },
   back: { what: 'learn', n: 2, pay: 70, text: 'Get 2 comebacks: an idea you missed, right later the same night.', of: 'back', says: 'A teacher, retired' },
-  bloom: { what: 'learn', n: 2, pay: 60, text: 'Heal 2 bleeding places on the way down.', of: 'flowers', says: 'The garden club' },
+  bloom: { what: 'learn', n: 2, pay: 60, text: 'Heal 2 bleeding places in Gumwood.', of: 'flowers', says: 'The garden club' },
   nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', says: 'The town council' },
 };

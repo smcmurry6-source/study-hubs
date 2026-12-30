@@ -36,7 +36,7 @@ fog: e => far ? { ...e, fog: [e.fog[0] - far, ...e.fog.slice(1)] } : e, shade(T,
 });
 def("world/canals.js", function(module, require){
 'use strict';
-const { PI, TAU, clamp, lerp, rand, pick, hex, C } = require("world/kit.js"), { candy } = require("world/candy.js"), afloat = require("world/afloat.js");
+const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js"), { candy } = require("world/candy.js"), afloat = require("world/afloat.js");
 const SORE = [[34, 114], [13, 115]], HEALED = [[34, 116], [13, 117], [43, 118]];
 const MOON = hex('#f3efd2'), PALE = hex('#cfe6f2'), MURK = ['#6f8a5e', '#8fa66b', '#53704f'].map(hex), SPRAY = ['#8fd3dd', '#d9f4f2', '#ffffff'].map(hex), PETALS = ['#ffffff', '#ffd9e4', '#fff0c4', '#f7b9cf'].map(hex), BOLT = ['#ffffff', '#ffe98a', '#a9ecff'].map(hex), WORDS = ['#3c3357', '#5d4f7e', '#8a7bb0'].map(hex), PAPER = hex('#f6f1e2'), FOLD = hex('#c9c6d6'), CUT = [.7, .72, .9], POLE = ['#2e7d74', '#cfd6e6', '#d98f3f'].map(hex);
 const CARVING = ['..............#', '...............#', '#################', '...............#', '..............#', '', '', '.###......#', '#...#.....#', '#...#.....#', '#####.....#..........##', '#...#.....#.........#', '#...#.....#..........#', '#...#..#..####..#.....#', '....................##'];
@@ -50,7 +50,7 @@ let level = 0, wrap = false, asleep = false, filmed = false, tim = null; const w
 const rise = x => 1.4 * Math.sin(x * .019 + 2) + .8 * Math.sin(x * .053), ride = x => w.calm ? 0 : Math.sin(w.time * 1.3) * 1.5 + (x - 65) * .012 * Math.sin(w.time * .9), pure = heal => level ? 1 : clamp(heal * 1.4, 0, 1);
 function draw({ X, Y, dt, heal, fl }) {
 water.set(w.crew || filmed); const E = water.E, far = water.far(), V = w.V, well = Math.max(heal, level * .24), t = w.calm ? 0 : w.time, clear = pure(heal);
-const layer = (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); };
+const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, { ...o, map: SORE }); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 for (const s of STARS) E.fx(0, X(s.x, .1), Y(s.y, .12), -600, s.s, s.s, 0, 0, PALE, .3 + .45 * Math.max(0, Math.sin(t * 1.2 + s.p)), true);
 { const x = X(-26, .1), y = Y(212, .12); E.fx(1, x, y, -596, 86, 86, 0, 0, PALE, .3 + well * .14, true); E.fx(1, x, y, -595, 36, 36, 0, 0, MOON, .5, true); E.fx(7, x, y, -594, 17, 17, 0, 0, MOON, 1, false); for (const [a, b, s] of [[-5, 4, 3], [5, -3, 2.4], [2, 8, 1.7], [-7, -6, 1.6]]) E.fx(7, x + a, y - b, -592, s, s, 0, 0, [.8, .77, .66], .55, false); }
 layer('cfar', 3, X(0, .35), Y(30, .5), -560); layer('cvillage', 2, X(0, .8), Y(0, .95), 0); layer('cground', 1, X(0), Y(0), 0); layer('cceil', 3, X(0, .62), Y(Math.max(178, V.top - 26), .8), -90); layer('cfore', 1, X(0, 1.35), Y(-76, 1.3), 330, { bias: -.16 });
@@ -201,8 +201,8 @@ module.exports = [
 as: { polish: { name: 'Fix an oar' }, swap: { name: 'Trade for a paddle' }, rest: { name: 'Get in and be pulled' } },
 bye: { polish: 'Now we’ll go nowhere much faster!', swap: 'That’s for steering. We’ll need that.', rest: 'You’ve been a lovely middle.', no: 'There! We’ve overtaken someone!' } },
 { id: 'hopeful3', sprite: 'hopeful3', name: 'A germ in a straw hat', says: '“I’ve got the hat,” it says. “They tell me there’s also a boat.”', offers: ['riddle', 'tip', 'drawer'], keep: ['tip'], asks: 'It has to pass this to get the boat',
-as: { riddle: { name: 'Help it study' }, tip: { name: 'Be its first passenger', text: 'It pays you $40. You tell it that’s backward.' }, drawer: { name: 'Hold the oar a minute' } },
-bye: { tip: 'And did you enjoy the not moving?', drawer: 'I looked just like one, didn’t I?', right: 'It writes that on the oar.', wrong: 'It writes that on the oar as well.', no: 'Mind the gap. It’s all gap.' } },
+as: { riddle: { name: 'Help it study' }, tip: { name: 'Be its first passenger', text: 'It pays you $40. You tell it that’s backward.' }, drawer: { name: 'Lend it a better oar' } },
+bye: { tip: 'And did you enjoy the not moving?', drawer: 'It’s small for an oar. So am I.', right: 'It writes that on the oar.', wrong: 'It writes that on the oar as well.', no: 'Mind the gap. It’s all gap.' } },
 { id: 'box3', sprite: 'box3', name: 'A locked box, floating by', says: '“Password,” says the box, going past. “Quickly.”', offers: ['bargain', 'riddle', 'rest'], keep: ['bargain'], asks: 'The box is nearly under the bridge',
 as: { riddle: { name: 'Shout one' }, bargain: { name: 'Grab the handle' }, rest: { name: 'Float along with it' } },
 bye: { bargain: 'You’re in now, aren’t you?', rest: 'We went nowhere. It was perfect.', right: 'It says something. It’s mostly bubbles.', wrong: 'No. And there’s a crab on me.', no: 'I’ll be back again at ten!' } },
@@ -210,7 +210,7 @@ bye: { bargain: 'You’re in now, aren’t you?', rest: 'We went nowhere. It was
 as: { rest: { name: 'Hear all nine verses' }, tip: { name: 'Pass the hat', text: 'There’s $40 in it. He says you’ve earned that.' }, bargain: { name: 'Join in' } },
 bye: { rest: 'Nobody’s ever stayed for the goat.', tip: 'They paid me to stop. Same money!', bargain: 'You were flat. I was moved.', no: 'I’ll sing it after you, then.' } },
 { id: 'swan', sprite: 'swan', name: 'A swan, number seven', says: '“I’m a swan,” it says. It has pedals. Nobody’s said anything.', offers: ['drawer', 'swap', 'polish'], keep: ['drawer'],
-as: { drawer: { name: 'Say what a fine swan' }, swap: { name: 'Look under the seat' }, polish: { name: 'Oil its “feet”' } },
+as: { drawer: { name: 'Say what a fine swan', text: 'It would like something to remember you by. Leave one instrument behind for the rest of tonight.' }, swap: { name: 'Look under the seat' }, polish: { name: 'Oil its “feet”' } },
 bye: { drawer: 'Thank you. It’s the neck.', swap: 'Swans have one of those. Look it up.', polish: 'Ooh. I shall glide.', no: 'Honk. Is it honk?' } },
 ];
 });

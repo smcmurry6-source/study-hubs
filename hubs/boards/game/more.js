@@ -124,7 +124,7 @@ const PALS = {
 gingi: ['This is a good fire. I’m not saying that because I like you. It’s just a good fire.', 'You know I bit you once. You brought me anyway. I think about that.', 'I told the others the pocket’s taken. By us, I meant.', 'If I fall asleep up there, don’t move your head.'],
 trep: ['I can hold still for eleven seconds. Watch. No, you missed it.', 'Everything down here is around corners. That’s why I’m so good at it.', 'When I see one coming I pull your ear. That’s the system. We have a system!', 'I stopped wriggling just now. Did you see? I wasn’t even trying to.'],
 fuso: ['Hold this. It’s my other hand. Now we’re a bridge.', 'I used to hold everybody together down here. It’s nice to be held up for a change.', 'I pass you things so you don’t have to reach. That’s all friendship is, I think.', 'I counted. I’ve held a lot of hands. Yours is the one with a glove on it.'],
-mutans: ['I used to brew for a whole molar. Now it’s cocoa, and nobody melts.', 'You can give me your crumbs. I don’t do anything with them any more. I just like to hold them.', 'When you get one right, I blow on the tartar. It’s a very particular sort of blow.', 'I made you something. It’s only warm water. I wanted you to have it.'],
+mutans: ['I used to brew for a whole molar. Now it’s cocoa, and nobody melts.', 'You can give me your crumbs. I don’t do anything with them anymore. I just like to hold them.', 'When you get one right, I blow on the tartar. It’s a very particular sort of blow.', 'I made you something. It’s only warm water. I wanted you to have it.'],
 lacto: ['Sorry. Have I missed the fire?', 'I do my best work after the fourth turn. Some of us are evening people.', 'I was late to my own culture. They’d already taken the photograph.', 'I came early today. I sat outside until it felt right.'],
 gremlin: ['I put your money back. Count it. There’s more. Don’t ask.', 'This is my good hat. It was somebody’s thimble.', 'I only take things to see if anyone notices. You noticed.', 'I found a button today and I LEFT it. I’ve been thinking about it ever since.'],
 wisp: ['Is it all right if I sit here? I won’t touch anything. I won’t touch ANYTHING.', 'It isn’t that I’m mad. It’s that everything’s so loud. It’s quieter on your shoulder.', 'If something hits you I’ll zap it. I don’t mean to. It’s more of a sneeze.', 'You held my hand today, and nothing happened. I’ve told everyone nothing happened.'],
@@ -151,7 +151,7 @@ module.exports = { PALS, EVERYONE };
 });
 def("ui/pack.js", function(module, require){
 'use strict';
-const { esc, count } = require("ui/kit.js"), KITS = require("data/kits.js"), DEPTHS = require("data/depths.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { LESSONS } = require("data/lessons.js"), M = require("rules/memory.js"), WEAR = require("world/wear.js"), { PALS, EVERYONE } = require("data/pals.js");
+const { esc, count } = require("ui/kit.js"), { FAMILIES } = require("data/instruments.js"), KITS = require("data/kits.js"), DEPTHS = require("data/depths.js"), MOODS = require("data/moods.js"), GERM = require("data/germs.js"), { LESSONS } = require("data/lessons.js"), M = require("rules/memory.js"), WEAR = require("world/wear.js"), { PALS, EVERYONE } = require("data/pals.js");
 const { GROWS, grown } = M, DEEPEST = DEPTHS.length;
 const CSS = `
 .dp-game .dp-big .dp-pic.dp-him{position:relative;display:block;background:radial-gradient(circle at 50% 46%,#6b77b8 0 30%,#434b86 30% 56%,#2b2f5b 56%)}
@@ -168,7 +168,7 @@ const CSS = `
 .dp-game .dp-grew{display:grid;gap:14px;margin:14px 3px 3px}
 `;
 const lesson = t => t ? `<p class="dp-new"><b>New</b>${esc(t)}</p>` : '';
-const does = (id, nights) => { const h = GERM.of(id).help, n = h.n[grown(nights)]; return n === 99 ? 'The first hit on you each fight misses.' : h.text.replace('{n}', n); };
+const does = (id, nights) => { const h = GERM.of(id).help, n = h.n[grown(nights)]; return n === 99 ? 'The first hit on you each fight misses.' : h.text.replace('{n} times', n > 2 ? n + ' times' : n > 1 ? 'twice' : 'once').replace('{n}', n); };
 const until = (id, nights) => { const n = GERM.of(id).help.n, k = grown(nights); for (let i = k; i < GROWS.length; i++) if (n[i + 1] !== n[k]) return GROWS[i] - nights; return 0; };
 const since = (id, nights) => { const more = until(id, nights), had = nights ? `${count(nights, 'night')} together.` : 'Your first night together.'; return more ? `${had} Does more after ${nights ? `${more} more` : count(more, 'night')}.` : `${had} As good as it gets.`; };
 const pays = d => `Pays ${d * 8}% more.`;
@@ -194,7 +194,7 @@ choice: () => ({ ...now }),
 };
 }
 const lines = d => DEPTHS.slice(0, d).map(x => `<li>${esc(x.text)}</li>`).join('');
-const tonight = n => [n.mood && MOODS[n.mood].name, n.depth && `Depth ${n.depth}`].filter(Boolean).join(' · ');
+const tonight = n => [n.mood && MOODS[n.mood].name + (n.family ? `: ${FAMILIES[n.family]}` : ''), n.depth && `Depth ${n.depth}`].filter(Boolean).join(' · ');
 const along = n => `${n.helper ? `<h3>Along with you</h3><p class="dp-lead"><b>${esc(GERM.of(n.helper.id).name)}.</b> ${esc(does(n.helper.id, n.helper.nights))}${n.mood === 'friends' ? ' Double that tonight.' : ''}</p>` : ''}${n.depth ? `<h3>Depth ${n.depth}</h3><ol class="dp-all">${lines(n.depth)}</ol>` : ''}`;
 function fireside(n) { const { id, nights } = n.helper, l = PALS[id] || EVERYONE; return nights >= 10 ? l[3 - (n.seed + nights) % 2] : l[(n.seed + nights) % 3]; }
 function grew(W, n, before, after, deep) {
@@ -228,7 +228,7 @@ pet: { what: 'day', n: 3, pay: 40, text: 'Pet Mason 3 times. It’s for science.
 right: { what: 'learn', each: 'units', n: 8, pay: 70, text: 'Get 8 questions right in {x}, by night or by day.', says: 'The Harbor Molar' },
 streak: { what: 'learn', n: 1, pay: 60, text: 'Get 5 right in a row in one night.', says: 'The lighthouse' },
 back: { what: 'learn', n: 2, pay: 70, text: 'Get 2 comebacks: an idea you missed, right later the same night.', of: 'back', says: 'A teacher, retired' },
-bloom: { what: 'learn', n: 2, pay: 60, text: 'Heal 2 bleeding places on the way down.', of: 'flowers', says: 'The garden club' },
+bloom: { what: 'learn', n: 2, pay: 60, text: 'Heal 2 bleeding places in Gumwood.', of: 'flowers', says: 'The garden club' },
 nights: { what: 'learn', n: 3, pay: 80, text: 'Clear 3 nights.', of: 'wins', says: 'The town council' },
 };
 });
@@ -537,7 +537,7 @@ redline: { ...PATIENTS.redline, faces: NELL, nights: [
 [N, 'short', 'I’m running hot. I’ve had every window on the train open. The passengers are in blankets.', 'funny'],
 [YOU, 'calm', 'Your pulse is a hundred and thirty, and you’re sitting down. Have you lost weight?', 'uneasy'],
 [N, 'lost', 'Two holes on the belt. I thought it was the stairs.'],
-[YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve rung.', ''],
+[YOU, 'calm', 'There’s a small lump in your neck, too. No drilling today. Your doctor’s seeing you in ten minutes. I’ve called.', ''],
 [N, 'sorry', 'You haven’t even looked at my teeth.'],
 [N, 'pointing', 'If it rings tonight, I’m going to stop. I’ve told the schedule.', 'sad'],
 ], after: [
@@ -573,7 +573,7 @@ fair: { ...PATIENTS.fair, faces: PIP, nights: [
 ], after: [
 [YOU, 'calm', 'Four covers, set hard with a blue light. You held very still.'],
 [P, 'glad', 'I was being a rock.', 'funny'],
-[P, 'pointing', 'The music up there’s backward. I can do it the right way around now, through the gap. Listen.', 'uneasy'],
+[P, 'pointing', 'The music up there was backward. I can do it the right way around now, through the gap. Listen.', 'uneasy'],
 [null, 'calm', 'Five notes, with some spit in them. Under the front desk, Mason sat straight up.'],
 [P, 'away', 'When I did it for the tall man, he dropped his hat. He had to hold on to a horse.', 'sad'],
 ] },
@@ -632,7 +632,7 @@ return got;
 const uses = n => Object.entries(n.tally || {}).map(([u, k]) => [(n.bag.find(c => c.u === +u) || {}).id, k]).filter(x => x[0]), kinds = n => n.trail.map((k, i) => n.path.stops[i][k].kind);
 const NIGHT = {
 use: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (id === x ? k : 0), 0) >= 2, family: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (DEF[id][0].family === x ? k : 0), 0) >= 8, kit: (n, x) => n.won && n.kit === x, charms: n => n.won && n.charms.length > 2, healthy: n => n.won && n.hp * 2 >= n.max,
-tough: n => kinds(n).some((k, i) => k === 'tough' && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => n.spent > 0, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
+tough: n => kinds(n).some((k, i) => k === 'tough' && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => !!n.bought, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
 };
 const DAY = { see: (v, x) => v.units.includes(x), whole: v => v.ok === v.of, right: (v, x) => v.right[x] || 0 };
 const split = id => { const i = id.indexOf(':'); return i < 0 ? [id, ''] : [id.slice(0, i), id.slice(i + 1)]; }, real = j => !!j && typeof j.id === 'string' && Object.hasOwn(JOBS, split(j.id)[0]);
@@ -879,6 +879,7 @@ const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Notice boar
 <div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Notice board');
 box = p.querySelector('.dp-page'); g.to('board'); page.$('toPrac').onclick = () => { if (on()) g.home(); }; SIDES.forEach((t, i) => { page.$('side' + i).onclick = () => { if (!on()) return; sound.play('page'); side = i; draw(true); }; }); draw();
 }
+const show2 = () => { show(); side = 2; leaf = 'stories'; draw(true); };
 const on = () => g.phase() === 'board';
 function draw(top) { page.$('purse').textContent = dollars(save.money); SIDES.forEach((t, i) => page.$('side' + i).setAttribute('aria-pressed', i === side)); { const x = page.$('newJobs'); if (x) x.hidden = !!side; } [jobs, shelves, almanac][side](); if (top) box.parentElement.scrollTop = 0; }
 function art([id, x]) {
@@ -939,7 +940,7 @@ const film = g.film && g.film(), play = g.replay && g.replay(), first = film ? '
 const who = (S, w) => w === S.who ? S.name : w === 'you' ? 'You' : '', lines = (S, l) => `<div class="dp-tale">${l.map(([w, , t]) => w ? `<p><b>${esc(who(S, w))}</b> ${esc(t)}</p>` : `<p class="dp-beat">${esc(t)}</p>`).join('')}</div>`;
 const reels = play && save.has('home1') ? `<h3>Across the street</h3>${FILMS.filter(([k]) => save.has(k)).map(([k, t]) => `<button type="button" class="dp-go" data-end="${k}" style="display:block;margin:9px 0">Watch “${t}”</button>`).join('')}${save.has('home5') ? '' : '<p class="dp-lead">There’s more of this one to come.</p>'}` : '';
 const has = (r, k, when) => save.has(`told:${r}:${k}:${when}`), any = G.BUILT.filter(r => has(r, 1, 'before'));
-el.innerHTML = first + (any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? play && !S.tune ? `<button type="button" class="dp-go" data-end="${r}" style="margin:12px 0 18px">Watch how it ended</button>` : '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>') + reels; if (film) page.$('again').onclick = () => { sound.play('page'); film(); }; el.querySelectorAll('[data-end]').forEach(b => { b.onclick = async () => { const k = b.dataset.end, of = FILMS.find(f => f[0] === k), r = of ? of[2] : k; b.disabled = true; sound.play('page'); try { if (of) await g.fetched('finale'); await g.fetched(r); } catch (e) { b.disabled = false; b.textContent = 'It couldn’t load. Try again'; return; } if (b.isConnected) play(of ? ENDINGS(r).find(f => f.id === k) : ENDINGS(r), r); }; });
+el.innerHTML = first + (any.length ? any.map(r => { const S = STORY[r]; return `<h3>${esc(S.name)}, of ${REGIONS.find(x => x.id === r).name}</h3>${S.nights.flatMap((n, i) => [['before', 'on the way in'], ['after', 'afterward']].filter(([w]) => has(r, i + 1, w)).map(([w, t]) => `<details><summary>The ${['first', 'second', 'third'][i]} night, ${t}</summary>${lines(S, n[w])}</details>`)).join('')}${has(r, 3, 'after') ? play && !S.tune ? `<button type="button" class="dp-go" data-end="${r}" style="margin:12px 0 18px">Watch how it ended</button>` : '' : '<p class="dp-lead">There’s more of this one to come.</p>'}`; }).join('') : '<p class="dp-lead">Nobody has told you theirs yet. Marlo is on his way up from the lighthouse.</p>') + reels; if (film) page.$('again').onclick = () => { sound.play('page'); film(show2); }; el.querySelectorAll('[data-end]').forEach(b => { b.onclick = async () => { const k = b.dataset.end, of = FILMS.find(f => f[0] === k), r = of ? of[2] : k; b.disabled = true; sound.play('page'); try { if (of) await g.fetched('finale'); await g.fetched(r); } catch (e) { b.disabled = false; b.textContent = 'It couldn’t load. Try again'; return; } if (b.isConnected) play(of ? ENDINGS(r).find(f => f.id === k) : ENDINGS(r), r, show2); }; });
 },
 people(el) {
 const { chat } = g, L = chat.words, all = [...Object.keys(STAFF), ...Object.keys(REGULARS), ...['linwood', 'sweet'].filter((id, i) => save.has(['seat', 'mat'][i]))], near = T.known(save.levels, save.data.best), knows = id => STAFF[id] ? save.staff.includes(id) : !REGULARS[id] || near.includes(id) || save.has(`told:${F.WHERE[id]}:1:before`), face = id => id === 'sweet' ? chat.face(id) : chat.pic(id);
@@ -957,7 +958,7 @@ el.innerHTML = `<p class="dp-says">${count(had.length + 1 + save.has('home2'), '
 radio(el) {
 el.innerHTML = '<p class="dp-lead">Tuning in…</p>'; W().decor().then(sets => {
 if (!on() || !el.isConnected || leaf !== 'radio') return; const l = Object.keys(sets).map(k => { const all = [...sets[k].things, sets[k].paper, sets[k].floor], n = all.filter(t => save.goods[t[0]]).length; return { id: 'radio_' + k, name: sets[k].name, n, of: all.length }; }), has = l.filter(x => x.n === x.of);
-el.innerHTML = `<p class="dp-says">${has.length} of ${l.length} tunes</p><p class="dp-lead" aria-live="polite">${has.length ? 'They take turns with the practice’s own songs. Tap one to hear it next.' : 'Finish a set of decorations, and its own tune joins the radio.'}</p><div class="dp-bits dp-tunes">${l.map(x => `<button type="button" data-tune="${x.id}" ${x.n === x.of ? 'aria-pressed="false"' : 'disabled'}>${esc(x.name)}<small>${x.n === x.of ? 'Yours' : `${x.n} of ${x.of}`}</small></button>`).join('')}</div>`;
+el.innerHTML = `<p class="dp-says">${has.length} of ${l.length} tunes</p><p class="dp-lead" aria-live="polite">${has.length ? 'They take turns with the practice’s own songs. Pick one to hear it next.' : 'Finish a set of decorations, and its own tune joins the radio.'}</p><div class="dp-bits dp-tunes">${l.map(x => `<button type="button" data-tune="${x.id}" ${x.n === x.of ? 'aria-pressed="false"' : 'disabled'}>${esc(x.name)}<small>${x.n === x.of ? 'Yours' : `${x.n} of ${x.of}`}</small></button>`).join('')}</div>`;
 el.querySelectorAll('[data-tune]').forEach(b => { b.onclick = () => { const x = has.find(x => x.id === b.dataset.tune), ok = sound.doing !== 'off'; if (ok) sound.radio(has.map(x => x.id), x.id); el.querySelectorAll('[data-tune]').forEach(y => { if (!y.disabled) y.setAttribute('aria-pressed', ok && y === b); }); el.querySelector('.dp-lead').textContent = ok ? `${x.name} is on next.` : 'The sound is off. The speaker at the top turns it on.'; }; });
 }, () => { if (on() && el.isConnected && leaf === 'radio') el.innerHTML = '<p class="dp-lead">Only static. It didn’t load: try this page again in a moment.</p>'; });
 },
@@ -1038,7 +1039,7 @@ const inside = s => [...s.things.map(([id, name, price, , , , most]) => ({ id, n
 function shop(page, sets, { save, still, lost, text, at, to, onSet, onBuy, onRooms, onPeople, onBack }) {
 const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong id="dp-purse"></strong></div>${tabs(1)}${text ? `<p class="dp-new"><b>New</b>${esc(text)}</p>` : '<p class="dp-lead">Just for looks. Put it anywhere, and move it whenever you like.</p>'}
 ${sets ? `<div class="dp-sets" role="group" aria-label="Sets">${Object.keys(sets).map(k => `<button type="button" data-set="${k}">${esc(sets[k].name)}</button>`).join('')}</div><h3 id="dp-setName" tabindex="-1"></h3><div class="dp-goods"></div>` : `<p class="dp-lead" role="status">${lost ? 'The catalog didn’t arrive. Check your connection and open this again.' : 'Getting the catalog…'}</p>`}</div>
-<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decorations');
+<div class="dp-foot"><button type="button" class="dp-plain" id="dp-toPrac">Back to the practice</button></div>`, 'Decor');
 page.$('toPrac').onclick = onBack; page.$('side0').onclick = onRooms; page.$('side2').onclick = onPeople; page.$('purse').textContent = dollars(save.money); if (!sets) return;
 const goods = save.goods, set = p.querySelector('.dp-goods');
 function show(k) {
@@ -1064,7 +1065,7 @@ const part = (t, l) => l.length ? `${t ? `<h3>${t}</h3>` : ''}<div class="dp-car
 const p = page.sheet(`<div class="dp-body"><div class="dp-money"><h2>Build</h2><strong>$${save.money.toLocaleString('en-US')}</strong></div>${tabs(0)}<p class="dp-lead">${line}</p>${lesson(text)}
 ${part('', fresh)}${part('Make one better', more)}${part('Finished', done)}<div class="dp-foot dp-inline">${plain('erase', 'Start over from nothing')}</div></div>
 ${foot(plain('toPrac', 'Back to the practice'))}`, 'Build');
-each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; page.$('side2').onclick = onPeople; twice(page.$('erase'), 'Tap again to erase your money, rooms and finds. Your answers stay.', onErase);
+each(p, 'room', k => onBuild(k, save.next(k).to)); page.$('toPrac').onclick = onBack; page.$('side1').onclick = onDecor; page.$('side2').onclick = onPeople; twice(page.$('erase'), 'Click again to erase your money, rooms and finds. Your answers stay.', onErase);
 const b = at && p.querySelector(`[data-room="${at}"]`); if (b) { b.scrollIntoView({ block: 'center' }); if (!b.disabled) b.focus({ preventScroll: true }); }
 }
 module.exports = rooms;
@@ -1112,14 +1113,14 @@ const { refresh, pic } = t0, here = t => ({ kind: t.kind, metal: t.metal, side: 
 function bar(html, label) { const b = $('place'); b.innerHTML = html; b.setAttribute('aria-label', label); b.hidden = false; page.layout(); return b; }
 function tray(at) {
 const boxed = Object.keys(THINGS).map(k => t0.list.filter(t => t.kind === k && !t.spot)).filter(l => l.length), out = t0.list.filter(t => t.spot), one = (t, where) => `<button type="button" class="dp-plain" data-thing="${t.id}"><span aria-hidden="true">${pic(t.kind)}</span><b>${name(t)}</b><small>${esc(where)}</small></button>`;
-const b = bar(`<p>Tap something to pick it up.</p><div class="dp-tray"><button type="button" class="dp-plain" id="dp-catalog"><span aria-hidden="true">${icon('bag')}</span><b>Catalog</b><small>Buy more</small></button>${boxed.map(l => one(l[0], `${l.length} in the box`)).join('')}${out.map(t => one(t, room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">${from ? 'Back to the catalog' : 'Done'}</button>`, 'Your things'); $('catalog').onclick = () => { if (on() && !t0.hand) { sound.play('page'); g.shop(from); } };
+const b = bar(`<p>Click something to pick it up.</p><div class="dp-tray"><button type="button" class="dp-plain" id="dp-catalog"><span aria-hidden="true">${icon('bag')}</span><b>Catalog</b><small>Buy more</small></button>${boxed.map(l => one(l[0], `${l.length} in the box`)).join('')}${out.map(t => one(t, room(t.spot.room))).join('')}</div><button type="button" class="dp-go" id="dp-placed">${from ? 'Back to the catalog' : 'Done'}</button>`, 'Your things'); $('catalog').onclick = () => { if (on() && !t0.hand) { sound.play('page'); g.shop(from); } };
 b.querySelectorAll('[data-thing]').forEach(x => { x.onclick = () => { if (on() && !t0.hand) pick(x.dataset.thing); }; }); $('placed').onclick = done1;
 const f = at && (b.querySelector(`[data-thing="${at}"]`) || b.querySelector('[data-thing]')); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 }
 const done1 = () => { if (on()) { sound.play('tap'); g.leave(from); } };
 const fit = r => save.levels[r] && P.skin(r)[roll.part === 'paper' ? 0 : 1];
 function rolls(at) {
-const b = bar(`<p><b>${esc(roll.name)}</b> Pick its rooms. Tap again to take it off.</p><div class="dp-tray">${Object.keys(ROOMS).filter(fit).map(r => `<button type="button" class="dp-plain" data-wear="${r}" aria-pressed="${save.wears(roll.part, r) === roll.id}"><b>${esc(ROOMS[r].name)}</b></button>`).join('')}</div><button type="button" class="dp-go" id="dp-placed">Back to the catalog</button>`, roll.name);
+const b = bar(`<p><b>${esc(roll.name)}</b> Pick its rooms. Click one again to take it off.</p><div class="dp-tray">${Object.keys(ROOMS).filter(fit).map(r => `<button type="button" class="dp-plain" data-wear="${r}" aria-pressed="${save.wears(roll.part, r) === roll.id}"><b>${esc(ROOMS[r].name)}</b></button>`).join('')}</div><button type="button" class="dp-go" id="dp-placed">Back to the catalog</button>`, roll.name);
 b.querySelectorAll('[data-wear]').forEach(x => { x.onclick = () => wear(x.dataset.wear); }); $('placed').onclick = done1; const f = b.querySelector(at ? `[data-wear="${at}"]` : 'button'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'nearest', inline: 'center' }); }
 }
 function wear(r) { if (!on() || !roll || !fit(r)) return; const off = save.wears(roll.part, r) === roll.id; save.dress(roll.part, r, off ? '' : roll.id); sync.soon(); sound.play(off ? 'page' : 'set'); refresh(); g.world().closer(P.middle(r), 1.7); rolls(r); page.say(`${roll.name}: ${off ? 'off' : 'on'}, ${ROOMS[r].name}.`); }
@@ -1278,7 +1279,7 @@ $('round').onclick = () => weekly(); $('giant').onclick = () => boss?.ok ? g.bos
 function doors(inbox) {
 if (inbox && !mail?.ok) return failed();
 const l = inbox ? mail.gifts : town.doors;
-const p = sheet(inbox ? 'Your doorstep' : 'Visit a clinic', note(inbox ? l.length ? 'Gifts stay here for 90 days. Tap one to visit.' : 'No gifts here yet.' : l.length ? 'Look around and leave a gift. One per person each day.' : 'No other clinics are open yet.') +
+const p = sheet(inbox ? 'Your doorstep' : 'Visit a clinic', note(inbox ? l.length ? 'Gifts stay here for 90 days. Pick one to visit.' : 'No gifts here yet.' : l.length ? 'Look around and leave a gift. One per person each day.' : 'No other clinics are open yet.') +
 '<div class="dp-cards3">' + l.map((x, i) => {
 const [icon, label] = inbox ? gifts[x.gift - 1] : ['living','Visit'];
 return button('door' + i, `<div class="dp-pic">${pic(icon)}</div><div><b>${esc(x.name)}</b><span>${label}${inbox ? ' · ' + esc(x.d) : ''}</span></div>`, 'dp-big');

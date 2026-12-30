@@ -30,8 +30,8 @@ The only special words in the game. Tapping one anywhere explains it.
 | **Block** | Stops that much damage this turn |
 | **Tartar** | A germ's armor. It has to be broken first |
 | **Charged** | Your next instrument with a number does double: damage, Block, Dose or healing |
-| **Exposed** | Its next attack does double |
-| **Numb** | Its next attack does half |
+| **Exposed** | The front germ's next attack does double |
+| **Numb** | Its next attack does half. With a number, its next few |
 | **Dose** | Damage at the end of each turn. Fades by 2. Half through tartar |
 | **Loose** | It takes half again as much damage this turn |
 | **Set** | This instrument stays on the field for the whole fight |
@@ -121,7 +121,7 @@ upgraded once (about 40% stronger, or 1 cheaper). All 60 instruments have a stud
 |---|---|---|
 | Rubber dam ★ | 1 | Block 8. |
 | Fluoride varnish | 1 | Block 6. Block you don’t use stays for one more turn. |
-| Sealant | 2 | Set. Block 4 at the start of each turn. |
+| Sealant | 2 | Set. Block 4 now, and 4 at the start of each turn. |
 | Floss | 1 | Deal 4 to every germ. Block 4. |
 | Mouthguard | 2 | Block 16. Draw 1. |
 | Bite block | 1 | Block 6. What it blocks hits back. |
@@ -129,7 +129,7 @@ upgraded once (about 40% stronger, or 1 cheaper). All 60 instruments have a stud
 | Recall card | 1 | Block 6. Comes back to your hand next turn. |
 | Strong enamel | 1 | Block 3. Then deal your Block. |
 | Home care | 1 | Set. At the end of a turn, Block 2, and 3 more for each energy you didn’t spend. |
-| Night guard | 2 | Block 11. Its next attack is halved again if it’s a big one. |
+| Night guard | 2 | Block 11. The front germ’s next attack does half if it’s 14 or more. |
 | Checkup | 1 | You’re no longer Exposed. Block 6. |
 
 **Restoration.** Instruments that stay, and tricks with your hand.
@@ -142,7 +142,7 @@ upgraded once (about 40% stronger, or 1 cheaper). All 60 instruments have a stud
 | Bond | 1 | Block 5. Your next attack does 6 more on every hit. |
 | Composite | 1 | Set. 2 more damage on every hit. |
 | Crown | 2 | Set. The first hit against you each turn does half. |
-| Bridge | 2 | Play your last instrument again. |
+| Bridge | 2 | Play your last instrument again. Not a Set one. It can't be the first. |
 | Veneer | 1 | Copy an instrument in your hand for this turn. The copy is free. |
 | Matrix band | 1 | Block 5. Keep up to 2 instruments for next turn. |
 | Full rehab | 3 | Set. 1 more energy each turn. |
@@ -174,7 +174,7 @@ A charm changes a rule for the night. You find two to four a night. Common ones 
 
 | Rare (16) | |
 |---|---|
-| Curing beam: Every third right answer in a row fires a beam for 20. | Second chair: The first instrument each turn plays twice, then is gone for the fight. |
+| Curing beam: Every third right answer in a row fires a beam for 20. | Second chair: The first instrument each turn plays twice, then is gone for the fight. Not a Set one, and not your last five. |
 | Golden handpiece: Runs of right answers add up to 7, not 4. | Glass heart: Block doesn’t go away, but you have 50 health at most. |
 | Bottomless tray: Draw 7 each turn. You can hold 10. | Resident’s pager: 5 energy when you’re right, none when you’re wrong. |
 | Living filling: Each Set instrument also Blocks 2 each turn. | Slow poison: Dose fades by 1, not 2. |
@@ -216,10 +216,10 @@ From the second visit to a region, tonight's mood is shown on the patient's card
 
 Fog (moves hidden on turn one) · Payday (half again as much money, germs hit 15% harder) · Sugar rush (1 more energy,
 germs hit a third harder) · Low tide (no peddler, two camps) · Full moon (tough germs everywhere, two charms each) · Tangled roots
-(three ways at every fork) · Echo (the first instrument each fight plays twice) · Dry mouth (camps heal less, Block 4 at the
+(three ways at every fork) · Echo (the first instrument each fight that isn't Set plays twice) · Dry mouth (camps heal less, Block 4 at the
 start of each fight) · Visitors (germs come in pairs, each smaller) · Spring cleaning (one free removal at each camp) ·
-Lantern festival (every encounter pays) · Sleepy (first turn of each fight, germs don't act) · Windy (hand of 6, one is lost
-each turn) · Old friends (helpers do double) · Family night (one family of instruments is offered twice as often) · Heavy
+Lantern festival (every encounter pays) · Sleepy (first turn of each fight, germs do nothing at all, and nothing on them wears off) · Windy (hand of 6, one is lost
+each turn) · Old friends (helpers do double) · Family night (one family of instruments is offered twice as often; the path and the bag say which) · Heavy
 tartar (tartar everywhere, breaking it heals 3)
 
 **As built** (DP-10, 2026-12-24): each mood has its own air down in the pocket (`world/weather.js`): fog, falling coins, sugar, a moon, rings, lanterns, leaves and so on, drawn over the scene and never over a question; still when motion is
@@ -233,7 +233,7 @@ A Depth pays 8% more money for each step. It never hides or delays a question.
 **As built** (DP-10, 2026-12-24): "How deep?" on tonight's sheet, once Gumwood's story is done, starts at the usual depth or where you last went. You may go one step past the hardest you've cleared there with that kit (`depth:<region>:<kit>`).
 The bag lists every line that's on.
 
-1 Germs have 25% more health · 2 Tough germs hit a third harder · 3 Start with 45 health · 4 One more fight on the path · 5
+1 Germs have 25% more health · 2 Tough germs hit a third harder · 3 Start with 15 less health · 4 One more fight on the path · 5
 Bosses have a new move · 6 Camps heal 15% · 7 Germs start with 6 more tartar · 8 Exposed lasts two turns · 9 The peddler
 charges a quarter more · 10 Bosses start angry · 11 A second tough germ on the path · 12 The boss brings a friend
 

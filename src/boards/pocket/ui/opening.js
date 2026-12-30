@@ -236,7 +236,7 @@ module.exports = function opening(g) {
     prepare(0);
     if (!any() && far() < 1) fetched().catch(() => { /* retry when starting */ });
   }
-  const nav = html => { box.querySelector('.dp-first').innerHTML = html; page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
+  const nav = html => { page.shield(); box.querySelector('.dp-first').innerHTML = html; page.layout(); const b = box.querySelector('.dp-first button'); if (b) b.focus({ preventScroll: true }); };
   function menu() {
     const mine = any() || far() >= 1, some = mine || far() > 0;
     nav(some ? btn('continue', 'dp-go', 'Continue') + `<div>${btn('new', 'dp-lock', 'New game')}${mine ? btn('watch', 'dp-lock', 'Watch the opening') : ''}</div>` : btn('new', 'dp-go', 'New game'));
@@ -279,13 +279,15 @@ module.exports = function opening(g) {
   function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < last()) { show(last(), true); turn++; wait(1900, over); } else over(); }
   function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
   const out = () => { set(null); film = null; g.inside(false); g.home(); };
-  function watch() { play(0, out, true); }
+  /* seen again. back: where it was opened from, if it wasn't the title */
+  const returned = back => { out(); if (back && g.phase() === 'home') back(); };
+  function watch(back) { play(0, () => returned(back), true); }
   /* the end of a region's story: true when it has been seen, or skipped; false when its pictures couldn't be fetched, and then it's told in words. The lamps are lit, whatever time it is */
   async function staged(r, region) {
-    sound.grown(3); sound.air(region); try { await Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })]); } catch (e) { return false; } if (!el.isConnected) return false;
+    sound.grown(3); sound.air(region); try { await page.fetching(Promise.all([fetched(), g.fetched(region), W.people(), Promise.race([W.rooms(), W.wait(4000)]).catch(() => { /* the first two rooms are here */ })])); } catch (e) { return false; } if (!el.isConnected) return false;
     g.hour({ hour: EVENING[W.sky.s.name] + 1.4 }); W.showRooms(save.levels, { waiting: [], chair: null }); things.refresh(); roll = { ...r, has: k => save.has(k) }; reel(); const seen = await new Promise(f => play(0, () => f(true), true)); roll = MINE; film = null; g.hour(null); on = null; box.innerHTML = ''; el.classList.remove('dp-intro', 'dp-film1'); return seen;
   }
-  const again1 = async (r, region) => { if (await staged(r, region)) out(); };
+  const again1 = async (r, region, back) => { if (await staged(r, region)) returned(back); };
 
   /* ---------- the first day ---------- */
   const fixed = () => far() > 31 ? 31 : Math.max(0, Math.floor(far()) - 1), left = () => FIX.reduce((n, f, i) => fixed() >> i & 1 ? n : n + f.cost, 0);
@@ -353,7 +355,7 @@ module.exports = function opening(g) {
   }
 
   W.tick(() => { follow(); if (on === 'step' && g.phase() === 'place' && !things.holding) hung(); });
-  addEventListener('resize', () => { if (on === 'film') size(); });
+  addEventListener('resize', function fit() { if (!el.isConnected) removeEventListener('resize', fit); else if (on === 'film') size(); });
   return {
     title, watch, staged, replay: again1, fresh: () => { set('title', '<nav class="dp-first"></nav>'); fresh(); }, get on() { return on; }, get beat() { return on === 'film' ? beat : null; }, get film() { return film; }, skip,
     /* another device's save came in while the title was up */

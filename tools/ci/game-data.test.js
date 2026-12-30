@@ -44,7 +44,7 @@ test('one new idea a night: the lessons come in order, short, and no two on the 
 test('the acts open one after another, and a region that has been begun stays open', () => {
   const { ACTS, opened } = data('regions.js'), at = (o, more = {}) => opened(r => ({ ...Object.fromEntries(o.map(r => [r, 3])), ...more })[r] || 0); eq(ACTS.flat(), REGIONS.map(r => r.id), 'every region is in one act');
   eq(at([]), ['gumwood']); eq(at([], { gumwood: 2 }), ['gumwood']); eq(at(['gumwood']), ['gumwood', 'enamel', 'canals']); eq(at(['gumwood', 'canals'], { enamel: 2 }), ['gumwood', 'enamel', 'canals']);
-  eq(at(ACTS.slice(0, 2).flat()), ACTS.slice(0, 3).flat()); eq(at([...ACTS.slice(0, 2).flat(), 'papilla', 'echo']), ACTS.slice(0, 3).flat()); eq(at(ACTS.slice(0, 3).flat()), ACTS.slice(0, 4).flat(), 'The Red Line before The Night Fair'); eq(at(ACTS.slice(0, 4).flat()), ACTS.flat());
+  const two = ACTS.slice(0, 2).flat(); eq(at(two), [...two, 'bridgeworks', 'papilla'], 'Echo Caverns after the other two'); eq(at([...two, 'papilla'], { bridgeworks: 2 }), [...two, 'bridgeworks', 'papilla']); eq(at([...two, 'bridgeworks', 'papilla']), ACTS.slice(0, 3).flat()); eq(at([...two, 'papilla'], { echo: 1 }), ACTS.slice(0, 3).flat(), 'begun, it stays open'); eq(at(ACTS.slice(0, 3).flat()), ACTS.slice(0, 4).flat(), 'The Red Line before The Night Fair'); eq(at(ACTS.slice(0, 4).flat()), ACTS.flat());
   eq(at(['gumwood'], { fair: 1, echo: 3 }), ['gumwood', 'enamel', 'canals', 'echo', 'fair'], 'a save from when Gumwood opened everything');
 });
 test('every germ is whole, and the five in each region fill its places', () => {

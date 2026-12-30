@@ -17,7 +17,7 @@ const LESSONS = {
   staff: { from: 8, text: 'Some people in town would like to work here. You hire each of them once, and each one helps at night.' },
   kit: { from: 9, text: 'A new way to start: other instruments, and a rule of its own.' },
   helper: { from: 6, follows: 'a friend', text: 'A friend can come along. It rides on Timmy’s head and does one small thing, and does more of it the more nights you have together.' },
-  mood: { from: 10, text: 'Every visit has a mood now. It’s on the patient’s card.' },
+  mood: { from: 10, text: 'Going back to a place that’s healed, every visit has a mood. It’s on the patient’s card.' },
   depth: { from: 11, follows: 'the last night of a story', text: 'The path goes deeper now. Each Depth adds one line and keeps the ones before it, and pays 8% more.' },
 };
 /* can this turn up yet? night 0 is a night with everything in it */

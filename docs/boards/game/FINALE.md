@@ -390,7 +390,7 @@ The last one.
 - **Pip** to **Sweet:** “Can I have a turn on your stilts?” “They’re shelves now.” “Can I have a turn on your shelves?”
 - **Dr. Linwood** to **Rosa:** “Is there any soup?” “There’s a table, Abe. You can sit at it.”
 - **Fern** to **Dr. Linwood:** “There’s a fern in your attic.” “It’s eleven years old. I talk to it.” “I know. It told mine.”
-- **Captain Juno** to **Sweet:** “I had that tune off somebody under this window.” “Which way around?” “The right way. It was a good evening.”
+- **Captain Juno** to **Sweet:** “I got that tune under this window, when I was a girl.” “Which way around?” “The right way. It was a good evening.”
 - **Sweet** to **Marlo:** “Did you see me, up the hill?” “I put you down as ‘company.’” “Is that good?” “It’s the best page in the book.”
 
 ### Things to read, and things that have changed
