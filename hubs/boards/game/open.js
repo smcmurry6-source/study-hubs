@@ -199,10 +199,8 @@ day: ({ money, next, can }) => [['Light the lamp at night.', 'It pays the most, 
 const ASKS = ['b-endo-0141', 'b-endo-0138', 'b-endo-0159'];
 module.exports = { FIX, STEPS, SAY, ASKS };
 });
-def("ui/opening.js", function(module, require){
+def("ui/crest.js", function(module, require){
 'use strict';
-const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf, REGIONS } = require("data/regions.js");
-const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
 const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 24" shape-rendering="crispEdges">
 <path fill="#ffcf69" d="M4 12h24v1H4zm8 3h17v1H12zm44-3h24v1H56zm-1 3h17v1H55zM1 11h2v3H1zm80 0h2v3h-2z"/>
@@ -215,6 +213,12 @@ const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 24" shap
 <path fill="#fff7a0" d="M36 3h4v1h5v1h-6v2h-2v2h-2V5h1zM46 3h2v2h-2zM34 10h5v1h-5zm10 0h5v1h-5z"/>
 <path fill="white" d="M37 2h1v6h-1zm-2 2h5v1h-5zM25 4h1v5h-1zm-2 2h5v1h-5zm33 1h1v5h-1zm-2 2h5v1h-5z"/>
 </svg>`;
+module.exports = { EDGE, crest };
+});
+def("ui/opening.js", function(module, require){
+'use strict';
+const { esc } = require("ui/kit.js"), HELP = require("data/help.js"), { film: FILM, BEATS, SHEET } = require("world/film.js"), queue = require("learn/queue.js"), cases = require("learn/cases.js"), { STEPS, FIX, SAY, ASKS } = require("data/firstday.js"), { ROOM } = require("world/plan.js"), ROOMS = require("data/rooms.js"), { REGULARS } = require("data/town.js"), { unitsOf, REGIONS } = require("data/regions.js"), { EDGE, crest } = require("ui/crest.js");
+const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
 const titleFrame = `<div id="dp-shade"></div><div class="dp-dusk"></div>
 <div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>`;
 const CSS = `

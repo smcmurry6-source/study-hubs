@@ -12,11 +12,11 @@ module.exports = function around(canvas, { on, world, onTap, buttons, onButton, 
     show();
   };
   const end = e => { const p = down.get(e.pointerId); if (!p) return; down.delete(e.pointerId); if (e.type === 'pointerup' && !down.size && moved <= 6 && on()) onTap(p.x, p.y); };
-  const wheel = e => { if (!on()) return; e.preventDefault(); const p = at(e); world().zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), p.x, p.y); show(); };
+  const wheel = e => { if (!on()) return; e.preventDefault(); const p = at(e); world().zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : e.deltaMode ? .05 : .0015)) /* some browsers count lines */, p.x, p.y, true); show(); };
   /* a button that can do no more is dim, and stays where it is; the way back is there once there's somewhere to come back from */
   const show = () => { if (!world()) return; const l = world().looked, [closer, further, back] = buttons; closer.setAttribute('aria-disabled', !l.closer); further.setAttribute('aria-disabled', !l.further); back.style.visibility = l.moved ? '' : 'hidden'; };
   const DO = [() => world().zoom(1.5), () => world().zoom(1 / 1.5), () => world().rest()]; buttons.forEach((b, i) => { b.onclick = () => { if (!on()) return; onButton(); DO[i](); show(); if (i === 2) buttons[0].focus({ preventScroll: true }); }; });
   canvas.addEventListener('pointerdown', start); canvas.addEventListener('pointermove', move); for (const t of ['pointerup', 'pointercancel']) canvas.addEventListener(t, end); canvas.addEventListener('wheel', wheel, { passive: false });
   const KEYS = { arrowleft: [60, 0], arrowright: [-60, 0], arrowup: [0, 60], arrowdown: [0, -60] };
-  return { show, key(k) { if (KEYS[k]) world().pan(...KEYS[k]); else if (k === '+' || k === '=') world().zoom(1.2); else if (k === '-') world().zoom(1 / 1.2); else if (k === '0') world().rest(); else return false; show(); return true; } };
+  return { show, key(k) { if (KEYS[k]) world().pan(...KEYS[k], true); else if (k === '+' || k === '=') world().zoom(1.2); else if (k === '-') world().zoom(1 / 1.2); else if (k === '0') world().rest(); else return false; show(); return true; } };
 };

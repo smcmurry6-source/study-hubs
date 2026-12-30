@@ -8,21 +8,8 @@
    g is what main.js has: { engine, page, save, sync, sound, world, phase(), to(phase), day, things, more() (fetches more.js), plan(), begin(plan, kit), stand(), home(), go() (into the game: whatever comes first), hear(on), inside(is he?),
      hour(at): another time of day, or nothing for the real one, outside: what's heard from in there, context() }. fetched(region): its script and its pictures. staged(reel, region): the end of a region's story (world/ending.js), in the same frame, with the same band. at(phase) is asked before every change of phase: true, and the opening takes it from there. key(k): the same for a key */
 'use strict';
-const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf, REGIONS } = require('../data/regions.js');
+const { esc } = require('./kit.js'), HELP = require('../data/help.js'), { film: FILM, BEATS, SHEET } = require('../world/film.js'), queue = require('../learn/queue.js'), cases = require('../learn/cases.js'), { STEPS, FIX, SAY, ASKS } = require('../data/firstday.js'), { ROOM } = require('../world/plan.js'), ROOMS = require('../data/rooms.js'), { REGULARS } = require('../data/town.js'), { unitsOf, REGIONS } = require('../data/regions.js'), { EDGE, crest } = require('./crest.js');
 const SCENES = [...new Set(BEATS.map(b => b.s))], EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 };
-const EDGE = c => `3px 0 0 ${c},-3px 0 0 ${c},0 -3px 0 ${c},3px 3px 0 ${c},-3px 3px 0 ${c},3px 6px 0 ${c},-3px 6px 0 ${c},0 9px 0 ${c},3px 9px 0 ${c},-3px 9px 0 ${c}`;
-/* A gold restoration over two ivory roots, drawn on the title's pixel grid. */
-const crest = `<svg class="dp-crest" aria-hidden="true" viewBox="0 0 84 24" shape-rendering="crispEdges">
-  <path fill="#ffcf69" d="M4 12h24v1H4zm8 3h17v1H12zm44-3h24v1H56zm-1 3h17v1H55zM1 11h2v3H1zm80 0h2v3h-2z"/>
-  <path fill="#291532" d="M35 0h5v1h4V0h5v1h2v2h2v8h-1v3h-1v4h-1v3h-1v2h-2v1h-3v-2h-1v-4h-2v4h-1v2h-3v-1h-2v-2h-1v-3h-1v-4h-1v-3h-1V3h2V1h2z"/>
-  <path fill="#c498ac" d="M34 11h16v5h-1v4h-1v2h-3v-5h-1v-2h-4v2h-1v5h-3v-2h-1v-4h-1z"/>
-  <path fill="#fff7dc" d="M35 12h14v3h-1v4h-1v2h-1v-5h-1v-2h-6v2h-1v5h-1v-2h-1v-4h-1z"/>
-  <path fill="#ac4923" d="M33 4h18v8h-3v1H36v-1h-3z"/>
-  <path fill="#f09422" d="M34 3h2V2h4v1h4V2h4v1h2v2h1v5h-2v1H35v-1h-2V5h1z"/>
-  <path fill="#ffda49" d="M34 4h2V2h4v1h5V2h3v2h1v4h-2v2H35V9h-1z"/>
-  <path fill="#fff7a0" d="M36 3h4v1h5v1h-6v2h-2v2h-2V5h1zM46 3h2v2h-2zM34 10h5v1h-5zm10 0h5v1h-5z"/>
-  <path fill="white" d="M37 2h1v6h-1zm-2 2h5v1h-5zM25 4h1v5h-1zm-2 2h5v1h-5zm33 1h1v5h-1zm-2 2h5v1h-5z"/>
-</svg>`;
 const titleFrame = `<div id="dp-shade"></div><div class="dp-dusk"></div>
 <div class="dp-brand"><h1 class="dp-name">${crest}<span>Crown</span> <span>Harbor</span></h1><nav class="dp-first" aria-label="Crown Harbor"></nav></div>`;
 const CSS = `

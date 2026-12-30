@@ -14,7 +14,7 @@ const ID = 'deep-pocket', LAST = 'finale', QUIET = ['path', 'pick', 'charm', 'ca
 
 /* root: the hub's arcade stage. url(file): a file next to this one. Returns { close, phase, and what the tests read } */
 module.exports = function open(root, engine, url) {
-  const page = openPage(root, new URL(url('icons.webp'), document.baseURI).href), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
+  const page = openPage(root, ...['icons.webp', 'timmy.webp'].map(f => new URL(url(f), document.baseURI).href)), $ = page.$, tried = id => (engine.state.seen || {})[id], last = id => { const a = tried(id); return a ? !!a.last : null; };      // the hub's record: { n, c, last }
   for (const name of ['desk', 'desk-navy', 'desk-jade', 'desk-ivory']) {
     page.el.style.setProperty('--' + name, `url("${new URL(url(name + '.webp'), document.baseURI).href}")`);
   }
@@ -258,7 +258,7 @@ module.exports = function open(root, engine, url) {
   /* the pay, and what the night brought */
   async function ending() {
     $('hud').hidden = $('play').hidden = true; if (R === LAST) { await finale('evening'); if (closed) return; } sound.song(e.won ? 'theme' : 'night'); const won = e;
-    screens.pay(page, sound, { e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', still: W.calm, onDone: async () => { if (phase !== 'end' || e !== won) return; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end'); sync.rewards(page);
+    screens.pay(page, sound, { e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', still: W.calm, onDone: async () => { if (phase !== 'end' || e !== won) return; setPhase('act'); const t = await ride({ home: won, clear: far(R) > 2 }); if (t) await t.covered; if (closed) return; $('panel').hidden = true; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end'); sync.rewards(page);
     const pay = page.el.querySelector('.dp-pay');
     won.bonus.then(r => {
       const text = rewards.receipt(r);
@@ -270,11 +270,11 @@ module.exports = function open(root, engine, url) {
   /* ---------- the story ---------- */
   /* a scene of it, in the practice, with whoever it's about in the chair, unless it's been read: k is which night, when is 'before' or 'after'. The very last is a film (world/ending.js), or these words when it can't be fetched. Its words are in the second script: without that, the night goes on, and it's told another time */
   async function tell(k, when) {
-    if (!k || save.has(told(k, when)) || closed) return; try { await page.fetching(more()); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await page.fetching(fetched()).catch(() => { /* its film comes with it: in words, then */ }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; setting(T.who); const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };
+    if (!k || save.has(told(k, when)) || closed) return; try { await page.fetching(more()); } catch (e) { return; } const end = k + when === '3after' && intro; if (end) await page.fetching(fetched()).catch(() => { /* its film comes with it: in words, then */ }); if (closed) return; const { STORY, FACES } = more2().tale, T = STORY[R], lines = T.nights[k - 1][when], faces = T.faces || FACES; await setting(T.who); if (closed) return; const reel = end && more2().endings(R), read = () => { save.mark(told(k, when), when === 'after' ? memory.first(Date.now()) : 1); setPhase('act'); $('panel').hidden = true; page.layout(); if (when === 'after') { fed = true; sound.song(W.sky.part); } };
     if (reel && await intro.staged(reel, R)) return closed || read(); await speak(T.name, lines, (kind, on) => W.still(T.pic || T.who, faces[kind][on ? 1 : 0])); if (!closed) read();
   }
-  /* the practice with nobody waiting, for a scene. who: lies in the chair, and is nowhere else */
-  const setting = who => { setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); const f = floor(); W.showRooms(save.levels, { ...f, regulars: f.regulars.filter(id => id !== who), waiting: [], chair: day.pocket(who) }); things.refresh(); sound.start(); };
+  /* the practice with nobody waiting, for a scene. who: lies in the chair, and is nowhere else. Done when the ride home has opened on it, so none of the scene goes by behind it */
+  const setting = who => { setPhase('act'); page.quiet(); $('hud').hidden = $('play').hidden = true; W.wide(false); W.scene('practice'); inside = true; day.look(); const f = floor(); W.showRooms(save.levels, { ...f, regulars: f.regulars.filter(id => id !== who), waiting: [], chair: day.pocket(who) }); things.refresh(); sound.start(); return landed(); };
   /* a scene in words: done when it's been read, or skipped */
   function speak(name, lines, face) {
     W.scene('practice'); sound.air('practice', outside); sound.song('story');
@@ -283,14 +283,14 @@ module.exports = function open(root, engine, url) {
   /* the end of the story, a part at a time (rules/finale.js says when, regions/finale.js has it). Gives the part that was seen, or null. What can't be fetched is told another time: gone, so it isn't asked for again today */
   async function finale(when) {
     const k = intro && !gone ? finis.due(save, when, Date.now()) : null; if (!k) return null; const id = k in finis.LATER || Object.values(finis.SEASONAL).includes(k) ? 'every' : LAST; setPhase('act'); $('panel').hidden = true; page.layout();
-    try { await page.fetching(Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched(id)), W.people()])); } catch (e) { gone = true; return null; } if (closed) return null; setting(); const F = window['BoardsPocket_' + id], T = F.WORDS[k], reel = more2().endings(id).find(f => f.id === k);
+    try { await page.fetching(Promise.all([more(), fetched(LAST).then(() => id === LAST || fetched(id)), W.people()])); } catch (e) { gone = true; return null; } if (closed) return null; await setting(); if (closed) return null; const F = window['BoardsPocket_' + id], T = F.WORDS[k], reel = more2().endings(id).find(f => f.id === k);
     if (reel) { if (!await intro.staged(reel, id)) { gone = true; return null; } } else await speak(T.names, T.lines, F.face(W)); if (closed) return null;
     finis.mark(save, k, Date.now()); if (k === 'home5') picked = 'gumwood'; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part); return k;
   }
   /* somebody has something to say that isn't about tonight: one of the friendship scenes (rules/friends.js says whose and when). Without its words, another day */
   async function friend(when) {
     const d = friends.due(save, when, Date.now(), chat.all()); setPhase('act'); $('panel').hidden = true; page.layout(); let L; try { [, L] = await page.fetching(Promise.all([more(), W.lines(), W.people()])); } catch (e) { shy = true; return; } if (closed) return;
-    setting(); const { m = '', l } = L.friends[d.id][d.n - 1], names = { null: chat.name(d.id) }; l.forEach(([w]) => { if (w && w !== 'you') names[w] = chat.name(w); });
+    await setting(); if (closed) return; const { m = '', l } = L.friends[d.id][d.n - 1], names = { null: chat.name(d.id) }; l.forEach(([w]) => { if (w && w !== 'you') names[w] = chat.name(w); });
     await speak(names, l.map(([w, t], i) => [w, w && w !== 'you' ? w : d.id, t, i ? undefined : m]), chat.pic); if (closed) return; friends.mark(save, d, Date.now()); fed = true; sync.soon(); setPhase('act'); $('panel').hidden = true; page.layout(); sound.song(W.sky.part);
   }
   const calls = when => !fed && !shy && !save.tonight && friends.due(save, when, Date.now(), chat.all());
@@ -299,9 +299,17 @@ module.exports = function open(root, engine, url) {
   /* the night was won and the game closed before the end of it was told */
   const owed = () => { for (const r of places()) { const k = Math.min(3, far(r)); if (k && save.has(told(k, 'before', r)) && !save.has(told(k, 'after', r))) { R = r; return k; } } return 0; };
   /* everything past the first night is drawn from the region's own sheet, which comes in behind the title. The first needs the place, and none of its pictures */
-  async function arrived(first) {
-    try { await page.fetching(first ? script() : fetched(), `Walking down to ${NAME()}…`, 90000); } catch (e) { if (!closed) stuck(NAME() + ' couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.'); return false; }
-    return !closed;
+  const lost = () => { if (!closed) stuck(NAME() + ' couldn’t load. Check your connection and open the game again. Everything you’ve earned is saved.'); return false; };
+  async function arrived(first) { try { await page.fetching(first ? script() : fetched(), `Walking down to ${NAME()}…`, 90000); } catch (e) { return lost(); } return !closed; }
+  /* the ride down there, or home (trip.js): over everything, while what's behind it changes. The script comes in behind the practice; if it isn't here in a moment, it goes without. landed(): what's behind is ready, so it opens. Whoever sets the next scene says so */
+  let trip = null; const rides = () => { for (const k of ['trip', 'trip-' + R]) new Image().src = url(k + '.webp'); return Promise.all(['load.js', 'trip.js'].map(f => engine.loadScript(url(f)))); };
+  async function ride(o) {
+    try { await Promise.race([rides(), new Promise((_, no) => setTimeout(no, 1200))]); if (closed) return null; trip = window.BoardsPocketTrip(page.el, url, { id: R, name: NAME(), who: who1(), ...o }); } catch (e) { trip = null; } return trip;
+  }
+  async function landed() { const t = trip; if (!t) return; trip = null; t.arrive().catch(() => t.drop()); await t.opening; if (!closed && !t.home) sound.play('land'); }
+  async function rideDown(first, o) {
+    const t = await ride(o); if (closed) return false; if (!t) return arrived(first);
+    try { await t.go(script, !first && fetched); } catch (e) { trip = null; t.drop(); return lost(); } return !closed;
   }
 
   /* ---------- before and after a night ---------- */
@@ -337,17 +345,17 @@ module.exports = function open(root, engine, url) {
   function down() { inside = false; chat.night(); more().catch(() => { /* nothing to notice, tonight */ }); W.go(R); W.oil(save.has('home5')); if (R === LAST) W.sprout('layer', 0); W.well(save.far(TALE()), save.far(FLOWERS())); W.wrapper(save.has(told(1, 'after')) && !save.has('wrap:' + R)); W.scene('fight'); W.reset(); }
   const music = () => { sound.start(); sound.play('lock'); below(); $('panel').hidden = true; };
   async function begin(t, { kit = 'student', helper = null, depth = 0 }) {
-    if (phase !== 'title') return; if (R !== LAST) save.mark(TURN(), save.far(TURN()) + 1); music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (!await arrived(t.teach === 1)) return; if (t.teach !== 1) { await tell(t.story, 'before'); if (closed) return; below(); }
+    if (phase !== 'title') return; if (R !== LAST) save.mark(TURN(), save.far(TURN()) + 1); music(); const pal = helper && t.pals.find(p => p.id === helper); e = null; setPhase('act'); page.layout(); if (t.teach !== 1 && t.story && !save.has(told(t.story, 'before'))) { if (!await arrived()) return; await tell(t.story, 'before'); if (closed) return; below(); } if (!await rideDown(t.teach === 1, { story: t.story })) return;
     down(); picked = null; n = nights.create({ seed: Math.floor(Math.random() * 1e9), region: R, story: t.story, kit, depth, helper: pal && { ...pal }, mood: t.mood, rooms: Object.fromEntries(Object.entries(save.levels).filter(([r]) => NIGHT[r])), staff: save.staff, pool: pool(), solace: t.solace, gentle: t.back, carried: t.carry, teach: t.teach, want: ((save.board || {}).jobs || []).map(j => j && /^use:/.test(j.id) && j.id.slice(4)).find(Boolean) || null }); if (t.kits.length > 1 || t.pals.length || t.deep) save.setPack({ kit, helper: helper || '', depth }); packed = null; dressed();
     { const r = notes.forNight(save.read, t.night), more = byDay(save.levels, 'library', 'pay'); if (r && more) n.read = { units: r.units.slice(), pay: more, sum: 0 }; } save.setCarry(null);
     if (t.solace) save.setSolace(false); save.began(); number = save.fights; const A = engine.state.arcade; if (A && A.plays) { A.plays[ID] = (A.plays[ID] || 0) + 1; engine.save(); }
     Q = queue.start(); missed = []; given = 0; cur = null; if (t.teach === 1 || R === LAST && n.stage === 'path' && !polishes() && !trims()) nights.go(n, 0);      // the first night has no path: one germ, and that's the night. Nor has the last one
-    startNight(n); settle(); setPhase('act'); page.layout(); if (n.stage === 'fight') return stop(); stop({ came: true });
+    startNight(n); settle(); setPhase('act'); page.layout(); await landed(); if (closed) return; if (n.stage === 'fight') return stop(); stop({ came: true });
   }
   /* a night from the save: the same stop, and in a fight the same foes, the same hand, the same question */
   async function carry(was) {
-    if (phase !== 'title') return; music(); setPhase('act'); if (!await arrived(was.night.teach === 1)) return; down(); ({ night: n, q: Q, given } = was); startNight(n); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
-    const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; stop({ back: true });      // no question: it was between two, or that one left the bank since
+    if (phase !== 'title') return; music(); setPhase('act'); if (!await rideDown(was.night.teach === 1, { back: true, story: was.night.story })) return; down(); ({ night: n, q: Q, given } = was); startNight(n); dressed(); e = null; number = save.fights; missed = was.missed.map(i => bank.byId.get(i)).filter(Boolean); coached = true;
+    const q = was.asked && bank.byId.get(was.asked.id); cur = q ? { ...was.asked, q } : null; page.layout(); await landed(); if (closed) return; stop({ back: true });      // no question: it was between two, or that one left the bank since
   }
 
   /* The weekly path uses the ordinary fight rules and recorder, but no rooms, story, pay or ordinary night slot.
@@ -360,10 +368,10 @@ module.exports = function open(root, engine, url) {
     finishWeek = finish;
     if (weekly.clinic || !weekly.next()) return endWeek();
     R = data.week.region; setPhase('act'); music();
-    if (!await arrived()) return;
+    if (!await rideDown(false, { back: !!weekly.was })) return;
     down(); const was = weekly.was;
     n = was ? was.night : nights.create(data.week); Q = was ? was.q : queue.start(); cur = null;
-    missed = []; given = 0; number = 0; dressed(); keep(); stop({ back: !!was, came: !was });
+    missed = []; given = 0; number = 0; dressed(); keep(); await landed(); if (closed) return; stop({ back: !!was, came: !was });
   }
   async function endWeek() {
     if (closed || !weekly) return;
@@ -391,7 +399,7 @@ module.exports = function open(root, engine, url) {
   function stand() {
     const came = !inside, back = phase !== 'load', first = !W.here('people'); n = S = e = cur = now = later = ready = null; where(); number = save.fights > 10 ? 0 : save.fights; day.look(); shown = looks(); $('hud').hidden = $('play').hidden = true; page.quiet();
     if (came) W.scene('practice'); W.showRooms(save.levels, floor(), !came); chat.load(); things.leave(); things.refresh(); inside = true; if (came) { chat.visit(); memory.back(save, Date.now()); sound.start(); sound.air('practice', outside); sound.song(W.sky.part); if (back) sound.play('door', 0, .2); }
-    if ((Object.keys(save.goods).length || save.town.length) && !W.here('decor')) W.decor().then(s => { sets = s; if (closed) return; radio(); things.refresh(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
+    landed(); if ((Object.keys(save.goods).length || save.town.length) && !W.here('decor')) W.decor().then(s => { sets = s; if (closed) return; radio(); things.refresh(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
     // the faces come in behind the first look at the place. Without them the patients are there all the same
     if (first) W.people().then(() => { if (closed) return; if (phase === 'waiting') waiting(); $('look-pot').hidden = !things.any(); }).catch(() => { /* the next time by day asks again */ });
   }
@@ -503,11 +511,11 @@ module.exports = function open(root, engine, url) {
     on: `Sound is playing. Hear nothing? ${apple ? `Turn off silent mode on your ${apple}, and turn` : 'Check that this tab isn’t muted, and turn'} the volume up.` };
   const doing = () => { const t = DOING[sound.doing]; if ($('doing').textContent !== t) $('doing').textContent = t; if ($('help').open && !closed) setTimeout(doing, 500); };
   $('helpBtn').onclick = () => { dialog('help'); if (sound.here) doing(); }; $('helpClose').onclick = () => $('help').close(); $('end').onclick = endTurn; page.onAim = aim;
-  $('bagBtn').onclick = () => {
-    const draw = words => { $('bagIn').innerHTML = screens.bag(n, number, given, more2() ? more2().packing.along(n) : '', engine.refsHTML, words); };
-    draw(chat.words); dialog('bag');
-    if (!chat.words) W.lines().then(words => { if (!closed && $('bag').open) draw(words); }).catch(() => {});
-  }; $('bagClose').onclick = () => $('bag').close();
+  let unpacked = null;
+  $('bagBtn').onclick = () => soon(() => {
+    const bag = more2().bag.open({ page, sound, n, number, money: given, along: more2().packing.along(n), refsHTML: engine.refsHTML, words: chat.words, calm: W.calm, pic: new URL(url('bag.webp'), document.baseURI).href, quick: unpacked === n }); unpacked = n;
+    if (!chat.words) W.lines().then(words => { if (!closed) bag.words(words); }).catch(() => {});
+  }); $('bagClose').onclick = () => $('bag').close();
   $('aboutBtn').onclick = () => { if (!S) return; $('aboutIn').innerHTML = screens.about(S.foes[scene.show.at], rules.sees(S, scene.show.at)); dialog('about'); }; $('aboutClose').onclick = () => $('about').close();
   /* a [data-back] tap is the hub's: it closes the game and shows the arcade again */
   const back = () => { const b = document.createElement('button'); b.setAttribute('data-back', ''); b.hidden = true; page.el.append(b); b.click(); };
@@ -544,36 +552,37 @@ module.exports = function open(root, engine, url) {
 
   function close() {
     if (closed) return; closed = true; sync.close(); document.removeEventListener('keydown', keys, true); removeEventListener('pagehide', sync.leave); document.removeEventListener('visibilitychange', seen);
-    page.close(); sound.close(); if (W) W.close();
+    if (trip) trip.drop(); page.close(); sound.close(); if (W) W.close();
   }
   function stuck(text) {
-    n = S = null; if (W) W.close(); sound.song(null); sound.air(null); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.className = ''; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').id = 'dp-error'; l.querySelector('button').setAttribute('aria-describedby', 'dp-error');
+    n = S = null; if (trip) trip = trip.drop(); if (W) W.close(); sound.song(null); sound.air(null); url.loader?.drop(); const l = $('load') || document.createElement('div'); l.id = 'dp-load'; l.innerHTML = '<div><p></p><button type="button" class="dp-go" data-back>Back to the arcade</button></div>'; l.querySelector('p').id = 'dp-error'; l.querySelector('button').setAttribute('aria-describedby', 'dp-error');
     l.querySelector('p').textContent = save.saved ? text : 'The game stopped and this device couldn’t save your progress.';
     for (const child of page.el.children) if (child !== l && child !== $('storage')) child.inert = true; page.el.append(l); setPhase('stuck'); l.querySelector('button').focus();
   }
 
   const titles = engine.loadScript(url('open.js')); titles.catch(() => { /* it opens as it did before there was a title */ });
   (async () => {
+    const step = k => url.loader?.step(k); step('code');
     try { await Promise.race([Promise.all([document.fonts.load('30px "Pocket Pixel"'), document.fonts.load('700 16px "Pocket Read"')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { /* the fallback font draws */ }
-    if (closed) return;
+    if (closed) return; step('fonts');
     // the pictures some questions ask about; without them those questions are left to the bank, never asked blind
     try { await engine.figures(); } catch (e) { pictures = false; }
-    if (closed) return; bank = bankOf.make(engine.questions, pictures);
+    if (closed) return; step('world'); bank = bankOf.make(engine.questions, pictures);
     try {
       const w = await world({ simple: pref == null ? null : $('simple').checked, canvas: $('view'), root: page.el, url, when: () => ({ ...window.DP_WHEN, ...hour0 }), gone: () => closed, onLost: () => stuck('The graphics stopped on this device. Your answers and money are saved. Open the game again to carry on.') });
       if (closed) { w.close(); return; } W = w; fetched('gumwood').catch(() => { /* asked for again when a night begins */ });
     } catch (e) { if (!closed) { console.error(e); stuck('The game couldn’t start in this browser. Try another browser or device. Your questions are all in the Question Bank.'); } return; }
-    try { await W.season(); } catch (e) { /* on a plain lawn, then */ } if (closed) return;
+    step('season'); try { await W.season(); } catch (e) { /* on a plain lawn, then */ } if (closed) return;
     // the rooms that were bought are drawn from a sheet of their own. Nobody waits long for it: until it's here they look like they did before
-    { const coming = W.rooms().then(() => { if (!closed && phase === 'rooms') rooms(); }, () => { /* building one asks again */ }); if (save.rooms.length || save.levels.op > 1 || save.levels.wait > 1) await Promise.race([coming, new Promise(r => setTimeout(r, 4000))]); if (closed) return; }
+    step('rooms'); { const coming = W.rooms().then(() => { if (!closed && phase === 'rooms') rooms(); }, () => { /* building one asks again */ }); if (save.rooms.length || save.levels.op > 1 || save.levels.wait > 1) await Promise.race([coming, new Promise(r => setTimeout(r, 4000))]); if (closed) return; }
     page.world(W); { let hour = ''; W.tick(() => { const k = W.sky && W.sky.part + W.sky.s.name; if (k === hour) return; const was = hour; hour = k; if (was && phase === 'home') { home(true); sound.song(W.sky.part); } }); } W.onsound = (name, x, late) => sound.play(name, 0, late, x); scene = acting(page, W, sound); hand = hands(page, sound, playCard, takeOne); $('faceMe').src = W.art.timmy; readPlan();
-    { const i = new Image(); i.src = url('icons.webp'); try { await i.decode(); } catch (e) { /* they come in when they come */ } if (closed) return; }
+    step('icons'); { const i = new Image(); new Image().src = url('timmy.webp'); i.src = url('icons.webp'); try { await i.decode(); } catch (e) { /* they come in when they come */ } if (closed) return; }
     // a night left in the middle comes first. Everyone else lands in the practice
-    const go = async () => { const o = owed(); if (o) { if (!await arrived()) return; const l = $('load'); if (l) l.classList.add('dp-off'); await tell(o, 'after'); if (closed) return; } if (save.tonight || !intro && !save.fights) { stand(); lobby(); } else home(); };
-    try { await titles; intro = window.BoardsPocketOpen.opening({ engine, page, save, sync, sound, world: W, fetched, more, phase: () => phase, to: setPhase, day, things, plan, begin, stand, home: () => home(), go, hear, inside: on => { inside = on; }, hour: h => { hour0 = h; }, outside, context }); await intro.title(); } catch (e) { console.error(e); intro = null; await go(); } if (closed) return;
+    const go = async () => { const o = owed(); if (o) { if (!await arrived()) return; url.loader?.drop(); await tell(o, 'after'); if (closed) return; } if (save.tonight || !intro && !save.fights) { stand(); lobby(); } else home(); };
+    step('title'); try { await titles; intro = window.BoardsPocketOpen.opening({ engine, page, save, sync, sound, world: W, fetched, more, phase: () => phase, to: setPhase, day, things, plan, begin, stand, home: () => home(), go, hear, inside: on => { inside = on; }, hour: h => { hour0 = h; }, outside, context }); await intro.title(); } catch (e) { console.error(e); intro = null; await go(); } if (closed) return;
     if (W.simple) $('simple').checked = true;
-    sync.start(); more().catch(() => { /* the paper asks again */ });
-    const l = $('load'); l.classList.add('dp-off'); setTimeout(() => { if (phase !== 'stuck') l.remove(); }, 600);
+    sync.start(); more().catch(() => { /* the paper asks again */ }); rides().catch(() => { /* it goes without */ });
+    url.loader?.arrive(page.el.querySelector('.dp-name'));
   })();
   return { close, get phase() { return phase; }, get fresh() { return page.fresh; }, get night() { return n; }, get region() { return R; }, fetched, get fight() { return S; }, get ended() { return e; }, get question() { return phase === 'chart' ? day.asking : cur && cur.q; }, get save() { return save; }, get world() { return W; }, get sound() { return sound; }, get day() { return day; }, get things() { return things; }, get chat() { return chat; }, get intro() { return intro; } };
 };

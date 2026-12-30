@@ -30,8 +30,17 @@ window.SH_ARCADE = function(engine){
     stopAll();
     var a = active = { root: document.getElementById('panel-arcade'), game: null };
     a.root.classList.add('dp-stage');
-    a.root.innerHTML = '<div style="display:grid;place-content:center;height:100%;color:#ffc861;text-align:center" role="status">Lighting the lanterns…</div>';
-    Promise.all([css(), engine.loadScript(url('pocket.js'))]).then(function(){
+    a.root.innerHTML = '<div style="position:absolute;inset:0;z-index:20;display:grid;place-content:center;background:#0a0720;color:#ffc861;text-align:center" role="status">Lighting the lanterns…</div>';
+    // The loading screen (src/boards/pocket/load.js) takes that over as soon as it's here. Without it the words stay up until the game is ready.
+    var plain = a.root.firstChild, step = 'start', loader = null;
+    url.loader = {
+      step: function(k){ step = k; if (loader) loader.step(k); },
+      arrive: function(to){ if (loader) return loader.arrive(to); plain.remove(); },
+      drop: function(){ if (loader) loader.drop(); plain.remove(); }
+    };
+    engine.loadScript(url('load.js')).then(function(){ if (active === a && plain.isConnected) { loader = window.BoardsPocketLoad(plain, url); loader.step(step); } }).catch(function(){});
+    var styled = css().then(function(){ if (step === 'start') url.loader.step('css'); });
+    Promise.all([styled, engine.loadScript(url('pocket.js'))]).then(function(){
       if (active === a) a.game = window.BoardsPocket(a.root, engine, url);
     }).catch(function(e){
       if (window.console) console.error(e);

@@ -255,3 +255,9 @@ test('the harbor fund: everything has somewhere to stand, a picture, and words f
 test('a friend always has something to say by the fire, whatever the night\u2019s seed: it goes below zero about half the time', () => {
   const { fireside } = require(path.join(root, 'src/boards/pocket/ui/pack.js')); for (const id of ['gingi', 'nobody']) for (let seed = -40; seed < 40; seed++) for (let nights = 0; nights < 13; nights++) assert.ok(fireside({ seed, helper: { id, nights } }).length > 3, `${id}, night ${nights}, seed ${seed}`);
 });
+test('every region, and the last night, has a ride of its own: its walls, its words and its picture', () => {
+  const { LANDS } = require(path.join(root, 'src/boards/pocket/trip.js')), { RIDES, UP } = data('loading.js'), ids = [...REGIONS.map(r => r.id), 'finale'];
+  eq(keys(LANDS).sort(), [...ids].sort()); eq(keys(RIDES).sort(), [...ids].sort());
+  for (const id of ids) { eq(RIDES[id].length, 4); RIDES[id].forEach(t => ok(t.length > 5 && t.length < 30, t)); ok(fs.statSync(path.join(root, `hubs/boards/game/trip-${id}.webp`)).size < 120e3, id); }
+  for (const k of [2, 3]) eq(new Set(ids.map(id => RIDES[id][k])).size, ids.length); for (const l of Object.values(UP)) eq(l.length, 2);
+});

@@ -13,6 +13,12 @@ The audit found six that common sense or a word match could answer, and all were
 Twelve new oral pathology questions, 1,833 in all: three that need their image (a lip vein, shingles on the palate, a bone cyst in a teenager) and nine in words, from reading a screening trial to a high INR after a thrush drug.
 The audit found four that common sense could answer, and all were rewritten. 15 helpers. [Report](bank/reports/QB-20.md#qb-20-04).
 
+### 2026-12-30 · Crown Harbor: loading screens, the supply bag, and Timmy's own face
+
+Three asks from Sam. Opening the game is a night crossing to the harbor, with its name in lights. Every trip has a loading screen of its own (`trip.js`): the ground rises over your practice and Timmy rides a lantern lift
+down past that region's own walls until the place itself comes up under him, and coming home runs the other way, from there up to your practice as it is. The supply bag bursts open and packs itself into a roll
+(`ui/bag.js`). Timmy's face shows whenever he's the one talking. New limits: `load.js` 16 KB, `trip.js` 14 KB, `more.js` from 70 to 78 KB.
+
 ### 2026-12-30 · Oral pathology, third batch (QB-20-03)
 
 Eleven new oral pathology questions, 1,821 in all: two that need their photo and nine in words, on what a finding means and what to do next, from red patches and repeat biopsies to weekly methotrexate taken daily.

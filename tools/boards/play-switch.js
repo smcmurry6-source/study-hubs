@@ -1,7 +1,8 @@
 /* Only on Sam's private play link (play-link.mjs puts it there; the site never loads it): any season, hour and weather at the practice.
    It sets window.DP_WHEN, which the game reads as its clock (src/boards/pocket/main.js, world/index.js). It's there while the practice
    has nothing over it, and "As it is" gives the real day back.
-   And seven places in the story to jump to, and the eight pictures past Depth 6 (a night at Depth 7 each, with a quiet stop next: Tonight, Carry on, then the way it's on), on a copy of the practice: what was played is put by first (KEPT), and "My own practice" brings it back as it was. */
+   And seven places in the story to jump to, and the eight pictures past Depth 6 (a night at Depth 7 each, with a quiet stop next: Tonight, Carry on, then the way it's on), on a copy of the practice: what was played is put by first (KEPT), and "My own practice" brings it back as it was.
+   And in a fight, a button that puts down the germ you point at (Sam, 2026-12-30: "insta defeats an enemy so i can play through faster"): window.DP_ZAP, which play-link.mjs puts in the copy's game. */
 (function () {
   var KEY = 'boards-pocket-v1', KEPT = KEY + ':own', GO = 'dps-go', store = function (f) { try { return f(window.localStorage); } catch (e) { return null; } };
   /* a packed night for each picture past Depth 6: play-link.mjs puts them here (tools/pocket/deep.js) */
@@ -26,7 +27,7 @@
   var EVENING = { winter: 16.4, spring: 18.7, summer: 19.3, fall: 17.6 }, SKY = { clear: { snow: 0, rain: 0, fog: 0 }, snow: { snow: 1, rain: 0, fog: 0 }, rain: { snow: 0, rain: 1, fog: 0 }, fog: { snow: 0, rain: 0, fog: 1 } };
   var LISTS = [['season', 'Season', [['', 'As it is'], ['winter', 'Winter'], ['spring', 'Spring'], ['summer', 'Summer'], ['fall', 'Fall']]], ['week', 'When in it', [['1', 'The middle'], ['0', 'Its first week']]],
     ['hour', 'Time of day', [['', 'As it is'], ['morning', 'Morning'], ['evening', 'Evening'], ['night', 'Night']]], ['sky', 'Weather', [['', 'As it is'], ['clear', 'Clear'], ['snow', 'Snow'], ['rain', 'Rain'], ['fog', 'Fog']]]];
-  var css = '#dps{position:fixed;z-index:2147483000;left:11px;top:76px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#2a1b30}#dps[hidden],#dps div[hidden]{display:none}#dps button{min-height:44px;padding:6px 14px;border:3px solid #2a1b30;background:#fff1d6;color:inherit;font:inherit;cursor:pointer}' +
+  var css = '#dps{position:fixed;z-index:2147483000;left:11px;top:76px;font:700 15px/1.3 Nunito,system-ui,sans-serif;color:#2a1b30}#dps[hidden],#dps div[hidden],#dpz[hidden]{display:none}#dpz{position:fixed;z-index:2147483000;right:11px;top:76px;color:#2a1b30}#dps button,#dpz{min-height:44px;padding:6px 14px;border:3px solid #2a1b30;background:#fff1d6;color:inherit;font:700 15px/1.3 Nunito,system-ui,sans-serif;cursor:pointer}@media(max-aspect-ratio:1/1){#dpz{left:11px;right:auto;top:12px;padding:6px 10px}#dpz span{display:none}}' +
     '#dps div{width:210px;margin-top:6px;padding:10px 12px 12px;border:3px solid #2a1b30;background:#fff1d6}#dps label{display:block;margin-top:6px}#dps select{display:block;width:100%;min-height:44px;margin-top:2px;font:inherit;color:inherit;background:#fff;border:2px solid #b98a55}@media(max-height:500px){#dps div{position:absolute;left:100%;top:-60px;margin:0 0 0 8px;width:380px;display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}';
   function start() {
     var el = document.createElement('div'); el.id = 'dps'; el.hidden = true;
@@ -39,7 +40,9 @@
       var s = get('season'), h = get('hour'), w = get('sky'), at = {}, m = new Date().getMonth(), real = m > 10 || m < 2 ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'fall';
       if (s) at.day = DAYS[s][+get('week')]; if (h) at.hour = h === 'morning' ? 9.5 : h === 'night' ? 22 : EVENING[s || real]; if (w) at.weather = SKY[w]; window.DP_WHEN = at;
     };
-    setInterval(function () { if (!el.isConnected) document.body.appendChild(el);      /* the hub draws the page's body itself, after this */
+    var zap = document.createElement('button'); zap.id = 'dpz'; zap.type = 'button'; zap.hidden = true; zap.onclick = function () { zap.blur(); window.DP_ZAP.go(); };
+    setInterval(function () { if (!el.isConnected) document.body.appendChild(el); if (!zap.isConnected) document.body.appendChild(zap);      /* the hub draws the page's body itself, after this */
+      var z = window.DP_ZAP, on = !!document.querySelector('.dp-game') && !document.querySelector('.dp-game dialog[open]') && !!z && z.can(); zap.hidden = !on; if (on) { var t = z.last() ? 'Clear<span> this layer</span>' : 'Defeat<span> this germ</span>'; if (zap.innerHTML !== t) zap.innerHTML = t; zap.setAttribute('aria-label', zap.textContent); }
       el.hidden = !document.querySelector('.dp-game[data-phase=home]');
       var c = document.querySelector('#dp-class'), r = c && c.getBoundingClientRect(); el.style.top = r && r.width && r.left < 200 ? Math.round(r.bottom + 10) + 'px' : ''; }, 250);      /* under the classmates' button, not over it */
   }
