@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Linked case B (QB-23-B)
+
+One new patient with four questions, 1,860 in all: her own drug card and her pharmacy's list disagree on a blood thinner, and a photo of her gums points to a third drug she left off.
+The audit and the last read found two places where one question contradicted or gave help to another, and both were fixed. 11 helpers. No next session was launched: the bank now runs in one chain per subject, and cases C to H wait at the end of the general pathology chain. [Report](bank/reports/QB-23.md).
+
 ### 2026-12-30 · Oral pathology, sixth batch (QB-20-06), and QB-20 is done
 
 Twelve new oral pathology questions, 1,856 in all, which takes oral pathology to 166 of the 165 planned: two that need their photo (thick, yellow soles beside loose teeth, a black hairy tongue) and ten in words, from the blood result in myeloma to white cheeks since childhood.

@@ -9,8 +9,8 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 1,856 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 1,860 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Next is QB-23, case B,** [from here](bank/reports/QB-20.md#for-the-next-session-qb-23-case-b). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`

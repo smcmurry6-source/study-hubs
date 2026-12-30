@@ -36,7 +36,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-07. [The pilot](../../docs/boards/bank/reports/QB-07.md): 14 published, a batch costs about 17% of a 5-hour window.
 - [x] QB-19. [Radiology](../../docs/boards/bank/reports/QB-19.md): 57 added, 25 of them needing their image.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
-- [ ] QB-23, QB-24. Cases and images. (Done so far: case A of QB-23.)
+- [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs.
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - [ ] QB-28. The quality checkpoint at 2,000.
@@ -83,6 +83,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-20-04 in [#807](https://github.com/smcmurry6-source/study-hubs/pull/807) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-04)): twelve oral pathology questions, 1,833 in all. Next is QB-20-05.
 - 2026-12-30. Claude Code did QB-20-05 in [#808](https://github.com/smcmurry6-source/study-hubs/pull/808) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-05)): eleven oral pathology questions, 1,844 in all. Next is QB-20-06.
 - 2026-12-30. Claude Code did QB-20-06 in [#809](https://github.com/smcmurry6-source/study-hubs/pull/809) ([report](../../docs/boards/bank/reports/QB-20.md#qb-20-06)): twelve oral pathology questions, 1,856 in all. QB-20 is done. Next is QB-23, case B.
+- 2026-12-30. Claude Code did case B of QB-23 in PRLINK ([report](../../docs/boards/bank/reports/QB-23.md)): four linked questions about two drug lists that disagree, 1,860 in all. Case C is next, at the end of the general pathology chain.
 
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per agent](../../docs/boards/bank/BUILD.md#one-chain-per-agent)).
 
