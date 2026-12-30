@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "Option B (keyed) says 'take no further images at this visit', which is broader than the reasoning supports. The box says 'No previous images on file', so he reads as a new adult patient, for whom ADA/FDA selection criteria support posterior bitewings with a panoramic image. The stem never limits the question to assessing tooth 17 and the canal, so a knowledgeable student can reject B as written.",
+        "suggestion": "Limit the task and the option: stem 'The image was made to assess tooth 17 and its relation to the mandibular canal. What should be done with it?' and B 'Keep it, and add no other image of tooth 17'. Delete 'No previous images on file' or replace it with 'Bitewings from 3 months ago on file, no caries'."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option C is defensible. The complaint is a painful lower back tooth, and the box never says caries, periapical change or bone loss was ruled out at teeth 17 and 18. A periapical view has finer detail than a panoramic image for distal caries on tooth 18 or an apical lesion, so the C why line ('shows what the panoramic image already shows') answers only the canal question.",
+        "suggestion": "Close it off in the findings, e.g. 'Teeth 17 and 18: no caries; apices and surrounding bone clearly seen and normal', and say in the C why line that nothing about the tooth is left unanswered."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The D why line ends 'the root tips about 4 mm above it', where 'it' has no antecedent (the canal is not named in that line).",
+        "suggestion": "Write 'about 4 mm above the mandibular canal'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A treats a point estimate of 0.84 as proof of better-than-chance performance; no confidence interval or sample size is given, so a careful student could argue A is not strictly established either. C is still clearly the best answer.",
+        "suggestion": "Optionally add 'in a large study (95% confidence intervals 0.80 to 0.88)' to the stem."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The 10% figure assumes no loss in the gut wall; 'completely absorbed' implies this but does not say it.",
+        "suggestion": "Optionally add 'unchanged': 'is completely absorbed, unchanged, from the small intestine'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Bioavailability and first-pass metabolism are pharmacology, but the item is tagged FK1.",
+        "suggestion": "Consider FK8 (pharmacology)."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The item turns on the definition of survival (still in place, not complication-free), but PDX-16 has that only in its conditions; none of the quotes states it. PDX-16's conditions also ask that a stem name the source of the figures, and the stem says only 'one systematic review' and 'another'.",
+        "suggestion": "Add a quote defining survival to the cited facts, and name the reviews in the explanation (Pjetursson 2018 for implant crowns, Pjetursson 2015 for bridges)."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "ATP-8 (citrate formation and the Krebs cycle) supports nothing the key or why lines say; ATP-9 and ATP-10 carry the item.",
+        "suggestion": "Drop ATP-8 from the cited facts."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The A why line rejects a subgingival margin only because height is already adequate. It misses the clinical cost: moving a sound supragingival margin below the gingiva makes plaque control, impression and finishing harder and can irritate the periodontium.",
+        "suggestion": "Add a short clause, e.g. 'and moving a sound supragingival margin below the gum adds periodontal risk'."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option D says 'where walls and top surface meet', which is lay wording for a dental exam.",
+        "suggestion": "Use 'Round the line angles between the axial and occlusal surfaces'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that asks permission beforehand, so it can be picked on general professional sense without knowing the ACP position.",
+        "suggestion": "Optionally make one distractor a more tempting advance step, e.g. 'Notify the dentist beforehand, and send it unless the dentist objects'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation doesn't say this is a professional position, not law, although LAB-2's conditions make that point.",
+        "suggestion": "Add 'This is a professional position; state laws set their own rules.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Key D says only 'watched', while the explanation says a real noncavitated lesion can be managed with fluoride varnish. Students could take away passive watching as the whole plan.",
+        "suggestion": "In the explanation, say that following it means preventive care and repeat bitewings at a risk-based interval, not doing nothing."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Mesial enamel shadow' gives no depth. Whether it is confined to the outer enamel affects how readily it is followed.",
+        "suggestion": "Write 'faint shadow confined to the outer half of enamel, mesial of tooth 3'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK1 (normal structure and function) doesn't fit an item on false positives, prevalence and radiographic interpretation.",
+        "suggestion": "Consider FK10 (or FK6)."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "RM-7's only source is a review about psilocybin malpractice risk. It states the doctrine correctly, but it is an odd source for students to see under a dental item.",
+        "suggestion": "Add or swap in a general tort-law or dental risk-management source for respondeat superior."
+      }
+    ]
+  }
+]

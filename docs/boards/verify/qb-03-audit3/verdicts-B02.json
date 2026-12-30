@@ -1,0 +1,158 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Choice B's why line says a deeper sample 'repeats the sampling limitation that has already failed twice'. A deeper sample can fix one cause of a nondiagnostic result (too shallow for a submucosal nodule), so this is a little overstated. The real point is that it is still only part of a small lesion that can be removed whole.",
+    "suggestion": "Reword B: 'A deeper sample is still only part of the lesion and could miss again. A lesion this small can come out whole.'"
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "Choice D, 'Excisional biopsy of the whole lesion', defines its own term: excisional already means the whole lesion. It hands over the contrast with B that the item is testing.",
+    "suggestion": "Use 'Excisional biopsy' for D and 'Repeat incisional biopsy, taken deeper' for B."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem asks for an 'additional' fracture, but no part of the rationale names the first one. A student isn't told that the step between teeth 24 and 25 with sublingual bruising is the symphysis fracture.",
+    "suggestion": "Open the explanation with: 'The step between teeth 24 and 25 and the sublingual bruising point to a symphysis fracture.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Early molar contacts on both sides' echoes 'Bilateral' and removes choices A and D without knowledge. The condyle-or-angle step still needs knowledge, so the item works.",
+    "suggestion": "Say 'First contact on the molars, right and left; anterior open bite', or leave as is."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Choice C's why line uses 'the commoner site', which reads as British.",
+    "suggestion": "Use 'the more common site'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Two true background statements are not in the cited records: 'The INR was built to monitor warfarin' (choice A's why) and 'the liver makes less of both clotting and anticlotting proteins' (explanation). LIV-2 says only that hemostasis is 'rebalanced', mainly through von Willebrand factor.",
+    "suggestion": "Add a supporting quote for each, or reword to what LIV-2 says: clotting is rebalanced but unstable, and the INR doesn't describe it accurately."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choice D ('predicts his bleeding, but only because his platelets are low too') is contrived, and C is the only choice that balances two ideas. 'No prior bleeding after dental work' also nudges toward 'doesn't predict'.",
+    "suggestion": "Make D a cleaner misconception, such as 'It shows his bleeding risk is low, because it is under 2.0', and drop the prior-bleeding line."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Choice D's why ('Useful levels come within hours, not days') and choice C's why ('amoxicillin is a usual first choice') are true, but none of the three cited records supports them. EN-20 and EN-59 say not to key antibiotic choice from them.",
+    "suggestion": "Cite an antibiotic-choice record and a pharmacokinetic source, or trim both lines to the point that no oral drug reaches the necrotic canal."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Blood pressure and pulse have no units ('BP 120/76, pulse 72'), unlike the other patient boxes.",
+    "suggestion": "Write 'BP 120/76 mm Hg, pulse 72/min'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The hedge is uneven: B and C say 'probably lower', while A and D say flatly 'lowers'. A test-wise student drops A and D because evidence reviews hedge, then leans to B, the most cautious choice.",
+    "suggestion": "Put 'probably' in all four, e.g. A 'The gel probably lowers his risk, but rinsing has not been shown to'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK1 (structure and function) doesn't fit an item on what a Cochrane review shows about a preventive drug.",
+    "suggestion": "Retag to FK10 (research and evidence) or FK8 (pharmacology)."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'Chlorhexidine rinses and 0.2% gel placed in the socket each probably reduce dry socket' is awkward to read.",
+    "suggestion": "'Rinsing with chlorhexidine probably reduces dry socket, and so does placing 0.2% gel in the socket. The gel has not been shown to work better.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A, B and C are signature wall features of other organisms (mycobacteria, fungi, gram-negative bacteria), and none is a wrong idea about endospores. D is the only choice describing a dormant structure, so it stands out once the stem says 'endospores'.",
+    "suggestion": "Swap one distractor for a misconception about spores, such as 'Active enzymes that repair damage during heating', with a why line that spores have no metabolic activity."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls the chitin wall tempting and then says only that fungal spores are 'different structures, used for reproduction'. It never says chitin is the fungal feature, so the link is missing unless the student reads B's why line.",
+    "suggestion": "'The most tempting wrong answer is the chitin wall, but chitin is found in fungi, whose spores are for reproduction.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem announces the answer. It rules out every reason to remove the tooth in turn (firm, intact, no drainage, no periapical radiolucency, 'does not get in the way of lining up the segments'), so common sense says to leave a tooth with nothing wrong. A (root canal treatment on a tooth with no disease) and D (extracting a healthy tooth after healing) fall for the same reason. The rule being taught is never needed.",
+    "suggestion": "Make the student apply the rule. Either ask 'Which finding would be a reason to remove tooth 17?' with 'periapical radiolucency' as the key and distractors such as 'the fracture runs through its socket', 'it is a third molar' and 'the fracture needs plate fixation'; or use a patient box with raw findings where one criterion is positive (e.g. the tooth is mobile), key removal, and drop the 'does not get in the way' phrase."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Choice A's 'only if root canal treatment is done first' is a weak option for an intact tooth with no periapical change.",
+    "suggestion": "If the current format is kept, use 'Leave it, but give antibiotics until the fracture heals' only if a cited record can support its why line; otherwise replace it as part of the rewrite above."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Neither the explanation nor the cue says what happens when neither route applies. BP-3: if the reading is confirmed, no elective care, and refer to the physician. The cue alone could be remembered as only reasons to proceed.",
+    "suggestion": "End the cue with: 'Neither one? No elective care; refer to the physician.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Her diastolic readings (94 and 92) are under 100, so 'over 160/100' is true only for the systolic number. The explanation doesn't say that one number is enough.",
+    "suggestion": "'Her repeat systolic of 164 is still over 160, but 164/92 is within the 170/98 mm Hg limit on file.'"
+   }
+  ]
+ }
+]

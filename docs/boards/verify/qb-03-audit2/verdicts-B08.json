@@ -1,0 +1,37 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": [
+  {"check": "tags", "severity": "low", "detail": "The item asks which normal tissues make up the attachment, which is structure and function, not disease pathology (FK6).", "suggestion": "Retag the foundation knowledge as FK1."}
+ ]},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "Tooth 8 (vertical root fracture) and tooth 11 (toothbrush trauma) are listed as excluded sites, but no choice uses them and neither the explanation nor any why line says why they don't count.", "suggestion": "Add to the explanation: 'Tooth 8 (vertical root fracture) and tooth 11 (toothbrush trauma) have non-periodontal causes.'"},
+  {"check": "rationale", "severity": "low", "detail": "Why line C says loss distal to a second molar after third-molar extraction 'is non-periodontal' as an absolute. PS-2 excludes such loss when the malposition or extraction explains it.", "suggestion": "Say 'loss distal to a second molar that is explained by a third-molar extraction is not counted.' It could add that tooth 31 distal is also an interdental site, not a buccal or oral one."},
+  {"check": "style", "severity": "low", "detail": "The cue shows '>=' as typed symbols, and the findings mix 'facial' and 'labial'.", "suggestion": "Write 'at least 3 mm' and 'at 2 or more teeth' in the cue, and use 'facial' for tooth 8 too."}
+ ]},
+ {"id": "R03", "verdict": "fix", "issues": [
+  {"check": "giveaway", "severity": "medium", "detail": "The stem asks how to manage the crown 'during nonsurgical therapy'. A ('only if surgery is needed later') and B ('after the reevaluation visit') both name a later time, so they don't answer the question asked; C's 'as part of this step' echoes the stem. D keeps a crown the findings have just said blocks the brush. C falls out by reading alone.", "suggestion": "Take the timing out of the stem: 'Per the 2023 EFP guideline, what is the most appropriate management of this crown?' Reword C to 'Remove or modify it during nonsurgical therapy', and give A and B parallel timing, e.g. 'Remove or modify it only at the surgical step' and 'Remove or modify it after reevaluation'."},
+  {"check": "ambiguity", "severity": "medium", "detail": "The explanation treats this as peri-implantitis, but the case never names the diagnosis and gives only '2 mm bone loss' with no baseline. PI-3 needs bone loss beyond initial remodeling and probing depth increased from previous exams, so the findings as written do not establish it.", "suggestion": "Write '2 mm bone loss since the crown-delivery radiograph; probing depth was 3 mm at delivery', or state the diagnosis in the stem."},
+  {"check": "tags", "severity": "low", "detail": "FK5 (host defense) does not fit an item about a prosthesis contour that blocks plaque removal.", "suggestion": "Retag to FK6, or to the biomaterials/prosthesis foundation area."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "tags", "severity": "low", "detail": "The item tests adverse effects of drugs, but it is tagged FK5 (host defense).", "suggestion": "Retag the foundation knowledge as FK8 (pharmacology)."},
+  {"check": "style", "severity": "low", "detail": "The explanation says 'The tempting wrong answer is high-dose oral contraceptives or sodium valproate', which names two answers as one. The cue uses the unexplained abbreviations 'CCBs' and 'OCs'.", "suggestion": "Write 'The most tempting wrong answers are...' and spell out calcium channel blockers and oral contraceptives in the cue."}
+ ]},
+ {"id": "R05", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "'What is the commonly calculated estimate of clinical attachment loss midfacially on tooth 19?' is hard to read.", "suggestion": "Use 'What is the calculated clinical attachment loss at the midfacial of tooth 19?'"}
+ ]},
+ {"id": "R06", "verdict": "pass", "issues": [
+  {"check": "giveaway", "severity": "low", "detail": "The findings lead with heavy plaque and no interdental cleaning, C is the only choice that addresses it, and C also keeps surgery open. Many students would choose it on general principle without knowing the endpoints or the hygiene rule, so difficulty 3 looks high.", "suggestion": "Move the plaque finding after the implant findings, and lower the difficulty to 2."},
+  {"check": "rationale", "severity": "low", "detail": "Why line D ('further treatment should not be closed off') is vague and does not say what supportive care is for.", "suggestion": "Write: 'Supportive care follows once the endpoints are met; 6 mm with bleeding at 3 sites misses both, so active treatment is not finished.'"},
+  {"check": "tags", "severity": "low", "detail": "FK5 (host defense) does not fit a decision about treatment sequence and home care.", "suggestion": "Retag to FK6, or to FK9 for the hygiene behavior element."}
+ ]},
+ {"id": "R07", "verdict": "fix", "issues": [
+  {"check": "ambiguity", "severity": "medium", "detail": "The chief complaint is 'My back teeth feel sore when chewing' in a man missing 2 molars. Masticatory dysfunction is itself a stage IV complexity factor (PS-5), and the case rules out bite collapse, mobility and low tooth count but not this one. A careful student can defend D from the complaint, and the explanation never addresses it.", "suggestion": "Change the complaint to one that doesn't involve chewing, e.g. 'My gums bleed when I brush,' and add 'no chewing difficulty or severe ridge defects; no complex rehabilitation needed' to the findings."},
+  {"check": "rationale", "severity": "low", "detail": "The cue '<=4 = III, >=5 = IV' reads as if tooth loss alone separates the stages. A patient with 4 or fewer teeth lost is still stage IV when a stage IV complexity factor is present, as why line D says.", "suggestion": "Use: 'Middle-third bone loss = stage III or IV. Stage IV if 5 or more teeth were lost to periodontitis or a stage IV complexity factor is present; otherwise stage III.'"},
+  {"check": "style", "severity": "low", "detail": "'mobility >=2' has no unit and uses typed symbols.", "suggestion": "Write 'no tooth mobility of degree 2 or more'."},
+  {"check": "tags", "severity": "low", "detail": "FK1 (normal structure and function) does not fit staging a disease; the other periodontal diagnosis items use FK6.", "suggestion": "Retag the foundation knowledge as FK6."}
+ ]},
+ {"id": "R08", "verdict": "pass", "issues": [
+  {"check": "style", "severity": "low", "detail": "The duration slot after the chief complaint reads '(8 weeks post-therapy)', which is not how long he has had a complaint and repeats the history.", "suggestion": "Drop it or use a plain duration; the history already gives the 8 weeks."},
+  {"check": "tags", "severity": "low", "detail": "FK5 (host defense) does not fit a decision based on reevaluation endpoints.", "suggestion": "Retag the foundation knowledge as FK6."}
+ ]}
+]

@@ -1,0 +1,26 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Why A says articaine's ester is broken down to articainic acid. That is correct, but neither cited record (LA-10, LA-65) covers articaine metabolism or its thiophene ring (why C).","suggestion":"Cite a record for articaine's structure and hydrolysis, e.g. the label's metabolism section."}]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The explanation calls 164/92 'still over 160/100' although only the systolic value is over. A student who reads the cutoff as needing both numbers may be confused.","suggestion":"In the explanation, say 'its systolic value, 164, is still over the 160/100 cutoff'."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The explanation and why B/D lean on quick relief on lying back as evidence for vasovagal presyncope, but none of the printed claims (SYN-2, SYN-3, SYN-11) says recovery follows a supine position.","suggestion":"Add the syncope record that covers supine positioning and recovery."},
+ {"check":"giveaway","severity":"low","detail":"Option D is the longest option and the only one with a trailing explanatory phrase ('brought on by stress').","suggestion":"Shorten D to 'A stress-related vasovagal response'."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation states flatly that tricyclics enhance levonordefrin's effects, but the cited support is dog studies, and VC-5's conditions note that the interaction may not occur with chronic dosing. The key still holds as the accepted precaution.","suggestion":"Soften to 'tricyclics can enhance its effects too'."}]},
+{"id":"R05","verdict":"fix","issues":[
+ {"check":"giveaway","severity":"medium","detail":"The stem asks 'Which root ... keep its pulpal sensation' (singular), but option A is 'The distobuccal and palatal roots' (plural), so A can be dropped on grammar alone. A also overlaps C and D, which leaves B as the only option that no other option contains.","suggestion":"Make the stem number-neutral: 'After a posterior superior alveolar block alone, where in tooth 14 is pulpal sensation most likely to remain?' To remove the overlap cue too, change A to 'The mesiobuccal and palatal roots' (its why: the block usually anesthetizes the palatal root's pulp; only the mesiobuccal root is the usual exception)."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The key rests on two causes of a false negative (bevel against the vessel wall, small-gauge needle), but these appear only in LA-37's conditions note. No verbatim quote printed under the item states either one.","suggestion":"Add the review's sentence naming the bevel and small-gauge causes to LA-37's quotes."},
+ {"check":"style","severity":"low","detail":"'Thin' and 'wide' needle are informal and are not tied to gauge in the options, though gauge is what the exam uses.","suggestion":"Use '30-gauge' and '25-gauge', or 'small-diameter' and 'large-diameter', in the options and why lines."}]},
+{"id":"R07","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Option B says 'her drug and symptoms can leave food in her stomach'. The drug can delay emptying, but symptoms do not cause retained food; they suggest it.","suggestion":"Reword B: 'Hold it; her drug and symptoms suggest food may still be there', or similar at the same length."},
+ {"check":"citation","severity":"low","detail":"The cited ADA text supports considering changes to fasting for GLP-1 agonists. It does not say that nausea, early fullness or a recent dose increase raises concern, which the explanation and why B rely on.","suggestion":"Cite the 2024 multisociety GLP-1 guidance for symptoms and dose escalation as risk factors."}]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Tooth 8 was fractured an hour ago in a patient who recently used cocaine, but the box gives no cause of injury and no head-injury screen beyond 'alert'.","suggestion":"Add a short finding such as 'bit a fork; no head injury'."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"Why D says amoxicillin is a usual first choice and why A says useful levels come within hours. Both are reasonable, but none of the cited records supports them, and EN-20 and EN-59 say not to use them for antibiotic choice.","suggestion":"Add the ADA antibiotic record (ODI-3 points to AB-3, AB-4 and AB-6) for why D, and a source for why A or softer wording."}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"B is the only option that does not give her an anesthetic now, so a cautious test-taker can choose it without knowing about allergy testing.","suggestion":"Consider replacing D with a non-injection distractor, e.g. 'Clear her for amides, as true amide allergy is very rare'."},
+ {"check":"rationale","severity":"low","detail":"Why D mentions re-exposure but not the main misconception: an antihistamine taken beforehand does not reliably prevent anaphylaxis.","suggestion":"Add 'and an antihistamine does not reliably prevent anaphylaxis'."}]}
+]

@@ -3998,7 +3998,7 @@ const items = [
    lec: "medcx",
    type: "mcq",
    pbox: {"patient":"Male, 58 years old","cc":"\"My lower left tooth broke.\" (1 week)","hx":["Decompensated cirrhosis","Spironolactone daily","No anticoagulant therapy","No prior bleeding after dental work"],"findings":["Platelet count 42,000/µL; INR 1.8","BP 122/78 mm Hg","Nonrestorable tooth 19, no spontaneous oozing"]},
-   stem: "While planning the extraction, his physician asks how the dentist reads the INR of 1.8. Which interpretation best fits current evidence?",
+   stem: "While planning the extraction, how should the dentist interpret his INR of 1.8?",
    choices: ["It predicts his bleeding, as it would in a patient taking warfarin","It shows a clotting change but doesn't predict how much he will bleed","It predicts his bleeding, but only because his platelets are low too","It shows that vitamin K or plasma should be given before surgery"],
    answer: 1,
    fixed: false,

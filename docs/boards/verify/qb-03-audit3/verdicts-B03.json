@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Choice B's why line says taking the pulpal wall to hard dentin 'raises the risk of pulp exposure' without qualification. The cited fact (RST-8) ties that risk to deep cavities; this lesion is moderately deep.", "suggestion": "Say 'and removing more dentin over the pulp than needed can raise the risk of pulp exposure, most of all in deeper cavities.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The stem limits the case to a homogeneous plaque with no dysplasia, but the 12.71% and RR 2.09 come from all leukoplakias pooled. The explanation notes this for the first figure only; choice C's why line gives both numbers with no such limit, so a student could take 12.71% as the risk for this plaque.", "suggestion": "In choice C's why line, write 'Across all leukoplakias studied, the tongue had the highest transformation proportion (about 13%), and the lateral border raised the risk (RR 2.09).'"},
+    {"check": "copy", "severity": "low", "detail": "'Evenly white leukoplakia' avoids the standard term students are expected to know.", "suggestion": "Use 'homogeneous (evenly white) leukoplakia'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "At the first visit this smoker had a red-and-white commissure plaque that did not wipe off, and it was treated with antifungals with no biopsy mentioned. The cited fact OBR-2 says red-and-white lesions are treated as suspicious from the start and biopsied or referred when recognized. The explanation, choice B's why line and the cue all tie the biopsy to antifungal failure and never say this, so a student could learn to hold the biopsy of a speckled lesion until a course of antifungals has failed.", "suggestion": "Add to the explanation: 'A red-and-white plaque is suspicious from the start, so biopsy or referral was already appropriate at the first visit; a positive Candida smear is not a reason to put it off.' Change the cue to 'Candida on the smear doesn't clear a red-and-white plaque: biopsy it, and never just watch one that outlasts antifungals.' Alternatively, make the first-visit plaque white only."},
+    {"check": "tags", "severity": "low", "detail": "Difficulty 3 looks high: a plaque that persists after completed treatment in a smoker, with biopsy as the only choice that yields a diagnosis, points most students to B.", "suggestion": "Set difficulty to 2."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The findings have the ceramic crown seating with closed margins while provisional cement is still on the preparation. The preparation is normally cleaned before try-in, and leftover cement can keep a crown from seating, so the order of events reads oddly.", "suggestion": "Drop the try-in finding ('ceramic crown seats with closed margins') or say 'ceramic crown ready for try-in'."},
+    {"check": "giveaway", "severity": "low", "detail": "Choice A is hedged ('can still weaken') while its closest rival, D, is absolute ('still keeps the resin from setting'), a small test-taking cue between the two 'Remove it' choices.", "suggestion": "Match them: D 'Remove it, since its residue can still keep the resin from setting'."}
+  ]},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The key supporting quote in EXO-12 is cut off mid-word ('than at the pa'), just where it names the side that loses less.", "suggestion": "Restore the full quote in the fact record from the source."}
+  ]}
+]

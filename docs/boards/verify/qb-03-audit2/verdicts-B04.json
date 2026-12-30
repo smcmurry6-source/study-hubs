@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Two wrong choices defeat themselves, so common sense gets to A. C recements a band the findings say has an intact cement seal, and B says 'end recall' in a stem that asks for a recall plan. A is also the only choice that names tooth 28, which the last finding points at, and the only one that both fixes the complaint and keeps the spacer.",
+    "suggestion": "Keep the case and rewrite B and C as real errors, with parallel endpoints. For example, B: 'Adjust the loop off the tissue, and remove it once tooth 28 shows through bone'; C: 'Leave it in place, improve hygiene, and recheck the tissue in 3 months'. Drop 'end recall', and either name tooth 28 in more than one choice or in none."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem asks for a 'retention endpoint', and B and D ('remove once target width is reached') offer no retention, so that half of the question can be answered from the wording. The appliance half still needs knowledge.",
+    "suggestion": "Ask 'Which fixed appliance and endpoint best fit this plan?'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Until adjacent permanent teeth erupt' is loose: tooth 30, the tooth next to the space, has already erupted. The source says until adjacent permanent teeth 'have erupted completely'.",
+    "suggestion": "Use 'hold gain until adjacent permanent teeth fully erupt' in A and C."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A argues for waiting, although the stem has just recommended an expansion assessment and the findings say growth remains, so A drops out from the stem alone. C and D still need knowledge.",
+    "suggestion": "Shorten the lead-in to 'Which counseling point is most accurate?' or replace A with a more tempting misconception, such as the shift usually correcting itself when the premolars erupt."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Choice D says the one-sided crossbite 'likely' means one-sided narrowing, but its why line only says narrowing 'can' be on both sides, which does not refute 'likely'. The cited source is stronger: 'Most often' it reflects a bilateral crossbite with a functional shift.",
+    "suggestion": "D's why line and the explanation: 'A one-sided posterior crossbite with a shift on closing usually reflects narrowing on both sides.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK7 is the microbiology area; fluoride dose and toxicity is pharmacology.",
+    "suggestion": "Change the foundation knowledge tag to FK8, and check that CC52 is the intended clinical content area."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The mother asks whether the varnish will poison her son, but the explanation stops at the percentage and never says what it means.",
+    "suggestion": "Add a sentence: 'That is well below the level that calls for treatment.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "0.5 mL is the top of the ADA range and a large amount for a 3-year-old's primary dentition, for which smaller unit doses are common. A student could take it as the usual dose for this age.",
+    "suggestion": "Say 'the largest typical application, 0.5 mL', or make the patient older and heavier and redo the numbers."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "With the tooth width (9 mm) and the space (6 mm) both printed, the shortage is simple subtraction, and B is the only choice that addresses it; the word 'first' adds a hint. The ten-month wait still makes C a real trap.",
+    "suggestion": "Drop 'first' from B ('Take records and plan to regain space')."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem credits the answer to AAPD guidance, but the cited text only makes sufficient space a condition for exposure and traction. That space is regained first is a sound inference, not a quoted step.",
+    "suggestion": "Ask 'Which next step is most appropriate?' and keep the AAPD condition in the explanation."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 looks high for one comparison and one rule.",
+    "suggestion": "Set difficulty 2."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The findings print matching widths (9 mm and 9 mm), which removes D, and halved distance to the crest, which points to watching. B is also the only choice that isn't an intervention.",
+    "suggestion": "Replace D with another watching choice that is wrong, such as 'Recheck only if tooth 8 is still unerupted in 12 months'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Neither the answer nor the explanation says when to look again or what would change the plan at the next visit.",
+    "suggestion": "Add: 'If tooth 8 still has not erupted by 12 months, or stops moving, exposure and traction are reconsidered.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Band and loop and crown and loop are an obvious pair, and D is the only choice called an 'appliance', so it stands out.",
+    "suggestion": "Write 'Nance' with a matching form, or use 'Lower lingual holding arch' or 'Transpalatal arch' as the exception."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Distal shoe is a frequent distractor for students who forget it belongs with the fixed unilateral designs' is an unsupported comment about test takers and teaches nothing.",
+    "suggestion": "Replace it with: 'A distal shoe is also fixed and unilateral; it guides an unerupted permanent first molar.' Add a fact record for that use."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The description of the Nance appliance (bands on both molars, acrylic button on the palate) is true but isn't in the cited fact.",
+    "suggestion": "Cite a record that describes the design."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue uses LLHA and TPA, which are never spelled out.",
+    "suggestion": "Write 'lower lingual holding arch, Nance, transpalatal arch'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the generic safe answer: the only choice that examines the child for his actual complaint, against two treatments (C, D) for crowding the findings call mild, with normal arch width and no tooth lost. A is a weak choice because it ignores the crowded incisors. A student who knows nothing about the early mixed dentition would pick B.",
+    "suggestion": "Make all four choices assessment plans so stage knowledge decides. For example: 'Palpate for unerupted teeth and assess arch length now'; 'Wait for the premolars to erupt before assessing arch length'; 'Focus on ectopic canines and second molars, and assess arch length later'; 'Reassure the parent, since incisor crowding at this age resolves'. Put the canine extraction point in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line says a holding appliance is considered after premature tooth loss, as if that were its only use. Lingual arches are also used to preserve leeway space in the mixed dentition when crowding is mild, so a student could defend C.",
+    "suggestion": "Add the reason it is wrong at this visit: the arch length has not been assessed yet and the lower incisors are still erupting."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and B's why line say the exam 'includes' checking arch length; the source says space analysis 'can be used' at incisor eruption.",
+    "suggestion": "'...includes palpating for unerupted teeth, and arch length can be evaluated as the incisors erupt.'"
+   }
+  ]
+ }
+]

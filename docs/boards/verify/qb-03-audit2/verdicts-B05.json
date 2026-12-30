@@ -1,0 +1,35 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"copy","severity":"low","detail":"Choice A says tongue contact 'better explains both findings' but gives nothing to compare with; the comparison only makes sense after reading B-D.","suggestion":"\"Tongue contact on swallowing explains both findings\"."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"The finding says the distal surfaces 'lie in one vertical plane', which echoes 'Flush terminal plane' in C and D and removes A and B by word match. The Class II versus Class III half still needs knowledge.","suggestion":"Describe it without the word plane: \"the distal surface of each lower second primary molar sits directly below that of the upper one\"."},
+  {"check":"citation","severity":"low","detail":"FGR-3 (cephalograms) supports nothing in the item, while the statement that Class III needs the lower molars ahead (explanation and why C) has no cited fact here.","suggestion":"Drop FGR-3 and cite the Class III molar definition (MAL-3)."},
+  {"check":"tags","severity":"low","detail":"The task is naming a molar relationship and what may follow; nothing is prevented, so phase 'prev' fits poorly.","suggestion":"Use phase dx."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"Choice B's reason ('this growth pattern is easy to predict') is implausible for any child's jaw growth, and with both-jaw skeletal findings the hedged pair 'may still be needed' looks safer than 'unlikely'. C versus D still needs knowledge.","suggestion":"Give B a believable reason, such as \"Surgery is unlikely, since early care usually corrects this growth pattern\", and rewrite its why line to say early care can lessen the problem but this is not always enough."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"The memory cue uses 'MB' and 'div 2' without spelling them out.","suggestion":"\"Class II: upper mesiobuccal cusp mesial to the lower groove; division 2 tilts the upper incisors back.\""}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"B is the only choice that commits to no cause, and the findings rule out every dental source, so referral is partly reachable as the safe pick. C (antibiotic for a warm, red swelling) still pulls well.","suggestion":"Make B as specific as the others, for example \"Refer to his physician to find the cause\"."},
+  {"check":"copy","severity":"low","detail":"Choice A says only 'exercises'; the explanation means jaw exercises.","suggestion":"\"Start a soft diet and jaw exercises\"."},
+  {"check":"citation","severity":"low","detail":"TMD-13 (splints) supports nothing in the item; no choice or line mentions an appliance.","suggestion":"Remove TMD-13."},
+  {"check":"tags","severity":"low","detail":"The item tests recognizing signs of other pathology, not normal structure and function (FK1).","suggestion":"Consider the pathology foundation area (FK6)."}
+ ]},
+ {"id":"R06","verdict":"fix","issues":[
+  {"check":"distractor","severity":"medium","detail":"Choice C asks whether the bite has felt uneven SINCE the pain began, that is, a new bite change after onset. That is a reasonable history question in jaw pain (a joint or muscle problem can change how the teeth meet) and the record does not cover it, so an examiner could defend it.","suggestion":"Make C about the unsupported cause: \"Did you have a bad bite or wear braces when you were younger?\""},
+  {"check":"rationale","severity":"medium","detail":"The explanation and why C reject it because a bad bite does not cause TMD, but the choice asks about a change that followed the pain, not a cause. TMD-2 does not answer the choice as written.","suggestion":"Reword C as above so the TMD-2 reason fits; otherwise the why line needs a different argument and source."},
+  {"check":"giveaway","severity":"medium","detail":"A and D are answered almost word for word in the history ('without spreading', 'Worse after tough foods'), so careful reading alone removes them with no knowledge of a facial pain history. Only B and C remain.","suggestion":"Replace one of them (D is the plainest repeat) with a question the record does not answer but that adds little for suspected TMD, and explain why it adds less."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"'Crowding also increases again as the skeleton ages, so no outcome can be promised for one child' does not follow: the reason for not promising is that some children got worse, not the later adult increase.","suggestion":"\"Because some children got worse, no outcome can be promised for one child. Crowding also tends to increase later, as the skeleton ages.\""}
+ ]},
+ {"id":"R08","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The findings paraphrase the definitions being tested. '2 mm of vertical separation with no overlap', plus 'My front teeth don't touch', is plain English for 'open bite' and rules out A and C; lower incisors in front of the uppers then makes 'negative' the intuitive sign over 'positive'. A sharp reader can reach D without knowing the terms.","suggestion":"Give positions, not the definition: \"With the back teeth together, the lower incisal edges sit 2 mm below the upper incisal edges\", drop 'with no overlap', and change the complaint to something neutral such as \"My bite looks off in front.\""},
+  {"check":"copy","severity":"low","detail":"'Measured parallel to the occlusal plane' is a fragment on its own bullet and does not say what was measured.","suggestion":"Join it to the first finding: \"Lower central incisors sit 3 mm anterior to the upper central incisors, measured parallel to the occlusal plane\"."},
+  {"check":"tags","severity":"low","detail":"As written this is direct matching of two definitions, easier than difficulty 2.","suggestion":"Use difficulty 1 unless the findings are reworded."}
+ ]}
+]

@@ -1,0 +1,29 @@
+[
+ {"id":"R01","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The stem ends 'the segments can be reduced with it in place' and choice C reads 'Keep it in place while the fracture is reduced and fixed', a near-verbatim echo. The stem also describes a wholly healthy tooth, while A, B and D all treat or remove it, so a student who has never learned the fracture-line rule can pick C from the wording and common sense.","suggestion":"Break the echo and make the student apply the criteria. Stem: 'The tooth is firm and intact, with no drainage or periapical radiolucency, and it does not interfere with lining up the segments.' Choice C: 'Leave it, and reduce and fix the fracture around it'. Alternatively, give findings for two or three teeth in the line and ask which one should be removed."},
+  {"check":"rationale","severity":"low","detail":"Why B says 'A healthy tooth can stay for good', which goes beyond MFX-8: the fact supports keeping a healthy tooth, not a permanent outcome.","suggestion":"Say 'A healthy tooth is kept, and is removed later only if a problem develops.'"}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"tags","severity":"low","detail":"The item tests reading of comparative trial evidence on a drug, which FK1 (structure and function) does not describe well.","suggestion":"Consider FK10 (research and evidence) or FK8 (pharmacology)."},
+  {"check":"rationale","severity":"low","detail":"The explanation treats rinse and gel as interchangeable and doesn't mention the caution in DSO-4 that chlorhexidine placed in the socket has been linked to rare fatal hypersensitivity reactions.","suggestion":"Add a short clause: 'Ask about chlorhexidine allergy before using either; rare severe reactions have been reported.'"}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"'Nausea and early fullness since a recent dose increase' ties the symptoms to the drug, and B repeats 'her drug and symptoms', which hands over part of the pharmacology being tested (that semaglutide slows stomach emptying).","suggestion":"List them separately: 'Semaglutide injection weekly; dose raised last month' and 'Some nausea and early fullness this week'."},
+  {"check":"rationale","severity":"low","detail":"The cited ADA guidance says only that modifications to the fasting times 'should be considered' with GLP-1 agonists. The explanation doesn't make clear that holding today is a judgment based on her active symptoms, not an ADA rule for everyone on the drug.","suggestion":"Add: 'The ADA sets no fixed longer fast for these drugs; her current symptoms are what make waiting the safer choice today.'"}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"Choice A (a fast metabolism) is a weak distractor, since most students know a spore is dormant.","suggestion":"Use a more plausible feature, such as 'An outer membrane rich in lipopolysaccharide'."},
+  {"check":"citation","severity":"low","detail":"The whys for C and D say chitin belongs to fungi and mycolic acid to mycobacteria. Both are true, but none of the cited records says so.","suggestion":"Cite a fact record for fungal and mycobacterial cell walls."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"'Best fits current evidence' hints that the traditional reading is wrong, and B is the only choice that says the INR doesn't predict bleeding.","suggestion":"Ask simply 'How should his INR of 1.8 be interpreted?'"},
+  {"check":"copy","severity":"low","detail":"A physician asking the dentist how to read an INR in cirrhosis reverses the usual consultation.","suggestion":"Have the dentist interpret the INR while preparing to consult the physician."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"Why A says only that the bite 'is the one described for bilateral breaks', so students don't learn how a unilateral condylar fracture would look.","suggestion":"Add that a one-sided condylar fracture typically gives early contact on the injured side and deviation toward it on opening (with a citation)."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"citation","severity":"low","detail":"Why B ('Useful levels come within hours') and why C ('amoxicillin is a usual first choice') are true but not supported by EN-20, EN-59 or ODI-3; ODI-3 points to AB-3, AB-4 and AB-6 for US antibiotic choices.","suggestion":"Cite an AB record for amoxicillin and a source for absorption time, or drop the timing sentence."}
+ ]}
+]

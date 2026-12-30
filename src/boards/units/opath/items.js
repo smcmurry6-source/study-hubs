@@ -2460,7 +2460,7 @@ const items = [
    checked: null,
    pbox: {"patient":"Female, 58 years old","cc":"\"This corner spot won't go away.\" (3 months)","hx":["Hypertension; lisinopril 10 mg daily","Smokes half a pack of cigarettes daily","No drug allergies"],"findings":["Left commissure at the first visit: red-and-white plaque that did not wipe off","PAS smear at the first visit: Candida hyphae","Now, 3 weeks after completing antifungal treatment: a uniform white plaque remains","No sharp tooth or denture near it; no cervical lymphadenopathy"]},
    stem: "What is the most appropriate next step?",
-   choices: ["Obtain a biopsy of the remaining plaque","Prescribe a second antifungal course","Remove the plaque by laser ablation","Stop smoking and reassess in 6 months"],
+   choices: ["Obtain a biopsy of the remaining plaque","Prescribe a second antifungal course","Remove the plaque by laser ablation","Advise quitting and recheck in 6 months"],
    answer: 0,
    fixed: false,
    ex: "Candida is a common commensal and can colonize a potentially malignant plaque, so finding hyphae doesn't explain a plaque that stays after antifungal treatment. A red-and-white lesion that turns uniformly white after treatment is still unexplained, and it needs a biopsy. Stopping smoking and rechecking later is the most tempting wrong choice, but a plaque that outlasts treatment is biopsied now, not watched.",
