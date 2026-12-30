@@ -29,6 +29,7 @@ exams and Crown Harbor.
 - Making room (QB-02) must not delete anything important. Ask Sam before deleting any content.
 - **One launch, once all the questions are ready:** the whole bank, about 2,500, through QB-26, along with the game and the rest of
   the [launch plan](../../../vault/tasks/2026-12-05-boards-audit.md). No early launch with questions added in waves.
+- From QB-03 on, each session launches the next one after its PR merges ([the hand-off](BUILD.md#the-hand-off)).
 - Plan for today's exam outline and adjust later if it changes.
 - Use the official documents to choose the content. Don't use past course information.
 

@@ -15,6 +15,25 @@
    Under the brief add a dated handoff with the report, counts and next step. Merge into `claude/boards-hub`
    once CI passes per the Boards rules. If unable to merge, leave the PR and its status. A later session resumes
    from the merged branch. Only Sam releases to `main`.
+5. **Launch the next session once your PR has merged** (Sam, 2026-12-29, from QB-03 on). See [the hand-off](#the-hand-off).
+
+### The hand-off
+
+Sam, 2026-12-29: "have each session launch the next ... upon merge". This is standing permission for one next session at a time.
+
+- **When:** your PR is merged into `claude/boards-hub`, its write-back is in, and no other bank session or bank PR is open. Never
+  before the merge.
+- **What:** the next batch of your brief, or the next ready brief in [the order](#the-order). One session, one batch.
+- **How (Claude Code):** `create_session` with `source_url` this repo, `source_revision` `claude/boards-hub`, `effort` `high`, and
+  the model Sam named, which the prompt that started you gives. Pass that model on by name and repeat it in the prompt.
+  Keep model names out of the repo. The prompt is the [starter prompt](README.md#start-a-session) with the brief and
+  batch named, what your report leaves for it, anything Sam still has to answer, and this hand-off.
+- **Don't launch, and tell Sam why,** when every ready brief waits on Sam, the PR isn't merged, something is broken that the next
+  session would inherit, or QB-26 is done. Releasing the hub is never part of the chain.
+- **Launching can be refused.** Sessions started by sessions can only go so many deep (`get_session` shows `lineage`, 8 on
+  2026-12-29). At the limit, or if it fails, don't look for a way around it: give Sam the prompt to start a new chain.
+- **Other agents** that can't start a session give Sam the prompt.
+- Tell Sam in a line what you launched, with its link.
 
 **Handoff format** (one row per batch in the report, including blocked batches)
 

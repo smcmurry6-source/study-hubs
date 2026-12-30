@@ -16,6 +16,7 @@ projections. The original launch checklist still applies.
 **Next is QB-03.** QB-02 made room for the 39 ([report](bank/reports/QB-02.md)) and Sam raised the size limit to 2.2 MB, enough for 2,500. The plan was revised on 2026-12-29: follow [its order](bank/BUILD.md#the-order), and choose content from the
 [topic map](bank/TOPICS.md). Run `node tools/boards/bank-report.mjs` for current counts. Run
 `node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.
+Once its PR merges, each bank session [launches the next](bank/BUILD.md#the-hand-off) (Sam, 2026-12-29).
 
 ## The game is Crown Harbor now (2026-12-28)
 
