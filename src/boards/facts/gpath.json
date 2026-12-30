@@ -2530,7 +2530,7 @@
   {
    "id": "GIM-6",
    "topic": "Serum sickness-like reaction to amoxicillin",
-   "claim": "Fever, rash and joint pain about one to two weeks after starting a drug suggest a serum sickness-like reaction. Cefaclor and amoxicillin are the antibiotics reported most. The drug is stopped and not used again.",
+   "claim": "Fever, rash and joint pain about one to two weeks after starting a drug suggest a serum sickness-like reaction. Cefaclor and amoxicillin are the antibiotics reported most. The drug is stopped and not used again. The common delayed drug rash is flat or slightly bumpy, and can come with mild fever but not with other signs of illness.",
    "conditions": "Antihistamines and NSAIDs treat mild cases. It is not classed as an IgE (type I) allergy, and its mechanism is not settled, so do not key an item on immune complexes for this drug reaction.",
    "risk": "high",
    "cites": [
@@ -2563,6 +2563,11 @@
      "src": "medlineplus-serum-sickness",
      "loc": "Treatment",
      "quote": "The medicine that caused the problem should be stopped. Avoid using that medicine or antiserum in the future."
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Differential diagnosis",
+     "quote": "Patients with exanthematous drug eruption present with a maculopapular rash spreading from the trunk to the extremities and may have mild fever without other signs of systemic disease"
     }
    ],
    "units": [
