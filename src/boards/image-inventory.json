@@ -60,9 +60,9 @@
 "b-opath-0245":{"image":"img-opath-0013","reads":"decides","why":"Whether the spots are red vessels or brown pigment is only in the photo","hidden":"1 of 2 right without the image, at most 46% sure"},
 "b-opath-0246":{"image":"img-opath-0014","reads":"decides","why":"Whether the lip has brown spots, red spots or normal color is only in the photo","hidden":"2 of 2 right without the image, at most 63% sure, after one rewrite (77% before)"},
 "b-opath-0247":{"image":"img-opath-0015","reads":"decides","why":"That the teeth are amber, see-through and worn is only in the photo","hidden":"0 of 2 right without the image, at most 28% sure"},
-"b-opath-0255":{"image":"img-opath-0016","reads":"decides","why":"The tongue jewelry beside the broken tooth is only in the photo","hidden":"PENDING"},
-"b-opath-0256":{"image":"img-opath-0017","reads":"decides","why":"That the palate is blue-gray is only in the photo","hidden":"PENDING"},
-"b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"PENDING"},
+"b-opath-0255":{"image":"img-opath-0016","reads":"decides","why":"The tongue jewelry beside the broken tooth is only in the photo","hidden":"2 of 2 right without the image, at most 58% sure, after one rewrite (68% before)"},
+"b-opath-0256":{"image":"img-opath-0017","reads":"decides","why":"That the palate is blue-gray is only in the photo","hidden":"2 of 2 right without the image, at most 60% sure"},
+"b-opath-0257":{"image":"img-opath-0018","reads":"decides","why":"That the finding is a purple mass is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure"},
 "b-opath-0258":{"image":"img-opath-0019","reads":"decides","why":"That the lip has one ulcer is only in the photo","hidden":"PENDING"}
 },
 "reserved": [

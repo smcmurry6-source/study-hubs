@@ -10,6 +10,10 @@ test('the sheet gives the words and nothing about the image', () => {
   if (linked[0] && linked[1]?.case === linked[0].case) assert.equal(text.match(/## Patient/g).length, 1);
   assert.throws(() => sheet(['b-none-0001'], all), /no question/);
 });
+test("a question's own patient box is on the sheet", () => {
+  const q = all.items.find(i => i.img && i.pbox && !i.case), text = sheet([q.id], all);
+  for (const s of [q.pbox.patient, q.pbox.cc, ...q.pbox.hx, ...q.pbox.findings]) assert(text.includes(s));
+});
 test('both readers have to be at 65% or less on the right answer', () => {
   const items = [{ id: 'x', answer: 1 }], r = n => [{ id: 'x', answer: 'B', p: { A: 100 - n, B: n } }];
   assert.equal(score(['x'], items, [r(65), r(40)])[0].pass, true);

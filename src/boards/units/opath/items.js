@@ -1928,30 +1928,6 @@ const items = [
      inbde: 'DoD2018/CG2026'
    },
    added: '2026-12-27',
-   id: 'b-opath-0195',
-   stem: 'Autoantibodies from a patient with painful oral erosions react with desmoglein 3 and desmoglein 1. Which diagnosis does this profile fit?',
-   choices: ["Pemphigus vulgaris","Mucous membrane pemphigoid","Linear IgA disease","Oral lichen planus"],
-   answer: 0,
-   fixed: false,
-   ex: 'Antibodies to desmoglein 3, sometimes with desmoglein 1, are those of pemphigus vulgaris, and the blister forms within the epithelium. Mucous membrane pemphigoid is the most tempting wrong choice because it also blisters the mouth, but it targets hemidesmosome proteins and splits beneath the epithelium.',
-   why: ["Correct. Pemphigus vulgaris antibodies target desmoglein 3 and sometimes also desmoglein 1.","Its antibodies attack hemidesmosome components, chiefly BP180 and BP230, rather than desmogleins.","It is marked by a linear band of IgA alone along the basement membrane, not by desmoglein antibodies.","Its picture is a band of T lymphocytes with basal cell degeneration, not desmoglein antibodies."],
-   cue: 'Desmoglein points to pemphigus; BP180 and BP230 point to pemphigoid.',
-   refs: ["ULV-12","ULV-14","ULV-16","WRL-12"],
-   cc: 'CC4',
-   fk: 'FK5',
-   cog: 1,
-   diff: 1,
-   concept: 'pemphigus-antigen',
-   sec: 'opath-ulcer',
-   checked: SECOND2
- },
- {
-   lec: 'opath',
-   type: 'mcq',
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   added: '2026-12-27',
    id: 'b-opath-0196',
    pbox: {"patient":"Male, 58 years old","cc":"\"This sore on my tongue won't heal.\" (2 months)","hx":["Hypertension; lisinopril 20 mg daily","Smokes 1 pack daily for 30 years","Drinks 3 beers nightly; truck driver"],"findings":["BP 138/86 mmHg, pulse 78/min","Right side of tongue, middle third: 2.2 cm ulcer running from the lateral border to the midline","Raised border; barely tender; no palpable neck nodes"]},
    stem: 'Biopsy confirms squamous cell carcinoma. Which first-station lymph nodes need to be considered at risk of spread?',
@@ -2455,29 +2431,6 @@ const items = [
    sec: 'opath-white-red',
    added: '2026-12-27',
    checked: SECOND2
- },
- {
-   id: 'b-opath-0208',
-   lec: "opath",
-   type: "mcq",
-   ov: {"inbde":"DoD2018/CG2026"},
-   added: "2026-12-28",
-   checked: QB03R6,
-   pbox: {"patient":"Female, 58 years old","cc":"\"This corner spot won't go away.\" (3 months)","hx":["Hypertension; lisinopril 10 mg daily","Smokes half a pack of cigarettes daily","No drug allergies"],"findings":["Left commissure at the first visit: red-and-white plaque that did not wipe off","PAS smear at the first visit: Candida hyphae","Now, 3 weeks after completing antifungal treatment: a uniform white plaque remains","No sharp tooth or denture near it; no cervical lymphadenopathy"]},
-   stem: "What is the most appropriate next step?",
-   choices: ["Obtain a biopsy of the remaining plaque","Prescribe a second antifungal course","Remove the plaque by laser ablation","Advise quitting and recheck in 6 months"],
-   answer: 0,
-   fixed: false,
-   ex: "Candida is a common commensal and can colonize a potentially malignant plaque, so finding hyphae doesn't explain a plaque that stays after antifungal treatment. A red-and-white plaque is suspicious from the start, so a biopsy was already justified at the first visit. Turning uniformly white after treatment doesn't explain it. Stopping smoking and rechecking later is the most tempting wrong choice, but a plaque that outlasts treatment is biopsied now, not watched.",
-   why: ["Correct. A plaque that persists after antifungal treatment is not explained by candidiasis alone and needs histology.","The first course was completed and the plaque is still there. Candida can colonize a plaque it didn't cause, so more antifungal treatment only delays the diagnosis.","Ablation destroys the tissue without showing what it is, and a leukoplakia's meaning depends on the biopsy.","Stopping smoking is worthwhile, but this plaque is still unexplained, so it is biopsied now rather than watched for months."],
-   cue: "Red-and-white plaque: biopsy it early. Candida on a smear doesn't clear it, and neither does a course of antifungals.",
-   refs: ["WRL-8","OPM-12","OPM-3","OBR-2"],
-   cc: "CC10",
-   fk: "FK6",
-   cog: 3,
-   diff: 3,
-   concept: "hyperplastic-candidiasis",
-   sec: "opath-white-red"
  },
  {
    id: 'b-opath-0209',
@@ -3955,58 +3908,6 @@ const items = [
    checked: SECOND1
  },
  {
-   id: 'b-opath-0243',
-   lec: 'opath',
-   type: 'mcq',
-   pbox: {
-     patient: 'Female, 45 years old',
-     cc: '"I have no tooth pain; just here for a cleaning." (routine visit)',
-     hx: [
-       'Hypothyroidism, takes levothyroxine daily',
-       'No anterior trauma or prior root canals',
-       'Mild bruxism noted years ago'
-     ],
-     findings: [
-       'Teeth 23 and 24: unrestored, no caries, normal cold response',
-       'No swelling or percussion tenderness; overlying gingiva appears normal',
-       'Periapical radiograph: well-defined apical radiolucencies at teeth 23 and 24'
-     ]
-   },
-   stem: 'What is the most appropriate management for these apical findings?',
-   choices: [
-     'Initiate root canal therapy on both teeth',
-     'Perform an incisional biopsy of the bone',
-     'Prescribe oral antibiotics and re-evaluate',
-     'Monitor with periodic follow-up visits'
-   ],
-   answer: 3,
-   fixed: false,
-   ex: 'Well-defined radiolucencies at the apices of vital, unrestored mandibular incisors in a middle-aged woman fit early periapical cemento-osseous dysplasia, which matures from radiolucent to mixed to radiopaque and needs only periodic monitoring. Root canal therapy is the most tempting wrong choice because early lesions mimic radicular cysts or apical periodontitis, yet vital pulps need no endodontic care. As lesions mature into densely mineralized tissue, biopsy risks infection and antibiotics diffuse poorly (noted in florid cases), and no infection exists here to treat.',
-   why: [
-     'Endodontic treatment targets nonvital teeth such as those with a radicular cyst; here teeth 23 and 24 are unrestored and respond normally to cold.',
-     'Asymptomatic cemento-osseous dysplasia needs no surgery, and biopsy risks infection once densely mineralized tissue develops, as reported in florid disease.',
-     'Vital, non-tender teeth without swelling show no pulpal infection, and antibiotics diffuse poorly into densely mineralized cemento-osseous dysplasia.',
-     'Correct. Asymptomatic periapical cemento-osseous dysplasia requires no surgery or endodontic treatment, only regular follow-up to observe radiographic maturation.'
-   ],
-   cue: "Vital unrestored lower incisors + apical lucency = early COD: follow, don't drill.",
-   refs: [
-     'FOB-1',
-     'FOB-2',
-     'OCY-2'
-   ],
-   ov: {
-     inbde: 'DoD2018/CG2026'
-   },
-   cc: "CC23",
-   fk: 'FK6',
-   cog: 3,
-   diff: 2,
-   concept: 'vital-tooth-radiolucencies',
-   sec: 'opath-lookalikes',
-   added: '2026-12-27',
-   checked: SECOND1
- },
- {
    id: 'b-opath-0244',
    lec: 'opath',
    type: 'mcq',
@@ -4246,21 +4147,21 @@ const items = [
   // QB-20-02
   { ...QB2002, id: 'b-opath-0255', img: 'img-opath-0016', phase: 'prev',
     pbox: { patient: 'Male, 23 years old', cc: '"The filling on my front tooth broke off again."',
-      hx: ['Healthy; no medicines', 'Upper left central incisor bonded twice in the past year', 'Plays basketball once a week; neither filling broke there'],
-      findings: ['Tooth responds normally to cold', 'No wear on the back teeth; jaw muscles not sore'] },
+      hx: ['Healthy; no medicines', 'Upper left central incisor bonded twice in the past year', 'Plays basketball once a week'],
+      findings: ['Tooth responds normally to cold', 'Jaw muscles not sore; gingiva healthy'] },
     stem: 'The tooth will be bonded again. Which change is most likely to protect the new filling?',
     choices: [
       'Wearing a custom night guard while he sleeps',
-      'Leaving his tongue jewelry out for good',
+      'Leaving his jewelry out for good',
       'Wearing a mouthguard when he plays basketball',
-      'Giving up chewing on pens during the day'],
+      'Giving up biting his nails for good'],
     answer: 1,
-    ex: "The photograph shows the metal ball of a tongue barbell and a chipped front tooth. People play with the jewelry and knock it against their teeth, so a new filling meets the same blows until it is out. A mouthguard is tempting because it does protect front teeth in sports, but neither filling broke during a game. A shorter bar lessens the harm; it does not remove the metal, and the ADA discourages long-term wear.",
+    ex: "The photograph shows the metal ball of a tongue barbell and a chipped front tooth. People play with the jewelry and knock it against their teeth, so a new filling meets the same blows until it is out. A mouthguard is tempting because it does protect front teeth in sports, but he plays once a week and the metal is there all day. A shorter bar lessens the harm; it does not remove the metal, and the ADA discourages long-term wear.",
     why: [
-      'A night guard protects teeth from grinding. He has no worn back teeth or sore jaw muscles to suggest that he grinds.',
+      'A night guard protects teeth from grinding. He has no sore jaw muscles, and the photograph shows a likelier cause.',
       'Correct. The metal ball hits the front teeth all day, so taking it out removes the cause of the breaks.',
-      'A mouthguard is good advice for basketball, but he plays once a week and neither filling broke there.',
-      'Biting hard objects can chip a filling, but nothing says he does it. The photograph shows a metal ball beside the broken tooth.'],
+      'A mouthguard is good advice for basketball, but he plays once a week. The metal ball meets his teeth every day.',
+      'Nail biting can chip a filling, but nothing says he does it. The photograph shows a metal ball close to the broken tooth.'],
     cue: 'Tongue barbell + chipped tooth or recession: take it out for good.',
     refs: ['STM-20'], cc: 'CC52', fk: 'FK2', cog: 2, diff: 2, concept: 'tongue-piercing-tooth-damage', sec: 'opath-soft-tissue' },
   { ...QB2002, id: 'b-opath-0256', img: 'img-opath-0017', phase: 'dx',
@@ -4299,8 +4200,8 @@ const items = [
     refs: ['PGL-13', 'PGL-10'], cc: 'CC10', fk: 'FK7', cog: 2, diff: 2, concept: 'kaposi-sarcoma-next-step', sec: 'opath-pigmented' },
   { ...QB2002, id: 'b-opath-0258', img: 'img-opath-0019', phase: 'dx',
     pbox: { patient: 'Female, 26 years old', cc: '"My lip has been like this for a month."',
-      hx: ['Healthy; no medicines or allergies; never smoked', 'No injury, lip biting or recent dental visit', 'Never had anything like it before'],
-      findings: ['The area in the photograph does not hurt when touched', 'Teeth beside it are smooth, with no broken fillings'] },
+      hx: ['Healthy; no medicines or allergies; never smoked', 'Started a new lip balm two months ago', 'No injury, lip biting or recent dental visit'],
+      findings: ['The area in the photograph does not hurt when touched', 'The rest of the mouth looks healthy'] },
     stem: 'What is the best next step?',
     choices: [
       'Inject a steroid and recheck in two weeks',
@@ -4313,7 +4214,7 @@ const items = [
       'A steroid can calm a large canker sore, but those hurt. It would also hide an infection that has not been ruled out.',
       'Correct. A single painless ulcer suggests primary syphilis, and the diagnosis needs both kinds of blood test.',
       'Recurrent herpes starts as a cluster of small, painful blisters and heals within about two weeks.',
-      'A contact reaction makes the lips red, dry and scaly. It does not make one large ulcer.'],
+      'The new balm is a fair suspect, but a contact reaction makes the lips red, dry and scaly, not one large ulcer.'],
     cue: 'One painless lip ulcer that lasts: think syphilis; order both kinds of blood test.',
     refs: ['ULV-26', 'ULV-20'], cc: 'CC10', fk: 'FK7', cog: 2, diff: 2, concept: 'primary-syphilis-lip-testing', sec: 'opath-ulcer' },
   { ...QB2002, id: 'b-opath-0259', phase: 'plan',
