@@ -180,7 +180,8 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-20-01).* [Ten added](reports/QB-20.md), three needing their image: 112 of 165, and 3 of the 15 image questions.
   *December 30, 2026 (QB-20-02).* [Eleven added and three repeats retired](reports/QB-20.md#qb-20-02), two needing their image: 120 of 165, and 5 of the 15 image questions.
   *December 30, 2026 (QB-20-03).* [Eleven added](reports/QB-20.md#qb-20-03), two needing their image: 131 of 165, and 7 of the 15 image questions.
-  *December 30, 2026 (QB-20-04).* [Twelve added](reports/QB-20.md#qb-20-04), three needing their image: 143 of 165, and 10 of the 15 image questions. **Next: QB-20-05**, [from here](reports/QB-20.md#for-the-next-session-qb-20-05).
+  *December 30, 2026 (QB-20-04).* [Twelve added](reports/QB-20.md#qb-20-04), three needing their image: 143 of 165, and 10 of the 15 image questions.
+  *December 30, 2026 (QB-20-05).* [Eleven added](reports/QB-20.md#qb-20-05), four needing their image: 154 of 165, and 14 of the 15 image questions. **Next: QB-20-06**, [from here](reports/QB-20.md#for-the-next-session-qb-20-06).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.

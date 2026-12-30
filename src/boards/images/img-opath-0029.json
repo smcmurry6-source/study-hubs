@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0029",
+  "file": "img-opath-0029.webp",
+  "kind": "photo",
+  "label": "Clinical photo, upper front teeth",
+  "alt": "The front teeth seen from the patient's right. A round, smooth, shiny red and pink lump sits on the upper gum between the right canine and lateral incisor and covers part of their necks. The gum nearby has brown pigment.",
+  "shows": "Pyogenic granuloma (lobular capillary hemangioma) of the upper front gum in the first trimester of pregnancy, proven by biopsy (article's Figure 1).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13703115/",
+  "figure": "Figure 1: gingival growth at the first visit",
+  "title": "First-Trimester Pregnancy Tumour of the Anterior Maxillary Gingiva: A Case Report of Lobular Capillary Hemangioma",
+  "author": "Chinnakutti S, Rajaram Mohan K, Saravanan S, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped; resized; converted to WebP.",
+  "credit": "Chinnakutti S et al., CC BY 4.0",
+  "sha256": "bbf739f2126323c8fc9b6dad6857ae41f71ee06fa3cb590d7816249cc955c48b",
+  "width": 1000,
+  "height": 629
+}

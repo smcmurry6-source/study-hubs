@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0026",
+  "file": "img-opath-0026.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (part)",
+  "alt": "Part of a panoramic radiograph of the lower left jaw. The two back molars tip forward. Behind and below their roots, close to the lower border of the jaw, is one small oval dark area with a thin, even white outline.",
+  "shows": "Stafne bone defect, left side of the mandible (article's Figure 1, case 1, a 31-year-old man).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3461625/",
+  "figure": "Figure 1: panoramic radiograph of case 1",
+  "title": "Stafne Bone Defect: Report of Two Cases",
+  "author": "Münevveroğlu AP, Aydın KC",
+  "date": "2012",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped; enlarged; converted to WebP.",
+  "credit": "Münevveroğlu AP, Aydın KC, CC BY 3.0",
+  "sha256": "f0957ce744c713cd3fb19e601340a5e09cc3331ff9624aecc14847d3d8d9e046",
+  "width": 540,
+  "height": 356
+}
