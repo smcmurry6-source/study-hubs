@@ -22,7 +22,7 @@ const CSS = `
 .dp-game .dp-rope [aria-pressed=true] b{color:var(--dark);background:#ffe3a0}
 .dp-game .dp-rope>:focus-visible{outline:none}.dp-game .dp-rope>:focus-visible b{outline:3px solid #fff;outline-offset:2px}
 @media(hover:hover){.dp-game .dp-rope button:hover b{color:var(--dark);background:#ffe3a0}}
-.dp-game .dp-floor{min-height:0;margin-bottom:24px;pointer-events:none}
+.dp-game .dp-stand{min-height:0;margin-bottom:24px;pointer-events:none}
 .dp-game:has(#dp-panel:not([hidden]) .dp-way) #dp-tools{z-index:6;inset:calc(12px + env(safe-area-inset-top)) 66px auto auto}
 .dp-game .dp-deck{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:min(400px,48vh);background:linear-gradient(#241f55,#1b1845);box-shadow:0 -3px 0 #17153a,0 -6px 0 #a9835c,0 -9px 0 #17153a}
 .dp-game .dp-slots{display:flex;gap:9px;padding:12px 15px 0}
@@ -56,7 +56,7 @@ const CSS = `
 @media(min-aspect-ratio:1/1){
   .dp-game .dp-way{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) min(480px,42vw)}.dp-game .dp-way>*{grid-column:1}
   .dp-game .dp-deck{grid-area:1/2/-1/3;height:auto;padding-top:64px;box-shadow:-3px 0 0 #17153a,-6px 0 0 #a9835c,-9px 0 0 #17153a}
-  .dp-game .dp-floor{margin-bottom:9vh}.dp-game .dp-lit1 .dp-deck{animation-name:dp-side}@keyframes dp-side{0%{transform:translateX(104%)}75%{transform:translateX(-6px)}}
+  .dp-game .dp-stand{margin-bottom:9vh}.dp-game .dp-lit1 .dp-deck{animation-name:dp-side}@keyframes dp-side{0%{transform:translateX(104%)}75%{transform:translateX(-6px)}}
   .dp-game .dp-hold1{font-size:16.5px}
 }
 @media(min-aspect-ratio:1/1) and (min-width:1000px){.dp-game .dp-wayh{padding:20px 30px 0;min-height:86px}.dp-game .dp-wayh :is(h1,h2){font-size:62px}.dp-game .dp-hold1,.dp-game .dp-deckf{padding-inline:24px}.dp-game .dp-slots{padding-inline:27px}.dp-game .dp-tiles{grid-template-columns:repeat(auto-fill,minmax(116px,1fr))}}
@@ -92,7 +92,7 @@ function tonight(page, save, t, { pack, W, url, sound, onPlace, onTap, onPair, o
   ...(pack ? pack.slots : [])].filter(Boolean); if (!L.some(s => s.id === open)) open = 'tonight';
   const was = current(), kept = was && was.mode === 'eve' && was.key === t.night && !was.gone, S = kept ? was : stage({ W, url, sound, mode: 'eve', key: t.night }), old = kept && page.el.querySelector('.dp-rope'), from = old ? old.scrollLeft : 0;
   const p = page.sheet(`<div class="dp-way"><header class="dp-wayh"><h1 class="dp-h">Night ${t.night}</h1></header>
-    <div class="dp-rope" role="group" aria-label="Where to?">${t.places.map(p => land(p, p.id === t.at)).join('')}${t.closed.map(shut).join('')}${t.last ? `<div><b>${esc(t.where)}</b><span>The last night</span></div>` : ''}</div><div class="dp-floor"></div>
+    <div class="dp-rope" role="group" aria-label="Where to?">${t.places.map(p => land(p, p.id === t.at)).join('')}${t.closed.map(shut).join('')}${t.last ? `<div><b>${esc(t.where)}</b><span>The last night</span></div>` : ''}</div><div class="dp-stand"></div>
     <div class="dp-deck">${slots(L, open)}<div class="dp-deckf">${go('down', 'Light the lamp and go')}${plain('toPrac', 'Back to the practice')}</div></div></div>`, `Tonight: ${t.where}`);
   const rope = p.querySelector('.dp-rope'), on = p.querySelector(`#dp-at-${t.at}`), dress = q => { const c = pack ? pack.choice() : {}; S.dress(c.kit || 'student', c.helper || null, q); };
   S.mount(p, !kept && !quiet); quiet = false; S.place(t.at); dress(!kept); S.hang([...rope.children].map(el => ({ el, id: el.dataset.at || el.dataset.shut || t.at, lit: !el.dataset.shut, on: el === on || t.last, shut: !!el.dataset.shut })));

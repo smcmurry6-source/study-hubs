@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · Crown Harbor: Sam's playtest
+
+Everything on Sam's two lists: the lamp menu and the night's results as drawn scenes, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+
 ### 2026-12-30 · Oral pathology, fifth batch (QB-20-05)
 
 Eleven new oral pathology questions, 1,844 in all: four that need their image (a Stafne defect, a palate sore after an injection, cancer in lichen planus, a pregnancy gum lump) and seven in words, from a doughy lump under the tongue to weakness that isn't Bell palsy.

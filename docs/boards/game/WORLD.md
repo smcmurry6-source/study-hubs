@@ -30,7 +30,7 @@ All 19 INBDE units have a home. Gumwood comes first; after it, the regions of an
 | 7 | **The Red Line** | A night train through the bloodstream: Heart Central, Liver Junction, Kidney Falls. Upright bass, brushes, a heartbeat | Pharmacology, Medically complex, Physiology, Pathology | 240 |
 | 8 | **The Night Fair** | A carnival on the edge of town that gives out free candy. Calliope, music box, crowd | Pediatrics, Professional practice, Public health | 204 |
 
-Each region has three story nights (upper, middle, boss), five germs, five encounters, its own light, weather, music and one
+Each region has three story nights (upper, middle, boss), six germs (three small, two tough, a boss), five encounters, its own light, weather, music and one
 thing that only happens there:
 
 | Region | Only here |
@@ -48,6 +48,7 @@ thing that only happens there:
 
 Every germ asks your build a question of its own. Moves are drawn from its real habits, so meeting it is a memory aid.
 Small ones can be befriended. "Helps" is what a helper does on your shoulder.
+A region has two tough germs since 2026-12-30 (Sam: "so you dont just get that one over and over"): one ends the first story night, the other the second (`ends` in `data/patients.js`), and on the way down they take turns (`tough()` in `rules/night.js`).
 
 **1. Gumwood**
 
@@ -57,6 +58,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Trep** (T. denticola) | A corkscrew. Wriggles out of your first hit each turn | The first hit on you each fight misses |
 | **Fuso** (F. nucleatum) | The bridge builder. Holds hands with other germs and shares tartar | Your first two instruments each fight cost 1 less in total |
 | Tough: **Old Calculus** | A tartar golem. Grows a layer every turn you don't break one | |
+| Tough: **The Gumboil** | Fills up every turn and bursts on the third, past your Block. A big turn drains it | |
 | **Boss: The Red Complex** | Three on one mossy raft, each with its own mood. When one falls, the other two sulk harder. Order matters | |
 
 **2. Enamel Heights**
@@ -67,6 +69,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Lacto** (Lactobacillus) | A late arrival. Weak at first, stronger each turn | 1 more damage from the fourth turn on |
 | **Gremlin** | Steals tonight's money and tries to leave in three turns | $5 more for each germ |
 | Tough: **White Spot** | A chalky ghost. Hitting does little. Your **Block** heals it back to enamel, as fluoride does | |
+| Tough: **The Deep Groove** | Food packs into it when your turn ends. Block keeps it out, as a sealant does | |
 | **Boss: The Cavity** | A cave that gets deeper: enamel, dentin, nearly the pulp. Each stage hits harder. Set instruments plug it | |
 
 **3. The Canals**
@@ -77,6 +80,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Faecalis** (E. faecalis) | Lies down, waits, gets up once more | Once a night, stay up at 1 health |
 | **Raft** | Four tiny ones in a slimy boat. Hits to all sink it | Damage to every germ does 1 more |
 | Tough: **The Fourth Canal** | Hidden. Play two different families to find it, then it's fragile | |
+| Tough: **The Broken File** | Your first instrument each turn gets stuck in it, and an attack does half | |
 | **Boss: The Old Lodger** | Has lived here for years. Comes back twice, and each time shrugs off the family that beat it | |
 
 **4. Bridgeworks**
@@ -87,6 +91,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Overbite** | One huge bite every other turn. Time your Block | Block 6 on its biggest attack |
 | **Elastic** | Pulls back, then snaps: more hits the longer you leave it | Handpieces hit once more every third turn |
 | Tough: **The Dentures** | A floating, chattering set. Steals your Block and wears it | |
+| Tough: **The High Spot** | Grows taller each turn and hits harder for it. A Handpiece takes it down | |
 | **Boss: Bruxa** | Grinds in her sleep, harder every turn. Wake her gently: Numb and Block calm her faster than hitting | |
 
 **5. Papilla Meadows**
@@ -97,6 +102,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Fever** | A firefly that sleeps until you're low, then wakes up blazing | 2 more damage when you're under half health |
 | **Lacework** | Spins webs: your Set instruments cost 1 more until you cut them | Set instruments Block 3 when they land |
 | Tough: **The Crater** | A sore little volcano that burns everyone. It heals by itself in seven turns, if you can wait | |
+| Tough: **The Big Blister** | A bubble soaks up the first damage. Popped, it's back two turns later | |
 | **Boss: Old Shaggy** | A vast, furry, misunderstood beast. Layers of fur to scrape. All it wanted was a bath | |
 
 **6. Echo Caverns**
@@ -107,6 +113,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Crack** | Splits in two at half health | When a germ falls, 4 damage to another |
 | **Sinus bats** | A swarm. Block each small bite, or sweep them | Once a fight, cancel one small hit |
 | Tough: **The Nerve** | A lightning eel. On the turn it glows, don't touch it | |
+| Tough: **The Dry Socket** | Aches past your Block when your turn ends, unless a Medicine packed it | |
 | **Boss: Old Wisdom** | An enormous third molar lying on its side, ancient and bored. Taken in four pieces. Trades riddles between them | |
 
 **7. The Red Line**
@@ -117,6 +124,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Mix-up** | A pill imp. Turns your Dose against you if you play two medicines in one turn | Dose starts 1 higher |
 | **Highs and Lows** | Swings between huge and tiny attacks. Eat between them | Heal 2 every third turn |
 | Tough: **The Gauge** | Its needle climbs with every big hit you land. Keep it out of the red | |
+| Tough: **The Clot** | Thickens when things stand still: tartar for each energy you don't spend | |
 | **Boss: The Storm** | The body's own alarm, stuck on: a runaway train with four cars. Calm the engine before the eighth turn | |
 
 **8. The Night Fair**
@@ -127,6 +135,7 @@ Small ones can be befriended. "Helps" is what a helper does on your shoulder.
 | **Ticket Taker** | Hides behind one of three curtains and tells you the odds, truthfully | The peddler offers one more thing |
 | **First Tooth** | Small and frightened. Show it an instrument first, then use it, and it calms down | Camps let you do two things |
 | Tough: **Mirror Maze** | Plays your own last turn back at you | |
+| Tough: **The Jawbreaker** | Layer under layer: no hit does more than 12 | |
 | **Boss: The Ringmaster** | Three acts, each borrowing a trick from a boss you have met. Then the mask comes off | |
 
 ## The cast

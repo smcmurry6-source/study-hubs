@@ -1,6 +1,6 @@
 /* Where the lamp's page (tonight.js) and the end of a night (pay.js) happen: the place itself behind everything (the ride's own picture of it, game/trip-<region>.webp), its lanterns on their ropes
    (game/lamps.webp, tools/pocket/bake/lamps.py), and Timmy under them in what's been picked, with whoever comes along. One canvas in big pixels, behind the page's own buttons: a lantern hangs over
-   its button, and he stands on the bottom of .dp-floor, wherever the page puts those. While it's up the practice behind it isn't drawn. In more.js.
+   its button, and he stands on the bottom of .dp-stand, wherever the page puts those. While it's up the practice behind it isn't drawn. In more.js.
 
      eve: it goes dark, a lantern comes down in the middle, it's struck twice and catches, and its light finds the place; it goes up to its own hook, the rest come down round it, and he lands
      end: the same, with the lantern that was won; then he cheers, his bag comes down and opens (onBag: pay.js throws what's in it), or, when he didn't make it, he sleeps
@@ -116,7 +116,7 @@ function stage(o) {
   function stop() { if (dead) return; dead = true; if (ears) ears.abort(); cancelAnimationFrame(raf); W.veil(false); if (up === api) up = null; }
   const api = {
     /* a new page over the same place. first: this is it opening */
-    mount(p, first) { host = p.querySelector('.dp-sheet'); host.prepend(cv); floor = p.querySelector('.dp-floor'); host.style.setProperty('--S', S); size(); if (first && !calm) { T = 0; host.classList.add('dp-lit1'); ears = new AbortController(); for (const k of ['pointerdown', 'keydown']) p.addEventListener(k, over, { capture: true, signal: ears.signal }); } else if (T >= 0) host.classList.add('dp-lit1'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } dirty = 3; },
+    mount(p, first) { host = p.querySelector('.dp-sheet'); host.prepend(cv); floor = p.querySelector('.dp-stand'); host.style.setProperty('--S', S); size(); if (first && !calm) { T = 0; host.classList.add('dp-lit1'); ears = new AbortController(); for (const k of ['pointerdown', 'keydown']) p.addEventListener(k, over, { capture: true, signal: ears.signal }); } else if (T >= 0) host.classList.add('dp-lit1'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } dirty = 3; },
     /* list: [{ el, id: the region, lit, on, shut }] */
     hang(list) { lamps = list.map(l => { const was = lamps.find(q => q.id === l.id && q.key === l.key) || { a: 0, v: 0, low: 0 }; if (l.on && !was.on && was.g) was.v += 1.2; return Object.assign(was, { shut: false }, l, { col: col(l.id) }); }); dirty = 3; },
     rattle(el) { const L = lamps.find(l => l.el === el); if (L) L.v += L.v > 0 ? -5 : 5; dirty = 3; },

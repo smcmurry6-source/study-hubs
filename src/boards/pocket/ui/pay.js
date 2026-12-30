@@ -14,11 +14,11 @@ const CSS = `
 .dp-game .dp-stats span{display:block;font-size:13px;line-height:1.2;color:var(--soft)}.dp-game .dp-stats .dp-coins b{color:var(--amber)}
 .dp-game .dp-stats i{display:block;height:6px;margin:5px 9px 0;background:#3b3673}.dp-game .dp-stats i::before{content:"";display:block;height:100%;width:var(--w);background:var(--k)}
 .dp-game .dp-loot{display:grid;gap:14px;padding:3px}
-.dp-game .dp-got{--k:#ffc861;position:relative;display:grid;grid-template-columns:78px 1fr;gap:0 12px;align-items:center;background:#2a2760;box-shadow:-3px 0 0 var(--k),3px 0 0 var(--k),0 -3px 0 var(--k),0 3px 0 var(--k)}
-.dp-game .dp-got em{grid-column:1/-1;padding:2px 9px 4px;background:var(--k);color:#1d1838;font:400 20px/1 var(--pix)}
-.dp-game .dp-got .dp-pic{position:relative;height:78px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#5b539f,#2a2760 74%)}.dp-game .dp-got .dp-pic img{image-rendering:pixelated}.dp-game .dp-got .dp-pic>img{max-width:70px;max-height:70px}
-.dp-game .dp-got>div:last-child{padding:8px 10px 9px 0}.dp-game .dp-got b{display:block;font:400 25px/1 var(--pix);color:#fff1d6}.dp-game .dp-got span{display:block;margin-top:3px;font-size:14.5px;line-height:1.3;color:#e4dbf5}
-.dp-game .dp-got.dp-it{--k:#ff9d8c}.dp-game .dp-got.dp-room1{--k:#6fe0c2}.dp-game .dp-got.dp-pal1{--k:#a5e07c}.dp-game .dp-got.dp-up{--k:#c5a8ff}
+.dp-game .dp-haul{--k:#ffc861;position:relative;display:grid;grid-template-columns:78px 1fr;gap:0 12px;align-items:center;background:#2a2760;box-shadow:-3px 0 0 var(--k),3px 0 0 var(--k),0 -3px 0 var(--k),0 3px 0 var(--k)}
+.dp-game .dp-haul em{grid-column:1/-1;padding:2px 9px 4px;background:var(--k);color:#1d1838;font:400 20px/1 var(--pix)}
+.dp-game .dp-haul .dp-pic{position:relative;height:78px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#5b539f,#2a2760 74%)}.dp-game .dp-haul .dp-pic img{image-rendering:pixelated}.dp-game .dp-haul .dp-pic>img{max-width:70px;max-height:70px}
+.dp-game .dp-haul>div:last-child{padding:8px 10px 9px 0}.dp-game .dp-haul b{display:block;font:400 25px/1 var(--pix);color:#fff1d6}.dp-game .dp-haul span{display:block;margin-top:3px;font-size:14.5px;line-height:1.3;color:#e4dbf5}
+.dp-game .dp-haul.dp-it{--k:#ff9d8c}.dp-game .dp-haul.dp-room1{--k:#6fe0c2}.dp-game .dp-haul.dp-pal1{--k:#a5e07c}.dp-game .dp-haul.dp-up{--k:#c5a8ff}
 .dp-game .dp-fly{position:absolute;z-index:4;left:0;top:0;width:78px;height:78px;display:grid;place-items:center;pointer-events:none;background:radial-gradient(circle,rgba(255,238,190,.95),rgba(255,206,110,.5) 42%,transparent 70%)}.dp-game .dp-fly img{image-rendering:pixelated;max-width:70px;max-height:70px}
 .dp-game .dp-todo{display:grid;gap:10px}.dp-game .dp-todo>div{padding:9px 12px 10px;background:#2a2760;font-size:15px;line-height:1.3}.dp-game .dp-todo>div>b{float:right;margin-left:10px;font:400 21px/1.1 var(--pix);color:var(--soft)}.dp-game .dp-todo .dp-did>b{color:var(--teal)}
 .dp-game .dp-todo i{clear:both;display:block;height:8px;margin-top:7px;background:#17153a}.dp-game .dp-todo i::before{content:"";display:block;height:100%;width:var(--w);background:var(--amber)}.dp-game .dp-todo .dp-done1{box-shadow:inset 4px 0 0 var(--teal)}.dp-game .dp-todo .dp-done1 i::before{background:var(--teal)}
@@ -31,7 +31,7 @@ const CSS = `
 @media(max-height:500px){.dp-game .dp-stats{padding-top:4px}.dp-game .dp-stats b{font-size:25px}.dp-game .dp-stats i{display:none}.dp-game .dp-over .dp-wayh p{margin-top:3px;font-size:13px}}
 `;
 /* one thing brought home: what sort of thing, which one, and what it's for. art: a picture, or a piece of the page */
-const got = (sort, cls, art, name, text) => `<div class="dp-got ${cls}"><em>${esc(sort)}</em><div class="dp-pic ${/^<i>/.test(art) ? 'dp-him' : ''}">${art}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div></div>`;
+const got = (sort, cls, art, name, text) => `<div class="dp-haul ${cls}"><em>${esc(sort)}</em><div class="dp-pic ${/^<i>/.test(art) ? 'dp-him' : ''}">${art}</div><div><b>${esc(name)}</b><span>${esc(text)}</span></div></div>`;
 /* how a job stands. was: how far it had got before tonight */
 function todo(j, was) {
   const did = j.n - was, [k, of] = j.done ? [1, 1] : j.of > 1 ? [j.n, j.of] : j.best || [0, 1];
@@ -56,12 +56,12 @@ function pay(page, sound, { W, url, e, n, missed, to, at, still, onDone, onKeep 
   const S = stage({ W, url, sound, mode: 'end', key: n, won: e.won, onBag: from => { shown = true; if (!p.isConnected) return; fly(from); count(); } });
   const p = page.sheet(`<div class="dp-way dp-over"><header class="dp-wayh"><h2>${!e.won ? 'Timmy needs a nap' : clear ? `${esc(at.where)} is clear!` : at.better || 'The gums feel better'}</h2>
       <p>${!e.won ? 'You keep everything your answers earned. Timmy can try again tomorrow night.' : clear ? `${at.clear} That’s the whole story here, so you never have to come back.` : e.story ? `${esc(at.where)}: ${e.story} of 3 story nights done.` : 'Another night done.'}</p></header>
-    <div class="dp-rope" aria-hidden="true">${nights}</div><div class="dp-floor"></div>
+    <div class="dp-rope" aria-hidden="true">${nights}</div><div class="dp-stand"></div>
     <div class="dp-deck"><div class="dp-stats"><div><b>${n.right}<small>/${n.asked}</small></b><span>right</span><i style="--w:${n.asked ? n.right / n.asked * 100 : 0}%;--k:#6fe0c2"></i></div><div><b>${Math.max(0, n.hp)}<small>/${n.max}</small></b><span>health left</span><i style="--w:${Math.max(0, n.hp) / n.max * 100}%;--k:#ff8f8a"></i></div><div class="dp-coins"><b id="dp-sum" aria-label="$${e.pay.total}">$${still ? e.pay.total : 0}</b><span>earned</span></div></div>
       ${slots(L, L[0].id)}<div class="dp-deckf">${go('on', esc(to))}</div></div></div>`, e.won ? 'Pocket cleared' : 'The end of the night').querySelector('.dp-way');
   S.mount(p.closest('#dp-panel'), true); S.place(n.region); S.dress(n.kit || 'student', n.helper ? n.helper.id : null, true);
   S.hang([...p.querySelectorAll('.dp-rope>*')].map((el, i) => ({ el, key: i, id: n.region, lit: e.story ? i < e.story : true, on: e.story ? i === e.story - 1 : true })));
-  const cards = [...p.querySelectorAll('.dp-got')]; if (!shown) cards.forEach(c => { c.style.visibility = 'hidden'; }); if (!e.won && !still) setTimeout(() => { if (p.isConnected) count(); }, 2100);
+  const cards = [...p.querySelectorAll('.dp-haul')]; if (!shown) cards.forEach(c => { c.style.visibility = 'hidden'; }); if (!e.won && !still) setTimeout(() => { if (p.isConnected) count(); }, 2100);
   page.$('on').onclick = onDone; wireSlots(p, L, () => sound.play('pick')); each(p, 'keep', id => { onKeep(id); p.querySelectorAll('[data-keep]').forEach(b => b.setAttribute('aria-pressed', b.dataset.keep === id)); });
   /* out of the bag, up, and down onto its card. from: where the bag is, or nothing when it was all skipped */
   function fly(from) {
