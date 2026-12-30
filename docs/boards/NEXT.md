@@ -9,11 +9,12 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 1,731 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md)). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 1,745 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) in). The original launch checklist still applies.
 
-**Next is QB-07, the pilot.** Follow [the order](bank/BUILD.md#the-order). [QB-06](bank/reports/QB-06.md) saved the images for it, and `node tools/boards/image-inventory.mjs`
-lists them with what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
+**Next is QB-19-02, a radiology batch,** [from here](bank/reports/QB-07.md#for-the-next-session-qb-19-02). Follow [the order](bank/BUILD.md#the-order). [The pilot](bank/reports/QB-07.md) changed how an image question is
+written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
+lists the saved images and what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
 [QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Sam settled its two open calls ([what changed](bank/reports/near-repeats.md)). The [topic map](bank/TOPICS.md#using-it) is built:
 `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and every published question has to be on it. The size limit is 2.2 MB, enough for 2,500 ([QB-02](bank/reports/QB-02.md)). Run `node tools/boards/bank-report.mjs`
 for current counts, `node tools/boards/guess-rate.mjs` for how often guessing works and `node tools/boards/bank-size.mjs --notes-pct 10` for the space left. Keep the size guard.

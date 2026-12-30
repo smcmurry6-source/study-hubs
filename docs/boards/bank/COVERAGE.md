@@ -24,7 +24,7 @@ For the subjects, give each **standalone** one row by its home unit, and count e
 row only. For the exam's targets, count **all** questions once by their primary clinical content (`cc`) and foundation
 knowledge (`fk`) tags. A patient box alone does not make a question part of a case.
 
-"Passed" is the 1,731 questions published after 17 [near-repeats](reports/near-repeats.md) came out (December 30, 2026). No drafts are left. The 752
+"Passed" is the count before new writing began (`node tools/boards/bank-report.mjs` gives today's): the 1,731 questions published after 17 [near-repeats](reports/near-repeats.md) came out (December 30, 2026). No drafts are left. The 752
 to add didn't change, so the goal reads 2,483 instead of 2,500: close enough to "about 2,500".
 
 | Subject | Units | Bootcamp | Scaled to 2,500 | Passed | Goal | To add |
