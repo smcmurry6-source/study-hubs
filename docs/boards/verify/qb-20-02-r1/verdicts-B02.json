@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The statements that clear saliva makes a stone unlikely and that an infected gland gives cloudy saliva are reasonable, but none of the cited facts covers them. A stone that doesn't block the duct can also leave the saliva clear.",
+    "suggestion": "Cite the bank's sialolithiasis and sialadenitis records, and say 'less likely' instead of 'unlikely'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'No pain is not reassuring either' is a double negative that is easy to misread.",
+    "suggestion": "Change to 'The lack of pain does not make it safe.'"
+   }
+  ]
+ }
+]
