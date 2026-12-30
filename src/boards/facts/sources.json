@@ -10504,6 +10504,177 @@
     "kind": "xml",
     "date": "2017"
   },
+  "cdc-hcv-testing-2023": {
+    "title": "Updated Operational Guidance for Implementing CDC's Recommendations on Testing for Hepatitis C Virus Infection",
+    "org": "CDC (MMWR)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10360608/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10360608&rettype=xml",
+    "kind": "xml",
+    "date": "2023-07",
+    "citation": "MMWR Morb Mortal Wkly Rep 2023;72(28):766-768"
+  },
+  "cdc-hcv-screening-2020": {
+    "title": "CDC Recommendations for Hepatitis C Screening Among Adults, United States, 2020",
+    "org": "CDC (MMWR)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7147910/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7147910&rettype=xml",
+    "kind": "xml",
+    "date": "2020-04",
+    "citation": "MMWR Recomm Rep 2020;69(2):1-17"
+  },
+  "cdc-hbv-screening-2023": {
+    "title": "Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023",
+    "org": "CDC (MMWR)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9997714/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9997714&rettype=xml",
+    "kind": "xml",
+    "date": "2023-03",
+    "citation": "MMWR Recomm Rep 2023;72(1):1-25"
+  },
+  "medlineplus-nf1": {
+    "title": "Neurofibromatosis type 1",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/neurofibromatosis-type-1/",
+    "kind": "html",
+    "date": "2020-07-01"
+  },
+  "nci-pdq-pheo": {
+    "title": "Pheochromocytoma and Paraganglioma Treatment (PDQ), Health Professional Version",
+    "org": "National Cancer Institute",
+    "url": "https://www.cancer.gov/types/pheochromocytoma/hp/pheochromocytoma-treatment-pdq",
+    "kind": "html"
+  },
+  "dm-tranexamic-tablets": {
+    "title": "Tranexamic acid tablets, prescribing information (Dr. Reddy's)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e5a52dad-e328-48f2-9182-4df46f5572ef",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/e5a52dad-e328-48f2-9182-4df46f5572ef.xml",
+    "kind": "spl",
+    "date": "2026-12-18"
+  },
+  "medlineplus-fvl": {
+    "title": "Factor V Leiden thrombophilia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/factor-v-leiden-thrombophilia/",
+    "kind": "html",
+    "date": "2023-08-10"
+  },
+  "dm-keytruda": {
+    "title": "Keytruda (pembrolizumab) injection",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9333c79b-d487-4538-a9f0-71b91a02b287.xml",
+    "kind": "spl",
+    "date": "2026-10-16"
+  },
+  "merck-vwd": {
+    "title": "Von Willebrand Disease",
+    "org": "Merck Manual Professional Version",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/thrombocytopenia-and-platelet-dysfunction/von-willebrand-disease",
+    "kind": "html",
+    "date": "2026-06"
+  },
+  "merck-excess-bleeding": {
+    "title": "Excessive Bleeding",
+    "org": "Merck Manual Professional Version",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/hemostasis/excessive-bleeding",
+    "kind": "html",
+    "date": "2025-09"
+  },
+  "merck-vitamin-k": {
+    "title": "Vitamin K Deficiency",
+    "org": "Merck Manual Professional Version",
+    "url": "https://www.merckmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-k-deficiency",
+    "kind": "html"
+  },
+  "sba-latex-2020": {
+    "title": "Latex allergy guidelines for people with spina bifida",
+    "org": "Spina Bifida Association",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7838984/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7838984&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "ngsp-factors": {
+    "title": "Factors that Interfere with HbA1c Test Results",
+    "org": "NGSP",
+    "url": "https://ngsp.org/factors.asp",
+    "kind": "html",
+    "date": "2026-12-02"
+  },
+  "ods-vitamin-k": {
+    "title": "Vitamin K: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+    "kind": "html"
+  },
+  "medlineplus-creatinine": {
+    "title": "Creatinine Test",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/lab-tests/creatinine-test/",
+    "kind": "html"
+  },
+  "niddk-kidneys-safe": {
+    "title": "Keeping Kidneys Safe: Know How Medicines Affect the Kidneys",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/keeping-kidneys-safe",
+    "kind": "html",
+    "date": "2018-06"
+  },
+  "fda-dtc-tests": {
+    "title": "Direct-to-Consumer Tests",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/direct-consumer-tests",
+    "kind": "html"
+  },
+  "dtc-false-positive-2018": {
+    "title": "False-positive results released by direct-to-consumer genetic tests highlight the importance of clinical confirmation testing for appropriate patient care",
+    "org": "Genetics in Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301953/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6301953&rettype=xml",
+    "kind": "xml",
+    "date": "2018",
+    "citation": "Tandy-Connor S, et al. Genet Med 2018;20(12):1515-1521"
+  },
+  "uspstf-folic-2023": {
+    "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: Preventive Medication",
+    "org": "US Preventive Services Task Force",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication",
+    "kind": "html",
+    "date": "2023-08-01"
+  },
+  "ods-folate": {
+    "title": "Folate: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+    "kind": "html"
+  },
+  "mhaus-anesthetics": {
+    "title": "Safe and Unsafe Anesthetics",
+    "org": "Malignant Hyperthermia Association of the United States",
+    "url": "https://www.mhaus.org/healthcare-professionals/be-prepared/safe-and-unsafe-anesthetics/",
+    "kind": "html"
+  },
+  "medlineplus-mh": {
+    "title": "Malignant hyperthermia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/malignant-hyperthermia/",
+    "kind": "html"
+  },
+  "niddk-adrenal-sx": {
+    "title": "Symptoms & Causes of Adrenal Insufficiency & Addison's Disease",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/symptoms-causes",
+    "kind": "html",
+    "date": "2018-09"
+  },
+  "niddk-adrenal-tx": {
+    "title": "Treatment for Adrenal Insufficiency & Addison's Disease",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/treatment",
+    "kind": "html",
+    "date": "2018-09"
+  },
   "dm-eliquis": {
     "title": "Eliquis (apixaban)",
     "org": "FDA label (DailyMed)",

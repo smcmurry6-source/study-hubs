@@ -1,0 +1,186 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option D says the tube 'has already closed'. In an affected pregnancy it did not close, so read literally the answer could sound like a promise that this baby is fine. The point is that the closing time has passed.",
+          "suggestion": "Optional: 'No, because the time when the neural tube closes has passed'. Or add to the explanation that her later start does not mean the baby is affected, and that routine prenatal screening checks for it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0163",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says lisinopril 'has no hold on how much creatinine reaches the blood'. That is true of production, but ACE inhibitors can raise blood creatinine a little by lowering filtration, and a student could take away that the drug never affects the level.",
+          "suggestion": "Reword: 'Lisinopril does not do this. If anything, it can raise creatinine slightly by lowering the pressure in the kidney's filters.' (Needs a cited fact.)"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation warns against ibuprofen only because of the weak kidneys. She also takes an ACE inhibitor for high blood pressure, which adds to the kidney risk of an NSAID.",
+          "suggestion": "Optional: add 'and more so with lisinopril' if a cited fact supports it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never says whether he has had a clot himself. Why D ('The gene alone is no reason to hold up his extractions') assumes he has not. The key stands either way, but D is easier to argue for while this is missing.",
+          "suggestion": "Add to the history: 'Has never had a blood clot'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No other illness in the family that he knows of' leaves it unclear whether his sister has had clots or only carries the gene.",
+          "suggestion": "Reword: 'Tested last year because his sister has it; no one in the family has had a clot'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0160",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box lists eleven operations, but the explanation and why B never use them. Repeated latex exposure at surgery is a main reason this group becomes sensitized.",
+          "suggestion": "Optional: add that many operations mean repeated latex contact, if a cited fact supports it."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The IE-2 record covers cardiac conditions only. Nothing cited speaks directly to a shunt that drains to the belly, so why C rests on inference (the inference is correct).",
+          "suggestion": "Optional: cite a source saying that nonvalvular devices such as ventriculoperitoneal shunts do not need dental prophylaxis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A glucose of 58 mg/dL is part of the picture, but the explanation's treatment line lists only hydrocortisone and saline, not correction of the low glucose.",
+          "suggestion": "Optional: 'hydrocortisone goes into a vein at once, with saline, and his low glucose is corrected'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0164",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In option D, 'retest it' has no clear noun: the last thing named is the extraction, and the report itself cannot be retested.",
+          "suggestion": "Change to 'Extract as planned, and have a clinical laboratory check the variant'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not say how the confirmation happens. A general dentist would usually send her to her physician or a genetics service for it.",
+          "suggestion": "Add: 'Her physician can order the clinical test.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0156",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the tumor releases 'epinephrine-like hormones'. It releases epinephrine and norepinephrine themselves (catecholamines, as the cited fact says).",
+          "suggestion": "Change to 'releases epinephrine and norepinephrine in bursts'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The item never says what the attack means for today's dental visit.",
+          "suggestion": "Optional: add that elective treatment, and local anesthetic with epinephrine, should wait until her physician has checked for the tumor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

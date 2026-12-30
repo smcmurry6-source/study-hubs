@@ -93,7 +93,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Sam said Codex may do QB-13 alongside the Claude chain ([one chain per subject](../../docs/boards/bank/BUILD.md#one-chain-per-subject)).
 - 2026-12-30. Claude Code did QB-15-01 in [#816](https://github.com/smcmurry6-source/study-hubs/pull/816) ([report](../../docs/boards/bank/reports/QB-15.md)): twelve endodontics questions, 1,893 in all. Next in that chain is QB-15-02.
 - 2026-12-30. The pharm chain did QB-08-01 in [#815](https://github.com/smcmurry6-source/study-hubs/pull/815) ([report](../../docs/boards/bank/reports/QB-08.md)): thirteen pharmacology questions, 1,881 in all. Next in its row is QB-08-02.
-- 2026-12-30. Claude Code did QB-15-02 in [#820](https://github.com/smcmurry6-source/study-hubs/pull/820) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-02)): twelve endodontics questions, 1,914 in all. Next in that chain is QB-15-03.
+- 2026-12-30. Claude Code (the gpath chain) did QB-10-01 in [#814](https://github.com/smcmurry6-source/study-hubs/pull/814) ([report](../../docs/boards/bank/reports/QB-10.md)): thirteen general pathology questions, 1,915 in all. Next is QB-10-02.
+- 2026-12-30. Claude Code did QB-15-02 in [#820](https://github.com/smcmurry6-source/study-hubs/pull/820) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-02)): twelve endodontics questions, 1,927 in all. Next in that chain is QB-15-03.
 
 ## Outcome
 
