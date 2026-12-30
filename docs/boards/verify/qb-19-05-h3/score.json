@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-rad-0232",
+  "key": "D",
+  "sure": [
+   57,
+   60
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless, never-erupted lower canine in an adult with 'first problem to treat' suggests something blocking its path, and an odontoma removed and sent for examination fits that best, while B needlessly sacrifices a canine the patient wants to keep.",
+   "A painless canine that never erupted by 29, with 'first problem to treat' and a wish to bring it into place, suggests something blocking it that is removed first, which fits an odontoma; removing the canine (B) goes against the patient's wish."
+  ]
+ },
+ {
+  "id": "b-rad-0234",
+  "key": "C",
+  "sure": [
+   47,
+   48
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "The unusually specific 'pieces of dental tissue in its way' reads like a description of a real odontoma finding in a symptom-free 20-year-old with an unerupted molar, and three choices share the panoramic step, which makes A unlikely.",
+   "An unerupted third molar with no symptoms at 20 and the unusually specific 'pieces of dental tissue in its way' suggest an odontoma, though a cyst around the crown is the more common finding and three choices share the same next step."
+  ]
+ }
+]

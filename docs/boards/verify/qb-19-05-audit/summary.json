@@ -1,0 +1,213 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0235",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem ends 'The dentist can't tell whether this is normal', and only choice A supplies someone trained to read the scan. B waits, C repeats the exposure and D sends one slice, so each is visibly careless. A reader who knows nothing about cone beam CT responsibility reaches A by common sense: if you can't read it, send it to someone who can.",
+          "suggestion": "Test the responsibility itself. Drop the 'can't tell' sentence and offer defensible-sounding positions, such as: the dentist only has to read the implant site; a signed waiver from the patient covers the rest; reading only the jaws and noting the rest as 'not reviewed' is enough; the whole volume must be read by the dentist or by a specialist, with a report."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D says 'one slice can't show the size'. A slice does show the size in that plane; what it can't show is the full extent.",
+          "suggestion": "Change to 'one slice can't show how far it extends'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0241",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Choice A states its own reason: the patient 'gags on every sensor but not on the camera', so x-ray bitewings fail and the camera works. The stem asks who should get the camera instead of bitewings, so A answers it with no knowledge of near-infrared imaging. A is also the longest choice and the only one with nothing wrong in the mouth ('no fillings').",
+          "suggestion": "Make tolerance the same for everyone: put in the stem that none of the four can tolerate a bitewing sensor today, then ask for which one the camera can best answer the question. Choice A becomes 'A 19-year-old with no fillings, due for a routine check for decay between the teeth'. The student must then know that the camera doesn't show bone or the pulp and that thick fillings block the light."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation covers only the easier decay in the study. The study's other half, teeth with no decay at all, also makes the 5% false-alarm rate look better than it will be in practice (RXQ-44's second quote). That supports the key but goes unmentioned.",
+          "suggestion": "Optional: add 'Perfectly sound teeth also set off fewer false alarms than the stained or worn teeth seen at recall.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0239",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem runs the whole test and reports both halves of the swap, then adds that both rooms share one laptop and monitor. That rules out D and B in plain words and leaves the x-ray unit in room 1. It is an everyday swap-the-parts puzzle: a reader with no radiology knowledge gets A. Only choice C touches the material (don't raise the exposure to hide a fault).",
+          "suggestion": "Stop at the finding: this month's test image shows four steps instead of six at the same settings, on one unit. Ask what to do next, with choices such as raising the exposure time until six steps show, making this month's image the new baseline, watching for another month, and finding and correcting the cause before using the unit on patients. Or ask which swap would separate a sensor fault from an x-ray unit fault."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The image cuts off most of the canine, so its root, tilt and full follicle can't be seen. The explanation goes straight to surgery and braces without saying more imaging is needed first. R10 in this batch teaches the opposite habit (see the whole area before anyone plans surgery).",
+          "suggestion": "Add a sentence: 'This image cuts off most of the canine, so take a view that shows all of it before the surgery.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem defines voxels as 'the smallest blocks of the image' and names one tooth and one hard-to-find canal, so D looks best on both counts with no visible drawback. B is still a real temptation for a student thinking only of dose.",
+          "suggestion": "Optional: remove the definition's hint ('smallest'), or mention in the stem that smaller voxels can raise the dose, so the student has to weigh detail against exposure."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the small field with 0.3 mm voxels 'exposes the least' but never says why: on many scanners smaller voxels need more exposure.",
+          "suggestion": "Add 'On many scanners, finer voxels need more exposure, which is worth it only when the question needs the detail.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0236",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The choices say the beam is 'turned forward or back' while the cue says 'turn the beam sideways'. A student may not see these as the same horizontal change, and 'forward or back' can be read as moving the tube nearer or farther.",
+          "suggestion": "Use one phrase throughout, such as 'with the beam aimed more from the front or more from the back', and add '(horizontal angle)' in the explanation and cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation, why line A and the cue call 6 feet 'the usual minimum' and say 'Never closer than 6 feet', but the cited fact quotes one state's rule and says to check the local rule.",
+          "suggestion": "Add 'check your state's rule' once in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Choices A, C and D all end in 'take a panoramic image', so the 'what next' half separates only B. The question really tests the finding alone. B ('nothing in its way') and D ('pieces ... in its way') are also a direct opposite pair, which points toward one of them.",
+          "suggestion": "Give A or C its own next step (for A, 'open it and send the lining to a pathologist'; for C, 'plan to remove the tooth from this image'), and reword B as 'A third molar that is still coming in normally'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "At 300 px wide the small pieces are faint, low-contrast circles at the left edge, and the large piece merges with the back of the second molar, so on a phone it can pass for one misshapen crown (choice C). The dark line that separates them shows once the picture is enlarged.",
+          "suggestion": "Make sure the image can be enlarged on a phone, or crop it closer to the third molar and the pieces, keeping the second molar in view."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
