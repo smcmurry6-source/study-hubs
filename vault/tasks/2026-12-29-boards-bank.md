@@ -40,7 +40,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-13-03 onward. Add 36 more prof standalones, at least 32 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
-- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [13 of 97](../../docs/boards/bank/reports/QB-08.md).)
+- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [27 of 97](../../docs/boards/bank/reports/QB-08.md).)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
@@ -95,7 +95,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. The pharm chain did QB-08-01 in [#815](https://github.com/smcmurry6-source/study-hubs/pull/815) ([report](../../docs/boards/bank/reports/QB-08.md)): thirteen pharmacology questions, 1,881 in all. Next in its row is QB-08-02.
 - 2026-12-30. Claude Code (the gpath chain) did QB-10-01 in [#814](https://github.com/smcmurry6-source/study-hubs/pull/814) ([report](../../docs/boards/bank/reports/QB-10.md)): thirteen general pathology questions, 1,915 in all. Next is QB-10-02.
 - 2026-12-30. Claude Code did QB-15-02 in [#820](https://github.com/smcmurry6-source/study-hubs/pull/820) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-02)): twelve endodontics questions, 1,927 in all. Next in that chain is QB-15-03.
-- 2026-12-30. Claude Code (the gpath chain) did QB-10-02 in [#821](https://github.com/smcmurry6-source/study-hubs/pull/821) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-02)): thirteen general pathology questions, 1,940 in all. Next is QB-10-03.
+- 2026-12-30. The pharm chain did QB-08-02 in [#819](https://github.com/smcmurry6-source/study-hubs/pull/819) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-02)): fourteen pharmacology questions, two repeats out, 1,939 in all. Next in its row is QB-08-03.
+- 2026-12-30. Claude Code (the gpath chain) did QB-10-02 in [#821](https://github.com/smcmurry6-source/study-hubs/pull/821) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-02)): thirteen general pathology questions, 1,952 in all. Next is QB-10-03.
 
 ## Outcome
 

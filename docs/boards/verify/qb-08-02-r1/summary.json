@@ -1,0 +1,557 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0172",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation restates the label's one-hour wait but never says why it exists (the film lowers oral pH, so brushing softened enamel too soon can wear it).",
+          "suggestion": "Add one short clause on the reason, if a cited fact supports it."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OPI-11 (dental pain in a patient on buprenorphine) supports neither the key nor any why line; at most it touches 'He should continue treatment'.",
+          "suggestion": "Cite OPI-12 alone."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "OPI-11 (pain control while on buprenorphine) supports nothing in the key, the explanation or any why line.",
+          "suggestion": "Drop OPI-11 and keep OPI-12."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line C argues from logic (patients don't choose to prescribe) although the stem asks which step has the strongest evidence.",
+          "suggestion": "Add that the review does not rate a patient leaflet as a proven way to change dentists' prescribing, if the source supports it; otherwise leave as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0201",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The only evidence that this product is authorized is the shop's claim, and many e-cigarettes sold in shops are not authorized, yet every option accepts it as fact. The key is unaffected because all four options do so.",
+          "suggestion": "Add to Findings or History: 'Her brand is on FDA's list of authorized e-cigarettes.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Options A and B say 'cleared for sale'. FDA uses 'cleared' for 510(k) devices; the term for tobacco products is 'authorized', and this item tests exactly that vocabulary.",
+          "suggestion": "Change 'It's cleared for sale' to 'It's authorized for sale' in A and B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0203",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D says only 'another day', while the ADA figure the item teaches is at least 24 hours; the link appears only in the explanation.",
+          "suggestion": "Optional: 'Rebook him for at least 24 hours from now, and go over consent again then', keeping lengths balanced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0146",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the smallest option and every distractor is an overdose, so no option catches a student who underdoses.",
+          "suggestion": "Replace 1,650 mg with 550 mg (25 mg/kg) and update why line B."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes under IE-5 confirm drug choices only; the 50 mg/kg figure that decides the key has no verbatim quote (the fact's own note says so). The dose is correct per AHA 2021.",
+          "suggestion": "Add a quotable source for the pediatric dose when one is available."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes printed for IE-5 name only the drugs for penicillin allergy. None shows amoxicillin 50 mg/kg, the number the key depends on (the record says so itself). The dose is correct.",
+          "suggestion": "Add a checkable quote for amoxicillin 50 mg/kg in children."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0202",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "In C, 'unless he relapses' does not fit a patient who is still using several times a day, and its why line is circular ('Holding it back until a relapse exposes him to that relapse').",
+          "suggestion": "Reword C to 'with medicine held back unless that fails' and the why line to 'He needs medicine now. Waiting for counseling to fail leaves him at risk of overdose.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0184",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which first injectable glucagon dose should be administered to her' is awkward.",
+          "suggestion": "Use 'What initial dose of injectable glucagon should she receive while waiting for EMS?'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue uses '>=20 kg' and '<20 kg' symbols.",
+          "suggestion": "Write '20 kg or more: 1 mg; under 20 kg: 0.5 mg'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the smallest option and no distractor is an underdose.",
+          "suggestion": "Optional: replace 2 mg with 0.25 mg and update why line C."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 20-kg cutoff is stated as universal, but it is this kit's label; other glucagon products use other cutoffs (25 kg, or age and 45 kg). At 18 kg the answer is 0.5 mg under all of them, so the key holds.",
+          "suggestion": "Say 'on the glucagon emergency kit label' in the explanation and cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "She wears an insulin pump that is still delivering insulin, and the explanation never mentions it.",
+          "suggestion": "Add a short line: suspend or disconnect the pump if someone present knows how."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The memory cue uses '>=20 kg', and the stem ('Which first injectable glucagon dose should be administered to her') is awkward.",
+          "suggestion": "Use '20 kg or more', and ask 'What first dose of injectable glucagon should she get while waiting for EMS?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0204",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'It works on any opioid, prescribed or not' is broad: some opioids (for example buprenorphine or potent fentanyl analogs) may need repeat doses.",
+          "suggestion": "Say 'It works on prescribed opioids as well as street opioids; a second dose may be needed after 2-3 minutes.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 'call 911 right away' half of the key rests on the EM-3 claim, but neither printed EM-3 quote contains it.",
+          "suggestion": "Add the Quick Start Guide's quote on calling 911 to EM-3."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C repeat the same first sentence and differ only in when to call 911, which hints that the key is one of the two, and the more cautious one wins by test sense.",
+          "suggestion": "Acceptable as it is; to weaken the cue, reword the first sentence of one of them."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed EM-3 quotes cover waiting and repeat doses, not the instruction to call 911, which is what separates A from C.",
+          "suggestion": "Add the Narcan Quick Start Guide's call-911 quote to EM-3."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says lisinopril raises her risk of kidney injury from ibuprofen. That is correct, but none of the cited facts (BIA-16, CKD-3, GER-2) covers the ACE inhibitor plus NSAID interaction.",
+          "suggestion": "Cite the fact record on NSAIDs with ACE inhibitors, or drop lisinopril from that sentence."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says lisinopril raises her risk of kidney injury with ibuprofen. That is true, but no printed fact covers ACE inhibitors with NSAIDs.",
+          "suggestion": "Cite a record for the NSAID and ACE inhibitor interaction, or name only age and kidney disease."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D brings in 'a 3-day course', but neither the box nor the stem says how long the trial or her treatment lasts.",
+          "suggestion": "Add the trial's length to the box, or drop '3-day' from D."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The trial's details sit under Current Findings, though they aren't findings about her, and 'She is old' is blunt.",
+          "suggestion": "Move the trial into the stem or label it 'Article:', and write 'She is 78'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The key says 'the maker only has to notify it of the claim'. The maker must also hold evidence that the claim is truthful and not misleading; 'The maker is responsible for both' only hints at this.",
+          "suggestion": "In the D why line, add: 'The maker must have its own support for the claim, but FDA doesn't check it before sale.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0207",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Her pharmacy has no mail-back envelopes' leaves open an envelope from another pharmacy or by mail. FDA's condition for flushing is that no take-back option is readily available.",
+          "suggestion": "Reword to 'No mail-back envelopes available to her'."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue says 'Leftover opioid: take-back first. None nearby? Flush it.' That is too broad. Flushing depends on FDA's flush list, not on the drug being an opioid, and codeine and tramadol, which dentists also prescribe, are not on that list as I know it; without take-back they go in the trash. The cue also disagrees with the explanation, which correctly turns on the flush list.",
+          "suggestion": "Change the cue to: 'Leftover hydrocodone or oxycodone: take-back first. None available? It's on FDA's flush list, so flush it. Medicines not on the list go in the trash with coffee grounds.' Confirm the codeine and tramadol status on FDA's list if either is named."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Lithium carbonate 450 mg is an extended-release strength in the US; the box doesn't say so.",
+          "suggestion": "Write 'lithium carbonate extended-release 450 mg twice a day'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The RX-2 quote printed supports only the NSAID regimens, not acetaminophen 1,000 mg alone; the limit of 4 doses (4,000 mg) a day is in no cited fact.",
+          "suggestion": "Add the guideline's quote for full-dose acetaminophen when NSAIDs are contraindicated and a fact for the 4,000 mg daily maximum."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only option without an NSAID, so it stands out as the odd one. A student still has to know that lithium interacts with NSAIDs.",
+          "suggestion": "Acceptable as it is; one wrong option could be a non-NSAID, such as acetaminophen with an unsuitable dose or a routine opioid."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The C why line faults 'street drugs' because it can miss a misused prescription, but the key ('meth, cocaine or anything like them') doesn't name prescription stimulants either.",
+          "suggestion": "Change the key to 'have you used meth, cocaine or any other stimulant, prescribed or not, and when was the last time?', or drop the prescription point from the C why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line faults 'street drugs' for missing a misused prescription, but the keyed question doesn't name prescription stimulants either ('meth, cocaine or anything like them').",
+          "suggestion": "Add 'or ADHD medicine' to B, or drop that half of C's why line and rest on the leading, 'no'-shaped wording."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The A why line says 'the graph shows single doses', but the box never says the graph is of single doses.",
+          "suggestion": "Write 'Dose-response graph for single doses' in the box."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C's why line says 'the graph shows single doses', but the box never says so.",
+          "suggestion": "In the box, write 'Dose-response graph for single doses of ibuprofen'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0210",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key sends a drowsy, unsteady patient to the emergency department without saying how; he shouldn't drive himself.",
+          "suggestion": "Add to the explanation: 'He shouldn't drive: call EMS or have someone take him.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The C why line calls these 'early signs', but an unsteady walk and coarse tremor are past the early stage; DI-8 lists ataxia after the early signs.",
+          "suggestion": "Change to 'Signs like these can go on to severe toxicity, so waiting is unsafe.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Coarse tremor as a sign of toxicity carries the A and D why lines and the memory cue, but DI-8 mentions only the fine tremor of early treatment.",
+          "suggestion": "Add a label or reference quote on coarse tremor in lithium toxicity."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "DI-8 supports stopping lithium and telling the physician, but not same-day emergency care or coarse tremor as a toxic sign. Both are clinically correct.",
+          "suggestion": "Add a source for coarse tremor and urgent evaluation in lithium toxicity."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0213",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out that EAGLES enrolled people with stable illness and that events were more frequent in the psychiatric cohort in every treatment group, which is the reason to watch his mood.",
+          "suggestion": "Add: 'People with a psychiatric disorder had more events in every group, placebo included, so his mood still needs watching.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The key says only 'report any change in mood', while the label, the explanation and C's why line say to stop the drug and call.",
+          "suggestion": "Change C to 'so he can take it, and stop it and call if his mood changes' and lengthen D to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line covers only the outdated handout and doesn't say why bupropion isn't the safer choice.",
+          "suggestion": "Add that in the same trial bupropion was no safer for psychiatric events and helped fewer people quit."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Dating the handout 2012 signals that it is outdated and favors C and D over A and B.",
+          "suggestion": "Acceptable, since spotting an old source is part of the skill; remove the date for a harder item."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0208",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The B why line says ibuprofen interfered with coated aspirin 'even when it came 2 hours later' but omits that the study gave ibuprofen three times a day (2, 7 and 12 hours after aspirin), while this patient takes one dose. It also ignores the option's 30-minute gap, which is too short even for plain aspirin.",
+          "suggestion": "Change to: 'Thirty minutes is too short even for plain aspirin, and coating doesn't help: with ibuprofen three times a day, coated aspirin lost effect even though the first dose came 2 hours later.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line says ibuprofen interfered with coated aspirin 'even when it came 2 hours later', but the cited study gave ibuprofen three times a day (2, 7 and 12 hours after aspirin), not one dose as in this case.",
+          "suggestion": "Add the condition: 'in a study of three ibuprofen doses a day, the first 2 hours after coated aspirin'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The other way round' in the memory cue is British usage.",
+          "suggestion": "Use 'The other way around' or 'The reverse order'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
