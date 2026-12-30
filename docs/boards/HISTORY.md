@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-30 · The topic map (QB-04)
+
+`src/boards/topics.json` lists 1,804 decisions a general dentist makes, with every published question on one and 674 not tested yet.
+`node tools/boards/topic-map.mjs --unit <unit>` prints what to write next. 31 of the planned additions moved out of general
+pathology, mostly to complex patients; the 2,500 total didn't change. No question changed. [Report](bank/reports/QB-04.md).
+
 ### 2026-12-30 · The drafts finished (QB-03)
 
 70 more questions are published, 1,748 in all, and no drafts are left. The 39 that waited for room are in, 31 of the 32 that hadn't

@@ -62,9 +62,9 @@ jobs:
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
-      - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper, the image record, the bank's counts and its size as it grows; no model is called)
+      - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper, the image record, the bank's counts and its size as it grows, the topic map; no model is called)
         if: ${{ !cancelled() }}
-        run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs tools/boards/bank-report.test.mjs tools/boards/bank-size.test.mjs && node tools/ci/boards-images.test.js
+        run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs tools/boards/bank-report.test.mjs tools/boards/bank-size.test.mjs tools/boards/topic-map.test.mjs && node tools/ci/boards-images.test.js
       - name: Public-repo check (no secrets, course material or data files)
         if: ${{ !cancelled() }}
         run: node tools/release/secrets.js
