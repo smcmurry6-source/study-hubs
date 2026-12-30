@@ -1,0 +1,18 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The why line for A says the device 'will find some decay that the exam misses', but the stem never says so. If the device added no new true positives, sensitivity would stay the same and A would hold. The usual assumption (the two tests don't agree perfectly) is left unstated.","suggestion":"Add to the stem that the device and the exam don't always agree, or ask 'what is the expected effect'. In the why line for A write 'The device will usually find some decay that the exam misses'."}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The key asks for two corrections, but the cited facts cover only the cone cut (beam and receptor not lined up). The statement that the sensor sits low rests on the image alone. The image does support it: the biting plane is about 40% of the way down, so the upper bone crest would be at or off the top edge even without the band.","suggestion":"Tell students how to see it in the explanation, for example 'The biting surfaces sit above the middle of the image, so the sensor is low'."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The cited guidance considers CBCT when 2D images don't give enough information. Option A says only that the canine overlaps the lateral root, not that the side is still unknown, and the explanation concedes that two images from different angles can suggest the side. 'Best reason' still makes A the single best answer against B, C and D.","suggestion":"Optional: end the stem with 'Which patient has a question that is most likely to need a scan?', or keep it as it is."},
+ {"check":"citation","severity":"low","detail":"Two points are thinly supported by the printed quotes. The third molar quote is a sentence fragment that never mentions CBCT, and no quote supports 'a scan shows ... any root damage better' (OSC-8 supports localization only).","suggestion":"Extend the third molar quote to the full sentence, and add a source line on root resorption beside impacted canines or drop the root damage claim."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The why line for A says the bone around the third molar crown 'looks close to normal'. On the image the upper back edge of the mass and its dark rim reach almost to the underside of that crown, so a student may see a dark area there and disagree.","suggestion":"Write 'The mass comes close to the third molar, but it is centered on the second molar roots and joins them, not the third molar'."}]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"'Guessing weeks or months is common, because natural background is higher than most people think' is a claim about what people guess, and no cited fact supports it.","suggestion":"Write 'Weeks or months may sound right, but natural background adds up faster than that'."}]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"D is the only option with an open-ended safety clause ('or a problem appears'), which makes it look safer than C, a flat 'none until' choice.","suggestion":"Give C the same clause: 'Take none until the first permanent molars come in or a problem appears'. It stays wrong, because closed primary molar contacts can call for bitewings sooner."}]},
+{"id":"R09","verdict":"pass","issues":[]}
+]

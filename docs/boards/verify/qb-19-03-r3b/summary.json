@@ -1,0 +1,155 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key turns on direction (blank band at the top, so the beam moves up), but the cited facts only say that a cone cut is a beam and receptor that don't line up and that a large one is retaken. The direction is correct geometry, but no cited fact states it.",
+          "suggestion": "Add to the conditions of RXQ-35 or RXQ-15 that the direction is geometry: the unexposed band is on the side the beam missed, so the beam moves toward it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C says a scan is 'kept for planning complex cases' of gum disease. That is reasonable, but the printed quote only says that management of periodontal disease, in general, does not warrant CBCT.",
+          "suggestion": "End the line at 'Probing and 2D images are enough for most gum disease', or cite support for the complex-case exception."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "On the image, the front edge of the dark rim comes very close to the tip of the first molar's back root. At phone size a student could read it as a dark area belonging to that root and pick A. The why line for A explains only the small dark spot lower down.",
+          "suggestion": "Add to A's why line: 'The dark line near its back root is the edge of the rim around the mass.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D has two faults, tilting the unit down and sliding the shield back, but its why line covers only the shield. A student could conclude that the tilt was acceptable.",
+          "suggestion": "Change D's why line to: 'This gives the angle, but it loses protection twice: tilting the unit tips the protected zone, and sliding the shield back shrinks it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D's why line says 'a higher risk would change that', and the explanation and C's why line also say bitewings may be needed if the risk goes up, as a trigger separate from closed contacts. Under ADA guidance, posterior bitewings for a child, including one at higher caries risk, are for proximal surfaces that can't be seen or probed; risk mainly sets how often they are repeated. With every side visible, a higher risk alone does not call for bitewings. This contradicts B's why line ('Bitewings are for surfaces the dentist can't see or probe') and goes beyond RXS-22, whose conditions list only a sign, a symptom or closed contacts. The key itself is correct.",
+          "suggestion": "Explanation: 'Bitewings may be needed once the molars touch and hide the sides, or if a sign or symptom appears.' C: 'If the primary molars close up or a problem appears first, images may be needed sooner.' D: 'No image is needed today. Closed contacts, a sign or a symptom would change that.' If risk is kept, say that it affects how often bitewings are taken once the sides can't be seen."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem states both the state rule and the ADA position, so the only outside knowledge needed is that a bitewing sensor goes inside the mouth and a panoramic one doesn't. It is mostly a reading exercise, which fits the difficulty 1 tag.",
+          "suggestion": "Acceptable as an easy item; keep difficulty at 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

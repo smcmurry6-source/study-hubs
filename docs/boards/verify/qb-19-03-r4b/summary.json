@@ -1,0 +1,124 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says option C is tempting 'since that was the habit for years'. That holds for intraoral images, but many offices were taught to leave the collar off for a panoramic image because it blocks the beam. No cited fact supports a long habit of using one for both.",
+          "suggestion": "Reword: 'A collar for both is the tempting choice, since shielding a child everywhere sounds safest.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B (root canal treatment for an infected pulp) is ruled out by the image alone. The stem gives no pulp test, and the B line doesn't mention that the second molar's crown shows no obvious deep decay or filling. A student could ask whether the pulp was tested.",
+          "suggestion": "Add to the B line that the crown shows no deep decay or filling that would explain an infected pulp. A pulp test result in the stem isn't needed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'No bitewings until you can't' is more absolute than the explanation and the C line, which say a sign or symptom could also call for an image while the contacts are still open.",
+          "suggestion": "Change the cue to: 'Open contacts and nothing wrong: no bitewings yet.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The biting plane sits above the middle of the image, so with the beam moved up the upper bone crest would fall at or near the top edge of the sensor. The keyed action alone may not show it. The explanation and the D line say to seat the sensor higher, but the option doesn't. D is still clearly the best choice.",
+          "suggestion": "Optional: ask 'Which change matters most for the next step?' or leave the item as it is, since the explanation covers the sensor position."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'To cover the whole sensor' in A and D tells the student that the beam missed part of the sensor, which is the finding the image is meant to test.",
+          "suggestion": "Drop the phrase from both: 'Retake it with the beam moved down' and 'Retake it with the beam moved up'. Shorten B to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

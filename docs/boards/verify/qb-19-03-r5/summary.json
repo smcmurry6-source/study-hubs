@@ -1,0 +1,184 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The keyed change is strict only if the device sometimes disagrees with the exam. If the two always agreed, neither number would change. The stem asks how they 'will' perform, and the why line for A states as a fact that the device finds decay the exam misses.",
+          "suggestion": "Ask 'how will the two together most likely perform?', or add that the device sometimes disagrees with the exam."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation first says the band hides 'all of the upper bone', then says the low sensor may leave the upper bone off the image. On the image, judging by the distance from the biting plane to the lower crest, the upper crest would sit at or just past the top edge, so the band may not be the only thing hiding it.",
+          "suggestion": "Say 'No upper bone can be seen: the band covers the top of the image, and the sensor also sits low.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support the retake and the beam direction, but none covers the sensor sitting low and needing to go higher, which is part of the keyed option.",
+          "suggestion": "Add a sentence on receptor placement (equal coverage of both arches) to RXQ-35's conditions, or cite a bitewing placement fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0216",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Two images from different angles can suggest the side' undersells the parallax method. The cited OSC-4 says two periapicals read by the parallax rule can determine a tooth's position.",
+          "suggestion": "Write 'Two images from different angles can often show the side, but a scan shows the exact position and any root damage better.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "No pulp test result is given for the second molar, though a normal response is the usual chairside finding against option D. The halo and the root fusion on the image are enough to reject D, so the key stands.",
+          "suggestion": "Optional: add 'The second molar responds normally to cold.' Leave it out if the item is meant to rest on the image alone."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A says the bone around the third molar's crown looks close to normal, but the dark rim of the mass runs just under that crown, behind the second molar, and a student may point to it.",
+          "suggestion": "Say 'The dark area under its crown is the edge of the mass at the second molar roots.' Also use 'impacted' instead of 'stuck'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Guessing weeks or months is common, because natural background is higher than most people think' is a claim about what people guess, and the cited fact doesn't support it.",
+          "suggestion": "Write 'Weeks or months can sound right if you don't know how high natural background is.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0217",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The sides of the primary molars that face each other' is awkward and could be read as upper and lower teeth facing each other. The open contacts are the deciding fact.",
+          "suggestion": "Write 'there are spaces between the primary molars, so the dentist can see the sides of each tooth'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Caries risk isn't stated. 'Healthy' describes general health, and a student may defend baseline bitewings for a high-risk child.",
+          "suggestion": "Add 'and the child is at low risk of decay' to the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Follow the law, and only as far as it reaches' can be misread as advice to do no more than the law requires, in general.",
+          "suggestion": "Write 'Follow the law where it applies. Where it doesn't, follow current guidance.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

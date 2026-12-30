@@ -145,9 +145,10 @@ unit's `node tools/boards/guess-rate.mjs` row in the report. While it is open, s
 and move answers off the middle of its number scales.
 
 - [ ] **QB-19 · Radiology (+57).** At least 25 that need the image: normal anatomy, landmarks, artifacts, image quality,
-  caries, bone and lesions, then the next imaging decision. The saved images are used up and 12 rows still [need one](reports/QB-19.md#for-the-next-session-qb-19-03). Include laser caries detection (3.3) and quality checks (CC55).
+  caries, bone and lesions, then the next imaging decision. The saved images are used up and 12 rows still [need one](reports/QB-19.md#for-the-next-session-qb-19-04). Include laser caries detection (3.3) and quality checks (CC55).
   *December 30, 2026 (QB-19-01, the pilot).* [Ten added](reports/QB-07.md), all needing their image: 62 of 109 standalones.
-  *December 30, 2026 (QB-19-02).* [Nine added](reports/QB-19.md), four needing their image: 71 of 109, and 14 of the 25 image questions. Two image questions were dropped over doubtful pictures. **Next: QB-19-03**, [from here](reports/QB-19.md#for-the-next-session-qb-19-03).
+  *December 30, 2026 (QB-19-02).* [Nine added](reports/QB-19.md), four needing their image: 71 of 109, and 14 of the 25 image questions. Two image questions were dropped over doubtful pictures.
+  *December 30, 2026 (QB-19-03).* [Ten added](reports/QB-19.md#qb-19-03), two needing their image: 81 of 109, and 16 of the 25 image questions. **Next: QB-19-04**, [from here](reports/QB-19.md#for-the-next-session-qb-19-04).
 - [ ] **QB-20 · Oral pathology (+63).** At least 15 that need the photo or film. Lead with inherited and developmental disease (4.1,
   4.2) and immune disease (5.1), then differentials, surveillance and referral (CC42).
 - [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).

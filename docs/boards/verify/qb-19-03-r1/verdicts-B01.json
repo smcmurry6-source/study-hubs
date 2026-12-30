@@ -21,7 +21,7 @@
         "suggestion": "Add one line to the explanation: 'A cone beam CT measures the site directly and is often used when the canal is close.'"
       },
       {
-        "check": "distractors",
+        "check": "distractor",
         "severity": "low",
         "detail": "A student who subtracts first (15 - 2 = 13, then 13 / 1.2 = 10.8) also lands on B, so the common wrong order of steps isn't caught. The why line for D also leaves out where 13 comes from.",
         "suggestion": "Optional: say in the explanation that the 2 mm is a real distance, so it comes off after dividing. Reword D's why: 'This is 15 minus 2, which treats the enlarged 15 mm as real.'"
@@ -45,7 +45,7 @@
         "suggestion": "Limit that note in RXS-24 to front teeth, and add that back teeth need a sideways lean."
       },
       {
-        "check": "distractors",
+        "check": "distractor",
         "severity": "low",
         "detail": "A carries two errors (tilted, and at arm's length), so it is easier to rule out than B.",
         "suggestion": "Optional: make A 'Tilt the unit down and keep it close to the patient', so it tests only the tilt."
