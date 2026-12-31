@@ -1,0 +1,175 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue ('no NSAID, not even for a few days') is more absolute than the label and the explanation, which allow an exception when the benefit outweighs the risk.",
+    "suggestion": "Soften the cue: 'Recent heart attack: avoid NSAIDs, even for a few days, celecoxib included. Use acetaminophen.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Which answer is accurate?' is an unfocused stem; it does not say who is answering or what about.",
+    "suggestion": "'How should the dentist answer him?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B only says the blood pressure would fall. It never says the interaction in B is backwards: propranolol slows lidocaine's clearance, not the other way round.",
+    "suggestion": "Add: 'The known interaction runs the other way: propranolol can slow lidocaine's clearance.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The management advice in the explanation (stop, recheck, call 911 if it doesn't settle) has no cited fact behind it. With 196/110 and a pounding headache, waiting for it to 'settle' also has no stated limit.",
+    "suggestion": "Cite an emergency fact, or tighten it: call 911 if the pressure stays above 180 systolic on repeat readings or any chest pain, breathing trouble or neurologic sign appears."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'He has anaphylaxis' without saying which findings show it; his blood pressure is not low, so a student may doubt it.",
+    "suggestion": "Add: 'Hives plus wheezing and throat tightness minutes after a likely allergen is anaphylaxis, even with a normal blood pressure.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "EM-9 is the label for injectable diphenhydramine, while the box offers tablets.",
+    "suggestion": "Keep the fact, but note in the why line for D that tablets are slower still, or cite a fact on oral antihistamines in anaphylaxis."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation rules the drug out but leaves her at 7 out of 10 on acetaminophen with NSAIDs unsafe, and gives no next step. Hydrocodone and oxycodone are also CYP3A substrates, so a student could move to an unsafe default.",
+    "suggestion": "Add one sentence: the surgeon needs another plan, and clarithromycin also raises hydrocodone and oxycodone levels, so check any opioid for the same interaction (with a cited fact)."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The RX-14 quote for the moderate-inhibitor rule ('dosage with moderate CYP3A inhibitors') is cut so short that it does not itself show the dose is lowered, which the why line for B relies on.",
+    "suggestion": "Extend the quote to include the word that says the dosage is reduced."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue and the why lines for B and C can be read as 'only these patients get naloxone'. The CDC says to offer it when prescribing opioids, particularly to these groups, and says no dose threshold removes the risk.",
+    "suggestion": "Reword the cue: 'Naloxone matters most with sleep apnea, a past overdose, ...' and add to the why line for C: 'It can still be offered; the risk is simply not raised.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Whatever the dose or length of the prescription' is not stated in OPI-4 or OPI-28; the CDC list just gives sleep-disordered breathing with no dose attached.",
+    "suggestion": "Say 'and sets no minimum dose for it'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'(3 days)' after the chief complaint can mean three days of pain or three days of ibuprofen.",
+    "suggestion": "Write '(pain for 3 days)'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The key says 'both of these medicines' without naming them, while C and D name theirs.",
+    "suggestion": "'Sudden kidney failure, because he is short of fluid and takes lisinopril with hydrochlorothiazide.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for C and D say 3% mepivacaine has no vasoconstrictor and wears off sooner, but no printed fact gives its duration or formulation.",
+    "suggestion": "Cite a local anesthetic duration fact."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The epinephrine concentration is missing from A and B, though the guideline names 1:200,000.",
+    "suggestion": "'0.5% bupivacaine with epinephrine 1:200,000'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The label's reason to test is ancestry, but the box says only that she 'grew up in Thailand', which is where she lived, not her ancestry. The explanation ('it is common in Thailand'), the why line for B ('her part of Asia') and the memory cue ('Asian ancestry') all rely on a fact the box never gives, and the item teaches residence as the trigger.",
+    "suggestion": "State it in the history: 'Thai ancestry' (for example 'Parents and grandparents from Thailand'), and change the explanation to 'common in people of Thai ancestry'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue 'Positive: choose another drug' is firmer than the label and the explanation ('usually needs another drug').",
+    "suggestion": "'Positive: usually choose another drug.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Factor V Leiden has no link to carbamazepine or to anything in the box, so A is easy to drop.",
+    "suggestion": "Consider a closer distractor, such as HLA-B*57:01 for abacavir hypersensitivity."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C is right for this man, but nothing tells students the pair is not contraindicated on the label (OPI-27's condition) or what to do if first-line drugs fail.",
+    "suggestion": "Add: 'The pair isn't banned. If an opioid is needed later, use the lowest dose and watch his breathing.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The plan keeps ibuprofen for a 72-year-old, but the box is silent on kidney disease and ulcers, so a careful student may question the ibuprofen.",
+    "suggestion": "Add 'No kidney disease or ulcer' to the history."
+   }
+  ]
+ }
+]

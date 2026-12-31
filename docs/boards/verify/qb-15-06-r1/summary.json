@@ -1,0 +1,359 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0268",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A ends 'leave the root in the bone to be replaced' without saying by what. With an implant named in the stem, a student could read it as the root being replaced by the implant.",
+          "suggestion": "Reword A: 'Take off the crown, and leave the root in place to turn into bone'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D covers only the early implant. It does not say that pulling a fused tooth risks losing bone (EN-181), which is the point that answers the question asked.",
+          "suggestion": "Add: 'Pulling a fused tooth also risks losing bone.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0274",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The key's action, referral to an orofacial pain specialist, is clinically sound, but no cited record states it. EN-186 supports the likely diagnosis and not retreating the tooth; EN-49 says not to key a referral rule as sourced from it.",
+          "suggestion": "Cite a record that supports specialist referral for suspected persistent dentoalveolar (nerve) pain, or note that the referral step is clinical judgment."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The first sentence of the explanation, 'Constant burning and pain from a light touch point to nerve pain', misreads easily: 'touch point' looks like a noun.",
+          "suggestion": "Write 'Constant burning, with pain when the gum is lightly touched, suggests nerve pain.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0270",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and cue tie a blocked light to a crack 'that reaches dentin', then the explanation says the dark side does not show how deep the crack runs. A student may see a contradiction.",
+          "suggestion": "Say that the dark side makes a crack into dentin likely, but does not prove it or show how far it extends."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The arithmetic is right (18 / 0.8 = 22.5). The cited proportion method (RXI-24) is for panoramic magnification with a metal ball, so it supports correcting a foreshortened periapical image only by analogy.",
+          "suggestion": "Cite a record for estimating tooth length from a known file length on a periapical image, if one is available."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0272",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C, the key, is the longest option and the only one with a balanced 'but' clause.",
+          "suggestion": "Shorten C: 'Put it back. It will probably fuse to the bone and be lost over years, but it helps keep bone.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The only outcome quote under EN-167 is about ultrasonic activation (two pooled studies). The claim that laser trials in patients showed no gain rests on the record's summary and the general 'any adjunctive therapy' conclusion.",
+          "suggestion": "Add a quote from the review that reports the laser trial results and their certainty."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says 'bleach rinsing' and never gives the generic name used on the exam.",
+          "suggestion": "Write 'sodium hypochlorite (bleach) rinsing' at first use."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0271",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The treatment works by cleaning them out, not by starving them' is a little too absolute. EN-185 says treatment removes or greatly reduces the microbes and then seals the canal, and the seal does help by cutting off what remains.",
+          "suggestion": "Write 'the treatment works mainly by cleaning them out; the seal helps keep the rest from causing trouble'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0269",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0273",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation reasons from 'An adult who has inhaled an object', but the stem gives no age. The key holds at any age.",
+          "suggestion": "Give an age in the stem, such as 'a 40-year-old'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Sending the patient to a medical facility with an escort, which EN-179 calls mandatory, appears only in the explanation. Option A could be read as taking the images in the dental office.",
+          "suggestion": "Add to the stem or to A that the patient is sent to a medical facility today; keep the options parallel."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Most lost files are swallowed' is true in general, but EN-179 does not state it.",
+          "suggestion": "Cite a record for it or write 'because swallowing seems more likely'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem rules out the mouth, floor and suction trap, but not the instrument tray or the patient's bib and clothing. EN-179's condition is that the item must be found or accounted for first, and it names the tray.",
+          "suggestion": "Change to 'The file is not in the mouth or suction trap, or on the tray, bib or floor.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The options form a two-by-two grid, and C shares 'inhaled or swallowed' with D and 'today' with B. A test-wise student can favor the option that covers both places without waiting. The lengths and wording are otherwise balanced, and A, B and D are each a real mistake.",
+          "suggestion": "Acceptable as is. To weaken the cue, change A or D to a different error, such as a chest radiograph alone today."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Most lost files are swallowed' is correct general knowledge, but EN-179 does not state it. EN-179 also says 'appropriate radiographs' without naming chest and abdominal views.",
+          "suggestion": "Add a fact giving the swallowed-versus-inhaled proportion and the chest and abdominal views."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0267",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says 'another treatment reaches the same goal without removing them', and the why line for A says the root canals 'are not needed to reach the goal'. The stem sets the goal as straight-looking teeth for a wedding in 8 weeks, and aligners take about 8 months, so aligners miss that goal. A student can fairly object that the root canals are needed to meet the deadline; the rationale never addresses this.",
+          "suggestion": "Face the deadline directly: 'Aligners can straighten these teeth and keep the pulps healthy, though not by the wedding. A deadline does not make root canals on six healthy pulps necessary.' Change the why line for A to match."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In option A, 'without removing them' can refer to the teeth, the nearest noun, instead of the pulps.",
+          "suggestion": "Reword A: 'The pulps are healthy, and aligners could straighten the teeth and keep the pulps'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for D says teeth with disease at the root tip do worse than healthy ones. EN-111 compares larger with smaller lesions, not healthy pulps with diseased ones.",
+          "suggestion": "Cite a record comparing outcomes with and without a preoperative lesion."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0276",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says office A's teeth are 'imaged again with CBCT' but never says when. The why line for D rejects it because 'the new images are of the teeth at the same point', a fact the student was not given. If the CBCT is taken later, real healing (toward A) or real relapse (toward D) could also move the rate, so the reasoning that isolates the test is not fully supported by the stem. C is still the best answer.",
+          "suggestion": "Fix the timing in the stem: 'If office A's same teeth were also imaged with CBCT on the same day, what would most likely happen to its rate?' The why line for D then holds as written."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem already pairs CBCT with the lower rate (80% against 91%), which points toward 'fall' before the student applies any knowledge. The split between C and D on the reason still leaves something to answer.",
+          "suggestion": "Optional: leave out office B's result, or keep it and accept the hint because comparing the two offices is the teaching point."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem defines healed strictly (no dark area at all), but the 91% and 80% in EN-187 are 'favorable' outcomes, and the same record says the gap depends on the criteria (17 points strict, 7 points loose). The explanation says these teeth 'passed' without noting that the study's pass mark may differ from the stem's.",
+          "suggestion": "Write 'had a favorable result' instead of 'passed', and add that the gap is wider when any dark area counts as a failure."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A does not directly answer the claim that CBCT shows new bone 'sooner'; it says CBCT shows both missing and regrown bone, then cites the lower pass rate.",
+          "suggestion": "Say it directly: 'CBCT does not make healing look faster. It shows remaining dark areas that a periapical hides, so fewer teeth pass.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'None of the six treated after 10 days or more did' is accurate for complete recovery, but it is easily read as no recovery at all. EN-180 says four of the six recovered partly and two not at all.",
+          "suggestion": "Write: 'of the six treated after 10 days or more, four recovered only partly and two not at all.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only referral and the only same-day action; A, B and C each carry a built-in delay ('6 weeks', 'this week', '1 week'), so a test-wise student can pick the urgent option.",
+          "suggestion": "Make one distractor immediate, for example B: 'Reopen the tooth today, and draw the sealer back out'. It is still wrong for the reason its why line gives."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The lead-in 'What should the dentist do?' has no 'best' or 'next'. A steroid may be given alongside a referral, so the question should ask for the single best step.",
+          "suggestion": "Use 'What is the BEST next step?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-180 supports the key and the timing in A and C, but not the claim in the why line for B that sealer in the canal cannot be drawn back through the root and that instruments could add injury. The claim is clinically sound.",
+          "suggestion": "Add a supporting fact record for B, or leave it as accepted clinical reasoning."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says none of the six patients treated after 10 days or more recovered completely. That is accurate, but it leaves out that four of the six recovered partly, so a student may read late referral as pointless.",
+          "suggestion": "Add the partial results: 'of the six treated after 10 days or more, four recovered partly and two not at all.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says 'results were worse after days of delay'. The cited series compares treatment within 48 hours with treatment at 10 days to three months, and says nothing about a delay of a few days.",
+          "suggestion": "Change to 'results were worse when treatment came 10 days or more later'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (a steroid leaves the sealer in place) and C (sealer in the canal cannot be drawn back through the root) are clinically sound for sealer, but EN-180 does not address steroids or retrieval through the tooth.",
+          "suggestion": "Cite a fact on managing extruded material in the mandibular canal, or keep the lines as clinical reasoning and soften C to 'cannot be reliably drawn back'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

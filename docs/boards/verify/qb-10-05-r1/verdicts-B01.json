@@ -1,0 +1,45 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"Weak chewing plus a nasal voice is bulbar weakness, which carries a higher risk of swallowing and breathing trouble. 'Refer her to a physician soon' is vague about how fast.","suggestion":"Say 'Call her physician today or tomorrow', then keep the emergency line about swallowing or breathing."},
+  {"check":"rationale","severity":"low","detail":"The explanation says the eyes are usually first to show it, but this patient began with her jaw and voice. A student may ask why the eyes were spared.","suggestion":"Add: 'Hers began in the jaw and voice, so ask about her eyes.'"}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"Option C is the only choice that explains itself ('D-dimer, for clots that break down too fast'), so it is not parallel with A, B and D and stands out as the longest.","suggestion":"Shorten it to 'D-dimer level' and leave the gloss to its why line."},
+  {"check":"giveaway","severity":"low","detail":"Option B is the only choice that names 'factor VIII', the product printed in the box, which gives a small word-match cue.","suggestion":"Use 'Inhibitor (antibody) test', or name factor VIII in another choice as well."},
+  {"check":"citation","severity":"low","detail":"None of the printed facts supports the why lines for A (von Willebrand factor carries factor VIII), C or D. The statements are correct.","suggestion":"Attach a fact on von Willebrand factor and on platelet-type bleeding if the bank has one."}
+ ]},
+ {"id":"R03","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"The item is about confidentiality, but the brother's upcoming surgery appears as a chart fact ('also a patient here. His wisdom teeth come out in two weeks') and nothing says the sister knows. The explanation tells the dentist to 'Explain why he needs to know before surgery', which would share the brother's appointment and treatment with her. As written, following the key can breach his privacy while protecting hers.","suggestion":"Make her the source and move it to History: 'She says her brother, also a patient here, has his wisdom teeth out in two weeks under general anesthesia'."},
+  {"check":"rationale","severity":"low","detail":"The explanation covers refusal but not follow-up if she agrees and then forgets. It also leaves out the cited condition that a relative is treated as susceptible until testing says otherwise (GGD-4).","suggestion":"Add: 'Agree on a day and check that she has told him. Once he knows, his anesthesia team avoids the trigger drugs until he is tested.'"},
+  {"check":"distractor","severity":"low","detail":"Option C includes an open lie ('say it is a routine change'), so it can be ruled out without knowing the content.","suggestion":"Use 'Change his plan to local anesthesia without telling either of them why'."}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The weaker grip is a key sign of cord pressure, but the explanation never uses it. The why line for C mentions only tingling, although a pinched wrist nerve can also weaken grip, so C's best argument goes unanswered.","suggestion":"Add to the explanation: 'Her weaker grip may be another sign.' In C: 'It can weaken the grip, but it does not send shocks down the back.'"},
+  {"check":"ambiguity","severity":"low","detail":"The keyed option gives no urgency; only the explanation says to call today. A reader could take A as an open-ended delay.","suggestion":"Reword A: 'Put it off, and have a physician examine her and image her neck promptly'. Check that it does not become the longest choice."},
+  {"check":"rationale","severity":"low","detail":"GIM-19 notes that this shock has other causes (neck wear, multiple sclerosis). The explanation does not mention them.","suggestion":"Add a short clause: 'Other neck and nerve diseases can cause it too, and all need a physician.'"}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"Nothing in the box points to hearing (no response to sound, no hearing aid status). The key rests only on how common hearing loss is, about half of patients. It is still the best of the four.","suggestion":"Add a neutral finding such as 'Looks up when touched on the arm, not when called'."},
+  {"check":"style","severity":"low","detail":"'Which part of his syndrome' does not fit options A and D, which the rationale says are usually not part of it.","suggestion":"Use 'What most likely explains his silence?'"}
+ ]},
+ {"id":"R06","verdict":"fix","issues":[
+  {"check":"rationale","severity":"medium","detail":"'Numbness without a crisis needs imaging, because a tumor can cause it too' implies that numbness during a crisis, as in this patient, needs no check for other causes. The cited review recommends careful evaluation for infection, tumor, metastasis and stroke in numb chin with sickle cell disease, with no such limit. The line also clashes with the why line for C, which says her physician should keep infection in mind. A normal panoramic image one day after onset does not rule out early bone infection.","suggestion":"Replace it with: 'Her physician should still check for infection, tumor and stroke, and may order imaging. This matters most if the numbness comes without a crisis or does not clear.'"},
+  {"check":"giveaway","severity":"low","detail":"The stem asks about numbness, and A is the only choice that mentions a nerve.","suggestion":"Consider 'Blocked small blood vessels in the jaw' for A."}
+ ]},
+ {"id":"R07","verdict":"fix","issues":[
+  {"check":"current","severity":"medium","detail":"The stem has the office screen for diabetes with a waived fingerstick A1C. The American Diabetes Association's Standards of Care limit point-of-care A1C for screening and diagnosis to FDA-approved devices in laboratories certified for moderate complexity or higher; waived A1C devices are generally labeled for monitoring known diabetes. Using a waived test outside its labeled use can also take it out of the waived category, which weakens the key and gives D an argument. (From reviewer knowledge; the printed facts do not cover it.)","suggestion":"Change the use: 'wants to check A1C by fingerstick in patients who already have diabetes'. Check that GBC-19's source covers testing for treatment as well as diagnosis or screening. If screening stays, say the device is cleared for it and add that a high result means referral, not a diagnosis."},
+  {"check":"giveaway","severity":"low","detail":"'CLIA-waived' in the stem matches 'certificate of waiver' in the key. Option C also repeats 'waived', which softens the cue.","suggestion":"Acceptable. Naming a second real certificate in A, such as 'A certificate of accreditation', would weaken the match."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The stem asks which one product he should be asked about, while the explanation and GHE-19 say to go through every product with him.","suggestion":"Ask only the factual point: 'Which of these products do Witnesses differ on accepting?'"},
+  {"check":"citation","severity":"low","detail":"The printed quotes do not support 'made from animal skin, often from pigs' or 'made from plant fiber'. Both are correct.","suggestion":"Attach a product-label fact for the gelatin sponge and oxidized cellulose, or trim the detail."}
+ ]},
+ {"id":"R09","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"A and C differ only in whether bands are added, and 'Neutrophils 54%' could be read as already including them. Listing bands separately makes the usual reading clear, but the label could be tighter.","suggestion":"Write 'Mature (segmented) neutrophils 54%, bands 4%'."},
+  {"check":"ambiguity","severity":"low","detail":"The count has no date. CH-2 calls for blood work within 24 hours before surgery, and nine days after chemotherapy the count may still be falling.","suggestion":"Add 'drawn this morning' to the findings, and a line in the explanation that the count is often lowest one to two weeks after a dose."}
+ ]},
+ {"id":"R10","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"The mother says the front teeth are loose, but the findings do not record mobility.","suggestion":"Add 'Lower incisors slightly loose' to the findings."},
+  {"check":"citation","severity":"low","detail":"No printed fact supports the short roots in D or the low decay rate in the memory cue. Both are widely reported in Down syndrome.","suggestion":"Attach a fact for each, or drop 'few cavities' from the cue."}
+ ]}
+]

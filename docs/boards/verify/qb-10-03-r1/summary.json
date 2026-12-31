@@ -1,0 +1,484 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0183",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says the trait 'does not cause crises'. Fact GGD-11's own condition says rare problems can follow dehydration, high altitude or hard exercise, so the flat statement is slightly too absolute.",
+          "suggestion": "Why C: 'The reading is right, but the trait rarely causes problems, and a filling is not a trigger, so there is nothing for a physician to clear.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Hemoglobin A keeps his red cells from sickling' is absolute. The cited record says A holds back sickling and that rare problems occur with dehydration, altitude or hard exercise.",
+          "suggestion": "Say 'Hemoglobin A holds back sickling, so most people with the trait have no symptoms.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says no parent or child has signs of a dominant condition, but the box gives only the mother's lips and palate. The father was not examined, and lip pits, the sign that matters for Van der Woude syndrome, are not mentioned.",
+          "suggestion": "Add 'No lip pits in either parent' to the findings, or have the why line rest on the genetics clinic finding no syndrome."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0185",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why D say electrophoresis can show the change in thalassemia trait, but nothing tells the student that it is usually normal in adults with alpha thalassemia trait (a condition printed in GBC-9). A student could conclude that a normal result rules the trait out.",
+          "suggestion": "Add to the explanation: 'A normal result does not rule out the alpha type, which needs a gene test.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The task is choosing the next test (CC10, select diagnostic tools) as much as interpreting results (CC7). FK2 (physics and chemistry) as the primary tag is a loose fit for an inherited hemoglobin disorder; FK4 fits better.",
+          "suggestion": "Consider CC10 and FK4 as primary, with FK2 secondary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0181",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A (gland less active), C (pill not absorbed) and D (dose too low) all describe the same state: too little thyroid hormone. They stand or fall together, and A and C are each just a reason the dose would be too low. Since only one option can be right, B is the odd one out and can be picked by test logic, without knowing which way TSH moves.",
+          "suggestion": "Keep B and D as the opposing pair, and replace A and C with options that do not mean 'too little hormone', for example 'Her dose is right: TSH should be near zero on treatment' and 'Her pituitary gland is failing' (why: rare, and too much levothyroxine is far more common in someone on the pill). Rewrite those two why lines to match."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "END-7 (sympathomimetics, ketamine and adrenal insufficiency with levothyroxine) supports nothing in the key, the explanation or the why lines.",
+          "suggestion": "Drop END-7, or use it by adding a dental point about epinephrine."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK2 (physics and chemistry) is a loose primary tag for hormone feedback, which is systems-level function (FK1).",
+          "suggestion": "Consider FK1 as primary, with FK2 or FK8 secondary."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all describe the same state: too little thyroid hormone. Only B says too much. If 'low TSH' meant low hormone, three options would be defensible, so a test-wise student gets B with no knowledge of pituitary feedback.",
+          "suggestion": "Keep B and C as the opposing pair and replace A or D (ideally both) with options that do not mean 'too little hormone', for example 'Her dose is right: a low TSH is the goal of treatment' or 'Nothing yet: TSH cannot be used once she takes levothyroxine'. Rewrite the why lines to match."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "END-7 (sympathomimetics, ketamine, adrenal insufficiency) supports nothing in the key, explanation or why lines.",
+          "suggestion": "Drop END-7, or add a line on what an excessive dose means for the crown visit and cite it there."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0180",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The virus's RNA is usually in the blood 10 to 33 days after exposure' can be read as a window that closes at day 33. The source says the test can usually identify HIV as soon as 10 to 33 days after exposure.",
+          "suggestion": "Write: 'an RNA test can usually find the virus starting 10 to 33 days after exposure.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Most vein-blood laboratory HIV screens in the US are now antigen/antibody tests, which can also detect early infection. Option A says 'antibody test', so it is wrong as written, but a student may read it as the standard laboratory screen, and the item never mentions the difference.",
+          "suggestion": "Make A 'HIV antibody-only test on blood from a vein', and add to why A: 'A laboratory antigen/antibody test is different: it can also find early infection.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The virus's RNA is usually in the blood 10 to 33 days after exposure' can be read as a window that closes at day 33. The source means the RNA test can first detect HIV at about 10 to 33 days. It also follows that a negative RNA test done very early does not rule HIV out.",
+          "suggestion": "Write 'An RNA test can usually find the virus starting 10 to 33 days after exposure', and add that an early negative needs a repeat test."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue says 'Order RNA', but the explanation does not tell a general dentist what to do, which is a same-day referral to a physician or clinic that can test and treat.",
+          "suggestion": "Add one sentence: 'Send him to a physician or HIV clinic today for the test.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'A scarred, failing liver can have a nearly normal ALT' is the step that makes D credible, and it is correct, but none of the cited facts states it.",
+          "suggestion": "Add that claim with a source to GBC-10 or cite a cirrhosis fact. GFL-8 (edema) is not used by the item and can go."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK2 (physics and chemistry) alone is a loose fit; the item tests organ function and pathology.",
+          "suggestion": "Add FK6 or FK1."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'A scarred, failing liver can have a nearly normal ALT' carries the item, but none of the cited quotes says it (it is true clinically).",
+          "suggestion": "Add a source quote that ALT can be normal or near normal in cirrhosis."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0184",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the overlap of the repeated parts: 'hospital today' is in A, B and C, and 'Leave her gums alone' is in B and D. A test-wise student can pick B as the option that shares the most with the others.",
+          "suggestion": "Change one of the first three so it does not send her today, for example C: 'Take a small gum biopsy, and refer her when the result is back'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Leukemia with marrow failure is disease-specific pathology (FK6); FK2 (physics and chemistry) is a weak primary tag.",
+          "suggestion": "Make FK6 primary."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the overlap of the other options: it shares 'leave her gums alone' with B and 'hospital today' with C and D. The most-repeated parts add up to the key.",
+          "suggestion": "Change one of C or D to a later referral, for example 'Scale the worst areas gently, and refer her to a hematologist for next week', so each element appears twice."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Bleeding or infection can kill within days' and 'any cut could bleed for hours' are firmer than the cited records, which say AML is typically fatal within weeks or months untreated and that severe bleeding and infection threaten life.",
+          "suggestion": "Write 'severe bleeding or infection can threaten her life at any time' and 'a cut could be hard to stop from bleeding'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0188",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options A (total IgE), B (tryptase) and C (latex IgE) are all allergy or mast-cell tests, and A and C are both IgE tests. The box says that there are no hives or itching and that antihistamines and epinephrine failed, so a student who knows only 'this is not an allergy' rejects all three at once and is left with D. The item never tests whether the student knows that C4 is the screen for hereditary angioedema.",
+          "suggestion": "Replace A with a non-allergy test, best 'Complement C3' (why: C3 is usually normal in hereditary angioedema; the lack of C1 inhibitor uses up C4). Keep tryptase and latex IgE as the allergy distractors."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Nothing says that a normal C4 does not rule hereditary angioedema out, a condition printed in GGD-12. The memory cue 'check C4' could leave students over-trusting a normal result.",
+          "suggestion": "Add to why D: 'A normal C4 does not rule it out, so test C1 inhibitor if the story still fits.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why B's statement about tryptase is correct but not in a cited fact: HYS-3 names histamine, leukotrienes and prostaglandins, not tryptase.",
+          "suggestion": "Add a sourced tryptase claim."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem asks for the best screening test, which is CC10 (select diagnostic tools) rather than CC4.",
+          "suggestion": "Consider CC10."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and D are all allergy or mast-cell tests, and the box rules allergy out (no hives, no response to antihistamines or epinephrine). C is the odd one out, so a student can pick it without knowing what C4 shows.",
+          "suggestion": "Replace A (total IgE) with a non-allergy blood test, such as antinuclear antibody or C-reactive protein, and rewrite its why line."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'He has too little working C1 inhibitor' is stated as a finding, but he has not been tested. The explanation also does not say that a normal C4 does not rule the disease out, which the cited record does.",
+          "suggestion": "Write 'In this disease there is too little working C1 inhibitor', and add 'A normal C4 does not fully rule it out.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for D (tryptase rises when mast cells release their contents) has no support in the cited facts: HYS-3 names histamine, leukotrienes and prostaglandins, not tryptase.",
+          "suggestion": "Add a fact record for tryptase, or cite one that names it."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0182",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says codeine can slow breathing and 'does that by making a patient sleepy'. That mechanism is wrong. Opioids slow breathing by acting directly on the breathing centers in the brainstem and blunting the response to carbon dioxide; sleepiness comes along with it and is a warning sign, not the cause. Why B correctly lists the two as separate effects.",
+          "suggestion": "Write: 'It does that by acting on the brain's breathing center, usually along with sleepiness. She is alert and breathing 16 times a minute, and opioids do not cause drooping lids or a jaw that tires with use.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to call the neurologist today but not what to do about the drug it blames, so a reader could assume that she keeps taking azithromycin meanwhile.",
+          "suggestion": "Add: 'Ask about stopping azithromycin before her next dose' and note that fluoroquinolones are not a safe swap."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "CKD-3 supports only the kidney half of why C. The stomach claim and 'not known for weakening muscles in myasthenia gravis' have no cited support, and neither does why A (little chlorhexidine is absorbed).",
+          "suggestion": "Cite an NSAID stomach-bleeding fact and a chlorhexidine absorption fact, and check ibuprofen against the myasthenia cautionary-drug list already cited in GIM-12."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The question asks for a drug's adverse effect, so FK8 (pharmacology) should lead, with FK5 second.",
+          "suggestion": "Swap to FK8 (+FK5)."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Wrong mechanism: 'It does that by making a patient sleepy.' Codeine's active form, morphine, slows breathing by acting directly on opioid receptors in the brainstem. Sleepiness is a companion effect and warning sign, not the cause. The why line for D has it right ('can cause sleepiness and slow breathing'), so the two disagree.",
+          "suggestion": "Write 'It does that by acting on the brain's breathing center, usually with sleepiness. She is alert, her breathing rate is normal, and opioids do not cause drooping lids or a jaw that tires.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The action advice leaves out the obvious step: the azithromycin should be reviewed and replaced. She also has a penicillin allergy, so the replacement needs thought.",
+          "suggestion": "Add 'Ask the neurologist and prescriber about stopping azithromycin and which antibiotic, if any, should replace it.' Avoid suggesting a fluoroquinolone."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports the why lines for A (stomach harm, no effect in myasthenia gravis) or C (almost no chlorhexidine absorbed). CKD-3 covers only the kidneys.",
+          "suggestion": "Cite an NSAID stomach-bleeding record and a chlorhexidine label record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0192",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The key (D) is right, but the box's numbers do not bear out the explanation. 57 and 66 differ by the 2009 CKD-EPI race factor (57 x 1.159 = 66). For a 63-year-old man that means a creatinine near 1.32 mg/dL, and the 2021 CKD-EPI equation then gives about 61. So the recommended equation puts him above 60 (G2), the same category as the 66. The explanation says the 66 'could hide kidney disease and lead to unsafe drug choices', but in this case the 57 is the value that lands in a different category from the 2021 result. A student who runs the 2021 equation will find that the answer undercuts the teaching point.",
+          "suggestion": "Use numbers where the 2021 result falls below 60 and the race-adjusted one does not: creatinine 1.41 mg/dL, eGFR 53, 'if African American' 61, with the 2021 equation giving about 56. Change 57 and 66 in the chief complaint, the box, options A and B, and the explanation, and state the reworked result (about 56) in the explanation. Or keep 57/66, say the 2021 result is about 61, and drop the 'could hide kidney disease' claim for him."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box never gives the creatinine value or says which equation the lab used, though the key depends on the report using an old race-based equation and on 'the creatinine he already has'. The two race lines imply it, but the item could state it.",
+          "suggestion": "Give the creatinine in mg/dL and label the report, for example 'eGFR (2009 CKD-EPI equation)'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks what should guide the choice of medicines, but the item omits the cited record's own condition that some drug labels still dose by creatinine clearance. A student could take away that the 2021 eGFR is always the dosing number.",
+          "suggestion": "Add one sentence to the explanation: some labels give doses by creatinine clearance, so check the label for the drug."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks 'Which kidney number', but two of the four options answer 'Neither', including the key, so the options do not fit the question.",
+          "suggestion": "Reword the stem: 'What should guide the choice of his medicines?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation implies the 66 hides kidney disease, but his own numbers do not show it. 57 and 66 are the 2009 CKD-EPI pair (factor 1.159) for a 63-year-old man with creatinine about 1.32 mg/dL. The 2021 equation gives about 61, which is also above 60. It falls between the two printed numbers, and the choice of dental drugs would be much the same with all three. A student could wrongly conclude that his true value is under 60.",
+          "suggestion": "Say the 2021 result falls between the two (about 61), so the 66 reads too high and the 57 too low. Or lower the values so the equation changes a decision (recalculate all three from one creatinine)."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives no creatinine value, so a student cannot check option C.",
+          "suggestion": "Add the creatinine that matches the printed eGFRs (about 1.3 mg/dL for 57 and 66)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem asks about choosing medicines, but the explanation leaves out the cited record's condition that some drug labels still set doses by creatinine clearance.",
+          "suggestion": "Add 'Some drug labels still use creatinine clearance, so check the label for the dose.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0191",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B, 'Twenty tests at 5% each do not come to 20%', is confusing. Simple adding gives 100%, so the line rules out a sum nobody would make and does not show the error.",
+          "suggestion": "Use: 'This is just the number of tests written as a percentage. It is not a probability worked out from 5% per test.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation applies the 64% to real patients without saying that real panels are partly linked, so the true chance is somewhat lower. The cited record states this condition.",
+          "suggestion": "Add: 'Real panels are partly linked, so the true figure is somewhat lower.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0190",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B says rheumatoid arthritis usually affects the knuckles and wrists, and the explanation says early treatment protects the joints. Both are true, but neither is in the cited record GIM-13 or its quotes.",
+          "suggestion": "Add a fact record or quote for the joint pattern and for early treatment."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem mentions a sore jaw, but the explanation never says what it means, so the dental link is lost.",
+          "suggestion": "Add one sentence: rheumatoid arthritis can involve the jaw joint, but jaw soreness alone does not separate it from osteoarthritis."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'Under half an hour = wear' treats osteoarthritis as simple wear, and the explanation never uses that word for it.",
+          "suggestion": "Change the cue to 'Under half an hour = osteoarthritis.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

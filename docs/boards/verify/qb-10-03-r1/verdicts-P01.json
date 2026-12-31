@@ -1,0 +1,169 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Hemoglobin A keeps his red cells from sickling' is absolute. The cited record says A holds back sickling and that rare problems occur with dehydration, altitude or hard exercise.",
+    "suggestion": "Say 'Hemoglobin A holds back sickling, so most people with the trait have no symptoms.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, B and D are all allergy or mast-cell tests, and the box rules allergy out (no hives, no response to antihistamines or epinephrine). C is the odd one out, so a student can pick it without knowing what C4 shows.",
+    "suggestion": "Replace A (total IgE) with a non-allergy blood test, such as antinuclear antibody or C-reactive protein, and rewrite its why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'He has too little working C1 inhibitor' is stated as a finding, but he has not been tested. The explanation also does not say that a normal C4 does not rule the disease out, which the cited record does.",
+    "suggestion": "Write 'In this disease there is too little working C1 inhibitor', and add 'A normal C4 does not fully rule it out.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for D (tryptase rises when mast cells release their contents) has no support in the cited facts: HYS-3 names histamine, leukotrienes and prostaglandins, not tryptase.",
+    "suggestion": "Add a fact record for tryptase, or cite one that names it."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, C and D all describe the same state: too little thyroid hormone. Only B says too much. If 'low TSH' meant low hormone, three options would be defensible, so a test-wise student gets B with no knowledge of pituitary feedback.",
+    "suggestion": "Keep B and C as the opposing pair and replace A or D (ideally both) with options that do not mean 'too little hormone', for example 'Her dose is right: a low TSH is the goal of treatment' or 'Nothing yet: TSH cannot be used once she takes levothyroxine'. Rewrite the why lines to match."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "END-7 (sympathomimetics, ketamine, adrenal insufficiency) supports nothing in the key, explanation or why lines.",
+    "suggestion": "Drop END-7, or add a line on what an excessive dose means for the crown visit and cite it there."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'A scarred, failing liver can have a nearly normal ALT' carries the item, but none of the cited quotes says it (it is true clinically).",
+    "suggestion": "Add a source quote that ALT can be normal or near normal in cirrhosis."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the overlap of the other options: it shares 'leave her gums alone' with B and 'hospital today' with C and D. The most-repeated parts add up to the key.",
+    "suggestion": "Change one of C or D to a later referral, for example 'Scale the worst areas gently, and refer her to a hematologist for next week', so each element appears twice."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Bleeding or infection can kill within days' and 'any cut could bleed for hours' are firmer than the cited records, which say AML is typically fatal within weeks or months untreated and that severe bleeding and infection threaten life.",
+    "suggestion": "Write 'severe bleeding or infection can threaten her life at any time' and 'a cut could be hard to stop from bleeding'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The virus's RNA is usually in the blood 10 to 33 days after exposure' can be read as a window that closes at day 33. The source means the RNA test can first detect HIV at about 10 to 33 days. It also follows that a negative RNA test done very early does not rule HIV out.",
+    "suggestion": "Write 'An RNA test can usually find the virus starting 10 to 33 days after exposure', and add that an early negative needs a repeat test."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue says 'Order RNA', but the explanation does not tell a general dentist what to do, which is a same-day referral to a physician or clinic that can test and treat.",
+    "suggestion": "Add one sentence: 'Send him to a physician or HIV clinic today for the test.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D says no parent or child has signs of a dominant condition, but the box gives only the mother's lips and palate. The father was not examined, and lip pits, the sign that matters for Van der Woude syndrome, are not mentioned.",
+    "suggestion": "Add 'No lip pits in either parent' to the findings, or have the why line rest on the genetics clinic finding no syndrome."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation implies the 66 hides kidney disease, but his own numbers do not show it. 57 and 66 are the 2009 CKD-EPI pair (factor 1.159) for a 63-year-old man with creatinine about 1.32 mg/dL. The 2021 equation gives about 61, which is also above 60. It falls between the two printed numbers, and the choice of dental drugs would be much the same with all three. A student could wrongly conclude that his true value is under 60.",
+    "suggestion": "Say the 2021 result falls between the two (about 61), so the 66 reads too high and the 57 too low. Or lower the values so the equation changes a decision (recalculate all three from one creatinine)."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box gives no creatinine value, so a student cannot check option C.",
+    "suggestion": "Add the creatinine that matches the printed eGFRs (about 1.3 mg/dL for 57 and 66)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem asks about choosing medicines, but the explanation leaves out the cited record's condition that some drug labels still set doses by creatinine clearance.",
+    "suggestion": "Add 'Some drug labels still use creatinine clearance, so check the label for the dose.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Wrong mechanism: 'It does that by making a patient sleepy.' Codeine's active form, morphine, slows breathing by acting directly on opioid receptors in the brainstem. Sleepiness is a companion effect and warning sign, not the cause. The why line for D has it right ('can cause sleepiness and slow breathing'), so the two disagree.",
+    "suggestion": "Write 'It does that by acting on the brain's breathing center, usually with sleepiness. She is alert, her breathing rate is normal, and opioids do not cause drooping lids or a jaw that tires.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The action advice leaves out the obvious step: the azithromycin should be reviewed and replaced. She also has a penicillin allergy, so the replacement needs thought.",
+    "suggestion": "Add 'Ask the neurologist and prescriber about stopping azithromycin and which antibiotic, if any, should replace it.' Avoid suggesting a fluoroquinolone."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "No cited fact supports the why lines for A (stomach harm, no effect in myasthenia gravis) or C (almost no chlorhexidine absorbed). CKD-3 covers only the kidneys.",
+    "suggestion": "Cite an NSAID stomach-bleeding record and a chlorhexidine label record."
+   }
+  ]
+ }
+]

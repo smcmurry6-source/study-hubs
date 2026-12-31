@@ -1,0 +1,225 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0260",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0266",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says alanine aminotransferase 'can rise a little'. In rhabdomyolysis the aminotransferases often rise to several times normal, so 'a little' understates it; the ranking (far less than creatine kinase) is still right.",
+          "suggestion": "'It often rises too, since muscle holds some of it, but far less than creatine kinase.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D says his eyes and skin 'would be yellow' if bilirubin were darkening the urine. Dark urine can come before visible jaundice, so this is too absolute.",
+          "suggestion": "'...his eyes and skin would usually be yellow too, and it wouldn't explain the sore thighs.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The secondary tag FK5 (immune system) doesn't fit: this is toxic muscle breakdown, not an immune reaction.",
+          "suggestion": "Use FK6 (pathology) as the secondary tag."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0262",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Buprenorphine can save the patient's life, so it carries on' is awkward, and 'it' isn't a clear instruction not to stop the medicine.",
+          "suggestion": "'Buprenorphine can save the patient's life, so the patient should keep taking it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0258",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0264",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0257",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0263",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0261",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The primary foundation tag is FK1, with FK8 second, but the item turns on a drug interaction and on telling drug toxicities apart.",
+          "suggestion": "Make FK8 primary; FK1 can be secondary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation tells her only to 'call at once' for trouble swallowing or spreading swelling. Those can signal airway risk, and AB-4 sends rapidly spreading swelling or airway risk to urgent care or an emergency department.",
+          "suggestion": "'...tell her to call at once for fever, and to go to an emergency department for fast-spreading swelling or trouble swallowing or breathing.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0259",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0270",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0268",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The secondary tag FK8 (pharmacology) doesn't fit: the item is about device clearance and evidence, with no drug in it.",
+          "suggestion": "Keep FK10 alone."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0269",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0267",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The keyed answer falls out by elimination, with no knowledge of CYP2D6. C and D both say 'every opioid', and the history says the usual dose of morphine worked well, so both are contradicted outright. B (tolerance) is contradicted by 'no relief, even from the first dose' and by 5 years with no opioid prescriptions. A is the only choice that names just the two drugs that failed.",
+          "suggestion": "Keep A and B, and rewrite C and D so they fit morphine working but are wrong on the pharmacology. For example C: 'His liver turns codeine and tramadol into a stronger form too fast, so they wear off early' (fast change gives a stronger effect, not none); D: 'His stomach and bowel absorb too little codeine or tramadol' (both are absorbed well; the missing step is activation in the liver). Then rewrite their why lines."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase is 'plan', but the stem asks what explains the history, not what to do.",
+          "suggestion": "Tag the phase as dx."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

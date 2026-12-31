@@ -2965,7 +2965,7 @@
   {
    "id": "EN-129",
    "topic": "endo-planning",
-   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C- or S-shaped canal, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
+   "claim": "Rate a root canal's difficulty before opening the tooth, and refer when it is beyond the operator. A 2024 expert consensus puts a canal curved more than 30 degrees, a C-shaped canal system, a canal that curves in a C or an S, a canal 30 mm or longer, and canals that cannot be seen on the radiograph in its hardest grade; a 10 to 30 degree curve, a 25 to 30 mm canal and narrowed but visible canals are in the middle grade. One factor that makes treatment extremely difficult is enough to recommend referral.",
    "conditions": "A consensus of Chinese experts; the AAE's own difficulty form (minimal, moderate, high) could not be opened, so do not quote it. The final call depends on the dentist's own skill and experience.",
    "risk": "medium",
    "cites": [
@@ -2973,6 +2973,11 @@
      "src": "endo-difficulty-consensus-2024",
      "loc": "Difficulty table, items 15 and 16",
      "quote": "C/S-shaped curve canal"
+    },
+    {
+     "src": "endo-difficulty-consensus-2024",
+     "loc": "Difficulty table, item 15, hardest column",
+     "quote": "C-shaped canal system"
     },
     {
      "src": "endo-difficulty-consensus-2024",
@@ -3149,6 +3154,1800 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-135",
+   "topic": "endo-planning",
+   "claim": "Skill with one rotary nickel-titanium file system does not carry over by itself to another. In a small 2022 bench study, 15 operators new to a system (students, general dentists and endodontists) each prepared three curved plastic canals. General dentists made no fewer errors than students, and nobody was clearly better by the third canal. The authors advise focused training before the system is first used on a patient.",
+   "conditions": "Bench study in plastic blocks, five operators a group, so do not key an error rate or a number of practice canals that is enough. Key only that a learning period is needed whatever the experience. The paper does not say how much rotary experience the general dentists had.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "Even for endodontists, three blocks do not appear to provide enough of a learning period, as performance did not improve significantly between the first and third trials."
+    },
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "invest in some form of focused training before employing the system for the first time on patients"
+    },
+    {
+     "src": "niti-new-system-experience-2022",
+     "loc": "Discussion",
+     "quote": "Competence in using certain NiTi instrumentation systems does not automatically translate into using others."
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "see": [
+    "ETH-4"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-136",
+   "topic": "endo-access-anatomy",
+   "claim": "A C-shaped canal system is most often found in mandibular second molars, and more often in East Asian groups (up to about 45% in Korean studies). Fused roots or a single wide root on the radiograph is a clue. A thin web joins the canals, and files may not reach all of it, so irrigation, helped by ultrasonics, matters more.",
+   "conditions": "A 2014 narrative review; its sources disagree on how well a plain radiograph shows a C-shape, and two separate-looking roots do not rule one out. Prevalence varies widely between studies: key no percentage. The consensus in EN-129 lists the C-shaped canal system in its hardest grade.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "c-shaped-canal-review-2014",
+     "loc": "Incidence",
+     "quote": "East Asian population groups like Chinese (0.6%-41.27%) and Koreans (31.3%-45.5%) display a high prevalence of this variant."
+    },
+    {
+     "src": "c-shaped-canal-review-2014",
+     "loc": "Preoperative radiographic diagnosis",
+     "quote": "a C-shaped root in a mandibular second molar may present radiographically as a single-fused root"
+    },
+    {
+     "src": "c-shaped-canal-review-2014",
+     "loc": "Management",
+     "quote": "it is doubtful that intracanal instruments can reach and debride the entire portion of the continuum, making irrigation procedures more significant"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-129",
+    "EN-71"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-137",
+   "topic": "endo-planning",
+   "claim": "The ADA guidelines for referring patients say the referring dentist should send the specialist appropriate information. It may include the reason for the referral or diagnosis, medical and dental history that bears on it, images, treatment needed afterward, how urgent it is and what the patient has already been told.",
+   "conditions": "ADA General Guidelines for Referring Dental Patients (2007), printed in the ADA booklet Dental Records (2010). The list is a suggestion (\"could include, but is not limited to\"), not a rule. It does not name pulp tests: that an opened tooth can no longer be tested, so the first results have to come from the referring dentist, is our reasoning from EN-36 and EN-13.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Communication from the Referring Dentist to the Specialist or Consulting Dentist",
+     "quote": "dentist should convey appropriate information to the specialist or consulting dentist"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Communication from the Referring Dentist to the Specialist or Consulting Dentist",
+     "quote": "Reason for the referral/diagnosis"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Communication from the Referring Dentist to the Specialist or Consulting Dentist",
+     "quote": "Contributory dental history"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-138",
+   "topic": "endo-access-anatomy",
+   "claim": "A 2022 expert consensus on revitalization (regenerative endodontics) lists sodium hypochlorite at 1.5% to 3%, 20 mL per canal over 5 minutes, at the first visit, with the needle kept 1 to 2 mm short of the root end.",
+   "conditions": "A consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document itself could not be opened. Dilution arithmetic (strength times volume) is standard and needs no citation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Procedure table, first appointment",
+     "quote": "Irrigation with 1.5~3% NaOCl (20 mL per canal, 5 min)"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-139",
+   "topic": "endo-outcomes",
+   "claim": "A 2022 Cochrane review compared root canal treatment finished in one visit with treatment over two or more visits. Failure on the radiograph after at least a year was no different (risk ratio 0.93, 95% CI 0.81 to 1.07; moderate certainty). Pain within one week was reported more often after a single visit (risk ratio 1.55, 95% CI 1.14 to 2.09; moderate certainty).",
+   "conditions": "Read as the PubMed abstract. The pain result is for pain at any time in the first week; pain up to 72 hours after filling and pain at one week were not different, with lower certainty. Name Cochrane and give the figures when a stem turns on them.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cochrane-endo-visits-2022",
+     "loc": "Main results",
+     "quote": "radiological failure (RR 0.93, 95% CI 0.81 to 1.07"
+    },
+    {
+     "src": "cochrane-endo-visits-2022",
+     "loc": "Main results",
+     "quote": "participants reporting pain within one week in single-visit groups compared to multiple visit groups (RR 1.55, 95% CI 1.14 to 2.09"
+    },
+    {
+     "src": "cochrane-endo-visits-2022",
+     "loc": "Authors' conclusions",
+     "quote": "no evidence to suggest that one treatment regimen (single-visit or multiple-visit RoCT) is more effective than the other"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-140",
+   "topic": "endo-errors",
+   "claim": "Patients want to be told promptly when a file breaks in a canal. In a 2025 interview study of 17 patients who had a broken file, those who were not told in time reacted much more strongly than those told promptly, and many felt deceived.",
+   "conditions": "A small qualitative study in China. It supports telling the patient, not any figure. The duty to be truthful is ETH-7; the outlook is EN-108.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "file-separation-patients-2025",
+     "loc": "Discussion",
+     "quote": "Patients who were not informed on time had a much stronger psychological reaction than those who were informed promptly"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "see": [
+    "ETH-7",
+    "EN-108"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-141",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "Pain is common before root canal treatment and falls quickly after it. In a 2011 pooled review, 81% of patients had pain before treatment, 40% a day later and 11% a week later. Average severity on a 100-point scale fell from 54 to 24 to 5. Extra anesthetic injections were often needed.",
+   "conditions": "Read as the PubMed abstract; the studies varied widely (large standard deviations). Say \"on average\": some patients do hurt more for a day or two. It is about pain after treatment, not pain during it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-pain-review-2011",
+     "loc": "Results",
+     "quote": "81 (28%), 40 (24%), and 11 (14%), respectively"
+    },
+    {
+     "src": "endo-pain-review-2011",
+     "loc": "Conclusions",
+     "quote": "dropped substantially within 1 day of treatment, and continued to drop to minimal levels in 7 days"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-142",
+   "topic": "endo-pulpal-dx",
+   "claim": "Dens evaginatus is a small extra cusp (tubercle), usually on the biting surface of a premolar, with a dentin core that holds a thin extension of the pulp. When it wears or breaks off, bacteria can reach the pulp soon after the tooth erupts, so the pulp can die with no caries. It is seen mainly in people of Asian descent, most often in the mandibular second premolar, and often on both sides.",
+   "conditions": "The 2006 review was read as its abstract. Studies differ on how common it is.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dens-evaginatus-review-2006",
+     "loc": "Abstract",
+     "quote": "Tubercles have an enamel layer covering a dentin core containing a thin extension of pulp."
+    },
+    {
+     "src": "dens-evaginatus-review-2006",
+     "loc": "Abstract",
+     "quote": "susceptible to pulp exposure from wear or fracture because of malocclusion, leading to pulpal complications soon after eruption"
+    },
+    {
+     "src": "dens-evaginatus-endo-2024",
+     "loc": "Introduction",
+     "quote": "with the second mandibular premolar having the highest prevalence"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds",
+    "opath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-143",
+   "topic": "endo-restoration",
+   "claim": "A temporary filling such as Cavit has to be thick enough to seal between root canal visits. In a laboratory study at least 3.5 mm was needed to stop dye leaking past it, and a 2024 review reports a study in which 4 mm sealed well for three weeks.",
+   "conditions": "Both rest on small studies, the first in extracted teeth. The review says a resin temporary (TERM) sealed at 1 to 3 mm in one bench study, so key a thickness only for a Cavit-type filling, and name the type.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cavit-thickness-1978",
+     "loc": "Abstract",
+     "quote": "at least a 3.5 mm. thickness of Cavit should be used in order to prevent leakage"
+    },
+    {
+     "src": "endo-temporaries-review-2024",
+     "loc": "Cavit",
+     "quote": "thickness of 4 mm offered the most effective seal over a three-week temporization period"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-144",
+   "topic": "img-endo-0002",
+   "claim": "This image shows a mandibular right second premolar (tooth 29) with a wide canal, a wide-open root end and a large apical lucency. The tooth had a dens evaginatus and a sinus tract.",
+   "conditions": "This image only. The extra cusp cannot be seen on it. That tooth 28 has no apical lucency was read by eye. The source gives no test results for teeth 28 and 30, so ask about the image before any tests.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endoi-0002-evaginatus-2010",
+     "loc": "Case report",
+     "quote": "presence of blunderbuss canal, and large periapical radiolucency with respect to right mandibular second premolar"
+    },
+    {
+     "src": "endoi-0002-evaginatus-2010",
+     "loc": "Case report",
+     "quote": "revealed sinus opening in relation to the right lower second premolar"
+    }
+   ],
+   "units": [
+    "endo",
+    "rad"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-145",
+   "topic": "endo-access-anatomy",
+   "claim": "A canal that cannot be seen on the radiograph is usually still there. In one study, every root had a canal under the microscope, although seven showed none on the radiograph. The narrowing starts in the crown, and the deeper canal often stays open. Hunting for such a canal can perforate the root or remove so much dentin that the tooth weakens.",
+   "conditions": "A 2024 narrative review; the study it cites is laboratory work, so say \"usually\", never \"always\". Referral before starting rests on EN-129, which puts canals that cannot be seen in the hardest grade.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Introduction",
+     "quote": "while all specimens had canals histologically, seven roots exhibited no visible canal space radiographically"
+    },
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Introduction",
+     "quote": "histological and micro-ct studies suggest the presence of a narrow canal, regardless of its visibility on radiographs"
+    },
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Introduction",
+     "quote": "risking ledging, false canal creation, perforation, and weakening of the tooth"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-129"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-146",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Enterococcus faecalis is common in root-filled teeth whose infection persists (found in 24% to 77%). It can live in dentinal tubules, survive with little food and, with the help of a proton pump, survive calcium hydroxide at pH 11.1, though not at 11.5. A 2006 review names good asepsis, larger preparation near the root tip, and 2% chlorhexidine together with sodium hypochlorite as the most effective ways to fight it.",
+   "conditions": "Both read as abstracts. The review is from 2006 and rests mostly on laboratory work, and other species persist too, so never say it causes every failure. Do not key that calcium hydroxide is useless: it is a standard dressing. Chlorhexidine and hypochlorite must not mix (EN-76).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "stuart-e-faecalis-2006",
+     "loc": "Abstract",
+     "quote": "Use of good aseptic technique, increased apical preparation sizes, and inclusion of 2% chlorhexidine in combination with sodium hypochlorite are currently the most effective methods to combat E. faecalis"
+    },
+    {
+     "src": "stuart-e-faecalis-2006",
+     "loc": "Abstract",
+     "quote": "ability to compete with other microorganisms, invade dentinal tubules, and resist nutritional deprivation"
+    },
+    {
+     "src": "evans-e-faecalis-caoh-2002",
+     "loc": "Abstract",
+     "quote": "a functioning proton pump is critical for survival of E. faecalis at high pH"
+    },
+    {
+     "src": "evans-e-faecalis-caoh-2002",
+     "loc": "Abstract",
+     "quote": "E. faecalis was resistant to calcium hydroxide at a pH of 11.1, but not pH 11.5"
+    },
+    {
+     "src": "evans-e-faecalis-caoh-2002",
+     "loc": "Abstract",
+     "quote": "addition of a proton pump inhibitor resulted in a dramatic reduction of cell viability of E. faecalis in calcium hydroxide"
+    }
+   ],
+   "units": [
+    "endo",
+    "micro"
+   ],
+   "see": [
+    "EN-76",
+    "EN-95"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-147",
+   "topic": "endo-planning",
+   "claim": "When a dens invaginatus stays within the crown and the pulp is healthy, the palatal pit is sealed with resin as prevention, then checked clinically and on radiographs. In a study of 95 teeth given preventive treatment of the infolding, 11% of those followed for six months or longer failed, all of them deeper (type 2) infoldings.",
+   "conditions": "The review calls the risk to the pulp in the mildest type minimal without caries or bacteria getting in, so key early sealing as prevention, not as an emergency. The 2001 study was read as its abstract.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dens-invaginatus-review-2025",
+     "loc": "Type I",
+     "quote": "Preventive measures, such as sealing the palatal pit or groove with resin-based sealants, are generally sufficient"
+    },
+    {
+     "src": "dens-invaginatus-review-2025",
+     "loc": "Type I",
+     "quote": "their anatomical configuration can create niches that retain plaque and promote early decay"
+    },
+    {
+     "src": "dens-invaginatus-preventive-2001",
+     "loc": "Abstract",
+     "quote": "11.3% of the teeth that were followed for 6 months or longer (n = 80) were judged as failures"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-122"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-148",
+   "topic": "endo-outcomes",
+   "claim": "Diabetes makes healing after a root canal less certain. A 2020 umbrella review of four systematic reviews concluded that diabetes is a preoperative prognostic factor for root canal treatment. A 2020 meta-analysis found apical lesions on root-filled teeth more often in people with diabetes (pooled odds ratio 1.42 in observational studies and 6.36 in clinical ones).",
+   "conditions": "Both read as abstracts. Most of the studies are cross-sectional and few are clinical trials, so say \"less likely\" or \"less certain\", never that it will not heal. Neither abstract gives an A1C cutoff: key none. It is no reason to extract.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "diabetes-rct-umbrella-2020",
+     "loc": "Conclusions",
+     "quote": "Diabetes mellitus is associated with the outcome of root canal treatment and can be considered as a preoperative prognostic factor"
+    },
+    {
+     "src": "diabetes-periapical-meta-2020",
+     "loc": "Results",
+     "quote": "The pooled OR for the observational studies and clinical studies were 1.42 and 6.36, respectively"
+    },
+    {
+     "src": "diabetes-periapical-meta-2020",
+     "loc": "Conclusions",
+     "quote": "There are limited prospective clinical trials on this topic"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx"
+   ],
+   "see": [
+    "EN-111",
+    "EN-112"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-149",
+   "topic": "endo-planning",
+   "claim": "A device labeled single-use is meant for one patient and then discarded, not cleaned and sterilized for another. CDC (2003) requires this for single-use devices in dentistry. It adds that burs and endodontic instruments are hard to clean and wear with use, so an office may find it practical to treat them all as single-use.",
+   "conditions": "CDC 2003. For files that are not labeled single-use, CDC only says single use \"might\" be practical, so never key it as required. Name the CDC. FDA treats whoever reprocesses a single-use device as its manufacturer, with data on cleaning, sterilization and performance to submit for many devices; an autoclave cycle alone is not that.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Recommendations, D. Single-Use (Disposable) Devices",
+     "quote": "Use single-use devices for one patient only and dispose of them appropriately"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Single-Use or Disposable Devices",
+     "quote": "is designed to be used on one patient and then discarded, not reprocessed for use on another patient"
+    },
+    {
+     "src": "cdc-dental-ic-2003",
+     "loc": "Single-Use or Disposable Devices",
+     "quote": "might make it practical to consider them as single-use devices"
+    },
+    {
+     "src": "fda-reprocessed-sud-2006",
+     "loc": "Background",
+     "quote": "a manufacturer of a reprocessed SUD was required to obtain premarket approval or premarket clearance for the device"
+    }
+   ],
+   "units": [
+    "endo",
+    "infect",
+    "prof"
+   ],
+   "see": [
+    "IP-1"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-150",
+   "topic": "endo-restoration",
+   "claim": "How much tooth is left decides how badly a root-filled tooth needs its cusps covered. In a 2025 systematic review, teeth missing one to three surfaces did well with bonded direct composites, while those missing four or five surfaces, or without a ferrule, did better with cuspal coverage. Over about 8 to 10 years, survival was generally higher with crowns, most of all after heavy loss.",
+   "conditions": "Five studies, read as an abstract. Short-term results were good for both. So do not call a bonded filling wrong for a tooth missing few surfaces.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ett-remaining-structure-2025",
+     "loc": "Abstract",
+     "quote": "teeth with one to three surfaces lost and preserved axial walls performed well with adhesively bonded direct composites"
+    },
+    {
+     "src": "ett-remaining-structure-2025",
+     "loc": "Abstract",
+     "quote": "teeth with four to five surfaces lost or disrupted ferrule benefited from cuspal coverage"
+    },
+    {
+     "src": "ett-remaining-structure-2025",
+     "loc": "Abstract",
+     "quote": "survival rates were generally higher for crowned teeth, especially when structural loss was extensive"
+    }
+   ],
+   "units": [
+    "endo",
+    "pros",
+    "oper"
+   ],
+   "see": [
+    "EN-115",
+    "EN-116"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-151",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "Leaving an abscessed tooth open to the mouth between visits is not shown to help. In a 1995 study of 601 root canal treatments, flare-ups and other complications were no less common in teeth left open to drain, and more bacteria were found in them. The usual advice is to clean and dress the canals and seal the access.",
+   "conditions": "The study looked back at records and was read as its abstract. It found no difference in flare-ups, so do not key that an open tooth flares up more. A 2018 paper says there is little evidence on the best management, so key only teeth whose drainage has stopped.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "open-drainage-1995",
+     "loc": "Abstract",
+     "quote": "leaving the pulp chamber open for drainage had no effect on the incidence of flare-ups or other complications"
+    },
+    {
+     "src": "open-drainage-1995",
+     "loc": "Abstract",
+     "quote": "The number of bacteria detected with Gram's staining was higher in the teeth which were left open"
+    },
+    {
+     "src": "apical-abscess-survey-2018",
+     "loc": "Background",
+     "quote": "there is a general belief that such a tooth should not be generally left open till next visit"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-59",
+    "EN-60"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-152",
+   "topic": "endo-errors",
+   "claim": "A chemical splash in the eye is flushed with cool tap water right away, lids held open, for at least 15 minutes, and the person then gets medical help without delay. Contact lenses are not taken out first: if the water does not wash them out, the person takes them out after the flushing, and the eye is flushed again. In a reported case of 5.25% sodium hypochlorite splashed in a patient's eyes during a root canal, the eyes were flushed at once and an eye specialist saw the patient promptly.",
+   "conditions": "MedlinePlus is first-aid advice for the public. The 1990 case (read as its abstract) flushed for 10 minutes and preferred a stream of saline from a hung bag; what matters is that flushing starts at once with whatever clean water is at hand. Do not key saline as wrong when it is ready.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-eye-emergencies",
+     "loc": "Chemical in the eye",
+     "quote": "Flush with a gentle stream of cool tap water right away"
+    },
+    {
+     "src": "medlineplus-eye-emergencies",
+     "loc": "Chemical in the eye",
+     "quote": "If the person is wearing contact lenses and the lenses did not flush out from the running water, have the person try to remove the contacts after the flushing"
+    },
+    {
+     "src": "medlineplus-eye-emergencies",
+     "loc": "Chemical in the eye",
+     "quote": "Keep flushing the eye with clean water or saline solution for at least 15 minutes"
+    },
+    {
+     "src": "naocl-eye-1990",
+     "loc": "Abstract",
+     "quote": "Ocular irrigation was performed immediately and continued for 10 min. The patient was promptly taken to an ophthalmologist"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx",
+    "prof"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-153",
+   "topic": "endo-errors",
+   "claim": "Paraformaldehyde in a root canal paste can destroy the tissue it reaches. Reported cases include a paste that leaked from a molar and killed gum and jawbone, with loss of the tooth, and a cement that went past the root tip into the nerve canal and was followed by lasting numbness, infection and dead bone.",
+   "conditions": "Case reports, read as abstracts, so key what the material can do, never how often. The first was a pulp-devitalizing paste, not a filling. The AAE's position statement and an FDA approval status could not be opened, so do not cite either.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "paraform-paste-necrosis-1998",
+     "loc": "Abstract",
+     "quote": "responsible for marked necrosis of the gingiva and the alveolar cortical bone, which resulted in loss of the tooth"
+    },
+    {
+     "src": "paraform-cement-nerve-2016",
+     "loc": "Abstract",
+     "quote": "Granulation tissue and necrotic bone were found associated with the cement"
+    },
+    {
+     "src": "paraform-cement-nerve-2016",
+     "loc": "Abstract",
+     "quote": "overextruded root canal cement had penetrated into the inferior alveolar nerve canal"
+    }
+   ],
+   "units": [
+    "endo",
+    "oms"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-154",
+   "topic": "endo-outcomes",
+   "claim": "A noninferiority trial sets a margin beforehand: the most by which the new treatment may be worse. The new treatment is noninferior only if the whole 95% confidence interval stays on the good side of that margin. With a 10-point margin, 3% worse with an interval from 15% worse to 9% better fails, while an interval from 7% worse to 1% better passes. A treatment can even be significantly worse and still be noninferior, when its whole interval lies between no difference and the margin.",
+   "conditions": "General trial method, from a cancer journal; it applies to any treatment. The source calls the 7% worse to 1% better interval significantly worse, which is a slip: it includes no difference (STA-8). Don't repeat that. A real trial also needs a sensible margin and few patients lost.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "noninferiority-review-2022",
+     "loc": "Introduction",
+     "quote": "a treatment that was 3% worse with a 95% confidence interval of 15% worse to 9% better cannot be said to be noninferior (because it could be as much as 15% worse)"
+    },
+    {
+     "src": "noninferiority-review-2022",
+     "loc": "Introduction",
+     "quote": "if the confidence interval was from 7% worse to 1% better, it would be considered noninferior for this noninferiority margin"
+    },
+    {
+     "src": "noninferiority-review-2022",
+     "loc": "Abstract",
+     "quote": "or even significantly inferior in a conventional analysis"
+    }
+   ],
+   "units": [
+    "endo",
+    "pubh"
+   ],
+   "see": [
+    "STA-7",
+    "STA-8"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-155",
+   "topic": "endo-restoration",
+   "claim": "Root-filled teeth are often lost to things other than a failed root canal. In a 2008 study of 547 extracted root-filled teeth, 61% came out for caries that could not be restored and 12% for endodontic failure. In a 2011 study of 119, periodontal disease led (40%) and unrestorable caries was 5%.",
+   "conditions": "Two clinics with very different patients, read as abstracts. They disagree on the order, so never key the leading cause.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "ett-extraction-reasons-2008",
+     "loc": "Abstract",
+     "quote": "nonrestorable caries (61.4%), endodontic failure (12.1%)"
+    },
+    {
+     "src": "ett-extraction-reasons-2011",
+     "loc": "Abstract",
+     "quote": "The reasons for extraction were periodontal disease (40.3%), endodontic failure (19.3%)"
+    }
+   ],
+   "units": [
+    "endo",
+    "oper"
+   ],
+   "see": [
+    "EN-35"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-156",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Zinc oxide-eugenol sealers are among the oldest and most used root canal sealers. They mix zinc oxide powder with eugenol, and some include barium sulfate, which makes the filling show on the radiograph.",
+   "conditions": "Ingredients vary by brand. Fresh eugenol can irritate tissue too, so do not key it as harmless.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "sealers-review-2025",
+     "loc": "2.1. Zinc Oxide Eugenol-Based Sealers",
+     "quote": "are among the oldest and most extensively used materials in endodontics"
+    },
+    {
+     "src": "sealers-review-2025",
+     "loc": "2.1. Zinc Oxide Eugenol-Based Sealers",
+     "quote": "Standard formulations comprise two primary components: zinc oxide powder and eugenol liquid"
+    },
+    {
+     "src": "sealer-properties-2019",
+     "loc": "Discussion",
+     "quote": "Some radiopacifying agents, from the least to the most radiopaque, are described as follows: zinc oxide, barium sulfate"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "IND-16",
+    "EN-153"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-157",
+   "topic": "endo-planning",
+   "claim": "Triple antibiotic paste, a dressing used in revitalization, is a mix of ciprofloxacin, metronidazole and minocycline, a tetracycline. Double antibiotic paste leaves the minocycline out, and other versions put clindamycin or cefaclor in its place. For a patient allergic to one of the antibiotics, use a different antibiotic or calcium hydroxide. Of the three drugs, minocycline is the one that can darken the crown.",
+   "conditions": "A 2022 consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document could not be opened. Minocycline as a tetracycline rests on LD-1. Do not key one dressing as better than another. The darkening rests on one case and a small test on extracted teeth, read as an abstract.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Intra-canal medicaments",
+     "quote": "The TAP mixed with 1:1:1 ciprofloxacin, metronidazole and minocycline"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Intra-canal medicaments",
+     "quote": "DAP without minocycline or replacing minocycline with other antibiotic substitution such as clindamycin and cefaclor are possible alternatives"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "General health assessment",
+     "quote": "If the patient is allergic to specific antibiotic, alternative antibiotics or Ca (OH) 2 should be selected for intracanal medication"
+    },
+    {
+     "src": "tap-discoloration-2010",
+     "loc": "Abstract",
+     "quote": "Among the components of the triple antibiotic paste, only minocycline caused the tooth discoloration"
+    }
+   ],
+   "units": [
+    "endo",
+    "pharm",
+    "peds"
+   ],
+   "see": [
+    "EN-138",
+    "LD-1"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-158",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "Fever in a patient with neutropenia from chemotherapy is an emergency. The first dose of a broad antibiotic is due within 1 hour of triage, before a source is proven. A mouth infection is easily missed because redness, swelling and pus may be slight or absent when neutrophils are low.",
+   "conditions": "ASCO/IDSA 2018 and IDSA 2010, both read as abstracts, plus a 2019 oral review. Fever means about 38 °C (100.5 °F) or higher and severe neutropenia an ANC under 500/µL. Some low-risk patients go home on oral drugs after assessment, but the oncology or emergency team decides that. Prophylaxis before dental work is a different question (CH-4).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "asco-idsa-fever-neutropenia-2018",
+     "loc": "Abstract",
+     "quote": "patients with febrile neutropenia receive initial doses of empirical antibacterial therapy within 1 hour of triage"
+    },
+    {
+     "src": "idsa-neutropenia-2010",
+     "loc": "Abstract",
+     "quote": "all patients who present with fever and neutropenia should be treated swiftly and broadly with antibiotics"
+    },
+    {
+     "src": "neutropenia-oral-cavity-2019",
+     "loc": "Abstract",
+     "quote": "symptoms and signs of inflammation may be limited or absent during neutropenia"
+    },
+    {
+     "src": "jpm-2026-neutropenia",
+     "loc": "Oral lesions",
+     "quote": "fever may be the only presenting symptom"
+    },
+    {
+     "src": "nci-infection-side-effect",
+     "loc": "Signs of infection",
+     "quote": "fever of 100.5 °F (38 °C) or higher"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx"
+   ],
+   "see": [
+    "CH-4"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-159",
+   "topic": "endo-irrigation-obturation",
+   "claim": "True hypersensitivity to sodium hypochlorite is rare but reported, with both local and body-wide reactions during a root canal. Ask about reactions to household bleach before using it. When the history suggests an allergy, have it tested and use an irrigant without hypochlorite. Hives are usually an allergic sign, while dry, sore skin only where bleach touched is irritation. Strong or long contact with bleach can burn skin without any allergy.",
+   "conditions": "Case reports from 1989 and 1994 and a 2019 toxicology review, all read as abstracts. Irritant dermatitis rests on LX-1. Hives have other causes too, so the history raises suspicion and testing settles it. An irrigant without hypochlorite does not dissolve pulp tissue (EN-76).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "naocl-hypersensitivity-1989",
+     "loc": "Abstract",
+     "quote": "the patient should be asked about hypersensitivity to household bleaching materials"
+    },
+    {
+     "src": "naocl-hypersensitivity-1989",
+     "loc": "Abstract",
+     "quote": "Endodontic therapy was carried out with an irrigant not containing NaOCl after the allergy to NaOCl was verified"
+    },
+    {
+     "src": "naocl-allergy-case-1994",
+     "loc": "Abstract",
+     "quote": "describing both local and systemic adverse tissue reactions, caused by an allergic response, after NaOCl irrigation"
+    },
+    {
+     "src": "medlineplus-hives",
+     "loc": "Summary",
+     "quote": "An allergic reaction to a drug or food usually causes them"
+    },
+    {
+     "src": "naocl-toxicology-2019",
+     "loc": "Abstract",
+     "quote": "Prolonged or extensive exposure may cause skin irritation and damage to the skin or dermal hypersensitivity"
+    },
+    {
+     "src": "naocl-toxicology-2019",
+     "loc": "Abstract",
+     "quote": "High concentration solutions have caused severe chemical skin burns"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "LX-1",
+    "EN-76"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-160",
+   "topic": "endo-trauma-iadt",
+   "claim": "After an injury, living pulp cells may lay down so much hard tissue that the canal narrows or disappears on the radiograph. The thicker dentin lets less light through, so the crown often looks yellow. Many of these teeth stop responding to cold and electric tests yet stay healthy: over a mean of 16 years, 8.5% of 82 such incisors developed a lesion at the root tip. Routine root canal treatment to get ahead of it is not justified.",
+   "conditions": "The 1996 study and 2012 review were read as abstracts; the review gives 7% to 27% for later necrosis, so do not key one rate. The crown can also turn gray. A yellow crown does not rule out later necrosis: keep checking.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "guided-endo-review-2025",
+     "loc": "Introduction",
+     "quote": "is mediated by vital hard tissue-forming cells"
+    },
+    {
+     "src": "pco-case-review-2021",
+     "loc": "Introduction",
+     "quote": "This is a result of the increased dentine thickness, which leads to a reduced translucency of the crown"
+    },
+    {
+     "src": "pco-case-review-2021",
+     "loc": "Introduction",
+     "quote": "Yellow discoloration is more frequent, although the color may also change to grey"
+    },
+    {
+     "src": "pco-necrosis-1996",
+     "loc": "Abstract",
+     "quote": "prophylactic endodontic intervention on a routine basis does not seem justified"
+    },
+    {
+     "src": "pco-necrosis-1996",
+     "loc": "Abstract",
+     "quote": "periapical bone lesions suggesting PN developed in seven teeth (8.5%)"
+    },
+    {
+     "src": "pco-review-2012",
+     "loc": "Abstract",
+     "quote": "only approximately 7-27% of teeth with PCO will develop pulp necrosis"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-26",
+    "EN-118"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-161",
+   "topic": "endo-access-anatomy",
+   "claim": "When a lower incisor has two canals, one lies toward the lip and the other toward the tongue. The lip-side canal is usually the one found and cleaned, and the tongue-side canal, below the cingulum, is the one missed. Extending the access opening toward the cingulum helps find it. A radiograph taken 20 to 30 degrees from the mesial or distal separates the two canals, which a straight-on view does not.",
+   "conditions": "A 2026 anatomic study and a 2024 case report describe the location and access; both repeat what is widely taught. How often a second canal occurs varies by population (EN-65). Which way each canal shifts rests on RXI-27.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "mandibular-incisor-lingual-canal-2026",
+     "loc": "Introduction",
+     "quote": "The presence of a lingual canal, typically located below the cingulum"
+    },
+    {
+     "src": "mandibular-incisor-lingual-canal-2026",
+     "loc": "Introduction",
+     "quote": "the buccal canal is often adequately instrumented, while the lingual canal may be overlooked"
+    },
+    {
+     "src": "incisor-lingual-access-case-2024",
+     "loc": "Case Presentation",
+     "quote": "a lingual extension of the access cavity in the cingulum area was made to locate the extra lingual canal"
+    },
+    {
+     "src": "incisor-lingual-access-case-2024",
+     "loc": "Discussion",
+     "quote": "Additional radiographs with different horizontal angulations (20°-30° mesial or distal) are needed to see the extra canals in the tooth separately, as regular angulation does not reveal them"
+    }
+   ],
+   "units": [
+    "endo",
+    "anat"
+   ],
+   "see": [
+    "EN-65",
+    "MRP-9",
+    "RXI-27"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-162",
+   "topic": "endo-outcomes",
+   "claim": "Patients lost to follow-up can change a result, because their outcomes may differ from those of the patients who were seen. In a review of 235 randomized trials, up to 33% of the significant results would have lost significance under plausible assumptions about the missing patients. Root canal follow-up loses many: one large study examined only 48% of the teeth due for recall.",
+   "conditions": "Both read as abstracts. Which way the missing patients push a result is usually unknown. A confidence interval covers chance only, not missing patients (standard statistics; see STA-8).",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "lost-it-2012",
+     "loc": "Abstract",
+     "quote": "Plausible assumptions regarding outcomes of patients lost to follow-up could change the interpretation of results"
+    },
+    {
+     "src": "lost-it-2012",
+     "loc": "Abstract",
+     "quote": "results of 0% to 33% trials were no longer significant"
+    },
+    {
+     "src": "toronto-study-phase2-2004",
+     "loc": "Abstract",
+     "quote": "122 (48% recall) were examined for outcome"
+    }
+   ],
+   "units": [
+    "endo",
+    "pubh"
+   ],
+   "see": [
+    "BIA-4",
+    "EN-90"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-163",
+   "topic": "endo-access-anatomy",
+   "claim": "In extracted upper and lower molars, the roof of the pulp chamber sat at the level of the cementoenamel junction in 97% to 98%. The chamber was about 2 mm tall, and its floor was about 3 mm from the furcation. A bur that has gone about 5 mm past the cementoenamel junction is therefore close to the furcation. When hunting for a narrowed chamber or canal, extra radiographs keep the bur in line with the root.",
+   "conditions": "A laboratory study of 200 molars, read as an abstract; the 5 mm is our sum of its averages, so treat it as an estimate. The advice on radiographs is from a 2024 review on narrowed canals.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "The pulp chamber ceiling was at the level of the cementoenamel junction in maxillary, 98%, and mandibular, 97% of the specimens"
+    },
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "pulp chamber height, maxillary = 1.88 +/- 0.69, mandibular = 1.57 +/- 0.68"
+    },
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "pulp chamber floor to furcation, maxillary = 3.05 +/- 0.79, mandibular = 2.96 +/- 0.78"
+    },
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "pulp chamber ceiling to furcation, maxillary = 4.91 +/- 1.06, mandibular = 4.55 +/- 0.91"
+    },
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Long-shafted burs",
+     "quote": "Multiple radiographs might be needed for the continuous control of the tooth's long axis"
+    }
+   ],
+   "units": [
+    "endo",
+    "anat"
+   ],
+   "see": [
+    "EN-145",
+    "EN-129"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-164",
+   "topic": "endo-outcomes",
+   "claim": "A claim shared on social media says that 98% of women with breast cancer had a root canal on the same side. It mistakes correlation for causation, and no comparison with women who do not have cancer is given. The old theory that root canal treated teeth cause disease elsewhere was refuted. In a 2013 study, people with head and neck cancer had fewer root canals on average than people without cancer.",
+   "conditions": "The claim is quoted from a 2025 analysis of social media posts, and its figure has no study behind it. The 2013 study covers head and neck cancer only and cannot prove that root canals protect. Infection at a root tip may still affect general health, which is a reason to treat it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "root-canal-misinformation-2025",
+     "loc": "Results",
+     "quote": "98% of women that have breast cancer have a root canal"
+    },
+    {
+     "src": "root-canal-misinformation-2025",
+     "loc": "Results",
+     "quote": "mistaking correlation for causation"
+    },
+    {
+     "src": "caries-hnscc-2013",
+     "loc": "Abstract",
+     "quote": "endodontic treatments (0.56 [1.24] vs 1.01 [2.04]; P = .01)"
+    },
+    {
+     "src": "endo-systemic-review-2022",
+     "loc": "Abstract",
+     "quote": "thereby dismissing the misconceptions of focal infection theory"
+    }
+   ],
+   "units": [
+    "endo",
+    "pubh"
+   ],
+   "see": [
+    "EN-95"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-165",
+   "topic": "endo-nonodontogenic",
+   "claim": "Barodontalgia is tooth pain set off by a change in air pressure. When pressure falls on the way up, air trapped in a tooth, for example under a leaking filling, expands and can hurt. Faulty restorations and caries that has not reached the pulp were the most common causes in flight (29.2%), just ahead of a dead pulp or disease at the root tip (27.8%). In a diver, air under pressure can enter through the leak on the way down and expand on the way up.",
+   "conditions": "A 2024 review of divers and a 2010 review of fliers, the second read as an abstract. In one common classification, pain on the way up points to a living, inflamed pulp and dull pain on the way down to a dead one; treat that as a guide only. The mechanism is described for diving, and the same gas law applies in flight.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "barodontalgia-divers-2024",
+     "loc": "Etiology",
+     "quote": "when air trapped expands because the external pressure decreases"
+    },
+    {
+     "src": "barodontalgia-divers-2024",
+     "loc": "Mechanisms",
+     "quote": "during the descent the air breathed can penetrate the tooth"
+    },
+    {
+     "src": "barodontalgia-divers-2024",
+     "loc": "Treatment",
+     "quote": "associates barodontalgia with cavities or defective restorations at the dentin level"
+    },
+    {
+     "src": "barodontalgia-decade-2010",
+     "loc": "Abstract",
+     "quote": "faulty dental restorations (including dental barotrauma) and dental caries without pulp involvement (29.2%)"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-31"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-166",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Shaping canals with modern engine-driven nickel-titanium files, rather than stainless steel hand files, was linked to more healing on radiographs in teeth with apical periodontitis (three pooled studies, 332 patients, at least 1 year). The certainty is low. No nickel-titanium system has been shown to heal more teeth than another.",
+   "conditions": "A 2022 systematic review for the ESE, read as an abstract, and the ESE S3 summary. The healing result is for radiographs only; other outcomes did not differ. Do not key a success rate, or that hand files fail.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "canal-instrumentation-healing-2023",
+     "loc": "Abstract, Results",
+     "quote": "contemporary instrumentation was associated with a more favourable outcome (p = .005) compared with root canal preparation with stainless steel instruments"
+    },
+    {
+     "src": "canal-instrumentation-healing-2023",
+     "loc": "Abstract, Discussion",
+     "quote": "Compelling evidence indicating significantly different outcome rates using different endodontic instruments when treating teeth with apical periodontitis is lacking"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Table 4 and text",
+     "quote": "there was no evidence suggestive of an advantage of one particular file system over another"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-104"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-167",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Adding laser treatment, ultrasonic activation, photodynamic disinfection or ozone to needle irrigation has not been shown to heal more teeth with apical periodontitis. Two trials of ultrasonic activation could be pooled, and healing at 12 months was no different.",
+   "conditions": "A 2022 systematic review for the ESE, read as an abstract; certainty is low or very low, so this is no proof of benefit rather than proof of no benefit. A later review reports less soreness in the first two days with some lasers than with ultrasonics; do not key pain.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-adjunct-therapy-2023",
+     "loc": "Abstract, Results",
+     "quote": "meta-analysis was only possible for UAI (two studies), showing no statistically significant difference in healing after 12 months"
+    },
+    {
+     "src": "endo-adjunct-therapy-2023",
+     "loc": "Abstract, Conclusions",
+     "quote": "There is insufficient evidence to recommend any adjunctive therapy for the treatment of apical periodontitis"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-105",
+    "EN-114"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-168",
+   "topic": "endo-planning",
+   "claim": "In dentinogenesis imperfecta, restore the teeth early so that the pulps don't become diseased. A root canal started after the canals have closed has a guarded prognosis, because the canals are hard to find and the dentin is abnormal. Guided access from a cone-beam scan has worked in single patients.",
+   "conditions": "Two case reports (1998, read as an abstract, and 2024) with RXD-32's review. Pulp disease is said to be uncommon in this condition, so do not key that most teeth will need treatment. Neither report tests treating healthy pulps in advance.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "di-endodontic-implications-1998",
+     "loc": "Abstract",
+     "quote": "the need for appropriate and timely restorative treatment to prevent pulpal pathosis"
+    },
+    {
+     "src": "di-endodontic-implications-1998",
+     "loc": "Abstract",
+     "quote": "has a guarded prognosis if initiated after pulp canal obliteration has occurred"
+    },
+    {
+     "src": "di-guided-endo-2024",
+     "loc": "Abstract",
+     "quote": "The root canal orifices were successfully negotiated and endodontic treatments were successfully accomplished"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "RXD-32",
+    "DVC-22"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-169",
+   "topic": "endo-diagnosis",
+   "claim": "An infection from a dead pulp can drain along the periodontal ligament and open into the gum crevice, which looks like a periodontal pocket. After the canals are cleaned and sealed, that tract usually closes without periodontal treatment. Judge the result after two or three months, and treat the periodontium then only if a pocket remains.",
+   "conditions": "Two narrative reviews (2008, 2014). A 2022 systematic review of three weak studies favors the root canal first but could not settle the best timing, so key this only for one isolated pocket at a dead pulp with no periodontitis elsewhere. A crack or vertical root fracture gives the same narrow pocket (EN-46) and has to be looked for.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "perio-endo-continuum-2008",
+     "loc": "Primary endodontic lesion",
+     "quote": "it would be a sinus tract originating from the pulp that opens into the periodontal ligament"
+    },
+    {
+     "src": "perio-endo-continuum-2008",
+     "loc": "Primary endodontic lesion",
+     "quote": "The sinus tract extending into the gingival sulcus or furcation area disappears at an early stage, if the necrotic pulp has been removed and the root canals are well sealed"
+    },
+    {
+     "src": "endo-perio-approach-2014",
+     "loc": "Discussion",
+     "quote": "The treatment results should be evaluated after two or three months and only then, should the periodontal treatment be considered"
+    },
+    {
+     "src": "endo-perio-timing-2023",
+     "loc": "Abstract, Conclusions",
+     "quote": "it is not possible to assure the best treatment sequence for endodontic-periodontal lesions"
+    }
+   ],
+   "units": [
+    "endo",
+    "perio"
+   ],
+   "see": [
+    "PA-3",
+    "EN-46"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-170",
+   "topic": "endo-errors",
+   "claim": "Sodium hypochlorite, chlorhexidine, chloroform and other clear liquids have been injected by mistake for local anesthetic, with dead soft tissue and bone, lost teeth and lasting numbness. Label every solution, dispense each one in its own way, and don't put any of them in an anesthetic syringe.",
+   "conditions": "A 2018 review with a case and a 2006 case report, both read as abstracts. In the 2018 case, chloroform had been loaded into the anesthetic syringe. No trial compares preventive steps. The Joint Commission's labeling goal could not be opened (403).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "accidental-injection-review-2018",
+     "loc": "Abstract",
+     "quote": "The dentist accidentally injected chloroform instead of local anesthesia because chloroform was loaded into the anesthetic syringe"
+    },
+    {
+     "src": "accidental-injection-review-2018",
+     "loc": "Abstract",
+     "quote": "Such disastrous events can be prevented by appropriate labeling and separate dispensing methods for each solution"
+    },
+    {
+     "src": "naocl-injection-palate-2006",
+     "loc": "Abstract",
+     "quote": "NaOCl should not be dispensed in a way that could allow it to be mistaken for local anaesthetic solutions"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof",
+    "anes"
+   ],
+   "see": [
+    "LA-37"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-171",
+   "topic": "endo-nonodontogenic",
+   "claim": "The masseter can send pain to the lower molars. Pressing on the sore spot in the muscle brings on the patient's toothache, while the tooth itself tests normal. If numbing the tooth's nerves doesn't change the ache, the source is somewhere else.",
+   "conditions": "A study of 230 patients with TMD (2000, abstract) and two case reports. In the 2024 case the trigger point was in the masseter of the opposite side, so check both. Diagnosis follows the DC/TMD: the pressure must reproduce the patient's own pain, and other causes are excluded (TMD-4, TMD-6).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tmd-referred-pain-2000",
+     "loc": "Abstract, Results",
+     "quote": "palpation over the trapezius muscle, lateral pterygoid area and masseter muscle were the most common sources of referred pain to the craniofacial region"
+    },
+    {
+     "src": "masseter-molar-pain-2013",
+     "loc": "Abstract",
+     "quote": "Referred pain radiating to the right mandibular molars was observed when pressure was applied to the central portion of the right masseter muscle"
+    },
+    {
+     "src": "masseter-tooth-pain-2024",
+     "loc": "Case report",
+     "quote": "the pain persisted at its original intensity, suggesting a non-odontogenic pain source"
+    }
+   ],
+   "units": [
+    "endo",
+    "ortho"
+   ],
+   "see": [
+    "TMD-4",
+    "TMD-6"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-172",
+   "topic": "endo-planning",
+   "claim": "When a patient stops partway through a root canal, chart each missed visit and each contact, and tell the patient what can happen if the treatment isn't finished. The ADA's booklet on records lists missed appointments and correspondence among the things to keep.",
+   "conditions": "The ADA booklet (2010) says to document missed appointments and noncompliance; the duty to explain the consequences of declining care is ICR-10. That a letter is good proof is our practical reading, not a rule in either source. State law varies.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "What to include in the record",
+     "quote": "patient noncompliance and missed appointment notes"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Documentation",
+     "quote": "refusal to accept the recommended treatment plan and cancelled appointments"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "see": [
+    "ICR-10",
+    "EN-114"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-173",
+   "topic": "endo-trauma-iadt",
+   "claim": "In a lateral luxation, the tooth is pushed sideways, usually with a break in the socket wall. The root tip is locked in the bone, so the tooth often doesn't move and sounds high and metallic when tapped. Numb it, free it, move it back and splint it with a flexible splint for 4 weeks. Check the pulp at about 2 weeks: with a complete root it will probably die, and root canal treatment starts then.",
+   "conditions": "IADT 2020, permanent teeth. Add 4 weeks of splinting when the socket wall or marginal bone is broken down. The metallic sound is shared with intrusion and with ankylosis, which takes weeks or longer to develop.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "immobile as the apex of the root is"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "Reposition the tooth digitally by disengaging it"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "Stabilize the tooth for 4 weeks using a passive"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "The pulp will likely become necrotic"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds",
+    "oms"
+   ],
+   "see": [
+    "EN-82",
+    "EN-117"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-174",
+   "topic": "endo-trauma-iadt",
+   "claim": "Let an intruded permanent tooth with an incomplete root come down by itself, however far it was pushed in. If it doesn't start to, move it orthodontically. A tooth with a complete root is left only when it went in less than 3 mm; a deeper one is repositioned, and its root canal starts at about 2 weeks because the pulp almost always dies.",
+   "conditions": "IADT 2020, read as the accepted manuscript, which gives 8 weeks as the point to start orthodontic movement; copies of the guideline may differ on that number, so do not key it. The manuscript gives no splint time for a complete root that went in more than 3 mm, so do not state one. EN-117 names intruded teeth for early root canal treatment without separating open tips; this record governs those. In immature teeth, start root canal treatment only if the pulp dies and becomes infected or inflammatory resorption appears.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 13",
+     "quote": "Allow re-eruption without intervention"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 13",
+     "quote": "teeth independent of the degree of intrusion"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 13",
+     "quote": "pulp almost always becomes necrotic"
+    },
+    {
+     "src": "intrusive-luxation-60-2012",
+     "loc": "Abstract, Conclusions",
+     "quote": "In teeth with immature root development, no active treatment appears to result in fewer healing complications"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds",
+    "ortho"
+   ],
+   "see": [
+    "EN-117",
+    "EN-82"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-175",
+   "topic": "endo-trauma-iadt",
+   "claim": "After a root fracture, put the crown piece back and splint it for 4 weeks, with no root canal at the emergency visit. If the pulp dies later, it usually dies only in the crown piece, so treat only that piece's canal, down to the fracture line. A dark area at the fracture line is a sign of this.",
+   "conditions": "IADT 2020, permanent teeth. A fracture near the neck of the tooth may need up to 4 months of splinting. No response to a pulp test alone is not a reason to treat. Root canal treatment of both pieces, or removing the root-tip piece, is for when disease is found at the root tip; the guideline table does not cover that.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 7",
+     "quote": "endodontic treatment of the coronal segment only"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 7",
+     "quote": "usually occurs in the coronal fragment only"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 7",
+     "quote": "No endodontic treatment should be started at the"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-82",
+    "EN-118"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-176",
+   "topic": "endo-trauma-iadt",
+   "claim": "When a crown fracture exposes a living pulp, a partial pulpotomy is preferred even if the root is fully formed. In small studies the size of the exposure and the time it was open made no difference. If a full-grown tooth needs a post to hold its crown, a root canal is preferred.",
+   "conditions": "IADT 2020; a 1996 study of 30 incisors read as an abstract; a 2026 study of 47 mature teeth, a fifth of them treated more than 12 hours after the injury. It holds while the pulp is alive and the bleeding can be stopped (EN-117). Do not key a time limit.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 4",
+     "quote": "is also the preferred treatment in teeth with completed root development"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 4",
+     "quote": "If a post is required for crown"
+    },
+    {
+     "src": "partial-pulpotomy-crown-fracture-1996",
+     "loc": "Abstract",
+     "quote": "regardless of the size of exposure, the maturity of the root, or the interval between accident and dental treatment"
+    },
+    {
+     "src": "pulpotomy-mature-fractures-2026",
+     "loc": "Abstract, Results",
+     "quote": "time to treatment, pulp exposure size, depth of pulp removal, and type of restoration, were not significantly associated with outcomes"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-117",
+    "EN-55",
+    "EN-85"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-177",
+   "topic": "endo-biology",
+   "claim": "At the second revitalization visit, rinse the canal with 17% EDTA before starting the bleeding. EDTA frees growth factors stored in the dentin and helps stem cells attach and survive. Strong sodium hypochlorite and chlorhexidine harm those cells, so hypochlorite is kept at 1.5% to 3% at the first visit and chlorhexidine isn't advised.",
+   "conditions": "A 2022 consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document could not be opened. The cell findings are from the laboratory. The ESE adds a small saline rinse after the EDTA.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "promote the release of endogenous growth factors from the dentin"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "17% EDTA in the second appointment of REPs"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "with 6% NaOCl significantly reducing the stem cell survival"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "does not have tissue dissolution capability and has been shown to be cytotoxic to stem cells"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-138",
+    "EN-75"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-178",
+   "topic": "endo-irrigation-obturation",
+   "claim": "In laboratory studies, mostly on extracted or model teeth, adding a diode laser after sodium hypochlorite irrigation killed more bacteria than hypochlorite irrigation alone.",
+   "conditions": "A 2022 systematic review of 48 studies, 29 of them on extracted teeth. A count of bacteria is not a healed tooth: EN-167 has the patient trials, which show no proven gain in healing and have low or very low certainty.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-laser-lab-sr-2022",
+     "loc": "Abstract, Results",
+     "quote": "it killed more bacteria than conventional irrigation with NaOCl"
+    },
+    {
+     "src": "endo-laser-lab-sr-2022",
+     "loc": "Abstract, Results",
+     "quote": "29 conducted ex vivo experiments on extracted teeth"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-167",
+    "EN-105"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-179",
+   "topic": "endo-errors",
+   "claim": "When a dental item disappears in the mouth, first make sure the airway is clear and tell the patient. Then send the patient, with an escort, to a medical facility for chest and abdominal radiographs straight away, however well the patient looks. An inhaled object may cause no symptoms, or mild ones, in an adult.",
+   "conditions": "Two practice reviews (2008, read as an abstract, and 2015) and a 2022 narrative review; no guideline or trial. The item has to be found or accounted for first: a file seen on the tray or in the suction trap is not missing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "endo-lost-items-2008",
+     "loc": "Abstract",
+     "quote": "Immediate referral (with escort) to a medical facility for appropriate radiographs and determination of required medical action is mandatory, regardless of how well the patient looks"
+    },
+    {
+     "src": "dental-aspiration-review-2022",
+     "loc": "Clinical manifestations",
+     "quote": "Adults are often asymptomatic or have milder symptoms"
+    },
+    {
+     "src": "dental-aspiration-legal-2015",
+     "loc": "Management",
+     "quote": "comprehensive diagnostic tests (chest and abdomen radiographs) and to decide the required medical action regardless of how well the patient looks"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-180",
+   "topic": "endo-errors",
+   "claim": "If a radiograph after root canal treatment shows sealer in the mandibular (inferior alveolar) canal and numbness, tingling or pain is still there once the anesthetic should have worn off, refer to an oral and maxillofacial surgeon at once. In one series, the five patients explored and treated within 48 hours all recovered completely; of the six treated between 10 days and three months, four recovered partly and two not at all.",
+   "conditions": "One surgeon's 61 referred patients (2007), read as an abstract; small and not randomized, so key the prompt referral, never a promised recovery. Patients with no symptoms had no treatment.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "endo-ian-injury-2007",
+     "loc": "Abstract, Practice implications",
+     "quote": "immediate referral to an oral and maxillofacial surgeon is indicated if the patient has continued symptoms of paresthesia or pain once the local anesthetic should have worn off"
+    },
+    {
+     "src": "endo-ian-injury-2007",
+     "loc": "Abstract, Results",
+     "quote": "received treatment within 48 hours, and all recovered completely"
+    },
+    {
+     "src": "endo-ian-injury-2007",
+     "loc": "Abstract, Results",
+     "quote": "four experienced partial recovery and two experienced no recovery at all"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-181",
+   "topic": "endo-trauma-iadt",
+   "claim": "An ankylosed (bone-fused) front tooth in a growing child stays put while the jaw grows, so it sinks below its neighbors and can disturb the growth of the ridge. Taking the crown off and leaving the root in the bone to be replaced (decoronation) keeps ridge height and width until an implant can be planned; pulling the tooth risks losing bone. The signs of ankylosis are no movement and a high, metallic sound on tapping.",
+   "conditions": "A 2016 systematic review of 12 articles with no randomized trials, a 2023 review with a case, and the IADT guideline. Best started before or during the growth spurt; a patient who has stopped growing may gain little. A tooth that sinks only slightly and stays stable can be watched.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "Follow-up, ankylosis",
+     "quote": "infra-position of the tooth is highly likely to create disturbances in alveolar and facial growth over the short, medium and long term"
+    },
+    {
+     "src": "endo-decoronation-sr-2016",
+     "loc": "Abstract, Results",
+     "quote": "preservation of ridge height and ridge width were both noted"
+    },
+    {
+     "src": "endo-decoronation-sr-2016",
+     "loc": "Abstract, Background",
+     "quote": "extraction of ankylosed teeth might be associated with bone loss"
+    },
+    {
+     "src": "endo-decoronation-review-2023",
+     "loc": "Discussion",
+     "quote": "At the first sign of infraposition, decoronation must be performed"
+    },
+    {
+     "src": "endo-infraposition-2002",
+     "loc": "Abstract",
+     "quote": "Diagnosis before the age of 10 or before the growth spurt was associated with very high risk of severe infraposition"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-182",
+   "topic": "endo-trauma-iadt",
+   "claim": "A knocked-out permanent tooth that has been dry for more than 60 minutes is still almost always worth putting back. Its ligament is dead and not expected to regrow, so the expected end is fusion to bone and slow replacement of the root by bone. The aim is to keep looks, function and the ridge for now and to leave later choices open.",
+   "conditions": "IADT avulsion guideline (2020). The rate of loss varies and cannot be predicted. Parents of a growing child should hear that a later procedure, such as decoronation, may be needed. Never for a primary tooth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "3.1.3 Extra-oral dry time longer than 60 minutes",
+     "quote": "The expected outcome is ankylosis-related (replacement) root resorption"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "3.1.3 Extra-oral dry time longer than 60 minutes",
+     "quote": "The periodontal ligament becomes necrotic and is not expected to regenerate"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "3.1.3 Extra-oral dry time longer than 60 minutes",
+     "quote": "the decision to replant a permanent tooth is almost always the correct decision even if the extra-oral dry time is more than 60 minutes"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-181"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-183",
+   "topic": "endo-vpt-planning",
+   "claim": "At the second visit of a revitalization procedure, avoid a local anesthetic with a vasoconstrictor such as epinephrine, which may leave too little bleeding into the canal; 3% mepivacaine without one is the usual choice. A file passed about 2 mm beyond the root tip starts the bleeding.",
+   "conditions": "A 2022 expert consensus reporting the AAE and ESE protocols; the effect on outcome is not proven by trials. Inflammation settled by an antibiotic paste may also reduce bleeding. If bleeding is still poor, plain lidocaine may be injected.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Induction of bleeding",
+     "quote": "vasoconstrictor-containing local anesthetics should be avoided at the second appointment to minimize the possibility of inadequate intra-canal bleeding"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Table, second appointment",
+     "quote": "3% mepivacaine without vasoconstrictor (epinephrine)"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Table, second appointment",
+     "quote": "at 2 mm past the apical foramen"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-177"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-184",
+   "topic": "endo-cracks-vrf",
+   "claim": "Craze lines are symptom-free surface lines in enamel that come with age, and transillumination helps tell them from cracks. A crack that reaches dentin interrupts the light, so the part of the tooth beyond it looks dark; across a craze line the light carries on.",
+   "conditions": "A 2022 narrative review with EN-44. Without magnification, a bright light can make a craze line look like a structural crack. A dark side is a reason to look closer, never proof of how deep the crack runs.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-enamel-cracks-2022",
+     "loc": "Classification",
+     "quote": "Craze lines are asymptomatic superficial lines that appear on enamel with age"
+    },
+    {
+     "src": "endo-enamel-cracks-2022",
+     "loc": "6.7 Transillumination",
+     "quote": "The presence of any crack penetrating the tooth dentin will derange the transmission of light"
+    },
+    {
+     "src": "endo-cracked-tooth-2012",
+     "loc": "Transillumination",
+     "quote": "important aid in locating the crack"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-44"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-185",
+   "topic": "endo-biology",
+   "claim": "Bone loss at a root tip is made mostly by the body's own immune response to microbes in the root canal: immune signals such as RANKL switch on osteoclasts, which remove bone. Treatment therefore removes or greatly reduces the microbes in the canal and seals it; it does not need to scrape out the bone.",
+   "conditions": "A 2004 review read as an abstract and a 2012 review. In rare cases something in the tissue outside the root (such as an infection there or a true cyst) keeps a lesion from healing.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "endo-ap-pathogenesis-2004",
+     "loc": "Abstract",
+     "quote": "manifests itself as the host defense response to microbial challenge emanating from the root canal system"
+    },
+    {
+     "src": "endo-ap-pathogenesis-2004",
+     "loc": "Abstract",
+     "quote": "eradicating microbes or substantially reducing the microbial load from the root canal"
+    },
+    {
+     "src": "endo-ap-review-2012",
+     "loc": "Pathogenesis",
+     "quote": "activating osteoclasts, with consequent bone resorption"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-94"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-186",
+   "topic": "endo-nonodontogenic",
+   "claim": "Pain that lasts six months or more after root canal treatment often does not come from the tooth: in one review about 3.4% of treated teeth had such pain, and it made up about half of the persistent cases. Treating the tooth again would not be expected to stop it. The usual sources are jaw muscles or joints; a nerve-type (persistent dentoalveolar) pain is diagnosed only after dental causes are ruled out.",
+   "conditions": "A 2010 meta-analysis and a 19-patient study (2015), read as abstracts, with a 2020 review. Tooth causes, a neighbor and the jaw muscles must all be checked first. Burning pain and pain to light touch point to nerve pain, but no single sign proves it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-nonodontogenic-pain-2010",
+     "loc": "Abstract, Conclusions",
+     "quote": "therapy directed at the tooth in question would not be expected to resolve nonodontogenic pain"
+    },
+    {
+     "src": "endo-persistent-pain-dx-2015",
+     "loc": "Abstract, Conclusions",
+     "quote": "temporomandibular disorder being the most frequent nonodontogenic diagnosis"
+    },
+    {
+     "src": "endo-pdap-review-2020",
+     "loc": "Diagnosis",
+     "quote": "the diagnosis of PDAP is arrived at by exclusion"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "CNV-14"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-187",
+   "topic": "endo-outcomes",
+   "claim": "The same root canal treatments look less successful on CBCT than on periapical radiographs, because CBCT shows lesions that radiographs miss. In one pooled set of 354 teeth, 91% were favorable at one year on periapicals and 80% on CBCT. Success rates measured with different images cannot be compared directly.",
+   "conditions": "A pooled analysis (2018) and a 2026 systematic review, read as abstracts. The gap is wide under strict criteria (17 points) and small under loose ones (7 points), at low or very low certainty. Not every extra finding is disease that matters. No reason to scan every recall: see EN-42.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-cbct-outcome-pooled-2018",
+     "loc": "Abstract, Results",
+     "quote": "91% using periapical radiographs and 80% for CBCT"
+    },
+    {
+     "src": "endo-cbct-outcome-sr-2026",
+     "loc": "Abstract, Conclusions",
+     "quote": "CBCT classified fewer teeth as healed or successful than PR, particularly under strict criteria"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-126"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }

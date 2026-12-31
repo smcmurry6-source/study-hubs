@@ -385,6 +385,11 @@
      "src": "ada-pain-2024",
      "loc": "Recommendation 1.1 / 2.1",
      "quote": "the panel suggests initiating the pain management using an NSAID alone (eg, 400 mg of ibuprofen or 440 mg of naproxen sodium) or in combination with acetaminophen (eg, 500 mg)"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Recommendation 1.4",
+     "quote": "the panel suggests the postprocedural use of acetaminophen alone at full therapeutic dose (eg, 1,000 mg)"
     }
    ],
    "units": [
@@ -703,6 +708,16 @@
      "src": "ada-abx-2019",
      "loc": "Discussion",
      "quote": "Although approximately 10% of the population self-reports a penicillin allergy, less than 1% of the entire population is truly allergic."
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Discussion",
+     "quote": "Bacterial resistance rates for azithromycin are higher than for other antibiotics"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Discussion",
+     "quote": "clindamycin substantially increases the risk of C. difficile infection even after a single dose"
     }
    ],
    "units": [
@@ -3244,6 +3259,2481 @@
    ],
    "topic": "c-difficile",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "TOB-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An e-cigarette that FDA has authorized may be sold to adults as a tobacco product. That is not FDA approval, and it does not mean the product is safe. A product marketed to help people quit smoking would be reviewed by FDA's drug center. Long periods of using both cigarettes and e-cigarettes can harm health as much as, or more than, cigarettes alone; the health benefit needs a complete switch.",
+   "conditions": "Some e-cigarettes have been authorized for sale since 2021: do not say none may be sold.",
+   "cites": [
+    {
+     "src": "fda-juul-authorization",
+     "loc": "Announcement",
+     "quote": "it does not mean these tobacco products are safe, nor are they “FDA approved.”"
+    },
+    {
+     "src": "fda-relative-risks",
+     "loc": "E-cigarettes",
+     "quote": "it is important that they switch completely from cigarettes to e-cigarettes to get the full health benefit"
+    },
+    {
+     "src": "fda-relative-risks",
+     "loc": "E-cigarettes",
+     "quote": "Long periods of dual use of cigarettes and e-cigarettes can result in harms to health similar to, or in addition to, the harms from exclusive use of cigarettes"
+    },
+    {
+     "src": "fda-ends",
+     "loc": "Regulation",
+     "quote": "marketed as a product to help people quit smoking) are regulated by FDA’s Center for Drug Evaluation and Research (CDER)"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "tobacco-cessation",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "TOB-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "USPSTF (2021): the evidence is insufficient to weigh the benefits and harms of e-cigarettes for quitting; direct patients to interventions with proven effectiveness and established safety, meaning behavioral counseling and FDA-approved medicine (nicotine replacement, bupropion SR, varenicline). A 2025 Cochrane review found high-certainty evidence that nicotine e-cigarettes raise quit rates more than nicotine replacement.",
+   "conditions": "The two sources point different ways on effectiveness: never key that e-cigarettes do not help people quit. Key only their approval status, dual use, or what the USPSTF recommends.",
+   "cites": [
+    {
+     "src": "uspstf-tobacco-2021",
+     "loc": "Recommendation",
+     "quote": "The USPSTF recommends that clinicians direct patients who use tobacco to other tobacco cessation interventions with proven effectiveness and established safety"
+    },
+    {
+     "src": "uspstf-tobacco-2021",
+     "loc": "Pharmacotherapy",
+     "quote": "FDA-approved pharmacotherapy for cessation includes nicotine replacement therapy, bupropion sustained-release, and varenicline"
+    },
+    {
+     "src": "cochrane-ecig-2025",
+     "loc": "Conclusions",
+     "quote": "There is high-certainty evidence that ECs with nicotine increase quit rates compared to NRT"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "tobacco-cessation",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "TOB-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Varenicline's boxed warning on psychiatric effects was removed on December 16, 2016, after the EAGLES trial (8,144 smokers, half with a psychiatric disorder) found no significant increase in neuropsychiatric events against placebo or nicotine patch. The label still carries a warning: watch for changes in mood or behavior, and stop the drug and call if they appear. Varenicline did better than placebo, patch and bupropion for abstinence.",
+   "conditions": "EAGLES enrolled people whose psychiatric illness was stable. Events were more frequent in the psychiatric cohort in every treatment group.",
+   "cites": [
+    {
+     "src": "varenicline-boxed-2019",
+     "loc": "Introduction",
+     "quote": "Varenicline’s boxed warning was removed on December 16, 2016"
+    },
+    {
+     "src": "eagles-2016",
+     "loc": "Interpretation",
+     "quote": "The study did not show a significant increase in neuropsychiatric adverse events attributable to varenicline or bupropion relative to nicotine patch or placebo"
+    },
+    {
+     "src": "eagles-2016",
+     "loc": "Interpretation",
+     "quote": "Varenicline was more effective than placebo, nicotine patch, and bupropion in helping smokers achieve abstinence"
+    },
+    {
+     "src": "dm-varenicline",
+     "loc": "5.1",
+     "quote": "Observe patients for the occurrence of neuropsychiatric adverse events"
+    },
+    {
+     "src": "dm-varenicline",
+     "loc": "5.1",
+     "quote": "the patient should stop taking varenicline tablets and contact a healthcare provider immediately if agitation, depressed mood, or changes in behavi"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "tobacco-cessation",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SU-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA on a patient who is intoxicated with cannabis: signs include tachycardia, anxiety and paranoia. Epinephrine can be dangerous, and the ability to give informed consent may be diminished, so the dentist may postpone nonemergency treatment for at least 24 hours. The acute effects are reported to fade within 2 to 3 hours.",
+   "conditions": "The ADA page says \"may consider\". Use only for nonemergency care, and name the ADA in a stem that turns on 24 hours.",
+   "cites": [
+    {
+     "src": "ada-cannabis",
+     "loc": "Dental care implications",
+     "quote": "diminished ability to provide informed consent, the dentist may consider refusing to treat a cannabis-intoxicated patient 98 or postponing non-emergency treatment for at least 24 hours"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Dental care implications",
+     "quote": "Effects of acute intoxication effects are reported to subside within 2 to 3 hours"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Dental care implications",
+     "quote": "there may be legal implications regarding validity of informed consent with intoxicated patients, especially with irreversible procedures like extractions"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SU-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA on suspected methamphetamine use: take a thorough dental and medical history, express concern about the dental findings, be cautious with vasoconstrictors, sedatives, nitrous oxide and opioids, and be ready to refer a receptive patient for help. CDC (2022): ask patients about drug and alcohol use, and discuss it in a nonjudgmental manner, avoiding stigmatizing language.",
+   "conditions": "CDC's \"nonjudgmental\" line is about discussing unexpected drug-test results; the principle is the same.",
+   "cites": [
+    {
+     "src": "ada-meth",
+     "loc": "Dental care",
+     "quote": "Express concern regarding the dental findings"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Dental care",
+     "quote": "Be cautious when administering local anesthetics with a vasoconstrictor, sedatives or general anesthesia, nitrous oxide, or when prescribing narcotics"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 8",
+     "quote": "Clinicians should ask patients about their drug and alcohol use"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 10",
+     "quote": "in a nonjudgmental manner, avoiding use of potentially stigmatizing language"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-24",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Disposing of leftover medicine (FDA): a take-back site or a prepaid mail-back envelope is best. When neither is available, flush a medicine that is on FDA's flush list; it holds drugs sought for misuse that can kill with one dose, including any product with hydrocodone, oxycodone, morphine, methadone, fentanyl or buprenorphine. Medicines not on the list go in the household trash, mixed with something unappealing such as used coffee grounds, in a closed container.",
+   "conditions": "Flush only when a take-back option is not readily available: the stem must say so.",
+   "cites": [
+    {
+     "src": "fda-flush-list",
+     "loc": "Take-back first",
+     "quote": "The best way to dispose of most types* of unused or expired medicines (both prescription and over-the-counter) is to immediately use a take-back option"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "If you don’t have a drug take-back location near you or if drug mail-back envelopes are not available to you, check the FDA’s Flush List to see if your medicine is on the list"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "Any drug that contains the word “hydrocodone” or “benzhydrocodone”"
+    },
+    {
+     "src": "fda-flush-list",
+     "loc": "Flush list",
+     "quote": "Any drug that contains the word “oxycodone”"
+    },
+    {
+     "src": "fda-dispose-unused",
+     "loc": "Household trash",
+     "quote": "almost all medicines, except those on the FDA flush list, can be thrown into your household trash"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioids",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-25",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Naloxone 4 mg nasal spray was approved for sale without a prescription in March 2023. Naloxone rapidly reverses an opioid overdose. CDC advises discussing safe storage, disposal and having naloxone available with anyone taking opioids, and teaching household members about overdose.",
+   "conditions": "Giving the spray and calling 911 is EM-3.",
+   "cites": [
+    {
+     "src": "fda-otc-naloxone-2023",
+     "loc": "Announcement",
+     "quote": "the first naloxone product approved for use without a prescription"
+    },
+    {
+     "src": "fda-otc-naloxone-2023",
+     "loc": "Announcement",
+     "quote": "Naloxone is a medication that rapidly reverses the effects of opioid overdose"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 1",
+     "quote": "Discuss storage of opioids in a secure and preferably locked location, options for safe disposal of unused opioids"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 4",
+     "quote": "offer naloxone and overdose prevention education to both the patient and the patient’s household members"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioids",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "CDC (2022): don't dismiss a patient because of opioid use disorder. A clinician who can't provide medication treatment should arrange for a specialist who does, and offer naloxone for overdose reversal.",
+   "conditions": "Use with OPI-8 (detoxification alone is not recommended).",
+   "cites": [
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 12",
+     "quote": "Clinicians should not dismiss patients from their practice because of opioid use"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 12",
+     "quote": "Clinicians unable to provide treatment themselves should arrange for patients with opioid use disorder to receive care from a substance use disorder treatment specialist"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 5",
+     "quote": "offered evidence-based medication treatment (see Recommendation 12) and naloxone for opioid overdose reversal"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioids",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AB-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Changing dentists' antibiotic prescribing (2025 systematic review, three randomized trials): audit with personalized feedback and an individual behavior-change message works (high-certainty evidence). Sending out a guideline alone was ineffective, and the evidence for in-person education was low-certainty. CDC's Core Elements of Outpatient Antibiotic Stewardship include tracking and reporting.",
+   "cites": [
+    {
+     "src": "dental-stewardship-sr-2025",
+     "loc": "Results",
+     "quote": "There was high‐certainty evidence that audit and personalised feedback with individualised behaviour change messages can be effective"
+    },
+    {
+     "src": "dental-stewardship-sr-2025",
+     "loc": "Results",
+     "quote": "Guideline dissemination alone was ineffective"
+    },
+    {
+     "src": "dental-stewardship-sr-2025",
+     "loc": "Results",
+     "quote": "Evidence for in‐person education was low‐certainty"
+    },
+    {
+     "src": "cdc-core-elements-2026",
+     "loc": "Introduction",
+     "quote": "The 2016 guidance outlined four elements: Commitment , Action for Policy and Practice , Tracking and Reporting , and Education and Expertise"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-stewardship",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-11",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Ibuprofen with low-dose aspirin (81 mg, immediate release): ibuprofen 400 mg taken 2 hours before aspirin weakened aspirin's effect on platelets. Taken once a day 2 hours after aspirin, it did not; taken with it, or 15 or 30 minutes after, it did. With enteric-coated aspirin the effect was weakened even when ibuprofen came 2 hours later (three doses a day). Ibuprofen blocks aspirin's irreversible platelet inhibition; acetaminophen does not.",
+   "conditions": "Key a gap of 2 hours, not 30 minutes: an older FDA notice says 30 minutes, and the label says that isn't enough. One dose a day only: the label reports some loss in some people with three doses a day. Don't use someone with a stent or recent heart attack, who should avoid NSAIDs (RX-7).",
+   "cites": [
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacodynamics",
+     "quote": "administered 2 hours prior to immediate- release aspirin (81 mg) for 6 days, showed an interaction with the antiplatelet activity of aspirin"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacodynamics",
+     "quote": "was administered 2 hours after (but not concomitantly, 15 min, or 30 min after) the immediate-release aspirin dose"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacodynamics",
+     "quote": "healthy subjects were administered enteric-coated aspirin 81 mg once daily for 6 days and ibuprofen 400 mg three times daily (2, 7 and 12 h post-aspirin dose) for 6 days, there was an interaction with the antiplatelet activity"
+    },
+    {
+     "src": "ibuprofen-aspirin-2001",
+     "loc": "Conclusions",
+     "quote": "The concomitant administration of ibuprofen but not rofecoxib, acetaminophen, or diclofenac antagonizes the irreversible platelet inhibition induced by aspirin"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Ibuprofen for mild to moderate pain: 400 mg every 4 to 6 hours. In controlled analgesic trials, doses above 400 mg were no more effective than 400 mg, although absorption stays proportional to dose up to 800 mg.",
+   "conditions": "For pain relief only: higher daily doses are used for inflammation in arthritis.",
+   "cites": [
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Dosage",
+     "quote": "In controlled analgesic clinical trials, doses of ibuprofen tablets greater than 400 mg were no more effective than the 400 mg dose"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Pharmacokinetics",
+     "quote": "With single doses up to 800 mg, a linear relationship exists between amount of drug administered and the integrated area under the serum drug concentration vs time curve"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-8",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Lithium with NSAIDs: ibuprofen and other NSAIDs, COX-2 inhibitors included, raise lithium levels by lowering its renal clearance, and lithium toxicity has resulted. Toxic levels (1.5 mEq/L and up) sit close to the therapeutic range (0.8 to 1.2). Early signs are diarrhea, vomiting, drowsiness, muscle weakness and lack of coordination, then ataxia, blurred vision and giddiness; a fine hand tremor and mild thirst are common side effects early in treatment. A coarse tremor, ataxia and confusion are signs of intoxication. A patient with early toxic signs stops lithium and the physician is told, because stopping it suddenly can bring back mania or depression.",
+   "conditions": "The label says to monitor lithium closely with an NSAID, not that the pair is contraindicated. Don't key a serum level by itself.",
+   "cites": [
+    {
+     "src": "dm-lithium-er",
+     "loc": "Drug interactions",
+     "quote": "In some cases, lithium toxicity has resulted from interactions between a NSAID and lithium"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Drug interactions",
+     "quote": "including the selective cyclooxygenase-2 (COX-2) inhibitors, have the same effect"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Drug interactions",
+     "quote": "Ibuprofen produced an elevation of plasma lithium levels and a reduction in renal lithium clearance"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Warnings",
+     "quote": "The toxic concentrations for lithium (≥1.5 mEq/L) are close to the therapeutic range (0.8 to 1.2 mEq/L)"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Adverse reactions",
+     "quote": "Diarrhea, vomiting, drowsiness, muscular weakness, and lack of coordination may be early signs of lithium intoxication"
+    },
+    {
+     "src": "dm-lithium-er",
+     "loc": "Overdosage",
+     "quote": "to watch for early toxic symptoms and to discontinue the drug and inform the physician should they occur"
+    },
+    {
+     "src": "lithium-kidney-2026",
+     "loc": "Clinical use",
+     "quote": "symptoms of intoxication—including coarse tremor, ataxia, confusion"
+    },
+    {
+     "src": "lithium-kidney-2026",
+     "loc": "Stopping lithium",
+     "quote": "abrupt lithium withdrawal may precipitate mania, mixed affective relapse, depressive relapse"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GER-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "2023 AGS Beers Criteria: NSAIDs raise the risk of gastrointestinal bleeding, peptic ulcer and acute kidney injury in older adults, and are listed to avoid when creatinine clearance is under 30 mL/min.",
+   "conditions": "The kidney-injury wording sits in the indomethacin and ketorolac row.",
+   "cites": [
+    {
+     "src": "ags-beers-2023",
+     "loc": "Table 2, Pain medications",
+     "quote": "Increased risk of GI bleeding/peptic ulcer disease and acute kidney injury in older adults"
+    },
+    {
+     "src": "ags-beers-2023",
+     "loc": "What changed",
+     "quote": "the use of NSAIDs by patients with a CrCl <30 mL/min was moved from Table 3 to Table 6"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "older-adults",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EV-1",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dietary supplements (US): FDA does not approve them, or generally their claims, before sale. A structure or function claim (\"supports healthy gums\") needs the disclaimer that FDA has not evaluated it, and the maker must notify FDA within 30 days after first marketing it. A label may not claim to diagnose, treat, cure or prevent a disease; only drugs may.",
+   "conditions": "A new dietary ingredient (not sold before 1994) does need safety data sent to FDA first: use a long-sold ingredient such as vitamin C in a stem.",
+   "cites": [
+    {
+     "src": "fda-supplements-qa",
+     "loc": "Approval",
+     "quote": "FDA does not have the authority to approve dietary supplements before they are marketed"
+    },
+    {
+     "src": "fda-supplements-qa",
+     "loc": "Claims",
+     "quote": "FDA generally does not approve dietary supplement claims or other labeling before use"
+    },
+    {
+     "src": "cfr-21-101-93",
+     "loc": "(a)(1)",
+     "quote": "No later than 30 days after the first marketing of a dietary supplement that bears one of the statements"
+    },
+    {
+     "src": "cfr-21-101-93",
+     "loc": "(c)(1)",
+     "quote": "This statement has not been evaluated by the Food and Drug Administration"
+    },
+    {
+     "src": "nccih-supplements",
+     "loc": "Claims",
+     "quote": "cannot claim that the product can diagnose, treat, cure, mitigate, or prevent any disease; claims like these are only permitted for drugs"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-claims",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-9",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ACE inhibitors with NSAIDs: in patients who are elderly, volume-depleted (including those on a diuretic) or have reduced kidney function, the pair can worsen kidney function and cause acute kidney failure, usually reversible. NSAIDs can also weaken the blood pressure effect.",
+   "conditions": "The label says to monitor kidney function, not that the pair is contraindicated.",
+   "cites": [
+    {
+     "src": "dm-lisinopril",
+     "loc": "7.3",
+     "quote": "In patients who are elderly, volume-depleted (including those on diuretic therapy), or with compromised renal function, coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "7.3",
+     "quote": "The antihypertensive effect of ACE inhibitors, including lisinopril, may be attenuated by NSAIDs"
+    }
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AB-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cochrane (2021): compared with placebo, antibiotics may cut infections after removal of impacted third molars in healthy people by about 66% (risk ratio 0.34), which means 19 people must take one to prevent one infection (95% CI 15 to 34). The certainty is low. The effect on adverse effects is uncertain. Because of resistance, the need is judged patient by patient.",
+   "conditions": "The number is for impacted third molars in healthy people, not for simple extractions or immunocompromised patients. Don't key that no such patient should ever get an antibiotic: the review leaves that to individual risk.",
+   "cites": [
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, main results",
+     "quote": "which means that 19 people (95% CI 15 to 34) need to be treated with antibiotics to prevent one infection following extraction of impacted wisdom teeth"
+    },
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, main results",
+     "quote": "in patients undergoing third molar extractions by approximately 66% (RR 0.34, 95% CI 0.19 to 0.64; 1728 participants; 12 studies; low-certainty evidence)"
+    },
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, main results",
+     "quote": "healthy people who had surgical extraction of third molars. Consequently, the results of this review may not be generalisable to all people undergoing tooth extractions"
+    },
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, conclusions",
+     "quote": "Due to the increasing prevalence of bacteria that are resistant to antibiotic treatment"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-stewardship",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "NSAIDs after a recent heart attack: the ibuprofen label says to avoid them unless the benefit is expected to outweigh the risk of another cardiovascular event. In a Danish registry, NSAID users after a heart attack had more repeat heart attacks and deaths starting in the first week of treatment, and the higher relative risk of death lasted at least 4 more years. The celecoxib label carries the same warning.",
+   "conditions": "The label sets no number of days or months for 'recent': don't key a cutoff. The evidence is observational.",
+   "cites": [
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Post-MI Patients",
+     "quote": "patients treated with NSAIDs in the post-MI period were at increased risk of reinfarction, CV-related death, and all-cause mortality beginning in the first week of treatment"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Post-MI Patients",
+     "quote": "the increased relative risk of death in NSAID users persisted over at least the next four years to follow-up"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Post-MI Patients",
+     "quote": "Avoid the use of ibuprofen in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Medication Guide",
+     "quote": "Avoid taking NSAIDs after a recent heart attack, unless your healthcare provider tells you to"
+    },
+    {
+     "src": "dm-celebrex",
+     "loc": "5.1, Post-MI Patients",
+     "quote": "Avoid the use of CELEBREX in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events"
+    }
+   ],
+   "see": [
+    "RX-7"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "nsaid-cardiovascular",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Gabapentin with an opioid or another CNS depressant, or in someone with breathing disease, has been linked to serious, life-threatening or fatal respiratory depression. If the two are prescribed together, the label says to watch for respiratory depression and sedation. Gabapentin doesn't raise the hydrocodone level: it lowers it, by about 21% to 22% at a 500 mg dose.",
+   "conditions": "The pair isn't contraindicated on the label.",
+   "cites": [
+    {
+     "src": "dm-neurontin",
+     "loc": "5.8 Respiratory Depression",
+     "quote": "associating gabapentin with serious, life-threatening, or fatal respiratory depression when coadministered with CNS depressants, including opioids, or in the setting of underlying respiratory impairment"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "5.8 Respiratory Depression",
+     "quote": "monitor patients for symptoms of respiratory depression and sedation"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "Gabapentin is not appreciably metabolized in humans"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "decreases hydrocodone (10 mg; N=50) C max and AUC values in a dose-dependent manner relative to administration of hydrocodone alone"
+    }
+   ],
+   "see": [
+    "OPI-6",
+    "RES-12"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "opioid-cns-depressants",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SU-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA: decay from methamphetamine use has a distinct pattern, on the buccal smooth surfaces at the gumline and between the front teeth. Fast, unexplained decay in a teenager or young adult, dry mouth, clenching and grinding, jaw joint pain, trismus and weight loss add to the picture. The drug stimulates the sympathetic nervous system and lowers saliva flow, and many users drink a lot of sugared soda.",
+   "conditions": "The pattern raises suspicion. It doesn't prove use.",
+   "cites": [
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "A distinct and often severe pattern of decay can often be seen on the buccal smooth surface of the teeth at the cementoenamel junction and the interproximal surfaces of the anterior teeth"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Dental care implications",
+     "quote": "Unaccounted for and accelerated decay in teenagers and young adults"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Dental care implications",
+     "quote": "Malnourished appearance in heavy users, because methamphetamine acts as an appetite suppressant"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "methamphetamine stimulates the sympathetic nervous system, acting on adrenergic receptors and causing decreased salivary flow"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "may also consume large quantities of carbonated, sugared soda to both quench thirst and satisfy a craving for sweets"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "bruxism, grinding/clenching, disorders of the temporomandibular joint, myofacial pain, and trismus"
+    }
+   ],
+   "see": [
+    "SU-1",
+    "SU-3"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "XE-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Stomach acid from repeated vomiting (bulimia) or reflux dissolves enamel. After repeated vomiting the palatal surfaces of the upper front teeth tend to be hit hardest. Worn surfaces look smooth, glossy or cupped.",
+   "cites": [
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Chronic alcoholism",
+     "quote": "As in bulimia, the palatal surfaces of anterior maxillary teeth tend to be the most affected"
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Intrinsic causes",
+     "quote": "Other erosive challenges from gastric acid occur from recurrent vomiting, such as occurs in bulimia nervosa"
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Examination",
+     "quote": "silky, glossy or “melted” appearance, with cupped, flattened or smoothed occlusal surfaces"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "erosion",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "XE-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Diabetes and the mouth: diabetes raises the risk of cavities and dry mouth. Untreated type 1 diabetes can also cause unexplained weight loss, and its symptoms usually come on quickly.",
+   "cites": [
+    {
+     "src": "niddk-diabetes-symptoms",
+     "loc": "Symptoms of type 1 diabetes",
+     "quote": "may also have an unexplained weight loss"
+    },
+    {
+     "src": "niddk-diabetes-mouth",
+     "loc": "Other common mouth problems",
+     "quote": "In addition to gum disease, diabetes also increases your risk for"
+    }
+   ],
+   "see": [
+    "XE-4",
+    "SU-4"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "xerostomia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Epinephrine with a nonselective beta-blocker such as propranolol: with the beta-receptors blocked, epinephrine's alpha effect is unopposed. Blood pressure can rise sharply and the heart slows in response. The size of the reaction depends on the dose, and an injection into a vessel makes it worse.",
+   "conditions": "The first quote says 'beta blockers'; the second and the labels (VC-3) limit it to nonselective ones.",
+   "cites": [
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Discussion",
+     "quote": "If patients are on beta blockers, the unopposed alpha-agonism could result in severe hypertension accompanied by significant bradycardia"
+    },
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Table, Hersh and Giannakopoulos 2010",
+     "quote": "a rare but serious interaction can arise between epinephrine or levonordefrin and nonselective beta-blockers, causing notable hypertension and reflex bradycardia"
+    },
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Table, Hersh and Giannakopoulos 2010",
+     "quote": "Accidental intravascular injections or high doses can intensify the response"
+    },
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Table, Mackie and Lam 1991",
+     "quote": "epinephrine increased heart rate by 20±4% before beta-blockade but decreased it by 38±3% after using propranolol"
+    }
+   ],
+   "see": [
+    "VC-3",
+    "VC-4"
+   ],
+   "units": [
+    "pharm",
+    "anes",
+    "medcx"
+   ],
+   "topic": "vasoconstrictor-interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Suzetrigine (Journavx) is a nonopioid for moderate to severe acute pain in adults. It blocks the NaV1.8 sodium channel in peripheral sensory nerves, so pain signals don't reach the spinal cord. Strong CYP3A inhibitors raise its level and are contraindicated with it. A moderate inhibitor calls for a lower dose.",
+   "conditions": "Don't key how well it works against ibuprofen or an opioid.",
+   "cites": [
+    {
+     "src": "dm-journavx",
+     "loc": "1 Indications",
+     "quote": "sodium channel blocker indicated for the treatment of moderate to severe acute pain, including postoperative pain, in adults"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "2.3 Dosage modifications",
+     "quote": "is contraindicated in patients taking strong CYP3A inhibitors"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "5.1",
+     "quote": "Strong and moderate CYP3A inhibitors increase suzetrigine and M6-SUZ (active metabolite) exposures"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "5.1",
+     "quote": "Reduce the JOURNAVX dosage with moderate CYP3A inhibitors"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "12.1 Mechanism of action",
+     "quote": "suzetrigine inhibits transmission of pain signals to the spinal cord and brain"
+    }
+   ],
+   "see": [
+    "PK-1"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EM-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Epinephrine nasal spray (neffy) is approved for emergency treatment of anaphylaxis from 15 kg up: one 2-mg spray at 30 kg or more, one 1-mg spray from 15 to under 30 kg. If there is no improvement, or symptoms worsen, a second new spray goes in the same nostril starting 5 minutes after the first. Emergency care is still needed. Two sprays should be within reach at all times.",
+   "conditions": "Brand label. Injector doses are EM-1.",
+   "cites": [
+    {
+     "src": "dm-neffy",
+     "loc": "1 Indications",
+     "quote": "indicated for emergency treatment of type I allergic reactions, including anaphylaxis, in adult and pediatric patients who weigh 15 kg or greater"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "2.1",
+     "quote": "30 kg or Greater One spray of neffy 2 mg 15 kg to less than 30 kg One spray of neffy 1 mg"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "2.1",
+     "quote": "in the same nostril with a new nasal spray starting 5 minutes after the first dose"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "Patient information",
+     "quote": "Get emergency medical help for further treatment of the allergic emergency"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "2.1",
+     "quote": "have immediate access to two neffy nasal sprays at all times"
+    }
+   ],
+   "see": [
+    "EM-1",
+    "EM-9"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "anaphylaxis",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "PK-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Repeated dosing (first-order drug): the level climbs until the amount lost in each interval equals the amount taken in, which is steady state. The average steady level rises in proportion to the dosing rate (dose divided by interval). How long it takes depends only on the half-life: about 88% of the way after three half-lives and 94% after four. Changing the dose or the interval doesn't make it faster.",
+   "conditions": "First-order drugs only.",
+   "cites": [
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Description",
+     "quote": "At steady state, the amount of drug lost in each interval equals the amount gained"
+    },
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Description",
+     "quote": "Rate of dose administration (unit dose divided by dosing interval), which affects proportionally the steady state plasma concentration"
+    },
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Description",
+     "quote": "The time required to reach steady state is determined by the drug’s half-life"
+    },
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Rate of accumulation to plateau",
+     "quote": "after three elimination half-lives 88%, and after four half-lives 94 % of the steady state concentration is reached"
+    }
+   ],
+   "see": [
+    "PK-3"
+   ],
+   "units": [
+    "pharm",
+    "physio"
+   ],
+   "topic": "pharmacokinetics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AS-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Carbamazepine label (boxed warning): it can cause Stevens-Johnson syndrome and toxic epidermal necrolysis, and the inherited HLA-B*15:02 variant, found almost only in people with Asian ancestry, raises the risk. Test for it before the first dose in anyone whose ancestry carries the risk, and don't use the drug in someone who tests positive unless the benefit clearly outweighs the risk. Over 90% of these reactions come in the first few months. A blood count is also needed before starting, because of aplastic anemia and agranulocytosis.",
+   "conditions": "The label writes the variant as HLA-B*1502. It is rare in Japan and Korea (under 1%).",
+   "cites": [
+    {
+     "src": "dm-tegretol",
+     "loc": "Warnings",
+     "quote": "testing for HLA-B*1502 should be performed in patients with ancestry in populations in which HLA-B*1502 may be present"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Boxed warning",
+     "quote": "HLA-B*1502 is found almost exclusively in patients with ancestry across broad areas of Asia"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Warnings",
+     "quote": "Greater than 15% of the population is reported positive in Hong Kong, Thailand, Malaysia, and parts of the Philippines"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Warnings",
+     "quote": "will experience SJS/TEN have this reaction within the first few months of treatment"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Boxed warning",
+     "quote": "complete pretreatment hematological testing should be obtained as a baseline"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Medication Guide",
+     "quote": "certain types of nerve pain (trigeminal and glossopharyngeal neuralgia)"
+    }
+   ],
+   "see": [
+    "CNV-14"
+   ],
+   "units": [
+    "pharm",
+    "medcx",
+    "ortho",
+    "opath"
+   ],
+   "topic": "carbamazepine",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA (2024): when a patient has a history of a substance use disorder, take special care before prescribing an opioid, and talk with the patient's other clinicians. Nonopioid pain relievers come first. Bupivacaine or articaine given before the patient leaves is suggested over 2% lidocaine or 3% mepivacaine.",
+   "conditions": "The bupivacaine suggestion is conditional.",
+   "cites": [
+    {
+     "src": "ada-pain-2024",
+     "loc": "Good practice statements",
+     "quote": "Special care should be taken when prescribing opioids to a patient with a substance use disorder"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Recommendation 3",
+     "quote": "infiltration injection instead of 2% lidocaine plus 1:100,000 epinephrine or 3% mepivacaine"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Local anesthetics",
+     "quote": "bupivacaine administered before discharge could reduce the need for rescue analgesia 8 through 48 hours postoperatively"
+    }
+   ],
+   "see": [
+    "RX-5",
+    "OPI-10"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioid-sparing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "How long two dental anesthetics last on their labels: plain 3% mepivacaine gives about 20 minutes of operating anesthesia in the upper jaw and 40 in the lower. Bupivacaine 0.5% with epinephrine may last two to three times longer than lidocaine or mepivacaine, in many patients up to 7 hours.",
+   "cites": [
+    {
+     "src": "dm-carbocaine",
+     "loc": "Clinical pharmacology",
+     "quote": "will ordinarily provide operating anesthesia of 20 minutes in the upper jaw and 40 minutes in the lower jaw"
+    },
+    {
+     "src": "dm-vivacaine",
+     "loc": "Clinical pharmacology",
+     "quote": "anesthesia may last two or three times longer than lidocaine and mepivacaine for dental use, in many patients up to 7 hours"
+    }
+   ],
+   "see": [
+    "RX-5",
+    "RX-15",
+    "LA-10"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "NSAIDs can raise the blood potassium level, even in some people with healthy kidneys.",
+   "cites": [
+    {
+     "src": "dm-celebrex",
+     "loc": "5.6, Hyperkalemia",
+     "quote": "Increases in serum potassium concentration, including hyperkalemia, have been reported with use of NSAIDs, even in some patients without renal impairment"
+    }
+   ],
+   "see": [
+    "DI-9"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Propranolol slows the clearance of lidocaine and raises its level (by about 25% in the label's study). Lidocaine toxicity has been reported with the pair.",
+   "cites": [
+    {
+     "src": "dm-propranolol",
+     "loc": "7 Drug interactions",
+     "quote": "The clearance of lidocaine is reduced with administration of propranolol."
+    },
+    {
+     "src": "dm-propranolol",
+     "loc": "12.3 Pharmacokinetics, drug interactions",
+     "quote": "The metabolism of lidocaine is inhibited by co-administration of propranolol, resulting in a 25% increase in lidocaine concentrations."
+    }
+   ],
+   "see": [
+    "DI-10",
+    "VC-3"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-28",
+   "status": "verified",
+   "risk": "high",
+   "claim": "CDC (2022): sleep-disordered breathing, including sleep apnea, raises the risk of dangerous breathing problems on an opioid. Avoid opioids when possible if it is moderate or severe, and offer naloxone if one is prescribed.",
+   "cites": [
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 8, sleep-disordered breathing",
+     "quote": "Clinicians should avoid prescribing opioids to patients with moderate or severe sleep-disordered breathing, whenever possible, to minimize risks for respiratory depression"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 8, sleep-disordered breathing",
+     "quote": "sleep apnea was associated with increased risk for life-threatening respiratory/central nervous system depression or overdose"
+    }
+   ],
+   "see": [
+    "OPI-4"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "opioid-naloxone",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "High prescription cost is a common reason patients skip or never pick up a medicine, and most will not mention it unless they are asked. A plain question, whether the cost of any medicine is a burden, works well. Brand-name drugs are one common cause of a high price.",
+   "cites": [
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Introduction",
+     "quote": "most patients will not mention their cost concerns unless specifically asked"
+    },
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Introduction",
+     "quote": "such as not picking up a prescription or skipping doses to conserve quantities"
+    },
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Step one",
+     "quote": "Is the cost of any of your medications a burden for you?"
+    },
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Common reasons for medication-related cost burdens",
+     "quote": "Use of high-tiered or brand name drugs"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "adherence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "DailyMed, from the National Library of Medicine, holds the most recent labeling drug companies have submitted to FDA. In a prescription drug's label, section 4 (Contraindications) lists when the drug must not be used, other medicines included, and section 7 (Drug Interactions) describes important interactions and gives practical steps to prevent or manage them.",
+   "conditions": "The labeling on DailyMed may not have been verified by FDA. Labels approved before June 2001 can be in an older format without these section numbers.",
+   "cites": [
+    {
+     "src": "dailymed-about",
+     "loc": "DailyMed overview",
+     "quote": "The labeling on DailyMed is the most recent submitted labeling to the FDA by companies and currently in use"
+    },
+    {
+     "src": "cfr-21-201-57",
+     "loc": "(c)(5) Contraindications",
+     "quote": "This section must describe any situations in which the drug should not be used"
+    },
+    {
+     "src": "cfr-21-201-57",
+     "loc": "(c)(8) Drug interactions",
+     "quote": "This section must contain a description of clinically significant interactions, either observed or predicted, with other prescription or over-the-counter drugs"
+    },
+    {
+     "src": "cfr-21-201-57",
+     "loc": "(c)(8) Drug interactions",
+     "quote": "specific practical instructions for preventing or managing them"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-information",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Isolated stomach symptoms, such as nausea or loose stools, after a penicillin are a side effect, not an allergy, and count as a low-risk history. Many people confuse the two. Taking amoxicillin at the start of a meal lowers the chance of stomach upset.",
+   "conditions": "Isolated means no hives, swelling, breathing trouble, faintness or severe rash. Repeated vomiting 1 to 4 hours after a dose, or lasting watery diarrhea after a course, is a different problem (enterocolitis, C. difficile).",
+   "cites": [
+    {
+     "src": "jama-penicillin-2019",
+     "loc": "Abstract",
+     "quote": "Low-risk histories include patients having isolated nonallergic symptoms, such as gastrointestinal symptoms"
+    },
+    {
+     "src": "medlineplus-drug-allergies",
+     "loc": "Causes",
+     "quote": "Many people confuse an unpleasant, but not serious, side effect of a medicine (such as nausea) with a drug allergy"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "2.1 Important administration instructions",
+     "quote": "To minimize the potential for gastrointestinal intolerance, amoxicillin should be taken at the start of a meal"
+    }
+   ],
+   "see": [
+    "AB-5",
+    "AB-8"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "penicillin-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HIV-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Emtricitabine with tenofovir disoproxil fumarate (Truvada) has two uses: with other antiretroviral drugs to treat HIV infection, or on its own as preexposure prophylaxis (PrEP) in people who do not have HIV. For PrEP the person must test negative right before starting and at least every 3 months.",
+   "cites": [
+    {
+     "src": "dm-truvada",
+     "loc": "1 Indications and usage",
+     "quote": "in combination with other antiretroviral agents for the treatment of HIV-1 infection"
+    },
+    {
+     "src": "dm-truvada",
+     "loc": "Boxed warning",
+     "quote": "TRUVADA used for HIV-1 PrEP must only be prescribed to individuals confirmed to be HIV-negative immediately prior to initiating and at least every 3 months during use"
+    },
+    {
+     "src": "hivinfo-prep",
+     "loc": "Key points",
+     "quote": "Pre-exposure prophylaxis (PrEP) is HIV medicine for people who do not have HIV"
+    }
+   ],
+   "see": [
+    "HIV-3"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "medication-history",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HERB-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "St. John's wort is taken for low mood. It is a strong inducer of CYP3A, so it can weaken many medicines, birth control pills included. Triazolam is a sensitive CYP3A substrate, so its level is expected to fall. With drugs that affect serotonin it can add to serotonin side effects, which can be serious. The effect on CYP3A takes about a week to fade after the last dose.",
+   "conditions": "The effect varies with the preparation. The triazolam effect is worked out from the two table entries; don't give a size.",
+   "cites": [
+    {
+     "src": "fda-ddi-table",
+     "loc": "Table",
+     "quote": "St. John’s wort 18 3A strong inducer"
+    },
+    {
+     "src": "fda-ddi-table",
+     "loc": "Table",
+     "quote": "triazolam 3A sensitive substrate"
+    },
+    {
+     "src": "nccih-st-johns-wort",
+     "loc": "Safety",
+     "quote": "St. John’s wort can weaken the effects of many medicines"
+    },
+    {
+     "src": "nccih-st-johns-wort",
+     "loc": "Safety",
+     "quote": "certain antidepressants or other drugs that affect serotonin"
+    },
+    {
+     "src": "sjw-cyp3a-recovery-2008",
+     "loc": "Abstract, Conclusions",
+     "quote": "progressively returns to the basal level after approximately 1 week"
+    }
+   ],
+   "see": [
+    "PK-1",
+    "OPI-21"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "herbal-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "MedWatch is how health professionals report a serious reaction to a drug to FDA, on Form FDA 3500. The reporter only needs to suspect the drug: certainty that it caused the reaction is not required. A reaction is serious if, for example, it was life-threatening or put the patient in the hospital. Reporting is voluntary, and FDA relies on it once a drug is on the market.",
+   "conditions": "Vaccines go to VAERS instead. The ADA Code separately asks its members to tell FDA about a suspected serious reaction (ETH-37).",
+   "cites": [
+    {
+     "src": "fda-form-3500",
+     "loc": "Section B1",
+     "quote": "it is not necessary to be certain of a cause/effect relationship between the adverse event and the use of the medical product"
+    },
+    {
+     "src": "fda-form-3500",
+     "loc": "General instructions",
+     "quote": "Please limit your submissions to those events that are serious."
+    },
+    {
+     "src": "fda-form-3500",
+     "loc": "General instructions",
+     "quote": "Adverse events involving vaccines should be reported to the Vaccine Adverse Event Reporting System (VAERS)"
+    },
+    {
+     "src": "fda-serious-event",
+     "loc": "Hospitalization",
+     "quote": "Report if admission to the hospital or prolongation of hospitalization was a result of the adverse event"
+    }
+   ],
+   "see": [
+    "ETH-37"
+   ],
+   "units": [
+    "pharm",
+    "prof"
+   ],
+   "topic": "drug-safety-reporting",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Children who take sugar-containing liquid medicines long term have a higher risk of caries. Ways to lower it: a sugar-free or tablet form where there is one, giving doses at mealtimes, avoiding a dose just before bed, brushing with toothpaste after a dose, and fluoride.",
+   "conditions": "The advice comes from abstracts of a 1997 review and a 2024 laboratory study. A medicine's timing or form changes only with its prescriber.",
+   "cites": [
+    {
+     "src": "nzdj-sugar-medicines-1997",
+     "loc": "Abstract",
+     "quote": "Children who are taking long-term sugar-containing liquid medicines have an increased risk of developing dental caries"
+    },
+    {
+     "src": "nzdj-sugar-medicines-1997",
+     "loc": "Abstract",
+     "quote": "avoiding ingestion of the medicine before bed"
+    },
+    {
+     "src": "nzdj-sugar-medicines-1997",
+     "loc": "Abstract",
+     "quote": "brushing with toothpaste or chewing sugar-free gum after taking the medicine"
+    },
+    {
+     "src": "plm-sugar-ph-2024",
+     "loc": "Conclusion",
+     "quote": "Medications with high sugar content and low pH can cause caries development"
+    }
+   ],
+   "units": [
+    "pharm",
+    "peds"
+   ],
+   "topic": "oral-effects",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Acetaminophen, US and Canadian consensus (2025): send the person to an emergency department after 200 mg/kg or 10 g, whichever is less, within 24 hours. Lower amounts count when taken for longer: 6 g a day within 48 hours, or 4 g a day for more than 48 hours. Symptoms may not appear for 12 hours or more, and treatment within 8 hours gives a very good chance of recovery. Delay can lead to fatal liver failure.",
+   "conditions": "The guideline was read from its abstract. A poison center (1-800-222-1222 in the US) can advise at any time, but do not offer it as a wrong choice.",
+   "cites": [
+    {
+     "src": "apap-triage-2025",
+     "loc": "Abstract, Results",
+     "quote": "≥200 mg/kg or 10 g (whichever is less) within 24 h"
+    },
+    {
+     "src": "apap-triage-2025",
+     "loc": "Abstract, Discussion",
+     "quote": "some patients develop fatal liver failure due to missed diagnoses and delays in treatment"
+    },
+    {
+     "src": "medlineplus-apap-overdose",
+     "loc": "Symptoms",
+     "quote": "Symptoms may not occur until 12 or more hours after the acetaminophen was swallowed"
+    },
+    {
+     "src": "medlineplus-apap-overdose",
+     "loc": "Outlook",
+     "quote": "If treatment is received within 8 hours of the overdose, there is a very good chance of recovery"
+    }
+   ],
+   "see": [
+    "RX-4",
+    "LIV-4",
+    "RX-8"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "acetaminophen-overdose",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Federal rule: a controlled-substance prescription is valid only if it is written for a legitimate medical purpose by a practitioner acting in the usual course of professional practice. Responsibility for proper prescribing rests on the prescriber.",
+   "conditions": "The rule covers every controlled schedule, so tramadol (Schedule IV) as well as hydrocodone. It does not itself say \"examination\" or \"record\"; states spell those out.",
+   "cites": [
+    {
+     "src": "cfr-21-1306-04",
+     "loc": "(a)",
+     "quote": "must be issued for a legitimate medical purpose by an individual practitioner acting in the usual course of his professional practice"
+    },
+    {
+     "src": "cfr-21-1306-04",
+     "loc": "(a)",
+     "quote": "The responsibility for the proper prescribing and dispensing of controlled substances is upon the prescribing practitioner"
+    }
+   ],
+   "see": [
+    "OPI-5",
+    "RM-17"
+   ],
+   "units": [
+    "pharm",
+    "prof"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SU-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA: people who use cannabis regularly have more caries than nonusers, particularly on smooth surfaces that are normally easy to reach. Cannabis can dry the mouth, and THC raises appetite, which often leads to snacks that feed decay. Ask about cannabis in the history, and stress fluoride, oral hygiene and healthy snacking.",
+   "cites": [
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "Regular cannabis users are known to have significantly higher incidence of caries than nonusers"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "particularly on normally easy-to-reach smooth surfaces"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "THC, is an appetite stimulant, which often leads users to consume cariogenic snack foods"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "It may also lead to xerostomia (dry mouth)"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Patient care",
+     "quote": "inform the patient of the importance of fluoride, good oral hygiene practices, and healthy snacking"
+    }
+   ],
+   "see": [
+    "SU-2"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "FDA rates a generic as therapeutically equivalent when it has the same active ingredient, strength and form as the brand and is bioequivalent, so it can be expected to work the same. The 80% to 125% limits apply to the 90% confidence interval of the ratio of generic to brand blood levels, not to how much drug a tablet holds. Across 2,070 studies the average difference in total exposure (AUC) was 3.56%.",
+   "cites": [
+    {
+     "src": "fda-orange-book-preface",
+     "loc": "1.2 Therapeutic equivalence",
+     "quote": "can be substituted with the full expectation that the substituted product can be expected to have the same clinical effect and safety profile as the prescribed product"
+    },
+    {
+     "src": "davit-generics-2009",
+     "loc": "Abstract, Results",
+     "quote": "The average difference in C(max) and AUC between generic and innovator products was 4.35% and 3.56%, respectively"
+    },
+    {
+     "src": "fda-be-statistics-2001",
+     "loc": "Average bioequivalence",
+     "quote": "the calculated confidence interval should fall within a BE limit, usually 80-125% for the ratio of the product averages"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "generic-drugs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "FDA has approved one CBD drug, Epidiolex, a prescription drug for seizures in certain rare conditions. No other CBD product is FDA-approved, and none is approved for pain. Some firms market CBD for medical uses anyway, and FDA has sent them warning letters.",
+   "cites": [
+    {
+     "src": "fda-cannabis-cbd",
+     "loc": "Question 4",
+     "quote": "There are no other FDA-approved drug products that contain CBD"
+    },
+    {
+     "src": "fda-cannabis-cbd",
+     "loc": "Question 3",
+     "quote": "FDA has approved Epidiolex, which contains a purified form of the drug substance CBD for the treatment of seizures"
+    },
+    {
+     "src": "fda-cannabis-cbd",
+     "loc": "Question 4",
+     "quote": "some firms are marketing CBD products to treat diseases or for other therapeutic uses"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Medicinal and OTC cannabis",
+     "quote": "research on cannabis use for treating orofacial pain is extremely limited at present"
+    }
+   ],
+   "see": [
+    "RX-1",
+    "EV-1"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-approval",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PK-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Amoxicillin's effect follows how long its level stays above the minimum inhibitory concentration (MIC), not how high the peak goes. In a mouse study it did nothing below 20% of the dosing interval and worked best above 35 to 40%. Its half-life is about 1 hour (61.3 minutes), so a tripled dose adds only about 1.6 hours above the MIC.",
+   "conditions": "The 1.6 hours is arithmetic: log2(3) half-lives. State the peak, MIC and half-life in the stem.",
+   "cites": [
+    {
+     "src": "amox-clav-tmic-1999",
+     "loc": "Abstract",
+     "quote": "if T >MIC was below 20% there was no effect on bacterial numbers in the lungs"
+    },
+    {
+     "src": "amox-clav-tmic-1999",
+     "loc": "Abstract",
+     "quote": "greater than 35 to 40% of the dosing interval, bacteriological cure was maximal"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "12.3 Metabolism and excretion",
+     "quote": "The half-life of amoxicillin is 61.3 minutes"
+    }
+   ],
+   "see": [
+    "PK-3"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "pharmacokinetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HIV-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "HIV post-exposure prophylaxis (PEP) is a short course: HIV medicines taken every day for 28 days, started within 72 hours after a possible exposure.",
+   "cites": [
+    {
+     "src": "hivinfo-pep",
+     "loc": "Key points",
+     "quote": "refers to a short course (28 days) of HIV medicines"
+    },
+    {
+     "src": "hivinfo-pep",
+     "loc": "Key points",
+     "quote": "PEP must be started within 72 hours after a possible exposure"
+    }
+   ],
+   "see": [
+    "HIV-3",
+    "HIV-4"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "medication-history",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After bariatric surgery such as Roux-en-Y gastric bypass, NSAIDs are avoided if possible, because they have been linked to ulcers and perforation where the stomach pouch joins the bowel (the anastomosis). The guideline says to have another pain medicine picked out before the surgery. For dental pain, acetaminophen at full dose is the choice.",
+   "conditions": "A 2013 guideline (grade C). The evidence is mixed: a 2024 meta-analysis found no significant link between NSAIDs and marginal ulcers (odds ratio 1.337, 95% CI 0.632 to 2.826). Key it as \"avoid, choose acetaminophen first\", never as an absolute contraindication.",
+   "cites": [
+    {
+     "src": "bariatric-guideline-2013",
+     "loc": "R64",
+     "quote": "should be completely avoided after bariatric surgery, if possible, because they have been implicated in the development of anastomotic ulcerations/ perforations"
+    },
+    {
+     "src": "bariatric-meds-2020",
+     "loc": "Drug-class-specific recommendations",
+     "quote": "NSAIDs and corticosteroids should be avoided due to risk of gastric damage"
+    },
+    {
+     "src": "marginal-ulcer-meta-2024",
+     "loc": "Results",
+     "quote": "NSAIDs (OR: 1.337; 95% CI: 0.632–2.826"
+    }
+   ],
+   "see": [
+    "RX-2"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "acute-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Opioids for teenagers after dental surgery: adolescents have an especially high risk of opioid use disorder, even after a single exposure, so the ADA guideline asks for extreme caution. It also says to avoid delayed (\"just-in-case\") opioid prescriptions, and to get consent from the parent or guardian of a minor.",
+   "conditions": "Not a ban: the guideline's rare opioid add-on covers adolescents too (RX-3).",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-pain-2024",
+     "loc": "Background, on adolescents",
+     "quote": "Adolescents are at an especially increased risk of developing an opioid use disorder, even after a single exposure"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Abstract",
+     "quote": "should exert extreme caution when prescribing opioids to adolescents and young adults"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Discussion, opioid stewardship",
+     "quote": "avoid delayed prescriptions (just-in-case approach)"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Good practice statements, when opioids are prescribed",
+     "quote": "obtain informed consent from the patient (or in the case of minors, the parent or guardian)"
+    }
+   ],
+   "see": [
+    "RX-1",
+    "RX-3"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "acute-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Tramadol with a CYP2D6 inhibitor (the label's examples include paroxetine, fluoxetine, bupropion and quinidine): tramadol goes up and M1, the stronger opioid, goes down. The higher tramadol raises the risk of seizures and serotonin syndrome, and the lower M1 can weaken pain relief.",
+   "conditions": "CYP3A4 inhibitors are different: they can raise both tramadol and M1.",
+   "cites": [
+    {
+     "src": "dm-tramadol",
+     "loc": "7 Drug Interactions, Inhibitors of CYP2D6",
+     "quote": "may result in an increase in the plasma concentration of tramadol and a decrease in the plasma concentration of M1"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "5.7 Risks of Interactions with Drugs Affecting Cytochrome P450 Isoenzymes",
+     "quote": "increased risk for serious adverse events including seizures and serotonin syndrome"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "7 Drug Interactions, Inhibitors of CYP2D6",
+     "quote": "decreased M1 exposure could result in decreased therapeutic effects"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "7 Drug Interactions, Inhibitors of CYP2D6",
+     "quote": "Examples: Quinidine, fluoxetine, paroxetine and bupropion"
+    }
+   ],
+   "see": [
+    "OPI-20",
+    "OPI-21",
+    "OPI-22"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "cyp-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Antibiotics and birth control pills: CDC says most broad-spectrum antibiotics don't make combined oral contraceptives less effective, but rifampin does. Amoxicillin's own label still warns that it may lower estrogen reabsorption and the pill's effect. With an enzyme inducer such as rifampin, the pill's label calls for a backup method during treatment and for 28 days after it ends.",
+   "conditions": "CDC's category for rifampin or rifabutin with combined pills is 3. Name CDC when keying that amoxicillin doesn't matter, because the drug's label differs.",
+   "stem_names": [
+    "CDC"
+   ],
+   "cites": [
+    {
+     "src": "cdc-mec-2024",
+     "loc": "Combined hormonal contraceptives, Antimicrobial therapy",
+     "quote": "Most broad-spectrum antibiotics do not affect the contraceptive effectiveness of COCs"
+    },
+    {
+     "src": "cdc-mec-2024",
+     "loc": "Combined hormonal contraceptives, Antimicrobial therapy",
+     "quote": "The balance of the evidence suggests that rifampin reduces the effectiveness of COCs"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "7.4 Oral Contraceptives",
+     "quote": "leading to lower estrogen reabsorption and reduced efficacy of combined oral estrogen/progesterone contraceptives"
+    },
+    {
+     "src": "dm-sprintec",
+     "loc": "7 Drug Interactions, enzyme inducers",
+     "quote": "to continue back-up contraception for 28 days after discontinuing the enzyme inducer"
+    }
+   ],
+   "see": [
+    "DI-7"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Metronidazole and alcohol: the label says none during treatment and for at least 3 days after (DI-1). CDC's 2021 STI guidelines disagree and call avoiding alcohol unnecessary. The drug's half-life is about 8 hours.",
+   "conditions": "Say whose rule it is. Follow the label in keys.",
+   "cites": [
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Metronidazole and alcohol",
+     "quote": "refraining from alcohol use while taking metronidazole (or tinidazole) is unnecessary"
+    },
+    {
+     "src": "dm-metronidazole",
+     "loc": "Clinical Pharmacology",
+     "quote": "The average elimination half-life of metronidazole in healthy subjects is eight hours"
+    },
+    {
+     "src": "dm-metronidazole",
+     "loc": "Contraindications",
+     "quote": "Discontinue consumption of alcohol or products containing propylene glycol during and for at least three days after therapy"
+    }
+   ],
+   "see": [
+    "DI-1"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Chlorhexidine allergy: anaphylaxis has been reported with dental products that contain chlorhexidine. Someone who reacted to a chlorhexidine rinse must not get it in any form, which includes the PerioChip (2.5 mg of chlorhexidine in a gelatin chip).",
+   "units": [
+    "pharm",
+    "perio"
+   ],
+   "cites": [
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Contraindications",
+     "quote": "should not be used by persons who are known to be hypersensitive to chlorhexidine gluconate"
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Warnings",
+     "quote": "Anaphylaxis, as well as serious allergic reactions, have been reported during postmarketing use with dental products containing chlorhexidine"
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Contraindications",
+     "quote": "should not be used in any patient who has a known sensitivity to chlorhexidine"
+    },
+    {
+     "src": "dm-periochip",
+     "loc": "Description",
+     "quote": "contains 2.5 mg of chlorhexidine gluconate in a biodegradable matrix of hydrolyzed gelatin"
+    }
+   ],
+   "see": [
+    "LD-2"
+   ],
+   "topic": "drug-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A shellfish allergy isn't an iodine allergy: it is a reaction to tropomyosin, a muscle protein, so it doesn't rule out povidone-iodine.",
+   "conditions": "A past reaction to povidone-iodine itself is a different matter.",
+   "cites": [
+    {
+     "src": "iodine-allergy-2022",
+     "loc": "Background, on claimed iodine allergy",
+     "quote": "shellfish allergy is due to tropomyosins in muscle tissue"
+    },
+    {
+     "src": "iodine-allergy-2022",
+     "loc": "Key Summary Points",
+     "quote": "Iodine allergy is a myth."
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Clavulanate blocks some beta-lactamases, so it restores amoxicillin against bacteria that resist by making one, such as many Prevotella. It does nothing for bacteria that resist by changing their penicillin-binding proteins, such as resistant streptococci.",
+   "conditions": "The \"adds nothing\" quote is about Streptococcus pneumoniae. Resistant viridans streptococci share the mechanism (altered penicillin-binding proteins), not a beta-lactamase.",
+   "cites": [
+    {
+     "src": "dm-amox-clav",
+     "loc": "11 Description",
+     "quote": "possesses the ability to inactivate some beta-lactamases by blocking the active sites of these enzymes"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "12.4 Microbiology",
+     "quote": "mediated primarily through enzymes called beta-lactamases that cleave the beta-lactam ring of amoxicillin, rendering it inactive"
+    },
+    {
+     "src": "prevotella-beta-lactamase-1999",
+     "loc": "Abstract",
+     "quote": "All isolates were susceptible to amoxicillin-clavulanate"
+    },
+    {
+     "src": "beta-lactam-resistance-perio-2012",
+     "loc": "Mechanisms",
+     "quote": "alteration(s) of the penicillin-binding proteins"
+    },
+    {
+     "src": "sinusitis-abx-2004",
+     "loc": "Amoxicillin",
+     "quote": "the addition of clavulanate to amoxicillin does not affect the intrinsic activity against S pneumoniae"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-resistance",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Risk of community C. difficile infection by antibiotic (2013 meta-analysis, odds ratios against no antibiotic): clindamycin 16.80, fluoroquinolones 5.50, cephalosporins, monobactams and carbapenems 5.68, macrolides 2.65. In someone at risk, the lower-risk drug is preferred.",
+   "conditions": "Observational data. For a patient with recent C. difficile and a severe penicillin allergy who truly needs an antibiotic, azithromycin has the lowest risk of the usual alternatives. It still isn't zero.",
+   "cites": [
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "clindamycin (OR = 16.80"
+    },
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "macrolides (OR = 2.65"
+    },
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "fluoroquinolones (OR = 5.50"
+    },
+    {
+     "src": "cdi-abx-meta-2013",
+     "loc": "Abstract",
+     "quote": "Avoidance of high-risk antibiotics (such as clindamycin, CMCs, and fluoroquinolones) in favor of lower-risk antibiotics"
+    }
+   ],
+   "see": [
+    "AB-5"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Long QT syndrome: azithromycin and levofloxacin can prolong the QT interval and cause torsades de pointes. Azithromycin's label lists congenital long QT syndrome among the higher-risk groups, and levofloxacin's says to avoid it with a known long QT interval. Clindamycin's label has no QT warning.",
+   "conditions": "That clindamycin's label has no QT warning was checked by searching the whole label (dm-clindamycin) for \"QT\" on 2026-12-31: none.",
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-azithromycin",
+     "loc": "5.4 QT Prolongation",
+     "quote": "congenital long QT syndrome"
+    },
+    {
+     "src": "dm-levofloxacin",
+     "loc": "5.11 Prolongation of the QT Interval",
+     "quote": "should be avoided in patients with known prolongation of the QT interval"
+    }
+   ],
+   "see": [
+    "AB-5",
+    "OPI-14"
+   ],
+   "topic": "antibiotic-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-6",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A lab result or a surrogate (a stand-in measure such as bacteria killed in a dish or counts in saliva) doesn't show that patients do better. FDA counts a prescription-drug ad as misleading if it suggests such data have clinical significance when none has been shown.",
+   "conditions": "The rule covers prescription-drug ads. The principle holds for any product.",
+   "units": [
+    "pharm",
+    "pubh"
+   ],
+   "cites": [
+    {
+     "src": "cfr-21-202-1",
+     "loc": "(e)(6)(vii)",
+     "quote": "in a way that suggests they have clinical significance when in fact no such clinical significance has been demonstrated"
+    },
+    {
+     "src": "fda-surrogate-endpoints",
+     "loc": "What is a surrogate endpoint",
+     "quote": "A surrogate endpoint does not measure the clinical benefit of primary interest in and of itself"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Two drugs each beating placebo doesn't show which is better. A smaller P value against placebo doesn't mean a stronger drug, and overlapping confidence intervals don't prove the drugs are equal. That takes a direct comparison of the two.",
+   "units": [
+    "pharm",
+    "pubh"
+   ],
+   "cites": [
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of confidence intervals, no. 21",
+     "quote": "If two confidence intervals overlap, the difference between two estimates or studies is not significant . No!"
+    },
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of confidence intervals, no. 21",
+     "quote": "comparison between groups requires statistics that directly test and estimate the differences across groups"
+    },
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of single P values",
+     "quote": "when a study is large, very minor effects or small assumption violations can lead to statistically significant tests"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "GRADE's strength of a recommendation is separate from the certainty of its evidence. Strong: most patients should get it. Conditional: different choices suit different patients, so the clinician helps each one decide by their own values and preferences. A panel can make a strong recommendation on low-certainty evidence: the ADA's against antibiotics for symptomatic irreversible pulpitis is one.",
+   "conditions": "The words \"recommends\" and \"suggests\" don't always match the strength (the ADA's 2024 pain guideline \"recommends\" some conditional ones), so a stem gives the printed strength.",
+   "units": [
+    "pharm",
+    "pubh"
+   ],
+   "cites": [
+    {
+     "src": "ada-abx-2019",
+     "loc": "Table 3",
+     "quote": "Most individuals should receive the intervention"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Table 3",
+     "quote": "Recognize that different choices will be appropriate for individual patients and that you must help each patient arrive at a management decision consistent with his or her values and preferences"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Recommendation 1",
+     "quote": "(Strong recommendation, low certainty in the evidence)"
+    }
+   ],
+   "see": [
+    "NRT-1"
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Cephalexin, cefadroxil, cefprozil and cefaclor carry the same or nearly the same side chain as amoxicillin and ampicillin, and immediate allergy among beta-lactams follows the side chain more than the shared ring. In a pooled analysis of penicillin-allergic patients, cross-reactivity was 16.5% for these cephalosporins and 2.1% for those with low similarity (cefazolin, cefuroxime and others). Cefazolin shares its side chain with no FDA-approved beta-lactam. Someone who had a severe immediate reaction to a cephalosporin should see an allergist before any beta-lactam.",
+   "conditions": "The 16.5% and 2.1% figures come from penicillin-allergic patients given cephalosporins, the reverse direction. Key the ranking, not a percentage.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "bl-crossreact-2021",
+     "loc": "Cross-reactivity between penicillins and cephalosporins",
+     "quote": "cephalexin, cefadroxil, cefprozil, and cefaclor), which share an identical side chain (similarity score = 1) with an aminopenicillin"
+    },
+    {
+     "src": "bl-crossreact-2021",
+     "loc": "Cross-reactivity between penicillins and cephalosporins",
+     "quote": "with low similarity scores (below 0.4), irrespective of cephalosporin generation"
+    },
+    {
+     "src": "bl-crossreact-2021",
+     "loc": "Cephalosporin-allergic patients",
+     "quote": "25 participants (25.5%) had positive allergy tests to penicillins"
+    },
+    {
+     "src": "ceph-sidechains-2019",
+     "loc": "Side chains",
+     "quote": "Amoxicillin shares the same side chain as ampicillin, cephalexin, cefadroxil, cefprozil, and cefaclor"
+    },
+    {
+     "src": "ceph-sidechains-2019",
+     "loc": "Side chains",
+     "quote": "cefazolin does not share a similar side chain with any of the current FDA-approved β-lactams"
+    },
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Penicillin allergy, Recommendations",
+     "quote": "patients who deny penicillin allergy, but who report previous IgE-type reactions to cephalosporins, should be referred to an allergist for specific cephalosporin testing"
+    }
+   ],
+   "topic": "antibiotic-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AL-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After a severe skin reaction such as Stevens-Johnson syndrome or toxic epidermal necrolysis to a penicillin, the patient is not a candidate for penicillin skin testing or a test dose, and penicillin and every other beta-lactam (cephalosporins included) are avoided indefinitely. Refer the patient to an allergy center.",
+   "conditions": "CDC's advice. Some allergy guidance is less strict about other beta-lactams after specialist review; a dentist does not make that call.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "cdc-sti-2021",
+     "loc": "Penicillin allergy, Recommendations",
+     "quote": "are not candidates for penicillin skin testing or challenge. Penicillin and any other ß-lactam antibiotics should be avoided indefinitely among these patients"
+    }
+   ],
+   "topic": "antibiotic-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Nirmatrelvir/ritonavir (Paxlovid) blocks CYP3A. Oral midazolam and triazolam are contraindicated with it (extreme sedation and respiratory depression), and diazepam, clorazepate, estazolam, flurazepam, zolpidem and buspirone may need a lower dose with monitoring. Lorazepam is cleared by glucuronidation, not CYP3A, so it is among the benzodiazepines least affected.",
+   "conditions": "The Paxlovid label does not name lorazepam. Lorazepam still sedates and slows breathing in its own right.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-paxlovid",
+     "loc": "7.3 Table, Sedative/hypnotics",
+     "quote": "Co-administration contraindicated due to potential for extreme sedation and respiratory depression"
+    },
+    {
+     "src": "dm-paxlovid",
+     "loc": "7.3 Table, Sedative/hypnotics",
+     "quote": "A dose decrease may be needed for these drugs when co-administered with PAXLOVID and monitoring for adverse events."
+    },
+    {
+     "src": "dm-lorazepam",
+     "loc": "Clinical pharmacology",
+     "quote": "Lorazepam is rapidly conjugated at its 3-hydroxy group into lorazepam glucuronide which is then excreted in the urine."
+    },
+    {
+     "src": "covid-psychotropics-2023",
+     "loc": "Table, benzodiazepines",
+     "quote": "emphasizing the preference for temazepam, oxazepam, or lorazepam over alprazolam"
+    }
+   ],
+   "see": [
+    "PK-1"
+   ],
+   "topic": "cyp-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-30",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Codeine and breastfeeding: codeine and morphine are present in human milk. A mother who is a CYP2D6 ultra-rapid metabolizer makes more morphine than expected, and at least one nursing infant has died this way; the codeine and tramadol labels both advise against breastfeeding during treatment. Ibuprofen is the preferred NSAID during breastfeeding, and acetaminophen is usable.",
+   "conditions": "The 2025 review's own table lists codeine as usable, which conflicts with the FDA label: follow the label. Unusual sleepiness on one tablet suggests fast metabolism but does not prove it.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Precautions, Nursing Mothers",
+     "quote": "Codeine and its active metabolite, morphine, are present in human milk."
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Warnings, Nursing Mothers",
+     "quote": "At least one death was reported in a nursing infant who was exposed to high levels of morphine in breast milk because the mother was an ultra-rapid metabolizer of codeine."
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Warnings, Nursing Mothers",
+     "quote": "Breastfeeding is not recommended during treatment with acetaminophen and codeine phosphate tablets."
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "5.6, Nursing Mothers",
+     "quote": "breastfeeding is not recommended during treatment with tramadol hydrochloride tablets"
+    },
+    {
+     "src": "postpartum-dental-2025",
+     "loc": "Analgesics",
+     "quote": "Ibuprofen is the drug of choice among the non-steroidal anti-inflammatory drugs during breastfeeding"
+    },
+    {
+     "src": "postpartum-dental-2025",
+     "loc": "Analgesics",
+     "quote": "paracetamol may be preferred as an analgesic in the first-line"
+    }
+   ],
+   "see": [
+    "OPI-19",
+    "OPI-20",
+    "RX-6"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-31",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Telling serotonin syndrome from look-alikes: it comes on within hours to a few days of starting, raising or adding a serotonergic drug (such as tramadol with an SSRI), with agitation, sweating, fast pulse, fever, large pupils, diarrhea, tremor, brisk reflexes and clonus. Anticholinergic poisoning gives hot, DRY skin, large pupils and quiet bowels without clonus. Opioid overdose gives small pupils and slow breathing. Stop the serotonergic drugs and send for emergency care.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-tramadol",
+     "loc": "5.9 Serotonin Syndrome Risk",
+     "quote": "The onset of symptoms generally occurs within several hours to a few days of concomitant use"
+    },
+    {
+     "src": "dm-tramadol",
+     "loc": "5.9 Serotonin Syndrome Risk",
+     "quote": "Discontinue tramadol hydrochloride tablets if serotonin syndrome is suspected."
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Conclusions",
+     "quote": "Opioid toxicity presents with miosis and hypoventilation; anticholinergic toxicity with hot, dry, agitated delirium, mydriasis, urinary retention, and decreased bowel sounds; and serotonin toxicity with spontaneous or inducible clonus, hyperreflexia, and hyperthermia."
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Serotonin syndrome",
+     "quote": "Hyperreflexia and clonus are key distinguishing features from NMS and anticholinergic toxicity"
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Serotonin syndrome",
+     "quote": "Gastrointestinal symptoms such as diarrhea may also be present"
+    },
+    {
+     "src": "toxidromes-psych-2025",
+     "loc": "Serotonin syndrome",
+     "quote": "involves immediate discontinuation of all serotonergic medications and supportive care"
+    }
+   ],
+   "see": [
+    "OPI-21"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-32",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "CYP2D6 poor metabolizers make very little morphine from codeine (96% lower morphine exposure) and little M1 from tramadol, so both often fail from the first dose, while morphine itself works. CPIC: avoid codeine and tramadol, use another pain reliever, and if an opioid is truly needed choose one CYP2D6 doesn't have to activate.",
+   "conditions": "The story suggests it; only a genetic test, or ruling out a CYP2D6 inhibitor, settles it.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Codeine",
+     "quote": "poor metabolizers had a 96% lower mean serum morphine AUC"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Codeine",
+     "quote": "poor metabolizers showed no difference in analgesia with codeine administration compared to placebo"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Tramadol",
+     "quote": "poor metabolizers more often fail to exhibit analgesia in response to tramadol"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Therapeutic recommendations",
+     "quote": "current evidence supports the avoidance of codeine and tramadol and the use of an alternative analgesics due to the likelihood of suboptimal or lack of effect"
+    },
+    {
+     "src": "cpic-opioids-2021",
+     "loc": "Therapeutic recommendations",
+     "quote": "other opioids that are not affected by CYP2D6 phenotype, are potential alternatives for use in CYP2D6 poor and ultrarapid metabolizers"
+    }
+   ],
+   "see": [
+    "OPI-19",
+    "OPI-20",
+    "DI-13"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-33",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "FDA's warning about dental problems belongs to buprenorphine that dissolves in the mouth (film or tablet). The current labels for monthly buprenorphine injection (Sublocade), methadone oral concentrate (which contains sucrose) and monthly naltrexone injection (Vivitrol) carry no warning about tooth decay.",
+   "conditions": "Absence checked over each full label on 2026-12-31 (no \"dental\", \"caries\" or \"tooth decay\"). Vivitrol's label lists toothache and tooth abscess among reported events, and methadone's lists dry mouth, so ask about a warning on tooth decay, not about any tooth problem.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-suboxone",
+     "loc": "5.13 Dental Adverse Events",
+     "quote": "have been reported following the use of transmucosal buprenorphine-containing products"
+    },
+    {
+     "src": "dm-sublocade",
+     "loc": "Title",
+     "quote": "(buprenorphine extended-release) injection, for subcutaneous use"
+    },
+    {
+     "src": "dm-methadone-liquid",
+     "loc": "Indications and usage",
+     "quote": "Methadone hydrochloride oral concentrate contains methadone, an opioid agonist"
+    },
+    {
+     "src": "dm-methadone-liquid",
+     "loc": "11 Description",
+     "quote": "sodium benzoate, sorbitol solution and sucrose"
+    },
+    {
+     "src": "dm-vivitrol",
+     "loc": "Title",
+     "quote": "(naltrexone for extended-release injectable suspension), for intramuscular use"
+    }
+   ],
+   "see": [
+    "OPI-12"
+   ],
+   "topic": "opioid-use-disorder",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-17",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Rhabdomyolysis from a statin: muscle pain, tenderness or weakness with a creatine kinase (CK) more than 10 times normal, over 40 times in rhabdomyolysis, and dark, red or cola-colored urine from myoglobin, which can injure the kidneys. The simvastatin label says to stop simvastatin during a strong CYP3A4 inhibitor such as clarithromycin.",
+   "conditions": "Dark urine can also mean liver injury, so an item must rule that out (no jaundice, no belly pain).",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-simvastatin",
+     "loc": "5.1 Myopathy and Rhabdomyolysis",
+     "quote": "accompanied by creatinine kinase (CK) increases greater than ten times the upper limit of normal"
+    },
+    {
+     "src": "dm-simvastatin",
+     "loc": "5.1 Myopathy and Rhabdomyolysis",
+     "quote": "rhabdomyolysis (defined as myopathy with a CK >40xULN)"
+    },
+    {
+     "src": "dm-simvastatin",
+     "loc": "7.1 Drug interactions",
+     "quote": "select macrolide antibiotics (e.g., erythromycin and clarithromycin)"
+    },
+    {
+     "src": "medlineplus-rhabdo",
+     "loc": "Symptoms",
+     "quote": "Dark, red, or cola-colored urine"
+    },
+    {
+     "src": "medlineplus-rhabdo",
+     "loc": "Exams and Tests",
+     "quote": "Creatine kinase (CK) level"
+    }
+   ],
+   "see": [
+    "DI-3",
+    "PK-1"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "DI-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Metronidazole with lithium: in patients on relatively high lithium doses, a short metronidazole course has raised the lithium level and, in a few cases, caused toxicity.",
+   "conditions": "The label asks for lithium and creatinine levels several days after starting, so this is a caution, not a contraindication.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-metronidazole",
+     "loc": "Precautions, Drug Interactions",
+     "quote": "short-term metronidazole therapy has been associated with elevation of serum lithium and, in a few cases, signs of lithium toxicity"
+    }
+   ],
+   "see": [
+    "DI-1",
+    "DI-8"
+   ],
+   "topic": "drug-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IE-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A patient at high risk of endocarditis who is on a short antibiotic course: put an elective procedure off until 10 days after the course ends, if possible, then use the usual single dose. If it can't wait, use a drug from a different class.",
+   "conditions": "The AAPD restates the AHA here, for all ages.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "aapd-abx-2022",
+     "loc": "Additional considerations",
+     "quote": "If possible, elective procedures should be delayed 10 days after completion of short course antibiotic therapy"
+    },
+    {
+     "src": "aapd-abx-2022",
+     "loc": "Additional considerations",
+     "quote": "A different class of antibiotics is indicated if the patient is already on oral antibiotic therapy"
+    }
+   ],
+   "see": [
+    "IE-10",
+    "IE-5"
+   ],
+   "topic": "ie-prophylaxis",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IE-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Patients at risk of endocarditis should keep the best possible oral health, by daily cleaning at home and regular professional care, to cut down the source of bacteria.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "ada-abx-prophylaxis",
+     "loc": "Background",
+     "quote": "establish and maintain the best possible oral health to reduce potential sources of bacterial seeding"
+    },
+    {
+     "src": "ada-abx-prophylaxis",
+     "loc": "Background",
+     "quote": "Optimal oral health is maintained through regular professional dental care"
+    }
+   ],
+   "see": [
+    "IE-11"
+   ],
+   "topic": "ie-prophylaxis",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EM-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Opioid overdose with a pulse but hardly any breathing: open the airway and give breaths (bag-mask) first, then naloxone, and keep ventilating until breathing is adequate. With enough hands both happen together; no one waits for naloxone to work before giving breaths.",
+   "conditions": "The first source is Michigan's protocol for emergency crews; the opioid label (OPI-18) gives the same order. A bystander without a mask gives naloxone and calls 911 (EM-3).",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "ems-naloxone-ppv-2021",
+     "loc": "Protocol",
+     "quote": "requires that positive-pressure ventilation (PPV) be attempted prior to naloxone administration and continued until the patient resumes adequate spontaneous breathing"
+    },
+    {
+     "src": "overdose-sim-2026",
+     "loc": "Faculty guide",
+     "quote": "highlighting guidelines that prioritize ventilation support before pharmacologic reversal in suspected opioid overdose"
+    }
+   ],
+   "see": [
+    "OPI-18",
+    "OPI-17",
+    "EM-3"
+   ],
+   "topic": "medical-emergencies",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A 510(k) clearance means FDA found a device substantially equivalent to one already legally sold. It is not the approval that high-risk (Class III) devices need, which takes valid scientific evidence of safety and effectiveness, and it does not show the device works better than anything else.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "fda-510k",
+     "loc": "Overview",
+     "quote": "finds the device to be substantially equivalent to a legally marketed device"
+    },
+    {
+     "src": "fda-is-it-approved",
+     "loc": "Medical devices",
+     "quote": "allowing distribution once the manufacturer has demonstrated that the device is substantially equivalent to a legally marketed predicate device"
+    },
+    {
+     "src": "fda-is-it-approved",
+     "loc": "Medical devices",
+     "quote": "manufacturers must demonstrate with sufficient, valid scientific evidence that there is a reasonable assurance that the devices are safe and effective for their intended uses"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Off-label prescribing: once FDA approves a drug, a clinician generally may prescribe it for an unapproved use they judge medically appropriate, but FDA has not determined that it is safe and effective for that use.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "fda-off-label",
+     "loc": "Why might an approved drug be used for an unapproved use?",
+     "quote": "healthcare providers generally may prescribe the drug for an unapproved use when they judge that it is medically appropriate for their patient"
+    },
+    {
+     "src": "fda-off-label",
+     "loc": "Questions to ask",
+     "quote": "FDA has not determined that the drug is safe and effective for the unapproved use"
+    }
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
   }
  ]
 }

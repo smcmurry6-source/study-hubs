@@ -1,0 +1,21 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "Option D says to reposition the tooth and splint it for 2 weeks, and its why line says 'This fits a tooth with a complete root that went in more than 3 mm.' The explanation also says bringing it down today 'would be right if the root were complete.' From my knowledge of IADT 2020, a repositioned intruded permanent tooth is splinted with a passive flexible splint for 4 weeks; 2 weeks is the time for an extrusion or avulsion. The why line therefore endorses a wrong splint time. The printed facts (EN-174) give no splint time for intrusion, so 2 weeks has no support there either. The key is not affected.", "suggestion": "Change D to 'Bring it down to its old level today, and splint it for 4 weeks', so it is a fully correct plan for a mature tooth and wrong only because this root is immature. Check the splint time against Table 13 and add it to EN-174, or drop the splint time from D."},
+    {"check": "citation", "severity": "low", "detail": "EN-117 lists intruded teeth among those needing root canal treatment as part of acute care, with no exception for open tips. Read alone it supports option B more than the key. EN-174 is what supports the key.", "suggestion": "Drop EN-117 from this item, or note in its conditions that immature intruded teeth are the exception (EN-174)."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "Option D is the weakest of the three real safeguards: more anesthetic is often given mid-procedure, when the hypochlorite is already out. It still prevents more mix-ups than aspirating does, so B stays the single best answer.", "suggestion": "Optional: 'Keeping the hypochlorite off the tray whenever anesthetic is being given'."},
+    {"check": "style", "severity": "low", "detail": "'to keep that from happening there' is slightly unclear, because 'there' could mean the other dentist's office.", "suggestion": "'Another office lists four steps to prevent the same mistake.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation's claim that filling both pieces 'could push material into the break' is reasonable but is not in EN-175 or EN-118.", "suggestion": "Drop the clause or add a source; the living pulp in the root-tip piece is reason enough."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "The stem asks for an 'added finding', but a 22-year-old's tooth 8 already has a closed tip, so option A adds nothing and a test-wise student can drop it without knowing the guideline.", "suggestion": "Ask 'Which finding would best support a root canal instead?', or leave the age out of the stem and say 'an adult' only if needed."},
+    {"check": "citation", "severity": "low", "detail": "C's why line says pulps open 'for about a day' healed. The printed record says only that the interval made no difference and that a fifth of one study's teeth were treated after more than 12 hours; it does not show about a day.", "suggestion": "Reword to 'In small studies, a longer wait before treatment didn't lower success', or add the studies' actual intervals to EN-176."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem goes straight from the exam to moving the tooth with no radiograph, which is normally taken first to confirm the displacement and look for a root fracture. The immobility and metallic sound still make A the only fitting answer.", "suggestion": "Add a short finding such as 'A radiograph shows a wider ligament space at the root tip and no root fracture.'"},
+    {"check": "rationale", "severity": "low", "detail": "The explanation ends with 'Test the pulp at each recall' but does not say why. At 12 the root of tooth 9 is usually complete, so pulp death is likely and a root canal is often needed.", "suggestion": "Add: 'With a complete root the pulp often dies, and then the tooth needs a root canal.'"}
+  ]}
+]

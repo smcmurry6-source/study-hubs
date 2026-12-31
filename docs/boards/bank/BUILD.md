@@ -214,7 +214,12 @@ and move answers off the middle of its number scales.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
   histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
-  *December 30, 2026 (QB-08-01).* [Thirteen added](reports/QB-08.md): 65 of 149. **Next: QB-08-02**, [from here](reports/QB-08.md#for-the-next-session-qb-08-02).
+  *December 30, 2026 (QB-08-01).* [Thirteen added](reports/QB-08.md): 65 of 149.
+  *December 30, 2026 (QB-08-02).* [Fourteen added, two repeats retired](reports/QB-08.md#qb-08-02): 77 of 149.
+  *December 30, 2026 (QB-08-03).* [Fourteen added](reports/QB-08.md#qb-08-03): 91 of 149.
+  *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149.
+  *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149.
+  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149. **Next: QB-08-07**, [from here](reports/QB-08.md#for-the-next-session-qb-08-07).
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
@@ -225,6 +230,13 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-10 · General pathology (+90).** Genetic and developmental disease, host defense, cancer biology (1.6) and
   blood chemistry (2.1). The bank already has more plain pathology than the exam, so check FK6 coverage in other units first.
+  - [x] 2026-12-30 · [QB-10-01](reports/QB-10.md). Thirteen added, one of them FK6. Now 52/129 standalones.
+  - [x] 2026-12-30 · [QB-10-02](reports/QB-10.md#qb-10-02). Thirteen added, one of them FK6. Now 65/129 standalones.
+  - [x] 2026-12-31 · [QB-10-03](reports/QB-10.md#qb-10-03). Thirteen added, none of them FK6. Now 78/129 standalones.
+  - [x] 2026-12-31 · [QB-10-04](reports/QB-10.md#qb-10-04). Thirteen added, none of them FK6. Now 91/129 standalones.
+  - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
+  - [x] 2026-12-31 · [QB-10-06](reports/QB-10.md#qb-10-06). Twelve added, none of them FK6, and one dropped. Now 116/129 standalones.
+    QB-10-07 starts at `b-gpath-0232`, [from here](reports/QB-10.md#for-the-next-session-qb-10-07).
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
@@ -236,7 +248,7 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
-  *December 30, 2026 (QB-15-01).* [Twelve added](reports/QB-15.md), text only: 70 of 151. **Next in this chain: QB-15-02**, [from here](reports/QB-15.md#for-the-next-session-qb-15-02).
+  *December 31, 2026 (QB-15-01 to QB-15-06).* [Seventy added](reports/QB-15.md), one with an image: 128 of 151. **Next in this chain: QB-15-07**, [from here](reports/QB-15.md#for-the-next-session-qb-15-07).
 - [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or

@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem announces the answer: it says the trial 'left out anyone over 60 or with kidney disease', the box shows a 78-year-old with an eGFR of 34, and C says 'she isn't one of them'. Matching those lines answers it with no idea of external validity. D ('isn't valid for the young patients either') is easy to discard.",
+    "suggestion": "Give the trial's entry rules without the matching exclusions (for example, '300 healthy volunteers aged 18 to 35') and take 'she isn't one of them' out of C. Then make the choices compete on concept, for example C: 'It is internally valid, but its safety result can't be generalized to her' and D: 'It has selection bias, so its safety result can't be used for any patient'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line answers only half of B. Even for patients like those enrolled, zero events in 300 does not put the risk 'near zero' for an uncommon harm.",
+    "suggestion": "Add: 'and 300 patients is too few to rule out an uncommon harm even in young people.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'a safety review, is what drugs get'. Drugs are reviewed for effectiveness as well as safety, and that contrast is the point of the patient's question.",
+    "suggestion": "Write: 'The most tempting wrong answer is a safety review. Drugs are reviewed for safety and effectiveness before sale; supplements aren't.'"
+   },
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "D says the maker 'only has to notify it of the claim'. The maker must also print the disclaimer, as the explanation says, and 'only has to notify' in answer to a 'before the chews went on sale' stem can be read as notice before sale, when it is due within 30 days after.",
+    "suggestion": "Reword D: 'It reviewed neither the chews nor the claim; the maker's notice of the claim can come after sales begin'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A and C are the same answer (mix with something unappealing, then the trash), so a test-wise student drops both and is left with B or D.",
+    "suggestion": "Replace C with a different kind of error, for example 'Give them to the dental office to destroy', with a supporting fact record, or 'Crush them and rinse them down the kitchen sink'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cue says oxycodone is on FDA's flush list. That is true, but the cited record names hydrocodone, morphine, methadone, fentanyl and buprenorphine, not oxycodone.",
+    "suggestion": "Add oxycodone and its quote from the flush list to OPI-24, or drop it from the cue."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Odd one out: A, B and C all contain an NSAID and D is the only choice without one. The stem hints at a drug interaction ('fits her medicines best'), so a student who knows only that ibuprofen and celecoxib are NSAIDs picks D without knowing anything about lithium. D is also the only choice with a daily limit, which makes it look the most careful.",
+    "suggestion": "Break the 3-to-1 split. Keep celecoxib and one ibuprofen choice, and replace A with a plan that doesn't turn on an NSAID, such as an opioid-acetaminophen combination as the first choice. Or make the wrong choices tempting lithium workarounds ('Ibuprofen 400 mg, skipping lithium until the pain is gone'). Drop 'no more than 4 doses a day' from D or give every choice a limit."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue says 'every NSAID, celecoxib included, can push the level up'. The cited record supports ibuprofen, other NSAIDs and COX-2 inhibitors as a group, not every one; aspirin and sulindac are the usual textbook exceptions.",
+    "suggestion": "Write: 'Lithium: NSAIDs, celecoxib included, can push the level up. Use acetaminophen.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "D's why line says acetaminophen works 'without changing how her kidneys clear lithium'. None of the cited quotes say anything about acetaminophen and lithium.",
+    "suggestion": "Add a source for this to DI-8, or write 'Acetaminophen isn't an NSAID and gives full-dose relief.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is clearly the longest and most specific choice, and the only one that asks when he last used. The stem asks for what is needed 'to decide whether to go ahead today', which points straight at that timing. A and C are plainly accusing or leading. A student who has never heard of the 24-hour wait picks B on tone and detail.",
+    "suggestion": "Shorten B ('I ask everyone before numbing: have you used any stimulant, prescribed or not, and when was the last time?') and make the others equally polite and specific. For example, D: 'I ask everyone before numbing: have you used meth, cocaine or any other stimulant in the past year?' and C: 'I ask everyone before numbing: have you taken any medicine or drug today that isn't on your form?' Ask 'Which question should the dentist ask next?' in place of the 'decide today' wording."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line says a question worded for a 'no' 'usually gets one', a claim about frequency that no cited fact supports.",
+    "suggestion": "Write: 'A question worded for a \"no\" makes it easy to say no'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says acetaminophen 'adds to the relief', but the cited quote only says the panel suggests an NSAID alone or in combination with acetaminophen. It doesn't show that the combination relieves more pain.",
+    "suggestion": "Cite a fact that compares the combination with ibuprofen alone."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't answer his actual question in numbers: doubling to 800 mg every 6 hours is 3,200 mg a day, over the 2,400 mg dental pain maximum.",
+    "suggestion": "Add that sentence and cite RX-4."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Efficacy, potency and the analgesic ceiling are pharmacology; FK10 (research methods and analysis) is a weaker fit.",
+    "suggestion": "Use FK8 as the foundation knowledge tag."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Only B acts today. The patient is vomiting, drowsy and unsteady, and A ('call him tomorrow'), C ('at his next psychiatry visit') and D ('ask his psychiatrist about a beta-blocker') all send him home to wait. Common sense about a visibly sick man picks B without knowing that ibuprofen raises lithium or that a coarse tremor means toxicity. B and C sharing a cause also points to that cause.",
+    "suggestion": "Make urgency a poor clue. Give at least one other cause the same emergency step (A: 'A bleeding ulcer from ibuprofen: stop the ibuprofen, keep the lithium going and send him to an emergency department now') and make C a closer miss ('Too much lithium in the blood: stop the ibuprofen, keep the lithium at the same dose and have a level drawn tomorrow')."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cited label says to stop the drug and inform the physician. Neither the key nor the explanation says to tell the prescriber, although B stops a long-term psychiatric medicine.",
+    "suggestion": "Add to the explanation: 'Call his psychiatrist too, because the lithium is being stopped.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem and the choices give it away together. A handout dated 2012 signals that its boxed warning is out of date, which leaves A and C. A then says there is 'no need to watch his mood' in a man with depression, which common sense rejects, so the careful choice C wins without any knowledge of the 2016 change or the trial.",
+    "suggestion": "Drop the year ('An office handout says: ...') and replace A with a plausible limit, for example 'The boxed warning was removed only for people with no psychiatric history, so he should use the patch again' or 'The boxed warning was removed, but he has to stop sertraline before he starts it'. If A keeps its idea, soften it: 'The boxed warning was removed, and the label has no psychiatric warning now, so he can take it'. Update A's why line and the explanation's 'most tempting' sentence to match."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue ('Plain aspirin first, ibuprofen 2 hours later') drops the one-dose-a-day limit. The cited record says some people lost some of aspirin's effect with three ibuprofen doses a day, which is how ibuprofen is often taken after dental work. A student could carry the 2-hour rule over to repeated dosing.",
+    "suggestion": "Add 'for a single daily dose' to the cue, and a sentence to the explanation: 'This holds for one dose a day; if he needs more, acetaminophen doesn't interfere with aspirin.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The item tests a drug interaction at the platelet, which is pharmacology; FK6 (pathology) doesn't fit.",
+    "suggestion": "Use FK8 as the foundation knowledge tag."
+   }
+  ]
+ }
+]

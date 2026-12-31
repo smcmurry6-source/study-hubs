@@ -1,0 +1,94 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why B rests only on the tablet's approved uses. Tenofovir disoproxil fumarate is itself a standard hepatitis B drug, so a well-read student who picks B isn't told the clinical reason it is less likely.",
+        "suggestion": "Add to why B: hepatitis B is usually treated with tenofovir (or entecavir) by itself, not with this pair, and he lists no liver condition."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation's tramadol sentence answers something nobody in the stem asked; no option or stem fact mentions tramadol.",
+        "suggestion": "Cut it, or reword as 'The rule covers every controlled drug, tramadol included.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem asks 'Which is true', and options B and C are permissive statements that are literally true: the dentist can report once testing confirms the drug (B), and can report if the label doesn't list swelling (C). They are wrong only if the student reads in an unstated 'only'. The why lines rebut that unstated 'only', not what the options say.",
+        "suggestion": "Ask for the requirement instead. Stem: 'What does the dentist need before reporting this reaction to the FDA's MedWatch program?' Options: A. 'A request from the hospital that treated her'; B. 'Allergy testing that confirms the drug'; C. 'A label that doesn't list swelling'; D. 'A suspicion that the drug caused it'. Or keep the stem and write 'must wait for allergy testing' in B and 'can report it only if' in C."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Key C gives a dose for ibuprofen but none for acetaminophen, and neither the explanation nor the why lines supply it, though RX-2 does.",
+        "suggestion": "Write 'ibuprofen 400 mg with acetaminophen 500 mg' in C, or give the 500 mg in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box says only 'cherry-flavored'; the explanation correctly says to ask whether the medicine contains sugar, but why D then states flatly that the bedtime syrup is the cause.",
+        "suggestion": "Change the end of why D to 'The bedtime syrup is far more likely.'"
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation sends him to the emergency department but never mentions the poison center, which RX-19 records as available at any time and which a dentist would reasonably call on the way.",
+        "suggestion": "Add: 'The poison center (1-800-222-1222) can advise while he is on his way.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

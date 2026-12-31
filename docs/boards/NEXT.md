@@ -9,8 +9,8 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 1,881 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md) and [pharmacology](bank/reports/QB-08.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 2,104 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md) and [general pathology](bank/reports/QB-10.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
@@ -123,8 +123,8 @@ a sharper alternative to `img-rad-0001`. The original remains available. Opath h
 `img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
 T-15 writes the About page's `#image-credits` list.
 
-**Gpath Parts A and B complete** (U4, 2026-12-19). All 36 checked, including 11 across three cases; 14 second questions drafted (`b-gpath-0140` to `b-gpath-0153`), stage 4 not run (prompts in `docs/boards/verify/gpath-second-r1/`).
-Next free ID is `b-gpath-0154`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+**Gpath Parts A and B complete** (U4, 2026-12-19). The unit has 116 standalones and 11 case questions, all checked ([QB-10-06](bank/reports/QB-10.md#qb-10-06) is the latest batch).
+Next free ID is `b-gpath-0232`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
 Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
 diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
 For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
@@ -214,7 +214,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-p
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
-Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0217` (0201 to 0204 went to the pilot, 0205 to 0216 to [QB-15-01](bank/reports/QB-15.md)). Case 0007 again includes 0129 with two new decisions. For Sam's
+Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0277` (0201 to 0204 went to the pilot, 0205 to 0276 to [QB-15](bank/reports/QB-15.md)). Case 0007 again includes 0129 with two new decisions. For Sam's
 spot check, look at 0173 (EN-28 supports localization only), 0174 (EN-49 is a case report)
 and 0176 (hemostasis, no fixed cutoff). Review the bite-test wording in 0173, the distinction
 between seal and coverage in 0136 and the material tag on 0177. Keep EN-37 and EN-89 out
@@ -282,7 +282,7 @@ have five and four questions respectively. Second questions drafted (2026-12-27)
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
 **Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Second questions drafted (2026-12-26): 7 new standalones (`b-pharm-0181` to `b-pharm-0187`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pharm-second-r1/`). Next ID is
-`b-pharm-0188`. RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+`b-pharm-0271` (0188 to 0270 went to [QB-08](bank/reports/QB-08.md)). RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
 doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
 with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
 The [history](HISTORY.md) links all rounds.

@@ -1,0 +1,149 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only choice that finds out what the spot is; A, C and D all treat or change drugs on a guess, and the findings 'No blisters, and the corners of the mouth are clear' cancel C and D. The transplant is not needed to answer, since any lip lesion lasting two months needs a biopsy.",
+    "suggestion": "Make one wrong choice a diagnostic step too, e.g. replace C with 'Swab the area for yeast and herpes, and recheck in two weeks', with a why line saying a positive swab would not exclude cancer after two months."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Choice B calls acetaldehyde 'a harmful product of alcohol', and the word 'harmful' argues for its own answer ('Higher'). No other choice carries a loaded word like that.",
+    "suggestion": "Reword B as 'Higher, because he clears a product of alcohol slowly' and leave the harm to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The task is choosing the next test, but the item is tagged CC7 (interpreting results). FK2 as the main foundation area is also a loose fit for anemia of iron deficiency and inflammation.",
+    "suggestion": "Consider the clinical content area for selecting diagnostic tools (CC10), and make FK6 the main foundation tag with FK2 second."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Choice A, 'Growth hormone level', is not how growth hormone excess is screened (a random level varies through the day; IGF-1 is used), so a well-read student can drop it for a reason unrelated to Marfan syndrome.",
+    "suggestion": "Change A to 'Insulin-like growth factor 1 (IGF-1) level' or 'Blood test for too much growth hormone'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Choice D, 'A toxic level of amoxicillin', is filler: a child finishing a routine course has no reason to be toxic. The confusion that matters in practice, the common delayed amoxicillin rash, is missing.",
+    "suggestion": "Replace D with 'A common delayed amoxicillin rash' and the why line 'That rash can appear on these days, but it does not make the joints swell.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line leans on 'The socket has healed'. A healed socket does not by itself exclude a bloodstream infection that started earlier; the itchy welts and the timing in the drug course are the stronger reasons.",
+    "suggestion": "Reword: 'A blood infection could cause fever and sore joints, but itchy welts are not typical of it, and the timing fits the drug. He is seen today partly to make sure.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by elimination without knowing the single-midline-incisor syndrome. 'No buried incisor' removes B, 'Hair, skin and nails normal' removes C, and the birth breathing trouble and short height are left with only one choice, D, that could address them. That leaves the orthodontist against 'matters most now'. This does not match difficulty 3.",
+    "suggestion": "Replace C (Dermatologist) with a referral that fits a clue in the history, e.g. 'Ear, nose and throat specialist' (why line: she breathes well now, and the nose is only one part of the pattern), and drop the 'Hair, skin and nails normal' finding. Alternatively ask what the pattern suggests (isolated missing incisor, fused incisors, ectodermal dysplasia, midline syndrome)."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only choice that contacts the prescriber promptly, so 'ask your doctor before you stop a medicine' is enough to pick it. The main rival, C, is wrong twice (it stops the drug and it waits until 'her next visit'), so a student never needs to know that sudden withdrawal can cause seizures in someone without epilepsy.",
+    "suggestion": "Make C differ from A only on the tested point: 'Stop it tonight, and call the prescriber in the morning' (or 'Stop it now, and call the prescriber today'). C's current why line still works."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation tells her only 'to stay out of the pool' until the ECG. The cited record names exercise in general as a trigger (swimming above all), so a student could think other hard exercise is fine.",
+    "suggestion": "Change to 'tell her to avoid swimming and other hard exercise until then'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem points at the flaw ('They share one pen-shaped lancing device'), and C is both the strictest choice and the only one that ends the sharing. 'Single-use is safest' picks it without knowing that blood gets on the barrel. D ('None') also clashes with a stem that asks which change is needed.",
+    "suggestion": "Add a wrong choice that is just as strict: replace D with 'Give each person a separate glucose meter', and say in the stem that the meter's maker allows shared use with disinfection between people. Also soften the stem to 'They use a pen-shaped lancing device with a new lancet and new gloves for each person'. The 'new lancet is enough' error can stay in the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say the glucose meter is made for use on more than one person. GIM-10's conditions say sharing is acceptable only when the maker's instructions allow it, so a careful student may see a second fault.",
+    "suggestion": "Add 'a glucose meter approved for shared use'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Blue skin in a child who tires easily already says 'short of oxygen' to a layperson, and A uses those words. The one tempting rival, C (slow flow from cold), is cancelled by 'Room is warm; hands are warm', so the student never has to use the tongue, which the explanation calls the clue. B (a stain on both fingers and tongue) is implausible beside clubbing.",
+    "suggestion": "Ask for the sign itself: 'Which finding best shows that the blood leaving his heart is short of oxygen?' with A. His blue tongue, B. His blue fingertips, C. His wide, rounded fingertips, D. His tiring quickly (key: the tongue; clubbing suggests long-standing disease but does not show the oxygen level now). If the present stem is kept, remove the warm room and hands and replace B."
+   }
+  ]
+ }
+]

@@ -46,6 +46,7 @@ answer sits nearer an end. Each writing brief does that when it opens a unit ([B
 QB-04 noted [85 pairs](QB-04-notes.md). The other 67 share a topic, and QB-05 didn't count them among the closest. The brief that writes each unit settles them: keep a pair
 if the findings differ, reword one if a new finding would make it worth having, or **retire one if it only repeats** (Sam's OK above). List each in its report.
 Radiology's four pairs stay ([QB-19-02](QB-19.md#near-repeats-and-number-scales)), and oral pathology's six are settled ([QB-20-02](QB-20.md#near-repeats): three retired, three kept), which leaves 57.
+Pharmacology's last two are retired ([QB-08-02](QB-08.md#near-repeats)).
 
 ## Numbers
 

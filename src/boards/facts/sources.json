@@ -10504,6 +10504,177 @@
     "kind": "xml",
     "date": "2017"
   },
+  "cdc-hcv-testing-2023": {
+    "title": "Updated Operational Guidance for Implementing CDC's Recommendations on Testing for Hepatitis C Virus Infection",
+    "org": "CDC (MMWR)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10360608/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10360608&rettype=xml",
+    "kind": "xml",
+    "date": "2023-07",
+    "citation": "MMWR Morb Mortal Wkly Rep 2023;72(28):766-768"
+  },
+  "cdc-hcv-screening-2020": {
+    "title": "CDC Recommendations for Hepatitis C Screening Among Adults, United States, 2020",
+    "org": "CDC (MMWR)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7147910/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7147910&rettype=xml",
+    "kind": "xml",
+    "date": "2020-04",
+    "citation": "MMWR Recomm Rep 2020;69(2):1-17"
+  },
+  "cdc-hbv-screening-2023": {
+    "title": "Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023",
+    "org": "CDC (MMWR)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9997714/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9997714&rettype=xml",
+    "kind": "xml",
+    "date": "2023-03",
+    "citation": "MMWR Recomm Rep 2023;72(1):1-25"
+  },
+  "medlineplus-nf1": {
+    "title": "Neurofibromatosis type 1",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/neurofibromatosis-type-1/",
+    "kind": "html",
+    "date": "2020-07-01"
+  },
+  "nci-pdq-pheo": {
+    "title": "Pheochromocytoma and Paraganglioma Treatment (PDQ), Health Professional Version",
+    "org": "National Cancer Institute",
+    "url": "https://www.cancer.gov/types/pheochromocytoma/hp/pheochromocytoma-treatment-pdq",
+    "kind": "html"
+  },
+  "dm-tranexamic-tablets": {
+    "title": "Tranexamic acid tablets, prescribing information (Dr. Reddy's)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e5a52dad-e328-48f2-9182-4df46f5572ef",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/e5a52dad-e328-48f2-9182-4df46f5572ef.xml",
+    "kind": "spl",
+    "date": "2026-12-18"
+  },
+  "medlineplus-fvl": {
+    "title": "Factor V Leiden thrombophilia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/factor-v-leiden-thrombophilia/",
+    "kind": "html",
+    "date": "2023-08-10"
+  },
+  "dm-keytruda": {
+    "title": "Keytruda (pembrolizumab) injection",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9333c79b-d487-4538-a9f0-71b91a02b287",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9333c79b-d487-4538-a9f0-71b91a02b287.xml",
+    "kind": "spl",
+    "date": "2026-10-16"
+  },
+  "merck-vwd": {
+    "title": "Von Willebrand Disease",
+    "org": "Merck Manual Professional Version",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/thrombocytopenia-and-platelet-dysfunction/von-willebrand-disease",
+    "kind": "html",
+    "date": "2026-06"
+  },
+  "merck-excess-bleeding": {
+    "title": "Excessive Bleeding",
+    "org": "Merck Manual Professional Version",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/hemostasis/excessive-bleeding",
+    "kind": "html",
+    "date": "2025-09"
+  },
+  "merck-vitamin-k": {
+    "title": "Vitamin K Deficiency",
+    "org": "Merck Manual Professional Version",
+    "url": "https://www.merckmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-k-deficiency",
+    "kind": "html"
+  },
+  "sba-latex-2020": {
+    "title": "Latex allergy guidelines for people with spina bifida",
+    "org": "Spina Bifida Association",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7838984/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7838984&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "ngsp-factors": {
+    "title": "Factors that Interfere with HbA1c Test Results",
+    "org": "NGSP",
+    "url": "https://ngsp.org/factors.asp",
+    "kind": "html",
+    "date": "2026-12-02"
+  },
+  "ods-vitamin-k": {
+    "title": "Vitamin K: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+    "kind": "html"
+  },
+  "medlineplus-creatinine": {
+    "title": "Creatinine Test",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/lab-tests/creatinine-test/",
+    "kind": "html"
+  },
+  "niddk-kidneys-safe": {
+    "title": "Keeping Kidneys Safe: Know How Medicines Affect the Kidneys",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/keeping-kidneys-safe",
+    "kind": "html",
+    "date": "2018-06"
+  },
+  "fda-dtc-tests": {
+    "title": "Direct-to-Consumer Tests",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/in-vitro-diagnostics/direct-consumer-tests",
+    "kind": "html"
+  },
+  "dtc-false-positive-2018": {
+    "title": "False-positive results released by direct-to-consumer genetic tests highlight the importance of clinical confirmation testing for appropriate patient care",
+    "org": "Genetics in Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6301953/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6301953&rettype=xml",
+    "kind": "xml",
+    "date": "2018",
+    "citation": "Tandy-Connor S, et al. Genet Med 2018;20(12):1515-1521"
+  },
+  "uspstf-folic-2023": {
+    "title": "Folic Acid Supplementation to Prevent Neural Tube Defects: Preventive Medication",
+    "org": "US Preventive Services Task Force",
+    "url": "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/folic-acid-for-the-prevention-of-neural-tube-defects-preventive-medication",
+    "kind": "html",
+    "date": "2023-08-01"
+  },
+  "ods-folate": {
+    "title": "Folate: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+    "kind": "html"
+  },
+  "mhaus-anesthetics": {
+    "title": "Safe and Unsafe Anesthetics",
+    "org": "Malignant Hyperthermia Association of the United States",
+    "url": "https://www.mhaus.org/healthcare-professionals/be-prepared/safe-and-unsafe-anesthetics/",
+    "kind": "html"
+  },
+  "medlineplus-mh": {
+    "title": "Malignant hyperthermia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/malignant-hyperthermia/",
+    "kind": "html"
+  },
+  "niddk-adrenal-sx": {
+    "title": "Symptoms & Causes of Adrenal Insufficiency & Addison's Disease",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/symptoms-causes",
+    "kind": "html",
+    "date": "2018-09"
+  },
+  "niddk-adrenal-tx": {
+    "title": "Treatment for Adrenal Insufficiency & Addison's Disease",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/adrenal-insufficiency-addisons-disease/treatment",
+    "kind": "html",
+    "date": "2018-09"
+  },
   "dm-eliquis": {
     "title": "Eliquis (apixaban)",
     "org": "FDA label (DailyMed)",
@@ -10916,6 +11087,2295 @@
     "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:33877874%20AND%20SRC:MED&resultType=core&format=json",
     "kind": "html",
     "date": "2021"
+  },
+  "niti-new-system-experience-2022": {
+    "title": "Conservative preparation of curved root canals using novel nickel-titanium instruments: influence of operator experience",
+    "org": "Heliyon",
+    "citation": "Heliyon 2022;8:e11939. doi:10.1016/j.heliyon.2022.e11939",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9720524/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9720524&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "c-shaped-canal-review-2014": {
+    "title": "C-shaped root canal configuration: A review of literature",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2014; PMC4127687",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4127687/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4127687&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "ada-dental-records-2010": {
+    "title": "Dental Records (with the ADA General Guidelines for Referring Dental Patients)",
+    "org": "American Dental Association",
+    "citation": "ADA Council on Dental Practice, Division of Legal Affairs. Dental Records. 2010. Copy hosted by the AAPD.",
+    "url": "https://www.aapd.org/globalassets/media/safety-toolkit/dental-records-ada.pdf",
+    "fetch": "https://www.aapd.org/globalassets/media/safety-toolkit/dental-records-ada.pdf",
+    "kind": "pdf",
+    "date": "2010"
+  },
+  "regen-endo-consensus-2022": {
+    "title": "Expert consensus on regenerative endodontic procedures",
+    "org": "International Journal of Oral Science",
+    "citation": "Int J Oral Sci 2022; PMC9712432",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9712432/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9712432&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "cochrane-endo-visits-2022": {
+    "title": "Single versus multiple visits for endodontic treatment of permanent teeth",
+    "org": "Cochrane Database of Systematic Reviews",
+    "citation": "Cochrane Database Syst Rev 2022;12:CD005296. doi:10.1002/14651858.CD005296.pub4",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36512807/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36512807&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "file-separation-patients-2025": {
+    "title": "Perceptions and experiences of patients with endodontic instrument separation: a qualitative study",
+    "org": "BMC Oral Health",
+    "citation": "BMC Oral Health 2025; PMC12625300",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12625300/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12625300&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "endo-pain-review-2011": {
+    "title": "Pain prevalence and severity before, during, and after root canal treatment: a systematic review",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2011;37(4):429-38. doi:10.1016/j.joen.2010.12.016",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21419285/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21419285&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "dens-evaginatus-review-2006": {
+    "title": "Dens evaginatus: literature review, pathophysiology, and comprehensive treatment regimen",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2006;32(1):1-9. doi:10.1016/j.joen.2005.10.009",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16410059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16410059&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "dens-evaginatus-endo-2024": {
+    "title": "Endodontic characteristics of mandibular premolar with dens evaginatus: a retrospective study",
+    "org": "Restorative Dentistry & Endodontics",
+    "citation": "Restor Dent Endod 2024; PMC11377877",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11377877/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11377877&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "endoi-0002-evaginatus-2010": {
+    "title": "Successful apexification with resolution of the periapical lesion using mineral trioxide aggregate and demineralized freeze-dried bone allograft",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2010; PMC2936089",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2936089/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2936089&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "cavit-thickness-1978": {
+    "title": "Sealing quality of a temporary filling material",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol 1978;46(1):123-30. doi:10.1016/0030-4220(78)90446-2",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/277870/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=277870&retmode=xml",
+    "kind": "xml",
+    "date": "1978"
+  },
+  "endo-temporaries-review-2024": {
+    "title": "Overview of Interim and Temporary Restorations of Teeth During Endodontic Treatment",
+    "org": "Cureus",
+    "citation": "Cureus 2024. doi:10.7759/cureus.60591",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11185024/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11185024&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "fda-juul-authorization": {
+    "title": "FDA Authorizes Marketing of Tobacco- and Menthol-Flavored JUUL E-Cigarette Products",
+    "org": "FDA",
+    "url": "https://www.fda.gov/tobacco-products/ctp-newsroom/fda-authorizes-marketing-tobacco-and-menthol-flavored-juul-e-cigarette-products",
+    "kind": "html",
+    "date": "2025-07"
+  },
+  "fda-relative-risks": {
+    "title": "Relative Risks of Tobacco Products",
+    "org": "FDA",
+    "url": "https://www.fda.gov/tobacco-products/health-effects-tobacco-use/relative-risks-tobacco-products",
+    "kind": "html",
+    "date": "2025"
+  },
+  "fda-ends": {
+    "title": "E-Cigarettes, Vapes, and other Electronic Nicotine Delivery Systems (ENDS)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/tobacco-products/products-ingredients-components/e-cigarettes-vapes-and-other-electronic-nicotine-delivery-systems-ends",
+    "kind": "html",
+    "date": "2025"
+  },
+  "cochrane-ecig-2025": {
+    "title": "Electronic cigarettes for smoking cessation",
+    "org": "Cochrane",
+    "citation": "Lindson N, et al. Cochrane Database Syst Rev 2025;1:CD010216",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39878158/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39878158&retmode=xml",
+    "kind": "xml",
+    "date": "2025-01-29",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "dm-varenicline": {
+    "title": "Varenicline tablets (Apotex)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=86b60a17-26eb-f61d-1b59-5f8313270b53",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/86b60a17-26eb-f61d-1b59-5f8313270b53.xml",
+    "kind": "spl",
+    "date": "2026-11-17"
+  },
+  "eagles-2016": {
+    "title": "Neuropsychiatric safety and efficacy of varenicline, bupropion, and nicotine patch in smokers with and without psychiatric disorders (EAGLES)",
+    "org": "Lancet",
+    "citation": "Anthenelli RM, et al. Lancet 2016;387(10037):2507-20",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27116918/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27116918&retmode=xml",
+    "kind": "xml",
+    "date": "2016-06-18",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "varenicline-boxed-2019": {
+    "title": "Varenicline and Nicotine Replacement Use Associated With US Food and Drug Administration Drug Safety Communications",
+    "org": "JAMA Network Open",
+    "citation": "JAMA Netw Open 2019;2(9). PMC6754175",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6754175/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6754175&rettype=xml",
+    "kind": "xml",
+    "date": "2019-09-04"
+  },
+  "dm-lithium-er": {
+    "title": "Lithium carbonate extended-release tablets (Glenmark)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1b65d27e-5086-4a87-8387-c49f3d060978",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1b65d27e-5086-4a87-8387-c49f3d060978.xml",
+    "kind": "spl",
+    "date": "2026-11-30"
+  },
+  "ibuprofen-aspirin-2001": {
+    "title": "Cyclooxygenase inhibitors and the antiplatelet effects of aspirin",
+    "org": "New England Journal of Medicine",
+    "citation": "Catella-Lawson F, et al. N Engl J Med 2001;345(25):1809-17",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11752357/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11752357&retmode=xml",
+    "kind": "xml",
+    "date": "2001-12-20",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "fda-flush-list": {
+    "title": "Drug Disposal: FDA's Flush List for Certain Medicines",
+    "org": "FDA",
+    "url": "https://www.fda.gov/drugs/disposal-unused-medicines-what-you-should-know/drug-disposal-fdas-flush-list-certain-medicines",
+    "kind": "html",
+    "date": "2024"
+  },
+  "fda-dispose-unused": {
+    "title": "Where and How to Dispose of Unused Medicines",
+    "org": "FDA",
+    "url": "https://www.fda.gov/consumers/consumer-updates/where-and-how-dispose-unused-medicines",
+    "kind": "html",
+    "date": "2024"
+  },
+  "fda-otc-naloxone-2023": {
+    "title": "FDA Approves First Over-the-Counter Naloxone Nasal Spray",
+    "org": "FDA",
+    "url": "https://www.fda.gov/news-events/press-announcements/fda-approves-first-over-counter-naloxone-nasal-spray",
+    "kind": "html",
+    "date": "2023-03-29"
+  },
+  "nccih-supplements": {
+    "title": "Using Dietary Supplements Wisely",
+    "org": "NIH (NCCIH)",
+    "url": "https://www.nccih.nih.gov/health/using-dietary-supplements-wisely",
+    "kind": "html",
+    "date": "2026"
+  },
+  "fda-supplements-qa": {
+    "title": "Questions and Answers on Dietary Supplements",
+    "org": "FDA",
+    "url": "https://www.fda.gov/food/information-consumers-using-dietary-supplements/questions-and-answers-dietary-supplements",
+    "kind": "html",
+    "date": "2024"
+  },
+  "cfr-21-101-93": {
+    "title": "21 CFR 101.93, Certain types of statements for dietary supplements",
+    "org": "Code of Federal Regulations",
+    "url": "https://www.law.cornell.edu/cfr/text/21/101.93",
+    "kind": "html",
+    "date": "2026",
+    "citation": "21 CFR 101.93"
+  },
+  "dental-stewardship-sr-2025": {
+    "title": "A Systematic Review of Dental Antibiotic Stewardship Interventions",
+    "org": "Community Dentistry and Oral Epidemiology",
+    "citation": "Community Dent Oral Epidemiol 2025. PMC12064870",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12064870/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12064870&rettype=xml",
+    "kind": "xml",
+    "date": "2025-06"
+  },
+  "cdc-core-elements-2026": {
+    "title": "CDC's Core Elements: advancing outpatient antibiotic stewardship through health system-led programs",
+    "org": "Antimicrobial Stewardship & Healthcare Epidemiology",
+    "citation": "Antimicrob Steward Healthc Epidemiol 2026. PMC13870440",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13870440/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13870440&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "lithium-kidney-2026": {
+    "title": "Lithium in Bipolar Disorder: Renal Mechanisms, Nephrotoxicity Phenotypes, and a Shared-Care Pathway for Clinicians",
+    "org": "International Journal of Molecular Sciences",
+    "citation": "Int J Mol Sci 2026. PMC13467549",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13467549/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13467549&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "hhs-hiv-monitoring": {
+    "title": "Plasma HIV-1 RNA (Viral Load) and CD4 Count Monitoring",
+    "org": "HHS Panel on Antiretroviral Guidelines for Adults and Adolescents",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/plasma-hiv-1-rna-cd4-monitoring",
+    "kind": "html"
+  },
+  "sslr-review-2025": {
+    "title": "Serum Sickness-Like Reaction: A Narrative Review of Epidemiology, Immunopathogenesis, Diagnostic Challenges, and Therapeutic Approaches",
+    "org": "Clinics and Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564296/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12564296&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-serum-sickness": {
+    "title": "Serum sickness",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/000820.htm",
+    "kind": "html",
+    "date": "2026-01-20"
+  },
+  "transplant-lip-cancer-2018": {
+    "title": "Risk of lip cancer after solid organ transplantation in the United States",
+    "org": "American Journal of Transplantation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6310619/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6310619&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "scd-fever-ed-2023": {
+    "title": "Risk of Bacteremia in Febrile Children and Young Adults With Sickle Cell Disease in a Multicenter Emergency Department Cohort",
+    "org": "JAMA Network Open",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10282882/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10282882&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "afp-endocarditis-2012": {
+    "title": "Infectious Endocarditis: Diagnosis and Treatment",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2012/0515/p981.html",
+    "kind": "html",
+    "date": "2012-05-15"
+  },
+  "cne-preabx-2026": {
+    "title": "Crucial Role of Pre-antimicrobial Cultures and Histopathological Correlation in the Diagnosis of Culture-Negative Endocarditis: A Case Report",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13179826/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13179826&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ambg-hbv-virginia-2012": {
+    "title": "Outbreak of Hepatitis B Virus Infections Associated with Assisted Monitoring of Blood Glucose in an Assisted Living Facility, Virginia, 2010",
+    "org": "PLoS ONE",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3530571/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3530571&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "acmg-referral-2007": {
+    "title": "Indications for genetic referral: a guide for healthcare providers",
+    "org": "Genetics in Medicine (American College of Medical Genetics)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3110962/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3110962&rettype=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "smmci-orphanet-2006": {
+    "title": "Solitary median maxillary central incisor (SMMCI) syndrome",
+    "org": "Orphanet Journal of Rare Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1464380/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1464380&rettype=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "medlineplus-marfan": {
+    "title": "Marfan syndrome",
+    "org": "MedlinePlus Genetics, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/marfan-syndrome/",
+    "kind": "html"
+  },
+  "medlineplus-marfan-ency": {
+    "title": "Marfan syndrome",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/000418.htm",
+    "kind": "html",
+    "date": "2026-04-28"
+  },
+  "nhlbi-long-qt": {
+    "title": "Long QT Syndrome",
+    "org": "National Heart, Lung, and Blood Institute",
+    "url": "https://www.nhlbi.nih.gov/health/long-qt-syndrome",
+    "kind": "html"
+  },
+  "lqts-management-2016": {
+    "title": "Management of Patients with Long QT Syndrome",
+    "org": "Korean Circulation Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5099327/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5099327&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "dm-topamax": {
+    "title": "TOPAMAX (topiramate) prescribing information",
+    "org": "Janssen, on DailyMed",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=21628112-0c47-11df-95b3-498d55d89593",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/21628112-0c47-11df-95b3-498d55d89593.xml",
+    "kind": "spl",
+    "date": "2026-10-06"
+  },
+  "medlineplus-topiramate": {
+    "title": "Topiramate",
+    "org": "MedlinePlus Drug Information",
+    "url": "https://medlineplus.gov/druginfo/meds/a697012.html",
+    "kind": "html"
+  },
+  "tof-cyanosis-2018": {
+    "title": "Delayed Presentation of Tetralogy of Fallot with Isolated Cyanosis",
+    "org": "Case Reports in Pediatrics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6031205/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6031205&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-cyanosis": {
+    "title": "Blue discoloration of the skin",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/003215.htm",
+    "kind": "html",
+    "date": "2025-04-01"
+  },
+  "medlineplus-clubbing": {
+    "title": "Clubbing of the fingers or toes",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/003282.htm",
+    "kind": "html"
+  },
+  "ash-iron-2026": {
+    "title": "American Society of Hematology 2026 guidelines for diagnosis of iron deficiency",
+    "org": "Blood Advances",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13743953/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13743953&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ods-iron": {
+    "title": "Iron: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+    "kind": "html"
+  },
+  "nci-alcohol": {
+    "title": "Alcohol and Cancer Risk Fact Sheet",
+    "org": "National Cancer Institute",
+    "url": "https://www.cancer.gov/about-cancer/causes-prevention/risk/alcohol/alcohol-fact-sheet",
+    "kind": "html"
+  },
+  "calcified-canals-review-2024": {
+    "title": "Negotiation of Calcified Canals",
+    "org": "Journal of Clinical Medicine",
+    "citation": "J Clin Med 2024; PMC11084956",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11084956/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11084956&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "stuart-e-faecalis-2006": {
+    "title": "Enterococcus faecalis: its role in root canal treatment failure and current concepts in retreatment",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2006; PMID 16427453",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16427453/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16427453&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "evans-e-faecalis-caoh-2002": {
+    "title": "Mechanisms involved in the resistance of Enterococcus faecalis to calcium hydroxide",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2002; PMID 11985673",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11985673/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11985673&retmode=xml",
+    "kind": "xml",
+    "date": "2002"
+  },
+  "dens-invaginatus-preventive-2001": {
+    "title": "Dens invaginatus: a retrospective study of prophylactic invagination treatment",
+    "org": "International Journal of Paediatric Dentistry",
+    "citation": "Int J Paediatr Dent 2001;11(2):92-7. doi:10.1046/j.1365-263x.2001.00234.x",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11310143/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11310143&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "diabetes-rct-umbrella-2020": {
+    "title": "Association between diabetes and the outcome of root canal treatment in adults: an umbrella review",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2020;53(4):455-466. doi:10.1111/iej.13253",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31721243/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31721243&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "diabetes-periapical-meta-2020": {
+    "title": "Diabetes mellitus and the healing of periapical lesions in root filled teeth: a systematic review and meta-analysis",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2020;53(11):1472-1484. doi:10.1111/iej.13366",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32654191/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32654191&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fda-reprocessed-sud-2006": {
+    "title": "Validation Data in Premarket Notification Submissions (510(k)s) for Reprocessed Single-Use Medical Devices",
+    "org": "FDA",
+    "citation": "FDA guidance, September 25, 2006",
+    "url": "https://www.fda.gov/media/71482/download",
+    "fetch": "https://www.fda.gov/media/71482/download",
+    "kind": "pdf",
+    "date": "2006-09-25"
+  },
+  "ett-remaining-structure-2025": {
+    "title": "Remaining Tooth Structure and Prognosis of Restored Endodontically Treated Teeth: A Systematic Review",
+    "org": "Cureus",
+    "citation": "Cureus 2025; PMC12604680",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12604680/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41230300&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "open-drainage-1995": {
+    "title": "Leaving the pulp chamber open for drainage has no effect on the complications of root canal therapy",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 1995; PMID 7665205",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7665205/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7665205&retmode=xml",
+    "kind": "xml",
+    "date": "1995"
+  },
+  "apical-abscess-survey-2018": {
+    "title": "Preferences of dentists and endodontists, in Saudi Arabia, on management of necrotic pulp with acute apical abscess",
+    "org": "BMC Oral Health",
+    "citation": "BMC Oral Health 2018. doi:10.1186/s12903-018-0574-7",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6009056/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6009056&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "medlineplus-eye-emergencies": {
+    "title": "Eye emergencies",
+    "org": "MedlinePlus (National Library of Medicine)",
+    "citation": "MedlinePlus Medical Encyclopedia, article 000054",
+    "url": "https://medlineplus.gov/ency/article/000054.htm",
+    "fetch": "https://medlineplus.gov/ency/article/000054.htm",
+    "kind": "html",
+    "date": "read 2026-12-30"
+  },
+  "naocl-eye-1990": {
+    "title": "Response of the human eye to accidental exposure to sodium hypochlorite",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 1990;16(5):235-8. doi:10.1016/S0099-2399(06)81678-X",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2074419/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2074419&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "paraform-cement-nerve-2016": {
+    "title": "The extrusion of root canal cement containing paraformaldehyde into the inferior alveolar nerve canal resulting in infection and numbness",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2016;49(6):610-617. doi:10.1111/iej.12510",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26193905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26193905&retmode=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "paraform-paste-necrosis-1998": {
+    "title": "Gingival and mandibular bone necrosis caused by a paraformaldehyde-containing paste",
+    "org": "Endodontics and Dental Traumatology",
+    "citation": "Endod Dent Traumatol 1998; PMID 9796485",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9796485/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9796485&retmode=xml",
+    "kind": "xml",
+    "date": "1998"
+  },
+  "noninferiority-review-2022": {
+    "title": "Interpreting the results of noninferiority trials-a review",
+    "org": "British Journal of Cancer",
+    "citation": "Br J Cancer 2022;127(10):1755-1759. doi:10.1038/s41416-022-01937-w",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9643416/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9643416&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ett-extraction-reasons-2008": {
+    "title": "Analysis of factors related to extraction of endodontically treated teeth",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology, Oral Radiology, and Endodontology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 2008; PMID 18718782",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18718782/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18718782&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "ett-extraction-reasons-2011": {
+    "title": "Analysis of reasons for extraction of endodontically treated teeth: a prospective study",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2011; PMID 22000453",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22000453/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22000453&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "sealers-review-2025": {
+    "title": "Endodontic Sealers and Innovations to Enhance Their Properties: A Current Review",
+    "org": "Materials",
+    "citation": "Materials (Basel) 2025; PMC12471766",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12471766/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12471766&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "sealer-properties-2019": {
+    "title": "Evaluation of Selective Physicochemical and Biological Properties of Different Root Canal Sealers",
+    "org": "Iranian Endodontic Journal",
+    "citation": "Iran Endod J 2019; PMC9968391",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9968391/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9968391&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-journavx": {
+    "title": "Journavx (suzetrigine) tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=f0976da4-1d20-4517-945c-b60ed2f41c12",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/f0976da4-1d20-4517-945c-b60ed2f41c12.xml",
+    "kind": "spl",
+    "date": "2026-10-09"
+  },
+  "dm-neffy": {
+    "title": "neffy (epinephrine nasal spray)",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a1758142-a905-401d-8961-05829f51023a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a1758142-a905-401d-8961-05829f51023a.xml",
+    "kind": "spl",
+    "date": "2026-12-04"
+  },
+  "dm-tegretol": {
+    "title": "Tegretol (carbamazepine) tablets, extended-release tablets and suspension",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8d409411-aa9f-4f3a-a52c-fbcb0c3ec053",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8d409411-aa9f-4f3a-a52c-fbcb0c3ec053.xml",
+    "kind": "spl",
+    "date": "2026-08-21"
+  },
+  "dm-neurontin": {
+    "title": "Neurontin (gabapentin) capsules, tablets and oral solution",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=97935fd9-1d4a-43b6-a5d9-de994591187b",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/97935fd9-1d4a-43b6-a5d9-de994591187b.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "cochrane-extraction-abx-2021": {
+    "title": "Antibiotics to prevent complications following tooth extractions",
+    "org": "Cochrane",
+    "citation": "Lodi G, et al. Cochrane Database Syst Rev 2021;2:CD003811",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33624847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33624847&retmode=xml",
+    "kind": "xml",
+    "date": "2021-02-24",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "unil-repeated-administration": {
+    "title": "Repeated administration (Pharmacokinetics course)",
+    "org": "University of Lausanne",
+    "url": "https://sepia2.unil.ch/pharmacology/repeated-administration/",
+    "kind": "html",
+    "date": "2018"
+  },
+  "jdapm-vasoconstrictors-2023": {
+    "title": "A comparative review of epinephrine and phenylephrine as vasoconstrictors in dental anesthesia",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "J Dent Anesth Pain Med 2023;23(6). PMC10703557",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10703557/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10703557",
+    "kind": "xml",
+    "date": "2023-12"
+  },
+  "ada-dental-erosion": {
+    "title": "Dental Erosion (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion",
+    "kind": "html",
+    "date": "2025"
+  },
+  "dm-celebrex": {
+    "title": "Celebrex (celecoxib) capsules",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2d6675e4-5859-4be2-8037-a20ce9f707aa",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2d6675e4-5859-4be2-8037-a20ce9f707aa.xml",
+    "kind": "spl",
+    "date": "2025-12-18"
+  },
+  "dm-propranolol": {
+    "title": "Propranolol hydrochloride tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=9852f558-2b40-4640-813e-9b69ca0dcec1",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/9852f558-2b40-4640-813e-9b69ca0dcec1.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "niddk-diabetes-symptoms": {
+    "title": "Symptoms & Causes of Diabetes",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/symptoms-causes",
+    "kind": "html",
+    "date": "2024"
+  },
+  "niddk-diabetes-mouth": {
+    "title": "Diabetes, Gum Disease, & Other Dental Problems",
+    "org": "NIDDK",
+    "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/gum-disease-dental-problems",
+    "kind": "html",
+    "date": "2022"
+  },
+  "hhs-hiv-early": {
+    "title": "Early (Acute and Recent) HIV Infection",
+    "org": "HHS Panel on Antiretroviral Guidelines for Adults and Adolescents",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/early-acute-and-recent-hiv-infection",
+    "kind": "html"
+  },
+  "hivinfo-testing": {
+    "title": "HIV Testing",
+    "org": "HIVinfo, National Institutes of Health",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/hiv-testing",
+    "kind": "html"
+  },
+  "mgfa-drugs": {
+    "title": "Cautionary Drugs",
+    "org": "Myasthenia Gravis Foundation of America",
+    "url": "https://myasthenia.org/living-with-mg/mg-emergency-preparedness/cautionary-drugs/",
+    "kind": "html"
+  },
+  "mg-antibiotics-2025": {
+    "title": "Frequency and Severity of Myasthenia Gravis Exacerbations Associated With the Use of Ciprofloxacin, Levofloxacin, and Azithromycin",
+    "org": "Muscle & Nerve",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12060600/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12060600&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-ra": {
+    "title": "Rheumatoid arthritis",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/000431.htm",
+    "kind": "html"
+  },
+  "aafp-oa-2012": {
+    "title": "Osteoarthritis: Diagnosis and Treatment",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2012/0101/p49.html",
+    "kind": "html",
+    "date": "2012"
+  },
+  "nhlbi-sickle-trait": {
+    "title": "Sickle Cell Trait",
+    "org": "National Heart, Lung, and Blood Institute",
+    "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/sickle-cell-trait",
+    "kind": "html"
+  },
+  "sct-gbt440-2016": {
+    "title": "GBT440 Inhibits Sickling of Sickle Cell Trait Blood Under In Vitro Conditions Mimicking Strenuous Exercise",
+    "org": "Hematology Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5062624/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5062624&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "hae-guideline-2026": {
+    "title": "The International/Canadian hereditary angioedema guideline",
+    "org": "Allergy, Asthma & Clinical Immunology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13123228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13123228&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "medlineplus-hae": {
+    "title": "Hereditary angioedema",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/001456.htm",
+    "kind": "html"
+  },
+  "cleft-recurrence-2010": {
+    "title": "A cohort study of recurrence patterns among more than 54,000 relatives of oral cleft cases in Denmark",
+    "org": "Journal of Medical Genetics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2909851/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2909851&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "aml-oral-2020": {
+    "title": "Oral Manifestations and Complications in Childhood Acute Myeloid Leukemia",
+    "org": "Cancers",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7352340/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7352340&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "nci-aml-hp": {
+    "title": "Acute Myeloid Leukemia Treatment (PDQ), Health Professional Version",
+    "org": "National Cancer Institute",
+    "url": "https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq",
+    "kind": "html"
+  },
+  "aafp-thalassemia-2009": {
+    "title": "Alpha and Beta Thalassemia",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2009/0815/p339.html",
+    "kind": "html",
+    "date": "2009"
+  },
+  "medlineplus-alt": {
+    "title": "ALT Blood Test",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/alt-blood-test/",
+    "kind": "html"
+  },
+  "medlineplus-albumin": {
+    "title": "Albumin Blood Test",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/albumin-blood-test/",
+    "kind": "html"
+  },
+  "medlineplus-pt": {
+    "title": "Prothrombin Time Test and INR (PT/INR)",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/",
+    "kind": "html"
+  },
+  "niddk-thyroid-tests": {
+    "title": "Thyroid Tests",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/thyroid",
+    "kind": "html"
+  },
+  "medlineplus-tsh": {
+    "title": "TSH (Thyroid-stimulating hormone) Test",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/",
+    "kind": "html"
+  },
+  "reference-interval-2024": {
+    "title": "The Role and Limitations of the Reference Interval Within Clinical Chemistry and Its Reliability for Disease Detection",
+    "org": "British Journal of Biomedical Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10932992/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10932992&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "medlineplus-lab-results": {
+    "title": "How to Understand Your Lab Results",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+    "kind": "html"
+  },
+  "niddk-egfr-equations": {
+    "title": "Estimated GFR equations",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "url": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations",
+    "kind": "html"
+  },
+  "egfr-race-review-2022": {
+    "title": "Kidney Function Assessment in African American Patients: A Narrative Review for Pharmacists",
+    "org": "Pharmacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9230430/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9230430&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "sct-newborn-2021": {
+    "title": "The Alberta Newborn Screening Approach for Sickle Cell Disease: The Advantages of Molecular Testing",
+    "org": "International Journal of Neonatal Screening",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8628932/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8628932&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "aafp-leukemia-2014": {
+    "title": "Leukemia: An Overview for Primary Care",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2014/0501/p731.html",
+    "kind": "html",
+    "date": "2014"
+  },
+  "hae-brazil-2017": {
+    "title": "Brazilian Guidelines for Hereditary Angioedema Management - 2017 Update Part 1: Definition, Classification and Diagnosis",
+    "org": "Clinics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910635/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5910635&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "angioedema-histamine-2017": {
+    "title": "Current and future therapies for the treatment of histamine-induced angioedema",
+    "org": "Expert Opinion on Pharmacotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5515622/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5515622&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "nafld-normal-alt-2019": {
+    "title": "Histologic Findings of Advanced Fibrosis and Cirrhosis in Patients With Nonalcoholic Fatty Liver Disease Who Have Normal Aminotransferase Levels",
+    "org": "American Journal of Gastroenterology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6800246/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6800246&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-chlorhexidine-rinse": {
+    "title": "Chlorhexidine gluconate 0.12% oral rinse, Rising Pharma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1039435d-e249-4c25-9b26-deb8e0314a37",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1039435d-e249-4c25-9b26-deb8e0314a37.xml",
+    "kind": "spl"
+  },
+  "aafp-ra-2011": {
+    "title": "Diagnosis and Management of Rheumatoid Arthritis",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2011/1201/p1245.html",
+    "kind": "html",
+    "date": "2011"
+  },
+  "nkf-ckdepi-2021": {
+    "title": "CKD-EPI Creatinine Equation (2021)",
+    "org": "National Kidney Foundation",
+    "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021",
+    "kind": "html"
+  },
+  "medlineplus-pche": {
+    "title": "Pseudocholinesterase deficiency",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/pseudocholinesterase-deficiency/",
+    "kind": "html"
+  },
+  "dm-anectine": {
+    "title": "Anectine (succinylcholine chloride) injection, Sandoz",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=04a4e6f5-6fa1-42e1-a3f9-21fca7786b15",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/04a4e6f5-6fa1-42e1-a3f9-21fca7786b15.xml",
+    "kind": "spl",
+    "date": "2026-08-03"
+  },
+  "dm-provayblue": {
+    "title": "ProvayBlue (methylene blue) injection, American Regent",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4f6848e5-35ed-4046-b13c-3032b5ba3232.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "medlineplus-g6pd": {
+    "title": "Glucose-6-phosphate dehydrogenase deficiency",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/",
+    "kind": "html"
+  },
+  "medlineplus-desmopressin": {
+    "title": "Desmopressin",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a608010.html",
+    "kind": "html"
+  },
+  "medlineplus-hydroxychloroquine": {
+    "title": "Hydroxychloroquine",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a601240.html",
+    "kind": "html"
+  },
+  "dm-droxia": {
+    "title": "Droxia (hydroxyurea) capsules, Waylis Therapeutics",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4ad13dc6-a2ab-4308-96b3-7c642c92cc23",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ad13dc6-a2ab-4308-96b3-7c642c92cc23.xml",
+    "kind": "spl",
+    "date": "2025-09-15"
+  },
+  "hematolrep-child-neutropenia-2024": {
+    "title": "Neutropenia in Childhood: A Narrative Review and Practical Diagnostic Approach",
+    "org": "Hematology Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11203312/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11203312&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "niddk-lupus-nephritis": {
+    "title": "Lupus and Kidney Disease (Lupus Nephritis)",
+    "org": "NIDDK, National Institutes of Health",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/lupus-nephritis",
+    "kind": "html"
+  },
+  "medlineplus-allergy-skin-test": {
+    "title": "Allergy testing - skin",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003519.htm",
+    "kind": "html"
+  },
+  "dm-clopidogrel-apotex": {
+    "title": "Clopidogrel tablets, Apotex",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=edae8df1-caf9-ff72-1304-5ae8b355f8e7",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/edae8df1-caf9-ff72-1304-5ae8b355f8e7.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "medlineplus-clopidogrel-resistance": {
+    "title": "Clopidogrel resistance",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/clopidogrel-resistance/",
+    "kind": "html"
+  },
+  "acr-ana-2025": {
+    "title": "Antinuclear Antibodies (ANA)",
+    "org": "American College of Rheumatology",
+    "url": "https://rheumatology.org/patients/antinuclear-antibodies-ana",
+    "kind": "html",
+    "date": "2025-02"
+  },
+  "medlineplus-ana-panel": {
+    "title": "Antinuclear antibody panel",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003535.htm",
+    "kind": "html"
+  },
+  "medlineplus-jaundice": {
+    "title": "Jaundice",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000210.htm",
+    "kind": "html"
+  },
+  "cureus-carotenemia-2019": {
+    "title": "Carotenemia: A Case Report",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6758952/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6758952&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "medlineplus-wbc": {
+    "title": "WBC count",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003643.htm",
+    "kind": "html",
+    "date": "2025-02-03"
+  },
+  "jhm-steroid-wbc-2025": {
+    "title": "Elevation in white blood cell count after corticosteroid use in noninfected hospitalized patients",
+    "org": "Journal of Hospital Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12318454/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12318454&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "neutropenia-oral-cavity-2019": {
+    "title": "The impact of the oral cavity in febrile neutropenia and infectious complications in patients treated with myelosuppressive chemotherapy",
+    "org": "Supportive Care in Cancer",
+    "citation": "Support Care Cancer 2019; PMC6726710",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6726710/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6726710&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "asco-idsa-fever-neutropenia-2018": {
+    "title": "Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy: ASCO and IDSA Clinical Practice Guideline Update",
+    "org": "ASCO/IDSA",
+    "citation": "J Clin Oncol 2018; PMID 29461916",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29461916/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29461916&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "idsa-neutropenia-2010": {
+    "title": "Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update",
+    "org": "IDSA",
+    "citation": "Clin Infect Dis 2011; PMID 21258094",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21258094/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21258094&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "naocl-hypersensitivity-1989": {
+    "title": "Hypersensitivity to sodium hypochlorite",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 1989; PMID 2607295",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2607295/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2607295&retmode=xml",
+    "kind": "xml",
+    "date": "1989"
+  },
+  "naocl-allergy-case-1994": {
+    "title": "Allergy to sodium hypochlorite during root canal therapy: a case report",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 1994; PMID 7995650",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7995650/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7995650&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "medlineplus-hives": {
+    "title": "Hives",
+    "org": "MedlinePlus (NLM)",
+    "citation": "MedlinePlus, Hives",
+    "url": "https://medlineplus.gov/hives.html",
+    "kind": "html",
+    "date": "2026"
+  },
+  "pco-review-2012": {
+    "title": "Pulp canal obliteration: an endodontic diagnosis and treatment challenge",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2012; PMID 21999441",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21999441/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21999441&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "pco-necrosis-1996": {
+    "title": "Incidence of pulp necrosis subsequent to pulp canal obliteration from trauma of permanent incisors",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 1996; PMID 9198446",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9198446/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9198446&retmode=xml",
+    "kind": "xml",
+    "date": "1996"
+  },
+  "pco-case-review-2021": {
+    "title": "Management of Pulp Canal Obliteration: Systematic Review of Case Reports",
+    "org": "Medicina",
+    "citation": "Medicina (Kaunas) 2021; PMC8625069",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625069/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8625069&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "guided-endo-review-2025": {
+    "title": "Guided Endodontics: Potential and Limitations",
+    "org": "Australian Dental Journal",
+    "citation": "Aust Dent J 2025; PMC12747600",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12747600/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12747600&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "mandibular-incisor-lingual-canal-2026": {
+    "title": "Prevalence and morphology of lingual canals in mandibular incisors: a cone-beam computed tomography-based cross-sectional study",
+    "org": "PeerJ",
+    "citation": "PeerJ 2026; PMC13452421",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452421/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13452421&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "incisor-lingual-access-case-2024": {
+    "title": "Diagnosis of Vertucci Type VII Anatomy in the Mandibular Left Lateral Incisor Using Digital Radiography: An Ex Vivo Case Study",
+    "org": "Cureus",
+    "citation": "Cureus 2024; PMC11283846",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11283846/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11283846&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "lost-it-2012": {
+    "title": "Potential impact on estimated treatment effects of information lost to follow-up in randomised controlled trials (LOST-IT): systematic review",
+    "org": "BMJ",
+    "citation": "BMJ 2012; PMID 22611167",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22611167/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22611167&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "toronto-study-phase2-2004": {
+    "title": "Treatment outcome in endodontics: the Toronto Study. Phase II: initial treatment",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2004; PMID 15107640",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15107640/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15107640&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "molar-chamber-landmarks-2004": {
+    "title": "Morphological measurements of anatomic landmarks in human maxillary and mandibular molar pulp chambers",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2004; PMID 15167463",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15167463/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15167463&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "root-canal-misinformation-2025": {
+    "title": "Root Canals and Conspiracies: A Social Semiotic Analysis of Digital Narratives on Social Media and the Promotion of Misinformation",
+    "org": "Dentistry Journal",
+    "citation": "Dent J (Basel) 2025; PMC12564855",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564855/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12564855&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "caries-hnscc-2013": {
+    "title": "Dental caries and head and neck cancers",
+    "org": "JAMA Otolaryngology-Head & Neck Surgery",
+    "citation": "JAMA Otolaryngol Head Neck Surg 2013; PMID 24030728",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24030728/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24030728&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "endo-systemic-review-2022": {
+    "title": "Association between Endodontic Infection, Its Treatment and Systemic Health: A Narrative Review",
+    "org": "Medicina",
+    "citation": "Medicina (Kaunas) 2022; PMC9319780",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9319780/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9319780&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "barodontalgia-divers-2024": {
+    "title": "Barodontalgia and its implications for Navy divers and dentists: A narrative review",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "J Clin Exp Dent 2024; PMC11231889",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231889/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11231889&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "barodontalgia-decade-2010": {
+    "title": "Barodontalgia: what have we learned in the past decade?",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 2010; PMID 20303049",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20303049/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20303049&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "tap-discoloration-2010": {
+    "title": "Tooth discoloration of immature permanent incisor associated with triple antibiotic therapy: a case report",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2010; PMID 20478471",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20478471/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20478471&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "naocl-toxicology-2019": {
+    "title": "The clinical toxicology of sodium hypochlorite",
+    "org": "Clinical Toxicology",
+    "citation": "Clin Toxicol (Phila) 2019; PMID 30689457",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30689457/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30689457&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "canal-instrumentation-healing-2023": {
+    "title": "Effectiveness of root canal instrumentation for the treatment of apical periodontitis: a systematic review and meta-analysis",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2023;56 Suppl 3:395-421; PMID 35670625",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35670625/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35670625&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "endo-adjunct-therapy-2023": {
+    "title": "Effectiveness of adjunct therapy for the treatment of apical periodontitis: a systematic review and meta-analysis",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2023;56 Suppl 3:455-474; PMID 36156804",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36156804/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36156804&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "di-endodontic-implications-1998": {
+    "title": "Dentinogenesis imperfecta: endodontic implications. Case report",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 1998;86(6):733-7; PMID 9868734",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9868734/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9868734&retmode=xml",
+    "kind": "xml",
+    "date": "1998"
+  },
+  "di-guided-endo-2024": {
+    "title": "Endodontic management of dentinogenesis imperfecta using guided endodontics: a case report",
+    "org": "Iranian Endodontic Journal",
+    "citation": "Iran Endod J 2024;19(4):308-312",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512706/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11512706&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "perio-endo-continuum-2008": {
+    "title": "The periodontal-endodontic continuum: a review",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2008",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2813095/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2813095&rettype=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "endo-perio-approach-2014": {
+    "title": "Endo-periodontal lesion: endodontic approach",
+    "org": "Journal of Medicine and Life",
+    "citation": "J Med Life 2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4316135/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4316135&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "endo-perio-timing-2023": {
+    "title": "Influence of the timing of periodontal intervention on periapical/periodontal repair in endodontic-periodontal lesions: a systematic review",
+    "org": "Clinical Oral Investigations",
+    "citation": "Clin Oral Investig 2023;27(3):933-942; PMID 36585525",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36585525/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36585525&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "accidental-injection-review-2018": {
+    "title": "Hazards of improper dispensary: literature review and report of an accidental chloroform injection",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2018;44(6):1042-1047; PMID 29703617",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29703617/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29703617&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "naocl-injection-palate-2006": {
+    "title": "Palatal mucosa necrosis because of accidental sodium hypochlorite injection instead of anaesthetic solution",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2006;39(2):157-61; PMID 16454797",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16454797/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16454797&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "tmd-referred-pain-2000": {
+    "title": "Referred craniofacial pain patterns in patients with temporomandibular disorder",
+    "org": "Journal of the American Dental Association",
+    "citation": "J Am Dent Assoc 2000;131(9):1307-15; PMID 10986831",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10986831/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10986831&retmode=xml",
+    "kind": "xml",
+    "date": "2000"
+  },
+  "masseter-tooth-pain-2024": {
+    "title": "Mirror-image tooth pain referred from superficial masseter muscle: a case report",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "J Dent Anesth Pain Med 2024;24(5):367",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11471347/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11471347&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "masseter-molar-pain-2013": {
+    "title": "Non-odontogenic mandibular molar pain referred from masseter muscle: a case report",
+    "org": "Bulletin of Tokyo Dental College",
+    "citation": "Bull Tokyo Dent Coll 2013;54(3):171-5; PMID 24334631",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24334631/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24334631&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "intrusive-luxation-60-2012": {
+    "title": "Intrusive luxation of 60 permanent incisors: a retrospective study of treatment and outcome",
+    "org": "Dental Traumatology",
+    "citation": "Dent Traumatol 2012;28(6):416-22; PMID 22107160",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22107160/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22107160&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "partial-pulpotomy-crown-fracture-1996": {
+    "title": "Treatment of crown fractures with pulp exposure",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 1996;82(5):564-8; PMID 8936522",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8936522/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8936522&retmode=xml",
+    "kind": "xml",
+    "date": "1996"
+  },
+  "pulpotomy-mature-fractures-2026": {
+    "title": "Outcomes and risk factors of pulpotomy in mature permanent teeth with complicated crown fractures: a 12-60-month prospective clinical study",
+    "org": "Journal of Dental Sciences",
+    "citation": "J Dent Sci 2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13535951/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13535951&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "aafp-drug-cost-2019": {
+    "title": "Addressing patients' prescription drug cost concerns (FPM, May-June 2019)",
+    "org": "American Academy of Family Physicians",
+    "url": "https://www.aafp.org/pubs/fpm/issues/2019/0500/p5.html",
+    "kind": "html",
+    "date": "2019-05"
+  },
+  "dailymed-about": {
+    "title": "About DailyMed",
+    "org": "National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/about-dailymed.cfm",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cfr-21-201-57": {
+    "title": "21 CFR 201.57, Specific requirements on content and format of labeling for human prescription drug and biological products",
+    "org": "Food and Drug Administration (Cornell LII copy)",
+    "url": "https://www.law.cornell.edu/cfr/text/21/201.57",
+    "kind": "html",
+    "date": "2026"
+  },
+  "medlineplus-drug-allergies": {
+    "title": "Drug allergies (Medical Encyclopedia)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000819.htm",
+    "kind": "html",
+    "date": "2025"
+  },
+  "dm-truvada": {
+    "title": "Truvada (emtricitabine and tenofovir disoproxil fumarate) tablets, prescribing information (Gilead)",
+    "org": "DailyMed",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=54e82b13-a037-49ed-b4b3-030b37c0ecdd",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/54e82b13-a037-49ed-b4b3-030b37c0ecdd.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "hivinfo-prep": {
+    "title": "Pre-Exposure Prophylaxis (PrEP) fact sheet",
+    "org": "HIVinfo, National Institutes of Health",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/pre-exposure-prophylaxis-prep",
+    "kind": "html",
+    "date": "2026-07-10"
+  },
+  "nccih-st-johns-wort": {
+    "title": "St. John's Wort: Usefulness and Safety",
+    "org": "National Center for Complementary and Integrative Health",
+    "url": "https://www.nccih.nih.gov/health/st-johns-wort",
+    "kind": "html",
+    "date": "2025"
+  },
+  "fda-form-3500": {
+    "title": "Instructions for Completing Form FDA 3500",
+    "org": "Food and Drug Administration, MedWatch",
+    "url": "https://www.fda.gov/safety/medwatch-forms-fda-safety-reporting/instructions-completing-form-fda-3500",
+    "kind": "html",
+    "date": "2025"
+  },
+  "fda-serious-event": {
+    "title": "What is a Serious Adverse Event?",
+    "org": "Food and Drug Administration, MedWatch",
+    "url": "https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event",
+    "kind": "html",
+    "date": "2023"
+  },
+  "nzdj-sugar-medicines-1997": {
+    "title": "Dental caries and sugar-containing liquid medicines for children in New Zealand (abstract)",
+    "org": "New Zealand Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9470445/",
+    "kind": "xml",
+    "date": "1997-12",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9470445&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "plm-sugar-ph-2024": {
+    "title": "An Analysis of pH and Sugar Content of Commonly Prescribed Pediatric Liquid Medications: The Current Indian Scenario",
+    "org": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11321808/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11321808",
+    "kind": "xml",
+    "date": "2024",
+    "note": "Quotes are from the abstract."
+  },
+  "apap-triage-2025": {
+    "title": "Out-of-hospital assessment and triage of paracetamol (acetaminophen) exposure in the United States and Canada: a consensus guideline (abstract)",
+    "org": "Clinical Toxicology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40047505/",
+    "kind": "xml",
+    "date": "2025-03-06",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40047505&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "medlineplus-apap-overdose": {
+    "title": "Acetaminophen overdose (Medical Encyclopedia)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/002598.htm",
+    "kind": "html",
+    "date": "2025"
+  },
+  "cfr-21-1306-04": {
+    "title": "21 CFR 1306.04, Purpose of issue of prescription",
+    "org": "Drug Enforcement Administration (Cornell LII copy)",
+    "url": "https://www.law.cornell.edu/cfr/text/21/1306.04",
+    "kind": "html",
+    "date": "2026"
+  },
+  "fda-orange-book-preface": {
+    "title": "Orange Book Preface",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+    "kind": "html",
+    "date": "2026"
+  },
+  "davit-generics-2009": {
+    "title": "Comparing generic and innovator drugs: a review of 12 years of bioequivalence data from the FDA (abstract)",
+    "org": "Annals of Pharmacotherapy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19776300/",
+    "kind": "xml",
+    "date": "2009-10",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19776300&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "fda-cannabis-cbd": {
+    "title": "FDA Regulation of Cannabis and Cannabis-Derived Products, Including Cannabidiol (CBD)",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd",
+    "kind": "html",
+    "date": "2024"
+  },
+  "amox-clav-tmic-1999": {
+    "title": "Two Pharmacodynamic Models for Assessing the Efficacy of Amoxicillin-Clavulanate against Experimental Respiratory Tract Infections Caused by Strains of Streptococcus pneumoniae",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC89016/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=89016",
+    "kind": "xml",
+    "date": "1999",
+    "note": "Quotes are from the abstract."
+  },
+  "fda-be-statistics-2001": {
+    "title": "Guidance for Industry: Statistical Approaches to Establishing Bioequivalence",
+    "org": "Food and Drug Administration (HHS guidance portal copy)",
+    "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Statistical-Approaches-to-Establishing-Bioequivalence.pdf",
+    "kind": "pdf",
+    "date": "2001-01"
+  },
+  "hivinfo-pep": {
+    "title": "Post-Exposure Prophylaxis (PEP) fact sheet",
+    "org": "HIVinfo, National Institutes of Health",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/post-exposure-prophylaxis-pep",
+    "kind": "html",
+    "date": "2026-07-10"
+  },
+  "sjw-cyp3a-recovery-2008": {
+    "title": "The recovery time-course of CYP3A after induction by St John's wort administration (abstract)",
+    "org": "British Journal of Clinical Pharmacology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18294328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18294328&rettype=xml",
+    "kind": "xml",
+    "date": "2008-05"
+  },
+  "dm-amox-clav": {
+    "title": "Amoxicillin and clavulanate potassium: prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=36efc48d-f5cf-fdb4-e063-6294a90a720b",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/36efc48d-f5cf-fdb4-e063-6294a90a720b.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "dm-levofloxacin": {
+    "title": "Levofloxacin: prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b1a4aabb-42af-4133-8e82-0c7ec8fa79c3",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b1a4aabb-42af-4133-8e82-0c7ec8fa79c3.xml",
+    "kind": "spl",
+    "date": "2026-11-02"
+  },
+  "sinusitis-abx-2004": {
+    "title": "Antimicrobial treatment guidelines for acute bacterial rhinosinusitis",
+    "org": "Otolaryngology–Head and Neck Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7118847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7118847&rettype=xml",
+    "kind": "xml",
+    "date": "2004-01"
+  },
+  "beta-lactam-resistance-perio-2012": {
+    "title": "Mechanisms of action of systemic antibiotics used in periodontal treatment and mechanisms of bacterial resistance to these drugs",
+    "org": "Journal of Applied Oral Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3881775/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3881775&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "prevotella-beta-lactamase-1999": {
+    "title": "β-Lactamase Production in Prevotella intermedia, Prevotella nigrescens, and Prevotella pallens Genotypes and In Vitro Susceptibilities to Selected Antimicrobial Agents",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC89487/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=89487&rettype=xml",
+    "kind": "xml",
+    "date": "1999-09",
+    "note": "Quotes are from the abstract."
+  },
+  "cdi-abx-meta-2013": {
+    "title": "Meta-Analysis of Antibiotics and the Risk of Community-Associated Clostridium difficile infection",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3632900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3632900&rettype=xml",
+    "kind": "xml",
+    "date": "2013-05",
+    "note": "Quotes are from the abstract."
+  },
+  "iodine-allergy-2022": {
+    "title": "\"Doctor I Have an Iodine Allergy\"",
+    "org": "Ophthalmology and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9114274/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9114274&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "bariatric-guideline-2013": {
+    "title": "Clinical Practice Guidelines for the Perioperative Nutritional, Metabolic, and Nonsurgical Support of the Bariatric Surgery Patient, 2013 Update",
+    "org": "American Association of Clinical Endocrinologists, The Obesity Society and American Society for Metabolic & Bariatric Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4142593/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4142593&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "bariatric-meds-2020": {
+    "title": "Medication Management after Bariatric Surgery: Providing Optimal Patient Care",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7290848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7290848&rettype=xml",
+    "kind": "xml",
+    "date": "2020-06"
+  },
+  "marginal-ulcer-meta-2024": {
+    "title": "Nonsurgical risk factors for marginal ulcer following Roux-en-Y gastric bypass for obesity: a systematic review and meta-analysis of 14 cohort studies",
+    "org": "International Journal of Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10942228&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "cfr-21-202-1": {
+    "title": "21 CFR 202.1: Prescription-drug advertisements",
+    "org": "Cornell Legal Information Institute copy of the Code of Federal Regulations",
+    "url": "https://www.law.cornell.edu/cfr/text/21/202.1",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "fda-surrogate-endpoints": {
+    "title": "Surrogate Endpoint Resources for Drug and Biologic Development",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "greenland-pvalues-2016": {
+    "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+    "org": "European Journal of Epidemiology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4877414&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "dm-sprintec": {
+    "title": "Sprintec (norgestimate and ethinyl estradiol): prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=90240210-0bca-4a55-99dc-19f2b40d8e3f",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/90240210-0bca-4a55-99dc-19f2b40d8e3f.xml",
+    "kind": "spl",
+    "date": "2026-08-31"
+  },
+  "scd-numb-chin-2022": {
+    "title": "Numb Chin Syndrome in Sickle Cell Disease: A Systematic Review and Recommendations for Investigation and Management",
+    "org": "Diagnostics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9776680/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9776680&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ra-cervical-2023": {
+    "title": "Radiological assessment and surgical management of cervical spine involvement in patients with rheumatoid arthritis",
+    "org": "Rheumatology International",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9898347/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9898347&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ra-aas-death-2023": {
+    "title": "Diagnosis and Prevalence (1975-2010) of Sudden Death due to Atlantoaxial Subluxation in Cervical Rheumatoid Arthritis: A Literature Review",
+    "org": "The Scientific World Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10569890/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10569890&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ds-perio-2024": {
+    "title": "Periodontal disease in down syndrome: Predisposing factors and potential non-surgical therapeutic approaches",
+    "org": "Journal of Clinical Laboratory Analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10829694/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10829694&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ds-perio-prevention-2016": {
+    "title": "Prevention and Periodontal Treatment in Down Syndrome Patients: A Systematic Review",
+    "org": "PLoS One",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4927059&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "medlineplus-mg-ency": {
+    "title": "Myasthenia gravis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000712.htm",
+    "kind": "html"
+  },
+  "medlineplus-mg-genetics": {
+    "title": "Myasthenia gravis (Genetics)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/myasthenia-gravis/",
+    "kind": "html"
+  },
+  "medlineplus-gca": {
+    "title": "Giant cell arteritis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000448.htm",
+    "kind": "html"
+  },
+  "medlineplus-als": {
+    "title": "Amyotrophic lateral sclerosis (ALS)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000688.htm",
+    "kind": "html"
+  },
+  "wses-bloodless-2024": {
+    "title": "Strategies to prevent blood loss and reduce transfusion in emergency general surgery, WSES-AAST consensus paper",
+    "org": "World Journal of Emergency Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11251377/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11251377&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "dm-tisseel": {
+    "title": "Tisseel fibrin sealant, Baxter Healthcare",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b3f69e25-1b87-4507-81fa-582ea084673d",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b3f69e25-1b87-4507-81fa-582ea084673d.xml",
+    "kind": "spl",
+    "date": "2026-11-06"
+  },
+  "ama-4-1-1": {
+    "title": "Code of Medical Ethics Opinion 4.1.1: Genetic Testing & Counseling",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/genetic-testing-counseling",
+    "kind": "html"
+  },
+  "ama-3-2-1": {
+    "title": "Code of Medical Ethics Opinion 3.2.1: Confidentiality",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/confidentiality",
+    "kind": "html"
+  },
+  "cms-clia-certificate": {
+    "title": "Clinical Laboratory Improvement Amendments (CLIA): How to obtain a CLIA certificate",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.cms.gov/regulations-and-guidance/legislation/clia/downloads/howobtaincertificateofwaiver.pdf",
+    "kind": "pdf"
+  },
+  "medlineplus-tcs": {
+    "title": "Treacher Collins syndrome",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/treacher-collins-syndrome/",
+    "kind": "html"
+  },
+  "merck-neutropenia": {
+    "title": "Neutropenia",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/leukopenias/neutropenia",
+    "kind": "html"
+  },
+  "medlineplus-blood-diff": {
+    "title": "Blood differential test",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003657.htm",
+    "kind": "html"
+  },
+  "medlineplus-fh": {
+    "title": "Familial hypercholesterolemia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/",
+    "kind": "html"
+  },
+  "eas-fh-2013": {
+    "title": "Familial hypercholesterolaemia is underdiagnosed and undertreated in the general population: guidance for clinicians to prevent coronary heart disease",
+    "org": "European Heart Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844152/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3844152&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "medlineplus-gout": {
+    "title": "Gout",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000422.htm",
+    "kind": "html"
+  },
+  "dm-erbitux": {
+    "title": "Erbitux (cetuximab) solution, ImClone",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8bc6397e-4bd8-4d37-a007-a327e4da34d9.xml",
+    "kind": "spl",
+    "date": "2026-04-30"
+  },
+  "mono-return-play-2014": {
+    "title": "Return to play after infectious mononucleosis",
+    "org": "Sports Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4000473/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4000473&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "a1c-poct-2025": {
+    "title": "Clinical Need for Point-of-Care Testing for Diabetes in Clinical and Laboratory Improvement Amendments-Waived Settings",
+    "org": "Clinical Diabetes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12019004/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12019004&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-down-syndrome": {
+    "title": "Down syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/down-syndrome/",
+    "kind": "html"
+  },
+  "bl-crossreact-2021": {
+    "title": "β-Lactam Allergy and Cross-Reactivity: A Clinician’s Guide to Selecting an Alternative Antibiotic",
+    "org": "Journal of Asthma and Allergy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7822086/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7822086&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "ceph-sidechains-2019": {
+    "title": "Cephalosporins: A Focus on Side Chains and β-Lactam Cross-Reactivity",
+    "org": "Pharmacy: Journal of Pharmacy Education and Practice",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6789778/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6789778&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-paxlovid": {
+    "title": "Paxlovid (nirmatrelvir tablets; ritonavir tablets), Pfizer",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8a99d6d6-fd9e-45bb-b1bf-48c7f761232a.xml",
+    "kind": "spl",
+    "date": "2026-02-23"
+  },
+  "dm-lorazepam": {
+    "title": "Lorazepam tablets, Aurolife",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5b851f67-309d-4ef3-8b4b-ade8908256ea",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/5b851f67-309d-4ef3-8b4b-ade8908256ea.xml",
+    "kind": "spl",
+    "date": "2026-12-02"
+  },
+  "covid-psychotropics-2023": {
+    "title": "Drug-Drug Interactions Between COVID-19 Treatments and Psychotropic Medications: An Updated Study",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10786447/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10786447&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "postpartum-dental-2025": {
+    "title": "Oral health protection and restorative approaches in the puerperal period",
+    "org": "Journal of the Turkish German Gynecological Association",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11905181/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11905181&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "toxidromes-psych-2025": {
+    "title": "A Narrative Review on Toxidromes in the Psychiatric Population: Implications for Overdose Prevention",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12429776/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12429776&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "dm-simvastatin": {
+    "title": "Simvastatin tablets, Northstar",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0376351b-f1a0-43e5-a0b4-533072c49f39",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0376351b-f1a0-43e5-a0b4-533072c49f39.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "medlineplus-rhabdo": {
+    "title": "Rhabdomyolysis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000473.htm",
+    "kind": "html"
+  },
+  "cpic-opioids-2021": {
+    "title": "Clinical Pharmacogenetics Implementation Consortium (CPIC) guideline for CYP2D6, OPRM1, and COMT genotype and select opioid therapy",
+    "org": "Clinical pharmacology and therapeutics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8249478/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8249478&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "dm-sublocade": {
+    "title": "Sublocade (buprenorphine extended-release) injection",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6189fb21-9432-45f8-8481-0bfaf3ccde95",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/6189fb21-9432-45f8-8481-0bfaf3ccde95.xml",
+    "kind": "spl",
+    "date": "2026-07-28"
+  },
+  "dm-methadone-liquid": {
+    "title": "Methadone hydrochloride oral concentrate (CII), SpecGx LLC",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=14f7b1d8-344a-4eaa-a1bf-bc1a00c3ab58",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/14f7b1d8-344a-4eaa-a1bf-bc1a00c3ab58.xml",
+    "kind": "spl",
+    "date": "2026-07-29"
+  },
+  "ems-naloxone-ppv-2021": {
+    "title": "Evaluation of Basic Life Support First Responder Naloxone Administration Protocol Adherence",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8604552/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8604552&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "overdose-sim-2026": {
+    "title": "Opioid Overdose Simulation in Medical Student Education",
+    "org": "Journal of Education & Teaching in Emergency Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880882/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12880882&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "fda-510k": {
+    "title": "Premarket Notification 510(k)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/premarket-submissions-selecting-and-preparing-correct-submission/premarket-notification-510k",
+    "kind": "html"
+  },
+  "fda-is-it-approved": {
+    "title": "Is It Really ‘FDA Approved’?",
+    "org": "FDA",
+    "url": "https://www.fda.gov/consumers/consumer-updates/it-really-fda-approved",
+    "kind": "html"
+  },
+  "fda-off-label": {
+    "title": "Understanding Unapproved Use of Approved Drugs \"Off Label\"",
+    "org": "FDA",
+    "url": "https://www.fda.gov/patients/learn-about-expanded-access-and-other-treatment-options/understanding-unapproved-use-approved-drugs-label",
+    "kind": "html",
+    "date": "2018-02-05"
+  },
+  "endo-ian-injury-2007": {
+    "title": "Damage to the inferior alveolar nerve as the result of root canal therapy (abstract)",
+    "org": "Journal of the American Dental Association",
+    "citation": "J Am Dent Assoc 2007. PMID 17197403",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17197403/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17197403&retmode=xml",
+    "kind": "xml",
+    "date": "2007",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-lost-items-2008": {
+    "title": "A practical review of prevention and management of ingested/aspirated dental items (abstract)",
+    "org": "General Dentistry",
+    "citation": "Gen Dent 2008. PMID 19014028",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19014028/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19014028&retmode=xml",
+    "kind": "xml",
+    "date": "2008",
+    "note": "Quotes are from the abstract."
+  },
+  "dental-aspiration-review-2022": {
+    "title": "Foreign body aspirations in dental clinics: a narrative review",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "J Dent Anesth Pain Med 2022;22(3). PMC9171332",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9171332/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9171332&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "endo-decoronation-sr-2016": {
+    "title": "Effectiveness of decoronation technique in the treatment of ankylosis: A systematic review (abstract)",
+    "org": "Dental Traumatology",
+    "citation": "Dent Traumatol 2016. PMID 26663218",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26663218/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26663218&retmode=xml",
+    "kind": "xml",
+    "date": "2016",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-decoronation-review-2023": {
+    "title": "Management of ankylosed teeth using the decoronation technique: integrative literature review and case report",
+    "org": "Dental Press Journal of Orthodontics",
+    "citation": "Dental Press J Orthod 2023. PMC10564448",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10564448/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10564448&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "endo-infraposition-2002": {
+    "title": "Rate of infraposition of reimplanted ankylosed incisors related to age and growth in children and adolescents (abstract)",
+    "org": "Dental Traumatology",
+    "citation": "Dent Traumatol 2002. PMID 11841463",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11841463/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11841463&retmode=xml",
+    "kind": "xml",
+    "date": "2002",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-laser-lab-sr-2022": {
+    "title": "The Effect of High-Power Lasers on Root Canal Disinfection: A Systematic Review",
+    "org": "Journal of Lasers in Medical Sciences",
+    "citation": "J Lasers Med Sci 2022. PMC10082900",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10082900&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "endo-enamel-cracks-2022": {
+    "title": "Recent Advances in the Diagnosis of Enamel Cracks: A Narrative Review",
+    "org": "Diagnostics (Basel)",
+    "citation": "Diagnostics (Basel) 2022;12(8):2027. PMC9407313",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407313/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9407313&rettype=xml",
+    "kind": "xml",
+    "date": "2022-08"
+  },
+  "endo-ap-pathogenesis-2004": {
+    "title": "Pathogenesis of apical periodontitis and the causes of endodontic failures (abstract)",
+    "org": "Critical Reviews in Oral Biology and Medicine",
+    "citation": "Crit Rev Oral Biol Med 2004. PMID 15574679",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15574679/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15574679&retmode=xml",
+    "kind": "xml",
+    "date": "2004",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-nonodontogenic-pain-2010": {
+    "title": "Frequency of nonodontogenic pain after endodontic therapy: a systematic review and meta-analysis (abstract)",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2010. PMID 20728716",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20728716/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20728716&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-persistent-pain-dx-2015": {
+    "title": "Differential diagnoses for persistent pain after root canal treatment: a study in the National Dental Practice-based Research Network (abstract)",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2015. PMID 25732400",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25732400/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25732400&retmode=xml",
+    "kind": "xml",
+    "date": "2015",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-pdap-review-2020": {
+    "title": "Persistent dentoalveolar pain disorder: a putative intraoral chronic overlapping pain condition",
+    "org": "Oral Diseases (author manuscript)",
+    "citation": "Oral Dis. PMC7269821",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269821/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7269821&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "endo-cbct-outcome-pooled-2018": {
+    "title": "Pooled analysis of 1-year recall data from three root canal treatment outcome studies undertaken using cone beam computed tomography (abstract)",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2018. PMID 28846139",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28846139/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28846139&retmode=xml",
+    "kind": "xml",
+    "date": "2018",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-cbct-outcome-sr-2026": {
+    "title": "The Effectiveness of CBCT in Assessing the Outcome of Primary Root Canal Treatment and Retreatment: A Systematic Review and Meta-Analysis (abstract)",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2026. PMID 43244299",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43244299/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43244299&retmode=xml",
+    "kind": "xml",
+    "date": "2026",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-ap-review-2012": {
+    "title": "Pathogenesis of Apical Periodontitis: a Literature Review",
+    "org": "Journal of Oral and Maxillofacial Research",
+    "citation": "J Oral Maxillofac Res 2012;2(4):e1. PMC3886078",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3886078/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3886078&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "dental-aspiration-legal-2015": {
+    "title": "Accidental aspiration/ingestion of foreign bodies in dentistry: A clinical and legal perspective",
+    "org": "National Journal of Maxillofacial Surgery",
+    "citation": "Natl J Maxillofac Surg 2015. PMC4922223",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922223/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4922223&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "dm-rituxan": {
+    "title": "Rituxan (rituximab) injection, Genentech",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b172773b-3905-4a1c-ad95-bab4b6126563",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b172773b-3905-4a1c-ad95-bab4b6126563.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "isolated-antihbc-2020": {
+    "title": "Isolated Anti-HBc: Significance and Management",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7019847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7019847&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "merck-b12": {
+    "title": "Vitamin B12 Deficiency",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-b12-deficiency",
+    "kind": "html",
+    "date": "2026-06"
+  },
+  "biotin-thyroid-2020": {
+    "title": "Assessment of biotin interference in thyroid function tests",
+    "org": "Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478465/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7478465&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "cll-infections-2012": {
+    "title": "Infectious complications in chronic lymphocytic leukemia",
+    "org": "Mediterranean Journal of Hematology and Infectious Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3507529/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3507529&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "cll-igrt-2023": {
+    "title": "Should treatment of hypogammaglobulinemia with immunoglobulin replacement therapy (IgRT) become standard of care in patients with chronic lymphocytic leukemia?",
+    "org": "Frontiers in Immunology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10140292/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10140292&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "medlineplus-factor-xi": {
+    "title": "Factor XI deficiency",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/factor-xi-deficiency/",
+    "kind": "html"
+  },
+  "merck-rare-factors": {
+    "title": "Uncommon Hereditary Coagulation Disorders",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/coagulation-disorders/uncommon-hereditary-coagulation-disorders",
+    "kind": "html"
+  },
+  "medlineplus-gene-therapy-ethics": {
+    "title": "What are the ethical issues surrounding gene therapy?",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/understanding/therapy/ethics/",
+    "kind": "html"
+  },
+  "genome-somatic-cells": {
+    "title": "Somatic Cells",
+    "org": "National Human Genome Research Institute",
+    "url": "https://www.genome.gov/genetics-glossary/Somatic-Cells",
+    "kind": "html",
+    "date": "2026-12-10"
+  },
+  "dm-hemgenix": {
+    "title": "Hemgenix (etranacogene dezaparvovec) kit, CSL Behring",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=35b2db65-4c6c-4173-ab56-b2bca69193bd",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/35b2db65-4c6c-4173-ab56-b2bca69193bd.xml",
+    "kind": "spl",
+    "date": "2026-05-11"
+  },
+  "medlineplus-li-fraumeni": {
+    "title": "Li-Fraumeni syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/li-fraumeni-syndrome/",
+    "kind": "html"
+  },
+  "medlineplus-ehlers-danlos": {
+    "title": "Ehlers-Danlos syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/ehlers-danlos-syndrome/",
+    "kind": "html"
+  },
+  "medlineplus-col3a1": {
+    "title": "COL3A1 gene",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/gene/col3a1/",
+    "kind": "html"
+  },
+  "veds-children-2025": {
+    "title": "Vascular Ehlers-Danlos syndrome in children: evaluating the importance of diagnosis and follow-up during childhood",
+    "org": "European Journal of Human Genetics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11893879/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11893879&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "veds-elective-2026": {
+    "title": "Elective Cholecystectomy in Vascular Ehlers-Danlos Syndrome",
+    "org": "Case Reports in Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13887092/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13887092&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "xlhed-sisters-2021": {
+    "title": "No evidence for preferential X-chromosome inactivation as the main cause of divergent phenotypes in sisters with X-linked hypohidrotic ectodermal dysplasia",
+    "org": "Orphanet Journal of Rare Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7901220/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7901220&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "capnocytophaga-eid-2006": {
+    "title": "Diagnosing Capnocytophaga canimorsus infections",
+    "org": "Emerging Infectious Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3373098/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3373098&rettype=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "capnocytophaga-dog-2018": {
+    "title": "Why Asplenic Patients Should Not Take Care of the Neighbour's Dog? A Fatal Course of Capnocytophaga canimorsus Sepsis",
+    "org": "Case Reports in Infectious Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6098898/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6098898&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "capnocytophaga-meningitis-2019": {
+    "title": "Capnocytophaga canimorsus Meningitis: Diagnosis Using Polymerase Chain Reaction Testing and Systematic Review of the Literature",
+    "org": "Infectious Diseases and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374236/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6374236&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dog-bites-children-2020": {
+    "title": "Pet dog bites in children: management and prevention",
+    "org": "BMJ Paediatrics Open",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7422634/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7422634&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "merck-aps": {
+    "title": "Antiphospholipid Syndrome (APS)",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/thrombotic-disorders/antiphospholipid-syndrome-aps",
+    "kind": "html",
+    "date": "2025-07"
+  },
+  "medlineplus-aps": {
+    "title": "Antiphospholipid syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/antiphospholipid-syndrome/",
+    "kind": "html"
+  },
+  "dm-hemlibra": {
+    "title": "Hemlibra (emicizumab-kxwh) injection, Genentech",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2483adba-fab6-4d1b-96c5-c195577ed071",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2483adba-fab6-4d1b-96c5-c195577ed071.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "emicizumab-review-2024": {
+    "title": "Emicizumab: the hemophilia A game-changer",
+    "org": "Haematologica",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11063855/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11063855&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "alpha-gal-periop-2026": {
+    "title": "Perioperative Considerations for Alpha-Gal Syndrome: A Literature Review and Single-Center Experience in a Highly Endemic Area",
+    "org": "Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13512492/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13512492&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "alpha-gal-neuro-2024": {
+    "title": "Neurosurgical Management of Patients with Alpha-Gal Syndrome",
+    "org": "Journal of Neurological Surgery Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11216800/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11216800&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "hemostats-urology-2010": {
+    "title": "Evolution of hemostatic agents in surgical practice",
+    "org": "Indian Journal of Urology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2978438/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2978438&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "leukostasis-cll-2020": {
+    "title": "Leukostasis in Chronic Lymphocytic Leukemia",
+    "org": "American Journal of Case Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7360358/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7360358&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "eta-levothyroxine-2025": {
+    "title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
+    "org": "European Thyroid Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12323320&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
   },
   "safer-contingency": {
     "title": "SAFER Guide 2. Contingency Planning",

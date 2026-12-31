@@ -1,0 +1,146 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OPI-11 (pain control while on buprenorphine) supports nothing in the key, the explanation or any why line.",
+    "suggestion": "Drop OPI-11 and keep OPI-12."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and C repeat the same first sentence and differ only in when to call 911, which hints that the key is one of the two, and the more cautious one wins by test sense.",
+    "suggestion": "Acceptable as it is; to weaken the cue, reword the first sentence of one of them."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The printed EM-3 quotes cover waiting and repeat doses, not the instruction to call 911, which is what separates A from C.",
+    "suggestion": "Add the Narcan Quick Start Guide's call-911 quote to EM-3."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option without an NSAID, so it stands out as the odd one. A student still has to know that lithium interacts with NSAIDs.",
+    "suggestion": "Acceptable as it is; one wrong option could be a non-NSAID, such as acetaminophen with an unsuitable dose or a routine opioid."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D's why line says ibuprofen interfered with coated aspirin 'even when it came 2 hours later', but the cited study gave ibuprofen three times a day (2, 7 and 12 hours after aspirin), not one dose as in this case.",
+    "suggestion": "Add the condition: 'in a study of three ibuprofen doses a day, the first 2 hours after coated aspirin'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'The other way round' in the memory cue is British usage.",
+    "suggestion": "Use 'The other way around' or 'The reverse order'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The memory cue says 'Leftover opioid: take-back first. None nearby? Flush it.' That is too broad. Flushing depends on FDA's flush list, not on the drug being an opioid, and codeine and tramadol, which dentists also prescribe, are not on that list as I know it; without take-back they go in the trash. The cue also disagrees with the explanation, which correctly turns on the flush list.",
+    "suggestion": "Change the cue to: 'Leftover hydrocodone or oxycodone: take-back first. None available? It's on FDA's flush list, so flush it. Medicines not on the list go in the trash with coffee grounds.' Confirm the codeine and tramadol status on FDA's list if either is named."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line faults 'street drugs' for missing a misused prescription, but the keyed question doesn't name prescription stimulants either ('meth, cocaine or anything like them').",
+    "suggestion": "Add 'or ADHD medicine' to B, or drop that half of C's why line and rest on the leading, 'no'-shaped wording."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The quotes printed for IE-5 name only the drugs for penicillin allergy. None shows amoxicillin 50 mg/kg, the number the key depends on (the record says so itself). The dose is correct.",
+    "suggestion": "Add a checkable quote for amoxicillin 50 mg/kg in children."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "DI-8 supports stopping lithium and telling the physician, but not same-day emergency care or coarse tremor as a toxic sign. Both are clinically correct.",
+    "suggestion": "Add a source for coarse tremor and urgent evaluation in lithium toxicity."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "C's why line says 'the graph shows single doses', but the box never says so.",
+    "suggestion": "In the box, write 'Dose-response graph for single doses of ibuprofen'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 20-kg cutoff is stated as universal, but it is this kit's label; other glucagon products use other cutoffs (25 kg, or age and 45 kg). At 18 kg the answer is 0.5 mg under all of them, so the key holds.",
+    "suggestion": "Say 'on the glucagon emergency kit label' in the explanation and cue."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "She wears an insulin pump that is still delivering insulin, and the explanation never mentions it.",
+    "suggestion": "Add a short line: suspend or disconnect the pump if someone present knows how."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The memory cue uses '>=20 kg', and the stem ('Which first injectable glucagon dose should be administered to her') is awkward.",
+    "suggestion": "Use '20 kg or more', and ask 'What first dose of injectable glucagon should she get while waiting for EMS?'"
+   }
+  ]
+ }
+]

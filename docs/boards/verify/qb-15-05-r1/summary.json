@@ -1,0 +1,349 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0256",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says the root canal is only started today, but the source (EN-169) counts the 2 to 3 months from when the canals are cleaned and sealed. Option C doesn't say what the interval is measured from.",
+          "suggestion": "Option C: 'Probe it again 2 to 3 months after the canals are filled, and treat it only if it is still deep'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Pulp necrosis rests on one negative cold test plus the radiograph; the explanation then calls it a 'dead pulp' outright.",
+          "suggestion": "Add that the tooth gives no response to electric testing either."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's claim that filling both pieces 'could push material into the break' is reasonable but is not in EN-175 or EN-118.",
+          "suggestion": "Drop the clause or add a source; the living pulp in the root-tip piece is reason enough."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says that if pressing the masseter brings back the ache, 'treat the muscle and leave the tooth alone'. TMD-4 (cited) also requires that jaw activity changes the pain and that competing causes are ruled out; one positive palpation isn't a full diagnosis.",
+          "suggestion": "Add a short clause such as 'and nothing else explains the pain'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'No study has shown that they heal more teeth' is stronger than EN-167/EN-105, which say the pooled evidence is insufficient and of low certainty.",
+          "suggestion": "Say 'reviews have not found that they heal more teeth'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The long-standing temporary filling is the only flawed step in the stem, and B and D are the same idea with two devices, so a test-wise student can drop both together.",
+          "suggestion": "Optional: replace D with a different kind of change, such as a different sealer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0260",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Intrusion is also immobile and metallic, and is separated from the key only by the tipped crown. The why line for A relies on crown height, which the stem never gives.",
+          "suggestion": "Add that the crown looks as long as that of tooth 8."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem goes straight from the exam to moving the tooth with no radiograph, which is normally taken first to confirm the displacement and look for a root fracture. The immobility and metallic sound still make A the only fitting answer.",
+          "suggestion": "Add a short finding such as 'A radiograph shows a wider ligament space at the root tip and no root fracture.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends with 'Test the pulp at each recall' but does not say why. At 12 the root of tooth 9 is usually complete, so pulp death is likely and a root canal is often needed.",
+          "suggestion": "Add: 'With a complete root the pulp often dies, and then the tooth needs a root canal.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0253",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D (neither dentist) is defensible. The stem asks about switching to one brand-new system, for which no patient studies are described; the pooled studies tested other, engine-driven systems against steel hand files. The cited review also says that compelling evidence of different outcome rates between instruments 'is lacking'. A careful student can reason that nothing in patients supports this new system for anyone. The stem also never says the files are engine-driven, which is what EN-166 and EN-104 cover.",
+          "suggestion": "Ask about the type of file, not the new product: 'an engine-driven nickel-titanium system', and 'For whom do pooled patient studies suggest better healing after a change to engine-driven nickel-titanium files of any tested system?' State in the explanation that this new system itself may have no patient studies."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The healing evidence is for teeth with apical periodontitis and for radiographic healing only; the stem says just 'root canals'.",
+          "suggestion": "Add 'in teeth with apical periodontitis' to the question line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0259",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C can be defended against B. Valid informed consent also covers the consequences of no treatment, and many root canal consent forms warn about not finishing, so 'Consent covers the risks of the treatment' teaches an incomplete rule. C is also signed by her, while B is only 'a copy of a letter', with nothing to show that it was sent or received.",
+          "suggestion": "Option B: 'A copy of the letter mailed to her in March, saying what could happen to an unfinished tooth'. Option C: 'Her signed consent, which lists only the risks of having the root canal'. Change C's why line to 'This form covers the risks of having the treatment, not of stopping partway'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says it shows 'when' she was told, but the option gives no date.",
+          "suggestion": "Put the date in the option, as above."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-172's own conditions say that a letter being good proof is a practical reading, not a rule in either source. The sources support charting missed visits and explaining consequences.",
+          "suggestion": "Present the letter as good practice in the explanation, and mention a dated chart note of the conversation as an equal alternative."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0257",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only option that isn't about storing, labeling or handling the solutions, so it stands out as the odd one.",
+          "suggestion": "Optional: make one distractor a chairside step too, such as reading the label aloud before injecting."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D is the weakest of the three real safeguards: more anesthetic is often given mid-procedure, when the hypochlorite is already out. It still prevents more mix-ups than aspirating does, so B stays the single best answer.",
+          "suggestion": "Optional: 'Keeping the hypochlorite off the tray whenever anesthetic is being given'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'to keep that from happening there' is slightly unclear, because 'there' could mean the other dentist's office.",
+          "suggestion": "'Another office lists four steps to prevent the same mistake.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0261",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "D pairs repositioning with a 2-week splint, and both its why line ('This fits a tooth with a complete root that went in more than 3 mm') and the explanation ('it would be right if the root were complete') endorse it. IADT 2020 splints a repositioned intruded permanent tooth for 4 weeks; 2 weeks is for subluxation, extrusion and avulsion. Students would learn the wrong splint time.",
+          "suggestion": "Change option D to 'splint it for 4 weeks'. The key and the why line then hold. Add the IADT splint time for intrusion to the cited record, which doesn't state it now."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-117 lists intruded teeth among those needing early endodontic treatment without separating open from closed tips, which on its face supports B.",
+          "suggestion": "Drop EN-117 here, or note that EN-174 governs teeth with incomplete roots."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option D says to reposition the tooth and splint it for 2 weeks, and its why line says 'This fits a tooth with a complete root that went in more than 3 mm.' The explanation also says bringing it down today 'would be right if the root were complete.' From my knowledge of IADT 2020, a repositioned intruded permanent tooth is splinted with a passive flexible splint for 4 weeks; 2 weeks is the time for an extrusion or avulsion. The why line therefore endorses a wrong splint time. The printed facts (EN-174) give no splint time for intrusion, so 2 weeks has no support there either. The key is not affected.",
+          "suggestion": "Change D to 'Bring it down to its old level today, and splint it for 4 weeks', so it is a fully correct plan for a mature tooth and wrong only because this root is immature. Check the splint time against Table 13 and add it to EN-174, or drop the splint time from D."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-117 lists intruded teeth among those needing root canal treatment as part of acute care, with no exception for open tips. Read alone it supports option B more than the key. EN-174 is what supports the key.",
+          "suggestion": "Drop EN-117 from this item, or note in its conditions that immature intruded teeth are the exception (EN-174)."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0255",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says 'these pulps show no disease', but the stem gives only no pain and normal bone at the root tips, with no pulp test result.",
+          "suggestion": "Add that the molars respond normally to cold, or say 'show no sign of disease'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue says 'EDTA last, then start the bleeding', while the explanation says a small saline rinse can follow the EDTA.",
+          "suggestion": "Cue: 'Revitalization, second visit: EDTA, then start the bleeding'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "EN-75 is cited, but its conditions say EDTA should not be the final irrigation in ordinary root canal treatment. That conflicts on its face with this item and isn't explained.",
+          "suggestion": "Drop EN-75, or add that this order is specific to revitalization."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0263",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A 22-year-old's upper incisor is expected to have a closed tip, so D isn't really an 'added finding' and is easy to discount.",
+          "suggestion": "Ask 'Which finding would best support a root canal instead?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Pulps open for about a day still healed' is more exact than EN-176, which gives 'more than 12 hours' for a fifth of one study's teeth and says not to key a time limit.",
+          "suggestion": "Why line for B: 'In small studies, a longer wait before treatment made no difference.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The stem asks for an 'added finding', but a 22-year-old's tooth 8 already has a closed tip, so option A adds nothing and a test-wise student can drop it without knowing the guideline.",
+          "suggestion": "Ask 'Which finding would best support a root canal instead?', or leave the age out of the stem and say 'an adult' only if needed."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "C's why line says pulps open 'for about a day' healed. The printed record says only that the interval made no difference and that a fifth of one study's teeth were treated after more than 12 hours; it does not show about a day.",
+          "suggestion": "Reword to 'In small studies, a longer wait before treatment didn't lower success', or add the studies' actual intervals to EN-176."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

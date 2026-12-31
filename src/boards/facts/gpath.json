@@ -2070,6 +2070,2930 @@
    ],
    "status": "verified",
    "recorded": "2026-12-19"
+  },
+  {
+   "id": "GIM-1",
+   "topic": "Reading a hepatitis C antibody with an RNA test",
+   "claim": "A reactive hepatitis C antibody with undetectable HCV RNA usually means a past infection that has resolved. An undetectable RNA 12 weeks or more after treatment marks a cure. Past infection does not protect against catching hepatitis C again.",
+   "conditions": "A reactive antibody can also be a false positive, which a history of treated infection makes unlikely. A new exposure calls for RNA testing.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-hcv-testing-2023",
+     "loc": "Introduction",
+     "quote": "Persons who received a reactive HCV antibody test result and undetectable HCV RNA likely have a resolved HCV infection"
+    },
+    {
+     "src": "cdc-hcv-screening-2020",
+     "loc": "Background",
+     "quote": "Prior infection with HCV does not protect against subsequent infection with the same or different genotypes."
+    },
+    {
+     "src": "cdc-hcv-screening-2020",
+     "loc": "Treatment",
+     "quote": "A sustained virologic response (SVR) is indicative of cure"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-2",
+   "topic": "Telling past hepatitis B infection from vaccination",
+   "claim": "Total antibody to the hepatitis B core antigen appears after any hepatitis B infection and usually lasts for life. A vaccine does not produce it. A resolved infection shows negative HBsAg, positive anti-HBs, positive total anti-HBc and negative IgM anti-HBc.",
+   "conditions": "An isolated positive total anti-HBc has other readings, including a false positive. Vaccination and resolved infection share a negative HBsAg and a positive anti-HBs.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-hbv-screening-2023",
+     "loc": "Total anti-HBc",
+     "quote": "Total anti-HBc develops in all HBV infections, resolved or current, and typically persists for life."
+    },
+    {
+     "src": "cdc-hbv-screening-2023",
+     "loc": "Total anti-HBc",
+     "quote": "Persons whose immunity to HBV is from a vaccine do not develop anti-HBc."
+    },
+    {
+     "src": "cdc-hbv-screening-2023",
+     "loc": "Table 1",
+     "quote": "Resolved infection Negative Positive Positive Negative"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-1",
+   "topic": "Pheochromocytoma in neurofibromatosis type 1",
+   "claim": "Neurofibromatosis type 1 causes multiple cafe-au-lait spots and benign tumors on or just under the skin, and it raises the chance of a pheochromocytoma. That tumor releases excess catecholamines, often in attacks of high blood pressure, headache, sweating, a pounding heart, tremor and pallor.",
+   "conditions": "Most people with neurofibromatosis type 1 never get a pheochromocytoma. High blood pressure in the condition has other causes too.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-nf1",
+     "loc": "Description",
+     "quote": "multiple café-au-lait spots"
+    },
+    {
+     "src": "medlineplus-nf1",
+     "loc": "Description",
+     "quote": "usually located on or just under the skin"
+    },
+    {
+     "src": "nci-pdq-pheo",
+     "loc": "Clinical Features",
+     "quote": "symptoms of excess catecholamine production, including: Hypertension. Headache. Perspiration. Forceful palpitations. Tremor. Facial pallor."
+    },
+    {
+     "src": "nci-pdq-pheo",
+     "loc": "Clinical Features",
+     "quote": "These symptoms are often paroxysmal"
+    },
+    {
+     "src": "nci-pdq-pheo",
+     "loc": "Hereditary syndromes table",
+     "quote": "Neurofibromatosis type 1 NF1"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-1",
+   "topic": "Factor V Leiden and tranexamic acid tablets",
+   "claim": "Factor V Leiden is an inherited tendency to form abnormal clots, not a bleeding disorder. Tranexamic acid tablets are contraindicated with a history of thrombosis or an intrinsic risk of it. Only about 10% of people with the mutation ever develop an abnormal clot.",
+   "conditions": "The tablet label is written for heavy menstrual bleeding. It covers the swallowed tablet, not a mouth rinse or a soaked gauze.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-fvl",
+     "loc": "Description",
+     "quote": "an increased tendency to form abnormal blood clots that can block blood vessels"
+    },
+    {
+     "src": "dm-tranexamic-tablets",
+     "loc": "Contraindications",
+     "quote": "Active thromboembolic disease or a history or intrinsic risk of thrombosis or thromboembolism"
+    },
+    {
+     "src": "dm-tranexamic-tablets",
+     "loc": "4.1 Thromboembolic Risk",
+     "quote": "hypercoagulopathy"
+    },
+    {
+     "src": "medlineplus-fvl",
+     "loc": "Description",
+     "quote": "only about 10 percent of individuals with the factor V Leiden mutation ever develop abnormal clots"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-3",
+   "topic": "Adrenal insufficiency from a checkpoint inhibitor",
+   "claim": "Pembrolizumab can cause primary or secondary adrenal insufficiency and can inflame the pituitary and the thyroid. Cortisol lack causes fatigue, weakness, nausea, low blood pressure and low blood glucose. An adrenal crisis is treated at once with intravenous corticosteroid and saline.",
+   "conditions": "Other causes of collapse, infection above all, still have to be looked for. Whether the adrenal or the pituitary failed is settled by testing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-keytruda",
+     "loc": "5.1 Immune-Mediated Endocrinopathies",
+     "quote": "KEYTRUDA can cause primary or secondary adrenal insufficiency."
+    },
+    {
+     "src": "dm-keytruda",
+     "loc": "5.1 Hypophysitis",
+     "quote": "KEYTRUDA can cause immune-mediated hypophysitis."
+    },
+    {
+     "src": "dm-keytruda",
+     "loc": "5.1 Thyroid Disorders",
+     "quote": "KEYTRUDA can cause immune-mediated thyroid disorders."
+    },
+    {
+     "src": "niddk-adrenal-sx",
+     "loc": "Symptoms",
+     "quote": "low blood pressure that drops further when you stand up, causing dizziness or fainting"
+    },
+    {
+     "src": "niddk-adrenal-sx",
+     "loc": "Symptoms",
+     "quote": "hypoglycemia , or low blood glucose"
+    },
+    {
+     "src": "niddk-adrenal-tx",
+     "loc": "Adrenal crisis",
+     "quote": "Treatment for adrenal crisis includes immediate IV injections of corticosteroids and large amounts of IV saline"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-2",
+   "topic": "Screening tests can miss von Willebrand disease",
+   "claim": "In von Willebrand disease the platelet count is usually normal and the PTT is normal or only slightly long. Low von Willebrand factor antigen and activity make the diagnosis. The PTT detects lack of any clotting factor except VII, which the PT measures, and XIII.",
+   "conditions": "A PTT reads normal until a factor falls to roughly 30%, so a mild single-factor deficiency can also be missed.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-vwd",
+     "loc": "Overview",
+     "quote": "Screening tests usually show a normal platelet count and, possibly, a slightly prolonged partial thromboplastin time (PTT)."
+    },
+    {
+     "src": "merck-vwd",
+     "loc": "Overview",
+     "quote": "Diagnosis is based on low levels of von Willebrand factor antigen and von Willebrand factor activity"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "The aPTT tests for deficiencies of all clotting factors except factor VII (measured by the PT) and factor XIII"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "A normal result indicates that at least 30% of all coagulation factors in the pathway are present"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-4",
+   "topic": "Spina bifida and latex",
+   "claim": "People with spina bifida have a relatively high risk of latex allergy. The guideline has them avoid all contact with natural rubber latex, dental care included.",
+   "conditions": "The advice is to avoid latex before any reaction has happened. It does not say a given patient is already allergic.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "sba-latex-2020",
+     "loc": "2.1 Primary outcomes",
+     "quote": "latex allergy remains a relatively high-risk condition for this population"
+    },
+    {
+     "src": "sba-latex-2020",
+     "loc": "2.1 Primary outcomes",
+     "quote": "To help people with spina bifida avoid all direct skin contact to natural rubber latex protein and latex-containing products in the environment"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-3",
+   "topic": "A1C after blood loss or transfusion",
+   "claim": "Anything that shortens red cell life or lowers the average age of the red cells, such as recovery from acute blood loss, makes the A1C read falsely low. Transfusion can change it too.",
+   "conditions": "Transfusion can move the A1C either way, depending on the donor blood. Glucose readings are the better guide until the red cells turn over.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niddk-a1c",
+     "loc": "Accuracy",
+     "quote": "Conditions that change the life span of red blood cells, such as recent blood loss, sickle cell disease , erythropoietin treatment, hemodialysis , or transfusion, can change A1C levels."
+    },
+    {
+     "src": "ngsp-factors",
+     "loc": "Factors that affect interpretation",
+     "quote": "Any condition that shortens erythrocyte survival or decreases mean erythrocyte age (e.g., recovery from acute blood loss, hemolytic anemia) will falsely lower HbA1c test results"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-4",
+   "topic": "Vitamin K deficiency and the clotting tests",
+   "claim": "Vitamin K deficiency prolongs the PT while the PTT and platelet count stay normal. The PT tests factors VII, X, V, prothrombin and fibrinogen. The PTT tests all factors except VII and XIII. A long PT with a normal PTT therefore points to factor VII, which has a short half-life and falls first in early vitamin K deficiency. Broad-spectrum antibiotics raise the bleeding risk in vitamin K deficiency.",
+   "conditions": "This is the early or moderate picture. A severe deficiency lowers II, IX and X enough to prolong the PTT as well.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-vitamin-k",
+     "loc": "Diagnosis",
+     "quote": "PT is prolonged and INR is elevated, but partial thromboplastin time (PTT), thrombin time, platelet count"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "Prothrombin time (PT) screens for abnormalities in the extrinsic and common pathways of coagulation (plasma factors VII, X, V, prothrombin [II], and fibrinogen)."
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "Prolonged PT with normal platelets and aPTT suggests factor VII deficiency."
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "the short half-life of factor VII in plasma causes factor VII to decrease to low levels more rapidly than other vitamin K–dependent coagulation factors in patients beginning warfarin anticoagulation or in patients with early vitamin K deficiency"
+    },
+    {
+     "src": "merck-excess-bleeding",
+     "loc": "Testing",
+     "quote": "The aPTT tests for deficiencies of all clotting factors except factor VII (measured by the PT) and factor XIII"
+    },
+    {
+     "src": "ods-vitamin-k",
+     "loc": "Interactions with Medications",
+     "quote": "Antibiotics can destroy vitamin K-producing bacteria in the gut"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-5",
+   "topic": "Normal creatinine with little muscle",
+   "claim": "Muscle makes creatinine. A person with little muscle makes little of it, so blood creatinine can stay in the normal range while the kidneys filter poorly, and an eGFR worked out from creatinine reads too high.",
+   "conditions": "Cystatin C or a measured GFR helps when muscle mass is very low. NSAIDs can harm kidneys that already filter poorly.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-creatinine",
+     "loc": "What is a creatinine test",
+     "quote": "Your muscles make creatinine, which then enters your blood."
+    },
+    {
+     "src": "kdigo-ckd-2024",
+     "loc": "Older adults",
+     "quote": "A creatinine-based eGFR (eGFRcr) will overestimate GFR in the elderly (and others) with sarcopenia"
+    },
+    {
+     "src": "niddk-kidneys-safe",
+     "loc": "NSAIDs",
+     "quote": "NSAIDs can harm your kidneys"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-2",
+   "topic": "Confirming a home DNA result",
+   "claim": "A direct-to-consumer DNA result should not be the only basis for a medical decision. In one clinical laboratory series, 40% of the variants reported in consumer raw data were false positives.",
+   "conditions": "The 40% comes from samples sent for confirmation to one laboratory, so it is not the error rate of every home test.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dtc-false-positive-2018",
+     "loc": "Abstract",
+     "quote": "40% of variants in a variety of genes reported in DTC raw data were false positives"
+    },
+    {
+     "src": "fda-dtc-tests",
+     "loc": "Using results",
+     "quote": "results from direct-to-consumer tests should not be the sole basis of any type of medical decision making"
+    },
+    {
+     "src": "fda-dtc-tests",
+     "loc": "Next steps",
+     "quote": "confirmatory genetic testing"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-3",
+   "topic": "When folic acid prevents a neural tube defect",
+   "claim": "The neural tube closes about 21 to 28 days after conception. Folic acid prevents defects only if it is taken around then, so it is started at least a month before conception and continued through the first two to three months.",
+   "conditions": "People at higher risk are given a larger dose by their physician. Someone already past closure should still keep taking her prenatal vitamin.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ods-folate",
+     "loc": "Neural tube defects",
+     "quote": "failure of the neural tube to close at either the upper or lower end on days 21 to 28 after conception"
+    },
+    {
+     "src": "uspstf-folic-2023",
+     "loc": "Pathway to Benefit",
+     "quote": "should start daily folic acid supplementation at least 1 month prior to anticipated conception and continue through the first 2 to 3 months of pregnancy"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-4",
+   "topic": "Malignant hyperthermia triggers and inheritance",
+   "claim": "Susceptibility to malignant hyperthermia is inherited as an autosomal dominant trait. Succinylcholine and the volatile inhaled anesthetics trigger it. Local anesthetics, nitrous oxide and propofol are considered safe.",
+   "conditions": "A relative is treated as susceptible until testing says otherwise. Nitrous oxide is inhaled but is not one of the volatile agents.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-mh",
+     "loc": "Inheritance",
+     "quote": "Malignant hyperthermia susceptibility is inherited in an autosomal dominant pattern"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Unsafe",
+     "quote": "Sevoflurane Succinylcholine"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Safe",
+     "quote": "All Local Anesthetics are Safe"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Safe",
+     "quote": "Inhaled Non-Volatile General Anesthetic Nitrous Oxide"
+    },
+    {
+     "src": "mhaus-anesthetics",
+     "loc": "Safe",
+     "quote": "Propofol"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-5",
+   "topic": "CD4 count and viral load in HIV",
+   "claim": "In a person with HIV, the viral load shows how well treatment is controlling the virus. The CD4 count shows how strong the immune system is. Most opportunistic infections occur when the CD4 count is under 200 cells/mm3.",
+   "conditions": "Some opportunistic infections occur at higher counts. A slow CD4 rise with a suppressed viral load is rarely a reason to change the drugs.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "Plasma HIV-1 RNA (Viral Load) Monitoring",
+     "quote": "Viral load is the most important indicator of initial and sustained response to ART"
+    },
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "CD4 Count Monitoring",
+     "quote": "The CD4 count is the most important laboratory indicator of immune function in people with HIV"
+    },
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "CD4 Count Monitoring",
+     "quote": "most OIs occur in people with CD4 counts <200 cells/mm"
+    },
+    {
+     "src": "hhs-hiv-monitoring",
+     "loc": "CD4 Count Monitoring",
+     "quote": "a poor CD4 response in a person with viral suppression is rarely an indication for modifying an ARV regimen"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-6",
+   "topic": "Serum sickness-like reaction to amoxicillin",
+   "claim": "Fever, rash and joint pain about one to two weeks after starting a drug suggest a serum sickness-like reaction. Cefaclor and amoxicillin are the antibiotics reported most. The drug is stopped and not used again. The common delayed drug rash is flat or slightly bumpy, and can come with mild fever but not with other signs of illness.",
+   "conditions": "Antihistamines and NSAIDs treat mild cases. It is not classed as an IgE (type I) allergy, and its mechanism is not settled, so do not key an item on immune complexes for this drug reaction.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "sslr-review-2025",
+     "loc": "Diagnosis",
+     "quote": "typically within one to two weeks, who present with at least two of the following: fever, rash, and joint involvement"
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "3. Epidemiology, antibiotics",
+     "quote": "the most reported antibiotics related to SSLR are cefaclor and amoxicillin"
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Treatment",
+     "quote": "The first step in treatment is discontinuation of the suspected causative agent"
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Pathogenesis",
+     "quote": "it is not generally classified as a type I hypersensitivity reaction"
+    },
+    {
+     "src": "medlineplus-serum-sickness",
+     "loc": "Causes",
+     "quote": "serum sickness develops 7 to 21 days after the first exposure to a medicine"
+    },
+    {
+     "src": "medlineplus-serum-sickness",
+     "loc": "Treatment",
+     "quote": "The medicine that caused the problem should be stopped. Avoid using that medicine or antiserum in the future."
+    },
+    {
+     "src": "sslr-review-2025",
+     "loc": "Differential diagnosis",
+     "quote": "Patients with exanthematous drug eruption present with a maculopapular rash spreading from the trunk to the extremities and may have mild fever without other signs of systemic disease"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-7",
+   "topic": "Lip cancer after organ transplant",
+   "claim": "People who have had a solid organ transplant get invasive lip cancer about 15 times as often as the general population. Most lip cancers are squamous cell carcinoma, and sunlight adds to the risk. Their regular skin cancer checks should include the lip.",
+   "conditions": "A raised risk does not mean a given lip sore is cancer. The biopsy decides.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "transplant-lip-cancer-2018",
+     "loc": "Discussion",
+     "quote": "corresponding to a 15-fold higher incidence compared with the general population"
+    },
+    {
+     "src": "transplant-lip-cancer-2018",
+     "loc": "Introduction",
+     "quote": "are predominantly squamous cell carcinomas (SCCs)"
+    },
+    {
+     "src": "transplant-lip-cancer-2018",
+     "loc": "Conclusion",
+     "quote": "Transplant recipients should receive regular skin cancer screening which should include examination of the lip"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-8",
+   "topic": "Fever in sickle cell disease",
+   "claim": "Sickle cell disease damages the spleen, so a bloodstream infection can kill quickly. US guidelines recommend prompt emergency department evaluation for a fever above 38.5 °C (101.3 °F), with blood cultures and antibiotics.",
+   "conditions": "The rule holds even when another source of fever seems likely. Bloodstream infection is now found in only about 1 in 100 of these visits.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Introduction",
+     "quote": "guidelines in the US recommend prompt emergency department (ED) evaluation for fever higher than 38.5 °C"
+    },
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Introduction",
+     "quote": "including the collection of laboratory studies, blood cultures, and the administration of antibiotics"
+    },
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Introduction",
+     "quote": "due to the functional asplenia"
+    },
+    {
+     "src": "scd-fever-ed-2023",
+     "loc": "Key Points",
+     "quote": "bacteremia was present in 1.1% of the encounters"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-9",
+   "topic": "Suspecting endocarditis with a prosthetic valve",
+   "claim": "Endocarditis should be suspected in anyone with an unexplained fever, night sweats or signs of general illness who has a prosthetic heart valve. Blood cultures are drawn before antibiotics start, because earlier antibiotics are the most common reason the cultures come back negative.",
+   "conditions": "A patient who is very ill is treated at once in the hospital. A dentist does not diagnose endocarditis and does not prescribe for the fever.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "afp-endocarditis-2012",
+     "loc": "Diagnosis",
+     "quote": "Endocarditis should be suspected in any patient with unexplained fevers, night sweats, or signs of systemic illness, particularly if any of the following risk factors are present"
+    },
+    {
+     "src": "cne-preabx-2026",
+     "loc": "Abstract",
+     "quote": "the critical importance of obtaining blood cultures before initiating antibiotic therapy"
+    },
+    {
+     "src": "cne-preabx-2026",
+     "loc": "Introduction",
+     "quote": "most commonly attributed to prior antibiotic exposure before blood culture collection"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-10",
+   "topic": "Fingerstick devices and hepatitis B",
+   "claim": "A pen-type fingerstick device used on more than one person can spread hepatitis B even when the lancet is changed each time, because blood gets on the barrel. In a Virginia outbreak in 2010, staff changed the lancet each time but shared the device. A glucose meter can also carry blood. The fix is a single-use, auto-disabling lancet for each person, and a meter cleaned and disinfected between people.",
+   "conditions": "The Virginia outbreak report gave each resident a separate meter. Cleaning between people is the minimum when a meter is shared, and only when its maker's instructions allow sharing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Discussion of transmission",
+     "quote": "Even if the lancet in a fingerstick device is changed after each use, contamination of the device barrel can result in blood exposure among subsequent patients"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Results, infection control",
+     "quote": "A new lancet was inserted for each fingerstick, but the fingerstick device, which is intended for personal use, was used for multiple residents"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Discussion of transmission",
+     "quote": "Fingerstick devices and blood glucose meters frequently become contaminated with blood"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Public health response",
+     "quote": "adoption of single-use, auto-disabling lancets and separate glucose meters for each resident"
+    },
+    {
+     "src": "ambg-hbv-virginia-2012",
+     "loc": "Discussion",
+     "quote": "Inadequate cleaning and disinfection of glucose meters between residents could have also played a role in transmission"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-5",
+   "topic": "One upper central incisor in the midline",
+   "claim": "A single upper central incisor exactly in the midline, in both baby and adult teeth, can be part of a syndrome of midline defects (solitary median maxillary central incisor syndrome). About half of affected children are short, and growth hormone may be needed. Nasal narrowing at birth is common.",
+   "conditions": "It can also be an isolated finding. The tooth itself is mostly an esthetic problem.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Abstract",
+     "quote": "Short stature is present in half the children"
+    },
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Abstract",
+     "quote": "Short stature may require growth hormone therapy"
+    },
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Abstract",
+     "quote": "SMMCI tooth itself is mainly an aesthetic problem"
+    },
+    {
+     "src": "smmci-orphanet-2006",
+     "loc": "Etiology",
+     "quote": "one of the three forms of congenital nasal obstruction was present in over 90% of babies"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-6",
+   "topic": "When to refer a child to genetics",
+   "claim": "The American College of Medical Genetics lists reasons to refer a child to genetics. They include one or more major or minor anomalies, unusual facial features that are not familial, and an unusual growth pattern such as short stature.",
+   "conditions": "The list is a guide for referral, not a diagnosis. The authors say it is not complete.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "acmg-referral-2007",
+     "loc": "Pediatric table",
+     "quote": "A single major, or multiple major and/or minor anomalies"
+    },
+    {
+     "src": "acmg-referral-2007",
+     "loc": "Pediatric table",
+     "quote": "An unusual growth pattern such as overgrowth, short stature, or hemihypertrophy"
+    },
+    {
+     "src": "acmg-referral-2007",
+     "loc": "Pediatric table",
+     "quote": "Dysmorphic features that are not familial"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-7",
+   "topic": "Marfan syndrome signs and the aorta",
+   "claim": "Marfan syndrome shows as a tall, slender build, long fingers, an arm span longer than the height, a highly arched palate with crowded teeth, and a dislocated lens. The aorta can stretch and tear, which can be fatal, so an echocardiogram of the aorta is done and repeated.",
+   "conditions": "The signs raise suspicion. They do not make the diagnosis. Mitral valve prolapse in Marfan syndrome is not a reason for antibiotics before dental care (IE-3).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-marfan",
+     "loc": "Description",
+     "quote": "The two primary features of Marfan syndrome are vision problems caused by a dislocated lens (ectopia lentis) in one or both eyes and defects in the large blood vessel"
+    },
+    {
+     "src": "medlineplus-marfan",
+     "loc": "Description",
+     "quote": "Aortic aneurysm and dissection can be life threatening"
+    },
+    {
+     "src": "medlineplus-marfan-ency",
+     "loc": "Symptoms",
+     "quote": "Highly arched palate and crowded teeth"
+    },
+    {
+     "src": "medlineplus-marfan-ency",
+     "loc": "Exams and Tests",
+     "quote": "An echocardiogram or another test should be done every year to look at the base of the aorta"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-8",
+   "topic": "Long QT syndrome behind a faint",
+   "claim": "Long QT syndrome can cause fainting or sudden death, set off by exercise (swimming above all), strong emotion or a sudden loud noise. A relative who died suddenly without explanation raises the risk. An ECG is the test used most to find it.",
+   "conditions": "The QT interval can be normal on one ECG, so several may be needed. Most faints with a needle are simple faints.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nhlbi-long-qt",
+     "loc": "Symptoms",
+     "quote": "Drowning or near drowning, which may be due to fainting while swimming"
+    },
+    {
+     "src": "nhlbi-long-qt",
+     "loc": "Risk factors",
+     "quote": "unexplained fainting or seizures, drowning or near drowning, or unexplained sudden death"
+    },
+    {
+     "src": "nhlbi-long-qt",
+     "loc": "Diagnosis",
+     "quote": "An EKG is the most common test used to diagnose LQTS"
+    },
+    {
+     "src": "lqts-management-2016",
+     "loc": "Abstract",
+     "quote": "Syncope and sudden death are frequently associated with physical and emotional stress"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-9",
+   "topic": "Topiramate in early pregnancy",
+   "claim": "Topiramate taken in the first trimester raises the baby's risk of cleft lip and cleft palate. Stopping it suddenly can bring on seizures, even in people who have never had one. A patient who becomes pregnant on it calls the prescriber right away and does not stop it alone.",
+   "conditions": "Oral clefts form early, often before a woman knows she is pregnant. The prescriber decides whether to taper, switch or continue.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-topamax",
+     "loc": "5.7 Fetal Toxicity",
+     "quote": "infants exposed to topiramate in utero have an increased risk of major congenital malformations, including but not limited to cleft lip and/or cleft palate (oral clefts)"
+    },
+    {
+     "src": "dm-topamax",
+     "loc": "5.8 Withdrawal of Antiepileptic Drugs",
+     "quote": "should be gradually withdrawn to minimize the potential for seizures or increased seizure frequency"
+    },
+    {
+     "src": "medlineplus-topiramate",
+     "loc": "Special precautions",
+     "quote": "call your doctor right away, but do not stop taking topiramate before talking to your doctor"
+    },
+    {
+     "src": "medlineplus-topiramate",
+     "loc": "How to use",
+     "quote": "you may have severe seizures, even if you have not had seizures in the past"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-6",
+   "topic": "Central and peripheral cyanosis",
+   "claim": "A blue tongue and lips (central cyanosis) mean the blood leaving the heart is short of oxygen, and need prompt evaluation for a heart or lung cause. Blue fingers with a pink tongue (peripheral cyanosis) mean slow flow through the small vessels, as in the cold or Raynaud phenomenon. Clubbed fingers often go with long-standing heart or lung disease.",
+   "conditions": "Serious illness such as sepsis can also cause peripheral cyanosis. In dark skin, look at the lips, gums and nail beds. Methemoglobinemia is a separate cause of a blue color.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "tof-cyanosis-2018",
+     "loc": "Discussion",
+     "quote": "Peripheral cyanosis is present in the distal extremities"
+    },
+    {
+     "src": "tof-cyanosis-2018",
+     "loc": "Discussion",
+     "quote": "classically presents on the mucous membranes or tongue. Central cyanosis is never physiologic and requires immediate evaluation, particularly for a cardiopulmonary etiology"
+    },
+    {
+     "src": "tof-cyanosis-2018",
+     "loc": "Discussion",
+     "quote": "slow blood flow through distal capillary beds"
+    },
+    {
+     "src": "medlineplus-clubbing",
+     "loc": "Causes",
+     "quote": "Clubbing often occurs in heart and lung diseases that reduce the amount of oxygen in the blood"
+    },
+    {
+     "src": "medlineplus-cyanosis",
+     "loc": "Causes",
+     "quote": "cold temperatures or strong emotions cause blood vessel spasms, which block blood flow to the fingers, toes, ears, and nose"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-7",
+   "topic": "Ferritin during inflammation",
+   "claim": "Ferritin rises with inflammation or infection, so a normal ferritin does not rule out iron deficiency in someone with active inflammatory disease. The American Society of Hematology suggests testing transferrin saturation along with ferritin in adults with anemia of inflammation. A low ferritin does confirm iron deficiency.",
+   "conditions": "In that setting, iron deficiency may be considered when transferrin saturation is under 20% or ferritin is under 100 ng/mL.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ash-iron-2026",
+     "loc": "Recommendation 5",
+     "quote": "suggests performing both serum ferritin and transferrin saturation (TSAT) rather than serum ferritin alone"
+    },
+    {
+     "src": "ash-iron-2026",
+     "loc": "Recommendation 5, conclusions",
+     "quote": "serum ferritin may be falsely “normal” or “elevated” because it is an acute-phase reactant"
+    },
+    {
+     "src": "ash-iron-2026",
+     "loc": "Recommendation 5, remarks",
+     "quote": "iron deficiency may be considered when (1) TSAT <20% or (2) serum ferritin <100 ng/mL"
+    },
+    {
+     "src": "ods-iron",
+     "loc": "Iron and chronic disease",
+     "quote": "although low serum ferritin levels indicate iron deficiency, these levels tend to be higher in patients with infection or inflammation"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "NEO-17",
+   "topic": "Alcohol flushing and cancer risk",
+   "claim": "Some people, many of East Asian descent, have a slow form of the enzyme that clears acetaldehyde, a product of alcohol that can damage DNA. Their faces flush when they drink. Those who drink even moderate amounts anyway have a higher risk of esophageal and head and neck cancer than people with the normal enzyme who drink the same amount.",
+   "conditions": "People who carry the variant and do not drink do not have the added risk. Not everyone who flushes has the variant.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "nci-alcohol",
+     "loc": "Genetic variants",
+     "quote": "have a form of this enzyme that causes acetaldehyde to build up when they drink alcohol"
+    },
+    {
+     "src": "nci-alcohol",
+     "loc": "Genetic variants",
+     "quote": "who can tolerate the unpleasant effects of acetaldehyde and consume even moderate amounts of alcohol have a higher risk of alcohol-related esophageal and head and neck cancers than individuals with the normal enzyme who drink similar amounts of alcohol"
+    },
+    {
+     "src": "nci-alcohol",
+     "loc": "Genetic variants",
+     "quote": "These increased risks are not observed in people who carry the variant but do not drink alcohol"
+    },
+    {
+     "src": "nci-alcohol",
+     "loc": "How alcohol affects cancer risk",
+     "quote": "acetaldehyde can damage both DNA and proteins"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-11",
+   "topic": "Testing for early HIV",
+   "claim": "Early (acute) HIV can cause fever, swollen lymph nodes, sore throat, rash and mouth ulcers, much like mononucleosis or influenza. At this stage antibodies are not yet present, so an antibody test can be negative while HIV RNA is already in the blood. When early HIV is suspected and the antibody test is negative or unclear, an HIV RNA test is needed.",
+   "conditions": "A nucleic acid test can usually detect HIV about 10 to 33 days after exposure, so one done even earlier can also be negative. A laboratory antigen/antibody test can also detect early infection. Do not offer it as a wrong choice.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "hhs-hiv-early",
+     "loc": "Introduction",
+     "quote": "typically characterized by the lack of anti-HIV antibodies and the presence of viremia"
+    },
+    {
+     "src": "hhs-hiv-early",
+     "loc": "Table 15",
+     "quote": "fever, lymphadenopathy, skin rash, myalgia, arthralgia, headache, diarrhea, pharyngitis, oral ulcers"
+    },
+    {
+     "src": "hhs-hiv-early",
+     "loc": "Diagnosing Acute HIV Infection",
+     "quote": "when acute HIV infection is suspected in a person with a negative or indeterminate HIV antibody test result, a quantitative or qualitative HIV RNA test should be performed"
+    },
+    {
+     "src": "hivinfo-testing",
+     "loc": "What are the types of HIV tests?",
+     "quote": "They can usually identify HIV as soon as 10 to 33 days after exposure"
+    },
+    {
+     "src": "hivinfo-testing",
+     "loc": "What are the types of HIV tests?",
+     "quote": "antibody tests that use blood from a vein can detect HIV sooner than tests that use blood from a finger stick or oral fluid"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-12",
+   "topic": "Antibiotics that can worsen myasthenia gravis",
+   "claim": "Azithromycin and other macrolides, and the fluoroquinolones, can worsen the weakness of myasthenia gravis. The azithromycin label and the Myasthenia Gravis Foundation of America both warn about it. Very little chlorhexidine from a mouth rinse is absorbed. Opioids slow breathing by acting on the brain stem.",
+   "conditions": "Worsening after these drugs is uncommon (under 2.5% of courses in one series), and the infection itself is a common trigger. In that series amoxicillin was not clearly safer. Do not claim that the drug is the only possible cause.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-azithromycin",
+     "loc": "5.7 Exacerbation of Myasthenia Gravis",
+     "quote": "Exacerbation of symptoms of myasthenia gravis and new onset of myasthenic syndrome have been reported in patients receiving azithromycin therapy"
+    },
+    {
+     "src": "mgfa-drugs",
+     "loc": "Drugs to avoid or use with caution in MG",
+     "quote": "Commonly prescribed antibiotics for gram-positive bacterial infections. May worsen MG. Use cautiously, if at all."
+    },
+    {
+     "src": "mg-antibiotics-2025",
+     "loc": "Abstract, Results",
+     "quote": "Infection was the most common confounder in exacerbations"
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Pharmacokinetics",
+     "quote": "chlorhexidine gluconate is poorly absorbed from the gastrointestinal tract"
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Clinical Pharmacology",
+     "quote": "Codeine produces respiratory depression by direct action on brain stem respiratory centers"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GIM-13",
+   "topic": "Rheumatoid arthritis against osteoarthritis",
+   "claim": "Rheumatoid arthritis usually affects the same joints on both sides, and morning stiffness lasting more than 1 hour is common. Osteoarthritis can cause morning stiffness too, but it usually lasts less than 30 minutes. Osteoarthritis pain tends to worsen with activity, and it can stiffen a joint after rest. Its hard bumps form at the end and middle finger joints. Rheumatoid arthritis most often affects the wrists, the knuckles and the middle finger joints.",
+   "conditions": "One finding does not make the diagnosis. It decides who should be sent for evaluation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-ra",
+     "loc": "Symptoms",
+     "quote": "Most of the time, RA affects joints on both sides of the body equally"
+    },
+    {
+     "src": "medlineplus-ra",
+     "loc": "Symptoms",
+     "quote": "Morning stiffness, which lasts more than 1 hour, is common"
+    },
+    {
+     "src": "aafp-oa-2012",
+     "loc": "Diagnosis",
+     "quote": "Osteoarthritis can cause morning stiffness, but it usually lasts for less than 30 minutes, unlike rheumatoid arthritis"
+    },
+    {
+     "src": "aafp-oa-2012",
+     "loc": "Diagnosis",
+     "quote": "The pain tends to worsen with activity, especially following a period of rest"
+    },
+    {
+     "src": "aafp-oa-2012",
+     "loc": "Table 1",
+     "quote": "Hypertrophic changes at distal and proximal interphalangeal joints"
+    },
+    {
+     "src": "aafp-ra-2011",
+     "loc": "Typical presentation",
+     "quote": "The wrists, proximal interphalangeal joints, and metacarpophalangeal joints are most commonly involved"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-10",
+   "topic": "Factor levels in hemophilia carriers",
+   "claim": "A daughter of a man with hemophilia carries the gene. About 30% of carriers have a factor level under 40 IU/dL and can bleed like someone with mild hemophilia, including after an extraction. The World Federation of Hemophilia recommends measuring the factor level of every carrier before major procedures or surgery. The aPTT can be normal in mild hemophilia.",
+   "conditions": "Obligate carriers include every biological daughter of a man with hemophilia. A carrier with a normal level may never need factor.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "9.2 Carriers",
+     "quote": "any biological daughter of a father with hemophilia"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "4.2 Carriers",
+     "quote": "with approximately 30% having levels <40 IU/dL"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "Recommendation 9.2.3",
+     "quote": "should have their FVIII/FIX levels measured to establish their baseline levels prior to major procedures, surgery, or pregnancy"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "Factor levels in carriers",
+     "quote": "experience bleeding problems similar to males with mild hemophilia (e.g., hemorrhaging after dental extraction, surgery, or trauma)"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "3.2, remark on APTT",
+     "quote": "In some cases of mild hemophilia A or B, APTT may be within the normal range"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-11",
+   "topic": "Sickle cell trait against sickle cell disease",
+   "claim": "Sickle cell trait means one sickle gene and one normal hemoglobin gene. Most of the hemoglobin is normal hemoglobin A (about 60%), which holds back sickling. Most people with the trait have no symptoms. The trait does not turn into sickle cell disease, in which there is no gene that makes normal hemoglobin.",
+   "conditions": "Rare problems can happen with dehydration, high altitude or hard exercise. In sickle beta-plus thalassemia, a form of the disease, some hemoglobin A is present but there is more hemoglobin S than A. A recent transfusion also adds hemoglobin A.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nhlbi-sickle-trait",
+     "loc": "What is the difference between sickle cell trait and sickle cell disease?",
+     "quote": "have only one copy of the sickle cell gene and usually do not have symptoms of the disease. Sickle cell trait does not turn into sickle cell disease"
+    },
+    {
+     "src": "nhlbi-sickle-trait",
+     "loc": "What does it mean if you have sickle cell trait?",
+     "quote": "Most people who have sickle cell trait never experience serious medical problems"
+    },
+    {
+     "src": "sct-gbt440-2016",
+     "loc": "Introduction",
+     "quote": "On the average, HbA accounts for ~60% of the total hemoglobin expressed in SCT RBCs"
+    },
+    {
+     "src": "sct-gbt440-2016",
+     "loc": "Introduction",
+     "quote": "HbA inhibits polymerization of deoxy-HbS, thus minimizing sickling and related complications"
+    },
+    {
+     "src": "sct-newborn-2021",
+     "loc": "Discussion",
+     "quote": "the relative quantification of HbA and HbS and the ratio between HbA/HbS are used"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-12",
+   "topic": "Recognizing hereditary angioedema",
+   "claim": "Hereditary angioedema causes repeated swelling of the face, limbs, bowel or airway without hives. Bowel swelling causes attacks of belly pain. Dental work can set off an attack. The swelling comes from bradykinin, not from mast cells, so antihistamines, corticosteroids and epinephrine do not work well. A low C4 level is a useful screening test, and tests of C1 inhibitor confirm the diagnosis. C3 stays normal. Tryptase, an enzyme that mast cells release, helps only in the first hours of an allergic attack.",
+   "conditions": "A normal C4 does not rule it out. About a quarter of patients have no family history. In a reaction that threatens life, epinephrine may still be given.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Diagnosis",
+     "quote": "Measurement of plasma C4 is a useful screening tool for use in individuals suspected of having HAE due to C1INH deficiency"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Diagnosis",
+     "quote": "should be made by assessing antigenic C1INH levels"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Treatment of attacks",
+     "quote": "antihistamines, corticosteroids, or epinephrine, which treat mast cell–mediated but not bradykinin-mediated angioedema"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Introduction",
+     "quote": "with about 25% of patients having no family history"
+    },
+    {
+     "src": "medlineplus-hae",
+     "loc": "Causes",
+     "quote": "Dental procedures, sickness (including colds and the flu), and surgery may trigger HAE attacks"
+    },
+    {
+     "src": "medlineplus-hae",
+     "loc": "Symptoms",
+     "quote": "Repeat episodes of abdominal cramping without obvious cause"
+    },
+    {
+     "src": "hae-brazil-2017",
+     "loc": "Laboratory diagnosis",
+     "quote": "C3 levels are normal in patients with HAE because C3 has greater turnover than C4"
+    },
+    {
+     "src": "angioedema-histamine-2017",
+     "loc": "Diagnosis",
+     "quote": "A serum tryptase level would only be useful during the first"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-13",
+   "topic": "Chance of a second child with a cleft",
+   "claim": "When a child has a cleft lip and palate with no syndrome, the chance for a brother or sister is a few percent. In a Danish study of more than 54,000 relatives it was 3.5% for close relatives overall, 2.5% for siblings when the cleft was on one side, and 4.6% when it was on both sides.",
+   "conditions": "Holds only for a cleft without a syndrome. A syndrome such as Van der Woude passes to half of the children. The figures come from one country.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cleft-recurrence-2010",
+     "loc": "Abstract, Results",
+     "quote": "recurrence risks for first-, second-, and third degree relatives of respectively 3.5%"
+    },
+    {
+     "src": "cleft-recurrence-2010",
+     "loc": "Abstract, Results",
+     "quote": "was 4.6% (3.2 to 6.1) versus 2.5% (1.8 to 3.2) for a proband born with a unilateral defect"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-8",
+   "topic": "Blood counts in acute myeloid leukemia",
+   "claim": "In acute myeloid leukemia, leukemia cells crowd the bone marrow. Anemia, a low platelet count and few working neutrophils are common, even when the total white count is high. Leukemia cells can invade the gums, and gum swelling and bleeding can be the first sign. The disease moves quickly, and infection and severe bleeding threaten life, so the patient needs a hematologist at once.",
+   "conditions": "Early counts can look normal. Bone marrow or blood tests make the diagnosis.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "nci-aml-hp",
+     "loc": "General Information",
+     "quote": "granulocytopenia, anemia, and thrombocytopenia are also common as proliferating leukemia cells interfere with normal hematopoiesis"
+    },
+    {
+     "src": "aml-oral-2020",
+     "loc": "Introduction",
+     "quote": "Leukemic cells can invade various organs: Liver, spleen, central nervous system (CNS), bone, and the gingiva"
+    },
+    {
+     "src": "aml-oral-2020",
+     "loc": "Acute Myeloid Leukemia",
+     "quote": "AML progresses rapidly and is typically fatal within weeks or months if left untreated"
+    },
+    {
+     "src": "aml-oral-2020",
+     "loc": "Acute Myeloid Leukemia",
+     "quote": "Life-threatening complications result in recurrent infections and also severe bleeding episodes"
+    },
+    {
+     "src": "aafp-leukemia-2014",
+     "loc": "Abstract",
+     "quote": "Patients with suspected leukemia should be referred promptly to a hematologist-oncologist"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-9",
+   "topic": "Thalassemia trait against iron deficiency",
+   "claim": "Thalassemia trait gives mild, lifelong anemia with small red cells and a normal ferritin. Iron deficiency also makes red cells small, but the ferritin is low. Iron does not help the trait and should be taken only if iron is also low. Hemoglobin electrophoresis comes next when thalassemia is suspected.",
+   "conditions": "Electrophoresis is usually normal in adults with alpha thalassemia trait. A normal ferritin rules out iron deficiency only when there is no inflammation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "Most persons with thalassemia trait are found incidentally when their complete blood count shows a mild microcytic anemia"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "In the absence of inflammation, a normal ferritin level generally excludes iron deficiency"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Key recommendations",
+     "quote": "should not take iron supplements unless they have coexistent iron deficiency"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "If thalassemia is still suspected, a hemoglobin electrophoresis"
+    },
+    {
+     "src": "aafp-thalassemia-2009",
+     "loc": "Diagnosis",
+     "quote": "The hemoglobin electrophoresis is usually normal in adults with alpha thalassemia trait"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-10",
+   "topic": "Liver injury against liver function",
+   "claim": "Damaged liver cells release ALT, so a high ALT shows injury. Albumin and prothrombin are made by the liver. A low albumin together with a long PT (high INR) shows that the liver is making too little protein. A normal ALT does not rule out cirrhosis.",
+   "conditions": "Kidney loss and poor nutrition also lower albumin. Warfarin and vitamin K deficiency also raise the INR. In cirrhosis the INR does not predict how much a patient will bleed.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-alt",
+     "loc": "What is an ALT test?",
+     "quote": "when liver cells are damaged, they release ALT into the bloodstream"
+    },
+    {
+     "src": "medlineplus-albumin",
+     "loc": "What is it used for?",
+     "quote": "If your liver is damaged or you're not well nourished, your liver may not make enough albumin"
+    },
+    {
+     "src": "medlineplus-pt",
+     "loc": "What is a prothrombin time test?",
+     "quote": "Prothrombin is a protein made by the liver"
+    },
+    {
+     "src": "medlineplus-pt",
+     "loc": "What is it used for?",
+     "quote": "See how well warfarin, an anti-coagulant or blood-thinning medicine, is working to prevent blood clots"
+    },
+    {
+     "src": "nafld-normal-alt-2019",
+     "loc": "Discussion",
+     "quote": "Normal aminotransferase levels provide no assurance of absence of clinically significant NAFLD"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-11",
+   "topic": "Reading a TSH",
+   "claim": "The pituitary makes TSH to tell the thyroid how much hormone to make. When there is too much thyroid hormone, the pituitary stops releasing TSH, so TSH falls. When there is too little, TSH rises. In a patient who takes thyroid hormone, TSH is used to check the dose. The usual goal of replacement is a TSH back in the normal range.",
+   "conditions": "Another test, such as T4, helps find the cause of an abnormal TSH. Rarely, a low TSH comes from the pituitary gland itself. A patient treated after some thyroid cancers may be kept at a low TSH on purpose.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "TSH test",
+     "quote": "A low TSH level usually means you have hyperthyroidism, or an overactive thyroid"
+    },
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "TSH test",
+     "quote": "so the pituitary stops making and releasing TSH into your blood"
+    },
+    {
+     "src": "niddk-thyroid-tests",
+     "loc": "TSH test",
+     "quote": "A high TSH level most often means you have hypothyroidism, or an underactive thyroid"
+    },
+    {
+     "src": "medlineplus-tsh",
+     "loc": "What is it used for?",
+     "quote": "This testing is done to check that you are taking the right dose of the medicine"
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "2.4 Monitoring",
+     "quote": "titrate until the patient is clinically euthyroid and the serum TSH returns to normal"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-12",
+   "topic": "What a reference range leaves out",
+   "claim": "A reference range usually covers the middle 95% of healthy people. So 1 healthy person in 20 falls outside it on any one test. With several tests, the chance that at least one is out of range grows.",
+   "conditions": "The calculation for several tests assumes that they are independent. Real panels are partly linked, so the true chance is somewhat lower. A result far out of range, or one that fits a symptom, needs follow-up.",
+   "risk": "medium",
+   "data": {
+    "share_inside": 0.95
+   },
+   "cites": [
+    {
+     "src": "reference-interval-2024",
+     "loc": "Limitations",
+     "quote": "the probability that a result on a “disease free” individual is outside of the RI is 1 in 20"
+    },
+    {
+     "src": "reference-interval-2024",
+     "loc": "Definition",
+     "quote": "RIs are a selection of a set of results, usually the middle 95%"
+    },
+    {
+     "src": "medlineplus-lab-results",
+     "loc": "What is a reference range?",
+     "quote": "It's common for healthy people to sometimes have results outside the reference range"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GBC-13",
+   "topic": "Estimating GFR without race",
+   "claim": "Older eGFR equations multiplied the result by a race factor. They overestimated kidney function in Black patients and underestimated it in others. A National Kidney Foundation and American Society of Nephrology task force recommends the 2021 CKD-EPI equation for everyone. It was worked out again from the start without race, so it is not the same as reading the older \"non-Black\" number. For a 63-year-old man with a creatinine of 1.41 mg/dL, the 2009 equation gives about 53 without the race factor and 61 with it, and the 2021 equation gives about 56.",
+   "conditions": "Creatinine with cystatin C is more accurate than creatinine alone. Some labels still give drug doses by creatinine clearance.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "egfr-race-review-2022",
+     "loc": "Abstract",
+     "quote": "Incorporating race within eGFR equations results in overestimating and underestimating Black and nonblack patients, respectively"
+    },
+    {
+     "src": "egfr-race-review-2022",
+     "loc": "NKF-ASN task force",
+     "quote": "recommended the immediate implementation of the new 2021 CKD-EPI creatinine equation refit without the race variable in all laboratories in the United States"
+    },
+    {
+     "src": "niddk-egfr-equations",
+     "loc": "Adult equations",
+     "quote": "equations that do not include a race coefficient"
+    },
+    {
+     "src": "nkf-ckdepi-2021",
+     "loc": "Equation",
+     "quote": "eGFRcr = 142 x min(Scr/κ, 1)α x max(Scr/κ, 1)-1.200 x 0.9938Age x 1.012 [if female]"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-14",
+   "topic": "Desmopressin on a medicine list",
+   "claim": "Desmopressin has different jobs at different strengths. Tablets and low-strength products treat diabetes insipidus and bed-wetting. The high-strength nasal spray, 150 micrograms a spray, is for bleeding disorders: an adult uses one spray in each nostril. It fits mild or moderate hemophilia A and most type 1 von Willebrand disease, and does nothing for hemophilia B.",
+   "conditions": "The hematologist decides whether it is enough for a given procedure. See BLD-7, BLD-8 and BLD-11 for when it fails or is unsafe.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "DDAVP dosage",
+     "quote": "some lower-dose preparations are used for other medical purposes"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "DDAVP dosage",
+     "quote": "A single metered intranasal DDAVP spray of 1.5 mg/mL in each nostril is appropriate for an adult"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "DDAVP dosage",
+     "quote": "150 μg per metered dose as nasal spray"
+    },
+    {
+     "src": "medlineplus-desmopressin",
+     "loc": "Why is this medication prescribed?",
+     "quote": "diabetes insipidus ('water diabetes'; condition in which the body produces an abnormally large amount of urine)"
+    },
+    {
+     "src": "medlineplus-desmopressin",
+     "loc": "How should this medicine be used?",
+     "quote": "If you are taking desmopressin to treat bed-wetting, avoid drinking fluids"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-15",
+   "topic": "Pseudocholinesterase deficiency",
+   "claim": "Pseudocholinesterase, an enzyme in the blood, normally breaks down succinylcholine within minutes. A person who lacks it can stay paralyzed and unable to breathe for hours and needs a ventilator until the drug clears. The inherited form is usually autosomal recessive and causes no other signs, so a bad reaction in the family may be the only clue. Succinylcholine is not recommended when the enzyme is low. The enzyme also breaks down the ester anesthetic procaine.",
+   "conditions": "Malignant hyperthermia is a different problem: fast heartbeat, high temperature and rigid muscles. The deficiency can also be acquired, for example with pregnancy or liver disease.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-pche",
+     "loc": "Description",
+     "quote": "may not be able to move or breathe on their own for a few hours after succinylcholine and mivacurium are administered"
+    },
+    {
+     "src": "medlineplus-pche",
+     "loc": "Description",
+     "quote": "have an increased sensitivity to other substances, including cocaine and the local anesthetic procaine"
+    },
+    {
+     "src": "medlineplus-pche",
+     "loc": "Description",
+     "quote": "Because affected individuals typically have no other signs or symptoms"
+    },
+    {
+     "src": "medlineplus-pche",
+     "loc": "Inheritance",
+     "quote": "the condition is inherited in an autosomal recessive pattern"
+    },
+    {
+     "src": "dm-anectine",
+     "loc": "5.9",
+     "quote": "not recommended in patients with reduced plasma cholinesterase (pseudocholinesterase) activity"
+    },
+    {
+     "src": "medlineplus-mh",
+     "loc": "Description",
+     "quote": "may experience a rapid increase in heart rate and body temperature"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-16",
+   "topic": "Methylene blue in G6PD deficiency",
+   "claim": "In glucose-6-phosphate dehydrogenase (G6PD) deficiency, red cells lack protection from oxidizing chemicals and break down when exposed to certain drugs, infections or fava beans. Methylene blue, the usual antidote for methemoglobinemia, is contraindicated: it can cause severe breakdown of red cells and anemia, and it may not work, because it may not be turned into its active form.",
+   "conditions": "It is an enzyme problem, not an allergy. Supportive care, exchange transfusion and hyperbaric oxygen are the other treatments the prilocaine label lists (LA-9).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-provayblue",
+     "loc": "5.4",
+     "quote": "may result in severe hemolysis and severe anemia"
+    },
+    {
+     "src": "dm-provayblue",
+     "loc": "5.4",
+     "quote": "is contraindicated for use in patients with glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+    },
+    {
+     "src": "dm-provayblue",
+     "loc": "5.3",
+     "quote": "may not be effective in patients with glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+    },
+    {
+     "src": "medlineplus-g6pd",
+     "loc": "Description",
+     "quote": "most often triggered by bacterial or viral infections or by certain drugs"
+    },
+    {
+     "src": "medlineplus-g6pd",
+     "loc": "Causes",
+     "quote": "protects red blood cells from the effects of potentially harmful molecules called reactive oxygen species"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-17",
+   "topic": "Clopidogrel and CYP2C19",
+   "claim": "Clopidogrel does nothing until liver enzymes, mainly CYP2C19, turn it into its active form. A poor metabolizer has two nonworking copies of the gene, makes less of the active form and gets less antiplatelet effect, so a stent is less protected from clots. The label says to consider another P2Y12 inhibitor for these patients. Stopping clopidogrel raises the risk of heart attack and stroke.",
+   "conditions": "The prescriber changes the drug, not the dentist. For most drugs a poor metabolizer has higher levels; clopidogrel is the reverse because it is a prodrug.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-clopidogrel-apotex",
+     "loc": "Boxed warning",
+     "quote": "forms less of the active metabolite and so has a reduced effect on platelet activity in patients who are homozygous for nonfunctional alleles of the CYP2C19 gene"
+    },
+    {
+     "src": "dm-clopidogrel-apotex",
+     "loc": "Boxed warning",
+     "quote": "Consider use of another platelet P2Y"
+    },
+    {
+     "src": "dm-clopidogrel-apotex",
+     "loc": "5.3",
+     "quote": "Discontinuation of clopidogrel tablets increases the risk of cardiovascular events"
+    },
+    {
+     "src": "medlineplus-clopidogrel-resistance",
+     "loc": "Description",
+     "quote": "those with stents can develop blood clots (thromboses) within the stents, impeding blood flow"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-14",
+   "topic": "Hydroxychloroquine on a medicine list",
+   "claim": "Hydroxychloroquine treats lupus and rheumatoid arthritis as well as malaria. For lupus or arthritis it is taken once or twice a day. To prevent malaria it is taken once a week, around a trip. It can harm the eyes, so regular eye exams are advised, and a long QT interval in the patient or family is a caution.",
+   "conditions": "It is also used for some other conditions, such as porphyria cutanea tarda. The drug alone does not make the diagnosis.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "Why is this medication prescribed?",
+     "quote": "systemic lupus erythematosus (SLE or lupus; an autoimmune disease"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "How should this medicine be used?",
+     "quote": "it is usually taken once or twice a day"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "How should this medicine be used?",
+     "quote": "one dose is usually taken once a week on exactly the same day of each week"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "What special precautions should I follow?",
+     "quote": "You will probably need to have regular eye exams during your treatment with hydroxychloroquine"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "What special precautions should I follow?",
+     "quote": "has or has ever had a prolonged QT interval"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-15",
+   "topic": "Lupus before surgery: platelets and kidneys",
+   "claim": "Lupus can lower the platelet count, sometimes severely, and can damage the kidneys. Up to half of adults with lupus have kidney disease. It can show as swollen legs or ankles, foamy urine and high blood pressure. A blood test for creatinine and a urine test check for it.",
+   "conditions": "Blood thinners or lupus anticoagulant are separate questions. A high blood pressure or swelling has other causes too.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-sle",
+     "loc": "Other parts of the body",
+     "quote": "Severely low blood platelet count called thrombocytopenia (platelets are needed to stop any bleeding)"
+    },
+    {
+     "src": "medlineplus-sle",
+     "loc": "Symptoms",
+     "quote": "Blood abnormalities including anemia , low white blood cell or platelet count"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "How common",
+     "quote": "In adults who have lupus, as many as 5 out of 10 will have kidney disease"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "Symptoms",
+     "quote": "usually in the legs, feet, or ankles, and less often in the hands or face"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "Symptoms",
+     "quote": "You may also develop high blood pressure"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "Tests",
+     "quote": "The blood test measures creatinine"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-16",
+   "topic": "Prick test or patch test",
+   "claim": "A skin prick test is read in 15 to 20 minutes and looks for immediate reactions, which IgE causes. A patch test holds the substance on the skin for 48 hours and is read at 72 to 96 hours. It looks for delayed contact reactions, such as a nickel rash, which T cells cause.",
+   "conditions": "A negative patch test makes a contact allergy much less likely, but no skin test is perfect.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Skin prick test",
+     "quote": "Results are usually seen within 15 to 20 minutes"
+    },
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Patch testing",
+     "quote": "Patch testing is a method to diagnose the cause of skin reactions that occur after the substance touches the skin"
+    },
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Patch testing",
+     "quote": "Possible allergens are taped to the skin for 48 hours"
+    },
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Patch testing",
+     "quote": "The provider will look at the area in 72 to 96 hours"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-17",
+   "topic": "A positive ANA by itself",
+   "claim": "More than 95% of people with lupus have a positive antinuclear antibody (ANA) test, but up to 15% of healthy people do too. Only about 11 to 13% of people with a positive test have lupus or another autoimmune or connective tissue disease. A low titer with no other findings carries a very low chance of lupus later. A negative test makes lupus much less likely.",
+   "conditions": "Some laboratories call only 1:160 or higher positive. New joint swelling, sun rash, mouth sores or low blood counts change the odds.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "acr-ana-2025",
+     "loc": "Relationship to disease",
+     "quote": "More than 95% of people with lupus will test positive for ANA, so a negative ANA test may help exclude that diagnosis"
+    },
+    {
+     "src": "acr-ana-2025",
+     "loc": "Relationship to disease",
+     "quote": "Up to 15% of completely healthy people have a positive ANA test"
+    },
+    {
+     "src": "acr-ana-2025",
+     "loc": "Relationship to disease",
+     "quote": "only about 11-13% of people with a positive ANA test actually have lupus"
+    },
+    {
+     "src": "medlineplus-ana-panel",
+     "loc": "Considerations",
+     "quote": "There is a very low chance of developing SLE at some time later in life if the only finding is a low titer of ANA"
+    },
+    {
+     "src": "medlineplus-ana-panel",
+     "loc": "Abnormal results",
+     "quote": "A positive ANA is not enough to make a diagnosis"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-18",
+   "topic": "Testing for cyclic neutropenia",
+   "claim": "In cyclic neutropenia the neutrophil count is low for only a few days in each cycle of about 21 days, so one count between attacks can be normal. A complete blood count two or three times a week for six weeks shows whether the count rises and falls or stays low.",
+   "conditions": "Gene testing of ELANE can confirm it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "hematolrep-child-neutropenia-2024",
+     "loc": "Diagnostic approach",
+     "quote": "complete blood count should be repeated 2–3 per week for 6 weeks to differentiate cyclic neutropenia from severe chronic neutropenia"
+    },
+    {
+     "src": "medlineplus-cyclic-neutropenia",
+     "loc": "Description",
+     "quote": "neutropenia recurs every 21 days and lasts about 3 to 5 days"
+    },
+    {
+     "src": "medlineplus-cyclic-neutropenia",
+     "loc": "Description",
+     "quote": "People with cyclic neutropenia have these health problems only during episodes of neutropenia"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-14",
+   "topic": "Hydroxyurea and blood counts",
+   "claim": "Hydroxyurea for sickle cell disease can hold back the bone marrow and lower the neutrophils and platelets. The label calls for a blood count every two weeks and stops the drug when neutrophils fall under 2,000/mm³ or platelets under 80,000/mm³. Counts usually recover in about two weeks. A rise in fetal hemoglobin shows that the drug is working.",
+   "conditions": "The cutoffs are for the drug, not for dental care. Do not key them as a limit for an extraction.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-droxia",
+     "loc": "5.1",
+     "quote": "DROXIA may cause severe myelosuppression"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "2.1",
+     "quote": "Monitor the patient's blood count every two weeks"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "Table 1",
+     "quote": "platelets <80,000/mm"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "Table 1",
+     "quote": "neutrophils <2000 cells/mm"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "6",
+     "quote": "Hematologic recovery usually occurred in two weeks"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "2",
+     "quote": "Monitor for an increase in HbF of at least two-fold over the baseline value"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-15",
+   "topic": "Jaundice or carotene",
+   "claim": "Jaundice colors the skin, the whites of the eyes and the inside of the mouth yellow, because bilirubin has built up. It often comes with dark urine, pale stools and itching, and points to the liver, gallbladder, bile ducts or pancreas. Eating a lot of carrots can turn the skin yellow, most on the palms, soles, forehead and tip of the nose, but it spares the whites of the eyes and the lining of the mouth.",
+   "conditions": "Jaundice from a cancer may cause no pain. The cause needs a bilirubin test and an examination by a physician.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Symptoms",
+     "quote": "Yellow skin and the white part of the eyes (sclera)"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Symptoms",
+     "quote": "Yellow color inside the mouth"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Causes",
+     "quote": "Cancer of the liver, bile ducts or pancreas"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Symptoms",
+     "quote": "Cancers may produce no symptoms, or there may be fatigue, weight loss, or other symptoms"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Causes",
+     "quote": "Jaundice is often a sign of a problem with the liver, gallbladder, or pancreas"
+    },
+    {
+     "src": "cureus-carotenemia-2019",
+     "loc": "Discussion",
+     "quote": "Pigmentation spares the sclera and mucous membranes (unlike jaundice) and concentrates on the palms"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-16",
+   "topic": "Prednisone and the white count",
+   "claim": "Corticosteroids can raise the white blood cell count without any infection. In hospital patients with no infection the count peaked about two days after the first dose, and high doses raised it by about 4,800/mm³ on average. A normal count is about 4,500 to 11,000.",
+   "conditions": "Steroids can also hide the signs of infection, so the patient is told what to watch for. A larger rise than expected needs another explanation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-wbc",
+     "loc": "Considerations",
+     "quote": "Corticosteroids"
+    },
+    {
+     "src": "medlineplus-wbc",
+     "loc": "Normal results",
+     "quote": "The normal number of WBCs in the blood is 4,500 to 11,000 WBCs per microliter"
+    },
+    {
+     "src": "jhm-steroid-wbc-2025",
+     "loc": "Abstract",
+     "quote": "WBC response peaked at 48 h after steroid administration"
+    },
+    {
+     "src": "jhm-steroid-wbc-2025",
+     "loc": "Results",
+     "quote": "4.84 × 10"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-17",
+   "topic": "One low GFR is not chronic kidney disease",
+   "claim": "Chronic kidney disease needs proof that the problem has lasted at least three months. One low estimated GFR may come from a recent acute kidney injury, so it is checked against older results and repeated.",
+   "conditions": "Kidney damage lasting three months also counts, even with a normal GFR. A suspected acute injury is rechecked sooner.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "kdigo-ckd-2024",
+     "loc": "Practice Point 1.1.3.2",
+     "quote": "Do not assume chronicity based upon a single abnormal level for eGFR and ACR"
+    },
+    {
+     "src": "kdigo-ckd-2024",
+     "loc": "Practice Point 1.1.3.1",
+     "quote": "Proof of chronicity (duration of a minimum of 3 months) can be established by"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-18",
+   "topic": "Numb chin in a sickle cell crisis",
+   "claim": "Most reported cases of a numb chin in sickle cell disease came with a painful vaso-occlusive crisis. Blocked small vessels and bone infarction near the mental or inferior alveolar nerve are the likely cause. About half were reported to clear completely. A stroke is unlikely to cause only a numb chin and lip. Infection and tumor still have to be considered.",
+   "conditions": "Based on 33 published patients. Care treats the crisis. Imaging looks for other causes.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "scd-numb-chin-2022",
+     "loc": "Results",
+     "quote": "all but one case of NCS was associated with a vaso-occlusive crisis (VOC) and/or acute chest syndrome (ACS) (97%)"
+    },
+    {
+     "src": "scd-numb-chin-2022",
+     "loc": "Abstract",
+     "quote": "vaso-occlusion and bone infarction could be important pathophysiological mechanisms of NCS"
+    },
+    {
+     "src": "scd-numb-chin-2022",
+     "loc": "Abstract",
+     "quote": "we recommend a careful evaluation to rule out differential causes, including infections, local tumors, metastatic disease, and stroke"
+    },
+    {
+     "src": "scd-numb-chin-2022",
+     "loc": "Discussion",
+     "quote": "vascular events would unlikely present with only sensory symptoms in the mental nerve distribution"
+    },
+    {
+     "src": "scd-numb-chin-2022",
+     "loc": "Results",
+     "quote": "the complete resolution of symptoms (52%, n = 11)"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-19",
+   "topic": "Rheumatoid arthritis and an unstable upper neck",
+   "claim": "Rheumatoid arthritis can loosen the joint between the first two neck bones (atlantoaxial subluxation) and press on the spinal cord. An electric shock down the back when the neck bends forward (Lhermitte sign) is a warning. The slip widens when the neck bends forward. It may cause no symptoms or only neck pain, and severe cases can be fatal. Side-view radiographs in neutral and flexed positions look for it. It is the most common neck complication of the disease.",
+   "conditions": "Lhermitte sign has other causes, such as a worn or injured neck and multiple sclerosis; all need a physician.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ra-cervical-2023",
+     "loc": "Introduction",
+     "quote": "usually described as a shooting electrical sensation running down the back when the neck is flexed"
+    },
+    {
+     "src": "ra-cervical-2023",
+     "loc": "Introduction",
+     "quote": "this process may result in spinal cord compression"
+    },
+    {
+     "src": "ra-cervical-2023",
+     "loc": "Introduction",
+     "quote": "Early detection of cervical spine instability is crucial as it can lead to significant neurological morbidity"
+    },
+    {
+     "src": "ra-cervical-2023",
+     "loc": "Introduction",
+     "quote": "a lateral radiography should be obtained both in neutral and flexion position"
+    },
+    {
+     "src": "ra-aas-death-2023",
+     "loc": "Abstract",
+     "quote": "acute mechanical compression of the medulla oblongata, with the potential for sudden death"
+    },
+    {
+     "src": "ra-aas-death-2023",
+     "loc": "Diagnosis",
+     "quote": "it is elevated by flexion and can be lowered by extension"
+    },
+    {
+     "src": "ra-cervical-2023",
+     "loc": "Introduction",
+     "quote": "The most common complication of the inflammatory cascade that affects the cervical region is atlantoaxial subluxation"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-19",
+   "topic": "Periodontal disease in Down syndrome",
+   "claim": "In Down syndrome gum disease starts early and is more common and more severe than in others of the same age. A main reason is weak immune defense: neutrophils move toward and swallow bacteria poorly, and T cells and antibody responses are reduced. Starting periodontal care early, frequent visits and help from parents or caregivers improve the results. About 15% of people with Down syndrome have an underactive thyroid.",
+   "conditions": "Mouth shape and early colonization by gum bacteria also contribute.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ds-perio-2024",
+     "loc": "2.1",
+     "quote": "reduced antibody responses, and impairments in chemotaxis and neutrophils phagocytosis"
+    },
+    {
+     "src": "ds-perio-2024",
+     "loc": "Abstract",
+     "quote": "significantly more prevalent and severe in patients with Down syndrome"
+    },
+    {
+     "src": "ds-perio-2024",
+     "loc": "Abstract",
+     "quote": "Due to the early onset of PDs in children with DS"
+    },
+    {
+     "src": "ds-perio-prevention-2016",
+     "loc": "Abstract",
+     "quote": "early introduction in periodontal care, participation of parents/caregivers/institutional attendants, frequency of attendance"
+    },
+    {
+     "src": "medlineplus-down-syndrome",
+     "loc": "Description",
+     "quote": "About 15 percent of people with Down syndrome have an underactive thyroid gland"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-20",
+   "topic": "Myasthenia gravis and a jaw that tires",
+   "claim": "In myasthenia gravis, antibodies usually block or destroy acetylcholine receptors on muscle. Weakness gets worse with use and better with rest. Drooping eyelids and double vision are the most common first signs, and chewing, swallowing and talking can weaken. In giant cell arteritis, chewing causes jaw pain, with scalp tenderness or a tender, thick temple artery. ALS causes weakness and muscle twitching that steadily get worse.",
+   "conditions": "A physician confirms it with blood and nerve tests. Trouble breathing or swallowing is an emergency.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-mg-ency",
+     "loc": "Symptoms",
+     "quote": "The muscle weakness of myasthenia gravis worsens with activity and improves with rest"
+    },
+    {
+     "src": "medlineplus-mg-ency",
+     "loc": "Symptoms",
+     "quote": "Double vision and drooping eyelids (ptosis) are the most common first symptoms"
+    },
+    {
+     "src": "medlineplus-mg-ency",
+     "loc": "Symptoms",
+     "quote": "Chewing or swallowing difficulty"
+    },
+    {
+     "src": "medlineplus-mg-genetics",
+     "loc": "Causes",
+     "quote": "the antibody targets a protein called acetylcholine receptor (AChR)"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Jaw pain that occurs when chewing (called jaw claudication)"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Exams and Tests",
+     "quote": "There may be a tender, thick artery on one side of the head"
+    },
+    {
+     "src": "medlineplus-als",
+     "loc": "Causes",
+     "quote": "muscle weakening, twitching, and an inability to move the arms, legs, and body. The condition continues to get worse"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GHE-19",
+   "topic": "Bleeding control and Jehovah's Witnesses",
+   "claim": "Jehovah's Witnesses refuse whole blood, red cells, white cells, platelets and plasma. Products made from smaller parts of plasma, fibrin sealant among them, are a personal decision: some accept them and others decline. Tranexamic acid, collagen, gelatin-based products and oxidized cellulose hold no blood parts and are acceptable. Fibrin sealant (Tisseel) is made from pooled human plasma.",
+   "conditions": "Position table from a 2024 surgical consensus paper. Every patient still decides, so ask about each product and record the answers.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "wses-bloodless-2024",
+     "loc": "Table 2",
+     "quote": "Personal Decision (Acceptable to Some, Declined by Others)"
+    },
+    {
+     "src": "wses-bloodless-2024",
+     "loc": "Table 2",
+     "quote": "fibrin glue/sealant, haemostatic bandages containing plasma fractions, thrombin sealants"
+    },
+    {
+     "src": "wses-bloodless-2024",
+     "loc": "Table 2",
+     "quote": "Topical haemostatic agents (e.g., collagen, gelatin-based haemostats, oxidized cellulose)"
+    },
+    {
+     "src": "wses-bloodless-2024",
+     "loc": "Table 2",
+     "quote": "Drugs to enhance haemostasis (e.g., tranexamic acid"
+    },
+    {
+     "src": "dm-tisseel",
+     "loc": "11",
+     "quote": "two-component fibrin sealant made from pooled human plasma"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-20",
+   "topic": "Genetic results that matter to relatives",
+   "claim": "The patient decides who learns a genetic result. The clinician explains what it means for biological relatives, says when the patient is expected to tell them, and offers to help with that talk. Other disclosures need the patient's consent, apart from narrow exceptions such as the law requiring it.",
+   "conditions": "AMA opinions for physicians; the ADA Code also has dentists protect confidentiality. If the patient refuses and a relative could be seriously harmed, get ethical and legal advice before acting.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "ama-4-1-1",
+     "loc": "Opinion",
+     "quote": "circumstances under which the physician will expect the patient to notify biological relatives of test findings; and that the physician will be available to assist in communicating with relatives"
+    },
+    {
+     "src": "ama-3-2-1",
+     "loc": "Opinion",
+     "quote": "patients are entitled to decide whether and to whom their personal health information is disclosed"
+    },
+    {
+     "src": "ama-3-2-1",
+     "loc": "Opinion",
+     "quote": "For any other disclosures, physicians should obtain the consent of the patient"
+    },
+    {
+     "src": "ada-code-2023",
+     "loc": "1.B",
+     "quote": "Dentists are obliged to safeguard the confidentiality of patient records."
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-19",
+   "topic": "CLIA and waived tests in the office",
+   "claim": "A facility that performs even one test on human samples for diagnosis, prevention or treatment, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed. The American Diabetes Association cautions against point-of-care A1C devices for screening or diagnosis, so a waived A1C test is for following known diabetes. Sites with a certificate of waiver are not subject to routine surveys (inspections). Labs running more complex tests start on a certificate of registration and are inspected later.",
+   "conditions": "New York and Washington run their own programs, and state rules can be stricter. A complaint can still bring an unannounced survey.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Do I need to have a CLIA certificate?",
+     "quote": "all facilities that perform even one applicable test, including waived tests"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Types of certificates",
+     "quote": "Certificate of Waiver (COW): Issued to a laboratory that performs only waived tests"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "What is a waived test?",
+     "quote": "simple laboratory examinations and procedures that have an insignificant risk of an erroneous result"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Do I need to have a CLIA certificate?",
+     "quote": "New York or Washington, as those States operate their own laboratory regulatory programs"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Types of certificates",
+     "quote": "surveyors conduct a survey (inspection) and determine that the laboratory is compliant"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Do I need to have a CLIA certificate?",
+     "quote": "for the purpose of providing information for the diagnosis, prevention, or treatment of any disease"
+    },
+    {
+     "src": "a1c-poct-2025",
+     "loc": "POCT accuracy",
+     "quote": "the ADA cautions against using POCT devices for diagnosis of or screening for diabetes"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Will my laboratory receive a CMS survey?",
+     "quote": "Laboratories that have a COW or PPM certificate are not subject to routine surveys"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Types of certificates",
+     "quote": "conduct nonwaived (moderate and/or high complexity) testing until the laboratory is surveyed (inspected)"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-21",
+   "topic": "Treacher Collins syndrome: hearing and intelligence",
+   "claim": "Treacher Collins syndrome gives small cheekbones and jaws and small or unusual ears. About half of people with it have hearing loss, because the three small bones of the middle ear are malformed or the ear canal is underdeveloped. Intelligence is usually normal.",
+   "conditions": "The loss is mostly in carrying sound to the inner ear (conductive), so a hearing aid can help.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-tcs",
+     "loc": "Description",
+     "quote": "Hearing loss occurs in about half of all affected individuals; hearing loss is caused by defects of the three small bones in the middle ear, which transmit sound, or by underdevelopment of the ear canal"
+    },
+    {
+     "src": "medlineplus-tcs",
+     "loc": "Description",
+     "quote": "People with Treacher Collins syndrome usually have normal intelligence"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-18",
+   "topic": "Absolute neutrophil count",
+   "claim": "The absolute neutrophil count is the total white cell count multiplied by the percentage of neutrophils and bands together. Bands are young neutrophils. The percentage alone can look normal while the count is dangerously low. Neutrophils usually make up 40% to 60% of white cells.",
+   "conditions": "See CH-2 and CH-5 for the counts that change dental care.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-neutropenia",
+     "loc": "Overview",
+     "quote": "total white blood cell count × % neutrophils and bands"
+    },
+    {
+     "src": "medlineplus-blood-diff",
+     "loc": "Normal Results",
+     "quote": "Neutrophils: 40% to 60%"
+    },
+    {
+     "src": "medlineplus-blood-diff",
+     "loc": "Normal Results",
+     "quote": "Band (young neutrophil): 0% to 3%"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-22",
+   "topic": "Hemophilia: an inhibitor",
+   "claim": "Some people with hemophilia make antibodies (inhibitors) that neutralize the factor they are given. Suspect a new inhibitor when bleeding stops responding to factor, above all in someone who used to respond. A Bethesda assay detects it. Surgery then needs a plan from a hemophilia treatment center, because the usual factor dose may not work.",
+   "conditions": "More common in severe disease.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "8.1",
+     "quote": "neutralize the function of infused clotting factor concentrates"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "8.1",
+     "quote": "Inhibitors are detected and quantified by the Nijmegen-modified Bethesda assay"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "8.1",
+     "quote": "fails to respond clinically to CFC replacement therapy, particularly in previously responsive patients"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "8.3",
+     "quote": "must be carried out in consultation with a hemophilia treatment centre and staff experienced in inhibitor treatment"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-23",
+   "topic": "Familial hypercholesterolemia",
+   "claim": "Familial hypercholesterolemia is usually autosomal dominant and gives very high LDL cholesterol from birth and early heart attacks. Cholesterol can build up in tendons as firm lumps (tendon xanthomas), most often in the Achilles tendons and in the tendons of the hands and fingers. A sudden early cardiac death in the family is another clue. LDL testing should then be offered to the family.",
+   "conditions": "Gout (tophi) and rheumatoid nodules also make lumps near joints.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-fh",
+     "loc": "Description",
+     "quote": "These growths most often affect the Achilles tendons, which attach the calf muscles to the heels, and tendons in the hands and fingers"
+    },
+    {
+     "src": "medlineplus-fh",
+     "loc": "Inheritance",
+     "quote": "have an autosomal dominant pattern of inheritance"
+    },
+    {
+     "src": "eas-fh-2013",
+     "loc": "Abstract",
+     "quote": "premature CHD, tendon xanthomas, or sudden premature cardiac death"
+    },
+    {
+     "src": "eas-fh-2013",
+     "loc": "Screening",
+     "quote": "cascade screening using LDL cholesterol measurement in the family"
+    },
+    {
+     "src": "medlineplus-gout",
+     "loc": "Symptoms",
+     "quote": "Tophi (multiple lumps) can develop after a person has had gout for many years"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NEO-18",
+   "topic": "Cetuximab and RAS mutations",
+   "claim": "Cetuximab is an antibody that blocks the epidermal growth factor receptor (EGFR). Normally the receptor switches Ras on. A mutated Ras stays on whatever the receptor does, so blocking the receptor does not stop the growth signal. The label rules cetuximab out for Ras-mutant colorectal cancer. It is approved for squamous cell carcinoma of the head and neck.",
+   "conditions": "The Ras limit on the label is for colorectal cancer.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dm-erbitux",
+     "loc": "12.1",
+     "quote": "the resulting mutant Ras proteins are continuously active regardless of EGFR regulation"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "1.2",
+     "quote": "is not indicated for treatment of Ras-mutant colorectal cancer"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "1",
+     "quote": "is an epidermal growth factor receptor (EGFR) antagonist"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "1.1",
+     "quote": "locally or regionally advanced squamous cell carcinoma of the head and neck"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-21",
+   "topic": "Mononucleosis, the spleen and sports",
+   "claim": "Mononucleosis enlarges the spleen, which can then rupture on its own or after a modest blow. Most injuries come in the first 21 days of illness, and most advice is to rest for 3 weeks from the start, then return to light activity first, with contact sports later. Rupture is rare, under 0.5%. Feeling the belly often misses a large spleen. Small red spots on the back of the palate occur in about a third of cases.",
+   "conditions": "A physician clears each athlete. Level of evidence is low.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "mono-return-play-2014",
+     "loc": "Introduction",
+     "quote": "Splenic injury is rare but may occur spontaneously or with modest abdominal trauma"
+    },
+    {
+     "src": "mono-return-play-2014",
+     "loc": "Return to play",
+     "quote": "The majority of spleen injuries occur within the first 21"
+    },
+    {
+     "src": "mono-return-play-2014",
+     "loc": "Return to play",
+     "quote": "the athlete with IM should rest for 3 weeks and then begin resumption of light activity"
+    },
+    {
+     "src": "mono-return-play-2014",
+     "loc": "Clinical manifestations",
+     "quote": "The ability to determine the presence of splenomegaly by physical examination is unreliable"
+    },
+    {
+     "src": "mono-return-play-2014",
+     "loc": "Clinical manifestations",
+     "quote": "Posterior palatine petechiae occur in about one third of cases"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-22",
+   "topic": "Core antibody alone, and rituximab",
+   "claim": "A positive total hepatitis B core antibody with a negative surface antigen and a negative surface antibody can be a false positive or can mean virus still hidden in the liver (occult infection). The usual steps are to repeat the test and then measure hepatitis B virus DNA. Rituximab can reactivate hepatitis B in people whose only marker is core antibody, sometimes with liver failure and death. Its label says to measure HBsAg and anti-HBc in everyone before the first dose, and to consult a physician who manages hepatitis B when either is positive.",
+   "conditions": "An old infection whose surface antibody has faded gives the same pattern. The false-positive share varies widely with the assay.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-rituxan",
+     "loc": "5.3",
+     "quote": "also in patients who are HBsAg negative but are hepatitis B core antibody (anti-HBc) positive"
+    },
+    {
+     "src": "dm-rituxan",
+     "loc": "5.3",
+     "quote": "Screen all patients for HBV infection by measuring HBsAg and anti-HBc before initiating treatment with RITUXAN."
+    },
+    {
+     "src": "dm-rituxan",
+     "loc": "5.3",
+     "quote": "consult with physicians with expertise in managing hepatitis B"
+    },
+    {
+     "src": "isolated-antihbc-2020",
+     "loc": "Abstract",
+     "quote": "Although this pattern can be a false-positive of the serology, it can also be found in patients with occult HBV infection"
+    },
+    {
+     "src": "isolated-antihbc-2020",
+     "loc": "Management",
+     "quote": "it is first recommended to rule out a false positive with a second assay"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-20",
+   "topic": "Folic acid can hide a lack of vitamin B12",
+   "claim": "Folate deficiency and vitamin B12 deficiency cause the same anemia with large red cells. Folic acid can correct the anemia of a B12 deficiency while the nerve damage goes on, or even speeds up. Early nerve signs are less vibration and position sense in the limbs. B12 deficiency also causes numb, tingling hands and feet and loss of balance. Long-term metformin is one cause. Nerve damage can be permanent if treatment is late.",
+   "conditions": "Severe nerve disease from low B12 can occur without anemia or large cells. Diabetes can cause numb feet too.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-b12",
+     "loc": "Diagnosis",
+     "quote": "folate supplementation can mask vitamin B12 deficiency and may alleviate megaloblastic anemia but allow the neurologic deficits to progress or even accelerate"
+    },
+    {
+     "src": "merck-b12",
+     "loc": "Symptoms and Signs",
+     "quote": "In early stages, decreased position and vibratory sensation in the extremities"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Symptoms",
+     "quote": "Numbness and tingling of hands and feet"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Causes",
+     "quote": "Long term use of the medicine metformin"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Outlook",
+     "quote": "This may be permanent if you do not start treatment promptly after your symptoms begin"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-21",
+   "topic": "Levothyroxine with calcium or biotin",
+   "claim": "Calcium carbonate binds levothyroxine in the gut, so less is absorbed and hypothyroidism can return. Take them at least 4 hours apart. Biotin does not change the thyroid. It interferes with some lab tests, and in the common assays it makes TSH read falsely low. Stop biotin at least 2 days before the test. Vitamin C does not block levothyroxine and can help absorption in some patients.",
+   "conditions": "The direction of the biotin error depends on the assay. Ferrous sulfate and some other binders act like calcium.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dm-synthroid",
+     "loc": "7.1",
+     "quote": "Concurrent use may reduce the efficacy of SYNTHROID by binding and delaying or preventing absorption, potentially resulting in hypothyroidism."
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "7.1",
+     "quote": "Administer SYNTHROID at least 4 hours apart from these agents."
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "2.4",
+     "quote": "Stop biotin and biotin-containing supplements for at least 2 days before assessing TSH and/or T4 levels"
+    },
+    {
+     "src": "biotin-thyroid-2020",
+     "loc": "Results",
+     "quote": "while the level of TSH significantly decreased"
+    },
+    {
+     "src": "eta-levothyroxine-2025",
+     "loc": "Interference with absorption",
+     "quote": "vitamin C can improve LT4 absorption, presumably by providing an acidic gastric environment"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-23",
+   "topic": "Chronic lymphocytic leukemia: low antibodies",
+   "claim": "In chronic lymphocytic leukemia, the leukemia cells keep healthy B cells from making enough antibody. Low immunoglobulin is common, before treatment too, and predicts more infections. The usual ones are bacterial and often come back, with Streptococcus pneumoniae and Haemophilus influenzae leading and the lungs a common site. Selected patients are given immunoglobulin. Before treatment, neutrophils usually are normal in number and work normally. White cells clogging the lung vessels (leukostasis) is extremely rare in this leukemia, even with very high counts.",
+   "conditions": "Infections in this leukemia have several causes, and neutropenia matters after chemotherapy. Some patients with normal levels still get infections.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cll-infections-2012",
+     "loc": "CLL-Related Risk Factors",
+     "quote": "particularly hypogammaglobulinemia is predictive of an increased frequency of infection"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "CLL-Related Risk Factors",
+     "quote": "Reduced immunoglobulin synthesis is probably due to the cell-cell contact with malignant B cells"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "CLL-Related Risk Factors",
+     "quote": "CLL patients with hypogammaglobulinemia usually show bacterial infections, often recurrent"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "Neutropenia, neutrophil function and complement",
+     "quote": "The absolute neutrophil count and neutrophil function are usually normal in untreated CLL patients"
+    },
+    {
+     "src": "leukostasis-cll-2020",
+     "loc": "Abstract",
+     "quote": "symptomatic hyperleukocytosis (leukostasis) is an extremely uncommon presentation of CLL"
+    },
+    {
+     "src": "cll-igrt-2023",
+     "loc": "Abstract",
+     "quote": "is commonly described in chronic lymphocytic leukemia (CLL) before or after treatment"
+    },
+    {
+     "src": "cll-igrt-2023",
+     "loc": "Abstract",
+     "quote": "IgRT is effective and safe in the prophylaxis of infections in a selected group of patients with CLL and hypogammaglobulinemia"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-24",
+   "topic": "Factor XI deficiency",
+   "claim": "Factor XI deficiency lengthens the PTT and leaves the PT normal. It bleeds mostly after injury or surgery, above all in the mouth and nose, and usually not into joints or muscles. It is autosomal recessive, so women have it as often as men, and it is more common in people with Ashkenazi Jewish ancestry. The factor level does not predict bleeding well, so the history matters most. Lack of factor XII also lengthens the PTT but causes no bleeding. Tranexamic acid is part of treatment.",
+   "conditions": "Some people have few or no symptoms.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-factor-xi",
+     "loc": "Description",
+     "quote": "prolonged bleeding after trauma or surgery, especially involving the inside of the mouth and nose"
+    },
+    {
+     "src": "medlineplus-factor-xi",
+     "loc": "Description",
+     "quote": "generally does not occur in this condition"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Factor XI deficiency",
+     "quote": "there is no clear association between factor XI plasma levels and the severity of bleeding"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Table: Screening tests",
+     "quote": "Laboratory test abnormality without clinical bleeding"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Table: Screening tests",
+     "quote": "plus inhibition of fibrinolysis by aminocaproic acid or tranexamic acid"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Table: Screening tests",
+     "quote": "Factor XI PTT long PT normal Autosomal recessive"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-25",
+   "topic": "Gene therapy is not passed on",
+   "claim": "Current gene therapy treats body (somatic) cells, not eggs or sperm, so its effect is not passed to children. A man treated for hemophilia still passes on his own X chromosome with the faulty gene. Gene therapy for hemophilia B delivers a working factor IX gene to the liver. The label calls for regular checks of the factor IX level afterward.",
+   "conditions": "Germline gene therapy (eggs, sperm or embryos) is a separate idea and is not used in patients.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-gene-therapy-ethics",
+     "loc": "Page text",
+     "quote": "This type of genetic alteration cannot be passed to a person’s children."
+    },
+    {
+     "src": "genome-somatic-cells",
+     "loc": "Definition",
+     "quote": "DNA mutations in somatic cells can affect an individual, but they cannot be passed on to their offspring"
+    },
+    {
+     "src": "dm-hemgenix",
+     "loc": "5.4",
+     "quote": "due to the integration of liver-targeting AAV vector DNA into the genome"
+    },
+    {
+     "src": "dm-hemgenix",
+     "loc": "5.5",
+     "quote": "Monitor patients regularly for their Factor IX activity"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NEO-19",
+   "topic": "Li-Fraumeni syndrome: one lost copy inherited",
+   "claim": "TP53 is a tumor suppressor gene: it normally holds back cell growth and division. In Li-Fraumeni syndrome one altered copy is inherited and is in essentially every cell. A cancer starts after a cell also loses its other copy, which happens in some cells of almost everyone who inherits the change. Breast cancer, bone cancer and soft tissue sarcoma at a young age are typical.",
+   "conditions": "Other genes and the environment also affect the risk.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Causes",
+     "quote": "it normally helps control the growth and division of cells"
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Causes",
+     "quote": "are present in essentially every cell in the body"
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Inheritance",
+     "quote": "Cells with two altered copies of this gene do not make functional TP53 protein, which allows tumors to develop."
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Inheritance",
+     "quote": "will eventually acquire a mutation in the second copy of the gene in some cells"
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Description",
+     "quote": "particularly in children and young adults"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-26",
+   "topic": "Vascular Ehlers-Danlos syndrome",
+   "claim": "In vascular Ehlers-Danlos syndrome, type III collagen is faulty or scarce. It is the collagen of skin, blood vessel walls and bowel, so arteries and the bowel can tear without warning. Easy bruising and thin skin that shows the veins are the most common other signs, and the small joints bend too far. Elective surgery is generally avoided unless the benefit is large. Faulty type I collagen causes brittle bones instead (osteogenesis imperfecta).",
+   "conditions": "Many small planned procedures have been done without a death, so an essential extraction is planned, not refused.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-col3a1",
+     "loc": "Normal Function",
+     "quote": "Type III collagen is found in the skin, lungs, intestinal walls, and the walls of blood vessels."
+    },
+    {
+     "src": "medlineplus-ehlers-danlos",
+     "loc": "Description",
+     "quote": "are caused by unpredictable tearing (rupture) of blood vessels and organs"
+    },
+    {
+     "src": "veds-children-2025",
+     "loc": "Discussion",
+     "quote": "Easy and/or excessive bruising and thin translucent skin were the most common minor diagnostic criteria"
+    },
+    {
+     "src": "veds-elective-2026",
+     "loc": "Introduction",
+     "quote": "elective operations are generally avoided unless the anticipated benefit is substantial and cannot be achieved by a lower‐risk strategy"
+    },
+    {
+     "src": "medlineplus-oi",
+     "loc": "Causes",
+     "quote": "A reduction in type I collagen causes bones to be brittle and to fracture easily"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-27",
+   "topic": "Mothers who carry X-linked ectodermal dysplasia",
+   "claim": "Most hypohidrotic ectodermal dysplasia is X-linked (EDA gene). A woman with one altered copy often has mild signs: a few missing or small, pointed teeth, thin hair and slightly reduced sweating. A boy with the gene has few teeth, sparse hair and little sweat, and can overheat dangerously. Each son of a carrier has a 50% chance of having it.",
+   "conditions": "Some carriers have more severe signs. Autosomal forms exist. A genetic test confirms carrier status.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-hed",
+     "loc": "Inheritance",
+     "quote": "Signs and symptoms can include a few missing or abnormal teeth, sparse hair, and mild problems with sweat gland function."
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Inheritance",
+     "quote": "Most cases are inherited in an X-linked pattern and are caused by mutations in the EDA gene"
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "Reduced sweating can lead to a dangerously high body temperature"
+    },
+    {
+     "src": "xlhed-sisters-2021",
+     "loc": "Abstract",
+     "quote": "Although female carriers are less severely affected than male patients, they display symptoms, too"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-24",
+   "topic": "No spleen and a dog bite",
+   "claim": "Capnocytophaga canimorsus lives in the mouths of healthy dogs. In a person without a spleen it can get into the blood through a bite, scratch or lick and cause fatal sepsis. Symptoms begin about 3 days after a bite (1 to 10). People without a spleen are at higher risk of sepsis after any bite, so the history of the spleen matters.",
+   "conditions": "Heavy alcohol use is another risk. Healthy people are infected only rarely.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "capnocytophaga-eid-2006",
+     "loc": "Introduction",
+     "quote": "Capnocytophaga canimorsus is the main human pathogen associated with dog bites"
+    },
+    {
+     "src": "capnocytophaga-eid-2006",
+     "loc": "Results",
+     "quote": "The median time from a dog bite to onset of symptoms was 3 days (range 1–10 days)"
+    },
+    {
+     "src": "capnocytophaga-dog-2018",
+     "loc": "Discussion",
+     "quote": "has low virulence in healthy people, whereas a fulminant course of disease in people with a poor immune system, especially after splenectomy"
+    },
+    {
+     "src": "dog-bites-children-2020",
+     "loc": "Assessment",
+     "quote": "risk factors for developing sepsis, including those who are immunocompromised or asplenic"
+    },
+    {
+     "src": "capnocytophaga-meningitis-2019",
+     "loc": "Introduction",
+     "quote": "is part of the normal flora in the mouths of dogs"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-22",
+   "topic": "Lupus anticoagulant means clots",
+   "claim": "Lupus anticoagulant is an antibody that lengthens the PTT in the test tube but makes clots more likely in the patient, in veins, arteries (stroke) or pregnancy. Many people who have it do not have lupus. A positive test is repeated after at least 12 weeks. The long PTT does not correct when the blood is mixed with normal plasma, as it would if a clotting factor were missing.",
+   "conditions": "It can also come with low platelets, which can add a bleeding risk. A rare form with low prothrombin does bleed. Many patients take warfarin.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-aps",
+     "loc": "Overview",
+     "quote": "which causes prolongation of phospholipid-dependent coagulation assays such as the partial thromboplastin time (PTT)"
+    },
+    {
+     "src": "merck-aps",
+     "loc": "Overview",
+     "quote": "characterized by venous and arterial thrombosis or pregnancy complications"
+    },
+    {
+     "src": "merck-aps",
+     "loc": "Diagnosis",
+     "quote": "the PTT is prolonged and does not correct with 1:1 or 4:1 mixing with normal plasma"
+    },
+    {
+     "src": "merck-aps",
+     "loc": "Diagnosis",
+     "quote": "may occur in patients without systemic lupus erythematosus"
+    },
+    {
+     "src": "medlineplus-aps",
+     "loc": "Description",
+     "quote": "an increased tendency to form abnormal blood clots"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-23",
+   "topic": "Emicizumab makes the aPTT useless",
+   "claim": "Emicizumab stands in for activated factor VIII. It makes the aPTT and every test based on it read too short, so a normal aPTT does not show how well the patient clots. It turns severe hemophilia A into something like mild hemophilia and does not fully normalize clotting. Extra factor is prudent for major surgery. A small procedure may not need it, but watch the patient for bleeding.",
+   "conditions": "The hematologist decides on extra factor for each procedure.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-hemlibra",
+     "loc": "7.2",
+     "quote": "Such intrinsic pathway-based tests will yield overly shortened clotting times with HEMLIBRA"
+    },
+    {
+     "src": "dm-hemlibra",
+     "loc": "5.4",
+     "quote": "HEMLIBRA affects intrinsic pathway clotting-based laboratory tests"
+    },
+    {
+     "src": "emicizumab-review-2024",
+     "loc": "Emicizumab for surgery",
+     "quote": "emicizumab does not completely normalize hemostasis"
+    },
+    {
+     "src": "emicizumab-review-2024",
+     "loc": "Emicizumab for surgery",
+     "quote": "additional procoagulant therapies may not be necessary to achieve or maintain adequate hemostasis, but patients should be closely monitored for clinical bleeding"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-25",
+   "topic": "Red meat allergy and gelatin sponges",
+   "claim": "Alpha-gal syndrome is an allergy to a sugar found in mammals. In the US the lone star tick usually starts it. Reactions come 3 to 6 hours after eating beef, pork or lamb, but within an hour when the product goes into the body. Products made from mammals can set it off, gelatin sponges (Gelfoam is made from pig skin) among them. Oxidized cellulose comes from plants. One published hospital list puts oxidized cellulose, synthetic sutures and tranexamic acid on its safe side, and gelatin sponges, animal collagen and animal thrombin on the unsafe side.",
+   "conditions": "People react to different amounts, and some also react to milk or gelatin capsules. Check each product with the maker and the allergist. Pharmacy fillers can contain mammal products.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Introduction",
+     "quote": "AGS reactions are often delayed 3–6 h after exposure, and patients have frequently tolerated red meat for many years"
+    },
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Etiology",
+     "quote": "typically have an immediate onset of symptoms within 1 h"
+    },
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Introduction",
+     "quote": "Amblyomma americanum , whose bite causes alpha-gal sensitization"
+    },
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Medication Allergies",
+     "quote": "present in several vaccines and hemostatic agents"
+    },
+    {
+     "src": "alpha-gal-neuro-2024",
+     "loc": "Table 1, potentially unsafe",
+     "quote": "Gelfoam (porcine skin gelatin granules)"
+    },
+    {
+     "src": "alpha-gal-neuro-2024",
+     "loc": "Table 1, safe",
+     "quote": "Synthetic (Nylon, Prolene, Vicryl)"
+    },
+    {
+     "src": "alpha-gal-neuro-2024",
+     "loc": "Table 1, safe",
+     "quote": "Tranexamic acid (spray and IV)"
+    },
+    {
+     "src": "hemostats-urology-2010",
+     "loc": "Oxidized regenerated cellulose",
+     "quote": "it was not derived from human or animal sources"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }

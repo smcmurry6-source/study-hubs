@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says none of the six patients treated after 10 days or more recovered completely. That is accurate, but it leaves out that four of the six recovered partly, so a student may read late referral as pointless.",
+        "suggestion": "Add the partial results: 'of the six treated after 10 days or more, four recovered partly and two not at all.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for D says 'results were worse after days of delay'. The cited series compares treatment within 48 hours with treatment at 10 days to three months, and says nothing about a delay of a few days.",
+        "suggestion": "Change to 'results were worse when treatment came 10 days or more later'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for A (a steroid leaves the sealer in place) and C (sealer in the canal cannot be drawn back through the root) are clinically sound for sealer, but EN-180 does not address steroids or retrieval through the tooth.",
+        "suggestion": "Cite a fact on managing extruded material in the mandibular canal, or keep the lines as clinical reasoning and soften C to 'cannot be reliably drawn back'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem rules out the mouth, floor and suction trap, but not the instrument tray or the patient's bib and clothing. EN-179's condition is that the item must be found or accounted for first, and it names the tray.",
+        "suggestion": "Change to 'The file is not in the mouth or suction trap, or on the tray, bib or floor.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options form a two-by-two grid, and C shares 'inhaled or swallowed' with D and 'today' with B. A test-wise student can favor the option that covers both places without waiting. The lengths and wording are otherwise balanced, and A, B and D are each a real mistake.",
+        "suggestion": "Acceptable as is. To weaken the cue, change A or D to a different error, such as a chest radiograph alone today."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "'Most lost files are swallowed' is correct general knowledge, but EN-179 does not state it. EN-179 also says 'appropriate radiographs' without naming chest and abdominal views.",
+        "suggestion": "Add a fact giving the swallowed-versus-inhaled proportion and the chest and abdominal views."
+      }
+    ]
+  }
+]

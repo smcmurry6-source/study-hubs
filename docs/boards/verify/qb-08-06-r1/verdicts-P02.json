@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The keyed option B is the longest and the only one with three clauses and a 'but', so it reads as the balanced answer.",
+        "suggestion": "Trim it, e.g. 'Brushing can put bacteria in the blood, but plaque is riskier, so start again now'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "IE-13 and IE-11 support good oral health and daily exposure to bacteria from brushing, but neither directly states that plaque left in place is the bigger risk; that comparison is a sound inference.",
+        "suggestion": "Add a source linking plaque or bleeding gums to more bacteremia after brushing."
+      }
+    ]
+  }
+]

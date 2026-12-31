@@ -1,0 +1,113 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "\"nothing else does\" is a little unrealistic for freshly exposed dentin, which usually also reacts to air or sweets, and the explanation relies on something else: no pain on its own.",
+    "suggestion": "Say \"Ice water makes the tooth hurt for about two seconds, and it never hurts on its own.\""
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says only that fluoride protects against decay. Fluoride varnish is also used on sensitive dentin, so a student who picked C for that reason isn't answered.",
+    "suggestion": "Add that fluoride can help sensitive dentin, but slow release from a filling is weaker and slower than sealing the tubules."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation ends by saying not every root-filled molar needs its cusps covered, \"so count the ones planned for it\". Keyed option B counts all root-filled molars, so the explanation corrects the keyed measure instead of supporting it. As worded, B would score an office down for molars that properly had no cuspal coverage. EN-115 also says the decision is case by case. B is still the only process measure, so the key stands.",
+    "suggestion": "Put the right denominator in the key: \"Share of molars planned for cusp coverage that were covered within 4 months of the root canal\". Then trim the last sentence of the explanation to say why the measure is limited to those teeth."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the longest option, though not by much.",
+    "suggestion": "Keep the reworded B close to the others in length."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the species survives pH 11.1 but not 11.5. Students learn that calcium hydroxide has a pH of about 12.5, so they may wonder how it survives the dressing at all.",
+    "suggestion": "Add a clause: dentin buffers the dressing, so the pH deep in the tubules can stay below the level that kills it."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The averages come from extracted molars (furcation 4.91 +/- 1.06 mm below the chamber roof in upper molars), and this chamber has nearly closed. The stem's \"going by average measurements\" protects the key, but the explanation doesn't say that this tooth may differ by a millimeter or more.",
+    "suggestion": "Add to the explanation that teeth vary by about a millimeter, so the bur could already be at the furcation."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for C (blood in dentin looks pink or gray soon after the injury) is correct, but none of the printed facts supports it.",
+    "suggestion": "Cite a fact on early discoloration after trauma, or cut the line to \"Blood in the dentin wouldn't close the canal.\""
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says the pain stops \"after it lands\", so she may still be hurting during the descent, which is option A. The why line for A (\"gone after landing\") doesn't rule that out. \"Set off\" and the pressure physics still make C the single best answer.",
+    "suggestion": "Change the stem to \"The tooth starts to hurt each time the plane climbs and eases as it comes down\", and match the why line for A."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The item never names an irrigant to use in the meantime. Since the why line for C argues against chlorhexidine, a student could conclude that it can't be used even temporarily, although it is a hypochlorite-free irrigant and fits D.",
+    "suggestion": "Add one sentence: until testing, chlorhexidine or saline can be used if she has no allergy to chlorhexidine, with extra care because neither dissolves pulp tissue."
+   }
+  ]
+ }
+]

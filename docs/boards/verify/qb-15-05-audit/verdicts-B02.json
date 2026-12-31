@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B's 'full-strength' and A's 'anything stronger' are extreme wordings that hint both are wrong, since the student already knows the tip is wide open.",
+    "suggestion": "B: 'Sodium hypochlorite, because it dissolves the last of the old pulp', and A: 'Saline alone, because it is the gentlest on the stem cells'. If B is changed, its why line must say that hypochlorite is for the first visit."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cited protocol names 17% EDTA, but the strength is never given.",
+    "suggestion": "Say '17% EDTA' in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C contains its own answer: a post sits in the root canal, so 'needs a post' already means a root canal. Any student who knows what a post is can pick C without knowing how exposure size, time or root maturity affect a partial pulpotomy, which is what the item sets out to test. It is also the longest choice and the only one about the crown.",
+    "suggestion": "Give the finding and let the student reach the post: C 'Only 1 mm of crown is left above the gum'. Then explain that so little crown can't hold a restoration without a post, and the post needs the canal."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D adds nothing to the stem: tooth 8 in a 22-year-old already has a closed tip, so it can't be a new finding that changes the plan.",
+    "suggestion": "Drop the age to 'An adult' or replace D with another finding, such as 'The tooth is tender to tapping', with support cited."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is too high while C names the post.",
+    "suggestion": "Use 2, or keep 3 after C is rewritten."
+   }
+  ]
+ }
+]

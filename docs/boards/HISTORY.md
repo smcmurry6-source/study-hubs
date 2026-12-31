@@ -3,9 +3,93 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pharmacology, sixth batch (QB-08-06)
+
+Fourteen new pharmacology questions, 2,104 in all, which takes pharmacology to 132 of the 149 planned: which antibiotic repeats a cephalexin reaction, a sedative that gets along with Paxlovid, codeine while breastfeeding, serotonin syndrome after tramadol, what comes first in an overdose, and what "FDA cleared" really means.
+No key was wrong and none was dropped. The audit found one that could be answered by elimination, and it was rewritten. The last read passed all four it saw. 4 helpers. Next in the pharm chain is QB-08-07. [Report](bank/reports/QB-08.md#qb-08-06).
+
+### 2026-12-31 · General pathology, sixth batch (QB-10-06)
+
+Twelve new general pathology questions, 2,090 in all: folic acid that hid a lack of B12, calcium tablets that blocked a thyroid pill, pneumonia in chronic leukemia, low factor XI, what gene therapy doesn't change for a daughter, a dog bite without a spleen, "lupus anticoagulant" that causes clots, and gelatin sponges in a red meat allergy.
+No key was wrong. A thirteenth, on hepatitis B results before rituximab, was dropped because a second choice could be argued. 4 helpers. Next in this chain is QB-10-07, the last general pathology batch. [Report](bank/reports/QB-10.md#qb-10-06).
+
+### 2026-12-31 · Endodontics, sixth batch (QB-15-06)
+
+Twelve new endodontics questions, 2,078 in all: what an office may say about a laser, a tooth's length from a squashed image, root canals to beat a wedding date, a replanted tooth that fused and fell behind, a file that vanished, a lip still numb the next day, and burning that outlasts a healed root canal.
+No key was wrong and none was dropped. The audit found six that could be guessed, and all were rewritten. The last read passed all twelve. 5 helpers. Next in this chain is QB-15-07. [Report](bank/reports/QB-15.md#qb-15-06).
+
+### 2026-12-31 · Pharmacology, fifth batch (QB-08-05)
+
+Fourteen new pharmacology questions, 2,066 in all, which takes pharmacology to 118 of the 149 planned: which reaction goes to MedWatch, "something strong, just in case" for a teenager, rifampin and birth control, thrush on methadone, one abscess with two histories and two different antibiotics, and an ad that says "stronger than ibuprofen".
+No key was wrong and none was dropped. The audit found one to fix, a right answer that didn't fit its explanation, and the last read passed all six it saw. 4 helpers. Next in the pharm chain is QB-08-06. [Report](bank/reports/QB-08.md#qb-08-05).
+
+### 2026-12-31 · General pathology, fifth batch (QB-10-05)
+
+Thirteen new general pathology questions, 2,052 in all: a numb chin in a sickle cell crisis, shocks down the back in rheumatoid arthritis, a jaw that tires, a DNA result her brother needs to know, what "CLIA-waived" asks of an office, hemophilia factor that stopped working, and football after mono.
+No key was wrong and none was dropped. The audit found four that could be guessed, and all were rewritten. The last read passed nine of ten and found one wrong line in an explanation, now fixed. 5 helpers. Next in this chain is QB-10-06. [Report](bank/reports/QB-10.md#qb-10-05).
+
+### 2026-12-31 · Endodontics, fifth batch (QB-15-05)
+
+Eleven new endodontics questions, 2,039 in all: a numb tooth that still aches, one deep pocket beside a dead pulp, front teeth knocked sideways, driven in and broken, a syringe mix-up with hypochlorite, a patient who stops halfway, and what new files can and can't promise.
+No key was wrong. The audit found five that could be guessed and one that read like a different problem, and all were rewritten. A twelfth, on which change heals more teeth, was dropped because its setup left out a fact the answer needed. 4 helpers. Next in this chain is QB-15-06. [Report](bank/reports/QB-15.md#qb-15-05).
+
+### 2026-12-31 · General pathology, fourth batch (QB-10-04)
+
+Thirteen new general pathology questions, 2,028 in all: a brother who couldn't move after surgery, methylene blue and G6PD deficiency, a nickel rash that a prick test misses, a gene report on clopidogrel, a low-positive lupus test, and yellow skin from carrot juice.
+No key was wrong and none was dropped. The audit found four that could be guessed, and all were rewritten. The last read passed all eleven it saw. 5 helpers. Next in this chain is QB-10-05. [Report](bank/reports/QB-10.md#qb-10-04).
+
+### 2026-12-31 · Pharmacology, fourth batch (QB-08-04)
+
+Thirteen new pharmacology questions, 2,015 in all, which takes pharmacology to 104 of the 149 planned: an antibiotic he couldn't afford to pick up, stomach upset charted as an allergy, HIV prevention tablets, St. John's wort before sedation, 10 g of acetaminophen in someone who feels well, and what a generic's 80% to 125% really limits.
+No key was wrong. The audit found eight that could be guessed, and all were rewritten. A fourteenth, on reporting to MedWatch, was dropped because two of its wrong choices were true as written. 5 helpers. Next in the pharm chain is QB-08-05. [Report](bank/reports/QB-08.md#qb-08-04).
+
+### 2026-12-31 · Endodontics, fourth batch (QB-15-04)
+
+Twelve new endodontics questions, 2,002 in all: a fever after chemotherapy with a sore tooth, welts from household bleach, an antibiotic paste and a drug allergy, tooth pain on a plane, a crown that yellowed after a crash, a missed canal in a lower incisor, and two on numbers that mislead.
+No key was wrong and none was dropped. The audit found three that could be guessed, and all were rewritten. 5 helpers. Next in this chain is QB-15-05. [Report](bank/reports/QB-15.md#qb-15-04).
+
+### 2026-12-31 · General pathology, third batch (QB-10-03)
+
+Thirteen new general pathology questions, 1,990 in all: a hemophilia carrier who can bleed, early HIV that an antibody test misses, a myasthenia flare after azithromycin, sickle cell trait against the disease, and two kidney numbers on one report.
+No key was wrong. The audit found two that could be guessed, and both were rewritten. The last read passed all seven it saw. 5 helpers. Next in this chain is QB-10-04. [Report](bank/reports/QB-10.md#qb-10-03).
+
+### 2026-12-30 · Pharmacology, third batch (QB-08-03)
+
+Fourteen new pharmacology questions, 1,977 in all, which takes pharmacology to 91 of the 149 planned: what a number needed to treat means for one practice, ibuprofen for a dehydrated patient or after a heart attack, gabapentin with an opioid, epinephrine with propranolol, the epinephrine nasal spray, and how a drug level builds up.
+No key was wrong. The audit found three to fix, and the last read passed all ten it saw. 6 helpers. Next in the pharm chain is QB-08-04. [Report](bank/reports/QB-08.md#qb-08-03).
+
+### 2026-12-30 · Endodontics, third batch (QB-15-03)
+
+Eleven new endodontics questions, 1,963 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.
+A twelfth, on a stubborn bacterium, was dropped because the last read found a second answer that could be defended. 4 helpers. Next in this chain is QB-15-04. [Report](bank/reports/QB-15.md#qb-15-03).
+
+### 2026-12-30 · General pathology, second batch (QB-10-02)
+
+Thirteen new general pathology questions, 1,952 in all: a blue tongue against blue fingers, a "fainter" who passed out while swimming, a crusted lip years after a transplant, a shared fingerstick pen, and topiramate in early pregnancy.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. The last read passed all nine it saw. 4 helpers. Next in this chain is QB-10-03. [Report](bank/reports/QB-10.md#qb-10-02).
+
+### 2026-12-30 · Pharmacology, second batch (QB-08-02)
+
+Fourteen new pharmacology questions and two repeats out, 1,939 in all with the batches merged before it, which takes pharmacology to 77 of the 149 planned: e-cigarettes, opioid use disorder, naloxone at home, leftover opioids, lithium with ibuprofen and what a trial or a supplement label can't tell you.
+The audit found ten that could be guessed, and all were rewritten. The number scales are settled. 6 helpers. Next in the pharm chain is QB-08-03. [Report](bank/reports/QB-08.md#qb-08-02).
+
+### 2026-12-30 · Endodontics, second batch (QB-15-02)
+
+Twelve new endodontics questions, 1,927 in all: a patient who can't stand the dental dam, telling a patient about a broken file, a plan that pays only for extraction, a radiograph of a premolar that lost an extra cusp, and three on numbers.
+The audit found four that could be guessed, and all were rewritten. The last read passed all twelve. 6 helpers. Next in this chain is QB-15-03. [Report](bank/reports/QB-15.md#qb-15-02).
+
+### 2026-12-30 · General pathology, first batch (QB-10-01)
+
+Thirteen new general pathology questions, 1,915 in all, on blood tests that mislead, inherited conditions and immune problems: from a normal creatinine in a frail patient to folic acid started at week 10.
+No key was wrong. Two that the setup gave away were rewritten after the audit. 5 helpers. The first batch of the gpath chain; next is QB-10-02. [Report](bank/reports/QB-10.md).
+
 ### 2026-12-30 · Professionalism, second batch (QB-13-02)
 
 Added 9 standalones, including 7 in Practice and Profession. [Decisions, review evidence and handoff](bank/reports/QB-13.md).
+
+### 2026-12-30 · Crown Harbor: night pay back to what it was
+
+The one-path map had raised what a night brings home by 11 to 13%, mostly because the peddler comes earlier and less is spent. The boss's prize is $40 instead of $100 on a night with a peddler, which puts it back (within 2% on usual nights).
 
 ### 2026-12-30 · Endodontics, first batch (QB-15-01)
 
