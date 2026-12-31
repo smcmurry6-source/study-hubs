@@ -8866,6 +8866,346 @@
    ],
    "topic": "fluoride-refusal",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-21",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When acid wear on the tongue side of the upper front teeth suggests self-induced vomiting, talk with a teenager alone, describe what the teeth show, and ask about possible causes without blame. Don't announce a diagnosis. If an eating disorder is still suspected, refer promptly. Permanent crowns do poorly until the vomiting stops, so stabilize the teeth first.",
+   "conditions": "Time alone is a general tenet of teen care (Canadian Paediatric Society), not a rule about dental visits. The EAT framework was tested with dental and hygiene students. NICE is UK guidance. Rules on what must be shared with a parent differ by state and by danger to the patient: don't key secrecy. Reflux and acidic drinks can also wear these surfaces.",
+   "cites": [
+    {
+     "src": "ada-erosion",
+     "loc": "Bulimia",
+     "quote": "dentists are often the first to recognize the condition by the characteristic erosion of the lingual-palatal aspect of the anterior maxillary teeth"
+    },
+    {
+     "src": "cps-adolescent-privacy-2023",
+     "loc": "Abstract",
+     "quote": "Key tenets when providing confidential care for adolescents include time alone with a health care provider"
+    },
+    {
+     "src": "eat-framework-2012",
+     "loc": "EVALUATE step",
+     "quote": "eliciting sensitive information from the patient without offending or breaching the patient's trust"
+    },
+    {
+     "src": "nice-ng69",
+     "loc": "1.1.1",
+     "quote": "find it difficult or distressing to discuss it with healthcare professionals"
+    },
+    {
+     "src": "nice-ng69",
+     "loc": "1.2.10",
+     "quote": "If an eating disorder is suspected after an initial assessment, refer immediately to a community-based, age-appropriate eating disorder service"
+    },
+    {
+     "src": "eating-disorders-perio-2021",
+     "loc": "7.1 Restorative treatment",
+     "quote": "a favorable prognosis for permanent treatment cannot be attained before recovery from the binge- and-purge episodes"
+    }
+   ],
+   "see": [
+    "CAR-13",
+    "CVO-20",
+    "CAR-16"
+   ],
+   "units": [
+    "oper",
+    "prof",
+    "peds"
+   ],
+   "topic": "suspected-self-induced-vomiting",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Wedge-shaped notches near the gum have several causes, including brushing, acid and possibly bite forces. They often occur in teeth with wear facets, but that doesn't show that the bite causes them. Grinding the bite to stop them isn't supported by evidence and can't be undone. Fillings don't stop them either. Painless notches under 1 mm deep can be measured and watched every 6 to 12 months while brushing and diet are addressed.",
+   "conditions": "Two reviews (2008, 2009) and one narrative review (2016). A 2025 trial (18 patients) found that notches came back more often around one type of composite when the bite wasn't adjusted, so don't write a question about adjusting the bite before a filling. No evidence supports a night guard for the notches, though one may be worn for grinding (OCC-27).",
+   "cites": [
+    {
+     "src": "abfraction-facts-2009",
+     "loc": "Abstract",
+     "quote": "these investigations do not confirm causal relationships"
+    },
+    {
+     "src": "abfraction-facts-2009",
+     "loc": "Abstract",
+     "quote": "It is recommended that destructive, irreversible treatments aimed at treating so-called abfraction lesions, such as occlusal adjustment, be avoided."
+    },
+    {
+     "src": "cervical-loss-review-2008",
+     "loc": "Abstract",
+     "quote": "occlusal adjustment to increase the retention of restorations placed to restore lesions or to halt lesion progression cannot be supported"
+    },
+    {
+     "src": "abfraction-review-2016",
+     "loc": "Placement of restorations",
+     "quote": "there is no evidence that restorative treatment of NCCLs is effective in impeding further development of the lesions"
+    },
+    {
+     "src": "abfraction-review-2016",
+     "loc": "Monitoring lesions",
+     "quote": "it is advisable to monitor the progression of these lesions at regular intervals without any treatment intervention"
+    },
+    {
+     "src": "abfraction-review-2016",
+     "loc": "Monitoring lesions",
+     "quote": "The assessment of lesion activity can be performed every 6 months to 12 months and during regular hygiene visits."
+    },
+    {
+     "src": "abfraction-review-2016",
+     "loc": "Management",
+     "quote": "Preventive interventions may include counseling for changes in patient’s behavior, such as diet, brushing technique"
+    }
+   ],
+   "see": [
+    "CAR-13",
+    "OCC-27",
+    "ADH-13"
+   ],
+   "units": [
+    "oper",
+    "pros"
+   ],
+   "topic": "cervical-notches-bite",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-22",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A chlorhexidine mouthrinse reduces mild gingivitis and plaque, but it hasn't been shown to prevent tooth decay. In a trial of 1,101 older adults followed for up to 5 years, rinsing with 0.12% chlorhexidine didn't significantly protect crowns or roots compared with placebo. Fluoride rinses help prevent decay. Chlorhexidine also stains teeth.",
+   "conditions": "The trial's people were 60 to 75 years old and rinsed daily for one month, then weekly for five, over and over. Cochrane's gingivitis result is for mild inflammation. Chlorhexidine varnish for root decay is another matter (NRT-5). The ADA page on caries risk notes that some older recommendations include chlorhexidine rinse. Don't key that it is proven useless in every group.",
+   "cites": [
+    {
+     "src": "chx-rinse-elders-rct-2007",
+     "loc": "Abstract",
+     "quote": "regular rinsing with CHX does not have a substantial effect on the preservation of sound tooth structure in older adults"
+    },
+    {
+     "src": "cochrane-chx-rinse-2017",
+     "loc": "Main results",
+     "quote": "chlorhexidine mouthrinse reduced gingivitis (Gingival Index (GI) 0 to 3 scale) by 0.21 (95% CI 0.11 to 0.31) compared to placebo"
+    },
+    {
+     "src": "ada-mouthrinse",
+     "loc": "Therapeutic mouthrinse",
+     "quote": "Both chlorhexidine and essential oils can be used to help control plaque and gingivitis."
+    },
+    {
+     "src": "cochrane-chx-rinse-2017",
+     "loc": "Main results",
+     "quote": "There was a large increase in extrinsic tooth staining in participants using chlorhexidine mouthrinse at 4 to 6 weeks."
+    },
+    {
+     "src": "ada-mouthrinse",
+     "loc": "Therapeutic mouthrinse",
+     "quote": "Fluoride is a proven agent in helping to prevent decay."
+    }
+   ],
+   "see": [
+    "NRT-5",
+    "NRT-2"
+   ],
+   "units": [
+    "oper",
+    "perio",
+    "pharm"
+   ],
+   "topic": "chlorhexidine-rinse-caries",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RST-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Even when tooth wear is severe, put off rebuilding the teeth as long as possible if the patient has no pain, no trouble chewing and no concern about looks. Find and control the cause, record the wear, and compare about once a year. Restore when wear keeps progressing or the patient has a complaint, and then keep it conservative.",
+   "conditions": "European expert consensus (we can read only the abstract) and the TWES 2.0 article. The wishes of the patient count. Don't use a case with pulp exposure, sensitivity or fast wear in a young patient.",
+   "cites": [
+    {
+     "src": "severe-wear-consensus-2017",
+     "loc": "Abstract",
+     "quote": "Restorative intervention is typically best delayed as long as possible."
+    },
+    {
+     "src": "severe-wear-consensus-2017",
+     "loc": "Abstract",
+     "quote": "depending principally on the severity and effects of the wear and the wishes of the patient"
+    },
+    {
+     "src": "twes-2-2020",
+     "loc": "Start of treatment",
+     "quote": "starting a restorative treatment is really only acceptable if a patient has complaints"
+    },
+    {
+     "src": "twes-2-2020",
+     "loc": "Counselling/monitoring",
+     "quote": "yearly counselling/ monitoring is favourable towards counselling/ monitoring every five years"
+    },
+    {
+     "src": "twes-2-2020",
+     "loc": "Restorative treatment",
+     "quote": "As soon as the restorative cycle is started, it is always necessary to re‐restore the dentition"
+    }
+   ],
+   "see": [
+    "CAR-13",
+    "CAR-14"
+   ],
+   "units": [
+    "oper",
+    "pros"
+   ],
+   "topic": "severe-wear-when-to-restore",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RST-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A lower first permanent molar that can't be saved is best taken out when the second molar is still in bone and developing, usually at 8 to 10 years, so the second molar can move forward. Taken out before 8, or late in the second molar's eruption, the second molar and premolar can drift, tip and leave spaces. Once the second molar is in the bite, it won't move forward by itself. Get an orthodontist's view first.",
+   "conditions": "Royal College of Surgeons of England. A 2026 review of 19 studies found that closure is likelier before age 10 and in stages D to F, not only stage E, so don't key one exact stage or that every early extraction fails. Upper molars close space far more reliably. Crowding, missing third molars, the second molar's angle and pain all change the plan: say what they are.",
+   "cites": [
+    {
+     "src": "rcs-first-molar-extraction-2023",
+     "loc": "Predictors",
+     "quote": "Extraction of the compromised FPM when the SPM is developing (between the ages of 8-10 years) appears to cause less disruption to the occlusion."
+    },
+    {
+     "src": "rcs-first-molar-extraction-2023",
+     "loc": "Predictors",
+     "quote": "the SPM and second premolar can drift into the extraction space, tip, rotate and produce spacing"
+    },
+    {
+     "src": "rcs-first-molar-extraction-2023",
+     "loc": "Ideal timing",
+     "quote": "there is no advantage to an interceptive approach because a SPM in occlusion will not migrate mesially"
+    },
+    {
+     "src": "rcs-first-molar-extraction-2023",
+     "loc": "Introduction",
+     "quote": "FPM treatment-planning decisions should ideally be made following input from both the general dental practitioner (GDP) or paediatric dentist and a specialist orthodontist"
+    },
+    {
+     "src": "first-molar-timing-sr-2026",
+     "loc": "Results",
+     "quote": "In the mandible, extraction before age 10, third molar presence, and mesial SPM angulation were associated with higher odds of closure."
+    },
+    {
+     "src": "first-molar-timing-sr-2026",
+     "loc": "Results",
+     "quote": "grouped windows (D, E and D-F) showed better outcomes than later stages"
+    }
+   ],
+   "see": [],
+   "units": [
+    "oper",
+    "peds",
+    "ortho",
+    "oms"
+   ],
+   "topic": "first-molar-extraction-timing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RST-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When enamel breaks away from a first molar with molar-incisor hypomineralization and the tooth can't be kept dry, or the child can't yet manage a numbed visit, cover it with glass ionomer for now. Composite needs a rubber dam and margins on sound enamel, with all the affected enamel removed. Resin sealants are for mild, fully erupted molars. In severe cases a metal crown is another good choice.",
+   "conditions": "European Academy of Paediatric Dentistry, 2021 (published 2022). The glass ionomer is an interim step and wears out under biting force. Don't make a metal crown a wrong answer to a broken-down molar. Fluoride varnish is also advised, but teeth given varnish still broke down.",
+   "cites": [
+    {
+     "src": "eapd-mih-2022",
+     "loc": "Atraumatic restorations",
+     "quote": "a glass ionomer cement (GIC) restoration can be placed in the interim, until a suitable restoration can be placed"
+    },
+    {
+     "src": "eapd-mih-2022",
+     "loc": "Atraumatic restorations",
+     "quote": "GIC can be used where ideal moisture control is not possible"
+    },
+    {
+     "src": "eapd-mih-2022",
+     "loc": "Composite resin",
+     "quote": "total removal of hypomineralised enamel is suggested for the restoration to be successful"
+    },
+    {
+     "src": "eapd-mih-2022",
+     "loc": "Composite resin",
+     "quote": "if placed under rubber dam isolation to ensure good moisture control"
+    },
+    {
+     "src": "eapd-mih-2022",
+     "loc": "Preventive approach",
+     "quote": "despite placement of fluoride varnish on MIH-affected molars, an increased risk of caries and post-eruptive breakdown was still observed"
+    },
+    {
+     "src": "eapd-mih-2022",
+     "loc": "Preventive approach",
+     "quote": "For fully erupted molars, resin-based fissure sealants should be considered the first line approach"
+    }
+   ],
+   "see": [
+    "CDX-11"
+   ],
+   "units": [
+    "oper",
+    "peds"
+   ],
+   "topic": "mih-molar-interim",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RST-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In teens and young adults with severe amelogenesis imperfecta, ceramic crowns last much longer than composite fillings, and cold sensitivity drops. In a trial of 227 crowns in patients 11 to 22 years old, 99.6% survived over a mean of 5.5 years. About 3% of the crowned teeth developed a root-end infection, mostly after an injury.",
+   "conditions": "One Swedish trial comparing two ceramic crowns, not crowns with fillings. The comparison with composite is from a records study. Older advice was composite until adulthood. Not evidence for children under 11, or for mild cases. Stainless steel crowns are another way to cover molars in a growing child, so don't make one a wrong answer.",
+   "cites": [
+    {
+     "src": "ai-crowns-followup-2018",
+     "loc": "Results",
+     "quote": "The survival rate was 99.6% and the success rate, 94.7%"
+    },
+    {
+     "src": "ai-crowns-followup-2018",
+     "loc": "Clinical significance",
+     "quote": "Ceramic crown therapy can be recommended for adolescents and young adults with severe forms of amelogenesis imperfecta."
+    },
+    {
+     "src": "ai-crowns-followup-2018",
+     "loc": "Results",
+     "quote": "involved apical periodontitis (3% of teeth); all but two events were related to dental trauma in the actual tooth"
+    },
+    {
+     "src": "ai-crowns-rct-2015",
+     "loc": "Abstract",
+     "quote": "Existing treatment recommendations suggest resin-composite restorations until adulthood, although such restorations have a limited longevity."
+    },
+    {
+     "src": "ai-crowns-rct-2015",
+     "loc": "Abstract",
+     "quote": "Tooth sensitivity was significantly reduced after crown therapy"
+    },
+    {
+     "src": "ai-restorations-2014",
+     "loc": "Results",
+     "quote": "Porcelain crowns had significantly longer survival than composite resin materials in the AI group"
+    }
+   ],
+   "see": [
+    "DVC-35"
+   ],
+   "units": [
+    "oper",
+    "pros",
+    "peds"
+   ],
+   "topic": "amelogenesis-crowns-teens",
+   "recorded": "2026-12-31"
   }
  ]
 }
