@@ -12610,5 +12610,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4000473&rettype=xml",
     "kind": "xml",
     "date": "2014"
+  },
+  "a1c-poct-2025": {
+    "title": "Clinical Need for Point-of-Care Testing for Diabetes in Clinical and Laboratory Improvement Amendments-Waived Settings",
+    "org": "Clinical Diabetes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12019004/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12019004&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
   }
 }

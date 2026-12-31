@@ -4025,7 +4025,7 @@
     {
      "src": "ra-cervical-2023",
      "loc": "Introduction",
-     "quote": "Early detection of cervical spine instability is crucial as it can lead"
+     "quote": "Early detection of cervical spine instability is crucial as it can lead to significant neurological morbidity"
     },
     {
      "src": "ra-cervical-2023",
@@ -4208,7 +4208,7 @@
   {
    "id": "GBC-19",
    "topic": "CLIA and waived tests in the office",
-   "claim": "A facility that performs even one test on human samples for diagnosis or screening, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed.",
+   "claim": "A facility that performs even one test on human samples for diagnosis, prevention or treatment, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed. The American Diabetes Association cautions against point-of-care A1C devices for screening or diagnosis, so a waived A1C test is for following known diabetes.",
    "conditions": "New York and Washington run their own programs, and state rules can be stricter.",
    "risk": "medium",
    "cites": [
@@ -4236,6 +4236,16 @@
      "src": "cms-clia-certificate",
      "loc": "Types of certificates",
      "quote": "surveyors conduct a survey (inspection) and determine that the laboratory is compliant"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Do I need to have a CLIA certificate?",
+     "quote": "for the purpose of providing information for the diagnosis, prevention, or treatment of any disease"
+    },
+    {
+     "src": "a1c-poct-2025",
+     "loc": "POCT accuracy",
+     "quote": "the ADA cautions against using POCT devices for diagnosis of or screening for diabetes"
     }
    ],
    "units": [
