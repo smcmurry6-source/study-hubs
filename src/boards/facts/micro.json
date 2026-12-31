@@ -3793,7 +3793,7 @@
   {
    "id": "VAX-4",
    "topic": "Live and non-live vaccines with weak immunity",
-   "claim": "Severely immunocompromised people generally should not get live vaccines, because the weakened organism could multiply unchecked. Non-live vaccines are safe for them, though the response may be weaker. The inactivated flu shot can be given during chemotherapy, but the live nasal spray should not. Susceptible people who live with them should get MMR and varicella vaccine when due.",
+   "claim": "Severely immunocompromised people generally should not get live vaccines, because the weakened organism could multiply unchecked. Non-live vaccines are safe for them, though the response may be weaker. The inactivated flu shot can be given during chemotherapy, but the live nasal spray should not. Susceptible people who live with them should get MMR and varicella vaccine when due. No one is known to have caught the measles vaccine virus from a vaccinated person.",
    "conditions": "CDC general best practices. Other non-live vaccines are avoided during chemotherapy when possible because they may not work well. After varicella vaccine, a contact who gets a rash avoids the patient until it clears.",
    "risk": "high",
    "cites": [
@@ -3826,6 +3826,11 @@
      "src": "cdc-gbp-contraindications",
      "loc": "Table footnote f",
      "quote": "ACIP recommends LAIV not be used for pregnant women, immunosuppressed persons"
+    },
+    {
+     "src": "acip-mmr-2013",
+     "loc": "Contacts of pregnant women and immunocompromised persons",
+     "quote": "No reports of transmission of measles or mumps vaccine virus exist from vaccine recipients to susceptible contacts"
     }
    ],
    "units": [
@@ -3939,7 +3944,7 @@
   {
    "id": "MSL-1",
    "topic": "Recognizing and containing measles",
-   "claim": "Measles starts with fever, cough, runny nose and red eyes, and Koplik spots in the mouth, before the rash. A patient can spread it from 4 days before the rash to 4 days after. The virus spreads by droplets and through the air, and stays infectious there for up to 2 hours after the patient leaves. Anyone who shared that air in those 2 hours counts as exposed. Suspected cases are masked, isolated and reported to the health department at once.",
+   "claim": "Measles starts with fever, cough, runny nose and red eyes, and Koplik spots in the mouth, before the rash. A patient can spread it from 4 days before the rash to 4 days after. The virus spreads by droplets and through the air, and stays infectious there for up to 2 hours after the patient leaves. Anyone who shared that air in those 2 hours counts as exposed. Suspected cases are masked, isolated and reported to the health department at once. Koplik spots appear 1 to 2 days before the rash.",
    "conditions": "CDC, November 20, 2026 and August 19, 2025. The 2 hours is a maximum: ventilation can shorten it.",
    "risk": "high",
    "cites": [
@@ -3977,6 +3982,11 @@
      "src": "cdc-measles-clinical",
      "loc": "How it spreads",
      "quote": "Direct contact with infectious droplets."
+    },
+    {
+     "src": "cdc-pinkbook-measles",
+     "loc": "Clinical features",
+     "quote": "They occur 1 to 2 days before the measles rash"
     }
    ],
    "units": [
@@ -4066,7 +4076,7 @@
   {
    "id": "TTN-1",
    "topic": "What tetanus immune globulin can do",
-   "claim": "Tetanus is an emergency that needs hospital care. Tetanus immune globulin (TIG) binds toxin that is still free. It cannot act on toxin already bound to nerve endings, so spasms go on and recovery can take months. Having tetanus does not make a person immune, so vaccination is still needed.",
+   "claim": "Tetanus is an emergency that needs hospital care. Tetanus immune globulin (TIG) binds toxin that is still free. It cannot act on toxin already bound to nerve endings, so spasms go on and recovery can take months. Having tetanus does not make a person immune, so vaccination is still needed. The wound is cleaned and an antibiotic is given too.",
    "conditions": "CDC. Tetanus is diagnosed from the clinical picture. No lab test confirms it or rules it out.",
    "risk": "high",
    "cites": [
@@ -4099,6 +4109,16 @@
      "src": "cdc-tetanus-signs",
      "loc": "Clinical features",
      "quote": "Difficulty in swallowing or breathing"
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Treatment recommendations",
+     "quote": "Clean all wounds. Remove or debride necrotic tissue."
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Treatment recommendations",
+     "quote": "Appropriate antibiotic therapy is recommended to reduce the number of tetanus bacteria."
     }
    ],
    "units": [
