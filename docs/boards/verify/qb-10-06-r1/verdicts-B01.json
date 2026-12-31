@@ -1,0 +1,135 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Option B is dismissed with 'a level low enough to stretch the aPTT this far usually bleeds into joints'. None of the cited facts says this, and BLD-1 points the other way: factor VIII at 5 to under 40% bleeds after surgery and only rarely spontaneously, and a level near the bottom of that range can give an aPTT in the 50s. Two sisters who are low-level hemophilia A carriers (or have type 2N von Willebrand disease, where routine von Willebrand tests can be normal) could also bleed only after surgery. The real clues against B, two affected sisters with a father and brothers who had surgery safely, are in the box but the explanation never uses them.",
+    "suggestion": "Replace the sentence with the family argument, e.g. 'Factor VIII is the most tempting wrong answer, but hemophilia A mostly affects males, and here two sisters bleed while their father and brothers do not.' To firm up the single best answer, add a box line such as 'No one on her mother's side has a bleeding disorder'. Change why B to match."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation names factor IX as a candidate and then never rules it out.",
+    "suggestion": "Add that factor IX deficiency is X-linked too, so the same argument excludes it."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Why A says of fractures 'she has had none', but the box and stem say nothing about fractures. The line that rules out type I collagen rests on a fact the student was never given.",
+    "suggestion": "Add 'Never broken a bone' to the history, or change why A to 'It causes fractures, not torn bowel and arteries.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Takes a blood thinner' does not name the drug, although the item is about bleeding control in the socket.",
+    "suggestion": "Name a generic drug, e.g. 'Takes apixaban, so the socket needs help to clot'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem 'Which factor IX gene will his daughter get from him?' presupposes she gets one, which weakens option B ('Neither...').",
+    "suggestion": "Optional: 'What will his daughter inherit from him at the factor IX gene?'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The feedback contradicts itself on false positives. The explanation correctly says an isolated core antibody 'may be a false alarm', but the memory cue says 'Core antibody means the real virus was once there' and why C says someone never exposed 'would have a negative core antibody too'. A false positive is exactly a never-exposed person with a positive core antibody (GIM-22).",
+    "suggestion": "Cue: 'Core antibody never comes from the vaccine. Even alone, it is checked before rituximab, which can wake hidden virus.' Why C: 'Someone never exposed should have a negative core antibody. His is positive, so hidden virus must be ruled out first.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives only two readings (false alarm or hidden virus). GIM-22's conditions add a common third: an old infection whose surface antibody has faded.",
+    "suggestion": "Add 'or an old infection whose surface antibody has faded'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Who will decide about antibiotics' undersells usual care: preventive antibiotics are generally recommended after a dog bite in a person without a spleen, even when the wound looks clean.",
+    "suggestion": "Say 'who will usually start preventive antibiotics', if a fact is added to support it."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "high",
+    "detail": "The explanation says 'The first choice describes an oncogene', but the first choice is A, the keyed answer (a cell that also loses its good copy). The oncogene option is B. As written, the explanation tells the student that the correct answer is the oncogene mechanism, contradicting the key, why A and why B.",
+    "suggestion": "Name the option by its content, not its position: '\"The faulty copy switches on\" is the most tempting wrong answer, but it describes an oncogene, which can drive growth with a single faulty copy.'"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'This result' is vague: the box lists three results.",
+    "suggestion": "Stem: 'What does the positive lupus anticoagulant make more likely, and why?'"
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ }
+]

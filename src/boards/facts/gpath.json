@@ -4472,6 +4472,528 @@
    ],
    "status": "verified",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-22",
+   "topic": "Core antibody alone, and rituximab",
+   "claim": "A positive total hepatitis B core antibody with a negative surface antigen and a negative surface antibody can be a false positive or can mean virus still hidden in the liver (occult infection). The usual steps are to repeat the test and then measure hepatitis B virus DNA. Rituximab can reactivate hepatitis B in people whose only marker is core antibody, sometimes with liver failure and death. Its label says to measure HBsAg and anti-HBc in everyone before the first dose, and to consult a physician who manages hepatitis B when either is positive.",
+   "conditions": "An old infection whose surface antibody has faded gives the same pattern. The false-positive share varies widely with the assay.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-rituxan",
+     "loc": "5.3",
+     "quote": "also in patients who are HBsAg negative but are hepatitis B core antibody (anti-HBc) positive"
+    },
+    {
+     "src": "dm-rituxan",
+     "loc": "5.3",
+     "quote": "Screen all patients for HBV infection by measuring HBsAg and anti-HBc before initiating treatment with RITUXAN."
+    },
+    {
+     "src": "dm-rituxan",
+     "loc": "5.3",
+     "quote": "consult with physicians with expertise in managing hepatitis B"
+    },
+    {
+     "src": "isolated-antihbc-2020",
+     "loc": "Abstract",
+     "quote": "Although this pattern can be a false-positive of the serology, it can also be found in patients with occult HBV infection"
+    },
+    {
+     "src": "isolated-antihbc-2020",
+     "loc": "Management",
+     "quote": "it is first recommended to rule out a false positive with a second assay"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-20",
+   "topic": "Folic acid can hide a lack of vitamin B12",
+   "claim": "Folate deficiency and vitamin B12 deficiency cause the same anemia with large red cells. Folic acid can correct the anemia of a B12 deficiency while the nerve damage goes on, or even speeds up. Early nerve signs are less vibration and position sense in the limbs. B12 deficiency also causes numb, tingling hands and feet and loss of balance. Long-term metformin is one cause. Nerve damage can be permanent if treatment is late.",
+   "conditions": "Severe nerve disease from low B12 can occur without anemia or large cells. Diabetes can cause numb feet too.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-b12",
+     "loc": "Diagnosis",
+     "quote": "folate supplementation can mask vitamin B12 deficiency and may alleviate megaloblastic anemia but allow the neurologic deficits to progress or even accelerate"
+    },
+    {
+     "src": "merck-b12",
+     "loc": "Symptoms and Signs",
+     "quote": "In early stages, decreased position and vibratory sensation in the extremities"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Symptoms",
+     "quote": "Numbness and tingling of hands and feet"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Causes",
+     "quote": "Long term use of the medicine metformin"
+    },
+    {
+     "src": "medlineplus-b12-anemia",
+     "loc": "Outlook",
+     "quote": "This may be permanent if you do not start treatment promptly after your symptoms begin"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-21",
+   "topic": "Levothyroxine with calcium or biotin",
+   "claim": "Calcium carbonate binds levothyroxine in the gut, so less is absorbed and hypothyroidism can return. Take them at least 4 hours apart. Biotin does not change the thyroid. It interferes with some lab tests, and in the common assays it makes TSH read falsely low. Stop biotin at least 2 days before the test. Vitamin C does not block levothyroxine and can help absorption in some patients.",
+   "conditions": "The direction of the biotin error depends on the assay. Ferrous sulfate and some other binders act like calcium.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "dm-synthroid",
+     "loc": "7.1",
+     "quote": "Concurrent use may reduce the efficacy of SYNTHROID by binding and delaying or preventing absorption, potentially resulting in hypothyroidism."
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "7.1",
+     "quote": "Administer SYNTHROID at least 4 hours apart from these agents."
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "2.4",
+     "quote": "Stop biotin and biotin-containing supplements for at least 2 days before assessing TSH and/or T4 levels"
+    },
+    {
+     "src": "biotin-thyroid-2020",
+     "loc": "Results",
+     "quote": "while the level of TSH significantly decreased"
+    },
+    {
+     "src": "eta-levothyroxine-2025",
+     "loc": "Interference with absorption",
+     "quote": "vitamin C can improve LT4 absorption, presumably by providing an acidic gastric environment"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-23",
+   "topic": "Chronic lymphocytic leukemia: low antibodies",
+   "claim": "In chronic lymphocytic leukemia, the leukemia cells keep healthy B cells from making enough antibody. Low immunoglobulin is common, before treatment too, and predicts more infections. The usual ones are bacterial and often come back, with Streptococcus pneumoniae and Haemophilus influenzae leading and the lungs a common site. Selected patients are given immunoglobulin. Before treatment, neutrophils usually are normal in number and work normally. White cells clogging the lung vessels (leukostasis) is extremely rare in this leukemia, even with very high counts.",
+   "conditions": "Infections in this leukemia have several causes, and neutropenia matters after chemotherapy. Some patients with normal levels still get infections.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cll-infections-2012",
+     "loc": "CLL-Related Risk Factors",
+     "quote": "particularly hypogammaglobulinemia is predictive of an increased frequency of infection"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "CLL-Related Risk Factors",
+     "quote": "Reduced immunoglobulin synthesis is probably due to the cell-cell contact with malignant B cells"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "CLL-Related Risk Factors",
+     "quote": "CLL patients with hypogammaglobulinemia usually show bacterial infections, often recurrent"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "Neutropenia, neutrophil function and complement",
+     "quote": "The absolute neutrophil count and neutrophil function are usually normal in untreated CLL patients"
+    },
+    {
+     "src": "leukostasis-cll-2020",
+     "loc": "Abstract",
+     "quote": "symptomatic hyperleukocytosis (leukostasis) is an extremely uncommon presentation of CLL"
+    },
+    {
+     "src": "cll-igrt-2023",
+     "loc": "Abstract",
+     "quote": "is commonly described in chronic lymphocytic leukemia (CLL) before or after treatment"
+    },
+    {
+     "src": "cll-igrt-2023",
+     "loc": "Abstract",
+     "quote": "IgRT is effective and safe in the prophylaxis of infections in a selected group of patients with CLL and hypogammaglobulinemia"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-24",
+   "topic": "Factor XI deficiency",
+   "claim": "Factor XI deficiency lengthens the PTT and leaves the PT normal. It bleeds mostly after injury or surgery, above all in the mouth and nose, and usually not into joints or muscles. It is autosomal recessive, so women have it as often as men, and it is more common in people with Ashkenazi Jewish ancestry. The factor level does not predict bleeding well, so the history matters most. Lack of factor XII also lengthens the PTT but causes no bleeding. Tranexamic acid is part of treatment.",
+   "conditions": "Some people have few or no symptoms.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-factor-xi",
+     "loc": "Description",
+     "quote": "prolonged bleeding after trauma or surgery, especially involving the inside of the mouth and nose"
+    },
+    {
+     "src": "medlineplus-factor-xi",
+     "loc": "Description",
+     "quote": "generally does not occur in this condition"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Factor XI deficiency",
+     "quote": "there is no clear association between factor XI plasma levels and the severity of bleeding"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Table: Screening tests",
+     "quote": "Laboratory test abnormality without clinical bleeding"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Table: Screening tests",
+     "quote": "plus inhibition of fibrinolysis by aminocaproic acid or tranexamic acid"
+    },
+    {
+     "src": "merck-rare-factors",
+     "loc": "Table: Screening tests",
+     "quote": "Factor XI PTT long PT normal Autosomal recessive"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-25",
+   "topic": "Gene therapy is not passed on",
+   "claim": "Current gene therapy treats body (somatic) cells, not eggs or sperm, so its effect is not passed to children. A man treated for hemophilia still passes on his own X chromosome with the faulty gene. Gene therapy for hemophilia B delivers a working factor IX gene to the liver. The label calls for regular checks of the factor IX level afterward.",
+   "conditions": "Germline gene therapy (eggs, sperm or embryos) is a separate idea and is not used in patients.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-gene-therapy-ethics",
+     "loc": "Page text",
+     "quote": "This type of genetic alteration cannot be passed to a person’s children."
+    },
+    {
+     "src": "genome-somatic-cells",
+     "loc": "Definition",
+     "quote": "DNA mutations in somatic cells can affect an individual, but they cannot be passed on to their offspring"
+    },
+    {
+     "src": "dm-hemgenix",
+     "loc": "5.4",
+     "quote": "due to the integration of liver-targeting AAV vector DNA into the genome"
+    },
+    {
+     "src": "dm-hemgenix",
+     "loc": "5.5",
+     "quote": "Monitor patients regularly for their Factor IX activity"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NEO-19",
+   "topic": "Li-Fraumeni syndrome: one lost copy inherited",
+   "claim": "TP53 is a tumor suppressor gene: it normally holds back cell growth and division. In Li-Fraumeni syndrome one altered copy is inherited and is in essentially every cell. A cancer starts after a cell also loses its other copy, which happens in some cells of almost everyone who inherits the change. Breast cancer, bone cancer and soft tissue sarcoma at a young age are typical.",
+   "conditions": "Other genes and the environment also affect the risk.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Causes",
+     "quote": "it normally helps control the growth and division of cells"
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Causes",
+     "quote": "are present in essentially every cell in the body"
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Inheritance",
+     "quote": "Cells with two altered copies of this gene do not make functional TP53 protein, which allows tumors to develop."
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Inheritance",
+     "quote": "will eventually acquire a mutation in the second copy of the gene in some cells"
+    },
+    {
+     "src": "medlineplus-li-fraumeni",
+     "loc": "Description",
+     "quote": "particularly in children and young adults"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-26",
+   "topic": "Vascular Ehlers-Danlos syndrome",
+   "claim": "In vascular Ehlers-Danlos syndrome, type III collagen is faulty or scarce. It is the collagen of skin, blood vessel walls and bowel, so arteries and the bowel can tear without warning. Easy bruising and thin skin that shows the veins are the most common other signs, and the small joints bend too far. Elective surgery is generally avoided unless the benefit is large. Faulty type I collagen causes brittle bones instead (osteogenesis imperfecta).",
+   "conditions": "Many small planned procedures have been done without a death, so an essential extraction is planned, not refused.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-col3a1",
+     "loc": "Normal Function",
+     "quote": "Type III collagen is found in the skin, lungs, intestinal walls, and the walls of blood vessels."
+    },
+    {
+     "src": "medlineplus-ehlers-danlos",
+     "loc": "Description",
+     "quote": "are caused by unpredictable tearing (rupture) of blood vessels and organs"
+    },
+    {
+     "src": "veds-children-2025",
+     "loc": "Discussion",
+     "quote": "Easy and/or excessive bruising and thin translucent skin were the most common minor diagnostic criteria"
+    },
+    {
+     "src": "veds-elective-2026",
+     "loc": "Introduction",
+     "quote": "elective operations are generally avoided unless the anticipated benefit is substantial and cannot be achieved by a lower‐risk strategy"
+    },
+    {
+     "src": "medlineplus-oi",
+     "loc": "Causes",
+     "quote": "A reduction in type I collagen causes bones to be brittle and to fracture easily"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-27",
+   "topic": "Mothers who carry X-linked ectodermal dysplasia",
+   "claim": "Most hypohidrotic ectodermal dysplasia is X-linked (EDA gene). A woman with one altered copy often has mild signs: a few missing or small, pointed teeth, thin hair and slightly reduced sweating. A boy with the gene has few teeth, sparse hair and little sweat, and can overheat dangerously. Each son of a carrier has a 50% chance of having it.",
+   "conditions": "Some carriers have more severe signs. Autosomal forms exist. A genetic test confirms carrier status.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-hed",
+     "loc": "Inheritance",
+     "quote": "Signs and symptoms can include a few missing or abnormal teeth, sparse hair, and mild problems with sweat gland function."
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Inheritance",
+     "quote": "Most cases are inherited in an X-linked pattern and are caused by mutations in the EDA gene"
+    },
+    {
+     "src": "medlineplus-hed",
+     "loc": "Description",
+     "quote": "Reduced sweating can lead to a dangerously high body temperature"
+    },
+    {
+     "src": "xlhed-sisters-2021",
+     "loc": "Abstract",
+     "quote": "Although female carriers are less severely affected than male patients, they display symptoms, too"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-24",
+   "topic": "No spleen and a dog bite",
+   "claim": "Capnocytophaga canimorsus lives in the mouths of healthy dogs. In a person without a spleen it can get into the blood through a bite, scratch or lick and cause fatal sepsis. Symptoms begin about 3 days after a bite (1 to 10). People without a spleen are at higher risk of sepsis after any bite, so the history of the spleen matters.",
+   "conditions": "Heavy alcohol use is another risk. Healthy people are infected only rarely.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "capnocytophaga-eid-2006",
+     "loc": "Introduction",
+     "quote": "Capnocytophaga canimorsus is the main human pathogen associated with dog bites"
+    },
+    {
+     "src": "capnocytophaga-eid-2006",
+     "loc": "Results",
+     "quote": "The median time from a dog bite to onset of symptoms was 3 days (range 1–10 days)"
+    },
+    {
+     "src": "capnocytophaga-dog-2018",
+     "loc": "Discussion",
+     "quote": "has low virulence in healthy people, whereas a fulminant course of disease in people with a poor immune system, especially after splenectomy"
+    },
+    {
+     "src": "dog-bites-children-2020",
+     "loc": "Assessment",
+     "quote": "risk factors for developing sepsis, including those who are immunocompromised or asplenic"
+    },
+    {
+     "src": "capnocytophaga-meningitis-2019",
+     "loc": "Introduction",
+     "quote": "is part of the normal flora in the mouths of dogs"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-22",
+   "topic": "Lupus anticoagulant means clots",
+   "claim": "Lupus anticoagulant is an antibody that lengthens the PTT in the test tube but makes clots more likely in the patient, in veins, arteries (stroke) or pregnancy. Many people who have it do not have lupus. A positive test is repeated after at least 12 weeks. The long PTT does not correct when the blood is mixed with normal plasma, as it would if a clotting factor were missing.",
+   "conditions": "It can also come with low platelets, which can add a bleeding risk. A rare form with low prothrombin does bleed. Many patients take warfarin.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "merck-aps",
+     "loc": "Overview",
+     "quote": "which causes prolongation of phospholipid-dependent coagulation assays such as the partial thromboplastin time (PTT)"
+    },
+    {
+     "src": "merck-aps",
+     "loc": "Overview",
+     "quote": "characterized by venous and arterial thrombosis or pregnancy complications"
+    },
+    {
+     "src": "merck-aps",
+     "loc": "Diagnosis",
+     "quote": "the PTT is prolonged and does not correct with 1:1 or 4:1 mixing with normal plasma"
+    },
+    {
+     "src": "merck-aps",
+     "loc": "Diagnosis",
+     "quote": "may occur in patients without systemic lupus erythematosus"
+    },
+    {
+     "src": "medlineplus-aps",
+     "loc": "Description",
+     "quote": "an increased tendency to form abnormal blood clots"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-23",
+   "topic": "Emicizumab makes the aPTT useless",
+   "claim": "Emicizumab stands in for activated factor VIII. It makes the aPTT and every test based on it read too short, so a normal aPTT does not show how well the patient clots. It turns severe hemophilia A into something like mild hemophilia and does not fully normalize clotting. Extra factor is prudent for major surgery. A small procedure may not need it, but watch the patient for bleeding.",
+   "conditions": "The hematologist decides on extra factor for each procedure.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-hemlibra",
+     "loc": "7.2",
+     "quote": "Such intrinsic pathway-based tests will yield overly shortened clotting times with HEMLIBRA"
+    },
+    {
+     "src": "dm-hemlibra",
+     "loc": "5.4",
+     "quote": "HEMLIBRA affects intrinsic pathway clotting-based laboratory tests"
+    },
+    {
+     "src": "emicizumab-review-2024",
+     "loc": "Emicizumab for surgery",
+     "quote": "emicizumab does not completely normalize hemostasis"
+    },
+    {
+     "src": "emicizumab-review-2024",
+     "loc": "Emicizumab for surgery",
+     "quote": "additional procoagulant therapies may not be necessary to achieve or maintain adequate hemostasis, but patients should be closely monitored for clinical bleeding"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-25",
+   "topic": "Red meat allergy and gelatin sponges",
+   "claim": "Alpha-gal syndrome is an allergy to a sugar found in mammals. In the US the lone star tick usually starts it. Reactions come 3 to 6 hours after eating beef, pork or lamb, but within an hour when the product goes into the body. Products made from mammals can set it off, gelatin sponges (Gelfoam is made from pig skin) among them. Oxidized cellulose comes from plants. One published hospital list puts oxidized cellulose, synthetic sutures and tranexamic acid on its safe side, and gelatin sponges, animal collagen and animal thrombin on the unsafe side.",
+   "conditions": "People react to different amounts, and some also react to milk or gelatin capsules. Check each product with the maker and the allergist. Pharmacy fillers can contain mammal products.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Introduction",
+     "quote": "AGS reactions are often delayed 3–6 h after exposure, and patients have frequently tolerated red meat for many years"
+    },
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Etiology",
+     "quote": "typically have an immediate onset of symptoms within 1 h"
+    },
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Introduction",
+     "quote": "Amblyomma americanum , whose bite causes alpha-gal sensitization"
+    },
+    {
+     "src": "alpha-gal-periop-2026",
+     "loc": "Medication Allergies",
+     "quote": "present in several vaccines and hemostatic agents"
+    },
+    {
+     "src": "alpha-gal-neuro-2024",
+     "loc": "Table 1, potentially unsafe",
+     "quote": "Gelfoam (porcine skin gelatin granules)"
+    },
+    {
+     "src": "alpha-gal-neuro-2024",
+     "loc": "Table 1, safe",
+     "quote": "Synthetic (Nylon, Prolene, Vicryl)"
+    },
+    {
+     "src": "alpha-gal-neuro-2024",
+     "loc": "Table 1, safe",
+     "quote": "Tranexamic acid (spray and IV)"
+    },
+    {
+     "src": "hemostats-urology-2010",
+     "loc": "Oxidized regenerated cellulose",
+     "quote": "it was not derived from human or animal sources"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }
