@@ -135,7 +135,7 @@ const items = [
     concept: "apical-correlation",
     sec: "rad-reading",
     hy: "Clinical and radiographic findings can diverge.",
-    checked: R3 },
+    checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 
   { ...BASE,
     id: "b-rad-0107",
@@ -174,7 +174,7 @@ const items = [
     diff: 3,
     concept: "additional-view",
     sec: "rad-cbct",
-    checked: QB05B },
+    checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 
   { ...BASE,
     id: "b-rad-0109",
@@ -193,7 +193,7 @@ const items = [
     diff: 2,
     concept: "holder-processing",
     sec: "rad-safety",
-    checked: R4 },
+    checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 
   { ...BASE,
     id: "b-rad-0110",
@@ -1082,7 +1082,7 @@ const items = [
     diff: 3,
     concept: "jaw-pattern",
     sec: "rad-lesions",
-    checked: R1 },
+    checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 
   { ...BASE,
     id: "b-rad-0157",
@@ -2152,7 +2152,7 @@ const items = [
     cue: 'Midline dark area, live incisors: judge its size and what it did to the roots.',
     refs: ['RXI-9', 'OCY-19', 'DVC-12', 'RXD-3'], cc: 'CC4', fk: 'FK4', cog: 3, diff: 2, concept: 'midline-palatal-lucency', sec: 'rad-lesions' },
 
-  { ...PILOT, id: 'b-rad-0193', img: 'img-rad-0014', phase: 'dx',
+  { ...PILOT, checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-rad-0193', img: 'img-rad-0014', phase: 'dx',
     stem: "A new teenage patient brings this panoramic image. After reading it, what should the dentist look for on examination?",
     choices: [
       'Sparse hair and little sweating',
@@ -2169,7 +2169,7 @@ const items = [
     cue: 'Too many teeth waiting under baby teeth: check the collarbones.',
     refs: ['RXI-10', 'RXD-24', 'RXD-25', 'GEN-8', 'OCY-17'], cc: 'CC8', fk: 'FK4', cog: 3, diff: 3, concept: 'syndrome-extra-teeth', sec: 'rad-lesions' },
 
-  { ...PILOT, id: 'b-rad-0194', img: 'img-rad-0015', phase: 'plan',
+  { ...PILOT, checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-rad-0194', img: 'img-rad-0015', phase: 'plan',
     stem: "A dentist is planning oral surgery from this panoramic image. Look over both jaws. Which medical referral, if any, does the image call for?",
     choices: [
       'Endocrinology, to check for overactive parathyroid glands',

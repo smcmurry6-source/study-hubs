@@ -2192,7 +2192,7 @@ const items = [
    checked: SECOND2
  },
   // ---------- c-endo-0009: QB-07 pilot, case A (a child points to the tooth next door) ----------
-  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0201', case: 'c-endo-0009', phase: 'dx',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-endo-0201', case: 'c-endo-0009', phase: 'dx',
     stem: 'Asked what sets it off, she says biting into an apple. The box lists every test done so far. What should the dentist do next?',
     choices: [
       'Tap tooth 9 first, then the teeth beside it',
@@ -2209,7 +2209,7 @@ const items = [
     cue: 'Match the test to what sets the pain off, and start on a sound tooth.',
     refs: ['EN-23', 'EN-9', 'EN-22'], cc: 'CC2', cc2: ['CC10'], fk: 'FK1', cog: 2, diff: 2, concept: 'reproduce-chief-complaint', sec: 'endo-tests' },
 
-  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0202', case: 'c-endo-0009', phase: 'plan',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-endo-0202', case: 'c-endo-0009', phase: 'plan',
     stem: 'Look at how far the dark area on the image spreads. What should the dentist conclude about teeth 8 and 9?',
     choices: [
       "Of the two, it reaches only tooth 9: leave that pulp alone and retest it later.",
@@ -2243,7 +2243,7 @@ const items = [
     cue: 'No cavity and no response: look inside the crown for another way in.',
     refs: ['EN-121', 'EN-122', 'EN-81', 'EN-82', 'EN-26'], cc: 'CC4', fk: 'FK7', cog: 3, diff: 3, concept: 'infolded-tooth-necrosis', sec: 'endo-pulpal-dx' },
 
-  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0204', case: 'c-endo-0009', phase: 'plan',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-endo-0204', case: 'c-endo-0009', phase: 'plan',
     stem: 'The dentist does root canals in front teeth and has made her comfortable for today. Look at the whole root of tooth 10. What is the best plan, and why?',
     choices: [
       'Treat it here: the canal is single and the root end is closed.',
@@ -3788,7 +3788,7 @@ const cases = [
       findings: ['BP 102/64, pulse 82, temperature 98.4 F', 'She points to tooth 9',
         'Adult teeth 8, 9 and 10: no cavities, fillings or cracks; probing depths 2-3 mm', 'The gum above the upper left front teeth is sore to touch; no swelling',
         'Teeth 7, 8 and 9 respond normally to cold; tooth 10 gives no response, tested twice', 'Tooth 10 looks slightly darker than tooth 9'] },
-    stim: ['img-endo-0001'], items: ['b-endo-0201', 'b-endo-0202', 'b-endo-0203', 'b-endo-0204'], beats: {}, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } },
+    stim: ['img-endo-0001'], items: ['b-endo-0201', 'b-endo-0202', 'b-endo-0203', 'b-endo-0204'], beats: {}, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 ];
 
 module.exports = { items, cases };

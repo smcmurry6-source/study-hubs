@@ -269,7 +269,7 @@ const items = [
     concept: 'furcation-classification', sec: 'perio-exam' },
 
   // ---------- c-perio-0006: peri-implantitis, radiograph selection, tooth prognosis ----------
-  { ...BASE, id: 'b-perio-0120', case: 'c-perio-0006', phase: 'dx', checked: R4,
+  { ...BASE, id: 'b-perio-0120', case: 'c-perio-0006', phase: 'dx', checked: { on: '2026-12-31', by: 'verify', round: 3 },
     stem: 'On the radiograph, compare the bone on both sides of each implant with where it was at delivery. Which diagnoses fit?',
     choices: ['Site 22: peri-implant mucositis. Site 24: peri-implantitis.',
       'Peri-implantitis at both sites.',
@@ -285,7 +285,7 @@ const items = [
     refs: ['PI-1', 'PI-2', 'PI-3'], cc: 'CC22', cc2: ['CC36'], fk: 'FK5', cog: 3, diff: 2,
     concept: 'peri-implant-diagnosis-patterns', sec: 'perio-peri-implant', hy: HY.implantDx },
 
-  { ...BASE, id: 'b-perio-0121', case: 'c-perio-0006', phase: 'plan', fmt: 'not', checked: R4,
+  { ...BASE, id: 'b-perio-0121', case: 'c-perio-0006', phase: 'plan', fmt: 'not', checked: { on: '2026-12-31', by: 'verify', round: 3 },
     stem: 'Which approach to her periodontal radiographs is NOT consistent with the ADA/FDA radiograph selection guide?',
     choices: ['Skipping new periodontal images at a visit when the exam gives no reason for them',
       'Selected periapical images of tooth 3 and other sites with findings',
@@ -2390,7 +2390,7 @@ const cases = [
         'Tooth 25: probing depth 3 mm, CAL 9 mm, mobility',
         'Tooth 3: probing depth 5 mm, CAL 6 mm, Class II furcation involvement on the buccal',
         'Other teeth: probing depths 2-4 mm; bleeding on probing at 8% of sites'] },
-    stim: ['img-perio-0002'], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: QB05D },
+    stim: ['img-perio-0002'], items: ['b-perio-0120', 'b-perio-0121', 'b-perio-0122'], beats: {}, added: ADDED, checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 
   { id: 'c-perio-0007', units: ['perio'],
     box: { patient: 'Male, 55 years old', cc: '"I\'m here for my regular gum maintenance visit." (scheduled visit)',
