@@ -243,11 +243,13 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-10-07](reports/QB-10.md#qb-10-07). Thirteen added, none of them FK6. Now 129/129 standalones. Done.
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
-- [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
+- [x] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
   - [x] 2026-12-31 · [QB-21-01](reports/QB-21.md#qb-21-01), anatomy. Sixteen added. Now 97/112 standalones.
   - [x] 2026-12-31 · [QB-21-02](reports/QB-21.md#qb-21-02), anatomy. Fifteen added. Now 112/112 standalones. Anatomy is done.
-    QB-21-03 is physiology (+18), from `b-physio-0152`, [from here](reports/QB-21.md#for-the-next-session-qb-21-03).
+  - [x] 2026-12-31 · [QB-21-03](reports/QB-21.md#qb-21-03), physiology. Sixteen added, two drafts dropped. Now 54/56 standalones:
+    rows `t-physio-043` and `046` stay empty after their drafts failed the last read.
+    **QB-21 is done. Next in this chain: QB-22**, [from here](reports/QB-21.md#for-the-next-session-qb-22).
 - [ ] **QB-22 · Research (+8).** Health informatics (10.4), searching (10.3) and misleading charts. Other research decisions (FK10) are written in clinical units,
   where the evidence is about a treatment. Verify all calculations.
 

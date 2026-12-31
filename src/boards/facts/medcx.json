@@ -2479,7 +2479,8 @@
    ],
    "units": [
     "medcx",
-    "pharm"
+    "pharm",
+    "physio"
    ],
    "topic": "asthma-copd",
    "exam": [
@@ -3269,7 +3270,8 @@
     "SYN-11"
    ],
    "units": [
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "syncope",
    "exam": [

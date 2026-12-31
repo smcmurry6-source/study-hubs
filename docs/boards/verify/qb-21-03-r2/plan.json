@@ -1,0 +1,27 @@
+{
+  "kind": "unit",
+  "unit": "physio",
+  "itemsFile": "src/boards/units/physio/items.js",
+  "highRisk": [
+    "b-physio-0155",
+    "b-physio-0156",
+    "b-physio-0157",
+    "b-physio-0158",
+    "b-physio-0159"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 15,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 16,
+  "prepared": "2026-12-31"
+}

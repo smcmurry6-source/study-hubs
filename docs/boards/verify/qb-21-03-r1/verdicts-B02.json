@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem states that gum triples A's flow and leaves B's unchanged, so A, C and D contradict the stem outright (A 'help both equally', C 'gum suits B', D 'neither gains'). B is reachable by reading alone, with no knowledge of the salivary reflex or of the need for working gland tissue. B is also the longest option and the only two-part plan.",
+    "suggestion": "Remove the gum result for at least one patient so it must be predicted, e.g. Patient A takes a drying medicine and Patient B had high-dose radiation to all major glands: 'Who is more likely to gain flow from sugar-free gum, and why?' Use four parallel options that pair a patient with a reason."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Gum suits A; B needs saliva substitutes and close caries care' can read as if A needs no close caries care, although A also has very low resting flow.",
+    "suggestion": "Add to the explanation that both need caries prevention; or reword B as 'Gum suits A; B needs saliva substitutes' and keep caries care for both in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives only low active vitamin D as the reason the parathyroids stay switched on; phosphate retention, a main driver of secondary hyperparathyroidism, is left out.",
+    "suggestion": "Add 'and they hold on to phosphate' to the first sentence, with a supporting fact record."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is implausible on its face (failing kidneys making extra vitamin D), so it draws few students.",
+    "suggestion": "Consider a more tempting option, e.g. 'Dialysis is washing calcium straight out of his jaws'."
+   }
+  ]
+ }
+]

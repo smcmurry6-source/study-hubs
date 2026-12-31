@@ -15082,5 +15082,218 @@
     "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20592403%20AND%20SRC:MED&resultType=core&format=json",
     "kind": "html",
     "date": "2010-07"
+  },
+  "physio-hvs-hypocalcemia-2011": {
+    "title": "Hypocalcemia and hypokalemia due to hyperventilation syndrome in spinal anesthesia: a case report",
+    "org": "Korean Journal of Anesthesiology",
+    "citation": "Moon HS et al. Korean J Anesthesiol. 2011;61(6):519-523. doi:10.4097/kjae.2011.61.6.519",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3249577/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3249577",
+    "kind": "xml",
+    "date": "2011-12"
+  },
+  "physio-pulseox-periop-2026": {
+    "title": "Pulse Oximetry: A Perioperative Perspective",
+    "org": "Diagnostics",
+    "citation": "Moon K et al. Diagnostics. 2026;16(12):1812. doi:10.3390/diagnostics16121812",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298035/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13298035",
+    "kind": "xml",
+    "date": "2026-06"
+  },
+  "physio-pulseox-peds-2024": {
+    "title": "Pulse oximetry in pediatric care: Balancing advantages and limitations",
+    "org": "World Journal of Clinical Pediatrics",
+    "citation": "Al-Beltagi M et al. World J Clin Pediatr. 2024;13(3):96950. doi:10.5409/wjcp.v13.i3.96950",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11438930/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11438930",
+    "kind": "xml",
+    "date": "2024-09"
+  },
+  "physio-hyperglycemic-crises-2024": {
+    "title": "Hyperglycaemic crises in adults with diabetes: a consensus report",
+    "org": "ADA, EASD and partner societies (Diabetologia)",
+    "citation": "Umpierrez GE et al. Diabetologia. 2024;67(8):1455-1479. doi:10.1007/s00125-024-06183-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11343900",
+    "kind": "xml",
+    "date": "2024-08"
+  },
+  "physio-bulimia-complications-2015": {
+    "title": "Bulimia nervosa: medical complications",
+    "org": "Journal of Eating Disorders",
+    "citation": "Mehler PS, Rylander M. J Eat Disord. 2015;3:12. doi:10.1186/s40337-015-0044-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4392812/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4392812",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "physio-cdc-co-clinical": {
+    "title": "Clinical Guidance for Carbon Monoxide Poisoning",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
+    "kind": "html",
+    "date": "2026-08-21",
+    "citation": "CDC. Clinical Guidance for Carbon Monoxide Poisoning."
+  },
+  "physio-cpsc-co": {
+    "title": "Carbon Monoxide Information Center",
+    "org": "US Consumer Product Safety Commission",
+    "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center",
+    "kind": "html",
+    "date": "2026-12-31",
+    "citation": "US Consumer Product Safety Commission. Carbon Monoxide Information Center."
+  },
+  "physio-cdc-dka": {
+    "title": "About Diabetic Ketoacidosis",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html",
+    "kind": "html",
+    "date": "2024-05-15",
+    "citation": "CDC. About Diabetic Ketoacidosis."
+  },
+  "physio-cdc-scuba": {
+    "title": "Scuba Diving: Decompression Illness (CDC Yellow Book)",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/scuba-diving-decompression-illness-and-other-dive-related-injuries.html",
+    "kind": "html",
+    "date": "2025"
+  },
+  "physio-cdc-altitude": {
+    "title": "High-Altitude Travel and Altitude Illness (CDC Yellow Book)",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+    "kind": "html",
+    "date": "2025"
+  },
+  "physio-lyons-1997": {
+    "title": "The effect of environmental pressure changes during diving on the retentive strength of different luting agents for full cast crowns",
+    "org": "Journal of Prosthetic Dentistry",
+    "citation": "Lyons KM, Rodda JC, Hood JA. J Prosthet Dent. 1997;78(5):522-7",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9399198/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9399198&retmode=xml",
+    "kind": "xml",
+    "date": "1997"
+  },
+  "physio-lyons-1999": {
+    "title": "Barodontalgia: a review, and the influence of simulated diving on microleakage and on the retention of full cast crowns",
+    "org": "Military Medicine",
+    "citation": "Lyons KM, Rodda JC, Hood JA. Mil Med. 1999;164(3):221-7",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10091498/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10091498&retmode=xml",
+    "kind": "xml",
+    "date": "1999"
+  },
+  "physio-gas-cylinders-2013": {
+    "title": "Anaesthesia gas supply: gas cylinders",
+    "org": "Indian Journal of Anaesthesia",
+    "citation": "Srivastava U. Indian J Anaesth. 2013;57(5):500-6",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821267/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3821267",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "physio-openanesthesia-o2": {
+    "title": "Oxygen Supply",
+    "org": "OpenAnesthesia",
+    "url": "https://www.openanesthesia.org/keywords/oxygen-supply/",
+    "kind": "html"
+  },
+  "physio-lussi-2008": {
+    "title": "Erosion--diagnosis and risk factors",
+    "org": "Clinical Oral Investigations",
+    "citation": "Lussi A, Jaeggi T. Clin Oral Investig. 2008;12 Suppl 1:S5-13",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2238777/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2238777",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "physio-lussi-2011": {
+    "title": "Dental erosion--an overview with emphasis on chemical and histopathological aspects",
+    "org": "Caries Research",
+    "citation": "Lussi A, Schlueter N, Rakhmatullina E, Ganss C. Caries Res. 2011;45 Suppl 1:2-12. doi:10.1159/000325915",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21625128/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21625128&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "physio-nanohap-stephan-2024": {
+    "title": "Clinical Evaluation of the Effect of Nanohydroxyapatite Lozenge on the pH of Dental Plaque",
+    "org": "Clinical, Cosmetic and Investigational Dentistry",
+    "citation": "Mankar S, Amaechi BT, Kanthaiah K, Iftikhar N. Clin Cosmet Investig Dent. 2024;16:285-293",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11380479/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11380479",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "physio-ecc-biofilm-2021": {
+    "title": "The role of mechanical control of biofilm in the salivary pH after sucrose exposure in children with early childhood caries",
+    "org": "Scientific Reports",
+    "citation": "Lima-Holanda AT, et al. Sci Rep. 2021;11:7496",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8021547/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8021547",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "physio-fluoride-2026": {
+    "title": "The Cariostatic Mechanisms of Fluoride: An Updated Review",
+    "org": "Dentistry Journal",
+    "citation": "Šutej I, Bašić K, Peroš K. Dent J (Basel). 2026;14(7)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13407426/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13407426",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "physio-ods-riboflavin": {
+    "title": "Riboflavin: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+    "kind": "html"
+  },
+  "physio-ods-niacin": {
+    "title": "Niacin: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+    "kind": "html"
+  },
+  "physio-ods-b12": {
+    "title": "Vitamin B12: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+    "kind": "html"
+  },
+  "physio-shpt-oral-2015": {
+    "title": "Oral manifestations of secondary hyperparathyroidism: A case report",
+    "org": "Contemporary Clinical Dentistry",
+    "citation": "Kakade SP, Gogri AA, Umarji HR, Kadam SG. Contemp Clin Dent. 2015;6(4):552-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4678558/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4678558",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "physio-altitude-grimminger": {
+    "title": "Thin Air Resulting in High Pressure: Mountain Sickness and Hypoxia-Induced Pulmonary Hypertension",
+    "org": "Peer-reviewed review (PMC)",
+    "citation": "Grimminger J, Richter M, Tello K, Sommer N, et al. Can Respir J. 2017;2017:8381653",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385916/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5385916",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "physio-rt-salivary-2020": {
+    "title": "Radiation-Induced Salivary Gland Dysfunction: Mechanisms, Therapeutics and Future Directions",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7767137/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7767137",
+    "kind": "xml",
+    "date": "2020-12"
+  },
+  "physio-rt-xerostomia-2015": {
+    "title": "Xerostomia induced by radiotherapy: an overview of the physiopathology, clinical evidence, and management of the oral damage",
+    "org": "Therapeutics and Clinical Risk Management",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4325830/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4325830",
+    "kind": "xml",
+    "date": "2015-02"
   }
 }
