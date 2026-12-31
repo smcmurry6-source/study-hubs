@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · General pathology, fifth batch (QB-10-05)
+
+Thirteen new general pathology questions, 2,041 in all: a numb chin in a sickle cell crisis, shocks down the back in rheumatoid arthritis, a jaw that tires, a DNA result her brother needs to know, what "CLIA-waived" asks of an office, hemophilia factor that stopped working, and football after mono.
+No key was wrong and none was dropped. The audit found four that could be guessed, and all were rewritten. The last read passed nine of ten and found one wrong line in an explanation, now fixed. 5 helpers. Next in this chain is QB-10-06. [Report](bank/reports/QB-10.md#qb-10-05).
+
 ### 2026-12-31 · General pathology, fourth batch (QB-10-04)
 
 Thirteen new general pathology questions, 2,028 in all: a brother who couldn't move after surgery, methylene blue and G6PD deficiency, a nickel rash that a prick test misses, a gene report on clopidogrel, a low-positive lupus test, and yellow skin from carrot juice.
