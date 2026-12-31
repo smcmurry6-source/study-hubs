@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Professionalism, third batch (QB-13-03)
+
+Ten new standalones cover downtime recovery, communication, hand symptoms, limits of training, self-assessment, near misses, workspace design, marketing, emergency plans and remote care. Nine count toward Practice and Profession. The [report](bank/reports/QB-13.md) records the review and the next 26 standalones.
+
 ### 2026-12-31 · Endodontics, seventh batch (QB-15-07)
 
 Thirteen new endodontics questions, 2,117 in all: hypochlorite pushed past a root tip, a lesion that keeps growing, teeth that ache as the plane lands, a post in the way, an incisor driven 8 mm into its socket, a gum boil between two suspects, a crack the scan can't show, what to teach coaches, and a 14% drop in odds.
