@@ -10,4 +10,5 @@ module.exports = {
   calculus: { voice: 'calculus', sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
   redcomplex: { voice: 'gingi', sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
   redtan: TANNY,
+  gumboil: { voice: 'gingi', heard: ['splat', 'grow', 'grow'], sheet: 'gumboil', small: 'boilling', k: .92, w: 1.08, hides: 1, map: swap(24, 27, 21), goo: colors(['#ffe39a', '#f2b45c', '#fff6cf', '#d86a72']), glow: [1.4, 1, .8], face: [-6, 54, 88], reach: 72, plates: [1.05, .85], moves: { throb: 'bite', squirt: 'spit', gush: 'gush' } },
 };

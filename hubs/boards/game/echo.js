@@ -85,6 +85,7 @@ const sound = async (F, n, big, c, y0 = 46) => { for (let j = 0; j < n; j++) { c
 const zap = (x0, y0, x1, y1, n = 9) => { let px = x0, py = y0; for (let i = 1; i <= n; i++) { const k = i / n, x = lerp(x0, x1, k) + (i < n ? rand(-6, 6) : 0), y = lerp(y0, y1, k) + (i < n ? rand(-9, 9) : 0); for (let j = 0; j < 4; j++) bit({ k: 0, x: lerp(px, x, j / 4), y: lerp(py, y, j / 4), s: 1.6, s1: .4, life: .3, c: SPARK[j % 3], z: 95, g: 0, add: true }); px = x; py = y; } burst(x1, y1, 7, { k: 2, c: SPARK, v: 140, g: 60, s: 4, s1: .5, life: .3, add: true, floor: null, z: 95 }); };
 const chip = (F, y0, up, ms) => tween(ms, k => { bit({ k: 1, x: lerp(F.x - 22 * F.w, T.x + 8, k), y: lerp(y0, 34, k) + Math.sin(k * PI) * up, s: 3.4, s1: 2, life: .16, c: pick(BONE), z: 94 }); }, 'lin');
 return {
+async howl(F, hits, land) { pose(F, 'howl', 0); for (let j = 0; j < 10; j++) { const a = rand(0, PI * 2); bit({ k: 5, x: F.x - 10 + Math.cos(a) * 62, y: 60 + Math.sin(a) * 40, vx: -Math.cos(a) * 150, vy: -Math.sin(a) * 100, s: 4, s1: 1, life: .38, c: F.L.goo[2], a: .5, z: 92 }); await wait(24); } for (let i = 0; i < hits.length; i++) { F.f = 1 + i % 2; F.sx = 1.05; sfx('flapped', F.x); for (let j = 0; j < 12; j++) bit({ k: j % 3 ? 5 : 0, x: F.x - 30, y: 56 + rand(-20, 20), vx: -(F.x - T.home) / .34 * rand(.8, 1.3), vy: rand(-18, 18), dr: .5, s: j % 3 ? 4 : 1.6, s1: j % 3 ? 11 : .6, life: rand(.36, .6), c: F.L.goo[j % 3 ? 2 : 0], a: j % 3 ? .5 : 1, z: 92 }); await wait(210); T.sx = .92; T.sy = 1.06; shake(2.6); land(hits[i], i); await wait(120); } },
 async pinging(F, hits, land) { for (let i = 0; i < hits.length; i++) { await frames(F, 'wind', [0, 1], 110); pose(F, 'call', 0); sfx('pinged', F.x); await wait(60); F.f = 1; await sound(F, 3, true, FILM); T.sx = .88; T.sy = 1.08; land(hits[i], i); F.f = 2; await wait(170); } },
 async ringing(F, hits, land) { await frames(F, 'wind', [0, 1], 100); for (let i = 0; i < hits.length; i++) { pose(F, 'call', 1); sfx('pinged', F.x); await sound(F, 3, false, FILM.slice(1), 56 - i * 8); land(hits[i], i); F.f = 2; await wait(70); } ring(T.x - 30, 40, FILM[3], 60, .7); await wait(160); },
 async booming(F, hits, land) { await frames(F, 'wind', [0, 1, 1], 140); pose(F, 'boom', 0); sfx('slam', F.x); shake(5); w.flash = .22; w.flashC = [.7, .92, 1]; for (let j = 0; j < 3; j++) { ring(F.x, 48 * F.k, FILM[1 + j], 60 + j * 46, .6); if (j === 1) F.f = 1; await wait(80); } await wait(200); for (let j = 0; j < 4; j++) { ring(T.x - 70 + j * 18, 44, FILM[j % 4], 90 - j * 18, .4); await wait(46); } shake(8); sfx('slam', T.x); T.sx = 1.2; T.sy = .84; hits.forEach((h, i) => land(h, i, true)); F.f = 2; await wait(280); },
@@ -193,7 +194,7 @@ const n = ease(4.6, 8.8, t); return { who: 0, cam: [lerp(6, -4, ease(0, 5, t)), 
 };
 });
 def("regions/echo.json", function(module, require){
-module.exports = {"w":1536,"h":2022,"s":{"xground":{"f":[[722,302,760,162,380,38]],"z":[-200,120]},
+module.exports = {"w":1536,"h":2498,"s":{"xground":{"f":[[722,302,760,162,380,38]],"z":[-200,120]},
 "xvillage":{"f":[[0,302,720,190,360,170]],"z":[-200,120]},
 "xfar":{"f":[[242,0,640,220,320,200]],"z":[-260,80]},
 "xceil":{"f":[[190,1132,700,108,350,44]],"z":[-200,120]},
@@ -220,7 +221,9 @@ module.exports = {"w":1536,"h":2022,"s":{"xground":{"f":[[722,302,760,162,380,38
 "xgarland":{"f":[[1224,1924,186,38,93,2],[290,1982,186,37,93,2],[478,1982,186,37,93,2],[0,1982,186,38,93,2]],"z":[-100,100]},
 "quill":{"f":[[348,1542,68,86,34,46],[1438,1448,68,87,34,47],[418,1542,68,86,34,46],[0,1542,68,87,34,47],[70,1542,68,87,34,47],[488,1542,68,86,34,46],[140,1542,68,87,34,47],[210,1542,68,87,34,47],[558,1542,68,86,34,46]],"z":[-100,100]},
 "xmappic":{"f":[[0,0,240,300,120,50]],"z":[-100,100]},
-"q_ech":{"f":[[852,1350,134,92,66,83],[988,1350,134,92,66,83],[1124,1350,134,92,66,83],[1260,1350,134,92,66,83]],"z":[-100,100]}}}
+"q_ech":{"f":[[852,1350,134,92,66,83],[988,1350,134,92,66,83],[1124,1350,134,92,66,83],[1260,1350,134,92,66,83]],"z":[-100,100]},
+"drysocket":{"f":[[570,2146,139,116,79,104],[286,2266,141,113,80,101],[144,2266,140,114,79,102],[288,2146,138,117,78,106],[796,2022,136,119,77,108],[712,2146,138,116,78,104],[428,2146,139,117,79,105],[430,2266,141,113,80,101],[1398,2022,137,118,77,107],[852,2146,139,116,79,104],[574,2266,141,113,80,101],[994,2146,139,116,79,104],[934,2022,136,119,77,108],[1136,2146,138,116,78,104],[1168,2266,148,111,82,99],[450,2384,151,109,80,97],[1318,2266,154,111,79,99],[158,2022,160,121,101,109],[1072,2022,166,119,107,107],[866,2266,155,112,94,100],[1276,2146,145,115,84,103],[1024,2266,142,112,80,100],[478,2022,152,120,91,108],[1240,2022,156,119,96,107],[632,2022,162,120,101,108],[146,2384,153,110,91,98],[718,2266,146,113,85,102],[0,2146,145,118,79,106],[302,2384,145,110,83,98],[0,2266,141,115,79,103],[320,2022,156,121,91,110],[0,2022,156,122,92,111],[148,2146,138,118,75,106],[0,2384,144,111,84,99],[604,2384,153,103,85,91],[760,2384,159,94,89,82]],"z":[-100,100],"a":{"gidle":[0,5],"gblink":[5,1],"numb":[6,3],"gidle1":[9,4],"gblink1":[13,1],"wind":[14,3],"bite":[17,4],"howl":[21,3],"slam":[24,3],"ghurt":[27,3],"roar":[30,2],"die":[32,4]}},
+"socketling":{"f":[[1046,2384,38,30,16,27],[922,2384,40,34,18,31],[964,2384,40,33,18,30],[1006,2384,38,31,16,28]],"z":[-100,100]}}}
 });
 def("regions/echo-scenes.js", function(module, require){
 'use strict';
@@ -252,6 +255,7 @@ half: { ...CRACK, sheet: 'crackh', small: 'crackling', k: .54, w: .46, face: [-8
 bats: { voice: 'bats', sheet: 'bats', small: 'batling', k: .86, w: .84, map: worn('bats'), goo: colors(['#a873a3', '#83508c', '#eccbd4', '#43205c']), glow: [1.1, .8, 1.3], face: [-6, 42, 78], reach: 58, plates: [.8, .75], moves: { flit: 'fluttering', swarm: 'sneezing', swoop: 'swooping' } },
 nerve: { voice: 'nerve', heard: ['spent', 'charged'], sheet: 'nerve', small: 'nerveling', k: 1.06, w: .8, hides: 1, map: swap(90, 110, 88), goo: colors(['#ffe883', '#f7cf5c', '#ffffff', '#94e2f8']), glow: [1.5, 1.3, .7], face: [2, 72, 66], reach: 62, plates: [.85, 1], moves: { coil: 'coiling', arc: 'arcing', surge: 'surging' } },
 wisdom: { voice: 'wisdom', sheet: 'wisdom', small: 'wisling', k: 1.12, w: 1.1, hides: 1, web: 1, map: swap(107, 24, 41), goo: colors(['#d2c0ae', '#b59e94', '#fbf5e6', '#e88e8f']), glow: [1.3, 1.1, .8], face: [-28, 58, 96], reach: 84, plates: [1, .95], chips: colors(['#d2c0ae', '#b59e94', '#fbf5e6']), moves: { yawn: 'yawning', roll: 'rollover', press: 'pressing', riddle: 'riddling' } },
+drysocket: { voice: 'wisdom', heard: ['grow', 'heal'], sheet: 'drysocket', small: 'socketling', k: 1, w: 1.08, hides: 1, map: swap(57, 30, 20), goo: colors(['#efe3c4', '#c0a883', '#fffaf0', '#a0566a']), glow: [1.2, 1, .9], face: [-6, 56, 90], reach: 74, plates: [1.05, .85], moves: { draft: 'howl', splinter: 'bite', throb: 'slam' } },
 };
 });
 def("regions/echo.js", function(module, require){

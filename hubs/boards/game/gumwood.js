@@ -34,10 +34,23 @@ return { E: { get SPR() { return w.E.SPR; }, spr: back('spr', 4), fx: back('fx',
 fog: e => far ? { ...e, fog: [e.fog[0] - far, ...e.fog.slice(1)] } : e, shade(T, X, Y) { if (far && T) w.E.shadow(X(T.x), Y(-3) + 2, 16 - far, Math.max(8, 25 - T.y * .2)); } };
 };
 });
+def("world/flood.js", function(module, require){
+'use strict';
+const DEEP = [[.66, .33, .5], [.55, .25, .44], [.45, .19, .39], [.36, .145, .34], [.28, .11, .29], [.21, .08, .24]], FOAM = [.93, .72, .78], GLINT = [.95, .62, .74], RIM = [.98, .74, .82], GOLD = [1, .76, .4];
+module.exports = (w, { X, Y, shore = -30, top = -4, z = 0, lamps = [], still = false }) => {
+const E = w.E, t = still ? 0 : w.time, right = E.vw + 12, low = E.vh + 4, y0 = Math.round(Y(top)), rect = (a, b, y, h, c, k, n) => { if (b > a) E.fx(0, (a + b) / 2, y, z + n, (b - a) / 2, h / 2, 0, 0, c, k, false); };
+const edge = d => Math.round(X(shore) - Math.sqrt(d) * 5.4 + Math.sin(d * .32 + 1) * 1.6 + Math.sin(t * .8 + d * .2) * 1.2);
+for (let d = 0, y = y0; y < low; y += 2, d += 2) { const a = edge(d), c = DEEP[Math.min(5, Math.floor(Math.sqrt(d) / 1.9))]; rect(a, right, y, 2, c, 1, 0); rect(a - 2, a + 2, y, 2, FOAM, .85, 2); if (d % 4 === 0) rect(a + 2, a + 5, y, 2, GLINT, .6, 1); }
+rect(edge(0), right, y0 - 1, 1, RIM, 1, 1);
+for (let r = 0; r < 9; r++) { const y = y0 + 4 + Math.round(r * r * .9 + r * 3.2), a = edge(y - y0), gap = 46 + r * 11, long = 7 + r * 2.4, go = Math.round((t * (3 + r * .9) * (r % 2 ? 1 : -1) + r * 37) % gap); if (y > low) break; for (let x = Math.round(X(0)) - 420 + go; x < right; x += gap) { const l = Math.round(long * (.7 + .3 * Math.sin(t * 1.1 + x * .05 + r))); if (x - l > a + 4) { rect(x - l, x + l, y, 1, GLINT, .55, 1); rect(x - l + 4, x + l - 3, y + 1, 1, RIM, .5, 1); } } }
+for (const [x, k] of lamps) for (let r = 0; r < 8; r++) { const y = y0 + 5 + r * 5, l = 9 - Math.abs(r - 3) * 1.4 + (still ? 0 : Math.round(Math.sin(t * 2.3 + r * 1.9) * 2)), s = still ? 0 : Math.round(Math.sin(t * 1.4 + r * 1.3) * 2); if (y < low) rect(Math.round(X(x)) - l + s, Math.round(X(x)) + l + s, y, 1.5, GOLD, .5 * k * (1 - r * .09), 1); }
+};
+module.exports.ring = (w, x, y, wide, z, still) => { const E = w.E, t = still ? 0 : w.time; for (let i = 0; i < 2; i++) { const k = still ? .5 * i + .2 : (t * .42 + i * .5) % 1, a = Math.round(wide + k * 13); for (const s of [-1, 1]) { E.fx(0, Math.round(x) + s * a, Math.round(y) + i, z, 5, .5, 0, 0, FOAM, .7 * (1 - k), false); E.fx(0, Math.round(x) + s * (a - 7), Math.round(y - 2) + i, z, 4, .5, 0, 0, FOAM, .5 * (1 - k), false); } } E.fx(0, Math.round(x), Math.round(y) + 1, z, wide, 1, 0, 0, FOAM, .8, false); };
+});
 def("world/gumwood.js", function(module, require){
 'use strict';
 const { PI, TAU, clamp, lerp, rand, pick, hex, C, across } = require("world/kit.js");
-const { HEALED } = require("world/looks.js"), { candy } = require("world/candy.js"), afloat = require("world/afloat.js"), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
+const { HEALED } = require("world/looks.js"), { candy } = require("world/candy.js"), afloat = require("world/afloat.js"), flood = require("world/flood.js"), SORE = [1.6, .3, .35], COLORS = ['#f7abad', '#ffecd2', '#ffd977', '#d2c5e8', '#ff9c86'].map(hex);
 module.exports = function gumwood(w) {
 const FLOWERS = Array.from({ length: 96 }, (_, i) => ({ x: -290 + (i * 37 % 96) * 6 + rand(-5, 5), y: i % 3 ? rand(9, 26) : rand(-9, -2), z: i % 3 ? -8 : 66, s: rand(3.4, 5.6), c: pick(COLORS), d: rand(0, .55), r: rand(0, 6) }));
 const SPOTS = [[-26, -5], [22, -9], [66, -6], [104, -10], [140, -5]], LINES = [[-118, 128, 2], [70, 136, 2], [236, 126, 3], [-268, 122, 3]];
@@ -45,12 +58,12 @@ const FOLK = [[-150, 1, 0], [96, -1, 1], [196, -1, 0], [-10, 1, 1]].map(([x, dir
 let level = 0, grown = 0, sore = 0, open = 0, lean = 0, wrap = false, tim = null; const water = afloat(w, 78);
 const twist = candy(w);
 const rise = x => 3 * Math.sin(x * .021 + 1) + 1.6 * Math.sin(x * .06 - 1.6);
-const ride = x => w.calm ? 0 : Math.sin(w.time * 1.35) * 1.4 - (x - 60) * Math.sin(lean + Math.sin(w.time * .9) * .006);
-function draw({ X, Y, dt, heal, fl }) {
+const ride = x => (w.calm ? 0 : Math.round(Math.sin(w.time * 1.35) * 1.6)) - (x - 60) * Math.sin(lean);
+function draw({ X, Y, dt, heal, fl, wet }) {
 water.set(w.raft); const E = water.E, V = w.V, well = Math.max(heal, level * .24);
 const layer = across(E, V, (n, at, x, y, z, o) => { if (level >= at) return E.spr(n, 0, x, y, z, { ...o, map: HEALED }); E.spr(n, 0, x, y, z, o); if (heal > .02) E.spr(n, 0, x, y, z, { ...o, map: HEALED, show: clamp(heal * 1.5 - at * .15, 0, 1) }); });
 { const r = E.SPR.far.f[0], yy = Math.round(Y(34, .5)); layer('far', 3, X(0, .35), yy, -560); if (yy - r[5] > 0) E.spr('far', 0, X(0, .35), yy - r[5] * 2 + 1, -561, { sy: -1, map: level > 2 ? HEALED : null }); }
-layer('village', 2, X(0, .8), Y(0, .95), 0); layer('ground', 1, X(0), Y(0), 0); layer('ceil', 3, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); layer('fore', 1, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
+layer('village', 2, X(0, .8), Y(0, .95), 0); layer('ground', 1, X(0), Y(0), 0); layer('ceil', 3, X(0, .62), Y(Math.max(176, V.top - 34), .8), -90); if (!wet && !w.raft) layer('fore', 1, X(0, 1.35), Y(-74, 1.3), 330, { bias: -.16 });
 LINES.forEach(([x, y, at], i) => { if (level < at) return; E.spr('garland', w.calm ? 0 : (w.time * 2.2 + i | 0) % 4, X(x, .86), Y(y, .9), -22); E.light(X(x, .86), Y(y - 20, .9), 30, 120, .34 * fl(i + 20), C.warm, .1); });
 for (const p of FOLK.slice(0, SEEN[level])) {
 if (!w.calm) { if (p.wait > 0) p.wait -= dt; else { p.x += p.dir * dt * 9; p.f += dt * 6; if (Math.random() < dt * .12) p.wait = rand(1.5, 5); if (p.x > 270) p.dir = -1; if (p.x < -270) p.dir = 1; } }
@@ -64,7 +77,7 @@ else for (let j = 0; j < 4; j++) { const k = clamp(open * 1.6 - j * .15, 0, 1); 
 const kept = Math.min(FLOWERS.length, level * 22 + grown * 4);
 FLOWERS.forEach((f, i) => { const k = i < kept ? 1 : clamp((heal - f.d) * 3, 0, 1); if (k > 0) E.fx(9, X(f.x), Y(f.y - 4), f.z, f.s * k, f.s * k, 0, f.r + (w.calm ? 0 : Math.sin(w.time + f.r) * .1), f.c, 1, false); });
 if (wrap) { twist(X(57), Y(30), 8 - water.far(), 1.15, .35 + (w.calm ? 0 : Math.sin(w.time * 1.7) * .16)); const k = Math.max(0, Math.sin(w.time * .9)) ** 18; if (k > .05) E.fx(2, X(61), Y(33), 10, 5 * k, 5 * k, 0, 0, [1, .95, .8], k, true); }
-if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; w.E.spr('pool', f, X(R.x + 6), Y(-14), 0); w.E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, { rot: lean + (w.calm ? 0 : Math.sin(w.time * .9) * .006), free: true }); for (const e of [w.E, E]) e.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, e === E ? 0 : .13); water.shade(tim, X, Y); }
+if (w.raft) { const R = w.raft, f = w.calm ? 0 : (w.time * 3 | 0) % 4, x = R.x + R.dx; flood(w, { X, Y, still: w.calm, lamps: [[x + 50, 1]] }); flood.ring(w, X(x), Y(-15), 66, 4, w.calm); w.E.spr('raft', f, X(x), Y(-13 + ride(60)), 2, lean ? { rot: lean, free: true } : {}); for (const e of [w.E, E]) e.light(X(x + 50), Y(72), 60, 130, .5 * fl(31), C.warm, e === E ? 0 : .13); water.shade(tim, X, Y); }
 return well;
 }
 const tilt = a => { lean = a; };
@@ -72,6 +85,7 @@ function ways({ T, on, pose, setA, frames, near, back, rest, setPlates, sparkle,
 tim = T;
 const { wait, tween, bit, burst, ring, puffs, shake, slash, sfx } = w;
 return {
+async gush(F, hits, land) { pose(F, 'puff', 0); for (let j = 0; j < 7; j++) { if (j === 3) F.f = 1; F.sx = 1 + j * .025; F.sy = 1 + j * .012; shake(j * .5); await wait(62); } for (let i = 0; i < hits.length; i++) { pose(F, 'spit', 0); F.sx = 1.14; F.sy = .86; sfx('splash', F.x); shake(6); for (let j = 0; j < 46; j++) bit({ k: 7, x: F.x - 30, y: 62 + rand(-10, 10), vx: -(F.x - T.home) / .4 * rand(.6, 1.15), vy: rand(10, 90), g: 230, dr: .3, s: rand(3.4, 8.5), s1: 2.4, life: rand(.45, .75), c: pick(F.L.goo), z: 92 }); await wait(330); sfx('splat', T.x); burst(T.x + 6, 30, 18, { k: 7, c: F.L.goo, v: 120, up: 60, s: 3, life: .8, z: 94 }); ring(T.x + 6, 30, F.L.goo[0], 48, .3); shake(7); land(hits[i], i, true); F.f = 1; await wait(280); } },
 async link(F, hits, land, m, tartar, n) {
 pose(F, 'link', 0); await wait(120); F.f = 1; await wait(130); F.f = 2; const all = on(), y = g => 36 * g.k - g.d; sfx('link', F.x); sparkle(F.x, y(F));
 for (const g of all) if (g !== F) { for (let i = 0; i <= 10; i++) bit({ k: 0, x: lerp(F.x, g.x, i / 10), y: lerp(y(F), y(g), i / 10) + Math.sin(i / 10 * PI) * 12, s: 1.8, life: .3 + i * .05, c: C.gold, z: 95, add: true }); sparkle(g.x, y(g)); g.sx = 1.08; g.sy = .94; }
@@ -139,6 +153,7 @@ fuso: { voice: 'fuso', sheet: 'fuso', small: 'fusling', k: .8, w: .66, map: worn
 calculus: { voice: 'calculus', sheet: 'calculus', small: 'pebble', k: 1.05, w: 1.08, map: [[20, 73]], rage: [[20, 74]], numb: [[20, 62]], goo: C.rock, glow: [1.2, 1.1, .7], face: [-24, 62, 74], reach: 78, plates: [1.05, .9], moves: { slab: 'slam', grind: 'grind', fall: 'rocks' } },
 redcomplex: { voice: 'gingi', sheet: 'king', small: 'kinglet', k: 1, w: 1, map: swap(68, 69, 70), goo: C.hot, glow: [1.4, .7, .6], face: [-3, 58, 92], reach: 66, moves: { bite: 'bite', harden: 'harden', chomp: 'chomp', raft: 'rock' } },
 redtan: TANNY,
+gumboil: { voice: 'gingi', heard: ['splat', 'grow', 'grow'], sheet: 'gumboil', small: 'boilling', k: .92, w: 1.08, hides: 1, map: swap(24, 27, 21), goo: colors(['#ffe39a', '#f2b45c', '#fff6cf', '#d86a72']), glow: [1.4, 1, .8], face: [-6, 54, 88], reach: 72, plates: [1.05, .85], moves: { throb: 'bite', squirt: 'spit', gush: 'gush' } },
 };
 });
 def("regions/gumwood.js", function(module, require){

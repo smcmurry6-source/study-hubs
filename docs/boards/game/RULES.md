@@ -52,7 +52,7 @@ There's always a tough germ on it, once those have been met, and the last quiet 
 | **Boss** | Each region's own | 5 to 6 |
 
 A night is always 2 or 3 fights, 2 or 3 quiet stops, then the boss: about 16 questions, and 14 to 18 in about 62% of cleared boss nights at 70% right (it was the same with forks). The boss has a little
-more health after a quick way down, and less after a long one. A region's first two nights end with its tough germ, grown to a boss's size. Timmy starts with 60 health and
+more health after a quick way down, and less after a long one. A region's first two nights each end with one of its two tough germs, grown to a boss's size. Timmy starts with 60 health and
 carries it from stop to stop.
 
 **The one money decision:** the peddler takes the money you earned *tonight*. Spend it on the run, or take it home. An instrument is $50, a
@@ -343,6 +343,8 @@ All of it is within the targets above. The last column is before the boss's priz
 | 85% | $476, $532, **$477** | $820, $916, **$848** | $1,054, $1,134, **$1,080** |
 
 Every mood is within about 2% of what it was, but for Tangled roots: $480 from $402, for a night three questions longer.
+
+**A second tough germ** (2026-12-30). Eight new ones, tuned until each is about as hard as the one it stands beside. 1,000 nights a cell: the story's bosses are cleared 50, 66, 80 and 91% of the time at 40, 55, 70 and 85% right (51, 67, 80 and 91 before), and Depth 6 13, 27, 52 and 75% (13, 29, 55 and 75).
 
 **Keep the six staff jobs and the level 3 benefits.** The historical `--staff` benchmark at 60% right, 6,000 seeds per condition, starts at 70.3% before and 69.9% after. All six add 10.9 → 11.1 percentage points, level 3 rooms add 17.0 → 16.6 and both together add 23.3 → 23.0. This benchmark gives Rosa her pick of two moods and estimates the Surgery suite's carryover. The actual game offers moods only on replays. The rooms are still slightly above the original 16-point aim. A complete practice is intentionally forgiving at the usual depth. The price and time to build it, plus optional Depths, make that a reasonable reward. Keep the tests and their existing tolerances.
 

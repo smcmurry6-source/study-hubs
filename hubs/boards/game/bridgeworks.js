@@ -77,6 +77,7 @@ const { wait, tween, bit, burst, ring, glow, puffs, shake, slash, sfx } = w, spa
 async function nibble(F, to, ms, n) { const a = F.x, d = F.d; await tween(ms, k => { F.x = lerp(a, to, k); F.d = lerp(d, Math.max(0, F.floor), k); F.y = Math.abs(Math.sin(k * PI * n)) * 7; }, 'lin'); F.y = 0; }
 const chips = (x, y, n) => burst(x, y, n, { k: 0, c: CHIPS, v: 130, up: 70, s: 2, spin: true, life: .8, z: 94 });
 return {
+async topple(F, hits, land) { for (let i = 0; i < hits.length; i++) { pose(F, 'topple', 0); for (let j = 0; j < 4; j++) { F.x = F.home + (j % 2 ? 4 : -4); sfx('step', F.x); shake(1 + j); await wait(95); } F.x = F.home; F.f = 1; await wait(170); F.ghost = 1; await tween(240, k => { near(F, k, F.home, T.home + F.L.reach - 6, 14); if (k > .55) F.f = 2; }, 'in'); F.y = 0; F.ghost = 0; F.f = 3; F.sx = 1.2; F.sy = .78; sfx('slam', T.x + 18); w.punch = Math.max(w.punch, .07); shake(12); chips(T.x + 22, 12, 14); puffs(T.x + 18, 2, 16, { w: 46 }); ring(T.x + 16, 8, C.white, 70, .35); land(hits[i], i, true); await wait(360); F.f = 1; await back(F, 420); } },
 async rattleoff(F, hits, land) { setA(F, 'rattle', 20); for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 5; j++) { if (j % 2 === 0) sfx('rattle', F.x); F.x = F.home + (j % 2 ? 3 : -3); ring(F.x, 44 * F.k, C.white, 22 + j * 18, .26); shake(1.6); await wait(52); } F.x = F.home; for (let j = 0; j < 3; j++) ring(lerp(F.x, T.x, (j + 1) / 3), 38, GOLD[1], 26, .25); T.sx = 1.12; T.sy = .9; sfx('knocked', T.x); burst(T.x + 14, 40, 6, { k: 0, c: [C.snow[2], C.gold], v: 110, up: 90, s: 2.2, spin: true, life: .8, z: 94 }); land(hits[i], i); await wait(130); } },
 async strip(F, hits, land) { await frames(F, 'wind', [0, 1], 90); setA(F, 'spin', 26); sfx('spin', F.x); for (let j = 0; j < 6; j++) { sparks(F.x - 6, 6, 4, PI * .8); F.y = j * 1.6; shake(1.2); await wait(48); } F.y = 0; pose(F, 'bite', 1); sfx('dart', F.x); for (let i = 0; i < hits.length; i++) { const at = { x: F.x - 16 }; await tween(190, k => { at.x = lerp(F.x - 16, T.x + 8, k); bit({ k: 0, x: at.x, y: 40 + Math.sin(k * PI) * 20, s: 2.6, life: .16, c: pick([C.snow[1], C.gold]), spin: true, z: 94 }); bit({ k: 2, x: at.x + 4, y: 40 + Math.sin(k * PI) * 20, s: 3, s1: .4, life: .3, c: pick(SPARKS), add: true, z: 93 }); }, 'lin'); sparks(T.x + 10, 40, 9, 0); shake(3); land(hits[i], i); await wait(140); } },
 async gape(F, hits, land) { await frames(F, 'gape', [0, 1, 2], 130); sfx('grow', F.x); shake(2); ring(F.x - 14, 44, C.white, 60, .4); for (let j = 0; j < 14; j++) { const a = rand(-.7, .7); bit({ k: 5, x: F.x - 30 - Math.cos(a) * 70, y: 44 + Math.sin(a) * 50, vx: Math.cos(a) * 150, vy: -Math.sin(a) * 110, s: 3, s1: 1, life: .42, c: C.snow[1], a: .6, z: 90 }); } for (let i = 0; i < hits.length; i++) { await wait(200); T.sx = 1.08; burst(T.x + 8, 34, 4, { k: 5, c: C.snow, v: 50, up: 20, s: 2, s1: 4, life: .5, z: 90 }); land(hits[i], i); } await wait(180); },
@@ -176,7 +177,7 @@ const n = last ? ease(.2, 3.2, t) : 0, near = last ? ease(3, 7.6, t) : 0; return
 };
 });
 def("regions/bridgeworks.json", function(module, require){
-module.exports = {"w":1536,"h":2220,"s":{"bground":{"f":[[0,302,760,176,380,52]],"z":[-200,120]},
+module.exports = {"w":1536,"h":2778,"s":{"bground":{"f":[[0,302,760,176,380,52]],"z":[-200,120]},
 "bvillage":{"f":[[242,0,720,190,360,170]],"z":[-200,120]},
 "bfar":{"f":[[162,792,640,148,320,128]],"z":[-260,80]},
 "bceil":{"f":[[0,1450,700,100,350,33]],"z":[-200,120]},
@@ -202,7 +203,9 @@ module.exports = {"w":1536,"h":2220,"s":{"bground":{"f":[[0,302,760,176,380,52]]
 "gus":{"f":[[0,1988,70,74,35,34],[72,1988,70,74,35,34],[144,1988,70,74,35,34],[216,1988,70,74,35,34],[288,1988,70,74,35,34],[360,1988,70,74,35,34],[432,1988,70,74,35,34],[504,1988,70,74,35,34],[576,1988,70,74,35,34]],"z":[-100,100]},
 "cablecar":{"f":[[804,2064,44,57,22,7],[850,2064,44,57,20,7],[896,2064,44,57,22,7],[942,2064,44,57,24,7]],"z":[-100,100]},
 "bmappic":{"f":[[0,0,240,300,120,50]],"z":[-100,100]},
-"q_bri":{"f":[[578,1344,132,102,64,99],[712,1344,132,102,64,99],[846,1344,132,102,64,99],[980,1344,132,102,64,99]],"z":[-100,100]}}}
+"q_bri":{"f":[[578,1344,132,102,64,99],[712,1344,132,102,64,99],[846,1344,132,102,64,99],[980,1344,132,102,64,99]],"z":[-100,100]},
+"highspot":{"f":[[1150,2520,136,123,78,115],[420,2652,139,120,80,112],[280,2652,137,121,79,113],[740,2520,135,125,78,117],[878,2520,134,125,77,118],[1288,2520,136,123,78,115],[0,2652,137,123,79,115],[562,2652,139,120,80,112],[1014,2520,134,125,77,118],[302,2380,136,135,78,127],[1184,2380,139,131,80,123],[440,2380,136,135,78,127],[166,2380,134,137,77,130],[578,2380,136,135,78,127],[774,2220,136,147,78,139],[1050,2220,139,143,80,135],[912,2220,136,147,78,139],[334,2220,134,150,77,143],[636,2220,136,148,78,140],[0,2520,145,129,82,121],[148,2520,150,129,80,121],[1028,2380,153,132,79,124],[1192,2220,157,142,101,134],[0,2380,164,138,108,130],[446,2520,153,127,95,119],[1326,2380,142,130,84,122],[162,2220,169,154,95,146],[0,2220,160,158,110,150],[470,2220,163,149,110,141],[1352,2220,148,142,90,134],[300,2520,143,129,78,121],[850,2652,143,117,82,108],[140,2652,138,122,79,114],[716,2380,153,135,90,127],[872,2380,154,135,92,128],[602,2520,135,126,74,118],[704,2652,144,118,84,109],[996,2652,151,108,87,100],[1150,2652,154,99,87,90]],"z":[-100,100],"a":{"gidle":[0,5],"gblink":[5,1],"numb":[6,3],"gidle1":[9,4],"gblink1":[13,1],"gidle2":[14,4],"gblink2":[18,1],"wind":[19,3],"bite":[22,4],"topple":[26,4],"ghurt":[30,3],"roar":[33,2],"die":[35,4]}},
+"spotling":{"f":[[1412,2652,31,30,13,27],[1306,2652,33,35,15,32],[1342,2652,33,34,15,31],[1378,2652,32,31,14,28]],"z":[-100,100]}}}
 });
 def("regions/bridgeworks-scenes.js", function(module, require){
 'use strict';
@@ -233,6 +236,7 @@ overbite: { voice: 'overbite', sheet: 'overbite', small: 'bitling', k: .9, w: .9
 elastic: { voice: 'elastic', sheet: 'elastic', small: 'elastling', k: .74, w: .66, map: worn('elastic'), goo: colors(['#ff8fb4', '#d65a8c', '#ffd0e0', '#8f3a6a']), glow: [1.4, .8, 1.1], face: [-4, 42, 58], reach: 46, plates: [.64, .75], moves: { stretch: 'stretch', snap: 'snap' } },
 dentures: { voice: 'dentures', sheet: 'dentures', small: 'dentling', k: 1.05, w: 1.05, map: swap(11, 1, 21), goo: colors(['#f29aa0', '#d06a78', '#fff6e6', '#a84a60']), glow: [1.3, .9, .9], face: [-10, 58, 88], reach: 66, plates: [1, .9], moves: { chatter: 'chatter', clack: 'clack', bite: 'fullset' } },
 bruxa: { voice: 'bruxa', sheet: 'bruxa', small: 'bruxling', k: 1.15, w: 1.2, map: swap(121, 121, 122), goo: colors(['#8d86c9', '#5f579e', '#c9c4ee', '#f4ecd8']), glow: [1.1, .95, 1.5], face: [-12, 68, 90], reach: 84, plates: [1.15, 1.05], moves: { grind: 'gnashing', clench: 'clench', gnaw: 'gnaw', gnash: 'gnashing' } },
+highspot: { voice: 'overbite', heard: ['rattle', 'grow', 'grow'], sheet: 'highspot', small: 'spotling', k: 1.04, w: 1.06, hides: 1, map: swap(7, 57, 110), goo: colors(['#ffd977', '#e0a441', '#fff4cc', '#5f8fd0']), glow: [1.3, 1.15, .8], face: [-6, 60, 92], reach: 72, plates: [1, .9], moves: { tap: 'bite', rock: 'bite', topple: 'topple' } },
 };
 });
 def("regions/bridgeworks.js", function(module, require){

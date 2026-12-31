@@ -10,4 +10,5 @@ module.exports = {
   gauge: { voice: 'gauge', heard: ['settled', 'risen', 'risen'], sheet: 'gauge', small: 'gaugeling', k: 1.1, w: 1.02, hides: 1, map: swap(9, 10, 45), goo: colors(['#f58c58', '#dd5a48', '#fff6b4', '#c9ced8']), glow: [1.5, .8, .6], face: [-6, 78, 96], reach: 80, plates: [.95, 1], moves: { hiss: 'hissing', pound: 'pounding', rise: 'rising' } },
   storm: { ...IRON, voice: 'storm', sheet: 'storm', small: 'stormling', k: 1.24, w: .92, face: [22, 72, 120], reach: 66, train: 1, plates: [1, 1.15], moves: { steam: 'steaming', pistons: 'pistoning', ram: 'ramming', whistle: 'whistling' } },
   car: { ...IRON, voice: 'car', frees: 'uncoupled', sheet: 'car', small: 'stormling', k: .5, w: .46, face: [6, 24, 58], reach: 40, train: 1, plates: [.4, .4], moves: { rattle: 'rattling', sway: 'swaying' } },
+  clot: { voice: 'platelets', sheet: 'clot', small: 'clotling', k: 1, w: 1.16, map: swap(68, 73, 126), goo: colors(['#d8465a', '#96283e', '#ffb0b4', '#5e1830']), glow: [1.5, .7, .8], face: [-6, 60, 94], reach: 76, plates: [1.1, .95], moves: { jam: 'bite', halt: 'halt', plug: 'chomp' } },
 };

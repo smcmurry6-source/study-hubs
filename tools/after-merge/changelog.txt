@@ -140,3 +140,4 @@ boards | Simple graphics can show smoother motion in Deep Pocket. The game adjus
 boards | In Deep Pocket, visitors step aside when passing each other and achievement messages leave the health bars visible.
 boards | Deep Pocket has bigger question panels on large screens and keyboard hints for answers and instruments. On desktop, pick a train car using the numbered button below it.
 boards | In Deep Pocket, press 1–4 to choose a clinic action. Phones have new touch controls and you can swipe through longer hands of cards.
+boards | Crown Harbor has new lamp and end-of-night screens, a walk through each place between stops, eight new tough germs, and an ending for each place. Finished places are marked, and the music fades between songs.

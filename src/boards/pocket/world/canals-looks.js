@@ -10,4 +10,5 @@ module.exports = {
   /* hides: it's shut until it has been found, and its second set of pictures is it with the door open */
   fourthcanal: { voice: 'fourthcanal', sheet: 'fourthcanal', small: 'canalling', k: 1.05, w: .95, map: swap(94, 94, 95), goo: colors(['#8fa66b', '#6f8a5e', '#c7d79a', '#4a6350']), glow: [.9, 1.3, 1], face: [0, 60, 88], reach: 66, plates: [.9, .95], hides: 1, moves: { seep: 'seep', swell: 'swell', flare: 'flare' } },
   lodger: { voice: 'lodger', sheet: 'lodger', small: 'lodgling', k: 1.15, w: 1.2, map: swap(112, 112, 113), goo: colors(['#a08fc4', '#74649c', '#cfc2ea', '#4c3f70']), glow: [1.1, .95, 1.5], face: [-10, 70, 84], reach: 84, plates: [1.15, 1.05], moves: { mutter: 'mutter', rattle: 'rattle', slam: 'slam' } },
+  brokenfile: { voice: 'faecalis', sheet: 'brokenfile', small: 'fileling', k: 1.2, w: 1, map: swap(15, 7, 45), goo: colors(['#dfe6ee', '#9fb0c4', '#ffffff', '#6c7f98']), glow: [.9, 1.1, 1.4], face: [-4, 84, 96], reach: 74, plates: [.95, 1.15], moves: { poke: 'dart', twist: 'spin', fling: 'fling' } },
 };

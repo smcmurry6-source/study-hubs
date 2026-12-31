@@ -83,7 +83,8 @@ change would). Run them locally before pushing; the smoke test needs Playwright
   `release.yml`'s Playwright image for Firefox and WebKit), check the a11y and perf
   results against their baselines, and go back to `ubuntu-latest`.
 - If CI's runner can't reach Ubuntu's package mirror, both workflows install the test browsers without their system
-  packages and say so in a warning on the run's page (2026-11-11). A "Check hubs" that still fails at "Install headless
+  packages and say so in a warning on the run's page (2026-11-11). "Check hubs" does the same
+  when the mirror takes over three minutes (2026-12-31). A "Check hubs" that still fails at "Install headless
   Chromium" is the browser download itself: re-run it once, then say so in the PR.
 - The smoke test runs once on the finished code (on every hub when shared files changed); the release suites are CI's.
   After that, and after bringing `main` in, CI is the check ([long-tests-once](../rules/long-tests-once.md)).

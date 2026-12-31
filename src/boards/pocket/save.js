@@ -235,9 +235,11 @@ function sync(box, { ask, beacon, busy, who, now = Date.now, later = setTimeout,
   }
   // Wait for a save already in flight, then send the completed night or case.
   async function rewards(page) {
-    const pay = page.el.querySelector('.dp-pay');
-    if (going) await going;
-    if (!shut && !busy() && await flush()) window.shBoardsRewards?.(pay);
+    const find = s => page.el.querySelector(s), sheet = find('.dp-pay')?.closest('.dp-sheet');
+    if (going) await going; if (shut || busy() || !await flush()) return;
+    // what's won goes at the top of what's open, once the night's own things have landed (ui/pay.js)
+    for (let i = 0; i < 40 && find('.dp-lit1,.dp-fly'); i++) await new Promise(r => setTimeout(r, 200));
+    window.shBoardsRewards?.(sheet?.querySelector('.dp-hold1:not([hidden])>*') || sheet?.querySelector('.dp-pay'));
   }
   return { start: flush, soon, back, leave, rewards, close() { leave(); shut = true; if (timer) stop(timer); timer = null; } };
 }

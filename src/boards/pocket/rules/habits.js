@@ -48,6 +48,14 @@ const H = {
   firsttooth: { hit: (s, f, d, o) => o.card ? d * ((f.x.seen || []).includes(o.card) ? f.n : .75) : d, played(s, f, ev, i, F, c) { f.x.seen = [...new Set([...(f.x.seen || []), c.id])]; } },
   /* what it gives back later isn't known yet: more */
   mirrormaze: { move(s, f, m, ahead) { if (ahead) m.more = 1; else m.dmg += Math.min(9, Math.floor((s.dealt || 0) * f.n / m.hits)); } },
+  gumboil: { turn(s, f) { f.x.got = 0; }, hurt(s, f, ev, i, F, n) { f.x.got = (f.x.got || 0) + n; if (f.x.got >= f.n && f.x.full && f.hp > 0) { f.x.full = 0; say(ev, f, i, 'drained'); } }, end(s, f, ev, i, F) { if ((f.x.got || 0) >= f.n) return; f.x.full = (f.x.full || 0) + 1; if (f.x.full < 3) return say(ev, f, i, f.x.full > 1 ? 'about to burst' : 'filling up'); f.x.full = 0; say(ev, f, i, 'burst!'); F.sting(s, 12, ev); }, wear: (s, f) => f.x.full || 0 },
+  groove: { end(s, f, ev, i) { const n = f.n - s.block; if (n > 0) { grown(s, f, n); say(ev, f, i, 'food packed in', { tartar: f.tartar }); } else say(ev, f, i, 'sealed'); }, wear: (s, f) => f.tartar ? 1 : 0 },
+  brokenfile: { hit: (s, f, d, o) => o.card && s.t.played < 2 ? d * f.n : d, played(s, f, ev, i, F, c) { if (s.t.played === 1 && f.hp > 0 && c.fx.some(x => x[0] === 'hit')) say(ev, f, i, 'it got stuck'); } },
+  highspot: { move(s, f, m, ahead) { m.dmg += Math.floor(f.n * Math.min(6, (f.x.tall || 0) + ahead) / m.hits); }, after(s, f) { f.x.tall = Math.min(6, (f.x.tall || 0) + 1); }, played(s, f, ev, i, F, c) { if (c.family === 'handpiece' && f.x.tall && f.hp > 0) { f.x.tall = 0; say(ev, f, i, 'ground down'); } }, wear: (s, f) => Math.min(2, f.x.tall || 0) },
+  blister: { start(s, f) { f.x.full = f.n; }, hit(s, f, d) { const n = Math.min(f.x.full, d); f.x.full -= n; if (n && !f.x.full) f.x.back = 2; return d - n; }, touched(s, f, ev, i) { if (!f.x.full && !f.x.flat && f.hp > 0) { f.x.flat = 1; say(ev, f, i, 'popped'); } }, turn(s, f, ev, i) { if (!f.x.full && f.x.back-- <= 0) { f.x.full = f.n; f.x.flat = 0; say(ev, f, i, 'filled up again'); } }, wear: (s, f) => f.x.full ? 0 : 1 },
+  drysocket: { played(s, f, ev, i, F, c) { if (c.family === 'medicine' && s.t.medicine === 1 && f.hp > 0) say(ev, f, i, 'packed'); }, end(s, f, ev, i, F) { if (!s.t.medicine) { say(ev, f, i, 'aches'); F.sting(s, f.n, ev); } }, wear: s => s.t.medicine ? 1 : 0 },
+  clot: { end(s, f, ev, i) { if (s.energy > 0) { grown(s, f, f.n * s.energy); say(ev, f, i, 'thickened', { tartar: f.tartar }); } } },
+  jawbreaker: { hit: (s, f, d) => Math.min(d, f.n) },
   ringmaster: {
     wear: (s, f) => f.x.act || 0,
     move(s, f, m, ahead) { if (third(f) === 0) m.dmg += Math.floor((s.turn + ahead - 1) / m.hits); },

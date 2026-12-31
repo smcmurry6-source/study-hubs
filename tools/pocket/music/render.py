@@ -6,7 +6,7 @@ import numpy as np
 from band import *
 from songs import SONGS
 import moods      # what reacts: it adds to SONGS
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); LEAD, TAIL, REST = .16, 2.4, 18; LIST = os.path.join(HERE, '../../../src/boards/pocket/sound/files.js'); BASE = 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/'
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, 'out'); LEAD, TAIL, REST = .16, 2.4, 1.2; LIST = os.path.join(HERE, '../../../src/boards/pocket/sound/files.js'); BASE = 'https://smcmurry6-source.github.io/study-hubs-audio/hubs/boards/game/'
 UNDER = 2.5      # how much the bed comes up to meet the tune
 LAYERS = ('bed', 'tune', 'fight', 'spark'); COLORS = ('winter', 'spring', 'summer', 'fall'); DRUMS = {'kit', 'brushes', 'orch', 'taiko'}
 

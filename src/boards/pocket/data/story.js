@@ -24,10 +24,10 @@ const PIP = QUILL;
 const STORY = {
   gumwood: { ...PATIENTS.gumwood, nights: [
     { before: [
-      [M, 'counting', 'Two hundred and eleven steps from the lighthouse to your door. I counted them twice.'],
+      [M, 'counting', 'I’m Marlo. I keep the lighthouse, and I count things. It’s two hundred and eleven steps to your door.'],
       [M, 'worried', 'My gums have been sore since last week. So have everyone’s. The whole town, the same week.', 'uneasy'],
-      [M, 'away', 'Someone’s been leaving striped candy on the doorsteps. I counted nine pieces on mine. Then I counted none.'],
-      [M, 'calm', 'And yes, I smoke. I’m trying to stop. Eleven a day, down from twenty. It’s all in the logbook.', ''],
+      [M, 'away', 'Here’s an odd thing, too. Someone’s been leaving striped candy on our doorsteps at night. I got nine pieces. I ate nine pieces.'],
+      [M, 'calm', 'And yes, I smoke. I’m trying to quit. Eleven cigarettes a day, down from twenty. I write it in my logbook.', ''],
       [null, 'glad', 'Timmy holds up a mitten, ready to go. Marlo shakes it.'],
     ], after: [
       [M, 'glad', 'It’s quieter in there. I can count my teeth without wincing. Twenty-eight.'],
@@ -37,27 +37,28 @@ const STORY = {
       [null, 'calm', 'At the desk, Rosa says to look out for striped wrappers. People write on the funniest things, she says.'],
     ] },
     { before: [
-      [M, 'counting', 'Eight a day now. It’s in the logbook. Eight is less than eleven.'],
+      [M, 'counting', 'Eight cigarettes a day now. It’s in the logbook. Eight is less than eleven.'],
       [M, 'worried', 'But my gums bleed more than they did. I thought I was doing it right.', 'sad'],
       [YOU, 'worried', 'You are. Smoking hides bleeding. It was sore all along, and now we can see it.'],
       [M, 'glad', 'Good news that looks like bad news. We get a lot of that at sea.', ''],
       [M, 'away', 'There was more candy, by the way. Every doorstep on the lane.', 'uneasy'],
     ], after: [
-      [M, 'laughing', 'A rock with a beard? In my gums? With a toothbrush stuck in him? So that’s where it went.', 'funny'],
-      [YOU, 'calm', 'That’s tartar. Plaque that sat still until it turned to stone. No brush will move it after that.'],
+      [YOU, 'calm', 'That was tartar down there. It’s plaque that sat still until it turned to stone. Timmy says it had a beard.'],
+      [M, 'laughing', 'A rock with a beard? In my gums? With my old toothbrush stuck in him? So that’s where it went.', 'funny'],
+      [YOU, 'calm', 'No brush will move it once it’s stone. That part’s our job.'],
       [M, 'counting', 'I’ve sat still in one lighthouse for fourteen years. I’ll try not to take it personally.'],
     ] },
     { before: [
-      [M, 'away', 'Four days without one. Then last night, on the stairs, I had one. Step ninety.', 'sad'],
+      [M, 'away', 'Four days without a cigarette. Then last night, on the lighthouse stairs, I had one. Step ninety.', 'sad'],
       [YOU, 'worried', 'Most people need more than one try. You still did the four days.'],
       [M, 'calm', 'I put it in the logbook. Weather, poor. Keeper, trying.'],
       [M, 'worried', 'It’s the very bottom that hurts now. What lives down there?', 'uneasy'],
-      [YOU, 'worried', 'Three germs who can’t stand fresh air, all on one raft. The deeper the pocket, the better they like it.'],
+      [YOU, 'worried', 'Three germs who can’t stand fresh air. A deep pocket fills up like a flooded cellar, and they float about in it on a raft.'],
     ], after: [
       [M, 'laughing', 'I can hear the sea in there! No, wait. That’s the sea.'],
       [YOU, 'glad', 'The pocket is closing up.'],
       [YOU, 'glad', 'Come back every three months, and we’ll help it stay that way.'],
-      [M, 'counting', 'Four times a year. That goes in the logbook, right under day six.'],
+      [M, 'counting', 'Four times a year. It goes in my logbook, under “no cigarettes.”'],
       [null, 'calm', 'The raft had gone with the tide. Timmy asked them where. Away from the sweet, they said.', 'uneasy'],
       [M, 'glad', 'I’ll keep the lamp lit, then. In case anyone small is out there.', ''],
     ] },

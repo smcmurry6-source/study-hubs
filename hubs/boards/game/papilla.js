@@ -71,6 +71,8 @@ function ways({ T, pose, setA, frames, near, back, goo }) {
 const { wait, tween, bit, burst, ring, glow, puffs, shake, slash, sfx } = w, cloud = (x, y, n, c, o) => burst(x, y, n, { k: 5, c, v: 60, up: 12, g: -6, dr: 1.8, s: 3, s1: 8, life: .9, floor: null, z: 92, a: .8, ...o });
 const over = (F, y0, up, ms, c, o) => tween(ms, k => { bit({ k: 7, x: lerp(F.x - 20 * F.w, T.x + 8, k), y: lerp(y0, 34, k) + Math.sin(k * PI) * up, s: 3, s1: .6, life: .3, c: pick(c), z: 94, ...o }); }, 'lin');
 return {
+async bound(F, hits, land) { setA(F, 'bound', 12); const to = T.home + F.L.reach - 10; for (let j = 1; j < 3; j++) { const a = F.x, d = F.d, b = lerp(F.home, to, j / 2); sfx('step', F.x); F.sx = 1.14; F.sy = .84; await tween(230, k => { F.x = lerp(a, b, k); F.d = lerp(d, lerp(F.floor, 0, j / 2), k); F.y = Math.sin(k * PI) * (18 + j * 16); }, 'lin'); F.y = 0; } for (let i = 0; i < hits.length; i++) { F.sx = 1.26; F.sy = .72; sfx('splat', T.x + 16); ring(T.x + 16, 20, F.L.goo[0], 56, .3); burst(T.x + 16, 18, 10, { k: 7, c: F.L.goo, v: 110, up: 70, s: 2.2, life: .6, z: 94 }); shake(6); land(hits[i], i); await wait(150); } await back(F, 360); },
+async flop(F, hits, land) { pose(F, 'puff', 0); await wait(120); F.f = 1; F.sx = 1.12; F.sy = 1.08; await wait(200); setA(F, 'bound', 10); sfx('dart', F.x); F.ghost = 1; const to = T.home + F.L.reach - 26; await tween(430, k => { near(F, k, F.home, to, 92); }, 'lin'); F.y = 0; F.ghost = 0; F.sx = 1.34; F.sy = .62; sfx('slam', T.x + 10); sfx('splash', T.x); w.punch = Math.max(w.punch, .06); shake(11); puffs(T.x + 10, 2, 12, { w: 44 }); burst(T.x + 14, 14, 22, { k: 7, c: F.L.goo, v: 170, up: 90, s: 2.8, life: .8, z: 94 }); hits.forEach((h, i) => land(h, i, true)); await wait(260); await back(F, 440); },
 async dusting(F, hits, land) { setA(F, 'shake', 18); for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 4; j++) { F.x = F.home + (j % 2 ? 2.5 : -2.5); cloud(F.x - 10, 58 * F.k, 4, goo(F), { dir: PI, arc: .9, v: 90 }); if (!j) sfx('poof', F.x); await wait(48); } F.x = F.home; await over(F, 54 * F.k, 14, 150, goo(F), { k: 5, s: 3, s1: 7, a: .8 }); cloud(T.x + 6, 36, 8, goo(F)); land(hits[i], i); await wait(110); } },
 async spreading(F, hits, land) { await frames(F, 'press', [0, 1, 2], 100); sfx('splat', F.x); for (let j = 0; j < 9; j++) { const x = lerp(F.x - 20, T.x, j / 8); cloud(x, 6, 3, goo(F), { v: 34, up: 26 }); if (j === 7) hits.forEach((h, i) => land(h, i)); await wait(34); } await wait(220); },
 async bloomout(F, hits, land) { await frames(F, 'wind', [0, 1], 150); await tween(260, k => { F.sx = 1 - .12 * k; F.sy = 1 + .14 * k; }); setA(F, 'press', 14, false); sfx('slam', F.x); shake(6); ring(F.x, 60 * F.k, goo(F)[2], 120, .5); cloud(F.x, 66 * F.k, 26, goo(F), { v: 150, up: 50 }); await wait(180); cloud(T.x, 44, 12, goo(F)); hits.forEach((h, i) => land(h, i, true)); await wait(300); },
@@ -169,7 +171,7 @@ falling(s, -110); light(-90, 100, 60, 170, .5, MOON); const n = i === 9 ? ease(0
 };
 });
 def("regions/papilla.json", function(module, require){
-module.exports = {"w":1536,"h":2598,"s":{"pground":{"f":[[0,302,760,165,380,41]],"z":[-200,120]},
+module.exports = {"w":1536,"h":3070,"s":{"pground":{"f":[[0,302,760,165,380,41]],"z":[-200,120]},
 "pvillage":{"f":[[242,0,720,181,360,161]],"z":[-200,120]},
 "pfar":{"f":[[0,1070,640,142,320,122]],"z":[-260,80]},
 "pceil":{"f":[[0,1778,700,94,350,44]],"z":[-200,120]},
@@ -195,7 +197,9 @@ module.exports = {"w":1536,"h":2598,"s":{"pground":{"f":[[0,302,760,165,380,41]]
 "fern":{"f":[[1460,1778,64,92,32,52],[0,1874,64,92,32,52],[66,1874,64,92,32,52],[132,1874,64,92,32,52],[198,1874,64,92,32,52],[264,1874,64,92,32,52],[330,1874,64,92,32,52],[396,1874,64,92,32,52],[462,1874,64,92,32,52]],"z":[-100,100]},
 "sprout":{"f":[[306,2566,32,14,16,10],[108,2566,32,27,16,21],[998,2524,32,36,16,29],[1336,2456,34,46,17,38],[1372,2456,35,46,17,38],[1410,2456,34,46,17,38],[1446,2456,35,46,18,38],[1032,2524,39,35,19,27]],"z":[-100,100]},
 "pmappic":{"f":[[0,0,240,300,120,50]],"z":[-100,100]},
-"q_pap":{"f":[[1038,2060,170,83,84,74],[428,2060,170,85,84,76],[786,1968,170,88,84,79]],"z":[-100,100]}}}
+"q_pap":{"f":[[1038,2060,170,83,84,74],[428,2060,170,85,84,76],[786,1968,170,88,84,79]],"z":[-100,100]},
+"blister":{"f":[[546,2730,134,120,74,109],[820,2730,137,118,75,107],[960,2730,137,118,75,107],[1186,2598,134,121,74,110],[1322,2598,132,121,73,111],[0,2730,132,121,73,111],[134,2730,135,121,74,110],[272,2730,135,121,75,110],[1100,2730,136,118,75,107],[410,2730,133,121,73,111],[0,2972,141,96,78,85],[432,2972,144,94,79,83],[144,2972,141,96,78,85],[1190,2854,139,98,77,87],[288,2972,142,96,78,85],[434,2854,145,112,78,101],[582,2854,150,109,77,98],[734,2854,154,108,77,97],[148,2598,150,128,88,118],[454,2598,157,125,96,115],[1038,2854,150,107,86,96],[1238,2730,144,118,81,107],[768,2598,139,123,76,112],[0,2598,146,130,80,119],[140,2854,151,114,88,103],[1384,2730,140,118,79,107],[910,2598,139,122,73,112],[294,2854,138,114,76,103],[682,2730,135,120,74,109],[614,2598,151,125,86,115],[300,2598,151,127,87,117],[1052,2598,132,122,68,112],[0,2854,138,116,77,105],[890,2854,146,108,81,97],[1332,2854,150,98,80,86]],"z":[-100,100],"a":{"gidle":[0,6],"gblink":[6,1],"numb":[7,3],"gidle1":[10,4],"gblink1":[14,1],"wind":[15,3],"bound":[18,4],"puff":[22,2],"spit":[24,2],"ghurt":[26,3],"roar":[29,2],"die":[31,4]}},
+"blisterling":{"f":[[654,2972,34,29,15,26],[578,2972,36,32,17,29],[616,2972,36,31,17,28],[690,2972,34,29,15,26]],"z":[-100,100]}}}
 });
 def("regions/papilla-scenes.js", function(module, require){
 'use strict';
@@ -226,6 +230,7 @@ fever: { voice: 'fever', heard: ['snore', 'struck'], sheet: 'fever', small: 'fev
 lacework: { voice: 'lacework', heard: ['floss', 'snipped'], sheet: 'lacework', small: 'laceling', k: .72, w: .72, hides: 1, web: 1, map: worn('lacework'), goo: colors(['#b19fd5', '#8c78bd', '#ece5f6', '#48397c']), glow: [1.1, .95, 1.4], face: [-8, 42, 60], reach: 50, plates: [.7, .75], moves: { weave: 'weaving', snare: 'snaring', sting: 'needle' } },
 crater: { voice: 'crater', sheet: 'crater', small: 'craterling', k: 1, w: 1.1, map: swap(24, 90, 21), goo: colors(['#f7cf5c', '#dea944', '#fff6b4', '#d5534f']), glow: [1.4, 1, .7], face: [-8, 44, 84], reach: 74, plates: [1.05, .85], chips: colors(['#fbebcc', '#f1d8b2', '#e88e8f']), moves: { ember: 'embers', spill: 'overspill', erupt: 'erupts' } },
 shaggy: { voice: 'shaggy', sheet: 'shaggy', small: 'shagling', k: 1.2, w: 1.2, map: swap(41, 72, 47), goo: colors(['#98695f', '#784c54', '#d2b089', '#573349']), glow: [1.2, 1, .9], face: [-10, 66, 88], reach: 82, plates: [1.15, 1.05], chips: colors(['#98695f', '#784c54', '#d2b089']), moves: { lean: 'leanon', swipe: 'swat', flop: 'flopover', shake: 'shakeoff' } },
+blister: { voice: 'candida', sheet: 'blister', small: 'blisterling', k: 1.04, w: 1.04, hides: 1, map: swap(94, 97, 34), goo: colors(['#bfe4f2', '#8fc0e0', '#ffffff', '#e8a0b4']), glow: [.8, 1.1, 1.4], face: [-4, 56, 90], reach: 70, plates: [1, .9], moves: { bounce: 'bound', squirt: 'spit', flop: 'flop' } },
 };
 });
 def("regions/papilla.js", function(module, require){
