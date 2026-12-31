@@ -40,7 +40,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-13-03](../../docs/boards/bank/reports/QB-13.md) ([#835](https://github.com/smcmurry6-source/study-hubs/pull/835)). Ten new professionalism standalones, nine in Practice and Profession.
 - [ ] QB-13-04 onward. Add 26 more prof standalones, at least 23 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
-- [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
+- [ ] QB-23, QB-24. Cases and images. (Done so far: cases A, B and D of QB-23.)
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.
 - [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. ([QB-09](../../docs/boards/bank/reports/QB-09.md) is done: 26 of 26.)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
@@ -48,7 +48,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31. QB-21 so far: [all 31 in anatomy](../../docs/boards/bank/reports/QB-21.md); physiology has 16 of its 18, [QB-21-03](../../docs/boards/bank/reports/QB-21.md#qb-21-03); QB-22 is done: [nine in research](../../docs/boards/bank/reports/QB-22.md).)
 - [x] (Done in QB-09-02, #846.) Fact `LA-23` (anesthesia): its AAPD quote is broken up by a table in the PDF's text, so `check-quotes.mjs --fact LA-23` says missing. The claim is right. Swap in the sentence `ERP-14` quotes from the same page (found in QB-21-02; the pharm chain owns the unit, so QB-09 can do it).
 - [ ] Facts `LA-6`, `LA-14`, `LA-29` and `LA-30` (anesthesia): a full `check-quotes.mjs` run also calls quotes of theirs missing (found in QB-21-03, not looked into; the pharm chain owns the unit).
-- [ ] Six more facts whose quotes a full `check-quotes.mjs` run on 2026-12-31 calls missing (found in QB-22, not looked into; each belongs to its unit's chain): `FIN-14` (public health: CMS and ADA spending pages), `MG-5` (perio), `EN-72` (endo), `EM-6` (medically complex: CDC stroke page), `LA-31` and `VC-10` (anesthesia). First see whether the page changed or its text is only broken up by a table, then whether the claim still holds.
+- [ ] Five more facts whose quotes a full `check-quotes.mjs` run on 2026-12-31 calls missing (found in QB-22, not looked into; each belongs to its unit's chain): `FIN-14` (public health: CMS and ADA spending pages), `EN-72` (endo), `EM-6` (medically complex: CDC stroke page), `LA-31` and `VC-10` (anesthesia). First see whether the page changed or its text is only broken up by a table, then whether the claim still holds. (A sixth, `MG-5` in perio, was repaired in QB-23-D, [#851](https://github.com/smcmurry6-source/study-hubs/pull/851).)
 - [x] [QB-15-01](../../docs/boards/bank/reports/QB-15.md). Twelve endodontics questions, text only.
 - [x] [QB-15-02](../../docs/boards/bank/reports/QB-15.md#qb-15-02). Twelve more, one of them needing its image.
 - [x] [QB-15-03](../../docs/boards/bank/reports/QB-15.md#qb-15-03). Eleven more, text only. One was dropped.
@@ -138,6 +138,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the endo chain) did QB-16-03 in [#847](https://github.com/smcmurry6-source/study-hubs/pull/847) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-03)): thirteen prosthodontics questions, one dropped, 2,277 in all. Next in that chain is QB-16-04.
 - 2026-12-31. Claude Code (the gpath chain) did QB-22 in [#849](https://github.com/smcmurry6-source/study-hubs/pull/849) ([report](../../docs/boards/bank/reports/QB-22.md)): nine research questions, 2,286 in all. QB-22 is done. Next is QB-23, case D, because case C's unit is busy.
 - 2026-12-31. Claude Code (the endo chain) did QB-16-04 in [#850](https://github.com/smcmurry6-source/study-hubs/pull/850) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-04)): twelve prosthodontics questions, none dropped, 2,298 in all. Next in that chain is QB-16-05.
+- 2026-12-31. Claude Code (the gpath chain) did case D of QB-23 in [#851](https://github.com/smcmurry6-source/study-hubs/pull/851) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-d)): four linked questions about bone loss read against age, 2,302 in all. Case E is next.
 
 ## Outcome
 

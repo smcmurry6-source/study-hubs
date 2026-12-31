@@ -1,0 +1,22 @@
+{
+  "id": "img-perio-0001",
+  "file": "img-perio-0001.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower left",
+  "alt": "Periapical radiograph of the lower left back teeth. From the image left: a premolar, the first molar, the second molar tipped forward, and the crown of an impacted third molar. The edge of the bone can be followed between the teeth, and the root tips of both molars are in view.",
+  "shows": "Teeth 19 and 18 with an angular defect between them: about half the root length lost on the distal of 19, about a quarter to a third on the mesial of 18. Baseline film of a 28-year-old woman with stage III, grade C periodontitis (article's Figure 3, panel D).",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13832670/",
+  "figure": "Figure 3, panel D: mandibular left first molar (tooth 36), day 1",
+  "title": "Radiographic Bone Fill in Molar Furcations Following Nonsurgical Treatment of Stage III, Grade C Periodontitis: A Four-Year Follow-Up Case Report",
+  "author": "Valente P, Sbrenna L, Ferrola FR, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to one panel without its letter and day; made grayscale; converted to WebP.",
+  "credit": "Valente P et al., CC BY 4.0",
+  "sha256": "264d66a43cd346e16c7995239b4932a493d67b11a9961043ba8bcb701b4be33f",
+  "width": 382,
+  "height": 284
+}
