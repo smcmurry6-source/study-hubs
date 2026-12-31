@@ -47,7 +47,7 @@
 .pg .bar { display: block; height: 12px; margin-top: 10px; }
 
 /* what to do now: today's set, the next section, the game */
-.hx .hgo { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr 1fr; gap: 10px; }
+.hx .hgo { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
 .ha { display: flex; align-items: center; gap: 16px; min-height: 88px; padding: 14px 20px; border-radius: var(--r-panel); background: var(--panel); text-decoration: none; transition: background var(--t-hover), transform var(--t-press); }
 .ha:hover { background: var(--active); }
 .ha:active { transform: scale(.985); }
@@ -58,13 +58,26 @@
 .ha.is-primary { background: var(--primary); color: var(--on-primary); }
 .ha.is-primary .ic, .ha.is-primary small { color: inherit; }
 .ha.is-primary:hover { background: var(--primary); opacity: .92; }
-.hx .ha.hb { grid-column: 2; grid-row: 1 / span 2; align-items: stretch; min-height: 186px; padding: 0; overflow: hidden; background: #1a1036 center / cover no-repeat; color: #fff7e0; image-rendering: pixelated; }
-.hb-in { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: min(62%, 340px); padding: 20px 24px; background: #1a1036; clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 100%, 0 100%); padding-right: 44px; }
+/* the game's card: its scene (card.js), the words over the dark end of it, where Timmy is and a button that stops it */
+.hbw { position: relative; grid-column: 1 / -1; height: 300px; border-radius: var(--r-panel); overflow: hidden; background: #0a0720 center / cover no-repeat; image-rendering: pixelated; isolation: isolate; }
+.hb-scene, .hb-cv { position: absolute; inset: 0; }
+.hb-cv { inset: 0 auto auto 0; image-rendering: pixelated; opacity: 0; transition: opacity 500ms; }
+.hb-cv.on { opacity: 1; }
+.hx a.hb { position: absolute; inset: 0; z-index: 1; display: flex; align-items: stretch; color: #fff7e0; text-decoration: none; border-radius: inherit; }
+.hx a.hb:focus-visible { outline: 3px solid #ffc861; outline-offset: -5px; border-radius: var(--r-panel); }
+.hb-in { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; width: min(50%, 520px); padding: 20px 120px 20px 32px; background: linear-gradient(90deg, #0a0720f2, #0a0720e6 58%, #0a072000); }
+.hb-at { position: absolute; z-index: 1; right: 60px; bottom: 12px; padding: 2px 10px 3px; border-radius: 6px; background: #0a0720d9; color: #fff7e0; font: 400 21px/1.2 "Jersey 10", var(--font); pointer-events: none; opacity: 0; transition: opacity 260ms; }
+.hb-at.on { opacity: 1; }
+.hx .hb-stop { position: absolute; z-index: 2; right: 10px; bottom: 8px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 8px; background: #0a0720d9; color: #fff7e0; cursor: pointer; }
+.hb-stop:hover { background: #2b1f52; }
+.hb-stop:focus-visible { outline-color: #ffc861; }
+.hb-stop svg { width: 16px; height: 16px; fill: currentColor; }
 .hb-in b, .hb-hero h1, .hb-go { font-family: "Jersey 10", var(--font); font-weight: 400; }
-.hb-in b { font-size: 40px; line-height: .95; color: #ffc861; }
+.hb-in b { font-size: 58px; line-height: .95; color: #ffc861; }
+.hb-in i { font-style: normal; }
 .hx .hb-in small { margin-top: 6px; color: #fff7e0; font-size: 15px; line-height: 1.35; }
 .hb-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 6px 18px 7px; border: 0; border-radius: 8px; background: #ffc861; color: #2b1637; font-size: 25px; line-height: 1.1; }
-.ha.hb:hover .hb-go, .hb-go:hover { background: #ffdb92; }
+.hb:hover .hb-go, .hb-go:hover { background: #ffdb92; }
 .hsets { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
 .hsets .n { color: var(--muted); }
 .bh .home-grid { margin-top: 24px; }
@@ -233,8 +246,16 @@
   .hx .hgo { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 8px; }
   .ha { min-height: 68px; padding: 10px 16px; }
   .ha b { font-size: 16px; }
-  .hx .ha.hb { grid-column: auto; grid-row: auto; min-height: 168px; }
-  .hb-in { width: 66%; padding: 14px 36px 14px 16px; }
+  /* the words above the scene: the tab bar and Timmy's button come over the bottom of the first screen */
+  .hbw { height: auto; background-size: auto 186px; background-position: center bottom; }
+  .hb-scene { inset: auto 0 0; height: 186px; }
+  .hx a.hb { position: relative; padding-bottom: 186px; border-radius: 0; }
+  .hb-in { width: 100%; padding: 12px 16px 14px; background: #1a1036; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: center; }
+  .hb-in small { grid-column: 1; }
+  .hb-in small i { display: none; }
+  .hb-go { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .hb-at { right: auto; left: 10px; bottom: 150px; }
+  .hx .hb-stop { bottom: 138px; }
   .hb-in b { font-size: 34px; }
   .lib-next { gap: 12px; padding: 12px 14px; }
   .hb-hero { flex-direction: column; justify-content: flex-end; min-height: 0; background-size: auto 210px; background-position: center top; padding-top: 190px; }

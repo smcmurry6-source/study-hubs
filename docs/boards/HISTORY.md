@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Crown Harbor's card on Home moves
+
+Sam asked for the card to be "way cooler and animated", going seamlessly between the arenas and the practice. It's one unbroken shot now: the practice at night, down in the lantern lift, through three
+arenas and the tunnels between them, and back up, with the next three on the next round. `hubs/boards/card.js`; its pictures are photographed from the game (`tools/pocket/bake/card.js`, `cardhome.js`, `card.py`).
+
 ### 2026-12-31 · The hub is redesigned
 
 Sam asked for a full redesign, since this hub is used for years. Home shows every unit with its picture and a bar for its sections, Crown Harbor has its own tab, notes are read a section at a time, and

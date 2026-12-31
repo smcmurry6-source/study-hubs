@@ -82,6 +82,29 @@ window.SH_HUB_EXT = function(HX){
   }
   function trip(r){ return "game/trip-" + r + ".webp"; }
 
+  /* ---------- the game's card, moving (card.js), unless motion is off, data is being saved or it's been paused here ---------- */
+  var PAUSE = "boards-card-paused", coming = null;
+  function motionOff(){ return doc.documentElement.classList.contains("hx-still") || !!(navigator.connection && navigator.connection.saveData); }
+  function paused(){ try { return localStorage.getItem(PAUSE) === "1"; } catch (e) { return false; } }
+  function sceneOff(){ return motionOff() || paused(); }
+  function backdrop(r){ return "background-image:url(" + trip(r) + ")"; }
+  function stopIcon(){ return paused() ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'; }
+  function stopName(){ return paused() ? "Play the scene" : "Pause the scene"; }
+  function scene(el, G){
+    var w = $(".hbw", el), b = $("[data-scenestop]", el); if (!w) return;
+    var still = function(){ w.classList.remove("is-moving"); w.style.cssText = backdrop(G.at.id); }, names = {}; G.list.forEach(function(r){ names[r.id] = r.name; });
+    var start = function(){
+      if (sceneOff() || !w.isConnected) return; if (window.shHarborCard) { window.shHarborCard.put(w, { at: G.at.id, names: names, fail: still }); return; }
+      coming = coming || new Promise(function(ok, no){ var s = doc.createElement("script"); s.src = "card.js"; s.onload = ok; s.onerror = no; doc.head.appendChild(s); });
+      coming.then(start, function(){ coming = null; still(); });
+    };
+    if (b) b.addEventListener("click", function(){
+      try { if (paused()) localStorage.removeItem(PAUSE); else localStorage.setItem(PAUSE, "1"); } catch (e) {}
+      b.innerHTML = stopIcon(); b.setAttribute("aria-label", stopName()); if (paused()) { if (window.shHarborCard) window.shHarborCard.stop(); still(); } else { w.classList.add("is-moving"); w.style.cssText = ""; start(); }
+    });
+    if (!sceneOff()) { if (window.shHarborCard) start(); else (window.requestIdleCallback || function(f){ setTimeout(f, 300); })(start, { timeout: 1500 }); }
+  }
+
   /* ======================= Home ======================= */
   function home(el){
     setup();
@@ -98,7 +121,9 @@ window.SH_HUB_EXT = function(HX){
       '<div class="hgo quick" aria-label="Start studying" role="group">' +
         act("#questions/drill", "drill", "Today’s " + daily, "Reviews first, then something new", "is-primary") +
         act("#notes/" + up.u.id + "/" + up.x[0], "notes", (A.done || STATE.ui.sec || Object.keys(STATE.secs || {}).length ? "Keep reading: " : "Start reading: ") + up.x[1], up.u.name + ", " + secMin(up.x) + " min", "is-read") +
-        '<a class="ha hb" href="#harbor/play" style="background-image:url(' + trip(G.at.id) + ')"><span class="hb-in"><b>Crown Harbor</b><small>' + esc(G.on ? "Level " + G.level + ". Next: " + G.at.name : "Run a clinic by day. By night, take Timmy underground and answer your way through.") + '</small><span class="hb-go">' + icon("play", 18) + (G.on ? "Continue" : "Play") + "</span></span></a>" +
+        '<div class="hbw' + (sceneOff() ? "" : " is-moving") + '"' + (sceneOff() ? ' style="' + backdrop(G.at.id) + '"' : "") + '><span class="hb-scene" data-scene></span>' +
+          '<a class="hb" href="#harbor/play"><span class="hb-in"><b>Crown Harbor</b><small>' + (G.on ? "Level " + G.level + ". <i>Next: </i>" + esc(G.at.name) : "Run a clinic by day. By night, take Timmy underground<i> and answer your way through</i>.") + '</small><span class="hb-go">' + icon("play", 18) + (G.on ? "Continue" : "Play") + "</span></span></a>" +
+          '<span class="hb-at" data-place aria-hidden="true"></span>' + (motionOff() ? "" : '<button class="hb-stop" type="button" data-scenestop aria-label="' + stopName() + '">' + stopIcon() + "</button>") + "</div>" +
       "</div>" +
       '<nav class="hsets" aria-label="More ways to practice">' + set("#questions", "questions", "All questions") + (missed ? set("#questions/missed", "misses", "Missed", missed) : "") + (due ? '<a class="btn" href="#questions" data-cardsdue>' + icon("cards", 18) + 'Flashcards due <span class="n num">' + due + "</span></a>" : "") + set("#questions/weak", "weak", "Weak spots") + set("#questions/cases", "notes", "Cases") + set("#questions/mock", "mock", "INBDE mock") + "</nav>" +
       '<div class="eve-slot" data-eveslot hidden></div>' +
@@ -106,6 +131,7 @@ window.SH_HUB_EXT = function(HX){
       '<p class="note aff">This hub isn’t affiliated with or endorsed by the ADA or the JCNDE; INBDE is their registered trademark. The notes and questions are original, written with AI from public sources and checked against them.</p></div>';
     var tp = $("[data-today]", el); if (tp) tp._hxH = today;
     $$("[data-cardsdue]", el).forEach(function(a){ a.addEventListener("click", function(){ HX.bankReset(); HX.bankSearch = ""; STATE.ui.qview = "cards"; HX.saveState(); HX.track("home:cards-due"); }); });
+    scene(el, G);
     HX.paintLive();
     if (window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
   }

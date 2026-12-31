@@ -103,6 +103,14 @@ with so much content, show it "in a way that is more digestible, and so you can 
 - **Art:** the emblem (a dental license with a gold seal), masthead (a clinic wall), medals, blue tint and the 19 unit pictures are
   drawn in Timmy's ink in `tools/figures/site/`, like every hub's. The harbor page's pictures are the game's own
   (`game/trip-<region>.webp`, `places.webp`), so they change with it.
+- **The game's card on Home moves** (Sam, 2026-12-31): `hubs/boards/card.js` (by hand; `scene()` in `pages.js` fetches it after
+  the page is up) is one unbroken shot on a plain canvas, not the game's engine. The practice, down in the lift, through three
+  places on foot, back up, and round again with the next three, starting at the player's own place. In each, Timmy beats its germ
+  and the lights come on. It keeps two places' pictures loading at a time, stops off screen, on a hidden tab and on leaving Home, and has a
+  pause button, kept on the device (`boards-card-paused`). Paused, with motion off, on Save-Data, or if it fails, the card is a still
+  (`game/trip-<region>.webp`). On a phone its words are above the scene, so the tab bar and Timmy's button don't cover them.
+  Its pictures are photographed from the built game, so rebake them when a region or the practice changes its look: `card.js`,
+  `cardhome.js` and `card.py` in `tools/pocket/bake/` ([README](../../tools/pocket/bake/README.md)).
 
 ## Before you work on it
 
