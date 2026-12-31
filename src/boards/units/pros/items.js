@@ -3488,17 +3488,17 @@ const items = [
     cue: 'Crown on a partial denture tooth: design first, crown second, framework third',
     refs: ['RPD-27', 'RPD-16', 'RPD-11'], cc: 'CC12', fk: 'FK3', cog: 2, diff: 2, concept: 'crown-before-framework', sec: 'pros-rpd' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0259', phase: 'plan',
-    stem: "Four patients are each missing only tooth 19, and each has enough bone for an implant. They differ in the state of teeth 18 and 20. In which patient is the case for a conventional bridge, instead of an implant crown, strongest?",
+    stem: "Four patients are each missing only tooth 19, and each has enough bone for an implant. They differ in the state of teeth 18 and 20, and any crowns needed have plenty of sound tooth to hold them. In which patient is the case for a conventional bridge, instead of an implant crown, strongest?",
     choices: [
       'Small sound fillings in both teeth, with normal bone support',
-      'Broken cusps on both teeth, with normal bone support',
-      'Broken cusps on both teeth, with half the bone support lost',
+      'Both teeth need crowns, with normal bone support',
+      'Both teeth need crowns, with half the bone support lost',
       'No fillings in either tooth, with half the bone support lost'
     ],
     answer: 1,
     ex: "A review found that single implant crowns and bridges on teeth fail at similar rates. What usually favors the implant is that it leaves healthy neighbors uncut. When both neighbors need crowns anyway, that advantage is gone, and one bridge can restore all three positions. The neighbors still have to be able to carry the extra tooth, so good bone support matters too.",
     why: [
-      'Crowns would cut away sound tooth that small fillings leave in place. This patient has the most to lose from a bridge.',
+      'Crowns would cut away sound tooth that small fillings leave in place.',
       'Correct. Both teeth need crowns anyway, and their bone can carry a bridge.',
       'These teeth need crowns, but weak support makes them poor choices to carry a third tooth.',
       'Nothing here calls for crowns, and the support is weak, so a bridge has both drawbacks.'
@@ -3509,22 +3509,22 @@ const items = [
     stem: "A dentist whose scans for single crowns have fit well scans a patient with six upper implants and no upper teeth. Before a one-piece bridge is made, which check is most likely to catch an error in the scan?",
     choices: [
       'Scan the arch again and see whether the two scans match',
-      'Print a model from the scan and try a rigid jig on it',
+      'Make a model and a rigid jig from the scan and try them together',
       'Make a rigid jig from the scan and try it in the mouth',
       'Compare the scan with the planned implant positions'
     ],
     answer: 2,
-    ex: "Scans work well for single crowns, but errors can build up across an arch with no teeth to guide the scanner. A verification jig is a rigid bar that joins the implants. If it won't seat passively in the mouth, the scan is wrong. In one study, all 16 full-arch frameworks made with a jig fit, against 2 of 14 made without one. A second scan is tempting, but it can repeat the same error.",
+    ex: "Scans work well for single crowns, but errors can build up across an arch with no teeth to guide the scanner. A verification jig is a rigid bar that joins the implants. If it won't seat passively in the mouth, the scan is probably wrong, and the bridge shouldn't be made from it yet. In a study that used conventional impressions, all 16 full-arch frameworks made with a jig fit, against 2 of 14 made without one. A second scan is tempting, but it can repeat the same error.",
     why: [
       'Matching scans show that the scanner is consistent, not that it is right.',
-      'The model comes from the same scan, so it carries the same error and the jig will still fit.',
+      'Both come from the same scan, so they share its error and still fit each other.',
       'Correct. Only the mouth has the true implant positions, so a poor fit there exposes the error.',
       'Implants are rarely placed exactly as planned, so a difference wouldn\'t show which one is wrong.'
     ],
     cue: 'Full-arch implant scan: try a verification jig in the mouth before making the bridge',
     refs: ['IMR-14', 'IMR-13'], cc: 'CC43', fk: 'FK10', cog: 3, diff: 2, concept: 'full-arch-scan-verification', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0261', phase: 'tx',
-    stem: "Three weeks after starting sertraline, a patient began to clench all day and wake with jaw pain. Depression has improved, and the prescriber wants to keep the benefit. The prescriber asks the dentist which change has eased this problem in published cases. Which is the best answer?",
+    stem: "Three weeks after starting sertraline, a patient began to clench all day and wake with jaw pain. Depression has improved. The prescriber asks the dentist which change, going by published case reports, has the best chance of easing the clenching. Which is the best answer?",
     choices: [
       'Changing to fluoxetine',
       'Changing to venlafaxine',
@@ -3532,10 +3532,10 @@ const items = [
       'Adding buspirone'
     ],
     answer: 3,
-    ex: "Clenching that starts within weeks of an antidepressant may be a side effect of it. In a series of four patients who had recently started sertraline, all four improved when buspirone was added. Lowering the dose or changing the drug has also helped in case reports, but fluoxetine and venlafaxine are, with sertraline, the drugs most often blamed. The evidence is only case reports, and the prescriber makes the decision.",
+    ex: "Clenching that starts within weeks of an antidepressant may be a side effect of it. In a series of four patients who had recently started sertraline, all four improved when buspirone was added. Lowering the dose or changing the drug has also helped in case reports, but fluoxetine and venlafaxine are, with sertraline, the drugs most often blamed. The evidence is only case reports. The prescriber makes the decision and weighs the risk of serotonin syndrome when the two are combined.",
     why: [
-      'Fluoxetine is one of the three antidepressants most often linked to clenching.',
-      'Venlafaxine is one of the three as well, though it belongs to a different drug class.',
+      'Fluoxetine is one of the three antidepressants most often linked to clenching, so the problem could continue.',
+      'Venlafaxine belongs to a different class, but it is also one of the three antidepressants most often linked to clenching.',
       'Moving the dose isn\'t among the changes reported to help, and the clenching goes on all day.',
       'Correct. It eased the clenching in reported cases, and the sertraline could continue.'
     ],
@@ -3550,7 +3550,7 @@ const items = [
       'A denture adhesive'
     ],
     answer: 3,
-    ex: "The denture still fits. What changed is the saliva: oxybutynin dries the mouth, and an upper denture depends on a thin layer of saliva to hold it. In 60 patients with dry mouth, upper dentures held much better with adhesive. The evidence is limited, but adhesive is simple and can be stopped if the drug changes. A reline is the tempting answer to a loose denture, but it corrects a poor fit, and this fit is good.",
+    ex: "The denture still fits. What changed is the saliva: oxybutynin dries the mouth, and an upper denture depends on a thin layer of saliva to hold it. In 60 patients with dry mouth, upper dentures held much better with adhesive. The evidence is limited, but adhesive is simple and can be stopped if the drug changes. The base should be moistened first, since many adhesives need water to grip. A reline is the tempting answer to a loose denture, but it corrects a poor fit, and this fit is good.",
     why: [
       'A reline refits the base to the tissue. Even contact shows that the base already fits.',
       'A soft liner cushions sore tissue. It doesn\'t replace the lost layer of saliva.',
@@ -3560,15 +3560,15 @@ const items = [
     cue: 'Good denture turns loose after a drying drug: the saliva changed, not the fit',
     refs: ['CDN-36', 'XE-2'], cc: 'CC11', fk: 'FK8', cog: 3, diff: 2, concept: 'dry-mouth-denture-retention', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0263', phase: 'plan',
-    stem: "A patient with Sjogren disease and no teeth has a well-made lower denture that moves and rubs. Bone is adequate, and there is no history of radiation or bone-altering drugs. The patient asks how a lower denture held by implants compares with the same treatment in people without the disease. What does the evidence suggest?",
+    stem: "A patient with Sjogren disease and no teeth has a well-made lower denture that moves and rubs. Bone is adequate, and there is no history of radiation or bone-altering drugs. The patient asks how a lower denture held by implants compares with the same treatment in people without the disease. What did a small study find at 18 months?",
     choices: [
-      'Implants last about as well, and tough food is about as easy to chew',
-      'Implants last about as well, but tough food stays harder to chew',
+      'Implants survive about as well, and tough food is about as easy to chew',
+      'Implants survive about as well, but tough food stays harder to chew',
       'Implants fail more often, but tough food is about as easy to chew',
       'Implants fail more often, and tough food stays harder to chew'
     ],
     answer: 1,
-    ex: "Sjogren disease doesn't rule out implants. In a study of 12 patients with the disease and 12 without it, implant survival at 18 months was 100% and 98%. Quality of life improved, but patients with Sjogren disease still found tough and hard food harder to chew. The study is small and short, so it supports offering the option, not promising a result.",
+    ex: "Sjogren disease doesn't rule out implants. In a study of 12 patients with the disease and 12 without it, implant survival at 18 months was 100% and 98%. Quality of life improved, but patients with Sjogren disease still found tough and hard food harder to chew. The study is short, with few patients, so it supports offering the option, not promising a result.",
     why: [
       'Survival is right, but in the study chewing tough food stayed harder with the disease.',
       'Correct. The implants did as well, but chewing tough food didn\'t catch up.',
@@ -3581,12 +3581,12 @@ const items = [
     stem: "A patient whose periodontitis has been treated needs an upper partial denture. Each of these choices helps protect the gums around the remaining teeth EXCEPT one. Which is the EXCEPTION?",
     choices: [
       'A cobalt-chromium base in place of an acrylic one, to hold less plaque',
-      'A plate that covers the gum margins, to keep food from packing there',
+      'A plate that rests on the gum margins, to keep food from packing there',
       'As few parts as the retention and support allow, to simplify cleaning',
       'A rigid main connector in place of a flexible one, to limit movement'
     ],
     answer: 1,
-    ex: "Covering the gum margins sounds protective, but plaque collects under the plate, and tissue covered without relief shows the worst gum reactions. Open designs leave the margins clear; one study proposed 5 to 6 mm. A simple design, a rigid main connector, good home care and frequent recall visits also help keep the remaining teeth healthy.",
+    ex: "Covering the gum margins sounds protective, but plaque collects under the plate, and gums that a plate rests on react the worst. Open designs leave the margins clear; one study proposed 5 to 6 mm. A simple design, a rigid main connector, good home care and frequent recall visits also help keep the remaining teeth healthy. Most of this evidence isn't from patients who have already lost bone.",
     why: [
       'This helps. Cobalt-chromium holds less plaque than an all-acrylic partial denture.',
       'Correct. This is the exception. Covered margins trap plaque and get inflamed more.',
@@ -3604,14 +3604,14 @@ const items = [
       'A plate with a screw that widens the arch'
     ],
     answer: 2,
-    ex: "This soft palate moves well but is too short, so air escapes through the space behind it. A speech bulb extends back from a plate and fills that space. A palatal lift is the tempting choice, since it also treats nasal speech, but it is for a soft palate that is long enough and doesn't rise. An obturator plate over the hard palate is for a hole that is still open.",
+    ex: "This soft palate moves well but is too short, so air escapes through the space behind it. A speech bulb extends back from a plate and fills that space. A palatal lift is the tempting choice, since it also treats nasal speech, but it is for a soft palate that is long enough and doesn't rise. A palatal obturator covers a hole that is still open. (A speech bulb is sometimes called a pharyngeal obturator.)",
     why: [
       'This closes a hole in the hard palate. Here there is none.',
       'This is a palatal lift. The soft palate already rises, and lifting won\'t make it longer.',
       'Correct. The bulb fills the space that the short soft palate can\'t reach across.',
       'This widens a narrow upper arch. It doesn\'t close the space at the throat.'
     ],
-    cue: 'Soft palate too short: speech bulb. Long enough but doesn\'t rise: palatal lift. Hole: obturator',
+    cue: 'Soft palate too short: speech bulb. Long enough but doesn\'t rise: palatal lift. Hole in the hard palate: palatal obturator',
     refs: ['PDX-24'], cc: 'CC29', fk: 'FK4', cog: 2, diff: 2, concept: 'cleft-speech-appliance', sec: 'pros-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0266', phase: 'plan',
     stem: "A healthy, cooperative 5-year-old with ectodermal dysplasia has two sound, cone-shaped upper front teeth and no lower teeth. Radiographs show no other teeth forming. Eating is hard. Which plan is best?",
@@ -3619,10 +3619,10 @@ const items = [
       'Remove the two teeth, and make full dentures now',
       'Keep the two teeth, and make dentures now',
       'Keep the two teeth, and make dentures at about age 12',
-      'Keep the two teeth, and place implant bridges in both jaws now'
+      'Remove the two teeth, and place implant bridges in both jaws now'
     ],
     answer: 1,
-    ex: "Children with ectodermal dysplasia are treated early, because they need to eat, speak and join in at school. From age 2 to 17, the standard treatment is removable dentures, which can sit over the teeth that are there. They are adjusted or remade as the jaws grow. Waiting for growth is tempting, because early dentures won't last, but it leaves the child without teeth for years.",
+    ex: "Children with ectodermal dysplasia are treated early, not once growth ends. From age 2 to 17, the standard treatment is removable dentures, which can sit over the teeth that are there. They are adjusted or remade as the jaws grow. Waiting for growth is tempting, because early dentures won't last, but it leaves the child without teeth for years.",
     why: [
       'The timing is right, but dentures can be made to fit over sound teeth, so there is no reason to remove them.',
       'Correct. The child can chew now, the sound teeth stay, and the dentures are remade with growth.',
@@ -3632,17 +3632,17 @@ const items = [
     cue: 'Ectodermal dysplasia: dentures in early childhood, over the teeth that are there, remade with growth',
     refs: ['PDX-25'], cc: 'CC14', fk: 'FK4', cog: 2, diff: 1, concept: 'ectodermal-dysplasia-dentures', sec: 'pros-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0267', phase: 'plan',
-    stem: "A 12-year-old has dentinogenesis imperfecta. The first molars, now fully erupted, are losing enamel and wearing down quickly, but the bite height is still normal. Their roots are short and thin. Which plan is best for these molars?",
+    stem: "A 12-year-old has dentinogenesis imperfecta. The first molars are losing enamel and wearing down quickly, but the bite height is still normal. Their roots are short and thin. Which plan is best for these molars?",
     choices: [
-      'Full crowns with standard preparation now, which are to last into adulthood',
+      'Full crowns now, to cover every surface before more of it wears away',
       'Fluoride and a night guard now, then full crowns when the bite height drops',
-      'Cast onlays with minimal drilling now, then a review of all teeth in adulthood',
+      'Cast onlays with minimal drilling now, then a full treatment plan in adulthood',
       'Extraction now, so that the second molars can move forward into their place'
     ],
     answer: 2,
-    ex: "The aim is to stop the wear before bite height is lost, while keeping as much tooth as possible. Cast onlays cover the chewing surface with very little drilling. A full rehabilitation can be considered in adulthood. Full crowns are tempting because they cover everything, but they remove much more tooth, and teeth with short, thin roots are often poor candidates for them.",
+    ex: "The aim is to stop the wear before bite height is lost, while keeping as much tooth as possible. Cast onlays cover the chewing surface with very little drilling. The wear is checked regularly, and a full rehabilitation can be considered in adulthood. Full crowns are tempting because they cover everything, but they remove much more tooth, and teeth with short, thin roots are often poor candidates for them.",
     why: [
-      'Standard crown preparation removes much more tooth, and short, thin roots make crowns a poor bet.',
+      'A full crown preparation removes much more tooth, and short, thin roots make crowns a poor bet.',
       'The wear is already fast. Waiting for the bite to drop gives up the thing worth protecting.',
       'Correct. The onlays stop the wear and hold the bite height, and later choices stay open.',
       'These molars can be protected, and they hold the bite height while the other teeth come in.'
@@ -3662,7 +3662,7 @@ const items = [
     why: [
       'Correct. The tissue is removed and checked, and the impression records its final shape.',
       'The wound is swollen and will shrink, so the denture wouldn\'t match the healed tissue.',
-      'The impression would record the fold, and the denture\'s edge would be shaped around it.',
+      'The impression would record the fold, so the denture\'s edge would be shaped around it, or by a guess at the healed shape.',
       'The cause has been gone for 6 weeks with no change. A firm, fibrous fold isn\'t likely to shrink.'
     ],
     cue: 'Firm fold that stays after the edge is cut back: remove, laboratory, heal, then impressions',
@@ -3681,7 +3681,7 @@ const items = [
       'This helps when taste is the issue. Here a fourth set would probably disappoint like the first three.',
       'More skill won\'t fix a flaw that no one else can see. This leads to a fourth set.',
       'Photographs are unlikely to settle the worry, and the distress would go without help for 6 months.',
-      'Correct. More dental work is unlikely to help, and the distress has effective treatment.'
+      'Correct. More dental work is unlikely to help, and there is treatment that can help with the distress.'
     ],
     cue: 'Unseen flaw, repeated remakes, hours at the mirror: pause and suggest a mental health assessment',
     refs: ['PDX-27'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 1, concept: 'body-dysmorphic-requests', sec: 'pros-planning' },

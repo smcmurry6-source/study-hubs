@@ -9698,7 +9698,12 @@
     {
      "src": "implant-survival-clustered-2001",
      "loc": "Abstract",
-     "quote": "manifested greater variation in the standard error estimates among the three models, 8.2%, 4.0%, and 5.6%, respectively"
+     "quote": "We estimated survival using three different statistical models: (1) randomly selecting one implant per patient; (2) utilizing all implants, assuming independence among implants from the same subject; and (3) utilizing all implants, assuming dependence among implants from the same subject"
+    },
+    {
+     "src": "implant-survival-clustered-2001",
+     "loc": "Abstract",
+     "quote": "Patients at high risk for implant failure (smokers) manifested greater variation in the standard error estimates among the three models, 8.2%, 4.0%, and 5.6%, respectively"
     },
     {
      "src": "implant-survival-clustered-2001",
