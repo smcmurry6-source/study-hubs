@@ -1,0 +1,50 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "high",
+    "detail": "B is defensible. Standard dental local anesthesia teaching for transient facial paralysis after an inferior alveolar block (Malamed's handbook) is to cover the affected eye with an eye patch until muscle tone returns, or to have the patient close the lid by hand. A well-prepared student will pick B, a pad over the eye until the numbness wears off. The item marks it wrong on one case report's advice against padding.",
+    "suggestion": "Replace B with a choice that doesn't protect the eye, such as 'Reassure him that the eye needs no care, since the weakness wears off in hours'. Then drop the pad from the explanation as the most tempting wrong answer, and name the new B instead."
+   },
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The key has him tape the lid shut now, in the daytime. The quoted source says to close the eyelids by hand regularly and to tape them horizontally 'at night'. LA-109's claim drops 'at night', and no printed quote supports the ointment. The source's main daytime measure, closing the lid by hand, is missing from the key and the explanation.",
+    "suggestion": "Key: 'Lubricate the eye, and keep the lid closed by hand or with tape until it recovers'. Correct LA-109's claim and add the source's quote on lubrication."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Contact lenses aren't mentioned, and a lens should come out before ointment goes in and the lid is taped.",
+    "suggestion": "Add 'He doesn't wear contact lenses' to the stem, or a line in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "C, 'None of the usual ones', is a none-of-the-above option, and D, 'Any with either one', is A and B combined (both of the above). The options also overlap: if D were true, A and B would be true too. The format rule bars all/none-of-the-above choices.",
+    "suggestion": "Ask 'Which cartridge plan fits her history?' with separate plans, for example: lidocaine with epinephrine is acceptable (key) / plain mepivacaine only, because of the sulfite in epinephrine cartridges / any amide except articaine, because of its sulfur atom / no amide until an allergist has tested her."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The finding that the assistant has taken every epinephrine cartridge off the tray reads as a mistake waiting to be corrected, which steers students away from B and D.",
+    "suggestion": "Drop that line, or reword it neutrally: 'The tray has lidocaine with epinephrine, articaine with epinephrine and plain mepivacaine'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls the sulfite 'a preservative'. In these cartridges it is an antioxidant that protects the epinephrine, as LA-107 and LA-10 say.",
+    "suggestion": "Say 'an antioxidant that protects the epinephrine'."
+   }
+  ]
+ }
+]
