@@ -5,8 +5,12 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · General pathology, seventh and last batch (QB-10-07)
 
-Thirteen new general pathology questions, 2,130 in all, which finishes general pathology at 129: hepatitis B results before rituximab, iron deficiency in an older man, a sister's chance of carrying cystic fibrosis, Turner syndrome, a vaccine that is unsafe for a baby without working immunity, two cystic fibrosis patients on one morning, syphilis before birth, and a kidney crisis in scleroderma.
+Thirteen new general pathology questions, 2,140 in all, which finishes general pathology at 129: hepatitis B results before rituximab, iron deficiency in an older man, a sister's chance of carrying cystic fibrosis, Turner syndrome, a vaccine that is unsafe for a baby without working immunity, two cystic fibrosis patients on one morning, syphilis before birth, and a kidney crisis in scleroderma.
 No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-01, anatomy. [Report](bank/reports/QB-10.md#qb-10-07).
+
+### 2026-12-31 · Professionalism, third batch (QB-13-03)
+
+Ten new standalones cover downtime recovery, communication, hand symptoms, limits of training, self-assessment, near misses, workspace design, marketing, emergency plans and remote care. Nine count toward Practice and Profession. The [report](bank/reports/QB-13.md) records the review and the next 26 standalones.
 
 ### 2026-12-31 · Endodontics, seventh batch (QB-15-07)
 

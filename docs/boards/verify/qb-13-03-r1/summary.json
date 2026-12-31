@@ -1,0 +1,173 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0241",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "The stem states the exact pair of skills and asks which pair matches them. D simply repeats healed placement and local anesthesia. A, B and C are the other three combinations, so word matching alone answers the question without applying nonmaleficence.",
+          "suggestion": "Give one case in which the patient needs IV sedation for a healed-site implant. Ask how to proceed given the dentist’s training. Key arranging a qualified sedation provider before proceeding and contrast this with relying on observation, patient consent or telephone backup to administer sedation independently."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0247",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, C and D all rely on a still photograph. B is the only option that mentions mobility and the only one that examines the patient. That makes the stated level 3 decision largely a choice between still images and motion.",
+          "suggestion": "Include competing assessments. For example, replace C with an office check of occlusal contacts and D with a video review of the crown during normal closure. Keep B as the only test that can distinguish crown movement from tooth mobility."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only answer without the words ‘adverse event’ and the shortest by far.",
+          "suggestion": "Consider replacing A with ‘Unsafe condition’ and explaining how a signed wrong-patient order goes beyond a potential hazard."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The rationale for A attributes the error to selecting the wrong record. The stem establishes the incorrect name but gives no cause.",
+          "suggestion": "Say that signing the prescription under the wrong name was an error and that no injury occurred."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B and the explanation refer to a signed form. The stem only describes paper orders.",
+          "suggestion": "Specify that the dentist signs a paper form for two radiographs."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0244",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C alone echoes the stem’s ‘long reaches’ with ‘within easy reach’ and states the desired benefit directly.",
+          "suggestion": "Describe the equipment change as ‘Mount an adjustable suction arm beside the operator.’"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0242",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D alone measures the outcome named in the stem, field dryness. A student can select it without distinguishing self-assessment from independent assessment, the point of the cited review.",
+          "suggestion": "Make C the dentist’s own ratings of field moisture for the same series of restorations. Explain why comparing her rating with a colleague’s observations provides independent evidence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0246",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

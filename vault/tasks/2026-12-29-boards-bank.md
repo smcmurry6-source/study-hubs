@@ -37,7 +37,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-19. [Radiology](../../docs/boards/bank/reports/QB-19.md): 57 added, 25 of them needing their image.
 - [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
 - [x] [QB-13-02](../../docs/boards/bank/reports/QB-13.md) ([#817](https://github.com/smcmurry6-source/study-hubs/pull/817)). 9 new professionalism standalones, 7 in Practice and Profession.
-- [ ] QB-13-03 onward. Add 36 more prof standalones, at least 32 in Practice and Profession.
+- [x] [QB-13-03](../../docs/boards/bank/reports/QB-13.md) ([#835](https://github.com/smcmurry6-source/study-hubs/pull/835)). Ten new professionalism standalones, nine in Practice and Profession.
+- [ ] QB-13-04 onward. Add 26 more prof standalones, at least 23 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [82 of 97](../../docs/boards/bank/reports/QB-08.md).)
@@ -115,7 +116,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-10-06 in [#832](https://github.com/smcmurry6-source/study-hubs/pull/832) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-06)): twelve general pathology questions, 2,090 in all. Next is QB-10-07.
 - 2026-12-31. The pharm chain did QB-08-06 in [#833](https://github.com/smcmurry6-source/study-hubs/pull/833) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-06)): fourteen pharmacology questions, 2,104 in all. Next in its row is QB-08-07.
 - 2026-12-31. Claude Code did QB-15-07 in [#834](https://github.com/smcmurry6-source/study-hubs/pull/834) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-07)): thirteen endodontics questions, 2,117 in all. Next in that chain is QB-15-08.
-- 2026-12-31. Claude Code (the gpath chain) did QB-10-07 in [#836](https://github.com/smcmurry6-source/study-hubs/pull/836) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-07)): thirteen general pathology questions, 2,130 in all. General pathology is done. Next is QB-21-01, anatomy.
+- 2026-12-31. Claude Code (the gpath chain) did QB-10-07 in [#836](https://github.com/smcmurry6-source/study-hubs/pull/836) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-07)): thirteen general pathology questions, 2,140 in all. General pathology is done. Next is QB-21-01, anatomy.
 
 ## Outcome
 
