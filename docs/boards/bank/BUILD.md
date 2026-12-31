@@ -191,7 +191,8 @@ and move answers off the middle of its number scales.
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.
   *December 30, 2026 (the pilot).* Case A is done: [`c-endo-0009`](reports/QB-07.md), four questions. Seven cases to go, starting with B.
-  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go, starting with C, [from here](reports/QB-23.md#for-the-next-session-case-c).
+  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go, starting with C, [from here](reports/QB-23.md#case-c-when-pros-is-free).
+  *December 31, 2026 (QB-23-D).* Case D is done: [`c-perio-0013`](reports/QB-23.md#qb-23-d), four questions, one needing its radiograph. Five cases to go. **Next: case E**, [from here](reports/QB-23.md#for-the-next-session-case-e); C and H wait until the endo chain is done in `pros` and `oper`.
 - [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
@@ -265,7 +266,8 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-16-01](reports/QB-16.md#qb-16-01). Thirteen added. Now 85/145 standalones.
   - [x] 2026-12-31 · [QB-16-02](reports/QB-16.md#qb-16-02). Twelve added, one dropped. Now 97/145 standalones.
   - [x] 2026-12-31 · [QB-16-03](reports/QB-16.md#qb-16-03). Thirteen added, one dropped. Now 110/145 standalones.
-    QB-16-04 is next, from `b-pros-0259`, [from here](reports/QB-16.md#for-the-next-session-qb-16-04).
+  - [x] 2026-12-31 · [QB-16-04](reports/QB-16.md#qb-16-04). Twelve added. Now 122/145 standalones.
+    QB-16-05 is next, from `b-pros-0271`, [from here](reports/QB-16.md#for-the-next-session-qb-16-05).
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)

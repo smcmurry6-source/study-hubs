@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C is the only option that mentions mental health, and the stem ends on two purely behavioral cues (hours at the mirror, no longer seeing friends). A test-taker can match C to those cues without weighing the dental options. The key is not the longest option and the recognition is the skill being tested, so this is not disqualifying.",
+        "suggestion": "Optional: make one distractor also respond to the distress, for example change B to \"Reassure the patient that the edges are even, and offer a recheck in 6 months\", so that the choice is between reassurance and referral for assessment."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "This is a patient vignette written as a plain stem, with no Patient / Chief Complaint / History / Findings box. The patient's age and complaint in the patient's own words are missing (only the word \"crooked\" is quoted). No missing fact changes the answer.",
+        "suggestion": "If the bank requires the box for patient vignettes, move the facts into it, with a one-line chief complaint in the patient's words and the finding that the dentist and assistant see no flaw. Otherwise leave it as it is."
+      }
+    ]
+  }
+]
