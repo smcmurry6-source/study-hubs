@@ -3841,6 +3841,11 @@
      "src": "ada-sedation-2025",
      "loc": "IV.C Deep sedation or general anesthesia, personnel",
      "quote": "one of the additional appropriately trained team members must be designated for patient monitoring"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "Moderate sedation, personnel",
+     "quote": "At least one additional person trained in Basic Life Support must be present in addition to the dentist"
     }
    ],
    "see": [
