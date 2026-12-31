@@ -1068,12 +1068,17 @@
    "status": "verified",
    "risk": "high",
    "claim": "Newer evidence: the HOPON randomized trial found no reduction in ORN with prophylactic hyperbaric oxygen for extractions/implants in mandibular sites over 50 Gy, and the 2024 ISOO-MASCC-ASCO guideline does not recommend routine prophylactic HBO (selective use may be considered); it gives only a weak recommendation for perioperative pentoxifylline (with tocopherol) in selected high-risk patients. Risk rises with dose to the bone (implant failure strongly predicted above ~50 Gy at the site; same review). For exam keys: \"HBO before extraction in irradiated bone\" is the older NIDCR teaching; avoid making it the single right answer.",
-   "conditions": "Secondary source: the 2024 ISOO-MASCC-ASCO guideline itself was not opened. HOPON and pentoxifylline details are from the same review (quotes not yet added).",
+   "conditions": "Secondary source: the 2024 ISOO-MASCC-ASCO guideline itself was not opened. HOPON and pentoxifylline details are from the same review (the pentoxifylline quote is not yet added).",
    "cites": [
     {
      "src": "healthcare-2026-orn",
      "loc": "Discussion",
      "quote": "the 2024 ISOO–MASCC–ASCO guideline does not recommend routine prophylactic HBO before invasive dental procedures after head and neck RT, although selective use may be considered in high-risk situations"
+    },
+    {
+     "src": "healthcare-2026-orn",
+     "loc": "Adjunctive interventions",
+     "quote": "the HOPON randomized trial found no reduction in ORN with prophylactic HBO among patients undergoing extraction or implant placement in mandibular regions exposed to >50 Gy"
     }
    ],
    "units": [
@@ -5425,7 +5430,7 @@
    "id": "END-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Emergency treatment of suspected adrenal crisis: an immediate parenteral injection of hydrocortisone 100 mg (50 mg/m2 in children), then fluid resuscitation (in adults, rapid infusion of 1,000 mL isotonic saline within the first hour) and hydrocortisone 200 mg per 24 hours as a continuous IV infusion. Give it right away, before diagnostic test results are available. The 2024 ESE/Endocrine Society guideline likewise says suspected adrenal crisis in a current or recent glucocorticoid user is treated with parenteral glucocorticoids and fluid resuscitation. The 2016 Endocrine Society guideline recommends that patients with primary adrenal insufficiency carry a steroid emergency card and medical alert identification.",
+   "claim": "Emergency treatment of suspected adrenal crisis: an immediate parenteral injection of hydrocortisone 100 mg (50 mg/m2 in children), then fluid resuscitation (in adults, rapid infusion of 1,000 mL isotonic saline within the first hour) and hydrocortisone 200 mg per 24 hours as a continuous IV infusion. Give it right away, before diagnostic test results are available. The 2024 ESE/Endocrine Society guideline likewise says suspected adrenal crisis in a current or recent glucocorticoid user is treated with parenteral glucocorticoids and fluid resuscitation. The 2016 Endocrine Society guideline recommends that patients with primary adrenal insufficiency carry a steroid emergency card and medical alert identification. A steroid user with prolonged vomiting or an unstable blood pressure gets the glucocorticoid by injection, not by mouth; oral doses are for minor stress without either.",
    "conditions": "Hospital or emergency-service regimen from the endocrine guidelines. Neither guideline describes dental-office steps (calling EMS, positioning, oxygen), so those are not keyed from this record.",
    "data": {
     "hydrocortisone_bolus_mg": 100,
@@ -5462,6 +5467,16 @@
      "src": "es-pai-2016",
      "loc": "Table 3, acute adrenal crisis",
      "quote": "Hydrocortisone 100 mg iv immediately followed by hydrocortisone 200 mg/d as a continuous infusion for 24 h"
+    },
+    {
+     "src": "ese-es-giai-2024",
+     "loc": "R3.1A",
+     "quote": "Oral glucocorticoids should be used in case of minor stress and when there are no signs of hemodynamic instability or prolonged vomiting or diarrhea"
+    },
+    {
+     "src": "ese-es-giai-2024",
+     "loc": "R3.1B",
+     "quote": "when there are signs of hemodynamic instability or prolonged vomiting or diarrhea"
     }
    ],
    "see": [
@@ -7583,6 +7598,11 @@
      "src": "aspirin-chewed-1999",
      "loc": "Abstract",
      "quote": "occurred more quickly after chewing a tablet than after a tablet was swallowed whole"
+    },
+    {
+     "src": "aspirin-chewed-1999",
+     "loc": "Abstract",
+     "quote": "5.0 +/- 0.6 minutes with the chewed tablet versus 12.0 +/- 2.3 minutes when the tablet was swallowed"
     }
    ],
    "see": [
@@ -7724,6 +7744,16 @@
      "src": "medlineplus-gca",
      "loc": "Symptoms",
      "quote": "Jaw pain that occurs when chewing (called jaw claudication)"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Tenderness when touching the scalp"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Sudden reduced vision (blindness in one or both eyes)"
     }
    ],
    "see": [
