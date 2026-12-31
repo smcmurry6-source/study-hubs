@@ -1,0 +1,540 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C's tail, \"because he doesn't have it\", reads oddly as a reason for taking a medicine, and it is the only option with a \"because\" clause.",
+          "suggestion": "Use \"To prevent HIV, because he is at risk but not infected\" or simply \"To prevent an HIV infection he doesn't have\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B leans partly on \"He also reports no hepatitis\", but option B already supposes he left it off the form, so that fact doesn't refute it.",
+          "suggestion": "Rest why B on the tablet's labeled uses and on the 3-monthly testing pattern, and drop the self-report sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0238",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem has the dentist holding a monitoring report on a man who isn't a patient. Many states limit report access to current or prospective patients, and the item never comments on it, so a student may take the look-up as routine.",
+          "suggestion": "Drop the sentence and end option A with \"because the source is known and the supply is short\", or add to the explanation that states limit whose report may be pulled."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Three options open with \"Decline\", and C is the only one that offers care, so it can be picked on tone alone.",
+          "suggestion": "Make A or D offer something too, such as D: \"Send in tramadol today, and offer him a visit next week\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "RX-1 is cited, but the explanation never says what he should take until he is seen.",
+          "suggestion": "Add a clause: an NSAID with or without acetaminophen, if he can take them, is first-line for toothache."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem says he 'isn't a patient of the practice', yet the dentist already has his state monitoring report. State programs generally let a prescriber look up only a current or prospective patient under their care, so a lookup made at a coworker's request may itself be improper. The item presents it as routine and never comments, modeling a privacy problem in an ethics question. OPI-5 likewise covers only reviewing 'the patient's' history.",
+          "suggestion": "Take the report out of the stem and out of B: for example, replace the stem sentence with 'He has no drug allergies and has never taken an opioid, she says', and B with 'Send in 3 days' worth, because the supply is short and the source is known'. Rewrite B's why line to match and drop OPI-5. Or keep it and say in the explanation that the report should be checked only once he is a patient."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that offers him care and an exam, and the stem stresses that he isn't a patient and that only a description and a photo are available, so A can be picked on tone alone.",
+          "suggestion": "Give another option an offer of care, e.g. C: 'Decline the hydrocodone, send in tramadol because it is in a lower schedule, and book him for next week.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The memory cue ('No exam, no record, no controlled drug') reads as the federal rule, but OPI-29's own conditions note says the federal text does not mention an examination or record. The explanation is more careful.",
+          "suggestion": "Say in the explanation that many states spell out the exam and record, and that these are how a dentist shows a legitimate purpose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "EV-3 says MedWatch reporting is voluntary and ETH-37 says the ADA Code binds only members. The explanation says neither, so \"ask of the dentist\" could be read as a legal duty.",
+          "suggestion": "Add: \"MedWatch reporting is voluntary for a dentist; the ADA Code makes it an ethical obligation for members.\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B both rest on absolute reasons (\"only the team\", \"needs proof\"), which makes them easy to discard.",
+          "suggestion": "Soften A to \"because the team that treated her should report\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0230",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says Adverse Reactions \"lists what the drug did on its own\". Trial and postmarketing reactions often occur in people taking other medicines, so this is overstated.",
+          "suggestion": "Say \"It lists side effects seen in trials and after approval, not how to manage a combination with triazolam\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The memory cue tells students to read Contraindications and Drug Interactions, in that order, while the key names only Drug Interactions as the place to look first.",
+          "suggestion": "Reorder the cue to \"Drug Interactions, then Contraindications\", or name both sections in option A."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "\"Can be taken together\" in the stem maps straight onto \"Drug Interactions\" in the key, so A over B needs little knowledge.",
+          "suggestion": "Acceptable at difficulty 1; swapping B's section for Warnings and Precautions would make a closer distractor."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0236",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "style",
+        "key",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Key C opens \"It shows no need for an opioid\". Read plainly, this says that the clean report proves an opioid isn't needed, which is false: a monitoring report shows past fills and says nothing about need either way. It also conflicts with the explanation (\"it can't show that he needs an opioid\") and why C (\"changes nothing else\"). A careful student could reject C for this clause.",
+          "suggestion": "Reword C: \"It doesn't change first-line care: treat the pulp now, then ibuprofen 400 mg with acetaminophen\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says the report \"rules out one risk\". It can't rule out misuse (shared or illicit drugs, fills it doesn't capture), and the memory cue says only \"less risk\".",
+          "suggestion": "Change to \"The report lowers one concern and changes nothing else\"."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The key gives a dose for ibuprofen but none for acetaminophen.",
+          "suggestion": "Add \"500 mg\" in the key or the explanation (RX-2)."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Option D opens 'It shows no need for an opioid'. Read plainly, that says the monitoring report proves he does not need an opioid, which is false and contradicts the explanation (the report 'can warn of a risk, but it can't show that he needs an opioid') and D's own why line ('changes nothing else'). A report of past fills says nothing about need in either direction. A careful student can reject the keyed option for its stated reason.",
+          "suggestion": "Reword D's first clause so it is true on one reading, e.g. 'It lowers one concern but isn't a reason for an opioid: treat the pulp now, then ibuprofen 400 mg with acetaminophen', and trim to match the other options' length."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line says 'The report rules out one risk'. A clean report does not rule out risk (it misses drugs not dispensed to him by a reporting pharmacy, such as borrowed or illicit opioids), and the memory cue says only 'less risk'. The cited CDC quote supports looking for high-risk dosages or combinations, not ruling risk out.",
+          "suggestion": "Change to 'The report makes one risk less likely and changes nothing else.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box clears ulcer, kidney and liver disease and allergies but never says what medicines he takes, which matters for an NSAID (anticoagulant, lithium, other acetaminophen products).",
+          "suggestion": "Add 'takes no other medicines' to the history line."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B ('give nothing for the pain') is a weak distractor; few students would withhold all analgesia.",
+          "suggestion": "Make it more tempting, e.g. 'It can't be trusted because he asked for a drug by name: treat the pulp now, and refer him to a pain specialist before giving any analgesic.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0229",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says \"he can pay for it\", but the box only shows that $190 was too much; nobody asked him about $12.",
+          "suggestion": "Say \"at $12 it is far less likely to be left at the pharmacy; confirm he can pay for it\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A firm cheek swelling that is growing with fever may not drain fully through the tooth, and the item doesn't say how well it drained.",
+          "suggestion": "Add \"with good drainage\" to the stem, or note in the explanation that a swelling that doesn't settle may need incision and drainage or referral."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (higher C. difficile risk) and D (more resistance), and the preference for amoxicillin, rest on AB-5's claim text; none of the quotes printed under AB-5 says any of these.",
+          "suggestion": "Add the guideline's sentences on clindamycin and C. difficile and on azithromycin resistance to AB-5's quotes."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says 'he can pay for it', but the box gives only the $12 price; he never says what he can afford.",
+          "suggestion": "Change to 'and at $12 it is far less likely to be left at the pharmacy; check that he can manage it.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0235",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option C offers a fluoride rinse to a 4-year-old. Rinses aren't recommended under age 6 because young children swallow them, but why C and the explanation fault only the order. The explanation even treats it as \"more fluoride\", so a student can leave thinking that a rinse is fine for him if used after the syrup.",
+          "suggestion": "Add to why C: \"A fluoride rinse also isn't recommended before age 6, because young children swallow it\", with a cited fact; or change C to a second brushing before the dose."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 8 am dose is also sugary, but the advice covers only the evening.",
+          "suggestion": "Add: \"Do the same in the morning: dose with breakfast, then brush.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "RX-18 rests on abstracts of a 1997 review and a laboratory study. It supports the advice, but thinly.",
+          "suggestion": "Add a current pediatric dentistry source on sugared medicines if one is available."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0233",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't say that enzyme induction lasts for days to weeks after the herb is stopped, so a student may think that skipping tonight's dose solves it.",
+          "suggestion": "Add: \"Skipping it tonight won't help, because the effect takes days to weeks to fade.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"Unsafe\" in option B isn't parallel with \"No change / Deeper / Weaker\" as an answer to how the sedation changes.",
+          "suggestion": "Reword B: \"More agitated, because the two together raise serotonin\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation doesn't close the obvious follow-up: skipping the herb tonight would not fix tomorrow's visit, because enzyme induction takes days to weeks to fade.",
+          "suggestion": "Add one sentence: 'Skipping tonight's dose won't help, because the enzyme stays raised for days to weeks.' (Needs a cited fact.)"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0237",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and memory cue give only the 10-g mark. RX-19's threshold is 200 mg/kg or 10 g, whichever is less, with lower daily amounts when taken for longer than 24 hours. Remembered as the only cutoff, 10 g would miss a small adult or someone taking 4 g or more a day for several days.",
+          "suggestion": "Add: \"The mark is lower for people under 50 kg (200 mg/kg) and for overuse that goes on for days.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C and the explanation say symptoms may not appear for 12 hours or more, but his first tablets were 22 hours ago, so option C's logic isn't fully answered.",
+          "suggestion": "Say that symptoms can be absent through the first day, and that his latest tablets were only 3 hours ago."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B has the same action as the key, so the item turns wholly on the reason given. It is still wrong (about 50 mg over 19 to 22 hours, alert, respirations 16), but sending him for B's reason would also be safe.",
+          "suggestion": "Keep it, and add to why B that the trip is right but the reason is wrong."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and memory cue give only the 10-g mark. The cited record (RX-19) is 200 mg/kg or 10 g, whichever is LESS, in 24 hours, with lower amounts when taken over 48 hours or longer. The key is unaffected (82 kg gives 16.4 g, so 10 g applies), but the cue could falsely reassure for someone under 50 kg or someone who took too much for several days, a common toothache pattern.",
+          "suggestion": "Add to the explanation: 'For someone under 50 kg the mark is lower (200 mg/kg), and it is lower too when the extra tablets go on for more than a day.' Add 'less if under 50 kg' to the cue."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D sends him to the same place as the key, and its statement is not false in general: opioid-naive patients can have delayed respiratory depression. Its why line relies only on his being alert at 3 hours.",
+          "suggestion": "Strengthen the why line: immediate-release hydrocodone has already passed its peak effect by 3 hours and he is alert with normal breathing, so this is not the main danger; the emergency department will watch his breathing as well."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Neither the box nor the explanation deals with intent. The quotation suggests pain relief, but asking about self-harm is part of managing any overdose.",
+          "suggestion": "Add 'he took them only for the pain' to the history, or 'ask privately whether he meant to harm himself' to the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why D and the explanation say that stomach upset alone doesn't need allergy testing. That is right, but AB-12's quotes only call it a low-risk history and a side effect; none says that testing can be skipped.",
+          "suggestion": "Add a quote that says so directly, such as one from the 2022 US drug allergy practice parameter."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"Under the ADA guideline\" seems to govern the chart wording too, and the cited guideline records cover only the antibiotic.",
+          "suggestion": "Reword: \"Which antibiotic does the ADA guideline support today, and how should the chart be updated?\""
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Amoxicillin appears in two options and the side-effect note in two; A is where they meet, which is a test-taking cue.",
+          "suggestion": "Change C's chart note to \"keep the allergy alert\" or give B the side-effect note."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why C says clindamycin \"upsets the gut more\"; AB-5 supports only the C. difficile risk.",
+          "suggestion": "Cut it to \"Clindamycin can lead to C. difficile infection, even after one dose\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Under the ADA guideline' governs both halves of the stem, but the ADA guideline covers the drug choice; the chart correction rests on the penicillin allergy review and AB-12.",
+          "suggestion": "Split it: 'Which antibiotic fits the ADA guideline today, and what should her chart say?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says stomach upset alone doesn't call for an allergy test, and B's why line says clindamycin upsets the gut more. No printed quote says either; the review quote only classes gastrointestinal symptoms as nonallergic and low risk.",
+          "suggestion": "Add a quote saying that isolated intolerance needs no allergy testing before a penicillin is used, and either cite or drop 'upsets the gut more', keeping the C. difficile point."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The options are drug-plus-chart pairs, and D is where the only repeated drug (A, D) meets a repeated chart note (B, D), so a test-wise student can lean to D.",
+          "suggestion": "Optional: make it a balanced two-by-two (amoxicillin or cephalexin, each with the alert kept or changed), so no pairing stands out; B would become 'Cephalexin; change the allergy alert to \"side effect: stomach upset\"'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The arithmetic holds (log2(8) = 3 h per 500-mg dose, 9 h a day; log2(24) = 4.58 h for 1,500 mg; carry-over between 8-hourly doses is negligible at about 0.03 mcg/mL). But it only works if the clock starts at the peak: the stem never says that the level peaks at once, so the absorption phase, which also adds time above the MIC, is silently ignored.",
+          "suggestion": "Say it in the stem: \"In a simplified model, the level peaks right after each dose: 500 mg of amoxicillin brings it to 8 mcg/mL and 1,500 mg to 24 mcg/mL.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0240",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is clearly the longest option (89 characters against 67 to 69), the only one with a statistical term, and the only one that compares the generic's blood levels with the brand's, so it can be picked on form. A student who wrongly thinks the averages themselves run 20% low to 25% high would also pick B, so the point the explanation stresses (the interval must fit, and the averages are close) isn't tested.",
+          "suggestion": "Trim B to the others' length, e.g. \"The confidence interval for the ratio of average blood levels\", and replace A with the real misconception, e.g. \"How far the generic's average blood level usually is from the brand's\" (false: about 4%)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option B says \"the confidence interval for the generic's average blood levels, compared with the brand's\", which is loose: the limits apply to the 90% confidence interval of the ratio of the two averages, as the explanation and EV-4 say.",
+          "suggestion": "Name the ratio, as in the shorter wording above; the stem already says generic and brand."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D, \"Generics are approved on blood levels, not on a new trial of cure rates\", is stated for all generics. It is true for an oral capsule like this one, but some locally acting products (certain topicals) do need a clinical-endpoint study.",
+          "suggestion": "\"An oral generic like this one is approved on blood levels, not on a new trial of cure rates.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D contains two false statements, but its why line corrects only one. \"It is only a supplement\" goes unanswered, and saying \"the advice is right, but the reason is wrong: one CBD drug is approved\" could leave students thinking that store CBD is a lawful dietary supplement. FDA's position is that CBD products can't be sold as dietary supplements.",
+          "suggestion": "Drop \"It is only a supplement\" from D (\"The FDA hasn't approved any CBD drug for any use, so stay with the ibuprofen.\"), or correct it in the why line with a cited fact."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option C also says CBD 'is only a supplement'. The FDA's position is that CBD products can't be sold as dietary supplements, but C's why line corrects only the 'no approved drug' part, leaving the second error standing.",
+          "suggestion": "Add to C's why line: 'and the FDA says CBD can't be sold as a dietary supplement' (add the matching quote from the same FDA page to EV-5)."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is slightly the longest reply and the only one that addresses both the approval and the store oil while advising ibuprofen.",
+          "suggestion": "Shorten A: 'The FDA approved a CBD drug for seizures, not pain, and store oil isn't that drug. Stay with the ibuprofen.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0239",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for A says \"he has no acid wear\" and the explanation says \"his problem is decay, not acid wear\", but the box reports only \"No wear on the palatal surfaces\". Absent palatal wear argues against stomach acid (reflux, vomiting); it doesn't exclude wear from an acid source outside the body, which typically shows on facial and occlusal surfaces. The finding meant to rule out A therefore doesn't, and it teaches the wrong surface for an outside acid.",
+          "suggestion": "Change the finding to \"No acid wear on any teeth\" (or \"No enamel wear on the facial, biting or palatal surfaces\"). The explanation and why line for A then follow from the box."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A answers the acid half but not \"tar holds plaque on the teeth\", which is the more believable half of the option.",
+          "suggestion": "Add a few words: \"Tar stains teeth, but it isn't an established cause of decay either.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"Cannabis can dry the mouth for hours\": SU-5 and its quote support only that it may lead to dry mouth, with no duration.",
+          "suggestion": "Delete \"for hours\", or cite a source for the duration."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

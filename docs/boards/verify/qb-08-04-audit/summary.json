@@ -1,0 +1,374 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0232",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Every wrong choice falls to the stem alone, with no knowledge of the drug. A and B say outright that he 'left it off the form', so they need him to have hidden something the form answers 'No' to. D says 'one recent exposure', which 14 months of daily tablets contradicts. C adds 'which he doesn't have', which simply repeats the form.",
+          "suggestion": "Make the choices bare and parallel: A 'To treat an HIV infection', B 'To treat chronic hepatitis B', C 'To lower his risk of getting HIV', D 'To stop HIV after a possible exposure'. Consider replacing the form line with 'Health history form: lists the tablet; no conditions marked', so that the student has to decide from the drug used alone and the 3-month tests."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue's 'Ask, and don't write down HIV' can be read as an instruction to leave HIV out of any chart, even a true diagnosis.",
+          "suggestion": "'Emtricitabine/tenofovir alone every day: think PrEP. Ask what it is for before you chart a diagnosis.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0238",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C can be picked by common sense: the stem says he isn't a patient and the dentist has only a description and a photo, and C is the only choice in which the dentist examines him before acting. A and D prescribe unseen (D also puts the visit off for a week), and B sends him away. No knowledge of the controlled-substance rule is needed.",
+          "suggestion": "Make the choices turn on the rule. For example, ask 'What makes this prescription improper as things stand?' with: 'He is the relative of an employee'; 'Hydrocodone may not be prescribed for a toothache'; 'He hasn't been evaluated as a patient, so it falls outside the usual course of practice'; 'He has never had an opioid'. Or give every choice a visit today and vary what is done and why."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'An exam does' follows straight on from the federal rule, so a student may take the exam and the record as the text of 21 CFR 1306.04. The cited fact says the rule doesn't itself name an examination or a record; states spell those out.",
+          "suggestion": "'The federal rule doesn't list the steps, but usual practice, and state rules, call for an exam and a record. Check your state's.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0234",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what a reporting program and the ADA Code 'ask of the dentist now', which announces that the dentist should do something now. D is the only choice in which the dentist reports to the program; A leaves it to others, B waits and C goes elsewhere 'instead'. The hospital stay in the history makes 'serious' obvious as well.",
+          "suggestion": "Ask neutrally and make every choice an action, e.g. 'Which is true of reporting this reaction to the FDA?': 'The dentist can report it on suspicion alone'; 'The dentist can report it once allergy testing confirms the drug'; 'Only the hospital that treated her can report it'; 'Only the drug's maker can report it'. Then the student has to know who may report and what certainty is needed."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The ADA Code makes telling the FDA about a suspected serious reaction an ethical duty' leaves out that the Code binds ADA members and isn't law, which the cited fact stresses.",
+          "suggestion": "'...but the ADA Code makes it an ethical duty for its members.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Reports matter most for new drugs, because a rare reaction may not have shown up in the trials' is true but isn't in either cited fact; EV-3 says only that FDA relies on reports once a drug is on the market.",
+          "suggestion": "Add a source for it, or soften it to 'FDA relies on these reports once a drug is on the market'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0230",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks where to learn 'whether the two can be taken together', which is the plain meaning of a drug interaction, and A is the current source with the heading 'Drug Interactions'. B differs from A only by a heading that plainly doesn't match. D's 'last year's printed handbook' is ruled out by the stem's '6 months ago'. A student who has never heard of DailyMed gets this right.",
+          "suggestion": "Take the section names out and test the source, e.g. 'The current label on DailyMed', 'The drug's page on the maker's consumer website', 'The published trial that led to its approval', 'The interaction chapter of a printed drug handbook'. Or test the sections: say what the dentist needs (how to manage the combination, or whether it is ruled out) and offer Contraindications, Drug Interactions, Adverse Reactions, and Clinical Pharmacology without the echo."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D's why line says the handbook 'was printed before the drug was approved', but 'last year's' doesn't guarantee that. In spring, a drug approved 6 months ago was approved last year.",
+          "suggestion": "Say 'a handbook printed a year ago'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is a weak choice: 'It can't be trusted, because he asked for a drug by name' plus sending a patient in pain elsewhere for relief is an attitude few students would defend. A leaves an irreversible pulpitis untreated for two weeks. In practice the contest is C against D.",
+          "suggestion": "Make B a milder misreading, e.g. 'It isn't enough by itself: treat the pulp now, and hold all pain medicine until his physician confirms his history'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line says two weeks of an untreated pulp 'means more pain'. That is likely, not certain; an inflamed pulp can also die and go quiet for a time.",
+          "suggestion": "'...is likely to mean more pain or an infection while he is away'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0229",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "In 'which generic should be prescribed with it?', 'it' has no clear noun (the abscess, the tooth or the drainage).",
+          "suggestion": "'The abscess is drained through the tooth today. Under the ADA guideline, which generic should be prescribed as well?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line says 'at $12 he is far more likely to pick it up' as if price sets it apart from the other generics, but azithromycin is cheaper and all four cost far less than $190.",
+          "suggestion": "'...and at $12 instead of $190, the price is less likely to stop him. Ask, to be sure.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0235",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem hands over the whole answer: the medicine is 'sweetened with sucrose', the diary clears everything else, and the routine reads brushing, then medicine, then 'straight to bed'. B is the only choice that gets the sugar off his teeth. A and C both open with 'Keep the order', which points at the order as the problem, A adds a drink of milk at bedtime, and D gives a seizure drug in one doubled dose, which anyone would reject.",
+          "suggestion": "Say only 'a liquid medicine' in the history and let the student suspect the sugar. Remove 'Keep the order' and offer nearer choices, e.g. 'Give the medicine on time, then have him rinse with water', 'Brush for longer at 7:30, with a pea-sized amount of fluoride toothpaste', 'Give the evening dose at 6 pm with dinner, and brush at 7:30' (wrong because it changes the seizure schedule without the prescriber)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line says only that this 'changes how a seizure medicine is given'. The choice puts two doses together, so the risk is a double dose in the morning as well as no cover at night.",
+          "suggestion": "'This doubles the morning dose and leaves the night uncovered, which could cause side effects or bring the seizures back.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue's 'brush after it, never before' is too strong. Brushing before does no harm as long as the teeth are brushed again after the dose.",
+          "suggestion": "'Sweet liquid medicine: the brushing comes last.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0233",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A's 'an herb has no effect on liver enzymes' is an absolute that students learn to cross out, and 'No change' doesn't answer 'How is it most likely to change...'.",
+          "suggestion": "Ask 'What effect is the St. John's wort most likely to have on tomorrow's sedation?' and make A 'None, because triazolam isn't cleared by the enzymes that it affects'."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "In 'Don't make up for it with extra tablets either, because its size varies from product to product', 'its size' seems to refer to the tablets.",
+          "suggestion": "'...because the size of the herb's effect varies from product to product'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0237",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The choices do the work the question is meant to test. C and D print the correct total, 10.25 g, so nobody has to notice the acetaminophen in the combination tablets, and A's 7 g is exposed as a miscount. D also shares its action with B ('Emergency department now') and its total with C, so it is where the choices converge, and it is the safest-sounding one.",
+          "suggestion": "Take the totals out of the choices: A 'Treat tooth 3 today: the acetaminophen is below the amount that needs emergency care, so he only has to stop'; B 'Emergency department now: the hydrocodone can still stop his breathing'; C 'Liver tests this week: he is over the daily limit, but damage would have made him ill by now'; D 'Emergency department now: the acetaminophen can destroy his liver before he feels anything'. Keep the arithmetic in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue gives the lower mark for people under 50 kg but drops the other exception that the explanation mentions, overuse that goes on for days (6 g a day within 48 hours, or 4 g a day for longer). A student who keeps only the cue could reassure such a patient.",
+          "suggestion": "End the cue with 'Less than that under 50 kg, or when the overuse goes on for days.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'A side effect leaves an allergist nothing to test' is a little absolute. The cited fact calls this a low-risk history, not one that never needs a second look.",
+          "suggestion": "'...but a side effect like this doesn't need allergy testing.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The primary foundation knowledge is FK10 (research and data analysis), but the question turns on how a drug's half-life and the time above the MIC work, which is pharmacology.",
+          "suggestion": "Make FK8 the primary tag and FK10 the secondary one."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The most tempting wrong answer assumes that three times the dose lasts three times as long' fits both A and C, so the student can't tell which one is meant.",
+          "suggestion": "'The most tempting wrong answer gives 9 hours to both, as if three times the dose lasted three times as long.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0240",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only choice with a technical term ('the confidence interval for the ratio of average blood levels'), so it reads as the expert's answer. The real misconception, that the generic's average may sit anywhere from 80% to 125% of the brand's, isn't offered. D comes near it but says 'usually are', which doesn't fit a range that the stem says the FDA 'lets' a drug run within. A, about one patient against another, has nothing to do with generic and brand.",
+          "suggestion": "Make the choices parallel limits: 'Where the generic's average blood level must fall, compared with the brand's'; 'Where the 90% confidence interval for the generic-to-brand ratio must fall'; 'Where each patient's blood level on the generic must fall, compared with the same patient's on the brand'; 'Where the drug content of each capsule must fall, compared with its label'. Rewrite the why lines to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'To be rated equivalent, a generic is tested against the brand in people' is too absolute. FDA can accept bioequivalence without a study in people for some products.",
+          "suggestion": "'A generic is usually tested against the brand in people.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'An extra capsule adds side effects' states a risk as a certainty.",
+          "suggestion": "'...because an extra capsule raises the chance of side effects and makes up for nothing.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem says ibuprofen is controlling the pain, so A and C, which switch her off it, look wrong before the CBD facts matter. The two right pieces also each appear twice ('for seizures' in B and C, 'Stay with the ibuprofen' in B and D), so the choices converge on B.",
+          "suggestion": "End each choice at the claim about approval and leave the advice to the explanation, e.g. 'One CBD drug is approved, for pain, by prescription only'; 'One CBD drug is approved, for seizures, and store oil isn't that drug'; 'CBD is approved for seizures, so store oil has a checked dose'; 'No CBD drug is approved for any use'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0239",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is common knowledge: anyone who has heard of 'the munchies' picks the choice about a dry mouth and hunger for snacks. The others are weak. The stem's 'No acid wear on any tooth' removes A, B has 'heat softens the enamel' and sugar in the plant, which the chief complaint denies, and C blames the pulp's blood vessels for decay that starts on the outside.",
+          "suggestion": "Give the wrong choices one believable half each, e.g. 'It dries his mouth, and acids in the smoke dissolve the enamel', 'It makes him hungry for snacks, and tar holds plaque on the teeth', 'It makes saliva more acidic, and slows its flow only while he smokes'. Or ask something that needs the material, such as which surfaces of a regular user's teeth are typically affected, or what to change first in his prevention plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -2103,6 +2103,20 @@ b-endo-0249
 b-endo-0248
 b-endo-0250
 b-endo-0252
+b-pharm-0230
+b-pharm-0233
+b-pharm-0234 retired
+b-pharm-0237
+b-pharm-0241
+b-pharm-0236
+b-pharm-0238
+b-pharm-0229
+b-pharm-0231
+b-pharm-0240
+b-pharm-0242
+b-pharm-0232
+b-pharm-0235
+b-pharm-0239
 b-gpath-0196
 b-gpath-0200
 b-gpath-0202

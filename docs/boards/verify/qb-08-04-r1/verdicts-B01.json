@@ -1,0 +1,224 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option C's tail, \"because he doesn't have it\", reads oddly as a reason for taking a medicine, and it is the only option with a \"because\" clause.",
+    "suggestion": "Use \"To prevent HIV, because he is at risk but not infected\" or simply \"To prevent an HIV infection he doesn't have\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B leans partly on \"He also reports no hepatitis\", but option B already supposes he left it off the form, so that fact doesn't refute it.",
+    "suggestion": "Rest why B on the tablet's labeled uses and on the 3-monthly testing pattern, and drop the self-report sentence."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem has the dentist holding a monitoring report on a man who isn't a patient. Many states limit report access to current or prospective patients, and the item never comments on it, so a student may take the look-up as routine.",
+    "suggestion": "Drop the sentence and end option A with \"because the source is known and the supply is short\", or add to the explanation that states limit whose report may be pulled."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options open with \"Decline\", and C is the only one that offers care, so it can be picked on tone alone.",
+    "suggestion": "Make A or D offer something too, such as D: \"Send in tramadol today, and offer him a visit next week\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "RX-1 is cited, but the explanation never says what he should take until he is seen.",
+    "suggestion": "Add a clause: an NSAID with or without acetaminophen, if he can take them, is first-line for toothache."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "EV-3 says MedWatch reporting is voluntary and ETH-37 says the ADA Code binds only members. The explanation says neither, so \"ask of the dentist\" could be read as a legal duty.",
+    "suggestion": "Add: \"MedWatch reporting is voluntary for a dentist; the ADA Code makes it an ethical obligation for members.\""
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B both rest on absolute reasons (\"only the team\", \"needs proof\"), which makes them easy to discard.",
+    "suggestion": "Soften A to \"because the team that treated her should report\"."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says Adverse Reactions \"lists what the drug did on its own\". Trial and postmarketing reactions often occur in people taking other medicines, so this is overstated.",
+    "suggestion": "Say \"It lists side effects seen in trials and after approval, not how to manage a combination with triazolam\"."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The memory cue tells students to read Contraindications and Drug Interactions, in that order, while the key names only Drug Interactions as the place to look first.",
+    "suggestion": "Reorder the cue to \"Drug Interactions, then Contraindications\", or name both sections in option A."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "\"Can be taken together\" in the stem maps straight onto \"Drug Interactions\" in the key, so A over B needs little knowledge.",
+    "suggestion": "Acceptable at difficulty 1; swapping B's section for Warnings and Precautions would make a closer distractor."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Key C opens \"It shows no need for an opioid\". Read plainly, this says that the clean report proves an opioid isn't needed, which is false: a monitoring report shows past fills and says nothing about need either way. It also conflicts with the explanation (\"it can't show that he needs an opioid\") and why C (\"changes nothing else\"). A careful student could reject C for this clause.",
+    "suggestion": "Reword C: \"It doesn't change first-line care: treat the pulp now, then ibuprofen 400 mg with acetaminophen\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says the report \"rules out one risk\". It can't rule out misuse (shared or illicit drugs, fills it doesn't capture), and the memory cue says only \"less risk\".",
+    "suggestion": "Change to \"The report lowers one concern and changes nothing else\"."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The key gives a dose for ibuprofen but none for acetaminophen.",
+    "suggestion": "Add \"500 mg\" in the key or the explanation (RX-2)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says \"he can pay for it\", but the box only shows that $190 was too much; nobody asked him about $12.",
+    "suggestion": "Say \"at $12 it is far less likely to be left at the pharmacy; confirm he can pay for it\"."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A firm cheek swelling that is growing with fever may not drain fully through the tooth, and the item doesn't say how well it drained.",
+    "suggestion": "Add \"with good drainage\" to the stem, or note in the explanation that a swelling that doesn't settle may need incision and drainage or referral."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Option C offers a fluoride rinse to a 4-year-old. Rinses aren't recommended under age 6 because young children swallow them, but why C and the explanation fault only the order. The explanation even treats it as \"more fluoride\", so a student can leave thinking that a rinse is fine for him if used after the syrup.",
+    "suggestion": "Add to why C: \"A fluoride rinse also isn't recommended before age 6, because young children swallow it\", with a cited fact; or change C to a second brushing before the dose."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 8 am dose is also sugary, but the advice covers only the evening.",
+    "suggestion": "Add: \"Do the same in the morning: dose with breakfast, then brush.\""
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "RX-18 rests on abstracts of a 1997 review and a laboratory study. It supports the advice, but thinly.",
+    "suggestion": "Add a current pediatric dentistry source on sugared medicines if one is available."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't say that enzyme induction lasts for days to weeks after the herb is stopped, so a student may think that skipping tonight's dose solves it.",
+    "suggestion": "Add: \"Skipping it tonight won't help, because the effect takes days to weeks to fade.\""
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "\"Unsafe\" in option B isn't parallel with \"No change / Deeper / Weaker\" as an answer to how the sedation changes.",
+    "suggestion": "Reword B: \"More agitated, because the two together raise serotonin\"."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and memory cue give only the 10-g mark. RX-19's threshold is 200 mg/kg or 10 g, whichever is less, with lower daily amounts when taken for longer than 24 hours. Remembered as the only cutoff, 10 g would miss a small adult or someone taking 4 g or more a day for several days.",
+    "suggestion": "Add: \"The mark is lower for people under 50 kg (200 mg/kg) and for overuse that goes on for days.\""
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C and the explanation say symptoms may not appear for 12 hours or more, but his first tablets were 22 hours ago, so option C's logic isn't fully answered.",
+    "suggestion": "Say that symptoms can be absent through the first day, and that his latest tablets were only 3 hours ago."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B has the same action as the key, so the item turns wholly on the reason given. It is still wrong (about 50 mg over 19 to 22 hours, alert, respirations 16), but sending him for B's reason would also be safe.",
+    "suggestion": "Keep it, and add to why B that the trip is right but the reason is wrong."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why D and the explanation say that stomach upset alone doesn't need allergy testing. That is right, but AB-12's quotes only call it a low-risk history and a side effect; none says that testing can be skipped.",
+    "suggestion": "Add a quote that says so directly, such as one from the 2022 US drug allergy practice parameter."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "\"Under the ADA guideline\" seems to govern the chart wording too, and the cited guideline records cover only the antibiotic.",
+    "suggestion": "Reword: \"Which antibiotic does the ADA guideline support today, and how should the chart be updated?\""
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Amoxicillin appears in two options and the side-effect note in two; A is where they meet, which is a test-taking cue.",
+    "suggestion": "Change C's chart note to \"keep the allergy alert\" or give B the side-effect note."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C says clindamycin \"upsets the gut more\"; AB-5 supports only the C. difficile risk.",
+    "suggestion": "Cut it to \"Clindamycin can lead to C. difficile infection, even after one dose\"."
+   }
+  ]
+ }
+]
