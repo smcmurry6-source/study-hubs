@@ -2300,17 +2300,17 @@ const items = [
     choices: [
       'Floss between all of the teeth',
       'Interdental brushes in front, floss in back',
-      'Floss in front, a water flosser in back',
+      'Interdental brushes in front, a toothbrush alone in back',
       'A water flosser between all of the teeth'
     ],
     answer: 1,
     fixed: false,
-    ex: 'Interdental brushes clean better than floss, so they come first wherever they fit. Open triangles have plenty of room for one. Floss is thin enough for the back spaces, where a brush would be forced. Flossing everywhere is tempting because he already does it daily. But a flat strand of floss misses plaque that a brush reaches in an open space. A water flosser can calm the gums, but trials haven\'t shown that it removes more plaque.',
+    ex: 'Interdental brushes clean better than floss, so they come first wherever they fit. Open triangles have plenty of room for one. Floss is thin enough for the back spaces, where a brush would be forced. Flossing everywhere is tempting because he already does it daily. But a flat strand of floss misses plaque that a brush reaches in an open space. A water flosser can calm the gums, but it hasn\'t clearly been shown to remove more plaque.',
     why: [
       'Floss still suits the back teeth. In the open front spaces, a brush cleans better.',
       'Correct. The brush goes where there is room for it, and floss goes where there isn\'t.',
-      'This leaves floss in the spaces where a brush would clean better. A water flosser hasn\'t been shown to remove more plaque.',
-      'Trials found calmer gums with a water flosser, but not less plaque.'
+      'The front is right. But a toothbrush doesn\'t reach between the back teeth, and floss still fits there.',
+      'In the trials behind the European guideline, a water flosser calmed the gums but didn\'t clearly remove more plaque.'
     ],
     cue: 'Brush between the teeth where it fits. Floss where it doesn\'t.',
     refs: ['PT-14'],
@@ -2333,14 +2333,14 @@ const items = [
     ],
     answer: 1,
     fixed: false,
-    ex: 'Grade is about how fast the disease moves. When records go back 5 years, the loss they show is used first, and under 2 mm in that time is grade B. Grade C from her age is the tempting answer: 40% bone loss at age 35 gives a ratio over 1.0, which points to C. But that ratio, and the match between plaque and bone loss, only estimate the speed. They are for patients without older records.',
+    ex: 'Grade is about how fast the disease moves. When records go back 5 years, the loss they show is used first, and some loss, but under 2 mm in that time, is grade B. Grade C from her age is the tempting answer: 40% bone loss at age 35 gives a ratio over 1.0, which points to C. But that ratio, and the match between plaque and bone loss, only estimate the speed. They are for patients without older records.',
     why: [
       'Not smoking and not having diabetes means that nothing raises her grade. Grade A would need no bone loss in the 5 years.',
       'Correct. Her own records show the speed directly, and 1 mm in 5 years is under the 2 mm limit for grade C.',
       'Bone loss divided by age does point to grade C here. It is an estimate for when there are no older records.',
       'Bone loss out of line with plaque is also indirect evidence. The measured loss is used before it.'
     ],
-    cue: 'Old records beat estimates: under 2 mm lost in 5 years is grade B.',
+    cue: 'Old records beat estimates: some loss, but under 2 mm in 5 years, is grade B.',
     refs: ['PS-7', 'PS-8', 'PS-9'],
     cc: 'CC11',
     fk: 'FK6',
@@ -2350,7 +2350,7 @@ const items = [
     sec: 'perio-staging-grading'
   },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0206', phase: 'dx',
-    stem: 'A 24-year-old student has had painful, bleeding gums for four days. The tips of several papillae are dead and covered by a gray layer. It is finals week, and she smokes and sleeps about four hours a night. She has no fever. The dentist gently cleans the area today. Which test should the dentist also recommend?',
+    stem: 'A 24-year-old student has had painful, bleeding gums for four days. The tips of several papillae are dead and covered by a gray layer. It is finals week, and she smokes and sleeps about four hours a night. She has no fever and hasn\'t seen a doctor in years. The dentist gently cleans the area today. Which test should the dentist also recommend?',
     choices: [
       'No test unless it comes back',
       'A biopsy of one of the papillae',

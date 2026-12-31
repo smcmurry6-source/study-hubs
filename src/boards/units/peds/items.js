@@ -2530,7 +2530,7 @@ const items = [
       "Make it for the lower teeth, which have no brackets",
       "Cover the upper front teeth only, so it is easy to breathe",
       "Fit it closely around each upper bracket, so it stays in",
-      "Leave room over the upper brackets and next to the teeth"
+      "Leave some space around the upper brackets and teeth"
     ],
     answer: 3,
     fixed: false,

@@ -1855,10 +1855,10 @@ const items = [
     sec: "ortho-tmd"
   },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-ortho-0181', phase: 'plan',
-    stem: "An 11-year-old has a firm tooth H. The bulge of the permanent canine can be felt above tooth C but is missing above tooth H. Radiographs show the crown of tooth 11 on the palatal side, overlapping a third of the width of tooth 10's fully formed root. The upper arch has room for it. What is the best plan?",
+    stem: "An 11-year-old girl has a firm tooth H. The bulge of the permanent canine can be felt above tooth C but is missing above tooth H. Radiographs show the crown of tooth 11 on the palatal side, overlapping a third of the width of tooth 10's fully formed root. The upper arch has room for it. What is the best plan?",
     choices: [
-      "Keep tooth H, and take a new radiograph in a year",
-      "Take out tooth H, and take a new radiograph in a year",
+      "Keep tooth H, and take a new radiograph within a year",
+      "Take out tooth H, and take a new radiograph within a year",
       "Keep tooth H, and uncover tooth 11 surgically",
       "Take out tooth H, and uncover tooth 11 surgically"
     ],
@@ -1867,7 +1867,7 @@ const items = [
     ex: "Tooth 11 is off course: its bulge is missing, and its crown overlaps the root of tooth 10. She is young, the overlap is small, and there is room. In such cases, taking out tooth H may let tooth 11 turn and come in without surgery. AAPD gives success of 67% to 69%, against about 40% if tooth H stays. The evidence is weak, so check again within a year. Waiting is tempting at age 11, but it gives up the best time for this.",
     why: [
       "Some of these canines do come in without help, but fewer than when the baby tooth is taken out.",
-      "Correct. This gives tooth 11 a chance to come in without surgery. If it hasn't improved in a year, surgery and braces are next.",
+      "Correct. This gives tooth 11 a chance to come in without surgery. If it hasn't improved by then, surgery and braces are next.",
       "Surgery is for a canine that is far off course or hasn't improved. Hers still has a good chance without it.",
       "Taking out tooth H is right. Whether she needs surgery too can wait until tooth 11 has had up to a year to move."
     ],
@@ -1891,7 +1891,7 @@ const items = [
     ],
     answer: 3,
     fixed: false,
-    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The guideline is to stop the active force, hold the teeth where they are, and treat the gums. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
+    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The European guideline is to stop the active force, hold the teeth where they are, and treat the gums. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
     why: [
       "A lighter force still moves the teeth while the disease is active.",
       "This stops the force, but it also lets go of the teeth. They need to be held where they are.",
