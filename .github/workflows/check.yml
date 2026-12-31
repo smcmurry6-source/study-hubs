@@ -138,7 +138,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone, game, game 2, game 3, game 4, game 5, game 6]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in six jobs of its own, a sixth in each (four ran past the time limit on slow runners, 2026-12-31)
+        part: [desktop, phone, game, game 2, game 3, game 4, game 5, game 6, game 7]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in seven jobs of its own, a seventh in each (four ran past the time limit on slow runners, 2026-12-31; an odd number, so each has all four sizes in it)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -168,7 +168,7 @@ jobs:
           FULL: ${{ needs.scope.outputs.game }}
           PART: ${{ matrix.part }}
         run: |
-          if [ "$FULL" != no ]; then node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || matrix.part == 'game 4' && 4 || matrix.part == 'game 5' && 5 || 6 }}/6
+          if [ "$FULL" != no ]; then node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || matrix.part == 'game 4' && 4 || matrix.part == 'game 5' && 5 || matrix.part == 'game 6' && 6 || 7 }}/7
           elif [ "$PART" = game ]; then node tools/ci/game-play.js --only longest
           else echo "Only questions changed: the long-question fit check runs in the first game job."; fi
       - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)
