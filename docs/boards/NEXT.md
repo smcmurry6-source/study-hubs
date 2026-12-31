@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,053 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,066 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md) and [general pathology](bank/reports/QB-10.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -123,8 +123,8 @@ a sharper alternative to `img-rad-0001`. The original remains available. Opath h
 `img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
 T-15 writes the About page's `#image-credits` list.
 
-**Gpath Parts A and B complete** (U4, 2026-12-19). The unit has 91 standalones and 11 case questions, all checked ([QB-10-04](bank/reports/QB-10.md#qb-10-04) is the latest batch).
-Next free ID is `b-gpath-0206`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+**Gpath Parts A and B complete** (U4, 2026-12-19). The unit has 104 standalones and 11 case questions, all checked ([QB-10-05](bank/reports/QB-10.md#qb-10-05) is the latest batch).
+Next free ID is `b-gpath-0219`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
 Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
 diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
 For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
