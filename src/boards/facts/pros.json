@@ -8067,6 +8067,336 @@
    ],
    "topic": "overdenture-attachments",
    "recorded": "2026-12-13"
+  },
+  {
+   "id": "CDN-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The American College of Prosthodontists guideline on complete dentures (2011) says that denture wearers should be checked every year by a dentist or dental professional: to keep the fit and function of the dentures, to look for oral lesions and bone loss, and to assess oral health. It also says that dentures should be cleaned once a year by a professional with ultrasonic cleansers, and advises against wearing them 24 hours a day. People without teeth often stop routine dental care, which delays the diagnosis of oral cancer and precancers.",
+   "conditions": "The guideline was read through the Dental Elf summary, which lists its 15 statements word for word; the journal copy is behind a paywall. The ACP calls the evidence weak for yearly ultrasonic cleaning and conflicting for continuous wear. The point on missed care is background in a 2025 survey paper, not a measured rate.",
+   "stem_names": [
+    "ACP"
+   ],
+   "cites": [
+    {
+     "src": "elf-acp-dentures-2011",
+     "loc": "Guideline 15",
+     "quote": "Patients who wear dentures should be checked annually by the dentist, prosthodontist, or dental professional for maintenance of optimum denture fit and function"
+    },
+    {
+     "src": "elf-acp-dentures-2011",
+     "loc": "Guideline 15",
+     "quote": "for evaluation for oral lesions and bone loss, and for assessment of oral health status"
+    },
+    {
+     "src": "elf-acp-dentures-2011",
+     "loc": "Guideline 14",
+     "quote": "it is not recommended that dentures should be worn continuously (24 hours per day)"
+    },
+    {
+     "src": "elf-acp-dentures-2011",
+     "loc": "Guideline 3",
+     "quote": "dentures should be cleaned annually by a dentist or dental professional using ultrasonic cleansers"
+    },
+    {
+     "src": "edentulous-oral-cancer-2025",
+     "loc": "Abstract",
+     "quote": "Loss of teeth often leads to reduced engagement with routine dental care, resulting in delayed diagnosis of oral health issues"
+    }
+   ],
+   "see": [
+    "CDN-19",
+    "CDN-20"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "denture-recall",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In a cohort of 524 people aged 85 and older followed for 3 years, the 453 denture wearers who slept in their dentures had about 2.4 times the rate of pneumonia of those who took them out at night (hazard ratio 2.38, 95% CI 1.25-4.56). Trouble swallowing was a separate risk (2.31, 1.11-4.82) in the same model. Night wearers also had more tongue and denture plaque and more Candida.",
+   "conditions": "One observational cohort in Japan: it shows an association, not that the dentures caused the pneumonia. No trial of taking dentures out at night was found. Read as the abstract.",
+   "cites": [
+    {
+     "src": "denture-sleep-pneumonia-2015",
+     "loc": "Abstract",
+     "quote": "both perceived swallowing difficulties and overnight denture wearing were independently associated with an approximately 2.3-fold higher risk of the incidence of pneumonia"
+    },
+    {
+     "src": "denture-sleep-pneumonia-2015",
+     "loc": "Abstract",
+     "quote": "for denture wearing during sleep, HR, 2.38; and 95% CI, 1.25-4.56"
+    },
+    {
+     "src": "denture-sleep-pneumonia-2015",
+     "loc": "Abstract",
+     "quote": "those who wore dentures during sleep were more likely to have tongue and denture plaque, gum inflammation, positive culture for Candida albicans"
+    },
+    {
+     "src": "denture-sleep-pneumonia-2015",
+     "loc": "Abstract",
+     "quote": "we prospectively investigated associations between a constellation of oral health behaviors and incident pneumonia"
+    }
+   ],
+   "see": [
+    "CDN-20",
+    "CDN-28"
+   ],
+   "units": [
+    "pros",
+    "medcx"
+   ],
+   "topic": "denture-night-wear-pneumonia",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OCC-27",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A night splint is used in sleep bruxism mainly to protect the teeth and restorations from the grinding. A Cochrane review found not enough evidence that splints treat the bruxism itself, though there may be some benefit for tooth wear. Sleep bruxism is now seen as centrally controlled, and adjusting the bite permanently to treat it has no basis in evidence.",
+   "conditions": "The Cochrane review dates from 2007 and pooled five small trials. A splint may lower muscle activity in some people, so say that it has not been shown to stop grinding, not that it cannot. Do not key that a splint makes crowns last longer: no trial shows it, and a 2026 trial without splints found no more failures of single ceramic molar crowns in bruxers at 3 years.",
+   "cites": [
+    {
+     "src": "cochrane-splints-bruxism-2007",
+     "loc": "Abstract",
+     "quote": "There is not sufficient evidence to state that the occlusal splint is effective for treating sleep bruxism"
+    },
+    {
+     "src": "cochrane-splints-bruxism-2007",
+     "loc": "Abstract",
+     "quote": "it may be that there is some benefit with regard to tooth wear"
+    },
+    {
+     "src": "bdj-sleep-bruxism-2018",
+     "loc": "Abstract",
+     "quote": "Oral appliances primarily aim to protect the dentition from damage caused by clenching/grinding, although they may reduce muscle activity"
+    },
+    {
+     "src": "bdj-sleep-bruxism-2018",
+     "loc": "Abstract",
+     "quote": "it is now accepted as a centrally controlled condition with various systemic risk factors"
+    },
+    {
+     "src": "bdj-sleep-bruxism-2018",
+     "loc": "Abstract",
+     "quote": "Irreversible occlusal adjustments have no basis in evidence in the management of bruxism"
+    }
+   ],
+   "units": [
+    "pros",
+    "oper",
+    "ortho"
+   ],
+   "topic": "bruxism-splint",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PCR-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When a crown margin is hard to reach and to keep dry, a conventional (non-adhesive) cement is preferred to resin cement, provided the preparation has good retention and resistance form. Resin-modified glass ionomer tolerates moisture better than conventional glass ionomer. Moisture, blood or saliva weakens any cementation, and bonding depends on a dry field.",
+   "conditions": "Narrative reviews. No cement is meant to be placed into active bleeding: control it first. If the preparation is short or tapered, the balance shifts toward bonding, which then needs isolation.",
+   "cites": [
+    {
+     "src": "cement-selection-2021",
+     "loc": "Cement selection",
+     "quote": "when access and moisture control are difficult to achieve, conventional cements are preferred over resin cements provided that acceptable retention and resistance form is achieved in preparation design"
+    },
+    {
+     "src": "cement-selection-2021",
+     "loc": "RMGI cement",
+     "quote": "has improved moisture sensitivity, better mechanical properties, lower solubility"
+    },
+    {
+     "src": "luting-cements-2023",
+     "loc": "Cementation",
+     "quote": "Adhesive fixation is also conditioned by environmental control (the absence of moisture)"
+    },
+    {
+     "src": "luting-cements-2023",
+     "loc": "Cementation",
+     "quote": "Regardless of the selected luting agent, the effectiveness of cementation procedures reduces if the material comes into contact with moisture, blood, or saliva"
+    }
+   ],
+   "see": [
+    "PCR-5",
+    "PCR-6"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "cement-moisture-control",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A tooth that has overerupted into the space opposite can leave too little room for an implant crown or bridge. Ways to regain room are reducing the tooth (with or without root canal treatment), moving it back with braces (intrusion), or surgery on the bone segment. Occlusal enamel is only about 1.0 to 1.5 mm thick, so reshaping enamel alone cannot correct more than that. One source asks for at least 6 mm from the implant shoulder to the opposing tooth.",
+   "conditions": "The enamel figure and the options come from a study of 65 patients; intrusion rests on case reports (miniscrews; over 4 mm corrected in 5 months in one). Cutting the tooth down for a crown is a real alternative, so a question must say why the patient does not want it. The 6 mm figure is from a case report citing an implant text.",
+   "cites": [
+    {
+     "src": "supraeruption-implant-2020",
+     "loc": "Discussion",
+     "quote": "occlusal reduction with or without root canal therapy"
+    },
+    {
+     "src": "supraeruption-implant-2020",
+     "loc": "Discussion",
+     "quote": "The thickness of the enamel on the occlusal surface of teeth is typically 1.0–1.5 mm"
+    },
+    {
+     "src": "supraeruption-implant-2020",
+     "loc": "Discussion",
+     "quote": "the amount of supraeruption cannot be adjusted only by enameloplasty when the opposing teeth are missing for more than 1 year"
+    },
+    {
+     "src": "molar-intrusion-case-2023",
+     "loc": "Case report",
+     "quote": "the amount of occlusal reduction required was too much, therefore it was decided to intrude the maxillary molar to gain space for the prosthetic crown"
+    },
+    {
+     "src": "molar-intrusion-space-2020",
+     "loc": "Introduction",
+     "quote": "At least 6 mm of interocclusal space is required when measured from the shoulder of the implant to the occlusal surface of the opposing tooth"
+    }
+   ],
+   "see": [
+    "PDX-15"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "supraerupted-opposing-tooth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Complex treatment is planned in phases: urgent care, disease control, re-evaluation (a holding phase), definitive treatment and maintenance. In the holding phase, home care is reinforced and the response is checked before definitive work such as a bridge begins. In a study of 1,116 fixed dental prostheses followed for a mean of 7 years, secondary caries was found in 18.4% of those in patients with poor oral hygiene, against 4% with good hygiene.",
+   "conditions": "The phases come from a review of treatment planning. No source gives a set number of months to wait. The caries figures are from one university clinic and show an association; hygiene was graded at follow-up.",
+   "cites": [
+    {
+     "src": "treatment-planning-phases-2012",
+     "loc": "Sequencing",
+     "quote": "Complex treatment plans often should be sequenced in phases, including an urgent phase, control phase, re-evaluation phase, definitive phase, and maintenance phase"
+    },
+    {
+     "src": "treatment-planning-phases-2012",
+     "loc": "Holding phase",
+     "quote": "Home care habits are reinforced, motivation for further treatment is assessed, and initial treatment and pulpal responses are re-evaluated before definitive care is begun"
+    },
+    {
+     "src": "fdp-secondary-caries-2022",
+     "loc": "Results",
+     "quote": "50 out of 272 FDPs (18.4%) in patients with poor oral hygiene"
+    },
+    {
+     "src": "fdp-secondary-caries-2022",
+     "loc": "Results",
+     "quote": "Secondary caries was found in nine out of 219 FDPs (4%) in patients with good oral hygiene"
+    }
+   ],
+   "see": [
+    "RPD-23"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "disease-control-before-prosthesis",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "To place an implant for a missing upper lateral incisor, one orthodontic study recommends at least 6.3 mm between the crowns and 5.7 mm between the roots of the central incisor and canine. In a CBCT study, 22% to 27% of upper lateral incisor sites would have left less than 2 mm between the implant and the neighboring teeth, and its authors suggest small-diameter implants or a replacement without an implant for many of these patients.",
+   "conditions": "With the usual 1.5 mm on each side (IMP-6), a 3.5 mm implant needs 6.5 mm. Smaller implants exist, so a question must say which width is available. Read as abstracts.",
+   "cites": [
+    {
+     "src": "lateral-implant-space-2010",
+     "loc": "Abstract",
+     "quote": "we recommend at least 6.3 mm of intercoronal space and 5.7 mm of interradicular space between the adjacent central incisor and canine"
+    },
+    {
+     "src": "anterior-implant-space-2019",
+     "loc": "Abstract",
+     "quote": "At maxillary lateral incisor positions, 22% (left) and 27% (right) of sites offered less than 2 millimeters between the proposed implant platform and the adjacent teeth"
+    },
+    {
+     "src": "anterior-implant-space-2019",
+     "loc": "Abstract",
+     "quote": "Practitioners should consider small-diameter implants and nonimplant tooth replacement methods for many patients missing single mandibular incisors or maxillary lateral incisors"
+    }
+   ],
+   "see": [
+    "IMP-6",
+    "FXP-10"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "lateral-incisor-implant-space",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LAB-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Defects at the finish line are common in the impressions that laboratories receive: of 1,157, 86% had at least one error, and voids at the finish line were found in 24%. The dentist is expected to review each impression before sending it. In a scan, a margin at or below the gum and a neighboring tooth make the recorded margin less sharp, because the camera cannot see it. Rescanning a small gap costs little accuracy (5 to 20 micrometers of difference in one patient), but the larger and more numerous the rescanned areas, the lower the accuracy.",
+   "conditions": "The scan studies used one scanner each, the first on a model and the second in one participant. None tested software that closes a gap by itself: say that the filled surface is an estimate, not a record of the tooth.",
+   "cites": [
+    {
+     "src": "lab-impression-quality-2017",
+     "loc": "Abstract",
+     "quote": "86% of the examined impressions had at least 1 detectable error, and 55% of the noted errors were critical errors pertaining to the finish line"
+    },
+    {
+     "src": "lab-impression-quality-2017",
+     "loc": "Abstract",
+     "quote": "void at the finish line (24.38%)"
+    },
+    {
+     "src": "lab-impression-quality-2017",
+     "loc": "Abstract",
+     "quote": "need to evaluate critically the work they send to laboratories"
+    },
+    {
+     "src": "ios-margin-factors-2017",
+     "loc": "Abstract",
+     "quote": "The curvature (sharpness) of the margin recorded by a commercial IOS is significantly affected by clinical factors obscuring visibility"
+    },
+    {
+     "src": "ios-rescan-holes-2022",
+     "loc": "Abstract",
+     "quote": "Trueness ranged from 5 to 20"
+    },
+    {
+     "src": "ios-rescan-holes-2022",
+     "loc": "Abstract",
+     "quote": "The higher the number and diameter of the rescanned areas, the lower the accuracy"
+    }
+   ],
+   "see": [
+    "LAB-2",
+    "IMR-9",
+    "IMR-13"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "margin-defect-in-impression-or-scan",
+   "recorded": "2026-12-31"
   }
  ]
 }
