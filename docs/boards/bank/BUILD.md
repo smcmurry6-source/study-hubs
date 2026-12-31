@@ -234,7 +234,8 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-10-03](reports/QB-10.md#qb-10-03). Thirteen added, none of them FK6. Now 78/129 standalones.
   - [x] 2026-12-31 · [QB-10-04](reports/QB-10.md#qb-10-04). Thirteen added, none of them FK6. Now 91/129 standalones.
   - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
-    QB-10-06 starts at `b-gpath-0219`, [from here](reports/QB-10.md#for-the-next-session-qb-10-06).
+  - [x] 2026-12-31 · [QB-10-06](reports/QB-10.md#qb-10-06). Twelve added, none of them FK6, and one dropped. Now 116/129 standalones.
+    QB-10-07 starts at `b-gpath-0232`, [from here](reports/QB-10.md#for-the-next-session-qb-10-07).
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
@@ -246,7 +247,7 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
-  *December 31, 2026 (QB-15-01 to QB-15-05).* [Fifty-eight added](reports/QB-15.md), one with an image: 116 of 151. **Next in this chain: QB-15-06**, [from here](reports/QB-15.md#for-the-next-session-qb-15-06).
+  *December 31, 2026 (QB-15-01 to QB-15-06).* [Seventy added](reports/QB-15.md), one with an image: 128 of 151. **Next in this chain: QB-15-07**, [from here](reports/QB-15.md#for-the-next-session-qb-15-07).
 - [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or

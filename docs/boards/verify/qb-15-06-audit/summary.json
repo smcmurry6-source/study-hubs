@@ -1,0 +1,365 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0268",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks which plan 'best keeps the bone', and A is the only choice that mentions bone and the only one that gives its own reason ('to turn into bone'). D also contradicts the stem: it places the implant now, when the stem says the implant is planned after growth ends. A student who has never heard of decoronation can match A to the question and strike D.",
+          "suggestion": "A: 'Take off the crown, and leave the root in place'. D: 'Remove the whole tooth now, and place the implant after growth ends', with a why line on the bone that pulling a fused tooth can cost and the ridge that shrinks over the years of waiting."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The evidence is case series rather than trials, so refer the child for this plan' is a non sequitur: weak evidence is not the reason to refer.",
+          "suggestion": "Split it: 'The evidence is case series, not trials. Refer the child to a dentist who does this procedure.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK2 (physics and chemistry) does not fit ankylosis and jaw growth.",
+          "suggestion": "Use FK1 (development, structure and function) or FK6 (pathology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0274",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B says 'likely nerve pain', but trigeminal neuralgia (D) is also a nerve pain, so B's label covers D's and a student who suspects trigeminal neuralgia can still be drawn to B.",
+          "suggestion": "In B, name the condition: 'likely constant nerve pain around the tooth', or 'likely persistent dentoalveolar pain'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says jaw muscle pain is 'a common cause of this story'. The cited fact says it is a common cause of lasting pain after a root canal, not of constant burning with pain to light touch.",
+          "suggestion": "'Jaw muscle or joint pain is a common cause of lasting pain after a root canal, but pressing the muscles and joints should then bring it on.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's 'could make things worse' is not in the cited facts, which say only that treating the tooth would not be expected to stop the pain.",
+          "suggestion": "Delete that clause or cite a source for it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0270",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem describes two teeth that behave alike and one that differs, then asks which needs a closer look. The odd one out is A, and A's reason only repeats the stem ('light stops at its line'). Common sense picks the tooth with the dark side without knowing what transillumination shows.",
+          "suggestion": "Ask for the meaning instead: describe tooth 10 only and ask what the finding most likely means. Choices: a crack that reaches dentin is likely; a craze line in enamel only; a crack proven to reach the pulp; a normal effect of using magnification. This also tests the caution that a dark side is not proof of depth."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'A crack can be there before it causes symptoms' (explanation and D's why line) is not stated in either cited fact.",
+          "suggestion": "Add a source for symptom-free cracks, or say 'feeling fine does not rule out a crack' with a cited record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0266",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "This is a ratio problem that anyone can solve with no dental knowledge: the stem gives all three numbers and even states the method ('The file and root are shortened in the same proportion'), which also warns the student off C, the main trap.",
+          "suggestion": "Make the last step need the material. For example, ask how far from the cusp tip the preparation should end if it stops 1 mm short of the root tip (18 / 0.8 = 22.5, less 1 = 21.5 mm), with 17.0, 20.0 and 22.5 mm as wrong choices. Shorten the assumption to 'Assume the distortion is even along the tooth.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports the calculation as used. RXI-24 is about panoramic magnification measured with a metal ball, and RXQ-18 only defines foreshortening. Neither describes correcting a periapical image from a file of known length.",
+          "suggestion": "Cite a source for the proportional working length calculation on periapical images."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 (research methods) does not fit image geometry.",
+          "suggestion": "Use FK2 or FK3 (physics applied to technologies)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0272",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "C changes tense: 'It will probably fuse to the bone and be lost over years, but helps keep the bone.'",
+          "suggestion": "'It will probably fuse to the bone and be lost over years, but it will help keep the bone for now.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'leaves every later choice open' overstates the cited fact ('leave later choices open'), and C's why line already uses the milder wording.",
+          "suggestion": "'and leaves later choices open'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "current"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D's 'proved them equal' is an absolute that a test-wise student strikes at once, and A is the most balanced statement of the four.",
+          "suggestion": "D: 'Healing is the same with or without the laser, since trials found no clear difference'. This keeps the same error (no difference shown read as equal) without the flag word."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The patient evidence cited is a 2022 review of lasers in general, while the stem is about a diode laser. The explanation states it as today's position with no date or scope.",
+          "suggestion": "Say 'As of a 2022 review and the 2023 European guideline, trials in patients have not shown that adding a laser heals more teeth.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0271",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B says 'With them gone', but the cited fact says treatment removes or greatly reduces the germs. The explanation itself says the seal helps with what is left.",
+          "suggestion": "B: 'With most of them gone, bone can refill.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The dentist has recommended only root canal treatment, so the stem already suggests that the answer to 'Don't you have to scrape it out too?' is no. That weakens A and D and leaves mainly B against C.",
+          "suggestion": "Accept, or drop the recommendation and have the patient ask whether a root canal alone would let the bone heal."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0269",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D spells out its own reason: 'without a vasoconstrictor' answers 'bring more blood' by the word alone.",
+          "suggestion": "D: 'Injecting 3% mepivacaine plain'. Keep the reason for the why line."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A works backward on its face: a file that goes less far would not be expected to cause more bleeding, so few students will choose it.",
+          "suggestion": "Swap in a believable change, such as rinsing with 6% sodium hypochlorite just before the file is passed."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0273",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "copy",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the sum of the other choices: it shares 'inhaled or swallowed' with B and 'chest radiograph today' with C, then adds the abdomen. It is the most cautious and complete plan, so common sense and convergence pick it without knowing that adults who inhale an object may have no symptoms.",
+          "suggestion": "Make the choices differ on one clinical idea and match in completeness. For example: 'Send the patient for chest and abdominal radiographs today'; 'Send the patient for radiographs only if the oxygen level is low'; 'Listen to the chest, and send the patient only if breath sounds are uneven'; 'Take a dental radiograph, and send the patient only if it shows the file'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited fact says 'appropriate radiographs'; it does not specify chest plus abdomen. 'One cough can also come before a swallow' is not in it either.",
+          "suggestion": "Add a source that names chest and abdominal views, and cite or drop the line about the cough."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'root canal treatment on a 40-year-old without a rubber dam' attaches the missing dam to the patient.",
+          "suggestion": "'During root canal treatment done without a rubber dam, a hand file slips from the fingers into a 40-year-old's mouth.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK2 (physics and chemistry) does not fit an inhaled or swallowed file.",
+          "suggestion": "Use FK1 (systems-level structure and function) or FK6."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0267",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A restates the stem (the teeth respond normally, aligners are the other option) and is the only choice the case supports. B, C and D are sweeping claims that are simply false, and C is easy to strike because whitening and veneers are everyday care. A student can choose A without knowing what the ADA code says, although the stem asks for the code's reason.",
+          "suggestion": "Test the rule. Key: 'Treatment that is not needed is unethical, even when the patient agrees to it'. Wrong choices of the same kind: 'Consent is valid only after a second opinion'; 'The dentist must choose the lowest-cost option'; 'The dentist must follow a patient's wishes only when a tooth is diseased'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's why line answers a claim about healthy versus diseased pulps with lesion size, which is a side point and leaves the comparison at 'not known to do worse'.",
+          "suggestion": "'Teeth with a large area of bone loss at the root tip do worse, and these teeth have none. Success would not make the treatment needed either.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0276",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem gives the direction away: the CBCT office scores 80% and the periapical office 91%, so 'lower' is the natural guess for office A on CBCT. That leaves C and D, and 'on the same day' rules out D (a breakdown over a year). C can be reached without knowing that CBCT finds lesions periapicals miss.",
+          "suggestion": "Take out office B's number (or all of office B), and keep the 91% and 80% for the explanation. Replace D with a lower-rate reason that the stem does not rule out, such as 'It would be lower, because metal streaks on CBCT hide healed bone'. Or give both rates and ask what they show about the two offices' quality of care."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'periapicals' is used as a noun in the choices, the explanation and the cue, while the stem says 'periapical radiographs'.",
+          "suggestion": "Use 'periapical radiographs' at least in choice C and the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "D's why line says 'Sealer in the canal with numbness'. In a root canal question, 'the canal' reads as the root canal, where sealer belongs.",
+          "suggestion": "'Sealer in the mandibular canal, with numbness that outlasts the anesthetic, needs a surgeon at once'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why line (sealer in the mandibular canal is not reliably reached through the root, and instruments could add injury) is sensible but not in the cited fact.",
+          "suggestion": "Add a source, or soften it to 'Reopening the tooth is not the advised way to remove it, and it delays the referral.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The day after' and 'The injection was 24 hours ago' say the same thing twice.",
+          "suggestion": "Keep one: 'Twenty-four hours after a root canal on tooth 31 was filled, ...'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

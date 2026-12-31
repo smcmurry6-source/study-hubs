@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says office A's teeth are 'imaged again with CBCT' but never says when. The why line for D rejects it because 'the new images are of the teeth at the same point', a fact the student was not given. If the CBCT is taken later, real healing (toward A) or real relapse (toward D) could also move the rate, so the reasoning that isolates the test is not fully supported by the stem. C is still the best answer.",
+        "suggestion": "Fix the timing in the stem: 'If office A's same teeth were also imaged with CBCT on the same day, what would most likely happen to its rate?' The why line for D then holds as written."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem already pairs CBCT with the lower rate (80% against 91%), which points toward 'fall' before the student applies any knowledge. The split between C and D on the reason still leaves something to answer.",
+        "suggestion": "Optional: leave out office B's result, or keep it and accept the hint because comparing the two offices is the teaching point."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The stem defines healed strictly (no dark area at all), but the 91% and 80% in EN-187 are 'favorable' outcomes, and the same record says the gap depends on the criteria (17 points strict, 7 points loose). The explanation says these teeth 'passed' without noting that the study's pass mark may differ from the stem's.",
+        "suggestion": "Write 'had a favorable result' instead of 'passed', and add that the gap is wider when any dark area counts as a failure."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for A does not directly answer the claim that CBCT shows new bone 'sooner'; it says CBCT shows both missing and regrown bone, then cites the lower pass rate.",
+        "suggestion": "Say it directly: 'CBCT does not make healing look faster. It shows remaining dark areas that a periapical hides, so fewer teeth pass.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'None of the six treated after 10 days or more did' is accurate for complete recovery, but it is easily read as no recovery at all. EN-180 says four of the six recovered partly and two not at all.",
+        "suggestion": "Write: 'of the six treated after 10 days or more, four recovered only partly and two not at all.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D is the only referral and the only same-day action; A, B and C each carry a built-in delay ('6 weeks', 'this week', '1 week'), so a test-wise student can pick the urgent option.",
+        "suggestion": "Make one distractor immediate, for example B: 'Reopen the tooth today, and draw the sealer back out'. It is still wrong for the reason its why line gives."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The lead-in 'What should the dentist do?' has no 'best' or 'next'. A steroid may be given alongside a referral, so the question should ask for the single best step.",
+        "suggestion": "Use 'What is the BEST next step?'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "EN-180 supports the key and the timing in A and C, but not the claim in the why line for B that sealer in the canal cannot be drawn back through the root and that instruments could add injury. The claim is clinically sound.",
+        "suggestion": "Add a supporting fact record for B, or leave it as accepted clinical reasoning."
+      }
+    ]
+  }
+]

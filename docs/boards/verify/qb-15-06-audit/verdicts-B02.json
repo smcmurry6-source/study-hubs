@@ -1,0 +1,44 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem gives the direction away: the CBCT office scores 80% and the periapical office 91%, so 'lower' is the natural guess for office A on CBCT. That leaves C and D, and 'on the same day' rules out D (a breakdown over a year). C can be reached without knowing that CBCT finds lesions periapicals miss.",
+    "suggestion": "Take out office B's number (or all of office B), and keep the 91% and 80% for the explanation. Replace D with a lower-rate reason that the stem does not rule out, such as 'It would be lower, because metal streaks on CBCT hide healed bone'. Or give both rates and ask what they show about the two offices' quality of care."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'periapicals' is used as a noun in the choices, the explanation and the cue, while the stem says 'periapical radiographs'.",
+    "suggestion": "Use 'periapical radiographs' at least in choice C and the cue."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "D's why line says 'Sealer in the canal with numbness'. In a root canal question, 'the canal' reads as the root canal, where sealer belongs.",
+    "suggestion": "'Sealer in the mandibular canal, with numbness that outlasts the anesthetic, needs a surgeon at once'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "B's why line (sealer in the mandibular canal is not reliably reached through the root, and instruments could add injury) is sensible but not in the cited fact.",
+    "suggestion": "Add a source, or soften it to 'Reopening the tooth is not the advised way to remove it, and it delays the referral.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'The day after' and 'The injection was 24 hours ago' say the same thing twice.",
+    "suggestion": "Keep one: 'Twenty-four hours after a root canal on tooth 31 was filled, ...'"
+   }
+  ]
+ }
+]
