@@ -1,0 +1,30 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Each wrong choice carries its own disqualifier (A 'managed her last filling', B 'has not yet met the dentist'), and D is the only one where anything has failed, so 'try the simple thing first' gets most readers to D.",
+    "suggestion": "Take the hint out of B, for example 'Scores high on a fear questionnaire at her first visit', so the student has to know that a score alone isn't a reason to sedate."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's first sentence and the cue read as a complete list of who gets sedation. The cited record (LA-85) adds patients with special needs and some clinical situations.",
+    "suggestion": "'For a fearful patient, sedation is mainly for someone who can't cooperate with behavioral methods, won't try them, or has a true dental phobia.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ }
+]

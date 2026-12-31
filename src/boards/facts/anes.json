@@ -3166,7 +3166,7 @@
    "id": "LA-86",
    "status": "verified",
    "risk": "high",
-   "claim": "Loud snoring and daytime sleepiness are hallmark symptoms of obstructive sleep apnea; obesity and a large neck add to the suspicion. It is often undiagnosed. A dentist who finds a high risk may refer the patient to a physician or sleep specialist, who makes the diagnosis. The airway of a patient with sleep apnea can close even with a minimal dose of a sedative, so oral sedation is approached with caution.",
+   "claim": "Loud snoring and daytime sleepiness are hallmark symptoms of obstructive sleep apnea; obesity, a large neck and high blood pressure add to the suspicion. It is often undiagnosed. A dentist who finds a high risk may refer the patient to a physician or sleep specialist, who makes the diagnosis. The airway of a patient with sleep apnea can close even with a minimal dose of a sedative, so oral sedation is approached with caution.",
    "conditions": "The ADA says \"may be referred\". A 2016 anesthesia guideline doesn't ask for surgery to be put off just to test for suspected sleep apnea: it lets such patients go ahead with precautions, or be referred for evaluation. So never key that all care must wait, or that sedation is forbidden. Key only that an elective oral sedative in a dental office isn't given as if the risk weren't there, that a smaller dose doesn't remove it, and that the dentist doesn't diagnose or treat it alone.",
    "units": [
     "anes",
@@ -3202,6 +3202,11 @@
      "src": "sasm-osa-screening-2016",
      "loc": "Recommendation 3.3.3",
      "quote": "Alternatively, They May Be Referred for Further Evaluation and Treatment"
+    },
+    {
+     "src": "ada-sleep-apnea",
+     "loc": "Table 2",
+     "quote": "Hypertension (present in nearly half of OSA cases)"
     }
    ],
    "see": [
@@ -3452,7 +3457,7 @@
    "id": "LA-93",
    "status": "verified",
    "risk": "high",
-   "claim": "Oral triazolam usually starts to work within 30 minutes, but its blood level peaks at about 75 minutes, and may take up to 2 hours. A second dose given before the first has peaked can add up to deeper sedation than planned, even when the total is within the labeled maximum of 0.5 mg. Under the tongue, more of the drug reaches the blood (about 53%, against 44% when swallowed).",
+   "claim": "Oral triazolam usually starts to work within 30 minutes, but its blood level peaks at about 75 minutes, and may take up to 2 hours. A second dose given before the first has peaked can add up to deeper sedation than planned, even when the total is within the labeled maximum of 0.5 mg. Under the tongue, more of the drug reaches the blood (about 53%, against 44% when swallowed). Its half-life is about 1.5 to 5.5 hours.",
    "conditions": "Onset and the 75-minute peak come from a dental review; the label says the peak is reached within 2 hours. The ADA allows divided doses for minimal sedation, up to the labeled maximum for home use, so never key that a second dose is forbidden: key the timing.",
    "units": [
     "anes",
@@ -3488,6 +3493,11 @@
      "src": "anesthprog-oral-sedation-2007",
      "loc": "Triazolam",
      "quote": "The oral bioavailability for triazolam is only 44% but can be increased to 53% with sublingual administration"
+    },
+    {
+     "src": "dm-triazolam",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "Triazolam has a mean plasma elimination half-life in the range of 1.5 to 5.5 hours"
     }
    ],
    "see": [
@@ -3537,6 +3547,16 @@
      "src": "ada-nitrous-oxide",
      "loc": "Recommendations",
      "quote": "Ask the patient to limit talking during administration of the nitrous"
+    },
+    {
+     "src": "osha-waste-anesthetic-gases",
+     "loc": "Work practices",
+     "quote": "it should be available in a variety of sizes to fit each patient properly"
+    },
+    {
+     "src": "osha-waste-anesthetic-gases",
+     "loc": "General or Dilution Ventilation",
+     "quote": "should reduce, although not entirely eliminate, the contaminating anesthetic gases"
     }
    ],
    "see": [
