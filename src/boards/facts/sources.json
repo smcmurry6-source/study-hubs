@@ -15561,5 +15561,14 @@
     "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-42.xml?part=51c&section=51c.303",
     "kind": "xml",
     "date": "2026-10-01"
+  },
+  "joddd-probing-2007": {
+    "title": "Assessment of intra- and inter-examiner reproducibility of probing depth measurements with a manual periodontal probe",
+    "org": "Peer-reviewed study",
+    "citation": "Lafzi A, Mohammadi AS, Eskandari A, Pourkhamneh S. J Dent Res Dent Clin Dent Prospects. 2007;1(1):19-25.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3522905&rettype=xml",
+    "kind": "xml",
+    "date": "2007"
   }
 }
