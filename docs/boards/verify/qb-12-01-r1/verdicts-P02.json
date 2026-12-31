@@ -1,0 +1,86 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "Option B can be defended as a second urgent patient. The stem makes everyone in their 60s, and B has jaw pain that chewing makes worse plus morning stiffness, with no word on headache, scalp, vision or how fast it eases. At that age this reads as possible jaw claudication of giant cell arteritis (morning stiffness also hints at polymyalgia rheumatica). The source cited for JP-1, in the row quoted under R02, sends 'Age >=50 with new headache or jaw claudication' for same-day ED or rheumatology care. C is still the best answer, because B's soreness is there on waking, but a well-prepared student has a real argument, and the why line for B never addresses it.",
+        "suggestion": "Make B clearly muscular or joint pain and take out the chewing trigger, e.g. \"It's sore when I wake up from clenching, and it's gone by lunch.\" or \"It clicks and aches by my ear when I yawn, and has for years.\" Then match the why line: 'Soreness on waking that wears off by midday fits night-time clenching.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says an ache that comes with effort and leaves with rest follows the heart's need for oxygen, 'not a tooth or a jaw muscle', and the cue repeats 'effort ... rest'. Jaw claudication (R02) is also pain with effort (chewing) that eases with rest, and it comes from the jaw muscles, so the two items' rules collide.",
+        "suggestion": "Say whole-body effort: 'An ache that comes with walking or yard work, not chewing, and leaves with rest...'. Cue: 'Jaw ache with body effort, not chewing, that stops with rest: think heart, not tooth.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The quotes printed under GCA-1 support age, new headache, jaw claudication, blindness or stroke, and early steroids. None supports scalp tenderness, loss of sight in one or both eyes, or sudden onset, all of which the explanation and the why line for D state. The claims are clinically correct.",
+        "suggestion": "Add quotes to GCA-1 for scalp tenderness and for sudden loss of vision in one or both eyes."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Steroids are started before a biopsy confirms it' is flatter than the source, which says 'often started even before a biopsy is done'. The why line for B only says hearing isn't what the disease most threatens, which gives the student little to learn from.",
+        "suggestion": "Write 'steroids are often started before a biopsy confirms it'. For B: 'Hearing can be affected, but far less often than sight, which is the harm that makes this an emergency.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option C's 'sealing the roots over' is loose. It could be read as surgically covering the roots with gum (root submergence), which would wound tissue in the irradiated field, instead of placing a filling over the canal openings.",
+        "suggestion": "Reword C: 'Root canal treatment, then a filling over the roots'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the why line for D rest on 'a randomized trial' of preventive hyperbaric oxygen. ORN-3 states the HOPON result, but its only printed quote is about the 2024 guideline, and its conditions say the HOPON quotes are 'not yet added'. The statement is correct but has no quote behind it.",
+        "suggestion": "Add the HOPON quote to ORN-3, or add the quoted point to the explanation: the 2024 guideline doesn't recommend routine hyperbaric oxygen before dental surgery."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Cognitive level 2 looks low. The student has to apply the dose, site and tooth findings to choose among four treatments, the same kind of task as R04, which is tagged 3.",
+        "suggestion": "Tag it cognitive level 3."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "The why line for C says viral load 'doesn't predict healing after an extraction'. Neither cited record mentions viral load: HIV-6 covers only the CD4 count, and HIV-2 only platelets and neutrophils. This is the sole reason given for rejecting C, and it is stated as settled fact.",
+        "suggestion": "Add a verified fact on viral load and complications after extraction, or rewrite the line to what the records support: 'Viral load tells how well his HIV treatment works. It isn't one of the counts that changes an extraction plan, and the reasons to extract are the same as for anyone else.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says flatly that a low CD4 count alone doesn't raise the risk and leaves 'nothing for an antibiotic to prevent'. HIV-6 rests on one retrospective study of 231 patients, as its own conditions note. The cue 'not the CD4 count' could also be taken to mean the CD4 count never matters in dental care, though it still signals a risk of opportunistic oral disease.",
+        "suggestion": "Soften it: 'A low CD4 count alone hasn't been shown to raise the risk of trouble after an extraction, so it is no reason to wait or to give an antibiotic.' Cue: 'HIV and a simple extraction: platelets and neutrophils change the plan, a low CD4 count alone doesn't.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "With a CD4 count of 140 he would normally be taking trimethoprim-sulfamethoxazole to prevent Pneumocystis pneumonia. The box says only that he restarted 'treatment', so a careful student may wonder whether he already takes an antibiotic. The key doesn't change.",
+        "suggestion": "Write 'HIV; restarted antiretroviral therapy last month' and, if there is room, list trimethoprim-sulfamethoxazole daily. If it is listed, change D to 'Extract now, with no added antibiotic'."
+      }
+    ]
+  }
+]

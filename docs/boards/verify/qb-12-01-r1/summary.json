@@ -1,0 +1,543 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0237",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B is partly defensible. 'Since they raised my water pill' says the diuretic dose was recently increased, which usually means the heart failure was recently worse, so a careful dentist could also want to call before elective care. The memory cue ('ask what changed') and the explanation ('New or worse is what counts') point to B as well as C, and B's why line deals only with the dry mouth, never the dose increase.",
+          "suggestion": "Remove the recent change: \"My mouth has been dry for years, ever since I started my water pill.\" Then B's why line can say it is a long-standing, expected drug effect. If the dose increase stays, B's why line must say why it is not a warning."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Six pounds in a week is fluid, not fat' is stated as a certainty; HF-1 treats the gain as a warning that needs a call.",
+          "suggestion": "'Six pounds in a week is more likely fluid than fat.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation and D's why line call the patient 'her', but the stem and option D never give a sex.",
+          "suggestion": "Use 'the patient', or give the sex in the stem."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option D says 'since they raised my water pill'. A recently raised diuretic implies that the care team was treating new fluid buildup, so a careful student can defend calling the physician about D: it is a recent change, and the explanation itself says 'new or worse is what counts'. The why line treats it only as dry mouth and never deals with the reason for the increase.",
+          "suggestion": "Remove the recent dose change: 'My mouth has been dry for years. It's the water pill.' Or date it and make it stable: 'since they raised my water pill two years ago'. Adjust why D to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'hers hasn't changed and her cardiologist knows' about option C, but the stem and options never give that patient's sex.",
+          "suggestion": "Use 'that patient's hasn't changed' or 'theirs'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Six pounds in a week is fluid, not fat' and 'means fluid is building up' are stated as certain. The gain is a warning sign of fluid, not proof.",
+          "suggestion": "Say 'is most likely fluid, not fat' and 'suggests fluid is building up'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0243",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks how to show whether herpes is present and C is the only option that tests the ulcers for a virus, so it can be picked with little knowledge of the topic.",
+          "suggestion": "Optional: make D a closer competitor, such as 'A biopsy of an ulcer edge for routine stain', or rate the difficulty 1."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says testing matters because herpes has a treatment, but it does not say whether treatment waits for the result in a patient with 200 neutrophils.",
+          "suggestion": "Add that her oncology team is called the same day and may start an antiviral while the test is pending."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0239",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says only to stop the opioid and call the physician 'today'. Witnessed 20-second apneas in a patient taking an opioid may be the start of respiratory depression, and the immediate safety step is missing.",
+          "suggestion": "Add: 'If he is hard to wake or his breathing is slow or shallow, call 911 and give naloxone if it is there.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The bupivacaine statement in D's why line ('wears off within a day') is not supported by the cited fact. It is correct, but uncited.",
+          "suggestion": "Cite a local anesthetic duration fact or leave as general knowledge."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The advice 'stop the opioid and call his physician today' gives no emergency step. Witnessed 20-second apneas on an opioid can be the start of respiratory depression.",
+          "suggestion": "Add: 'If he is hard to wake or his breathing is slow, call 911 and give naloxone if it is available.' Optionally add that a nonopioid such as ibuprofen plus acetaminophen is preferred for him."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0235",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The options are 'notes in her chart', but the ibuprofen dose at 2 PM was taken two hours after the extraction, presumably at home, so it would not normally be in the chart.",
+          "suggestion": "Ask 'Which fact most likely explains this?' or change A to 'Ibuprofen 600 mg given for the first time before she left'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B is presented as a 'note in her chart', but the dose was taken at home at 2 PM, two hours after the visit, so it could not normally be in a chart written at noon.",
+          "suggestion": "Ask 'Which detail most likely explains this?' or make B something recorded at the visit, e.g. 'Ibuprofen 600 mg given before she left; first time taking it'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The chart shows a month without methimazole, yet elective surgery went ahead. The explanation never says that this should have delayed the extraction, which is the lesson a dentist can use.",
+          "suggestion": "Add one sentence: elective surgery waits until her physician confirms the thyroid is controlled."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0241",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The NCI protocol picks the teeth most likely to flare' gives a reason that the cited PDQ quotes don't state; they give only the criteria.",
+          "suggestion": "'With too little time to treat everything, the NCI protocol treats only teeth that meet set limits.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Which tooth is treated' could include a desensitizer on tooth 8 (B's why line allows it) or scaling around tooth 19.",
+          "suggestion": "'Which tooth meets the protocol's criteria for treatment before chemotherapy?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The reason given ('picks the teeth most likely to flare') is an inference; the cited NCI text gives the criteria but no reason.",
+          "suggestion": "Say 'the NCI protocol limits treatment to the most urgent teeth', or leave the reason out."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0234",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The item can be answered without knowing adrenal crisis. The stem already names the right drug and says the dentist has it and is trained to give it, her BP is 74/40 and EMS is 15 minutes away; D is the only option that says 'Now' and the other three are all delays. A student who doesn't recognize the condition still picks D.",
+          "suggestion": "Test recognition and drug choice: 'EMS is 15 minutes away. Which drug from the office kit should be injected now?' with hydrocortisone 100 mg (key), epinephrine 0.3 mg, glucagon 1 mg and diphenhydramine 50 mg, and drop hydrocortisone from the stem. Keep 'before any test result' in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'injected' without a route. A dentist without an IV line would give it IM.",
+          "suggestion": "Add 'into a muscle if there is no IV line'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names the drug, says the dentist has it and is trained to give it, puts EMS 15 minutes away and shows a patient in shock. The key is the only 'now' option and the other three all wait. A student who never recognizes adrenal crisis can still pick A, so the item does not test the level-3 reasoning it is tagged for.",
+          "suggestion": "Make the student recognize the crisis: drop the hydrocortisone sentence and ask 'Which drug should she get first, before EMS arrives?' with hydrocortisone 100 mg IM against epinephrine 0.3 mg IM, glucagon 1 mg IM and diphenhydramine 50 mg IM. Keep 'before any test result' in the explanation. If the timing question stays, retag it to cognitive level 2, difficulty 1."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says only 'injected' and gives no route. A dental office will usually have no IV access.",
+          "suggestion": "Say 'hydrocortisone 100 mg into a muscle, or a vein if there is a line'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A confused, vomiting patient is described as lying flat, with no mention of protecting the airway.",
+          "suggestion": "Change to 'Lying down with her legs raised hasn't helped', and mention turning her on her side if she vomits."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0240",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says 'a temporary can go in at the end of today', which contradicts the stem's 'There is time for one procedure today'.",
+          "suggestion": "Delete that clause: 'It hurts, but a filling needs no bone healing, so it can be done next week.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Extract tooth 19, a painless, broken-down root' is awkward: a lower first molar normally has two roots, and the option calls the tooth a root.",
+          "suggestion": "'Extract tooth 19, painless and broken down to the roots'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says 'a temporary can go in at the end of today', which contradicts the stem's 'There is time for one procedure today'.",
+          "suggestion": "Delete that clause: 'It hurts, but a filling needs no bone healing, so it can be done next week.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Tooth 19, a painless, broken-down root' is loose wording for a two-rooted molar.",
+          "suggestion": "'Extract the painless retained roots of tooth 19'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0238",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue says 'symptoms gone' and the explanation refers to 'a quiet month', but the stem says only that his jaw is comfortable and his bite unchanged; quiet nights and normal sleepiness appear only as options.",
+          "suggestion": "Cue: 'Oral appliance fitted and patient feels better: still repeat the sleep test, appliance in.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'symptoms gone', but the stem gives only a comfortable jaw and an unchanged bite. It never says his symptoms resolved.",
+          "suggestion": "Change the cue to 'Oral appliance fitted: repeat the sleep test with it in, even if symptoms are gone.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0242",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The explanation and D's why line present 300 mg or more as the required dose. US (AHA/ACC) guidance accepts 162 to 325 mg of non-enteric-coated aspirin, chewed. The key is unaffected, since 81 mg is under both ranges.",
+          "suggestion": "D's why line: '81 mg is the daily prevention dose, less than any dose advised for a suspected heart attack (162 to 325 mg in US guidance).'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The options converge on B: 'four 81 mg tablets' appears twice and 'chewed and swallowed' twice, and B is the only option with both.",
+          "suggestion": "Change D to 'Two 325 mg coated tablets, swallowed whole with water', or another option that breaks the overlap."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Four 81 mg tablets' appears in two options and 'chewed and swallowed' in two. The key is the only option with both repeated features, so a test-wise student can converge on it.",
+          "suggestion": "Change B to 'One 325 mg plain tablet, swallowed whole with water', so the dose wording no longer points to A."
+        },
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "'A full dose of about 300 to 325 mg' and '300 mg or more used here' leave out that US guidance commonly gives 162 to 325 mg. The key and the rejection of 81 mg hold either way.",
+          "suggestion": "Add 'US guidance accepts 162 to 325 mg; 81 mg is too little by any of them.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The 5 versus 12 minute figures are in the fact claim, but neither printed quote contains them.",
+          "suggestion": "Add the abstract's sentence with the times to EM-13."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0236",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only reading above 120 diastolic, so it is the only one over both halves of the 180/120 cutoff and has the highest diastolic of the four. A student who applies '180/120' to the numbers alone picks B and never uses the symptoms, which is the opposite of what the item means to teach.",
+          "suggestion": "Make a distractor beat B on both numbers: A '226/128: feels well, but ran out of his pills last week', and perhaps C '204/122'. Update the explanation's '226/118' to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls 226/118 'the highest reading' and A's why line 'the highest number', but B's diastolic (124) is higher.",
+          "suggestion": "Fixed by raising A's diastolic above B's; otherwise say 'the highest systolic reading'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The item is meant to teach that symptoms, not the number, make the emergency. But D (188/124) is the only reading with a diastolic above 120; A, B and C are 112, 118 and 116. A student who matches 'over 180/120' to both numbers lands on D without reading the symptoms. It also undercuts the cue 'not the biggest number', because D has the highest diastolic.",
+          "suggestion": "Move the number cue off the key: make D 188/114 and B 226/128, or give all four a diastolic above 120 with D the lowest (e.g. A 192/122, B 226/128, C 204/126, D 188/121)."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls 226/118 'the highest reading', which is true only of the systolic; D's diastolic is higher.",
+          "suggestion": "If the numbers are changed as above this resolves; otherwise say 'the highest systolic reading'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0247",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why C rest on 'a randomized trial' of preventive hyperbaric oxygen (HOPON). The trial is in ORN-3's claim, but the only quote under it is about the 2024 ISOO-MASCC-ASCO guideline not recommending routine use; the record itself says the HOPON quote has not been added. The statement is true, so this is a sourcing gap, not wrong teaching.",
+          "suggestion": "Add the HOPON quote to ORN-3, or add the quoted support to the text: 'a randomized trial found no benefit, and current guidelines don't recommend it routinely'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A's 'sealing the roots over' can be read as surgically burying the roots under a gum flap, which would be surgery in the irradiated field, rather than placing a filling over the canal openings.",
+          "suggestion": "Reword A to 'Root canal treatment, then a filling to seal the roots'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C's 'sealing the roots over' is loose. It could be read as surgically covering the roots with gum (root submergence), which would wound tissue in the irradiated field, instead of placing a filling over the canal openings.",
+          "suggestion": "Reword C: 'Root canal treatment, then a filling over the roots'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and the why line for D rest on 'a randomized trial' of preventive hyperbaric oxygen. ORN-3 states the HOPON result, but its only printed quote is about the 2024 guideline, and its conditions say the HOPON quotes are 'not yet added'. The statement is correct but has no quote behind it.",
+          "suggestion": "Add the HOPON quote to ORN-3, or add the quoted point to the explanation: the 2024 guideline doesn't recommend routine hyperbaric oxygen before dental surgery."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 2 looks low. The student has to apply the dose, site and tooth findings to choose among four treatments, the same kind of task as R04, which is tagged 3.",
+          "suggestion": "Tag it cognitive level 3."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0245",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option D can be defended as a second urgent case. The stem puts all four patients in their 60s, and D gives jaw pain made worse by chewing plus stiffness every morning, with no duration. In that age group, new chewing-related jaw pain raises giant cell arteritis (morning stiffness also fits the polymyalgia rheumatica that often comes with it), which needs a same-day medical referral. B is still the best answer, but why D dismisses the pain as muscle or joint without a fact that rules this out, and R03 in this batch teaches the opposite reflex for the same age and symptom.",
+          "suggestion": "Make D clearly chronic and muscular, e.g. 'It's been stiff when I wake up for years, and it loosens by noon', or change the stem to 'Four adults in their 40s'. Keep why D in step with the new wording."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option B can be defended as a second urgent patient. The stem makes everyone in their 60s, and B has jaw pain that chewing makes worse plus morning stiffness, with no word on headache, scalp, vision or how fast it eases. At that age this reads as possible jaw claudication of giant cell arteritis (morning stiffness also hints at polymyalgia rheumatica). The source cited for JP-1, in the row quoted under R02, sends 'Age >=50 with new headache or jaw claudication' for same-day ED or rheumatology care. C is still the best answer, because B's soreness is there on waking, but a well-prepared student has a real argument, and the why line for B never addresses it.",
+          "suggestion": "Make B clearly muscular or joint pain and take out the chewing trigger, e.g. \"It's sore when I wake up from clenching, and it's gone by lunch.\" or \"It clicks and aches by my ear when I yawn, and has for years.\" Then match the why line: 'Soreness on waking that wears off by midday fits night-time clenching.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says an ache that comes with effort and leaves with rest follows the heart's need for oxygen, 'not a tooth or a jaw muscle', and the cue repeats 'effort ... rest'. Jaw claudication (R02) is also pain with effort (chewing) that eases with rest, and it comes from the jaw muscles, so the two items' rules collide.",
+          "suggestion": "Say whole-body effort: 'An ache that comes with walking or yard work, not chewing, and leaves with rest...'. Cue: 'Jaw ache with body effort, not chewing, that stops with rest: think heart, not tooth.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0246",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation names only vision loss, although GCA-1 lists stroke as the other serious harm. Stroke is not an option, so the key is unaffected.",
+          "suggestion": "Optionally add 'It can also cause a stroke' after the sentence on the eye."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The quotes printed under GCA-1 support age, new headache, jaw claudication, blindness or stroke, and early steroids. None supports scalp tenderness, loss of sight in one or both eyes, or sudden onset, all of which the explanation and the why line for D state. The claims are clinically correct.",
+          "suggestion": "Add quotes to GCA-1 for scalp tenderness and for sudden loss of vision in one or both eyes."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Steroids are started before a biopsy confirms it' is flatter than the source, which says 'often started even before a biopsy is done'. The why line for B only says hearing isn't what the disease most threatens, which gives the student little to learn from.",
+          "suggestion": "Write 'steroids are often started before a biopsy confirms it'. For B: 'Hearing can be affected, but far less often than sight, which is the harm that makes this an emergency.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-medcx-0244",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Nothing for an antibiotic to prevent' (explanation) and 'without a known benefit' (why A) are too absolute. Any extraction carries some infection risk, and trials of preventive antibiotics, mostly for third molars, do show fewer infections. The supported point is that his CD4 count is not a reason for routine prophylaxis.",
+          "suggestion": "Explanation: 'so it is no reason to wait or to give an antibiotic'. Why A: 'His neutrophil count is well above 500, so his HIV gives no reason for routine preventive amoxicillin, which has its own side effects.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why C says viral load 'doesn't predict healing after an extraction', but neither HIV-6 nor HIV-2 has a finding about viral load. The nearest support is the ADA line that the indications for extraction are the same as for any other patient.",
+          "suggestion": "Reword to 'A detectable virus isn't a reason to delay; the indications for extraction are the same as for anyone else', or cite a source on viral load."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The why line for C says viral load 'doesn't predict healing after an extraction'. Neither cited record mentions viral load: HIV-6 covers only the CD4 count, and HIV-2 only platelets and neutrophils. This is the sole reason given for rejecting C, and it is stated as settled fact.",
+          "suggestion": "Add a verified fact on viral load and complications after extraction, or rewrite the line to what the records support: 'Viral load tells how well his HIV treatment works. It isn't one of the counts that changes an extraction plan, and the reasons to extract are the same as for anyone else.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says flatly that a low CD4 count alone doesn't raise the risk and leaves 'nothing for an antibiotic to prevent'. HIV-6 rests on one retrospective study of 231 patients, as its own conditions note. The cue 'not the CD4 count' could also be taken to mean the CD4 count never matters in dental care, though it still signals a risk of opportunistic oral disease.",
+          "suggestion": "Soften it: 'A low CD4 count alone hasn't been shown to raise the risk of trouble after an extraction, so it is no reason to wait or to give an antibiotic.' Cue: 'HIV and a simple extraction: platelets and neutrophils change the plan, a low CD4 count alone doesn't.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "With a CD4 count of 140 he would normally be taking trimethoprim-sulfamethoxazole to prevent Pneumocystis pneumonia. The box says only that he restarted 'treatment', so a careful student may wonder whether he already takes an antibiotic. The key doesn't change.",
+          "suggestion": "Write 'HIV; restarted antiretroviral therapy last month' and, if there is room, list trimethoprim-sulfamethoxazole daily. If it is listed, change D to 'Extract now, with no added antibiotic'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

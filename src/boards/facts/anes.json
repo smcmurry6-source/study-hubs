@@ -3797,7 +3797,8 @@
    "claim": "A pounding heart, trembling and anxiety that start within minutes of an injection with epinephrine and pass quickly are effects of the epinephrine, more so if some of it enters a vessel. Without hives, swelling, wheeze or low blood pressure they aren't an allergy, though patients often call them one.",
    "conditions": "Applies when the stem gives the solution, the timing, a short course and no allergic signs. Any allergic sign sends the patient to an allergist (b-anes-0147).",
    "units": [
-    "anes"
+    "anes",
+    "medcx"
    ],
    "cites": [
     {

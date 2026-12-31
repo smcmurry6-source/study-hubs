@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option B is partly defensible. 'Since they raised my water pill' says the diuretic dose was recently increased, which usually means the heart failure was recently worse, so a careful dentist could also want to call before elective care. The memory cue ('ask what changed') and the explanation ('New or worse is what counts') point to B as well as C, and B's why line deals only with the dry mouth, never the dose increase.",
+    "suggestion": "Remove the recent change: \"My mouth has been dry for years, ever since I started my water pill.\" Then B's why line can say it is a long-standing, expected drug effect. If the dose increase stays, B's why line must say why it is not a warning."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Six pounds in a week is fluid, not fat' is stated as a certainty; HF-1 treats the gain as a warning that needs a call.",
+    "suggestion": "'Six pounds in a week is more likely fluid than fat.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The explanation and D's why line call the patient 'her', but the stem and option D never give a sex.",
+    "suggestion": "Use 'the patient', or give the sex in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem asks how to show whether herpes is present and C is the only option that tests the ulcers for a virus, so it can be picked with little knowledge of the topic.",
+    "suggestion": "Optional: make D a closer competitor, such as 'A biopsy of an ulcer edge for routine stain', or rate the difficulty 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says only to stop the opioid and call the physician 'today'. Witnessed 20-second apneas in a patient taking an opioid may be the start of respiratory depression, and the immediate safety step is missing.",
+    "suggestion": "Add: 'If he is hard to wake or his breathing is slow or shallow, call 911 and give naloxone if it is there.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The bupivacaine statement in D's why line ('wears off within a day') is not supported by the cited fact. It is correct, but uncited.",
+    "suggestion": "Cite a local anesthetic duration fact or leave as general knowledge."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The options are 'notes in her chart', but the ibuprofen dose at 2 PM was taken two hours after the extraction, presumably at home, so it would not normally be in the chart.",
+    "suggestion": "Ask 'Which fact most likely explains this?' or change A to 'Ibuprofen 600 mg given for the first time before she left'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The NCI protocol picks the teeth most likely to flare' gives a reason that the cited PDQ quotes don't state; they give only the criteria.",
+    "suggestion": "'With too little time to treat everything, the NCI protocol treats only teeth that meet set limits.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Which tooth is treated' could include a desensitizer on tooth 8 (B's why line allows it) or scaling around tooth 19.",
+    "suggestion": "'Which tooth meets the protocol's criteria for treatment before chemotherapy?'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The item can be answered without knowing adrenal crisis. The stem already names the right drug and says the dentist has it and is trained to give it, her BP is 74/40 and EMS is 15 minutes away; D is the only option that says 'Now' and the other three are all delays. A student who doesn't recognize the condition still picks D.",
+    "suggestion": "Test recognition and drug choice: 'EMS is 15 minutes away. Which drug from the office kit should be injected now?' with hydrocortisone 100 mg (key), epinephrine 0.3 mg, glucagon 1 mg and diphenhydramine 50 mg, and drop hydrocortisone from the stem. Keep 'before any test result' in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'injected' without a route. A dentist without an IV line would give it IM.",
+    "suggestion": "Add 'into a muscle if there is no IV line'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line says 'a temporary can go in at the end of today', which contradicts the stem's 'There is time for one procedure today'.",
+    "suggestion": "Delete that clause: 'It hurts, but a filling needs no bone healing, so it can be done next week.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Extract tooth 19, a painless, broken-down root' is awkward: a lower first molar normally has two roots, and the option calls the tooth a root.",
+    "suggestion": "'Extract tooth 19, painless and broken down to the roots'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue says 'symptoms gone' and the explanation refers to 'a quiet month', but the stem says only that his jaw is comfortable and his bite unchanged; quiet nights and normal sleepiness appear only as options.",
+    "suggestion": "Cue: 'Oral appliance fitted and patient feels better: still repeat the sleep test, appliance in.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The explanation and D's why line present 300 mg or more as the required dose. US (AHA/ACC) guidance accepts 162 to 325 mg of non-enteric-coated aspirin, chewed. The key is unaffected, since 81 mg is under both ranges.",
+    "suggestion": "D's why line: '81 mg is the daily prevention dose, less than any dose advised for a suspected heart attack (162 to 325 mg in US guidance).'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options converge on B: 'four 81 mg tablets' appears twice and 'chewed and swallowed' twice, and B is the only option with both.",
+    "suggestion": "Change D to 'Two 325 mg coated tablets, swallowed whole with water', or another option that breaks the overlap."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only reading above 120 diastolic, so it is the only one over both halves of the 180/120 cutoff and has the highest diastolic of the four. A student who applies '180/120' to the numbers alone picks B and never uses the symptoms, which is the opposite of what the item means to teach.",
+    "suggestion": "Make a distractor beat B on both numbers: A '226/128: feels well, but ran out of his pills last week', and perhaps C '204/122'. Update the explanation's '226/118' to match."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls 226/118 'the highest reading' and A's why line 'the highest number', but B's diastolic (124) is higher.",
+    "suggestion": "Fixed by raising A's diastolic above B's; otherwise say 'the highest systolic reading'."
+   }
+  ]
+ }
+]
