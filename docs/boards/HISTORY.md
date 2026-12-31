@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Anatomy, first batch (QB-21-01)
+
+Sixteen new anatomy questions, 2,166 in all: a sinking baby molar, a clicking jaw, a boy of 7 with no adult teeth, molars renumbered by an old extraction, what has formed by the first prenatal visit, a peg lateral, a node behind the chin, ears after a cleft repair, bleeding under the tongue during implant drilling, a lump that drains through the ear, braces after leukemia, a consent form that leaves out the tongue, a tongue-tie ad, a neck "cyst" at 52, a split uvula and grooves that date an illness.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-02, the last 15 in anatomy. [Report](bank/reports/QB-21.md#qb-21-01).
+
 ### 2026-12-31 · Endodontics, eighth and last batch (QB-15-08)
 
 Ten new endodontics questions, 2,150 in all, which takes endodontics to its goal of 151: a loosened tooth whose cold response comes back, braces on a root-filled tooth, a bulge growing inside a canal, a fungus ball around old filling material, what loupes add, a talon cusp ground down over months, bare bone from a dam clamp, a post removed too hot, air or allergy, and a 94% that belongs to another surgeon's method.
