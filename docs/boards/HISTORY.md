@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, fourth batch (QB-16-04)
+
+Twelve new prosthodontics questions, 2,298 in all: when a bridge beats an implant, checking a full-arch implant scan, clenching after sertraline, a denture that drops after a drying drug, implants with Sjogren disease, a partial denture after periodontitis, a short soft palate after cleft repair, dentures at age 5 with ectodermal dysplasia, fast-wearing molars in dentinogenesis imperfecta, a firm fold under a denture edge, crowns remade for a flaw no one else sees, and a study that counts implants instead of patients.
+No key was wrong and none was dropped. The check found three to fix. The audit found six: five could be guessed, and one had a second answer that could be defended. All twelve passed the last read. 4 helpers. Next in this chain is QB-16-05. [Report](bank/reports/QB-16.md#qb-16-04).
+
 ### 2026-12-31 · Research (QB-22)
 
 Nine new research questions, 2,286 in all: AND and OR in a search, a disease that changed its name in 2014, a blank smoking box, a bar chart that starts at 29, a running total that always climbs, four trials that disagree, trials that were never reported, the worst scorers who improve anyway, and the fee at a community health center.
