@@ -16,19 +16,19 @@
 **Stem:** What most likely explains his infections?
 
 A. Too few neutrophils
-B. Too few antibodies
-C. Neutrophils that can't kill bacteria
-D. White cells clogging the lungs
+B. White cells clogging the lungs
+C. Too few antibodies
+D. Neutrophils that can't kill bacteria
 
-**Keyed answer:** B
+**Keyed answer:** C
 
 **Explanation:** Work out the neutrophils first: 42,000 × 10% = 4,200/mm³, which is normal. The percentage looks low only because leukemia cells crowd the count. Those cells are B lymphocytes that don't work, and they keep healthy B cells from making antibody. Low antibody levels lead to repeated chest infections with bacteria such as pneumococcus. The flagged neutrophil percentage is the most tempting wrong answer. Ask his oncologist whether his antibody (IgG) level has been checked, and treat a dental infection early.
 
 **Why each option:**
 - A: 10% of 42,000 is 4,200/mm³, a normal number of neutrophils.
-- B: Correct. This leukemia keeps healthy B cells from making enough antibody.
-- C: Neutrophils usually work normally in this leukemia before treatment. The faulty cells are lymphocytes.
-- D: Clogged lung vessels are extremely rare in this leukemia, and they cause sudden breathlessness, not repeated pneumonia.
+- B: Clogged lung vessels are extremely rare in this leukemia, and they cause sudden breathlessness, not repeated pneumonia.
+- C: Correct. This leukemia keeps healthy B cells from making enough antibody.
+- D: Neutrophils usually work normally in this leukemia before treatment. The faulty cells are lymphocytes.
 
 **Memory cue:** Chronic lymphocytic leukemia: many lymphocytes, little antibody.
 
@@ -49,6 +49,59 @@ D. White cells clogging the lungs
   - Blood differential test (Normal Results): "Band (young neutrophil): 0% to 3%"
 
 ### R02
+
+**Patient:** Female, 61 years old
+**Chief Complaint:** "My tongue stopped burning, but now my feet are numb."
+**Background and/or Patient History:**
+- Type 2 diabetes for nine years, A1C never above 6.8%
+- Metformin for nine years
+- Folic acid for four months, for anemia with large red cells
+**Current Findings:**
+- Hemoglobin was 9.8 g/dL and is now 12.6 g/dL
+- Unsteady when she closes her eyes
+- Cannot feel a tuning fork at her toes
+
+**Stem:** What most likely explains the numb feet?
+
+A. Lack of vitamin B12
+B. Nerve damage from diabetes
+C. Lack of iron
+D. Too much folic acid
+
+**Keyed answer:** A
+
+**Explanation:** A lack of folate and a lack of vitamin B12 cause the same anemia with large red cells. Folic acid can correct the blood in both, but it does nothing for the nerves, so a B12 deficiency goes on damaging them even as the blood count improves. Long-term metformin is a known cause. Diabetes is the most tempting wrong answer, but it would not explain the large red cells, and her glucose has been well controlled. Call her physician this week for a B12 level, because late treatment can leave the damage permanent. Avoid nitrous oxide until it is checked, since it inactivates B12.
+
+**Why each option:**
+- A: Correct. Folic acid fixed the anemia and hid the B12 deficiency while the nerves got worse.
+- B: Diabetes can numb the feet, but it does not cause anemia with large red cells.
+- C: Iron deficiency makes red cells small, not large, and does not take away balance or the feel of vibration.
+- D: Folic acid hides the problem and may even speed it up, but the damage comes from the missing B12.
+
+**Memory cue:** Large red cells: check B12 before giving folic acid. Folic acid fixes the blood, not the nerves.
+
+**Tags:** cc CC7; fk FK2 (+FK1, FK6); cognitive level 3; difficulty 3; phase dx
+
+**Cited facts:**
+- GBC-20 [verified]: Folate deficiency and vitamin B12 deficiency cause the same anemia with large red cells. Folic acid can correct the anemia of a B12 deficiency while the nerve damage goes on, or even speeds up. Early nerve signs are less vibration and position sense in the limbs. B12 deficiency also causes numb, tingling hands and feet and loss of balance. Long-term metformin is one cause. Nerve damage can be permanent if treatment is late. (Conditions: Severe nerve disease from low B12 can occur without anemia or large cells. Diabetes can cause numb feet too.)
+  - Vitamin B12 Deficiency (Diagnosis): "folate supplementation can mask vitamin B12 deficiency and may alleviate megaloblastic anemia but allow the neurologic deficits to progress or even accelerate"
+  - Vitamin B12 Deficiency (Symptoms and Signs): "In early stages, decreased position and vibratory sensation in the extremities"
+  - Vitamin B12 deficiency anemia (Symptoms): "Numbness and tingling of hands and feet"
+  - Vitamin B12 deficiency anemia (Causes): "Long term use of the medicine metformin"
+  - Vitamin B12 deficiency anemia (Outlook): "This may be permanent if you do not start treatment promptly after your symptoms begin"
+- GPS-5 [verified]: Both folate deficiency and vitamin B12 deficiency can cause anemia with enlarged red cells. (Conditions: Cell size alone cannot distinguish these causes.)
+  - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Glossary, macrocytic anemia): "macrocytic anemia"
+  - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Glossary, macrocytic anemia): "abnormally large red blood cells. Example: Folate and vitamin B 12 deficient anemia"
+- GPS-4 [verified]: The typical iron deficiency anemia pattern combines reduced hemoglobin with small, pale erythrocytes (microcytosis and hypochromia). (Conditions: Typical established pattern only. Other causes of microcytosis exist.)
+  - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Analysis of Nutrition and the Hematologic System): "Iron deficiency anemia is characterized by a low hemoglobin concentration with small (microcytic), pale (hypochromic) red blood cells."
+- LA-76 [verified]: Nitrous oxide exposure has been linked to irreversible inactivation of cobalamin (vitamin B12), which can affect myelin and DNA synthesis. Because of concerns about myeloneuropathy, a patient with untreated vitamin B12 deficiency is not a candidate for nitrous oxide. Vegans and vegetarians may be at risk of B12 deficiency, since cobalamin comes from animal foods. (Conditions: AAPD pediatric dental guidance. Its B12 findings come from general anesthesia at higher concentrations and for longer than dental use, and it says more research is needed at the concentrations and durations used in dentistry: do not key B12 harm as an established risk of routine dental nitrous oxide in a patient without B12 deficiency. It reports that prophylactic B12 before nitrous oxide under general anesthesia gave equivocal results: do not key B12 supplementation.)
+  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "The exposure to nitrous oxide has been linked to irreversible inactivation of cobalamin (vitamin B12) which can impact myelin and DNA synthesis"
+  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "Due to concerns for myeloneuropathy, patients with untreated vitamin B12 deficiency are not candidates for nitrous oxide inhalation"
+  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "vegans/vegetarians may be at risk for vitamin B 12 deficiency"
+  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "albeit at higher concentrations and for significantly longer duration than most dental procedures"
+  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "Additional research is needed for better understanding of the metabolic consequences of nitrous oxide exposure, especially at the concentration and duration used in dentistry"
+
+### R03
 
 **Patient:** Female, 44 years old
 **Chief Complaint:** "Our dog nipped my hand last night. It barely bled."
@@ -94,257 +147,7 @@ D. Tetanus
   - Risk of Bacteremia in Febrile Children and Young Adults With Sickle Cell Disease in a Multicenter Emergency Department Cohort (Introduction): "due to the functional asplenia"
   - Risk of Bacteremia in Febrile Children and Young Adults With Sickle Cell Disease in a Multicenter Emergency Department Cohort (Key Points): "bacteremia was present in 1.1% of the encounters"
 
-### R03
-
-**Patient:** Male, 29 years old
-**Chief Complaint:** "I'm cured, so my little girl won't have the hemophilia gene."
-**Background and/or Patient History:**
-- Severe hemophilia B
-- One gene therapy infusion two years ago; no factor injections since
-- His wife has no bleeding disorder in her family
-- Their daughter is due in March
-**Current Findings:**
-- Factor IX activity 36% last month
-- Tooth 30 needs extraction
-
-**Stem:** He was born with a faulty factor IX gene and treated with a working one. Which will his daughter get from him?
-
-A. The working one
-B. The faulty one
-C. Either one, with equal chances
-D. Neither one
-
-**Keyed answer:** B
-
-**Explanation:** The treatment put a working factor IX gene into his liver cells. It did not change his sperm, so he still passes on what he was born with. His faulty gene is on his only X chromosome, and every daughter gets that X. She will be a carrier, and some carriers have low enough levels to bleed, so her factor IX should be measured before any surgery. The working gene is the most tempting wrong answer because his own level has gone up, but only his liver has it. His own level can change over time, so get a current one before an extraction.
-
-**Why each option:**
-- A: The working gene is in his liver cells. It does not reach his children.
-- B: Correct. Gene therapy treats his liver, not his sperm.
-- C: Equal chances fit a mother who carries the gene. He has one X chromosome, and every daughter gets it.
-- D: That is true of a son, who gets his Y chromosome. A daughter gets his X, and the gene is on it.
-
-**Memory cue:** Gene therapy changes the patient's own cells, not what the children inherit.
-
-**Tags:** cc CC13; fk FK1 (+FK4); cognitive level 2; difficulty 2; phase prev
-
-**Cited facts:**
-- GGD-25 [verified]: Current gene therapy treats body (somatic) cells, not eggs or sperm, so its effect is not passed to children. A man treated for hemophilia still passes on his own X chromosome with the faulty gene. Gene therapy for hemophilia B delivers a working factor IX gene to the liver. The label calls for regular checks of the factor IX level afterward. (Conditions: Germline gene therapy (eggs, sperm or embryos) is a separate idea and is not used in patients.)
-  - What are the ethical issues surrounding gene therapy? (Page text): "This type of genetic alteration cannot be passed to a person’s children."
-  - Somatic Cells (Definition): "DNA mutations in somatic cells can affect an individual, but they cannot be passed on to their offspring"
-  - Hemgenix (etranacogene dezaparvovec) kit, CSL Behring (5.4): "due to the integration of liver-targeting AAV vector DNA into the genome"
-  - Hemgenix (etranacogene dezaparvovec) kit, CSL Behring (5.5): "Monitor patients regularly for their Factor IX activity"
-- GEN-6 [verified]: A father passes his X to every daughter and his Y to every son. A paternal X-linked dominant variant thus goes to all daughters and no sons. (Conditions: Conventional XX/XY inheritance outside the shared regions of the sex chromosomes.)
-  - Anatomy and Physiology 2e, 28.7 Patterns of Inheritance (X-linked Dominant or Recessive Inheritance): "An X-linked transmission pattern involves genes located on the X chromosome"
-  - Anatomy and Physiology 2e, 28.7 Patterns of Inheritance (X-linked Dominant or Recessive Inheritance): "When a male transmits a Y chromosome, the child is male, and when a male parent transmits an X chromosome, the child is female."
-  - Anatomy and Physiology 2e, 28.7 Patterns of Inheritance (X-linked Dominant or Recessive Inheritance): "an affected male would pass the disease gene to all of the female offspring, but none of the male offspring"
-- GGD-10 [verified]: A daughter of a man with hemophilia carries the gene. About 30% of carriers have a factor level under 40 IU/dL and can bleed like someone with mild hemophilia, including after an extraction. The World Federation of Hemophilia recommends measuring the factor level of every carrier before major procedures or surgery. The aPTT can be normal in mild hemophilia. (Conditions: Obligate carriers include every biological daughter of a man with hemophilia. A carrier with a normal level may never need factor.)
-  - WFH Guidelines for the Management of Hemophilia, 3rd edition (9.2 Carriers): "any biological daughter of a father with hemophilia"
-  - WFH Guidelines for the Management of Hemophilia, 3rd edition (4.2 Carriers): "with approximately 30% having levels <40 IU/dL"
-  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Recommendation 9.2.3): "should have their FVIII/FIX levels measured to establish their baseline levels prior to major procedures, surgery, or pregnancy"
-  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Factor levels in carriers): "experience bleeding problems similar to males with mild hemophilia (e.g., hemorrhaging after dental extraction, surgery, or trauma)"
-  - WFH Guidelines for the Management of Hemophilia, 3rd edition (3.2, remark on APTT): "In some cases of mild hemophilia A or B, APTT may be within the normal range"
-
 ### R04
-
-**Patient:** Female, 61 years old
-**Chief Complaint:** "My tongue stopped burning, but now my feet are numb."
-**Background and/or Patient History:**
-- Type 2 diabetes for nine years, A1C never above 6.8%
-- Metformin for nine years
-- Folic acid for four months, for anemia with large red cells
-**Current Findings:**
-- Hemoglobin was 9.8 g/dL and is now 12.6 g/dL
-- Unsteady when she closes her eyes
-- Cannot feel a tuning fork at her toes
-
-**Stem:** What most likely explains the numb feet?
-
-A. Lack of iron
-B. Lack of vitamin B12
-C. Too much folic acid
-D. Nerve damage from diabetes
-
-**Keyed answer:** B
-
-**Explanation:** A lack of folate and a lack of vitamin B12 cause the same anemia with large red cells. Folic acid can correct the blood in both, but it does nothing for the nerves, so a B12 deficiency goes on damaging them even as the blood count improves. Long-term metformin is a known cause. Diabetes is the most tempting wrong answer, but it would not explain the large red cells, and her glucose has been well controlled. Call her physician this week for a B12 level, because late treatment can leave the damage permanent. Avoid nitrous oxide until it is checked, since it inactivates B12.
-
-**Why each option:**
-- A: Iron deficiency makes red cells small, not large, and does not take away balance or the feel of vibration.
-- B: Correct. Folic acid fixed the anemia and hid the B12 deficiency while the nerves got worse.
-- C: Folic acid hides the problem and may even speed it up, but the damage comes from the missing B12.
-- D: Diabetes can numb the feet, but it does not cause anemia with large red cells.
-
-**Memory cue:** Large red cells: check B12 before giving folic acid. Folic acid fixes the blood, not the nerves.
-
-**Tags:** cc CC7; fk FK2 (+FK1, FK6); cognitive level 3; difficulty 3; phase dx
-
-**Cited facts:**
-- GBC-20 [verified]: Folate deficiency and vitamin B12 deficiency cause the same anemia with large red cells. Folic acid can correct the anemia of a B12 deficiency while the nerve damage goes on, or even speeds up. Early nerve signs are less vibration and position sense in the limbs. B12 deficiency also causes numb, tingling hands and feet and loss of balance. Long-term metformin is one cause. Nerve damage can be permanent if treatment is late. (Conditions: Severe nerve disease from low B12 can occur without anemia or large cells. Diabetes can cause numb feet too.)
-  - Vitamin B12 Deficiency (Diagnosis): "folate supplementation can mask vitamin B12 deficiency and may alleviate megaloblastic anemia but allow the neurologic deficits to progress or even accelerate"
-  - Vitamin B12 Deficiency (Symptoms and Signs): "In early stages, decreased position and vibratory sensation in the extremities"
-  - Vitamin B12 deficiency anemia (Symptoms): "Numbness and tingling of hands and feet"
-  - Vitamin B12 deficiency anemia (Causes): "Long term use of the medicine metformin"
-  - Vitamin B12 deficiency anemia (Outlook): "This may be permanent if you do not start treatment promptly after your symptoms begin"
-- GPS-5 [verified]: Both folate deficiency and vitamin B12 deficiency can cause anemia with enlarged red cells. (Conditions: Cell size alone cannot distinguish these causes.)
-  - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Glossary, macrocytic anemia): "macrocytic anemia"
-  - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Glossary, macrocytic anemia): "abnormally large red blood cells. Example: Folate and vitamin B 12 deficient anemia"
-- GPS-4 [verified]: The typical iron deficiency anemia pattern combines reduced hemoglobin with small, pale erythrocytes (microcytosis and hypochromia). (Conditions: Typical established pattern only. Other causes of microcytosis exist.)
-  - Nutrition for Nurses, Assess and Analyze the Impact of Nutrition on the Hematological System (Analysis of Nutrition and the Hematologic System): "Iron deficiency anemia is characterized by a low hemoglobin concentration with small (microcytic), pale (hypochromic) red blood cells."
-- LA-76 [verified]: Nitrous oxide exposure has been linked to irreversible inactivation of cobalamin (vitamin B12), which can affect myelin and DNA synthesis. Because of concerns about myeloneuropathy, a patient with untreated vitamin B12 deficiency is not a candidate for nitrous oxide. Vegans and vegetarians may be at risk of B12 deficiency, since cobalamin comes from animal foods. (Conditions: AAPD pediatric dental guidance. Its B12 findings come from general anesthesia at higher concentrations and for longer than dental use, and it says more research is needed at the concentrations and durations used in dentistry: do not key B12 harm as an established risk of routine dental nitrous oxide in a patient without B12 deficiency. It reports that prophylactic B12 before nitrous oxide under general anesthesia gave equivocal results: do not key B12 supplementation.)
-  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "The exposure to nitrous oxide has been linked to irreversible inactivation of cobalamin (vitamin B12) which can impact myelin and DNA synthesis"
-  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "Due to concerns for myeloneuropathy, patients with untreated vitamin B12 deficiency are not candidates for nitrous oxide inhalation"
-  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "vegans/vegetarians may be at risk for vitamin B 12 deficiency"
-  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "albeit at higher concentrations and for significantly longer duration than most dental procedures"
-  - Use of Nitrous Oxide for Pediatric Dental Patients (Best Practices) (Background): "Additional research is needed for better understanding of the metabolic consequences of nitrous oxide exposure, especially at the concentration and duration used in dentistry"
-
-### R05
-
-**Patient:** Female, 26 years old
-**Chief Complaint:** "Please take my wisdom teeth out before I move."
-**Background and/or Patient History:**
-- Her bowel tore without warning when she was 22
-- Her brother died at 28 when an artery burst
-- Bruises from light bumps
-**Current Findings:**
-- Teeth 17 and 32 impacted, with no symptoms or disease
-- Veins show clearly through the skin of her chest
-- Fingers bend far back; height 5 ft 2 in
-
-**Stem:** Which protein is most likely faulty?
-
-A. Von Willebrand factor
-B. Type III collagen
-C. Fibrillin-1
-D. Type I collagen
-
-**Keyed answer:** B
-
-**Explanation:** Her torn bowel, her brother's burst artery, easy bruising and skin that shows the veins suggest vascular Ehlers-Danlos syndrome. Type III collagen, which strengthens skin, vessel walls and bowel, is faulty or scarce. Fibrillin-1 is the most tempting wrong answer because Marfan syndrome also tears the aorta, but those patients are usually tall with long fingers, and it doesn't tear the bowel. These teeth cause no trouble, so leave them alone and refer her for diagnosis before any surgery. An extraction she truly needs is planned with her physicians.
-
-**Why each option:**
-- A: Low von Willebrand factor causes bruises and long bleeding. It does not tear an artery or bowel.
-- B: Correct. Without enough type III collagen, vessels and bowel can tear on their own.
-- C: That is Marfan syndrome. It weakens the aorta, but it does not explain the torn bowel or see-through skin.
-- D: That is brittle bone disease. It causes repeated fractures, not a torn bowel and see-through skin.
-
-**Memory cue:** Type I collagen: bone. Type III: vessels and bowel. Fibrillin-1: tall, long fingers, aorta.
-
-**Tags:** cc CC9; fk FK4 (+FK1, FK6); cognitive level 3; difficulty 3; phase dx
-
-**Cited facts:**
-- GGD-26 [verified]: In vascular Ehlers-Danlos syndrome, type III collagen is faulty or scarce. It is the collagen of skin, blood vessel walls and bowel, so arteries and the bowel can tear without warning. Easy bruising and thin skin that shows the veins are the most common other signs, and the small joints bend too far. Elective surgery is generally avoided unless the benefit is large. Faulty type I collagen causes brittle bones instead (osteogenesis imperfecta). (Conditions: Many small planned procedures have been done without a death, so an essential extraction is planned, not refused.)
-  - COL3A1 gene (Normal Function): "Type III collagen is found in the skin, lungs, intestinal walls, and the walls of blood vessels."
-  - Ehlers-Danlos syndrome (Description): "are caused by unpredictable tearing (rupture) of blood vessels and organs"
-  - Vascular Ehlers-Danlos syndrome in children: evaluating the importance of diagnosis and follow-up during childhood (Discussion): "Easy and/or excessive bruising and thin translucent skin were the most common minor diagnostic criteria"
-  - Elective Cholecystectomy in Vascular Ehlers-Danlos Syndrome (Introduction): "elective operations are generally avoided unless the anticipated benefit is substantial and cannot be achieved by a lower‐risk strategy"
-  - Osteogenesis imperfecta (Causes): "A reduction in type I collagen causes bones to be brittle and to fracture easily"
-- GGD-7 [verified]: Marfan syndrome shows as a tall, slender build, long fingers, an arm span longer than the height, a highly arched palate with crowded teeth, and a dislocated lens. The aorta can stretch and tear, which can be fatal, so an echocardiogram of the aorta is done and repeated. (Conditions: The signs raise suspicion. They do not make the diagnosis. Mitral valve prolapse in Marfan syndrome is not a reason for antibiotics before dental care (IE-3).)
-  - Marfan syndrome (Description): "The two primary features of Marfan syndrome are vision problems caused by a dislocated lens (ectopia lentis) in one or both eyes and defects in the large blood vessel"
-  - Marfan syndrome (Description): "Aortic aneurysm and dissection can be life threatening"
-  - Marfan syndrome (Symptoms): "Highly arched palate and crowded teeth"
-  - Marfan syndrome (Exams and Tests): "An echocardiogram or another test should be done every year to look at the base of the aorta"
-- GBC-2 [verified]: In von Willebrand disease the platelet count is usually normal and the PTT is normal or only slightly long. Low von Willebrand factor antigen and activity make the diagnosis. The PTT detects lack of any clotting factor except VII, which the PT measures, and XIII. (Conditions: A PTT reads normal until a factor falls to roughly 30%, so a mild single-factor deficiency can also be missed.)
-  - Von Willebrand Disease (Overview): "Screening tests usually show a normal platelet count and, possibly, a slightly prolonged partial thromboplastin time (PTT)."
-  - Von Willebrand Disease (Overview): "Diagnosis is based on low levels of von Willebrand factor antigen and von Willebrand factor activity"
-  - Excessive Bleeding (Testing): "The aPTT tests for deficiencies of all clotting factors except factor VII (measured by the PT) and factor XIII"
-  - Excessive Bleeding (Testing): "A normal result indicates that at least 30% of all coagulation factors in the pathway are present"
-
-### R06
-
-**Patient:** Male, 58 years old
-**Chief Complaint:** "I start rituximab for my arthritis in two weeks."
-**Background and/or Patient History:**
-- Rheumatoid arthritis
-- Never told he had hepatitis; no vaccine records
-**Current Findings:**
-- Tooth 30 needs extraction
-- Surface antigen (HBsAg): negative
-- Surface antibody (anti-HBs): negative
-- Total core antibody (total anti-HBc): positive; IgM core antibody: negative
-
-**Stem:** What concern do these hepatitis B results raise about the rituximab?
-
-A. He may be immune from a vaccine, and could lose that
-B. He may never have been exposed, and could catch it
-C. He may have caught it recently, and it could get worse
-D. He may have hidden virus, and it could flare
-
-**Keyed answer:** D
-
-**Explanation:** The vaccine never produces core antibody. When it is the only positive marker, it may be a false alarm, an old infection whose surface antibody has faded, or a little virus still hiding in the liver. Rituximab removes B cells and can let that virus flare, sometimes with liver failure. "Never exposed" is the most tempting wrong answer because both surface tests are negative. Make sure his rheumatologist has seen this result before the first dose. The usual next steps are a repeat test, a hepatitis B DNA level and advice from a physician who manages hepatitis B. Use the same standard precautions for his extraction as for anyone.
-
-**Why each option:**
-- A: A vaccine produces surface antibody only. His surface antibody is negative and his core antibody is positive.
-- B: Someone never exposed should have a negative core antibody. His is positive, so hidden virus has to be ruled out first.
-- C: A recent infection usually shows surface antigen or IgM core antibody. Both are negative.
-- D: Correct. Core antibody alone can mean hidden virus, and rituximab can wake it.
-
-**Memory cue:** Core antibody never comes from the vaccine. Even alone, sort it out before rituximab, which can wake hidden virus.
-
-**Tags:** cc CC7; fk FK5 (+FK7, FK8); cognitive level 3; difficulty 3; phase plan
-
-**Cited facts:**
-- GIM-22 [verified]: A positive total hepatitis B core antibody with a negative surface antigen and a negative surface antibody can be a false positive or can mean virus still hidden in the liver (occult infection). The usual steps are to repeat the test and then measure hepatitis B virus DNA. Rituximab can reactivate hepatitis B in people whose only marker is core antibody, sometimes with liver failure and death. Its label says to measure HBsAg and anti-HBc in everyone before the first dose, and to consult a physician who manages hepatitis B when either is positive. (Conditions: An old infection whose surface antibody has faded gives the same pattern. The false-positive share varies widely with the assay.)
-  - Rituxan (rituximab) injection, Genentech (5.3): "also in patients who are HBsAg negative but are hepatitis B core antibody (anti-HBc) positive"
-  - Rituxan (rituximab) injection, Genentech (5.3): "Screen all patients for HBV infection by measuring HBsAg and anti-HBc before initiating treatment with RITUXAN."
-  - Rituxan (rituximab) injection, Genentech (5.3): "consult with physicians with expertise in managing hepatitis B"
-  - Isolated Anti-HBc: Significance and Management (Abstract): "Although this pattern can be a false-positive of the serology, it can also be found in patients with occult HBV infection"
-  - Isolated Anti-HBc: Significance and Management (Management): "it is first recommended to rule out a false positive with a second assay"
-- GIM-2 [verified]: Total antibody to the hepatitis B core antigen appears after any hepatitis B infection and usually lasts for life. A vaccine does not produce it. A resolved infection shows negative HBsAg, positive anti-HBs, positive total anti-HBc and negative IgM anti-HBc. (Conditions: An isolated positive total anti-HBc has other readings, including a false positive. Vaccination and resolved infection share a negative HBsAg and a positive anti-HBs.)
-  - Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023 (Total anti-HBc): "Total anti-HBc develops in all HBV infections, resolved or current, and typically persists for life."
-  - Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023 (Total anti-HBc): "Persons whose immunity to HBV is from a vaccine do not develop anti-HBc."
-  - Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023 (Table 1): "Resolved infection Negative Positive Positive Negative"
-- HEP-1 [verified]: Viral hepatitis: dentists and staff use standard precautions for all patients. Hepatitis B is preventable by vaccination (two or three injections over about 6 months); there is no hepatitis C vaccine, but current treatment cures more than 90% of cases.
-  - Hepatitis Viruses (Oral Health Topics) (Key Points): "should comply with all standard precautions (e.g., wearing appropriate personal protective equipment and disinfecting equipment and surfaces after each patient) for all patients"
-  - Hepatitis Viruses (Oral Health Topics) (Background): "HBV infection is preventable through vaccination, most commonly administered in two or three injections over the course of six months. Although there is no vaccine for HCV, current treatment regimens can cure more than 90% of cases."
-
-### R07
-
-**Patient:** Male, 24 years old
-**Chief Complaint:** "If every cell in my body has the bad gene, why did I get only one cancer?"
-**Background and/or Patient History:**
-- Bone cancer in his leg at 16, treated
-- His sister had breast cancer at 29
-- Genetic test: he inherited one faulty copy of the TP53 gene
-**Current Findings:**
-- Here for a cleaning
-
-**Stem:** Which of his cells is most likely to become a tumor?
-
-A. One that also loses its good copy
-B. One that has stopped dividing
-C. One where the faulty copy switches on
-D. One the immune system cannot reach
-
-**Keyed answer:** A
-
-**Explanation:** TP53 is a tumor suppressor gene: it works as a brake on cell division. He was born with one broken brake in every cell, and the good copy still holds each cell back. A tumor starts in a cell that loses the good copy too. Most people need two losses in the same cell, and he needs only one, which is why these cancers come so early. A faulty copy that switches on is the most tempting wrong answer, but that is an oncogene, which can drive growth with a single faulty copy. Check his mouth and neck carefully, and send any new lump for prompt evaluation.
-
-**Why each option:**
-- A: Correct. With both copies lost, nothing holds that cell's growth back.
-- B: A tumor needs cells that keep dividing. A cell that has stopped is an unlikely place to start.
-- C: That is how an oncogene works. A faulty brake does harm when no working copy is left.
-- D: The immune system can remove some abnormal cells, but the step that starts the tumor is losing the good copy.
-
-**Memory cue:** Tumor suppressor: usually both copies must be lost. Oncogene: one faulty copy is enough.
-
-**Tags:** cc CC9; fk FK1 (+FK4, FK6); cognitive level 2; difficulty 2; phase dx
-
-**Cited facts:**
-- NEO-19 [verified]: TP53 is a tumor suppressor gene: it normally holds back cell growth and division. In Li-Fraumeni syndrome one altered copy is inherited and is in essentially every cell. A cancer starts after a cell also loses its other copy, which happens in some cells of almost everyone who inherits the change. Breast cancer, bone cancer and soft tissue sarcoma at a young age are typical. (Conditions: Other genes and the environment also affect the risk.)
-  - Li-Fraumeni syndrome (Causes): "it normally helps control the growth and division of cells"
-  - Li-Fraumeni syndrome (Causes): "are present in essentially every cell in the body"
-  - Li-Fraumeni syndrome (Inheritance): "Cells with two altered copies of this gene do not make functional TP53 protein, which allows tumors to develop."
-  - Li-Fraumeni syndrome (Inheritance): "will eventually acquire a mutation in the second copy of the gene in some cells"
-  - Li-Fraumeni syndrome (Description): "particularly in children and young adults"
-- NEO-18 [verified]: Cetuximab is an antibody that blocks the epidermal growth factor receptor (EGFR). Normally the receptor switches Ras on. A mutated Ras stays on whatever the receptor does, so blocking the receptor does not stop the growth signal. The label rules cetuximab out for Ras-mutant colorectal cancer. It is approved for squamous cell carcinoma of the head and neck. (Conditions: The Ras limit on the label is for colorectal cancer.)
-  - Erbitux (cetuximab) solution, ImClone (12.1): "the resulting mutant Ras proteins are continuously active regardless of EGFR regulation"
-  - Erbitux (cetuximab) solution, ImClone (1.2): "is not indicated for treatment of Ras-mutant colorectal cancer"
-  - Erbitux (cetuximab) solution, ImClone (1): "is an epidermal growth factor receptor (EGFR) antagonist"
-  - Erbitux (cetuximab) solution, ImClone (1.1): "locally or regionally advanced squamous cell carcinoma of the head and neck"
-
-### R08
 
 **Patient:** Female, 34 years old
 **Chief Complaint:** "I bled for nine days after my tonsils came out."
@@ -398,6 +201,203 @@ D. Factor XII
   - WFH Guidelines for the Management of Hemophilia, 3rd edition (Table 2-1): "<1 IU/dL (<0.01 IU/mL) or <1% of normal Spontaneous bleeding into joints or muscles"
   - WFH Guidelines for the Management of Hemophilia, 3rd edition (Table 2-1): "1-5 IU/dL (0.01-0.05 IU/mL) or 1-5% of normal Occasional spontaneous bleeding; prolonged bleeding with minor trauma or surgery"
   - WFH Guidelines for the Management of Hemophilia, 3rd edition (Table 2-1): "5-40 IU/dL (0.05-0.40 IU/mL) or 5-<40% of normal Severe bleeding with major trauma or surgery; rare spontaneous bleeding"
+
+### R05
+
+**Patient:** Female, 26 years old
+**Chief Complaint:** "Please take my wisdom teeth out before I move."
+**Background and/or Patient History:**
+- Her bowel tore without warning when she was 22
+- Her brother died at 28 when an artery burst
+- Bruises from light bumps
+**Current Findings:**
+- Teeth 17 and 32 impacted, with no symptoms or disease
+- Veins show clearly through the skin of her chest
+- Fingers bend far back; height 5 ft 2 in
+
+**Stem:** Which protein is most likely faulty?
+
+A. Von Willebrand factor
+B. Fibrillin-1
+C. Type III collagen
+D. Type I collagen
+
+**Keyed answer:** C
+
+**Explanation:** Her torn bowel, her brother's burst artery, easy bruising and skin that shows the veins suggest vascular Ehlers-Danlos syndrome. Type III collagen, which strengthens skin, vessel walls and bowel, is faulty or scarce. Fibrillin-1 is the most tempting wrong answer because Marfan syndrome also tears the aorta, but those patients are usually tall with long fingers, and it doesn't tear the bowel. These teeth cause no trouble, so leave them alone and refer her for diagnosis before any surgery. An extraction she truly needs is planned with her physicians.
+
+**Why each option:**
+- A: Low von Willebrand factor causes bruises and long bleeding. It does not tear an artery or bowel.
+- B: That is Marfan syndrome. It weakens the aorta, but it does not explain the torn bowel or see-through skin.
+- C: Correct. Without enough type III collagen, vessels and bowel can tear on their own.
+- D: That is brittle bone disease. It causes repeated fractures, not a torn bowel and see-through skin.
+
+**Memory cue:** Type I collagen: bone. Type III: vessels and bowel. Fibrillin-1: tall, long fingers, aorta.
+
+**Tags:** cc CC9; fk FK4 (+FK1, FK6); cognitive level 3; difficulty 3; phase dx
+
+**Cited facts:**
+- GGD-26 [verified]: In vascular Ehlers-Danlos syndrome, type III collagen is faulty or scarce. It is the collagen of skin, blood vessel walls and bowel, so arteries and the bowel can tear without warning. Easy bruising and thin skin that shows the veins are the most common other signs, and the small joints bend too far. Elective surgery is generally avoided unless the benefit is large. Faulty type I collagen causes brittle bones instead (osteogenesis imperfecta). (Conditions: Many small planned procedures have been done without a death, so an essential extraction is planned, not refused.)
+  - COL3A1 gene (Normal Function): "Type III collagen is found in the skin, lungs, intestinal walls, and the walls of blood vessels."
+  - Ehlers-Danlos syndrome (Description): "are caused by unpredictable tearing (rupture) of blood vessels and organs"
+  - Vascular Ehlers-Danlos syndrome in children: evaluating the importance of diagnosis and follow-up during childhood (Discussion): "Easy and/or excessive bruising and thin translucent skin were the most common minor diagnostic criteria"
+  - Elective Cholecystectomy in Vascular Ehlers-Danlos Syndrome (Introduction): "elective operations are generally avoided unless the anticipated benefit is substantial and cannot be achieved by a lower‐risk strategy"
+  - Osteogenesis imperfecta (Causes): "A reduction in type I collagen causes bones to be brittle and to fracture easily"
+- GGD-7 [verified]: Marfan syndrome shows as a tall, slender build, long fingers, an arm span longer than the height, a highly arched palate with crowded teeth, and a dislocated lens. The aorta can stretch and tear, which can be fatal, so an echocardiogram of the aorta is done and repeated. (Conditions: The signs raise suspicion. They do not make the diagnosis. Mitral valve prolapse in Marfan syndrome is not a reason for antibiotics before dental care (IE-3).)
+  - Marfan syndrome (Description): "The two primary features of Marfan syndrome are vision problems caused by a dislocated lens (ectopia lentis) in one or both eyes and defects in the large blood vessel"
+  - Marfan syndrome (Description): "Aortic aneurysm and dissection can be life threatening"
+  - Marfan syndrome (Symptoms): "Highly arched palate and crowded teeth"
+  - Marfan syndrome (Exams and Tests): "An echocardiogram or another test should be done every year to look at the base of the aorta"
+- GBC-2 [verified]: In von Willebrand disease the platelet count is usually normal and the PTT is normal or only slightly long. Low von Willebrand factor antigen and activity make the diagnosis. The PTT detects lack of any clotting factor except VII, which the PT measures, and XIII. (Conditions: A PTT reads normal until a factor falls to roughly 30%, so a mild single-factor deficiency can also be missed.)
+  - Von Willebrand Disease (Overview): "Screening tests usually show a normal platelet count and, possibly, a slightly prolonged partial thromboplastin time (PTT)."
+  - Von Willebrand Disease (Overview): "Diagnosis is based on low levels of von Willebrand factor antigen and von Willebrand factor activity"
+  - Excessive Bleeding (Testing): "The aPTT tests for deficiencies of all clotting factors except factor VII (measured by the PT) and factor XIII"
+  - Excessive Bleeding (Testing): "A normal result indicates that at least 30% of all coagulation factors in the pathway are present"
+
+### R06
+
+**Patient:** Male, 47 years old
+**Chief Complaint:** "Twice this fall I woke up at 2 a.m. covered in hives."
+**Background and/or Patient History:**
+- He had eaten a hamburger at about 9 p.m. both nights
+- Ate beef for years without trouble
+- Several tick bites last summer in Tennessee
+- Apixaban for atrial fibrillation
+**Current Findings:**
+- Tooth 19 needs extraction
+- Blood pressure 124/78
+
+**Stem:** Until he sees an allergist, which product should stay out of his mouth?
+
+A. Polyglactin 910 suture
+B. Oxidized cellulose
+C. Tranexamic acid mouthwash
+D. Gelatin sponge
+
+**Keyed answer:** D
+
+**Explanation:** Hives several hours after beef, following tick bites, suggest alpha-gal syndrome, an allergy to a sugar found in mammals. The common gelatin sponge is made from pig skin, and in a socket the reaction could come within an hour. Oxidized cellulose is the most tempting wrong answer because it is also left in the socket, but it is made from plants. If the tooth can wait, have the allergy tested first. Bovine thrombin and animal collagen plugs carry the same risk, so check the label of anything you leave in the wound.
+
+**Why each option:**
+- A: This suture is synthetic. Gut suture is the one made from animals.
+- B: It is made from plants, not animals.
+- C: It is a synthetic drug, not an animal product.
+- D: Correct. The gelatin comes from pigs, which have the same sugar as beef.
+
+**Memory cue:** Hives hours after red meat: no gelatin, animal collagen or bovine thrombin in the socket.
+
+**Tags:** cc CC33; fk FK5 (+FK3); cognitive level 3; difficulty 3; phase tx
+
+**Cited facts:**
+- GIM-25 [verified]: Alpha-gal syndrome is an allergy to a sugar found in mammals. In the US the lone star tick usually starts it. Reactions come 3 to 6 hours after eating beef, pork or lamb, but within an hour when the product goes into the body. Products made from mammals can set it off, gelatin sponges (Gelfoam is made from pig skin) among them. Oxidized cellulose comes from plants. One published hospital list puts oxidized cellulose, synthetic sutures and tranexamic acid on its safe side, and gelatin sponges, animal collagen and animal thrombin on the unsafe side. (Conditions: People react to different amounts, and some also react to milk or gelatin capsules. Check each product with the maker and the allergist. Pharmacy fillers can contain mammal products.)
+  - Perioperative Considerations for Alpha-Gal Syndrome: A Literature Review and Single-Center Experience in a Highly Endemic Area (Introduction): "AGS reactions are often delayed 3–6 h after exposure, and patients have frequently tolerated red meat for many years"
+  - Perioperative Considerations for Alpha-Gal Syndrome: A Literature Review and Single-Center Experience in a Highly Endemic Area (Etiology): "typically have an immediate onset of symptoms within 1 h"
+  - Perioperative Considerations for Alpha-Gal Syndrome: A Literature Review and Single-Center Experience in a Highly Endemic Area (Introduction): "Amblyomma americanum , whose bite causes alpha-gal sensitization"
+  - Perioperative Considerations for Alpha-Gal Syndrome: A Literature Review and Single-Center Experience in a Highly Endemic Area (Medication Allergies): "present in several vaccines and hemostatic agents"
+  - Neurosurgical Management of Patients with Alpha-Gal Syndrome (Table 1, potentially unsafe): "Gelfoam (porcine skin gelatin granules)"
+  - Neurosurgical Management of Patients with Alpha-Gal Syndrome (Table 1, safe): "Synthetic (Nylon, Prolene, Vicryl)"
+  - Neurosurgical Management of Patients with Alpha-Gal Syndrome (Table 1, safe): "Tranexamic acid (spray and IV)"
+  - Evolution of hemostatic agents in surgical practice (Oxidized regenerated cellulose): "it was not derived from human or animal sources"
+
+### R07
+
+**Patient:** Male, 29 years old
+**Chief Complaint:** "I'm cured, so my little girl won't have the hemophilia gene."
+**Background and/or Patient History:**
+- Severe hemophilia B
+- One gene therapy infusion two years ago; no factor injections since
+- His wife has no bleeding disorder in her family
+- Their daughter is due in March
+**Current Findings:**
+- Factor IX activity 36% last month
+- Tooth 30 needs extraction
+
+**Stem:** He was born with a faulty factor IX gene and treated with a working one. Which will his daughter get from him?
+
+A. The working one
+B. Neither one
+C. Either one, with equal chances
+D. The faulty one
+
+**Keyed answer:** D
+
+**Explanation:** The treatment put a working factor IX gene into his liver cells. It did not change his sperm, so he still passes on what he was born with. His faulty gene is on his only X chromosome, and every daughter gets that X. She will be a carrier, and some carriers have low enough levels to bleed, so her factor IX should be measured before any surgery. The working gene is the most tempting wrong answer because his own level has gone up, but only his liver has it. His own level can change over time, so get a current one before an extraction.
+
+**Why each option:**
+- A: The working gene is in his liver cells. It does not reach his children.
+- B: That is true of a son, who gets his Y chromosome. A daughter gets his X, and the gene is on it.
+- C: Equal chances fit a mother who carries the gene. He has one X chromosome, and every daughter gets it.
+- D: Correct. Gene therapy treats his liver, not his sperm.
+
+**Memory cue:** Gene therapy changes the patient's own cells, not what the children inherit.
+
+**Tags:** cc CC13; fk FK1 (+FK4); cognitive level 2; difficulty 2; phase prev
+
+**Cited facts:**
+- GGD-25 [verified]: Current gene therapy treats body (somatic) cells, not eggs or sperm, so its effect is not passed to children. A man treated for hemophilia still passes on his own X chromosome with the faulty gene. Gene therapy for hemophilia B delivers a working factor IX gene to the liver. The label calls for regular checks of the factor IX level afterward. (Conditions: Germline gene therapy (eggs, sperm or embryos) is a separate idea and is not used in patients.)
+  - What are the ethical issues surrounding gene therapy? (Page text): "This type of genetic alteration cannot be passed to a person’s children."
+  - Somatic Cells (Definition): "DNA mutations in somatic cells can affect an individual, but they cannot be passed on to their offspring"
+  - Hemgenix (etranacogene dezaparvovec) kit, CSL Behring (5.4): "due to the integration of liver-targeting AAV vector DNA into the genome"
+  - Hemgenix (etranacogene dezaparvovec) kit, CSL Behring (5.5): "Monitor patients regularly for their Factor IX activity"
+- GEN-6 [verified]: A father passes his X to every daughter and his Y to every son. A paternal X-linked dominant variant thus goes to all daughters and no sons. (Conditions: Conventional XX/XY inheritance outside the shared regions of the sex chromosomes.)
+  - Anatomy and Physiology 2e, 28.7 Patterns of Inheritance (X-linked Dominant or Recessive Inheritance): "An X-linked transmission pattern involves genes located on the X chromosome"
+  - Anatomy and Physiology 2e, 28.7 Patterns of Inheritance (X-linked Dominant or Recessive Inheritance): "When a male transmits a Y chromosome, the child is male, and when a male parent transmits an X chromosome, the child is female."
+  - Anatomy and Physiology 2e, 28.7 Patterns of Inheritance (X-linked Dominant or Recessive Inheritance): "an affected male would pass the disease gene to all of the female offspring, but none of the male offspring"
+- GGD-10 [verified]: A daughter of a man with hemophilia carries the gene. About 30% of carriers have a factor level under 40 IU/dL and can bleed like someone with mild hemophilia, including after an extraction. The World Federation of Hemophilia recommends measuring the factor level of every carrier before major procedures or surgery. The aPTT can be normal in mild hemophilia. (Conditions: Obligate carriers include every biological daughter of a man with hemophilia. A carrier with a normal level may never need factor.)
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (9.2 Carriers): "any biological daughter of a father with hemophilia"
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (4.2 Carriers): "with approximately 30% having levels <40 IU/dL"
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Recommendation 9.2.3): "should have their FVIII/FIX levels measured to establish their baseline levels prior to major procedures, surgery, or pregnancy"
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Factor levels in carriers): "experience bleeding problems similar to males with mild hemophilia (e.g., hemorrhaging after dental extraction, surgery, or trauma)"
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (3.2, remark on APTT): "In some cases of mild hemophilia A or B, APTT may be within the normal range"
+
+### R08
+
+**Patient:** Male, 58 years old
+**Chief Complaint:** "I start rituximab for my arthritis in two weeks."
+**Background and/or Patient History:**
+- Rheumatoid arthritis
+- Never told he had hepatitis; no vaccine records
+**Current Findings:**
+- Tooth 30 needs extraction
+- Surface antigen (HBsAg): negative
+- Surface antibody (anti-HBs): negative
+- Total core antibody (total anti-HBc): positive; IgM core antibody: negative
+
+**Stem:** What concern do these hepatitis B results raise about the rituximab?
+
+A. He may be immune from a vaccine, and could lose that
+B. He may never have been exposed, and could catch it
+C. He may have hidden virus, and it could flare
+D. He may have caught it recently, and it could get worse
+
+**Keyed answer:** C
+
+**Explanation:** The vaccine never produces core antibody. When it is the only positive marker, it may be a false alarm, an old infection whose surface antibody has faded, or a little virus still hiding in the liver. Rituximab removes B cells and can let that virus flare, sometimes with liver failure. "Never exposed" is the most tempting wrong answer because both surface tests are negative. Make sure his rheumatologist has seen this result before the first dose. The usual next steps are a repeat test, a hepatitis B DNA level and advice from a physician who manages hepatitis B. Use the same standard precautions for his extraction as for anyone.
+
+**Why each option:**
+- A: A vaccine produces surface antibody only. His surface antibody is negative and his core antibody is positive.
+- B: Someone never exposed should have a negative core antibody. His is positive, so hidden virus has to be ruled out first.
+- C: Correct. Core antibody alone can mean hidden virus, and rituximab can wake it.
+- D: A recent infection usually shows surface antigen or IgM core antibody. Both are negative.
+
+**Memory cue:** Core antibody never comes from the vaccine. Even alone, sort it out before rituximab, which can wake hidden virus.
+
+**Tags:** cc CC7; fk FK5 (+FK7, FK8); cognitive level 3; difficulty 3; phase plan
+
+**Cited facts:**
+- GIM-22 [verified]: A positive total hepatitis B core antibody with a negative surface antigen and a negative surface antibody can be a false positive or can mean virus still hidden in the liver (occult infection). The usual steps are to repeat the test and then measure hepatitis B virus DNA. Rituximab can reactivate hepatitis B in people whose only marker is core antibody, sometimes with liver failure and death. Its label says to measure HBsAg and anti-HBc in everyone before the first dose, and to consult a physician who manages hepatitis B when either is positive. (Conditions: An old infection whose surface antibody has faded gives the same pattern. The false-positive share varies widely with the assay.)
+  - Rituxan (rituximab) injection, Genentech (5.3): "also in patients who are HBsAg negative but are hepatitis B core antibody (anti-HBc) positive"
+  - Rituxan (rituximab) injection, Genentech (5.3): "Screen all patients for HBV infection by measuring HBsAg and anti-HBc before initiating treatment with RITUXAN."
+  - Rituxan (rituximab) injection, Genentech (5.3): "consult with physicians with expertise in managing hepatitis B"
+  - Isolated Anti-HBc: Significance and Management (Abstract): "Although this pattern can be a false-positive of the serology, it can also be found in patients with occult HBV infection"
+  - Isolated Anti-HBc: Significance and Management (Management): "it is first recommended to rule out a false positive with a second assay"
+- GIM-2 [verified]: Total antibody to the hepatitis B core antigen appears after any hepatitis B infection and usually lasts for life. A vaccine does not produce it. A resolved infection shows negative HBsAg, positive anti-HBs, positive total anti-HBc and negative IgM anti-HBc. (Conditions: An isolated positive total anti-HBc has other readings, including a false positive. Vaccination and resolved infection share a negative HBsAg and a positive anti-HBs.)
+  - Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023 (Total anti-HBc): "Total anti-HBc develops in all HBV infections, resolved or current, and typically persists for life."
+  - Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023 (Total anti-HBc): "Persons whose immunity to HBV is from a vaccine do not develop anti-HBc."
+  - Screening and Testing for Hepatitis B Virus Infection: CDC Recommendations, United States, 2023 (Table 1): "Resolved infection Negative Positive Positive Negative"
+- HEP-1 [verified]: Viral hepatitis: dentists and staff use standard precautions for all patients. Hepatitis B is preventable by vaccination (two or three injections over about 6 months); there is no hepatitis C vaccine, but current treatment cures more than 90% of cases.
+  - Hepatitis Viruses (Oral Health Topics) (Key Points): "should comply with all standard precautions (e.g., wearing appropriate personal protective equipment and disinfecting equipment and surfaces after each patient) for all patients"
+  - Hepatitis Viruses (Oral Health Topics) (Background): "HBV infection is preventable through vaccination, most commonly administered in two or three injections over the course of six months. Although there is no vaccine for HCV, current treatment regimens can cure more than 90% of cases."
 
 ### R09
 
@@ -456,6 +456,95 @@ D. 50%
 
 ### R10
 
+**Patient:** Male, 24 years old
+**Chief Complaint:** "If every cell in my body has the bad gene, why did I get only one cancer?"
+**Background and/or Patient History:**
+- Bone cancer in his leg at 16, treated
+- His sister had breast cancer at 29
+- Genetic test: he inherited one faulty copy of the TP53 gene
+**Current Findings:**
+- Here for a cleaning
+
+**Stem:** Which of his cells is most likely to become a tumor?
+
+A. One the immune system cannot reach
+B. One that has stopped dividing
+C. One that also loses its good copy
+D. One where the faulty copy switches on
+
+**Keyed answer:** C
+
+**Explanation:** TP53 is a tumor suppressor gene: it works as a brake on cell division. He was born with one broken brake in every cell, and the good copy still holds each cell back. A tumor starts in a cell that loses the good copy too. Most people need two losses in the same cell, and he needs only one, which is why these cancers come so early. A faulty copy that switches on is the most tempting wrong answer, but that is an oncogene, which can drive growth with a single faulty copy. Check his mouth and neck carefully, and send any new lump for prompt evaluation.
+
+**Why each option:**
+- A: The immune system can remove some abnormal cells, but the step that starts the tumor is losing the good copy.
+- B: A tumor needs cells that keep dividing. A cell that has stopped is an unlikely place to start.
+- C: Correct. With both copies lost, nothing holds that cell's growth back.
+- D: That is how an oncogene works. A faulty brake does harm when no working copy is left.
+
+**Memory cue:** Tumor suppressor: usually both copies must be lost. Oncogene: one faulty copy is enough.
+
+**Tags:** cc CC9; fk FK1 (+FK4, FK6); cognitive level 2; difficulty 2; phase dx
+
+**Cited facts:**
+- NEO-19 [verified]: TP53 is a tumor suppressor gene: it normally holds back cell growth and division. In Li-Fraumeni syndrome one altered copy is inherited and is in essentially every cell. A cancer starts after a cell also loses its other copy, which happens in some cells of almost everyone who inherits the change. Breast cancer, bone cancer and soft tissue sarcoma at a young age are typical. (Conditions: Other genes and the environment also affect the risk.)
+  - Li-Fraumeni syndrome (Causes): "it normally helps control the growth and division of cells"
+  - Li-Fraumeni syndrome (Causes): "are present in essentially every cell in the body"
+  - Li-Fraumeni syndrome (Inheritance): "Cells with two altered copies of this gene do not make functional TP53 protein, which allows tumors to develop."
+  - Li-Fraumeni syndrome (Inheritance): "will eventually acquire a mutation in the second copy of the gene in some cells"
+  - Li-Fraumeni syndrome (Description): "particularly in children and young adults"
+- NEO-18 [verified]: Cetuximab is an antibody that blocks the epidermal growth factor receptor (EGFR). Normally the receptor switches Ras on. A mutated Ras stays on whatever the receptor does, so blocking the receptor does not stop the growth signal. The label rules cetuximab out for Ras-mutant colorectal cancer. It is approved for squamous cell carcinoma of the head and neck. (Conditions: The Ras limit on the label is for colorectal cancer.)
+  - Erbitux (cetuximab) solution, ImClone (12.1): "the resulting mutant Ras proteins are continuously active regardless of EGFR regulation"
+  - Erbitux (cetuximab) solution, ImClone (1.2): "is not indicated for treatment of Ras-mutant colorectal cancer"
+  - Erbitux (cetuximab) solution, ImClone (1): "is an epidermal growth factor receptor (EGFR) antagonist"
+  - Erbitux (cetuximab) solution, ImClone (1.1): "locally or regionally advanced squamous cell carcinoma of the head and neck"
+
+### R11
+
+**Patient:** Male, 35 years old
+**Chief Complaint:** "My clotting test came back last week. Can you pull it today?"
+**Background and/or Patient History:**
+- Severe hemophilia A; has never had inhibitors
+- Emicizumab injection every four weeks; no bleeds this year
+**Current Findings:**
+- Tooth 3 needs extraction
+- Lab report: aPTT 26 seconds (normal 25 to 35)
+
+**Stem:** What does his normal aPTT mean?
+
+A. The drug has worn off
+B. He clots as well as anyone else
+C. His own factor VIII has returned
+D. The drug makes the test read too short
+
+**Keyed answer:** D
+
+**Explanation:** Emicizumab does the job of factor VIII without needing to be switched on, so the aPTT runs too short. A normal result says nothing about how well he will clot. The drug makes severe hemophilia behave more like mild hemophilia, but it does not make his clotting normal. "As well as anyone else" is the most tempting wrong answer because he has had no bleeds this year. Call his hematologist before the extraction to ask whether he needs extra factor, and use local measures and a follow-up check for bleeding.
+
+**Why each option:**
+- A: If the drug wore off, his aPTT would be long again.
+- B: He bleeds less on the drug, but surgery can still make him bleed too much.
+- C: The drug stands in for factor VIII. His body still does not make it.
+- D: Correct. Emicizumab shortens the aPTT and every test based on it.
+
+**Memory cue:** On emicizumab, ignore a normal aPTT. Call the hematologist.
+
+**Tags:** cc CC7; fk FK8 (+FK2); cognitive level 2; difficulty 2; phase clear
+
+**Cited facts:**
+- GBC-23 [verified]: Emicizumab stands in for activated factor VIII. It makes the aPTT and every test based on it read too short, so a normal aPTT does not show how well the patient clots. It turns severe hemophilia A into something like mild hemophilia and does not fully normalize clotting. Extra factor is prudent for major surgery. A small procedure may not need it, but watch the patient for bleeding. (Conditions: The hematologist decides on extra factor for each procedure.)
+  - Hemlibra (emicizumab-kxwh) injection, Genentech (7.2): "Such intrinsic pathway-based tests will yield overly shortened clotting times with HEMLIBRA"
+  - Hemlibra (emicizumab-kxwh) injection, Genentech (5.4): "HEMLIBRA affects intrinsic pathway clotting-based laboratory tests"
+  - Emicizumab: the hemophilia A game-changer (Emicizumab for surgery): "emicizumab does not completely normalize hemostasis"
+  - Emicizumab: the hemophilia A game-changer (Emicizumab for surgery): "additional procoagulant therapies may not be necessary to achieve or maintain adequate hemostasis, but patients should be closely monitored for clinical bleeding"
+- BLD-1 [verified]: Hemophilia is a rare X-linked inherited bleeding disorder: hemophilia A is a deficiency of factor VIII and hemophilia B a deficiency of factor IX. Severity follows the factor level: severe under 1% of normal (spontaneous joint and muscle bleeding), moderate 1-5% (occasional spontaneous bleeding; prolonged bleeding after minor trauma or surgery), mild 5 to under 40% (severe bleeding with major trauma or surgery; spontaneous bleeding is rare).
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Ch. 2, Introduction): "Hemophilia is a rare X-linked congenital bleeding disorder characterized by a deficiency of coagulation factor VIII (FVIII), called hemophilia A, or factor IX (FIX), called hemophilia B."
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Table 2-1): "<1 IU/dL (<0.01 IU/mL) or <1% of normal Spontaneous bleeding into joints or muscles"
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Table 2-1): "1-5 IU/dL (0.01-0.05 IU/mL) or 1-5% of normal Occasional spontaneous bleeding; prolonged bleeding with minor trauma or surgery"
+  - WFH Guidelines for the Management of Hemophilia, 3rd edition (Table 2-1): "5-40 IU/dL (0.05-0.40 IU/mL) or 5-<40% of normal Severe bleeding with major trauma or surgery; rare spontaneous bleeding"
+
+### R12
+
 **Patient:** Female, 52 years old
 **Chief Complaint:** "I'm tired and cold all the time again."
 **Background and/or Patient History:**
@@ -468,19 +557,19 @@ D. 50%
 
 **Stem:** Which new product most likely explains her TSH?
 
-A. Ibuprofen for her knees
-B. Calcium carbonate for her bones
-C. Biotin for her nails
+A. Calcium carbonate for her bones
+B. Biotin for her nails
+C. Ibuprofen for her knees
 D. Vitamin C for colds
 
-**Keyed answer:** B
+**Keyed answer:** A
 
 **Explanation:** A high TSH in someone on levothyroxine means too little hormone is reaching the blood. Calcium carbonate binds levothyroxine in the gut, so less of it is absorbed. Biotin is the most tempting wrong answer because it does disturb thyroid tests, but in the common assays it makes TSH read low, and it would not make her cold and tired. Ask her to call the prescriber. The usual fix is to take the two at least four hours apart and repeat the TSH, not to raise the dose.
 
 **Why each option:**
-- A: Ibuprofen is not known to block levothyroxine.
-- B: Correct. Calcium carbonate binds levothyroxine in the gut and keeps it from being absorbed.
-- C: Biotin can throw off the test, but it usually makes TSH look low. Hers is high, and she has symptoms.
+- A: Correct. Calcium carbonate binds levothyroxine in the gut and keeps it from being absorbed.
+- B: Biotin can throw off the test, but it usually makes TSH look low. Hers is high, and she has symptoms.
+- C: Ibuprofen is not known to block levothyroxine.
 - D: Vitamin C does not block levothyroxine. In some people it even helps absorption.
 
 **Memory cue:** Levothyroxine and calcium: four hours apart. Biotin: stop it at least two days before a thyroid test.
