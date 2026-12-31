@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, first batch (QB-16-01)
+
+Thirteen new prosthodontics questions, 2,179 in all: the yearly visit for someone with no teeth, sleeping in dentures and pneumonia, too little room for the ceramic, a deep margin that seeps, what a night splint can't do, cord with propranolol, a fold of gum under a denture, a "nickel-free" framework with nickel in it, a bridge before a wedding, a molar that dropped 4 mm, a gap too narrow for an implant, a surgical guide's average error, and a hole at the margin of a scan.
+No key was wrong and none was dropped. The check and the audit found five that could be guessed or argued and one whose source didn't back its cement, and all were fixed. 4 helpers. Next in this chain is QB-16-02. [Report](bank/reports/QB-16.md#qb-16-01).
+
 ### 2026-12-31 · Anatomy, first batch (QB-21-01)
 
 Sixteen new anatomy questions, 2,166 in all: a sinking baby molar, a clicking jaw, a boy of 7 with no adult teeth, molars renumbered by an old extraction, what has formed by the first prenatal visit, a peg lateral, a node behind the chin, ears after a cleft repair, bleeding under the tongue during implant drilling, a lump that drains through the ear, braces after leukemia, a consent form that leaves out the tongue, a tongue-tie ad, a neck "cyst" at 52, a split uvula and grooves that date an illness.

@@ -53,7 +53,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-15-06](../../docs/boards/bank/reports/QB-15.md#qb-15-06). Twelve more, text only.
 - [x] [QB-15-07](../../docs/boards/bank/reports/QB-15.md#qb-15-07). Thirteen more, text only.
 - [x] [QB-15-08](../../docs/boards/bank/reports/QB-15.md#qb-15-08). Ten more, text only. One was dropped. **QB-15 is done.**
-- [ ] QB-16-01 (prosthodontics, +73, [from here](../../docs/boards/bank/reports/QB-15.md#for-the-next-session-qb-16-01)), then the rest of QB-16 and QB-17–18. Clinical dentistry.
+- [x] [QB-16-01](../../docs/boards/bank/reports/QB-16.md#qb-16-01). Thirteen prosthodontics questions, text only.
+- [ ] QB-16-02 (prosthodontics, 60 to go, [from here](../../docs/boards/bank/reports/QB-16.md#for-the-next-session-qb-16-02)), then the rest of QB-16 and QB-17–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
@@ -120,6 +121,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-10-07 in [#836](https://github.com/smcmurry6-source/study-hubs/pull/836) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-07)): thirteen general pathology questions, 2,140 in all. General pathology is done. Next is QB-21-01, anatomy.
 - 2026-12-31. Claude Code did QB-15-08 in [#838](https://github.com/smcmurry6-source/study-hubs/pull/838) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-08)): ten endodontics questions, one dropped, 2,150 in all. **QB-15 is done.** Next in that chain is QB-16-01.
 - 2026-12-31. Claude Code (the gpath chain) did QB-21-01 in [#840](https://github.com/smcmurry6-source/study-hubs/pull/840) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-01)): sixteen anatomy questions, 2,166 in all. Next is QB-21-02.
+- 2026-12-31. Claude Code (the endo chain) did QB-16-01 in [#841](https://github.com/smcmurry6-source/study-hubs/pull/841) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-01)): thirteen prosthodontics questions, 2,179 in all. Next in that chain is QB-16-02, which Sam has to start: this was the last session the chain could launch.
 
 ## Outcome
 
