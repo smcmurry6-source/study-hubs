@@ -184,4 +184,4 @@ The plan, inventory, room, drafts, topic map, image inventory and pilot are done
 - 2026-12-31. Codex completed [QB-13-05](../../docs/boards/bank/reports/QB-13.md). Professionalism reached 137 of 143 standalones. The next free ID is b-prof-0268.
 - 2026-12-31. Codex finished QB-13-06 with 142 standalones and 21 case questions. One standalone remained.
 - 2026-12-31. Sam reopened the last slot. Codex completed QB-13-07 at 143 standalones and 21 case questions. The Codex chain stops here.
-- 2026-12-31. Claude Code did QB-26 in PR_LINK ([report](../../docs/boards/bank/reports/QB-26.md)): recounted at 2,495, 179 questions read, 25 fixed, two added, no wrong key. Only QB-27 is left, after the launch.
+- 2026-12-31. Claude Code did QB-26 in [#882](https://github.com/smcmurry6-source/study-hubs/pull/882) ([report](../../docs/boards/bank/reports/QB-26.md)): recounted at 2,495, 179 questions read, 25 fixed, two added, no wrong key. Only QB-27 is left, after the launch.

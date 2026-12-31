@@ -508,8 +508,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   `b-pubh-0127`, `b-rad-0136`, `b-anes-0112`, `b-infect-0107`, `b-oper-0106` (same report).
 - [ ] **The About page has almost no room left in Ask Timmy's prompt** (2026-12-31, the boards redesign): `tools/timmy/test.mjs` caps Review of
   Systems' largest course at 95,000 tokens and it is within about 100. The next About entry has to cut one, until that hub's page comes down.
-- [ ] **Does "get rid of the arcade in general" cover every hub?** (2026-12-31, Sam, asking for the boards redesign.) Done for boards. The shared
-  arcade code (`widget/games.js`, the lobby in `widget/hub.js`, the About page's games) is still there for course hubs; taking it out is Sam's call.
+- [x] **Does "get rid of the arcade in general" cover every hub?** No, only boards, where it's already gone (Sam, 2026-12-31; #882). (Sam, asking for the boards redesign.) The shared
+  arcade code (`widget/games.js`, the lobby in `widget/hub.js`, the About page's games) stays for course hubs.
 - [ ] **Six test pictures sit at the top of the repo** (`flow-desk-*.png`, `flow-phone-*.png`, 420 KB): left there by the redesign's release (#359), nothing links to them, and they're published with the site. Delete them if Sam agrees (2026-12-30, found in Crown Harbor's review)
 - [ ] **A photo or x-ray in a question can't be enlarged** (2026-12-30, the boards pilot): a phone draws it 300 px wide, 266 in a patient box, and tapping does nothing, though a
   drawn figure opens large. It matters most for boards, which will have about 100 image questions. A shared-engine change (`widget/hub-bank.js`, and Crown Harbor's question card), so its
