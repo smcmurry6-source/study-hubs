@@ -45,7 +45,7 @@ sessions are taking forever"; "Yes, set up both").
 | Claude, pharm | QB-08, QB-09, QB-12, QB-14, QB-11 | 176 |
 | Claude, endo | QB-15, QB-16, QB-17, QB-18 | 224 |
 | Claude, gpath | QB-10, QB-21, QB-22, then QB-23's cases and QB-24 | 175 and QB-24 |
-| Codex | QB-13 only. Stopped after QB-13-06 with one standalone open. | 1 |
+| Codex | QB-13 only. Complete through QB-13-07. The chain has stopped. | 0 |
 
 - **This table replaces [the order](#the-order)** for who takes what. A chain's "next brief" is the next one in its own
   row. When its row is done it stops and tells Sam; it never takes another chain's.
@@ -218,14 +218,15 @@ and move answers off the middle of its number scales.
   adrenal crisis, thyroid storm, very high blood pressure with symptoms. Then sleep apnea, heart failure, cancer care and HIV. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
   *December 31, 2026 (QB-12-01).* [Fourteen added](reports/QB-12.md#qb-12-01): 93 of 108.
   *December 31, 2026 (QB-12-02).* [Sixteen added](reports/QB-12.md#qb-12-02): 109 of 108. **QB-12 is done. Next in this chain: QB-14-01**, [from here](reports/QB-12.md#for-the-next-session-qb-14-01).
-- [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
+- [x] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
   - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
   - [x] 2026-12-30 · [QB-13-02](reports/QB-13.md). 9 added (7 CC39–56). Now 107/143 standalones.
   - [x] 2026-12-31 · [QB-13-03](reports/QB-13.md). Ten added (nine CC39–56). Now 117/143 standalones.
   - [x] 2026-12-31 · [QB-13-04](reports/QB-13.md). Ten added (nine CC39–56). Now 127/143 standalones.
   - [x] 2026-12-31 · [QB-13-05](reports/QB-13.md). Ten added, all CC39–56. Now 137/143 standalones.
-  - [x] 2026-12-31 · [QB-13-06](reports/QB-13.md#qb-13-06). Five added, four in Practice and Profession. Retired 0268. **142/143 standalones. The Codex chain stops here.** One future CC39–56 decision would fill the gap. Start at 0274 after checking the registry and open PRs.
+  - [x] 2026-12-31 · [QB-13-06](reports/QB-13.md#qb-13-06). Five added, four in Practice and Profession. Retired 0268. 142/143 standalones.
+  - [x] 2026-12-31 · [QB-13-07](reports/QB-13.md#qb-13-07). One added in Practice and Profession. **QB-13 is complete at 143/143 standalones. The Codex chain ends here.**
 - [x] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   *December 31, 2026 (QB-14-01).* [Nine added](reports/QB-14.md): 56 of 55. **QB-14 is done. Next in this chain: QB-11-01**, [from here](reports/QB-14.md#for-the-next-session-qb-11-01).
   Verify the source date and scope of each rule.

@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Professionalism complete (QB-13-07)
+
+[One new question](bank/reports/QB-13.md#qb-13-07) asks how logging procedures changes which visits enter a chart audit. The independent check and audit both passed without revisions. Prof has 143 standalones and 21 case questions. The bank has 2,483 questions. The Codex chain is finished.
+
 ### 2026-12-31 · Professionalism (QB-13-06)
 
 [Five standalones](bank/reports/QB-13.md#qb-13-06) bring professionalism to 142 plus 21 questions in cases. Four of the five are in Practice and Profession. The final read found multiple defensible answers in 0268. That ID is retired and QB-13 remains one short. All 28 new excerpts matched. The bank has 2,482 questions. The Codex chain stops here.
