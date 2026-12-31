@@ -3704,7 +3704,7 @@ const items = [
     cue: 'Many implants per patient counted as separate: the confidence interval is too narrow',
     refs: ['IMP-35'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'clustered-implant-data', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0271', phase: 'prof',
-    stem: "A patient with no teeth has 22 mm of bone at the lowest point of the lower jaw and well-shaped ridges. Three sets of dentures in 5 years were well made and carefully adjusted, and the patient still can't manage with any of them. By the American College of Prosthodontists (ACP) index, which class is this, and what does it suggest?",
+    stem: "A patient with no teeth has a lower jaw 22 mm high at its shortest point and well-shaped ridges. Three sets of dentures in 5 years were well made and carefully adjusted, and the patient still can't manage with any of them. By the American College of Prosthodontists (ACP) index, which class is this, and what does it suggest?",
     choices: [
       'Class I, since bone height decides; make a fourth set',
       'Class II, one level up for the complaints; make a fourth set',
@@ -3725,7 +3725,7 @@ const items = [
     stem: "The screw under a lower first molar implant crown has come loose twice in 3 months. Each time it was tightened to the maker's torque. Which finding would NOT help to explain the loosening?",
     choices: [
       'The crown touches the upper teeth in side movements',
-      'The crown is narrower than a natural molar',
+      'The biting surface is narrower than a natural molar\'s',
       'The crown sits on an external hex connection',
       'The patient grinds at night'
     ],
@@ -3758,15 +3758,15 @@ const items = [
     cue: 'Fits the cast but not the mouth: suspect the impression. Pour alginate at once',
     refs: ['IMR-15', 'IMR-6'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 2, concept: 'alginate-delayed-pour', sec: 'pros-lab' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0274', phase: 'plan',
-    stem: "A patient who smokes has read that smoking gives implants \"a 140% higher risk of failure\" and is sure that an implant would fail. In the meta-analysis behind that figure, the odds ratio was 2.4. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
-    choices: ['4', '5', '7', '17'],
+    stem: "A patient who smokes has read that smoking gives implants a 140% higher risk of failure and is sure that an implant would fail. In the meta-analysis behind that figure, the odds ratio was 2.4. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
+    choices: ['4', '5', '7', '24'],
     answer: 2, fixed: true,
     ex: "When failure is uncommon, an odds ratio of 2.4 means about 2.4 times the risk. That takes 3 in 100 to about 7 in 100, so about 93 of 100 implants in smokers would still last. The risk is real and worth lowering by quitting, but it is far from certain failure. A percentage increase means little to a patient until it is joined to the starting risk. Four is the tempting answer, from reading \"140% higher\" as 1.4 times.",
     why: [
       'This multiplies 3 by 1.4. A risk that is 140% higher is 2.4 times as large, not 1.4 times.',
       'This adds 2.4 to 3. A ratio multiplies the starting risk.',
       'Correct. Three in 100 times about 2.4 is about 7 in 100.',
-      'This adds 14 points to 3. The increase is a share of the starting risk, not points added to it.'
+      'This reads the odds ratio of 2.4 as 24 in 100. A ratio has to be applied to the starting risk.'
     ],
     cue: '"140% higher" is 2.4 times: 3 in 100 becomes about 7 in 100',
     refs: ['IMP-39', 'IMP-17'], cc: 'CC13', fk: 'FK10', cog: 2, diff: 2, concept: 'smoking-implant-absolute-risk', sec: 'pros-implants' },
@@ -3789,7 +3789,7 @@ const items = [
     cue: 'Looks matter to the patient: try the denture in before the final one is made, even with a digital preview',
     refs: ['CDN-38', 'CDN-17'], cc: 'CC13', fk: 'FK9', cog: 2, diff: 1, concept: 'milled-denture-trial', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0276', phase: 'tx',
-    stem: "A healthy patient who is having one implant placed asks for the week of amoxicillin that a friend took after the same surgery. Which statement does the Cochrane review on antibiotics for implants support?",
+    stem: "A healthy patient with no drug allergies is having one implant placed and asks for the week of amoxicillin that a friend took after the same surgery. Which statement does the 2013 Cochrane review on antibiotics for implants support?",
     choices: [
       'One dose an hour before surgery lowers the chance of implant failure',
       'One dose an hour before surgery lowers infection, but not implant failure',
@@ -3807,22 +3807,17 @@ const items = [
     cue: 'Cochrane on implants: one amoxicillin dose an hour before surgery means fewer failures. A week afterward is unproven',
     refs: ['IMP-38'], cc: 'CC26', fk: 'FK8', cog: 2, diff: 2, concept: 'implant-antibiotic-regimen', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0277', phase: 'fu',
-    stem: "The morning after a lower implant is placed, the patient's lip and chin on that side are still numb and burning. A cone-beam scan shows the tip of the implant inside the mandibular canal. Only a few cases have been reported. By what time after placement do they suggest taking the implant out?",
-    choices: [
-      '36 hours',
-      '2 weeks, once the swelling settles',
-      '3 months, if feeling has not returned',
-      '6 months, if feeling has not returned'
-    ],
-    answer: 0, fixed: true,
-    ex: "In four reported patients whose implants came out early, the two treated at 18 and 36 hours got back almost all feeling. The two treated at 2 and 4 days didn't improve. That is weak evidence, but a scan that shows the implant in the canal leaves little reason to wait. Waiting is tempting because most nerve injuries recover within 6 months. That figure covers nerve injuries of all kinds, though, not an implant that is still pressing on the nerve.",
+    stem: "A lower implant was placed 24 hours ago, and the patient's lip and chin on that side are still numb. A cone-beam scan shows the tip of the implant inside the mandibular canal. In a report of four patients whose implants were taken out early, feeling came back only in those treated within what time of the injury?",
+    choices: ['6 hours', '36 hours', '1 week', '1 month'],
+    answer: 1, fixed: true,
+    ex: "In that report, the two patients treated at 18 and 36 hours got back almost all feeling, and one of them also had steroid treatment. The two treated at 2 and 4 days didn't improve. Four patients are weak evidence, but at 24 hours this patient is still inside the window. The surgeon should be called today, and the implant should come out as soon as possible. Waiting is tempting because most injuries to this nerve recover within 6 months, but that figure covers all causes, not an implant still sitting in the canal.",
     why: [
-      'Correct. The patients who recovered had the implant out within 36 hours.',
-      'By 2 weeks the reported window has passed. Patients treated at 2 and 4 days did not improve.',
-      'Pain has eased in some patients treated within 3 months, but waiting that long gives up the best chance.',
-      'Many nerve injuries do recover by 6 months, but here the implant is still in the canal.'
+      'Too short. Patients treated at 18 and 36 hours recovered, so it is not too late at 24 hours.',
+      'Correct. Both patients who recovered had the implant out by 36 hours.',
+      'Too long. Patients treated at 2 and 4 days did not get feeling back.',
+      'Too long. Pain has eased in some patients treated within 3 months, but that is not the return of feeling.'
     ],
-    cue: 'Numb lip after a lower implant and the tip in the canal: take it out within about 36 hours',
+    cue: 'Numb lip and the implant tip in the canal: act the same day. The few reported recoveries came within 36 hours',
     refs: ['IMP-37', 'IMP-11', 'IMP-9'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 3, concept: 'implant-nerve-injury-timing', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0278', phase: 'prof',
     stem: "A company sells a new ceramic for thin molar crowns. Which result says the most about how long these crowns will last in patients?",
@@ -3845,31 +3840,31 @@ const items = [
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0279', phase: 'dx',
     stem: "Denture stomatitis has come back for the third time in a year. The denture fits well, is disinfected and stays out at night. The patient took each antifungal as directed, doesn't smoke or use an inhaler, and has a moist mouth. Which blood test is most useful to ask the physician for?",
     choices: [
-      'Alanine aminotransferase (ALT)',
       'Hemoglobin A1c',
-      'Thyroid-stimulating hormone (TSH)',
+      'Liver enzymes',
+      'Total cholesterol',
       'Uric acid'
     ],
-    answer: 1, fixed: true,
+    answer: 0, fixed: true,
     ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks, and hemoglobin A1c checks for it. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. Repeating the antifungal without looking further invites a fourth round.",
     why: [
-      'Liver tests matter for some antifungal tablets. They do not explain why the infection returns.',
       'Correct. Poorly controlled diabetes makes yeast infection under a denture more likely.',
-      'Thyroid disease is not among the usual risks for denture stomatitis.',
+      'Liver tests matter for some antifungal tablets. They do not explain why the infection returns.',
+      'Cholesterol matters for the heart. It is not among the known risks for denture stomatitis.',
       'Uric acid is checked for gout. It has no known link with yeast infection.'
     ],
     cue: 'Denture stomatitis that keeps coming back despite good care: check for diabetes and weak immunity',
     refs: ['CDN-39', 'CDN-23', 'CDN-30'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 1, concept: 'recurrent-denture-stomatitis-workup', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0280', phase: 'dx',
-    stem: "A 15-year-old girl is missing eight permanent teeth, and her upper lateral incisors are cone-shaped. She is healthy and looks otherwise normal. Before planning bridges, the dentist looks for an inherited cause. Which question about her family is most likely to find it?",
+    stem: "Radiographs show that a 15-year-old girl never formed eight of her permanent teeth, and her upper lateral incisors are cone-shaped. No teeth have been lost. She is healthy and looks otherwise normal. Before planning bridges, the dentist looks for an inherited cause. Which question about her family is most likely to find it?",
     choices: [
-      'Has a brother or uncle had thin hair and trouble cooling down?',
+      'Has her brother or her mother\'s brother had thin hair and overheated?',
       'Has a parent had gray or brown teeth that wore down early?',
       'Has a brother or sister had thick palms and loose baby teeth?',
       'Has a relative been able to touch both shoulders together in front?'
     ],
     answer: 0,
-    ex: "Many missing teeth with cone-shaped ones suggest ectodermal dysplasia. The common form is carried on the X chromosome. A girl with one changed copy may have only dental signs, while a brother or her mother's brother has thin hair, little sweat and dangerous overheating. A yes would be a reason for a genetics referral before any bridge is planned. Her normal looks are the trap, because they don't rule it out.",
+    ex: "Many missing teeth with cone-shaped ones suggest ectodermal dysplasia. The common form is carried on the X chromosome. A girl with one changed copy may have only dental signs, while a brother or her mother's brother has thin hair, little sweat and dangerous overheating. A yes would be a reason for a genetics referral before any bridge is planned. Her normal looks are the trap, because they don't rule it out. A no doesn't end the search, since missing teeth can also run in families with no other signs.",
     why: [
       'Correct. Affected male relatives show the full disease, and she may be a carrier with mild signs.',
       'That is dentinogenesis imperfecta. It changes the color and strength of teeth, not how many there are.',
@@ -3887,7 +3882,7 @@ const items = [
       'Redness that matches the outline of the denture'
     ],
     answer: 2,
-    ex: "Mucous membrane pemphigoid most often affects the gums, so peeling gum around natural teeth points to it. Denture stomatitis stays under the denture. This patient needs a biopsy with immunofluorescence, not a reline or a third antifungal. Cracked corners of the mouth are the tempting choice, since they are also outside the denture, but they go with yeast and a low bite.",
+    ex: "Mucous membrane pemphigoid most often affects the gums, so peeling gum around natural teeth points to it. Denture stomatitis stays under the denture. If she has it, the next step is a biopsy that includes direct immunofluorescence, not a reline or a third antifungal. Cracked corners of the mouth are the tempting choice, since they are also outside the denture, but they go with yeast and a low bite.",
     why: [
       'Cracked corners often come with yeast infection or a bite that has closed down.',
       'Grainy bumps on the palate are a long-standing form of denture stomatitis.',
@@ -3895,7 +3890,7 @@ const items = [
       'Redness that follows the outline is typical of denture stomatitis.'
     ],
     cue: 'A sore palate under a denture plus peeling gum around natural teeth: biopsy for pemphigoid',
-    refs: ['ULV-14', 'CDN-22', 'CDN-31'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'pemphigoid-vs-denture-stomatitis', sec: 'pros-complete' },
+    refs: ['ULV-14', 'ULV-15', 'ULV-16', 'CDN-22', 'CDN-31'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'pemphigoid-vs-denture-stomatitis', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0282', phase: 'plan',
     stem: "A lower partial denture will replace the molars on both sides. One premolar that would hold a clasp had a root canal years ago and now needs a crown. Which finding most makes that premolar a poor support as it stands?",
     choices: [
@@ -3912,7 +3907,7 @@ const items = [
       'Healing at the root tip is a good sign for the tooth.',
       'Correct. There is too little sound dentin for a crown to grip.'
     ],
-    cue: 'A root-filled clasp tooth needs 1.5 to 2 mm of sound dentin for its crown to grip',
+    cue: 'A root-filled clasp tooth ideally has 1.5 to 2 mm of sound dentin for its crown to grip',
     refs: ['RPD-29', 'TPR-15', 'PDX-11'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' }
 ];
 

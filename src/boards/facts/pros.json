@@ -7282,7 +7282,7 @@
    "status": "partial",
    "risk": "high",
    "claim": "Most inferior alveolar nerve injuries recover: about 80% regain normal sensation within 6 months and 91% fully recover by 1 year (figures cited for IAN injuries in general). For neuropathic pain after implant placement, one case series of 26 patients found improvement when the implant was removed within three months but not when it was removed after four months, so early recognition matters. CBCT is recommended (ACP) to evaluate postoperative neurosensory impairment.",
-   "conditions": "Partial: the recovery figures are a secondary citation in the 2025 review's introduction, about IAN lesions generally (mainly iatrogenic), not implant-specific; the removal-timing finding is from a single case series the review cites. Specific protocols (e.g., removal within 36 hours, steroids, removing an implant that encroaches on the canal) are not in these sources: don't key them. CBCT indication from ACP (IMP-4). OMS management details belong to the oms unit.",
+   "conditions": "Partial: the recovery figures are a secondary citation in the 2025 review's introduction, about IAN lesions generally (mainly iatrogenic), not implant-specific; the removal-timing finding is from a single case series the review cites. Specific protocols (e.g., steroids) are not in these sources: don't key them. Removal within 36 hours is in IMP-37, from four patients. CBCT indication from ACP (IMP-4). OMS management details belong to the oms unit.",
    "cites": [
     {
      "src": "ian-safety-distance",
