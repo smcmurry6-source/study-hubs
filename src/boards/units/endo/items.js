@@ -3077,12 +3077,12 @@ const items = [
     stem: 'A dentist plans to add a diode laser to root canal treatment. In extracted teeth, rinsing with sodium hypochlorite plus the laser left fewer live bacteria than the rinse alone. The dentist wants the office website to say what research in patients shows about healing. Which statement is best supported?',
     choices: [
       'Healing is probably better, since fewer bacteria are left, but by how much is not known',
-      'Healing is the same with or without the laser, since trials have proved them equal',
+      'Healing is the same with or without the laser, since trials found no clear difference',
       'Trials have not shown better healing, but they are too weak to rule a benefit out',
       'Healing is better in teeth with a dark area at the root tip, but not in other teeth'
     ],
     answer: 2,
-    ex: "Trials in patients have not shown that adding a laser heals more teeth, and the evidence is weak, so a benefit can't be ruled out either. The tempting answer is that healing is probably better because the laboratory counts were lower. A lower count in an extracted tooth is a stand-in for healing, not healing itself. Weak trials that find no difference also don't prove the two are equal. The website should not promise better healing.",
+    ex: "As of a 2022 review and Europe's 2023 guideline, trials in patients have not shown that adding a laser heals more teeth. The evidence is weak, so a benefit can't be ruled out either. The tempting answer is that healing is probably better because the laboratory counts were lower. A lower count in an extracted tooth is a stand-in for healing, not healing itself. Weak trials that find no difference also don't prove the two are equal. The website should not promise better healing.",
     why: [
       'A lower bacteria count in extracted teeth does not show that more teeth heal in patients, and trials have not shown it.',
       'The trials are few and weak. Finding no clear difference is not the same as proving the two are equal.',
@@ -3092,51 +3092,51 @@ const items = [
     cue: 'A laser with better laboratory counts: healing in patients is not shown to be better, and not ruled out',
     refs: ['EN-178', 'EN-167', 'EN-105'], cc: 'CC43', fk: 'FK10', cog: 3, diff: 2, concept: 'laser-lab-result-vs-healing', sec: 'endo-outcomes' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0266', phase: 'tx', fixed: true,
-    stem: 'A radiograph of tooth 3 is foreshortened. A file in the palatal canal reaches 15 mm from the palatal cusp tip. On the image, the file measures 12 mm from that cusp tip, and the palatal root ends 18 mm from it. The file and root are shortened in the same proportion. About how long is the tooth from cusp tip to root tip?',
-    choices: ['14.4 mm', '18.0 mm', '21.0 mm', '22.5 mm'],
-    answer: 3,
-    ex: "The image shows 12 mm for a true 15 mm, so it shows 12/15, or 0.8, of the true length. The tooth measures 18 mm on the image, and 18 divided by 0.8 is 22.5 mm. The tempting answer, 21.0 mm, adds the 3 mm the file lost. But the image shrinks by a proportion, so the longer tooth loses more than 3 mm. This is only an estimate: confirm it with an apex locator and a better-angled image.",
+    stem: 'A radiograph of tooth 3 is foreshortened. A file in the palatal canal reaches 15 mm from the palatal cusp tip. On the image, the file measures 12 mm from that cusp tip, and the palatal root ends 18 mm from it. The dentist wants to end cleaning and shaping 1 mm short of the root tip. About how far from the cusp tip is that in the real tooth? Assume the distortion is even along the tooth.',
+    choices: ['17.0 mm', '20.0 mm', '21.5 mm', '22.5 mm'],
+    answer: 2,
+    ex: "The image shows 12 mm for a true 15 mm, so it shows 12/15, or 0.8, of the true length. The tooth measures 18 mm on the image, and 18 divided by 0.8 is 22.5 mm. Stopping 1 mm short of the root tip gives 21.5 mm. The tempting answer, 20.0 mm, adds back the 3 mm the file lost. But a longer length loses more, because the image shrinks by a proportion. This is only an estimate: confirm it with an apex locator and a better-angled image.",
     why: [
-      'This multiplies 18 by 0.8, which shrinks the length a second time. A foreshortened image is already too short.',
-      'This is the length on the image. The file shows that the image is shorter than the real tooth.',
-      'This adds the 3 mm the file lost. The loss is a proportion, so a longer length loses more than 3 mm.',
-      'Correct. The image shows 0.8 of the true length (12 out of 15), and 18 divided by 0.8 is 22.5 mm.'
+      'This takes 1 mm off the length on the image, 18 mm. The file shows that the image is shorter than the real tooth.',
+      'This adds back the 3 mm the file lost, then takes off 1 mm. The loss is a proportion, so 18 mm on the image has lost more than 3 mm.',
+      'Correct. The image shows 0.8 of the true length, so the tooth is 18 / 0.8 = 22.5 mm, and 1 mm short of the tip is 21.5 mm.',
+      'This is the length of the whole tooth, to the root tip. Working here would carry the file to the end of the root, not 1 mm short of it.'
     ],
-    cue: 'Foreshortened image: true length = image length x (true file length / image file length)',
+    cue: 'Foreshortened image: true length = image length x (true file length / image file length), then stop short of the tip',
     refs: ['RXQ-18', 'RXI-24', 'EN-72'], cc: 'CC28', fk: 'FK10', cog: 3, diff: 2, concept: 'foreshortened-file-proportion', sec: 'endo-access' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0267', phase: 'prof',
-    stem: "A 29-year-old wants six crowded upper front teeth to look straight for a wedding in 8 weeks. The teeth are sound and respond normally to cold. Veneers would first need root canals in all six. Aligners would take about 8 months. After hearing both options, the patient says, \"I'll sign for the root canals.\" Under the ADA's ethics code, which reason best supports declining?",
+    stem: "A 29-year-old wants six crowded upper front teeth to look straight for a wedding in 8 weeks. The teeth are sound and respond normally to cold. Veneers would first need root canals in all six. Aligners would work but take about 8 months. After hearing both options, the patient says, \"I'll sign for the root canals.\" Under the ADA's ethics code, which reason best supports declining?",
     choices: [
-      'A patient cannot consent to treatment on teeth that have no disease',
-      'The pulps are healthy, and aligners could straighten the teeth and spare the pulps',
-      'Root canals on healthy pulps fail more often than root canals on diseased ones',
-      'The code does not allow treatment whose purpose is to change how teeth look'
+      'Consent to treating healthy teeth is valid only after a second opinion',
+      "Doing treatment that is not needed is unethical, even with the patient's consent",
+      'The dentist must choose the least costly treatment that would work',
+      'Healthy teeth may not be treated just to change how they look'
     ],
     answer: 1,
-    ex: "The six pulps are healthy, and aligners can straighten the teeth and keep the pulps, though not by the wedding. A deadline does not make root canals on healthy teeth necessary, and the ADA's code calls doing unnecessary treatment unethical. The tempting reason is that the patient can't consent. The patient can: this patient has heard both options and is choosing. But consent does not make a treatment one the dentist should do. The code has the dentist follow a patient's wishes within the bounds of accepted treatment.",
+    ex: "The six pulps are healthy, and aligners can straighten the teeth and keep them, though not by the wedding. A deadline does not make these root canals necessary. The ADA's code calls recommending or doing unnecessary treatment unethical. The tempting mistake is to think informed consent settles it. This patient has heard both options and can choose, but the code has the dentist follow a patient's wishes within the bounds of accepted treatment. The dentist can still offer aligners and explain why.",
     why: [
-      'People can consent to treatment on healthy teeth, such as whitening. The trouble here is the treatment, not the consent.',
-      "Correct. A deadline does not make root canals on healthy pulps necessary, and the ADA's code calls unnecessary treatment unethical.",
-      'Healthy pulps are not known to do worse. A larger area of bone loss at the root tip is what lowers success. Success would not make the treatment needed either.',
-      'The code has no such ban. Whitening, veneers and aligners can all be done only for looks.'
+      'The code sets no such rule. A second opinion can help a patient decide, but it would not make these root canals needed.',
+      "Correct. A deadline does not make root canals on healthy pulps necessary, and consent does not change that.",
+      "Cost is something to tell the patient about. The code does not make the dentist pick the cheapest treatment.",
+      'The code has no such ban. Whitening, veneers and aligners can all be done for looks. The trouble is the unneeded root canals.'
     ],
     cue: 'Six healthy pulps and a wedding deadline: consent does not make unneeded root canals right',
-    refs: ['ETH-35', 'ETH-3', 'EN-111'], cc: 'CC45', fk: 'FK9', cog: 3, diff: 2, concept: 'elective-root-canals-for-veneers', sec: 'endo-planning' },
+    refs: ['ETH-35', 'ETH-3'], cc: 'CC45', fk: 'FK9', cog: 3, diff: 2, concept: 'elective-root-canals-for-veneers', sec: 'endo-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0268', phase: 'plan',
     stem: "A 10-year-old's tooth 8 was knocked out and put back 2 years ago after a long dry time. It now does not move at all and sounds metallic when tapped. Its edge sits 3 mm above tooth 9's, and tooth 7 is tipping toward it. A radiograph shows bone replacing the root. An implant is planned after growth ends. Which plan best keeps the bone for it?",
     choices: [
-      'Take off the crown, and leave the root in place to turn into bone',
+      'Take off the crown, and leave the root in place',
       'Bring the tooth down level with its neighbors, using braces',
       'Add composite to the edge until growth ends, then remove the tooth',
-      'Remove the whole tooth, and place the implant now'
+      'Remove the whole tooth now, and place the implant after growth ends'
     ],
     answer: 0,
-    ex: "Tooth 8 has fused to the bone (ankylosis), so it stays put while the jaw grows down around the other teeth. Taking off the crown and leaving the root (decoronation) keeps the height and width of the ridge while bone replaces the root. The tempting choice is adding composite to the edge. That hides the gap, but the fused tooth keeps holding back the bone for years of growth. The evidence is case series rather than trials, so refer the child for this plan.",
+    ex: "Tooth 8 has fused to the bone (ankylosis), so it stays put while the jaw grows down around the other teeth. Taking off the crown and leaving the root (decoronation) keeps the height and width of the ridge while bone replaces the root. The tempting choice is to remove the whole tooth now, which also stops the sinking. But pulling a fused tooth can take bone with it, years before the implant. The evidence is case series, not trials. Refer the child to a dentist who does this procedure.",
     why: [
-      'Correct. The root turns to bone in place, and the ridge keeps its height and width for a later implant.',
+      'Correct. The root turns to bone in place, and the ridge keeps its height and width for the later implant.',
       'A tooth fused to bone has no ligament to move through. Braces would pull the other teeth toward it instead.',
       'This hides the short edge only. The fused tooth keeps sinking and holds back the bone as the child grows.',
-      'An implant acts like a fused tooth. Placed at age 10, it would be left behind as the jaw grows, and pulling a fused tooth can cost bone.'
+      'The timing of the implant is right, but pulling a fused tooth can cost bone that the implant will need.'
     ],
     cue: 'Fused, sinking incisor in a growing child: take off the crown and leave the root to keep the ridge',
     refs: ['EN-181'], cc: 'CC34', fk: 'FK2', cog: 3, diff: 3, concept: 'decoronation-ankylosed-incisor', sec: 'endo-planning' },
@@ -3144,42 +3144,42 @@ const items = [
     stem: 'At the second visit of a revitalization procedure on an open-tip incisor, the dentist injected 2% lidocaine with 1:100,000 epinephrine near the root tip. The canal was rinsed with EDTA, and a file was passed 2 mm beyond the root tip. Only a trace of blood entered the canal. Which change would most likely bring more blood next time?',
     choices: [
       'Rinsing the canal with saline only, instead of EDTA',
-      'Stopping the file at the root tip, instead of 2 mm beyond it',
+      'Rinsing with 6% sodium hypochlorite just before passing the file',
       'Injecting 0.5% bupivacaine with 1:200,000 epinephrine',
-      'Injecting 3% mepivacaine without a vasoconstrictor'
+      'Injecting 3% mepivacaine plain'
     ],
     answer: 3,
     ex: "Revitalization needs blood to fill the canal and carry in cells from beyond the root tip. Epinephrine narrows the vessels in just that spot, so the usual advice is 3% mepivacaine plain at this visit. The tempting switch is bupivacaine, whose epinephrine is half as strong. It is still a vasoconstrictor in the same place. The advice comes from expert groups, and trials have not proved that it changes the final result.",
     why: [
       'EDTA is not what held back the blood. It is used at this visit because it frees growth factors from the dentin.',
-      'The bleeding comes from the tissue beyond the root tip, so a file that stops short of it would bring less blood.',
+      'Strong sodium hypochlorite harms the cells this visit depends on, and it does not undo the narrowed vessels.',
       'A weaker mix of epinephrine still narrows the vessels at the root tip, which is what this visit tries to avoid.',
       'Correct. Without epinephrine, the vessels past the root tip stay open and are more likely to bleed into the canal.'
     ],
     cue: 'Revitalization, second visit, too little blood: use an anesthetic without epinephrine',
     refs: ['EN-183', 'EN-177'], cc: 'CC19', fk: 'FK8', cog: 2, diff: 2, concept: 'revitalization-plain-anesthetic', sec: 'endo-biology' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0270', phase: 'dx',
-    stem: 'A 45-year-old has thin vertical lines on teeth 8, 9 and 10. All three teeth are comfortable and respond normally to cold and biting. Under magnification, a light held against one side of tooth 8 or 9 spreads evenly across its line. In tooth 10, the light stops at the line, and the far side stays dark. Which teeth need a closer look for a crack?',
+    stem: 'A 45-year-old has a thin vertical line on tooth 10. The tooth is comfortable and responds normally to cold and biting. Under magnification, the dentist holds a light against one side of the tooth. The light stops at the line, and the far side of the tooth stays dark. What does this most likely mean?',
     choices: [
-      'Teeth 8 and 9, because light passes through their lines',
-      'Tooth 10, because light stops at its line',
-      'All three, because each one has a vertical line',
-      'None, because all three are comfortable and test normally'
+      'The line is a craze line in enamel, so the tooth can be left alone',
+      'The line is a crack into dentin, so the tooth needs a closer look',
+      'The crack has split the root, so the tooth needs to come out',
+      'The pulp has died, so the tooth needs a root canal'
     ],
     answer: 1,
-    ex: "A crack that reaches dentin blocks light, so the part of the tooth beyond it looks dark. That is what tooth 10 shows, so it needs a closer look. Teeth 8 and 9 let the light carry on, which fits craze lines: shallow lines in enamel that come with age. The tempting answer is none, because nothing hurts, but a crack can be there before it causes symptoms. The dark side makes a crack into dentin likely. It does not prove one or show how far it runs.",
+    ex: "A crack that reaches dentin blocks light, so the part of the tooth beyond it looks dark. That makes a crack likely here, and it needs a closer look. The tempting answer is a craze line, because nothing hurts. Craze lines are shallow lines in enamel that come with age, and light carries on across them. The dark side does not prove a crack or show how far it runs, so it is no reason to pull the tooth or start a root canal.",
     why: [
-      'Light that carries on across a line fits a shallow craze line in enamel, not a crack into dentin.',
+      'Light carries on across a shallow craze line in enamel. Here it stops at the line.',
       'Correct. A crack that reaches dentin interrupts the light, which leaves the far side of the tooth dark.',
-      'A visible line alone does not set a tooth apart. Craze lines are common, and the light test separates them.',
-      'A crack can be present before it hurts. The blocked light in tooth 10 is a finding that needs a closer look.'
+      'The light shows that a crack is likely, not how far down it runs. Nothing here shows a split root.',
+      'The tooth responds normally to cold, which fits a living pulp. The light test does not judge the pulp.'
     ],
     cue: 'Craze line or crack: light crosses a craze line but stops at a crack into dentin',
     refs: ['EN-184', 'EN-44'], cc: 'CC5', fk: 'FK2', cog: 2, diff: 2, concept: 'craze-line-vs-crack-light', sec: 'endo-cracks' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0271', phase: 'plan',
     stem: 'Tooth 30 has a dead pulp and a dark area at the tip of one root. The dentist recommends root canal treatment. The patient asks, "Don\'t you have to scrape out that hole in the bone too?" Which reply is most accurate?',
     choices: [
-      '"No. Your body is removing the bone in response to germs in the tooth. With them gone, bone can refill."',
+      '"No. Your body is removing the bone in response to germs in the tooth. With most of them gone, bone can refill."',
       '"No. Germs from the tooth are eating the bone. Once sealed in, they starve and bone can refill."',
       '"Yes. Soft tissue has filled the hole, and bone cannot refill it until that is taken out."',
       '"Yes. Most of the germs live in the hole, where cleaning the inside of the tooth cannot reach them."'
@@ -3199,11 +3199,11 @@ const items = [
     choices: [
       'Put it back. With a 2-week splint, its ligament will probably regrow and hold it normally.',
       'Leave it out. The bone will probably push out a tooth this dry within weeks.',
-      'Put it back. It will probably fuse to the bone and be lost over years, but helps keep the bone.',
+      'Put it back. It will probably fuse to the bone and be lost over years, but it will help keep the bone.',
       'Leave it out. An implant now will probably last longer than this tooth.'
     ],
     answer: 2,
-    ex: "After more than 60 minutes dry, the ligament cells on the root are dead, so the tooth will probably fuse to the bone and slowly be replaced by it. Putting it back is still almost always right. It restores the smile, helps keep the ridge and leaves every later choice open. The tempting choice is to put it back and promise a normal ligament. That is hoped for only when the dry time is short. Because the child is growing, warn the parent that the tooth may sink and need more care.",
+    ex: "After more than 60 minutes dry, the ligament cells on the root are dead, so the tooth will probably fuse to the bone and slowly be replaced by it. Putting it back is still almost always right. It restores the smile, helps keep the ridge and leaves later choices open. The tempting choice is to put it back and promise a normal ligament. That is hoped for only when the dry time is short. Because the child is growing, warn the parent that the tooth may sink and need more care.",
     why: [
       'Putting it back is right, but the ligament is dead after 90 minutes dry and is not expected to regrow.',
       'Bone does not push the tooth out. It usually fuses to the root and replaces it slowly, over years.',
@@ -3213,20 +3213,20 @@ const items = [
     cue: 'Knocked-out permanent tooth, dry over 60 minutes: put it back, and expect fusion and slow loss',
     refs: ['EN-182', 'EN-181'], cc: 'CC13', fk: 'FK6', cog: 2, diff: 2, concept: 'long-dry-avulsion-still-replant', sec: 'endo-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0273', phase: 'tx',
-    stem: 'A hand file slips from the fingers during root canal treatment on a 40-year-old without a rubber dam. The patient coughs once, then breathes and talks normally. A search of the mouth, suction trap, tray, clothing and floor does not turn up the file. The patient says, "I feel fine." Which plan is best?',
+    stem: 'During root canal treatment done without a rubber dam, a hand file slips into the mouth of a 40-year-old. The patient coughs once, then breathes and talks normally. A search of the mouth, suction trap, tray, clothing and floor does not turn up the file. The patient says, "I feel fine." Which plan is best?',
     choices: [
-      'Treat it as inhaled, since there was a cough: chest radiograph today',
-      'Treat it as swallowed, since breathing is normal: watch the stools for a week',
-      'Treat it as inhaled or swallowed: chest radiograph if a cough or fever starts',
-      'Treat it as inhaled or swallowed: chest and abdominal radiographs today'
+      'Send the patient for a chest radiograph today, and stop there if it is clear',
+      'Send the patient home, with radiographs to be taken if coughing or fever starts',
+      'Listen to the chest, and send the patient if one side sounds quieter',
+      'Send the patient for radiographs of the chest and abdomen today'
     ],
     answer: 3,
-    ex: "The file is missing, and nothing in the story says where it went. An adult who has inhaled an object may have mild symptoms or none, so feeling fine does not rule out the lung. Send the patient, with someone along, to a medical facility for radiographs today. The tempting plan is a chest radiograph alone, because the patient coughed. But one cough can also come before a swallow, and a chest image could miss a file in the gut. Record what happened, and use a rubber dam next time.",
+    ex: "The file is missing, and nothing in the story says where it went. An adult who has inhaled an object may have mild symptoms or none, so feeling fine does not rule out the lung. Send the patient, with someone along, to a medical facility for chest and abdominal radiographs today. The tempting plan is a chest radiograph alone, because the patient coughed. If the file was swallowed, that image could miss it. Record what happened, and use a rubber dam next time.",
     why: [
-      'One cough does not show that the file was inhaled. A chest image alone could miss a file in the gut.',
-      'Normal breathing does not rule out a small object in the lung, and waiting a week delays finding it.',
-      'It names both places but waits for symptoms. An inhaled file should be found before it causes trouble.',
-      'Correct. Either place is possible until an image shows the file, so both are checked today.'
+      'One cough does not show that the file was inhaled. A clear chest image leaves a sharp file in the gut unfound.',
+      'An inhaled file may cause no symptoms at first. It should be found before it causes trouble.',
+      'A small file may not change the breath sounds, so a normal sound does not show where the file is.',
+      'Correct. The file could be in the airway or the gut, so both are checked today, however well the patient feels.'
     ],
     cue: 'Missing root canal file, patient feels fine: assume airway or gut, and image both today',
     refs: ['EN-179'], cc: 'CC18', fk: 'FK2', cog: 2, diff: 1, concept: 'missing-file-image-today', sec: 'endo-errors' },
@@ -3235,21 +3235,21 @@ const items = [
     choices: [
       'Retreat tooth 14 for a likely missed canal',
       'Start carbamazepine for likely trigeminal neuralgia',
-      'Refer to an orofacial pain specialist for likely nerve pain',
+      'Refer to a pain specialist for likely persistent nerve pain',
       'Make a night guard for likely jaw muscle pain'
     ],
     answer: 2,
-    ex: "Constant burning, with pain when the gum is lightly brushed, suggests nerve pain. The tooth, its neighbors, and the jaw muscles and joints have all been checked and look normal. This pain is diagnosed only after those causes are ruled out, so a specialist should confirm it and treat it. The tempting step is to retreat tooth 14, because it had the root canal. But the pain does not seem to come from the tooth, so working on it again would not be expected to help and could make things worse.",
+    ex: "Constant burning, with pain when the gum is lightly brushed, suggests nerve pain. The tooth, its neighbors, and the jaw muscles and joints have all been checked and look normal. This pain is diagnosed only after those causes are ruled out, so an orofacial pain specialist should confirm it and treat it. The tempting step is to retreat tooth 14, because it had the root canal. But the pain does not seem to come from the tooth, so working on it again would not be expected to help.",
     why: [
       'All canals are filled, the bone is healthy, and tapping and biting are normal. Treating the tooth again is not expected to stop this pain.',
       'Trigeminal neuralgia comes as sudden shocks that last seconds to minutes. This pain burns all the time.',
       'Correct. The burning, the pain to light touch and the normal dental findings fit nerve pain, which needs a specialist.',
-      'Jaw muscle pain is a common cause of this story, but pressing the muscles and joints should then bring it on.'
+      'Jaw muscle or joint pain is a common cause of lasting pain after a root canal, but pressing there should then bring it on.'
     ],
     cue: 'Constant burning and light-touch pain after a healed root canal: likely nerve pain, so refer and leave the tooth',
     refs: ['EN-186', 'CNV-14', 'EN-49'], cc: 'CC42', fk: 'FK1', cog: 3, diff: 2, concept: 'persistent-nerve-pain-after-rct', sec: 'endo-nonodontogenic' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0275', phase: 'fu',
-    stem: "The day after a root canal on tooth 31 was filled, the patient's lower lip and chin on that side are still numb. The injection was 24 hours ago. A radiograph shows sealer beyond the root tip, inside the mandibular canal. There is no swelling or fever. What is the best next step?",
+    stem: "Twenty-four hours after a root canal on tooth 31 was filled, the patient's lower lip and chin on that side are still numb. A radiograph shows sealer beyond the root tip, inside the mandibular canal. There is no swelling or fever. What is the best next step?",
     choices: [
       'Refer to an oral surgeon today',
       'Recheck in 6 weeks, since most nerve injuries recover',
@@ -3259,30 +3259,30 @@ const items = [
     answer: 0,
     ex: "The anesthetic wore off long ago, so numbness with sealer in the mandibular canal means the material may be pressing on or poisoning the nerve. Refer the patient today. In one small series, all five patients treated within 48 hours recovered completely, but of the six treated after 10 days or more, four recovered only partly and two not at all. The tempting plan is to wait, because many nerve injuries do get better alone. Here a removable cause sits next to the nerve, so waiting can cost the best chance to recover.",
     why: [
-      'Correct. Sealer in the canal with numbness that outlasts the anesthetic needs a surgeon at once, while early removal may still help.',
+      'Correct. Sealer in the mandibular canal, with numbness that outlasts the anesthetic, needs a surgeon at once, while early removal may still help.',
       'Many nerve injuries fade when nothing is left against the nerve. Here sealer is, and results were worse when treatment came 10 days or more later.',
       'A steroid leaves the sealer against the nerve, and a week of waiting passes the time when removal seemed to work best.',
-      'Sealer that has passed into the mandibular canal is not reliably reached through the root, and new instruments there could add injury.'
+      'Reopening the tooth is not the advised way to remove sealer from the mandibular canal, and it delays the surgeon.'
     ],
     cue: 'Numb lip the day after a root canal, with sealer in the mandibular canal: refer to an oral surgeon today',
     refs: ['EN-180'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 2, concept: 'sealer-in-mandibular-canal', sec: 'endo-errors' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0276', phase: 'fu',
-    stem: "One year after root canal treatment, office A counts 91% of its treated teeth as healed on periapical radiographs. Office B counts 80% of its own as healed on CBCT. Both call a tooth healed only if no dark area shows. If office A's same teeth had also been imaged with CBCT on the same day, how would its rate most likely compare?",
+    stem: "One year after root canal treatment, an office counts 91% of its teeth as healed on periapical radiographs. It calls a tooth healed when no dark area shows at the root tip. If the same teeth had also been imaged with CBCT on the same day, how would the rate most likely compare?",
     choices: [
       'It would be higher, because CBCT shows new bone sooner',
-      'It would be lower, because CBCT shows dark areas that periapicals miss',
+      'It would be lower, because CBCT shows dark areas that periapical radiographs miss',
       'It would be the same, because the teeth and treatment are the same',
-      'It would be lower, because healed teeth often break down within a year'
+      'It would be lower, because metal streaks on CBCT hide bone that has healed'
     ],
     answer: 1,
-    ex: "CBCT finds small dark areas that a periapical radiograph misses, so fewer of the same teeth would be counted as healed. In one pooled set of teeth imaged both ways, 91% had a favorable result on periapicals and 80% on CBCT. The gap is wider when any dark area counts as a failure. The tempting answer is the same rate, because the teeth and the care are the same. The teeth are the same, but the test is stricter. So these two rates do not show that office A does better work. Nor does it mean every treated tooth needs a CBCT.",
+    ex: "CBCT finds small dark areas that a periapical radiograph misses, so fewer of the same teeth would be counted as healed. In one pooled set of teeth imaged both ways, 91% had a favorable result on periapical radiographs and 80% on CBCT. The tempting answer is the same rate, because the teeth and the care are the same. But the test is stricter. So an office that reports 80% on CBCT may be doing just as well as this one. Nor does this mean every treated tooth needs a CBCT.",
     why: [
-      'CBCT does not make healing look faster. It shows leftover dark areas that a periapical hides, so fewer teeth count as healed.',
-      'Correct. The stricter test finds lesions that periapicals miss, so fewer of the same teeth count as healed.',
-      'The treatment is the same, but the count depends on the test. CBCT finds dark areas that periapicals miss.',
-      'Both images are from the same day, so the teeth have had no time to get worse. The gap comes from the test.'
+      'CBCT does not make healing look faster. It shows leftover dark areas that a periapical radiograph hides, so fewer teeth count as healed.',
+      'Correct. The stricter test finds lesions that periapical radiographs miss, so fewer of the same teeth count as healed.',
+      'The treatment is the same, but the count depends on the test. CBCT finds dark areas that periapical radiographs miss.',
+      'Root fillings can cause streaks, but the gap between the two tests comes mainly from lesions that a periapical radiograph hides.'
     ],
-    cue: 'Root canal success rates: CBCT counts fewer teeth as healed than periapicals, so do not compare across tests',
+    cue: 'Root canal success rates: CBCT counts fewer teeth as healed than periapical radiographs, so do not compare across tests',
     refs: ['EN-187', 'EN-126'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'success-rate-depends-on-imaging', sec: 'endo-outcomes' },
 ];
 

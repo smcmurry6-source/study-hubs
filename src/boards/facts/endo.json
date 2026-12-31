@@ -4665,8 +4665,8 @@
   {
    "id": "EN-179",
    "topic": "endo-errors",
-   "claim": "When a dental item disappears in the mouth, first make sure the airway is clear and tell the patient. Then send the patient, with an escort, to a medical facility for radiographs straight away, however well the patient looks. An inhaled object may cause no symptoms, or mild ones, in an adult.",
-   "conditions": "A 2008 practice review, read as an abstract, and a 2022 narrative review; no guideline or trial. The item has to be found or accounted for first: a file seen on the tray or in the suction trap is not missing.",
+   "claim": "When a dental item disappears in the mouth, first make sure the airway is clear and tell the patient. Then send the patient, with an escort, to a medical facility for chest and abdominal radiographs straight away, however well the patient looks. An inhaled object may cause no symptoms, or mild ones, in an adult.",
+   "conditions": "Two practice reviews (2008, read as an abstract, and 2015) and a 2022 narrative review; no guideline or trial. The item has to be found or accounted for first: a file seen on the tray or in the suction trap is not missing.",
    "risk": "high",
    "cites": [
     {
@@ -4678,6 +4678,11 @@
      "src": "dental-aspiration-review-2022",
      "loc": "Clinical manifestations",
      "quote": "Adults are often asymptomatic or have milder symptoms"
+    },
+    {
+     "src": "dental-aspiration-legal-2015",
+     "loc": "Management",
+     "quote": "comprehensive diagnostic tests (chest and abdomen radiographs) and to decide the required medical action regardless of how well the patient looks"
     }
    ],
    "units": [

@@ -12737,5 +12737,14 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3886078&rettype=xml",
     "kind": "xml",
     "date": "2012"
+  },
+  "dental-aspiration-legal-2015": {
+    "title": "Accidental aspiration/ingestion of foreign bodies in dentistry: A clinical and legal perspective",
+    "org": "National Journal of Maxillofacial Surgery",
+    "citation": "Natl J Maxillofac Surg 2015. PMC4922223",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922223/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4922223&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
   }
 }
