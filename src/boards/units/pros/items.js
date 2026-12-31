@@ -3908,7 +3908,213 @@ const items = [
       'Correct. There is too little sound dentin for a crown to grip.'
     ],
     cue: 'A root-filled clasp tooth ideally has 1.5 to 2 mm of sound dentin for its crown to grip',
-    refs: ['RPD-29', 'TPR-15', 'PDX-11', 'RPD-30', 'EN-110'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' }
+    refs: ['RPD-29', 'TPR-15', 'PDX-11', 'RPD-30', 'EN-110'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0283', phase: 'plan',
+    stem: "A scan of the tooth 14 site shows a thin shell of bone around sparse, spongy bone. The implant went in with low torque, but it is steady. The patient hoped to leave with a temporary crown today. Which plan is best?",
+    choices: [
+      'Fit the temporary crown today, clear of the lower teeth',
+      'Fit the temporary crown in 3 weeks, once the gum has healed',
+      'Leave the implant without a crown for several months',
+      'Take the implant out, graft the site and start again later'
+    ],
+    answer: 2,
+    ex: "An implant needs a firm grip on the bone before it can carry a crown early. Thin, spongy bone and low insertion torque both say that the grip is weak here, so the implant should heal without a crown for several months. A temporary crown kept clear of the lower teeth is tempting, but it's unclear whether keeping it out of contact protects the implant. Implants in the back of the upper jaw fail more often, above all when they are loaded at once.",
+    why: [
+      'It is unclear whether keeping a crown out of contact helps, and an early crown still calls for a firm grip.',
+      'Three weeks is still early. Healed gum says nothing about how well the bone holds the implant.',
+      'Correct. A weak grip in soft bone needs a long healing time with no load.',
+      'The implant is steady. Soft bone calls for more healing time, not for removal.'
+    ],
+    cue: 'Soft bone and low insertion torque: let the implant heal for months before it carries a crown',
+    refs: ['IMP-40', 'IMP-2'], cc: 'CC4', fk: 'FK1', cog: 3, diff: 2, concept: 'soft-bone-implant-loading', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0284', phase: 'plan',
+    stem: "An implant at the tooth 30 site has healed. Tooth 29 is missing, and tooth 28 has healthy roots but needs a crown. No other implant can be placed, so one bridge will join tooth 28 to the implant. How should tooth 28 be connected to the bridge, and why?",
+    choices: [
+      'Rigidly, because teeth on flexible joints have sometimes sunk',
+      'Rigidly, because the tooth and implant will then move equally',
+      'With a flexible joint, because it lets the tooth move naturally',
+      'With a flexible joint, because it makes the bridge last longer'
+    ],
+    answer: 0,
+    ex: "In a 2017 review of 10 studies, about 8% of teeth sank when the joint was flexible, and none sank when it was rigid. The evidence is limited, but it favors a rigid connection. A flexible joint is tempting because a tooth moves slightly on its ligament and an implant hardly moves at all. Bridges held only by implants have survived better, so joining a tooth to an implant is a second choice for when no other implant can be placed.",
+    why: [
+      'Correct. Sinking of the tooth has been reported almost only with flexible joints.',
+      'The rigid joint is right, but not for this reason. The tooth still has a ligament that gives, and the implant has none.',
+      'This sounds right, but the teeth that sank were nearly all on flexible joints.',
+      'Studies have not shown this. The limited evidence favors a rigid joint.'
+    ],
+    cue: 'If a bridge must join a tooth to an implant, join them rigidly: teeth on flexible joints can sink',
+    refs: ['IMP-41', 'OCC-18'], cc: 'CC29', fk: 'FK2', cog: 3, diff: 3, concept: 'tooth-implant-bridge-connection', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0285', phase: 'fu',
+    stem: "New complete dentures have given a patient vague sore spots on the lower ridge for 2 weeks, with no ulcers. They hold firmly at rest and when the tongue and cheeks move, but they come loose during chewing. Pressure paste shows even contact under both bases. Which is the most accurate way to correct the likely cause?",
+    choices: [
+      'Relieve the lower base over each sore spot',
+      'Mark the bite with paper in the mouth and grind the heavy contacts',
+      'Shorten the lower borders a little at a time',
+      'Mount the dentures with a new bite record and grind the heavy contacts'
+    ],
+    answer: 3,
+    ex: "Dentures that hold well until the patient chews point to an uneven bite. So do sore spots with no clear ulcer. The bite is best corrected on an articulator, with the dentures mounted from a new bite record. Grinding from paper marks in the mouth is tempting because it treats the right cause. But the soft tissue gives under the dentures and hides the error, so the marks can mislead.",
+    why: [
+      'The paste shows even contact, so no spot on the base presses too hard. Pressure from the bite would keep causing soreness.',
+      'This treats the right cause, but the soft tissue gives under the dentures, so marks made in the mouth are less accurate.',
+      'Borders that are too long lift the denture when the tongue and cheeks move. These dentures stay put then.',
+      'Correct. Mounted on an articulator, the bite can be corrected without the soft tissue hiding the error.'
+    ],
+    cue: 'Dentures hold until chewing, with vague sore spots: suspect the bite, and correct it on an articulator',
+    refs: ['CDN-40', 'CDN-17'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 3, concept: 'clinical-remount', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0286', phase: 'tx',
+    stem: "A 3-year-old upper complete denture is loose. The ridge has healed and is healthy. The denture teeth are barely worn, and the bite and jaw height are right. The pink acrylic is porous all through and has cracked twice. Which is the smallest job that fixes all of these problems?",
+    choices: [
+      'A hard reline',
+      'A crack repair and a hard reline',
+      'A rebase',
+      'A new denture'
+    ],
+    answer: 2,
+    ex: "A rebase replaces all of the pink acrylic and keeps the teeth in place. That restores the fit and gets rid of the porous, cracked base in one job. A reline is tempting because the denture is loose, but it only adds new material to the side that touches the gum, so the weak acrylic stays. A new denture would work too, but it also replaces teeth and a bite that are still good.",
+    why: [
+      'A reline restores the fit, but the porous acrylic stays.',
+      'This mends the crack and the fit, but the rest of the porous acrylic stays.',
+      'Correct. It replaces the whole base and keeps the good teeth and bite.',
+      'It would fix everything, but it also replaces teeth and a bite that are still good.'
+    ],
+    cue: 'Reline adds to the fitting side. Rebase replaces the whole base and keeps the teeth',
+    refs: ['CDN-41', 'CDN-26'], cc: 'CC37', fk: 'FK3', cog: 2, diff: 2, concept: 'reline-rebase', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0287', phase: 'plan', fmt: 'except',
+    stem: "Rheumatoid arthritis has left a patient with weak, stiff hands. A lower overdenture on two implants is planned, and the dentist is thinking of using magnets. Each of the following is an advantage of magnets EXCEPT one. Which is the EXCEPTION?",
+    choices: [
+      'They help guide the denture into place',
+      'They hold more firmly than ball attachments',
+      'They need less height than a bar',
+      'They put little sideways force on the implants'
+    ],
+    answer: 1,
+    ex: "Magnets are generally the weakest of the overdenture attachments, and their hold fades with time. That is the price of the features that suit weak hands. The denture guides itself into place over the last short distance and is easier to take out. Magnets also fit where there isn't enough height for a bar. A stud attachment with a light insert is another good choice for this patient.",
+    why: [
+      'This is an advantage. The magnet draws the denture in over the last short distance, so it needn\'t be lined up exactly.',
+      'Correct. This is the exception. Magnets generally hold less firmly than the other attachments.',
+      'This is an advantage. A bar needs the most height of the common attachments.',
+      'This is an advantage. Little sideways force reaches the implants as the denture goes in and out.'
+    ],
+    cue: 'Magnets: easy for weak hands and low in height, but the weakest hold',
+    refs: ['IMP-42', 'IMP-27'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 2, concept: 'overdenture-magnets', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0288', phase: 'plan',
+    stem: "A patient with Parkinson disease needs new dentures. Jaw records made at late-afternoon visits come out different each time. The patient takes levodopa at 7 am, noon and 5 pm. Which visit time is most likely to give steady records?",
+    choices: ['8:15 am', '11:45 am', '12:15 pm', '4:00 pm'],
+    answer: 0, fixed: true,
+    ex: "Movement is usually best about 60 to 90 minutes after a dose of levodopa, and tremor tends to be milder in the morning. At 8:15 am the 7 am dose has had 75 minutes to work. A visit at 11:45 am is tempting because it is still morning, but that dose is almost 5 hours old. A short visit helps too, because the good period can be brief as the disease progresses.",
+    why: [
+      'Correct. It is morning, and 75 minutes after a dose.',
+      'It is still morning, but the last dose was almost 5 hours ago.',
+      'The noon dose was taken only 15 minutes ago, so it has had too little time to work.',
+      'The last dose was 4 hours ago. This is the time of day that has already failed.'
+    ],
+    cue: 'Parkinson disease: book mornings, 60 to 90 minutes after a dose of levodopa',
+    refs: ['CDN-42'], cc: 'CC14', fk: 'FK8', cog: 2, diff: 2, concept: 'parkinson-denture-visits', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0289', phase: 'tx',
+    stem: "A new crown slides onto its stone die easily, but it binds on tooth 19 and won't seat. The contacts with the next teeth are light, and the tooth and crown are clean. The impression was made in polyvinyl siloxane in two steps: putty first, then a runny wash over the set putty. Which change is most likely to make the next crown fit?",
+    choices: [
+      'Press harder when seating the wash',
+      'Carve room for the wash in the putty',
+      'Pour the stone within 10 minutes',
+      'Use a thicker material for the wash'
+    ],
+    answer: 1,
+    ex: "The crown fits the die and not the tooth, so the die is too small. That can happen when the wash has nowhere to go and presses on the set putty. The putty springs back once the impression leaves the mouth, and the mold shrinks. Carving space and vents into the putty, or using a spacer, lets the wash escape. Pressing harder is tempting because it seems to capture more detail, but it squeezes the putty more.",
+    why: [
+      'More pressure squeezes the putty more, so it springs back further.',
+      'Correct. With room to flow, the wash doesn\'t squeeze the putty, and the die comes out the right size.',
+      'Polyvinyl siloxane keeps its size for days, so pouring sooner would not help.',
+      'A thicker wash escapes less easily, so it would press on the putty more.'
+    ],
+    cue: 'Fits the die but binds on the tooth: the die is too small. In a two-step impression, give the wash room',
+    refs: ['IMR-7', 'IMR-3'], cc: 'CC37', fk: 'FK3', cog: 3, diff: 3, concept: 'putty-wash-small-die', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0290', phase: 'plan',
+    stem: "Cheap earrings give a patient a rash, and a patch test confirms a nickel allergy. The patient asks whether the implant planned for tooth 19 is safe. Which part of the plan should change?",
+    choices: [
+      'The implant, made of pure titanium',
+      'The abutment, made of titanium alloy',
+      'The screw, made of a high-gold alloy',
+      'The crown, porcelain on a base-metal alloy'
+    ],
+    answer: 3,
+    ex: "Nickel-chromium is a common base-metal alloy for crowns, so the crown is the likely source of nickel. It can be made in ceramic or on a nickel-free alloy instead. The titanium parts are the tempting answer, but titanium is what is usually advised for people with a metal allergy. The titanium alloy used in implants contains aluminum and vanadium. A nickel allergy alone is no reason to cancel the implant.",
+    why: [
+      'Titanium is the metal usually advised for people with a metal allergy.',
+      'Titanium alloy for implants is titanium with aluminum and vanadium, not nickel.',
+      'A high-gold alloy is mostly gold and other noble metals. Nickel is a base metal.',
+      'Correct. Base-metal alloys for crowns are often nickel-chromium.'
+    ],
+    cue: 'Nickel allergy: keep the titanium implant and change the base-metal crown',
+    refs: ['ALY-5'], cc: 'CC13', fk: 'FK5', cog: 2, diff: 2, concept: 'nickel-allergy-implant', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0291', phase: 'tx',
+    stem: "A patient with Sjogren disease wears an upper denture and has natural lower teeth. Nystatin suspension has cleared thrush three times, but it is back, and the lower teeth have new root decay. The patient uses high-fluoride toothpaste, eats few sweets, disinfects the denture daily and can safely take any of the usual antifungals. Which treatment is best now?",
+    choices: [
+      'Fluconazole tablets',
+      'Clotrimazole troches',
+      'Nystatin suspension, held in the mouth longer',
+      'Nystatin suspension, for twice as many days'
+    ],
+    answer: 0,
+    ex: "Nystatin suspension is a third to a half sugar, and it is held in the mouth four times a day for each course. In a dry mouth, that sugar can feed root decay. A fluconazole tablet is swallowed, so it leaves no sugar on the teeth. Clotrimazole troches are the tempting switch, but they are made with sugars too and dissolve slowly in the mouth five times a day.",
+    why: [
+      'Correct. It treats the thrush without putting sugar on the teeth.',
+      'Troches also contain sugar, and they dissolve slowly in the mouth five times a day.',
+      'Holding it longer keeps its sugar on the teeth longer.',
+      'A longer course means more days of sugar on the teeth.'
+    ],
+    cue: 'Nystatin suspension and clotrimazole troches contain sugar. In a dry mouth with teeth, think of a swallowed tablet',
+    refs: ['CDN-44', 'AF-1', 'AF-2', 'SGL-4'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 3, concept: 'antifungal-sugar-caries', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0292', phase: 'dx',
+    stem: "A patient wants a third lower denture because each one slides around. The current one fits, the bite is even and the mouth is moist. The dentist sees the lips smacking and the tongue darting out over and over, and the patient can't stop it. Which of the patient's drugs should the dentist call the prescriber about today?",
+    choices: ['Amlodipine', 'Lisinopril', 'Metoclopramide', 'Oxybutynin'],
+    answer: 2,
+    ex: "Lip smacking and tongue movements that a patient can't stop suggest tardive dyskinesia, which metoclopramide can cause. It may become permanent, and the risk grows the longer the drug is taken. The label says to stop the drug when signs appear, so the prescriber should hear today. Oxybutynin is the tempting answer because a dry mouth loosens dentures, but this mouth is moist. A new denture would slide around too.",
+    why: [
+      'Amlodipine can make the gums overgrow around teeth. It doesn\'t explain these movements.',
+      'Lisinopril can make the lips and tongue swell, not move by themselves.',
+      'Correct. Metoclopramide can cause lip and tongue movements that the patient can\'t control.',
+      'Oxybutynin can loosen a denture by drying the mouth, but this mouth is moist.'
+    ],
+    cue: 'Lip smacking and a darting tongue on metoclopramide: call the prescriber that day, before remaking the denture',
+    refs: ['CDN-43', 'GE-2', 'ACE-1', 'CDN-36'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2, concept: 'metoclopramide-dyskinesia', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0293', phase: 'plan',
+    stem: "Lower molars are missing on both sides. The plan for tooth 28 was a mesial rest, a proximal plate and an I-bar, but an I-bar can't be used there. A cast arm from the proximal plate will grip the undercut near the front of the tooth's cheek side instead. Which design still lets go of the tooth when the base sinks during chewing?",
+    choices: [
+      'Mesial rest; arm along the survey line, tip below it',
+      'Mesial rest; arm above the survey line, tip below it',
+      'Distal rest; arm along the survey line, tip below it',
+      'Distal rest; arm above the survey line, tip below it'
+    ],
+    answer: 0,
+    ex: "This is the RPA clasp: rest, proximal plate and Akers arm. When the base sinks, the denture turns around the mesial rest, and the arm moves down into the undercut and off the tooth. That works only if no part of the arm touches the tooth above the survey line. The usual cast arm, which starts above the line, is the tempting choice. It would press on the tooth and stop the turn.",
+    why: [
+      'Correct. The whole arm can move down with the base, so the tooth is let go.',
+      'The part of the arm above the survey line would press on the tooth as the base sinks.',
+      'A distal rest puts the turning point behind the tip, so the tip rises and pulls on the tooth.',
+      'Both parts are wrong: the tip would rise and pull, and the arm would press on the tooth.'
+    ],
+    cue: 'No room for an I-bar: use a mesial rest and an arm that runs along the survey line, never above it (RPA)',
+    refs: ['RPD-31', 'RPD-9', 'RPD-4'], cc: 'CC29', fk: 'FK2', cog: 3, diff: 3, concept: 'rpa-clasp', sec: 'pros-rpd' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0294', phase: 'plan',
+    stem: "Only 2 mm of bone is left under the sinus at the tooth 14 site. The surgeon plans to graft through a side window now and place the implant months later. The patient asks why it can't all be done at once. What is the usual reason?",
+    choices: [
+      'The implant would block the blood supply to the graft',
+      'The implant might not be held steady while the graft heals',
+      'The implant would tear the lining of the sinus',
+      'The window would have to be too large for the graft to heal'
+    ],
+    answer: 1,
+    ex: "An implant has to be steady while bone grows onto it. With 2 mm of the patient's own bone, there may be too little to hold it, and a fresh graft can't. So the usual plan is to graft, wait and then place the implant. Tearing the sinus lining is a real risk of the graft itself, whichever day the implant goes in. Some surgeons do both at once with good results, which saves an operation, when they can get the implant steady.",
+    why: [
+      'The implant doesn\'t stop the graft from healing. Implants put in on the same day have done well in a small study.',
+      'Correct. So little bone may not hold the implant steady.',
+      'The lining can tear while it is being lifted, with or without an implant.',
+      'The window is made to lift the lining and place the graft. An implant goes in through the ridge.'
+    ],
+    cue: 'Very little bone under the sinus: graft first and place the implant later, because so little bone may not hold it steady',
+    refs: ['IMP-43', 'IMP-2'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'sinus-graft-staging', sec: 'pros-implants' }
 ];
 
 const cases = [
