@@ -3,13 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
-### 2026-12-31 · Crown Harbor: the menu under the operatory
+### 2026-12-31 · Endodontics, fifth batch (QB-15-05)
 
-The places to go are framed pictures of themselves, with a question mark over one that isn't open yet; the choices for a night are a clipboard and a steel tray on the office's drawers, with pictures on the tabs; and the frames around them and around the end of a night are sharp on a phone. [The task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
-
-### 2026-12-30 · Crown Harbor: Sam's playtest
-
-Everything on Sam's two lists: going down from an operatory and the end of a night in the arena it was won in, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+Eleven new endodontics questions, 2,039 in all: a numb tooth that still aches, one deep pocket beside a dead pulp, front teeth knocked sideways, driven in and broken, a syringe mix-up with hypochlorite, a patient who stops halfway, and what new files can and can't promise.
+No key was wrong. The audit found five that could be guessed and one that read like a different problem, and all were rewritten. A twelfth, on which change heals more teeth, was dropped because its setup left out a fact the answer needed. 4 helpers. Next in this chain is QB-15-06. [Report](bank/reports/QB-15.md#qb-15-05).
 
 ### 2026-12-31 · General pathology, fourth batch (QB-10-04)
 
@@ -35,6 +32,14 @@ No key was wrong. The audit found two that could be guessed, and both were rewri
 
 Fourteen new pharmacology questions, 1,977 in all, which takes pharmacology to 91 of the 149 planned: what a number needed to treat means for one practice, ibuprofen for a dehydrated patient or after a heart attack, gabapentin with an opioid, epinephrine with propranolol, the epinephrine nasal spray, and how a drug level builds up.
 No key was wrong. The audit found three to fix, and the last read passed all ten it saw. 6 helpers. Next in the pharm chain is QB-08-04. [Report](bank/reports/QB-08.md#qb-08-03).
+
+### 2026-12-31 · Crown Harbor: the menu under the operatory
+
+The places to go are framed pictures of themselves, with a question mark over one that isn't open yet; the choices for a night are a clipboard and a steel tray on the office's drawers, with pictures on the tabs; and the frames around them and around the end of a night are sharp on a phone. [The task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+
+### 2026-12-30 · Crown Harbor: Sam's playtest
+
+Everything on Sam's two lists: going down from an operatory and the end of a night in the arena it was won in, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
 
 ### 2026-12-30 · Endodontics, third batch (QB-15-03)
 
@@ -1041,6 +1046,7 @@ outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sa
 84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
 
+
 ## First: the move onto the engine (2026-11-22)
 
 Sam said yes to moving boards onto the hub engine before it ships (`vault/decisions.md` on `main`, 2026-11-22; the task is
@@ -1069,6 +1075,7 @@ lose it when next edited.
 
 What follows is the earlier handoff (2026-10-14, after Session 7); where it talks about rebuilding
 `hubs/boards/index.html`, the generated page, read it as rebuilding `hubs/boards/content/` (T-07).
+
 
 Start here. Branch `claude/boards-hub`, draft PR #70. Read, in order: `DECISIONS.md`, `PLAN_V2.md` (approved), then
 only the parts of `BUILD_SPEC.md` and `research/*.md` the current step needs (grep headings; never read big files
