@@ -1645,7 +1645,7 @@ const items = [
       hx: ['The shocks began a month ago', 'Rheumatoid arthritis for 28 years', 'Methotrexate and folic acid'],
       findings: ['Badly bent fingers, weaker grip than last year', 'Tooth 30 needs a crown; no pain'] },
     stem: 'Which part has her arthritis most likely damaged to cause the shocks?',
-    choices: ['A disc low in her neck', 'The nerves at both wrists', 'The small joints of her lower back', 'The joint between her top two neck bones'],
+    choices: ['A disc between two bones low in her neck', 'The nerves that pass through her wrists', 'The small joints of her lower back', 'The joint between her top two neck bones'],
     answer: 3,
     ex: "Rheumatoid arthritis attacks joint lining, and in the neck it most often loosens the joint between the top two bones. When the neck bends forward the bones slip and can press on the spinal cord, which feels like an electric shock down the back. Her weaker grip may be another sign, and severe cases can be fatal. A disc is the most tempting wrong answer because a worn one can cause the same shocks, but that comes from wear, not from her arthritis. The crown can wait and this sign can't. Call her physician today, and tell her not to bend her neck forward.",
     why: ['A worn disc can press on the spinal cord, but wear is the usual cause. Rheumatoid arthritis harms the top joint of the neck more often.', 'Rheumatoid arthritis can pinch a nerve at the wrist, and that can weaken the grip, but it does not send shocks down the back.', 'Rheumatoid arthritis mostly spares the lower back, and looking down moves the neck.', 'Correct. The loose joint slips when she looks down and can press on her spinal cord.'],
