@@ -40,7 +40,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-13-03 onward. Add 36 more prof standalones, at least 32 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
-- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [68 of 97](../../docs/boards/bank/reports/QB-08.md).)
+- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [82 of 97](../../docs/boards/bank/reports/QB-08.md).)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
@@ -111,6 +111,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code did QB-15-05 in [#828](https://github.com/smcmurry6-source/study-hubs/pull/828) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-05)): eleven endodontics questions, one dropped, 2,039 in all. Next in that chain is QB-15-06.
 - 2026-12-31. The pharm chain did QB-08-05 in [#829](https://github.com/smcmurry6-source/study-hubs/pull/829) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-05)): fourteen pharmacology questions, 2,066 in all. Next in its row is QB-08-06.
 - 2026-12-31. Claude Code did QB-15-06 in [#831](https://github.com/smcmurry6-source/study-hubs/pull/831) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-06)): twelve endodontics questions, 2,078 in all. Next in that chain is QB-15-07.
+- 2026-12-31. The pharm chain did QB-08-06 in [#833](https://github.com/smcmurry6-source/study-hubs/pull/833) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-06)): fourteen pharmacology questions, 2,092 in all. Next in its row is QB-08-07.
 
 ## Outcome
 

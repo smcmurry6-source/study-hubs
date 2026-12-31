@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pharmacology, sixth batch (QB-08-06)
+
+Fourteen new pharmacology questions, 2,092 in all, which takes pharmacology to 132 of the 149 planned: which antibiotic repeats a cephalexin reaction, a sedative that gets along with Paxlovid, codeine while breastfeeding, serotonin syndrome after tramadol, what comes first in an overdose, and what "FDA cleared" really means.
+No key was wrong and none was dropped. The audit found one that could be answered by elimination, and it was rewritten. The last read passed all four it saw. 4 helpers. Next in the pharm chain is QB-08-07. [Report](bank/reports/QB-08.md#qb-08-06).
+
 ### 2026-12-31 · Endodontics, sixth batch (QB-15-06)
 
 Twelve new endodontics questions, 2,078 in all: what an office may say about a laser, a tooth's length from a squashed image, root canals to beat a wedding date, a replanted tooth that fused and fell behind, a file that vanished, a lip still numb the next day, and burning that outlasts a healed root canal.
