@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Anesthesia, last batch (QB-09-02)
+
+Fourteen new anesthesia and sedation questions, 2,236 in all: when a sedative pill has peaked, a daily cannabis user, a reflex jerk to pain, a missed vessel, blue lips after benzocaine, a racing heart called an allergy, the team for deep sedation, a strong compounded gel, going home after flumazenil, nitrous oxide flows, lipid emulsion, sulfa and sulfite, side-effect reports and an eye that won't close. Anesthesia is at its goal of 80, so QB-09 is done.
+No key was wrong and none was dropped. The check found six to fix and the audit five that could be guessed, and all were rewritten. 4 helpers. Next in the pharm chain is QB-12-01. [Report](bank/reports/QB-09.md#qb-09-02).
+
 ### 2026-12-31 · Anesthesia, first batch (QB-09-01)
 
 Twelve new anesthesia and sedation questions, 2,222 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.

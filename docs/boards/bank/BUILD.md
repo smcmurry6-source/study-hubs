@@ -222,9 +222,10 @@ and move answers off the middle of its number scales.
   *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149.
   *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149.
   *December 31, 2026 (QB-08-07).* [Sixteen added, one draft dropped](reports/QB-08.md#qb-08-07): 148 of 149. The last rows repeat published questions in other units. **QB-08 is done. Next in this chain: QB-09-01**, [from here](reports/QB-08.md#for-the-next-session-qb-09-01).
-- [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
+- [x] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
-  *December 31, 2026 (QB-09-01).* [Twelve added, one draft dropped](reports/QB-09.md#qb-09-01): 66 of 80. **Next: QB-09-02**, [from here](reports/QB-09.md#for-the-next-session-qb-09-02).
+  *December 31, 2026 (QB-09-01).* [Twelve added, one draft dropped](reports/QB-09.md#qb-09-01): 66 of 80.
+  *December 31, 2026 (QB-09-02).* [Fourteen added](reports/QB-09.md#qb-09-02): 80 of 80. **QB-09 is done. Next in this chain: QB-12-01**, [from here](reports/QB-09.md#for-the-next-session-qb-12-01).
 
 **QB-28, a checkpoint at 2,000, is dropped** (Sam, December 30, 2026: "Lets take out the checkpoint. Im not going to read the
 questions"). Nothing stops at 2,000.
