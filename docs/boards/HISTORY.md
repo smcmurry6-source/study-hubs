@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Image questions that gave themselves away (QB-24-01)
+
+No new questions, 2,369 as before. Ten image questions could be answered from their words alone. Six now need the image: thrush, geographic tongue, a cheek fibroma, a jaw cyst, a lip mucocele and the dark band on a panoramic image. One more is harder to guess but still doesn't need its photo, one went back to its published wording and two stay text questions. Five others in the same cases were fixed after the audit.
+No key was wrong. 48 of the 50 standalones we want now need their image, and 11 of 25 cases. 9 helpers. Next in this chain is case C, once pros is free, otherwise QB-24-02. [Report](bank/reports/QB-24.md).
+
 ### 2026-12-31 · Linked case H (QB-23-H)
 
 Four new questions about one patient, 2,369 in all: a 34-year-old whose last dentist was watching two spots of early decay. They ask which spot the new bitewing can answer and which needs a retake, what decay in the outer third of dentin calls for, why a trial of open cavities doesn't settle the choice for an unbroken spot, and when bitewings are due once a drying medicine and lemon drops raise her risk.
