@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Operative and prevention, third batch (QB-17-03)
+
+Eleven new operative questions, 2,455 in all: gauze near a laser, helping someone with dementia brush, fluoride when a drug eases a dry mouth, which gum after lunch, laser smoke, following up a tooth whitened from the inside, a child who ate toothpaste, when trimming gum is enough, a sugar-free sports drink, mild fluorosis in a teen, and what to ask a parent who declines fluoride.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found six that could be guessed. All six passed the last read after their rewrites. 4 helpers. Next in this chain is QB-17-04. [Report](bank/reports/QB-17.md#qb-17-03).
+
 ### 2026-12-31 · Operative and prevention, second batch (QB-17-02)
 
 Eleven new operative questions, 2,444 in all: another laser's goggles, why a hydroxyapatite toothpaste can't say "anticavity", what an erbium laser can't do, a curing light at half its output, what to write instead of "watch", a tooth still gray after whitening, a dark area where soft dentin was left on purpose, blood on etched dentin, a white spot after a polish, what points to decay beside an old amalgam, and FDA's amalgam advice with weak kidneys.
