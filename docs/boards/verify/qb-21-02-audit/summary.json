@@ -1,0 +1,295 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anat",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 16,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anat-0224",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ranks second premolars below the distal side of tooth 12 ('Second premolars have one less often still'). MRP-14 gives about a third of second premolars with a hollow on any side and about 35% of all hollows as distal; it does not give a per-surface rate that supports this ranking.",
+          "suggestion": "Say 'Fewer second premolars have a hollow at all.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0227",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The findings say the right canines, premolars and first molars 'all touch', the only problem is an explained broken cusp, and key C ('Touch together with the other right teeth') repeats that pattern almost word for word. A student who has never heard of group function can answer 'make it do what the tooth did before'. A ('Touch first and guide the slide') is not a believable goal for a molar crown, so only D really competes.",
+          "suggestion": "Give the slide as marks to interpret (for example, 'Marking paper shows slide marks on teeth 3 to 6 and none on the left') and reword C so it does not echo them ('Share light contact in the slide'). Replace A with a believable error, such as 'Touch only on its lingual cusps' or 'Touch in the slide to the left as well'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The keyed advice (fit the new crown to the existing group function) is usual practice, but MRP-16 itself says no quote tests it. The explanation states it with no hedge.",
+          "suggestion": "Add 'usual practice is to' before the advice to fit the crown to his pattern."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says the growth spurt matters for jaw surgery later on. Jaw surgery is generally timed to the end of growth, not the start of the spurt, and no cited fact covers this.",
+          "suggestion": "Use 'Jaw surgery waits for growth to finish. This graft goes by the teeth and is usually done well before that.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0222",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense alone answers this. Everyone has seen a bruise turn green and yellow, and every finding is reassuring (less swelling, soft, not tender, normal opening, normal temperature). D is also the only choice that does nothing, against three interventions that nothing in the findings supports.",
+          "suggestion": "Test the dental knowledge instead. Keep the case and ask what caused the swelling (choices: a needle too far back that nicked the pterygoid plexus or a nearby vessel, a needle into the parotid gland, anesthetic given too fast, an allergy to the anesthetic), or move the case to the first minutes and ask for the first step (pressure)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Temperature is given only in Celsius for a US audience.",
+          "suggestion": "Write 98.2 °F (36.8 °C)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is the only choice that is part of the immune system. A student who knows nothing about 22q11.2 deletion or the thymus can pick 'Low T cells' because repeat infection means weak immunity; platelets, thyroid hormone and calcium drop out at once.",
+          "suggestion": "Keep low calcium as the same-syndrome trap and replace A and C with other immune results, such as 'Low neutrophils' and 'Low antibodies (IgG)', with why lines on what each would show instead (mouth ulcers and bacterial infections; repeat ear and sinus infections). Or ask which organ's poor development explains the thrush (thymus, parathyroids, spleen, tonsils)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue 'the upper buccal cusps do the holding' leaves out the partner cusps. In a crossbite the lower lingual cusps hold the bite as well.",
+          "suggestion": "Use 'Crossbite: upper buccal cusps hold, not upper lingual.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0232",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C is too absolute: 'points to the facial nerve itself, not the brain'. The explanation correctly says a stroke 'usually' spares the eyelids, and a brainstem stroke can weaken the whole side.",
+          "suggestion": "Use 'A weak eyelid points more to the facial nerve than to a stroke. Still check the arms, legs and speech.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Wearing the wire a year or two longer' and why D (the baby second molars are usually gone before the adult second molars come in) depend on when baby teeth fall out, which neither MRP-15 nor ERP-4 gives.",
+          "suggestion": "Cite a record with the ages baby teeth are lost, or say 'longer than this goal needs' without a number."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says a fever or too much fluoride at age 3 'would mark every tooth whose crown was forming then'. That is absolute; such defects vary in extent, and why B says only 'more than one tooth'.",
+          "suggestion": "Use 'would usually mark several of the teeth forming then, on both sides.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0229",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B (gum fills the space) and C (light, shared touch) describe normal findings, so they cannot 'explain' a problem and fall out on sight. That leaves a step between the teeth against a wide contact that the stem has already shown to be tight. The step is easy to picture catching food, and A names tooth 19, the tooth with the new filling.",
+          "suggestion": "Replace B and C with real faults that do not drive food down from above, such as 'The filling in tooth 19 is slightly rough below the gum' and 'The cheek side of tooth 19 is too bulky', and give each a why line."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B also conflicts with the findings: the gum between the teeth is red and sore, yet why B calls it 'how a healthy space looks'.",
+          "suggestion": "Replacing B solves this; otherwise say 'A full papilla leaves no space for food to collect.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements that a wide, tight contact 'is not the usual cause' and 'does not let food through from above' are not in PDL-12.",
+          "suggestion": "Add a source for contact width, or limit the line to 'The floss test shows this contact is tight, and width alone does not make a step that catches food.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anat-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The state must cover any service that the child needs' is a little too broad. The federal duty covers needed services of the kinds Medicaid law allows, whether or not the state's plan lists them.",
+          "suggestion": "Use 'must cover any Medicaid-type service the child needs to correct or improve a condition, even if the state's own list leaves it out.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The letter already answers choice A ('not on the state dental list'), and the stem sets federal law against the state, which hints that the list is not the test. B and C are weak rivals.",
+          "suggestion": "Shorten the stem to 'Which question decides whether Medicaid must pay?' and make C closer, such as 'Did the cleft team ask for braces before the first repair?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
