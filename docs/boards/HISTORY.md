@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, third batch (QB-16-03)
+
+Thirteen new prosthodontics questions, 2,261 in all: crown lengthening that would open a molar's roots, the jaw position to record with no teeth, dentures that are too tall, short molar walls, an upper denture that drops and gags, a denture lost in a nursing home, new dentures with dementia, two missing front teeth and room for one implant, a plate placed during jaw surgery, an implant card, sertraline and implants, a low tuberosity, and a crown under a new partial denture.
+No key was wrong. A fourteenth, on when a bridge beats an implant, was dropped because its last read could defend a different answer. The check and the audit found six that could be guessed or misread, and all were rewritten. 4 helpers. Next in this chain is QB-16-04. [Report](bank/reports/QB-16.md#qb-16-03).
+
 ### 2026-12-31 · Anesthesia, last batch (QB-09-02)
 
 Fourteen new anesthesia and sedation questions, 2,248 in all: when a sedative pill has peaked, a daily cannabis user, a reflex jerk to pain, a missed vessel, blue lips after benzocaine, a racing heart called an allergy, the team for deep sedation, a strong compounded gel, going home after flumazenil, nitrous oxide flows, lipid emulsion, sulfa and sulfite, side-effect reports and an eye that won't close. Anesthesia is at its goal of 80, so QB-09 is done.
