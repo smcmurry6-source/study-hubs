@@ -1,0 +1,68 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The primary foundation knowledge is FK10 (research and data analysis), but the question turns on how a drug's half-life and the time above the MIC work, which is pharmacology.",
+    "suggestion": "Make FK8 the primary tag and FK10 the secondary one."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The most tempting wrong answer assumes that three times the dose lasts three times as long' fits both A and C, so the student can't tell which one is meant.",
+    "suggestion": "'The most tempting wrong answer gives 9 hours to both, as if three times the dose lasted three times as long.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only choice with a technical term ('the confidence interval for the ratio of average blood levels'), so it reads as the expert's answer. The real misconception, that the generic's average may sit anywhere from 80% to 125% of the brand's, isn't offered. D comes near it but says 'usually are', which doesn't fit a range that the stem says the FDA 'lets' a drug run within. A, about one patient against another, has nothing to do with generic and brand.",
+    "suggestion": "Make the choices parallel limits: 'Where the generic's average blood level must fall, compared with the brand's'; 'Where the 90% confidence interval for the generic-to-brand ratio must fall'; 'Where each patient's blood level on the generic must fall, compared with the same patient's on the brand'; 'Where the drug content of each capsule must fall, compared with its label'. Rewrite the why lines to match."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'To be rated equivalent, a generic is tested against the brand in people' is too absolute. FDA can accept bioequivalence without a study in people for some products.",
+    "suggestion": "'A generic is usually tested against the brand in people.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'An extra capsule adds side effects' states a risk as a certainty.",
+    "suggestion": "'...because an extra capsule raises the chance of side effects and makes up for nothing.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says ibuprofen is controlling the pain, so A and C, which switch her off it, look wrong before the CBD facts matter. The two right pieces also each appear twice ('for seizures' in B and C, 'Stay with the ibuprofen' in B and D), so the choices converge on B.",
+    "suggestion": "End each choice at the claim about approval and leave the advice to the explanation, e.g. 'One CBD drug is approved, for pain, by prescription only'; 'One CBD drug is approved, for seizures, and store oil isn't that drug'; 'CBD is approved for seizures, so store oil has a checked dose'; 'No CBD drug is approved for any use'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is common knowledge: anyone who has heard of 'the munchies' picks the choice about a dry mouth and hunger for snacks. The others are weak. The stem's 'No acid wear on any tooth' removes A, B has 'heat softens the enamel' and sugar in the plant, which the chief complaint denies, and C blames the pulp's blood vessels for decay that starts on the outside.",
+    "suggestion": "Give the wrong choices one believable half each, e.g. 'It dries his mouth, and acids in the smoke dissolve the enamel', 'It makes him hungry for snacks, and tar holds plaque on the teeth', 'It makes saliva more acidic, and slows its flow only while he smokes'. Or ask something that needs the material, such as which surfaces of a regular user's teeth are typically affected, or what to change first in his prevention plan."
+   }
+  ]
+ }
+]
