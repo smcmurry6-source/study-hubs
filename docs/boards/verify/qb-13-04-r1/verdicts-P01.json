@@ -1,0 +1,37 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "C is best for the narrow question about the statement, but the explanation can leave students thinking the statement alone or a summary of just that statement satisfies the disclosure duty. Under 45 CFR 164.526(d)(4) and (d)(5)(i), the duty covers the appended dispute material, including the amendment request, denial, disagreement and any rebuttal. A fails because it omits the disagreement, even though the request and denial are part of that material.",
+        "suggestion": "Clarify in the explanation that the practice includes the appended dispute material or an accurate summary of that material with the entry. C could read “Include it as part of the dispute record or its accurate summary.”"
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "HPA-14's quotation of 164.526(d)(5)(i) stops at “include the material appended,” before the cross-reference defining that material, the summary alternative in C and the rule for subsequent disclosures.",
+        "suggestion": "Add the text of (d)(4) and complete (d)(5)(i). Revise HPA-14's summary to identify the full scope of the material."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B refers to a generic recovery target, but its explanation assumes a time target. A backup target could also refer to the amount of data loss tolerated.",
+        "suggestion": "Specify “Whether the practice met its recovery time objective” in B and explain that meeting a restoration deadline does not establish whether the attacker acquired or viewed the information."
+      }
+    ]
+  }
+]

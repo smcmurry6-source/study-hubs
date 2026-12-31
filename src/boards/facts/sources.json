@@ -16570,6 +16570,30 @@
     "kind": "pdf",
     "date": "2019-09"
   },
+  "niosh-worker-stress": {
+    "title": "Risk Factors for Stress and Burnout",
+    "org": "CDC/NIOSH",
+    "url": "https://www.cdc.gov/niosh/healthcare/risk-factors/stress-burnout.html",
+    "kind": "html",
+    "date": "2026-11-18",
+    "citation": "Risk Factors for Stress and Burnout"
+  },
+  "niosh-ergonomic-risks": {
+    "title": "Step 1: Identify Risk Factors",
+    "org": "CDC/NIOSH",
+    "url": "https://www.cdc.gov/niosh/ergonomics/ergo-programs/risk-factors.html",
+    "kind": "html",
+    "date": "2026-10-29",
+    "citation": "Step 1: Identify Risk Factors"
+  },
+  "ocr-elite-dental": {
+    "title": "Elite Dental Associates resolution agreement",
+    "org": "HHS Office for Civil Rights",
+    "url": "https://www.hhs.gov/sites/default/files/elite-dental-ra-cap.pdf",
+    "kind": "pdf",
+    "date": "2019-10-02",
+    "citation": "Elite Dental Associates resolution agreement"
+  },
   "qvist-iatrogenic-damage-1992": {
     "title": "Progression of approximal caries in relation to iatrogenic preparation damage",
     "org": "Journal of Dental Research",

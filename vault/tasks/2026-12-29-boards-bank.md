@@ -38,7 +38,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
 - [x] [QB-13-02](../../docs/boards/bank/reports/QB-13.md) ([#817](https://github.com/smcmurry6-source/study-hubs/pull/817)). 9 new professionalism standalones, 7 in Practice and Profession.
 - [x] [QB-13-03](../../docs/boards/bank/reports/QB-13.md) ([#835](https://github.com/smcmurry6-source/study-hubs/pull/835)). Ten new professionalism standalones, nine in Practice and Profession.
-- [ ] QB-13-04 onward. Add 26 more prof standalones, at least 23 in Practice and Profession.
+- [x] [QB-13-04](../../docs/boards/bank/reports/QB-13.md) ([#839](https://github.com/smcmurry6-source/study-hubs/pull/839)). Ten new professionalism standalones, nine in Practice and Profession.
+- [ ] QB-13-05 onward. Add 16 more prof standalones, at least 14 in Practice and Profession, ideally 15.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A, B, D, E, F, G and H of QB-23; case C is left. QB-24 so far: [QB-24-01](../../docs/boards/bank/reports/QB-24.md), six more questions that need their image, and [QB-24-02](../../docs/boards/bank/reports/QB-24.md#qb-24-02), three more cases. Its [next steps](../../docs/boards/bank/reports/QB-24.md#for-the-next-session-case-c-or-qb-24-03) are QB-24-03.)
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.

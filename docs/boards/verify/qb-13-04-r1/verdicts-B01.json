@@ -1,0 +1,87 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C alone echoes the conclusion “either choice was reasonable” with “a different approach was also reasonable.” This flags C before the student considers disclosure or reporting under 4.C.",
+        "suggestion": "Keep the clinical judgment in the stem. Reword C as “Describe the present findings and discuss the tradeoffs between repair and replacement.”"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The stem supplies three of the four required factors and C is the only option about exposure to the attacker. The task is closer to recognition than level 3 analysis.",
+        "suggestion": "Consider cognitive level 2 and difficulty 2, or use competing privacy considerations as distractors."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "high",
+        "detail": "A can be reconstructed from the options alone. “Repeated” appears in A/B/D, “forceful” in A/B/C and “bent wrist” in A/C/D. Choosing the most frequent wording in each position gives A exactly. A also has the only relaxed posture in the final clause.",
+        "suggestion": "Balance the three features across options. For instance, retain A’s hand and wrist findings and use occasional forceful strokes with a straight wrist, repeated light strokes with a straight wrist, and occasional light strokes with a bent wrist. Give all four a comparable shoulder or trunk detail and update the reasons."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "D’s “offering a second opinion” could sound as though the treating dentist would supply that opinion.",
+        "suggestion": "Use “recommend a second opinion” to match the explanation and ICR-10."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B answers the narrow question about the statement, but the explanation can leave students thinking that forwarding just that statement or its summary satisfies the entire disclosure duty. The quoted portion of § 164.526(d)(5)(i) stops at “the material appended.” Paragraph (d)(4) also covers the amendment request, denial and any rebuttal.",
+        "suggestion": "Keep B and clarify that the statement travels as part of the linked amendment materials or an accurate summary of those materials. Extend HPA-14 to include § 164.526(d)(4) and the rest of (d)(5)(i)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]
