@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem puts the bare bone 'at the gum line', and C is the only option that says 'gum' ('pressing on the gum'). A and D both end in 'the root tip', which the stem rules out in the next sentence ('The bone around the root tips looks normal'). A student can match the words and pick C without knowing that clamp trauma can expose bone in a patient on zoledronic acid.",
+        "suggestion": "Take the echo out of both places. Stem: 'bare bone shows on the tongue side, next to the neck of the tooth. A radiograph shows normal bone around the root tips.' Option C: 'The clamp that held the dental dam', so the student has to supply the gum injury. Keep the mechanism in the explanation and the why line."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B says the anesthetic narrows the vessels, but the added epinephrine does that; lidocaine itself widens them. The why line for B switches to epinephrine without saying so. The option is wrong partly for a reason the why line does not give.",
+        "suggestion": "Write B as 'The epinephrine in the anesthetic narrowing the jaw's blood vessels'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The item is about medication-related osteonecrosis of the jaw, but the stem does not say how long the bone has been bare or that the jaw was never irradiated. AAOMS 2022 needs exposure for more than 8 weeks and no radiation to the jaws. 'Ten weeks after a root canal' gives the time since treatment, not the time exposed. The key does not depend on this.",
+        "suggestion": "Add 'The bone has been bare for nine weeks, and her jaws were never irradiated' (or 'his')."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never names the condition (medication-related osteonecrosis of the jaw), and it does not say that this is rare after a root canal or that the clamp link comes from one case report, both of which are in EN-203. It also says the bone 'will not heal', while the why line for C says it 'heals poorly'.",
+        "suggestion": "Name the condition, add 'This is rare after a root canal; a clamp injury has set it off in a reported case', and use 'may heal poorly' in both places."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and the memory cue say a root canal is safer than an extraction. The EN-203 claim says it is preferred, but none of the four printed quotes compares it with extraction; they support only that it can be done safely. The statement itself is correct.",
+        "suggestion": "Add a quote to EN-203 that makes the comparison with extraction, or cite a second record that does."
+      }
+    ]
+  }
+]

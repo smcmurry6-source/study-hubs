@@ -5513,6 +5513,11 @@
      "src": "antiresorptive-root-canal-2025",
      "loc": "Discussion",
      "quote": "minimizing periodontal trauma during treatment should be considered a priority"
+    },
+    {
+     "src": "antiresorptive-root-canal-2025",
+     "loc": "Discussion",
+     "quote": "clearly lower than the incidence of MRONJ following tooth extraction"
     }
    ],
    "units": [
@@ -5525,8 +5530,8 @@
   {
    "id": "EN-204",
    "topic": "endo-errors",
-   "claim": "An ultrasonic tip held on a metal post makes heat, and the post carries it through the root. Used dry for minutes, it can burn the ligament, bone and gum. Water on the post keeps the root surface cooler.",
-   "conditions": "A report of three burned patients (2005, abstract) and a test on extracted teeth (2006, abstract). Neither abstract gives a safe time, so do not key minutes or degrees.",
+   "claim": "An ultrasonic tip held on a metal post makes heat, and the post carries it through the root. Used dry for minutes, it can burn the ligament, bone and gum. Water on the post keeps the root surface cooler, and short turns with cooling between them lower the chance of a burn.",
+   "conditions": "A report of three burned patients (2005, abstract) and two bench tests (2006 and 2010, abstracts). The 2010 one found harmful heat in under a minute when dry, but only on a model, so do not key minutes or degrees.",
    "risk": "medium",
    "cites": [
     {
@@ -5543,6 +5548,11 @@
      "src": "ultrasonic-post-heat-2006",
      "loc": "Abstract",
      "quote": "Root surface temperatures were significantly higher (p < 0.001) when posts were instrumented dry"
+    },
+    {
+     "src": "ultrasonic-post-coolants-2010",
+     "loc": "Abstract",
+     "quote": "Cycles of short instrumentation times with active coolants were effective in reducing the probability of tissue damage"
     }
    ],
    "units": [

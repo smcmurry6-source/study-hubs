@@ -13665,6 +13665,16 @@
     "date": "2006",
     "note": "Quotes are from the abstract."
   },
+  "ultrasonic-post-coolants-2010": {
+    "title": "Analysis of temperature rise and the use of coolants in the dissipation of ultrasonic heat buildup during post removal (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010. PMID 20951308",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20951308/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20951308&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
   "emphysema-root-canal-2019": {
     "title": "Subcutaneous emphysema in patients undergoing root canal treatment: a systematic review (abstract)",
     "org": "Int Endod J",
