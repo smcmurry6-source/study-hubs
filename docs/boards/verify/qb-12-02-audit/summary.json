@@ -1,0 +1,365 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0251",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0257",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue says to call 911, but the explanation only says she needs a hospital now, so the action for an SpO2 of 89% is spelled out in one place and not the other.",
+          "suggestion": "In the explanation: \"It can worsen fast, so call 911 and get her to a hospital now.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A (\"Nothing extra\") is the odd one out: B, C and D each add a precaution, and the stem stresses the normal radiograph and lack of symptoms. The 2-week wait in D is still a real lure, so the item works.",
+          "suggestion": "Optional: word A in the same form as the others, such as \"The usual setup, on the day already booked\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0249",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem prints \"lisinopril\" and D (benazepril) is the only choice with the same ending. Someone who knows no pharmacology can match the spelling and answer, without knowing what an ACE inhibitor is or that the swelling is a class effect.",
+          "suggestion": "Take the matching name out of the stem: the old chart says, \"2024: tongue swelled on an ACE inhibitor. Drug stopped.\" The student then has to know that benazepril is one. Change the explanation's first sentence to \"Benazepril is an ACE inhibitor, like the drug that made her tongue swell\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0255",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B is answerable by common sense: too much sedation is the obvious danger of a sedative, above all in someone already tired with slow speech and a slow pulse. The others don't compete. A has a calming drug raising blood pressure sharply, D (wearing off early) is an inconvenience and not a \"main danger\", and C is the opposite disease from the one named in the history.",
+          "suggestion": "Ask for something that needs the material, with four real emergencies as choices: \"Which emergency could triazolam set off in her today?\" A. Thyroid storm; B. Myxedema coma; C. Adrenal crisis; D. Malignant hyperthermia. Key B, which END-8 supports (myxedema coma can be precipitated by CNS depressants). Keep the exaggerated response to sedatives in the explanation, and rewrite the why lines."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"The filling can wait until she is back on treatment\" leaves out who gets her back on treatment, though she has been without her drug for 8 months.",
+          "suggestion": "Add that the dentist contacts her physician: \"The filling can wait while her physician gets her back on treatment.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says that lisinopril has to be stopped for good, which is the step that prevents the next attack and is in fact ACE-2.",
+          "suggestion": "Add a closing sentence: \"He should never take lisinopril or another ACE inhibitor again.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0254",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "CC6 (predicting a likely diagnostic result) is a loose fit. The item asks which drug's side effect calls for a test, which is about how a disease's treatment affects dental care.",
+          "suggestion": "Consider CC8, or CC10 for choosing the test."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0252",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense picks C. A man with a 2-month cough, 15 lb of unexplained weight loss, drenching sweats and no physician plainly needs medical care, and C is the only choice that gets him any. A student never has to know that this suggests tuberculosis or that N95s in an ordinary room aren't enough, which is the point of the item.",
+          "suggestion": "Put medical care in the competing choices so the setting decides it: A. \"Clean his teeth by hand with no spray, then send him for medical care\"; B. \"Clean his teeth in a closed room in N95s, then send him for medical care\"; C. \"Mask him, stop here, and send him for medical care today\"; D. \"Mask him, stop here, and rebook him after 2 weeks of an antibiotic\". Update the why lines for A, B and D to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line says \"he spreads the germs by coughing and talking\" as if tuberculosis were confirmed. The explanation says only that it could be active tuberculosis.",
+          "suggestion": "\"Hand scaling makes less spray, but if this is tuberculosis, he spreads it by coughing and talking.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "CC2 (chief complaint and contributing factors) doesn't fit: his complaint is a cleaning, and the decision is about a systemic infection and its spread.",
+          "suggestion": "Consider CC8 or CC51."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history mentions the catheter and leg bag, and \"look for a kink in his catheter\" is so specific that it stands out against aspirin, which has little appeal with a BP of 212/118 and no chest pain. Sitting up or lying flat is still a real decision, so the item isn't given away outright, but it plays easier than its difficulty of 3.",
+          "suggestion": "Replace aspirin in A and C with a check that fits a flushed, sweating patient, such as \"check his blood sugar\", and rewrite those why lines, or lower the difficulty to 2."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "\"It would keep the pressure in his head high\" can be read as intracranial pressure. The facts and D's why line are about blood pressure.",
+          "suggestion": "\"but here it would keep his blood pressure high.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0250",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C is the odd one out. A, B and D are the three standard allergy drugs (antihistamine, corticosteroid, epinephrine), all wrong for the same reason, and C is the only one of another kind. A student who knows only that a hereditary condition isn't an allergy can eliminate straight to C without knowing what C1 inhibitor does.",
+          "suggestion": "Replace one allergy drug with a pre-surgery infusion for a different inherited condition, such as D. \"Desmopressin into a vein shortly before surgery\", with the why line \"Desmopressin raises clotting factors before surgery in some inherited bleeding disorders. It doesn't replace C1 inhibitor.\" Don't use tranexamic acid or an androgen: HAE-1 says not to key against them."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation says \"her attack medicine should still be on hand\", but the history lists no such medicine.",
+          "suggestion": "Say \"medicine to treat an attack should still be on hand\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0263",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says elective surgery waits \"until her levels are normal\". The cited record (END-4) says until the patient is euthyroid. TSH can stay low for weeks to months after T4 is back to normal, so a student could read this as waiting for a normal TSH.",
+          "suggestion": "Write \"Elective surgery waits until her physician has her thyroid under control, because surgery can set off a thyroid storm.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0258",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "copy",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense alone finds A. It is the only patient who is getting worse and the only one with no relief, prevention or cure mentioned: B hasn't \"felt a thing\", C's pain \"never starts\", and in D \"one tablet stops it\". The real teaching point (relief doesn't make changed angina stable) is never tested, although the explanation mentions it (\"even if it still goes away\").",
+          "suggestion": "Give A relief as well: \"It used to take a hill. This week my walk to the mailbox does it, but one tablet stops it.\" Replace B with a stable patient who sounds worse, such as \"I've had it two or three times a week for years, always on the second flight of stairs. Rest ends it.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "D never says how long the daily hill pain has been going on, and the stem says the patients describe their pain \"lately\". If the daily pain is new or has become daily recently, it is also unstable angina (new onset, or more frequent as in EM-14). The explanation and D's why line call it \"the same\" pain and \"a stable pattern\", which the choice doesn't state.",
+          "suggestion": "Put the duration in D: \"For two years I've had it every day on the big hill to work. One tablet stops it.\" Drop \"lately\" from the stem."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem says each patient \"describes their chest pain lately\", but B has had none since the stent.",
+          "suggestion": "Use \"Each describes how their chest has been\", or replace B as suggested above."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Medical care comes first\" is vague about urgency. EM-14 says unstable angina needs care right away.",
+          "suggestion": "Say \"the filling stops and the patient goes for emergency medical care now\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why line (\"More than a year after a stent and free of symptoms, this patient is stable\") relies on a time since the stent that the cited record doesn't cover.",
+          "suggestion": "Rest it on the lack of symptoms only, cite a stent-timing fact, or drop the line if B is replaced."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0261",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B stands out without any knowledge of the rule. It is the only choice that isn't a flat Yes or No, and the stem asks for the \"most accurate\" answer, which favors the hedged one. C (\"It's only nerves\") and D (wait for the next physical when the last was 4 years ago) both brush off high readings, so they fall to common sense. Nothing makes the student choose between more readings today and readings on another day, which is the point being taught.",
+          "suggestion": "Make a second choice equally uncertain. Replace D with \"Not known yet. A third reading at the end of this visit will settle it.\" Its why line: \"A third reading today is still the same occasion. The diagnosis needs readings on another day.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Diagnosing hypertension is disease knowledge more than normal structure and function, so FK1 alone is a loose fit.",
+          "suggestion": "Consider FK6 as the main foundation tag, with FK1 second."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0260",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only choice located in the neck, and the findings list a sore, tilted neck. The stem also closes D itself (\"tests normal last month\") and weakens B (\"no trouble since\"). The student still has to connect the hands and the walk to the cord, so this is a weakness rather than a full giveaway.",
+          "suggestion": "Swap D for a choice that also explains the neck, such as \"A strained neck muscle from one of his falls\", with the why line \"It could make his neck sore and tilted, but not his hands clumsy or his walk unsteady.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests recognizing a complication of a systemic condition that changes dental care. CC8, the tag the angina and thyroid items here carry, looks closer than CC14.",
+          "suggestion": "Check CC14 against the content list and consider CC8."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0259",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Linked case G (QB-23-G)
 
-Four new questions about one patient, 2,340 in all: a 26-year-old with a lower wisdom tooth lying on its side. They ask what the radiograph can and can't say about the nerve, whether to scan a tooth she is keeping, which wisdom tooth a dentist who refers surgical extractions should take out, and what to do about a lip that is still numb at 12 weeks.
+Four new questions about one patient, 2,356 in all: a 26-year-old with a lower wisdom tooth lying on its side. They ask what the radiograph can and can't say about the nerve, whether to scan a tooth she is keeping, which wisdom tooth a dentist who refers surgical extractions should take out, and what to do about a lip that is still numb at 12 weeks.
 No key was wrong. The audit found one question that its own wording answered and one explanation that left out the referral at 4 to 6 weeks. Both were fixed. 10 helpers. Next in this chain are cases C and H, once the endo chain is done in pros or oper, then QB-24. [Report](bank/reports/QB-23.md#qb-23-g).
+
+### 2026-12-31 · Complex patients, second batch (QB-12-02)
+
+Sixteen new questions on medically complex patients, 2,352 in all: tongue swelling from an ACE inhibitor and the drugs that would bring it back, hereditary angioedema before an extraction, faintness lying back in late pregnancy, possible and latent tuberculosis, a sore throat on methimazole, triazolam with an untreated thyroid, a dangerous blood pressure after a spinal cord injury, acute chest syndrome, angina that has changed, epinephrine with a controlled thyroid, overbreathing, high readings at one visit, a teen with Down syndrome who keeps tripping, and thyroid tests off methimazole. Complex patients is done at 109 of 108.
+No key was wrong and none was dropped. The check found three to fix and the audit six, all of which could be guessed, and all were rewritten. Seven older facts whose quotes no longer matched were repaired. 8 helpers. Next in the pharm chain is QB-14-01. [Report](bank/reports/QB-12.md#qb-12-02).
 
 ### 2026-12-31 · Linked case F (QB-23-F)
 
