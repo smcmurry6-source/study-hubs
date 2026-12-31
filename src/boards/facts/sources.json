@@ -13754,5 +13754,181 @@
     "url": "https://medlineplus.gov/hiv.html",
     "kind": "html",
     "date": "2026-12-31"
+  },
+  "anat-infraocclusion-1985": {
+    "title": "The effect of extraction of infraoccluded deciduous molars: a longitudinal study (abstract)",
+    "org": "American Journal of Orthodontics, via PubMed",
+    "citation": "Kurol J, Koch G. Am J Orthod. 1985;87(1):46-55. PMID 3855349",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3855349/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=3855349&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1985-01"
+  },
+  "anat-wrong-tooth-2017": {
+    "title": "Patient safety: reducing the risk of wrong tooth extraction (abstract)",
+    "org": "British Dental Journal, via PubMed",
+    "citation": "Cullingham P, Saksena A, Pemberton MN. Br Dent J. 2017;222(10):759-763. PMID 28546594",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28546594/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28546594&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017-05"
+  },
+  "anat-wrong-tooth-2019": {
+    "title": "The prevalence and causes of wrong tooth extraction (abstract)",
+    "org": "Nigerian Journal of Clinical Practice, via PubMed",
+    "citation": "Jan AM, Albenayan R, Alsharkawi D, et al. Niger J Clin Pract. 2019;22(12):1706-1714. PMID 31793478",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31793478/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31793478&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019-12"
+  },
+  "anat-cystic-node-2006": {
+    "title": "Cystic metastasis from head and neck squamous cell cancer: a distinct disease variant? (abstract)",
+    "org": "Head & Neck, via PubMed",
+    "citation": "Goldenberg D, Sciubba J, Koch WM. Head Neck. 2006;28(7):633-638. PMID 16477605",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16477605/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16477605&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006-07"
+  },
+  "anat-bifid-uvula-1985": {
+    "title": "Morphologic significance of bifid uvula (abstract)",
+    "org": "Pediatrics, via PubMed",
+    "citation": "Shprintzen RJ, Schwartz RH, Daniller A, et al. Pediatrics. 1985;75(3):553-561. PMID 3975126",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3975126/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=3975126&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1985-03"
+  },
+  "anat-wrong-tooth-2021": {
+    "title": "Preventing Wrong Tooth Extraction",
+    "org": "Acta Stomatologica Croatica",
+    "citation": "Jacob O, Gough E, Thomas H. Acta Stomatol Croat. 2021;55(3):316-324. doi:10.15644/asc55/3/9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8514230/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8514230",
+    "kind": "xml",
+    "date": "2021-09"
+  },
+  "anat-peg-canine-2026": {
+    "title": "Association Between Lateral-Incisor Morphology and Palatally Impacted Maxillary Canines: A Systematic Review and Meta-Analysis",
+    "org": "Diagnostics",
+    "citation": "Nader A, Macari AT. Diagnostics (Basel). 2026;16(22). doi:10.3390/diagnostics16223724",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801771/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13801771",
+    "kind": "xml",
+    "date": "2026-11"
+  },
+  "anat-smoking-anomalies-2022": {
+    "title": "Maternal cigarette smoking before or during pregnancy increases the risk of birth congenital anomalies: a population-based retrospective cohort study of 12 million mother-infant pairs",
+    "org": "BMC Medicine",
+    "citation": "Yang L, Wang H, Yang L, et al. BMC Med. 2022;20(1):4. doi:10.1186/s12916-021-02196-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8750764/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8750764",
+    "kind": "xml",
+    "date": "2022-01"
+  },
+  "anat-cleft-ome-2026": {
+    "title": "Otitis Media With Effusion in Patients With Cleft Palate",
+    "org": "Clinical Pediatrics",
+    "citation": "McGlone M, Solomon D, Bjorling A, et al. Clin Pediatr (Phila). 2026;65(3):429-436. doi:10.1177/00099228251375281",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864531/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12864531",
+    "kind": "xml",
+    "date": "2026-03"
+  },
+  "anat-tvp-ear-2016": {
+    "title": "The role of the tensor veli palatini muscle in the development of cleft palate-associated middle ear problems",
+    "org": "Clinical Oral Investigations",
+    "citation": "Heidsieck DS, Smarius BJ, Oomen KP, et al. Clin Oral Investig. 2016;20(7):1389-1401. doi:10.1007/s00784-016-1828-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4992026/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4992026",
+    "kind": "xml",
+    "date": "2016-09"
+  },
+  "anat-implant-fom-2019": {
+    "title": "Floor of the mouth hemorrhage subsequent to dental implant placement in the anterior mandible",
+    "org": "Clinical, Cosmetic and Investigational Dentistry",
+    "citation": "Peñarrocha-Diago M, Balaguer-Martí JC, Peñarrocha-Oltra D, et al. Clin Cosmet Investig Dent. 2019;11:235-242. doi:10.2147/CCIDE.S207120",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6690045/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6690045",
+    "kind": "xml",
+    "date": "2019-08"
+  },
+  "anat-implant-fom-2015": {
+    "title": "Vital Life-Threatening Hematoma after Implant Insertion in the Anterior Mandible: A Case Report and Review of the Literature",
+    "org": "Case Reports in Dentistry",
+    "citation": "Schiegnitz E, Moergel M, Wagner W. Case Rep Dent. 2015;2015:531865. doi:10.1155/2015/531865",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4628691/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4628691",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "anat-first-branchial-2017": {
+    "title": "First branchial cleft anomalies in children: Experience with 30 cases",
+    "org": "Experimental and Therapeutic Medicine",
+    "citation": "Li W, Zhao L, Xu H, et al. Exp Ther Med. 2017;14(1):333-337. doi:10.3892/etm.2017.4511",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5488406/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5488406",
+    "kind": "xml",
+    "date": "2017-07"
+  },
+  "anat-first-branchial-2014": {
+    "title": "First branchial cleft anomaly: clinical insight into its relevance in otolaryngology with pediatric considerations (abstract)",
+    "org": "Indian Journal of Otolaryngology and Head & Neck Surgery",
+    "citation": "Maithani T, Pandey A, Dey D, et al. Indian J Otolaryngol Head Neck Surg. 2014;66(Suppl 1):271-276. doi:10.1007/s12070-012-0482-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3918325/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3918325",
+    "kind": "xml",
+    "date": "2014-01"
+  },
+  "anat-lingual-injury-2025": {
+    "title": "Lingual nerve injuries: recognized complications or preventable errors?",
+    "org": "Frontiers in Oral Health",
+    "citation": "Van der Cruyssen F, Willaert R, Miloro M. Front Oral Health. 2025;6:1608292. doi:10.3389/froh.2025.1608292",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12245760/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12245760",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "aapd-dental-growth": {
+    "title": "Dental Growth and Development (chart)",
+    "org": "American Academy of Pediatric Dentistry, adapted from Logan and Kronfeld with ADA permission",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/r_dentalgrowth.pdf",
+    "kind": "pdf",
+    "date": "2003",
+    "citation": "The Reference Manual of Pediatric Dentistry, Resources: Growth and Development, p. 616. Adapted 2003."
+  },
+  "acpa-parameters-2024": {
+    "title": "Parameters of Care for Evaluation and Treatment of Individuals with Cleft Lip/Palate and/or Other Craniofacial Conditions",
+    "org": "American Cleft Palate Craniofacial Association",
+    "url": "https://acpacares.org/wp-content/uploads/2026/11/2024-ACPA_ParametersOfCare_Final-v2.0-2026.pdf",
+    "kind": "pdf",
+    "date": "2024",
+    "citation": "ACPA. Parameters of Care, 2024 (version 2.0, 2026)."
+  },
+  "acog-tobacco-pregnancy": {
+    "title": "Tobacco, Alcohol, Drugs, and Pregnancy (FAQ)",
+    "org": "American College of Obstetricians and Gynecologists",
+    "url": "https://www.acog.org/womens-health/faqs/tobacco-alcohol-drugs-and-pregnancy",
+    "kind": "html",
+    "date": "2025-11"
+  },
+  "anat-node-drainage-2011": {
+    "title": "Guidelines for delineation of lymphatic clinical target volumes for high conformal radiotherapy: head and neck region",
+    "org": "Radiation Oncology",
+    "citation": "Vorwerk H, Hess CF. Radiat Oncol. 2011;6:97. doi:10.1186/1748-717X-6-97",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3178490/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3178490",
+    "kind": "xml",
+    "date": "2011-08"
+  },
+  "anat-jrp-2023": {
+    "title": "Juvenile Recurrent Parotitis: Video-Documented Sialendoscopy",
+    "org": "Journal of Clinical Medicine",
+    "citation": "Soriano-Martín D, García-Consuegra L, Junquera L, et al. J Clin Med. 2023;12(21). doi:10.3390/jcm12216842",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10649241/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10649241",
+    "kind": "xml",
+    "date": "2023-10"
   }
 }
