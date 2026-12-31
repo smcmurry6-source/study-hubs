@@ -3999,7 +3999,7 @@
    "id": "MSL-2",
    "topic": "Infants and measles immunity in the community",
    "claim": "The first routine MMR dose is given at 12 to 15 months. The earliest dose CDC advises, for travel or an outbreak, is at 6 months. Younger babies depend on the immunity of people around them. When more than 95% of a community is vaccinated, most people are protected by community immunity.",
-   "conditions": "CDC, December 2026. An outbreak dose at 6 to 11 months is the health department's call and does not count toward the usual two. Antibodies from the mother fade over the first months.",
+   "conditions": "CDC, December 2026. An outbreak dose at 6 to 11 months is the health department's call and does not count toward the usual two. Antibodies from the mother fade over the first months. How long they last varies, and it is shorter when the mother's immunity came from vaccine.",
    "risk": "high",
    "cites": [
     {
@@ -4021,6 +4021,11 @@
      "src": "cdc-pinkbook-ch1",
      "loc": "Passive Immunity",
      "quote": "These antibodies can protect the infant from certain diseases within the first few months after birth."
+    },
+    {
+     "src": "acip-mmr-2013",
+     "loc": "Evidence of immunity, infants",
+     "quote": "Women with vaccine-derived measles immunity have lower antibody titers and transfer shorter term protection than women who have had measles disease"
     }
    ],
    "units": [
