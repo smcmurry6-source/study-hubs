@@ -4633,6 +4633,321 @@
    ],
    "status": "verified",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-178",
+   "topic": "endo-irrigation-obturation",
+   "claim": "In laboratory studies, mostly on extracted or model teeth, adding a diode laser after sodium hypochlorite irrigation killed more bacteria than hypochlorite irrigation alone.",
+   "conditions": "A 2022 systematic review of 48 studies, 29 of them on extracted teeth. A count of bacteria is not a healed tooth: EN-167 has the patient trials, which show no proven gain in healing and have low or very low certainty.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-laser-lab-sr-2022",
+     "loc": "Abstract, Results",
+     "quote": "it killed more bacteria than conventional irrigation with NaOCl"
+    },
+    {
+     "src": "endo-laser-lab-sr-2022",
+     "loc": "Abstract, Results",
+     "quote": "29 conducted ex vivo experiments on extracted teeth"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-167",
+    "EN-105"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-179",
+   "topic": "endo-errors",
+   "claim": "When a dental item disappears in the mouth, first make sure the airway is clear and tell the patient. Then send the patient, with an escort, to a medical facility for chest and abdominal radiographs straight away, however well the patient looks. An inhaled object may cause no symptoms, or mild ones, in an adult.",
+   "conditions": "Two practice reviews (2008, read as an abstract, and 2015) and a 2022 narrative review; no guideline or trial. The item has to be found or accounted for first: a file seen on the tray or in the suction trap is not missing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "endo-lost-items-2008",
+     "loc": "Abstract",
+     "quote": "Immediate referral (with escort) to a medical facility for appropriate radiographs and determination of required medical action is mandatory, regardless of how well the patient looks"
+    },
+    {
+     "src": "dental-aspiration-review-2022",
+     "loc": "Clinical manifestations",
+     "quote": "Adults are often asymptomatic or have milder symptoms"
+    },
+    {
+     "src": "dental-aspiration-legal-2015",
+     "loc": "Management",
+     "quote": "comprehensive diagnostic tests (chest and abdomen radiographs) and to decide the required medical action regardless of how well the patient looks"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-180",
+   "topic": "endo-errors",
+   "claim": "If a radiograph after root canal treatment shows sealer in the mandibular (inferior alveolar) canal and numbness, tingling or pain is still there once the anesthetic should have worn off, refer to an oral and maxillofacial surgeon at once. In one series, the five patients explored and treated within 48 hours all recovered completely; of the six treated between 10 days and three months, four recovered partly and two not at all.",
+   "conditions": "One surgeon's 61 referred patients (2007), read as an abstract; small and not randomized, so key the prompt referral, never a promised recovery. Patients with no symptoms had no treatment.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "endo-ian-injury-2007",
+     "loc": "Abstract, Practice implications",
+     "quote": "immediate referral to an oral and maxillofacial surgeon is indicated if the patient has continued symptoms of paresthesia or pain once the local anesthetic should have worn off"
+    },
+    {
+     "src": "endo-ian-injury-2007",
+     "loc": "Abstract, Results",
+     "quote": "received treatment within 48 hours, and all recovered completely"
+    },
+    {
+     "src": "endo-ian-injury-2007",
+     "loc": "Abstract, Results",
+     "quote": "four experienced partial recovery and two experienced no recovery at all"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-181",
+   "topic": "endo-trauma-iadt",
+   "claim": "An ankylosed (bone-fused) front tooth in a growing child stays put while the jaw grows, so it sinks below its neighbors and can disturb the growth of the ridge. Taking the crown off and leaving the root in the bone to be replaced (decoronation) keeps ridge height and width until an implant can be planned; pulling the tooth risks losing bone. The signs of ankylosis are no movement and a high, metallic sound on tapping.",
+   "conditions": "A 2016 systematic review of 12 articles with no randomized trials, a 2023 review with a case, and the IADT guideline. Best started before or during the growth spurt; a patient who has stopped growing may gain little. A tooth that sinks only slightly and stays stable can be watched.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "Follow-up, ankylosis",
+     "quote": "infra-position of the tooth is highly likely to create disturbances in alveolar and facial growth over the short, medium and long term"
+    },
+    {
+     "src": "endo-decoronation-sr-2016",
+     "loc": "Abstract, Results",
+     "quote": "preservation of ridge height and ridge width were both noted"
+    },
+    {
+     "src": "endo-decoronation-sr-2016",
+     "loc": "Abstract, Background",
+     "quote": "extraction of ankylosed teeth might be associated with bone loss"
+    },
+    {
+     "src": "endo-decoronation-review-2023",
+     "loc": "Discussion",
+     "quote": "At the first sign of infraposition, decoronation must be performed"
+    },
+    {
+     "src": "endo-infraposition-2002",
+     "loc": "Abstract",
+     "quote": "Diagnosis before the age of 10 or before the growth spurt was associated with very high risk of severe infraposition"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-182",
+   "topic": "endo-trauma-iadt",
+   "claim": "A knocked-out permanent tooth that has been dry for more than 60 minutes is still almost always worth putting back. Its ligament is dead and not expected to regrow, so the expected end is fusion to bone and slow replacement of the root by bone. The aim is to keep looks, function and the ridge for now and to leave later choices open.",
+   "conditions": "IADT avulsion guideline (2020). The rate of loss varies and cannot be predicted. Parents of a growing child should hear that a later procedure, such as decoronation, may be needed. Never for a primary tooth.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "3.1.3 Extra-oral dry time longer than 60 minutes",
+     "quote": "The expected outcome is ankylosis-related (replacement) root resorption"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "3.1.3 Extra-oral dry time longer than 60 minutes",
+     "quote": "The periodontal ligament becomes necrotic and is not expected to regenerate"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "3.1.3 Extra-oral dry time longer than 60 minutes",
+     "quote": "the decision to replant a permanent tooth is almost always the correct decision even if the extra-oral dry time is more than 60 minutes"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-181"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-183",
+   "topic": "endo-vpt-planning",
+   "claim": "At the second visit of a revitalization procedure, avoid a local anesthetic with a vasoconstrictor such as epinephrine, which may leave too little bleeding into the canal; 3% mepivacaine without one is the usual choice. A file passed about 2 mm beyond the root tip starts the bleeding.",
+   "conditions": "A 2022 expert consensus reporting the AAE and ESE protocols; the effect on outcome is not proven by trials. Inflammation settled by an antibiotic paste may also reduce bleeding. If bleeding is still poor, plain lidocaine may be injected.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Induction of bleeding",
+     "quote": "vasoconstrictor-containing local anesthetics should be avoided at the second appointment to minimize the possibility of inadequate intra-canal bleeding"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Table, second appointment",
+     "quote": "3% mepivacaine without vasoconstrictor (epinephrine)"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Table, second appointment",
+     "quote": "at 2 mm past the apical foramen"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-177"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-184",
+   "topic": "endo-cracks-vrf",
+   "claim": "Craze lines are symptom-free surface lines in enamel that come with age, and transillumination helps tell them from cracks. A crack that reaches dentin interrupts the light, so the part of the tooth beyond it looks dark; across a craze line the light carries on.",
+   "conditions": "A 2022 narrative review with EN-44. Without magnification, a bright light can make a craze line look like a structural crack. A dark side is a reason to look closer, never proof of how deep the crack runs.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-enamel-cracks-2022",
+     "loc": "Classification",
+     "quote": "Craze lines are asymptomatic superficial lines that appear on enamel with age"
+    },
+    {
+     "src": "endo-enamel-cracks-2022",
+     "loc": "6.7 Transillumination",
+     "quote": "The presence of any crack penetrating the tooth dentin will derange the transmission of light"
+    },
+    {
+     "src": "endo-cracked-tooth-2012",
+     "loc": "Transillumination",
+     "quote": "important aid in locating the crack"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-44"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-185",
+   "topic": "endo-biology",
+   "claim": "Bone loss at a root tip is made mostly by the body's own immune response to microbes in the root canal: immune signals such as RANKL switch on osteoclasts, which remove bone. Treatment therefore removes or greatly reduces the microbes in the canal and seals it; it does not need to scrape out the bone.",
+   "conditions": "A 2004 review read as an abstract and a 2012 review. In rare cases something in the tissue outside the root (such as an infection there or a true cyst) keeps a lesion from healing.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "endo-ap-pathogenesis-2004",
+     "loc": "Abstract",
+     "quote": "manifests itself as the host defense response to microbial challenge emanating from the root canal system"
+    },
+    {
+     "src": "endo-ap-pathogenesis-2004",
+     "loc": "Abstract",
+     "quote": "eradicating microbes or substantially reducing the microbial load from the root canal"
+    },
+    {
+     "src": "endo-ap-review-2012",
+     "loc": "Pathogenesis",
+     "quote": "activating osteoclasts, with consequent bone resorption"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-94"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-186",
+   "topic": "endo-nonodontogenic",
+   "claim": "Pain that lasts six months or more after root canal treatment often does not come from the tooth: in one review about 3.4% of treated teeth had such pain, and it made up about half of the persistent cases. Treating the tooth again would not be expected to stop it. The usual sources are jaw muscles or joints; a nerve-type (persistent dentoalveolar) pain is diagnosed only after dental causes are ruled out.",
+   "conditions": "A 2010 meta-analysis and a 19-patient study (2015), read as abstracts, with a 2020 review. Tooth causes, a neighbor and the jaw muscles must all be checked first. Burning pain and pain to light touch point to nerve pain, but no single sign proves it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-nonodontogenic-pain-2010",
+     "loc": "Abstract, Conclusions",
+     "quote": "therapy directed at the tooth in question would not be expected to resolve nonodontogenic pain"
+    },
+    {
+     "src": "endo-persistent-pain-dx-2015",
+     "loc": "Abstract, Conclusions",
+     "quote": "temporomandibular disorder being the most frequent nonodontogenic diagnosis"
+    },
+    {
+     "src": "endo-pdap-review-2020",
+     "loc": "Diagnosis",
+     "quote": "the diagnosis of PDAP is arrived at by exclusion"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "CNV-14"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-187",
+   "topic": "endo-outcomes",
+   "claim": "The same root canal treatments look less successful on CBCT than on periapical radiographs, because CBCT shows lesions that radiographs miss. In one pooled set of 354 teeth, 91% were favorable at one year on periapicals and 80% on CBCT. Success rates measured with different images cannot be compared directly.",
+   "conditions": "A pooled analysis (2018) and a 2026 systematic review, read as abstracts. The gap is wide under strict criteria (17 points) and small under loose ones (7 points), at low or very low certainty. Not every extra finding is disease that matters. No reason to scan every recall: see EN-42.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-cbct-outcome-pooled-2018",
+     "loc": "Abstract, Results",
+     "quote": "91% using periapical radiographs and 80% for CBCT"
+    },
+    {
+     "src": "endo-cbct-outcome-sr-2026",
+     "loc": "Abstract, Conclusions",
+     "quote": "CBCT classified fewer teeth as healed or successful than PR, particularly under strict criteria"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-126"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }

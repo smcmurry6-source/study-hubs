@@ -12872,6 +12872,159 @@
     "url": "https://medlineplus.gov/genetics/condition/down-syndrome/",
     "kind": "html"
   },
+  "endo-ian-injury-2007": {
+    "title": "Damage to the inferior alveolar nerve as the result of root canal therapy (abstract)",
+    "org": "Journal of the American Dental Association",
+    "citation": "J Am Dent Assoc 2007. PMID 17197403",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17197403/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17197403&retmode=xml",
+    "kind": "xml",
+    "date": "2007",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-lost-items-2008": {
+    "title": "A practical review of prevention and management of ingested/aspirated dental items (abstract)",
+    "org": "General Dentistry",
+    "citation": "Gen Dent 2008. PMID 19014028",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19014028/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19014028&retmode=xml",
+    "kind": "xml",
+    "date": "2008",
+    "note": "Quotes are from the abstract."
+  },
+  "dental-aspiration-review-2022": {
+    "title": "Foreign body aspirations in dental clinics: a narrative review",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "J Dent Anesth Pain Med 2022;22(3). PMC9171332",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9171332/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9171332&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "endo-decoronation-sr-2016": {
+    "title": "Effectiveness of decoronation technique in the treatment of ankylosis: A systematic review (abstract)",
+    "org": "Dental Traumatology",
+    "citation": "Dent Traumatol 2016. PMID 26663218",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26663218/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26663218&retmode=xml",
+    "kind": "xml",
+    "date": "2016",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-decoronation-review-2023": {
+    "title": "Management of ankylosed teeth using the decoronation technique: integrative literature review and case report",
+    "org": "Dental Press Journal of Orthodontics",
+    "citation": "Dental Press J Orthod 2023. PMC10564448",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10564448/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10564448&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "endo-infraposition-2002": {
+    "title": "Rate of infraposition of reimplanted ankylosed incisors related to age and growth in children and adolescents (abstract)",
+    "org": "Dental Traumatology",
+    "citation": "Dent Traumatol 2002. PMID 11841463",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11841463/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11841463&retmode=xml",
+    "kind": "xml",
+    "date": "2002",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-laser-lab-sr-2022": {
+    "title": "The Effect of High-Power Lasers on Root Canal Disinfection: A Systematic Review",
+    "org": "Journal of Lasers in Medical Sciences",
+    "citation": "J Lasers Med Sci 2022. PMC10082900",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10082900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10082900&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "endo-enamel-cracks-2022": {
+    "title": "Recent Advances in the Diagnosis of Enamel Cracks: A Narrative Review",
+    "org": "Diagnostics (Basel)",
+    "citation": "Diagnostics (Basel) 2022;12(8):2027. PMC9407313",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9407313/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9407313&rettype=xml",
+    "kind": "xml",
+    "date": "2022-08"
+  },
+  "endo-ap-pathogenesis-2004": {
+    "title": "Pathogenesis of apical periodontitis and the causes of endodontic failures (abstract)",
+    "org": "Critical Reviews in Oral Biology and Medicine",
+    "citation": "Crit Rev Oral Biol Med 2004. PMID 15574679",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15574679/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15574679&retmode=xml",
+    "kind": "xml",
+    "date": "2004",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-nonodontogenic-pain-2010": {
+    "title": "Frequency of nonodontogenic pain after endodontic therapy: a systematic review and meta-analysis (abstract)",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2010. PMID 20728716",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20728716/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20728716&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-persistent-pain-dx-2015": {
+    "title": "Differential diagnoses for persistent pain after root canal treatment: a study in the National Dental Practice-based Research Network (abstract)",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2015. PMID 25732400",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25732400/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25732400&retmode=xml",
+    "kind": "xml",
+    "date": "2015",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-pdap-review-2020": {
+    "title": "Persistent dentoalveolar pain disorder: a putative intraoral chronic overlapping pain condition",
+    "org": "Oral Diseases (author manuscript)",
+    "citation": "Oral Dis. PMC7269821",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7269821/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7269821&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "endo-cbct-outcome-pooled-2018": {
+    "title": "Pooled analysis of 1-year recall data from three root canal treatment outcome studies undertaken using cone beam computed tomography (abstract)",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2018. PMID 28846139",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28846139/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28846139&retmode=xml",
+    "kind": "xml",
+    "date": "2018",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-cbct-outcome-sr-2026": {
+    "title": "The Effectiveness of CBCT in Assessing the Outcome of Primary Root Canal Treatment and Retreatment: A Systematic Review and Meta-Analysis (abstract)",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2026. PMID 43244299",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43244299/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43244299&retmode=xml",
+    "kind": "xml",
+    "date": "2026",
+    "note": "Quotes are from the abstract."
+  },
+  "endo-ap-review-2012": {
+    "title": "Pathogenesis of Apical Periodontitis: a Literature Review",
+    "org": "Journal of Oral and Maxillofacial Research",
+    "citation": "J Oral Maxillofac Res 2012;2(4):e1. PMC3886078",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3886078/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3886078&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "dental-aspiration-legal-2015": {
+    "title": "Accidental aspiration/ingestion of foreign bodies in dentistry: A clinical and legal perspective",
+    "org": "National Journal of Maxillofacial Surgery",
+    "citation": "Natl J Maxillofac Surg 2015. PMC4922223",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4922223/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4922223&rettype=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
   "dm-rituxan": {
     "title": "Rituxan (rituximab) injection, Genentech",
     "org": "FDA label (DailyMed)",

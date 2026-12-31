@@ -1,0 +1,228 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0268",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the fused tooth 'stays put' while the jaw grows, but it then speaks of 'the sinking', and why C says 'The fused tooth keeps sinking'. The tooth does not move; it only looks lower as the neighbors come down.",
+          "suggestion": "In why C write 'The fused tooth falls further behind its neighbors and holds back the bone as the child grows.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0274",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Tooth 14 lies under the maxillary sinus, and the stem clears the teeth, muscles, joints and bone but not the sinus. No option depends on it, and burning with light-touch pain does not fit sinusitis, so the key stands. The stem also does not say how long the burning has lasted.",
+          "suggestion": "Write 'CBCT shows all canals filled, healthy bone and a clear sinus', and 'has had constant burning beside it since the treatment'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue goes from burning and light-touch pain straight to nerve pain, without the exclusion step the explanation and EN-186 require.",
+          "suggestion": "Add the condition: 'with teeth, muscles and joints cleared: likely nerve pain, so refer'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0270",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C starts 'The crack has split the root' while A and B start 'The line is...'. It takes a crack as given and breaks the parallel form.",
+          "suggestion": "'The line is a split through the root, so the tooth needs to come out'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The arithmetic is right (18 / 0.8 = 22.5; minus 1 = 21.5), but no cited fact covers scaling from a file of known length on a foreshortened periapical image. RXI-24 is about a metal ball on a panoramic image, so it supports the proportion only by analogy.",
+          "suggestion": "Keep the item; if a source for the known-length file proportion is available, cite it beside RXI-24."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0272",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says putting the tooth back is right but does not say the 2-week splint is right too, so a student may think the splint is the error. The root canal treatment a closed-tip replanted tooth needs is not mentioned either.",
+          "suggestion": "In why B write 'Putting it back with a 2-week splint is right, but...', and add to the explanation that root canal treatment follows within about 2 weeks."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Option D and its why line refer to laser trials that 'found no clear difference'. The no-difference result quoted in EN-167 is for ultrasonic activation, the only adjunct that could be pooled. For lasers the record supports only 'not shown to heal more teeth'. The key is unaffected.",
+          "suggestion": "In why D write 'The trials are few and weak. Not showing a gain is not the same as proving the two are equal.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0271",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Key B is the longest reply by a small margin.",
+          "suggestion": "Trim B, for example 'No. Your body removes the bone in response to germs in the tooth. With most of them gone, bone can refill.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0269",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0273",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0267",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says veneers 'would first need root canals', while key A calls the root canals treatment 'that is not needed'. A student could object that the stem called them needed. No other option gains from this, and the explanation settles it.",
+          "suggestion": "In the stem write 'Veneers would mean doing root canals in all six first.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0276",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why C call CBCT the 'stricter' test. The reason given is that it detects more, and EN-187 uses 'strict' for the healing criteria, which are a separate matter.",
+          "suggestion": "Write 'But CBCT picks up more' and 'The more sensitive test finds lesions...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0275",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says only that reopening 'is not the advised way', which gives no reason a student can learn from.",
+          "suggestion": "Say why: 'Sealer that has passed into the mandibular canal cannot be reliably drawn back through the tooth, and trying delays the surgeon.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

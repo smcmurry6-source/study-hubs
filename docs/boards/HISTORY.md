@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · General pathology, sixth batch (QB-10-06)
 
-Twelve new general pathology questions, 2,078 in all: folic acid that hid a lack of B12, calcium tablets that blocked a thyroid pill, pneumonia in chronic leukemia, low factor XI, what gene therapy doesn't change for a daughter, a dog bite without a spleen, "lupus anticoagulant" that causes clots, and gelatin sponges in a red meat allergy.
+Twelve new general pathology questions, 2,090 in all: folic acid that hid a lack of B12, calcium tablets that blocked a thyroid pill, pneumonia in chronic leukemia, low factor XI, what gene therapy doesn't change for a daughter, a dog bite without a spleen, "lupus anticoagulant" that causes clots, and gelatin sponges in a red meat allergy.
 No key was wrong. A thirteenth, on hepatitis B results before rituximab, was dropped because a second choice could be argued. 4 helpers. Next in this chain is QB-10-07, the last general pathology batch. [Report](bank/reports/QB-10.md#qb-10-06).
+
+### 2026-12-31 · Endodontics, sixth batch (QB-15-06)
+
+Twelve new endodontics questions, 2,078 in all: what an office may say about a laser, a tooth's length from a squashed image, root canals to beat a wedding date, a replanted tooth that fused and fell behind, a file that vanished, a lip still numb the next day, and burning that outlasts a healed root canal.
+No key was wrong and none was dropped. The audit found six that could be guessed, and all were rewritten. The last read passed all twelve. 5 helpers. Next in this chain is QB-15-07. [Report](bank/reports/QB-15.md#qb-15-06).
 
 ### 2026-12-31 · Pharmacology, fifth batch (QB-08-05)
 
