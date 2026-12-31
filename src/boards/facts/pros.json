@@ -10166,6 +10166,452 @@
    ],
    "topic": "root-filling-length",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-40",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An implant needs a high degree of primary stability, seen as high insertion torque, before it can be given a crown at once or within the first weeks. The back of the upper jaw usually has the softest bone (a thin shell around sparse, spongy bone), and implants there fail more often, above all when they are loaded at once. With soft bone and low torque, leave the implant unloaded for a conventional healing period of several months.",
+   "conditions": "Cochrane's 2009 wording is 'seems to be one of the prerequisites'. It found no significant difference between loading times in selected patients, and says it is unclear whether keeping a crown out of contact helps. No torque cutoff is sourced here: say 'low', not a number. A progressive loading protocol exists for soft bone (a 6-patient pilot): don't key it as wrong.",
+   "cites": [
+    {
+     "src": "cochrane-implant-loading-2009",
+     "loc": "Abstract",
+     "quote": "A high degree of primary implant stability (high value of insertion torque) seems to be one of the prerequisites for a successful immediate/early loading procedure"
+    },
+    {
+     "src": "cochrane-implant-loading-2009",
+     "loc": "Abstract",
+     "quote": "It is unclear whether it is beneficial to avoid occlusal contacts during the osseointegration phase"
+    },
+    {
+     "src": "progressive-loading-maxilla-2018",
+     "loc": "Abstract",
+     "quote": "Implants placed in the posterior region of the maxilla have a high incidence of implant failure due to poor bone quality, especially when immediate implant loading is needed"
+    },
+    {
+     "src": "progressive-loading-maxilla-2018",
+     "loc": "Introduction",
+     "quote": "This area is characterized by a thin layer of cortical bone enclosing a core of low-density trabecular bone"
+    }
+   ],
+   "see": [
+    "IMP-2",
+    "IMP-14",
+    "IMP-16"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "loading-soft-bone",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-41",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When one bridge has to rest on a tooth and an implant, a rigid connection is better supported than a nonrigid one. In a 2017 review of 10 studies, no tooth sank under a rigid connection, and about 8% did under a nonrigid one. A 2004 review also found sinking almost only with nonrigid connections, and lower survival for tooth-implant bridges than for bridges on implants alone, so implants alone are preferred when possible.",
+   "conditions": "The evidence is limited, as the 2017 review says. Use only when implants alone aren't possible: state that in the stem.",
+   "cites": [
+    {
+     "src": "tooth-implant-connection-2017",
+     "loc": "Abstract",
+     "quote": "no intrusion was noted on the rigid connection group, while five teeth (8.19%) were intruded in the non-rigid connection group"
+    },
+    {
+     "src": "tooth-implant-connection-2017",
+     "loc": "Abstract",
+     "quote": "The major drawback of non-rigidly connected FDPs is tooth intrusion."
+    },
+    {
+     "src": "tooth-implant-connection-2017",
+     "loc": "Abstract",
+     "quote": "There is limited evidence that rigid connection between teeth and implants presents better results"
+    },
+    {
+     "src": "tooth-implant-fdp-2004",
+     "loc": "Abstract",
+     "quote": "Intrusion of abutment teeth were almost exclusively detected among non-rigid connections."
+    },
+    {
+     "src": "tooth-implant-fdp-2004",
+     "loc": "Abstract",
+     "quote": "planning of prosthetic rehabilitation may preferentially include solely implant-supported FPDs"
+    }
+   ],
+   "see": [
+    "PDX-17",
+    "OCC-18"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "tooth-implant-connection",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-42",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Magnets suit overdenture wearers with weak or stiff hands. The denture guides itself into place over the last short distance, magnets need about 9 to 10 mm between the jaws where a bar needs more, and they pass less sideways force to the implants when the denture goes in and out. Their drawback is hold: they are generally the least retentive attachment, and the hold fades with time. Stud inserts come in several strengths, so a lighter one (about 1.5 lb against 3 or 5 lb) makes a denture easier to take out.",
+   "conditions": "One 2026 narrative review. Insert colors and strengths are one maker's. A light stud insert and a magnet are both reasonable for weak hands: don't make one the wrong answer to the other.",
+   "cites": [
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Magnetic Attachments",
+     "quote": "Magnetic attachments are particularly beneficial for patients with reduced manual dexterity who may struggle with other retention systems."
+    },
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Magnetic Attachments",
+     "quote": "magnet-retained dentures possess a degree of 'self-location' over short distances"
+    },
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Magnetic Attachments",
+     "quote": "needing only 9-10 mm of inter-arch space"
+    },
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Magnetic Attachments",
+     "quote": "these attachments minimize the transfer of horizontal stress to the implants and surrounding bone during denture insertion and removal"
+    },
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Magnetic Attachments",
+     "quote": "magnetic attachments are generally considered the least retentive among all available overdenture attachment systems"
+    },
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Attachment selection",
+     "quote": "bar attachments demand the greatest vertical height"
+    },
+    {
+     "src": "overdenture-attachments-2026",
+     "loc": "Locator attachments",
+     "quote": "blue inserts delivering light retention (1.5 lbs) for easier handling"
+    }
+   ],
+   "see": [
+    "IMP-27"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "overdenture-weak-hands",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-43",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When very little bone is left under the sinus, the usual reason to graft first and place the implant months later is that so little of the patient's own bone may not hold the implant steady. Doing both at once saves an operation and healing time, at some risk to primary stability.",
+   "conditions": "In the cited study of 71 patients with 3 mm or less, results were similar whether the implant was placed at once or later, with one failure. So don't key 'never at once': ask for the usual reason. IMP-12 has the categories by bone height.",
+   "cites": [
+    {
+     "src": "sinus-rbh3-2020",
+     "loc": "Discussion",
+     "quote": "simultaneous placement may prevent the implant from achieving primary stability and may increase the risk of failure"
+    },
+    {
+     "src": "sinus-rbh3-2020",
+     "loc": "Discussion",
+     "quote": "The advantages of the 1-stage sinus lift techniques are fewer surgical procedures and less healing time"
+    },
+    {
+     "src": "sinus-rbh3-2020",
+     "loc": "Abstract",
+     "quote": "Total implant survival was 98.9%"
+    },
+    {
+     "src": "sinus-rbh3-2020",
+     "loc": "Methods, lateral window",
+     "quote": "the inner part of the sinus cavity was grafted with xenograft, followed by simultaneous implant placement"
+    }
+   ],
+   "see": [
+    "IMP-12",
+    "IMP-2"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "sinus-graft-staging",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RPD-31",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When an I-bar can't be used beside a distal-extension base, the RPA clasp (mesial rest, proximal plate, Akers arm) lets go of the tooth in essentially the same way. The arm must run along the survey line from the proximal plate, with only its tip below the line in the mesial undercut. No part of the arm touches the tooth above the line, so it can move down with the base. A mesial rest, not a distal one, is what allows that turning without stressing the tooth.",
+   "conditions": "The 1983 paper was read as an abstract. The 2020 paper is a case report with an overview, and it reports that some authors find the arm hard to place well. State in the stem that the I-bar can't be used: no source here lists every reason.",
+   "cites": [
+    {
+     "src": "rpa-clasp-1983",
+     "loc": "Abstract",
+     "quote": "it gives essentially the same kind of tooth release that the RPI clasp provides"
+    },
+    {
+     "src": "rpa-clasp-1983",
+     "loc": "Abstract",
+     "quote": "allows the RPA clasp to be used in many situations where the RPI clasp is contraindicated"
+    },
+    {
+     "src": "distal-extension-rpa-2020",
+     "loc": "RPA Design",
+     "quote": "the occlusal border of the retentive arm is placed on the survey line starting from the proximal plate"
+    },
+    {
+     "src": "distal-extension-rpa-2020",
+     "loc": "RPA Design",
+     "quote": "the entire retentive clasp arm does not contact the tooth above the survey line"
+    },
+    {
+     "src": "distal-extension-rpa-2020",
+     "loc": "RPI Design",
+     "quote": "placing the occlusal rest in the mesial aspect instead of in the distal aspect"
+    }
+   ],
+   "see": [
+    "RPD-9",
+    "RPD-4",
+    "RPD-8"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "rpa-clasp",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-40",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dentures that hold well but come loose during chewing or talking, with vague sore spots and no ulcers, point to a faulty bite rather than a faulty base. A clinical remount (a new bite record, the dentures mounted on an articulator, then grinding) corrects it more accurately than grinding in the mouth, because the soft tissue gives under the dentures and hides the error.",
+   "conditions": "A narrative review whose authors offer the indications as suggestions, not a guideline. A remount isn't suited to dentures whose vertical dimension is already very low.",
+   "cites": [
+    {
+     "src": "clinical-remount-2022",
+     "loc": "Indications",
+     "quote": "Dentures with good retention but ones that become loose after conversation or chewing are likely to have faulty occlusion and articulation."
+    },
+    {
+     "src": "clinical-remount-2022",
+     "loc": "Indications",
+     "quote": "uncertain sore spots without ulceration"
+    },
+    {
+     "src": "clinical-remount-2022",
+     "loc": "Discussion",
+     "quote": "the resilience of tissues hinders accurate adjustments from being carried out intraorally"
+    },
+    {
+     "src": "clinical-remount-2022",
+     "loc": "Introduction",
+     "quote": "reduce the incidence of soreness and tissue irritation"
+    }
+   ],
+   "see": [
+    "CDN-17",
+    "CDN-32"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "clinical-remount",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-41",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A reline adds new material to the fitting surface only, to fill the space left by the shrinking ridge. A rebase replaces the whole denture base with new material and also restores the fit. So when the teeth and bite are good but the base itself is bad all through, a rebase fixes both and a reline fixes only the fit.",
+   "conditions": "Read as an abstract (the paper is in Dutch). The last sentence follows from the two definitions; no source ranks the two for a porous or cracked base.",
+   "cites": [
+    {
+     "src": "reline-rebase-2011",
+     "loc": "Abstract",
+     "quote": "Relining is resurfacing the tissue side of a denture with a new material to fill the space"
+    },
+    {
+     "src": "reline-rebase-2011",
+     "loc": "Abstract",
+     "quote": "Rebasing is resurfacing the fitting surface of a denture by replacing the entire denture base with new material"
+    }
+   ],
+   "see": [
+    "CDN-26"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "reline-or-rebase",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-42",
+   "status": "verified",
+   "risk": "low",
+   "claim": "For a patient with Parkinson disease, book short visits in the morning, about 60 to 90 minutes after a dose of levodopa, when movement is best. Jaw records and impressions are easiest then.",
+   "conditions": "A patient fact sheet and one case report. That jaw records in particular come out steadier then is our reasoning from 'best on time'.",
+   "cites": [
+    {
+     "src": "parkinson-dental-factsheet",
+     "loc": "Tips",
+     "quote": "Schedule dental appointments in the morning, about 60-90 minutes after a levodopa dose."
+    },
+    {
+     "src": "parkinson-dental-factsheet",
+     "loc": "Improving Dental Visits",
+     "quote": "Take levodopa 60 to 90 minutes before the office visit to have your best"
+    },
+    {
+     "src": "parkinson-denture-2015",
+     "loc": "Discussion",
+     "quote": "The tremors are less in morning and drug is most effective 60–90 minutes after its intake"
+    }
+   ],
+   "see": [],
+   "units": [
+    "pros",
+    "medcx"
+   ],
+   "topic": "parkinson-visit-timing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-43",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Metoclopramide, a drug for slow stomach emptying and reflux, can cause tardive dyskinesia: movements of the face or tongue that the patient can't control, such as lip smacking, chewing, puckering and sticking out the tongue. It may be permanent, and the risk grows with time on the drug and total dose. The label says to stop the drug and call the prescriber right away. Movements like these can unseat a lower denture that fits.",
+   "conditions": "The boxed warning's words are 'immediately discontinue'. A dentist calls the prescriber the same day rather than changing the drug alone. That the movements unseat dentures is our reasoning, with no source on file. Antipsychotics cause the same problem, so don't offer one as a wrong choice.",
+   "cites": [
+    {
+     "src": "dm-metoclopramide",
+     "loc": "Boxed warning",
+     "quote": "can cause tardive dyskinesia (TD), a potentially irreversible serious movement disorder"
+    },
+    {
+     "src": "dm-metoclopramide",
+     "loc": "Boxed warning",
+     "quote": "the risk of developing TD increases with duration of treatment and total cumulative dosage"
+    },
+    {
+     "src": "dm-metoclopramide",
+     "loc": "Boxed warning",
+     "quote": "Immediately discontinue metoclopramide in patients who develop signs or symptoms of TD"
+    },
+    {
+     "src": "dm-metoclopramide",
+     "loc": "Medication Guide",
+     "quote": "lip smacking, chewing, or puckering up your mouth"
+    }
+   ],
+   "see": [
+    "OCC-29"
+   ],
+   "units": [
+    "pros",
+    "pharm"
+   ],
+   "topic": "metoclopramide-dyskinesia",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-44",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Antifungals that sit in the mouth can bathe the teeth in sugar. Nystatin suspensions are a third to a half sucrose (33.5% to 50%) and are held in the mouth four times a day. Clotrimazole troches are made with dextrose or dextrates and dissolve slowly five times a day. A fluconazole tablet is swallowed, so it leaves no sugar on the teeth.",
+   "conditions": "Ingredients differ by maker: check the label. That these courses cause decay is reasoned from the sugar and the contact time (CAR-7), not from a trial. Fluconazole has its own cautions (AF-4 and its drug interactions): say in the stem that none apply.",
+   "cites": [
+    {
+     "src": "dm-nystatin-padagis",
+     "loc": "Description",
+     "quote": "sucrose (50% w/v)"
+    },
+    {
+     "src": "dm-nystatin-leading",
+     "loc": "Description",
+     "quote": "sucrose 50% w/v"
+    },
+    {
+     "src": "dm-nystatin",
+     "loc": "Description",
+     "quote": "sucrose 33.5%"
+    },
+    {
+     "src": "dm-clotrimazole-padagis",
+     "loc": "Description",
+     "quote": "10 mg of clotrimazole dispersed in dextrose, microcrystalline cellulose, povidone, and magnesium stearate"
+    },
+    {
+     "src": "dm-clotrimazole-hikma",
+     "loc": "Description",
+     "quote": "dispersed in croscarmellose sodium, dextrates, magnesium stearate"
+    },
+    {
+     "src": "dm-clotrimazole-hikma",
+     "loc": "Dosage and Administration",
+     "quote": "The recommended dose is one troche five times a day for fourteen consecutive days."
+    }
+   ],
+   "see": [
+    "AF-1",
+    "AF-2",
+    "CAR-7",
+    "SGL-4"
+   ],
+   "units": [
+    "pros",
+    "pharm",
+    "oper"
+   ],
+   "topic": "antifungal-sugar",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ALY-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A nickel allergy doesn't rule out a titanium implant: titanium-based hardware is what is recommended for people with metal allergy. The part of an implant plan to change is a crown or framework cast in a base-metal alloy, because nickel-chromium is the usual one for crowns. Titanium alloy for implants is titanium with aluminum and vanadium (Ti-6Al-4V). A high-gold alloy is mostly gold and other noble metals.",
+   "conditions": "The recommendation is for bone plates and screws (orthopedic and trauma surgery), and its authors call the risk unclear. Titanium can rarely cause trouble of its own, and traces of nickel can contaminate an alloy. Don't key routine titanium testing.",
+   "cites": [
+    {
+     "src": "implant-allergy-2017",
+     "loc": "Abstract",
+     "quote": "titanium-based osteosynthesis materials are recommended for metal-allergic patients"
+    },
+    {
+     "src": "implant-allergy-2017",
+     "loc": "Abstract",
+     "quote": "allergies associated with implants are rare"
+    },
+    {
+     "src": "fda-metal-implants-2019",
+     "loc": "Dental and Oral/Maxillofacial Devices",
+     "quote": "nickel-chromium used to fabricate crowns, bridges, and partial dentures"
+    },
+    {
+     "src": "fda-metal-implants-2019",
+     "loc": "Materials",
+     "quote": "titanium-based alloys (Ti-6Al-4V)"
+    },
+    {
+     "src": "ada-indirect-materials",
+     "loc": "Table 2",
+     "quote": "High Noble Alloys ≥ 60% (gold and platinum group) and gold ≥ 40%"
+    }
+   ],
+   "see": [
+    "ALY-2",
+    "ALY-3",
+    "MAT-9"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "nickel-allergy-implant-plan",
+   "recorded": "2026-12-31"
   }
  ]
 }

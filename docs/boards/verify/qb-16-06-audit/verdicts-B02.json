@@ -1,0 +1,32 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem opens with 'Only 2 mm of bone is left', and C is the only choice that follows from having little bone. Common sense says 2 mm of bone can't hold a screw steady, so a student who knows nothing about sinus grafts picks C. A (blood supply), B (torn lining) and D (bacteria) would apply at any bone height.",
+    "suggestion": "Test the decision instead of the obvious reason. For example, describe two sites (2 mm and 7 mm of bone under the sinus, both needing a graft) and ask what most decides whether the implant can go in on the day of the graft, with choices such as the steadiness the patient's own bone can give, the kind of graft material, the size of the side window and the thickness of the sinus lining. Or keep the question and tie the wrong choices to the thin bone too, such as 'Drilling through so little bone would tear the lining' and 'So little bone can't supply blood to the graft and the implant together'; check each one against a source."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem contradicts itself. If only the lower molars are missing, tooth 29 is still there and is the tooth beside the base. A clasp with a proximal plate on tooth 28 would have tooth 29 behind it, so there is no space for the plate and tooth 28 is not the end abutment.",
+    "suggestion": "Change 'tooth 28' to 'tooth 29', or keep tooth 28 and write 'The lower molars and second premolars are missing on both sides.'"
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The choices say only where the arm 'starts', but the explanation and the cited fact need the whole arm to stay on or below the survey line, with just the tip in the undercut.",
+    "suggestion": "Use 'with the arm running along the survey line' in C and D, to match the explanation and the cue. Leave 'starting above the survey line' in A and B."
+   }
+  ]
+ }
+]
