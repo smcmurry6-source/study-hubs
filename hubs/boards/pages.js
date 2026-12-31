@@ -88,7 +88,8 @@ window.SH_HUB_EXT = function(HX){
     var A = all(), today = HX.todayPanel(), up = upNext(), G = save(), rows = HX.LECS.map(HX.lecProgress), missed = rows.reduce(function(n, r){ return n + r.missed; }, 0), daily = (HX.CORE.plan || {}).daily || 12, M = ART.masthead || { body: "", label: "" };
     var act = function(href, ic, b, small, cls){ return '<a class="ha ' + cls + '" href="' + href + '">' + icon(ic, 26) + "<span><b>" + esc(b) + "</b><small>" + esc(small) + "</small></span></a>"; };
     var set = function(href, ic, b, n){ return '<a class="btn" href="' + href + '">' + icon(ic, 18) + esc(b) + (n ? ' <span class="n num">' + n + "</span>" : "") + "</a>"; };
-    var due = HX.cardsDue(), dated = (HX.CORE.exams || []).some(function(x){ return x.date; }), pc = function(n){ return n / A.secs * 100; };
+    var due = HX.cardsDue(), X0 = (HX.CORE.exams || [])[0] || {}, dated = !!X0.date || (HX.CORE.examNote || "INBDE") !== "INBDE",   /* a booked date, or a note that says more than the name */
+         pc = function(n){ return n / A.secs * 100; };
     el.innerHTML = '<div class="hx-page home bh">' +
       '<div class="home-top"><figure class="mast"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(M.label) + '">' + M.body + "</svg></figure>" +
         '<div class="examcard"><h1>INBDE</h1>' + (dated ? '<div id="hxCount">' + HX.countHTML() + "</div>" : "") +

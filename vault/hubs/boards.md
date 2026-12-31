@@ -93,7 +93,8 @@ with so much content, show it "in a way that is more digestible, and so you can 
   character a question, in the index's order), from `sectionsOf()` in `tools/build-boards.js`. A new section needs nothing more. A
   new unit needs its short name in `NAME` (`pages.js`) and its picture in `tools/figures/site/units.mjs`.
 - **No exam date, expected or otherwise,** until one is booked (Sam, 2026-12-31): `EXAM_NOTE` in `src/boards/config.js` is "INBDE".
-  Once an exam in `core.json` has a `date`, Home shows the engine's countdown under the title by itself.
+  Home shows the engine's countdown (or its undated note) under the title only once an exam in `core.json` has a `date` or
+  the note says more than "INBDE".
 - **Tabs:** Home, Notes, Questions, Crown Harbor, More. The bar says "Harbor" below 1380 px, and on a phone Settings is in More.
 - **Notes:** `#notes` is every unit, `#notes/<unit>` its sections, `#notes/<unit>/<section>` one section. Read marks are kept by
   section (`STATE.secs`). Search and "Find this in the notes" open the section a passage is in (`reveal`).
