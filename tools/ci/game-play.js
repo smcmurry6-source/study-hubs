@@ -740,9 +740,12 @@ async function quick(browser) {
 /* what he takes down: a kit, a friend and how deep are chosen on tonight's sheet, go down with him, are there after a reload, and are what's offered next time */
 /* the ride down is the region's own, says so to a screen reader too, and a click hurries it. When what it's waiting for never comes there's a way out, and coming back starts clean. (The ride home is in packing) */
 async function rides(browser, { width, height, still, dark }) {
-  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => { window.wholeRide = true; } }), at = `${width}px`, name = () => p.locator('.is-trip .dpl-name').getAttribute('aria-label');
+  const { ctx, p, errors } = await open(browser, { width, height, still, dark, before: () => {
+    // whether there's a way out is noted as the ride begins: it comes after 7 seconds, and a busy machine can take that long to look
+    window.wholeRide = true; new MutationObserver((_, o) => { const b = document.querySelector('.dpl.is-trip [data-back]'); if (b) { o.disconnect(); window.outAtOnce = b.checkVisibility({ visibilityProperty: true }); } }).observe(document, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  } }), at = `${width}px`, name = () => p.locator('.is-trip .dpl-name').getAttribute('aria-label');
   try {
-    await p.goto(GAME); await anew(p); await p.waitForFunction(() => window.BoardsPocketTrip); await p.click('#dp-down'); await p.waitForSelector('.dpl.is-trip'); assert.equal(await name(), 'Down to Gumwood'); assert.equal(await p.locator('.is-trip [data-back]').isVisible(), false, 'no way out is needed yet');
+    await p.goto(GAME); await anew(p); await p.waitForFunction(() => window.BoardsPocketTrip); await p.click('#dp-down'); await p.waitForSelector('.dpl.is-trip'); assert.equal(await name(), 'Down to Gumwood'); assert.equal(await p.evaluate(() => window.outAtOnce), false, 'no way out is needed yet');
     if (shots) { await p.waitForTimeout(1600); await p.screenshot({ path: path.join(shots, `ride-down-${width}.png`) }); } await p.mouse.click(width / 2, height / 2); await phase(p, 'question'); await p.waitForSelector('.dpl', { state: 'detached' });
     // the supply bag: it opens, a click or an arrow key says what one is, and Escape puts it away
     await settled(p); await p.click('#dp-bagBtn'); await p.waitForSelector('#dp-bag[open]'); await p.keyboard.press('Enter'); await settled(p); assert.deepEqual(await wrong(p), [], 'the bag'); const tools = p.locator('.dpb-tool'), said = () => p.innerText('.dpb-card'); await tools.nth(0).click(); const one = await said(); assert.match(one, /\w{4}/); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); assert.notEqual(await said(), one); assert.equal(await p.locator('.dpb-tool[aria-pressed="true"]').count(), 1);
