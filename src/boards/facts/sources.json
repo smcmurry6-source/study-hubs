@@ -11668,5 +11668,49 @@
     "url": "https://www.aafp.org/pubs/afp/issues/2014/0501/p731.html",
     "kind": "html",
     "date": "2014"
+  },
+  "hae-brazil-2017": {
+    "title": "Brazilian Guidelines for Hereditary Angioedema Management - 2017 Update Part 1: Definition, Classification and Diagnosis",
+    "org": "Clinics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910635/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5910635&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "angioedema-histamine-2017": {
+    "title": "Current and future therapies for the treatment of histamine-induced angioedema",
+    "org": "Expert Opinion on Pharmacotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5515622/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5515622&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "nafld-normal-alt-2019": {
+    "title": "Histologic Findings of Advanced Fibrosis and Cirrhosis in Patients With Nonalcoholic Fatty Liver Disease Who Have Normal Aminotransferase Levels",
+    "org": "American Journal of Gastroenterology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6800246/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6800246&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-chlorhexidine-rinse": {
+    "title": "Chlorhexidine gluconate 0.12% oral rinse, Rising Pharma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1039435d-e249-4c25-9b26-deb8e0314a37",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1039435d-e249-4c25-9b26-deb8e0314a37.xml",
+    "kind": "spl"
+  },
+  "aafp-ra-2011": {
+    "title": "Diagnosis and Management of Rheumatoid Arthritis",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2011/1201/p1245.html",
+    "kind": "html",
+    "date": "2011"
+  },
+  "nkf-ckdepi-2021": {
+    "title": "CKD-EPI Creatinine Equation (2021)",
+    "org": "National Kidney Foundation",
+    "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021",
+    "kind": "html"
   }
 }

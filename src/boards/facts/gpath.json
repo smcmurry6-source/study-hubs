@@ -3021,7 +3021,7 @@
   {
    "id": "GIM-12",
    "topic": "Antibiotics that can worsen myasthenia gravis",
-   "claim": "Azithromycin and other macrolides, and the fluoroquinolones, can worsen the weakness of myasthenia gravis. The azithromycin label and the Myasthenia Gravis Foundation of America both warn about it.",
+   "claim": "Azithromycin and other macrolides, and the fluoroquinolones, can worsen the weakness of myasthenia gravis. The azithromycin label and the Myasthenia Gravis Foundation of America both warn about it. Very little chlorhexidine from a mouth rinse is absorbed. Opioids slow breathing by acting on the brain stem.",
    "conditions": "Worsening after these drugs is uncommon (under 2.5% of courses in one series), and the infection itself is a common trigger. In that series amoxicillin was not clearly safer. Do not claim that the drug is the only possible cause.",
    "risk": "high",
    "cites": [
@@ -3039,6 +3039,16 @@
      "src": "mg-antibiotics-2025",
      "loc": "Abstract, Results",
      "quote": "Infection was the most common confounder in exacerbations"
+    },
+    {
+     "src": "dm-chlorhexidine-rinse",
+     "loc": "Pharmacokinetics",
+     "quote": "chlorhexidine gluconate is poorly absorbed from the gastrointestinal tract"
+    },
+    {
+     "src": "dm-apap-codeine",
+     "loc": "Clinical Pharmacology",
+     "quote": "Codeine produces respiratory depression by direct action on brain stem respiratory centers"
     }
    ],
    "units": [
@@ -3050,7 +3060,7 @@
   {
    "id": "GIM-13",
    "topic": "Rheumatoid arthritis against osteoarthritis",
-   "claim": "Rheumatoid arthritis usually affects the same joints on both sides, and morning stiffness lasting more than 1 hour is common. Osteoarthritis can cause morning stiffness too, but it usually lasts less than 30 minutes. Osteoarthritis pain tends to worsen with activity, and it can stiffen a joint after rest. Its hard bumps form at the end and middle finger joints.",
+   "claim": "Rheumatoid arthritis usually affects the same joints on both sides, and morning stiffness lasting more than 1 hour is common. Osteoarthritis can cause morning stiffness too, but it usually lasts less than 30 minutes. Osteoarthritis pain tends to worsen with activity, and it can stiffen a joint after rest. Its hard bumps form at the end and middle finger joints. Rheumatoid arthritis most often affects the wrists, the knuckles and the middle finger joints.",
    "conditions": "One finding does not make the diagnosis. It decides who should be sent for evaluation.",
    "risk": "medium",
    "cites": [
@@ -3078,6 +3088,11 @@
      "src": "aafp-oa-2012",
      "loc": "Table 1",
      "quote": "Hypertrophic changes at distal and proximal interphalangeal joints"
+    },
+    {
+     "src": "aafp-ra-2011",
+     "loc": "Typical presentation",
+     "quote": "The wrists, proximal interphalangeal joints, and metacarpophalangeal joints are most commonly involved"
     }
    ],
    "units": [
@@ -3167,7 +3182,7 @@
   {
    "id": "GGD-12",
    "topic": "Recognizing hereditary angioedema",
-   "claim": "Hereditary angioedema causes repeated swelling of the face, limbs, bowel or airway without hives. Bowel swelling causes attacks of belly pain. Dental work can set off an attack. The swelling comes from bradykinin, not from mast cells, so antihistamines, corticosteroids and epinephrine do not work well. A low C4 level is a useful screening test, and tests of C1 inhibitor confirm the diagnosis.",
+   "claim": "Hereditary angioedema causes repeated swelling of the face, limbs, bowel or airway without hives. Bowel swelling causes attacks of belly pain. Dental work can set off an attack. The swelling comes from bradykinin, not from mast cells, so antihistamines, corticosteroids and epinephrine do not work well. A low C4 level is a useful screening test, and tests of C1 inhibitor confirm the diagnosis. C3 stays normal. Tryptase, an enzyme that mast cells release, helps only in the first hours of an allergic attack.",
    "conditions": "A normal C4 does not rule it out. About a quarter of patients have no family history. In a reaction that threatens life, epinephrine may still be given.",
    "risk": "high",
    "cites": [
@@ -3200,6 +3215,16 @@
      "src": "medlineplus-hae",
      "loc": "Symptoms",
      "quote": "Repeat episodes of abdominal cramping without obvious cause"
+    },
+    {
+     "src": "hae-brazil-2017",
+     "loc": "Laboratory diagnosis",
+     "quote": "C3 levels are normal in patients with HAE because C3 has greater turnover than C4"
+    },
+    {
+     "src": "angioedema-histamine-2017",
+     "loc": "Diagnosis",
+     "quote": "A serum tryptase level would only be useful during the first"
     }
    ],
    "units": [
@@ -3313,7 +3338,7 @@
   {
    "id": "GBC-10",
    "topic": "Liver injury against liver function",
-   "claim": "Damaged liver cells release ALT, so a high ALT shows injury. Albumin and prothrombin are made by the liver. A low albumin together with a long PT (high INR) shows that the liver is making too little protein.",
+   "claim": "Damaged liver cells release ALT, so a high ALT shows injury. Albumin and prothrombin are made by the liver. A low albumin together with a long PT (high INR) shows that the liver is making too little protein. A normal ALT does not rule out cirrhosis.",
    "conditions": "Kidney loss and poor nutrition also lower albumin. Warfarin and vitamin K deficiency also raise the INR. In cirrhosis the INR does not predict how much a patient will bleed.",
    "risk": "high",
    "cites": [
@@ -3336,6 +3361,11 @@
      "src": "medlineplus-pt",
      "loc": "What is it used for?",
      "quote": "See how well warfarin, an anti-coagulant or blood-thinning medicine, is working to prevent blood clots"
+    },
+    {
+     "src": "nafld-normal-alt-2019",
+     "loc": "Discussion",
+     "quote": "Normal aminotransferase levels provide no assurance of absence of clinically significant NAFLD"
     }
    ],
    "units": [
@@ -3347,8 +3377,8 @@
   {
    "id": "GBC-11",
    "topic": "Reading a TSH",
-   "claim": "The pituitary makes TSH to tell the thyroid how much hormone to make. When there is too much thyroid hormone, the pituitary stops releasing TSH, so TSH falls. When there is too little, TSH rises. In a patient who takes thyroid hormone, TSH is used to check the dose.",
-   "conditions": "Another test, such as T4, helps find the cause of an abnormal TSH. Rarely, a low TSH comes from the pituitary gland itself.",
+   "claim": "The pituitary makes TSH to tell the thyroid how much hormone to make. When there is too much thyroid hormone, the pituitary stops releasing TSH, so TSH falls. When there is too little, TSH rises. In a patient who takes thyroid hormone, TSH is used to check the dose. The usual goal of replacement is a TSH back in the normal range.",
+   "conditions": "Another test, such as T4, helps find the cause of an abnormal TSH. Rarely, a low TSH comes from the pituitary gland itself. A patient treated after some thyroid cancers may be kept at a low TSH on purpose.",
    "risk": "medium",
    "cites": [
     {
@@ -3370,6 +3400,11 @@
      "src": "medlineplus-tsh",
      "loc": "What is it used for?",
      "quote": "This testing is done to check that you are taking the right dose of the medicine"
+    },
+    {
+     "src": "dm-synthroid",
+     "loc": "2.4 Monitoring",
+     "quote": "titrate until the patient is clinically euthyroid and the serum TSH returns to normal"
     }
    ],
    "units": [
@@ -3413,7 +3448,7 @@
   {
    "id": "GBC-13",
    "topic": "Estimating GFR without race",
-   "claim": "Older eGFR equations multiplied the result by a race factor. They overestimated kidney function in Black patients and underestimated it in others. A National Kidney Foundation and American Society of Nephrology task force recommends the 2021 CKD-EPI equation for everyone. It was worked out again from the start without race, so it is not the same as reading the older \"non-Black\" number.",
+   "claim": "Older eGFR equations multiplied the result by a race factor. They overestimated kidney function in Black patients and underestimated it in others. A National Kidney Foundation and American Society of Nephrology task force recommends the 2021 CKD-EPI equation for everyone. It was worked out again from the start without race, so it is not the same as reading the older \"non-Black\" number. For a 63-year-old man with a creatinine of 1.41 mg/dL, the 2009 equation gives about 53 without the race factor and 61 with it, and the 2021 equation gives about 56.",
    "conditions": "Creatinine with cystatin C is more accurate than creatinine alone. Some labels still give drug doses by creatinine clearance.",
    "risk": "medium",
    "cites": [
@@ -3431,6 +3466,11 @@
      "src": "niddk-egfr-equations",
      "loc": "Adult equations",
      "quote": "equations that do not include a race coefficient"
+    },
+    {
+     "src": "nkf-ckdepi-2021",
+     "loc": "Equation",
+     "quote": "eGFRcr = 142 x min(Scr/κ, 1)α x max(Scr/κ, 1)-1.200 x 0.9938Age x 1.012 [if female]"
     }
    ],
    "units": [
