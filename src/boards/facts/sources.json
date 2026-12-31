@@ -16131,5 +16131,225 @@
     "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/sterilizing-practices.html",
     "kind": "html",
     "date": "2008"
+  },
+  "cdc-flu-keyfacts": {
+    "title": "Key Facts About Seasonal Flu Vaccine",
+    "org": "CDC",
+    "citation": "CDC, Key Facts About Seasonal Flu Vaccine, 2026-09-01",
+    "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+    "kind": "html",
+    "date": "2026-09-01"
+  },
+  "cdc-tetanus-wound": {
+    "title": "Clinical Guidance for Wound Management to Prevent Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Guidance for Wound Management to Prevent Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-tetanus-care": {
+    "title": "Clinical Care of Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Care of Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-care/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-tetanus-signs": {
+    "title": "Clinical Features of Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Features of Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-signs/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-pregnancy-vaccines": {
+    "title": "Guidelines for Vaccinating Pregnant Women",
+    "org": "CDC",
+    "citation": "CDC, Guidelines for Vaccinating Pregnant Women, 2025-08-22",
+    "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html",
+    "kind": "html",
+    "date": "2025-08-22"
+  },
+  "cdc-gbp-altered-immunity": {
+    "title": "General Best Practice Guidelines for Immunization: Altered Immunocompetence",
+    "org": "CDC",
+    "citation": "CDC, General Best Practice Guidelines for Immunization: Altered Immunocompetence, 2024-06-26",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html",
+    "kind": "html",
+    "date": "2024-06-26"
+  },
+  "cdc-gbp-contraindications": {
+    "title": "General Best Practice Guidelines for Immunization: Contraindications and Precautions",
+    "org": "CDC",
+    "citation": "CDC, General Best Practice Guidelines for Immunization: Contraindications and Precautions, 2024-07-25",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html",
+    "kind": "html",
+    "date": "2024-07-25"
+  },
+  "cdc-rzv-immunocompromised": {
+    "title": "Clinical Considerations for Shingrix Use in Immunocompromised Adults Aged 19 Years and Older",
+    "org": "CDC",
+    "citation": "CDC, Clinical Considerations for Shingrix Use in Immunocompromised Adults Aged 19 Years and Older, 2024-07-09",
+    "url": "https://www.cdc.gov/shingles/hcp/vaccine-considerations/immunocompromised-adults.html",
+    "kind": "html",
+    "date": "2024-07-09"
+  },
+  "cdc-shingles-clinical": {
+    "title": "Clinical Overview of Shingles (Herpes Zoster)",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Shingles (Herpes Zoster), 2024-06-27",
+    "url": "https://www.cdc.gov/shingles/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2024-06-27"
+  },
+  "cdc-varicella-vaccine": {
+    "title": "Varicella Vaccine Recommendations",
+    "org": "CDC",
+    "citation": "CDC, Varicella Vaccine Recommendations, 2024-07-15",
+    "url": "https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html",
+    "kind": "html",
+    "date": "2024-07-15"
+  },
+  "cdc-varicella-clinical": {
+    "title": "Clinical Overview of Chickenpox (Varicella)",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Chickenpox (Varicella), 2024-07-15",
+    "url": "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2024-07-15"
+  },
+  "cdc-immunity-types": {
+    "title": "Immunity Types",
+    "org": "CDC",
+    "citation": "CDC, Immunity Types, 2024-07-30",
+    "url": "https://www.cdc.gov/vaccines/basics/immunity-types.html",
+    "kind": "html",
+    "date": "2024-07-30"
+  },
+  "cdc-pinkbook-ch1": {
+    "title": "Pink Book, Chapter 1: Principles of Vaccination",
+    "org": "CDC",
+    "citation": "CDC, Pink Book, Chapter 1: Principles of Vaccination, 2024-03-22",
+    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-1-principles-of-vaccination.html",
+    "kind": "html",
+    "date": "2024-03-22"
+  },
+  "cdc-measles-clinical": {
+    "title": "Clinical Overview of Measles",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Measles, 2026-11-20",
+    "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2026-11-20"
+  },
+  "cdc-measles-ipc": {
+    "title": "Interim Infection Prevention and Control Recommendations for Measles in Healthcare Settings",
+    "org": "CDC",
+    "citation": "CDC, Interim Infection Prevention and Control Recommendations for Measles in Healthcare Settings, 2025-08-19",
+    "url": "https://www.cdc.gov/infection-control/hcp/measles/index.html",
+    "kind": "html",
+    "date": "2025-08-19"
+  },
+  "cdc-measles-vaccine-hcp": {
+    "title": "Measles Vaccine Recommendations",
+    "org": "CDC",
+    "citation": "CDC, Measles Vaccine Recommendations, 2026-12-10",
+    "url": "https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html",
+    "kind": "html",
+    "date": "2026-12-10"
+  },
+  "cdc-measles-data": {
+    "title": "Measles Cases and Outbreaks",
+    "org": "CDC",
+    "citation": "CDC, Measles Cases and Outbreaks, 2026-12-29",
+    "url": "https://www.cdc.gov/measles/data-research/index.html",
+    "kind": "html",
+    "date": "2026-12-29"
+  },
+  "micro-m58862": {
+    "title": "Microbiology, 14.5 Drug Resistance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-5-drug-resistance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58862/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.5 (m58862), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58798": {
+    "title": "Microbiology, 4.4 Gram-Positive Bacteria",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/4-4-gram-positive-bacteria",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58798/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 4.4 (m58798), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58829": {
+    "title": "Microbiology, 9.2 Oxygen Requirements for Microbial Growth",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/9-2-oxygen-requirements-for-microbial-growth",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58829/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 9.2 (m58829), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58845": {
+    "title": "Microbiology, 11.7 How Asexual Prokaryotes Achieve Genetic Diversity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/11-7-how-asexual-prokaryotes-achieve-genetic-diversity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58845/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 11.7 (m58845), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58861": {
+    "title": "Microbiology, 14.4 Mechanisms of Other Antimicrobial Drugs",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-4-mechanisms-of-other-antimicrobial-drugs",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58861/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.4 (m58861), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "poeschl-2011": {
+    "title": "Endodontic pathogens causing deep neck space infections: clinical impact of different sampling techniques and antibiotic susceptibility",
+    "org": "Journal of Endodontics (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21846534/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21846534&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011-09"
+  },
+  "miller-2004-vacv": {
+    "title": "The efficacy of valacyclovir in preventing recurrent herpes simplex virus infections associated with dental procedures",
+    "org": "Journal of the American Dental Association (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15493396/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15493396&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004-09"
+  },
+  "koyuncu-2018": {
+    "title": "Latent versus productive infection: the alpha herpesvirus switch",
+    "org": "Future Virology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6021814/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6021814&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "mn-150a-055": {
+    "title": "Minnesota Statutes, section 150A.055: Administration of Vaccines",
+    "org": "Minnesota Office of the Revisor of Statutes",
+    "url": "https://www.revisor.mn.gov/statutes/cite/150A.055",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cdc-measles-questions": {
+    "title": "Questions About Measles",
+    "org": "CDC",
+    "citation": "CDC, Questions About Measles, 2026-11-20",
+    "url": "https://www.cdc.gov/measles/about/questions.html",
+    "kind": "html",
+    "date": "2026-11-20"
   }
 }
