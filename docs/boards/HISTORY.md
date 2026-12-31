@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · The whole bank tested (QB-25)
+
+3,000 practice exams drawn from recorded seeds: every size, time and split was right. **Practice exams repeated patients far too soon:** after heavy practice, about 36 of the 52 in a Full were
+also in the one before. Now none are, and new cases always come first. Four smaller bugs were fixed too: a question retired during a timed section still counted, Today's set couldn't finish once one of its
+questions was retired, and handing in a section gave its score away twice. No question changed. A new student gets two Fulls or five Minis with all new cases. Both tests are in CI. [Report](bank/reports/QB-25.md).
+
 ### 2026-12-31 · Crown Harbor's card on Home moves
 
 Sam asked for the card to be "way cooler and animated", going seamlessly between the arenas and the practice. It's one unbroken shot now: the practice at night, down in the lantern lift, through three

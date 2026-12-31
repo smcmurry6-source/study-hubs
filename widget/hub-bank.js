@@ -1105,6 +1105,8 @@
     if (m && !m.picks) { if (m.ids && Object.keys(m.res || {}).length >= m.ids.length) { m.picks = {}; m.submitted = true; } else STATE.mock = m = null; saveState(); }
     if (!m || !m.ids || !m.ids.length) { mockIntro(host, el, total, X); return; }
     docEl.classList.toggle("sh-mock-on", !m.submitted);
+    /* a question retired since this mock was drawn leaves it, so it isn't counted as unanswered or wrong */
+    if (!m.submitted) m.ids = m.ids.filter(function(id){ return QBY[id]; });
     var need = m.ids.some(function(id){ return needsFig(QBY[id]); });
     /* On a cold reload the block may already be out of time. Give the shared
        answer listener and saved session a chance to mount before grading it. */
@@ -1261,7 +1263,8 @@
       if (m.submitted || STATE.mock !== m) return;
       clearInterval(mockTimer);
       m.submitted = true; m.tEnd = timeout ? m.t0 + lim * 1000 : Date.now(); m.res = {}; m.pts = pts = {};
-      var sid = mockSid(m);
+      /* quiet: an exam's section cheers no run of right answers, which would tell its score early */
+      var sid = mockSid(m), quiet = !!m.exam;
       m.ids.forEach(function(id){
         var q = QBY[id]; if (!q) return;
         if (q.type === "match") {
@@ -1269,27 +1272,28 @@
              was matched and another row's when it wasn't (an empty row, the next row's) */
           pts[id] = q.pairs.filter(function(x, k){ return matched(q, k); }).length / q.pairs.length; m.res[id] = pts[id] === 1;
           var rowsSent = q.pairs.map(function(x, k){ var v = (Array.isArray(m.picks[id]) ? m.picks[id] : [])[k]; return matched(q, k) ? k : set(v) && q.pairs[v] ? v : (k + 1) % q.pairs.length; });
-          if (has(id)) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, null, { session: sid, order: rowsSent });
+          if (has(id)) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, null, { session: sid, quiet: quiet, order: rowsSent });
           return;
         }
         if (q.type === "multi") {
           var pk = Array.isArray(m.picks[id]) ? m.picks[id] : [], hit = pk.filter(function(i){ return q.correct.indexOf(i) > -1; }).length;
           pts[id] = pk.length ? Math.max(0, (hit - (pk.length - hit)) / q.correct.length) : 0; m.res[id] = pts[id] === 1;
-          if (pk.length) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, pk, { session: sid });
+          if (pk.length) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, pk, { session: sid, quiet: quiet });
           return;
         }
         var ok = has(id) && m.picks[id] === (oc[id] ? oc[id].answer : q.answer); m.res[id] = ok; pts[id] = ok ? 1 : 0;
         /* an ordering item is one pick among orderings here; the server grades a sequence by its order, so the right
            pick sends the steps in order and any other pick sends two of them swapped */
         var seq = oc[id] && q.steps ? q.steps.map(function(x, k){ return ok ? k : k === 0 ? 1 : k === 1 ? 0 : k; }) : null;
-        if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, order: seq });
+        if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, quiet: quiet, order: seq });
       });
       var nRight = m.ids.filter(function(id){ return m.res[id]; }).length;
       var byL = mockLecsOf(m).map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
       /* an exam's section: recorded and paid like any block, its score held until the last one (widget/mock-exam.js) */
       if (!m.exam) document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
       if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
-      if (m.exam && (STATE.exams || {})[m.exam]) { STATE.exams[m.exam].done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
+      if (m.exam && (STATE.exams || {})[m.exam]) { m.held = [HX.day(0), m.ids.filter(has).length, nRight];   /* left out of "Right today" until the exam ends */
+        STATE.exams[m.exam].done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
       saveNow(); HX.paintMeters(); track("mock:submit");
       if (m.exam) { if (host.isConnected) drawQuestions(el, "mock"); } else drawMock(host, el); if (HX.view === "questions") window.scrollTo(0, 0);
     }

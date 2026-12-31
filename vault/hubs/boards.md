@@ -219,8 +219,10 @@ with so much content, show it "in a way that is more digestible, and so you can 
   case question. Checked both on the rebuilt branch on 2026-12-14. **The full-length exam is
   built** (2026-12-23): `EXAM` in `src/boards/config.js`, the candidate guide's six sections and the three components' shares,
   drawn by `widget/mock-exam.js`, with
-  Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
-  and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
+  Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. **A paper takes new cases first, then the ones met
+  longest ago** (2026-12-31, [QB-25](../../docs/boards/bank/reports/QB-25.md)). The 132 cases make two Fulls or five Minis with no patient met before; more cases would help most.
+  `node tools/boards/exam-forms.mjs` draws papers from recorded seeds and fails when one breaks a rule. `node tools/ci/boards-paths.js` runs the hub on the whole bank, with a heavily practiced
+  account and a bank that changes under it. After a change to the picker, the drill, the mock or the game's saves, run both.
 - **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. It has its own tab, `#harbor`, a card on Home, and
   `#harbor/play` opens it (since 2026-12-31; the old `#more/arcade/deep-pocket` still leads there). Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in

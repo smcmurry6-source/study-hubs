@@ -68,6 +68,9 @@ jobs:
       - name: Boards plan logic
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-plan.test.js
+      - name: Boards practice exams drawn eight in a row from recorded seeds (counts, whole cases, the three parts, nothing back too soon)
+        if: ${{ !cancelled() }}
+        run: node tools/boards/exam-forms.mjs --seeds 5 --papers 8
       - name: Boards tools (the checker's batches and verdicts, the item review sheets, the task helper, the image record, the bank's counts and its size as it grows, the topic map, the image inventory; no model is called)
         if: ${{ !cancelled() }}
         run: node tools/ci/boards-checker-test.js && node tools/ci/item-sheet-fixture.js && node --test tools/boards/task.test.mjs tools/boards/bank-report.test.mjs tools/boards/bank-size.test.mjs tools/boards/topic-map.test.mjs tools/boards/image-inventory.test.mjs tools/boards/hidden.test.mjs && node tools/ci/boards-images.test.js
@@ -192,6 +195,9 @@ jobs:
       - name: The full-length exam on the boards bank (the 500-question paper, then a short one start to results)
         if: ${{ !cancelled() && matrix.part == 'desktop' }}
         run: node tools/ci/mock-exam.js
+      - name: The boards hub on its whole bank with a heavily practiced account (study, review, a timed exam, Crown Harbor, a changed bank, the service worker)
+        if: ${{ !cancelled() && matrix.part == 'desktop' }}
+        run: node tools/ci/boards-paths.js
 
   # The one result to read: passes when the fast checks passed and both smoke halves passed (or kept an earlier green
   # result because only notes changed).

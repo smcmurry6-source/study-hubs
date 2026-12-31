@@ -5,7 +5,8 @@
    tools/hub-next/build.mjs checks it; a hub without it never fetches this file.
 
    Every question is drawn when section 1 starts, so none comes up twice: whole cases first, then standalone questions
-   that bring the paper to the published shares (mix, by each question's cc). Unseen questions go first. A section runs as
+   that bring the paper to the published shares (mix, by each question's cc). Cases and questions not met yet go first, then
+   the ones met longest ago (tools/boards/exam-forms.mjs draws papers by the hundred to check it). A section runs as
    a timed exam block (widget/hub-bank.js, startBlock) and is recorded, and paid, when it is handed in: no server session
    outlives six hours, and nothing is lost if the rest is never taken. Its score is held here until the last section, as
    on the exam. Each size keeps its own place on this device (STATE.exams[size id]), so a short one fits between two
@@ -28,30 +29,42 @@ window.SH_MOCKEXAM = function(HX){
   /* ---------- the paper ---------- */
   function paper(){
     var mix = X.mix && X.mix.length ? X.mix : [{ share: 1 }], total = sum(E.sections.map(function(s){ return s.n; }));
-    var g = function(id){ return Math.max(0, groupOf(QBY[id])); }, held = {};
+    var g = function(id){ return Math.max(0, groupOf(QBY[id])); }, held = {}, last = {};
     /* another size's sections still to come: their questions go last, so they are still new when it gets to them */
     X.sizes.forEach(function(s){ var o = now(s.id); if (o && s !== E && !over(o)) o.secs.slice(o.done.length).forEach(function(ids){ ids.forEach(function(id){ held[id] = 1; }); }); });
-    var seen = function(id){ return !!held[id] || !!HX.ansOf(id); };
+    /* the sections handed in and still on this device: met after anything else answered that day */
+    X.sizes.forEach(function(s){ var o = now(s.id); if (o) o.done.forEach(function(m){ (m.ids || []).forEach(function(id){ last[id] = 1; }); }); });
+    /* when a question was last met, as text that sorts: "" never, "0" before days were kept, then the day, "~" about to be asked */
+    var met = function(id){ var a = HX.ansOf(id); return held[id] ? "~" : a || last[id] ? (a && a.day || "0") + (last[id] ? "+" : "") : ""; };
     var got = mix.map(function(){ return 0; }), secs = E.sections.map(function(){ return []; });
     var nCase = sum(E.sections.map(function(s){ return s.kind === "cases" ? s.n : 0; }));
     var pool = HX.shuffled(HX.CORE.cases || []).filter(function(c){ return c.items.every(function(id){ return eligible(QBY[id]); }); });
+    /* a case was last met when any question of it was */
+    var age = {}; pool.forEach(function(c){ age[c.id] = c.items.map(met).sort().pop(); });
     /* which counts whole cases can still add up to, so a section comes out at exactly its number */
     function reach(cs, n){ var ok = [true]; cs.forEach(function(c){ for (var r = n; r >= c.items.length; r--) if (ok[r - c.items.length]) ok[r] = true; }); return ok; }
     E.sections.forEach(function(s, i){
       if (s.kind !== "cases") return;
-      var ok = reach(pool, s.n), left = s.n;
+      /* only as many patients as can fill the section exactly, never met or met longest ago: otherwise its last few
+         questions can take a patient from the paper before */
+      var ages = pool.map(function(c){ return age[c.id]; }).sort(), from = pool, ok = reach(pool, s.n), left = s.n;
       while (left > 0 && !ok[left]) left--;
+      ages.some(function(a, k){
+        if (a === ages[k + 1]) return false;
+        var p = pool.filter(function(c){ return age[c.id] <= a; });
+        return reach(p, left)[left] && (from = p);
+      });
       while (left > 0) {
-        var best = -1, top = -Infinity;
-        pool.forEach(function(c, k){
+        var best = -1, top = -Infinity, first = "";
+        from.forEach(function(c, k){
           var len = c.items.length; if (len > left) return;
-          /* how far behind its share each question's group is, and a nudge for a patient not met yet */
-          var v = sum(c.items.map(function(id){ var x = g(id), w = nCase * mix[x].share; return w ? (w - got[x]) / w : -1; })) / len +
-            (c.items.some(seen) ? 0 : .25);
-          if (v > top && reach(pool.filter(function(o){ return o !== c; }), left - len)[left - len]) { top = v; best = k; }
+          /* the patient met longest ago, or never; among those, how far behind its share each question's group is */
+          var m = age[c.id], v = sum(c.items.map(function(id){ var x = g(id), w = nCase * mix[x].share; return w ? (w - got[x]) / w : -1; })) / len;
+          if ((best < 0 || m < first || (m === first && v > top)) && reach(from.filter(function(o){ return o !== c; }), left - len)[left - len]) { top = v; first = m; best = k; }
         });
         if (best < 0) break;
-        var c = pool.splice(best, 1)[0];
+        var c = from[best];
+        from = from.filter(function(o){ return o !== c; }); pool = pool.filter(function(o){ return o !== c; });
         secs[i] = secs[i].concat(c.items); left -= c.items.length;
         c.items.forEach(function(id){ got[g(id)]++; });
       }
@@ -59,7 +72,7 @@ window.SH_MOCKEXAM = function(HX){
     /* the standalone questions make up each group's total; a group that runs short is topped up from the others */
     var bags = mix.map(function(){ return []; });
     HX.shuffled(HX.QS.filter(function(q){ return eligible(q) && !q.case; })).forEach(function(q){ bags[g(q.id)].push(q.id); });
-    bags = bags.map(function(b){ return b.filter(function(id){ return !seen(id); }).concat(b.filter(seen)); });
+    bags.forEach(function(b){ b.sort(function(a, c){ var x = met(a), y = met(c); return x < y ? -1 : x > y ? 1 : 0; }); });
     var need = total - nCase, take = mix.map(function(){ return 0; });
     for (var k = 0; k < need; k++) {
       var at = -1, gap = -Infinity;

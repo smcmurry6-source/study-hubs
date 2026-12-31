@@ -2167,11 +2167,11 @@
     var prevStreak = sessionCorrectStreak;
     if (isCorrect) {
       sessionCorrectStreak++;
-      if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && extraOn("sh_pref_cheers")) {
+      if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && !d.quiet && extraOn("sh_pref_cheers")) {
         fireConfetti();
         showStreakToast(shGreet(sessionCorrectStreak + " in a row") + "!", ICON_FLAME, { kind: "streak", ms: 3200 });
       }
-      if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && nukePref() !== "off") {
+      if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && !d.quiet && nukePref() !== "off") {
         nukeReady = true;
         safeRpc("record_nuke_unlock", { p_hub: HUB, p_visitor: VISITOR_ID });
         showNukeBadge();
@@ -2180,8 +2180,9 @@
     } else {
       sessionCorrectStreak = 0;
     }
-    /* the streak flame (widget/fx.js) follows this same in-page run */
-    try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
+    /* the streak flame (widget/fx.js) follows this same in-page run; quiet: an exam's section under way, whose score
+       waits for the last one (the run still counts, and shows at the next answer) */
+    if (!d.quiet) try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
   });
   /* ---------- progress sync across devices (migration_v34) ----------
      Every answer is saved per person in personal_answers (above), and "Link my devices" moves a device's rows
