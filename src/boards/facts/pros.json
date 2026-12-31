@@ -9026,7 +9026,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "A full-crown preparation should have 10 to 20 degrees of total convergence, walls at least 4 mm tall on molars and 3 mm on other teeth, and a height at least 0.4 of its width. When these are missing, add grooves or boxes, preferably on the mesial and distal (proximal) surfaces. In the laboratory, proximal grooves made a 3 mm molar preparation resist tipping better, and making the lower part of the walls more parallel helped more. Grooves cut with the same 20-degree taper as the walls did not help.",
-   "conditions": "The guideline is a 2001 review, read as an abstract. The two laboratory studies used metal crowns on over-tapered dies (20 and 22 degrees). Do not offer more parallel walls beside grooves as a wrong answer. Bonded ceramic is a different question.",
+   "conditions": "The guideline is a 2001 review, read as an abstract. The two laboratory studies used metal crowns on over-tapered dies (20 and 22 degrees). Do not offer more parallel walls beside grooves as a wrong answer. Bonded ceramic is a different question. That chewing tips a crown toward the cheek or tongue is standard teaching, not quoted here.",
    "cites": [
     {
      "src": "complete-crown-preps-2001",
@@ -9180,6 +9180,11 @@
      "src": "cfr-42-483-55",
      "loc": "(a)(3) and (b)(4)",
      "quote": "Must have a policy identifying those circumstances when the loss or damage of dentures is the facility's responsibility"
+    },
+    {
+     "src": "cfr-42-483-55",
+     "loc": "(a)(5) and (b)(3)",
+     "quote": "and the extenuating circumstances that led to the delay"
     }
    ],
    "see": [
@@ -9256,6 +9261,11 @@
      "src": "implant-registry-anz-2026",
      "loc": "Discussion",
      "quote": "the name of the device, the model of the device, the batch code, lot number or serial number of the device"
+    },
+    {
+     "src": "implant-registry-anz-2026",
+     "loc": "Discussion",
+     "quote": "in some instances, lead to damage of the implant or prosthetic components"
     }
    ],
    "see": [
@@ -9273,7 +9283,7 @@
    "id": "IMP-33",
    "status": "verified",
    "risk": "high",
-   "claim": "People who take an SSRI antidepressant have had more implant failures in cohort studies: pooled from six retrospective studies, 5.6% to 19.6% of users had a failure against 1.9% to 8.0% of nonusers, a relative risk of about 2.4. Retrospective cohorts cannot show that the drug is the cause. At least one did not control well for other risk factors, and some later cohorts found no clear link. The review advises telling patients about it during consent. Sertraline should be tapered rather than stopped suddenly, because stopping it can cause a discontinuation syndrome.",
+   "claim": "People who take an SSRI antidepressant have had more implant failures in cohort studies: pooled from six retrospective studies, 5.6% to 19.6% of users had a failure against 1.9% to 8.0% of nonusers, a relative risk of about 2.4. Retrospective cohorts cannot show that the drug is the cause. At least one did not control well for other risk factors, and a 2022 cohort found no clear link. The review advises telling patients about it during consent. Sertraline should be tapered rather than stopped suddenly, because stopping it can cause a discontinuation syndrome. In a trial of people who felt well on an antidepressant (sertraline among them), depression came back within a year in 56% of those who tapered off and 39% of those who stayed on.",
    "conditions": "No trial has tested stopping an SSRI before an implant, and no source here advises it. The prescriber decides about the drug. Adjusted estimates in the 2022 cohort were too imprecise to rule a link in or out.",
    "cites": [
     {
@@ -9305,6 +9315,11 @@
      "src": "dm-zoloft",
      "loc": "Section 5.5",
      "quote": "A gradual reduction in dosage rather than abrupt cessation is recommended whenever possible"
+    },
+    {
+     "src": "antidepressant-stop-trial-2021",
+     "loc": "Abstract",
+     "quote": "By 52 weeks, relapse occurred in 92 of 238 patients (39%) in the maintenance group and in 135 of 240 (56%) in the discontinuation group"
     }
    ],
    "see": [

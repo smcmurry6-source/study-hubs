@@ -3277,22 +3277,22 @@ const items = [
       'It would last clearly longer than an implant crown',
       'It would slow bone loss at the site better than an implant',
       'It would put less load on teeth 18 and 20 than two single crowns',
-      'It would cost little healthy tooth that crowns would have spared'
+      'It would use two teeth that will probably need crowns anyway'
     ],
     answer: 3,
-    ex: "The usual argument for an implant is that it leaves healthy neighbors uncut. With two cusps gone, teeth 18 and 20 are due for crowns either way, so the bridge takes little more from them. An implant crown is still a fair choice, and a review found similar failure rates for the two. That is why better survival, the tempting answer, isn't the reason.",
+    ex: "The usual argument for an implant is that it leaves healthy neighbors uncut. With two cusps gone, teeth 18 and 20 will probably need crowns either way, so the bridge takes little more from them. An implant crown is still a fair choice, and a review found similar failure rates for the two. That is why better survival, the tempting answer, isn't the reason.",
     why: [
       'Reviews find similar failure rates, so neither one clearly outlasts the other.',
       'It is the other way around. An implant helps to keep bone, and a bridge does nothing for the ridge under it.',
       'The two teeth would also carry the load on the missing tooth, so they carry more.',
-      'Correct. Both teeth need crowns anyway, so the main cost of a bridge mostly disappears.'
+      'Correct. Crowns would cut these teeth down anyway, so the main cost of a bridge mostly disappears.'
     ],
     cue: 'Sound neighbors favor an implant; neighbors that need crowns make a bridge fair',
     refs: ['PDX-21', 'TPR-2', 'CDN-25', 'PDX-12'], cc: 'CC29', fk: 'FK3', cog: 3, diff: 2, concept: 'bridge-when-neighbors-need-crowns', sec: 'pros-planning' },
   { ...BASE, added: '2026-12-31', id: 'b-pros-0247', phase: 'tx',
     stem: "A patient with no natural teeth has worn the same dentures for 15 years. The denture teeth are flat, and the jaw now slides forward to find a bite. Which jaw position should be recorded for new dentures, and why?",
     choices: [
-      'Centric relation, because it can be repeated without any teeth',
+      'Centric relation, because it can be found again at each visit',
       'Centric relation, because it holds the condyles as far back as they go',
       'The forward bite, because the jaw muscles have adapted to it',
       'The forward bite, because it keeps the height the patient is used to'
@@ -3308,7 +3308,7 @@ const items = [
     cue: 'No teeth to guide the bite: record centric relation, which the condyles set',
     refs: ['OCC-1', 'OCC-2', 'OCC-3'], cc: 'CC31', fk: 'FK1', cog: 2, diff: 2, concept: 'centric-relation-edentulous', sec: 'pros-occlusion' },
   { ...BASE, added: '2026-12-31', id: 'b-pros-0248', phase: 'fu',
-    stem: "Two weeks after getting new complete dentures, a patient has a lower ridge that is sore all over and jaws that are tired by evening. The borders fit, and the bite is even. Nose to chin measures 71 mm at rest and 70 mm with the teeth together. Which change is most likely to help?",
+    stem: "Two weeks after getting new complete dentures, a patient has a lower ridge that is sore all over and jaws that are tired by evening. The borders fit, and the bite is even. On repeated readings, nose to chin is 71 mm at rest and 70 mm with the teeth together. Which change is most likely to help?",
     choices: [
       'Reset the teeth so the jaw closes about 2 mm farther',
       'Reset the teeth so the jaw closes about 2 mm less',
@@ -3348,11 +3348,11 @@ const items = [
     choices: [
       'Shorten the back edge a little more',
       'Thin the back edge and keep its length',
-      'Extend it to where the soft palate starts to move',
-      'Extend it onto the part of the soft palate that moves'
+      'Extend it to where the soft palate starts to move, with a seal',
+      'Extend it onto the part of the soft palate that moves, with a seal'
     ],
     answer: 2,
-    ex: "The back edge should run through both hamular notches along the vibrating line, where the soft palate starts to move, with a seal that presses gently into the tissue. The seal holds the denture up, and close contact there also lessens gagging. Shortening is tempting in a patient who gags, but it leaves the edge on hard palate, where it can't seal.",
+    ex: "The back edge should run through both hamular notches along the vibrating line, where the soft palate starts to move, with a seal that presses gently into the tissue. That seal holds the denture up, and close contact there also lessens gagging. Shortening is tempting in a patient who gags, but it leaves the edge on hard palate, where it can't seal.",
     why: [
       'Less coverage loses more seal, so the denture drops more, and a loose edge can keep setting off the gag.',
       'A thinner edge may feel better, but it still ends on hard palate with no seal.',
@@ -3362,17 +3362,17 @@ const items = [
     cue: 'Upper denture drops and gags: check that the back edge reaches the vibrating line',
     refs: ['CDN-4', 'CDN-5'], cc: 'CC37', fk: 'FK1', cog: 2, diff: 2, concept: 'short-posterior-border', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', id: 'b-pros-0251', phase: 'prof',
-    stem: "A nursing home resident's lower denture was lost in the laundry. The dentist's next visit to the home is in 5 weeks. The family asks what federal nursing home rules require. Which answer is correct?",
+    stem: "A resident of a Medicare-certified nursing home lost a lower denture in the laundry. The dentist's next visit to the home is in 5 weeks. The family asks what federal rules require of the home. Which answer is correct?",
     choices: [
-      'A dental referral within 3 days, or a record of how the resident is eating meanwhile',
-      'A dental referral within 3 days, with the home paying for the new denture in every case',
+      'A dental referral within 3 days, with the reasons for any delay on record',
+      'A dental referral within 3 days, with the new denture always paid for by the home',
       'A dental referral within 14 days, or sooner if the resident is losing weight',
       'A soft diet right away, with the denture handled at the next scheduled dental visit'
     ],
     answer: 0,
-    ex: "The home has 3 days to refer a resident whose denture is lost or damaged. If it takes longer, it has to document why, and what it did so the resident could still eat and drink. Who pays is a separate question. The home must have a policy that says when the loss is its responsibility, and it can't charge the resident then. A lost denture is tempting to leave for the next visit, but 5 weeks is far too long.",
+    ex: "The home has 3 days to refer a resident whose denture is lost or damaged. If it takes longer, it still has to refer, and it has to document why it was late and what it did so the resident could eat and drink. Who pays is a separate question. The home must have a policy that says when the loss is its responsibility, and it can't charge the resident then. Leaving it for the next visit is tempting, but the referral itself can't wait 5 weeks.",
     why: [
-      'Correct. The clock is 3 days, and a late referral has to be explained, with how the resident was fed.',
+      'Correct. A late referral has to be explained, along with how the resident could still eat and drink.',
       'The time is right, but the home pays only when its own policy makes the loss its responsibility.',
       'The rule gives 3 days, and it doesn\'t wait for weight loss.',
       'A soft diet may help for now, but it doesn\'t replace the referral.'
@@ -3393,25 +3393,25 @@ const items = [
       'The shape is right, but the worn bite is one of the faults that needs correcting.',
       'Correct. The set feels familiar, and its faults are fixed.',
       'Practice asks the patient to learn something new, which is hard with moderate dementia.',
-      'Going back and forth between two different shapes makes it harder to get used to the new one.'
+      'The new shape is still unfamiliar, and the patient would probably go back to the old, loose set.'
     ],
     cue: 'Dementia and a familiar old denture: copy the shape, fix the fit and the bite',
     refs: ['CDN-35'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 1, concept: 'copy-denture-dementia', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', id: 'b-pros-0253', phase: 'plan',
-    stem: "Teeth 9 and 10 are missing. The gap is 12 mm wide, and the narrowest implant suited to the site is 3.5 mm. The patient wants fixed teeth and won't wear braces. Which plan is best?",
+    stem: "Teeth 9 and 10 have been missing for years. The neighbors have drifted in, so the gap is only 12 mm wide. The narrowest implant suited to the site is 3.5 mm. The patient wants fixed teeth, accepts narrow ones and won't wear braces. Which plan is best?",
     choices: [
       'Two implants, each 1.5 mm from the nearest tooth and 2 mm apart',
       'Two implants, each 1 mm from the nearest tooth and 3 mm apart',
       'One implant, with a bridge from it to natural tooth 11',
-      'One implant, with the second tooth hung from its crown'
+      'One implant, with the second tooth cantilevered from its crown'
     ],
     answer: 3,
-    ex: "Two implants need at least 1.5 mm beside each tooth and 3 mm between them. With 3.5 mm implants that adds up to 13 mm, and there are 12. One implant can carry both teeth, with the second one cantilevered. In front teeth, reviews found about the same implant survival as with two implants. Each two-implant plan is tempting because it keeps one of the limits, but it breaks the other.",
+    ex: "Two implants need at least 1.5 mm beside each tooth and 3 mm between them. With 3.5 mm implants that adds up to 13 mm, and there are 12. One implant can carry both teeth, with the second one hanging from the first. In front teeth, small studies found about the same implant survival as with two implants over about 3 years. Each two-implant plan is tempting because it keeps one of the limits, but it breaks the other.",
     why: [
       'The implants are too close to each other. They need about 3 mm to keep the bone between them.',
       'The implants are too close to the teeth. They need at least 1.5 mm.',
       'In one long-term study, bridges that join an implant to a tooth had the lowest survival.',
-      'Correct. It keeps every spacing limit, and it works well for two front teeth.'
+      'Correct. It keeps every spacing limit, and it is an accepted choice for two front teeth.'
     ],
     cue: 'Two implants side by side: 1.5 mm to each tooth, 3 mm between. If they don\'t fit, plan one',
     refs: ['IMP-6', 'IMP-31', 'PDX-17'], unnamed: { 'IMP-6': 'The 1.5 mm and 3 mm minimums are the same in every source we cite.', 'PDX-17': 'No figure is used, only that tooth-to-implant bridges did worst.' }, cc: 'CC12', fk: 'FK1', cog: 3, diff: 2, concept: 'two-missing-teeth-one-implant', sec: 'pros-implants' },
@@ -3437,15 +3437,15 @@ const items = [
     stem: "A patient with an implant crown at tooth 30 is moving abroad. The dentist is choosing what to write on a card for the patient to carry. If the crown's screw breaks, which record would help a new dentist most?",
     choices: [
       'The torque used to tighten the screw',
-      'The implant\'s length and the bone level',
+      'The bone level on the last radiograph',
       'The bone graft\'s product and lot number',
       'The implant\'s maker, model and size'
     ],
     answer: 3,
-    ex: "Screws, drivers and tightening torques differ from one implant system to another. Without the maker, model and size, a new dentist may have to guess from a radiograph, and a wrong part can damage the implant. The FDA tells patients to ask for the brand and model and keep them. The torque is the tempting choice, but it can be looked up once the system is known, and it doesn't say which screw to order.",
+    ex: "Screws, drivers and tightening torques differ from one implant system to another. Without the maker, model and size, a new dentist may have to guess from a radiograph, and a wrong part can cause damage. The FDA tells patients to ask for the brand and model and keep them. The torque is the tempting choice, but it can be looked up once the system is known, and it doesn't say which screw to order.",
     why: [
       'It can be looked up once the system is known. By itself it doesn\'t show which screw fits.',
-      'This helps to follow the bone over time. A new radiograph shows it too.',
+      'This helps to follow the bone over time. It doesn\'t show which screw fits.',
       'This matters if the graft is recalled, not when a screw has to be replaced.',
       'Correct. The new dentist needs it to find a screw and a driver that fit.'
     ],
@@ -3460,7 +3460,7 @@ const items = [
       'Advise a bridge, since the implant would probably fail'
     ],
     answer: 0,
-    ex: "The link is worth telling the patient about, but cohort studies like these can't show that the drug is the cause. People who take it may differ in other ways, such as smoking, and at least one of the studies didn't control well for that. No study shows that pausing the drug saves implants, while stopping it can cause withdrawal symptoms and a relapse. Pausing is the tempting answer because it treats the link as a cause.",
+    ex: "The link is worth telling the patient about, but cohort studies like these can't show that the drug is the cause. People who take it may differ in other ways, and a 2022 cohort found no clear link. No study shows that pausing the drug saves implants. Stopping it has known risks: in a trial of people who felt well on antidepressants, depression came back in 56% of those who stopped and 39% of those who stayed on. Pausing is the tempting answer because it treats the link as a cause.",
     why: [
       'Correct. The patient learns about a possible risk, and a treatment that works isn\'t disturbed.',
       'A link that is unproven as a cause can still matter to the patient. The authors advise raising it.',
@@ -3470,7 +3470,7 @@ const items = [
     cue: 'A link in cohort studies: tell the patient, but don\'t stop a drug that is working',
     refs: ['IMP-33'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'ssri-and-implant-failure', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', id: 'b-pros-0257', phase: 'plan',
-    stem: "A patient needs upper and lower complete dentures. With the jaw held at the planned bite, only 4 mm separates the right maxillary tuberosity from the retromolar pad. Which sequence is best?",
+    stem: "A patient needs upper and lower complete dentures. The right maxillary tuberosity is large. With the jaw held at the planned bite, it is only 4 mm from the retromolar pad. Which sequence is best?",
     choices: [
       'Final impressions, then dentures with thinner bases in that area',
       'Final impressions, then dentures that open the bite 6 mm more',
@@ -3478,7 +3478,7 @@ const items = [
       'Radiograph of the site, then tuberosity surgery, then final impressions'
     ],
     answer: 3,
-    ex: "Two denture bases need about 1 cm between the tuberosity and the pad at the planned bite, and this patient has 4 mm. The tuberosity has to be reduced. The sinus can reach down into it, so a radiograph comes first, to show how much can safely come off. Final impressions wait until the new shape has healed. Thinner bases are tempting because they avoid surgery, but 4 mm doesn't leave room for two bases.",
+    ex: "Two denture bases need about 1 cm between the tuberosity and the pad at the planned bite, and this patient has 4 mm. The tuberosity has to be reduced. The sinus can reach down into it, so a radiograph comes first, to show how much can safely come off and whether the bulk is bone. Final impressions wait until the new shape has healed. Thinner bases are tempting because they avoid surgery, but 4 mm doesn't leave room for two bases.",
     why: [
       'Two bases have to share 4 mm. Thin ones would break or still touch.',
       'The bite was set for this face. Opening it 6 mm would take away the space between the teeth at rest.',

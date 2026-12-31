@@ -15139,5 +15139,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8298726&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "1993"
+  },
+  "antidepressant-stop-trial-2021": {
+    "title": "Maintenance or Discontinuation of Antidepressants in Primary Care",
+    "org": "New England Journal of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34587384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34587384&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021-09-30"
   }
 }
