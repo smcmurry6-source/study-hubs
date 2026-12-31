@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In option A, \"call her oncologist on the way\" does not say who calls or who is on the way (the patient is traveling, the dentist is calling).", "suggestion": "Reword A: \"Send her to the emergency department now, and call her oncologist while she travels\", or shorten to \"Send her to the emergency department now, and alert her oncologist\"."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation and the why line for A say bleach can burn anyone's skin. The claim is true, but none of the printed facts states it: LX-1 covers only dry, itchy irritant dermatitis, and EN-159 covers only dry, sore skin.", "suggestion": "Add a fact on sodium hypochlorite as a caustic that causes chemical burns, and cite it for option A."},
+    {"check": "giveaway", "severity": "low", "detail": "The key (C) is slightly the longest option and the only one that names itch or more than one body area.", "suggestion": "Optional: lengthen A or D a little, for example \"It splashed on my wrist and left a raw, painful burn that took a week to heal.\""}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": []},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "giveaway", "severity": "medium", "detail": "Options B, C and D are nested, so the key can be worked out without knowing what is in triple antibiotic paste. C tells the student that the paste's third drug can be swapped for clindamycin, and D is the same paste without a third drug. If either shared drug were the problem, B, C and D would all be wrong, so only the unnamed third drug in B can be the single answer. The student needs to know only that clindamycin is not a tetracycline. The recall being tested (the third drug is minocycline) is bypassed.", "suggestion": "Replace C with an option that does not describe the paste's makeup relative to B, for example \"A paste of ciprofloxacin, metronidazole and cefaclor\" (a substitution EN-157 supports), and rewrite its why line: \"Cefaclor is a cephalosporin, and neither of the other two drugs is a tetracycline.\""},
+    {"check": "ambiguity", "severity": "low", "detail": "Option B says only \"Triple antibiotic paste\", but C is also a triple antibiotic paste, so B can be read as the whole group. The explanation has to add \"Standard\" and the why line \"usual third drug\" to make B clear.", "suggestion": "Make B \"Standard triple antibiotic paste\" (and keep D as \"Double antibiotic paste\")."},
+    {"check": "citation", "severity": "low", "detail": "The explanation says minocycline can darken the crown of a front tooth. This is true of minocycline placed in the canal, but neither printed fact supports it: EN-157 does not mention staining, and LD-1 covers discoloration from tetracyclines during tooth development, which is a different mechanism.", "suggestion": "Cite a fact on crown discoloration from intracanal minocycline, or cut the last sentence of the explanation."}
+  ]}
+]
