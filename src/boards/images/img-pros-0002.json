@@ -1,0 +1,22 @@
+{
+  "id": "img-pros-0002",
+  "file": "img-pros-0002.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower left back teeth",
+  "alt": "Periapical radiograph of the lower left back teeth. A bright metal implant with a crown stands between two teeth. Dark areas dip down beside the implant, and several of its threads are clear of bone.",
+  "shows": "Implant replacing the mandibular left first molar (tooth 19) with a cement-retained crown. Bone is lost on both sides, with about three threads out. Small white specks lie in the soft tissue on the distal side, below the crown; the article calls them retained cement and shows cement on the implant at surgery. Bone loss is on both sides, so never ask which side lost bone.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881251/",
+  "figure": "Figure 19, panel B: \"circumferential bone loss and the presence of retained cement on the distal aspect\"",
+  "title": "Peri-implantitis—Is it mainly a clinician-initiated complication of implant therapy?",
+  "author": "Chen ST, Monje A, Strauss FJ, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the radiograph of a three-part figure, which also takes off its letter; converted to WebP. Not enlarged.",
+  "credit": "Chen ST et al., CC BY 4.0",
+  "sha256": "3b34722da67d92bbe939a4b1bd0f88fa399e5475f7a74e745b6fe4fe09bae3be",
+  "width": 637,
+  "height": 531
+}

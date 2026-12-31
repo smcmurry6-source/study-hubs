@@ -1,0 +1,22 @@
+{
+  "id": "img-rad-0044",
+  "file": "img-rad-0044.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower right back teeth",
+  "alt": "Periapical radiograph of three lower right back teeth. The middle one has a bright crown and filled root canals. A blank white area with a straight slanted edge crosses the upper left of the image.",
+  "shows": "A cone cut on a lower molar periapical that the source scored as not affecting its diagnostic value. The blank wedge hides most of the crown of tooth 31. Tooth 30, crowned and root-filled, is in view with both root tips and a few millimeters of bone below them. Tooth 29 is root-filled. The bone under the root tips is a thin strip, so never ask about a lesion there.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10492766/",
+  "figure": "Fig. 2, bottom row, score 1: cone cutting that does not affect diagnostic value on a periapical",
+  "title": "Evaluating cone cut in rectangular collimation in intraoral radiography: application of ALADA and radiation stewardship",
+  "author": "Clark-Perry D, Berkhout WER, Sanderink GC, Slot DE",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Taken from the publisher's full-size copy of the same CC BY figure; cropped to one periapical without its caption or the plate scanner's printed text; converted to WebP. Not enlarged.",
+  "credit": "Clark-Perry D et al., CC BY 4.0",
+  "sha256": "76b00f7a064f1b6347f77265a830c34105977c6eb0f182b401466683df49b55e",
+  "width": 433,
+  "height": 326
+}

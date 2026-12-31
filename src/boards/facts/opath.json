@@ -9235,6 +9235,40 @@
    ]
   },
   {
+   "id": "OTU-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A marginal (rim) resection of a jaw tumor keeps the lower border of the mandible, so the jaw stays in one piece. It has been used for a well-circumscribed conventional ameloblastoma. When a benign or malignant tumor comes within about 1 cm of the lower border, a segmental resection may be preferred, because a thin rim gives a close margin and a high risk of fracture.",
+   "conditions": "From case reports: one of an ameloblastoma, one of a cemento-ossifying fibroma that cites a meta-analysis on oral cancer, and one of a calcifying epithelial odontogenic tumor. The 1 cm figure is guidance, not a rule, so don't key it. Key only a tumor that clearly reaches the lower border, or one that clearly spares it.",
+   "cites": [
+    {
+     "src": "marginal-ameloblastoma-2023",
+     "loc": "Discussion",
+     "quote": "marginal mandibulectomy with preservation of the lower border, was opted for to maintain the continuity of the mandible"
+    },
+    {
+     "src": "segmental-cof-2021",
+     "loc": "Discussion",
+     "quote": "For malignant or benign tumors that invade the medullary bone, or the lower border of the mandible by less than 1 cm, segmental mandibulectomy may be preferred."
+    },
+    {
+     "src": "segmental-ceot-2019",
+     "loc": "Case report",
+     "quote": "a marginal resection in this case would potentially result in a close inferior margin and an exceedingly high risk for pathologic fracture"
+    }
+   ],
+   "see": [
+    "OTU-3",
+    "OTU-1"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "ameloblastoma",
+   "recorded": "2026-12-31"
+  },
+  {
    "id": "FOB-1",
    "status": "verified",
    "risk": "medium",
