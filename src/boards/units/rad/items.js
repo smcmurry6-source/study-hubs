@@ -212,7 +212,7 @@ const items = [
     diff: 2,
     concept: "palatal-air",
     sec: "rad-pano",
-    checked: null },
+    checked: {"on":"2026-12-31","by":"verify","round":3} },
 
   { ...BASE,
     id: "b-rad-0111",
@@ -231,7 +231,7 @@ const items = [
     diff: 2,
     concept: "diagnostic-utility",
     sec: "rad-pano",
-    checked: null },
+    checked: {"on":"2026-12-31","by":"verify","round":3} },
 
   { ...BASE,
     id: "b-rad-0165",
@@ -250,17 +250,17 @@ const items = [
     diff: 2,
     concept: "localization",
     sec: "rad-intraoral",
-    checked: null },
+    checked: {"on":"2026-12-31","by":"verify","round":3} },
 
   { ...BASE,
     id: "b-rad-0113",
     case: "c-rad-0003",
     phase: "prev",
-    stem: "She needs one new intraoral view. The office uses a digital sensor, a round collimator, an adult exposure setting and no thyroid collar. Where state rules allow it, which change best follows the ADA’s 2024 safety recommendations?",
+    stem: "Later, she needs one new intraoral view of the upper back teeth. The office uses a digital sensor, a round collimator, an adult exposure setting and no thyroid collar. Where state rules allow it, which change best follows the ADA’s 2024 safety recommendations?",
     choices: ["Add a thyroid collar.","Change to phosphor plates.","Change to a rectangular collimator.","Change to a child exposure setting."],
     answer: 2,
     ex: "A rectangular collimator confines the beam to the area being examined, so less tissue is exposed than with a round one. A thyroid collar is the tempting answer because it was routine for years, but the ADA no longer recommends it: it can block the beam and lead to another exposure.",
-    why: ["The ADA no longer recommends collars for dental images. One can block the beam and force a repeat.","Phosphor plates are digital too, and they don’t need less exposure than a sensor. The beam would stay as wide as before.","Correct. A rectangular opening keeps the beam on the region of interest. In a full-mouth series it cuts the dose to about one fifth of the round one’s.","The setting should fit the patient’s size. Too little exposure for an adult can leave an image that has to be repeated."],
+    why: ["The ADA no longer recommends collars for dental images. One can block the beam and force a repeat.","Phosphor plates are digital too. Changing to them leaves the beam as wide as before.","Correct. A rectangular opening keeps the beam on the region of interest. In one study of full-mouth series, it cut the dose to about one fifth of the round one’s.","The setting should fit the patient’s size. Too little exposure for an adult can leave an image that has to be repeated."],
     cue: "Shape the beam, skip the collar.",
     refs: ["RXS-5","RXS-6","RXS-27","RXS-8","RXS-10","RXS-3"],
     cc: "CC10",
@@ -270,7 +270,7 @@ const items = [
     concept: "limit-beam",
     sec: "rad-selection",
     hy: "Limit the beam itself: rectangular collimation, not a shield on the patient.",
-    checked: null },
+    checked: {"on":"2026-12-31","by":"verify","round":3} },
 
   { ...BASE,
     id: "b-rad-0114",
@@ -3089,7 +3089,7 @@ const cases = [
     stim: ["img-rad-0004"],
     items: ["b-rad-0110", "b-rad-0111", "b-rad-0165", "b-rad-0113"],
     added: "2026-12-20",
-    checked: null },
+    checked: {"on":"2026-12-31","by":"verify","round":3} },
 
   {
     id: "c-rad-0004",
