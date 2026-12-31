@@ -1,0 +1,152 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "medium",
+        "detail": "Option D opens 'It shows no need for an opioid'. Read plainly, that says the monitoring report proves he does not need an opioid, which is false and contradicts the explanation (the report 'can warn of a risk, but it can't show that he needs an opioid') and D's own why line ('changes nothing else'). A report of past fills says nothing about need in either direction. A careful student can reject the keyed option for its stated reason.",
+        "suggestion": "Reword D's first clause so it is true on one reading, e.g. 'It lowers one concern but isn't a reason for an opioid: treat the pulp now, then ibuprofen 400 mg with acetaminophen', and trim to match the other options' length."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "D's why line says 'The report rules out one risk'. A clean report does not rule out risk (it misses drugs not dispensed to him by a reporting pharmacy, such as borrowed or illicit opioids), and the memory cue says only 'less risk'. The cited CDC quote supports looking for high-risk dosages or combinations, not ruling risk out.",
+        "suggestion": "Change to 'The report makes one risk less likely and changes nothing else.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box clears ulcer, kidney and liver disease and allergies but never says what medicines he takes, which matters for an NSAID (anticoagulant, lithium, other acetaminophen products).",
+        "suggestion": "Add 'takes no other medicines' to the history line."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option B ('give nothing for the pain') is a weak distractor; few students would withhold all analgesia.",
+        "suggestion": "Make it more tempting, e.g. 'It can't be trusted because he asked for a drug by name: treat the pulp now, and refer him to a pain specialist before giving any analgesic.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation and memory cue give only the 10-g mark. The cited record (RX-19) is 200 mg/kg or 10 g, whichever is LESS, in 24 hours, with lower amounts when taken over 48 hours or longer. The key is unaffected (82 kg gives 16.4 g, so 10 g applies), but the cue could falsely reassure for someone under 50 kg or someone who took too much for several days, a common toothache pattern.",
+        "suggestion": "Add to the explanation: 'For someone under 50 kg the mark is lower (200 mg/kg), and it is lower too when the extra tablets go on for more than a day.' Add 'less if under 50 kg' to the cue."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D sends him to the same place as the key, and its statement is not false in general: opioid-naive patients can have delayed respiratory depression. Its why line relies only on his being alert at 3 hours.",
+        "suggestion": "Strengthen the why line: immediate-release hydrocodone has already passed its peak effect by 3 hours and he is alert with normal breathing, so this is not the main danger; the emergency department will watch his breathing as well."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Neither the box nor the explanation deals with intent. The quotation suggests pain relief, but asking about self-harm is part of managing any overdose.",
+        "suggestion": "Add 'he took them only for the pain' to the history, or 'ask privately whether he meant to harm himself' to the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation doesn't close the obvious follow-up: skipping the herb tonight would not fix tomorrow's visit, because enzyme induction takes days to weeks to fade.",
+        "suggestion": "Add one sentence: 'Skipping tonight's dose won't help, because the enzyme stays raised for days to weeks.' (Needs a cited fact.)"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for A (higher C. difficile risk) and D (more resistance), and the preference for amoxicillin, rest on AB-5's claim text; none of the quotes printed under AB-5 says any of these.",
+        "suggestion": "Add the guideline's sentences on clindamycin and C. difficile and on azithromycin resistance to AB-5's quotes."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "B's why line says 'he can pay for it', but the box gives only the $12 price; he never says what he can afford.",
+        "suggestion": "Change to 'and at $12 it is far less likely to be left at the pharmacy; check that he can manage it.'"
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem says he 'isn't a patient of the practice', yet the dentist already has his state monitoring report. State programs generally let a prescriber look up only a current or prospective patient under their care, so a lookup made at a coworker's request may itself be improper. The item presents it as routine and never comments, modeling a privacy problem in an ethics question. OPI-5 likewise covers only reviewing 'the patient's' history.",
+        "suggestion": "Take the report out of the stem and out of B: for example, replace the stem sentence with 'He has no drug allergies and has never taken an opioid, she says', and B with 'Send in 3 days' worth, because the supply is short and the source is known'. Rewrite B's why line to match and drop OPI-5. Or keep it and say in the explanation that the report should be checked only once he is a patient."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only option that offers him care and an exam, and the stem stresses that he isn't a patient and that only a description and a photo are available, so A can be picked on tone alone.",
+        "suggestion": "Give another option an offer of care, e.g. C: 'Decline the hydrocodone, send in tramadol because it is in a lower schedule, and book him for next week.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The memory cue ('No exam, no record, no controlled drug') reads as the federal rule, but OPI-29's own conditions note says the federal text does not mention an examination or record. The explanation is more careful.",
+        "suggestion": "Say in the explanation that many states spell out the exam and record, and that these are how a dentist shows a legitimate purpose."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Option C also says CBD 'is only a supplement'. The FDA's position is that CBD products can't be sold as dietary supplements, but C's why line corrects only the 'no approved drug' part, leaving the second error standing.",
+        "suggestion": "Add to C's why line: 'and the FDA says CBD can't be sold as a dietary supplement' (add the matching quote from the same FDA page to EV-5)."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is slightly the longest reply and the only one that addresses both the approval and the store oil while advising ibuprofen.",
+        "suggestion": "Shorten A: 'The FDA approved a CBD drug for seizures, not pain, and store oil isn't that drug. Stay with the ibuprofen.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Under the ADA guideline' governs both halves of the stem, but the ADA guideline covers the drug choice; the chart correction rests on the penicillin allergy review and AB-12.",
+        "suggestion": "Split it: 'Which antibiotic fits the ADA guideline today, and what should her chart say?'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation says stomach upset alone doesn't call for an allergy test, and B's why line says clindamycin upsets the gut more. No printed quote says either; the review quote only classes gastrointestinal symptoms as nonallergic and low risk.",
+        "suggestion": "Add a quote saying that isolated intolerance needs no allergy testing before a penicillin is used, and either cite or drop 'upsets the gut more', keeping the C. difficile point."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The options are drug-plus-chart pairs, and D is where the only repeated drug (A, D) meets a repeated chart note (B, D), so a test-wise student can lean to D.",
+        "suggestion": "Optional: make it a balanced two-by-two (amoxicillin or cephalexin, each with the alert kept or changed), so no pairing stands out; B would become 'Cephalexin; change the allergy alert to \"side effect: stomach upset\"'."
+      }
+    ]
+  }
+]

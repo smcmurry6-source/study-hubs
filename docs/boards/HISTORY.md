@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pharmacology, fourth batch (QB-08-04)
+
+Thirteen new pharmacology questions, 2,015 in all, which takes pharmacology to 104 of the 149 planned: an antibiotic he couldn't afford to pick up, stomach upset charted as an allergy, HIV prevention tablets, St. John's wort before sedation, 10 g of acetaminophen in someone who feels well, and what a generic's 80% to 125% really limits.
+No key was wrong. The audit found eight that could be guessed, and all were rewritten. A fourteenth, on reporting to MedWatch, was dropped because two of its wrong choices were true as written. 5 helpers. Next in the pharm chain is QB-08-05. [Report](bank/reports/QB-08.md#qb-08-04).
+
 ### 2026-12-31 · Endodontics, fourth batch (QB-15-04)
 
 Twelve new endodontics questions, 2,002 in all: a fever after chemotherapy with a sore tooth, welts from household bleach, an antibiotic paste and a drug allergy, tooth pain on a plane, a crown that yellowed after a crash, a missed canal in a lower incisor, and two on numbers that mislead.
