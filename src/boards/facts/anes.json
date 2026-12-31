@@ -1403,7 +1403,8 @@
     }
    ],
    "units": [
-    "anes"
+    "anes",
+    "anat"
    ],
    "topic": "local-anesthetic-complications",
    "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
@@ -1452,7 +1453,8 @@
     }
    ],
    "units": [
-    "anes"
+    "anes",
+    "anat"
    ],
    "topic": "local-anesthetic-complications",
    "recorded": "2026-10-13",

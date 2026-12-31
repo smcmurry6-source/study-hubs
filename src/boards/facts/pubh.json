@@ -8204,7 +8204,8 @@
    "units": [
     "pubh",
     "peds",
-    "prof"
+    "prof",
+    "anat"
    ],
    "topic": "medicaid-epsdt",
    "recorded": "2026-12-11",
@@ -9046,6 +9047,42 @@
    ],
    "topic": "dental-quality-measures",
    "recorded": "2026-12-11"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "FIN-15",
+   "claim": "Under Medicaid's benefit for people under 21 (EPSDT), covered dental care must include medically necessary braces. A service that the state's plan or fee list leaves out must still be covered if this child needs it to correct or improve a condition. The request has to show the child's medical need; braces for looks alone do not qualify.",
+   "conditions": "The state still reviews each request. Federal statute (42 USC 1396d(r)(5)) and CMS bulletin of May 4, 2018. That looks alone do not qualify follows from the medical-need test.",
+   "cites": [
+    {
+     "src": "cms-cib-dental-2018",
+     "loc": "Coverage",
+     "quote": "medically necessary orthodontic services"
+    },
+    {
+     "src": "cms-cib-dental-2018",
+     "loc": "Coverage",
+     "quote": "even when these services fall outside of the standard scope"
+    },
+    {
+     "src": "usc-1396d",
+     "loc": "(r)(5)",
+     "quote": "whether or not such services are covered under the State plan"
+    }
+   ],
+   "see": [
+    "FIN-1"
+   ],
+   "units": [
+    "pubh",
+    "anat",
+    "ortho",
+    "peds",
+    "prof"
+   ],
+   "topic": "medicaid-orthodontics",
+   "recorded": "2026-12-31"
   }
  ]
 }
