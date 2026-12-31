@@ -24,7 +24,7 @@ Five of the outfits are the game's own kits, drawn for the site's Timmy.
 |---|---|---|
 | Gumwood | The Hygienist: bouffant cap and two scalers | Lantern-lit tooth house, moss on its crown |
 | Enamel Heights | Crystal climber: fur hood, goggles, rope and ice axe | Blue crystals under an aurora, with the mine mouth and its cart |
-| The Canals | Gondolier: straw hat, striped shirt, oar and lantern | A gondola moored by the lamp bridge |
+| The Canals | Gondolier: straw hat, striped shirt, oar and lantern | A gondola moored between two striped poles |
 | Bridgeworks | The Prosthodontist: gold crown, apron, shade guide | A cable car leaving the crown station |
 | Papilla Meadows | Firefly keeper: mushroom hat, leaf cape and glowing jar | Glowing mushrooms, one with a door, and a frog |
 | Echo Caverns | The Surgeon: green scrubs, handpiece and a film | A bone chapel arch with a rose window and sleeping bats |
