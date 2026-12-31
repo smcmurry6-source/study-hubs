@@ -3296,9 +3296,9 @@ const items = [
     answer: 2,
     ex: "Hypochlorite burns living tissue the moment it leaves the root, so severe pain comes at once and breaks through the anesthetic. Swelling, bruising and bleeding into the canal follow. The tempting answer is the throbbing pain that evening. That is how a flare-up behaves: it builds hours or days after the visit, as inflammation around the root grows. Both can leave a swollen cheek the next day, so ask when the pain began.",
     why: [
-      'A dark area shows that infection had already reached the bone. It fits a flare-up at least as well, and says nothing about the rinsing.',
+      'A dark area shows the dead pulp had already caused bone loss at the root tip. It fits a flare-up at least as well, and says nothing about the rinsing.',
       'Pain that builds over hours fits a flare-up. A hypochlorite injury hurts at once.',
-      'Correct. Sudden, severe pain through good anesthesia is the classic start of a hypochlorite injury.',
+      'Correct. Sudden, severe pain while the tooth is numb, during the rinsing, is the classic start of a hypochlorite injury.',
       'Pus shows an infection was there before the canals were rinsed, which leans toward a flare-up.'
     ],
     cue: 'Swollen the day after a root canal: pain in seconds means hypochlorite; pain that built over hours means a flare-up',
@@ -3312,14 +3312,14 @@ const items = [
       'Dry the canal and seal the tooth, because blood in it feeds bacteria'
     ],
     answer: 0,
-    ex: "Sudden pain, swelling and blood in the canal mean hypochlorite has gone past the root tip. Let the canal bleed: the flow carries some of the solution out and eases pressure in the tissue. Stopping the blood is tempting because the cheek is swelling, but plugging the canal traps the solution where it does harm. Then use cold packs on the cheek for the first day, recheck the patient daily, and refer if the swelling spreads or breathing is affected.",
+    ex: "Sudden pain, swelling and blood in the canal mean hypochlorite has gone past the root tip. Let the canal bleed: the flow carries some of the solution out and eases pressure in the tissue. Stopping the blood is tempting because the cheek is swelling, but plugging the canal traps the solution where it does harm. Then rinse gently with saline, use cold packs on the cheek for the first day, follow the patient closely, and refer if the swelling spreads or breathing is affected.",
     why: [
       'Correct. Drainage through the canal removes some of the hypochlorite and lowers the pressure in the swollen tissue.',
-      'Plugging the canal keeps the solution and the blood in the tissue. The swelling comes from the chemical injury.',
+      'Plugging the canal keeps the solution and the blood in the tissue, so the swelling and the injury get worse, not better.',
       'Calcium hydroxide is also strongly alkaline, so it does not neutralize hypochlorite, and packing it in blocks the drainage.',
       'Sealing the tooth while it still bleeds shuts in the solution and the pressure. Keeping bacteria out can wait until the bleeding slows.'
     ],
-    cue: 'Hypochlorite past the root tip: stop, let the canal bleed, cold packs, daily rechecks',
+    cue: 'Hypochlorite past the root tip: stop, let the canal bleed, rinse gently with saline, cold packs',
     refs: ['EN-188'], cc: 'CC27', fk: 'FK6', cog: 2, diff: 2, concept: 'hypochlorite-let-it-bleed', sec: 'endo-errors' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0279', phase: 'dx', fmt: 'least',
     stem: "Tooth 30 had a root canal one year ago. The dark area at its root tips has grown since then. The dentist wonders whether this is a tumor or another disease that did not start in the pulp. Which finding gives the LEAST reason to suspect that?",
@@ -3335,9 +3335,9 @@ const items = [
       'Most large lesions still come from the pulp, but a width of 2 cm or more raises the chance of another disease.',
       'Correct. A short filling gives an ordinary reason for the lesion to grow: bacteria left in the end of the canal.',
       'Lesions from the pulp tend to be round. An irregular outline was linked with other diseases.',
-      'Cancer that has spread is one of the more often reported lesions mistaken for a root tip infection.'
+      'A cancer that has spread to the jaw can look like a root tip infection. Among cancers mistaken for one, these are reported most often.'
     ],
-    cue: 'Dark area grows after a root canal: wide, not round, or a past cancer means biopsy; a short filling means leftover infection',
+    cue: 'Dark area grows after a root canal: wide, not round, or a past cancer means biopsy; a short filling points to leftover infection',
     refs: ['EN-189', 'EN-86'], cc: 'CC10', fk: 'FK6', cog: 2, diff: 2, concept: 'lesion-not-from-the-pulp', sec: 'endo-apical-dx' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0280', phase: 'dx',
     stem: "A flight attendant with a stuffy nose has aching in several upper left back teeth each time the plane descends. It fades within an hour of landing. Those teeth respond normally to cold, percussion and biting. Two have old fillings with sound margins, and the radiographs look normal. What best explains the ache?",
@@ -3384,7 +3384,7 @@ const items = [
       'Let it come down by itself, and start a root canal only if the pulp shows signs of dying'
     ],
     answer: 0,
-    ex: "A tooth with a complete root that has been driven in more than 7 mm is repositioned surgically. Its pulp almost always dies, because the blood vessels at the narrow root tip are crushed, so the root canal starts at about 2 weeks, before infection can start to eat away the root. Letting the tooth come down and watching the pulp is tempting, because that is the right plan when the root is still growing. Here the root is finished.",
+    ex: "A tooth with a complete root that has been driven in more than 7 mm is repositioned surgically. Its pulp almost always dies, because the blood vessels at the narrow root tip are crushed, so the root canal starts at about 2 weeks, before infection can start to eat away the root. Letting the tooth come down and watching the pulp is tempting, because that is the right plan when the root is still growing. Here the root is finished. (A finished root driven in less than 3 mm may be left to come down first.)",
     why: [
       'Correct. More than 7 mm with a complete root calls for surgical repositioning, and the pulp is not expected to live.',
       'The first half is right. But waiting for signs lets a pulp that almost always dies become infected, which can dissolve the root.',
@@ -3394,7 +3394,7 @@ const items = [
     cue: 'Driven-in permanent tooth: root still forming, let it come down; root complete and over 7 mm, reposition surgically and root canal at 2 weeks',
     refs: ['EN-174'], cc: 'CC17', fk: 'FK2', cog: 2, diff: 2, concept: 'intrusion-complete-root-8mm', sec: 'endo-emergency' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0283', phase: 'dx', fmt: 'least',
-    stem: "A patient has a painless gum boil on the cheek side near teeth 19 and 20. Both teeth have large fillings and sound gums. The dentist needs to know which one is feeding it. Which of these tells the dentist LEAST about that?",
+    stem: "A patient has a painless gum boil (sinus tract) on the cheek side near teeth 19 and 20. Both teeth have large fillings and sound gums. The dentist needs to know which one is feeding it. Which of these tells the dentist LEAST about that?",
     choices: [
       'Which tooth does not respond to cold',
       'Which tooth the boil opens next to',
@@ -3402,7 +3402,7 @@ const items = [
       'Which root has a dark area at its tip'
     ],
     answer: 1,
-    ex: "Pus takes the easiest path through bone and gum, so a tract often opens beside a healthy neighbor. In one study of 100 patients, the opening was right over the diseased tooth in only 20. It is tempting to blame the nearest tooth, and that is how the wrong tooth gets a root canal. Trace the tract with a gutta-percha cone, test both pulps and look at both root tips before choosing.",
+    ex: "Pus takes the easiest path through bone and gum, so a tract often opens away from the tooth that feeds it, sometimes beside a healthy one. In one study of 100 patients, the opening was right over the diseased tooth in only 20. It is tempting to blame the nearest tooth, and that is how the wrong tooth gets a root canal. Trace the tract with a gutta-percha cone, test both pulps and look at both root tips before choosing.",
     why: [
       'A tooth that feeds a gum boil has a dead pulp, so no response to cold is a strong clue.',
       'Correct. The tract can travel before it breaks through, so where it opens often misleads.',
@@ -3412,15 +3412,15 @@ const items = [
     cue: 'Gum boil: where it opens often misleads; trace it with gutta-percha and test the teeth',
     refs: ['EN-192'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1, concept: 'gum-boil-opening-misleads', sec: 'endo-apical-dx' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0284', phase: 'dx',
-    stem: "Tooth 13 got a root canal, a post and a crown six years ago. It is now sore to bite on. The root filling is dense and full length. A probe drops 9 mm at one narrow buccal spot and 3 mm elsewhere. A dark area runs from the root tip up that side of the root. CBCT shows no crack, but the post blurs the image. What is the best next step?",
+    stem: "Tooth 13 got a root canal, a post and a crown six years ago. It is now sore to bite on. The root filling is dense and full length. A probe drops 9 mm at one narrow buccal spot and 3 mm elsewhere. A dark area runs from the root tip up that side of the root. On CBCT, streaks from the post hide the root around it. What is the best next step?",
     choices: [
       'Redo the root canal, and probe the spot again in 3 months',
       'Clean the root at that spot, and probe it again in 3 months',
-      'Raise a small flap and look for a crack',
-      'Raise a small flap and seal the root tip'
+      'Raise a small flap and inspect the root surface',
+      'Raise a small flap and seal the end of the root'
     ],
     answer: 2,
-    ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT often misses a thin crack beside metal, so a clear scan does not rule it out. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That works when the pulp was dead and untreated. This canal is already well filled.",
+    ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT often misses a thin crack beside metal. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That works when the pulp was dead and untreated. This canal is already well filled.",
     why: [
       'The filling is already dense and full length, and a new one would not close a crack. Look first.',
       'One narrow, deep spot with healthy gum around it is not gum disease, so cleaning the root would only delay the answer.',
@@ -3430,7 +3430,7 @@ const items = [
     cue: 'Root-filled tooth with a post, one narrow deep pocket and a dark area up the root: suspect a vertical crack and look at the root',
     refs: ['EN-193', 'EN-46'], cc: 'CC4', fk: 'FK2', cog: 3, diff: 3, concept: 'look-for-root-crack-with-flap', sec: 'endo-cracks' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0285', phase: 'prev',
-    stem: "A school district already requires mouthguards for contact sports. Even so, several students a year have a permanent tooth knocked out at practice, and few of the teeth last. The district asks a dentist for one more step. Which would save the most teeth?",
+    stem: "A school district already requires mouthguards for contact sports. Even so, several students a year have a permanent tooth knocked out at practice, and few of the teeth last. The district asks a dentist for one more step. Which would most help these teeth survive?",
     choices: [
       'Give families a list of dentists who see injuries the same day',
       'Put a tooth-storage kit in the nurse\'s office at each school',
@@ -3438,7 +3438,7 @@ const items = [
       'Teach every coach to get the player and tooth to a dentist within the hour'
     ],
     answer: 2,
-    ex: "The cells on the root begin to die as soon as the tooth is out, so the best treatment is to put it back within minutes, where the injury happens. The coach is the one standing there, and studies find that few coaches know what to do. Getting to a dentist within the hour is the tempting answer, because an hour is a well-known limit. But that is about when a dry tooth's root cells are likely dead, so it is too late to aim for.",
+    ex: "The cells on the root begin to die as soon as the tooth is out, so the best treatment is to put it back within minutes, where the injury happens. The coach is the one standing there, and studies find that few coaches know what to do. Getting to a dentist within the hour is the tempting answer, because an hour is a well-known limit. But that is about when a dry tooth's root cells are likely dead, so it is too late to aim for. Teach coaches to hold the tooth by the crown, rinse it gently if it is dirty, and never put back a baby tooth.",
     why: [
       'A quick appointment helps, but the tooth is out of its socket for the whole trip.',
       'A storage kit is second best, for when the tooth cannot go back in. In the nurse\'s office, it is also far from the field.',
@@ -3453,7 +3453,7 @@ const items = [
       '"I\'ll start a root canal on tooth 3 now. Let\'s recheck the sinus before the surgery."',
       '"Go ahead with the surgery. I\'ll treat tooth 3 later if the sinus doesn\'t clear."',
       '"Please cancel the surgery. A root canal on tooth 3 will clear the sinus."',
-      '"Please remove tooth 3 during the surgery. A root canal can\'t help the sinus."'
+      '"Please remove tooth 3 during the surgery, so the source and the sinus are treated in one visit."'
     ],
     answer: 0,
     ex: "The dead tooth is probably feeding the sinus, so it needs treatment whatever the surgeon does. With a month to go, start the root canal and see whether the sinus improves. Some clear once the tooth is treated, but many still need surgery, so canceling now promises too much. That is the tempting mistake once the source is found. Leaving the tooth until later risks an operation that fails because the source is still there.",
@@ -3461,27 +3461,27 @@ const items = [
       'Correct. It treats the source without delay and keeps the surgery open for a sinus that does not clear.',
       'Sinus surgery alone may not cure the infection while the tooth keeps feeding it.',
       'Treating the tooth clears some sinuses, but many patients still need surgery. Recheck before canceling.',
-      'The tooth can be restored, and removing the infection from its canals treats the source too. Extraction is not needed for that.'
+      'The tooth can be restored, and a root canal treats the source too. Taking it out gives up a tooth that can be saved.'
     ],
     cue: 'One-sided sinus infection with a dead upper molar: treat the tooth, recheck the sinus, and plan with the surgeon',
     refs: ['EN-195', 'EN-51'], cc: 'CC12', fk: 'FK7', cog: 2, diff: 2, concept: 'sinusitis-coordinate-with-ent', sec: 'endo-nonodontogenic' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0287', phase: 'plan',
-    stem: "A 34-year-old who wore braces as a teenager has a small pink spot near the gum on the front of tooth 9. The tooth is comfortable and responds normally to cold. A probe drops into a hollow just above the gumline. Its floor is hard and scratchy, and it bleeds. The dentist does not treat this problem. Which referral fits best?",
+    stem: "A 34-year-old who wore braces as a teenager has a small pink spot near the gum on the front of tooth 9. The tooth is comfortable and responds normally to cold. A probe drops into a hollow just under the edge of the gum. Its floor is hard and scratchy, and it bleeds. The dentist does not treat this problem. Which referral fits best?",
     choices: [
       'To an oral surgeon, to remove the tooth before the damage spreads',
       'To a periodontist, to cover the exposed root with a gum graft',
       'To an endodontist, to remove the inflamed pulp before it dies',
-      'To an endodontist, to take a CBCT scan and plan a repair of the root'
+      'To an endodontist, for a CBCT scan and a repair of the root'
     ],
     answer: 3,
-    ex: "A pink spot with a hard, scratchy, bleeding hollow at the gumline is external cervical resorption: tissue from outside the root is eating into it. The pulp is usually healthy until late, so a small lesion that can be reached is cleaned out and filled from outside, without a root canal. A CBCT scan shows how far it goes. Removing the pulp is tempting, because a pink tooth can also mean resorption from the pulp. But then the pink would come from inside, with no hollow to probe at the gumline.",
+    ex: "A pink spot with a hard, scratchy, bleeding hollow at the edge of the gum is external cervical resorption: tissue from outside the root is eating into it. The pulp is usually healthy until late, so a small lesion that can be reached is cleaned out and filled from outside, without a root canal. A CBCT scan shows how far it goes. Removing the pulp is tempting, because a pink tooth can also mean resorption from the pulp. But then the pink comes from inside, usually with no hollow to probe near the gum.",
     why: [
       'The spot is small and the tooth is comfortable, so find out how far it goes before giving up on the tooth.',
       'The hollow is missing root, not missing gum. A graft would cover it while it kept growing.',
       'The pulp responds normally, and this damage starts outside the root. A root canal is needed only if it has reached the pulp.',
       'Correct. The scan shows the depth and spread, which decide whether the root can be repaired from outside.'
     ],
-    cue: 'Pink spot and a hard, scratchy, bleeding hollow at the gumline with a normal pulp: external cervical resorption; CBCT, then repair',
+    cue: 'Pink spot and a hard, scratchy, bleeding hollow at the edge of the gum with a normal pulp: external cervical resorption; CBCT, then repair',
     refs: ['EN-196'], cc: 'CC42', fk: 'FK6', cog: 3, diff: 3, concept: 'cervical-resorption-referral', sec: 'endo-biology' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0288', phase: 'plan', fmt: 'not',
     stem: "Tooth 8 has a dead pulp and an open root tip. A dentist plans to fill its canal with triple antibiotic paste (ciprofloxacin, metronidazole and minocycline) before revitalization. The parent worries that the crown will turn gray. Which change would NOT lower that risk?",
@@ -3492,7 +3492,7 @@ const items = [
       'Keeping the paste below the cementoenamel junction'
     ],
     answer: 1,
-    ex: "Of the three drugs, minocycline is the one that darkens the crown. Leaving out the metronidazole keeps the minocycline, so the risk stays. The other changes help in different ways: calcium hydroxide does not stain, clindamycin takes the place of the drug that does, and paste kept below the cementoenamel junction stays out of the crown. Clindamycin is the tempting pick, because swapping one antibiotic for another sounds like no change.",
+    ex: "Of the three drugs, minocycline is the one known to darken the crown. Leaving out the metronidazole keeps the minocycline, so the risk stays. The other changes help in different ways: calcium hydroxide does not stain, clindamycin takes the place of the drug that does, and paste kept below the cementoenamel junction stays out of the crown. Clindamycin is the tempting pick, because swapping one antibiotic for another sounds like no change.",
     why: [
       'Calcium hydroxide has no minocycline in it and does not darken the tooth.',
       'Correct. Metronidazole does not darken teeth, and the minocycline would still be there.',
