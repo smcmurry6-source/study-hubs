@@ -1,0 +1,27 @@
+{
+  "kind": "unit",
+  "unit": "anat",
+  "itemsFile": "src/boards/units/anat/items.js",
+  "highRisk": [
+    "b-anat-0220",
+    "b-anat-0221",
+    "b-anat-0230",
+    "b-anat-0231",
+    "b-anat-0232"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 15,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 16,
+  "prepared": "2026-12-31"
+}
