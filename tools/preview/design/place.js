@@ -8686,7 +8686,7 @@ function pack(T){
     },
     props: function(o, ok){
       var n = o.night, g = n ? ["#35665E", "#264C4A"] : ["#6F9E6C", "#4C7C5A"], kept = [];
-      return T.scatter(97, 13, function(a, b, x, y){ if (!ok(a, b, x, y) || kept.some(function(q){ return Math.abs(q[0] - a) < 26 && Math.abs(q[1] - b) < 36; })) return false; var good = !(a > 280 && b < 135) && !(a < 145 && b < 150) && a > 58 && a < 342 && b < 222 && !(a > 250 && a < 318 && b < 112) && !(a > 288 && b > 186) && !(a > 62 && a < 156 && b > 156); if (good) kept.push([a, b]); return good; }, function(a, b, i, r, x, y){
+      return T.scatter(97, 13, function(a, b, x, y){ if (!ok(a, b, x, y) || kept.some(function(q){ return Math.abs(q[0] - a) < 26 && Math.abs(q[1] - b) < 36; })) return false; var good = !(a > 280 && b < 135) && !(a < 262 && b < 150) && a > 58 && a < 342 && b < 222 && !(a > 250 && a < 318 && b < 112) && !(a > 288 && b > 186) && !(a > 62 && a < 156 && b > 156); if (good) kept.push([a, b]); return good; }, function(a, b, i, r, x, y){
         var s = ell(a, b + 1, 9, 2.6, INK, 0, .13);
         if (i % 4 === 0) s += T.pine(a, b, 26 + 10 * r(), g, false);
         else if (i % 4 === 1) s += FO("M" + f(a - 5) + " " + f(b - 11) + " q-2 5.5 0 11 q5 2.6 10 0 q2 -5.5 0 -11 z", WOOD, 1.4) + F("M" + f(a + 1.6) + " " + f(b - 11) + " h3.4 q2 5.5 0 11 q-1.6 .9 -3.4 1.2 z", WOODD) + L("M" + f(a - 5) + " " + f(b - 7.6) + " q5 2.2 10 0 M" + f(a - 5) + " " + f(b - 3.4) + " q5 2.2 10 0", 1.5, STEELD) + ell(a, b - 11, 5, 2.2, WOODL, 1.2);
