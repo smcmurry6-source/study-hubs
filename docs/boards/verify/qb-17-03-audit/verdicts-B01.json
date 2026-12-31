@@ -1,0 +1,158 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The time half is close to free: 2 minutes looks too short next to 20, so B and D fall easily and the item rests on knowing that dextrose is a sugar. CAR-19 also says no trial compared chewing times, so B is wrong only because the stem asks which plan has the best evidence.",
+        "suggestion": "Keep the wording 'best evidence behind it'. If edited, use a closer time such as 5 minutes, and say in B's why that shorter chews weren't tested in those trials."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why says a filling cuts away 'smooth, sound enamel', but the explanation says the resin soaks into 'the porous enamel'. Fluorosed enamel is hypomineralized, so 'sound' is wrong and the two parts disagree.",
+        "suggestion": "C: 'Fillings mean cutting away smooth, uncavitated enamel to treat a problem of color.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "EST-14 lists bleaching and microabrasion as first-line, enamel-keeping treatments too. The explanation and the cue mention only resin, so a student could conclude it is the only first choice.",
+        "suggestion": "Add one sentence: 'Bleaching and microabrasion also keep the enamel and are other ways to start.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "General caution picks B without knowing anything about resorption. The stem announces a gap ('No radiograph has been taken since the whitening'), which rules out both 'Wait' choices (C, D), and A undercuts itself with 'and stop there if it is clear'. B is simply the most thorough choice.",
+        "suggestion": "Say a periapical radiograph taken today is clear, then ask for the plan. Use choices that each sound responsible, such as 'No more radiographs unless symptoms start', 'Periapical radiographs at intervals' (key), 'Pulp testing at intervals' and 'Probing at each recall, with a radiograph if it deepens'. Update the whys to match."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'It usually causes no symptoms' and C's 'Most of these lesions cause no symptoms' rest on 58.1% being incidental radiographic findings in a series of any cause.",
+        "suggestion": "Say 'It often causes no symptoms' and 'Many of these lesions cause no symptoms'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Common sense answers this. The stem says the patient chews the brush 'even while she guides the hand', which rules out A, B and C one by one (all need a patient who can brush) and leaves only D, 'Do the brushing herself'. No dental knowledge is needed.",
+        "suggestion": "Make the level of help the decision. For example, the patient brushes well once the brush is in the hand and the motion is started, but stops or forgets otherwise. Key starting and guiding the hand, with 'do all of the brushing for the patient' as the tempting wrong choice. Or keep this patient and give every choice a caregiver who brushes, differing in how often and with which paste, if the facts support it."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The numbers give away the key. The gap from filling to bone is 2 mm in A, 2 mm in B, 2 mm in C and 3 mm in D, so anyone who subtracts sees the odd one out without knowing the 3 mm guide. 'Both distances are measured from the edge of the gum' also prompts the subtraction.",
+        "suggestion": "Ask for something that needs the number. For example, one tooth where the filling will end 3 mm down and bone starts 4 mm down: 'What is needed besides trimming gum?' with choices no bone removal, about 1 mm, about 2 mm (key, to reach 3 mm) and about 4 mm. If the four-tooth format stays, at least vary the gaps in the wrong choices."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests the dimensions of the tissue attached above the bone, not laser physics or a material, so FK3 fits poorly. The laser plays no part in the decision.",
+        "suggestion": "Use FK1 (structure and function), and consider dropping 'with a laser' from the stem and LAS-2 from the citations."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "A's why, 'Gauze wet with water won't feed a fire', is absolute. It holds only while the gauze stays wet, which is how LAS-3 puts it ('Keep sponges and gauze at the site wet').",
+        "suggestion": "'Gauze kept wet with water is very unlikely to burn, on the tip or at the site.' Add 'Rewet it if it starts to dry' to the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The why lines and cue say 'under 5' and 'over 5 mg/kg', but the explanation says 5 mg/kg is the dose 'at which' hospital care is advised, so the parts differ on a dose of exactly 5.",
+        "suggestion": "Cue: 'Swallowed fluoride: under 5 mg/kg, milk and watch. 5 or more, hospital.' Match D's why."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem echoes the key: it asks how to protect the team 'from the smoke', and D is 'A smoke evacuator held at the site', the only choice named for removing smoke. A is also weakened by 'in the corner'. A student can match the word without knowing how an evacuator ranks against an N95.",
+        "suggestion": "Take the echo out and strengthen A. Stem: '...Which one added step would best protect the team from what the laser puts into the air?' D: 'A suction unit with a high-efficiency filter, its nozzle held at the site' (name it a smoke evacuator in the explanation). A: 'A room air cleaner with a high-efficiency filter'."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem hands over both halves. 'Sugar-free' says decay falls, and 'Both drinks have the same acids and a pH of 3.2' says acid wear stays the same, so C is a restatement of the stem. The point worth testing, that a sugar-free drink is still acidic, is told to the student.",
+        "suggestion": "Remove the sentence about acids and pH, and ask what to expect from the sugar-free version of the same drink. Put 'It still has the same acids, with a pH near 3' in the explanation. If a cue is needed, say only that both labels list citric acid."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C's why says 'Water would solve both problems', which is overstated: water removes the drink's sugar and acid but not other causes. The explanation's 'Water would help with both' is right.",
+        "suggestion": "'Water has neither the sugar nor the acid.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK9 (behavioral science) doesn't fit. The reasoning is about acid chemistry and sugar metabolism.",
+        "suggestion": "Use FK2 (chemistry of normal and disease processes)."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B and C are mirror images ('found proof' / 'found no proof'), which hints that the key is one of the two, and caution about stopping fluoride then favors C. A student still has to reject D and A, so this isn't a full giveaway.",
+        "suggestion": "Reword C around the main recommendation: 'Keep it; the guideline advises fluoride for every patient with this dry mouth'. The missing proof about saliva can stay in the explanation."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why says the guideline 'doesn't end it after a year without decay', but the cited record draws on the abstract, which says nothing about how long to continue.",
+        "suggestion": "'It recommends fluoride for all of these patients, with no exception for those who stay free of decay' or check the full guideline."
+      }
+    ]
+  }
+]

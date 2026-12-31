@@ -1,0 +1,245 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0259",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says resin infiltration 'keeps the enamel' and works 'without any drilling' but never says the surface is first etched with 15% hydrochloric acid (EST-9), which removes a thin layer of enamel. A student could take it as fully noninvasive.",
+          "suggestion": "Say: 'an acid opens the surface, then a thin resin soaks into the porous enamel, with no drilling'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C's wording ('cut into the lines') signals that it is the needlessly destructive choice.",
+          "suggestion": "Reword C neutrally, e.g. 'Composite restorations over the lines' or 'Composite restorations of the lines'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0261",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation ('it turned up anywhere from 1 to 19 years later') and why A ('resorption has been found up to 19 years after whitening') read the study's follow-up span as the time the lesions appeared. The printed quote says only that four of 204 teeth developed resorption 'during the review period', and the claim says 'within 1 to 19 years'. Four lesions can't establish that spread, and nothing printed says one was found at year 19. Why A is the line that separates A from the key, so the error sits in the deciding step. The key itself (B) still stands on the European Society of Endodontology advice to take regular follow-up radiographs.",
+          "suggestion": "Explanation: 'In one study of 204 teeth whitened this way and followed for 1 to 19 years, about 2% developed it.' Why A: 'One clear image doesn't settle it, since resorption can start later; regular follow-up radiographs are advised.' Give a year of onset only if the study's full text reports one."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why D ('Probing can stay normal while the root is being lost') is clinically sound for early lesions, but no printed record mentions probing.",
+          "suggestion": "Tie it to the cited finding: 'Most lesions are found by chance on a radiograph, so normal probing can't stand in for one', or add a source on probing."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation ('it turned up anywhere from 1 to 19 years later') and why D ('resorption has been found up to 19 years after whitening') state the 1 to 19 years as the times at which resorption appeared. The quoted source line only says that four teeth (1.96%) 'had developed invasive cervical resorption during the review period'. As far as the record shows (and as I recall the 1994 study), 1 to 19 years is the span over which the 204 teeth were reviewed, not when the four lesions were found. No quote supports a lesion found at 19 years, and this is the only reason given for C over D. The key itself still stands on the ESE advice for regular follow-up radiographs.",
+          "suggestion": "Explanation: 'In one study, 204 teeth whitened this way were followed for 1 to 19 years, and about 2% developed it.' Why D: 'One clear image doesn't settle it. Resorption can start later, so regular follow-up radiographs are advised.' Check the study's abstract, and reword fact EST-13 ('had it within 1 to 19 years') to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation never says the problem is uncommon (about 2% in the cited group) or that the link with bleaching is debated, so a student may overestimate the risk.",
+          "suggestion": "Add 'It is uncommon (about 2% in one group)', which the rewording above already does."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Only if' appears in A and B and in neither radiograph-now option, so a test-wise student can drop both and choose between C and D.",
+          "suggestion": "Reword A and B without 'only', e.g. 'Wait, and take a periapical radiograph if pain or a pink spot appears'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0257",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem says the patient chews the brush even with a guided hand, which rules out A, B and C almost directly. Difficulty 2 looks high.",
+          "suggestion": "Set difficulty to 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0263",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Attached tissue' (explanation and why C) can be misread as attached gingiva, which the stem has already called 'plenty of firm gum'. The structure meant is the supracrestal tissue attachment (biologic width), and the item never names it.",
+          "suggestion": "Name it once: 'the supracrestal tissue attachment (biologic width)'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The options give where the decay ends, while the 3 mm rule runs from the filling's edge, which may sit slightly deeper once the decay is removed. The key has exactly 3 mm, with no slack.",
+          "suggestion": "Change 'Decay ends' to 'Filling edge will be' in the options, or add to the stem that the filling will end where the decay ends."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The gauze at the site is just 'wet' in A and D, while the tip gauze is 'water-wet' or 'alcohol-wet'. In D especially, 'wet' could be read as wet with alcohol.",
+          "suggestion": "Use 'water-wet gauze at the site' in A and D, or say in the stem that any wet site gauze is wet with water."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The cited source allows nitrous oxide with a dental laser only with the correct scavenging devices, and neither the stem nor the explanation mentions scavenging.",
+          "suggestion": "Write 'breathes scavenged nitrous oxide and oxygen' in the stem, or add a short clause on scavenging to the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0262",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited protocol for under 5 mg/kg says to give milk and observe. 'That can be done at home' is the item's own inference and is stated without a limit.",
+          "suggestion": "Add 'if Poison Control agrees, and he is taken in if symptoms develop' to the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key gives milk, but the box rules out only drug allergies. Milk allergy is a common food allergy at age 3, so the fact that makes milk safe is missing.",
+          "suggestion": "Change the history line to 'No known drug or food allergies'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'That can be done at home' is not in the cited quotes: NRT-15 says give milk and observe, without saying where. It is standard poison-center practice, and the arithmetic (40 g x 1.1 mg/g = 44 mg; 44/15 = 2.9 mg/kg) is right.",
+          "suggestion": "Say 'That can be done at home, with the Poison Control Center's advice', and add that repeated vomiting or worsening symptoms means getting medical care."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oper-0260",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Equal pH alone doesn't guarantee equal erosion: titratable acidity and calcium or phosphate content matter too (CAR-14 notes that calcium or phosphate changes the critical pH). The stem gives only the pH.",
+          "suggestion": "Add to the stem: 'Both drinks have the same acids and a pH of 3.2.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0266",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
