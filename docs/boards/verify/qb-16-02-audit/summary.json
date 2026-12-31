@@ -1,0 +1,282 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'The patient rinses it with water' singles out the denture's cleaning, and only C deals with that, so a careful reader leans to C before knowing the evidence. A and B are still tempting, so the item works.",
+          "suggestion": "Consider replacing it with a neutral habit, such as 'brushes the denture daily with soap', so that the student has to know that the acrylic holds the yeast. Then adjust the last sentence of the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0241",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says that the crown matches under the lamp and looks wrong by a window, and only D mentions light or a window ('reflect light differently; match the shade again by a window too'). A reader who has never heard of metamerism can pick D by matching words. A, B and C (dry teeth, tired eyes, metal) are also ruled out by the stem's 'a month later' and 'under the lamp' without any color knowledge.",
+          "suggestion": "Take the echo out of D and make the wrong choices compete on light. For example, ask only what explains the finding and offer color terms: 'the two have different spectral curves', 'the crown's value is too low', 'the tooth dried out before the shade was taken', 'the eyes had adapted to yellow'. Or give every choice a remedy that involves the light source."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue says 'First lower denture: about 2 to 3 months'. The 79-day average is for all 108 patients, and the explanation itself says that people who had never worn one took longer.",
+          "suggestion": "Say 'New lower denture: about 2 to 3 months to adapt, often longer for a first one'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Some people need up to 6' months reads as if everyone adapts by then. In the cited study 19 of 108 had not adapted at 6 months.",
+          "suggestion": "Say 'some people take 6 months or more, and a few never adapt'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says that the ridges under the dentures shrank, but the stem calls the dentures steady. A student may ask how a denture stays steady on a shrunken ridge.",
+          "suggestion": "Blame the worn denture teeth first, or drop the ridges."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'What should the dentist do before the patient consents?' points to the two 'Ask the patient' choices over the two 'go ahead' choices (A and D). Choosing between B and C still takes knowledge of the materials.",
+          "suggestion": "Ask 'What should the dentist do next?' instead."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Few patients would guess it' isn't supported by the cited facts.",
+          "suggestion": "Say 'patients may not know it'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Room for crowns isn't waiting to be given back' is hard to follow on a first read.",
+          "suggestion": "Say 'there is no lost space to restore, so room for crowns has to be made'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The overdenture is still planned ('will support a new overdenture'), and D says 'from today', but the explanation says that the high-fluoride toothpaste 'starts at delivery'.",
+          "suggestion": "Use one start time in both, such as 'from the day you get the denture'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'That is when high-fluoride paste is often first prescribed' has no support in the cited facts, which only recommend it for root lesions.",
+          "suggestion": "Say 'because high-fluoride toothpaste is also used to treat soft roots'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0240",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Looked new at delivery' says nothing, since a new denture looks new.",
+          "suggestion": "Say 'had a bright, smooth metal frame at delivery'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0234",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks for the right 'plan and warning', but A and C end in a reassurance ('the edges will stay even'), not a warning. Only B and D contain one, so the stem gives away the half of the item about eruption in adults. The wording 'will stay' against 'may slowly' points the same way.",
+          "suggestion": "Ask 'Which plan and advice are right?' and match the certainty, for example 'the edges should stay even' against 'the edges are likely to drift apart again'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Most of the change did happen before adulthood' is stated as fact, but the stem gives no record of when the 2 mm step formed. At the quoted 0.08 mm a year, up to about 1 mm could have formed after 18.",
+          "suggestion": "Say 'because much of the change probably happened in the teens'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK2 (physics and chemistry) doesn't fit an item about tooth eruption and an implant fused to bone.",
+          "suggestion": "Use FK1 (development, structure and function)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0244",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Given how the gum is most likely to change' tells the reader that the gum will change, which rules out D ('level with the healed gum') without any knowledge. Choosing among A, B and C still takes the direction of the change.",
+          "suggestion": "End the stem at 'What should the dentist advise?'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The gum keeps growing back toward the biting edges' is stated for every case. The cited fact's conditions say that the amount depends on where the flap was placed and that some later studies saw little change. 'Healing varies from patient to patient' doesn't say that.",
+          "suggestion": "Say 'the gum usually grows back', and add that the amount depends partly on how close to the bone it was stitched."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue says 'open the gum with cord', which could be read as cutting the gum. The explanation speaks of opening the gap between the tooth and the gum.",
+          "suggestion": "Say 'open the gap beside the tooth with cord'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

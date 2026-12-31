@@ -1,0 +1,281 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0235",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "Miconazole oral gel is not a marketed US product (the US oral form is a buccal tablet), so a US student may not recognize the regimen. The key does not depend on it.",
+          "suggestion": "Use 'a topical antifungal' or 'nystatin' in the stem and keep the miconazole trial in the explanation, or leave as is."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B says a tablet 'has more drug interactions'. Miconazole gel also interacts strongly with warfarin (the cited fact lists azoles as a class), so the contrast can falsely reassure.",
+          "suggestion": "Say 'A tablet still doesn't clean the denture, and it exposes the whole body to the drug.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C only says that show-through would also look wrong under the lamp. It misses the more useful point that metal or thin opaque makes a crown look gray or dark, not too yellow.",
+          "suggestion": "Add 'and it would look gray, not yellow'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0237",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the average was about 79 days and longer for people who had never worn one, which is this patient, yet 3 months is called a fair time to judge. A reader could take 3 months as a cutoff.",
+          "suggestion": "Add that some patients need up to 6 months, so 3 months is a check and not a deadline."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0233",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one that names a test, which hints at it.",
+          "suggestion": "Trim to 'Bonded bridge now; implant when serial cephalometric films show growth is over'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0239",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation puts the lost height down to worn dentures alone. After 14 years, bone loss under the dentures also closes the bite.",
+          "suggestion": "Say 'the denture teeth have worn and the ridges have shrunk, so the bite has closed too far'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Ask about the collagen membrane' does not say that the patient must be told its source; it could be read as asking the supplier. The explanation makes the meaning clear.",
+          "suggestion": "Reword B: 'Tell the patient that the collagen membrane may come from pigs, and ask if that is acceptable', and match the other options' length."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0238",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue states as fact that the teeth erupted and the height was kept, while the explanation and the cited condition say that a rest space only supports that judgment.",
+          "suggestion": "Change the cue to '... they probably erupted as they wore, and the height was kept'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'High-fluoride toothpaste' is never given a strength. The cited facts are about 5,000 ppm prescription paste.",
+          "suggestion": "Add '(5,000 ppm, by prescription)' once in the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says that plaque sits on 'bare dentin', but the stem does not say whether the roots have metal copings. The key holds either way, because decay starts at a coping's edge too.",
+          "suggestion": "Add 'with no metal copings' to the stem, or say 'on the exposed root' in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The strength of 'high-fluoride toothpaste' is never given; the cited facts are about 5,000 ppm paste.",
+          "suggestion": "Add '(5,000 ppm, by prescription)' once in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0240",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The lead-in asks which habit the dentist should ask the patient to stop. By the item's own cited facts (RPD-24, CDN-20) very hot water (A) and toothpaste (B) should also be stopped, so three options are true answers to the question as worded. C is unique only if the question is which habit caused this damage, which the stem never asks.",
+          "suggestion": "Change the lead-in to 'Which cleaning habit most likely caused this damage?' and leave the options and key as they are."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'0.5% bleach' is not what was tested; the test used 0.5% sodium hypochlorite, which is household bleach diluted roughly 1 to 10 or more. Read literally, 0.5% bleach is far weaker.",
+          "suggestion": "Write '0.5% sodium hypochlorite (diluted household bleach)'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key survives as the cause of the damage: only bleach (C) explains a stained, rough cobalt-chromium frame with smooth acrylic and an unchanged fit. But the lead-in asks which habit the dentist should ask the patient to stop, and the item's own cited facts say that toothpaste (B) and very hot water (D) should also be stopped. Three options answer the question as literally worded.",
+          "suggestion": "Change the lead-in to 'Which cleaning habit most likely caused this damage?' The options, key and explanation can stay."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'0.5% bleach' misstates the test solution, which was 0.5% sodium hypochlorite. Household bleach is itself several percent hypochlorite, so 0.5% bleach would be far weaker.",
+          "suggestion": "Write '0.5% sodium hypochlorite (diluted household bleach)'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0234",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0244",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "A and B both say the gum 'can still' move, one up and one down. Regrowth is the usual change and the cited review supports it, but recession at some sites between about 6 weeks and 6 months after crown lengthening is also reported and is commonly taught as a reason to wait before placing visible margins (reviewer's own knowledge, not in the cited facts). Read literally, A is therefore also true, and a well-read student can defend it. The why line for A concedes that regrowth is only 'the usual change', but the stem and options never ask for the usual change.",
+          "suggestion": "Make the question ask for the likely direction: change the lead-in to 'What should the dentist advise, based on the most likely change in the gum level?' and reword A 'Wait; the gum will most likely shrink up and bare the crown edges' and B 'Wait; the gum will most likely creep down over the crown edges'. Add to the explanation that a few sites recede instead, which is another reason to wait."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0242",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says only that a stiffer material still needs room. It does not say that stiffness would not cure the tear, which is the reason a student would pick C.",
+          "suggestion": "Add 'Thin silicone tears whichever one is used'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

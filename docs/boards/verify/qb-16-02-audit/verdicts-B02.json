@@ -1,0 +1,37 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Given how the gum is most likely to change' tells the reader that the gum will change, which rules out D ('level with the healed gum') without any knowledge. Choosing among A, B and C still takes the direction of the change.",
+    "suggestion": "End the stem at 'What should the dentist advise?'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The gum keeps growing back toward the biting edges' is stated for every case. The cited fact's conditions say that the amount depends on where the flap was placed and that some later studies saw little change. 'Healing varies from patient to patient' doesn't say that.",
+    "suggestion": "Say 'the gum usually grows back', and add that the amount depends partly on how close to the bone it was stitched."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "The cue says 'open the gum with cord', which could be read as cutting the gum. The explanation speaks of opening the gap between the tooth and the gum.",
+    "suggestion": "Say 'open the gap beside the tooth with cord'."
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "A and B both say the gum 'can still' move, one up and one down. Regrowth is the usual change and the cited review supports it, but recession at some sites between about 6 weeks and 6 months after crown lengthening is also reported and is commonly taught as a reason to wait before placing visible margins (reviewer's own knowledge, not in the cited facts). Read literally, A is therefore also true, and a well-read student can defend it. The why line for A concedes that regrowth is only 'the usual change', but the stem and options never ask for the usual change.",
+    "suggestion": "Make the question ask for the likely direction: change the lead-in to 'What should the dentist advise, based on the most likely change in the gum level?' and reword A 'Wait; the gum will most likely shrink up and bare the crown edges' and B 'Wait; the gum will most likely creep down over the crown edges'. Add to the explanation that a few sites recede instead, which is another reason to wait."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says only that a stiffer material still needs room. It does not say that stiffness would not cure the tear, which is the reason a student would pick C.",
+    "suggestion": "Add 'Thin silicone tears whichever one is used'."
+   }
+  ]
+ }
+]

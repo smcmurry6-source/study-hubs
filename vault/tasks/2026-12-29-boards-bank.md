@@ -57,7 +57,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-15-07](../../docs/boards/bank/reports/QB-15.md#qb-15-07). Thirteen more, text only.
 - [x] [QB-15-08](../../docs/boards/bank/reports/QB-15.md#qb-15-08). Ten more, text only. One was dropped. **QB-15 is done.**
 - [x] [QB-16-01](../../docs/boards/bank/reports/QB-16.md#qb-16-01). Thirteen prosthodontics questions, text only.
-- [ ] QB-16-02 (prosthodontics, 60 to go, [from here](../../docs/boards/bank/reports/QB-16.md#for-the-next-session-qb-16-02)), then the rest of QB-16 and QB-17–18. Clinical dentistry.
+- [x] [QB-16-02](../../docs/boards/bank/reports/QB-16.md#qb-16-02). Twelve more, text only. One was dropped.
+- [ ] QB-16-03 (prosthodontics, 48 to go, [from here](../../docs/boards/bank/reports/QB-16.md#for-the-next-session-qb-16-03)), then the rest of QB-16 and QB-17–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
@@ -128,7 +129,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the endo chain) did QB-16-01 in [#841](https://github.com/smcmurry6-source/study-hubs/pull/841) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-01)): thirteen prosthodontics questions, 2,195 in all. Next in that chain is QB-16-02, which Sam has to start: this was the last session the chain could launch.
 - 2026-12-31. Claude Code (the gpath chain) did QB-21-02 in [#842](https://github.com/smcmurry6-source/study-hubs/pull/842) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-02)): fifteen anatomy questions, 2,210 in all. Anatomy is done. Next is QB-21-03, physiology.
 - 2026-12-31. The pharm chain did QB-09-01 in [#843](https://github.com/smcmurry6-source/study-hubs/pull/843) ([report](../../docs/boards/bank/reports/QB-09.md#qb-09-01)): twelve anesthesia questions, one draft dropped, 2,222 in all. Next in its row is QB-09-02.
-- 2026-12-31. Claude Code (the gpath chain) did QB-21-03 in [#845](https://github.com/smcmurry6-source/study-hubs/pull/845) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-03)): sixteen physiology questions, two drafts dropped, 2,238 in all. QB-21 is done. Next is QB-22.
+- 2026-12-31. Claude Code (the endo chain) did QB-16-02 in [#844](https://github.com/smcmurry6-source/study-hubs/pull/844) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-02)): twelve prosthodontics questions, one dropped, 2,234 in all. Next in that chain is QB-16-03.
+- 2026-12-31. Claude Code (the gpath chain) did QB-21-03 in [#845](https://github.com/smcmurry6-source/study-hubs/pull/845) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-03)): sixteen physiology questions, two drafts dropped, 2,250 in all. QB-21 is done. Next is QB-22.
 
 ## Outcome
 
