@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · The last linked case: teeth that would hold a bridge (QB-23-C)
+
+Four new prosthodontics questions about one patient, 2,423 in all: which end tooth of a loose bridge has less bone on the radiograph, why one partial denture fits her better than a leaflet's 90% for bridges, a deep pocket to treat before the final impressions, and cleaning tools and visits for stiff hands.
+
+No key was wrong. The check and the audit each found three to fix, mostly questions that common sense could answer. **All eight linked cases are in.** 17 of the 25 cases we want now need their image, and 49 of 50 standalones. 8 helpers. Next in this chain is QB-24-04. [Report](bank/reports/QB-23.md#qb-23-c).
+
 ### 2026-12-31 · Operative and prevention, first batch (QB-17-01)
 
 Twelve new operative questions, 2,419 in all: a scratched neighbor tooth, where to look while curing, amalgam or composite, all-day mints with a dry mouth, morning sickness and brushing, a cracked cusp without a full crown, charcoal toothpaste, silent reflux, added sugar on a label, who can't use a milk-protein paste, a filling for a HEMA allergy, and a weaker or stronger whitening gel.
