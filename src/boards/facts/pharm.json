@@ -4317,6 +4317,475 @@
    ],
    "topic": "opioid-naloxone",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-17",
+   "status": "verified",
+   "risk": "low",
+   "claim": "High prescription cost is a common reason patients skip or never pick up a medicine, and most will not mention it unless they are asked. A plain question, whether the cost of any medicine is a burden, works well. Brand-name drugs are one common cause of a high price.",
+   "cites": [
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Introduction",
+     "quote": "most patients will not mention their cost concerns unless specifically asked"
+    },
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Introduction",
+     "quote": "such as not picking up a prescription or skipping doses to conserve quantities"
+    },
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Step one",
+     "quote": "Is the cost of any of your medications a burden for you?"
+    },
+    {
+     "src": "aafp-drug-cost-2019",
+     "loc": "Common reasons for medication-related cost burdens",
+     "quote": "Use of high-tiered or brand name drugs"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "adherence",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-2",
+   "status": "verified",
+   "risk": "low",
+   "claim": "DailyMed, from the National Library of Medicine, holds the most recent labeling drug companies have submitted to FDA. In a prescription drug's label, section 4 (Contraindications) lists when the drug must not be used, other medicines included, and section 7 (Drug Interactions) describes important interactions and gives practical steps to prevent or manage them.",
+   "conditions": "The labeling on DailyMed may not have been verified by FDA. Labels approved before June 2001 can be in an older format without these section numbers.",
+   "cites": [
+    {
+     "src": "dailymed-about",
+     "loc": "DailyMed overview",
+     "quote": "The labeling on DailyMed is the most recent submitted labeling to the FDA by companies and currently in use"
+    },
+    {
+     "src": "cfr-21-201-57",
+     "loc": "(c)(5) Contraindications",
+     "quote": "This section must describe any situations in which the drug should not be used"
+    },
+    {
+     "src": "cfr-21-201-57",
+     "loc": "(c)(8) Drug interactions",
+     "quote": "This section must contain a description of clinically significant interactions, either observed or predicted, with other prescription or over-the-counter drugs"
+    },
+    {
+     "src": "cfr-21-201-57",
+     "loc": "(c)(8) Drug interactions",
+     "quote": "specific practical instructions for preventing or managing them"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-information",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Isolated stomach symptoms, such as nausea or loose stools, after a penicillin are a side effect, not an allergy, and count as a low-risk history. Many people confuse the two. Taking amoxicillin at the start of a meal lowers the chance of stomach upset.",
+   "conditions": "Isolated means no hives, swelling, breathing trouble, faintness or severe rash. Repeated vomiting 1 to 4 hours after a dose, or lasting watery diarrhea after a course, is a different problem (enterocolitis, C. difficile).",
+   "cites": [
+    {
+     "src": "jama-penicillin-2019",
+     "loc": "Abstract",
+     "quote": "Low-risk histories include patients having isolated nonallergic symptoms, such as gastrointestinal symptoms"
+    },
+    {
+     "src": "medlineplus-drug-allergies",
+     "loc": "Causes",
+     "quote": "Many people confuse an unpleasant, but not serious, side effect of a medicine (such as nausea) with a drug allergy"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "2.1 Important administration instructions",
+     "quote": "To minimize the potential for gastrointestinal intolerance, amoxicillin should be taken at the start of a meal"
+    }
+   ],
+   "see": [
+    "AB-5",
+    "AB-8"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "penicillin-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HIV-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Emtricitabine with tenofovir disoproxil fumarate (Truvada) has two uses: with other antiretroviral drugs to treat HIV infection, or on its own as preexposure prophylaxis (PrEP) in people who do not have HIV. For PrEP the person must test negative right before starting and at least every 3 months.",
+   "cites": [
+    {
+     "src": "dm-truvada",
+     "loc": "1 Indications and usage",
+     "quote": "in combination with other antiretroviral agents for the treatment of HIV-1 infection"
+    },
+    {
+     "src": "dm-truvada",
+     "loc": "Boxed warning",
+     "quote": "TRUVADA used for HIV-1 PrEP must only be prescribed to individuals confirmed to be HIV-negative immediately prior to initiating and at least every 3 months during use"
+    },
+    {
+     "src": "hivinfo-prep",
+     "loc": "Key points",
+     "quote": "Pre-exposure prophylaxis (PrEP) is HIV medicine for people who do not have HIV"
+    }
+   ],
+   "see": [
+    "HIV-3"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "medication-history",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HERB-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "St. John's wort is taken for low mood. It is a strong inducer of CYP3A, so it can weaken many medicines, birth control pills included. Triazolam is a sensitive CYP3A substrate, so its level is expected to fall. With drugs that affect serotonin it can add to serotonin side effects, which can be serious.",
+   "conditions": "The effect varies with the preparation. The triazolam effect is worked out from the two table entries; don't give a size.",
+   "cites": [
+    {
+     "src": "fda-ddi-table",
+     "loc": "Table",
+     "quote": "St. John’s wort 18 3A strong inducer"
+    },
+    {
+     "src": "fda-ddi-table",
+     "loc": "Table",
+     "quote": "triazolam 3A sensitive substrate"
+    },
+    {
+     "src": "nccih-st-johns-wort",
+     "loc": "Safety",
+     "quote": "St. John’s wort can weaken the effects of many medicines"
+    },
+    {
+     "src": "nccih-st-johns-wort",
+     "loc": "Safety",
+     "quote": "certain antidepressants or other drugs that affect serotonin"
+    }
+   ],
+   "see": [
+    "PK-1",
+    "OPI-21"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "herbal-interactions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "MedWatch is how health professionals report a serious reaction to a drug to FDA, on Form FDA 3500. The reporter only needs to suspect the drug: certainty that it caused the reaction is not required. A reaction is serious if, for example, it was life-threatening or put the patient in the hospital. Reporting is voluntary, and FDA relies on it once a drug is on the market.",
+   "conditions": "Vaccines go to VAERS instead. The ADA Code separately asks its members to tell FDA about a suspected serious reaction (ETH-37).",
+   "cites": [
+    {
+     "src": "fda-form-3500",
+     "loc": "Section B1",
+     "quote": "it is not necessary to be certain of a cause/effect relationship between the adverse event and the use of the medical product"
+    },
+    {
+     "src": "fda-serious-event",
+     "loc": "Hospitalization",
+     "quote": "Report if admission to the hospital or prolongation of hospitalization was a result of the adverse event"
+    }
+   ],
+   "see": [
+    "ETH-37"
+   ],
+   "units": [
+    "pharm",
+    "prof"
+   ],
+   "topic": "drug-safety-reporting",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Children who take sugar-containing liquid medicines long term have a higher risk of caries. Ways to lower it: a sugar-free or tablet form where there is one, giving doses at mealtimes, avoiding a dose just before bed, brushing with toothpaste after a dose, and fluoride.",
+   "conditions": "The advice comes from abstracts of a 1997 review and a 2024 laboratory study. A medicine's timing or form changes only with its prescriber.",
+   "cites": [
+    {
+     "src": "nzdj-sugar-medicines-1997",
+     "loc": "Abstract",
+     "quote": "Children who are taking long-term sugar-containing liquid medicines have an increased risk of developing dental caries"
+    },
+    {
+     "src": "nzdj-sugar-medicines-1997",
+     "loc": "Abstract",
+     "quote": "avoiding ingestion of the medicine before bed"
+    },
+    {
+     "src": "nzdj-sugar-medicines-1997",
+     "loc": "Abstract",
+     "quote": "brushing with toothpaste or chewing sugar-free gum after taking the medicine"
+    },
+    {
+     "src": "plm-sugar-ph-2024",
+     "loc": "Conclusion",
+     "quote": "Medications with high sugar content and low pH can cause caries development"
+    }
+   ],
+   "units": [
+    "pharm",
+    "peds"
+   ],
+   "topic": "oral-effects",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-19",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Acetaminophen, US and Canadian consensus (2025): send the person to an emergency department after 200 mg/kg or 10 g, whichever is less, within 24 hours. Lower amounts count when taken for longer: 6 g a day within 48 hours, or 4 g a day for more than 48 hours. Symptoms may not appear for 12 hours or more, and treatment within 8 hours gives a very good chance of recovery. Delay can lead to fatal liver failure.",
+   "conditions": "The guideline was read from its abstract. A poison center (1-800-222-1222 in the US) can advise at any time, but do not offer it as a wrong choice.",
+   "cites": [
+    {
+     "src": "apap-triage-2025",
+     "loc": "Abstract, Results",
+     "quote": "≥200 mg/kg or 10 g (whichever is less) within 24 h"
+    },
+    {
+     "src": "apap-triage-2025",
+     "loc": "Abstract, Discussion",
+     "quote": "some patients develop fatal liver failure due to missed diagnoses and delays in treatment"
+    },
+    {
+     "src": "medlineplus-apap-overdose",
+     "loc": "Symptoms",
+     "quote": "Symptoms may not occur until 12 or more hours after the acetaminophen was swallowed"
+    },
+    {
+     "src": "medlineplus-apap-overdose",
+     "loc": "Outlook",
+     "quote": "If treatment is received within 8 hours of the overdose, there is a very good chance of recovery"
+    }
+   ],
+   "see": [
+    "RX-4",
+    "LIV-4",
+    "RX-8"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "acetaminophen-overdose",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Federal rule: a controlled-substance prescription is valid only if it is written for a legitimate medical purpose by a practitioner acting in the usual course of professional practice. Responsibility for proper prescribing rests on the prescriber.",
+   "conditions": "The rule covers every controlled schedule, so tramadol (Schedule IV) as well as hydrocodone. It does not itself say \"examination\" or \"record\"; states spell those out.",
+   "cites": [
+    {
+     "src": "cfr-21-1306-04",
+     "loc": "(a)",
+     "quote": "must be issued for a legitimate medical purpose by an individual practitioner acting in the usual course of his professional practice"
+    },
+    {
+     "src": "cfr-21-1306-04",
+     "loc": "(a)",
+     "quote": "The responsibility for the proper prescribing and dispensing of controlled substances is upon the prescribing practitioner"
+    }
+   ],
+   "see": [
+    "OPI-5",
+    "RM-17"
+   ],
+   "units": [
+    "pharm",
+    "prof"
+   ],
+   "topic": "opioid-prescribing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SU-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA: people who use cannabis regularly have more caries than nonusers, particularly on smooth surfaces that are normally easy to reach. Cannabis can dry the mouth, and THC raises appetite, which often leads to snacks that feed decay. Ask about cannabis in the history, and stress fluoride, oral hygiene and healthy snacking.",
+   "cites": [
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "Regular cannabis users are known to have significantly higher incidence of caries than nonusers"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "particularly on normally easy-to-reach smooth surfaces"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "THC, is an appetite stimulant, which often leads users to consume cariogenic snack foods"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Oral effects",
+     "quote": "It may also lead to xerostomia (dry mouth)"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Patient care",
+     "quote": "inform the patient of the importance of fluoride, good oral hygiene practices, and healthy snacking"
+    }
+   ],
+   "see": [
+    "SU-2"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-4",
+   "status": "verified",
+   "risk": "low",
+   "claim": "FDA rates a generic as therapeutically equivalent when it has the same active ingredient, strength and form as the brand and is bioequivalent, so it can be expected to work the same. The 80% to 125% limits apply to the 90% confidence interval of the ratio of generic to brand blood levels, not to how much drug a tablet holds. Across 2,070 studies the average difference in total exposure (AUC) was 3.56%.",
+   "cites": [
+    {
+     "src": "fda-orange-book-preface",
+     "loc": "1.2 Therapeutic equivalence",
+     "quote": "can be substituted with the full expectation that the substituted product can be expected to have the same clinical effect and safety profile as the prescribed product"
+    },
+    {
+     "src": "davit-generics-2009",
+     "loc": "Abstract, Results",
+     "quote": "The average difference in C(max) and AUC between generic and innovator products was 4.35% and 3.56%, respectively"
+    },
+    {
+     "src": "fda-be-statistics-2001",
+     "loc": "Average bioequivalence",
+     "quote": "the calculated confidence interval should fall within a BE limit, usually 80-125% for the ratio of the product averages"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "generic-drugs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "FDA has approved one CBD drug, Epidiolex, a prescription drug for seizures in certain rare conditions. No other CBD product is FDA-approved, and none is approved for pain. Some firms market CBD for medical uses anyway, and FDA has sent them warning letters.",
+   "cites": [
+    {
+     "src": "fda-cannabis-cbd",
+     "loc": "Question 4",
+     "quote": "There are no other FDA-approved drug products that contain CBD"
+    },
+    {
+     "src": "fda-cannabis-cbd",
+     "loc": "Question 3",
+     "quote": "FDA has approved Epidiolex, which contains a purified form of the drug substance CBD for the treatment of seizures"
+    },
+    {
+     "src": "fda-cannabis-cbd",
+     "loc": "Question 4",
+     "quote": "some firms are marketing CBD products to treat diseases or for other therapeutic uses"
+    },
+    {
+     "src": "ada-cannabis",
+     "loc": "Medicinal and OTC cannabis",
+     "quote": "research on cannabis use for treating orofacial pain is extremely limited at present"
+    }
+   ],
+   "see": [
+    "RX-1",
+    "EV-1"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "drug-approval",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PK-8",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Amoxicillin's effect follows how long its level stays above the minimum inhibitory concentration (MIC), not how high the peak goes. In a mouse study it did nothing below 20% of the dosing interval and worked best above 35 to 40%. Its half-life is about 1 hour (61.3 minutes), so a tripled dose adds only about 1.6 hours above the MIC.",
+   "conditions": "The 1.6 hours is arithmetic: log2(3) half-lives. State the peak, MIC and half-life in the stem.",
+   "cites": [
+    {
+     "src": "amox-clav-tmic-1999",
+     "loc": "Abstract",
+     "quote": "if T >MIC was below 20% there was no effect on bacterial numbers in the lungs"
+    },
+    {
+     "src": "amox-clav-tmic-1999",
+     "loc": "Abstract",
+     "quote": "greater than 35 to 40% of the dosing interval, bacteriological cure was maximal"
+    },
+    {
+     "src": "dm-amoxicillin",
+     "loc": "12.3 Metabolism and excretion",
+     "quote": "The half-life of amoxicillin is 61.3 minutes"
+    }
+   ],
+   "see": [
+    "PK-3"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "pharmacokinetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HIV-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "HIV post-exposure prophylaxis (PEP) is a short course: HIV medicines taken every day for 28 days, started within 72 hours after a possible exposure.",
+   "cites": [
+    {
+     "src": "hivinfo-pep",
+     "loc": "Key points",
+     "quote": "refers to a short course (28 days) of HIV medicines"
+    },
+    {
+     "src": "hivinfo-pep",
+     "loc": "Key points",
+     "quote": "PEP must be started within 72 hours after a possible exposure"
+    }
+   ],
+   "see": [
+    "HIV-3",
+    "HIV-4"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "medication-history",
+   "recorded": "2026-12-31"
   }
  ]
 }
