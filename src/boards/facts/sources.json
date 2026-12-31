@@ -15561,5 +15561,181 @@
     "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-42.xml?part=51c&section=51c.303",
     "kind": "xml",
     "date": "2026-10-01"
+  },
+  "fullarch-scan-gauge-2025": {
+    "title": "Passivity of complete arch implant-supported fixed dental prostheses fabricated using a scan gauge system and conventional scan bodies: An in vitro study",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40515547/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40515547&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "verification-jig-fit-2012": {
+    "title": "The influence of verification jig on framework fit for nonsegmented fixed implant-supported complete denture",
+    "org": "Clinical Implant Dentistry and Related Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22176765/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22176765&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "ssri-bruxism-sr-2018": {
+    "title": "SSRI-associated bruxism: A systematic review of published case reports",
+    "org": "Neurology: Clinical Practice",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29708207/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29708207&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "buspirone-ssri-bruxism-1999": {
+    "title": "Buspirone as an antidote to SSRI-induced bruxism in 4 cases",
+    "org": "Journal of Clinical Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10665633/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10665633&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1999"
+  },
+  "adhesive-xerostomia-2018": {
+    "title": "Denture adhesives' effect on retention of prostheses in patients with xerostomia",
+    "org": "Advances in Clinical and Experimental Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30024660/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30024660&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "saliva-denture-retention-1992": {
+    "title": "Salivary secretion and denture retention",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1538328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1538328&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1992"
+  },
+  "hyposalivation-denture-sr-2008": {
+    "title": "Hyposalivation, xerostomia and the complete denture: a systematic review",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18245681/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18245681&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "sjogren-overdenture-2023": {
+    "title": "Implant supported overdentures in Sjögren's disease patients: a multicentre prospective cohort study",
+    "org": "Clinical and Experimental Rheumatology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38019170/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38019170&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "rpd-hygienic-design-2002": {
+    "title": "Removable partial denture design: a need to focus on hygienic principles?",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12170852/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12170852&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2002"
+  },
+  "rpd-perio-review-2001": {
+    "title": "Periodontal considerations in removable partial denture treatment: a review of the literature",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11843454/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11843454&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "speech-bulb-2016": {
+    "title": "The Soft Palate Friendly Speech Bulb for Velopharyngeal Insufficiency",
+    "org": "Journal of Clinical and Diagnostic Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5072089/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5072089&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "speech-aid-neurogenic-2000": {
+    "title": "Speech-aid prostheses for neurogenic velopharyngeal incompetence",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10633028/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10633028&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2000"
+  },
+  "palatal-lift-2013": {
+    "title": "A simplified palatal lift prosthesis for neurogenic velopharyngeal incompetence",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23387878/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23387878&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "fistula-obturator-2022": {
+    "title": "Obturator Manufacturing for Oronasal Fistula after Cleft Palate Repair: A Review from Handicraft to the Application of Digital Techniques",
+    "org": "Journal of Functional Biomaterials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36412892/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36412892&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "hed-prostho-sr-2018": {
+    "title": "Prosthetic rehabilitation of patients with hypohidrotic ectodermal dysplasia: A systematic review",
+    "org": "Journal of Oral Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29679503/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29679503&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "epulis-case-2025": {
+    "title": "Multidisciplinary treatment of epulis fissuratum: A case report",
+    "org": "World Journal of Clinical Cases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12068180/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12068180&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "nice-cg31": {
+    "title": "Obsessive-compulsive disorder and body dysmorphic disorder: treatment (CG31), recommendations",
+    "org": "NICE",
+    "citation": "NICE clinical guideline CG31, 2005",
+    "url": "https://www.nice.org.uk/guidance/cg31/chapter/Recommendations",
+    "kind": "html",
+    "date": "2005"
+  },
+  "bdd-cosmetic-surgery-2006": {
+    "title": "Body dysmorphic disorder and cosmetic surgery",
+    "org": "Plastic and Reconstructive Surgery",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17102719/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17102719&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "bdd-dental-2017": {
+    "title": "Body dysmorphic disorder: Diagnosis, clinical aspects and treatment strategies",
+    "org": "Indian Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28611331/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28611331&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "cochrane-hb-ch06": {
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 6: Choosing effect measures and computing estimates of effect",
+    "org": "Cochrane",
+    "citation": "Higgins JPT, Li T, Deeks JJ (eds). Cochrane Handbook v6.5, 2024.",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06",
+    "kind": "html",
+    "date": "2024"
+  },
+  "implant-survival-clustered-2001": {
+    "title": "Kaplan-Meier analysis of dental implant survival: a strategy for estimating survival with clustered observations",
+    "org": "Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11759013/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11759013&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "di-cadcam-crowns-2020": {
+    "title": "Case report: Rehabilitation of a child with dentinogenesis imperfecta with CAD/CAM approach: Three-year follow-up",
+    "org": "Special Care in Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32713056/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32713056&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
   }
 }

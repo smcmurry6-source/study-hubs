@@ -265,7 +265,8 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-16-01](reports/QB-16.md#qb-16-01). Thirteen added. Now 85/145 standalones.
   - [x] 2026-12-31 · [QB-16-02](reports/QB-16.md#qb-16-02). Twelve added, one dropped. Now 97/145 standalones.
   - [x] 2026-12-31 · [QB-16-03](reports/QB-16.md#qb-16-03). Thirteen added, one dropped. Now 110/145 standalones.
-    QB-16-04 is next, from `b-pros-0259`, [from here](reports/QB-16.md#for-the-next-session-qb-16-04).
+  - [x] 2026-12-31 · [QB-16-04](reports/QB-16.md#qb-16-04). Twelve added. Now 122/145 standalones.
+    QB-16-05 is next, from `b-pros-0271`, [from here](reports/QB-16.md#for-the-next-session-qb-16-05).
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)

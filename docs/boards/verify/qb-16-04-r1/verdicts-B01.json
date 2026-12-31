@@ -1,0 +1,176 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation recommends adhesive for a dry mouth but not how to make it work there: most adhesives need moisture to swell and grip, so on a dry base they can fail.",
+    "suggestion": "Add a short clause to the explanation, such as 'moisten the denture before applying it'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B is a published alternative when the cast is trimmed where the fold will be removed (the CDN-37 conditions mention such a case). B's why line says that the denture's edge would be shaped around the fold, which is true only if the cast isn't trimmed. A is still the best answer, because it is the usual order.",
+    "suggestion": "Ask 'Which order is usual?' or extend B's why: 'Unless the cast is trimmed by guesswork, the denture's edge would be shaped around the fold.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation cites the worst gum reactions for tissue covered 'without relief', but option A doesn't say whether the plate is relieved.",
+    "suggestion": "Make A 'A plate that rests on the gum margins, to keep food from packing there', or drop 'without relief' reasoning from the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem's patient has had periodontitis, but the RPD-28 conditions say that little is known about teeth that already have bone loss. The explanation applies the design rules to this patient without saying so.",
+    "suggestion": "Add: 'Most of this evidence comes from patients without earlier bone loss.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "D doesn't say where its jig comes from. A jig whose parts are joined in the mouth and then tried on the model is a standard way to verify a model, and it would expose the scan error. D is then as defensible as C. D's why line ('the jig will still fit') holds only if the jig was also made from the scan.",
+    "suggestion": "Change D to 'Print a model from the scan and try a jig made from the same scan on it'. Keep C as it is."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The 16 of 16 against 2 of 14 result comes from conventional pickup impressions, not scans (IMR-14 conditions). Placed right after the sentences on scan errors, it reads as scan evidence.",
+    "suggestion": "Write 'In one study that used conventional impressions, all 16 ...'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'If it won't seat passively in the mouth, the scan is wrong' is too absolute: an error in making the jig, or an abutment or screw that isn't fully seated, can also stop it.",
+    "suggestion": "Write 'the scan is probably wrong, and the bridge shouldn't be made from it yet'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The options converge on the key: 'Keep the two teeth' appears three times, 'now' three times and 'dentures' three times, and only D has all three. A student can pick it by overlap.",
+    "suggestion": "Vary one distractor, for example make A 'Remove the two teeth, and make dentures at about age 12'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The reason given for early care (to eat, speak and join in at school) isn't in the PDX-25 quotes, which support only the timing and the type of treatment.",
+    "suggestion": "Add a supporting quote to the record, or shorten the reason to what the stem gives (eating is hard)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Broken cusps on both teeth' doesn't say that the teeth need crowns or that enough sound tooth is left to hold a bridge. Tooth 20 is a premolar, and one that has lost its cusps may be too broken down to be an abutment. The PDX-21 conditions warn about exactly this and ask for neighbors that are clearly restorable. The key depends on a fact that the student has to assume.",
+    "suggestion": "Use 'Both teeth need crowns and have plenty of sound tooth left, with normal bone support' in C, and the same wording with 'half the bone support lost' in A."
+   },
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "B's why line says 'This patient has the most to lose from a bridge', but the teeth in D have no fillings, so crowns would remove even more sound tooth there, and D's support is weak too. This contradicts D's own line ('a bridge has both drawbacks').",
+    "suggestion": "End B's why at 'Crowns would cut away sound tooth that small fillings leave in place', and delete the last sentence."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The explanation and the memory cue use 'obturator' only for a hole in the palate. A speech bulb is also widely called a pharyngeal obturator, so the cue could mislead a student who meets that name on the exam.",
+    "suggestion": "Write 'Hole in the hard palate: palatal obturator', and mention once that a speech bulb is also called a pharyngeal obturator."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'What does the evidence suggest?' and 'last about as well' rest on one study of 12 and 12 patients followed for 18 months. The limit appears only in the explanation, and 18 months doesn't show how long implants last.",
+    "suggestion": "Put the frame in the stem ('In a small study, what was found at 18 months?') and use 'Implants survive about as well' in C and D."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Then a review of all teeth in adulthood' can be read as no review until adulthood. The source asks for close monitoring of the wear, with full rehabilitation only considered in adulthood.",
+    "suggestion": "Change D to 'Cast onlays with minimal drilling now, then a full treatment plan in adulthood', and add regular checks of the wear to the explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B carries its own refutation ('standard preparation', 'to last into adulthood') beside a key that says 'minimal drilling', which points to the conservative option.",
+    "suggestion": "Shorten B to 'Full crowns now, to cover each tooth completely'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "First molars usually erupt at about 6, so 'now fully erupted' reads oddly for a 12-year-old.",
+    "suggestion": "Delete 'now fully erupted'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "The stem asks which change 'has eased this problem in published cases', and the explanation says that changing the drug has helped in case reports. A and B are both changes of drug. Their why lines say only that those drugs can cause clenching, not that a switch to them has failed or gone unreported. The OCC-29 conditions warn against treating a switch as wrong in itself.",
+    "suggestion": "Ask instead: 'Which change is most likely to ease the clenching while the patient stays on the drug that is working?' Then end the A and B why lines with 'so a switch could bring the same problem and risks losing the benefit'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Nothing says that buspirone with an SSRI carries a labeled warning for serotonin syndrome. A student could take the combination as free of risk.",
+    "suggestion": "Add to the explanation: 'The prescriber also weighs the risk of serotonin syndrome when the two are combined.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "A's why line says 'one of the three as well', but it is read before B's line, which is where 'the three' is explained.",
+    "suggestion": "Write 'Venlafaxine is also one of the three antidepressants most often linked to clenching, though it belongs to a different class.'"
+   }
+  ]
+ }
+]
