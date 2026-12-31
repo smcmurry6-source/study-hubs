@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Complex patients, first batch (QB-12-01)
 
-Fourteen new questions on medically complex patients, 2,300 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
+Fourteen new questions on medically complex patients, 2,312 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
 No key was wrong and none was dropped. The check found five to fix and the audit six, mostly questions that could be guessed, and all were rewritten. `check-items.mjs` now runs on a unit whose question sits in another unit's case. 8 helpers. Next in the pharm chain is QB-12-02. [Report](bank/reports/QB-12.md#qb-12-01).
+
+### 2026-12-31 · Prosthodontics, fourth batch (QB-16-04)
+
+Twelve new prosthodontics questions, 2,298 in all: when a bridge beats an implant, checking a full-arch implant scan, clenching after sertraline, a denture that drops after a drying drug, implants with Sjogren disease, a partial denture after periodontitis, a short soft palate after cleft repair, dentures at age 5 with ectodermal dysplasia, fast-wearing molars in dentinogenesis imperfecta, a firm fold under a denture edge, crowns remade for a flaw no one else sees, and a study that counts implants instead of patients.
+No key was wrong and none was dropped. The check found three to fix. The audit found six: five could be guessed, and one had a second answer that could be defended. All twelve passed the last read. 4 helpers. Next in this chain is QB-16-05. [Report](bank/reports/QB-16.md#qb-16-04).
 
 ### 2026-12-31 · Research (QB-22)
 
