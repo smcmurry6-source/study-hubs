@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Complex patients, first batch (QB-12-01)
 
-Fourteen new questions on medically complex patients, 2,291 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
+Fourteen new questions on medically complex patients, 2,300 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
 No key was wrong and none was dropped. The check found five to fix and the audit six, mostly questions that could be guessed, and all were rewritten. `check-items.mjs` now runs on a unit whose question sits in another unit's case. 8 helpers. Next in the pharm chain is QB-12-02. [Report](bank/reports/QB-12.md#qb-12-01).
+
+### 2026-12-31 · Research (QB-22)
+
+Nine new research questions, 2,286 in all: AND and OR in a search, a disease that changed its name in 2014, a blank smoking box, a bar chart that starts at 29, a running total that always climbs, four trials that disagree, trials that were never reported, the worst scorers who improve anyway, and the fee at a community health center.
+No key was wrong and none was dropped. The check passed all nine, and the audit found four to fix, three of them because the wording gave the answer away or two choices overlapped. 3 helpers. Next in this chain is QB-23, case D. [Report](bank/reports/QB-22.md).
 
 ### 2026-12-31 · Prosthodontics, third batch (QB-16-03)
 

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation answers the tempting 'Nothing' (D) with 'having no insurance isn't what sets the discount', but D's stated reason is his income, not his insurance. The insurance point belongs to B.",
+        "suggestion": "Say: '\"Nothing\" is tempting, but the full discount stops at the poverty guideline, and his income is above it.' Keep the insurance point for B."
+      },
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "A's reason, 'under twice the guideline', is true but incomplete: patients at or below the guideline are also under twice it, and they get the full discount.",
+        "suggestion": "Optional: 'Part of the usual fee, since his income is above the guideline but under twice it', if the length still balances."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Neither the explanation, the why lines nor the memory cue ever names publication bias, the term the exam is likely to use.",
+        "suggestion": "Add 'This is publication bias' after the first sentence of the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'The early papers use the older name' is too broad. The first reports (2003 to about 2005) mostly used varied wording, such as avascular necrosis of the jaws or osteonecrosis of the jaws associated with bisphosphonates; the bisphosphonate-related name became standard a few years later. D is still clearly the best choice, but it won't catch every early paper.",
+        "suggestion": "Say 'Many papers from before 2014 use the older name', and in D's why line 'Papers that use either name now match, though the very first reports used other wording.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "D's why line (printed values don't fix the bars) is sound reasoning, but STA-18 only covers break marks and other cues that the axis was cut, not printed values.",
+        "suggestion": "Leave the wording, which claims no study, or add a condition to STA-18 saying the printed-values point is our inference."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The arithmetic holds (a random-effects pool of these four ratios gives about 0.89, 0.44 to 1.82), but the wide pooled interval comes from the disagreement between trials. LOE-9 describes imprecision as few participants or events, which the stem never mentions, so a careful student may see one problem counted twice. D is still the only defensible option.",
+        "suggestion": "Add that the trials were small or had few dry sockets in total, keeping the intervals consistent with 'barely overlap', or say in the explanation that the interval counts as imprecise because it includes both a large benefit and a large harm."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option and the only one that gives a range; the other three are single points or one-sided. A test-wise student may pick it as the safe middle.",
+        "suggestion": "Shorten the reason, for example 'Between 45% and 82%, since very high scores tend to fall', to match the others."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A and C open with the same figures, which points to that pair, and C's cautious 'could change that gap' against A's flat 'keeps the comparison fair' hints at the key.",
+        "suggestion": "Acceptable as it is, since B and D need the arithmetic to rule out. If edited, soften A to 'leaving out the blank charts should keep the comparison fair'."
+      }
+    ]
+  }
+]

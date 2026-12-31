@@ -9,8 +9,8 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,291 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 2,300 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
@@ -248,7 +248,7 @@ blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
-**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-27): 39 new standalones (`b-pubh-0173` to `b-pubh-0211`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pubh-second-r1/`). Next free ID is `b-pubh-0212`. If it grows:
+**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-27): 39 new standalones (`b-pubh-0173` to `b-pubh-0211`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pubh-second-r1/`). [QB-22](bank/reports/QB-22.md) checked nine more research questions into it (2026-12-31), which meets its goal. Next free ID is `b-pubh-0221`. If it grows:
 - The blueprint's `plan.notes` still hold the limits (partial records, `stem_names`, the 2025-26 fluoridation and Medicare
   facts, CDC's 25% against Cochrane 2024). The lint doesn't recompute calculations: a drafter and a checker each work every
   number.

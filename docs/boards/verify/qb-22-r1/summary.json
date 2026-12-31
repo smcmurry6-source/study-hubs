@@ -1,0 +1,175 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pubh",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pubh-0220",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation's last sentence, \"He also can't be turned away because he is unable to pay,\" can be misread as giving a reason he isn't turned away.",
+          "suggestion": "Write: \"The center also can't refuse him care if he is unable to pay.\""
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The two emergency visits sit under Current Findings, but they are history.",
+          "suggestion": "Move that bullet to Background and/or Patient History and leave the deep caries on tooth 19 as the finding."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0213",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A says early papers \"still won't match\" as an absolute. The cited PubMed check was run with \"tooth extraction\" in the search, not on the medication-related phrase alone, so a stray pre-2014 match isn't ruled out. The key still holds because the stem asks for the change \"most likely\" to work.",
+          "suggestion": "Soften to \"so most of their papers still won't match.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0215",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem never names the comparator for the risk ratios. The explanation says two trials \"favor going without,\" which sits badly with \"all four were masked\" (masking implies a placebo rinse).",
+          "suggestion": "Stem: \"four randomized trials comparing a rinse with a placebo rinse to prevent dry socket\"; explanation: \"two favor the placebo.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Inconsistency has to be judged from the four point estimates alone; no trial intervals or heterogeneity statistic is given, so a careful reader could ask whether chance explains the spread. D is still clearly best, since C is ruled out by the stem and the pooled interval is wide.",
+          "suggestion": "Optional: add a phrase such as \"with little overlap between the trials' confidence intervals.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Subtract each number from the next: 12, 11, 9, 8, 7 and 5\" gives only five differences; the first 12 is January's own total.",
+          "suggestion": "Write: \"January had 12. Subtract each number from the next for the rest: 11, 9, 8, 7 and 5.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why A (\"Some of the drop to 68% would have happened\") and why D (\"they were picked on a day when their scores were unusually high\") state as certain, and for all 40 patients, what the stem and explanation call likely and true of many.",
+          "suggestion": "Why A: \"would probably have happened\"; why D: \"many were picked on a day when their scores were unusually high.\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why B's claim that plaque levels off with a patient's usual brushing isn't supported by the cited fact (BIA-14 covers only regression to the mean). It is reasonable clinically.",
+          "suggestion": "Add a supporting fact, or reword to: \"Nothing in their care or habits changed, so there is no reason to expect a rise.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pubh-0214",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C are identical except for \"can't change\" and \"could change,\" and only they say \"recorded.\" A test-wise student can narrow to the pair and prefer the hedged one. The numbers in B and D (21/160, 19/340) are still plausible errors, so the item works.",
+          "suggestion": "Optional: soften A, for example \"and the blank charts can be set aside.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
