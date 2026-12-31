@@ -47,6 +47,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31. QB-21 so far: [all 31 in anatomy](../../docs/boards/bank/reports/QB-21.md); physiology has 16 of its 18, [QB-21-03](../../docs/boards/bank/reports/QB-21.md#qb-21-03); QB-22 is next in this chain.)
 - [ ] Fact `LA-23` (anesthesia): its AAPD quote is broken up by a table in the PDF's text, so `check-quotes.mjs --fact LA-23` says missing. The claim is right. Swap in the sentence `ERP-14` quotes from the same page (found in QB-21-02; the pharm chain owns the unit, so QB-09 can do it).
+- [ ] Facts `LA-6`, `LA-14`, `LA-29` and `LA-30` (anesthesia): a full `check-quotes.mjs` run also calls quotes of theirs missing (found in QB-21-03, not looked into; the pharm chain owns the unit).
 - [x] [QB-15-01](../../docs/boards/bank/reports/QB-15.md). Twelve endodontics questions, text only.
 - [x] [QB-15-02](../../docs/boards/bank/reports/QB-15.md#qb-15-02). Twelve more, one of them needing its image.
 - [x] [QB-15-03](../../docs/boards/bank/reports/QB-15.md#qb-15-03). Eleven more, text only. One was dropped.
