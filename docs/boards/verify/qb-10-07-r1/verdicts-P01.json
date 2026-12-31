@@ -1,0 +1,128 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The condition on GIM-26 lists the non-live vaccines 'due at 4 months', but this baby is 3 months old and is getting her first set. The microbiology is the same, so the key is unaffected; the fact note and the item just do not match.",
+    "suggestion": "Reword the GIM-26 condition to 'the other vaccines given in the first months'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and the why for D say osteogenesis imperfecta makes teeth 'discolored and brittle'. The cited facts (GEN-8, GGD-31) support 'brittle' and blue sclerae but not 'discolored'. The statement is true (dentinogenesis imperfecta), only uncited.",
+    "suggestion": "Cite a dentinogenesis imperfecta fact, or say only 'brittle'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Blue whites of the eyes' (option D) reads awkwardly, and students will meet the finding as 'blue sclerae' on the exam.",
+    "suggestion": "Use 'Blue sclerae (whites of the eyes)', or put the term in the why line."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says the jaw formed this way before birth, and options A, B and C are all features of the jaw asymmetry itself, so D is the odd one out as the only finding outside the jaw. A test-wise student could pick it without knowing the shared first- and second-arch origin.",
+    "suggestion": "Optional: ask which finding best separates a condition present from birth from the effect of the fall."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "An isolated skin tag in front of the ear also occurs in otherwise healthy children. The explanation rightly says it 'points to' craniofacial microsomia, but the stem's 'best shows' and the why for D sound more certain.",
+    "suggestion": "Change 'best shows' to 'best suggests'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The reason given for rejecting C is not sound. The explanation says 'a vaccine leaves surface antibody, and he has none', and the why for C says 'His surface antibody is negative'. Anti-HBs from a vaccine often fades to a negative result over the years, so a negative anti-HBs does not rule out past vaccination. The fact that defeats C is the positive total core antibody, which a vaccine never produces (GIM-2). As written, students learn that a negative anti-HBs means never vaccinated.",
+    "suggestion": "Why C: 'A vaccine never produces core antibody, so it cannot explain his positive result. The danger that result points to is hidden virus.' In the explanation: '...but a vaccine does not produce core antibody, and that is his only positive marker.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The follow-up is softer than the cited label. GIM-22 says to consult a physician who manages hepatitis B when either marker is positive; the explanation only says to make sure the rheumatologist 'has seen it'. Preventive antiviral treatment, commonly recommended with rituximab in core-antibody-positive patients, is not mentioned.",
+    "suggestion": "Add: 'His rheumatologist should involve a hepatitis B specialist before the first dose; he may need a preventive antiviral.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for A (narrow lower spinal canal causing leg pain and weakness later in life) and D (narrow chest making breaths small and fast) are true, but nothing in GGD-32 supports them.",
+    "suggestion": "Add a cited fact on lumbar stenosis and the small chest in achondroplasia."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The why for B says an adrenal tumor 'is rare and nothing else here suggests it'. The box and the chief complaint give a week of headache, and headache is one of the classic symptoms of pheochromocytoma, so the line contradicts the box. 'Usually in attacks' is also too strong, because many of these tumors cause sustained high blood pressure.",
+    "suggestion": "Why B: 'An adrenal tumor can cause headache and high blood pressure, often in attacks, but it is rare. Early, fast-spreading scleroderma plus prednisone makes a kidney crisis far more likely.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the prednisone dose makes the crisis more likely but does not warn against stopping it. After two months at 20 mg a day, a student could wrongly conclude that the patient should stop it herself.",
+    "suggestion": "Add: 'She should not stop the prednisone on her own.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "GIM-27 claims a third of patients die 'within a year', but the printed quote says only '36% mortality', with no time frame. The item itself does not use the figure.",
+    "suggestion": "Extend the quote to include the time frame, or drop 'within a year' from the fact."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the longest option and the only one with a term in parentheses: 'Chromosome count (karyotype)'.",
+    "suggestion": "Use 'Karyotype' alone, or gloss the other options the same way."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Chromosome count' is a loose name for a karyotype. The explanation says the X can be 'missing or altered', and an altered X (such as an isochromosome) can come with a normal count of 46, so a count alone would miss it.",
+    "suggestion": "Say 'a karyotype, which shows the number and structure of the chromosomes'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why for D ties the fibrillin-1 gene to Marfan syndrome, but the printed GGD-7 claim and quotes never mention fibrillin-1.",
+    "suggestion": "Add an FBN1 quote to GGD-7."
+   }
+  ]
+ }
+]
