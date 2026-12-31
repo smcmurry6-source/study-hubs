@@ -2169,10 +2169,10 @@ const items = [
     id: "b-oms-0188", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
     stem: "The gum over tooth 32 has been sore twice this year and is calm today. The patient is 21 and healthy. Tooth 30 was lost to decay, tooth 31 is sound, and the patient hopes to keep tooth 32. A radiograph shows it standing upright, with room to come in against tooth 1. Thick gum covers half of its crown. Which plan fits best?",
     choices: [
-      "Take out tooth 32, because its gum has flared up twice",
-      "Cut back the gum, because it is what holds tooth 32 back",
-      "Take out tooth 1, because it may press on the lower gum",
-      "Leave everything alone, because the gum is calm today"
+      "Take out tooth 32",
+      "Cut back the gum over it",
+      "Take out tooth 1",
+      "Leave it all alone for now"
     ],
     answer: 1, fixed: false,
     ex: "This is pericoronitis: sore gum over a tooth that is partly through. Tooth 32 is upright, has room and has a tooth to bite against. Only thick gum is in its way, so cutting the gum back (an operculectomy) gives it a chance to come in. One molar is already gone on that side, so another working molar is worth keeping. Check it again, and take it out if it still doesn't come in or the soreness returns. Taking it out now is the most tempting choice, since a second flare-up is a common reason to remove a wisdom tooth. It would fit a tooth that is tipped or has no room.",
@@ -2186,41 +2186,41 @@ const items = [
     refs: ["TMX-19", "TMX-13", "TMX-4"], unnamed: { "TMX-4": "Cited only for a second flare-up being a common reason to remove the tooth; the key rests on TMX-19 and the patient's own reason to keep it." }, cc: "CC18", fk: "FK7", cog: 3, diff: 2, concept: "pericoronitis-operculectomy", sec: "oms-third-molars"
   },
   { // b-oms-0189
-    id: "b-oms-0189", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
-    stem: "Each tooth below has a sound crown and has to come out. Which one is the best candidate for cutting its roots apart from the start?",
+    id: "b-oms-0189", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Tooth 3 has to come out. Its crown is sound, its three roots spread wide apart, and the bone around it is dense. Elevators and steady forceps pressure haven't moved it. What should be done next?",
     choices: [
-      "Tooth 14: three roots spread wide, loose, with bone loss to the root tips",
-      "Tooth 2: three roots fused into one cone, firm in dense bone",
-      "Tooth 15: three roots fused into one cone, loose, with bone loss to the root tips",
-      "Tooth 3: three roots spread wide, firm in dense bone"
+      "Rock it toward the cheek with more forceps pressure",
+      "Turn it slowly in the forceps until the bone gives",
+      "Cut off the crown, and lift the roots out as one piece",
+      "Cut the buccal roots free, and take it out in parts"
     ],
     answer: 3, fixed: false,
-    ex: "Roots that spread apart can't leave a tight socket along one path. Heavy force on them can break a root, or push one into the sinus. Cutting the buccal roots of tooth 3 away from the rest lets each part come out its own way with less force. Tooth 14 is the most tempting wrong answer, because its roots spread just as widely. But little bone is left to hold it, so it can come out whole. Fused roots share one path out, even in dense bone.",
+    ex: "Roots that spread apart can't leave a tight socket along one path. Cutting the two buccal roots from the rest at the furcation lets each part come out its own way, with less force on the bone. More forceps pressure is the most tempting choice, because rocking toward the cheek is a normal part of taking out an upper molar. But heavy force on spread roots is likely to break them, and dense bone won't give much.",
     why: [
-      "Its roots spread as widely as those of tooth 3, but it is loose, with little bone left to hold them.",
-      "Fused roots act as one cone, so they share one path out.",
-      "It is loose, and its fused roots share one path out. Nothing here calls for cutting.",
-      "Correct. Spread roots held in dense bone need a lot of force to come out together, and that can break them."
+      "Rocking toward the cheek is normal at first. More force on spread roots in dense bone is likely to break them.",
+      "Turning suits a tooth with a single cone-shaped root. Three spread roots lock against it.",
+      "This improves access, but the roots are still joined and still spread, so they still have no single path out.",
+      "Correct. Once they are cut apart, each root can follow its own path out."
     ],
-    cue: "Spread roots plus firm, dense bone: cut them apart before you force them.",
+    cue: "Spread roots, dense bone, no movement: cut the roots apart instead of pushing harder.",
     refs: ["EXO-14", "EXO-5", "EXO-3"], cc: "CC33", fk: "FK1", cog: 3, diff: 2, concept: "section-divergent-roots", sec: "oms-exodontia"
   },
   { // b-oms-0190
     id: "b-oms-0190", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
-    stem: "Tooth 19 was taken out this morning. The patient takes no medicines and has bitten on moist gauze for 20 minutes twice, but the socket still bleeds. Back at the office, with suction, the dentist sees blood welling up from the bone deep in the socket. The gum edges are dry. What should be done next?",
+    stem: "Tooth 19 was taken out this morning. The patient is healthy, takes no medicines and has bitten on moist gauze for 20 minutes twice, but the socket still bleeds. Back at the office, with suction, the dentist sees blood welling up from the bone deep in the socket. What is the best next step?",
     choices: [
       "Pack the socket with a gelatin sponge, and stitch over it",
-      "Stitch the gum edges together, with nothing in the socket",
-      "Put fresh gauze over the socket for a third 20 minutes",
-      "Inject lidocaine with epinephrine, and send the patient home when it slows"
+      "Stitch the gum edges tightly together across the socket",
+      "Inject lidocaine with epinephrine, and wait 20 minutes",
+      "Order clotting tests, and treat the socket when they're back"
     ],
     answer: 0, fixed: false,
-    ex: "When pressure fails, find where the blood comes from. Here it is the bone deep in the socket, so the treatment has to reach it. A gelatin sponge or oxidized cellulose fills the socket and helps a clot form, and stitches hold the packing in place. Stitching the gum alone is tempting, but the gum isn't what is bleeding. Epinephrine narrows the vessels for a while, which can help while you pack. Used alone, it wears off, and the bleeding can return at home. If packing fails too, look for a bleeding disorder.",
+    ex: "When pressure fails, find where the blood comes from. Here it is the bone deep in the socket, so the treatment has to reach it. A gelatin sponge or oxidized cellulose fills the socket and helps a clot form, and stitches hold the packing in place. Stitching the gum alone is tempting, but the gum isn't what is bleeding. Epinephrine narrows the vessels for a while, which can help while you pack. Used alone, it wears off, and the bleeding can return.",
     why: [
       "Correct. The sponge works where the bone is bleeding, and the stitches hold it there.",
-      "This would suit a bleeding gum edge. Here the gum is dry, and blood would keep coming from the bone below.",
-      "Pressure from above has failed twice. The next step is to treat the source.",
-      "Epinephrine helps for a short time. The bleeding can start again at home when it wears off."
+      "This suits a bleeding gum edge. Here blood would keep coming from the bone below.",
+      "Epinephrine helps for a short time. The bleeding can start again when it wears off.",
+      "Tests make sense if packing and stitches fail, or if the history points to a bleeding disorder. Treat the socket first."
     ],
     cue: "Pressure failed twice: find the source. If it's the bone, pack the socket and stitch over it.",
     refs: ["PXB-3", "PXB-2", "PXB-1", "PXB-5"], cc: "CC18", fk: "FK6", cog: 2, diff: 2, concept: "bleeding-socket-find-source", sec: "oms-complications"
@@ -2255,7 +2255,7 @@ const items = [
       "The risk is low, and it has passed once the implant is firm"
     ],
     answer: 1, fixed: false,
-    ex: "MRONJ is medication-related osteonecrosis of the jaw. At osteoporosis doses the risk is low, so AAOMS accepts implants after a talk about that risk and about implant failure, early or late. Most cases around implants came more than 12 months after placement, often at implants placed before the drug was started. AAOMS wants regular checks over the long term for her too. The most tempting wrong answer says that the risk ends when the implant is firm, but the bone often died around implants that had fused well. AAOMS's experts did not agree on stopping these drugs before surgery. The advice to avoid implants is for people who get these drugs by vein or injection for cancer.",
+    ex: "MRONJ is medication-related osteonecrosis of the jaw. At osteoporosis doses the risk is low, and AAOMS doesn't rule implants out. It wants a talk first about that risk and about implant failure, early or late. Most cases around implants came more than 12 months after placement, often at implants placed before the drug was started. AAOMS wants regular checks over the long term for her too. The most tempting wrong answer says that the risk ends when the implant is firm, but the bone often died around implants that had fused well. AAOMS's experts did not agree on stopping these drugs before surgery. The advice to avoid implants is for people who get these drugs by vein or injection for cancer.",
     why: [
       "The risk is low at osteoporosis doses. AAOMS's experts could not agree that a break from the drug helps.",
       "Correct. The risk is low, and most cases around implants appeared after more than a year. She needs regular checks.",
@@ -2307,20 +2307,20 @@ const items = [
   },
   { // b-oms-0195
     id: "b-oms-0195", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
-    stem: "In four different patients, a 2 mm root tip breaks off while a lower molar is being taken out. In which one is it most reasonable to leave the tip where it is?",
+    stem: "In four healthy patients, a piece of root breaks off while a lower molar is being taken out. In which one is it most reasonable to leave the piece where it is?",
     choices: [
-      "It is deep, beside the nerve canal, with normal bone around it",
-      "It is deep, beside the nerve canal, with a dark area around it",
-      "It is loose, in plain view, with normal bone around it",
-      "It is loose, in plain view, with a dark area around it"
+      "2 mm long, beside the nerve canal, with normal bone around it",
+      "2 mm long, beside the nerve canal, with a dark area around it",
+      "6 mm long, beside the nerve canal, with normal bone around it",
+      "2 mm long, well clear of the nerve canal, with normal bone around it"
     ],
     answer: 0, fixed: false,
-    ex: "A root tip normally comes out, because it can hold infection. Leaving it is reasonable when it is tiny, deep and free of infection, and when digging for it could injure something nearby, such as the nerve. Tell the patient, write it in the chart and check it with radiographs later. The same tip with a dark area is the most tempting wrong answer, because the nerve is just as close. But an infected tip is likely to cause trouble, so refer that patient to an oral surgeon if you can't get it out safely.",
+    ex: "A broken piece of root normally comes out, because it can hold infection. Leaving it is reasonable when it is tiny (under about 2 to 3 mm), deep and free of infection, and when digging for it could injure something nearby, such as the nerve. Tell the patient, write it in the chart and check it later. The tiny piece with a dark area is the most tempting wrong answer, because the nerve is just as close. But it is probably infected, so refer that patient to an oral surgeon if you can't get it out safely.",
     why: [
-      "Correct. The tip is small and shows no infection, and reaching for it puts the nerve at risk.",
-      "The nerve is close, but the dark area suggests infection. This tip should come out, by a surgeon if needed.",
-      "Nothing is in the way, so taking it out is easy and carries little risk.",
-      "It is easy to reach and likely infected, so it should come out."
+      "Correct. The piece is tiny and shows no infection, and reaching for it puts the nerve at risk.",
+      "The nerve is close, but the dark area suggests infection. This piece should come out, by a surgeon if needed.",
+      "This is too big to leave. Plan its removal with care for the nerve, or refer.",
+      "It is tiny and clean, but nothing nearby is at risk, so there is little reason not to take it out."
     ],
     cue: "A root tip may stay if it is tiny, deep, clean and next to something you could hurt. Tell the patient and chart it.",
     refs: ["EXO-13"], cc: "CC50", fk: "FK9", cog: 3, diff: 2, concept: "leave-root-tip-criteria", sec: "oms-exodontia"
@@ -2330,7 +2330,7 @@ const items = [
     stem: "After a fall, a 30-year-old is awake and coughs now and then. The temporary partial denture that replaced tooth 8 was all acrylic, without clasps, and can't be found. The hospital's chest radiograph looks clear. The doctor there calls the dentist who made it. What should the dentist say?",
     choices: [
       "\"It would show on that image, so look for it in the abdomen.\"",
-      "\"It wouldn't show on that image, so repeat it in a week.\"",
+      "\"It wouldn't show on that image, so watch the cough for now.\"",
       "\"It would show on that image, so it must still be at the scene.\"",
       "\"It wouldn't show on that image, so use CT or a scope next.\""
     ],
@@ -2338,12 +2338,12 @@ const items = [
     ex: "A lost tooth usually shows on a chest radiograph, but ordinary denture acrylic lets x-rays through. So a clear image doesn't rule out this denture, and the patient is coughing. The dentist knows what it was made of, and that changes the next test: CT, or a scope passed into the airway. Moving on to the abdomen is tempting, because the denture may have been swallowed. But this image hasn't cleared the airway. If CT finds the airway clear, it can look in the abdomen too.",
     why: [
       "Acrylic doesn't show, so the chest hasn't been cleared yet.",
-      "The first half is right, but another image of the same kind won't show it either, and the patient is coughing now.",
+      "The first half is right. But the airway hasn't been cleared, and the patient is coughing, so waiting isn't safe.",
       "Acrylic doesn't show, so a clear image says nothing about where the denture is.",
       "Correct. CT or a scope can find an object that a plain radiograph misses."
     ],
     cue: "Teeth show on a radiograph. Ordinary acrylic doesn't. Tell the hospital what the lost piece was made of.",
-    refs: ["MFX-21", "EN-179"], cc: "CC42", fk: "FK2", cog: 3, diff: 2, concept: "lost-acrylic-denture-imaging", sec: "oms-trauma"
+    refs: ["MFX-21", "EN-179"], cc: "CC42", fk: "FK2", fk2: ["FK3"], cog: 3, diff: 2, concept: "lost-acrylic-denture-imaging", sec: "oms-trauma"
   },
   { // b-oms-0197
     id: "b-oms-0197", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
@@ -2367,20 +2367,20 @@ const items = [
   },
   { // b-oms-0198
     id: "b-oms-0198", lec: "oms", type: "mcq", phase: "eval", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
-    stem: "A dentist goes through the charts of four patients who had a biopsy. All four lumps looked harmless, and the lab usually reports within a week. Which chart needs action first?",
+    stem: "A dentist goes through the charts of four patients who had a biopsy. Which chart needs action first?",
     choices: [
-      "Sent 4 weeks ago: no report yet, and the patient hasn't called",
-      "Sent 3 days ago: no report yet, and the patient calls every day",
-      "Sent 3 weeks ago: fibroma, and the patient hasn't been told",
-      "Sent 4 weeks ago: fibroma, and the patient is still a bit sore"
+      "Lump that looked harmless, sent 4 weeks ago: no report yet, patient hasn't asked",
+      "Sore that looked like cancer, sent yesterday: no report yet, patient very worried",
+      "Lump that looked harmless, sent 4 weeks ago: fibroma, patient not told yet",
+      "Sore that looked like cancer, sent 4 weeks ago: cancer, patient now with the surgeon"
     ],
     answer: 0, fixed: false,
-    ex: "A report that is three weeks late is a warning. The specimen or the report may be lost, and no one knows what the lump is. Call the lab today, and tell the patient that the result isn't back. A lump that looked harmless can still turn out to be something else. The untold fibroma is the most tempting wrong answer, and that patient should hear today too. But the diagnosis is known, and it's harmless. A patient who hasn't called may think that no news is good news.",
+    ex: "Four weeks without a report is a warning. The specimen or the report may be lost, no one knows what the lump is, and a patient who hasn't asked may think that no news is good news. Call the lab today, and tell the patient that the result isn't back. A lump that looked harmless can still turn out to be something else. The sore that looked like cancer is the most tempting wrong answer, because it is the most worrying. But it went out yesterday, and its report isn't late. The patient with the fibroma should also hear today, after the call to the lab.",
     why: [
-      "Correct. The result is weeks overdue, so the diagnosis is still unknown. Call the lab.",
-      "Three days is within the lab's usual time. Call the patient to explain, but nothing is late.",
-      "This patient should be told soon, but the diagnosis is known, and it's harmless.",
-      "The diagnosis is known. A little soreness needs a look, but it can wait."
+      "Correct. The result is long overdue, so the diagnosis is still unknown. Call the lab.",
+      "It is the most worrying sore, but it went out yesterday. Call the patient back, and watch for the report.",
+      "This patient should be told today too. But the diagnosis is known, and it's harmless.",
+      "The cancer is known, and the patient is already with the surgeon."
     ],
     cue: "No report isn't a normal report. When one is late, call the lab.",
     refs: ["BX-12", "OBR-9"], cc: "CC46", fk: "FK10", cog: 2, diff: 2, concept: "overdue-biopsy-report", sec: "oms-biopsy"

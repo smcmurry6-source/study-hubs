@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by common sense and arithmetic. The stem says that the lab 'usually reports within a week', so D ('Sent 4 weeks ago: no report yet') is plainly overdue, and B at 3 days plainly isn't. A and C both have a harmless diagnosis in hand. D is the only chart with an unknown result that is late, so no knowledge of following up biopsies is needed.",
+    "suggestion": "Take the lab's usual time out of the stem and make the competition real. For example, ask what to do about the one overdue chart: 'A biopsy of a harmless-looking lump was sent 4 weeks ago. The chart holds no report, and the patient hasn't called. What should the office do first?' with choices such as call the lab today and tell the patient that the result isn't back (key), wait for the lab since it calls about serious results, check the site at the next recall visit, and take a second biopsy now."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK10 (research methods and informatics) is a loose fit for a duty to follow up and tell the patient.",
+    "suggestion": "Consider FK9."
+   }
+  ]
+ }
+]
