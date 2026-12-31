@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Anatomy, second and last batch (QB-21-02)
+
+Fifteen new anatomy questions, 2,210 in all, which finishes anatomy at 112 of 112 standalones: one pitted premolar, when a cleft gets its bone graft, what happened while the palate was closing, braces that Medicaid turned down, a cheek that swelled after a block, thrush in 22q11.2 deletion, a flat band on a grooved root, an implant after three empty years, when a lingual arch goes in, a crown in group function, the cusps that hold a crossbite, food that packs past tight floss, a newborn's tooth and a sore tongue, ear blisters with a weak face, and a droop after a mandibular block.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 4 helpers. Next in this chain is QB-21-03, physiology. [Report](bank/reports/QB-21.md#qb-21-02).
+
 ### 2026-12-31 · Prosthodontics, first batch (QB-16-01)
 
 Thirteen new prosthodontics questions, 2,195 in all: the yearly visit for someone with no teeth, sleeping in dentures and pneumonia, too little room for the ceramic, a deep margin that seeps, what a night splint can't do, cord with propranolol, a fold of gum under a denture, a "nickel-free" framework with nickel in it, a bridge before a wedding, a molar that dropped 4 mm, a gap too narrow for an implant, a surgical guide's average error, and a hole at the margin of a scan.

@@ -14513,5 +14513,154 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41084098&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2026"
+  },
+  "anat-turner-2010": {
+    "title": "Turner's hypoplasia and non-vitality: A case report of sequelae in permanent tooth",
+    "org": "Contemporary Clinical Dentistry",
+    "citation": "Geetha Priya PR, John JB, Elango I. Contemp Clin Dent. 2010;1(4):251-254. doi:10.4103/0976-237X.76395",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3220148/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3220148",
+    "kind": "xml",
+    "date": "2010-10"
+  },
+  "anat-primary-caries-enamel-2005": {
+    "title": "Does caries in primary teeth predict enamel defects in permanent teeth? A longitudinal study (abstract)",
+    "org": "Journal of Dental Research",
+    "citation": "Broadbent JM, Thomson WM, Williams SM. J Dent Res. 2005;84(3):260-264. doi:10.1177/154405910508400310",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15723867/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15723867&retmode=xml",
+    "kind": "xml",
+    "date": "2005-03"
+  },
+  "cms-cib-dental-2018": {
+    "title": "CMCS Informational Bulletin: Aligning Dental Payment Policies and Periodicity Schedules in the Medicaid and CHIP Programs",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib050418.pdf",
+    "kind": "pdf",
+    "date": "2018-05-04"
+  },
+  "anat-psa-hematoma-2022": {
+    "title": "Edema and hematoma after local anesthesia via posterior superior alveolar nerve block: a case report",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "Marques ALN, Figueroba SR, Mafra MAT, et al. J Dent Anesth Pain Med. 2022;22(3):227-231. doi:10.17245/jdapm.2022.22.3.227",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9171334/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9171334",
+    "kind": "xml",
+    "date": "2022-05"
+  },
+  "anat-22q-immune-2023": {
+    "title": "Clinical Practice Guidelines for the Immunological Management of Chromosome 22q11.2 Deletion Syndrome and Other Defects in Thymic Development",
+    "org": "Journal of Clinical Immunology",
+    "citation": "Mustillo PJ, Sullivan KE, Chinn IK, et al. J Clin Immunol. 2023;43(2):247-270. doi:10.1007/s10875-022-01418-y",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892161/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9892161",
+    "kind": "xml",
+    "date": "2023-01"
+  },
+  "anat-premolar-concavity-2026": {
+    "title": "Prevalence, symmetry and characterization of radicular concavities in human upper premolars (abstract)",
+    "org": "Annals of Anatomy",
+    "citation": "Mäder L, Deschner J, Mildenberger P, et al. Ann Anat. 2026;263:152746. doi:10.1016/j.aanat.2025.152746",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41077096/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41077096&retmode=xml",
+    "kind": "xml",
+    "date": "2025-10"
+  },
+  "anat-premolar-concavity-2024": {
+    "title": "Evaluation of the relationship between periodontal bone destruction and mesial root concavity of the maxillary first premolar",
+    "org": "BMC Oral Health",
+    "citation": "Beycioglu Z, Acar B, Ocak M, et al. BMC Oral Health. 2024;24:735. doi:10.1186/s12903-024-04494-1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210086/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11210086",
+    "kind": "xml",
+    "date": "2024-06"
+  },
+  "anat-supraeruption-2020": {
+    "title": "Supraeruption as a consideration for implant restoration",
+    "org": "Journal of Periodontal & Implant Science",
+    "citation": "Lee BA, Kim B, Kim YT. J Periodontal Implant Sci. 2020;50(4):260-267. doi:10.5051/jpis.2000140007",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7443384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7443384",
+    "kind": "xml",
+    "date": "2020-07"
+  },
+  "anat-leeway-arch-2025": {
+    "title": "Managing the Leeway Space in Mixed Dentition Using a Passive Lingual Arch: A Systematic Review",
+    "org": "Dentistry Journal",
+    "citation": "Dent J (Basel). 2025;13(3):135. doi:10.3390/dj13030135",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11941238/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11941238",
+    "kind": "xml",
+    "date": "2025-03"
+  },
+  "anat-leeway-2021": {
+    "title": "Effects of Gender and Age in Mandibular Leeway Space for Taiwanese Children",
+    "org": "Children",
+    "citation": "Sun KT, Wu YZ, Hsu JT, et al. Children (Basel). 2021;8(11):999. doi:10.3390/children8110999",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8621971/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8621971",
+    "kind": "xml",
+    "date": "2021-11"
+  },
+  "anat-group-function-2025": {
+    "title": "Clinical investigation of the correlation between tooth wear and dynamic functional occlusal condition in Chinese cohort",
+    "org": "BMC Oral Health",
+    "citation": "Guo C, Yang C, Li Y, et al. BMC Oral Health. 2025;25:1495. doi:10.1186/s12903-025-06924-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12482874/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12482874",
+    "kind": "xml",
+    "date": "2025-09"
+  },
+  "anat-food-impaction-2023": {
+    "title": "Food Impaction in Dentistry: Revisited",
+    "org": "Oral Health & Preventive Dentistry",
+    "citation": "Truong VM, Kim S, Yi YJ, et al. Oral Health Prev Dent. 2023;21:229-242. doi:10.3290/j.ohpd.b4172837",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11619868/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11619868",
+    "kind": "xml",
+    "date": "2023-06"
+  },
+  "anat-crossbite-2012": {
+    "title": "Posterior crossbite - treatment and stability",
+    "org": "Journal of Applied Oral Science",
+    "citation": "Almeida RR, Almeida MR, Oltramari-Navarro PV, et al. J Appl Oral Sci. 2012;20(2):286-294. doi:10.1590/S1678-77572012000200026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3894776/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3894776",
+    "kind": "xml",
+    "date": "2012-03"
+  },
+  "anat-riga-fede-2015": {
+    "title": "Riga-Fede Disease Associated with Natal Teeth: Two Different Approaches in the Same Case",
+    "org": "Case Reports in Dentistry",
+    "citation": "Volpato LE, Simões CA, Simões F, et al. Case Rep Dent. 2015;2015:234961. doi:10.1155/2015/234961",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4569785/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4569785",
+    "kind": "xml",
+    "date": "2015-09"
+  },
+  "anat-natal-teeth-2025": {
+    "title": "Natal and neonatal teeth in newborns and infants: a case-control study",
+    "org": "Scientific Reports",
+    "citation": "Krasuska-Sławińska E, Turska-Szybka A, Pham A, et al. Sci Rep. 2025;15:36912. doi:10.1038/s41598-025-20907-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546940/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12546940",
+    "kind": "xml",
+    "date": "2025-10"
+  },
+  "merck-zoster-oticus": {
+    "title": "Herpes Zoster Oticus",
+    "org": "Merck Manual Professional Edition",
+    "url": "https://www.merckmanuals.com/professional/ear-nose-and-throat-disorders/inner-ear-disorders/herpes-zoster-oticus",
+    "kind": "html",
+    "date": "2026"
+  },
+  "anat-ramsay-hunt-2018": {
+    "title": "Ramsay Hunt syndrome",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "Jeon Y, Lee H. J Dent Anesth Pain Med. 2018;18(6):333-337. doi:10.17245/jdapm.2018.18.6.333",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323042/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6323042",
+    "kind": "xml",
+    "date": "2018-12"
   }
 }
