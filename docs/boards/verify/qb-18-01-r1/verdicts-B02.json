@@ -1,0 +1,20 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The timeline conflicts with the stem: the dentist has been away for two weeks, yet option B's biopsy was sent 3 days ago, during the absence, and nothing says that anyone else was treating patients. A careful student can take B for an error or wonder whose patient it is.",
+    "suggestion": "Say that a colleague covered the office, for example 'finds four biopsy charts, some from the dentist who covered', or change the opening so the dentist wasn't away (for example, 'A dentist reviews four biopsy charts')."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "BX-12's figure is from medical offices and no cited source sets how late is too late; the item handles this by giving the lab's usual time in the stem.",
+    "suggestion": "No change needed; don't add a day limit to the explanation."
+   }
+  ]
+ }
+]

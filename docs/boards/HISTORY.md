@@ -5,7 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Professionalism (QB-13-06)
 
-[Five standalones](bank/reports/QB-13.md#qb-13-06) bring professionalism to 142 plus 21 questions in cases. Four of the five are in Practice and Profession. The final read found multiple defensible answers in 0268. That ID is retired and QB-13 remains one short. All 28 new excerpts matched. The bank has 2,471 questions. The Codex chain stops here.
+[Five standalones](bank/reports/QB-13.md#qb-13-06) bring professionalism to 142 plus 21 questions in cases. Four of the five are in Practice and Profession. The final read found multiple defensible answers in 0268. That ID is retired and QB-13 remains one short. All 28 new excerpts matched. The bank has 2,482 questions. The Codex chain stops here.
+
+### 2026-12-31 · Oral surgery (QB-18-01)
+
+Eleven new oral surgery questions, 2,477 in all: gum over a wisdom tooth that has room, a molar with spread roots that won't move, a socket that bleeds from the bone, a healthy wisdom tooth under a planned denture, an implant on alendronate, a jaw broken on both sides that blocks the airway, a transplant patient's swelling with no fever, which piece of broken root may stay, a lost acrylic denture that a chest radiograph can't show, an extraction order that names two teeth, and a biopsy report that never came.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found four that could be guessed. All of them passed the last read after their rewrites. Oral surgery is at 66 of 65 standalones. 4 helpers. Next in this chain is QB-18-02, perio. [Report](bank/reports/QB-18.md#qb-18-01).
 
 ### 2026-12-31 · Operative and prevention, fourth and last batch (QB-17-04)
 
