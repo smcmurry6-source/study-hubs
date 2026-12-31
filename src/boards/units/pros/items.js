@@ -3712,7 +3712,7 @@ const items = [
       'Class IV, since good care has not settled the complaints; consider referral'
     ],
     answer: 3, fixed: true,
-    ex: "In the ACP index, a patient whose complaints go on after appropriate care is called refractory, and that alone makes the case Class IV. One feature of a higher class is enough, however good the bone is. The index is meant to help a dentist decide when to refer, and Class IV care calls for specialized techniques. Class I is the tempting answer, because 22 mm of bone and good ridges fit it.",
+    ex: "In the ACP index, a patient whose complaints go on after appropriate care is called refractory, and that alone makes the case Class IV. One feature of a higher class is enough, however good the bone is. The ACP offers its index as an aid in deciding when to refer, and Class IV care calls for specialized techniques. Class I is the tempting answer, because 22 mm of bone and good ridges fit it.",
     why: [
       'Bone of 21 mm or more fits Class I, but one feature of a higher class moves the whole case up.',
       'The index has no one-level step for lasting complaints. They put the patient in Class IV.',

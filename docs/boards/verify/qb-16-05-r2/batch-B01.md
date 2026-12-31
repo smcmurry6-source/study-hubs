@@ -244,6 +244,7 @@ D. The dark area at its root tip has shrunk by half in 2 years
 - EN-110 [verified]: Outcome measures differ: tooth survival is retention of the tooth with no further intervention whatever its disease status; clinical success is a functional tooth without signs of persistent disease; radiographic success by strict criteria is complete resolution of the preoperative periapical radiolucency, and by loose criteria either resolution or reduction of it. (Conditions: A review (BDJ 2025 series), Table 1. Definitions vary on whether further intervention counts against survival; don't key that part.)
   - Success and failure of endodontic treatment: predictability, complications, challenges and maintenance (Table 1): "The retention of the tooth regardless of disease status with no further intervention"
   - Success and failure of endodontic treatment: predictability, complications, challenges and maintenance (Table 1): "Complete resolution of preoperative periapical radiolucency at recall (strict criteria)"
+  - Success and failure of endodontic treatment: predictability, complications, challenges and maintenance (Table 1): "Either complete resolution or reduction of the preoperative periapical radiolucency at recall (loose criteria)"
 
 ### R07
 
@@ -287,7 +288,7 @@ D. Class IV, since good care has not settled the complaints; consider referral
 
 **Keyed answer:** D
 
-**Explanation:** In the ACP index, a patient whose complaints go on after appropriate care is called refractory, and that alone makes the case Class IV. One feature of a higher class is enough, however good the bone is. The index is meant to help a dentist decide when to refer, and Class IV care calls for specialized techniques. Class I is the tempting answer, because 22 mm of bone and good ridges fit it.
+**Explanation:** In the ACP index, a patient whose complaints go on after appropriate care is called refractory, and that alone makes the case Class IV. One feature of a higher class is enough, however good the bone is. The ACP offers its index as an aid in deciding when to refer, and Class IV care calls for specialized techniques. Class I is the tempting answer, because 22 mm of bone and good ridges fit it.
 
 **Why each option:**
 - A: Bone of 21 mm or more fits Class I, but one feature of a higher class moves the whole case up.
