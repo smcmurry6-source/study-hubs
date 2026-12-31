@@ -22,14 +22,14 @@ Five of the outfits are the game's own kits, drawn for the site's Timmy.
 
 | Region | Outfit | Yard piece |
 |---|---|---|
-| Gumwood | The Hygienist | Lantern-lit tooth house |
-| Enamel Heights | Crystal climber: goggles, rope and ice axe | Blue crystals under a small aurora |
-| The Canals | Gondolier: striped shirt and oar | A gondola at its mooring |
-| Bridgeworks | The Prosthodontist | A cable car on its tower |
-| Papilla Meadows | Firefly keeper: wide hat and glowing jar | A patch of glowing mushrooms |
-| Echo Caverns | The Surgeon | A bone arch with sleeping bats |
-| The Red Line | The Pharmacist | A night-train car at its platform |
-| The Night Fair | The Guardian | A small carousel |
+| Gumwood | The Hygienist: bouffant cap and two scalers | Lantern-lit tooth house, moss on its crown |
+| Enamel Heights | Crystal climber: fur hood, goggles, rope and ice axe | Blue crystals under an aurora, with the mine mouth and its cart |
+| The Canals | Gondolier: straw hat, striped shirt, oar and lantern | A gondola moored by the lamp bridge |
+| Bridgeworks | The Prosthodontist: gold crown, apron, shade guide | A cable car leaving the crown station |
+| Papilla Meadows | Firefly keeper: mushroom hat, leaf cape and glowing jar | Glowing mushrooms, one with a door, and a frog |
+| Echo Caverns | The Surgeon: green scrubs, handpiece and a film | A bone chapel arch with a rose window and sleeping bats |
+| The Red Line | The Pharmacist: mortar, flask and a belt of vials | The night train, by a clock shaped like a heart |
+| The Night Fair | The Guardian: plumed helmet, shield and fair pole | A carousel with three horses |
 
 **From the practice (5)**
 
@@ -39,7 +39,7 @@ Five of the outfits are the game's own kits, drawn for the site's Timmy.
 | Crown Harbor at dusk | Scene | The end of Act 1 (Gumwood, Enamel Heights, The Canals) |
 | The terrarium | Yard | Befriending 10 kinds of germ. A few of them wander about in it |
 | Mason, asleep on a crate | Yard | Finishing 25 daytime cases |
-| The old practice | Home | Finishing the story. Every window is lit |
+| The old practice | Home | Finishing the story. Its roof is off, as in the game, and every light is on |
 
 **From studying boards, in the bank or the game (5)**
 
@@ -97,7 +97,9 @@ own rewards inside the game. Secret ones sit inside `spoil` on the About page.
 
 - **The art** is the site's drawn style, not the game's pixels: a pack, `tools/figures/site/packs/crownharbor.mjs`, made as
   [draw-a-seasonal-set](../../../vault/how-to/draw-a-seasonal-set.md) says, with contact sheets for Sam. No candy at the Night Fair:
-  Timmy is a tooth. The scene and the home stay as they are all year.
+  Timmy is a tooth. The scene and the home stay as they are all year. **Drawn again from nothing on 2026-12-31** (Sam): each piece is taken
+  from the game's own pictures (`hubs/boards/game/`), every outfit has its own outline and something in Timmy's hands, and each yard piece is
+  a small picture of its region. Keep an outfit inside Timmy's box (x 0 to 200, y -30 to 232): the customizer's pictures are cut there.
 - **The list** is a new one in `sets.mjs` (26 pieces doesn't fit `COLLECTIONS`, which is eight each). `shop_items` gets an `earned` mark:
   price 0, on no shelf, like `rank_tier` today. `buy_item` refuses these. Check every place that reads `rank_tier` for the same exception.
 - **What you've earned is kept in a table of its own** (visitor, piece, when), which `sh_owned` reads. It is never worked out again from
