@@ -5739,7 +5739,7 @@
    "id": "RX-22",
    "status": "verified",
    "risk": "high",
-   "claim": "FDA ranks recalls by how much harm the product could do. Class I, the most serious: a reasonable probability of serious harm or death. Class III, the least serious: not likely to cause harm. The class doesn't decide what the buyer does: the firm's recall notice says to stop using and distributing any that is left.",
+   "claim": "FDA ranks recalls by how much harm the product could do. Class I, the most serious: a reasonable probability of serious harm or death. Class II: harm that is temporary or treatable, or a remote chance of serious harm. Class III, the least serious: not likely to cause harm. The class doesn't decide what the buyer does: the firm's recall notice says to stop using and distributing any that is left.",
    "conditions": "The numbers run the other way for medical devices, where Class III is the highest risk (EV-9). The notice sets the details, such as returning the lot.",
    "units": [
     "pharm"
@@ -5749,6 +5749,11 @@
      "src": "fda-recall-defs",
      "loc": "Definitions, Class I recall",
      "quote": "a reasonable probability that the use of or exposure to a violative product will cause serious adverse health consequences or death"
+    },
+    {
+     "src": "fda-recall-defs",
+     "loc": "Definitions, Class II recall",
+     "quote": "may cause temporary or medically reversible adverse health consequences"
     },
     {
      "src": "fda-recall-defs",
@@ -5860,7 +5865,7 @@
    "id": "AV-2",
    "status": "verified",
    "risk": "high",
-   "claim": "Valacyclovir turns into acyclovir, which the kidneys clear. With poor kidney function the usual dose builds up and can cause confusion, hallucinations and agitation, and older adults are more likely to get them. Cold sore doses on the label: two 2-gram doses 12 hours apart at a creatinine clearance of 50 or more, two 1-gram doses at 30-49, two 500 mg doses at 10-29, one 500 mg dose below 10 mL/min.",
+   "claim": "Valacyclovir turns into acyclovir, which the kidneys clear. With poor kidney function the usual dose builds up and can cause confusion, hallucinations, agitation and tremor, and older adults are more likely to get them. Cold sore doses on the label: two 2-gram doses 12 hours apart at a creatinine clearance of 50 or more, two 1-gram doses at 30-49, two 500 mg doses at 10-29, one 500 mg dose below 10 mL/min.",
    "conditions": "New confusion is an emergency whatever the suspected cause. The features of encephalitis are from one case report's discussion.",
    "units": [
     "pharm",
@@ -5892,6 +5897,11 @@
      "src": "vacv-neuro-2025",
      "loc": "Discussion",
      "quote": "herpes simplex virus (HSV) encephalitis should first be ruled out"
+    },
+    {
+     "src": "vacv-neuro-2025",
+     "loc": "Discussion",
+     "quote": "include confusion, hallucination, tremors, and dizziness"
     },
     {
      "src": "vacv-neuro-2025",
@@ -6089,6 +6099,11 @@
      "src": "il17-candida-2022",
      "loc": "Abstract",
      "quote": "treatment with anti-IL-17 medications leads to an increased incidence of oral candidiasis in patients with psoriasis"
+    },
+    {
+     "src": "il17-candida-2022",
+     "loc": "Abstract",
+     "quote": "the role of the IL-23/IL-17 pathways in antifungal host defense"
     },
     {
      "src": "il17-candida-2022",
