@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key is the only hedged option: 'might not be held steady' against 'would block', 'would tear' and 'would have to be'. With 'only 2 mm of bone' in the stem, a test-wise student picks C on wording and common sense.",
+    "suggestion": "Use the same verb in all four: 'might block', 'might tear', 'might not be held steady', 'might have to be too large'."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is hard to believe (a window too large for the graft to heal), and why D describes the window without saying that its size doesn't depend on the implant.",
+    "suggestion": "Replace D with a common misconception, such as 'The implant would keep the graft from turning into bone', if it is kept distinct from A, or add to why D: 'so its size doesn't depend on the implant'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem gives half of the key. It says the plan already had a mesial rest and that a cast arm will replace only the I-bar ('instead'), so the rest stays mesial. B and C (distal rest) contradict the stem and drop out by reading alone, leaving A against D.",
+    "suggestion": "Don't name the rest in the stem: 'The plan for tooth 28 was an RPI clasp, but an I-bar can't be used there. A cast arm will grip the undercut near the front of the tooth's cheek side. Which design lets go of the tooth when the base sinks during chewing?'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Tip below it' is in all four options, and the stem already says the tip is in the undercut, so it adds reading and tests nothing.",
+    "suggestion": "Shorten the options: 'Mesial rest; rest of the arm along the survey line', and so on."
+   }
+  ]
+ }
+]
