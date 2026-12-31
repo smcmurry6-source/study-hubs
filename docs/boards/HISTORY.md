@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Crown Harbor: the menu under the operatory
+
+The places to go are framed pictures of themselves, with a question mark over one that isn't open yet; the choices for a night are a clipboard and a steel tray on the office's drawers, with pictures on the tabs; and the frames around them and around the end of a night are sharp on a phone. [The task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
+
 ### 2026-12-30 · Crown Harbor: Sam's playtest
 
 Everything on Sam's two lists: going down from an operatory and the end of a night in the arena it was won in, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).

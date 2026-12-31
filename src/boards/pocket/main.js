@@ -267,7 +267,7 @@ module.exports = function open(root, engine, url) {
   }
   /* the pay, and what the night brought */
   async function ending() {
-    $('hud').hidden = $('play').hidden = true; if (R === LAST) { await finale('evening'); if (closed) return; } sound.song(e.won ? 'theme' : 'night'); const won = e;
+    $('hud').hidden = $('play').hidden = true; if (R === LAST) { await finale('evening'); if (closed) return; /* its film ends in the practice: back to where the night was, for the end of it */ if (inside) { down(); if (e.won) W.sprout('layer', 4); dressed(); } } sound.song(e.won ? 'theme' : 'night'); const won = e;
     try { await page.fetching(more()); } catch (x) { /* the plain one */ } if (closed || e !== won) return; (more2() || screens).pay(page, sound, { W, url, e, n, missed, at: { where: NAME(), ...who1() }, onKeep: id => { sound.play('pick'); save.setCarry(id); }, to: 'Back to your practice', still: W.calm, onDone: async () => { if (phase !== 'end' || e !== won) return; setPhase('act'); const t = await ride({ home: won, clear: far(R) > 2 }); if (t) await t.covered; if (closed) return; $('panel').hidden = true; if (e.story) await tell(e.story, 'after'); if (closed) return; home(); } }); setPhase('end'); sync.rewards(page);
     const pay = page.el.querySelector('.dp-pay');
     won.bonus.then(r => {

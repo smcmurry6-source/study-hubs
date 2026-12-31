@@ -1,17 +1,16 @@
-/* Where going down starts (tonight.js): an operatory at night. Whoever Timmy is going to see is in the chair, he's on the tray in what's been picked with whoever comes along, and every place is an X-ray film on the light box under them,
-   lit when it's open. One canvas in big pixels behind the page's own buttons: he stands on the bottom of .dp-stand, and a film is on its button in .dp-rope, wherever the page puts those. While it's up the practice behind it isn't
-   drawn. Its pictures: tools/pocket/bake/oper.js and films.py. In more.js.
+/* Where going down starts (tonight.js): an operatory at night. Whoever Timmy is going to see is in the chair, he's on the tray in what's been picked with whoever comes along, and every place is a framed picture on the rail under them (cards.js). One canvas in big pixels behind the page's own buttons: he stands on the bottom of .dp-stand and the rail is behind .dp-rope, wherever the page puts those. While it's up the practice behind it isn't
+   drawn. Its pictures: tools/pocket/bake/oper.js. In more.js.
 
-     opening   dark; the light over the chair swings in and is switched on, the films come on one after another, he drops onto the tray
+     opening   dark; the light over the chair swings in and is switched on, the pictures go up one after another, he drops onto the tray
      place     the chair spins round, and somebody else is in it
      go        he finds the switch of the magic headlamp. Its light makes him very, very small (docs/boards/game/OUTLINE.md). He jumps, a spark by now, and he's gone in at the patient's smile; the picture closes on it, and there's only his light, going down.
                Nobody's mouth opens: Sam, 2026-12-30, "Lets just have their faces look normal"
    A tap or a key and either is over. With reduced motion there's none of it: one still picture, drawn again when something changes. */
 'use strict';
-const WEAR = require('../world/wear.js'), LOOK = require('../world/looks.js'), HEADS = require('../world/heads.js'), { REGIONS } = require('../data/regions.js');
+const WEAR = require('../world/wear.js'), LOOK = require('../world/looks.js'), HEADS = require('../world/heads.js'), CARD = require('./cards.js'), { REGIONS } = require('../data/regions.js');
 const PI2 = Math.PI * 2, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), span = (t, a, b) => clamp((t - a) / (b - a)), out = t => 1 - (1 - t) ** 3, inOut = t => t < .5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2, mix = (a, b, t) => a + (b - a) * t, rnd = (a, b) => a + Math.random() * (b - a);
 /* where things are in their pictures. ROOM: under the middle of the window wall, level with the tray's top. The lamp's seven: straight, lit, and where it hangs on its way in */
-const ROOM = [320, 280], CHAIR = [152, 140, 76, 78, 47], LAMP = [176, 150, 82, 116], TRAY = [0, 150, 256, 62, 128, 30], TIM = [100, 84, 56, 76], FILM = [56, 42], SCREEN = [92, 116], LIP = 22, MOUTH = { gumwood: 8, enamel: 6, canals: 6, bridgeworks: 7, papilla: 6, redline: 6, fair: 12, finale: 8 }, DRAWERS = [480, 240, 50, 58];
+const ROOM = [320, 280], CHAIR = [152, 140, 76, 78, 47], LAMP = [176, 150, 82, 116], TRAY = [0, 150, 256, 62, 128, 30], TIM = [100, 84, 56, 76], SCREEN = [92, 116], LIP = 22, MOUTH = { gumwood: 8, enamel: 6, canals: 6, bridgeworks: 7, papilla: 6, redline: 6, fair: 12, finale: 8 }, DRAWERS = [480, 240, 50, 58];
 /* his scarf's color as it's baked, and in each kit (mats.js, by ramp) */
 const RAMP = { 3: '0d2a3a12424d176160218474 36a7895fc7a096e2bdd2f7dc', 44: '142a581f4a882f74b84fa3dc7fcaf0b3e6fae0f8ffffffff', 52: '2d235848397c68559f8c78bdb19fd5d2c5e8ece5f6ffffff', 21: '40133374203fa83547d5534ff07a62ffa381ffc9a6ffecd2', 19: '0f3035175043257549449a4c76bd54acdb69d9f08ff7ffcc', 88: '45183a772d3cad4b39db7038f59a48ffc168ffe296fff7cc' };
 const shades = k => RAMP[k].replace(' ', '').match(/.{6}/g).map(c => parseInt(c, 16)), GOLD = ['#fff3cf', '#ffc861', '#ff9a3c'], MAGIC = ['#ffffff', '#bff4ff', '#ffe58a', '#8fe6ff'];
@@ -24,9 +23,9 @@ let up = null;      // the one there is
 function stage(o) {
   const { W, url, sound } = o, calm = W.calm, cv = make(1, 1), top = cv.getContext('2d'), scene = make(1, 1), g = scene.getContext('2d'), night = make(1, 1), ng = night.getContext('2d'), play = (...a) => sound && sound.play(...a);
   cv.className = 'dp-stage'; cv.setAttribute('aria-hidden', 'true');
-  let host = null, floor = null, rope = null, films = [], S = 1, w = 0, h = 0, last = 0, now = 0, T = -1, raf = 0, dead = false, here = null, next = null, bits = [], kit = 'student', pal = null, hop = 0, L = -1, then = null, away = 0, ears = null, done = {}, since = 0, dirty = 2, glad = 0, wink = 2, tray = 0, trayv = 0, quake = 0;
+  let host = null, floor = null, rope = null, deck = null, cards = [], S = 1, w = 0, h = 0, last = 0, now = 0, T = -1, raf = 0, dead = false, here = null, next = null, bits = [], kit = 'student', pal = null, hop = 0, L = -1, then = null, away = 0, ears = null, done = {}, since = 0, dirty = 2, glad = 0, wink = 2, tray = 0, trayv = 0, quake = 0;
   const art = {}, figures = {}, once = (k, when, f) => { if (!done[k] && (L < 0 ? T : L) >= when) { done[k] = 1; f(); } };
-  for (const [k, n] of [['room', 'oper'], ['bits', 'oper-bits'], ['tim', 'oper-tim'], ['films', 'films']]) picture(url(n + '.webp')).then(i => { art[k] = i; dirty = 3; });
+  for (const [k, n] of [['room', 'oper'], ['bits', 'oper-bits'], ['tim', 'oper-tim'], ['places', 'places']]) picture(url(n + '.webp')).then(i => { art[k] = i; dirty = 3; if (k === 'places') paint(); });
 
   /* ---------- who's standing there ---------- */
   function hat(q, x, y, a) { const K = WEAR.KITS[kit]; if (!K) return; const z = W.sprite('hats').f[K.hat]; q.save(); q.translate(x, y); q.rotate(a); q.drawImage(W.still('hats', K.hat, { canvas: true, amb: .4, tag: 'st' }), -z[4], -z[5]); q.restore(); }
@@ -51,8 +50,9 @@ function stage(o) {
 
   function size() {
     const a = host.clientWidth, b = host.clientHeight, d = Math.min(3, devicePixelRatio || 1); if (!a || !b) return false; let k = Math.max(1, Math.round(b * d / (a > b ? 300 : 405))); while (a * d / k > 880) k++; S = k / d; const x = Math.ceil(a / S), y = Math.ceil(b / S);
-    if (x !== w || y !== h) { for (const c of [cv, scene, night]) { c.width = x; c.height = y; } w = x; h = y; cv.style.width = w * S + 'px'; cv.style.height = h * S + 'px'; host.style.setProperty('--S', S); dirty = 3; } return true;
+    if (x !== w || y !== h) { for (const c of [cv, scene, night]) { c.width = x; c.height = y; } w = x; h = y; cv.style.width = w * S + 'px'; cv.style.height = h * S + 'px'; host.style.setProperty('--S', S); dirty = 3; paint(); } return true;
   }
+  const paint = () => { if (art.places) cards.forEach(c => CARD.hang(c.el.querySelector('.dp-card1'), art.places, col(c.id), { S, ...c })); };
   /* where something on the page is, in the picture's own pixels */
   const spot = (el, fx = .5, fy = .5) => { const r = el.getBoundingClientRect(), p = host.getBoundingClientRect(); return [(r.left - p.left + r.width * fx) / S, (r.top - p.top + r.height * fy) / S]; };
   /* where it all stands: the patient's middle, the tray's top, his feet and where they'd jump to */
@@ -64,11 +64,11 @@ function stage(o) {
     const opening = T >= 0, on = opening ? T > .78 && !(T > .86 && T < .9) : 1, x0 = P.px - 22 - ROOM[0], y0 = P.y - ROOM[1], a = opening && T < 2 ? 1.05 * Math.cos((T - .2) * 5.2) * Math.exp(-(T - .2) * 2.6) : 0, lampX = P.px + (opening ? (1 - out(span(T, .16, .62))) * 150 : 0);
     g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingEnabled = false; g.fillStyle = '#2c2e63'; g.fillRect(0, 0, w, h);
     if (art.room) { const i = art.room; if (y0 > 0) g.drawImage(i, 0, 0, 640, 60, x0, y0 - 60, 640, 60); if (y0 > 60) g.drawImage(i, 0, 0, 640, 60, x0, y0 - 120, 640, 60); if (x0 > 0) g.drawImage(i, 300, 0, 30, 340, 0, y0, x0 + 1, 340); g.drawImage(i, x0, y0); }
-    /* on the screen: the film that's picked, and a line going across it */
-    { const [sx, sy] = [P.px - 22 + SCREEN[0], P.y - SCREEN[1]], Q = here && films.find(f => f.id === here.id); if (art.films && here) { g.save(); g.beginPath(); g.rect(sx - 30, sy - 23, 60, 42); g.clip(); g.drawImage(art.films, col(here.id) * 56, Q && Q.told ? 42 : 0, 56, 42, sx - 28, sy - 23, 56, 42); const u = calm ? 40 : now * 26 % 74; add(g, () => { g.fillStyle = '#8ff5dc'; g.globalAlpha = .28; g.fillRect(sx - 34 + u | 0, sy - 23, 2, 42); g.globalAlpha = 1; }); g.restore(); } }
+    /* on the screen: the place that's picked, and a line going down it */
+    if (art.places && here) { const [sx, sy] = [P.px - 22 + SCREEN[0] - 30, P.y - SCREEN[1] - 23], u = calm ? 9 : now * 11 % 60 | 0; g.drawImage(CARD.mini(art.places, col(here.id), 60, 42), sx, sy); if (u < 42) add(g, () => { g.fillStyle = '#8ff5dc'; g.globalAlpha = .16; g.fillRect(sx, sy + u, 60, 1); g.globalAlpha = 1; }); }
     /* the night in it, and what the lights make of that */
     ng.globalCompositeOperation = 'source-over'; ng.globalAlpha = 1; ng.fillStyle = on ? '#8d86cf' : '#252357'; ng.fillRect(0, 0, w, h); ng.globalCompositeOperation = 'lighter'; const beat = calm ? 1 : .97 + .03 * Math.sin(now * 5.3);
-    if (on) { glow(ng, P.px, P.y - 44, 150 * beat, '#ffdf9e', .95); glow(ng, P.him, P.y - 24, 74, '#ffd9a0', .5); } glow(ng, P.px - 22 + SCREEN[0], P.y - SCREEN[1], 60, '#8fd8ff', .5); if (floor) glow(ng, spot(floor)[0], P.y + 34, 130, '#cfe6ff', .55 * films.reduce((n, f) => n + f.on2, 0) / Math.max(1, films.length)); if (L >= 0) glow(ng, ...lampAt(P), 200 * span(L, .5, .62), '#cfeeff', .8);
+    if (on) { glow(ng, P.px, P.y - 44, 150 * beat, '#ffdf9e', .95); glow(ng, P.him, P.y - 24, 74, '#ffd9a0', .5); } glow(ng, P.px - 22 + SCREEN[0], P.y - SCREEN[1], 60, '#8fd8ff', .5); if (floor) glow(ng, spot(floor)[0], P.y + 34, 130, '#cfe6ff', opening ? .5 * span(T, .9, 1.4) : .5); if (L >= 0) glow(ng, ...lampAt(P), 200 * span(L, .5, .62), '#cfeeff', .8);
     g.globalCompositeOperation = 'multiply'; g.drawImage(night, 0, 0); g.globalCompositeOperation = 'source-over';
     beam(P, lampX, on, .6, beat); chair(P, on, dt); beam(P, lampX, on, .13, beat);
     /* the light over it */
@@ -92,22 +92,14 @@ function stage(o) {
   function table(P) {
     if (!art.bits) return; const [x, y, tw, th, tx, ty] = TRAY, dark = T >= 0 && T < .78; g.save(); if (dark) g.filter = 'brightness(.3)'; g.fillStyle = 'rgba(16,12,44,.42)'; g.fillRect(P.px - 118, P.y + 14 + tray, 236, 9); g.drawImage(art.bits, x, y, tw, th, P.px - tx, Math.round(P.y - ty + tray + 8), tw, th); g.restore();
   }
-  /* the light box, as wide as the page has it, and its films */
-  function box(dt) {
-    if (!rope || !films.length) return; const [x0, y0] = spot(rope, 0, 0), [x1, y1] = spot(rope, 1, 1), X = Math.round(x0), W1 = Math.round(x1 - x0), Y = Math.round(y0), H = Math.max(10, Math.round(y1 - y0)), fh = FILM[1];
+  /* the rail the places' pictures are on, as wide as the page has it */
+  function box() {
+    if (!rope || !cards.length) return; const [x0, y0] = spot(rope, 0, 0), [x1, y1] = spot(rope, 1, 1), X = Math.round(x0), W1 = Math.round(x1 - x0), Y = Math.round(y0) + 5, H = Math.max(10, Math.round(y1) - Y), fh = 42;
     const plate = (x, y, a, b, c) => { g.fillStyle = c; g.fillRect(x, y, a, b); };
-    plate(X, Y - 6, W1, H + 12, '#141036'); plate(X, Y - 5, W1, 2, '#c9d4ea'); plate(X, Y - 3, W1, 3, '#8b97bd'); plate(X, Y, W1, fh + 7, '#1b1a44'); plate(X, Y + fh + 7, W1, 2, '#6f7aa6'); plate(X, Y + fh + 9, W1, H, '#262453'); plate(X, Y + fh + 9, W1, 1, '#141036'); if ((L >= 0 || T >= 0) && art.room) { const [dx, dy, dw, dh] = DRAWERS; for (let v = Y + H; v < h; v += dh) for (let u = X - 8; u < x1; u += dw) g.drawImage(art.room, dx, dy, dw, dh, u, v, dw, dh); }
-    for (const F of films) {
-      if (!F.el.isConnected) continue; const r = F.el.getBoundingClientRect(), p = host.getBoundingClientRect(), a = Math.round((r.left - p.left) / S), b = Math.round((r.right - p.left) / S), x = Math.round((a + b) / 2 - 28); if (b < X - 8 || a > x1 + 8) continue;
-      const want = F.shut ? 0 : 1; F.on2 = calm || T < 0 ? want : want * span(T, F.at, F.at + .05) * (T > F.at + .09 && T < F.at + .13 ? .25 : 1); F.pop += ((F.on ? 1 : 0) - F.pop) * (calm ? 1 : Math.min(1, dt * 12)); F.shake = Math.max(0, F.shake - dt * 2.4);
-      const y = Math.round(Y + 4 - F.pop * 3), sh = Math.round(Math.sin(F.shake * 26) * F.shake * 5), v = F.on2;
-      plate(a + 1, Y + 1, b - a - 2, fh + 5, '#23224f'); if (v > 0) { g.globalAlpha = v; plate(a + 1, Y + 1, b - a - 2, fh + 5, F.on ? '#fff6dc' : '#c4dcf5'); plate(a + 1, Y + 1, b - a - 2, 1, '#ffffff'); g.globalAlpha = 1; }
-      if (art.films) { plate(x + sh + 1, y + 2, 56, fh, 'rgba(20,16,54,.45)'); g.globalAlpha = v > .5 ? 1 : .32; g.drawImage(art.films, col(F.id) * 56, F.told ? 42 : 0, 56, 42, x + sh, y, 56, 42); g.globalAlpha = 1; }
-      plate(x + 22 + sh, y - 3, 12, 5, '#141036'); plate(x + 23 + sh, y - 2, 10, 3, '#dfe6f5');
-      if (F.on) { const u = calm ? 1 : .8 + .2 * Math.sin(now * 5); g.globalAlpha = u; for (const [i, c] of [[2, '#141036'], [1, '#ffc861'], [0, '#ffe9b0']]) { g.strokeStyle = c; g.lineWidth = 1; g.strokeRect(x - i - .5, y - i - .5, 57 + i * 2, 43 + i * 2); } g.globalAlpha = 1; }
-      if (F.told) { const cx = x + 47, cy = y + 33; g.fillStyle = '#141036'; g.beginPath(); g.arc(cx, cy, 8, 0, PI2); g.fill(); g.fillStyle = '#36c79f'; g.beginPath(); g.arc(cx, cy, 6.6, 0, PI2); g.fill(); g.fillStyle = '#ffffff'; for (const [i, j] of [[-4, 0], [-3, 1], [-2, 2], [-1, 1], [0, 0], [1, -1], [2, -2], [3, -3]]) g.fillRect(cx + i | 0, cy + j | 0, 1, 3); }
-      if (F.shut) { const cx = x + 28 + sh, cy = y + 21; plate(cx - 8, cy - 2, 16, 13, '#141036'); plate(cx - 7, cy - 1, 14, 11, '#d9a441'); plate(cx - 7, cy - 1, 14, 2, '#ffd98a'); plate(cx - 1, cy + 2, 2, 5, '#4a2c14'); g.strokeStyle = '#141036'; g.lineWidth = 4; g.beginPath(); g.arc(cx, cy - 2, 5, Math.PI, 0); g.stroke(); g.strokeStyle = '#c9d4ea'; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy - 2, 5, Math.PI, 0); g.stroke(); }
-      if (v > .5) add(g, () => glow(g, x + 28, y + 21, F.on ? 58 : 44, F.on ? '#ffe3a0' : '#9cc8ff', F.on ? .3 : .12));
+    plate(X, Y - 6, W1, H + 12, '#141036'); plate(X, Y - 5, W1, 2, '#c9d4ea'); plate(X, Y - 3, W1, 3, '#8b97bd'); plate(X, Y, W1, fh + 7, '#1b1a44'); plate(X, Y + fh + 7, W1, 2, '#6f7aa6'); plate(X, Y + fh + 9, W1, H, '#262453'); plate(X, Y + fh + 9, W1, 1, '#141036'); if (art.room) {
+      /* the cabinets it's all on; and sideways, one beside the room, with the menu on it */
+      const [dx, dy, dw, dh] = DRAWERS, drawers = (l, t, r) => { for (let v = t; v < h; v += dh) for (let u = l; u < r; u += dw) g.drawImage(art.room, dx, dy, Math.min(dw, Math.ceil(r - u)), dh, u, v, Math.min(dw, Math.ceil(r - u)), dh); }; drawers(X - 8, Y + H, x1);
+      if (deck && deck.isConnected && host.clientWidth > host.clientHeight) { const l = Math.round(spot(deck, 0, 0)[0]); drawers(l, 0, w); plate(l - 4, 0, 4, h, '#141036'); plate(l - 3, 0, 2, h, '#8b97bd'); }
     }
   }
 
@@ -138,7 +130,7 @@ function stage(o) {
     const boom = i => { play('pick', i); quake = 2; burst(P.him, P.y - 20, 16, MAGIC, 90, { g: -30 }); };
     if (T >= 0) {
       once('creak', .16, () => play('door')); once('lamp', .78, () => { play('light'); burst(P.px, P.lamp + 10, 18, GOLD, 90); glad = 0; });
-      films.forEach((F, i) => once('f' + i, F.at, () => { if (!F.shut) play('deal', 0, 0, i / films.length * 1.4 - .7); }));
+      cards.forEach((c, i) => once('f' + i, .98 + i * .09, () => { if (!c.shut) play('deal', 0, 0, i / cards.length * 1.4 - .7); }));
       once('him', FEET, () => { play('land'); trayv = 70; since = now; glad = .8; for (let i = 0; i < 12; i++) bits.push({ x: P.him + rnd(-12, 12), y: P.y - 1, u: rnd(-46, 46), v: rnd(-20, -4), t: 0, d: rnd(.3, .6), c: '#dfe6ff', s: 2, g: 10 }); }); once('pal', FEET + .32, () => { if (pal) { trayv = 40; play('friend'); } }); if (T > END) over();
     }
     if (L >= 0) {
@@ -167,17 +159,17 @@ function stage(o) {
     if (dead) return; const ms = performance.now(); if (!cv.isConnected) return stop(); raf = requestAnimationFrame(frame); const seen = cv.offsetWidth > 0; W.veil(seen && (T < 0 || T > .3)); if (!seen) { if ((away += 1) > 240) stop(); return; } away = 0; const dt = clamp((ms - last) / 1000, 0, .1); last = ms; if (calm && !dirty && !(next && next.img)) return; if (!size()) return; if (dirty) dirty--;
     now += dt; if (T >= 0) T += dt; if (L >= 0) L += dt; const P = set(); trayv += (-tray * 420 - trayv * 13) * dt; tray = calm ? 0 : tray + trayv * dt; if (Math.abs(tray) < .3 && Math.abs(trayv) < 3) tray = trayv = 0; quake = Math.max(0, quake - dt * 16); hop = Math.max(0, hop - dt * 1.7); script(P); if (dead) return;
     top.globalAlpha = 1; top.imageSmoothingEnabled = false; top.fillStyle = '#070514'; if (T >= 0 && T < .3) { top.clearRect(0, 0, w, h); top.globalAlpha = span(T, 0, .22); top.fillRect(0, 0, w, h); top.globalAlpha = 1; if (T < .24) return; } else top.fillRect(0, 0, w, h);
-    room(P, dt); table(P); magic(P, g); people(P, g); flare(P, g); if (L < IN + .52) box(dt); top.save(); if (quake) top.translate(rnd(-quake, quake) | 0, rnd(-quake, quake) | 0); if (T >= 0 && T < .5) top.globalAlpha = span(T, .24, .5); follow(P); top.restore();
+    room(P, dt); table(P); magic(P, g); people(P, g); flare(P, g); if (L < IN + .52) box(); top.save(); if (quake) top.translate(rnd(-quake, quake) | 0, rnd(-quake, quake) | 0); if (T >= 0 && T < .5) top.globalAlpha = span(T, .24, .5); follow(P); top.restore();
     bits = bits.filter(b => (b.t += dt) < b.d); for (const b of bits) { b.v += b.g * dt; b.u *= 1 - dt * 1.6; b.x += b.u * dt; b.y += b.v * dt; top.globalAlpha = clamp((1 - b.t / b.d) * 1.6); top.fillStyle = b.c; top.fillRect(b.x | 0, b.y | 0, b.s, b.s); } top.globalAlpha = 1;
   }
   function over() { if (T < 0) return; ears.abort(); T = -1; dirty = 3; since = since || now; if (host) host.classList.remove('dp-lit1'); }
   function stop() { if (dead) return; dead = true; if (ears) ears.abort(); cancelAnimationFrame(raf); W.veil(false); if (up === api) up = null; }
   const api = {
     /* a new page over the same room. first: this is it opening */
-    mount(p, first) { host = p.querySelector('.dp-sheet'); host.prepend(cv); floor = p.querySelector('.dp-stand'); rope = p.querySelector('.dp-rope'); host.style.setProperty('--S', S); size(); if (first && !calm) { T = 0; host.classList.add('dp-lit1'); ears = new AbortController(); for (const k of ['pointerdown', 'keydown']) p.addEventListener(k, over, { capture: true, signal: ears.signal }); } else if (T >= 0) host.classList.add('dp-lit1'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } dirty = 3; },
+    mount(p, first) { host = p.querySelector('.dp-sheet'); host.prepend(cv); floor = p.querySelector('.dp-stand'); rope = p.querySelector('.dp-rope'); deck = p.querySelector('.dp-deck'); host.style.setProperty('--S', S); size(); if (first && !calm) { T = 0; host.classList.add('dp-lit1'); ears = new AbortController(); for (const k of ['pointerdown', 'keydown']) p.addEventListener(k, over, { capture: true, signal: ears.signal }); } else if (T >= 0) host.classList.add('dp-lit1'); if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } dirty = 3; },
     /* list: [{ el, id: the region, on, told, shut }] */
-    hang(list) { films = list.map((l, i) => { const was = films.find(q => q.id === l.id) || { pop: 0, shake: 0, on2: 0 }; return Object.assign(was, { on: false, told: false, shut: false }, l, { at: .92 + i * .08 }); }); dirty = 3; },
-    rattle(el) { const F = films.find(f => f.el === el); if (F) F.shake = 1; dirty = 3; },
+    hang(list) { cards = list; dirty = 3; paint(); },
+    rattle(el) { if (!calm) el.querySelector('.dp-card1').animate([0, -5, 5, -4, 3, 0].map(x => ({ translate: `calc(-50% + ${x}px) 0` })), 380); },
     place(id) { if ((next || here || {}).id === id) return Promise.resolve(); const P = { id, img: null, t: 0 }; if (!here) here = P; else next = P; return picture(url(`chair-${id}.webp`)).then(i => { P.img = i || make(CHAIR[0] * 4, CHAIR[1]); dirty = 4; }); },
     dress(k, p, quiet) { if (k === kit && p === pal) return; kit = k; pal = p; dirty = 3; if (quiet || calm) return; hop = 1; glad = .9; const P = set(); burst(P.him, P.y - 34, 18, ['#fff3cf', '#c5a8ff', '#6fe0c2'], 70); },
     /* the headlamp, and in. A tap from here on and it's done at once */
