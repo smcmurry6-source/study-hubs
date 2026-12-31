@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "D is the closest thing to a second answer: if the drug dries her mouth, less salivary calcium and phosphate could raise her enamel's critical pH somewhat. D still fails, because it says the slow rise itself raised it and neither test measures it. The why line covers the causal error but not the point that the tests don't show critical pH.",
+        "suggestion": "Optional: end D's why line with 'and these tests don't measure it.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "key",
+        "severity": "low",
+        "detail": "A's 'nearly empty' is a little overstated. At a steady 745 psi some liquid remains and the space above it is full of dense saturated vapor, so by the usual textbook figures roughly 15-25% of the original fill is still there. No distractor becomes correct and 'weigh it' stays the best answer, but a careful student could object to the wording.",
+        "suggestion": "Change A to 'It may be well under half full, so weigh it to find out'. This also contrasts directly with B."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "A is the only hedged option ('may be') and the only one that gives an action. B, C and D are flat 'is' statements with a 'because' clause, so a test-wise student may lean to A.",
+        "suggestion": "Make the options parallel, e.g. A: 'Its contents are unknown, because the pressure holds while liquid remains', and keep the weighing step in the explanation; or hedge one distractor."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B's reason, 'because the reading falls below that point', is hard to parse: 'below that point' can be read as a pressure or as a fill level.",
+        "suggestion": "Reword B: 'It is at least half full, because the pressure starts to drop at half'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the needle doesn't move until the liquid is gone, without the cited record's condition that temperature is stable (rapid use cools the cylinder and can lower the reading). The stem's 'same room' keeps the item itself sound.",
+        "suggestion": "Add 'at a steady temperature' to the explanation."
+      }
+    ]
+  }
+]

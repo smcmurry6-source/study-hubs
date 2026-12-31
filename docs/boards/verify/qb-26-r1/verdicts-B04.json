@@ -1,0 +1,165 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The box gives a retentive preparation, which removes the reasons used to reject A and D. A is called wrong because it 'retains less' and D because it 'relies on mechanical retention', but the cited record (IND-12) limits polycarboxylate to retentive preparations, which this one is. The deciding reason, that neither cement bonds to the etched ceramic and so neither supports a thin, brittle crown, is not stated.",
+    "suggestion": "Rewrite the whys for A and D: 'It does not bond to the etched and silanized ceramic, so it adds no support to a thin, brittle crown, even on a retentive preparation.' Put the same reason in the explanation in place of 'gives less retention'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "'Thin glass-matrix ceramic' does not name the ceramic or its thickness. Lithium disilicate is a glass-matrix ceramic, and with a retentive preparation and adequate thickness (about 1.5 mm) makers allow conventional or resin-modified glass ionomer cementation, so C can be argued. Only the vague word 'thin' and the word 'fragile' in C's why (not in the box) rule it out.",
+    "suggestion": "In Findings write 'Leucite-reinforced glass-ceramic crown for tooth 9, about 1 mm thick' (or feldspathic porcelain), so that adhesive resin is clearly the one best agent."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Phase is blank ('-') although this is a treatment step.",
+    "suggestion": "Tag phase tx."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says that this dentist uses elevators and forceps and refers surgical extractions, and option A repeats that test ('can come out without a flap'), so the reason nearly answers the item. The student still has to see that tooth 32 is surgical.",
+    "suggestion": "Reword A's reason to the clinical benefit, e.g. 'Tooth 1 only, because its bite keeps the lower gum sore'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The stem asks what is 'ranked first', but none of the three distractors is on the ADA approximal list at all, so the ranking is never tested.",
+    "suggestion": "Ask 'which management does the ADA 2018 guideline recommend', or swap A or D for resin infiltration alone, which is on the list below varnish."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "A's why says only that CPP-ACP is not on the approximal list. The cited record (NRT-6) is stronger: the panel suggests not using it when fluoride, sealants or resin infiltration are accessible.",
+    "suggestion": "Say: 'The ADA panel suggests not using CPP-ACP paste when fluoride, sealants or resin infiltration are available.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Naming 'a 2022 systematic review' makes a clinical choice sound like recall of one paper.",
+    "suggestion": "Ask 'Which treatment best fits this goal?' and keep the review in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The image file is only 298 x 224 pixels. The red and white mix and the ridge can still be made out, but it looks soft when enlarged.",
+    "suggestion": "Use a larger copy from the source if there is one."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem says 'By ADA guidance', but the ADA records cited support only biopsy or referral now, no brush test first and no watching. What separates C from B (a partial sample, not full removal) comes from BX-5 (J Dent Sci and AHNS reviews), not the ADA.",
+    "suggestion": "Drop 'By ADA guidance' and ask 'How should the dentist manage the patch?'; the explanation can still credit the ADA for the timing."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Whether it has grown deeper' points straight to 'a piece of tissue cut out', so half of the 2 x 2 is answered by the stem and only the site is really tested.",
+    "suggestion": "Ask 'which would best show what the patch is?' and leave invasion to the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Right side of the image' next to 'places on his tongue' can be confused with the right side of the tongue, and the patch also extends to the lower center.",
+    "suggestion": "Use 'Lower right of the image, above the lower teeth'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation brings in an EPA reference dose that neither the stem nor any option mentions, which looks left over from an earlier version. The 60 kg weight and the office controls in the box are not used either.",
+    "suggestion": "Cut the EPA sentence and the weight, or use the space to answer her worry: the ADA says studies do not support a link between amalgams and kidney or nerve effects."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of one number times eight, not application at level 3, and phase is blank. C and D are only the key times 10 and 100.",
+    "suggestion": "Tag cognitive level 2 at most."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item never says who the provider is. The cited record (OBR-3) warns not to key excision by an oncologic surgeon as wrong, so A is wrong only for a general dentist. The options imply this because all of them refer.",
+    "suggestion": "Ask 'What is the general dentist's best plan?'"
+   }
+  ]
+ }
+]

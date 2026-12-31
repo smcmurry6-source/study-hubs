@@ -2969,7 +2969,7 @@ const items = [
        'No medical conditions or drug allergies'
      ],
      findings: [
-       'Thin glass-matrix ceramic crown ready for tooth 9',
+       'Leucite-reinforced glass-ceramic crown, about 1 mm thick, ready for tooth 9',
        'Vital, retentive preparation; supragingival margins',
        'Eugenol-free temporary cement cleaned off'
      ]
@@ -2978,8 +2978,8 @@ const items = [
    choices: ["Resin cement","Resin-modified glass ionomer","Zinc polycarboxylate","Zinc phosphate"],
    answer: 0,
    fixed: false,
-   ex: 'A glass-matrix ceramic can be etched with hydrofluoric acid and silanized, so resin cement bonds to it durably and is the main choice for such crowns. The most tempting wrong answer is zinc polycarboxylate, which is kind to the pulp and suits a history of sensitivity, but it gives less retention and is not the cement of choice for an etchable ceramic.',
-   why: ["Correct. Resin cement is the main choice for etchable glass-matrix ceramics, bonding durably after hydrofluoric acid etching and silanization.","Resin-modified glass ionomer swells as it takes up water, so it is avoided under fragile all-ceramic crowns.","Polycarboxylate is gentle on the pulp, which may appeal with her history, but it retains less and is not the main choice for etchable ceramic.","Zinc phosphate has no chemical bond and relies on mechanical retention; its low pH at cementation can also irritate the pulp."],
+   ex: 'A glass-matrix ceramic can be etched with hydrofluoric acid and silanized, so resin cement bonds to it durably and is the main choice for such crowns. The most tempting wrong answer is zinc polycarboxylate, which is kind to the pulp and suits a history of sensitivity, but it doesn\'t bond to the etched ceramic, so it adds no support to a thin, brittle crown, even on a retentive preparation.',
+   why: ["Correct. Resin cement is the main choice for etchable glass-matrix ceramics, bonding durably after hydrofluoric acid etching and silanization.","Resin-modified glass ionomer swells as it takes up water, so it is avoided under fragile all-ceramic crowns.","Polycarboxylate is gentle on the pulp, which may appeal with her history, but it doesn't bond to the etched ceramic, so it can't support a thin, brittle crown.","Zinc phosphate doesn't bond to the etched ceramic either, so it can't support a thin, brittle crown. Its low pH at cementation can also irritate the pulp."],
    cue: 'Fragile glass ceramic: resin + HF/silane; skip expanding RMGI and mechanical zinc phosphate.',
    refs: [
      'IND-8',
@@ -2999,7 +2999,7 @@ const items = [
    concept: 'luting-cement-bond',
    sec: 'oper-indirect',
    added: '2026-12-27',
-   checked: SECOND2
+   checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 }
  },
  {
    id: 'b-oper-0226',
@@ -3053,11 +3053,11 @@ const items = [
     refs: ["CDX-14", "CDX-12", "RXQ-14", "RXS-3"], cc: "CC55", fk: "FK3", cog: 3, diff: 2, concept: "bitewing-contact-by-contact", sec: "oper-detection"
   },
   { ...QB23H,
-    id: "b-oper-0229", case: "c-oper-0009", phase: "plan",
-    stem: "Today's images, with a new one that isn't shown here, show a dark area at tooth 30 that crosses the enamel and stops in the outer third of the dentin. The gum there is healthy, and floss passes without catching. There are no older images to compare. What is the best reading of tooth 30, and the best plan?",
+    id: "b-oper-0229", checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 }, case: "c-oper-0009", phase: "plan",
+    stem: "Today's images, with a new one that isn't shown here, show a dark area at tooth 30 that crosses the enamel and stops in the outer third of the dentin. The gum there is healthy, and floss passes without catching. There are no older images to compare. By European expert advice on decay between the teeth, what is the best reading of tooth 30, and the best plan?",
     choices: ["Probably a cavity: place a filling now", "Probably a cavity: use varnish now, and add resin infiltration", "Probably still unbroken: place a filling before it breaks", "Probably still unbroken: use varnish now, and add resin infiltration"],
     answer: 3, fixed: false,
-    ex: "A radiograph shows how deep decay goes, not whether the surface has broken. Between the teeth, depth is used to judge how likely a cavity is. Experts judge a cavity unlikely in the outer third of dentin, so the decay is managed as unbroken unless something else points to a cavity. Nothing does here: the gum is healthy and floss doesn't catch. Unbroken decay is treated without drilling. The American Dental Association (ADA) ranks fluoride varnish alone first, and its list includes varnish with resin infiltration. The reason to add infiltration here is European expert advice for decay that has reached dentin or a patient at high risk, and she has both. Most decay in the middle or inner third of dentin is taken to be a cavity and filled.",
+    ex: "A radiograph shows how deep decay goes, not whether the surface has broken. Between the teeth, depth is used to judge how likely a cavity is. Experts judge a cavity unlikely in the outer third of dentin, so the decay is managed as unbroken unless something else points to a cavity. Nothing does here: the gum is healthy and floss doesn't catch. Unbroken decay is treated without drilling. The American Dental Association (ADA) ranks fluoride varnish alone first, and its list includes varnish with resin infiltration. The reason to add infiltration here is European expert advice for decay that has reached dentin or a patient at high risk, and she has both. Most decay in the middle or inner third of dentin is taken to be a cavity and filled. Repeat the bitewing at her high-risk interval, and fill the tooth if the decay gets deeper.",
     why: ["Treats any decay in dentin as a cavity. That holds for most decay in the middle or inner third, not the outer third.", "Picks a good plan for the wrong reason. Infiltration is for decay under an unbroken surface, so it wouldn't suit a real cavity.", "Reads the surface correctly but drills anyway. High risk is a reason to add infiltration, not to drill decay that is probably unbroken.", "Correct. A cavity is unlikely at this depth, and varnish with resin infiltration treats the decay without drilling."],
     cue: "Between the teeth: outer third of dentin, probably unbroken; middle third or deeper, probably a cavity.",
     refs: ["CDX-13", "RST-14", "NRT-4"],

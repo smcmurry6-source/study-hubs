@@ -799,8 +799,8 @@ const items = [
   { ...BASE,
     id: "b-oms-0139",
     phase: "tx",
-    checked: R1x2,
-    pbox: {"patient":"Female, 41 years old","cc":"\"My jaw is swollen and I feel feverish.\" (3 days)","hx":["Hypothyroidism; levothyroxine 75 mcg daily","Deep carious lesion on tooth 30, untreated","No known drug allergies"],"findings":["Temperature 101.3 °F (38.5 °C)","Fluctuant swelling in the buccal vestibule at tooth 30","Tender, enlarged right submandibular lymph node","Floor of mouth soft; swallows normally; breathing unlabored","Tooth 30: no response to cold; periapical radiolucency"]},
+    checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 },
+    pbox: {"patient":"Female, 41 years old","cc":"\"My jaw is swollen and I feel feverish.\" (3 days)","hx":["Hypothyroidism; levothyroxine 75 mcg daily","Deep carious lesion on tooth 30, untreated","No known drug allergies"],"findings":["Temperature 101.3 °F (38.5 °C)","Fluctuant swelling in the buccal vestibule at tooth 30","Tender, enlarged right submandibular lymph node","Floor of mouth soft; opens fully; swallows normally; breathing unlabored","Tooth 30: no response to cold; periapical radiolucency"]},
     stem: "Which management follows the ADA guideline on antibiotics for dental pain and swelling?",
     choices: ["Amoxicillin alone, with pulpectomy once the fever settles","Incision and drainage alone, since drainage replaces antibiotics","Hospital admission for intravenous antibiotics and airway monitoring","Urgent pulpectomy and drainage, with amoxicillin for 3-7 days"],
     answer: 3,
@@ -1113,7 +1113,7 @@ const items = [
    id: 'b-oms-0155',
    lec: 'oms',
    type: 'mcq',
-   pbox: {"patient":"Male, 39 years old","cc":"\"The tooth socket is still slowly oozing blood.\" (4 hours post-extraction)","hx":["Routine extraction of tooth 14 earlier today","Hypothyroidism; levothyroxine 50 mcg daily; no blood thinners","Bit firmly on moistened gauze for 20 minutes once; oozing persists"],"findings":["By phone: alert, no dizziness, speaks normally","By phone: describes a slow ooze; no spurting, no swelling"]},
+   pbox: {"patient":"Male, 39 years old","cc":"\"The tooth socket is still slowly oozing blood.\" (4 hours post-extraction)","hx":["Routine extraction of tooth 14 earlier today","Hypothyroidism; levothyroxine 50 mcg daily; no anticoagulants or antiplatelet drugs, aspirin included","Bit firmly on moistened gauze for 20 minutes once; oozing persists"],"findings":["By phone: alert, no dizziness, speaks normally","By phone: describes a slow ooze; no spurting, no swelling"]},
    stem: "He phones the office. Following SDCEP guidance, what should he be advised to do next?",
    choices: [
      'Rinse gently with warm salt water to clear blood',
@@ -1145,7 +1145,7 @@ const items = [
    concept: 'post-extraction-bleeding-first-step',
    sec: 'oms-complications',
    added: '2026-12-27',
-   checked: QB05B
+   checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 }
  },
  {
    id: 'b-oms-0156',

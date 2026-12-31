@@ -4259,10 +4259,10 @@ const items = [
     refs: ['ACE-2', 'ACE-1'], cc: 'CC16', fk: 'FK8', cog: 3, diff: 2,
     concept: 'ace-inhibitor-angioedema-mechanism', sec: 'medcx-emergencies' },
 
-  { ...BASE12, checked: QB12_2, id: 'b-medcx-0249', phase: 'clear',
+  { ...BASE12, checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 }, id: 'b-medcx-0249', phase: 'clear',
     stem: 'A 58-year-old woman\'s old dental chart says, "2024: tongue swelled on an ACE inhibitor. Drug stopped." She has since moved, and last month a new physician started her on one blood pressure drug. Which new drug would be a reason to call that physician today?',
     choices: ['Amlodipine', 'Benazepril', 'Chlorthalidone', 'Metoprolol'], answer: 1,
-    ex: 'Benazepril is an ACE inhibitor, like the drug that made her tongue swell. The swelling is an effect of the whole class, so someone who has had it should never take another one, and the next swelling could close the airway. The physician can stop it before her next dose. Metoprolol is the tempting wrong answer because some beta-blockers can weaken the response to epinephrine, but they don\'t cause this swelling.',
+    ex: 'Benazepril is an ACE inhibitor, like the drug that made her tongue swell. The swelling is an effect of the whole class, so someone who has had it should never take another one, and the next swelling could close the airway. She shouldn\'t take another dose until the physician has answered, and any swelling of her tongue or throat means 911. Metoprolol is the tempting wrong answer because some beta-blockers can weaken the response to epinephrine, but they don\'t cause this swelling.',
     why: ['Amlodipine is a calcium channel blocker and doesn\'t raise bradykinin. The ankle swelling it can cause is a different problem.',
       'Correct. It is another ACE inhibitor, so its label rules it out for her.',
       'Chlorthalidone is a diuretic and doesn\'t act on bradykinin.',

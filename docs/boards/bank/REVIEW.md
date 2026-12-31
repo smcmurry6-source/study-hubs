@@ -44,6 +44,8 @@ node tools/boards/check-items.mjs --prepare --unit "$unit" --ids "$ids" --passes
   3. The [batch audit](#the-batch-audit), once, on the whole batch.
   4. Fix what it finds. That is the last rewrite.
   5. One fresh reader checks only the questions the audit's findings changed (`--passes 1`, a new folder).
+- **Don't touch a question after its last read, not even to polish it.** 47 published questions had been reworded that way before [QB-26](reports/QB-26.md#what-the-reviewers-found) caught them. If one has to change, it goes to a reader again.
+  Before you publish, run `node tools/boards/review-trail.mjs`: "Stem, a choice or the key reworded since" and "No reading saved" both have to be 0. `--list` names the questions.
 - **No further rounds.** A question the last read still faults on its key, a source or a second defensible answer is
   dropped and its ID retired. A finding that it's only guessable or awkwardly worded goes in the batch report, and the
   question is published. Recheck a case's other questions only when one of them changed or was dropped.

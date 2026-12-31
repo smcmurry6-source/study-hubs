@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation says to start with ibuprofen and acetaminophen, but the box gives no medical history, allergies or NSAID contraindications (only 'No daily medicines'). The keyed answer doesn't depend on it.",
+    "suggestion": "Change the box line to 'Healthy; no daily medicines; no known drug allergies'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for C and D and the explanation say that a cement that doesn't bond 'can't support a thin, brittle crown'. This is true, but the cited records support only the durable bond and the choice of resin cement, not the strengthening effect.",
+    "suggestion": "Attach a fact on bonded resin cement supporting low-strength glass ceramics, or cut the lines back to 'doesn't bond to the etched ceramic'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Phase is '-'; choosing the cement at delivery is treatment.",
+    "suggestion": "Set phase to tx if a phase is wanted here."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation covers lithium with metronidazole but not NSAIDs, which also raise lithium levels and are what a student would reach for in this dental patient.",
+    "suggestion": "Optional: add 'Avoid ibuprofen and other NSAIDs for the same reason; use acetaminophen', with a cited fact."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for C says healthy lungs can give this reading but never answers the option's claim that cold, thin air narrows the airways.",
+    "suggestion": "Try: 'Low oxygen pressure explains this reading in healthy lungs; no airway narrowing is needed. The sea-level reading is the more worrying one.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why for D ('At sea level a healthy adult should read well above 90%') is correct, but neither cited record gives the normal sea-level range.",
+    "suggestion": "Attach a fact with the normal resting saturation at sea level, about 95% or higher."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, B and C all give an antibiotic and D is the only option that doesn't, so the key stands out in form. The lure is still strong, so content knowledge is needed.",
+    "suggestion": "Optional: replace A with a second no-antibiotic plan that is wrong for another reason."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The guideline remark in AB-2 (a delayed prescription when definitive care isn't feasible) is not mentioned. A student who knows it may wonder whether the 5-day wait calls for one.",
+    "suggestion": "Add one sentence: a delayed prescription, filled only if swelling or pus develops, is for when definitive care isn't feasible; here a visit is booked."
+   }
+  ]
+ }
+]

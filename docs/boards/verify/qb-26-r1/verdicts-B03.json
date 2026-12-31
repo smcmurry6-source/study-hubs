@@ -1,0 +1,183 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says only 'no blood thinners', a lay term that many readers take to mean anticoagulants. The SDCEP rule keyed here turns on taking neither an anticoagulant nor an antiplatelet drug, and aspirin is not ruled out by name.",
+    "suggestion": "Change the history line to 'no anticoagulant or antiplatelet drugs (no aspirin)'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem names 'SDCEP guidance' without spelling it out; INBDE students in the US will not know the Scottish Dental Clinical Effectiveness Programme.",
+    "suggestion": "Spell it out once in the stem or explanation, or drop the attribution from the stem and keep it in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Temperature is given only as '99.4°F', while other boxes in the bank give °F with °C.",
+    "suggestion": "Write '99.4 °F (37.4 °C)'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The first sentence of the explanation is hard to parse: 'His INR this morning is 2.8, under the 3.5 at or below which an uncomplicated extraction goes ahead without changing warfarin, and...'.",
+    "suggestion": "Split it: 'His INR this morning is 2.8. An uncomplicated extraction can go ahead on the usual warfarin dose when the INR is 3.5 or less.'"
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option A is the longest and most detailed choice (rolled, moistened, over the socket, 20 minutes), and it is the only one that puts pressure on the socket.",
+    "suggestion": "Trim to 'Bite firmly on moistened gauze for 20 minutes', or lengthen B."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R01's patient box ('Bit firmly on moistened gauze for 20 minutes once') states this item's answer if both are drawn in one session.",
+    "suggestion": "Keep the two items from being drawn in the same practice exam."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option A reads 'Pulpectomy alone, with penicillin VK': 'alone' and 'with' contradict each other.",
+    "suggestion": "Write 'Pulpectomy without incision and drainage, plus penicillin VK for 3-7 days' or simply 'Pulpectomy, with penicillin VK for 3-7 days'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on the ADA's strong recommendation against antibiotics as an adjunct to definitive treatment. AB-3's claim says so, but its only printed quote is recommendation 2b (when to prescribe if definitive care is not available).",
+    "suggestion": "Add the guideline's own 'do not prescribe... as an adjunct' sentence as a quote on AB-3."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option D is the longest choice and the only one with no duration in years, so it stands out by form as well as content.",
+    "suggestion": "Trim D, for example 'Last month it took a hill. Now walking to the mailbox does it. A tablet stops it.', and lengthen C slightly."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Go back to the morning after the punch' suggests a time different from the box, but the box is that same visit ('since last night') and already lists vital signs and an examination.",
+    "suggestion": "Write 'Think back to the moment he walked into the dental office with his friend, before anyone examined him. Which step comes first?'"
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The body plus the opposite angle is also a common pair in fracture series, so the item depends wholly on the chin deviation. Absent retromolar bruising does not exclude an angle fracture, as why A partly admits. The key still holds because of the deviation.",
+    "suggestion": "Point the stem at the clue: 'Judging from how his jaw moves, where is a second fracture most likely?'"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Pus drawn into a syringe keeps air away, and it recovered more anaerobes than swabs' has an unclear 'it' and makes the pus the thing that keeps air away.",
+    "suggestion": "Write 'Drawing pus into a syringe keeps air away from it. In a study of neck abscesses from infected teeth, needle samples grew more anaerobes than swabs.'"
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Mouth opening is not given. Trismus is a main sign of deep-space spread, and it is needed to rule out hospital referral (option C); R08's box includes it.",
+    "suggestion": "Add 'opens fully' to the findings."
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The option halves converge on D: 'binds toxin that is still loose' appears in A and D, and 'recovery can still take months' in B and D. A test-wise student can pick the option that shares both halves.",
+    "suggestion": "Change B's second half to 'so his jaw should loosen within days', or make a full two-by-two with C."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Blood pressure has no unit and temperature has no °C, unlike the other boxes.",
+    "suggestion": "Write '148/86 mmHg' and '99.1 °F (37.3 °C)'."
+   }
+  ]
+ }
+]
