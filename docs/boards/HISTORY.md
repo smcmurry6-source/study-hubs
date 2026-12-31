@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pharmacology, fourth batch (QB-08-04)
+
+Thirteen new pharmacology questions, 2,003 in all, which takes pharmacology to 104 of the 149 planned: an antibiotic he couldn't afford to pick up, stomach upset charted as an allergy, HIV prevention tablets, St. John's wort before sedation, 10 g of acetaminophen in someone who feels well, and what a generic's 80% to 125% really limits.
+No key was wrong. The audit found eight that could be guessed, and all were rewritten. A fourteenth, on reporting to MedWatch, was dropped because two of its wrong choices were true as written. 5 helpers. Next in the pharm chain is QB-08-05. [Report](bank/reports/QB-08.md#qb-08-04).
+
 ### 2026-12-31 · General pathology, third batch (QB-10-03)
 
 Thirteen new general pathology questions, 1,990 in all: a hemophilia carrier who can bleed, early HIV that an antibody test misses, a myasthenia flare after azithromycin, sickle cell trait against the disease, and two kidney numbers on one report.

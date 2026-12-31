@@ -40,7 +40,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-13-03 onward. Add 36 more prof standalones, at least 32 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
-- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [41 of 97](../../docs/boards/bank/reports/QB-08.md).)
+- [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [54 of 97](../../docs/boards/bank/reports/QB-08.md).)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
@@ -101,6 +101,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-15-03 in [#822](https://github.com/smcmurry6-source/study-hubs/pull/822) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-03)): eleven endodontics questions, one dropped, 1,963 in all. Next in that chain is QB-15-04.
 - 2026-12-30. The pharm chain did QB-08-03 in [#823](https://github.com/smcmurry6-source/study-hubs/pull/823) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-03)): fourteen pharmacology questions, 1,977 in all. Next in its row is QB-08-04.
 - 2026-12-31. Claude Code (the gpath chain) did QB-10-03 in [#824](https://github.com/smcmurry6-source/study-hubs/pull/824) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-03)): thirteen general pathology questions, 1,990 in all. Next is QB-10-04.
+- 2026-12-31. The pharm chain did QB-08-04 in [#825](https://github.com/smcmurry6-source/study-hubs/pull/825) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-04)): thirteen pharmacology questions, one draft dropped, 2,003 in all. Next in its row is QB-08-05.
 
 ## Outcome
 
