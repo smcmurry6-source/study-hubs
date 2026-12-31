@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Endodontics, sixth batch (QB-15-06)
+
+Twelve new endodontics questions, 2,064 in all: what an office may say about a laser, a tooth's length from a squashed image, root canals to beat a wedding date, a replanted tooth that fused and fell behind, a file that vanished, a lip still numb the next day, and burning that outlasts a healed root canal.
+No key was wrong and none was dropped. The audit found six that could be guessed, and all were rewritten. The last read passed all twelve. 5 helpers. Next in this chain is QB-15-07. [Report](bank/reports/QB-15.md#qb-15-06).
+
 ### 2026-12-31 · General pathology, fifth batch (QB-10-05)
 
 Thirteen new general pathology questions, 2,052 in all: a numb chin in a sickle cell crisis, shocks down the back in rheumatoid arthritis, a jaw that tires, a DNA result her brother needs to know, what "CLIA-waived" asks of an office, hemophilia factor that stopped working, and football after mono.
