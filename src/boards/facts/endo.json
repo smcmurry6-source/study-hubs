@@ -4444,7 +4444,7 @@
   {
    "id": "EN-173",
    "topic": "endo-trauma-iadt",
-   "claim": "In a lateral luxation, the tooth is pushed sideways, usually with a break in the socket wall. The root tip is locked in the bone, so the tooth often doesn't move and sounds high and metallic when tapped. Numb it, free it, move it back and splint it with a flexible splint for 4 weeks. Watch the pulp.",
+   "claim": "In a lateral luxation, the tooth is pushed sideways, usually with a break in the socket wall. The root tip is locked in the bone, so the tooth often doesn't move and sounds high and metallic when tapped. Numb it, free it, move it back and splint it with a flexible splint for 4 weeks. Check the pulp at about 2 weeks: with a complete root it will probably die, and root canal treatment starts then.",
    "conditions": "IADT 2020, permanent teeth. Add 4 weeks of splinting when the socket wall or marginal bone is broken down. The metallic sound is shared with intrusion and with ankylosis, which takes weeks or longer to develop.",
    "risk": "high",
    "cites": [
@@ -4462,6 +4462,11 @@
      "src": "iadt-fractures-ms-2020",
      "loc": "Table 12",
      "quote": "Stabilize the tooth for 4 weeks using a passive"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "The pulp will likely become necrotic"
     }
    ],
    "units": [
@@ -4480,7 +4485,7 @@
    "id": "EN-174",
    "topic": "endo-trauma-iadt",
    "claim": "Let an intruded permanent tooth with an incomplete root come down by itself, however far it was pushed in. If it doesn't start to, move it orthodontically. A tooth with a complete root is left only when it went in less than 3 mm; a deeper one is repositioned, and its root canal starts at about 2 weeks because the pulp almost always dies.",
-   "conditions": "IADT 2020, read as the accepted manuscript, which gives 8 weeks as the point to start orthodontic movement; copies of the guideline may differ on that number, so do not key it. In immature teeth, start root canal treatment only if the pulp dies and becomes infected or inflammatory resorption appears.",
+   "conditions": "IADT 2020, read as the accepted manuscript, which gives 8 weeks as the point to start orthodontic movement; copies of the guideline may differ on that number, so do not key it. The manuscript gives no splint time for a complete root that went in more than 3 mm, so do not state one. EN-117 names intruded teeth for early root canal treatment without separating open tips; this record governs those. In immature teeth, start root canal treatment only if the pulp dies and becomes infected or inflammatory resorption appears.",
    "risk": "high",
    "cites": [
     {
