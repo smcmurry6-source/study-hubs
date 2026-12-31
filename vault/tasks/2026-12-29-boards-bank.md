@@ -73,7 +73,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-17-03](../../docs/boards/bank/reports/QB-17.md#qb-17-03). Eleven more, text only. None was dropped.
 - [x] [QB-17-04](../../docs/boards/bank/reports/QB-17.md#qb-17-04). Eight more, text only. None was dropped. **QB-17 is done.**
 - [x] [QB-18-01](../../docs/boards/bank/reports/QB-18.md#qb-18-01). Eleven oral surgery questions, text only. None was dropped.
-- [ ] QB-18-02 (perio, 3 to go, [from here](../../docs/boards/bank/reports/QB-18.md#for-the-next-session-qb-18-02)), then pediatrics (2) and ortho (2). Clinical dentistry.
+- [x] [QB-18-02](../../docs/boards/bank/reports/QB-18.md#qb-18-02). Four perio, three pediatrics and three ortho questions, text only. None was dropped. **QB-18 is done, and the endo chain with it.**
 - [ ] Make `tools/boards/lint-core.cjs` fail a question whose `fmt` isn't exactly `except`, `not` or `least`. One was saved as `EXCEPT`, and the question bank's EXCEPT filter missed it (fixed in QB-17-02).
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
@@ -173,6 +173,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-05 in [#873](https://github.com/smcmurry6-source/study-hubs/pull/873) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-05)): the last four cases need their image, two questions added and nine changed, 2,458 in all. **QB-24 is done, and the gpath row with it,** except two physiology questions.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-04 in [#874](https://github.com/smcmurry6-source/study-hubs/pull/874) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-04)): eight operative and prevention questions, none dropped, 2,466 in all. **QB-17 is done.** Next in that chain is QB-18-01.
 - 2026-12-31. Claude Code (the endo chain) did QB-18-01 in [#875](https://github.com/smcmurry6-source/study-hubs/pull/875) ([report](../../docs/boards/bank/reports/QB-18.md#qb-18-01)): eleven oral surgery questions, none dropped, 2,477 in all. Next in that chain is QB-18-02, perio.
+- 2026-12-31. Claude Code (the endo chain) did QB-18-02 in [#PRNUM](https://github.com/smcmurry6-source/study-hubs/pull/PRNUM) ([report](../../docs/boards/bank/reports/QB-18.md#qb-18-02)): ten perio, pediatrics and ortho questions, none dropped, 2,492 in all. **QB-18 is done.** The endo chain stops here.
 
 ## Outcome
 
