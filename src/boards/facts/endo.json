@@ -5645,8 +5645,8 @@
   {
    "id": "EN-207",
    "topic": "endo-errors",
-   "claim": "A nickel-titanium file turning in a curved canal is stretched and squeezed at the bend with every turn, and this fatigue can break it there. It lasts less time in a sharper curve or at a higher speed, and longer when it keeps moving up and down. A file can also break by twisting, when its tip catches in a canal narrower than it is.",
-   "conditions": "The fatigue figures come from one bench test in metal blocks (2002, abstract). The twisting mechanism is from a 2024 review. Follow the maker for the speed.",
+   "claim": "A nickel-titanium file turning in a curved canal is stretched and squeezed at the bend with every turn, and this fatigue can break it there. It lasts less time in a sharper curve or at a higher speed, and longer when it keeps moving up and down. A file can also break by twisting, when its tip catches in a canal narrower than it is. A torque limit on the motor guards against twisting: it stops or reverses the file when the tip locks.",
+   "conditions": "The fatigue figures come from one bench test in metal blocks (2002, abstract). The twisting mechanism is from a 2024 review, the torque limit from a 2001 paper and the share of breaks from a 2021 systematic review (abstracts). Follow the maker for the speed.",
    "risk": "medium",
    "cites": [
     {
@@ -5673,6 +5673,16 @@
      "src": "glide-path-2024",
      "loc": "File separation",
      "quote": "Torsional stress mostly appears when an instrument tip is larger than the canal section that it passes through"
+    },
+    {
+     "src": "torque-controlled-motors-2001",
+     "loc": "Abstract",
+     "quote": "if a torque-controlled motor is loaded right up to the instrument-specific torque, the motor stops momentarily and/or starts rotating counter-clockwise"
+    },
+    {
+     "src": "niti-fracture-types-2021",
+     "loc": "Abstract",
+     "quote": "the major cause of separation of rotary instruments is flexural fatigue"
     }
    ],
    "units": [

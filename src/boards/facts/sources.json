@@ -13733,6 +13733,26 @@
     "kind": "xml",
     "date": "2026"
   },
+  "torque-controlled-motors-2001": {
+    "title": "Advantages and disadvantages of new torque-controlled endodontic motors and low-torque NiTi rotary instrumentation (abstract)",
+    "org": "Aust Endod J",
+    "citation": "Aust Endod J. 2001. PMID 12360669",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12360669/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12360669&retmode=xml",
+    "kind": "xml",
+    "date": "2001",
+    "note": "Quotes are from the abstract."
+  },
+  "niti-fracture-types-2021": {
+    "title": "Incidence of different types of intracanal fracture of nickel-titanium rotary instruments: a systematic review (abstract)",
+    "org": "J Contemp Dent Pract",
+    "citation": "J Contemp Dent Pract. 2021. PMID 34267014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34267014/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34267014&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
   "niti-cyclic-fatigue-2002": {
     "title": "Cyclic fatigue of endodontic nickel titanium rotary instruments: static and dynamic tests (abstract)",
     "org": "J Endod",
