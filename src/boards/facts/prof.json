@@ -6768,6 +6768,209 @@
     "prof"
    ],
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "ERGO-7",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "thoracic-outlet",
+   "claim": "Between the clavicle and first rib, compression of nerves can cause shoulder ache and tingling along the inner forearm and fingers four and five. Overhead work can worsen compression.",
+   "conditions": "Use to recognize a possible occupational trigger. Symptoms alone do not establish the diagnosis.",
+   "cites": [
+    {
+     "src": "aaos-tos",
+     "loc": "Anatomy and Symptoms",
+     "quote": "the thoracic outlet is the space between your collarbone (clavicle) and your first rib"
+    },
+    {
+     "src": "aaos-tos",
+     "loc": "Anatomy and Symptoms",
+     "quote": "aching pain in the neck, shoulder, arm, or hand"
+    },
+    {
+     "src": "aaos-tos",
+     "loc": "Anatomy and Symptoms",
+     "quote": "Pain, numbness, or tingling on the inside of the forearm and the fourth and fifth fingers of the hand"
+    },
+    {
+     "src": "aaos-tos",
+     "loc": "Anatomy and Symptoms",
+     "quote": "Overhead activities are particularly difficult because they worsen both types of compression"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BEH-19",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "countertransference",
+   "claim": "In therapy, countertransference describes reactions to a patient that stem from the therapist’s own conflicts or needs. Recognize and examine these reactions.",
+   "conditions": "Apply the term by analogy to clinician self-assessment. A difficult encounter alone is insufficient.",
+   "cites": [
+    {
+     "src": "apa-countertransference",
+     "loc": "Definition",
+     "quote": "the therapist’s unconscious (and often conscious) reactions to the patient"
+    },
+    {
+     "src": "apa-countertransference",
+     "loc": "Definition",
+     "quote": "These thoughts and feelings are based on the therapist’s own psychological needs and conflicts"
+    },
+    {
+     "src": "apa-countertransference",
+     "loc": "Definition",
+     "quote": "the analyst or therapist must be aware of, and analyze, countertransference"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ETH-44",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "error-disclosure",
+   "claim": "An involved physician should acknowledge the error, explain potential harm, future care and prevention efforts even when treatment stays the same. Liability concerns do not change the duty of honesty.",
+   "conditions": "Apply this medical ethics guidance explicitly by analogy. It sets no state legal deadline.",
+   "cites": [
+    {
+     "src": "ama-safety-86",
+     "loc": "Individual physicians",
+     "quote": "Concern regarding legal liability should not affect the physician’s honesty with the patient."
+    },
+    {
+     "src": "ama-safety-86",
+     "loc": "Individual physicians",
+     "quote": "Even when new information regarding the medical error will not alter the patient’s medical treatment or therapeutic options"
+    },
+    {
+     "src": "ama-safety-86",
+     "loc": "Individual physicians",
+     "quote": "Disclose the occurrence of the error, explain the nature of the (potential) harm"
+    },
+    {
+     "src": "ama-safety-86",
+     "loc": "Individual physicians",
+     "quote": "Explain efforts that are being taken to prevent similar occurrences in the future."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ETH-45",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "mobility-access",
+   "claim": "Under Americans with Disabilities Act guidance a provider must offer reasonable transfer and positioning help even when the patient comes alone. Extra time alone does not justify refusal. Reserve needed accessible equipment for scheduled visits.",
+   "conditions": "Assume a covered office and feasible assistance. No universal transfer technique.",
+   "cites": [
+    {
+     "src": "doj-mobility-care",
+     "loc": "Commonly Asked Questions",
+     "quote": "may come to an appointment alone, and the provider must provide reasonable assistance"
+    },
+    {
+     "src": "doj-mobility-care",
+     "loc": "Commonly Asked Questions",
+     "quote": "get on and off the exam table or other equipment"
+    },
+    {
+     "src": "doj-mobility-care",
+     "loc": "Commonly Asked Questions",
+     "quote": "you cannot refuse to treat a patient who has a disability just because the exam might take more of your or your staff’s time"
+    },
+    {
+     "src": "doj-mobility-care",
+     "loc": "Commonly Asked Questions",
+     "quote": "the staff should reserve the room with the accessible exam table for that patient’s appointment"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HPA-24",
+   "status": "verified",
+   "risk": "high",
+   "topic": "decedent-identification",
+   "claim": "HIPAA permits a covered office to disclose relevant records to a medical examiner or coroner for identification of a decedent without family authorization.",
+   "conditions": "Permission only. Limit the question to HIPAA and a verified official request.",
+   "cites": [
+    {
+     "src": "cfr-45-164-512",
+     "loc": "45 CFR 164.512(g)(1)",
+     "quote": "A covered entity may disclose protected health information to a coroner or medical examiner for the purpose of identifying a deceased person"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RM-23",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "teledentistry",
+   "claim": "ADA policy looks to the jurisdiction where the patient receives the service for licensure or other board authorization for teledentistry.",
+   "conditions": "Check local requirements. No assumption about a particular exception.",
+   "cites": [
+    {
+     "src": "ada-teledentistry",
+     "loc": "Patients’ rights and Licensure",
+     "quote": "licensed in the state where the patient receives services, or be providing these services as otherwise authorized by that state’s dental board"
+    },
+    {
+     "src": "ada-teledentistry",
+     "loc": "Patients’ rights and Licensure",
+     "quote": "in accordance with the laws of the state in which the patient receives service"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RM-24",
+   "status": "verified",
+   "risk": "high",
+   "topic": "controlled-substance-theft",
+   "claim": "A practitioner registrant must notify the local DEA Field Division Office in writing within one business day after discovering theft or significant loss of controlled substances. Complete electronic Form 106 is due within 45 days after discovery.",
+   "conditions": "Federal rule. Use confirmed theft or established significant loss. A discrepancy alone does not establish either.",
+   "cites": [
+    {
+     "src": "dea-loss-76",
+     "loc": "21 CFR 1301.76(b)",
+     "quote": "The registrant shall notify the Field Division Office of the Administration in his area, in writing"
+    },
+    {
+     "src": "dea-loss-76",
+     "loc": "21 CFR 1301.76(b)",
+     "quote": "theft or significant loss of any controlled substances within one business day of discovery"
+    },
+    {
+     "src": "dea-loss-76",
+     "loc": "21 CFR 1301.76(b)",
+     "quote": "file a complete and accurate DEA Form 106 with the Administration through DEA's Diversion Control Division secure network application within 45 days after discovery"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
   }
  ]
 }

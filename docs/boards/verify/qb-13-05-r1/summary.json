@@ -1,0 +1,156 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0261",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0267",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A through D all give the correct Form 106 deadline. The stem asks about both deadlines, yet a student who believes the filing period starts with Friday’s count can select B solely from the initial notice requirement.",
+          "suggestion": "Keep B. Give C written notice Tuesday with filing 45 days after the final count, and revise its rationale to explain why discovery starts the filing period. This tests both deadlines and preserves A and D as challenges to the initial notice."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks which schedule meets both deadlines. A and B both specify Tuesday and filing within 45 days. B fails the written notice requirement, but its timing is correct, as the B rationale acknowledges. All four options supply the Form 106 deadline.",
+          "suggestion": "Ask which plan satisfies the federal notice and filing requirements. Keep A and B, change C to written notice Tuesday with electronic filing 60 days after discovery, and keep D as the late notice. Update the C rationale to explain the 45-day limit."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0263",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "B uses ‘once’ to imply that accepting an alternative is necessary. Taken literally, the dentist must also honor the refusal when the patient does accept an alternative. D still gives the more complete rule.",
+          "suggestion": "Make the intended condition explicit in B with ‘The refusal only if the patient accepts an alternative.’"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0259",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D’s rationale assumes the first examination occurred in a different state from the video visit. The stem places the original clinic and hotel in different states but never explicitly locates either encounter.",
+          "suggestion": "Explain that the location of a prior examination does not establish where the patient receives the video consultation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C alone repeats ‘at the second site’ from the stem. This makes it easier to spot the answer by matching the location instead of deciding which exercise demonstrates chart access.",
+          "suggestion": "Make the second site the setting for the entire exercise in the question and shorten C to ‘Retrieve and open a sample of charts from backup.’"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0262",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0266",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0260",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
