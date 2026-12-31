@@ -13653,6 +13653,81 @@
    ],
    "topic": "sialadenosis",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPM-23",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In a mixed red and white patch, the red part is the part most likely to show dysplasia or cancer, so a biopsy must include it. In a review of 13 patients with erythroplakia or a mixed patch, every red area showed some dysplasia or worse. In one mixed patch the red area was cancer, while the white area showed only thickened surface layers without dysplasia.",
+   "conditions": "Small single-clinic series (Hosni 2009: 11 mixed patches, 2 red ones). The authors advise several samples from a mixed patch, the red part included. Raised or nodular areas as biopsy targets rest on OPM-4 and OPM-6 (nonhomogeneous types carry the higher risk) and on BX-6 (avoid unrepresentative areas), not on this series. It does not say that a white area is safe.",
+   "cites": [
+    {
+     "src": "bjorl-speckled-2009",
+     "loc": "Results",
+     "quote": "Some degree of dysplasia was seen in all of the red patches"
+    },
+    {
+     "src": "bjorl-speckled-2009",
+     "loc": "Discussion",
+     "quote": "there was no dysplasia in the leukoplasic area, and malignancy in the erythroplasic area"
+    },
+    {
+     "src": "bjorl-speckled-2009",
+     "loc": "Discussion",
+     "quote": "taking biopsies of various areas in cases of speckled leukoplakia, including the erythroplasic component"
+    }
+   ],
+   "see": [
+    "OPM-12",
+    "BX-6",
+    "OBR-3"
+   ],
+   "units": [
+    "opath",
+    "oms"
+   ],
+   "topic": "biopsy-site",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OBR-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sending a patient for a biopsy does not end the dentist's part. Follow up until a definitive diagnosis is in, and make sure that the patient knows the result. In a closed referral loop the referring clinician receives and understands the results, and the patient is told clearly. Missed appointments, referral letters and conversations with the patient go in the chart.",
+   "conditions": "NIDCR states the follow-up duty for possible oral cancer. The closed loop comes from the IHI guide, written for medical referrals; applying it to a dental office is our reading. No source read here defines when a name leaves an office's own list: that is the same rule put to work. State law varies.",
+   "cites": [
+    {
+     "src": "nidcr-detecting-oc",
+     "loc": "What you can do",
+     "quote": "FOLLOW-UP to make sure a definitive diagnosis is obtained on any possible signs/symptoms"
+    },
+    {
+     "src": "ihi-closing-loop-2017",
+     "loc": "Step 8",
+     "quote": "the PCP receives and understands the results of the evaluation and the recommendations"
+    },
+    {
+     "src": "ihi-closing-loop-2017",
+     "loc": "Step 6",
+     "quote": "the patient receives clear communication from the specialist about the consultation"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "What to include in the record",
+     "quote": "patient noncompliance and missed appointment notes"
+    }
+   ],
+   "see": [
+    "OBR-7",
+    "ICR-10"
+   ],
+   "units": [
+    "opath",
+    "oms",
+    "prof"
+   ],
+   "topic": "referral-tracking",
+   "recorded": "2026-12-31"
   }
  ]
 }

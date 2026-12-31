@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Linked case E (QB-23-E)
+
+Four new questions about one patient, 2,318 in all: a smoker with a red and white patch on his tongue. They ask how to describe it from the photo, what to do when the surgeon can't see him for seven weeks, where and how to take the sample, and when his name can come off the referral list.
+No key was wrong. The check found one choice that could be read as a second right answer, and the audit found two questions that common sense could answer. All three were fixed. 7 helpers. Next in this chain is case F. [Report](bank/reports/QB-23.md#qb-23-e).
+
 ### 2026-12-31 · Prosthodontics, fifth batch (QB-16-05)
 
 Twelve new prosthodontics questions, 2,314 in all: when to consider referring a patient whose sound dentures keep failing, an implant screw that keeps loosening, a partial that fits its cast but not the mouth, what "140% higher risk" means, a try-in for milled dentures, antibiotics for an implant, a numb lip after an implant, judging how long crowns last, denture stomatitis that keeps coming back, eight teeth that never formed, pemphigoid under a denture, and a root-filled tooth for a clasp.

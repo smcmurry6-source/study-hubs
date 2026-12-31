@@ -13,6 +13,7 @@ const QB2003 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 
 const QB2004 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 const QB2005 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
 const QB2006 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 2 } };
+const QB23E = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -5049,6 +5050,70 @@ const items = [
     why: ['A dark flat spot that stays in one place would need this. A dark, matted coat on top of the tongue is overgrown papillae, and it clears over a few weeks of brushing. The dark specks near the front are the same stained papillae.', 'A steroid inhaler can cause thrush, but it leaves white flecks or a red surface, not a black, hairy one.', 'Low vitamin B12, which years of metformin can cause, can turn the tongue red and swollen. It does not grow a black coat.', 'Correct. Brushing sheds the long papillae and the color that they hold.'],
     cue: 'Black, hairy tongue: brush it, then recheck.',
     refs: ['WRL-30', 'WRL-5', 'WRL-7', 'WRL-31'], cc: 'CC23', fk: 'FK6', cog: 2, diff: 1, concept: 'black-hairy-tongue', sec: 'opath-pigmented' },
+  // ---------- c-opath-0011: QB-23, case E (a red and white patch) ----------
+  { ...QB23E, id: 'b-opath-0314', case: 'c-opath-0011', phase: 'dx',
+    stem: 'The dentist is writing up the exam. Which line describes the color and surface of the patch in the image?',
+    choices: ['Evenly white, and flat throughout',
+      'Evenly white, with a raised, bumpy part',
+      'Red and white, and flat throughout',
+      'Red and white, with a raised, bumpy part'],
+    answer: 3,
+    ex: 'The patch covers much of the side of his tongue, toward the back. Red areas show between the white ones, and a thick, bumpy ridge stands up near its top edge. Both details matter. White patches that are partly red or lumpy turned into cancer about four times as often as even ones in a 2025 analysis. The cream layer on top of the tongue is ordinary coating, not part of the patch. Write down the site, size, color, surface and firmness before giving the patch a name. Names such as leukoplakia come only after other causes are ruled out, and the biopsy settles what it is.',
+    why: ['The coating on top of the tongue is flat and pale, but it is not the patch. The patch is on the side, and it has red areas and a raised ridge.',
+      'The raised part is there, but red areas show between the white ones. Leaving out the red leaves out a warning sign.',
+      'The colors are right, but a thick, bumpy ridge stands up near the top edge of the patch.',
+      'Correct. The patch mixes red and white, and part of it is raised and bumpy. Both raise the concern for cancer.'],
+    cue: 'Describe first, name later: site, size, color, surface, firmness. Red or lumpy areas raise the worry.',
+    refs: ['OPM-4', 'OPM-6', 'OPM-3', 'WRL-5'],
+    cc: 'CC3', cc2: ['CC42'], fk: 'FK6', cog: 2, diff: 1, concept: 'describe-mixed-patch', sec: 'opath-cancer' },
+
+  { ...QB23E, id: 'b-opath-0315', case: 'c-opath-0011', phase: 'plan',
+    stem: 'This dentist does biopsies, and the nearest oral surgeon has no opening for seven weeks. By ADA guidance, how should the dentist manage the patch?',
+    choices: ['Recheck it here in two weeks, and take a sample if it hasn\'t healed.',
+      'Take a small sample of it here this week, and send it to a pathologist.',
+      'Cut out all of it here this week, with a rim of normal tissue around it.',
+      'Brush cells from it here today, and take a sample if any look abnormal.'],
+    answer: 1,
+    ex: 'This patch is suspicious today. It is firm, mixed red and white, and still there after three months in a heavy smoker. For a suspicious patch, the ADA advises a biopsy, or a referral for one, right away. Seven weeks is not right away. A small sample gives the diagnosis and leaves the edges of the patch in place for the surgeon who may have to remove it. A dentist who doesn\'t do biopsies can phone for an earlier visit or send him somewhere else. The brush test is tempting because it is quick. But normal cells would not make this patch safe.',
+    why: ['A two-week recheck is for a patch that looks harmless. This one has already been there for three months and looks suspicious.',
+      'Correct. A suspicious patch needs a tissue sample now, and a small one is enough for the diagnosis.',
+      'If this is cancer, cutting it out here removes the edges that the cancer surgeon needs to see. A small sample gives the diagnosis.',
+      'A brush test can miss cancer. The ADA keeps it for patients who can\'t get a biopsy or don\'t want one, and he can get one here or elsewhere.'],
+    cue: 'Suspicious patch: tissue now, by whoever can take it soonest. No recheck and no brush test first.',
+    refs: ['BX-1', 'OBR-2', 'BX-5', 'BX-2', 'OCA-17', 'OBR-7'],
+    cc: 'CC42', cc2: ['CC22'], fk: 'FK6', cog: 3, diff: 2, concept: 'suspicious-lesion-late-appointment', sec: 'opath-cancer' },
+
+  { ...QB23E, id: 'b-opath-0316', case: 'c-opath-0011', phase: 'dx',
+    stem: 'Find these places on his tongue in the image. If only one sample could be taken, which would best show whether there is cancer and whether it has grown deeper?',
+    choices: ['Top center of the image: a piece of tissue cut out',
+      'Top center of the image: cells collected with a brush',
+      'Right side of the image: a piece of tissue cut out',
+      'Right side of the image: cells collected with a brush'],
+    answer: 2,
+    ex: 'The patch fills the right side of the image. Sample its red areas first, because they are the most likely to show severe change or cancer. A raised, lumpy area is also worth sampling. In one small study of red and mixed patches, every red area had abnormal cells. In one patient the red area was cancer, while the white area of the same patch showed only thickening. The top center is tempting because it looks pale and thick, but that is only the coating on top of the tongue. One sample can still miss the worst spot, so a large mixed patch often needs more than one.',
+    why: ['A piece of tissue is the right sample, but this is the cream coating on top of the tongue. It would show built-up keratin, not what the patch is.',
+      'This is the cream coating on top of the tongue, not the patch. Loose cells also can\'t show how deep a change goes.',
+      'Correct. This samples the patch itself, where the red areas and the ridge are, with enough depth to show whether cancer has grown into the tissue below.',
+      'This is the right place. But loose cells can\'t show whether cancer has grown into the tissue below.'],
+    cue: 'Sample the patch, not the coating: cut a piece from its red or raised part.',
+    refs: ['OPM-23', 'OPM-12', 'OPM-6', 'BX-4', 'BX-6', 'WRL-5'],
+    cc: 'CC10', cc2: ['CC4'], fk: 'FK6', cog: 3, diff: 2, concept: 'biopsy-site-mixed-patch', sec: 'opath-cancer' },
+
+  { ...QB23E, id: 'b-opath-0317', case: 'c-opath-0011', phase: 'eval',
+    stem: 'Suppose a specialist saw him within days and biopsied the patch. The dentist\'s office keeps a list of patients it has sent out for a diagnosis. When can his name safely come off the list?',
+    choices: ['When the biopsy result is in his chart and he has been told',
+      'When the pathology report reaches the office and shows no cancer',
+      'When he calls to say that the specialist told him the result',
+      'When the specialist writes that the biopsy was done and takes over his care'],
+    answer: 0,
+    ex: 'Two things close this loop: the office has the biopsy result, and he knows it. Each of the other choices is missing one or both. A result with no cancer is tempting, because it sounds like the end. But he may still be waiting to hear, and it may show cell changes that need follow-up. If no result comes, ask for it, because silence doesn\'t mean that it was normal. Chart each contact, and any visit he misses. This list tracks the diagnosis, so it ends there. If the result is cancer, track his visit with the cancer team next.',
+    why: ['Correct. The office has the diagnosis, and he knows it.',
+      'He may not know the result yet. No cancer can still mean cell changes that need treatment or regular checks.',
+      'He knows, but the office has no report. He may have misheard or left something out, so ask the specialist for it.',
+      'This shows that he went. The result can still get lost, and the office that sent him should know what it was.'],
+    cue: 'A biopsy referral is finished when the result is in and the patient knows it.',
+    refs: ['OBR-9', 'OBR-7', 'OPM-3', 'OPM-6'],
+    cc: 'CC46', cc2: ['CC42'], fk: 'FK9', cog: 2, diff: 2, concept: 'referral-open-until-result', sec: 'opath-cancer' },
 ];
 
 const cases = [
@@ -5122,6 +5187,18 @@ const cases = [
     items: ["b-opath-0139","b-opath-0140","b-opath-0141","b-opath-0142"],
     added: "2026-12-22",
     checked: {"on":"2026-12-22","by":"verify","round":1} },
+  { id: 'c-opath-0011', units: ['opath'],
+    box: { patient: 'Male, 58 years old',
+      cc: '"This patch in my mouth won\'t go away." (3 months)',
+      hx: ['Hypertension', 'Lisinopril 20 mg daily; no known drug allergies',
+        'Last dental visit 4 years ago', 'Smokes a pack a day, for 35 years; drinks 3 beers most evenings', 'Roofer'],
+      findings: ['BP 138/86 mmHg, pulse 78/min',
+        'Patch: see image; about 3 cm long, firm, not tender, and gauze does not wipe it off',
+        'The lower teeth beside the patch have no sharp edges and don\'t rub it',
+        'No numbness; no lumps felt in the neck'] },
+    stim: ['img-opath-0033'],
+    items: ['b-opath-0314', 'b-opath-0315', 'b-opath-0316', 'b-opath-0317'],
+    added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } },
 ];
 
 module.exports = { items, cases };

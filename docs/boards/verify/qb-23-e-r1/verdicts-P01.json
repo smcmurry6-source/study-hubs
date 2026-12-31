@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says that the note decides 'who is seen first', which nudges a test-wise student to the most alarming description (C, red plus raised) without reading the image. R02's stem ('The dentist suspects cancer') adds to it if the student can look ahead in the set.",
+    "suggestion": "Use a neutral lead: 'The dentist is writing the referral note. Which line describes the color and surface of the patch in the image?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A is the strongest distractor. The stem sets up an access problem (nearest surgeon, seven weeks), and the 2017 ADA guideline (BX-1) allowed cytology to start the process in areas with limited access until a biopsy can be done. A still loses, because its purpose is 'to see if it can wait' and B offers a biopsy sooner, but the why line for A doesn't mention the access exception a student may cite.",
+    "suggestion": "Add to the why for A: 'Poor access can justify a brush test only when no biopsy can be arranged, and it never shows that a suspicious patch can wait.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Soon' in B is undefined, while the stem's problem is a wait of seven weeks and the other half of B says 'this week'.",
+    "suggestion": "'Take a small sample here this week, or find a specialist who can do it within days.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says that no tooth or filling rubs the patch, but the image shows decayed, dark lower teeth right beside it. A student could suspect trauma and defend the two-week recheck in D.",
+    "suggestion": "Have the box address what is seen, e.g. 'Lower teeth next to the patch are decayed but smooth; none rubs it.' Use this only if it suits the photograph."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Primary FK1 (structure and function) fits poorly: the item tests management of a suspected cancer. FK6 (pathology) is listed only as secondary.",
+    "suggestion": "Make FK6 primary, unless the hub's own blueprint says otherwise."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for C says 'This takes the red or raised part of the patch', but option C says only 'Right side of the image: a piece of tissue cut out'. The right side also holds white areas, so the main lesson and the memory cue (sample the red or raised part) are not what the options separate; they separate the patch from the coating.",
+    "suggestion": "Reword the why: 'This samples the patch itself, where the red areas and the ridge are, with enough depth...'. Or name the red, raised area in options B and C."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "BX-4's condition says to key the lost tissue architecture, not 'surface cells only', because some brushes reach deeper cells. Options A and B say 'cells brushed off the surface'. The why lines mostly rest on the right reason.",
+    "suggestion": "Change A and B to 'cells collected with a brush', and say in the why for B that loose cells lose the tissue's layers, so they can't show invasion."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Primary FK5 (host defense) fits poorly for choosing a biopsy site and type; FK6 (pathology) is only secondary.",
+    "suggestion": "Make FK6 primary, unless the hub's own blueprint says otherwise."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Option C, 'When the specialist confirms the biopsy and takes over his care', can be read as 'confirms the diagnosis by biopsy and takes over'. Read that way, a definite diagnosis exists and the specialist has him, so C is close to as defensible as D. The why for C ('This shows that he went') shows that the intended meaning is only that the biopsy was done.",
+    "suggestion": "Reword C: 'When the specialist confirms that the biopsy was done and takes over his care'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says that the list is for patients sent out 'for a diagnosis', and A says 'likely diagnosis'. The word 'likely' marks A as wrong for a student who only matches words.",
+    "suggestion": "Reword A: 'When the specialist writes with a diagnosis from the exam and a plan'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem opens with 'A specialist biopsies the patch', which hints at the biopsy or referral key of R02 if the student can see later items first.",
+    "suggestion": "Keep the order fixed and show the items one at a time, or lock R02 before R04 appears."
+   }
+  ]
+ }
+]
