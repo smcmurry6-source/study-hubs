@@ -4218,7 +4218,7 @@
   {
    "id": "GBC-19",
    "topic": "CLIA and waived tests in the office",
-   "claim": "A facility that performs even one test on human samples for diagnosis, prevention or treatment, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed. The American Diabetes Association cautions against point-of-care A1C devices for screening or diagnosis, so a waived A1C test is for following known diabetes. Sites with a certificate of waiver are not subject to routine surveys (inspections).",
+   "claim": "A facility that performs even one test on human samples for diagnosis, prevention or treatment, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed. The American Diabetes Association cautions against point-of-care A1C devices for screening or diagnosis, so a waived A1C test is for following known diabetes. Sites with a certificate of waiver are not subject to routine surveys (inspections). Labs running more complex tests start on a certificate of registration and are inspected later.",
    "conditions": "New York and Washington run their own programs, and state rules can be stricter. A complaint can still bring an unannounced survey.",
    "risk": "medium",
    "cites": [
@@ -4261,6 +4261,11 @@
      "src": "cms-clia-certificate",
      "loc": "Will my laboratory receive a CMS survey?",
      "quote": "Laboratories that have a COW or PPM certificate are not subject to routine surveys"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Types of certificates",
+     "quote": "conduct nonwaived (moderate and/or high complexity) testing until the laboratory is surveyed (inspected)"
     }
    ],
    "units": [
