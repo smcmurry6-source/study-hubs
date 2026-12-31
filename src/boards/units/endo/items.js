@@ -3286,41 +3286,41 @@ const items = [
     refs: ['EN-187', 'EN-126'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'success-rate-depends-on-imaging', sec: 'endo-outcomes' },
   // QB-15-07
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0277', phase: 'dx',
-    stem: "Yesterday a dentist cleaned the canals of tooth 14, which had a dead pulp, with sodium hypochlorite. Today the patient's cheek is swollen, with no fever. The dentist is deciding between hypochlorite pushed past the root tip and a flare-up of the infection. Which detail from yesterday best supports hypochlorite?",
+    stem: "Yesterday a dentist cleaned the canals of tooth 19, which had a dead pulp, with sodium hypochlorite. Today the patient's cheek is swollen, with no fever. The dentist is deciding between hypochlorite pushed past the root tip and a flare-up of the infection. Which detail from yesterday best supports hypochlorite?",
     choices: [
-      'A dark area at the tip of the palatal root before treatment',
-      'Throbbing pain that built up in the evening, once the numbness had worn off',
-      'Sharp pain that came on in seconds, while the tooth was still numb',
-      'Pus that drained from the canal when the tooth was first opened'
+      'A strong bleach taste while the canals were rinsed',
+      'Throbbing pain that built up in the evening, once the numbness wore off',
+      'Sharp pain while the canals were rinsed, though the tooth was numb',
+      'Soreness that evening on biting, with no swelling yet'
     ],
     answer: 2,
     ex: "Hypochlorite burns living tissue the moment it leaves the root, so severe pain comes at once and breaks through the anesthetic. Swelling, bruising and bleeding into the canal follow. The tempting answer is the throbbing pain that evening. That is how a flare-up behaves: it builds hours or days after the visit, as inflammation around the root grows. Both can leave a swollen cheek the next day, so ask when the pain began.",
     why: [
-      'A dark area shows the dead pulp had already caused bone loss at the root tip. It fits a flare-up at least as well, and says nothing about the rinsing.',
+      'A bleach taste means some solution leaked into the mouth, past the dental dam. It says nothing about what passed the root tip.',
       'Pain that builds over hours fits a flare-up. A hypochlorite injury hurts at once.',
-      'Correct. Sudden, severe pain while the tooth is numb, during the rinsing, is the classic start of a hypochlorite injury.',
-      'Pus shows an infection was there before the canals were rinsed, which leans toward a flare-up.'
+      'Correct. Sudden, severe pain during rinsing, even in a numb tooth, is the classic start of a hypochlorite injury.',
+      'Soreness on biting is common the evening after any root canal visit, so it does not point to hypochlorite.'
     ],
-    cue: 'Swollen the day after a root canal: pain in seconds means hypochlorite; pain that built over hours means a flare-up',
-    refs: ['EN-188'], cc: 'CC27', fk: 'FK5', cog: 2, diff: 2, concept: 'hypochlorite-or-flare-up', sec: 'endo-errors' },
+    cue: 'Swollen the day after a root canal: pain during rinsing points to hypochlorite; pain that built over hours points to a flare-up',
+    refs: ['EN-188', 'EN-141'], cc: 'CC27', fk: 'FK5', cog: 2, diff: 2, concept: 'hypochlorite-or-flare-up', sec: 'endo-errors' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0278', phase: 'tx',
     stem: "While a dentist rinses the canals of tooth 5 with sodium hypochlorite, the patient cries out and the cheek begins to swell. Blood wells up through the opening in the tooth. Breathing and blood pressure are normal, and there is no rash. The dentist stops rinsing and gives more anesthetic. What should the dentist do about the blood?",
     choices: [
       'Let it flow and suction it away, because it carries some of the solution out',
       'Press an epinephrine pellet into the canal, because bleeding adds to the swelling',
       'Pack the canal with calcium hydroxide, because it neutralizes the solution',
-      'Dry the canal and seal the tooth, because blood in it feeds bacteria'
+      'Flush it out with saline under firm pressure, because that dilutes the solution'
     ],
     answer: 0,
     ex: "Sudden pain, swelling and blood in the canal mean hypochlorite has gone past the root tip. Let the canal bleed: the flow carries some of the solution out and eases pressure in the tissue. Stopping the blood is tempting because the cheek is swelling, but plugging the canal traps the solution where it does harm. Then rinse gently with saline, use cold packs on the cheek for the first day, follow the patient closely, and refer if the swelling spreads or breathing is affected.",
     why: [
       'Correct. Drainage through the canal removes some of the hypochlorite and lowers the pressure in the swollen tissue.',
-      'Plugging the canal keeps the solution and the blood in the tissue, so the swelling and the injury get worse, not better.',
+      'Plugging the canal keeps the solution and the blood in the tissue, which can make the swelling and the injury worse.',
       'Calcium hydroxide is also strongly alkaline, so it does not neutralize hypochlorite, and packing it in blocks the drainage.',
-      'Sealing the tooth while it still bleeds shuts in the solution and the pressure. Keeping bacteria out can wait until the bleeding slows.'
+      'Saline is the right rinse, but only with gentle pressure. A firm flush can drive more of the solution past the root tip.'
     ],
     cue: 'Hypochlorite past the root tip: stop, let the canal bleed, rinse gently with saline, cold packs',
-    refs: ['EN-188'], cc: 'CC27', fk: 'FK6', cog: 2, diff: 2, concept: 'hypochlorite-let-it-bleed', sec: 'endo-errors' },
+    refs: ['EN-188', 'EN-74'], cc: 'CC27', fk: 'FK6', cog: 2, diff: 2, concept: 'hypochlorite-let-it-bleed', sec: 'endo-errors' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0279', phase: 'dx', fmt: 'least',
     stem: "Tooth 30 had a root canal one year ago. The dark area at its root tips has grown since then. The dentist wonders whether this is a tumor or another disease that did not start in the pulp. Which finding gives the LEAST reason to suspect that?",
     choices: [
@@ -3335,10 +3335,10 @@ const items = [
       'Most large lesions still come from the pulp, but a width of 2 cm or more raises the chance of another disease.',
       'Correct. A short filling gives an ordinary reason for the lesion to grow: bacteria left in the end of the canal.',
       'Lesions from the pulp tend to be round. An irregular outline was linked with other diseases.',
-      'A cancer that has spread to the jaw can look like a root tip infection. Among cancers mistaken for one, these are reported most often.'
+      'A cancer that has spread to the jaw can look like a root tip infection. Among cancers mistaken for one, those that spread from elsewhere in the body are reported most often.'
     ],
     cue: 'Dark area grows after a root canal: wide, not round, or a past cancer means biopsy; a short filling points to leftover infection',
-    refs: ['EN-189', 'EN-86'], cc: 'CC10', fk: 'FK6', cog: 2, diff: 2, concept: 'lesion-not-from-the-pulp', sec: 'endo-apical-dx' },
+    refs: ['EN-189', 'EN-95', 'EN-107'], cc: 'CC10', fk: 'FK6', cog: 2, diff: 2, concept: 'lesion-not-from-the-pulp', sec: 'endo-apical-dx' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0280', phase: 'dx',
     stem: "A flight attendant with a stuffy nose has aching in several upper left back teeth each time the plane descends. It fades within an hour of landing. Those teeth respond normally to cold, percussion and biting. Two have old fillings with sound margins, and the radiographs look normal. What best explains the ache?",
     choices: [
@@ -3374,7 +3374,7 @@ const items = [
       'Correct. The post blocks the way to the canal, and removing it risks cracking the root, so the tip is easier to reach by surgery.'
     ],
     cue: 'Failed root canal: a poor filling or leaking crown favors going back in; a post you cannot safely remove favors surgery',
-    refs: ['EN-191', 'EN-113', 'EN-86'], cc: 'CC28', fk: 'FK7', cog: 3, diff: 2, concept: 'surgery-when-canal-blocked', sec: 'endo-outcomes' },
+    refs: ['EN-191', 'EN-113', 'EN-86'], cc: 'CC28', fk: 'FK3', cog: 3, diff: 2, concept: 'surgery-when-canal-blocked', sec: 'endo-outcomes' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0282', phase: 'plan',
     stem: "A 24-year-old was hit in the mouth this morning. Tooth 8 has been driven 8 mm up into the socket. Its root is fully formed. What is the best plan for the tooth and its pulp?",
     choices: [
@@ -3404,7 +3404,7 @@ const items = [
     answer: 1,
     ex: "Pus takes the easiest path through bone and gum, so a tract often opens away from the tooth that feeds it, sometimes beside a healthy one. In one study of 100 patients, the opening was right over the diseased tooth in only 20. It is tempting to blame the nearest tooth, and that is how the wrong tooth gets a root canal. Trace the tract with a gutta-percha cone, test both pulps and look at both root tips before choosing.",
     why: [
-      'A tooth that feeds a gum boil has a dead pulp, so no response to cold is a strong clue.',
+      'A tooth that feeds a gum boil usually has a dead pulp, so no response to cold is a strong clue.',
       'Correct. The tract can travel before it breaks through, so where it opens often misleads.',
       'The cone follows the tract to where it starts, which makes it one of the best tests here.',
       'A dark area shows where infection has reached the bone, so it helps point to the source.'
@@ -3412,7 +3412,7 @@ const items = [
     cue: 'Gum boil: where it opens often misleads; trace it with gutta-percha and test the teeth',
     refs: ['EN-192'], cc: 'CC20', fk: 'FK6', cog: 2, diff: 1, concept: 'gum-boil-opening-misleads', sec: 'endo-apical-dx' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0284', phase: 'dx',
-    stem: "Tooth 13 got a root canal, a post and a crown six years ago. It is now sore to bite on. The root filling is dense and full length. A probe drops 9 mm at one narrow buccal spot and 3 mm elsewhere. A dark area runs from the root tip up that side of the root. On CBCT, streaks from the post hide the root around it. What is the best next step?",
+    stem: "Tooth 13 got a root canal, a post and a crown six years ago. It is now sore to bite on. The root filling is dense and full length. A probe drops 9 mm at one narrow buccal spot and 3 mm elsewhere. A dark area runs from the root tip up that side of the root. A CBCT scan is hard to read because of streaks from the post. What is the best next step?",
     choices: [
       'Redo the root canal, and probe the spot again in 3 months',
       'Clean the root at that spot, and probe it again in 3 months',
@@ -3423,7 +3423,7 @@ const items = [
     ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT often misses a thin crack beside metal. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That works when the pulp was dead and untreated. This canal is already well filled.",
     why: [
       'The filling is already dense and full length, and a new one would not close a crack. Look first.',
-      'One narrow, deep spot with healthy gum around it is not gum disease, so cleaning the root would only delay the answer.',
+      'One narrow, deep spot with healthy gum around it is unlikely to be gum disease, so cleaning the root would only delay the answer.',
       'Correct. Seeing the root is the surest way to confirm a crack that the scan cannot show, and it settles whether the tooth can stay.',
       'Sealing the tip treats infection from the canal. If the root is cracked along its length, the surgery fails.'
     ],
@@ -3446,13 +3446,13 @@ const items = [
       'An hour out of the mouth is long enough for a dry tooth to lose its root cells. It should go back in first, and then to the dentist.'
     ],
     cue: 'Knocked-out permanent tooth at practice: teach the people on the field to put it back at once',
-    refs: ['EN-194', 'EN-119'], cc: 'CC53', fk: 'FK7', cog: 2, diff: 2, concept: 'teach-coaches-to-replant', sec: 'endo-emergency' },
+    refs: ['EN-194', 'EN-119'], cc: 'CC53', fk: 'FK9', cog: 2, diff: 2, concept: 'teach-coaches-to-replant', sec: 'endo-emergency' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0286', phase: 'plan',
     stem: "A right-sided sinus infection has lasted four months despite two courses of antibiotics. A surgeon plans to open the sinus next month and asks for a dental opinion. Tooth 3 is painless and restorable, but its pulp is dead and its dark area reaches the sinus floor. What should the dentist tell the surgeon?",
     choices: [
       '"I\'ll start a root canal on tooth 3 now. Let\'s recheck the sinus before the surgery."',
-      '"Go ahead with the surgery. I\'ll treat tooth 3 later if the sinus doesn\'t clear."',
-      '"Please cancel the surgery. A root canal on tooth 3 will clear the sinus."',
+      '"Go ahead with the surgery. I\'ll start the root canal on tooth 3 once the sinus has healed."',
+      '"I\'ll start a root canal on tooth 3 now. You can take the surgery off the schedule."',
       '"Please remove tooth 3 during the surgery, so the source and the sinus are treated in one visit."'
     ],
     answer: 0,
@@ -3460,13 +3460,13 @@ const items = [
     why: [
       'Correct. It treats the source without delay and keeps the surgery open for a sinus that does not clear.',
       'Sinus surgery alone may not cure the infection while the tooth keeps feeding it.',
-      'Treating the tooth clears some sinuses, but many patients still need surgery. Recheck before canceling.',
+      'Treating the tooth clears some sinuses, but many patients still need surgery. Recheck before canceling it.',
       'The tooth can be restored, and a root canal treats the source too. Taking it out gives up a tooth that can be saved.'
     ],
     cue: 'One-sided sinus infection with a dead upper molar: treat the tooth, recheck the sinus, and plan with the surgeon',
     refs: ['EN-195', 'EN-51'], cc: 'CC12', fk: 'FK7', cog: 2, diff: 2, concept: 'sinusitis-coordinate-with-ent', sec: 'endo-nonodontogenic' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0287', phase: 'plan',
-    stem: "A 34-year-old who wore braces as a teenager has a small pink spot near the gum on the front of tooth 9. The tooth is comfortable and responds normally to cold. A probe drops into a hollow just under the edge of the gum. Its floor is hard and scratchy, and it bleeds. The dentist does not treat this problem. Which referral fits best?",
+    stem: "A 34-year-old who wore braces as a teenager has a small pink spot near the gum on the front of tooth 9. The tooth is comfortable and responds normally to cold. A probe drops into a hollow just under the edge of the gum. The floor of the hollow feels hard and scratchy, and the hollow bleeds when probed. The dentist does not treat this problem. Which referral fits best?",
     choices: [
       'To an oral surgeon, to remove the tooth before the damage spreads',
       'To a periodontist, to cover the exposed root with a gum graft',
@@ -3478,7 +3478,7 @@ const items = [
     why: [
       'The spot is small and the tooth is comfortable, so find out how far it goes before giving up on the tooth.',
       'The hollow is missing root, not missing gum. A graft would cover it while it kept growing.',
-      'The pulp responds normally, and this damage starts outside the root. A root canal is needed only if it has reached the pulp.',
+      'The pulp responds normally, and this damage starts outside the root. A root canal may be needed if the damage is deep or has reached the pulp.',
       'Correct. The scan shows the depth and spread, which decide whether the root can be repaired from outside.'
     ],
     cue: 'Pink spot and a hard, scratchy, bleeding hollow at the edge of the gum with a normal pulp: external cervical resorption; CBCT, then repair',
