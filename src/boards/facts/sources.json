@@ -12438,5 +12438,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4877414&rettype=xml",
     "kind": "xml",
     "date": "2016"
+  },
+  "dm-sprintec": {
+    "title": "Sprintec (norgestimate and ethinyl estradiol): prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=90240210-0bca-4a55-99dc-19f2b40d8e3f",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/90240210-0bca-4a55-99dc-19f2b40d8e3f.xml",
+    "kind": "spl",
+    "date": "2026-08-31"
   }
 }

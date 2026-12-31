@@ -385,6 +385,11 @@
      "src": "ada-pain-2024",
      "loc": "Recommendation 1.1 / 2.1",
      "quote": "the panel suggests initiating the pain management using an NSAID alone (eg, 400 mg of ibuprofen or 440 mg of naproxen sodium) or in combination with acetaminophen (eg, 500 mg)"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Recommendation 1.4",
+     "quote": "the panel suggests the postprocedural use of acetaminophen alone at full therapeutic dose (eg, 1,000 mg)"
     }
    ],
    "units": [
@@ -4928,7 +4933,7 @@
    "id": "DI-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Antibiotics and birth control pills: CDC says most broad-spectrum antibiotics don't make combined oral contraceptives less effective, but rifampin does. Amoxicillin's own label still warns that it may lower estrogen reabsorption and the pill's effect.",
+   "claim": "Antibiotics and birth control pills: CDC says most broad-spectrum antibiotics don't make combined oral contraceptives less effective, but rifampin does. Amoxicillin's own label still warns that it may lower estrogen reabsorption and the pill's effect. With an enzyme inducer such as rifampin, the pill's label calls for a backup method during treatment and for 28 days after it ends.",
    "conditions": "CDC's category for rifampin or rifabutin with combined pills is 3. Name CDC when keying that amoxicillin doesn't matter, because the drug's label differs.",
    "stem_names": [
     "CDC"
@@ -4948,6 +4953,11 @@
      "src": "dm-amoxicillin",
      "loc": "7.4 Oral Contraceptives",
      "quote": "leading to lower estrogen reabsorption and reduced efficacy of combined oral estrogen/progesterone contraceptives"
+    },
+    {
+     "src": "dm-sprintec",
+     "loc": "7 Drug Interactions, enzyme inducers",
+     "quote": "to continue back-up contraception for 28 days after discontinuing the enzyme inducer"
     }
    ],
    "see": [
@@ -5201,6 +5211,11 @@
      "src": "greenland-pvalues-2016",
      "loc": "Common misinterpretations of confidence intervals, no. 21",
      "quote": "comparison between groups requires statistics that directly test and estimate the differences across groups"
+    },
+    {
+     "src": "greenland-pvalues-2016",
+     "loc": "Common misinterpretations of single P values",
+     "quote": "when a study is large, very minor effects or small assumption violations can lead to statistically significant tests"
     }
    ],
    "topic": "reading-evidence",
