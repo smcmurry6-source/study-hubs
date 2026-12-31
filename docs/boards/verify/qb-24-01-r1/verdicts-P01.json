@@ -1,0 +1,101 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why line D says using miconazole in the mouth does not make it safe with warfarin. That is true (the buccal tablet label warns about it), but the cited record only says azoles as a class potentiate warfarin and does not address a topical or buccal azole.",
+    "suggestion": "Cite a miconazole buccal label record for the warfarin warning, or leave the line and note the source gap."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says 'the same organism' and 'a second, longer course of treatment' without saying the course was antifungal. A student who missed R01 cannot tell what kind of treatment cleared the plaque, and the whole key rests on that.",
+    "suggestion": "If the set allows it, say 'a second, longer course of antifungal treatment'. R03's options already make plain that the treatment is a drug against an infection."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line D says the form is confirmed by 'the organism in the tissue'. The cited record requires Candida hyphae in the lesion, and it warns that the organism's presence alone proves little.",
+    "suggestion": "Say 'by hyphae of the organism in the tissue plus complete clearing after treatment'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The source photograph is only 374 px wide. The lace pattern at the back of the cheek still reads at 300 px, but it turns soft as soon as a student zooms in.",
+    "suggestion": "Use a larger copy from the source if there is one."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why line D and the explanation say a delayed allergy can appear after years of contact. That is accepted teaching, but WRL-15 only calls the reaction 'delayed hypersensitivity', which refers to the hours-to-days timing of the response and not to years of quiet exposure.",
+    "suggestion": "Add a source for sensitization after long contact, or note that this line is standard teaching."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key (A) is the longest option, by a few characters.",
+    "suggestion": "Trim A to 'A band of lymphocytes under the epithelium, with basal cell breakdown'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that names a drug class and the only one with the word 'Topical'; A, C and D name single drugs. The mismatch draws the eye to the key.",
+    "suggestion": "Name a drug in B, for example 'Fluocinonide gel, applied to the erosions', and keep the class in the why line."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "WRL-14 supports a topical corticosteroid with an antifungal as first line. It does not support tacrolimus as second line (why A) or systemic steroids being kept for severe or widespread disease (why C). Both statements are correct.",
+    "suggestion": "Add a record for second-line calcineurin inhibitors and for the role of systemic corticosteroids."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ }
+]

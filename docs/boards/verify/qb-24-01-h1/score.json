@@ -1,0 +1,138 @@
+[
+ {
+  "id": "b-opath-0106",
+  "key": "D",
+  "sure": [
+   87,
+   76
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "A middle-aged woman with matching changes on both cheeks, burning with spicy food and bilateral tender tongue erosions fits lichen planus, and the left side has no amalgam to explain a contact reaction.",
+   "A middle-aged woman with matching changes on both cheeks, burning with spicy food and bilateral tongue erosions fits oral lichen planus."
+  ]
+ },
+ {
+  "id": "b-opath-0135",
+  "key": "D",
+  "sure": [
+   57,
+   53
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "An unrinsed steroid inhaler plus a recent antibiotic with burning and a bad taste on the soft palate points to acute candidiasis; the words don't settle white plaques versus redness, and I lean to plaques.",
+   "An unrinsed steroid inhaler plus a recent antibiotic means acute candidiasis, and a bad taste with a coated tongue leans slightly to the pseudomembranous form over the erythematous one."
+  ]
+ },
+ {
+  "id": "b-opath-0146",
+  "key": "A",
+  "sure": [
+   68,
+   64
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "A stinging tongue in a healthy young woman with nothing that wipes off and no firm areas suggests geographic tongue, whose pattern moves, though the vegetarian diet hints at an anemia question.",
+   "A stinging tongue with nothing that wipes off, no firm areas and otherwise normal mucosa suggests geographic tongue, which changes from week to week, though the vegetarian diet hints at anemia."
+  ]
+ },
+ {
+  "id": "b-opath-0152",
+  "key": "B",
+  "sure": [
+   78,
+   77
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Recurrent 5 mm single sores since age 15 that heal in under 2 weeks without scars, long before the braces, fit minor aphthae, with herpes possible if the site is keratinized.",
+   "Recurrent 5 mm sores since age 15 that heal in under 2 weeks without scars, and that began before the braces, fit minor aphthae."
+  ]
+ },
+ {
+  "id": "b-opath-0160",
+  "key": "B",
+  "sure": [
+   51,
+   54
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless, stable cheek bump in someone who chews his cheek suggests a fibroma, but the habit could be a lure for a yellow lipoma in the photograph.",
+   "A painless, stable cheek bump in someone who chews his cheek fits an irritation fibroma."
+  ]
+ },
+ {
+  "id": "b-opath-0175",
+  "key": "D",
+  "sure": [
+   69,
+   56
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "An incidental, painless mandibular lesion in a young man with no jaw widening and no solid part on CT fits an odontogenic keratocyst that grows along the marrow.",
+   "A painless incidental lesion in a young man with no jaw expansion and no solid part on CT fits an odontogenic keratocyst growing along the marrow space."
+  ]
+ },
+ {
+  "id": "b-opath-0181",
+  "key": "C",
+  "sure": [
+   68,
+   66
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "A smooth, painless lip swelling of 2 months in a 19-year-old who chews his lips fits a mucocele from a torn duct, and no blanching argues against a varix.",
+   "A smooth, painless lip swelling in a young lip chewer that does not blanch under a glass slide fits a mucocele from a torn duct."
+  ]
+ },
+ {
+  "id": "b-rad-0110",
+  "key": "B",
+  "sure": [
+   54,
+   47
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Comparing upper with lower root tips suggests the upper ones are hidden by a dark air band, which happens when the tongue is not held against the palate.",
+   "A difference between the upper and lower root tips suggests the dark air space over the upper apices when the tongue is not held against the palate."
+  ]
+ }
+]

@@ -1,0 +1,101 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is partly visible. The occlusal plane looks flat to slightly inverted, and the bright hard palate line runs at the upper root tips, both signs of a raised chin. The broad dark band is still the difference between the arches, so B stays the single best answer, but the why line reads as if no chin sign is present.",
+          "suggestion": "In D's why line add: 'A thin bright palate line is present here too, but it does not explain the broad dark band below it.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A's why line does not say what parted lips would look like, so it teaches only half the contrast.",
+          "suggestion": "Add that open lips put a dark area over the crowns of the front teeth, not the root tips."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem points out that a recent periapical image is on file and names ALARA, so checking existing images first is easy to pick. Difficulty 3 looks high.",
+          "suggestion": "Set difficulty to 2, or move the periapical image into the patient box so the student has to notice it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R02 mentions one recent periapical image on file; here two periapical images at different horizontal angles are available, with no word on where the second came from.",
+          "suggestion": "Open with 'The referring office sends two periapical images taken at different horizontal tube angles...'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and cue name the parallax rule but never state it, so a student who missed the item still cannot use it.",
+          "suggestion": "Add: 'The object that moves in the same direction as the tube is on the lingual (palatal) side; the one that moves the opposite way is labial.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem dates the recommendations to 2024, but the cited records (RXS-3, RXS-5, RXS-10) quote an ADA web page and show no year.",
+          "suggestion": "Add the publication year to the record, or drop '2024' from the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
