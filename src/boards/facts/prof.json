@@ -6660,6 +6660,98 @@
     "prof"
    ],
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "SAFE-5",
+   "status": "verified",
+   "risk": "low",
+   "topic": "burnout-risk",
+   "claim": "Long and unpredictable hours, including unexpected double shifts, and little schedule control are sources of stress in health care. Putting patients first can delay help for the worker.",
+   "conditions": "NIOSH describes risks. These observations alone do not diagnose burnout or establish fitness to practice.",
+   "cites": [
+    {
+     "src": "niosh-worker-stress",
+     "loc": "Healthcare workers and stress and Characteristics that can increase risk",
+     "quote": "Long and often unpredictably scheduled hours of work"
+    },
+    {
+     "src": "niosh-worker-stress",
+     "loc": "Healthcare workers and stress and Characteristics that can increase risk",
+     "quote": "Unexpected double shifts."
+    },
+    {
+     "src": "niosh-worker-stress",
+     "loc": "Healthcare workers and stress and Characteristics that can increase risk",
+     "quote": "High administrative burdens and little control over schedules."
+    },
+    {
+     "src": "niosh-worker-stress",
+     "loc": "Healthcare workers and stress and Characteristics that can increase risk",
+     "quote": "it can ultimately be harmful if it delays or prevents workers from getting the help that they need"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ERGO-6",
+   "status": "verified",
+   "risk": "low",
+   "topic": "combined-wrist-risks",
+   "claim": "NIOSH lists the combination of forceful hand use, repetition and awkward wrist posture among risks for carpal tunnel syndrome. Screen for these together during a task.",
+   "conditions": "Other combinations also carry risk. This is a screen for exposures, without a quantitative ranking or diagnosis.",
+   "cites": [
+    {
+     "src": "niosh-ergonomic-risks",
+     "loc": "Workplace conditions and Specific musculoskeletal disorders and their risk factors",
+     "quote": "Physical stress comes from the force, repetition and postures required in job tasks."
+    },
+    {
+     "src": "niosh-ergonomic-risks",
+     "loc": "Workplace conditions and Specific musculoskeletal disorders and their risk factors",
+     "quote": "Poor shoulder and wrist posture"
+    },
+    {
+     "src": "niosh-ergonomic-risks",
+     "loc": "Workplace conditions and Specific musculoskeletal disorders and their risk factors",
+     "quote": "Carpal Tunnel Syndrome (CTS) Force and repetition Force and posture Force, repetition, and posture"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HPA-23",
+   "status": "verified",
+   "risk": "low",
+   "topic": "public-review-reply",
+   "claim": "A patient posting a review does not authorize a covered practice to disclose identifiable treatment or billing details in public replies. OCR identified disclosures in responses to patient reviews without valid authorizations.",
+   "conditions": "HIPAA enforcement example, settled without admission of liability. A general invitation to contact the office need reveal no protected information.",
+   "cites": [
+    {
+     "src": "ocr-elite-dental",
+     "loc": "Page 1, I.2, and page 2, I.3",
+     "quote": "details of her treatment plan, insurance and cost information"
+    },
+    {
+     "src": "ocr-elite-dental",
+     "loc": "Page 1, I.2, and page 2, I.3",
+     "quote": "impermissibly disclosed PHI of other patients when it responded to those patients’ reviews without valid authorizations"
+    },
+    {
+     "src": "ocr-elite-dental",
+     "loc": "Page 1, I.2, and page 2, I.3",
+     "quote": "This Agreement is not an admission of liability by ELITE."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
   }
  ]
 }
