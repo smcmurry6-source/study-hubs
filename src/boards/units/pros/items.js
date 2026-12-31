@@ -3928,9 +3928,9 @@ const items = [
     cue: 'Soft bone and low insertion torque: let the implant heal for months before it carries a crown',
     refs: ['IMP-40', 'IMP-2'], cc: 'CC4', fk: 'FK1', cog: 3, diff: 2, concept: 'soft-bone-implant-loading', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0284', phase: 'plan',
-    stem: "An implant at the tooth 30 site has healed. Tooth 29 is missing, and tooth 28 has healthy roots but needs a crown. No other implant can be placed, so one bridge will join tooth 28 to the implant. How should tooth 28 be connected to the bridge, and why?",
+    stem: "An implant at the tooth 30 site has healed. Tooth 29 is missing, and tooth 28 has a healthy root but needs a crown. No other implant can be placed, so one bridge will join tooth 28 to the implant. How should tooth 28 be connected to the bridge, and why?",
     choices: [
-      'Rigidly, because teeth on flexible joints have sometimes sunk',
+      'Rigidly, because a tooth on a flexible joint can sink',
       'Rigidly, because the tooth and implant will then move equally',
       'With a flexible joint, because it lets the tooth move naturally',
       'With a flexible joint, because it makes the bridge last longer'
@@ -3951,7 +3951,7 @@ const items = [
       'Relieve the lower base over each sore spot',
       'Adjust the bite in the mouth with marking paper',
       'Shorten the lower borders a little at a time',
-      'Adjust the bite on an articulator with a new bite record'
+      'Adjust the bite with the dentures on an articulator'
     ],
     answer: 3,
     ex: "Dentures that hold well until the patient chews point to an uneven bite. So do sore spots with no clear ulcer. The bite is best corrected on an articulator, with the dentures mounted from a new bite record. Grinding from paper marks in the mouth is tempting because it treats the right cause. But the soft tissue gives under the dentures and hides the error, so the marks can mislead.",
@@ -3964,7 +3964,7 @@ const items = [
     cue: 'Dentures hold until chewing, with vague sore spots: suspect the bite, and correct it on an articulator',
     refs: ['CDN-40', 'CDN-17'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 3, concept: 'clinical-remount', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0286', phase: 'tx',
-    stem: "A 3-year-old upper complete denture is loose. The ridge has healed and is healthy. The denture teeth are barely worn, and the bite and jaw height are right. The pink acrylic is porous all through and has cracked twice. Which is the smallest job that fixes all of these problems?",
+    stem: "An upper complete denture made 3 years ago is loose. The ridge has healed and is healthy. The denture teeth are barely worn, and the bite and jaw height are right. The pink acrylic is porous all through and has cracked twice. Which is the smallest job that fixes all of these problems?",
     choices: [
       'A hard reline',
       'A crack repair and a hard reline',
@@ -4021,17 +4021,17 @@ const items = [
       'Use a thicker material for the wash'
     ],
     answer: 1,
-    ex: "The crown fits the die and not the tooth, so the die is too small. That can happen when the wash has nowhere to go and presses on the set putty. The putty springs back once the impression leaves the mouth, and the mold shrinks. Carving space and vents into the putty, or using a spacer, lets the wash escape. Pressing harder is tempting because it seems to capture more detail, but it squeezes the putty more.",
+    ex: "The crown fits the die and not the tooth, so the die is probably too small. In a two-step impression, that can happen when the wash has nowhere to go and presses on the set putty. The putty springs back once the impression leaves the mouth, and the mold shrinks. Carving space and vents into the putty, or using a spacer, lets the wash escape. Pressing harder is tempting because it seems to capture more detail, but it squeezes the putty more.",
     why: [
       'More pressure squeezes the putty more, so it springs back further.',
       'Correct. With room to flow, the wash doesn\'t squeeze the putty, and the die comes out the right size.',
       'Polyvinyl siloxane keeps its size for days, so pouring sooner would not help.',
       'A thicker wash escapes less easily, so it would press on the putty more.'
     ],
-    cue: 'Fits the die but binds on the tooth: the die is too small. In a two-step impression, give the wash room',
+    cue: 'Fits the die but binds on the tooth: the die is probably too small. In a two-step impression, give the wash room',
     refs: ['IMR-7', 'IMR-3'], cc: 'CC37', fk: 'FK3', cog: 3, diff: 3, concept: 'putty-wash-small-die', sec: 'pros-fixed-clinical' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0290', phase: 'plan',
-    stem: "Some earrings give a patient a rash, and a patch test confirms a nickel allergy. The plan for tooth 19 is a titanium implant and a porcelain crown on a base-metal alloy. What is the smallest change to the plan that deals with this allergy?",
+    stem: "Some earrings give a patient a rash, and a patch test confirms a nickel allergy. The plan for tooth 19 is a titanium implant and a crown of porcelain fused to a base-metal alloy. What is the smallest change to the plan that deals with this allergy?",
     choices: [
       'No change to the implant or the crown',
       'A ceramic crown on the same implant',
@@ -4057,7 +4057,7 @@ const items = [
       'Pilocarpine tablets'
     ],
     answer: 2,
-    ex: "Nystatin suspension is often a third to a half sugar, and the patient holds it in the mouth four times a day. With little saliva to clear it, that sugar can feed decay. Pilocarpine is tempting because it is taken for a dry mouth, but it raises the flow of saliva. Check the label, and ask whether a swallowed antifungal such as fluconazole is safe for the patient. Clotrimazole troches are made with sugars too.",
+    ex: "Nystatin suspension is often a third to a half sugar, and the patient holds it in the mouth four times a day. With little saliva to clear it, that sugar can feed decay. Pilocarpine is tempting because it is taken for a dry mouth, but it raises the flow of saliva. Check the label. A swallowed antifungal avoids the sugar, but it has to be checked against the patient's other drugs. Clotrimazole troches are made with sugars too.",
     why: [
       'Chlorhexidine is an antiseptic. It lowers the number of bacteria and doesn\'t feed them.',
       'It can color the palate after years of use, but it is swallowed and isn\'t known for causing decay.',
@@ -4080,11 +4080,11 @@ const items = [
     cue: 'Lip smacking and a darting tongue on metoclopramide: call the prescriber that day, before remaking the denture',
     refs: ['CDN-43', 'GE-2', 'ACE-1', 'XE-2'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2, concept: 'metoclopramide-dyskinesia', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0293', phase: 'plan',
-    stem: "Lower molars are missing on both sides. An RPI clasp was planned for tooth 28, but an I-bar can't be used there. A cast arm from the proximal plate will grip the undercut near the front of the tooth's cheek side instead. Which design still lets go of the tooth when the base sinks during chewing?",
+    stem: "The lower molars and second premolars are missing on both sides. An RPI clasp was planned for tooth 28, but an I-bar can't be used there. A cast arm from the proximal plate will grip the undercut near the front of the tooth's cheek side instead. Which design still lets go of the tooth when the base sinks during chewing?",
     choices: [
-      'Mesial rest, with the arm starting on the survey line',
+      'Mesial rest, with the arm running along the survey line',
       'Mesial rest, with the arm starting above the survey line',
-      'Distal rest, with the arm starting on the survey line',
+      'Distal rest, with the arm running along the survey line',
       'Distal rest, with the arm starting above the survey line'
     ],
     answer: 0,
@@ -4098,22 +4098,22 @@ const items = [
     cue: 'No room for an I-bar: use a mesial rest and an arm that runs along the survey line, never above it (RPA)',
     refs: ['RPD-31', 'RPD-9', 'RPD-4'], cc: 'CC29', fk: 'FK2', cog: 3, diff: 3, concept: 'rpa-clasp', sec: 'pros-rpd' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0294', phase: 'plan',
-    stem: "Only 2 mm of bone is left under the sinus at the tooth 14 site. The surgeon plans to graft through a side window now and place the implant months later. The patient asks why it can't all be done at once. What is the usual reason?",
+    stem: "An implant at the tooth 14 site needs a sinus graft through a side window first. The patient would like one operation instead of two. What most decides whether the implant can go in on the same day as the graft?",
     choices: [
-      'The implant might block the blood supply to the graft',
-      'The implant might not be held steady while the graft heals',
-      'The implant might tear the lining of the sinus',
-      'The implant might let mouth bacteria into the graft'
+      'How large the side window has to be',
+      'How well the remaining bone can hold it steady',
+      'How high the sinus lining has to be lifted',
+      'Whether the graft is bone or a bone substitute'
     ],
     answer: 1,
-    ex: "An implant has to be steady while bone grows onto it. With 2 mm of the patient's own bone, there may be too little to hold it, and a fresh graft can't. So the usual plan is to graft, wait and then place the implant. Tearing the sinus lining is a real risk of the graft itself, whichever day the implant goes in. Some surgeons do both at once with good results, which saves an operation, when they can get the implant steady.",
+    ex: "An implant has to be steady while bone grows onto it, and a fresh graft can't hold it. Only the patient's own bone under the sinus can. When very little is left, the usual plan is to graft, wait and place the implant months later. The graft material is a tempting answer, but same-day implants have been placed with a bone substitute. Some surgeons place the implant at once even in 3 mm of bone or less, with good results in a small study.",
     why: [
-      'The implant doesn\'t stop the graft from healing. Implants put in on the same day have done well in a small study.',
-      'Correct. So little bone may not hold the implant steady.',
-      'The lining can tear while it is being lifted, with or without an implant.',
-      'A graft can get infected whichever day the implant goes in, so this isn\'t the reason to wait.'
+      'The window is made to lift the lining and place the graft. Its size doesn\'t hold the implant.',
+      'Correct. The implant needs a firm grip from the start, and the graft can\'t give it.',
+      'The lift makes room for the length of the implant. It doesn\'t give the implant anything to grip.',
+      'Neither one holds an implant steady while it is fresh, and implants have been placed at once with a substitute.'
     ],
-    cue: 'Very little bone under the sinus: graft first and place the implant later, because so little bone may not hold it steady',
+    cue: 'Sinus graft and implant on the same day? Only if the patient\'s own bone can hold the implant steady',
     refs: ['IMP-43', 'IMP-2'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'sinus-graft-staging', sec: 'pros-implants' }
 ];
 

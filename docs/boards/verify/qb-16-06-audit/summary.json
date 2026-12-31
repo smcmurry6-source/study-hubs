@@ -1,0 +1,226 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0286",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'A 3-year-old upper complete denture' reads for a moment like a 3-year-old patient.",
+          "suggestion": "'An upper complete denture made 3 years ago is loose.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0292",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0288",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0284",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem says tooth 28 'has healthy roots'. A lower first premolar usually has one root.",
+          "suggestion": "'tooth 28 has a healthy root but needs a crown'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Choice B is the only one with a hedged, evidence-style reason ('have sometimes sunk'); A, C and D make flat claims, so B reads as the careful one.",
+          "suggestion": "Shorten B to 'Rigidly, because a tooth on a flexible joint can sink', which matches the flat tone of the others."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0290",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'a porcelain crown on a base-metal alloy' is awkward and could be read as an all-porcelain crown on something else. The explanation has to clarify that the alloy is under the porcelain.",
+          "suggestion": "'a titanium implant and a crown of porcelain fused to a base-metal alloy'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0283",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0289",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The crown fits the die and not the tooth, so the die is too small' states as certain what is only the likely cause. A distorted impression or die gives the same picture.",
+          "suggestion": "'so the die is probably too small or distorted. With this technique, a small die is likely when the wash has nowhere to go...' Soften the cue the same way."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0287",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests how attachments behave (hold, height, sideways force), which is a materials and physics question. FK9 does not fit unless it covers more than behavioral science and ethics.",
+          "suggestion": "Change the foundation tag to the materials one used on the other prosthetic items (FK3)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0291",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation suggests fluconazole and says only to ask whether it is safe, but this patient takes hydroxychloroquine. Both drugs can prolong the QT interval, so the specific caution in this very patient goes unsaid.",
+          "suggestion": "'...ask the prescriber whether a swallowed antifungal such as fluconazole is safe with hydroxychloroquine, because both can affect the heart rhythm' (add a cited fact), or drop the fluconazole sentence."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0285",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and C both say 'Adjust the bite', and the stem asks for the 'most accurate way'. That phrase, with C's extra detail ('with a new bite record', the longest choice), points to C once a student has settled on the bite.",
+          "suggestion": "Ask 'Which is the best way to correct the likely cause?' and shorten C to 'Adjust the bite with the dentures on an articulator'. Keep the new bite record in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0294",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem opens with 'Only 2 mm of bone is left', and C is the only choice that follows from having little bone. Common sense says 2 mm of bone can't hold a screw steady, so a student who knows nothing about sinus grafts picks C. A (blood supply), B (torn lining) and D (bacteria) would apply at any bone height.",
+          "suggestion": "Test the decision instead of the obvious reason. For example, describe two sites (2 mm and 7 mm of bone under the sinus, both needing a graft) and ask what most decides whether the implant can go in on the day of the graft, with choices such as the steadiness the patient's own bone can give, the kind of graft material, the size of the side window and the thickness of the sinus lining. Or keep the question and tie the wrong choices to the thin bone too, such as 'Drilling through so little bone would tear the lining' and 'So little bone can't supply blood to the graft and the implant together'; check each one against a source."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0293",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem contradicts itself. If only the lower molars are missing, tooth 29 is still there and is the tooth beside the base. A clasp with a proximal plate on tooth 28 would have tooth 29 behind it, so there is no space for the plate and tooth 28 is not the end abutment.",
+          "suggestion": "Change 'tooth 28' to 'tooth 29', or keep tooth 28 and write 'The lower molars and second premolars are missing on both sides.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The choices say only where the arm 'starts', but the explanation and the cited fact need the whole arm to stay on or below the survey line, with just the tip in the undercut.",
+          "suggestion": "Use 'with the arm running along the survey line' in C and D, to match the explanation and the cue. Leave 'starting above the survey line' in A and B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
