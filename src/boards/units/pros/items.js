@@ -25,6 +25,9 @@ const BASE = {
   added: ADDED, checked: null
 };
 
+// QB-23, case C: one patient, four linked questions (verify/qb-23-c-r1, a1, r2).
+const QB23C = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } };
+
 const items = [
   { ...BASE,
     id: "b-pros-0101",
@@ -4114,7 +4117,47 @@ const items = [
       'Neither one holds an implant steady while it is fresh, and implants have been placed at once with a substitute.'
     ],
     cue: 'Sinus graft and implant on the same day? Only if the patient\'s own bone can hold the implant steady',
-    refs: ['IMP-43', 'IMP-2'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'sinus-graft-staging', sec: 'pros-implants' }
+    refs: ['IMP-43', 'IMP-2'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'sinus-graft-staging', sec: 'pros-implants' },
+  { ...QB23C,
+    id: "b-pros-0295", case: "c-pros-0010", phase: "dx",
+    stem: "The dentist wants to know if teeth 2 and 4 could hold a new bridge. What does the radiograph show about their support beside the gap?",
+    choices: ["Tooth 2 is the weaker end: less of its root is in bone", "Tooth 4 is the weaker end: less of its root is in bone", "Both ends are equally weak: bone meets the two roots at the same level", "Neither end is weak: bone covers both roots well"],
+    answer: 1, fixed: false,
+    ex: "Follow the bone from the gap to each tooth. At tooth 4, the premolar, it reaches only the end of the root. At tooth 2, the molar, it covers much more of the root. The part of a tooth outside the bone works as a lever on the part inside. As a rule of thumb, a bridge needs at least as much root in bone as there is tooth outside it. Tooth 4 falls far short of that beside the gap. Tooth 2 is the better of the two, but it has lost bone as well. The front side of tooth 4 is harder to read, so the question asks only about the side that faces the gap.",
+    why: ["Beside the gap, bone covers much more of the root of tooth 2 than of tooth 4.", "Correct. Beside the gap, bone reaches only the end of the root of tooth 4.", "The two differ. The bone slopes away from the molar and leaves much more of the premolar's root bare.", "Most of the root of tooth 4 is bare beside the gap, and tooth 2 has lost bone too."],
+    cue: "Judge a bridge's end teeth by the root still in bone, not by the crown or the metal on it.",
+    refs: ["PDX-29", "PDX-10", "PDX-11"], cc: "CC7", fk: "FK2", cog: 3, diff: 2, concept: "abutment-bone-on-radiograph", sec: "pros-planning"
+  },
+  { ...QB23C,
+    id: "b-pros-0296", case: "c-pros-0010", phase: "plan",
+    stem: "Once her gums are healthy, she wants to replace the missing teeth on both sides. She brings a leaflet about a study in which 90% of bridges were still in place after 10 years. The study followed patients at a university clinic who came in twice a year. Which plan fits her best?",
+    choices: ["A new bridge on the right and a partial denture on the left, since 9 in 10 bridges last 10 years", "A new bridge on the right and another on the left, since neither has to come out for cleaning", "A partial denture on the left only, since the old bridge on the right still fills its gap", "One partial denture for both sides, since a tooth can be added to it if she loses another"],
+    answer: 3, fixed: false,
+    ex: "The old bridge comes out first. Then one partial denture can replace the teeth on both sides, even though the left side has no back tooth to hold a bridge. On the right, a new bridge would rest only on teeth 2 and 4, which have lost bone. The partial denture shares the load with other teeth and the palate, and it can be adapted if one of the two is lost. The 90% comes from people who were seen twice a year, and she has stayed away for 6 years. Some teeth with little bone do hold bridges for years, but only with steady care. Her stiff hands are a real drawback, so check that she can take the denture out, and make it easy to grip. (The study is made up for this question.)",
+    why: ["The figure comes from patients with regular care. Her end teeth have lost bone, and she has missed 6 years of visits.", "On the left, no tooth is left behind the gap, so a bridge would have to hang the molars off the teeth in front.", "The old bridge already moves when she chews, and its end teeth have lost bone. It isn't a lasting answer.", "Correct. It needs no back tooth on the left, and it spreads the load over other teeth and the palate. If it is designed for it, a tooth can be added later."],
+    cue: "Before you quote a survival figure, ask if the study's patients were like yours.",
+    refs: ["RPD-32", "PDX-12", "PDX-11"], cc: "CC12", fk: "FK10", cog: 3, diff: 2, concept: "replacement-choice-survival-figure", sec: "pros-planning"
+  },
+  { ...QB23C,
+    id: "b-pros-0297", case: "c-pros-0010", phase: "tx",
+    stem: "Her stage III periodontitis is treated with cleaning below the gums, and her home care improves. Three months later, her other pockets are 4 mm or less and don't bleed. Tooth 6, which the final plan depends on, still has a 7 mm pocket that bleeds. The tooth is firm, and most of its root is in bone. What should happen next?",
+    choices: ["Final impressions now, since one pocket left means that treatment has met its goals", "Final impressions now, with cleanings every 3 months, since the tooth is firm", "Surgery to reach the root at tooth 6, then measure again before the final impressions", "Extraction of tooth 6 before the final impressions, since the pocket outlasted treatment"],
+    answer: 2, fixed: false,
+    ex: "This recheck is the checkpoint between controlling the disease and making the final work. The goal is no pocket over 4 mm that bleeds, and no pocket of 6 mm or more. Tooth 6 misses both. For a pocket this deep, European guidance suggests access flap surgery, which opens the gum so that the root can be cleaned. The result shows whether the tooth can be relied on. If tooth 6 failed later, the new work would have to be changed with it.",
+    why: ["A 7 mm pocket that bleeds misses the goals, even if it is the only one.", "Being firm isn't enough. Cleanings every 3 months are for gums that have met the goals, and this pocket hasn't.", "Correct. The disease at a supporting tooth is controlled and checked before the final work is made.", "Too soon. The tooth is firm with most of its root in bone, and the pocket can still be treated."],
+    cue: "A supporting tooth with a bleeding pocket of 6 mm or more: treat and remeasure before the final impressions.",
+    refs: ["PDX-19", "PT-3", "PT-4", "PDX-11"], cc: "CC12", fk: "FK7", cog: 3, diff: 2, concept: "residual-pocket-before-final-work", sec: "pros-planning"
+  },
+  { ...QB23C,
+    id: "b-pros-0298", case: "c-pros-0010", phase: "fu",
+    stem: "The final replacement is in, and no pocket bleeds or is deeper than 4 mm. There are open spaces between her back teeth. She can hold a hairbrush, but she can't button a shirt. Which plan for cleaning her teeth and for visits fits her best?",
+    choices: ["Powered toothbrush and interdental brushes; a visit every 3 months", "Powered toothbrush and string floss; a visit every 12 months", "Standard manual toothbrush and interdental brushes; a visit every 12 months", "Standard manual toothbrush and string floss; a visit every 3 months"],
+    answer: 0, fixed: false,
+    ex: "Her hands decide the tools, and her history decides the visits. She can hold something wide, but fine finger work is hard. The American Dental Association (ADA) suggests an electric toothbrush with a wide handle, or a manual one with its handle built up, and interdental brushes or a floss holder. After gum disease, European guidance recommends interdental brushes before floss where they fit, and her open spaces have room. She has lost a lot of bone and stayed away for years, so she needs to be seen often: 2 to 4 times a year is usual. If she wears a partial denture, she also cleans it every day.",
+    why: ["Correct. The tools match her grip and the open spaces, and the visits match her past gum disease.", "Winding floss takes finger work she can't do, and a yearly visit is too rare for someone who has lost this much bone.", "Interdental brushes suit her, but a thin manual handle is hard for her to hold, and a yearly visit is too rare.", "Has the right visits, but both tools ask for a grip she doesn't have, and floss isn't the first choice in open spaces."],
+    cue: "Stiff hands: a wide handle and interdental brushes. Past gum disease: frequent visits.",
+    refs: ["PDX-30", "PT-5", "PT-8"], cc: "CC52", fk: "FK9", cog: 3, diff: 2, concept: "home-care-limited-dexterity", sec: "pros-planning"
+  }
 ];
 
 const cases = [
@@ -4152,7 +4195,11 @@ const cases = [
 
   { id: "c-pros-0009", units: ["pros"],
     box: {"patient":"Female, 79 years old","cc":"\"My lower denture floats around and I can't chew meat.\" (2 years)","hx":["Hypertension; hypothyroidism; osteopenia treated with calcium and vitamin D (no antiresorptive drugs)","Amlodipine 5 mg daily; levothyroxine 50 µg daily; calcium carbonate with vitamin D twice daily","Edentulous for 25 years; current complete dentures 6 years old; maxillary denture satisfactory","No known drug allergies","Widowed, lives with her daughter, who reports nighttime grinding; nonsmoker"],"findings":["BP 134/78 mm Hg","Mandibular ridge severely resorbed posteriorly; anterior mandibular arch V-shaped (tapered); mental foramina near the crest in the premolar region","Panoramic radiograph: about 18 mm of bone height between the foramina; no anterior loop seen","Mandibular denture adequately extended but lifts when she opens wide; maxillary denture retentive and stable","Plan agreed: a mandibular overdenture on two implants placed between the mental foramina, with a new maxillary complete denture made to oppose it"]},
-    stim: [], items: ["b-pros-0185","b-pros-0140","b-pros-0141","b-pros-0186"], beats: {}, added: ADDED, checked: R8 }
+    stim: [], items: ["b-pros-0185","b-pros-0140","b-pros-0141","b-pros-0186"], beats: {}, added: ADDED, checked: R8 },
+
+  { id: "c-pros-0010", units: ["pros"],
+    box: {"patient":"Female, 67 years old","cc":"“My bridge moves when I chew, and I have no back teeth on the other side.”","hx":["Osteoarthritis in both hands","Acetaminophen as needed","No known drug allergies","Last dental visit 6 years ago; nonsmoker","Can’t pay for implants or bone grafts"],"findings":["BP 128/78 mm Hg","Upper right: an old bridge replaces tooth 3 and is held by teeth 2 and 4; all of it moves slightly","Upper left: teeth 14, 15 and 16 are missing; tooth 13 is the last tooth","Plaque at most gumlines; pockets of 5 to 7 mm that bleed around teeth 2, 4, 5 and 6","No decay"]},
+    stim: ["img-pros-0001"], items: ["b-pros-0295","b-pros-0296","b-pros-0297","b-pros-0298"], beats: {}, added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 } }
 ];
 
 module.exports = { items, cases };

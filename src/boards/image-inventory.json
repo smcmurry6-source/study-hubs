@@ -20,6 +20,10 @@
 "b-opath-0175": {"image":"img-opath-0010","reads":"decides","why":"Where the lesion lies and how far it runs are only on the image; the text says only that the jaw is not widened","hidden":"2 of 2 right without the image, at most 55% sure"},
 "b-opath-0181": {"image":"img-opath-0003","reads":"decides","why":"Which lip it is on and its see-through look are only in the photo","hidden":"2 of 2 right without the image, at most 65% sure, after one rewrite"},
 "b-opath-0184": {"image":"img-opath-0012","reads":"no","why":"The stem names what the photo shows and asks for the next step","hidden":"2 of 2 right without the image, at most 97% sure"},
+"b-pros-0295": {"image":"img-pros-0001","reads":"decides","why":"Which end tooth has less bone is only on the image","hidden":"1 of 2 picked the right answer without the image, at most 37% sure"},
+"b-pros-0296": {"image":"img-pros-0001","reads":"no","why":"Asks which replacement fits her; the missing back teeth, missed visits and loose bridge are in the text","hidden":"not tested"},
+"b-pros-0297": {"image":"img-pros-0001","reads":"no","why":"Asks what to do about a pocket at tooth 6, described in the text","hidden":"not tested"},
+"b-pros-0298": {"image":"img-pros-0001","reads":"no","why":"Asks for home care and visits once the work is in","hidden":"not tested"},
 "b-rad-0101": {"image":"img-rad-0002","reads":"decides","why":"Nothing in the text says which surface","hidden":"2 of 2 right without the image, at most 38% sure"},
 "b-rad-0102": {"image":"img-rad-0002","reads":"no","why":"Asks what a guideline adds; any lucency would do","hidden":"2 of 2 right without the image, at most 95% sure"},
 "b-rad-0103": {"image":"img-rad-0002","reads":"no","why":"Asks about a separate bitewing","hidden":"2 of 2 right without the image, at most 97% sure"},
@@ -140,7 +144,6 @@
 {"row":"t-oper-090","slots":1,"brief":"QB-17","kind":"photo","instead":"Cupped cusps without the raised filling"},
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
-{"row":"t-pros-155","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case C. A periapical of an abutment tooth with bone loss, and a chart written to match"},
 {"row":"t-rad-068","slots":1,"brief":"QB-19","kind":"radiograph","instead":"A clearer film of pulp horns near the enamel; or text only, with the horns described"},
 {"row":"t-rad-070","slots":1,"brief":"QB-19","kind":"radiograph","instead":"The second question only: a child of 4 to 6 whose premolar buds are not visible yet, clear on a phone; or text only"},
 {"row":"t-rad-071","slots":1,"brief":"QB-19","kind":"radiograph","instead":"A clear photo of the pearl on an extracted molar exists (PMC11157986 Fig. 7, CC BY 4.0), but it tests a different skill; otherwise text only"},
@@ -470,6 +473,8 @@
 {"row":"t-anat-003","source":"PMC10726080 FIG2","why":"A clear, unmarked stone, but it can't decide the nerve question, and naming the stone repeats a rad question"},
 {"row":"t-anat-003","source":"PMC9009967; PMC11513440; PMC6504031; PMC4166645; PMC13590245","why":"Arrows or circles on the stone"},
 {"row":"t-oms-023","source":"PMC8722306 Fig. 3; PMC13764162 f001; PMC9785702 f001, f002 and f004","why":"Arrows or circles on the breaks, or plates and arch bars already in place"},
-{"row":"t-opath-063","source":"PMC10973809 panel A; PMC5012755 F0003; PMC9168016","why":"Poorer color or framing, or a skin tumor"}
+{"row":"t-opath-063","source":"PMC10973809 panel A; PMC5012755 F0003; PMC9168016","why":"Poorer color or framing, or a skin tumor"},
+{"row":"t-pros-155","source":"PMC12525208 Fig. 18, panel a","why":"The blind reader was only 40% sure which tooth had the least bone; a tilted molar and the gap dominate"},
+{"row":"t-pros-155","source":"PMC9756689 Fig. 3; PMC13717812 FIG3; the other views in PMC8665541 Fig. 2","why":"Bone lost at every tooth, or photos of radiographs, so no clear difference between two end teeth"}
 ]
 }
