@@ -1,0 +1,112 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A, B and C all end in the same overclaim, \"that would prove it\"; D is the only option without it. A test-wise student can pick D as the odd one out, or strike the three 'prove' options, without knowing why a comparison group matters.",
+        "suggestion": "Make the four parallel and soften the claim: end A, B and C with \"that would point to a cause\", and give D a matching second sentence, e.g. \"If far fewer of them had, that would point to a link.\" Don't just delete the tails: without them, A (timing unknown) becomes a partly valid objection."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The options give the key away by elimination. A says the third drug has been swapped and D is the paste with only two drugs, so the third drug must be the problem and C is the only option that still has it. A student who doesn't know that the paste contains minocycline (the point being tested) can still reach C.",
+        "suggestion": "Replace A with a dressing that doesn't point at the third drug, e.g. \"Chlorhexidine gel\" (with a new why line and support), and keep the clindamycin version for the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A is itself a triple antibiotic paste, so the unqualified C, \"Triple antibiotic paste\", overlaps it. The why line has to add \"its usual third drug\".",
+        "suggestion": "If A stays, write C as \"Standard triple antibiotic paste\"."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "\"Minocycline can darken the crown\" as a canal dressing isn't supported by the printed facts: LD-1 covers discoloration from tetracyclines taken during tooth development, and EN-157 doesn't mention staining.",
+        "suggestion": "Add a fact on crown staining from minocycline in the canal, or cut the sentence."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem counts teeth (120 teeth, 40 examined), but options A and B and the explanation talk about patients (\"the 40 who came back\", \"the missing 80\").",
+        "suggestion": "Say \"120 patients, each with one root canal\" in the stem, or use teeth throughout."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "\"A radiograph taken from an angle\" doesn't say which kind of angle. The off-center sign needs a horizontal shift (from the mesial or distal); a vertical one wouldn't show it.",
+        "suggestion": "Write \"A radiograph taken with the beam angled from the mesial\"."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D rests on an absolute that is easy to reject (\"it can't perforate the root\"), while C opens with the cautious \"Stop\".",
+        "suggestion": "Soften D, e.g. \"because it is less likely to perforate the root\"; it stays wrong because the path itself is in doubt."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The \"floor about 2 mm below\" number carries the reasoning, but no printed EN-163 quote gives the chamber height; it can only be worked out by subtracting (4.91 - 3.05).",
+        "suggestion": "Add the abstract's chamber-height quote to EN-163."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option and the only one with \"now\".",
+        "suggestion": "Trim C to \"Send her to the emergency department now, and call her oncologist\"."
+      }
+    ]
+  }
+]

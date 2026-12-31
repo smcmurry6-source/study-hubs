@@ -1,0 +1,269 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0244",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and the why line for A say bleach can burn anyone's skin. The claim is true, but none of the printed facts states it: LX-1 covers only dry, itchy irritant dermatitis, and EN-159 covers only dry, sore skin.",
+          "suggestion": "Add a fact on sodium hypochlorite as a caustic that causes chemical burns, and cite it for option A."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key (C) is slightly the longest option and the only one that names itch or more than one body area.",
+          "suggestion": "Optional: lengthen A or D a little, for example \"It splashed on my wrist and left a raw, painful burn that took a week to heal.\""
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0250",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A, B and C all end in the same overclaim, \"that would prove it\"; D is the only option without it. A test-wise student can pick D as the odd one out, or strike the three 'prove' options, without knowing why a comparison group matters.",
+          "suggestion": "Make the four parallel and soften the claim: end A, B and C with \"that would point to a cause\", and give D a matching second sentence, e.g. \"If far fewer of them had, that would point to a link.\" Don't just delete the tails: without them, A (timing unknown) becomes a partly valid objection."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0242",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The options give the key away by elimination. A says the third drug has been swapped and D is the paste with only two drugs, so the third drug must be the problem and C is the only option that still has it. A student who doesn't know that the paste contains minocycline (the point being tested) can still reach C.",
+          "suggestion": "Replace A with a dressing that doesn't point at the third drug, e.g. \"Chlorhexidine gel\" (with a new why line and support), and keep the clindamycin version for the explanation."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option A is itself a triple antibiotic paste, so the unqualified C, \"Triple antibiotic paste\", overlaps it. The why line has to add \"its usual third drug\".",
+          "suggestion": "If A stays, write C as \"Standard triple antibiotic paste\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"Minocycline can darken the crown\" as a canal dressing isn't supported by the printed facts: LD-1 covers discoloration from tetracyclines taken during tooth development, and EN-157 doesn't mention staining.",
+          "suggestion": "Add a fact on crown staining from minocycline in the canal, or cut the sentence."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Options B, C and D are nested, so the key can be worked out without knowing what is in triple antibiotic paste. C tells the student that the paste's third drug can be swapped for clindamycin, and D is the same paste without a third drug. If either shared drug were the problem, B, C and D would all be wrong, so only the unnamed third drug in B can be the single answer. The student needs to know only that clindamycin is not a tetracycline. The recall being tested (the third drug is minocycline) is bypassed.",
+          "suggestion": "Replace C with an option that does not describe the paste's makeup relative to B, for example \"A paste of ciprofloxacin, metronidazole and cefaclor\" (a substitution EN-157 supports), and rewrite its why line: \"Cefaclor is a cephalosporin, and neither of the other two drugs is a tetracycline.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B says only \"Triple antibiotic paste\", but C is also a triple antibiotic paste, so B can be read as the whole group. The explanation has to add \"Standard\" and the why line \"usual third drug\" to make B clear.",
+          "suggestion": "Make B \"Standard triple antibiotic paste\" (and keep D as \"Double antibiotic paste\")."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says minocycline can darken the crown of a front tooth. This is true of minocycline placed in the canal, but neither printed fact supports it: EN-157 does not mention staining, and LD-1 covers discoloration from tetracyclines during tooth development, which is a different mechanism.",
+          "suggestion": "Cite a fact on crown discoloration from intracanal minocycline, or cut the last sentence of the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0248",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem counts teeth (120 teeth, 40 examined), but options A and B and the explanation talk about patients (\"the 40 who came back\", \"the missing 80\").",
+          "suggestion": "Say \"120 patients, each with one root canal\" in the stem, or use teeth throughout."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0241",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0247",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"A radiograph taken from an angle\" doesn't say which kind of angle. The off-center sign needs a horizontal shift (from the mesial or distal); a vertical one wouldn't show it.",
+          "suggestion": "Write \"A radiograph taken with the beam angled from the mesial\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0245",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0249",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D rests on an absolute that is easy to reject (\"it can't perforate the root\"), while C opens with the cautious \"Stop\".",
+          "suggestion": "Soften D, e.g. \"because it is less likely to perforate the root\"; it stays wrong because the path itself is in doubt."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The \"floor about 2 mm below\" number carries the reasoning, but no printed EN-163 quote gives the chamber height; it can only be worked out by subtracting (4.91 - 3.05).",
+          "suggestion": "Add the abstract's chamber-height quote to EN-163."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0243",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option and the only one with \"now\".",
+          "suggestion": "Trim C to \"Send her to the emergency department now, and call her oncologist\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In option A, \"call her oncologist on the way\" does not say who calls or who is on the way (the patient is traveling, the dentist is calling).",
+          "suggestion": "Reword A: \"Send her to the emergency department now, and call her oncologist while she travels\", or shorten to \"Send her to the emergency department now, and alert her oncologist\"."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-endo-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B says 'within 4 months' without saying of what. Because the stem checks the measure every 4 months and option A says 'in the past 4 months', a reader could take B as the reporting window instead of the time since the root canal. The key does not change, since B is still the only process measure.",
+          "suggestion": "Reword B: 'Share of root-filled molars whose cusps were covered within 4 months of the root canal'. If length becomes a cue, change the stem's checking interval to 'every quarter' or shorten B elsewhere."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options A and D are mirror images (air squeezed as pressure rises / air expands as pressure falls), which hints that the key is one of the two. It still tests the point being taught, the direction of the pressure change, so knowledge is needed to choose between them.",
+          "suggestion": "Acceptable as is. To soften the cue, make B or C a pressure-based explanation too, e.g. 'Fluid in the dentin is pushed toward the pulp as the cabin pressure rises'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
