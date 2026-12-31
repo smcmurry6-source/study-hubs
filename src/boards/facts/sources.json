@@ -15860,5 +15860,41 @@
     "fetch": "https://www.ihi.org/sites/default/files/IHI_NPSF_Closing_the_Loop_Referral_Management_in_EHR.pdf",
     "kind": "pdf",
     "date": "2017"
+  },
+  "radi-hypohyperdontia-2025": {
+    "title": "Hypohyperodontia in a sample of Chinese population: a retrospective study",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Li S, Zhou X, Yu G. BMC Oral Health. 2025;25:1861.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12667131/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12667131&rettype=xml",
+    "kind": "xml",
+    "date": "2025-12"
+  },
+  "ortho-retained-molars-2008": {
+    "title": "Agenesis of mandibular second premolars with retained primary molars: a longitudinal radiographic study of 99 subjects from 12 years of age to adulthood (abstract)",
+    "org": "European Journal of Orthodontics, via PubMed",
+    "citation": "Bjerklin K, Al-Najjar M, Kårestedt H, Andrén A. Eur J Orthod. 2008;30(3):254-261. PMID 18540014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18540014/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18540014&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008-06"
+  },
+  "ortho-retained-molars-2000": {
+    "title": "The long-term survival of lower second primary molars in subjects with agenesis of the premolars (abstract)",
+    "org": "European Journal of Orthodontics, via PubMed",
+    "citation": "Bjerklin K, Bennett J. Eur J Orthod. 2000;22(3):245-255. PMID 10920557",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10920557/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10920557&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2000-06"
+  },
+  "ortho-late-premolars-1993": {
+    "title": "Hypodontia in 9-year-old Norwegians related to need of orthodontic treatment (abstract)",
+    "org": "Scandinavian Journal of Dental Research, via PubMed",
+    "citation": "Aasheim B, Ogaard B. Scand J Dent Res. 1993;101(5):257-260. PMID 8248724",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8248724/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8248724&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1993"
   }
 }

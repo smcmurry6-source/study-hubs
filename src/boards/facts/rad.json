@@ -4215,6 +4215,30 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "RXI-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In this child, an extra unerupted tooth lies beside the upper right lateral incisor, and no lower right second premolar is forming under the primary second molar (tooth T). One lateral incisor is on its way down on the upper left, and the lower left second premolar is forming.",
+   "conditions": "This image only. The caption names the extra tooth and the missing premolar. It does not say which of the two small upper right teeth is the extra one, so never key that. That the upper left lateral incisor and the lower left second premolar are present is our reading of the same film.",
+   "cites": [
+    {
+     "src": "radi-hypohyperdontia-2025",
+     "loc": "Figure 2 caption",
+     "quote": "congenitally missing right mandibular second premolar, 1 supernumerary tooth located in right maxillary lateral incisor region"
+    }
+   ],
+   "see": [
+    "OSC-3",
+    "OSC-4"
+   ],
+   "units": [
+    "rad",
+    "peds"
+   ],
+   "topic": "img-peds-0001",
+   "recorded": "2026-12-31"
   }
  ]
 }

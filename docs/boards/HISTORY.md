@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Linked case F (QB-23-F)
+
+Four new questions about one patient, 2,322 in all: a 7-year-old with two gaps beside her front teeth. They ask which gap needs more than waiting, from the radiograph, what to tell her grandmother about a missing lower premolar, which prevention plan fits her risk, and what to do three years later when the baby molar over that gap is sinking.
+No key was wrong. The check found one wrong choice that was too close to a real option, and the audit found two questions that could be answered without the material. All were fixed. 8 helpers. Next in this chain is case G. [Report](bank/reports/QB-23.md#qb-23-f).
+
 ### 2026-12-31 · Linked case E (QB-23-E)
 
 Four new questions about one patient, 2,318 in all: a smoker with a red and white patch on his tongue. They ask how to describe it from the photo, what to do when the surgeon can't see him for seven weeks, where and how to take the sample, and when his name can come off the referral list.
