@@ -3074,7 +3074,7 @@ const items = [
     refs: ['EN-177', 'EN-138'], cc: 'CC28', fk: 'FK1', fk2: ['FK8'], cog: 2, diff: 2, concept: 'revitalization-edta-last', sec: 'endo-biology' },
   // QB-15-06 (2026-12-31): twelve decisions, three of them Practice and Profession.
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0265', phase: 'prof',
-    stem: 'A dentist plans to add a diode laser to root canal treatment. In extracted teeth, bleach rinsing plus the laser left fewer live bacteria than bleach alone. The dentist wants the office website to say what research in patients shows about healing. Which statement is best supported?',
+    stem: 'A dentist plans to add a diode laser to root canal treatment. In extracted teeth, rinsing with sodium hypochlorite plus the laser left fewer live bacteria than the rinse alone. The dentist wants the office website to say what research in patients shows about healing. Which statement is best supported?',
     choices: [
       'Healing is probably better, since fewer bacteria are left, but by how much is not known',
       'Healing is the same with or without the laser, since trials have proved them equal',
@@ -3108,16 +3108,16 @@ const items = [
     stem: "A 29-year-old wants six crowded upper front teeth to look straight for a wedding in 8 weeks. The teeth are sound and respond normally to cold. Veneers would first need root canals in all six. Aligners would take about 8 months. After hearing both options, the patient says, \"I'll sign for the root canals.\" Under the ADA's ethics code, which reason best supports declining?",
     choices: [
       'A patient cannot consent to treatment on teeth that have no disease',
-      'The pulps are healthy, and aligners could straighten the teeth without removing them',
+      'The pulps are healthy, and aligners could straighten the teeth and spare the pulps',
       'Root canals on healthy pulps fail more often than root canals on diseased ones',
       'The code does not allow treatment whose purpose is to change how teeth look'
     ],
     answer: 1,
-    ex: "The six pulps are healthy, and another treatment reaches the same goal without removing them, so these root canals are not needed. The ADA's code calls recommending or doing unnecessary treatment unethical. The tempting reason is that the patient can't consent. The patient can: this patient has heard both options and is choosing. But consent does not make a treatment one the dentist should do. The code has the dentist follow a patient's wishes within the bounds of accepted treatment.",
+    ex: "The six pulps are healthy, and aligners can straighten the teeth and keep the pulps, though not by the wedding. A deadline does not make root canals on healthy teeth necessary, and the ADA's code calls doing unnecessary treatment unethical. The tempting reason is that the patient can't consent. The patient can: this patient has heard both options and is choosing. But consent does not make a treatment one the dentist should do. The code has the dentist follow a patient's wishes within the bounds of accepted treatment.",
     why: [
       'People can consent to treatment on healthy teeth, such as whitening. The trouble here is the treatment, not the consent.',
-      "Correct. The root canals are not needed to reach the goal, and the ADA's code calls unnecessary treatment unethical.",
-      'It is the other way around: teeth with disease at the root tip do worse. Success would not make the treatment needed.',
+      "Correct. A deadline does not make root canals on healthy pulps necessary, and the ADA's code calls unnecessary treatment unethical.",
+      'Healthy pulps are not known to do worse. A larger area of bone loss at the root tip is what lowers success. Success would not make the treatment needed either.',
       'The code has no such ban. Whitening, veneers and aligners can all be done only for looks.'
     ],
     cue: 'Six healthy pulps and a wedding deadline: consent does not make unneeded root canals right',
@@ -3125,7 +3125,7 @@ const items = [
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0268', phase: 'plan',
     stem: "A 10-year-old's tooth 8 was knocked out and put back 2 years ago after a long dry time. It now does not move at all and sounds metallic when tapped. Its edge sits 3 mm above tooth 9's, and tooth 7 is tipping toward it. A radiograph shows bone replacing the root. An implant is planned after growth ends. Which plan best keeps the bone for it?",
     choices: [
-      'Take off the crown, and leave the root in the bone to be replaced',
+      'Take off the crown, and leave the root in place to turn into bone',
       'Bring the tooth down level with its neighbors, using braces',
       'Add composite to the edge until growth ends, then remove the tooth',
       'Remove the whole tooth, and place the implant now'
@@ -3136,7 +3136,7 @@ const items = [
       'Correct. The root turns to bone in place, and the ridge keeps its height and width for a later implant.',
       'A tooth fused to bone has no ligament to move through. Braces would pull the other teeth toward it instead.',
       'This hides the short edge only. The fused tooth keeps sinking and holds back the bone as the child grows.',
-      'An implant acts like a fused tooth. Placed at age 10, it would be left behind too as the jaw grows.'
+      'An implant acts like a fused tooth. Placed at age 10, it would be left behind as the jaw grows, and pulling a fused tooth can cost bone.'
     ],
     cue: 'Fused, sinking incisor in a growing child: take off the crown and leave the root to keep the ridge',
     refs: ['EN-181'], cc: 'CC34', fk: 'FK2', cog: 3, diff: 3, concept: 'decoronation-ankylosed-incisor', sec: 'endo-planning' },
@@ -3167,7 +3167,7 @@ const items = [
       'None, because all three are comfortable and test normally'
     ],
     answer: 1,
-    ex: "A crack that reaches dentin blocks light, so the part of the tooth beyond it looks dark. That is what tooth 10 shows, so it needs a closer look. Teeth 8 and 9 let the light carry on, which fits craze lines: shallow lines in enamel that come with age. The tempting answer is none, because nothing hurts, but a crack can be there before it causes symptoms. The dark side is a reason to look further. It does not show how deep the crack runs.",
+    ex: "A crack that reaches dentin blocks light, so the part of the tooth beyond it looks dark. That is what tooth 10 shows, so it needs a closer look. Teeth 8 and 9 let the light carry on, which fits craze lines: shallow lines in enamel that come with age. The tempting answer is none, because nothing hurts, but a crack can be there before it causes symptoms. The dark side makes a crack into dentin likely. It does not prove one or show how far it runs.",
     why: [
       'Light that carries on across a line fits a shallow craze line in enamel, not a crack into dentin.',
       'Correct. A crack that reaches dentin interrupts the light, which leaves the far side of the tooth dark.',
@@ -3185,7 +3185,7 @@ const items = [
       '"Yes. Most of the germs live in the hole, where cleaning the inside of the tooth cannot reach them."'
     ],
     answer: 0,
-    ex: "The hole forms because the body reacts to germs in the root canal. Immune signals switch on osteoclasts, the cells that remove bone. Root canal treatment takes away the cause, and the bone usually refills by itself. The tempting reply is that germs eat the bone. It gets the \"no\" right but the cause wrong. Germs do not remove the bone directly, and the treatment works by cleaning them out, not by starving them. A few areas do not heal and need more treatment later.",
+    ex: "The hole forms because the body reacts to germs in the root canal. Immune signals switch on osteoclasts, the cells that remove bone. Root canal treatment takes away the cause, and the bone usually refills by itself. The tempting reply is that germs eat the bone. It gets the \"no\" right but the cause wrong. Germs do not remove the bone directly, and the treatment works mainly by cleaning them out. The seal helps with what is left. A few areas do not heal and need more treatment later.",
     why: [
       "Correct. The body's own reaction removes the bone, so cleaning the canal takes away the cause and bone can return.",
       "The bone is removed by the body's osteoclasts, not by germs. Treatment also has to clean the germs out, not just seal them in.",
@@ -3199,7 +3199,7 @@ const items = [
     choices: [
       'Put it back. With a 2-week splint, its ligament will probably regrow and hold it normally.',
       'Leave it out. The bone will probably push out a tooth this dry within weeks.',
-      'Put it back. It will probably fuse to the bone and be lost over years, but it helps keep the bone for now.',
+      'Put it back. It will probably fuse to the bone and be lost over years, but helps keep the bone.',
       'Leave it out. An implant now will probably last longer than this tooth.'
     ],
     answer: 2,
@@ -3213,17 +3213,17 @@ const items = [
     cue: 'Knocked-out permanent tooth, dry over 60 minutes: put it back, and expect fusion and slow loss',
     refs: ['EN-182', 'EN-181'], cc: 'CC13', fk: 'FK6', cog: 2, diff: 2, concept: 'long-dry-avulsion-still-replant', sec: 'endo-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0273', phase: 'tx',
-    stem: 'A hand file slips from the fingers during a root canal done without a rubber dam. The patient coughs once, then breathes and talks normally. The file is not in the mouth, on the floor or in the suction trap. The patient says, "I feel fine." Which plan is best?',
+    stem: 'A hand file slips from the fingers during root canal treatment on a 40-year-old without a rubber dam. The patient coughs once, then breathes and talks normally. A search of the mouth, suction trap, tray, clothing and floor does not turn up the file. The patient says, "I feel fine." Which plan is best?',
     choices: [
-      'Treat it as swallowed, since the cough stopped: abdominal radiograph today',
+      'Treat it as inhaled, since there was a cough: chest radiograph today',
       'Treat it as swallowed, since breathing is normal: watch the stools for a week',
       'Treat it as inhaled or swallowed: chest radiograph if a cough or fever starts',
       'Treat it as inhaled or swallowed: chest and abdominal radiographs today'
     ],
     answer: 3,
-    ex: "The file is missing, and nothing in the story says where it went. An adult who has inhaled an object may have mild symptoms or none, so feeling fine does not rule out the lung. Send the patient, with someone along, to a medical facility for radiographs today. The tempting plan is an abdominal radiograph alone, because most lost files are swallowed. If the file is in the lung, that image would miss it. Record what happened, and use a rubber dam next time.",
+    ex: "The file is missing, and nothing in the story says where it went. An adult who has inhaled an object may have mild symptoms or none, so feeling fine does not rule out the lung. Send the patient, with someone along, to a medical facility for radiographs today. The tempting plan is a chest radiograph alone, because the patient coughed. But one cough can also come before a swallow, and a chest image could miss a file in the gut. Record what happened, and use a rubber dam next time.",
     why: [
-      'A cough that stops does not show the file was swallowed. An abdominal image alone would miss a file in the lung.',
+      'One cough does not show that the file was inhaled. A chest image alone could miss a file in the gut.',
       'Normal breathing does not rule out a small object in the lung, and waiting a week delays finding it.',
       'It names both places but waits for symptoms. An inhaled file should be found before it causes trouble.',
       'Correct. Either place is possible until an image shows the file, so both are checked today.'
@@ -3239,7 +3239,7 @@ const items = [
       'Make a night guard for likely jaw muscle pain'
     ],
     answer: 2,
-    ex: "Constant burning and pain from a light touch point to nerve pain. The tooth, its neighbors, and the jaw muscles and joints have all been checked and look normal. This pain is diagnosed only after those causes are ruled out, so a specialist should confirm it and treat it. The tempting step is to retreat tooth 14, because it had the root canal. But the pain does not seem to come from the tooth, so working on it again would not be expected to help and could make things worse.",
+    ex: "Constant burning, with pain when the gum is lightly brushed, suggests nerve pain. The tooth, its neighbors, and the jaw muscles and joints have all been checked and look normal. This pain is diagnosed only after those causes are ruled out, so a specialist should confirm it and treat it. The tempting step is to retreat tooth 14, because it had the root canal. But the pain does not seem to come from the tooth, so working on it again would not be expected to help and could make things worse.",
     why: [
       'All canals are filled, the bone is healthy, and tapping and biting are normal. Treating the tooth again is not expected to stop this pain.',
       'Trigeminal neuralgia comes as sudden shocks that last seconds to minutes. This pain burns all the time.',
@@ -3249,38 +3249,38 @@ const items = [
     cue: 'Constant burning and light-touch pain after a healed root canal: likely nerve pain, so refer and leave the tooth',
     refs: ['EN-186', 'CNV-14', 'EN-49'], cc: 'CC42', fk: 'FK1', cog: 3, diff: 2, concept: 'persistent-nerve-pain-after-rct', sec: 'endo-nonodontogenic' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0275', phase: 'fu',
-    stem: "The day after a root canal on tooth 31 was filled, the patient's lower lip and chin on that side are still numb. The injection was 24 hours ago. A radiograph shows sealer beyond the root tip, inside the mandibular canal. There is no swelling or fever. What should the dentist do?",
+    stem: "The day after a root canal on tooth 31 was filled, the patient's lower lip and chin on that side are still numb. The injection was 24 hours ago. A radiograph shows sealer beyond the root tip, inside the mandibular canal. There is no swelling or fever. What is the best next step?",
     choices: [
       'Refer to an oral surgeon today',
       'Recheck in 6 weeks, since most nerve injuries recover',
       'Prescribe a steroid, and recheck in 1 week',
-      'Reopen the tooth this week, and draw the sealer back out'
+      'Reopen the tooth today, and draw the sealer back out'
     ],
     answer: 0,
-    ex: "The anesthetic wore off long ago, so numbness with sealer in the mandibular canal means the material may be pressing on or poisoning the nerve. Refer the patient today. In one small series, all five patients treated within 48 hours recovered completely, and none of the six treated after 10 days or more did. The tempting plan is to wait, because many nerve injuries do get better alone. Here a removable cause sits next to the nerve, so waiting can cost the best chance to recover.",
+    ex: "The anesthetic wore off long ago, so numbness with sealer in the mandibular canal means the material may be pressing on or poisoning the nerve. Refer the patient today. In one small series, all five patients treated within 48 hours recovered completely, but of the six treated after 10 days or more, four recovered only partly and two not at all. The tempting plan is to wait, because many nerve injuries do get better alone. Here a removable cause sits next to the nerve, so waiting can cost the best chance to recover.",
     why: [
       'Correct. Sealer in the canal with numbness that outlasts the anesthetic needs a surgeon at once, while early removal may still help.',
-      'Many nerve injuries fade when nothing is left against the nerve. Here sealer is, and results were worse after days of delay.',
+      'Many nerve injuries fade when nothing is left against the nerve. Here sealer is, and results were worse when treatment came 10 days or more later.',
       'A steroid leaves the sealer against the nerve, and a week of waiting passes the time when removal seemed to work best.',
-      'Sealer in the mandibular canal cannot be drawn back through the root, and new instruments there could add injury.'
+      'Sealer that has passed into the mandibular canal is not reliably reached through the root, and new instruments there could add injury.'
     ],
     cue: 'Numb lip the day after a root canal, with sealer in the mandibular canal: refer to an oral surgeon today',
     refs: ['EN-180'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 2, concept: 'sealer-in-mandibular-canal', sec: 'endo-errors' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-endo-0276', phase: 'fu',
-    stem: "One year after root canal treatment, office A counts 91% of its treated teeth as healed on periapical radiographs. Office B counts 80% of its own as healed on CBCT. Both call a tooth healed only if no dark area shows. If office A's same teeth were imaged again with CBCT, what would most likely happen to its rate?",
+    stem: "One year after root canal treatment, office A counts 91% of its treated teeth as healed on periapical radiographs. Office B counts 80% of its own as healed on CBCT. Both call a tooth healed only if no dark area shows. If office A's same teeth had also been imaged with CBCT on the same day, how would its rate most likely compare?",
     choices: [
-      'It would rise, because CBCT shows new bone sooner',
-      'It would fall, because CBCT shows dark areas that periapicals miss',
-      'It would not change, because the same teeth got the same treatment',
-      'It would fall, because healed teeth often break down again within a year'
+      'It would be higher, because CBCT shows new bone sooner',
+      'It would be lower, because CBCT shows dark areas that periapicals miss',
+      'It would be the same, because the teeth and treatment are the same',
+      'It would be lower, because healed teeth often break down within a year'
     ],
     answer: 1,
-    ex: "CBCT finds small dark areas that a periapical radiograph misses, so fewer of the same teeth would be counted as healed. In one pooled set of teeth imaged both ways, 91% passed on periapicals and 80% on CBCT. The tempting answer is no change, because the teeth and the care are the same. The teeth are the same, but the test is stricter. So these two rates do not show that office A does better work. Nor does it mean every treated tooth needs a CBCT.",
+    ex: "CBCT finds small dark areas that a periapical radiograph misses, so fewer of the same teeth would be counted as healed. In one pooled set of teeth imaged both ways, 91% had a favorable result on periapicals and 80% on CBCT. The gap is wider when any dark area counts as a failure. The tempting answer is the same rate, because the teeth and the care are the same. The teeth are the same, but the test is stricter. So these two rates do not show that office A does better work. Nor does it mean every treated tooth needs a CBCT.",
     why: [
-      'CBCT shows more of what is still missing as well as what has grown back. In studies, fewer teeth passed on CBCT.',
+      'CBCT does not make healing look faster. It shows leftover dark areas that a periapical hides, so fewer teeth count as healed.',
       'Correct. The stricter test finds lesions that periapicals miss, so fewer of the same teeth count as healed.',
       'The treatment is the same, but the count depends on the test. CBCT finds dark areas that periapicals miss.',
-      'The new images are of the teeth at the same point. The drop comes from the test, not from teeth getting worse.'
+      'Both images are from the same day, so the teeth have had no time to get worse. The gap comes from the test.'
     ],
     cue: 'Root canal success rates: CBCT counts fewer teeth as healed than periapicals, so do not compare across tests',
     refs: ['EN-187', 'EN-126'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'success-rate-depends-on-imaging', sec: 'endo-outcomes' },
