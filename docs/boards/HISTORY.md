@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Anatomy, second and last batch (QB-21-02)
+
+Fifteen new anatomy questions, 2,197 in all, which finishes anatomy at 112 of 112 standalones: one pitted premolar, when a cleft gets its bone graft, what happened while the palate was closing, braces that Medicaid turned down, a cheek that swelled after a block, thrush in 22q11.2 deletion, a flat band on a grooved root, an implant after three empty years, when a lingual arch goes in, a crown in group function, the cusps that hold a crossbite, food that packs past tight floss, a newborn's tooth and a sore tongue, ear blisters with a weak face, and a droop after a mandibular block.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 4 helpers. Next in this chain is QB-21-03, physiology. [Report](bank/reports/QB-21.md#qb-21-02).
+
 ### 2026-12-31 · Pharmacology, seventh and last batch (QB-08-07)
 
 Sixteen new pharmacology questions, 2,182 in all, which finishes pharmacology at 148 of the 149 planned: what a Class III recall means, thrush at 10 weeks pregnant, "ants on the wall" after a cold sore drug, a monitoring report that misses methadone, why a cancer drug causes a rash like acne, and when a normal phenytoin level isn't.
