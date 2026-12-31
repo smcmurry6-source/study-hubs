@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · General pathology, seventh and last batch (QB-10-07)
+
+Thirteen new general pathology questions, 2,130 in all, which finishes general pathology at 129: hepatitis B results before rituximab, iron deficiency in an older man, a sister's chance of carrying cystic fibrosis, Turner syndrome, a vaccine that is unsafe for a baby without working immunity, two cystic fibrosis patients on one morning, syphilis before birth, and a kidney crisis in scleroderma.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-01, anatomy. [Report](bank/reports/QB-10.md#qb-10-07).
+
 ### 2026-12-31 · Endodontics, seventh batch (QB-15-07)
 
 Thirteen new endodontics questions, 2,117 in all: hypochlorite pushed past a root tip, a lesion that keeps growing, teeth that ache as the plane lands, a post in the way, an incisor driven 8 mm into its socket, a gum boil between two suspects, a crack the scan can't show, what to teach coaches, and a 14% drop in odds.
