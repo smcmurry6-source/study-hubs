@@ -3909,7 +3909,7 @@ const items = [
     ],
     cue: 'A root-filled clasp tooth ideally has 1.5 to 2 mm of sound dentin for its crown to grip',
     refs: ['RPD-29', 'TPR-15', 'PDX-11', 'RPD-30', 'EN-110'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0283', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0283', phase: 'plan',
     stem: "A scan of the tooth 14 site shows a thin shell of bone around sparse, spongy bone. The implant went in with low torque, but it is steady. The patient hoped to leave with a temporary crown today. Which plan is best?",
     choices: [
       'Fit the temporary crown today, clear of the lower teeth',
@@ -3927,7 +3927,7 @@ const items = [
     ],
     cue: 'Soft bone and low insertion torque: let the implant heal for months before it carries a crown',
     refs: ['IMP-40', 'IMP-2'], cc: 'CC4', fk: 'FK1', cog: 3, diff: 2, concept: 'soft-bone-implant-loading', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0284', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0284', phase: 'plan',
     stem: "An implant at the tooth 30 site has healed. Tooth 29 is missing, and tooth 28 has a healthy root but needs a crown. No other implant can be placed, so one bridge will join tooth 28 to the implant. How should tooth 28 be connected to the bridge, and why?",
     choices: [
       'Rigidly, because a tooth on a flexible joint can sink',
@@ -3939,13 +3939,13 @@ const items = [
     ex: "In a 2017 review of 10 studies, about 8% of teeth sank (intrusion) when the joint was flexible (nonrigid), and none sank when it was rigid. The evidence is limited, but it favors a rigid connection. A flexible joint is tempting because a tooth moves slightly on its ligament and an implant hardly moves at all. Bridges held only by implants have survived better, so joining a tooth to an implant is a second choice for when no other implant can be placed.",
     why: [
       'Correct. Sinking of the tooth has been reported almost only with flexible joints.',
-      'The rigid joint is right, but not for this reason. The tooth still has a ligament that gives, and the implant has none.',
+      'The rigid joint is right, but not for this reason. Even when they are joined, the tooth\'s ligament gives more than the implant does.',
       'This sounds right, but the teeth that sank were nearly all on flexible joints.',
       'Studies have not shown this. The limited evidence favors a rigid joint.'
     ],
     cue: 'If a bridge must join a tooth to an implant, join them rigidly: teeth on flexible joints can sink',
     refs: ['IMP-41', 'OCC-18'], cc: 'CC29', fk: 'FK2', cog: 3, diff: 3, concept: 'tooth-implant-bridge-connection', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0285', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0285', phase: 'fu',
     stem: "New complete dentures have given a patient vague sore spots on the lower ridge for 2 weeks, with no ulcers. They hold firmly at rest and when the tongue and cheeks move, but they come loose during chewing. Pressure paste shows even contact under both bases. Which is the most accurate way to correct the likely cause?",
     choices: [
       'Relieve the lower base over each sore spot',
@@ -3963,7 +3963,7 @@ const items = [
     ],
     cue: 'Dentures hold until chewing, with vague sore spots: suspect the bite, and correct it on an articulator',
     refs: ['CDN-40', 'CDN-17'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 3, concept: 'clinical-remount', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0286', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0286', phase: 'tx',
     stem: "An upper complete denture made 3 years ago is loose. The ridge has healed and is healthy. The denture teeth are barely worn, and the bite and jaw height are right. The pink acrylic is porous all through and has cracked twice. Which is the smallest job that fixes all of these problems?",
     choices: [
       'A hard reline',
@@ -3981,7 +3981,7 @@ const items = [
     ],
     cue: 'Reline adds to the fitting side. Rebase replaces the whole base and keeps the teeth',
     refs: ['CDN-41', 'CDN-26'], cc: 'CC37', fk: 'FK3', cog: 2, diff: 2, concept: 'reline-rebase', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0287', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0287', phase: 'plan',
     stem: "Rheumatoid arthritis has left a patient with weak, stiff hands. A lower overdenture on two implants is planned, and the dentist suggests magnets to hold it. Which drawback should the dentist explain?",
     choices: [
       'They need more height than a bar does',
@@ -3997,9 +3997,9 @@ const items = [
       'A magnet draws the denture in over the last short distance, so it needn\'t be lined up exactly.',
       'Little sideways force reaches the implants as the denture goes in and out.'
     ],
-    cue: 'Magnets: easy for weak hands and low in height, but the weakest hold',
+    cue: 'Magnets: easy for weak hands and low in height, but usually the weakest hold',
     refs: ['IMP-42', 'IMP-27'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 2, concept: 'overdenture-magnets', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0288', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0288', phase: 'plan',
     stem: "A patient with Parkinson disease needs new dentures. The jaw records come out different at each visit. The patient takes levodopa at 7 am, noon and 5 pm. Which visit time is most likely to give steady records?",
     choices: ['8:15 am', '11:45 am', '12:15 pm', '3:00 pm'],
     answer: 0, fixed: true,
@@ -4012,7 +4012,7 @@ const items = [
     ],
     cue: 'Parkinson disease: book mornings, 60 to 90 minutes after a dose of levodopa',
     refs: ['CDN-42'], cc: 'CC14', fk: 'FK8', cog: 2, diff: 2, concept: 'parkinson-denture-visits', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0289', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0289', phase: 'tx',
     stem: "A new crown slides onto its stone die easily, but it binds on tooth 19 and won't seat. The contacts with the next teeth are light, and the tooth and crown are clean. The impression was made in polyvinyl siloxane in two steps: putty first, then a runny wash over the set putty. Which change is most likely to make the next crown fit?",
     choices: [
       'Press harder when seating the wash',
@@ -4030,7 +4030,7 @@ const items = [
     ],
     cue: 'Fits the die but binds on the tooth: the die is probably too small. In a two-step impression, give the wash room',
     refs: ['IMR-7', 'IMR-3'], cc: 'CC37', fk: 'FK3', cog: 3, diff: 3, concept: 'putty-wash-small-die', sec: 'pros-fixed-clinical' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0290', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0290', phase: 'plan',
     stem: "Some earrings give a patient a rash, and a patch test confirms a nickel allergy. The plan for tooth 19 is a titanium implant and a crown of porcelain fused to a base-metal alloy. What is the smallest change to the plan that deals with this allergy?",
     choices: [
       'No change to the implant or the crown',
@@ -4039,7 +4039,7 @@ const items = [
       'A ceramic implant with a ceramic crown'
     ],
     answer: 1,
-    ex: "Nickel-chromium is a common base-metal alloy for crowns, so the crown is the likely source of nickel. A ceramic crown has none, and a nickel-free alloy would also work. Changing the implant is tempting, but titanium is what is usually advised for people with a metal allergy, and the usual implant alloy is titanium with aluminum and vanadium. A nickel allergy alone is no reason to give up a titanium implant.",
+    ex: "Nickel-chromium is a common base-metal alloy for crowns, so the crown is the likely source of nickel. A ceramic crown has none, and a nickel-free alloy would also work. Changing the implant is tempting, but titanium is what is advised for bone plates and screws in people with a metal allergy, and the usual implant alloy is titanium with aluminum and vanadium. A nickel allergy alone is no reason to give up a titanium implant.",
     why: [
       'The implant can stay, but the base-metal alloy under the porcelain may well contain nickel.',
       'Correct. This takes away the likely source of nickel and keeps the implant.',
@@ -4048,7 +4048,7 @@ const items = [
     ],
     cue: 'Nickel allergy: keep the titanium implant, and change the base-metal crown unless it is nickel-free',
     refs: ['ALY-5'], cc: 'CC13', fk: 'FK5', cog: 2, diff: 2, concept: 'nickel-allergy-implant', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0291', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0291', phase: 'dx',
     stem: "A patient with Sjogren disease wears an upper denture and has thrush for the third time this year. The natural lower teeth have new root decay, although the patient uses high-fluoride toothpaste, eats few sweets and drinks only water. Which of the patient's medicines is most likely to be adding to the decay?",
     choices: [
       'Chlorhexidine rinse',
@@ -4066,7 +4066,7 @@ const items = [
     ],
     cue: 'Nystatin suspension and clotrimazole troches usually contain sugar. In a dry mouth with natural teeth, check the label',
     refs: ['CDN-44', 'AF-1', 'SGL-4', 'XE-1', 'PGL-14'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 3, concept: 'antifungal-sugar-caries', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0292', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0292', phase: 'dx',
     stem: "A patient wants a third lower denture because each one slides around. The current one fits, the bite is even and the mouth is moist. The dentist sees the lips smacking and the tongue darting out over and over, and the patient can't stop it. Which of the patient's drugs should the dentist call the prescriber about today?",
     choices: ['Amlodipine', 'Lisinopril', 'Metoclopramide', 'Oxybutynin'],
     answer: 2,
@@ -4079,7 +4079,7 @@ const items = [
     ],
     cue: 'Lip smacking and a darting tongue on metoclopramide: call the prescriber that day, before remaking the denture',
     refs: ['CDN-43', 'GE-2', 'ACE-1', 'XE-2'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2, concept: 'metoclopramide-dyskinesia', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0293', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0293', phase: 'plan',
     stem: "The lower molars and second premolars are missing on both sides. An RPI clasp was planned for tooth 28, but an I-bar can't be used there. A cast arm from the proximal plate will grip the undercut near the front of the tooth's cheek side instead. Which design still lets go of the tooth when the base sinks during chewing?",
     choices: [
       'Mesial rest, with the arm running along the survey line',
@@ -4088,7 +4088,7 @@ const items = [
       'Distal rest, with the arm starting above the survey line'
     ],
     answer: 0,
-    ex: "This is the RPA clasp: rest, proximal plate and Akers arm. When the base sinks, the denture turns around the mesial rest, and the arm moves down into the undercut and off the tooth. That works only if no part of the arm touches the tooth above the survey line. The usual cast arm, which starts above the line, is the tempting choice. It would press on the tooth and stop the turn.",
+    ex: "This is the RPA clasp: rest, proximal plate and Akers arm. When the base sinks, the denture turns around the mesial rest, and the arm moves down into the undercut and off the tooth. That works only if no part of the arm touches the tooth above the survey line. The usual cast arm, which starts above the line, is the tempting choice. It would press on the tooth, stop the turn and lever the tooth each time the base sinks.",
     why: [
       'Correct. The whole arm can move down with the base, so it lets go of the tooth.',
       'The part of the arm above the survey line would press on the tooth as the base sinks.',
@@ -4097,7 +4097,7 @@ const items = [
     ],
     cue: 'No room for an I-bar: use a mesial rest and an arm that runs along the survey line, never above it (RPA)',
     refs: ['RPD-31', 'RPD-9', 'RPD-4'], cc: 'CC29', fk: 'FK2', cog: 3, diff: 3, concept: 'rpa-clasp', sec: 'pros-rpd' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0294', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0294', phase: 'plan',
     stem: "An implant at the tooth 14 site needs a sinus graft through a side window first. The patient would like one operation instead of two. What most decides whether the implant can go in on the same day as the graft?",
     choices: [
       'How large the side window has to be',
