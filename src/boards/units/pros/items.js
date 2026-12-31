@@ -3702,7 +3702,218 @@ const items = [
       'Having only 40 patients is part of the problem, but it makes the reported interval too narrow.'
     ],
     cue: 'Many implants per patient counted as separate: the confidence interval is too narrow',
-    refs: ['IMP-35'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'clustered-implant-data', sec: 'pros-implants' }
+    refs: ['IMP-35'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'clustered-implant-data', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0271', phase: 'prof',
+    stem: "A patient with no teeth has 22 mm of bone at the lowest point of the lower jaw and well-shaped ridges. Three sets of dentures in 5 years were well made and carefully adjusted, and the patient still can't manage with any of them. By the American College of Prosthodontists (ACP) index, which class is this, and what does it suggest?",
+    choices: [
+      'Class I, since bone height decides; make a fourth set',
+      'Class II, one level up for the complaints; make a fourth set',
+      'Class III, two levels up for the complaints; consider referral',
+      'Class IV, since good care has not settled the complaints; consider referral'
+    ],
+    answer: 3, fixed: true,
+    ex: "In the ACP index, a patient whose complaints go on after appropriate care is called refractory, and that alone makes the case Class IV. One feature of a higher class is enough, however good the bone is. The index is meant to help a dentist decide when to refer, and Class IV care calls for specialized techniques. Class I is the tempting answer, because 22 mm of bone and good ridges fit it.",
+    why: [
+      'Bone of 21 mm or more fits Class I, but one feature of a higher class moves the whole case up.',
+      'The index has no one-level step for lasting complaints. They put the patient in Class IV.',
+      'Referral is worth considering, but the index puts a refractory patient in Class IV, not Class III.',
+      'Correct. Lasting complaints after sound treatment are a Class IV feature by themselves.'
+    ],
+    cue: 'Good ridge, good dentures, lasting complaints: ACP Class IV, so think about referral',
+    refs: ['PDX-28', 'PDX-5', 'PDX-4'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'refractory-denture-patient-referral', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0272', phase: 'fu', fmt: 'not',
+    stem: "The screw under a lower first molar implant crown has come loose twice in 3 months. Each time it was tightened to the maker's torque. Which finding would NOT help to explain the loosening?",
+    choices: [
+      'The crown touches the upper teeth in side movements',
+      'The crown is narrower than a natural molar',
+      'The crown sits on an external hex connection',
+      'The patient grinds at night'
+    ],
+    answer: 1,
+    ex: "A narrow biting surface keeps more of the load running down the implant, so it helps to protect the screw. Sideways contact, an external hex and night grinding all work against it. Look for these before tightening the screw a third time, because tightening alone leaves the cause in place. A narrow crown can look like the flaw, since it doesn't match the natural tooth.",
+    why: [
+      'Sideways force on an implant crown makes loosening more likely.',
+      'Correct. A narrow biting surface is recommended on a single molar implant because it lowers sideways load.',
+      'An external hex allows more small movement under load than an internal connection does.',
+      'Grinding overloads the implant crown, and overload can loosen its screw.'
+    ],
+    cue: 'Loose implant screw: look for side contacts, grinding and an external hex. A narrow biting surface protects it',
+    refs: ['IMP-36', 'IMP-24'], cc: 'CC37', fk: 'FK2', cog: 2, diff: 2, concept: 'implant-screw-loosening', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0273', phase: 'tx',
+    stem: "An acrylic temporary partial denture fits its stone cast exactly but won't seat in the mouth. It was made from an alginate impression. The record lists each step. Which one most likely caused the misfit?",
+    choices: [
+      'The impression was sprayed with disinfectant and bagged for 10 minutes',
+      'The impression stayed on the counter for 90 minutes before it was poured',
+      'The cast was separated from the impression 45 minutes after pouring',
+      'The cast stayed on a shelf for 2 days before the denture was made'
+    ],
+    answer: 1, fixed: true,
+    ex: "A denture that fits its cast but not the mouth points to a cast that is the wrong size or shape. Alginate loses water in open air and shrinks, so it should be poured at once or within about 15 minutes. After 90 minutes on the counter, the cast copied a changed impression. If the wait can't be avoided, keep the impression in a humidor and still pour it as soon as possible. Disinfecting is the tempting answer, but a short spray and a prompt pour is the normal routine.",
+    why: [
+      'A short spray in a sealed bag is routine. Alginate can be poured right after it is disinfected.',
+      'Correct. Alginate left in open air loses water and shrinks, and the cast copies the change.',
+      'Stone has set by about 45 minutes, so the cast can be separated then.',
+      'Set stone keeps its size for days. The impression is the part that changes with time.'
+    ],
+    cue: 'Fits the cast but not the mouth: suspect the impression. Pour alginate at once',
+    refs: ['IMR-15', 'IMR-6'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 2, concept: 'alginate-delayed-pour', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0274', phase: 'plan',
+    stem: "A patient who smokes has read that smoking gives implants \"a 140% higher risk of failure\" and is sure that an implant would fail. In the meta-analysis behind that figure, the odds ratio was 2.4. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
+    choices: ['4', '5', '7', '17'],
+    answer: 2, fixed: true,
+    ex: "When failure is uncommon, an odds ratio of 2.4 means about 2.4 times the risk. That takes 3 in 100 to about 7 in 100, so about 93 of 100 implants in smokers would still last. The risk is real and worth lowering by quitting, but it is far from certain failure. A percentage increase means little to a patient until it is joined to the starting risk. Four is the tempting answer, from reading \"140% higher\" as 1.4 times.",
+    why: [
+      'This multiplies 3 by 1.4. A risk that is 140% higher is 2.4 times as large, not 1.4 times.',
+      'This adds 2.4 to 3. A ratio multiplies the starting risk.',
+      'Correct. Three in 100 times about 2.4 is about 7 in 100.',
+      'This adds 14 points to 3. The increase is a share of the starting risk, not points added to it.'
+    ],
+    cue: '"140% higher" is 2.4 times: 3 in 100 becomes about 7 in 100',
+    refs: ['IMP-39', 'IMP-17'], cc: 'CC13', fk: 'FK10', cog: 2, diff: 2, concept: 'smoking-implant-absolute-risk', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0275', phase: 'plan',
+    stem: "A patient who cares a great deal about how the front teeth look chooses milled complete dentures. The usual two-visit plan goes from records and an on-screen preview straight to the final dentures. Which added step is most likely to prevent a remake over looks?",
+    choices: [
+      'Sign off on the on-screen preview with the patient before milling',
+      'Match the preview to photographs of the natural teeth',
+      'Let the patient pick the tooth shape and shade from samples',
+      'Try in a trial denture made from the same design'
+    ],
+    answer: 3,
+    ex: "A preview on a screen is hard to judge. A trial denture shows the teeth in the patient's own face, with the lips moving and speaking, while changes are still easy. A review of computer-made dentures found that poor looks and dissatisfaction were common complaints, and that adding a trial denture could mean fewer remakes. Signing off on the preview is the tempting shortcut, but it records approval of something that the patient can't really see yet.",
+    why: [
+      'A signature records approval, but the patient is still judging a picture on a screen.',
+      'Old photographs help with the design. They do not show how the new teeth look in the mouth.',
+      'Samples help to choose teeth. They do not show the length, position or lip support.',
+      'Correct. The patient sees the real arrangement in the mouth before it is final.'
+    ],
+    cue: 'Looks matter to the patient: try the denture in before the final one is made, even with a digital preview',
+    refs: ['CDN-38', 'CDN-17'], cc: 'CC13', fk: 'FK9', cog: 2, diff: 1, concept: 'milled-denture-trial', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0276', phase: 'tx',
+    stem: "A healthy patient who is having one implant placed asks for the week of amoxicillin that a friend took after the same surgery. Which statement does the Cochrane review on antibiotics for implants support?",
+    choices: [
+      'One dose an hour before surgery lowers the chance of implant failure',
+      'One dose an hour before surgery lowers infection, but not implant failure',
+      'A week of doses after surgery lowers the chance of implant failure',
+      'A week of doses after surgery lowers infection, but not implant failure'
+    ],
+    answer: 0,
+    ex: "The Cochrane review found fewer implant failures after one dose of amoxicillin, 2 g or 3 g by mouth, an hour before surgery. It found no clear drop in infections, and it said that the value of doses after surgery isn't known. A later analysis found that courses after surgery don't seem justified. So there is no good reason to give this patient the friend's week of tablets. Reviews still differ on whether a healthy patient having simple surgery needs even the one dose.",
+    why: [
+      'Correct. That is the one regimen the review found to lower implant failure.',
+      'This is backward. Failures fell, and the difference in infections could have been chance.',
+      'The review found no evidence that settles whether doses after surgery help.',
+      'The review did not show that doses after surgery prevent infection either.'
+    ],
+    cue: 'Cochrane on implants: one amoxicillin dose an hour before surgery means fewer failures. A week afterward is unproven',
+    refs: ['IMP-38'], cc: 'CC26', fk: 'FK8', cog: 2, diff: 2, concept: 'implant-antibiotic-regimen', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0277', phase: 'fu',
+    stem: "The morning after a lower implant is placed, the patient's lip and chin on that side are still numb and burning. A cone-beam scan shows the tip of the implant inside the mandibular canal. Only a few cases have been reported. By what time after placement do they suggest taking the implant out?",
+    choices: [
+      '36 hours',
+      '2 weeks, once the swelling settles',
+      '3 months, if feeling has not returned',
+      '6 months, if feeling has not returned'
+    ],
+    answer: 0, fixed: true,
+    ex: "In four reported patients whose implants came out early, the two treated at 18 and 36 hours got back almost all feeling. The two treated at 2 and 4 days didn't improve. That is weak evidence, but a scan that shows the implant in the canal leaves little reason to wait. Waiting is tempting because most nerve injuries recover within 6 months. That figure covers nerve injuries of all kinds, though, not an implant that is still pressing on the nerve.",
+    why: [
+      'Correct. The patients who recovered had the implant out within 36 hours.',
+      'By 2 weeks the reported window has passed. Patients treated at 2 and 4 days did not improve.',
+      'Pain has eased in some patients treated within 3 months, but waiting that long gives up the best chance.',
+      'Many nerve injuries do recover by 6 months, but here the implant is still in the canal.'
+    ],
+    cue: 'Numb lip after a lower implant and the tip in the canal: take it out within about 36 hours',
+    refs: ['IMP-37', 'IMP-11', 'IMP-9'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 3, concept: 'implant-nerve-injury-timing', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0278', phase: 'prof',
+    stem: "A company sells a new ceramic for thin molar crowns. Which result says the most about how long these crowns will last in patients?",
+    choices: [
+      'In a press, the crowns held three times the force of a hard bite',
+      'In a chewing machine, none of 20 crowns broke in 1.2 million cycles',
+      'In a 5-year study of patients, 4 of 60 crowns broke',
+      'In a computer model, peak stress was half of what the ceramic can bear'
+    ],
+    answer: 2,
+    ex: "Crowns fail from years of small loads, and one hard press can't show that kind of damage. A chewing machine comes closer, which makes its perfect score tempting. But it can't copy a real mouth, with its changing forces, prepared teeth and cement. Patients followed for years show what happens in use, even though some of their crowns broke. A result can look worse and still be better evidence.",
+    why: [
+      'One press to breaking shows strength on day one. It misses the damage from repeated loading.',
+      'Repeated loading is a better laboratory test, but a machine still cannot copy years in a mouth.',
+      'Correct. It counts real failures in real use over time.',
+      'A model depends on its assumptions, and it leaves out cracks that grow with use.'
+    ],
+    cue: 'Judge how long a crown lasts by years in patients, not by its breaking force',
+    refs: ['TPR-21'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'crown-lab-test-evidence', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0279', phase: 'dx',
+    stem: "Denture stomatitis has come back for the third time in a year. The denture fits well, is disinfected and stays out at night. The patient took each antifungal as directed, doesn't smoke or use an inhaler, and has a moist mouth. Which blood test is most useful to ask the physician for?",
+    choices: [
+      'Alanine aminotransferase (ALT)',
+      'Hemoglobin A1c',
+      'Thyroid-stimulating hormone (TSH)',
+      'Uric acid'
+    ],
+    answer: 1, fixed: true,
+    ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks, and hemoglobin A1c checks for it. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. Repeating the antifungal without looking further invites a fourth round.",
+    why: [
+      'Liver tests matter for some antifungal tablets. They do not explain why the infection returns.',
+      'Correct. Poorly controlled diabetes makes yeast infection under a denture more likely.',
+      'Thyroid disease is not among the usual risks for denture stomatitis.',
+      'Uric acid is checked for gout. It has no known link with yeast infection.'
+    ],
+    cue: 'Denture stomatitis that keeps coming back despite good care: check for diabetes and weak immunity',
+    refs: ['CDN-39', 'CDN-23', 'CDN-30'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 1, concept: 'recurrent-denture-stomatitis-workup', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0280', phase: 'dx',
+    stem: "A 15-year-old girl is missing eight permanent teeth, and her upper lateral incisors are cone-shaped. She is healthy and looks otherwise normal. Before planning bridges, the dentist looks for an inherited cause. Which question about her family is most likely to find it?",
+    choices: [
+      'Has a brother or uncle had thin hair and trouble cooling down?',
+      'Has a parent had gray or brown teeth that wore down early?',
+      'Has a brother or sister had thick palms and loose baby teeth?',
+      'Has a relative been able to touch both shoulders together in front?'
+    ],
+    answer: 0,
+    ex: "Many missing teeth with cone-shaped ones suggest ectodermal dysplasia. The common form is carried on the X chromosome. A girl with one changed copy may have only dental signs, while a brother or her mother's brother has thin hair, little sweat and dangerous overheating. A yes would be a reason for a genetics referral before any bridge is planned. Her normal looks are the trap, because they don't rule it out.",
+    why: [
+      'Correct. Affected male relatives show the full disease, and she may be a carrier with mild signs.',
+      'That is dentinogenesis imperfecta. It changes the color and strength of teeth, not how many there are.',
+      'That is Papillon-Lefevre syndrome. Its teeth form, then loosen early from severe gum disease.',
+      'That is cleidocranial dysplasia. It causes extra teeth and late eruption, not missing teeth.'
+    ],
+    cue: 'Many missing teeth and cone-shaped ones in a girl: ask about male relatives with thin hair who overheat',
+    refs: ['GGD-27', 'DVC-23', 'DVC-22', 'DVC-34', 'RXD-24'], cc: 'CC10', fk: 'FK4', cog: 3, diff: 2, concept: 'missing-teeth-family-history', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0281', phase: 'dx',
+    stem: "A 68-year-old woman wears an upper complete denture and has all of her lower front teeth. The palate has been red and sore for 4 months, and two courses of antifungal haven't helped. Which finding points most toward mucous membrane pemphigoid rather than denture stomatitis?",
+    choices: [
+      'Cracked, red corners of the mouth',
+      'Grainy bumps in the middle of the palate',
+      'Peeling gum around the lower front teeth',
+      'Redness that matches the outline of the denture'
+    ],
+    answer: 2,
+    ex: "Mucous membrane pemphigoid most often affects the gums, so peeling gum around natural teeth points to it. Denture stomatitis stays under the denture. This patient needs a biopsy with immunofluorescence, not a reline or a third antifungal. Cracked corners of the mouth are the tempting choice, since they are also outside the denture, but they go with yeast and a low bite.",
+    why: [
+      'Cracked corners often come with yeast infection or a bite that has closed down.',
+      'Grainy bumps on the palate are a long-standing form of denture stomatitis.',
+      'Correct. The gums are the most common site of pemphigoid, and no denture covers these.',
+      'Redness that follows the outline is typical of denture stomatitis.'
+    ],
+    cue: 'A sore palate under a denture plus peeling gum around natural teeth: biopsy for pemphigoid',
+    refs: ['ULV-14', 'CDN-22', 'CDN-31'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'pemphigoid-vs-denture-stomatitis', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0282', phase: 'plan',
+    stem: "A lower partial denture will replace the molars on both sides. One premolar that would hold a clasp had a root canal years ago and now needs a crown. Which finding most makes that premolar a poor support as it stands?",
+    choices: [
+      'It has no response to cold',
+      'Its bone loss reaches one-fourth of the root',
+      'The dark area at its root tip has healed',
+      'The dentin above the gum is 0.5 mm high'
+    ],
+    answer: 3,
+    ex: "A crown on this premolar needs a band of sound dentin to grip, ideally 1.5 to 2 mm high. With 0.5 mm there is almost nothing to hold, and a clasp beside a free-ending base adds bending load. Teeth without a living pulp are already lost about three times as often in people who wear partial dentures. Crown lengthening or slow eruption might gain height, but both cost bone or root support. A good root filling doesn't make up for missing tooth.",
+    why: [
+      'A tooth with a root canal has no pulp, so no response to cold is expected.',
+      'Teeth that have lost even one-third to one-half of their support can serve when chosen with care.',
+      'Healing at the root tip is a good sign for the tooth.',
+      'Correct. There is too little sound dentin for a crown to grip.'
+    ],
+    cue: 'A root-filled clasp tooth needs 1.5 to 2 mm of sound dentin for its crown to grip',
+    refs: ['RPD-29', 'TPR-15', 'PDX-11'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' }
 ];
 
 const cases = [
