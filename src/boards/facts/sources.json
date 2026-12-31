@@ -11670,5 +11670,184 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9968391&rettype=xml",
     "kind": "xml",
     "date": "2019"
+  },
+  "neutropenia-oral-cavity-2019": {
+    "title": "The impact of the oral cavity in febrile neutropenia and infectious complications in patients treated with myelosuppressive chemotherapy",
+    "org": "Supportive Care in Cancer",
+    "citation": "Support Care Cancer 2019; PMC6726710",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6726710/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6726710&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "asco-idsa-fever-neutropenia-2018": {
+    "title": "Outpatient Management of Fever and Neutropenia in Adults Treated for Malignancy: ASCO and IDSA Clinical Practice Guideline Update",
+    "org": "ASCO/IDSA",
+    "citation": "J Clin Oncol 2018; PMID 29461916",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29461916/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29461916&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "idsa-neutropenia-2010": {
+    "title": "Clinical practice guideline for the use of antimicrobial agents in neutropenic patients with cancer: 2010 update",
+    "org": "IDSA",
+    "citation": "Clin Infect Dis 2011; PMID 21258094",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21258094/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21258094&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "naocl-hypersensitivity-1989": {
+    "title": "Hypersensitivity to sodium hypochlorite",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 1989; PMID 2607295",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2607295/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2607295&retmode=xml",
+    "kind": "xml",
+    "date": "1989"
+  },
+  "naocl-allergy-case-1994": {
+    "title": "Allergy to sodium hypochlorite during root canal therapy: a case report",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 1994; PMID 7995650",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7995650/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7995650&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "medlineplus-hives": {
+    "title": "Hives",
+    "org": "MedlinePlus (NLM)",
+    "citation": "MedlinePlus, Hives",
+    "url": "https://medlineplus.gov/hives.html",
+    "kind": "html",
+    "date": "2026"
+  },
+  "pco-review-2012": {
+    "title": "Pulp canal obliteration: an endodontic diagnosis and treatment challenge",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2012; PMID 21999441",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21999441/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21999441&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "pco-necrosis-1996": {
+    "title": "Incidence of pulp necrosis subsequent to pulp canal obliteration from trauma of permanent incisors",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 1996; PMID 9198446",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9198446/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9198446&retmode=xml",
+    "kind": "xml",
+    "date": "1996"
+  },
+  "pco-case-review-2021": {
+    "title": "Management of Pulp Canal Obliteration: Systematic Review of Case Reports",
+    "org": "Medicina",
+    "citation": "Medicina (Kaunas) 2021; PMC8625069",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625069/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8625069&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "guided-endo-review-2025": {
+    "title": "Guided Endodontics: Potential and Limitations",
+    "org": "Australian Dental Journal",
+    "citation": "Aust Dent J 2025; PMC12747600",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12747600/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12747600&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "mandibular-incisor-lingual-canal-2026": {
+    "title": "Prevalence and morphology of lingual canals in mandibular incisors: a cone-beam computed tomography-based cross-sectional study",
+    "org": "PeerJ",
+    "citation": "PeerJ 2026; PMC13452421",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13452421/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13452421&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "incisor-lingual-access-case-2024": {
+    "title": "Diagnosis of Vertucci Type VII Anatomy in the Mandibular Left Lateral Incisor Using Digital Radiography: An Ex Vivo Case Study",
+    "org": "Cureus",
+    "citation": "Cureus 2024; PMC11283846",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11283846/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11283846&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "lost-it-2012": {
+    "title": "Potential impact on estimated treatment effects of information lost to follow-up in randomised controlled trials (LOST-IT): systematic review",
+    "org": "BMJ",
+    "citation": "BMJ 2012; PMID 22611167",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22611167/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22611167&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "toronto-study-phase2-2004": {
+    "title": "Treatment outcome in endodontics: the Toronto Study. Phase II: initial treatment",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2004; PMID 15107640",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15107640/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15107640&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "molar-chamber-landmarks-2004": {
+    "title": "Morphological measurements of anatomic landmarks in human maxillary and mandibular molar pulp chambers",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2004; PMID 15167463",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15167463/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15167463&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "root-canal-misinformation-2025": {
+    "title": "Root Canals and Conspiracies: A Social Semiotic Analysis of Digital Narratives on Social Media and the Promotion of Misinformation",
+    "org": "Dentistry Journal",
+    "citation": "Dent J (Basel) 2025; PMC12564855",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12564855/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12564855&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "caries-hnscc-2013": {
+    "title": "Dental caries and head and neck cancers",
+    "org": "JAMA Otolaryngology-Head & Neck Surgery",
+    "citation": "JAMA Otolaryngol Head Neck Surg 2013; PMID 24030728",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24030728/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24030728&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "endo-systemic-review-2022": {
+    "title": "Association between Endodontic Infection, Its Treatment and Systemic Health: A Narrative Review",
+    "org": "Medicina",
+    "citation": "Medicina (Kaunas) 2022; PMC9319780",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9319780/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9319780&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "barodontalgia-divers-2024": {
+    "title": "Barodontalgia and its implications for Navy divers and dentists: A narrative review",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "J Clin Exp Dent 2024; PMC11231889",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11231889/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11231889&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "barodontalgia-decade-2010": {
+    "title": "Barodontalgia: what have we learned in the past decade?",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 2010; PMID 20303049",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20303049/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20303049&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
   }
 }

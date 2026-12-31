@@ -3833,6 +3833,347 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "EN-157",
+   "topic": "endo-planning",
+   "claim": "Triple antibiotic paste, a dressing used in revitalization, is a mix of ciprofloxacin, metronidazole and minocycline, a tetracycline. Double antibiotic paste leaves the minocycline out, and other versions put clindamycin or cefaclor in its place. For a patient allergic to one of the antibiotics, use a different antibiotic or calcium hydroxide.",
+   "conditions": "A 2022 consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document could not be opened. Minocycline as a tetracycline rests on LD-1. Do not key one dressing as better than another.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Intra-canal medicaments",
+     "quote": "The TAP mixed with 1:1:1 ciprofloxacin, metronidazole and minocycline"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Intra-canal medicaments",
+     "quote": "DAP without minocycline or replacing minocycline with other antibiotic substitution such as clindamycin and cefaclor are possible alternatives"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "General health assessment",
+     "quote": "If the patient is allergic to specific antibiotic, alternative antibiotics or Ca (OH) 2 should be selected for intracanal medication"
+    }
+   ],
+   "units": [
+    "endo",
+    "pharm",
+    "peds"
+   ],
+   "see": [
+    "EN-138",
+    "LD-1"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-158",
+   "topic": "endo-emergencies-antibiotics",
+   "claim": "Fever in a patient with neutropenia from chemotherapy is an emergency. The first dose of a broad antibiotic is due within 1 hour of triage, before a source is proven. A mouth infection is easily missed because redness, swelling and pus may be slight or absent when neutrophils are low.",
+   "conditions": "ASCO/IDSA 2018 and IDSA 2010, both read as abstracts, plus a 2019 oral review. Fever means about 38 °C (100.5 °F) or higher and severe neutropenia an ANC under 500/µL. Some low-risk patients go home on oral drugs after assessment, but the oncology or emergency team decides that. Prophylaxis before dental work is a different question (CH-4).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "asco-idsa-fever-neutropenia-2018",
+     "loc": "Abstract",
+     "quote": "patients with febrile neutropenia receive initial doses of empirical antibacterial therapy within 1 hour of triage"
+    },
+    {
+     "src": "idsa-neutropenia-2010",
+     "loc": "Abstract",
+     "quote": "all patients who present with fever and neutropenia should be treated swiftly and broadly with antibiotics"
+    },
+    {
+     "src": "neutropenia-oral-cavity-2019",
+     "loc": "Abstract",
+     "quote": "symptoms and signs of inflammation may be limited or absent during neutropenia"
+    },
+    {
+     "src": "jpm-2026-neutropenia",
+     "loc": "Oral lesions",
+     "quote": "fever may be the only presenting symptom"
+    },
+    {
+     "src": "nci-infection-side-effect",
+     "loc": "Signs of infection",
+     "quote": "fever of 100.5 °F (38 °C) or higher"
+    }
+   ],
+   "units": [
+    "endo",
+    "medcx"
+   ],
+   "see": [
+    "CH-4"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-159",
+   "topic": "endo-irrigation-obturation",
+   "claim": "True hypersensitivity to sodium hypochlorite is rare but reported, with both local and body-wide reactions during a root canal. Ask about reactions to household bleach before using it. When the history suggests an allergy, have it tested and use an irrigant without hypochlorite. Hives are usually an allergic sign, while dry, sore skin only where bleach touched is irritation.",
+   "conditions": "Case reports from 1989 and 1994, read as abstracts. Irritant dermatitis rests on LX-1. Hives have other causes too, so the history raises suspicion and testing settles it. An irrigant without hypochlorite does not dissolve pulp tissue (EN-76).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "naocl-hypersensitivity-1989",
+     "loc": "Abstract",
+     "quote": "the patient should be asked about hypersensitivity to household bleaching materials"
+    },
+    {
+     "src": "naocl-hypersensitivity-1989",
+     "loc": "Abstract",
+     "quote": "Endodontic therapy was carried out with an irrigant not containing NaOCl after the allergy to NaOCl was verified"
+    },
+    {
+     "src": "naocl-allergy-case-1994",
+     "loc": "Abstract",
+     "quote": "describing both local and systemic adverse tissue reactions, caused by an allergic response, after NaOCl irrigation"
+    },
+    {
+     "src": "medlineplus-hives",
+     "loc": "Summary",
+     "quote": "An allergic reaction to a drug or food usually causes them"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "LX-1",
+    "EN-76"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-160",
+   "topic": "endo-trauma-iadt",
+   "claim": "After an injury, living pulp cells may lay down so much hard tissue that the canal narrows or disappears on the radiograph. The thicker dentin lets less light through, so the crown often looks yellow. Many of these teeth stop responding to cold and electric tests yet stay healthy: over a mean of 16 years, 8.5% of 82 such incisors developed a lesion at the root tip. Routine root canal treatment to get ahead of it is not justified.",
+   "conditions": "The 1996 study and 2012 review were read as abstracts; the review gives 7% to 27% for later necrosis, so do not key one rate. The crown can also turn gray. A yellow crown does not rule out later necrosis: keep checking.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "guided-endo-review-2025",
+     "loc": "Introduction",
+     "quote": "is mediated by vital hard tissue-forming cells"
+    },
+    {
+     "src": "pco-case-review-2021",
+     "loc": "Introduction",
+     "quote": "This is a result of the increased dentine thickness, which leads to a reduced translucency of the crown"
+    },
+    {
+     "src": "pco-case-review-2021",
+     "loc": "Introduction",
+     "quote": "Yellow discoloration is more frequent, although the color may also change to grey"
+    },
+    {
+     "src": "pco-necrosis-1996",
+     "loc": "Abstract",
+     "quote": "prophylactic endodontic intervention on a routine basis does not seem justified"
+    },
+    {
+     "src": "pco-necrosis-1996",
+     "loc": "Abstract",
+     "quote": "periapical bone lesions suggesting PN developed in seven teeth (8.5%)"
+    },
+    {
+     "src": "pco-review-2012",
+     "loc": "Abstract",
+     "quote": "only approximately 7-27% of teeth with PCO will develop pulp necrosis"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-26",
+    "EN-118"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-161",
+   "topic": "endo-access-anatomy",
+   "claim": "When a lower incisor has two canals, one lies toward the lip and the other toward the tongue. The lip-side canal is usually the one found and cleaned, and the tongue-side canal, below the cingulum, is the one missed. Extending the access opening toward the cingulum helps find it.",
+   "conditions": "A 2026 anatomic study and a 2024 case report describe the location and access; both repeat what is widely taught. How often a second canal occurs varies by population (EN-65).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "mandibular-incisor-lingual-canal-2026",
+     "loc": "Introduction",
+     "quote": "The presence of a lingual canal, typically located below the cingulum"
+    },
+    {
+     "src": "mandibular-incisor-lingual-canal-2026",
+     "loc": "Introduction",
+     "quote": "the buccal canal is often adequately instrumented, while the lingual canal may be overlooked"
+    },
+    {
+     "src": "incisor-lingual-access-case-2024",
+     "loc": "Case Presentation",
+     "quote": "a lingual extension of the access cavity in the cingulum area was made to locate the extra lingual canal"
+    }
+   ],
+   "units": [
+    "endo",
+    "anat"
+   ],
+   "see": [
+    "EN-65",
+    "MRP-9"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-162",
+   "topic": "endo-outcomes",
+   "claim": "Patients lost to follow-up can change a result, because their outcomes may differ from those of the patients who were seen. In a review of 235 randomized trials, up to 33% of the significant results would have lost significance under plausible assumptions about the missing patients. Root canal follow-up loses many: one large study examined only 48% of the teeth due for recall.",
+   "conditions": "Both read as abstracts. Which way the missing patients push a result is usually unknown. A confidence interval covers chance only, not missing patients (standard statistics; see STA-8).",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "lost-it-2012",
+     "loc": "Abstract",
+     "quote": "Plausible assumptions regarding outcomes of patients lost to follow-up could change the interpretation of results"
+    },
+    {
+     "src": "lost-it-2012",
+     "loc": "Abstract",
+     "quote": "results of 0% to 33% trials were no longer significant"
+    },
+    {
+     "src": "toronto-study-phase2-2004",
+     "loc": "Abstract",
+     "quote": "122 (48% recall) were examined for outcome"
+    }
+   ],
+   "units": [
+    "endo",
+    "pubh"
+   ],
+   "see": [
+    "BIA-4",
+    "EN-90"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-163",
+   "topic": "endo-access-anatomy",
+   "claim": "In extracted upper and lower molars, the roof of the pulp chamber sat at the level of the cementoenamel junction in 97% to 98%. The chamber was about 2 mm tall, and its floor was about 3 mm from the furcation. A bur that has gone about 5 mm past the cementoenamel junction is therefore close to the furcation. When hunting for a narrowed chamber or canal, extra radiographs keep the bur in line with the root.",
+   "conditions": "A laboratory study of 200 molars, read as an abstract; the 5 mm is our sum of its averages, so treat it as an estimate. The advice on radiographs is from a 2024 review on narrowed canals.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "The pulp chamber ceiling was at the level of the cementoenamel junction in maxillary, 98%, and mandibular, 97% of the specimens"
+    },
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "pulp chamber floor to furcation, maxillary = 3.05 +/- 0.79, mandibular = 2.96 +/- 0.78"
+    },
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "pulp chamber ceiling to furcation, maxillary = 4.91 +/- 1.06, mandibular = 4.55 +/- 0.91"
+    },
+    {
+     "src": "calcified-canals-review-2024",
+     "loc": "Long-shafted burs",
+     "quote": "Multiple radiographs might be needed for the continuous control of the tooth's long axis"
+    }
+   ],
+   "units": [
+    "endo",
+    "anat"
+   ],
+   "see": [
+    "EN-145",
+    "EN-129"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-164",
+   "topic": "endo-outcomes",
+   "claim": "A claim shared on social media says that 98% of women with breast cancer had a root canal on the same side. It mistakes correlation for causation, and no comparison with women who do not have cancer is given. The old theory that root canal treated teeth cause disease elsewhere was refuted. In a 2013 study, people with head and neck cancer had fewer root canals on average than people without cancer.",
+   "conditions": "The claim is quoted from a 2025 analysis of social media posts, and its figure has no study behind it. The 2013 study covers head and neck cancer only and cannot prove that root canals protect. Infection at a root tip may still affect general health, which is a reason to treat it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "root-canal-misinformation-2025",
+     "loc": "Results",
+     "quote": "98% of women that have breast cancer have a root canal"
+    },
+    {
+     "src": "root-canal-misinformation-2025",
+     "loc": "Results",
+     "quote": "mistaking correlation for causation"
+    },
+    {
+     "src": "caries-hnscc-2013",
+     "loc": "Abstract",
+     "quote": "endodontic treatments (0.56 [1.24] vs 1.01 [2.04]; P = .01)"
+    },
+    {
+     "src": "endo-systemic-review-2022",
+     "loc": "Abstract",
+     "quote": "thereby dismissing the misconceptions of focal infection theory"
+    }
+   ],
+   "units": [
+    "endo",
+    "pubh"
+   ],
+   "see": [
+    "EN-95"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-165",
+   "topic": "endo-nonodontogenic",
+   "claim": "Barodontalgia is tooth pain set off by a change in air pressure. When pressure falls on the way up, air trapped in a tooth, for example under a leaking filling, expands and can hurt. Faulty restorations and caries that has not reached the pulp were the most common causes in flight (29.2%), just ahead of a dead pulp or disease at the root tip (27.8%).",
+   "conditions": "A 2024 review of divers and a 2010 review of fliers, the second read as an abstract. In one common classification, pain on the way up points to a living, inflamed pulp and dull pain on the way down to a dead one; treat that as a guide only. The mechanism is described for diving, and the same gas law applies in flight.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "barodontalgia-divers-2024",
+     "loc": "Etiology",
+     "quote": "when air trapped expands because the external pressure decreases"
+    },
+    {
+     "src": "barodontalgia-divers-2024",
+     "loc": "Treatment",
+     "quote": "associates barodontalgia with cavities or defective restorations at the dentin level"
+    },
+    {
+     "src": "barodontalgia-decade-2010",
+     "loc": "Abstract",
+     "quote": "faulty dental restorations (including dental barotrauma) and dental caries without pulp involvement (29.2%)"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-31"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }
