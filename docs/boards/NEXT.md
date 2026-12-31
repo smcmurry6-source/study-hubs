@@ -9,10 +9,10 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,466 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,471 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) is done: all 25 cases and 50 standalones we wanted need their image. The original launch checklist still applies.
 
-**Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
+**Radiology and oral pathology are done. Codex stopped after QB-13-06.** Find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
 lists the saved images and what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
 [QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Sam settled its two open calls ([what changed](bank/reports/near-repeats.md)). The [topic map](bank/TOPICS.md#using-it) is built:
@@ -264,7 +264,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-[QB-13-05](bank/reports/QB-13.md) brings prof to 137 standalones and 21 case questions, none pending. See the report for QB-13-06 at 0268. Six standalones remain, at least four in Practice and Profession.
+[QB-13-06](bank/reports/QB-13.md#qb-13-06) leaves prof at 142 of 143 standalones and 21 questions in five cases, none pending. Keep 0128, 0223, 0233 and 0268 retired. The next free ID is 0274. The Codex chain ends here.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
 
