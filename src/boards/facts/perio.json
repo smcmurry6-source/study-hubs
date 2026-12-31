@@ -818,30 +818,30 @@
    "cites": [
     {
      "src": "cal-indirect-2022",
-     "loc": "Introduction",
-     "quote": "in the absence of GR [i.e. when the gingival margin is coronal to the cemento–enamel junction (CEJ)], CAL is commonly measured by subtracting the distance between the CEJ and the free gingival margin (FGM) from the PPD value"
+     "loc": "Abstract, Methods",
+     "quote": "values resulted from the sum of PPD and GR values"
     },
     {
      "src": "cal-indirect-2022",
-     "loc": "Introduction",
-     "quote": "in the presence of GR, although it is still possible to measure the extent of CAL directly"
+     "loc": "Abstract, Methods",
+     "quote": "Statistical analysis considered only data from sites with visible GR"
     },
     {
      "src": "cal-indirect-2022",
-     "loc": "Introduction",
-     "quote": "from the sum of the PPD and GR values"
-    },
-    {
-     "src": "cal-indirect-2022",
-     "loc": "Introduction",
+     "loc": "Abstract, Results",
      "quote": "The indirect method overestimated CAL compared with the direct method"
+    },
+    {
+     "src": "cal-indirect-2022",
+     "loc": "Abstract, Conclusions",
+     "quote": "direct examination is more appropriate than the indirect method for estimating CAL"
     }
    ],
    "units": [
     "perio"
    ],
    "topic": "periodontal-examination",
-   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
+   "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source. 2026-12-31: the article's full text is no longer in the machine-readable copy, so three quotes from its Introduction came off and quotes from the abstract replaced them. The claim is unchanged.",
    "recorded": "2026-10-13"
   },
   {
@@ -1039,7 +1039,7 @@
     {
      "src": "efp-s3-2020",
      "loc": "Recommendation 3.1",
-     "quote": "In the presence of moderately deep residual pockets (4–5 mm), we suggest repe"
+     "quote": "In the presence of moderately deep residual pockets (4–5 mm), we suggest repeating subgingival instrumentation."
     }
    ],
    "units": [
@@ -2428,6 +2428,131 @@
    ],
    "topic": "drug-gingival-enlargement",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "PS-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Without earlier films or charts, the grade is estimated from the tooth with the most bone loss: the loss as a percentage of root length, divided by the patient's age.",
+   "conditions": "The cutoffs are in PS-9 (under 0.25, 0.25 to 1.0, over 1.0). Direct evidence over 5 years comes first when it exists (PS-8).",
+   "cites": [
+    {
+     "src": "wws-tonetti-2018",
+     "loc": "Grade of periodontitis (Table 4)",
+     "quote": "assessment of bone loss at the worst affected tooth"
+    },
+    {
+     "src": "wws-tonetti-2018",
+     "loc": "Grade of periodontitis (Table 4)",
+     "quote": "radiographic bone loss in percentage of root length divided by the age of the subject"
+    }
+   ],
+   "see": [
+    "PS-7",
+    "PS-8",
+    "PS-9"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PS-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A risk factor moves the periodontitis grade up, whatever the rate of bone loss shows. The framework gives no way for a mild or well-controlled risk factor to bring the grade down.",
+   "conditions": "The source states the upward direction (\"should therefore shift the grade score to a higher value\"). That it never lowers the grade is our reading of that sentence: no source says it in those words. The cutoffs are in PS-10. Fewer than 10 cigarettes a day, or diabetes with an HbA1c under 7.0%, is the grade B level, so either one can still raise a grade A.",
+   "cites": [
+    {
+     "src": "wws-tonetti-2018",
+     "loc": "Grade of periodontitis (Table 4)",
+     "quote": "shift the grade score to a higher value independently"
+    },
+    {
+     "src": "wws-tonetti-2018",
+     "loc": "Table 4, note",
+     "quote": "Once grade is established based on evidence of progression, it can be modified based on the presence of risk factors."
+    }
+   ],
+   "see": [
+    "PS-10",
+    "PS-12"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-staging-grading",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PT-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Subgingival instrumentation (step 2) comes before surgery at every deep pocket, whatever the stage. In the studies behind the EFP guideline, pockets shrank by 1.7 mm on average and those deeper than 6 mm by 2.6 mm. Surgery is for the sites that still miss the endpoints after healing.",
+   "conditions": "The averages are at 6 to 8 months and don't predict one site. The guideline says that instrumentation often can't clean pockets of 6 mm or more, furcations and infrabony defects completely, so surgery there may still be needed. Steps 1 and 2 may be given together when pockets are deep.",
+   "cites": [
+    {
+     "src": "efp-s3-2020",
+     "loc": "Steps of therapy, step 2",
+     "quote": "This second step of therapy should be used for all periodontitis patients, irrespective of their disease stage"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.1, clinical relevance and effect size",
+     "quote": "mean reduction of PPD of 1.7 mm at 6/8 months"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Recommendation 2.1, clinical relevance and effect size",
+     "quote": "Deeper sites (>6 mm) demonstrated a greater mean PPD reduction of 2.6 mm."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "Clinical recommendations: third step of therapy",
+     "quote": "aimed at treating those sites non‐responding adequately to the second step of therapy"
+    }
+   ],
+   "see": [
+    "PT-2",
+    "PT-3",
+    "PT-4",
+    "SX-1"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "MG-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Repeat probing of the same site with a manual probe often gives a slightly different number, nearly always within 1 mm. A 1 mm change alone isn't good evidence of disease.",
+   "conditions": "One study: two periodontists probed 32 dental students with healthy gums twice, 7 to 10 days apart. The same examiner matched exactly 56.8% of the time and within 1 mm 99.6% of the time; two examiners, 48.8% and 98.5%. Deep or inflamed sites vary more. That 1 mm isn't evidence of disease is our reading of the tolerance; the source says it \"may be acceptable for decision making\".",
+   "cites": [
+    {
+     "src": "joddd-probing-2007",
+     "loc": "Results",
+     "quote": "millimeters were 56.8, 89.0 and 99.6 percent, respectively"
+    },
+    {
+     "src": "joddd-probing-2007",
+     "loc": "Discussion",
+     "quote": "a 1-mm level of disagreement between examiners, over time, may be acceptable for decision making"
+    }
+   ],
+   "see": [
+    "MG-4",
+    "PT-3"
+   ],
+   "units": [
+    "perio"
+   ],
+   "topic": "periodontal-examination",
+   "recorded": "2026-12-31"
   }
  ]
 }

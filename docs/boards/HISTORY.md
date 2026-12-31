@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Linked case D (QB-23-D)
+
+Four new questions about one patient, 2,302 in all: a 38-year-old with diabetes who has lost half the bone on one side of a molar. They ask for the worst surface and its grade from the radiograph, what light smoking and a good HbA1c do to that grade, what comes first for an 8 mm pocket, and which pocket still needs treatment.
+No key was wrong. The audit found two that gave their answers away and one explanation that disagreed with itself, and all three were fixed. Fact `MG-5`, whose quotes no longer matched their source, was repaired. 6 helpers. Next in this chain is case E. [Report](bank/reports/QB-23.md#qb-23-d).
+
 ### 2026-12-31 · Prosthodontics, fourth batch (QB-16-04)
 
 Twelve new prosthodontics questions, 2,298 in all: when a bridge beats an implant, checking a full-arch implant scan, clenching after sertraline, a denture that drops after a drying drug, implants with Sjogren disease, a partial denture after periodontitis, a short soft palate after cleft repair, dentures at age 5 with ectodermal dysplasia, fast-wearing molars in dentinogenesis imperfecta, a firm fold under a denture edge, crowns remade for a flaw no one else sees, and a study that counts implants instead of patients.

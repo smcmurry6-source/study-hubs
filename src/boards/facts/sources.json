@@ -15738,6 +15738,15 @@
     "kind": "xml",
     "date": "2020"
   },
+  "joddd-probing-2007": {
+    "title": "Assessment of intra- and inter-examiner reproducibility of probing depth measurements with a manual periodontal probe",
+    "org": "Peer-reviewed study",
+    "citation": "Lafzi A, Mohammadi AS, Eskandari A, Pourkhamneh S. J Dent Res Dent Clin Dent Prospects. 2007;1(1):19-25.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3522905&rettype=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
   "screw-loosening-review-2020": {
     "title": "Abutment screw loosening in implants: A literature review",
     "org": "Journal of Family Medicine and Primary Care",
