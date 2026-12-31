@@ -8,6 +8,12 @@ session adds its entry at the top. Grep it; don't read it whole.
 Sam asked for a full redesign, since this hub is used for years. Home is a town that lights up with your progress, Crown Harbor has its own tab, notes are read a section at a time, and
 the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it.
 
+### 2026-12-31 · Operative and prevention, third batch (QB-17-03)
+
+Eleven new operative questions, 2,456 in all: gauze near a laser, helping someone with dementia brush, fluoride when a drug eases a dry mouth, which gum after lunch, laser smoke, following up a tooth whitened from the inside, a child who ate toothpaste, when trimming gum is enough, a sugar-free sports drink, mild fluorosis in a teen, and what to ask a parent who declines fluoride.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found six that could be guessed. All six passed the last read after their rewrites. 4 helpers. Next in this chain is QB-17-04. [Report](bank/reports/QB-17.md#qb-17-03).
+
 ### 2026-12-31 · Pictures for three more patients, and the standalone goal (QB-24-04)
 
 One new question, 2,445 in all. Three published cases got a radiograph that one of their questions needs: a broken jaw, an area under healthy lower front teeth and an extra front tooth. The new question asks how far a white patch extends in its photo and which biopsy fits. A question about a child's jaw cyst now has to be read from its radiograph. Eleven more were made clearer or harder to guess.

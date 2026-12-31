@@ -16988,5 +16988,134 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37801348&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2023"
+  },
+  "lasers-hygiene-2018": {
+    "title": "Lasers in Dentistry and Dental Hygiene",
+    "org": "Inside Dentistry",
+    "url": "https://www.aegisdentalnetwork.com/go/e28144",
+    "kind": "html",
+    "date": "2018-12"
+  },
+  "fda-surgical-fires-2012": {
+    "title": "Practical Advice for Preventing Surgical Fires: Safety Strategies from the Front Lines (webinar slides)",
+    "org": "FDA, Preventing Surgical Fires Initiative",
+    "url": "https://www.fda.gov/media/83903/download",
+    "kind": "pdf",
+    "date": "2012-06-12"
+  },
+  "operating-room-fires-2019": {
+    "title": "Operating Room Fires",
+    "org": "Anesthesiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30664060/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30664060&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "surgical-smoke-anesthesia-2020": {
+    "title": "Surgical smoke and the anesthesia provider",
+    "org": "J Anesth",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32296937/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32296937&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "hpv-ablation-smoke-2021": {
+    "title": "Airborne human papillomavirus (HPV) transmission risk during ablation procedures: A systematic review and meta-analysis",
+    "org": "Environ Res",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33181134/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33181134&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "hpv-smoke-consensus-2026": {
+    "title": "Occupational human papillomavirus exposure risks for laryngeal surgeons and phoniatricians: a Delphi clinical consensus statement",
+    "org": "European Laryngological Society and Union of European Phoniatricians",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13614997/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13614997&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "nidcr-brushing-caregivers": {
+    "title": "Oral Health and Aging: Information for Caregivers, Brushing",
+    "org": "NIDCR",
+    "url": "https://www.nidcr.nih.gov/sites/default/files/2018-08/Brushing-508_0.pdf",
+    "kind": "pdf",
+    "date": "2018-08"
+  },
+  "mouthhealthy-caregivers-60": {
+    "title": "Caregiver's Guide for Adults Over 60",
+    "org": "ADA (MouthHealthy)",
+    "url": "https://www.mouthhealthy.org/life-stages/adults/caregivers-guide-adults-over-60",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cognitive-impairment-dental-2017": {
+    "title": "Strategies to improve dental health in elderly patients with cognitive impairment: A systematic review",
+    "org": "JADA",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28168970/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28168970&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "sjogren-caries-guideline-2016": {
+    "title": "Clinical practice guidelines for oral management of Sjögren disease: Dental caries prevention",
+    "org": "Sjögren's Syndrome Foundation (JADA)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26762707/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26762707&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "ada-sjogren": {
+    "title": "Sjögren Disease (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/sjogren-disease",
+    "kind": "html",
+    "date": "2026-12-23"
+  },
+  "ada-chewing-gum": {
+    "title": "Chewing Gum (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/chewing-gum",
+    "kind": "html",
+    "date": "2023-05-04"
+  },
+  "ada-erosion": {
+    "title": "Dental Erosion (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/dental-erosion",
+    "kind": "html",
+    "date": "2025-10-22"
+  },
+  "fluorosis-resin-sr-2025": {
+    "title": "Resin Infiltration for Dental Fluorosis: A Systematic Review and Meta-Analysis of Randomized Controlled Trials on Esthetic Masking Efficacy",
+    "org": "J Esthet Restor Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40878777/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40878777&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "fluorosis-mi-nma-2026": {
+    "title": "Minimally Invasive Treatments for Dental Fluorosis: A Network Meta-Analysis of Esthetic Masking Efficacy",
+    "org": "J Esthet Restor Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41623091/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41623091&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "resin-infiltration-sr-2021": {
+    "title": "Efficacy of resin infiltration to mask post-orthodontic or non-post-orthodontic white spot lesions or fluorosis - a systematic review and meta-analysis",
+    "org": "Clin Oral Investig",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34106348/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34106348&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "fluoride-refusal-2017": {
+    "title": "Parent refusal of topical fluoride for their children: clinical strategies and future research priorities",
+    "org": "Dent Clin North Am",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5783310/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5783310&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
   }
 }
