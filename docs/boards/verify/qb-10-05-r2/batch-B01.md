@@ -144,9 +144,9 @@ D. Leave it to her genetics clinic, which will contact her relatives
 **Stem:** Which part has her arthritis most likely damaged to cause the shocks?
 
 A. The joint between her top two neck bones
-B. A disc low in her neck
+B. A disc between two bones low in her neck
 C. The small joints of her lower back
-D. The nerves at both wrists
+D. The nerves that pass through her wrists
 
 **Keyed answer:** A
 
