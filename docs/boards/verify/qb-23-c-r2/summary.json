@@ -1,0 +1,100 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0295",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The image supports the key: on the gap side, bone meets the premolar only near its root end, while it covers roughly half of the molar's root. But the film also shows bone rising higher between tooth 4 and the next tooth forward, and the explanation never says so. A student who judges tooth 4 by that side may feel misled.",
+          "suggestion": "Add one short sentence to the explanation: 'The front side of tooth 4 is harder to read, so the question asks only about the side facing the gap.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0296",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D says the partial denture 'doesn't rest on two weak teeth'. That is misleading. If teeth 2 and 4 stay once the old bridge is out, they border the tooth 3 space, and a partial denture would normally take rests, clasps or guide planes from them (tooth 2 is the only back support on the right). If they are extracted, the item never says so and the right side becomes a larger, free-end gap. The true advantage is that the load is shared with the other teeth and the palate, and that the denture can be changed if tooth 2 or 4 is lost. The cited facts (RPD-32, PDX-12) support that reasoning, not the claim that the weak teeth carry no load.",
+          "suggestion": "Change the why for D to: 'Correct. It needs no back tooth on the left, and it spreads the load over other teeth and the palate instead of relying on teeth 2 and 4 alone. If it is designed for it, a tooth can be added later.' Add to the explanation that if tooth 2 or 4 is lost, the denture can be adapted."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'Once her gums are healthy', but the explanation still relies on the end teeth moving, which the box records before treatment. Slight mobility can improve after periodontal therapy, which gives a defender of C (new bridge on the right, partial denture on the left) some room. The bone loss on the radiograph still favors D.",
+          "suggestion": "Add to the stem that teeth 2 and 4 still move slightly after treatment, or rest the explanation on the lost bone and missed visits rather than on the movement."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The chief complaint says 'no back teeth on the other side', but the findings list only teeth 14, 15 and 16 as missing, so the upper left premolars are presumably present. The box doesn't say so, and B's why ('hang the molars off the teeth in front') depends on it.",
+          "suggestion": "Add to the box: 'Upper left: teeth 14, 15 and 16 are missing; tooth 13 is the last tooth.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0297",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The visit at three months is the checkpoint' reads as a fixed rule, but the condition on PDX-19 says no source gives a set number of months to wait.",
+          "suggestion": "Write 'This recheck is the checkpoint between controlling the disease and making the final work.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0298",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The why lines for C and D reject the manual toothbrush because its handle is thin, but the options say only 'Manual toothbrush', and the explanation says a manual brush with a built-up handle is also fine. The key still stands: C fails on the yearly visit and D on string floss.",
+          "suggestion": "Say 'Standard manual toothbrush' in C and D, so the reason in the why lines is in the option."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

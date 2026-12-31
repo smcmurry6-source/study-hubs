@@ -16593,5 +16593,43 @@
     "kind": "pdf",
     "date": "2019-10-02",
     "citation": "Elite Dental Associates resolution agreement"
+  },
+  "ada-aging": {
+    "title": "Aging and Dental Health (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/aging-and-dental-health",
+    "kind": "html",
+    "date": "2023-08-24"
+  },
+  "ada-home-care": {
+    "title": "Home Oral Care (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/home-care",
+    "kind": "html",
+    "date": "2024-08-08"
+  },
+  "aplastic-anemia-perio-2021": {
+    "title": "Proposed protocol for treatment of severe periodontitis without platelet transfusion in patients with aplastic anemia: a case report",
+    "org": "Journal of Medical Case Reports",
+    "citation": "Morikawa S, Watanabe K, Usuda S, et al. J Med Case Rep 2021. doi:10.1186/s13256-021-03170-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8665541/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8665541&rettype=xml",
+    "kind": "xml",
+    "date": "2021-12-10"
+  },
+  "uob-rpd-intro-2021": {
+    "title": "Introduction to Removable Partial Dentures (lecture notes)",
+    "org": "University of Baghdad College of Dentistry",
+    "url": "https://codental.uobaghdad.edu.iq/wp-content/uploads/sites/14/2021/01/Lec.1-Introduction-to-Removable-Partial-Dentures.pdf",
+    "kind": "pdf",
+    "date": "2021-01"
+  },
+  "worn-dentition-rpd-2023": {
+    "title": "Rehabilitating a severely worn dentition with removable prosthodontics",
+    "org": "British Dental Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10038800/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10038800/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
   }
 }
