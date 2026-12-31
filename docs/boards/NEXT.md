@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,433 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,444 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) has three batches in on making image questions need their image (17 of 25 cases, 49 of 50 standalones). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -269,7 +269,7 @@ At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of
 Keep the disability law written out and state-specific limits out of keys.
 
 **Oper is complete at 84** (2026-12-16). The five replacements use 0185–0189. Cases 0001 and 0007
-have five and four questions respectively. Second questions drafted (2026-12-27): 38 new standalones (`b-oper-0190` to `b-oper-0227`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/oper-second-r1/`). Those are published, and so are 12 more ([QB-17](bank/reports/QB-17.md)). Next free ID is `b-oper-0244`.
+have five and four questions respectively. Second questions drafted (2026-12-27): 38 new standalones (`b-oper-0190` to `b-oper-0227`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/oper-second-r1/`). Those are published, and so are 23 more ([QB-17](bank/reports/QB-17.md)). Next free ID is `b-oper-0256`.
 - When updating sources, add excerpts for glutaraldehyde contact allergy in LX-1 (0188) and the adolescent
   recall table in CAR-12 (0129). Both claims are in the records but the saved excerpts are incomplete.
 - **For Sam's spot check:** b-oper-0150 (the fluoride dose tiers rest on one 2017 review, NRT-15; a checker asked for a
