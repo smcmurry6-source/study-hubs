@@ -147,7 +147,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. The pharm chain did QB-12-02 in [#856](https://github.com/smcmurry6-source/study-hubs/pull/856) ([report](../../docs/boards/bank/reports/QB-12.md#qb-12-02)): sixteen questions on complex patients, 2,352 in all. QB-12 is done, and next in its row is QB-14-01.
 - 2026-12-31. Claude Code (the gpath chain) did case G of QB-23 in [#857](https://github.com/smcmurry6-source/study-hubs/pull/857) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-g)): four linked questions about a wisdom tooth near the nerve, 2,356 in all. Cases C and H are left, then QB-24.
 - 2026-12-31. The pharm chain did QB-14-01 in [#858](https://github.com/smcmurry6-source/study-hubs/pull/858) ([report](../../docs/boards/bank/reports/QB-14.md)): nine questions on infection control, 2,365 in all. QB-14 is done, and next in its row is QB-11-01.
-- 2026-12-31. Claude Code (the gpath chain) did case H of QB-23 in PRLINK ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-h)): four linked questions about two spots of early decay on a bitewing, 2,369 in all. Case C is left, then QB-24.
+- 2026-12-31. Claude Code (the gpath chain) did case H of QB-23 in [#859](https://github.com/smcmurry6-source/study-hubs/pull/859) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-h)): four linked questions about two spots of early decay on a bitewing, 2,369 in all. Case C is left, then QB-24.
 
 ## Outcome
 
