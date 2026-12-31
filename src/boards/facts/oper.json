@@ -7858,7 +7858,7 @@
    "id": "NRT-16",
    "status": "verified",
    "risk": "medium",
-   "claim": "A 2017 JADA review found too little clinical and laboratory data to support the safety or efficacy claims made for charcoal toothpaste. Most have no fluoride. In those that do, the fluoride stays available and stable. Their dentin abrasivity ranges widely (RDA 24 to 166) and as a group doesn't differ significantly from other toothpastes.",
+   "claim": "A 2017 JADA review found too little clinical and laboratory data to support the safety or efficacy claims made for charcoal toothpaste. Most have no fluoride. In tests of silica-based ones that do, the fluoride stayed stable and potentially available. Their dentin abrasivity ranges widely (RDA 24 to 166) and as a group doesn't differ significantly from other toothpastes.",
    "conditions": "Lab data for abrasivity and fluoride. A few charcoal pastes with pyrophosphate wore eroded teeth more, so don't key 'charcoal is safe for worn teeth' or 'charcoal is always too abrasive'.",
    "cites": [
     {
@@ -8036,7 +8036,7 @@
    "id": "MAT-12",
    "status": "verified",
    "risk": "high",
-   "claim": "HEMA, a methacrylate in gel and acrylic nail products, is also in many dental adhesives and in resin-modified glass ionomer. A person who became allergic from nails can react to dental resin. In one case, a patient with nail-fold inflammation from gel polish had facial swelling after resin treatment, tested positive to HEMA, and had no more trouble once non-resin materials were used.",
+   "claim": "HEMA, a methacrylate in gel and acrylic nail products, is also in many dental adhesives and in resin-modified glass ionomer. A person who became allergic from nails can react to dental resin. In one case, a patient with nail-fold inflammation from gel polish had facial swelling after resin treatment, tested positive to HEMA, and had no more trouble once non-resin materials were used. Composite and compomer are both placed with an adhesive.",
    "conditions": "One case report, two mucosal cases in a patch-test series, and a review. Some adhesives are HEMA-free, so an item has to say what the office's adhesive contains. RMGI and its HEMA: GIC-8.",
    "cites": [
     {
@@ -8058,6 +8058,16 @@
      "src": "bishop-methacrylate-dental-2020",
      "loc": "Overview",
      "quote": "dental adhesives contain potent sensitizers that may also cross-sensitize individuals to other methacrylates not experienced"
+    },
+    {
+     "src": "compomer-composite-umbrella-2022",
+     "loc": "Introduction",
+     "quote": "Adhesive restorations with compomer or resin composite are more technique-sensitive"
+    },
+    {
+     "src": "compomer-adhesive-1999",
+     "loc": "Abstract",
+     "quote": "less marginal gap formation between compomers and enamel and dentin with acid etching of the tooth before application of conventional mild self-etching adhesives"
     }
    ],
    "see": [

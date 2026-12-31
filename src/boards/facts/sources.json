@@ -16717,5 +16717,21 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39818979&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2025-09"
+  },
+  "compomer-composite-umbrella-2022": {
+    "title": "Clinical Effectiveness of Restorative Materials for the Restoration of Carious Primary Teeth: An Umbrella Review",
+    "org": "Peer-reviewed article (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225564/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9225564&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "compomer-adhesive-1999": {
+    "title": "Esthetic compomer restorations in posterior teeth using a new all-in-one adhesive: case presentation",
+    "org": "J Esthet Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10825880/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10825880&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1999"
   }
 }
