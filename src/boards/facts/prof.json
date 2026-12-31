@@ -2553,8 +2553,8 @@
    "id": "HPA-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Patients have a right to request amendment of their PHI in the designated record set. The covered entity must act within 60 days (one extension of up to 30 days). It may deny the request if the information was not created by it (unless the patient gives a reasonable basis to believe the originator is no longer available to act on it), is not part of the designated record set, would not be available for inspection under the right of access, or is accurate and complete. A denial must be written and give its basis, and the patient may file a written statement of disagreement; once one is filed, it (or an accurate summary) must go with every later disclosure of that information. A patient who files none may ask that the request and the denial go with future disclosures.",
-   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.526 (October 1, 2024 edition). Note the different clocks: access 30 days, amendment 60 days, accounting 60 days. Don't key the statement of disagreement as going with later disclosures only on request: once filed, it must; 'on request' applies only to the request and denial when no statement was filed.",
+   "claim": "Patients have a right to request amendment of their PHI in the designated record set. The covered entity must act within 60 days (one extension of up to 30 days). It may deny the request if the information was not created by it (unless the patient gives a reasonable basis to believe the originator is no longer available to act on it), is not part of the designated record set, would not be available for inspection under the right of access, or is accurate and complete. A denial must be written and give its basis, and the patient may file a written statement of disagreement. Once filed, later disclosures of the disputed information must include the linked materials (amendment request, denial, statement of disagreement and any rebuttal) or an accurate summary. Without a statement, the request and denial or their accurate summary accompany subsequent disclosures only on request.",
+   "conditions": "Federal law: the HIPAA Privacy Rule, 45 CFR Part 164 Subpart E (CFR edition of October 1, 2024). 45 CFR 164.526 (October 1, 2024 edition). Note the different clocks: access 30 days, amendment 60 days, accounting 60 days. Don't key the statement of disagreement as going with later disclosures only on request: once filed, it must; 'on request' applies only to the request and denial when no statement was filed. Separate transmission is permitted for a standard transaction that cannot include the extra material.",
    "cites": [
     {
      "src": "cfr-45-164-526",
@@ -2603,8 +2603,23 @@
     },
     {
      "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(4)",
+     "quote": "append or otherwise link the individual's request for an amendment, the covered entity's denial of the request, the individual's statement of disagreement, if any, and the covered entity's rebuttal, if any"
+    },
+    {
+     "src": "cfr-45-164-526",
      "loc": "45 CFR 164.526(d)(5)(i)",
-     "quote": "If a statement of disagreement has been submitted by the individual, the covered entity must include the material appended"
+     "quote": "If a statement of disagreement has been submitted by the individual, the covered entity must include the material appended in accordance with paragraph (d)(4) of this section, or, at the election of the covered entity, an accurate summary of any such information, with any subsequent disclosure of the protected health information to which the disagreement relates."
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(5)(ii)",
+     "quote": "the covered entity must include the individual's request for amendment and its denial, or an accurate summary of such information, with any subsequent disclosure of the protected health information only if the individual has requested such action"
+    },
+    {
+     "src": "cfr-45-164-526",
+     "loc": "45 CFR 164.526(d)(5)(iii)",
+     "quote": "using a standard transaction under part 162 of this subchapter that does not permit the additional material to be included with the disclosure, the covered entity may separately transmit the material"
     },
     {
      "src": "cfr-45-164-526",
@@ -2622,7 +2637,8 @@
    "topic": "hipaa-amendment",
    "recorded": "2026-12-11",
    "errata": [
-    "2026-12-11: corrected a misreading: a filed statement of disagreement must go with later disclosures (164.526(d)(5)(i)); 'if requested' applies only when no statement is filed ((d)(1)(iii)). Added the 'unless the originator is no longer available' qualifier and the 'not available for inspection' ground; quoted the 30-day extension and the written denial with its basis; fixed the disagreement cite's loc to (d)(2)."
+    "2026-12-11: corrected a misreading: a filed statement of disagreement must go with later disclosures (164.526(d)(5)(i)); 'if requested' applies only when no statement is filed ((d)(1)(iii)). Added the 'unless the originator is no longer available' qualifier and the 'not available for inspection' ground; quoted the 30-day extension and the written denial with its basis; fixed the disagreement cite's loc to (d)(2).",
+    "2026-12-31: Clarified which materials follow the disputed information under (d)(4) and (5), the summary option and the standard transaction exception."
    ]
   },
   {
