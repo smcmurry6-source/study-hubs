@@ -4801,28 +4801,6 @@
    ],
    "topic": "medication-history",
    "recorded": "2026-12-31"
-  },
-  {
-   "id": "RX-20",
-   "status": "verified",
-   "risk": "medium",
-   "claim": "ADA: a child younger than 6 should not use a mouthrinse, fluoride rinses included, unless a dentist directs it, because young children may swallow it.",
-   "cites": [
-    {
-     "src": "ada-mouthrinse",
-     "loc": "Key points",
-     "quote": "Children younger than the age of 6 should not use mouthrinse, unless directed by a dentist"
-    }
-   ],
-   "see": [
-    "RX-18"
-   ],
-   "units": [
-    "pharm",
-    "peds"
-   ],
-   "topic": "oral-effects",
-   "recorded": "2026-12-31"
   }
  ]
 }
