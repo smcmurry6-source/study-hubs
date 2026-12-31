@@ -164,7 +164,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-01 in [#865](https://github.com/smcmurry6-source/study-hubs/pull/865) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-01)): twelve operative and prevention questions, none dropped, 2,419 in all. Next in that chain is QB-17-02.
 - 2026-12-31. Claude Code (the gpath chain) did case C of QB-23 in [#867](https://github.com/smcmurry6-source/study-hubs/pull/867) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-c)): four linked questions about the teeth that would hold a bridge, 2,433 in all. **QB-23 is done.** Next in that chain is QB-24-04.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-02 in [#868](https://github.com/smcmurry6-source/study-hubs/pull/868) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-02)): eleven operative and prevention questions, one dropped, 2,444 in all. Next in that chain is QB-17-03.
-- 2026-12-31. Claude Code (the endo chain) did QB-17-03 in PRLINK ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-03)): eleven operative and prevention questions, none dropped, 2,455 in all. Next in that chain is QB-17-04, and Sam starts it: the chain reached the limit on sessions starting sessions.
+- 2026-12-31. Claude Code (the endo chain) did QB-17-03 in [#870](https://github.com/smcmurry6-source/study-hubs/pull/870) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-03)): eleven operative and prevention questions, none dropped, 2,455 in all. Next in that chain is QB-17-04, and Sam starts it: the chain reached the limit on sessions starting sessions.
 
 ## Outcome
 
