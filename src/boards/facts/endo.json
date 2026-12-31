@@ -1570,12 +1570,12 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Working length is the measurement from a coronal reference point to where canal preparation and obturation are meant to end. AAE's Treatment Standards summary gives the ideal apical termination as 0.5 to 1.0 mm from the anatomical apex, a distance it says was established empirically, and recommends an electronic apex locator used with verifying radiographs. A 2025 imaging review describes measuring to the apical constriction with an electronic apex locator, and says a working length radiograph may be unnecessary when the readings agree.",
-   "conditions": "The definition is the AAE glossary's, repeated in a 2010 study on extracted teeth (a small laboratory-type study, not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (2010 study; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
+   "conditions": "The definition is the AAE glossary's, repeated in the abstract of a 2010 study of electronic apex locators (not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (an older study of extracted teeth, `endo-working-length-2016`; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
    "cites": [
     {
-     "src": "endo-working-length-2016",
-     "loc": "Introduction",
-     "quote": "the distance from a coronal reference point to the point at which canal preparation and obturation should terminate"
+     "src": "working-length-impedance-2010",
+     "loc": "Abstract",
+     "quote": "a coronal reference point to the point at which canal preparation and filling should terminate"
     },
     {
      "src": "endo-imaging-2025",
@@ -2428,6 +2428,11 @@
      "src": "endo-outcomes-bdj-2025",
      "loc": "Table 1",
      "quote": "Complete resolution of preoperative periapical radiolucency at recall (strict criteria)"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 1",
+     "quote": "Either complete resolution or reduction of the preoperative periapical radiolucency at recall (loose criteria)"
     }
    ],
    "units": [
