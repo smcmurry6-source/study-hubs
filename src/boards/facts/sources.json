@@ -13512,6 +13512,266 @@
     "kind": "xml",
     "date": "2021"
   },
+  "tab-incidence-2025": {
+    "title": "Transient apical breakdown: incidence, pathogenesis, and healing",
+    "org": "Dent Traumatol (open access)",
+    "citation": "Dent Traumatol. 2025. PMID 39445627",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11791466/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11791466",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "tab-patterns-2024": {
+    "title": "Radiographic characteristics and chronological patterns of transient apical breakdown in luxated permanent teeth (abstract)",
+    "org": "Clin Oral Investig",
+    "citation": "Clin Oral Investig. 2024;28:660. PMID 39604634",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39604634/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39604634&retmode=xml",
+    "kind": "xml",
+    "date": "2024",
+    "note": "Quotes are from the abstract."
+  },
+  "root-filled-orthodontics-2023": {
+    "title": "Orthodontically induced external apical root resorption of root-filled teeth vs vital pulp teeth: systematic review and meta-analysis",
+    "org": "BMC Oral Health (open access)",
+    "citation": "BMC Oral Health. 2023. PMID 37098519",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10131310/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10131310",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "root-filled-orthodontics-2026": {
+    "title": "External apical root resorption in endodontically treated versus vital teeth following orthodontic treatment: a systematic review (abstract)",
+    "org": "Minerva Dent Oral Sci",
+    "citation": "Minerva Dent Oral Sci. 2026;75:214-222. PMID 41773286",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41773286/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41773286&retmode=xml",
+    "kind": "xml",
+    "date": "2026",
+    "note": "Quotes are from the abstract."
+  },
+  "internal-resorption-2013": {
+    "title": "Management of internal root resorption on permanent teeth",
+    "org": "Int J Dent (open access)",
+    "citation": "Int J Dent. 2013. PMID 24348560",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3857824/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3857824",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "internal-resorption-2010": {
+    "title": "Internal root resorption: a review (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010. PMID 20630282",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20630282/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20630282&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "fungus-ball-zinc-2015": {
+    "title": "Maxillary fungus ball: zinc-oxide endodontic materials as a risk factor",
+    "org": "Acta Otorhinolaryngol Ital (open access)",
+    "citation": "Acta Otorhinolaryngol Ital. 2015. PMID 26019392",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4443559/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4443559",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "fungus-ball-case-control-2007": {
+    "title": "Risk of maxillary fungus ball in patients with endodontic treatment on maxillary teeth: a case-control study (abstract)",
+    "org": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod",
+    "citation": "2007;103:433-436. PMID 17142068",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17142068/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17142068&retmode=xml",
+    "kind": "xml",
+    "date": "2007",
+    "note": "Quotes are from the abstract."
+  },
+  "fungus-ball-treatment-2021": {
+    "title": "Treatment of paranasal sinus fungus ball: a systematic review and meta-analysis (abstract)",
+    "org": "Ann Otol Rhinol Laryngol",
+    "citation": "2021;130:1302-1310. PMID 33733891",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33733891/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33733891&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "fungus-ball-ct-2022": {
+    "title": "Characterization of fungus ball CT-hyperdensities within maxillary and sphenoid sinuses (abstract)",
+    "org": "Dentomaxillofac Radiol",
+    "citation": "2022;51:20180384. PMID 35762348",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35762348/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35762348&retmode=xml",
+    "kind": "xml",
+    "date": "2022",
+    "note": "Quotes are from the abstract."
+  },
+  "mb2-magnification-2002": {
+    "title": "Effect of magnification on locating the MB2 canal in maxillary molars (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2002. PMID 12043874",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12043874/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12043874&retmode=xml",
+    "kind": "xml",
+    "date": "2002",
+    "note": "Quotes are from the abstract."
+  },
+  "talon-cusp-2022": {
+    "title": "Bilateral talon cusp in permanent maxillary lateral incisors: case report and clinico-pathological review",
+    "org": "J Oral Maxillofac Pathol (open access)",
+    "citation": "2022. PMID 35571304",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9106236/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9106236",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "talon-gemination-2026": {
+    "title": "Geminated maxillary incisors with talon cusp: a case report with management and narrative review",
+    "org": "Case Rep Dent (open access)",
+    "citation": "2026. PMID 43036530",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770282/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13770282",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "antiresorptive-root-canal-2025": {
+    "title": "Endodontic treatment and management of patients under antiresorptive treatment: a scoping review on MRONJ risk",
+    "org": "Clin Oral Investig (open access)",
+    "citation": "Clin Oral Investig. 2025;29:466. PMID 40971002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449421/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12449421",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "ultrasonic-burn-2005": {
+    "title": "Thermal injury through intraradicular heat transfer using ultrasonic devices (abstract)",
+    "org": "J Am Dent Assoc",
+    "citation": "J Am Dent Assoc. 2005. PMID 16196235",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16196235/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16196235&retmode=xml",
+    "kind": "xml",
+    "date": "2005",
+    "note": "Quotes are from the abstract."
+  },
+  "ultrasonic-post-heat-2006": {
+    "title": "The effect of ultrasonic post instrumentation on root surface temperature (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2006. PMID 17055912",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17055912/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17055912&retmode=xml",
+    "kind": "xml",
+    "date": "2006",
+    "note": "Quotes are from the abstract."
+  },
+  "ultrasonic-post-coolants-2010": {
+    "title": "Analysis of temperature rise and the use of coolants in the dissipation of ultrasonic heat buildup during post removal (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010. PMID 20951308",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20951308/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20951308&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "emphysema-root-canal-2019": {
+    "title": "Subcutaneous emphysema in patients undergoing root canal treatment: a systematic review (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2019;52:1586-1604. PMID 31271657",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31271657/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31271657&retmode=xml",
+    "kind": "xml",
+    "date": "2019",
+    "note": "Quotes are from the abstract."
+  },
+  "emphysema-mediastinal-2023": {
+    "title": "Pronounced mediastinal emphysema after restorative treatment of the lower left molar: a case report and systematic review",
+    "org": "Oral Maxillofac Surg (open access)",
+    "citation": "2023. PMID 35680758",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10457226/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10457226",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "emphysema-dental-1989": {
+    "title": "Cervicofacial emphysema following dental procedures (abstract)",
+    "org": "Aust Dent J",
+    "citation": "Aust Dent J. 1989. PMID 2684113",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2684113/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2684113&retmode=xml",
+    "kind": "xml",
+    "date": "1989",
+    "note": "Quotes are from the abstract."
+  },
+  "root-end-surgery-meta-2010": {
+    "title": "Outcome of endodontic surgery: a meta-analysis, part 1: traditional root-end surgery and endodontic microsurgery (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010;36:1757-1765. PMID 20951283",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20951283/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20951283&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "surgical-endodontics-2022": {
+    "title": "Present status and future directions: Surgical endodontics (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2022. PMID 35670053",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35670053/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35670053&retmode=xml",
+    "kind": "xml",
+    "date": "2022",
+    "note": "Quotes are from the abstract."
+  },
+  "operating-microscope-2026": {
+    "title": "The dental operating microscope in endodontics: a narrative review",
+    "org": "Cureus (open access)",
+    "citation": "Cureus. 2026. PMID 42807697",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13618980/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13618980",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "torque-controlled-motors-2001": {
+    "title": "Advantages and disadvantages of new torque-controlled endodontic motors and low-torque NiTi rotary instrumentation (abstract)",
+    "org": "Aust Endod J",
+    "citation": "Aust Endod J. 2001. PMID 12360669",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12360669/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12360669&retmode=xml",
+    "kind": "xml",
+    "date": "2001",
+    "note": "Quotes are from the abstract."
+  },
+  "niti-fracture-types-2021": {
+    "title": "Incidence of different types of intracanal fracture of nickel-titanium rotary instruments: a systematic review (abstract)",
+    "org": "J Contemp Dent Pract",
+    "citation": "J Contemp Dent Pract. 2021. PMID 34267014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34267014/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34267014&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "niti-cyclic-fatigue-2002": {
+    "title": "Cyclic fatigue of endodontic nickel titanium rotary instruments: static and dynamic tests (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2002;28:448-451. PMID 12067126",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12067126/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12067126&retmode=xml",
+    "kind": "xml",
+    "date": "2002",
+    "note": "Quotes are from the abstract."
+  },
+  "glide-path-2024": {
+    "title": "Glide path in endodontics: a literature review of current knowledge",
+    "org": "Dent J (Basel) (open access)",
+    "citation": "Dent J (Basel). 2024. PMID 39195101",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352993/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11352993",
+    "kind": "xml",
+    "date": "2024"
+  },
   "safer-contingency": {
     "title": "SAFER Guide 2. Contingency Planning",
     "org": "ASTP/ONC",

@@ -1,0 +1,182 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'One blocked, aching cheek' is odd wording: a cheek is not blocked, a sinus or nostril is.",
+    "suggestion": "Use 'one side of the nose blocked and the cheek on that side aching for eight months'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says an antifungal fails because the fungus 'is not in living tissue', which is the right idea but never tells the student that antifungals are for the invasive form.",
+    "suggestion": "Add: 'Antifungal drugs are for fungus that invades tissue, mostly in people with weak immunity.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem names the unaided eye and a bur, and only B names a microscope and ultrasonic tips. A student can match new tools against old tools without knowing either success rate.",
+    "suggestion": "Acceptable for an application item; to harden it, give C or A a method detail too (for example C: 'it comes from microscope surgery but counts teeth still in the mouth, healed or not')."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C (some figures count teeth only still in place) and why D (large dark areas heal less often) are not supported by EN-206, the only record printed.",
+    "suggestion": "Cite a record for survival versus success and for lesion size, or shorten those lines to what EN-206 supports."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Five visits at six to eight weeks reads as a set protocol, but EN-202 calls the interval custom, not tested.",
+    "suggestion": "Add to the explanation that the interval comes from case reports, or write 'several visits, weeks apart' in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say why tooth 10 had a root canal. In an upper lateral incisor injury is a common reason, and an injured tooth carries its own risk of root shortening, which gives A some footing.",
+    "suggestion": "Add 'because of deep decay' after 'root canal three years ago'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C ('will not move') and D ('cannot shorten') are absolute, while A and B are hedged, so C and D are easy to drop.",
+    "suggestion": "Soften D to 'its root is protected from shortening' and C to 'it will hardly move'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "Half of the key ('pausing often'), the explanation, why A and the memory cue all teach pauses, but EN-204 and its three quotes support only water cooling; nothing printed mentions pauses. The advice is clinically sound, but it is uncited.",
+    "suggestion": "Add a source quote on intermittent use to EN-204, or cut the key to 'Spraying water on the post the whole time' and take the pauses out of the explanation, why A and cue."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The numb patient cannot warn anyone' brings in anesthesia, which the stem never mentions; a root-filled tooth may have been treated without it.",
+    "suggestion": "Add 'under local anesthesia' to the stem or write 'A numb patient'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'No irrigant has been used yet' is there to rule out a hypochlorite accident, but it can also be read as 'no water was used', which points at A.",
+    "suggestion": "Write 'no sodium hypochlorite has been used yet'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Option B says PART of the pulp is dead, but the explanation and why B only refute a dying pulp ('a dying pulp does not start responding again'). A partly dead pulp can still respond to cold, and a dark area with a live response is a known picture of it, so a strong student can defend B's diagnosis and gets no answer to it.",
+    "suggestion": "Either change B to 'The pulp is dying; start a root canal', or keep it and explain: a partly dead pulp can respond, but a response that was lost and has come back, with a dark area that is not growing and no pain, fits recovery, so wait for clear signs of infection."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'And then both recover' states recovery as certain; EN-197 says both CAN recover.",
+    "suggestion": "Write 'and then both can recover'. Also name what would change the plan: pain, swelling, a sinus tract or a growing dark area."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say a dental dam was clamped on tooth 19, so the key depends on an assumed step, and it does not rule out jaw radiation, which the diagnosis of drug-related jaw necrosis needs.",
+    "suggestion": "Add 'done under a dental dam' and 'has never had radiation to the jaws'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The clamp link rests on one case report, but the explanation presents it with no hint of how rare it is.",
+    "suggestion": "Add 'This is rare' to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and C both use an apex locator, which cannot show a canal opening. Anyone who knows what it does drops both at once, so the item is a choice between A and D.",
+    "suggestion": "Replace one of them with a tool that sounds visual but adds little, such as 'unaided eye, and bought a sharper explorer', or a longer file set."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 17%, 63% and 71% come from one nonrandomized study of endodontists, but the stem is about general dentists and the explanation says only 'in one study'.",
+    "suggestion": "Write 'In one study of endodontists'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The item teaches telling trapped air from allergy but never says what is dangerous about either one.",
+    "suggestion": "Add one sentence: trouble breathing, chest pain or a voice change is an emergency, whichever the cause."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is the closest rival: swelling from an allergy can come without hives or itching, so their absence is weak evidence. A is still the least helpful, but why D does not admit the limit.",
+    "suggestion": "Add 'though not always' to why D."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "B's reason, 'with its crown part gone, the rest of the pulp will calm down', is hard to parse on first reading ('its' could be the tooth's crown).",
+    "suggestion": "Write 'Pulpotomy; removing the pulp in the crown will calm the rest'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The plan goes straight to a root canal without checking that the root has not been perforated, which would change the treatment. EN-81's source recommends a small CBCT for these lesions.",
+    "suggestion": "Add 'A CBCT shows no hole in the root' to the stem."
+   }
+  ]
+ }
+]
