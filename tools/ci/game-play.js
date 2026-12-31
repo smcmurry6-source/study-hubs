@@ -187,8 +187,8 @@ async function walk(browser, { width, height, still, dark }) {
     const today = await set(); assert.equal(today.done, true, 'Today’s set is done in the game'); assert.ok(!events.some(e => e.qid === first), 'the one answered in the bank is not asked again');
     today.items.forEach(i => assert.ok(i.id === first || events.some(e => e.qid === i.id)));
     assert.equal(await p.evaluate(() => Object.values(JSON.parse(localStorage['boards-state-v1']).seen).reduce((n, a) => n + a.n, 0)), events.length + 1, 'the hub holds every answer once');
-    // closing gives the hub back, and ten more openings leave one scene, never ten
-    for (let i = 0; i < 10; i++) { await p.click('#dp-exit'); await p.waitForSelector('[data-game="deep-pocket"]'); assert.equal(await p.locator('.dp-game,.dp-stage').count(), 0); await p.click('[data-game="deep-pocket"]'); if (i % 3) await phase(p, 'home'); }
+    // closing gives the hub back, and ten more openings leave one scene, never ten (window.game is the last one's until the next is made, and the hub's own opening plays first: wait for the new stage)
+    for (let i = 0; i < 10; i++) { await p.click('#dp-exit'); await p.waitForSelector('[data-game="deep-pocket"]'); assert.equal(await p.locator('.dp-game,.dp-stage').count(), 0); await p.click('[data-game="deep-pocket"]'); await p.waitForSelector('.dp-stage', { state: 'attached' }); if (i % 3) await phase(p, 'home'); }
     await phase(p, 'home'); await p.waitForSelector('.dpl', { state: 'detached' }); await p.waitForSelector('.dp-veil', { state: 'detached' }); assert.deepEqual(await p.locator('.dp-game canvas').evaluateAll(l => l.map(c => `${c.parentNode.id}.${c.parentNode.className}`)).then(l => l.length > 1 ? l : []), [], 'one scene'); assert.equal(await p.locator('.dp-game canvas').count(), 1); assert.deepEqual(errors, []); await p.click('#dp-exit');
     // and the hub knows: Home, the drill, the misses, the timed blocks
     await p.goto(base + '#home'); await p.waitForSelector('.today-plan'); assert.match(await p.locator('.today-plan').first().innerText(), /complete/);
@@ -696,7 +696,13 @@ async function entrance(browser, width) {
     assert.ok(await link.evaluate(el => el.getBoundingClientRect().right <= innerWidth));
     await link.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
     if (shots) await link.screenshot({ path: path.join(shots, 'entrance-' + width + '.png') });
-    await link.press('Enter');
+    // the hub's own opening (hubs/boards/card.js), only with motion on: the browser's Back in the middle of it lands on Home, and a key goes straight on to the game
+    const dive = () => p.locator('.hb-dive').count(), clean = () => p.evaluate(() => !document.querySelector('.hb-dive') && !document.documentElement.classList.contains('hb-diving'));
+    if (width > 320) {
+      await p.waitForSelector('.hb-cv.on'); await link.press('Enter'); await p.waitForFunction(() => location.hash === '#harbor/play'); assert.equal(await dive(), 1, 'the opening plays');
+      await p.goBack(); await p.waitForSelector('.hb-cv.on'); assert.ok(await clean(), 'Back ends it'); assert.equal(await p.locator('.dp-stage').count(), 0, 'and no game opens');
+      await link.press('Enter'); await p.waitForSelector('.hb-dive'); await p.keyboard.press('Escape'); assert.ok(await clean(), 'a key skips it');
+    } else { await link.press('Enter'); assert.equal(await dive(), 0, 'no opening with motion off'); }
     await p.waitForSelector('#dp-new', { timeout: 60000 }).catch(async e => { console.error(errors, await p.locator('body').innerText().then(s => s.slice(-350))); throw e; });
     assert.deepEqual(errors, []);
   } finally { await ctx.close(); }
