@@ -5734,6 +5734,548 @@
    ],
    "topic": "reading-evidence",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-22",
+   "status": "verified",
+   "risk": "high",
+   "claim": "FDA ranks recalls by how much harm the product could do. Class I, the most serious: a reasonable probability of serious harm or death. Class II: harm that is temporary or treatable, or a remote chance of serious harm. Class III, the least serious: not likely to cause harm. The class doesn't decide what the buyer does: the firm's recall notice says to stop using and distributing any that is left.",
+   "conditions": "The numbers run the other way for medical devices, where Class III is the highest risk (EV-9). The notice sets the details, such as returning the lot.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "fda-recall-defs",
+     "loc": "Definitions, Class I recall",
+     "quote": "a reasonable probability that the use of or exposure to a violative product will cause serious adverse health consequences or death"
+    },
+    {
+     "src": "fda-recall-defs",
+     "loc": "Definitions, Class II recall",
+     "quote": "may cause temporary or medically reversible adverse health consequences"
+    },
+    {
+     "src": "fda-recall-defs",
+     "loc": "Definitions, Class III recall",
+     "quote": "use of or exposure to a violative product is not likely to cause adverse health consequences"
+    },
+    {
+     "src": "cfr-21-7-49",
+     "loc": "(c) Content",
+     "quote": "further distribution or use of any remaining product should cease immediately"
+    }
+   ],
+   "see": [
+    "EV-9"
+   ],
+   "topic": "recalls",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "XE-6",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Bismuth subsalicylate, the over-the-counter stomach medicine, can darken the tongue and the stool for a short time. It is harmless and clears by itself.",
+   "conditions": "Hairy tongue is different: its papillae are long (WRL-5, WRL-30).",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-bismuth",
+     "loc": "Other information",
+     "quote": "a temporary, but harmless, darkening of the stool and/or tongue may occur"
+    }
+   ],
+   "see": [
+    "WRL-30"
+   ],
+   "topic": "oral-color-change",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AF-4",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Fluconazole in early pregnancy: studies of women given a single or repeated 150 mg dose in the first trimester suggest a possible risk of miscarriage and birth defects, and a pattern of birth defects has followed 400 to 800 mg a day. IDSA says to avoid fluconazole in pregnancy, above all in the first trimester.",
+   "conditions": "The single-dose finding is a signal, not proof: the label says controlled trials haven't confirmed it. A woman who already took one dose needs her obstetrician's advice, not alarm.",
+   "units": [
+    "pharm",
+    "opath"
+   ],
+   "cites": [
+    {
+     "src": "dm-fluconazole",
+     "loc": "Warnings, use in pregnancy",
+     "quote": "Epidemiological studies suggest a potential risk of spontaneous abortion and congenital abnormalities in infants"
+    },
+    {
+     "src": "idsa-candidiasis-2016",
+     "loc": "Considerations during pregnancy",
+     "quote": "should be avoided in pregnant women, especially those in the first trimester"
+    }
+   ],
+   "see": [
+    "AF-2",
+    "PG-4"
+   ],
+   "topic": "antifungals",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AF-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Candida krusei is naturally resistant to fluconazole. The drug is active against most isolates of C. albicans, C. parapsilosis and C. tropicalis. For thrush that fluconazole can't clear, IDSA recommends itraconazole solution or posaconazole suspension.",
+   "conditions": "Fluconazole's activity against the other three is from its label's list, which is the usual pattern and not true of every isolate. Repeated courses can select resistant C. albicans. C. glabrata is a second species to think of.",
+   "units": [
+    "pharm",
+    "opath"
+   ],
+   "cites": [
+    {
+     "src": "dm-fluconazole",
+     "loc": "Microbiology",
+     "quote": "Candida krusei should be considered to be resistant to fluconazole"
+    },
+    {
+     "src": "krusei-2020",
+     "loc": "Antifungal treatment",
+     "quote": "more than 95% of clinical and veterinary isolates being fluconazole-resistant"
+    },
+    {
+     "src": "idsa-candidiasis-2016",
+     "loc": "Background, susceptibility testing",
+     "quote": "antifungal resistance in C. albicans is uncommon"
+    },
+    {
+     "src": "idsa-candidiasis-2016",
+     "loc": "Oropharyngeal candidiasis",
+     "quote": "For fluconazole-refractory disease, itraconazole solution, 200 mg once daily OR posaconazole suspension"
+    }
+   ],
+   "see": [
+    "AF-2"
+   ],
+   "topic": "antifungals",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AV-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Valacyclovir turns into acyclovir, which the kidneys clear. With poor kidney function the usual dose builds up and can cause confusion, hallucinations, agitation and tremor, and older adults are more likely to get them. Cold sore doses on the label: two 2-gram doses 12 hours apart at a creatinine clearance of 50 or more, two 1-gram doses at 30-49, two 500 mg doses at 10-29, one 500 mg dose below 10 mL/min.",
+   "conditions": "New confusion is an emergency whatever the suspected cause. The features of encephalitis are from one case report's discussion.",
+   "units": [
+    "pharm",
+    "medcx",
+    "opath"
+   ],
+   "cites": [
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Warnings 5.3",
+     "quote": "Central nervous system adverse reactions, including agitation, hallucinations, confusion, delirium, seizures, and encephalopathy"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Warnings 5.3",
+     "quote": "received higher-than-recommended doses of valacyclovir tablets for their level of renal function"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Warnings and Precautions (Highlights)",
+     "quote": "Elderly patients are more likely to have central nervous system adverse reactions"
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "Dosage 2.4, Table 1",
+     "quote": "Two 500-mg doses taken 12 hours apart"
+    },
+    {
+     "src": "vacv-neuro-2025",
+     "loc": "Discussion",
+     "quote": "herpes simplex virus (HSV) encephalitis should first be ruled out"
+    },
+    {
+     "src": "vacv-neuro-2025",
+     "loc": "Discussion",
+     "quote": "include confusion, hallucination, tremors, and dizziness"
+    },
+    {
+     "src": "vacv-neuro-2025",
+     "loc": "Discussion",
+     "quote": "HSV encephalitis is characterized by insidious onset, presence of fever, neck pain, and headache"
+    }
+   ],
+   "see": [
+    "AV-1",
+    "PK-6"
+   ],
+   "topic": "antivirals",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ONC-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Everolimus often causes mouth sores, mostly in the first 8 weeks. Starting an alcohol-free dexamethasone mouthwash (swish and spit) when the drug is started makes them less common and milder. Avoid rinses with alcohol, hydrogen peroxide, iodine or thyme, and give an antifungal only for a diagnosed fungal infection.",
+   "conditions": "The mouthwash is started with the everolimus, and the oncologist agrees to it.",
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-afinitor",
+     "loc": "Warnings 5.5, Stomatitis",
+     "quote": "Stomatitis most often occurs within the first 8 weeks of treatment"
+    },
+    {
+     "src": "dm-afinitor",
+     "loc": "Warnings 5.5, Stomatitis",
+     "quote": "dexamethasone alcohol-free oral solution as a swish and spit mouthwash reduces the incidence and severity of stomatitis"
+    },
+    {
+     "src": "dm-afinitor",
+     "loc": "Warnings 5.5, Stomatitis",
+     "quote": "Do not administer antifungal agents, unless fungal infection has been diagnosed"
+    }
+   ],
+   "see": [
+    "CH-14"
+   ],
+   "topic": "cancer-drug-mouth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ONC-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Sunitinib, a cancer drug that blocks blood vessel growth, has caused jaw necrosis by itself. Its label says to stop it for at least 3 weeks before an invasive dental procedure. The oncologist decides.",
+   "conditions": "A bisphosphonate or dental disease adds to the risk. AAOMS lists the drug group (MR-4), though its case definition needs a bone drug too (MR-1). The full labels of anastrozole, leuprolide and trastuzumab were searched on 2026-12-31 and don't mention the jaw.",
+   "units": [
+    "pharm",
+    "medcx",
+    "oms"
+   ],
+   "cites": [
+    {
+     "src": "dm-sutent",
+     "loc": "Warnings 5.13",
+     "quote": "Osteonecrosis of the Jaw (ONJ) occurred in patients treated with SUTENT"
+    },
+    {
+     "src": "dm-sutent",
+     "loc": "Highlights, Warnings and Precautions",
+     "quote": "Withhold SUTENT for at least 3 weeks prior to invasive dental procedure"
+    }
+   ],
+   "see": [
+    "MR-4"
+   ],
+   "topic": "mronj",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ONC-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cetuximab blocks the epidermal growth factor receptor (EGFR). Normal skin and hair follicles carry that receptor too, and the drug binds to it there as well as on the tumor. An acne-like rash follows in about 8 in 10 patients, usually within the first two weeks, and mouth sores are more common too (31% against 19% when it was added to chemotherapy in one trial).",
+   "conditions": "The label's mechanism text names skin and hair follicle; the mouth lining is also an epithelium, but the label doesn't name it. The oncologist decides whether to hold or reduce the drug.",
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-erbitux",
+     "loc": "Clinical pharmacology 12.1",
+     "quote": "The EGFR is constitutively expressed in many normal epithelial tissues, including the skin and hair follicle"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "Clinical pharmacology 12.1",
+     "quote": "binds specifically to the EGFR on both normal and tumor cells"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "Warnings 5.4",
+     "quote": "Acneiform rash occurred in 82% of the 1373 patients"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "Warnings 5.4",
+     "quote": "Acneiform rash usually developed within the first two weeks of therapy"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "Adverse reactions 6.1, table",
+     "quote": "Stomatitis 31 3 19 1"
+    }
+   ],
+   "see": [
+    "CH-14"
+   ],
+   "topic": "cancer-drug-mouth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ONC-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Immune checkpoint inhibitors can inflame the salivary glands and cause a sudden, severe dry mouth, at a median of 70 days in one series of 20 patients. Holding the drug and giving steroids eased symptoms in most, but saliva flow stayed very low.",
+   "conditions": "One series of 20 patients. The caries risk of low saliva is CAR-6.",
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "ici-sicca-2019",
+     "loc": "Abstract",
+     "quote": "The median interval between ICI initiation and dry mouth onset was 70 days"
+    },
+    {
+     "src": "ici-sicca-2019",
+     "loc": "Abstract",
+     "quote": "Subjective improvement in symptoms was achieved in the majority; however, salivary secretion remained very low"
+    },
+    {
+     "src": "ici-sicca-2019",
+     "loc": "Implications for Practice",
+     "quote": "profound salivary flow deficits may be long term"
+    }
+   ],
+   "see": [
+    "CAR-6"
+   ],
+   "topic": "cancer-drug-mouth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BIO-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Adalimumab (a TNF blocker for rheumatoid arthritis, Crohn disease and psoriasis) raises the risk of serious infections that can put patients in the hospital or kill them. Its label says to discontinue it if a serious infection or sepsis develops.",
+   "conditions": "The prescriber decides when it restarts. A mild local infection isn't what the warning describes. The labels of hydroxychloroquine and omeprazole have no such warning (hydroxychloroquine's full text was searched on 2026-12-31). Celecoxib's label only warns that it can hide fever and other signs of infection.",
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-humira",
+     "loc": "Boxed warning",
+     "quote": "Discontinue HUMIRA if a patient develops a serious infection or sepsis"
+    },
+    {
+     "src": "dm-humira",
+     "loc": "Boxed warning",
+     "quote": "at increased risk for developing serious infections that may lead to hospitalization or death"
+    },
+    {
+     "src": "dm-celebrex",
+     "loc": "Warnings 5.13",
+     "quote": "may diminish the utility of diagnostic signs in detecting infections"
+    }
+   ],
+   "topic": "immune-drugs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BIO-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Interleukin-17 helps defend the mouth against Candida. Drugs that block it for psoriasis (secukinumab, for example) make oral thrush more common. It is usually mild or moderate, clears with standard antifungal treatment, and the psoriasis drug can continue.",
+   "units": [
+    "pharm",
+    "medcx",
+    "opath"
+   ],
+   "cites": [
+    {
+     "src": "il17-candida-2022",
+     "loc": "Abstract",
+     "quote": "treatment with anti-IL-17 medications leads to an increased incidence of oral candidiasis in patients with psoriasis"
+    },
+    {
+     "src": "il17-candida-2022",
+     "loc": "Abstract",
+     "quote": "the role of the IL-23/IL-17 pathways in antifungal host defense"
+    },
+    {
+     "src": "il17-candida-2022",
+     "loc": "Abstract",
+     "quote": "managed with standard antifungal therapy without discontinuing treatment for psoriasis"
+    },
+    {
+     "src": "dm-cosentyx",
+     "loc": "Clinical pharmacology 12.1",
+     "quote": "binds to the interleukin-17A (IL-17A) cytokine"
+    }
+   ],
+   "see": [
+    "AF-1",
+    "AF-2"
+   ],
+   "topic": "immune-drugs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BIO-3",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Three injected skin drugs that block other signals: dupilumab (interleukins 4 and 13), tralokinumab (interleukin 13) and nemolizumab (interleukin 31). Their current labels don't list oral thrush; dupilumab's lists oral herpes and conjunctivitis.",
+   "conditions": "Absence of oral candidiasis was checked by searching the full label text on 2026-12-31. It means less expected, not impossible.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-dupixent",
+     "loc": "Highlights, Adverse reactions",
+     "quote": "injection site reactions, conjunctivitis, blepharitis, oral herpes"
+    },
+    {
+     "src": "dm-adbry",
+     "loc": "Clinical pharmacology 12.1",
+     "quote": "specifically binds to human interleukin-13 (IL-13)"
+    },
+    {
+     "src": "dm-nemluvio",
+     "loc": "Description",
+     "quote": "an interleukin-31 receptor alpha (IL-31RA) antagonist"
+    }
+   ],
+   "see": [
+    "BIO-2"
+   ],
+   "topic": "immune-drugs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PK-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Phenytoin is mostly bound to plasma protein. When albumin is low (or with liver or kidney disease), a larger share is unbound and active, so the usual total level (target 10-20 mcg/mL) can look normal in a patient who has too much. The label says to go by the unbound level, target 1-2 mcg/mL. Unsteady walking, slurred speech and jerky eye movements are signs of too much.",
+   "units": [
+    "pharm",
+    "physio",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-dilantin",
+     "loc": "Dosage 2.5",
+     "quote": "the fraction of unbound phenytoin is increased in patients with renal or hepatic disease, or in those with hypoalbuminemia"
+    },
+    {
+     "src": "dm-dilantin",
+     "loc": "Dosage 2.3",
+     "quote": "serum total concentrations between 10 and 20 mcg/mL (unbound phenytoin concentrations between 1 and 2 mcg/mL)"
+    },
+    {
+     "src": "dm-dilantin",
+     "loc": "Drug interactions",
+     "quote": "Phenytoin is extensively bound to plasma proteins"
+    },
+    {
+     "src": "dm-dilantin",
+     "loc": "Adverse reactions, Nervous system",
+     "quote": "Reactions include nystagmus, ataxia, slurred speech"
+    }
+   ],
+   "see": [
+    "PK-5"
+   ],
+   "topic": "protein-binding",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OPI-34",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Methadone or buprenorphine given out by an opioid treatment program may be missing from the state's prescription monitoring report. Federal rules allow the program to report it only where state law requires it and the patient consents. In Kentucky, program methadone was not in the state's report through 2021. Drugs filled at a pharmacy, buprenorphine included, do appear.",
+   "conditions": "Varies by state: stems say the drug may be missing, never that it always is. The patient is the best source, so ask.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "cfr-42-2-36",
+     "loc": "Section 2.36",
+     "quote": "if required by applicable state law"
+    },
+    {
+     "src": "cfr-42-2-36",
+     "loc": "Section 2.36",
+     "quote": "must obtain patient consent to a disclosure of records to a prescription drug monitoring program"
+    },
+    {
+     "src": "ky-pdmp-otp-2023",
+     "loc": "Methods",
+     "quote": "methadone dispensed at opioid treatment programs was not reported to KASPER during the timeframe of this study (2008–2021)"
+    }
+   ],
+   "see": [
+    "OPI-5"
+   ],
+   "topic": "pdmp",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AB-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Culture of a dental abscess: draw pus from the closed swelling with a needle and syringe, and send it quickly in a transport container that keeps oxygen out. Many of the bacteria die in air, and a swab of an open tract picks up bacteria from the mouth's surface.",
+   "conditions": "Culture isn't routine. It helps when an infection isn't responding.",
+   "units": [
+    "pharm",
+    "micro",
+    "oms"
+   ],
+   "cites": [
+    {
+     "src": "merck-anaerobes",
+     "loc": "Testing",
+     "quote": "Specimens for anaerobic culture should be obtained by aspiration or biopsy from normally sterile sites"
+    },
+    {
+     "src": "merck-anaerobes",
+     "loc": "Testing",
+     "quote": "transport devices should provide an oxygen-free atmosphere"
+    },
+    {
+     "src": "cureus-dental-labs-2024",
+     "loc": "Orofacial infections",
+     "quote": "To minimize contamination and protect these bacteria, pus should be collected via aspiration"
+    }
+   ],
+   "topic": "culture",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EV-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The rule of three: when none of n people had an event, the 95% upper limit for its true rate is about 3 divided by n (for n above 30). No case in 3,000 people still fits a true rate of up to about 1 in 1,000.",
+   "units": [
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "bmj-rule-of-three-1995",
+     "loc": "Summary",
+     "quote": "upper limit of 95% confidence interval = maximum risk = 3/n (for n > 30)"
+    }
+   ],
+   "see": [
+    "DSN-14"
+   ],
+   "topic": "reading-evidence",
+   "recorded": "2026-12-31"
   }
  ]
 }

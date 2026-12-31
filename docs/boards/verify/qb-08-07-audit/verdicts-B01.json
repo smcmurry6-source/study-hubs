@@ -1,0 +1,105 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The question asks which drug prevents a drug's side effect, so pharmacology is the main knowledge tested, but the primary tag is FK1.",
+    "suggestion": "Make FK8 primary, with FK1 second or dropped."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Timing alone picks D. The color was first seen today and bismuth was taken yesterday, while the iron has run for two months, the coffee for 20 years, and the antibiotic ended last week. A student who has never heard that bismuth darkens the tongue still chooses the newest exposure. The why lines for A and C rest on the same timing ('Two months of them didn't change his tongue', 'Twenty years of it left his tongue its usual color') rather than on knowledge.",
+    "suggestion": "Take the timing cue away: start the iron and the bismuth in the same week (for example, 'Iron tablets and bismuth subsalicylate, both started 5 days ago') and drop 'last taken yesterday'. Keep the flat surface as the finding that rules out hairy tongue, and rewrite A's why line to say that swallowed iron tablets darken the stool, not the tongue."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK7 (microorganisms) doesn't fit: neither bismuth staining nor hairy tongue is tested here as an infection.",
+    "suggestion": "Use FK8, with FK6 second."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Common sense answers this. 'A small printing error on the label' tells the reader that the class must be the mild one, which removes B and D, and 'recalls one lot' tells the reader not to use it, which removes A. B's 'test every patient who got it' is also absurd for a misprint. Only C is left, without knowing how recall classes are numbered.",
+    "suggestion": "Don't give the reason for the recall in the stem. Make the choices a plain two-by-two: most serious or least serious class, each with 'stop using the lot and follow the notice' or 'use up the lot if the cartridges look normal'. Then the student has to know which way the numbers run. Move the printing error to the explanation if it is wanted, and rewrite the why lines for B and D to match."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "D's why line says Class II is the middle class, but RX-22 describes and quotes only Classes I and III.",
+    "suggestion": "Add FDA's Class II definition to RX-22, or drop the middle-class choice as suggested above."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem carries an explicit rule-out for each wrong choice (normal speech and strength for A, eGFR unchanged for a year for B, no fever, headache or stiff neck for C), so D can be reached by elimination. This still takes clinical knowledge, so it is only a polish point.",
+    "suggestion": "Optional: drop 'unchanged for a year' to 'eGFR 24, last checked 2 months ago' so B needs a little more thought."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says the buildup can cause shaking, and the stem relies on shaky hands, but neither AV-2's claim nor its quotes mention tremor.",
+    "suggestion": "Add a tremor or myoclonus quote to AV-2."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Thrush takes about two weeks of daily doses' (of fluconazole) isn't in any of the three cited facts.",
+    "suggestion": "Cite the fluconazole dosing fact that gives the at-least-2-week course for thrush."
+   }
+  ]
+ }
+]

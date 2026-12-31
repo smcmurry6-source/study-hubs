@@ -3119,7 +3119,7 @@ const items = [
     ex: "The needle enters the fold above the upper second molar and is aimed up and back. A net of veins (the pterygoid plexus) and branches of the maxillary artery lie just behind its target, so a needle that goes too far back can nick one, and the cheek fills with blood within minutes. The facial artery is the most tempting wrong answer because it does cross the cheek, but it runs lower and further forward. A bruise often turns green and fades in 2 to 3 weeks. She has no sign of infection, so she needs no antibiotic.",
     why: ['The duct carries saliva. A needle there would not leave a large bruise.', 'This artery crosses the lower jaw and runs up beside the mouth and nose, well in front of this injection.', 'Correct. The vessels lie just behind the target, so going too deep and too far back can nick one.', 'A needle there would be more likely to cause double vision or swelling around the eye.'],
     cue: 'Fast cheek swelling after a PSA block: the needle went too far back.',
-    refs: ['VAS-9', 'LA-38', 'VAS-1'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 2, concept: 'psa-hematoma', sec: 'anat-vessels-lymph' },
+    refs: ['VAS-9', 'LA-38', 'VAS-5'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 2, concept: 'psa-hematoma', sec: 'anat-vessels-lymph' },
   { ...QB2102, id: 'b-anat-0223', phase: 'dx',
     pbox: { patient: 'Female, 7 years old', cc: '"The white patches are back." (mother)',
       hx: ['22q11.2 deletion syndrome', 'Heart and palate repaired', 'Third time with thrush this year', 'Takes calcium and vitamin D only; no inhaler, antibiotics or steroids'],

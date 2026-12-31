@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The last line of the explanation, 'This is why short half-life drugs need shorter gaps between doses', follows a sentence about a constant share being removed. That is not the reason. The reason is that a short half-life brings the level below the lowest effective level sooner.",
+        "suggestion": "Write 'A drug with a short half-life falls below its working level sooner, so its doses are closer together.'"
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the largest of the four numbers, and no distractor catches a student who adds the hour before the peak (7 hours).",
+        "suggestion": "Optional: replace C (5 hours) with 7 hours, and change its why line to 'This adds the hour before the peak. The question counts from the peak.'"
+      }
+    ]
+  }
+]

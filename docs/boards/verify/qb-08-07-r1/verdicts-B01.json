@@ -1,0 +1,128 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option D says only 'Dexamethasone rinse'. The labeled measure is an alcohol-free solution that is swished and spat out; that qualifier appears only in the explanation and cue.",
+    "suggestion": "Optional: leave the option short to avoid a length cue, but add 'swished and spat out' to why D so the safe use is stated beside the key."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Tonight' has no clock against the surgery time. Bupivacaine (A) given at a morning visit could be wearing off by night, and the chief complaint asks about the period after the numbness ends, so A can be argued to give little relief 'tonight'. The key survives because blocked oxycodone gives almost none at any time.",
+    "suggestion": "Say the surgery is this afternoon, or change the stem to 'Which would relieve his pain LEAST over the first few hours after surgery?'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Sterile tube of air' (A and D) is not how anyone describes a lab container and hints that air is the problem being tested.",
+    "suggestion": "Use 'sent in an ordinary sterile tube' in A and D; the why lines already explain that air is the fault."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why C rejects coffee because 'He has drunk it for years with no change', but the box says only 'Coffee, three cups a day' with no duration. Coffee can stain a flat tongue, so the time course is what rules C out, and the student isn't given it.",
+    "suggestion": "Change the history line to 'Coffee, three cups a day for 20 years' (or otherwise give the duration)."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited record covers adalimumab and celecoxib only. The statements that hydroxychloroquine 'doesn't carry that warning' and that omeprazole needn't be stopped have no cited support, though they are correct.",
+    "suggestion": "Add a hydroxychloroquine label record, since the explanation names it as the most tempting wrong answer."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation ends 'Medical devices are numbered the other way: there, Class III is the highest risk', straight after explaining recall classes. A student will read this as device recalls being reversed. They aren't: FDA uses the same Class I (worst) to III (mildest) order for device recalls. Only a device's regulatory risk class runs the other way.",
+    "suggestion": "Replace with: 'Device recalls use this same order. Don't confuse it with a device's own risk class, where Class III is the highest risk.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says 'That describes Class I', but testing every patient isn't part of the Class I definition; only 'most serious' is.",
+    "suggestion": "Say 'Class I is the most serious class.' and then keep the sentence about testing."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem says the drug 'has itself been shown to cause jaw necrosis'. The quoted label says ONJ 'occurred in patients treated with SUTENT', and the record notes that bisphosphonates and dental disease add to the risk. That supports an association, not proof of cause.",
+    "suggestion": "Use 'Whose cancer drug is itself linked to jaw necrosis?' and 'have been linked to jaw necrosis on their own' in why B."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks for the 'highest' rate and the key is simply the largest of the four options. No distractor is too high, and the why lines for B and C admit that both rates fit. A student can pick D by choosing the biggest number, without knowing the rule of three.",
+    "suggestion": "Replace B (1 in 10,000) with a rate that is too high, such as 1 in 100 (why: at that rate a trial of 3,000 would expect about 30 cases, so seeing none would be almost impossible), and reorder the options by size."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why A (typical stroke signs) and why B (stable eGFR argues against uremia) have no cited support, though both are sound.",
+    "suggestion": "Add a stroke-signs record or leave as reviewer-accepted general knowledge."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Metronidazole (A) is partly defensible at 10 weeks. US metronidazole labeling has long carried a first-trimester contraindication (for trichomoniasis), and many references advise caution in the first trimester. Also, metronidazole isn't routinely started together with amoxicillin for a first dental infection, so a student has a second reason to change it. Why A mentions only the ADA list.",
+    "suggestion": "Swap A for a drug with no first-trimester label caution, such as chlorhexidine rinse, and rewrite the 'most tempting' sentence around lidocaine with epinephrine. If metronidazole stays, state the label's first-trimester wording and why fluconazole is still the one to replace."
+   }
+  ]
+ }
+]
