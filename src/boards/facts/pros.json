@@ -8992,7 +8992,7 @@
    "status": "verified",
    "risk": "medium",
    "claim": "For one missing tooth, the condition of the neighboring teeth weighs heavily in choosing between an implant crown and a bridge. A systematic review found similar failure rates and similar long-term costs for the two. What favors the implant is keeping healthy neighbors uncut, so that advantage goes away when both neighbors need crowns anyway.",
-   "conditions": "The last clause is our inference from the review: it says that leaving healthy neighbors unprepared favors the implant, and that the state of the neighbors sets how complex treatment is. Read as an abstract. No question uses this yet: b-pros-0246 was dropped because a premolar that has lost two cusps may be too broken down to hold a bridge. Describe neighbors that need crowns but are clearly restorable and well supported.",
+   "conditions": "The last clause is our inference from the review: it says that leaving healthy neighbors unprepared favors the implant, and that the state of the neighbors sets how complex treatment is. Read as an abstract. b-pros-0246 was dropped because a premolar that has lost two cusps may be too broken down to hold a bridge. Describe neighbors that need crowns but are clearly restorable and well supported.",
    "cites": [
     {
      "src": "implant-vs-bridge-economics-2012",
@@ -9397,7 +9397,7 @@
     {
      "src": "dm-zoloft",
      "loc": "Section 5.2",
-     "quote": "The risk is increased with concomitant use of other serotonergic drugs"
+     "quote": "The risk is increased with concomitant use of other serotonergic drugs (including triptans, tricyclic antidepressants, fentanyl, lithium, tramadol, meperidine, methadone, tryptophan, buspirone"
     }
    ],
    "see": [

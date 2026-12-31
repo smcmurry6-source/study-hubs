@@ -3487,7 +3487,7 @@ const items = [
     ],
     cue: 'Crown on a partial denture tooth: design first, crown second, framework third',
     refs: ['RPD-27', 'RPD-16', 'RPD-11'], cc: 'CC12', fk: 'FK3', cog: 2, diff: 2, concept: 'crown-before-framework', sec: 'pros-rpd' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0259', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0259', phase: 'plan',
     stem: "Four patients are each missing only tooth 19, and each has enough bone for an implant. They differ in the state of teeth 18 and 20, and any crowns needed have plenty of sound tooth to hold them. In which patient is the case for a conventional bridge, instead of an implant crown, strongest?",
     choices: [
       'Small sound fillings in both teeth, with normal bone support',
@@ -3496,16 +3496,16 @@ const items = [
       'No fillings in either tooth, with half the bone support lost'
     ],
     answer: 1,
-    ex: "A review found that single implant crowns and bridges on teeth fail at similar rates. What usually favors the implant is that it leaves healthy neighbors uncut. When both neighbors need crowns anyway, that advantage is gone, and one bridge can restore all three positions. The neighbors still have to be able to carry the extra tooth, so good bone support matters too.",
+    ex: "A review found that single implant crowns and bridges on teeth fail at similar rates. What usually favors the implant is that it leaves healthy neighbors uncut. When both neighbors need crowns anyway, that advantage is gone, and one bridge can restore all three positions. The neighbors still have to be able to carry the extra tooth, so good bone support matters too. Teeth that have lost up to half of it can sometimes serve, but they are weaker candidates.",
     why: [
       'Crowns would cut away sound tooth that small fillings leave in place.',
       'Correct. Both teeth need crowns anyway, and their bone can carry a bridge.',
-      'These teeth need crowns, but weak support makes them poor choices to carry a third tooth.',
+      'These teeth need crowns, but weak support makes them riskier choices to carry a third tooth.',
       'Nothing here calls for crowns, and the support is weak, so a bridge has both drawbacks.'
     ],
     cue: 'Neighbors that need crowns and have good bone: the bridge gains ground on the implant',
-    refs: ['PDX-21', 'TPR-2'], cc: 'CC29', fk: 'FK3', cog: 3, diff: 2, concept: 'bridge-when-neighbors-need-crowns', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0260', phase: 'tx',
+    refs: ['PDX-21', 'PDX-11', 'TPR-2'], cc: 'CC29', fk: 'FK3', cog: 3, diff: 2, concept: 'bridge-when-neighbors-need-crowns', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0260', phase: 'tx',
     stem: "A dentist whose scans for single crowns have fit well scans a patient with six upper implants and no upper teeth. Before a one-piece bridge is made, which check is most likely to catch an error in the scan?",
     choices: [
       'Scan the arch with a second scanner and compare the two scans',
@@ -3514,7 +3514,7 @@ const items = [
       'Compare the scan with the planned implant positions'
     ],
     answer: 2,
-    ex: "Scans work well for single crowns, but errors can build up across an arch with no teeth to guide the scanner. A verification jig is a rigid bar that joins the implants. If it won't seat passively in the mouth, the scan is probably wrong, and the bridge shouldn't be made from it yet. In a study that used conventional impressions, all 16 full-arch frameworks made with a jig fit, against 2 of 14 made without one. A second scan is tempting, but it has the same lack of landmarks and can be wrong too.",
+    ex: "Scans work well for single crowns, but errors can build up across an arch with no teeth to guide the scanner. A verification jig is a rigid bar that joins the implants. If it won't seat passively in the mouth, the scan (or the jig made from it) is wrong, and the bridge has to wait until that is sorted out. In a study that used conventional impressions, all 16 full-arch frameworks made with a jig fit, against 2 of 14 made without one. A second scan is tempting, but it has the same lack of landmarks and can be wrong too.",
     why: [
       'Two scans can agree and both be wrong. If they differ, nothing shows which one is right.',
       'Both come from the same scan, so they share its error and still fit each other.',
@@ -3523,7 +3523,7 @@ const items = [
     ],
     cue: 'Full-arch implant scan: try a verification jig in the mouth before making the bridge',
     refs: ['IMR-14', 'IMR-13'], cc: 'CC43', fk: 'FK10', cog: 3, diff: 2, concept: 'full-arch-scan-verification', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0261', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0261', phase: 'tx',
     stem: "Three weeks after starting sertraline, a patient began to clench all day and wake with jaw pain. Depression has improved. The prescriber asks the dentist for advice. Based on published case reports, which change is most likely to ease the clenching?",
     choices: [
       'Changing to fluoxetine',
@@ -3532,7 +3532,7 @@ const items = [
       'Adding buspirone'
     ],
     answer: 3,
-    ex: "Clenching that starts within weeks of an antidepressant may be a side effect of it. In a series of four patients who had recently started sertraline, all four improved when buspirone was added. Changing the dose or the drug has also helped in case reports, but fluoxetine and venlafaxine are, with sertraline, the drugs most often blamed. The evidence is only case reports. The prescriber makes the decision and weighs the risk of serotonin syndrome when the two are combined.",
+    ex: "Clenching that starts within weeks of an antidepressant may be a side effect of it. In a series of four patients who had recently started sertraline, all four improved when buspirone was added. Changing the dose or the drug has also helped in case reports, but fluoxetine and venlafaxine are, with sertraline, the drugs most often blamed. The evidence is only case reports. The prescriber makes the decision after checking the patient's other drugs, because sertraline and buspirone together raise the risk of serotonin syndrome.",
     why: [
       'Fluoxetine is one of the three antidepressants most often linked to clenching, so the problem could continue.',
       'Venlafaxine belongs to a different class, but it is also one of the three antidepressants most often linked to clenching.',
@@ -3541,7 +3541,7 @@ const items = [
     ],
     cue: 'Clenching within weeks of an SSRI: call the prescriber; buspirone has helped in case reports',
     refs: ['OCC-29'], cc: 'CC2', fk: 'FK8', cog: 2, diff: 2, concept: 'ssri-bruxism', sec: 'pros-occlusion' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0262', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0262', phase: 'tx',
     stem: "An upper complete denture stayed put for 2 years but has dropped during speech since the patient started oxybutynin a month ago. Pressure paste shows even contact, the borders are right and the bite is balanced. The mirror sticks to the cheek. The physician plans to continue the drug. What should the dentist suggest first?",
     choices: [
       'Refitting the denture with a laboratory reline',
@@ -3559,7 +3559,7 @@ const items = [
     ],
     cue: 'Good denture turns loose after a drying drug: the saliva changed, not the fit, so try adhesive before a reline',
     refs: ['CDN-36', 'XE-2'], cc: 'CC11', fk: 'FK8', cog: 3, diff: 2, concept: 'dry-mouth-denture-retention', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0263', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0263', phase: 'plan',
     stem: "A patient with Sjogren disease and no teeth has a well-made lower denture that moves and rubs. Bone is adequate, and there is no history of radiation or bone-altering drugs. The patient asks how a lower denture held by implants compares with the same treatment in people without the disease. What does the small amount of evidence suggest?",
     choices: [
       'Implants survive about as well, and tough food is about as easy to chew',
@@ -3577,7 +3577,7 @@ const items = [
     ],
     cue: 'Sjogren disease: implants survive about as well, but tough food is harder to chew than without it',
     refs: ['IMP-34'], cc: 'CC29', fk: 'FK5', cog: 2, diff: 2, concept: 'sjogren-implant-overdenture', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0264', phase: 'plan', fmt: 'except',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0264', phase: 'plan', fmt: 'except',
     stem: "A patient whose periodontitis has been treated needs an upper partial denture. Each of these choices helps protect the gums around the remaining teeth EXCEPT one. Which is the EXCEPTION?",
     choices: [
       'A cobalt-chromium base in place of an acrylic one, to hold less plaque',
@@ -3595,7 +3595,7 @@ const items = [
     ],
     cue: 'Partial denture after periodontitis: open, simple and rigid, with the gum margins uncovered',
     refs: ['RPD-28', 'RPD-23', 'RPD-22'], cc: 'CC29', fk: 'FK7', cog: 2, diff: 2, concept: 'open-partial-denture-design', sec: 'pros-rpd' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0265', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0265', phase: 'plan',
     stem: "A teenager with a repaired cleft palate sounds nasal. The palate has no holes. On \"ah,\" the soft palate rises normally but stops well short of the throat wall. The family doesn't want more surgery. Which appliance fits best?",
     choices: [
       'Palatal obturator',
@@ -3613,7 +3613,7 @@ const items = [
     ],
     cue: 'Soft palate too short: speech bulb. Long enough but doesn\'t rise: palatal lift. Hole in the hard palate: palatal obturator',
     refs: ['PDX-24'], cc: 'CC29', fk: 'FK4', cog: 2, diff: 2, concept: 'cleft-speech-appliance', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0266', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0266', phase: 'plan',
     stem: "A healthy, cooperative 5-year-old with ectodermal dysplasia has two cone-shaped upper front teeth and no lower teeth. Radiographs show no other teeth forming. Which plan is best?",
     choices: [
       'Build up the two teeth now, and make dentures when growth ends',
@@ -3631,7 +3631,7 @@ const items = [
     ],
     cue: 'Ectodermal dysplasia: dentures in early childhood, over the teeth that are there, remade with growth',
     refs: ['PDX-25'], cc: 'CC14', fk: 'FK4', cog: 2, diff: 1, concept: 'ectodermal-dysplasia-dentures', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0267', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0267', phase: 'plan',
     stem: "A 12-year-old has dentinogenesis imperfecta. The first molars are losing enamel and wearing down quickly, but the bite height is still normal. Their roots are short and thin, and the teeth narrow sharply at the neck. Which plan is best for these molars?",
     choices: [
       'Ceramic crowns now, with a full crown preparation on each molar',
@@ -3640,16 +3640,16 @@ const items = [
       'Bonded composite repairs now, renewed each time that enamel chips'
     ],
     answer: 2,
-    ex: "The aim is to stop the wear before bite height is lost, while keeping as much tooth as possible. Cast onlays cover the chewing surface with very little drilling, and full rehabilitation can be considered in adulthood. Metal crowns that need little drilling have been used in the same way. Ceramic crowns are tempting because they cover everything, but their preparation removes much more tooth, and teeth with short, thin roots and narrow necks are often poor candidates for crowns.",
+    ex: "The aim is to limit the wear before bite height is lost, while keeping as much tooth as possible. Cast onlays cover the chewing surface with very little drilling, and full rehabilitation can be considered in adulthood. Metal crowns that need little drilling have been used in the same way. Ceramic crowns are tempting because they cover everything, but their preparation removes much more tooth, and teeth with short, thin roots and narrow necks are often poor candidates for crowns.",
     why: [
       'A full preparation for ceramic removes much more tooth, and these roots and necks make crowns a poor bet.',
       'A wear check suits slow wear. Here the molars are wearing quickly, and bite height would be lost.',
-      'Correct. The onlays stop the wear and hold the bite height, and later choices stay open.',
+      'Correct. The onlays limit the wear and help hold the bite height, and later choices stay open.',
       'The repairs follow the damage. They leave the rest of the chewing surface to wear, and the bite height with it.'
     ],
     cue: 'Dentinogenesis imperfecta, molars wearing fast in a child: metal coverage with little drilling, full plan in adulthood',
     refs: ['PDX-26', 'TPR-2'], cc: 'CC12', fk: 'FK4', cog: 2, diff: 2, concept: 'dentinogenesis-molar-onlays', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0268', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0268', phase: 'plan',
     stem: "A patient wants a new lower denture. A thick, firm fold of tissue lies where the old denture's edge used to press. The edge was cut back 6 weeks ago, and the fold is still there. Which order is best?",
     choices: [
       'Remove the fold and send it to pathology; final impressions after healing',
@@ -3667,7 +3667,7 @@ const items = [
     ],
     cue: 'Firm, fibrous fold that stays after the edge is cut back: remove, pathology, heal, then impressions',
     refs: ['CDN-37', 'PPS-10'], cc: 'CC12', fk: 'FK6', cog: 2, diff: 1, concept: 'epulis-before-impressions', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0269', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0269', phase: 'prof',
     stem: "A patient asks for new crowns on teeth 8 and 9. Three dentists have made them in 2 years, and each time the patient was unhappy with a \"crooked\" edge. The dentist and an assistant see no flaw. The patient checks the teeth in a mirror for hours a day. What should the dentist do next?",
     choices: [
       'Make the crowns once the patient signs a consent form that notes the concern',
@@ -3676,7 +3676,7 @@ const items = [
       'Hold off on new crowns, and suggest a mental health assessment first'
     ],
     answer: 3,
-    ex: "Hours of mirror checking over a flaw that others can't see suggest body dysmorphic disorder. People who have it often ask for one cosmetic treatment after another and stay unhappy with the results. So the assessment comes before any new crowns. Medication and cognitive behavioral therapy can help. The dentist can raise the concern but doesn't make the diagnosis. A signed consent form is tempting, but it protects the dentist without making a good result any more likely.",
+    ex: "Hours of mirror checking over a flaw that others can't see suggest body dysmorphic disorder. People who have it often ask for one cosmetic treatment after another and stay unhappy with the results. NICE, the British guideline body, advises a mental health assessment before cosmetic surgery, and the same reasoning fits elective crowns. Medication and cognitive behavioral therapy can help. The dentist can raise the concern but doesn't make the diagnosis. A signed consent form is tempting, but it protects the dentist without making a good result any more likely.",
     why: [
       'A form doesn\'t change the likely result. A fourth set would probably disappoint like the first three.',
       'A dentist can suspect this but doesn\'t diagnose it, and ending care leaves the patient without help.',
@@ -3685,7 +3685,7 @@ const items = [
     ],
     cue: 'Unseen flaw, repeated remakes, hours at the mirror: suggest a mental health assessment before more treatment',
     refs: ['PDX-27'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 1, concept: 'body-dysmorphic-requests', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0270', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0270', phase: 'prof',
     stem: "A study follows 200 implants in 40 patients. Ten implants fail, eight of them in two patients. The authors treat each implant as a separate case and report a failure rate of 5% (95% confidence interval, 2% to 9%). What is most likely wrong with this interval?",
     choices: [
       'It is too narrow, because implants in one mouth share risks',
