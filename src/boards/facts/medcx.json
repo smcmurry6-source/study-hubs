@@ -7941,7 +7941,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Methimazole, for an overactive thyroid, can nearly wipe out the neutrophils (agranulocytosis), which can be fatal. A fever or sore throat in someone taking it calls for a white blood cell count with a differential right away.",
-   "conditions": "The source gives no timing, so do not key one. Replacement thyroid hormone does not carry this warning.",
+   "conditions": "It is rare. The label does not say how soon after starting the drug it comes, so do not key that. Replacement thyroid hormone does not carry this warning.",
    "cites": [
     {
      "src": "dm-methimazole",
@@ -8058,7 +8058,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Unstable angina is angina that has changed: it comes with less effort or at rest, or is stronger, longer or more frequent. It warns of a heart attack and needs care right away, so elective dental treatment stops. Stable angina comes with a set amount of effort and does not get worse over time.",
-   "conditions": "The change matters more than how often the pain comes. Relief with one tablet does not make it stable.",
+   "conditions": "The change matters more than how often the pain comes. Relief with one tablet does not make it stable. Taking nitroglycerin before known effort is an accepted way to prevent stable angina.",
    "cites": [
     {
      "src": "medlineplus-unstable-angina",
@@ -8074,6 +8074,11 @@
      "src": "medlineplus-unstable-angina",
      "loc": "Overview",
      "quote": "a warning sign that a heart attack may happen soon and needs to be treated right away"
+    },
+    {
+     "src": "dm-nitrostat",
+     "loc": "2 Dosage and Administration",
+     "quote": "may be used prophylactically 5 to 10 minutes prior to engaging in activities that might precipitate an acute attack"
     }
    ],
    "see": [
