@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pictures for two more patients, and the loose ends (QB-24-03)
+
+No new questions, 2,397 as before. Two published cases got a picture that one of their questions needs: bleeding implants under a bridge, and a biopsy of a lump on the palate. A question about a loose molar now has to be read from its radiograph. Twelve more were made clearer or harder to guess, including the pilot's small notes and three places where the words and the image didn't match.
+No published answer was wrong. 16 of the 25 cases we want now need their image, and 49 of 50 standalones. 8 helpers. Next in this chain is case C, now that pros is free, then QB-24-04. [Report](bank/reports/QB-24.md#qb-24-03).
+
 ### 2026-12-31 · Prosthodontics, sixth and last batch (QB-16-06)
 
 Twelve new prosthodontics questions, 2,397 in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
