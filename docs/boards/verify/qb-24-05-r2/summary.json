@@ -1,0 +1,279 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 18,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0127",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The image has a soft, blurred white smudge at its far left edge, slightly lower than the piercing (a matching one sits at the far right, so it is anatomic or a soft-tissue/airway shadow, not a ghost). A student who hunts for the ghost could take it as one and choose B. The word 'typical' in the stem and the explanation's 'No clear ghost can be picked out here' limit the harm.",
+          "suggestion": "Optional: end the stem with '(The ghost itself can't be made out on this image.)' so nobody searches for it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0128",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The AAOMS review' is not identified anywhere the student can see; AAOMS has several papers on third molars.",
+          "suggestion": "Say 'According to the AAOMS white paper on third molar data' at first use."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0129",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0130",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Effective dose is the sum of tissue-weighted equivalent doses, so the radiation-quality step (option B) is already inside it. The explanation calls it 'a different weighting step' without saying that it comes first.",
+          "suggestion": "Add: 'Effective dose starts from each tissue's equivalent dose, then weights it for that tissue's sensitivity and adds the results.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why C says the metal 'meets evenly on the mesial side'. The image shows a small bright ledge at the mesial metal margin (and a similar one distally), so 'evenly' can be disputed. The point that matters, no dark line between the parts, is correct.",
+          "suggestion": "Change to 'No dark line shows between the crown and the metal on the mesial side.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R08's stem ('At reevaluation after the nonsurgical step...') confirms this key if a student can go back within the set.",
+          "suggestion": "No change needed if answers lock as the set advances; otherwise start R08 with 'At reevaluation 3 months after treatment of the implant'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Suppuration was a presenting sign, but the stem doesn't say whether it has stopped, and only the mesial depth is given. The key holds either way because both cited endpoints are missed.",
+          "suggestion": "Add 'no suppuration; the other sites probe 5 mm or less' so the decision rests cleanly on the two endpoints."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem credits the plan to the 2026 ADA selection recommendations, but the cited ADA facts say only to examine first and individualize (RXS-1); the CBCT-last wording (RXS-7) and use of earlier images (RXS-5) come from the page's imaging-safety section. Only the ESE fact (EN-97) names a periapical view. The key is still correct.",
+          "suggestion": "Word the stem 'Under ADA imaging guidance and the European Society of Endodontology S3 guideline', or cite a fact with the 2026 ADA wording on periapical views."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R13's stem ('The new periapical image of tooth 30 is shown') confirms this key if a student can go back within the set.",
+          "suggestion": "No change needed if answers lock as the set advances."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0120",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0121",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R17's stem ('The surgeon would like a marginal resection') tells a student who goes back that resection was the answer here, leaving only C and D.",
+          "suggestion": "No change needed if answers lock as the set advances."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0319",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "A gray, lens-shaped opacity lies just above the thin lower border line, below tooth 30. A student could read it as remaining sound bone and defend D. The explanation doesn't mention it.",
+          "suggestion": "Add a sentence such as 'The faint gray patch below tooth 30 is an overlapping shadow, not a thick band of bone', once someone has confirmed that reading, or 'is too small and faint to count as a sound rim'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0122",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

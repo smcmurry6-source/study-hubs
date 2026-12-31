@@ -8,6 +8,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 Sam asked for a full redesign, since this hub is used for years. Home is a town that lights up with your progress, Crown Harbor has its own tab, notes are read a section at a time, and
 the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it.
 
+### 2026-12-31 · The last four cases that need their picture (QB-24-05)
+
+Two new questions, 2,458 in all. Three published patients got a radiograph that one of their questions needs: cement left at an implant, an ear piercing on a panoramic image, and a periapical image where the beam missed a corner. The fourth asks whether a surgeon can keep the lower border of a jaw with a large tumor. Seven more were made clearer or harder to guess.
+No published answer was wrong. All 25 cases and all 50 standalones we wanted now need their image, so **QB-24 is done**. 10 helpers. The gpath chain's row is finished, except two physiology questions. [Report](bank/reports/QB-24.md#qb-24-05).
+
 ### 2026-12-31 · Operative and prevention, third batch (QB-17-03)
 
 Eleven new operative questions, 2,456 in all: gauze near a laser, helping someone with dementia brush, fluoride when a drug eases a dry mouth, which gum after lunch, laser smoke, following up a tooth whitened from the inside, a child who ate toothpaste, when trimming gum is enough, a sugar-free sports drink, mild fluorosis in a teen, and what to ask a parent who declines fluoride.
