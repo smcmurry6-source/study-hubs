@@ -3638,7 +3638,7 @@
   {
    "id": "GIM-14",
    "topic": "Hydroxychloroquine on a medicine list",
-   "claim": "Hydroxychloroquine treats lupus and rheumatoid arthritis as well as malaria. For lupus or arthritis it is taken once or twice a day. To prevent malaria it is taken once a week, around a trip.",
+   "claim": "Hydroxychloroquine treats lupus and rheumatoid arthritis as well as malaria. For lupus or arthritis it is taken once or twice a day. To prevent malaria it is taken once a week, around a trip. It can harm the eyes, so regular eye exams are advised, and a long QT interval in the patient or family is a caution.",
    "conditions": "It is also used for some other conditions, such as porphyria cutanea tarda. The drug alone does not make the diagnosis.",
    "risk": "medium",
    "cites": [
@@ -3656,6 +3656,16 @@
      "src": "medlineplus-hydroxychloroquine",
      "loc": "How should this medicine be used?",
      "quote": "one dose is usually taken once a week on exactly the same day of each week"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "What special precautions should I follow?",
+     "quote": "You will probably need to have regular eye exams during your treatment with hydroxychloroquine"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "What special precautions should I follow?",
+     "quote": "has or has ever had a prolonged QT interval"
     }
    ],
    "units": [
