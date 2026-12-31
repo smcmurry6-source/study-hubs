@@ -1,0 +1,62 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Key holds on the image: measured from the end of the enamel, the distal of tooth 19 has lost about 50 to 55% of its root and the mesial of tooth 18 about 25 to 30%. But the explanation works only from '50', so a student who read 45% or 55% isn't told that the grade would be the same.",
+        "suggestion": "After 'Anything over 1.0 is grade C.' add: 'At 38, that means any loss over 38% of the root, so you don't need an exact reading.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'But good control today doesn't undo the bone already lost' is a weak reason: grade is about how fast bone was lost for her age, not about whether bone comes back, and it leaves out her light smoking, the other half of option D.",
+        "suggestion": "Replace with: 'But the grade reflects how fast she has lost bone for her age, and a low HbA1c or light smoking doesn't change that.'"
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem calls a cigarette count and an HbA1c 'these two results'; smoking 6 cigarettes a day is not a result.",
+        "suggestion": "End the stem with: 'How should the dentist use these two findings in grading?'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Timeline: the box reports bleeding on probing but no pocket depths, and says no earlier charts exist. 'Her chart shows' after the cleaning above the gums doesn't say whether the 8 mm was measured at the first visit or after step 1. The key is the same either way.",
+        "suggestion": "Change to: 'Charting done after that cleaning shows an 8 mm pocket beside the angular defect between teeth 18 and 19, and 6 mm pockets at other molars.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'A bone defect of 3 mm or more' (explanation and the why for A) doesn't say which dimension; the guideline's figure is depth.",
+        "suggestion": "Use 'beside a bone defect 3 mm deep or more' in both places."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation says 'the guideline suggests' without naming it; only R03 names the EFP guideline, so the reference is unclear when this explanation is read by itself.",
+        "suggestion": "Change to: 'It is under 6 mm, so the EFP guideline suggests cleaning below the gums there again.'"
+      }
+    ]
+  }
+]
