@@ -8870,8 +8870,8 @@
    "id": "TPR-18",
    "status": "verified",
    "risk": "medium",
-   "claim": "After crown lengthening surgery the gum grows back toward the biting edge before it settles. About 3 mm of soft tissue re-forms above the bone, and that takes at least 3 months. Final crowns wait at least 3 months, and possibly up to 6 where appearance matters.",
-   "conditions": "A 2010 review, read as an abstract. How much the gum returns depends on how the flap was placed, and some later studies saw little change when it was sutured at least 3 mm from the bone. Key waiting and the direction of the change, not an exact amount.",
+   "claim": "After crown lengthening surgery the gum grows back toward the biting edge before it settles. About 3 mm of soft tissue re-forms above the bone, and that takes at least 3 months. Final crowns wait at least 3 months, and possibly up to 6 where appearance matters. How far it grows depends partly on how close to the bone the flap is sutured: in one study of front teeth the margin had risen by about 0.9 mm at 6 months when it was sutured 2 mm or less from the bone, and hardly moved when it was sutured 3 mm or more away.",
+   "conditions": "A 2010 review and a 2020 study of 21 patients, read as abstracts. Key waiting and the usual direction of the change, not an exact amount.",
    "cites": [
     {
      "src": "crown-lengthening-review-2010",
@@ -8882,6 +8882,16 @@
      "src": "crown-lengthening-review-2010",
      "loc": "Abstract",
      "quote": "Initiation of final prosthetic treatment should wait at least three months and possibly up to six months for esthetically important areas"
+    },
+    {
+     "src": "crown-lengthening-margin-2020",
+     "loc": "Abstract",
+     "quote": "Tissue rebound seems to be related to the distance from the GM to the alveolar bone (AB) at the time of suturing"
+    },
+    {
+     "src": "crown-lengthening-margin-2020",
+     "loc": "Abstract",
+     "quote": "the GM rebound at 6 months was 0.94 ± 0.53 mm, 0.10 ± 0.28 mm, and - 0.26 ± 0.40 mm, respectively"
     }
    ],
    "see": [

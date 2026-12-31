@@ -14721,5 +14721,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37696745&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2024"
+  },
+  "crown-lengthening-margin-2020": {
+    "title": "Stability of the gingival margin after an aesthetic crown lengthening procedure in the anterior region by means of a replaced flap and buccal osseous surgery: a prospective study",
+    "org": "Clinical Oral Investigations",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32124069/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32124069&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
   }
 }
