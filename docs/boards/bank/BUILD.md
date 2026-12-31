@@ -203,7 +203,8 @@ and move answers off the middle of its number scales.
   *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.
   Explain any shortfall and assign follow-up. No credit for decorative pictures.
   Also settle the [pilot's small notes](reports/QB-07.md#the-review), with two fresh passes for each changed question.
-  *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25. Next in this chain: case C if pros is free, otherwise QB-24-02, [from here](reports/QB-24.md#for-the-next-session-case-c-or-qb-24-02).
+  *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25.
+  *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50. Next in this chain: case C if pros is free, otherwise QB-24-03, [from here](reports/QB-24.md#for-the-next-session-case-c-or-qb-24-03).
 
 ## Part 4 · The rest of the subjects
 

@@ -1,0 +1,87 @@
+[
+ {
+  "id": "b-peds-0146",
+  "key": "B",
+  "sure": [
+   68,
+   70
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "The lower first molars are erupting while both upper ones are missing at age 6, and a question about the 'path' of an upper first permanent molar suggests ectopic eruption against the primary second molar, though normal lag is possible.",
+   "Lower first molars are erupting while the uppers are unseen, and asking about the 'path' of tooth 14 at age 6 suggests ectopic eruption against tooth J, though a normal clear path is possible."
+  ]
+ },
+ {
+  "id": "b-rad-0156",
+  "key": "A",
+  "sure": [
+   54,
+   57
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless, slow lesion with a mobile lower molar in a 36-year-old man fits ameloblastoma of the posterior mandible better than the lesions typical of younger patients.",
+   "A painless lesion with a loose tooth in the lower right jaw of a 36-year-old fits a multilocular posterior ameloblastoma best; his age argues against the simple bone cyst and giant cell granuloma."
+  ]
+ },
+ {
+  "id": "b-ortho-0101",
+  "key": "C",
+  "sure": [
+   97,
+   93
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "Measuring arch symmetry and available space is the standard use of dental casts.",
+   "Judging arch symmetry and measuring available space is the classic use of dental casts."
+  ]
+ },
+ {
+  "id": "b-ortho-0103",
+  "key": "B",
+  "sure": [
+   46,
+   47
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A functional shift with a narrow maxilla and growth remaining calls for correction now, but the words don't give the side, so right versus left is close to a guess.",
+   "Tip-to-tip first contact, a narrow maxilla and growth remaining point to a functional shift that should be corrected now, but the words don't give the side, so right over left is nearly a guess."
+  ]
+ },
+ {
+  "id": "b-ortho-0113",
+  "key": "C",
+  "sure": [
+   27,
+   21
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A Class II molar relationship with a deep overbite touching the palate, and no mention of a large overjet, suggests Division 2 with retroclined upper incisors.",
+   "Class II molars with a deep overbite touching the palate and no mention of a large overjet suggest Division 2 with retroclined upper incisors."
+  ]
+ }
+]

@@ -9,6 +9,7 @@ const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const QB05E = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r5, r5b)', round: 5 };
 const QB23F = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } };
+const QB2402 = { on: '2026-12-31', by: 'verify', round: 2 };
 
 const items = [
   { ...BASE,
@@ -921,15 +922,16 @@ const items = [
   },
   { ...BASE,
     id: "b-peds-0146",
+    img: "img-peds-0002",
     phase: "dx",
-    pbox: {"patient": "Male, 7 years old", "cc": "Father reports, \"The back tooth on his left came in four months ago, but the right one is still missing.\"", "hx": ["Sealants on teeth 19 and 30"], "findings": ["Tooth A is intact. Only the distal cusps of tooth 3 are visible", "The maxillary incisors are erupting."]},
-    stem: "Which bitewing finding would best support ectopic eruption of tooth 3?",
-    choices: ["The crown tips distally away from tooth A", "The crown catches under the distal bulge of tooth A", "The crown stands upright just distal to tooth A", "The crown tips mesially but clears the contour of tooth A"],
+    pbox: {"patient": "Female, 6 years old", "cc": "Her mother says, \"Her lower back teeth are coming in, but I can't see the upper ones yet. Is that normal?\"", "hx": ["Healthy. No medications", "First dental visit in two years"], "findings": ["Teeth 19 and 30 partly erupted", "Teeth 3 and 14 not visible, normal gum over both", "Left bitewing: see image"]},
+    stem: "Where does the bitewing show the front edge of tooth 14, her upper left first permanent molar?",
+    choices: ["Just behind tooth J, with a clear path into the mouth", "Caught against the back of tooth J, near its neck", "Well behind tooth J, with the crown tipped backward", "Caught high up, beyond the root tips of tooth J"],
     answer: 1,
-    ex: "The exposed distal cusps suggest that the mesial part of the crown may be caught. The bitewing should show the permanent molar wedged beneath the back of the primary molar. A mesial tilt with clearance would leave the eruption path open.",
-    why: ["A distal inclination takes the crown away from the primary molar that would block it.", "Correct. The mesial part of tooth 3 is trapped beneath the distal contour of the second primary molar.", "An upright crown behind tooth A lacks the characteristic mesial angulation and obstruction.", "Mesial inclination raises the question, but a crown that clears tooth A lacks the characteristic impaction."],
-    cue: "Look for the point where the primary molar traps the erupting crown.",
-    refs: ["OSC-6"],
+    ex: "Follow the front edge of the large upper tooth. It overlaps the back of tooth J near its neck, so tooth 14 is lodged there: ectopic eruption. Some of these molars free themselves, so the dentist follows it closely or steps in, depending on how badly it is caught and how much of tooth J has resorbed.",
+    why: ["A clear path needs open space in front of the molar. This one runs into the back of tooth J.", "Correct. The front edge of tooth 14 is lodged against the back of tooth J near its neck.", "A backward tilt would open a space between the two crowns. Here they overlap.", "The two teeth meet low down, near the neck of tooth J, not up by its root tips."],
+    cue: "Trace the front edge of the permanent molar: clear space, or caught on the primary molar?",
+    refs: ["OSC-6", "OSC-7"],
     cc: "CC34",
     fk: "FK4",
     cog: 2,
@@ -937,7 +939,7 @@ const items = [
     concept: "ectopic-molar",
     sec: "peds-space",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+    checked: QB2402
   },
   { ...BASE,
     id: "b-peds-0147",

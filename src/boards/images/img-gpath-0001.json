@@ -1,0 +1,22 @@
+{
+  "id": "img-gpath-0001",
+  "file": "img-gpath-0001.webp",
+  "kind": "photomicrograph",
+  "label": "Photomicrograph, H&E stain",
+  "alt": "Pink and purple stained tissue. Rounded pink islands of different sizes lie in tissue crowded with small purple cells. Several islands hold rings of pink material layered like an onion, some with white clefts around them.",
+  "shows": "Well-differentiated oral squamous cell carcinoma: invading islands with keratin pearls, per the article (H&E, 10x). Intercellular bridges, mitoses and nuclear detail can't be read at this size.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9990959/",
+  "figure": "Figure 4: malignant epithelial islands with keratin pearl formation (H&E, 10x)",
+  "title": "Quality of Life Assessment With European Organisation for Research and Treatment of Cancer Questionnaire (Head and Neck Module 43) and Its Clinicopathological Correlation Among Patients Treated for Oral Squamous Cell Carcinoma: An Exploratory Study",
+  "author": "Ramalingam K, Krishnan M, Ramani P, et al.",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 3.0",
+    "url": "https://creativecommons.org/licenses/by/3.0/"
+  },
+  "changes": "Cropped to the part with the islands; enlarged; converted to WebP.",
+  "credit": "Ramalingam K et al., CC BY 3.0",
+  "sha256": "46360e6a3f773be47ab85d5947a171f468537a718d589045ccda34e0033155bf",
+  "width": 800,
+  "height": 800
+}
