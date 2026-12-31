@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Operative and prevention, fourth and last batch (QB-17-04)
+
+Eight new operative questions, 2,466 in all: whose reason for replacing sound amalgams is unethical, palatal wear in a teen who came with her mother, when to remove a hopeless lower first molar, a crumbling new molar in a 6-year-old, crowns in a teen with amelogenesis imperfecta, severe wear that doesn't bother the patient, what a chlorhexidine rinse does for decay, and gum-line notches beside wear facets.
+
+No key was wrong and none was dropped. The check found two to fix, and the audit found three that could be guessed. Operative is at 126 of 125 standalones, so **QB-17 is done**. 3 helpers. Next in this chain is QB-18-01, oral surgery. [Report](bank/reports/QB-17.md#qb-17-04).
+
 ### 2026-12-31 · The last four cases that need their picture (QB-24-05)
 
 Two new questions, 2,458 in all. Three published patients got a radiograph that one of their questions needs: cement left at an implant, an ear piercing on a panoramic image, and a periapical image where the beam missed a corner. The fourth asks whether a surgeon can keep the lower border of a jaw with a large tumor. Seven more were made clearer or harder to guess.
