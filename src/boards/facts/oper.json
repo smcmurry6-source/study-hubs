@@ -348,6 +348,11 @@
      "src": "aapd-dietary-2026",
      "loc": "Policy statement",
      "quote": "limiting consumption of sugar to less than 5% of total energy intake to reduce children’s risks of weight gain and dental caries"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 2 (age 6 and older)",
+     "quote": "Patient has frequent exposure (>3 times/day) between-meal sugar-containing snacks or beverages per day"
     }
    ],
    "see": [
@@ -576,7 +581,7 @@
    "id": "CAR-12",
    "status": "verified",
    "risk": "high",
-   "claim": "AAPD caries management pathways set recall and radiograph intervals by risk (same intervals in both age tables): low risk, recall every 6 to 12 months and radiographs every 12 to 24 months; moderate risk, recall every 6 months and radiographs every 6 to 12 months, with professional topical fluoride every 6 months; high risk, recall every 3 months and radiographs every 6 months, with professional topical fluoride every 3 months. Management of moderate- and high-risk children includes active surveillance of noncavitated lesions and restoring cavitated or enlarging lesions.",
+   "claim": "AAPD caries management pathways set recall and radiograph intervals by risk (same intervals in both age tables): low risk, recall every 6 to 12 months and radiographs every 12 to 24 months; moderate risk, recall every 6 months and radiographs every 6 to 12 months, with professional topical fluoride every 6 months; high risk, recall every 3 months and radiographs every 6 months, with professional topical fluoride every 3 months. Management of moderate- and high-risk children includes active surveillance of noncavitated lesions and restoring cavitated or enlarging lesions. At moderate and high risk the pathways give fluoridated water, with supplements only as the alternative where the water is low in fluoride.",
    "conditions": "AAPD pediatric pathways only (children and adolescents). ORCA-EFCD (2024) likewise says recall and radiograph intervals should be adjusted to active lesions and recent progression; ADA's forms set no recall interval. Radiograph timing for individual patients also follows FDA/ADA selection criteria.",
    "stem_names": [
     "AAPD"
@@ -648,6 +653,21 @@
      "src": "aapd-cra-2026",
      "loc": "Table 3",
      "quote": "Restore cavitated or enlarging caries lesions"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 4, moderate and high risk",
+     "quote": "Drink optimally-fluoridated water (alternatively, take fluoride supplements with fluoride-deficient water supplies)"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 4 (age 6 and older), high risk",
+     "quote": "Professional topical treatment every 3 months"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 4 (age 6 and older), moderate risk",
+     "quote": "Professional topical treatment every 6 months"
     }
    ],
    "see": [
