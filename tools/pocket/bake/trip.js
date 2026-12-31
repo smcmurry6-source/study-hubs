@@ -12,7 +12,7 @@ async function one(b, id) {
   });
   const p = await ctx.newPage(); p.on('pageerror', e => { console.error(id, e.message); process.exitCode = 1; });
   await p.addInitScript(() => { window.DP_WHEN = { day: '2026-10-20', hour: 21 }; let m; Object.defineProperty(window, 'BoardsPocket', { get: () => m && ((r, e, u) => window.game = m(r, e, u)), set: f => { m = f; } }); });
-  await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket'); await p.waitForSelector('#dp-new', { state: 'attached', timeout: 60000 }); await p.addStyleTag({ content: '.dp-game>*:not(#dp-view),.dpl,.hx-toast{visibility:hidden!important}' });
+  await p.goto('http://127.0.0.1/hubs/boards/#harbor/play'); await p.waitForSelector('#dp-new', { state: 'attached', timeout: 60000 }); await p.addStyleTag({ content: '.dp-game>*:not(#dp-view),.dpl,.hx-toast{visibility:hidden!important}' });
   await p.evaluate(async id => { const g = window.game, W = g.world; await g.fetched(id); W.go(id); W.well(0, 0); W.scene('fight'); W.reset(); W.postcard(true); }, id); await p.waitForTimeout(6000); await p.screenshot({ path: path.join(out, id + '.png') });
   if (id === 'gumwood') for (const [i, d] of (await p.evaluate(() => [0, 2, 4, 6, 8].map(f => window.game.world.still('timA', f, { amb: .24, tag: 'trip' })))).entries()) fs.writeFileSync(path.join(out, `tim-${i}.png`), Buffer.from(d.split(',')[1], 'base64'));
   await ctx.close(); console.log(id);

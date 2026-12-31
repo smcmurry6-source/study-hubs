@@ -27,7 +27,7 @@ async function open(b, loud) {
     let made; Object.defineProperty(window, 'BoardsPocket', { get: () => made && ((r, e, u) => window.game = made(r, e, u)), set: f => { made = f; } }); if (!loud) return;
     const to = AudioNode.prototype.connect; window.tapes = new Map(); AudioNode.prototype.connect = function (d, ...a) { if (d instanceof AudioDestinationNode) { let m = window.tapes.get(this.context); if (!m) window.tapes.set(this.context, m = this.context.createMediaStreamDestination()); to.call(this, m); } return to.call(this, d, ...a); };
   }, [save(), { day, hour: 11, weather: { rain: 0, snow: 0, fog: 0 } }, loud]);
-  await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket'); if (BEGIN === '#dp-tonight') { await p.waitForSelector('#dp-continue', { timeout: 60000 }); await p.click('#dp-continue'); } await p.waitForSelector(BEGIN, { timeout: 60000 }); return { ctx, p };
+  await p.goto('http://127.0.0.1/hubs/boards/#harbor/play'); if (BEGIN === '#dp-tonight') { await p.waitForSelector('#dp-continue', { timeout: 60000 }); await p.click('#dp-continue'); } await p.waitForSelector(BEGIN, { timeout: 60000 }); return { ctx, p };
 }
 /* as it is, for its sound: when each beat began, in seconds since the tape did */
 async function listen(b) {

@@ -75,7 +75,7 @@ async function harbor(browser, width, height) {
     setInterval(() => { const b = document.querySelector('#dp-continue'); if (b) b.click(); }, 60);
   });
   const phase = (...w) => p.waitForFunction(w => window.game && w.includes(window.game.phase), w), at = () => p.evaluate(() => window.game.phase);
-  await p.goto(base + '#more/arcade/deep-pocket'); await p.waitForSelector('#dp-new'); await p.click('#dp-new'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 });
+  await p.goto(base + '#harbor/play'); await p.waitForSelector('#dp-new'); await p.click('#dp-new'); await p.click('#dp-skip'); await p.click('#dp-know', { timeout: 30000 });
   await p.click('#dp-around'); await phase('home'); await p.click('#dp-tonight'); await phase('title'); await p.evaluate(() => window.game.world.setSpeed(8)); await p.click('#dp-down');
   // as many of them as one short stretch of a night brings: answered right, fought by ending the turn
   for (let k = 0; k < 14 && met.size < 6; k++) {

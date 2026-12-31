@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · The hub is redesigned
+
+Sam asked for a full redesign, since this hub is used for years. Home is a town that lights up with your progress, Crown Harbor has its own tab, notes are read a section at a time, and
+the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it.
+
 ### 2026-12-31 · Operative and prevention, second batch (QB-17-02)
 
 Eleven new operative questions, 2,444 in all: another laser's goggles, why a hydroxyapatite toothpaste can't say "anticavity", what an erbium laser can't do, a curing light at half its output, what to write instead of "watch", a tooth still gray after whitening, a dark area where soft dentin was left on purpose, blood on etched dentin, a white spot after a polish, what points to decay beside an old amalgam, and FDA's amalgam advice with weak kidneys.

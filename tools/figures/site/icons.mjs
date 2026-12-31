@@ -246,6 +246,13 @@ export const ICONS = {
     '<path d="M12 4c4.7 0 8.4 3 8.4 6.9s-3.7 6.9-8.4 6.9c-.9 0-1.8-.1-2.6-.3l-4.2 2c-.5.2-1-.2-.8-.7l1.1-2.8C4.3 14.8 3.6 13 3.6 10.9 3.6 7 7.3 4 12 4z"/>' +
     dot(8.6, 11, 1.1) + dot(12, 11, 1.1) + dot(15.4, 11, 1.1) },
 
+  /* the boards hub's game, Crown Harbor: its lighthouse, the beam both ways, over the water */
+  harbor: { label: "Crown Harbor", body:
+    '<path d="M9 8.2c.4-2 1.6-3.4 3-4.2 1.4.8 2.6 2.2 3 4.2z"/>' +
+    '<path d="M9.8 8.4l-1 8.4h6.4l-1-8.4M9.3 12.6h5.4"/>' +
+    '<path d="M6.2 7.4L3 6.4M17.8 7.4L21 6.4"/>' +
+    '<path d="M3 19.6c1.5-1.2 3-1.2 4.5 0s3 1.2 4.5 0 3-1.2 4.5 0 3 1.2 4.5 0"/>' },
+
   menu: { label: "Menu", body:
     '<path d="M4.4 6.8c5-.4 10.1-.3 15.2 0M4.4 12h15.2M4.4 17.2c5 .3 10.1.2 15.2 0"/>' }
 };

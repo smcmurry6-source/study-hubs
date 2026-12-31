@@ -563,6 +563,19 @@
 
   /* ---------- the frame: the bar (top on a laptop, bottom on a phone, Timmy on it), the views ---------- */
   var VIEWS = [["home", "Home"], ["notes", "Notes"], ["questions", "Questions"], ["more", "More"]];
+  /* a hub with pages of its own (the boards hub, 2026-12-31): window.SH_HUB_EXT(HX), a script of its page's loaded before
+     this one, returns what it draws itself, and every part is optional. A hub without one is drawn as ever.
+       tabs    the pages in the bar, [[id, label, a phone's shorter label]], in place of VIEWS; a new id is drawn by pages[id]
+       pages   { home, notes, <new id>: function(el, sub) }: one that returns false leaves that page to the engine
+       alias   (parts of the hash) -> the hash to go to instead, or nothing (an address that has moved)
+       leave   (page, sub, next page, next sub), before the page changes
+       section (page, sub) -> its name in the analytics, or nothing
+       more    { hide: [ids of More's tiles], pages: { id: function(body, rest) }, words: { id: [title, line, its small print] } }
+       notes   (el, lec): a lecture's notes are drawn; noteList(lec) the list beside them; reveal(node) a search result or
+               Listen has reached that node; sections: true when it marks the notes read a section at a time
+       bank    (el, set): the Question Bank's page is drawn, its list still to come
+       tour    [steps] in place of the hub tour's */
+  var EXT = null;
   var shell = null, view = "", sub = "";
   function buildShell(){
     var name = esc(C.name || HUB);
@@ -574,7 +587,7 @@
         '<a id="sh-ribbon-back" class="hx-back" href="' + esc(C.back || "../../") + '" aria-label="All hubs"></a>' +
         '<a class="hx-name" href="#home">' + emblem("hx-emb") + "<span>" + name + "</span></a>" +
         '<nav class="hx-tabs" id="modeSwitch" aria-label="' + name + '">' + VIEWS.map(function(v){
-          return '<a class="hx-tab" href="#' + v[0] + '" data-mode="' + v[0] + '">' + icon(v[0], 22) + "<span>" + v[1] + "</span></a>"; }).join("") + "</nav>" +
+          return '<a class="hx-tab" href="#' + v[0] + '" data-mode="' + v[0] + '">' + icon(v[0], 22) + (v[2] ? '<span class="tb-l">' + v[1] + '</span><span class="tb-s" aria-hidden="true">' + v[2] + "</span></a>" : "<span>" + v[1] + "</span></a>"); }).join("") + "</nav>" +
         '<span class="hx-meters" aria-label="Today">' +
           '<span class="hx-meter hx-live" data-livem title="Studying ' + name + ' right now, you included"></span>' +
           '<span class="hx-meter" data-streakm title="Your streak"></span>' +
@@ -613,6 +626,7 @@
   /* ---------- routing ---------- */
   function parse(){
     var hsh = (location.hash || "").replace(/^#/, ""), parts = hsh.split("/");
+    var to = EXT && EXT.alias && EXT.alias(parts); if (to) { history.replaceState(null, "", "#" + to); parts = to.split("/"); }
     if (parts[0] === "timmy") return ["more", "timmy"];
     if (parts[0] === "drill") return ["questions", "drill"];
     if (VIEWS.some(function(v){ return v[0] === parts[0]; })) return [parts[0], parts.slice(1).join("/")];
@@ -625,6 +639,7 @@
     if (view === "questions" && v !== "questions") leaving = HX.recapDue();
     if (view === "more" && /^arcade(\/|$)/.test(sub) && ARC && (v !== "more" || s !== sub)) { try { ARC.arcade.stopAll(); } catch (e) {} }
     var was = view, wasSub = sub;
+    if (EXT && EXT.leave && was) EXT.leave(was, wasSub, v, s);
     view = v; sub = s;
     var setOn = v === "more" && s === "settings", gear = $(".hx-set");
     if (gear) { if (setOn) gear.setAttribute("aria-current", "page"); else gear.removeAttribute("aria-current"); }
@@ -633,7 +648,7 @@
     docEl.classList.toggle("sh-mock-on", false);
     var el = $('.hx-view[data-view="' + v + '"]');
     STATE.ui.mode = v; saveState();
-    try { ({ home: renderHome, notes: renderNotes, questions: HX.renderQuestions, more: renderMore })[v](el, s); } catch (e) { el.innerHTML = '<div class="hx-page"><h1>Something went wrong</h1><p class="note">' + esc(e.message) + "</p></div>"; if (window.console) console.error(e); }
+    try { var own = EXT && EXT.pages && EXT.pages[v]; if (own) HOME_HP = null; if (!own || own(el, s) === false) ({ home: renderHome, notes: renderNotes, questions: HX.renderQuestions, more: renderMore })[v](el, s); } catch (e) { el.innerHTML = '<div class="hx-page"><h1>Something went wrong</h1><p class="note">' + esc(e.message) + "</p></div>"; if (window.console) console.error(e); }
     if (leaving) { HX.showLeftRecap(el, leaving); leaving = null; }
     /* the page slides in from the side its tab is on (a new page of the same view just rises); hub.css, .is-entering */
     /* on the view itself, not the page inside it: Notes and Questions draw their page again once their content is in */
@@ -653,6 +668,7 @@
   }
   window.addEventListener("hashchange", function(){ route(); window.scrollTo(0, 0); });
   function section(){
+    var own = EXT && EXT.section && EXT.section(view, sub); if (own) return own;
     if (view === "home") return "home/dashboard";
     if (view === "notes") return /\/sheet$/.test(sub) ? "compendium/cram/sheet" : "compendium/notes";   // a lecture's sheet counts with the cram sheet (sh_surface)
     if (view === "questions") {
@@ -913,6 +929,7 @@
      with a check, once its notes are done), how much of its bank you've tried (the bar: tried, and right on your latest
      try) and your accuracy */
   function lecListHTML(lec, onGuide){
+    if (EXT && EXT.noteList) return EXT.noteList(lec);
     var X = C.notes || {};
     var groups = [["on", LECS.filter(function(l){ return isExamLec(l.id); })], ["off", LECS.filter(function(l){ return !isExamLec(l.id); })]].filter(function(g){ return g[1].length; });
     var pick = onGuide ? GD.pick() : lecBadge(lec) + '<span class="lp-t"><b>' + esc(shortTitle(lec)) + "</b><small>" + esc(lecLabel(lec)) + " · change lecture</small></span>";
@@ -998,7 +1015,9 @@
     }); });
     $$("[data-lecnav]", el).forEach(function(a){ a.addEventListener("click", function(){ track("notes:" + a.getAttribute("data-lecnav")); }); });
     wireLecLinks(el);
-    wireRead(el, lec, hy);   // reading High yield to its end doesn't mark the whole lecture's notes done
+    wireRead(el, lec, hy || !!(EXT && EXT.sections));   // reading High yield to its end doesn't mark the whole lecture's notes done
+    if (EXT && EXT.sections) readStart(el, lec);
+    if (EXT && EXT.notes) EXT.notes(el, lec);
     /* the first visit's tip sits under the toolbar; while it shows, the toolbar's short "Select text to highlight it" hides (hub.css) */
     tip(el, "notes", "Select any words in the notes to highlight them; they stay on this device.", $(".reading > .toolbar", el));
   }
@@ -1106,6 +1125,7 @@
   function foldBtn(){ return '<button type="button" class="btn" data-ntall="fold" hidden>' + icon("menu", 18) + "<span>Collapse all</span></button>"; }
   /* open the folded topic a node is in, without saving it (Listen, a search result) */
   function revealTopic(node){
+    if (EXT && EXT.reveal && node) EXT.reveal(node);
     var b = node && node.closest ? node.closest(".nt-b[hidden]") : null, t = b && b.parentNode.__nt;
     if (!t) return;
     setTopic(t, true); if (FOLDS) FOLDS.sync();
@@ -1364,9 +1384,10 @@
     READ = null;
     if (isRead(lec.id) || !G || !G.ask || !G.live || !G.live()) return;
     var art = $(".reading", el), words = art ? (art.textContent.match(/\S+/g) || []).length : 0;
-    var r = READ = { hub: HUB, lec: lec.id, id: null, need: Math.min(15 * 60000, Math.max(60000, words / 600 * 60000)), active: 0, last: Date.now() };
+    var r = READ = { hub: HUB, lec: lec.id, id: null, need: EXT && EXT.sections ? 60000 : Math.min(15 * 60000, Math.max(60000, words / 600 * 60000)), active: 0, last: Date.now() };
     G.ask("notes_start_v2", { p_visitor: ls("sh_visitor_id"), p_hub: HUB, p_lec: lec.id }).then(function(id){ if (READ === r && typeof id === "string") r.id = id; });
   }
+  /* (a hub whose notes are marked done a section at a time, over days, only needs the server's minute: by then every section was marked by hand) */
   /* time with the notes in view: counted every few seconds while this lecture's notes are open and the page is visible */
   setInterval(function(){
     var r = READ, now = Date.now(); if (!r) return;
@@ -1533,7 +1554,11 @@
      button, no "Most likely questions" in Exam hints, no High likelihood toggle in the bank's panel (widget/hub-bank.js) */
   function hyOff(){ return !!CORE && CORE.hy === false; }
   function likelyName(){ return courses() ? "High yield" : "High likelihood"; }
-  function moreList(){ return courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
+  function moreList(){ return EXT && EXT.more ? extMore() : courses() ? MORE.map(function(m){ return m[0] === "hints" ? ["hints", "hints", hintsName(), "What each course stressed, and its highest-yield topics"] : m; }) : MORE; }
+  function extMore(){
+    var X = EXT.more, W = X.words || {};
+    return MORE.filter(function(m){ return (X.hide || []).indexOf(m[0]) < 0; }).map(function(m){ var w = W[m[0]]; return w ? [m[0], m[1], w[0], w[1]] : m; });
+  }
   var MORE = [
     ["timmy", "podcast", "Timmy Time", "The audio review, with likes and comments"],
     /* a hub's video (core.json's video: the Review of Systems cram session, 2026-12-02), played by widget/video.js */
@@ -1557,12 +1582,14 @@
     var back = '<a class="btn btn-text back" href="#more">' + icon("chevron", 18, "flip") + "More</a>";
     el.innerHTML = '<div class="hx-page more-page">' + back + "<h1>" + esc(page[2]) + '</h1><div class="more-body"><p class="note loading">Loading…</p></div></div>';
     var body = $(".more-body", el);
+    var own = EXT && EXT.more && (EXT.more.pages || {})[s]; if (own) { own(body, what); return; }
     ({ timmy: moreTimmy, video: moreVideo, hints: moreHints, cram: moreCram, side: moreSide, arcade: moreArcade, place: HX.morePlace, shop: HX.moreShop, stats: moreStats, settings: moreSettings, ideas: moreIdeas })[s](body, what);
   }
   /* More (Sam, 2026-11-06: "can use a spice up"): one tile per part, each on its own field of color with its drawing and
      a line of what's in it; Timmy Time is the big one, its host in headphones. Talk to us stays a list. */
   var MORE_FIELD = { timmy: "hub", video: "hub", hints: "sun", cram: "mint", side: "lilac", arcade: "peach", place: "mint", shop: "sun", stats: "sun", settings: "plain" };
   function moreMeta(k){
+    var own = EXT && EXT.more && (EXT.more.words || {})[k]; if (own && own[2]) return own[2];
     var pod = CORE.podcast, X = C.arcade || {}, x = HX.rankXp();
     return ({
       timmy: pod ? Math.round((pod.duration || 0) / 60) + " min" + (pod.chapters ? " · " + pl(pod.chapters.length, "chapter") : "") : "",
@@ -1585,7 +1612,7 @@
       return '<li class="mt f-' + f + (big ? " is-big" : "") + '"><a href="#more/' + m[0] + '"><span class="mt-art" aria-hidden="true">' + art + '</span><span class="mt-text"><b>' + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small>" +
         '<span class="mt-meta num">' + esc(moreMeta(m[0])) + "</span></span>" + icon("chevron", 20) + "</a></li>";
     };
-    el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">Everything past the notes and the questions: the review, the games, your stats and your settings.</p>' +
+    el.innerHTML = '<div class="hx-page more"><h1>More</h1><p class="more-lede">' + esc((EXT && EXT.more || {}).lede || "Everything past the notes and the questions: the review, the games, your stats and your settings.") + '</p>' +
       '<nav aria-label="Study and play"><ul class="more-tiles">' + moreList().filter(function(m){ return (m[0] !== "timmy" || pod) && (m[0] !== "video" || (CORE.video && (CORE.video.parts || []).length)) && (m[0] !== "side" || !CORE.noSide) && (m[0] !== "shop" || HX.hasShop()) && (m[0] !== "arcade" || ((C.arcade || {}).games || []).length); }).map(tile).join("") + "</ul></nav>" +
       '<section class="panel menu talk" aria-labelledby="mwH"><h2 id="mwH">Talk to us</h2><ul class="rows">' +
         MORE_ROWS.map(function(m){ return '<li><a href="#more/' + m[0] + '">' + icon(m[1], 22) + "<span><b>" + esc(m[2]) + "</b><small>" + esc(m[3]) + "</small></span>" + icon("chevron", 18) + "</a></li>"; }).join("") +
@@ -2171,6 +2198,7 @@
   }
   function tourSteps(o){
     var press = function(hash){ return function(){ if (location.hash !== "#" + hash) location.hash = hash; }; };
+    if (EXT && EXT.tour) return EXT.tour(o, press);
     return [
       { title: "Welcome to " + (C.name || "this hub"), body: "<p>A quick look at where everything is, on the real buttons. It switches pages for you and takes about a minute.</p>" },
       { el: "#modeSwitch", title: "Four pages", body: "<ul><li><b>Home</b>: the countdown, where to go next and your progress.</li><li><b>Notes</b>: every lecture, to read or listen to, with its charts and three questions to check yourself.</li><li><b>Questions</b>: the whole bank, plus the daily drill, yesterday's misses, weak spots and the mock.</li><li><b>More</b>: Timmy Time, hints, the cram sheet, the arcade, stats and settings.</li></ul>" },
@@ -2306,6 +2334,7 @@
     needFigures: needFigures, needsFig: needsFig, caseBy: caseBy, hasCases: hasCases, liveNow: liveNow, paintLive: paintLive, parse: parse, route: route,
     go: go, section: section, lecStat: lecStat, lecProgress: lecProgress, srsMisses: srsMisses,
     offlineHTML: offlineHTML, tip: tip, whenWidget: whenWidget, lecBadge: lecBadge, lecListHTML: lecListHTML, wireLecPick: wireLecPick, wireLecLinks: wireLecLinks,
+    needArcade: needArcade, drawNotes: drawNotes, setRead: setRead, countHTML: countHTML, cardsDue: cardsDue, progressText: progressText, setView: function(v, s){ view = v; sub = s; }, ext: function(){ return EXT; },
     followBtn: followBtn, wireFollow: wireFollow, recURL: recURL, foldBtn: foldBtn, foldParts: foldParts, courses: courses, hintsName: hintsName, likelyName: likelyName, hyOff: hyOff
   };
   [["CORE", function(){ return CORE; }], ["QS", function(){ return QS; }], ["LECS", function(){ return LECS; }], ["GROUPS", function(){ return GROUPS; }],
@@ -2319,6 +2348,7 @@
     if (!PARTS[k]) throw new Error("widget/hub-" + k + ".js is not loaded: the page loads it before widget/hub.js");
     PARTS[k](HX);
   });
+  if (window.SH_HUB_EXT) { EXT = window.SH_HUB_EXT(HX) || null; if (EXT && EXT.tabs) VIEWS = EXT.tabs; }
   window.shHub = { go: go, state: function(){ return STATE; }, card: function(id){ var q = QBY[id]; return q ? HX.card(q, {}) : null; }, worded: worded };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

@@ -556,6 +556,7 @@
         (preset === "mock" ? "" : '<div class="eve-slot" data-eveslot="side" hidden></div>') + "</aside></div></div>";
     if (preset !== "mock" && window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
     if (!hidePanel) wirePanel(el, preset);
+    var XT = HX.ext && HX.ext(); if (XT && XT.bank) XT.bank(el, preset);   // a hub with pages of its own (widget/hub.js, EXT)
     if (cuspGame) {
       var cgHost = $("[data-cusp-game]", el);
       needFigures().then(function(fig){

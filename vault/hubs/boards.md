@@ -74,6 +74,30 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 Only the Boards shelf gets the 15 extra trophies. At launch, wait for the site art on main before applying v112.
 The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step.
 
+## Its pages are its own (the redesign, 2026-12-31)
+
+Sam: "the whole boards hub can kind of have a full redesign"; Crown Harbor shouldn't be "so hidden away, it's a big part of it"; and
+with so much content, show it "in a way that is more digestible, and so you can see your progress". The engine still does the work
+(answers, XP, the bank, the mock, Listen, highlights, search); the hub draws its own pages over it through one hook,
+`window.SH_HUB_EXT` (documented where `EXT` is declared in `widget/hub.js`; a hub without it is drawn as before).
+
+- **Written by hand, not built:** `hubs/boards/pages.js` (every page below), `town.js` (the pixel town), `boards.css` (their look)
+  and `index.html` (the settings). `content/` is still built from `src/boards/`; never edit it.
+- **The one idea: windows.** A unit is a house and a section of its notes a window: dark, a candle once started (read or tried), lit
+  at 80% of the section's questions right on the latest try (`secStat` in `pages.js`). 19 houses, 197 windows. Finishing an INBDE
+  mock, every section, lights the lighthouse. Home, Notes, a unit, a section and the harbor all draw the same three states.
+- **The build says which section a question is in:** `core.json`'s `secs` (each unit's sections: id, title, words) and `secOf` (one
+  character a question, in the index's order), from `sectionsOf()` in `tools/build-boards.js`. A new section needs nothing more. A
+  new unit needs its short name in `NAME` (`pages.js`) and a look at its house in `town.js`.
+- **Tabs:** Home, Notes, Questions, Crown Harbor, More. The bar says "Harbor" below 1380 px, and on a phone Settings is in More.
+- **Notes:** `#notes` is every unit, `#notes/<unit>` its sections, `#notes/<unit>/<section>` one section. Read marks are kept by
+  section (`STATE.secs`). Search and "Find this in the notes" open the section a passage is in (`reveal`).
+- **Questions** starts with the six sets; the filter panel is folded behind "Choose units and filters", with the tags always shown.
+- **More** has no arcade, hints or side by side: the high-yield lists are at `#more/cram`, and the old addresses lead there.
+- **Art:** the lighthouse emblem, masthead, medals and amber tint are in `tools/figures/site/` like every hub's. The town and
+  everything about the game are pixel art. The harbor page's pictures are the game's own (`game/trip-<region>.webp`, `places.webp`),
+  so they change with it.
+
 ## Before you work on it
 
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
@@ -176,8 +200,8 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   drawn by `widget/mock-exam.js`, with
   Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
   and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
-- **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Crown Harbor, or
-  `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
+- **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. It has its own tab, `#harbor`, a card on Home, and
+  `#harbor/play` opens it (since 2026-12-31; the old `#more/arcade/deep-pocket` still leads there). Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`. Its loading screens are `load.js` (opening the game) and `trip.js` (the ride to and from each region; #806, and with `onward.js` in it, the walk between two stops), each a script of its own:
 

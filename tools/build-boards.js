@@ -243,7 +243,9 @@ function build(opt) {
     if (!taught.has(u.id) || !notesByUnit[u.id]) continue;
     // Core is the engine's Plain English level and Deep dive its As taught (the hub labels them: T-08); Core alone is both
     // the old app's "Practice this section" buttons come out: the engine draws its own on a section a question's sec names (T-08)
-    const html = t => t.replace(/[ \t]*<button class="practice" data-practice="[^"]*">[^<]*<\/button>\n?/g, '').trim();
+    // and so does each section's closing line of fact ids ("Sources: EN-18, EN-1..."): nobody but the build can read those,
+    // and the sources themselves are linked from every sentence's data-ref
+    const html = t => t.replace(/[ \t]*<button class="practice" data-practice="[^"]*">[^<]*<\/button>\n?/g, '').replace(/[ \t]*<footer class="sources">[\s\S]*?<\/footer>\n?/g, '').trim();
     if (u.deep) { full[u.id] = html(u.deep); plain[u.id] = html(u.core); } else full[u.id] = html(u.core);
   }
   // the public part of each cited fact (items' refs and the notes' data-ref): facts, each fact id's sources, and sources,
@@ -290,6 +292,12 @@ function build(opt) {
       // the whole exam needs the whole bank: a partial build (one unit) leaves it out
       ...(config.EXAM && lectures.length === config.UNITS.length && lectures.every(l => l.status === 'taught') ? { exam: config.EXAM } : {}) },
     srcLabel: { ref: 'Board fact' },
+    // the notes' sections, for the town on Home and the notes' own pages (hubs/boards/pages.js), which can't wait for the
+    // notes or the questions: secs, each unit's [id, title, Core's words, Deep dive's], and secOf, a character for each of
+    // the unit's questions in the index's order: its section's place in that list in base 36, or "-"
+    ...sectionsOf(lectures, questions, full, plain),
+    // Crown Harbor's map for its page in the hub (hubs/boards/pages.js), which is there before the game is fetched
+    harbor: (({ REGIONS, ACTS, AFTER }) => ({ regions: REGIONS.map(r => [r.id, r.name, r.units.filter(u => full[u])]), acts: ACTS, after: AFTER }))(require('../src/boards/pocket/data/regions.js')),
   };
   const figJS = usedFigs.size ? img.figuresJS(usedFigs, figures, images) : null;
   const D = {
@@ -366,6 +374,26 @@ async function layOut(r) {
   const first = zlib.gzipSync(r.outputs.get(path.join(r.contentDir, 'core.json')), { level: 9 }).length;
   if (first > r.config.CORE_GZIP_LIMIT) r.problems.push(`${rel(r.contentDir)}/core.json: ${first} gzipped bytes, over the ${r.config.CORE_GZIP_LIMIT} byte limit (Home waits for this file)`);
   r.sizes = [...r.outputs].map(([p, t]) => [path.basename(p), Buffer.byteLength(t)]);
+}
+
+// core.json's secs and secOf (above)
+function sectionsOf(lectures, questions, full, plain) {
+  const secs = {}, secOf = {}, read = html => {
+    const m = new Map();
+    for (const [, id, body] of (html || '').matchAll(/<section id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
+      const text = t => t.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/\s+/g, ' ').trim();
+      m.set(id, { title: text((/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(body) || [])[1] || ''), words: text(body).split(' ').length });
+    }
+    return m;
+  };
+  for (const l of lectures) {
+    if (!full[l.id]) continue;
+    const deep = read(full[l.id]), core = plain[l.id] ? read(plain[l.id]) : deep, ids = [...core.keys()];
+    secs[l.id] = ids.map(id => [id, core.get(id).title, core.get(id).words, (deep.get(id) || core.get(id)).words]);
+    if (ids.length > 36) throw new Error(l.id + ': over 36 sections, and secOf has one character for each');
+    secOf[l.id] = questions.filter(q => q.lec === l.id).map(q => { const i = ids.indexOf(q.sec); return i < 0 ? '-' : i.toString(36); }).join('');
+  }
+  return { secs, secOf };
 }
 
 // The published order: units as they are, and in each unit the notes' sections in order (QB-02, 2026-12-29). gzip only looks

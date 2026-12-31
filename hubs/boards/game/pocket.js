@@ -3619,7 +3619,7 @@ function receipt(r){
 if(!r?.ok||r.held||r.repeat)return '';
 const xp=(r.xp||0)+(r.game||0);
 const crowns=(r.xp||0)/(r.mult||1)/ 2 +(r.game||0);
-return xp?'Arcade bonus · +' + xp + ' XP · +' + crowns + ' crowns':'';
+return xp?'Night bonus · +' + xp + ' XP · +' + crowns + ' crowns':'';
 }
 module.exports={start,receipt};
 });

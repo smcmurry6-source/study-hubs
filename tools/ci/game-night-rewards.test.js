@@ -10,13 +10,13 @@ test('A private night carries its session across reloads and finishes without a 
   const saved = await new Promise(resolve => start(night, hub, () => resolve(structuredClone(night)), 1000));
   assert.equal(saved.session, session);
   const finish = start(saved, hub, () => {}, 30000);
-  assert.equal(receipt(await finish()), 'Arcade bonus · +150 XP · +125 crowns');
+  assert.equal(receipt(await finish()), 'Night bonus · +150 XP · +125 crowns');
   assert.deepEqual(calls, [['arcade', 'deep-pocket'], [session, null, null, { kind: 'arcade', game: 'deep-pocket' }]]);
 });
 test('An expired night starts over, a delayed start can finish, only study XP doubles', async () => {
   const night = { session, started: 1 };
   const hub = { startSession: async () => 'new', finishSession: async id => ({ ok: id === 'new', xp: 100, mult: 2 }) };
-  assert.equal(receipt(await start(night, hub, () => {}, 21600001)()), 'Arcade bonus · +100 XP · +25 crowns');
+  assert.equal(receipt(await start(night, hub, () => {}, 21600001)()), 'Night bonus · +100 XP · +25 crowns');
 });
 test('No phantom bonus on retries, later nights or an offline device', async () => {
   for (const r of [null, { ok: false }, { ok: true, repeat: true }, { ok: true, held: true }, { ok: true, xp: 0, game: 0 }]) assert.equal(receipt(r), '');

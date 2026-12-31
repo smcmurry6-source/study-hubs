@@ -30,7 +30,7 @@ async function shoot() {
       localStorage.setItem('sh_pref_celebrate','off');
       localStorage.setItem('sh_pref_pet','off');
     });
-    await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket');
+    await p.goto('http://127.0.0.1/hubs/boards/#harbor/play');
     await p.waitForSelector('#dp-shade[data-region=gumwood]',{state:'attached',timeout:60000});
     await p.evaluate(async()=>{await document.fonts.ready;window.movie=true;});
     await p.waitForFunction(()=>window.step);

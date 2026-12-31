@@ -44,7 +44,7 @@ window.SH_ARCADE = function(engine){
       if (active === a) a.game = window.BoardsPocket(a.root, engine, url);
     }).catch(function(e){
       if (window.console) console.error(e);
-      if (active === a) a.root.innerHTML = '<div style="display:grid;place-content:center;gap:16px;height:100%;padding:20px;color:#fff1d6;text-align:center"><p>Couldn’t open the game. Check your connection and try again.</p><button class="btn" type="button" data-back>Back to the arcade</button></div>';
+      if (active === a) a.root.innerHTML = '<div style="display:grid;place-content:center;gap:16px;height:100%;padding:20px;color:#fff1d6;text-align:center"><p>Couldn’t open the game. Check your connection and try again.</p><button class="btn" type="button" data-back>Back to Crown Harbor</button></div>';
     });
   }
   return { arcade: { startGame: startGame, stopAll: stopAll, current: function(){ return active ? 'deep-pocket/' + (active.game ? active.game.phase : 'load') : null; }, game: function(){ return active && active.game; } } };

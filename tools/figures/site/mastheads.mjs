@@ -512,6 +512,54 @@ function ros(){
   return s;
 }
 
+/* ======================= Boards: the harbor front ======================= */
+/* a house for each unit and a window for each section (hubs/boards/town.js draws the living one): here a row of gabled
+   houses at dusk, a molar among them, the lighthouse on its rock and the tug coming in */
+function boards(){
+  const t = T["boards"];
+  let s = ground(t);
+  s += F("M-4 118 C60 92 120 104 180 112 C250 84 340 92 400 112 C470 96 540 98 604 114 V160 H-4 Z", t.mid, .45);
+  const cloud = (x, y, k) => G(`translate(${x} ${y}) scale(${k})`, F("M0 12 C-2 4 8 0 14 4 C18 -4 32 -4 36 4 C44 0 54 4 52 12 Z", C.paper, .8));
+  s += cloud(40, 26, 1) + cloud(250, 14, .8) + cloud(398, 34, 1.1);
+  const pane = (x, y, lit) => P(rr(x, y, 9, 12, 1.5), lit ? C.yellow : "#5B6B94", 2) + L(`M${x + 4.5} ${y + 1} V${y + 11} M${x + 1} ${y + 6} H${x + 8}`, 1.3);
+  const house = (x, h, wall, shade, roof, roofShade, step, lit) => {
+    const y = 160 - h, w = 48; let o = "";
+    o += box(x + 33, y - 26, 8, 20, 1.5, "#B9524A", "#8C3645", 3, "r", 2.4);
+    o += S(`M${x} ${y} H${x + w} V160 H${x} Z`, wall, `M${x + w - 7} ${y} H${x + w} V160 H${x + w - 7} Z`, shade);
+    o += step
+      ? S(`M${x} ${y} V${y - 8} H${x + 8} V${y - 16} H${x + 16} V${y - 25} H${x + 32} V${y - 16} H${x + 40} V${y - 8} H${x + w} V${y} Z`, wall, `M${x + 40} ${y - 8} H${x + w} V${y} H${x + 40} Z M${x + 32} ${y - 16} H${x + 40} V${y} H${x + 36} Z`, shade) + L(`M${x - 1} ${y - 8} H${x + 9} M${x + 8} ${y - 16} H${x + 17} M${x + 15} ${y - 25} H${x + 33} M${x + 31} ${y - 16} H${x + 40} M${x + 39} ${y - 8} H${x + w + 1}`, 4.4, roof)
+      : S(`M${x - 4} ${y + 1} L${x + w / 2} ${y - 27} L${x + w + 4} ${y + 1} Z`, roof, `M${x + w / 2 + 4} ${y - 24} L${x + w + 3} ${y} H${x + w - 9} Z`, roofShade);
+    let k = 0; for (let yy = y + 7; yy < 160 - 30; yy += 18) for (let i = 0; i < 3; i++) o += pane(x + 5 + i * 13, yy, lit[k++ % lit.length]);
+    o += pane(x + 19.5, y - 14, lit[1]);
+    o += P(rr(x + 6, 141, 11, 19, 2), C.woodShade, 2.2) + P(rr(x + 22, 143, 19, 11, 1.5), "#5B6B94", 2.2) + L(`M${x + 21} 142.5 H${x + 42}`, 4.6, roof);
+    return o;
+  };
+  const Y = 1, N = 0;
+  s += house(14, 66, "#E9D3AC", "#C9A57F", C.blue, "#2B7EAE", false, [Y, Y, Y, Y, N, Y]);
+  s += house(64, 84, "#D9775F", "#B4564E", C.blue, "#2B7EAE", true, [Y, Y, N, Y, Y, Y]);
+  s += house(122, 66, "#A9C491", "#7FA07A", C.orange, "#C56F08", false, [Y, N, Y, Y, Y, N]);
+  s += house(172, 84, "#F0EAF0", "#C9BDD0", C.orange, "#C56F08", true, [N, Y, Y, N, Y, Y]);
+  /* the molar in the row, with a door between its roots and windows of its own */
+  s += molar(.62, 262, 44, 3) + pane(243, 74, Y) + pane(258, 74, Y) + pane(273, 74, Y) + P("M255 160 V140 C255 133 269 133 269 140 V160 Z", C.woodShade, 2.4);
+  s += house(306, 84, "#8FA6CF", "#6B80B0", "#2F9C8F", "#1F6E69", true, [Y, N, N, Y, Y, N]);
+  s += house(356, 66, "#E8B45C", "#C98C3E", "#2F9C8F", "#1F6E69", false, [N, N, Y, N, Y, N]);
+  s += house(406, 84, "#E2A09A", "#BE7480", "#C04C86", "#8C2F62", false, [N, N, N, Y, N, N]);
+  /* the quay and the water */
+  s += S("M-4 160 H604 V170 H-4 Z", "#B79A86", "M-4 166 H604 V170 H-4 Z", "#8A7384") + S("M-4 170 H604 V204 H-4 Z", "#4F8FC0", "M-4 188 H604 V204 H-4 Z", "#3A74A6");
+  s += L("M30 178 H60 M96 184 H132 M160 177 H184 M214 190 H246 M286 180 H318 M352 188 H380 M560 180 H588 M60 194 H84 M420 196 H446", 2.6, C.paper, .55);
+  s += L("M44 175 V184 M84 175 V186 M150 175 V183 M262 175 V187", 5, C.yellow, .5);
+  /* the lighthouse on its rock, its beam out to the left and right */
+  s += F("M520 48 L440 26 L440 74 L520 58 Z M548 48 L604 32 V70 L548 58 Z", C.yellow, .75);
+  s += S("M494 170 L502 154 L514 149 L526 141 L548 143 L558 151 L572 156 L580 170 Z", C.metalShade, "M546 143 L558 151 L572 156 L580 170 L552 170 Z", "#6E7A86");
+  s += S("M522 62 H546 L552 146 H516 Z", C.paper, "M539 62 H546 L552 146 H541 Z", C.paperShade);
+  s += F("M521 76 H547 L548.4 95 H519.6 Z M518.4 113 H549.6 L551 131 H517 Z", C.red) + F("M540 76 H547 L548.4 95 H540.6 Z M541 113 H549.6 L551 131 H541 Z", "#A92F3B");
+  s += L("M521 76 H547 M519.6 95 H548.4 M518.4 113 H549.6 M517 131 H551", 2) + O("M522 62 H546 L552 146 H516 Z");
+  s += P("M524 44 H544 V58 H524 Z", C.yellow, 2.6) + L("M534 45 V57", 2) + P("M516 57 H552 V63 H516 Z", t.mid, 2.6) + P("M520 45 C524 35 530 31 534 29 C538 31 544 35 548 45 Z", C.red, 2.6) + L("M534 22 V28", 3);
+  /* the tug */
+  s += G("translate(440 158)", box(20, -8, 11, 18, 1.5, C.red, "#A92F3B", 4, "r", 2.4) + box(10, 6, 34, 18, 3, C.paper, C.paperShade, 5, "b", 2.6) + [16, 26, 36].map((x) => CIRC(x, 14, 3.4, C.yellow, 2)).join("") + S("M-4 23 H66 L56 41 H6 Z", "#1F8A78", "M1 32 H61 L56 41 H6 Z", "#A92F3B"));
+  return s;
+}
+
 export const MASTHEADS = {
   "occlusion":            { label: "A lab bench: a semi-adjustable articulator holding mounted casts, articulating paper, a facebow on its hook, a bowl of mounting stone and a TMJ sketch pinned to the wall", body: occlusion() },
   "perio":                { label: "A row of teeth in their gums with a probe walked into a pocket and a bleeding point beside it, a perio chart on a clipboard, a mouth mirror and a curette", body: perio() },
@@ -520,5 +568,6 @@ export const MASTHEADS = {
   "heme-endo-exam3":      { label: "A chart of the thyroid on the trachea, an insulin pen and vial, a glucose meter with a drop on its strip, a rack of blood tubes and red cells drifting by", body: hemeEndo() },   // Exam 2's, reused (Sam, 2026-11-15)
   "special-patient-care": { label: "A calm operatory corner: the chair under a soft blanket, a picture schedule on the wall, the light turned low, tinted sunglasses and a foam-grip toothbrush on the tray", body: spc() },
   "review-of-systems":    { label: "A board-review desk: a lightbox with a periapical film of two premolars, wall charts of the heart with an ECG strip and of the lungs, a stack of course books, a molar model, a stethoscope, a pill bottle and an hourglass", body: ros() },
+  "boards":               { label: "A harbor front at dusk: a row of gabled houses with lit windows and a molar among them, a striped lighthouse on its rock with its beam out, and a tugboat coming in", body: boards() },
   "generic":              { label: "A study desk: a lamp, a stack of books in the hubs' colors, a molar model, a mug, an open notebook and an exam calendar with a day circled", body: generic() }
 };
