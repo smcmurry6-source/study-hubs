@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Options C and D say \"the father\", but the stem never calls anyone a father: he is \"her son\" / \"the son\". Option B's \"her son\" and D's \"the father\" are the same man, so the reader has to work out who is meant.",
+        "suggestion": "Name him the same way throughout, e.g. C \"From the grandmother's son to his daughter\" and D \"From the grandmother's son to his son\", or add \"(the father of the two grandchildren)\" to the stem."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "GGD-33 says one affected father with an affected son makes X-linked inheritance \"very unlikely\" and only when the mother's side is clear. The stem supplies that condition (no one who married in, nor their relatives, is affected), but the explanation never says why it matters, so a student may learn the rule without its limit.",
+        "suggestion": "Add one sentence: \"His wife's family is clear, so the boy did not get the gene on an X from his mother.\""
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The secondary tag FK10 (research methods and informatics) does not fit a pedigree and inheritance question.",
+        "suggestion": "Keep FK4 and drop FK10, or use FK1 as the secondary tag."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "\"Most urgent\" lets a student set aside C (fear) without knowing scleroderma, and D is the only option that points to \"her disease\", the main item in the history.",
+        "suggestion": "Reword D to \"Sudden damage to the kidneys\" and consider replacing C with another organic cause, such as \"Narrowing of the aorta\"."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C rests only on the headache, which could be unrelated. The stronger evidence in the box is unused: the reading held after ten minutes, and her last three visits were about 112/70.",
+        "suggestion": "\"Fear can raise blood pressure for a short time, but hers was normal at three earlier visits, stayed high after ten minutes, and comes with a week of headache.\""
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation calls the disease \"early, fast-spreading\", but \"tight skin spreading up both arms\" does not clearly show the diffuse form, which needs skin involvement above the elbows (or on the trunk).",
+        "suggestion": "Write \"tight skin that has spread past both elbows to the upper arms and chest\"."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The primary tag FK5 (host defense and immunity) is a loose fit: the item tests recognition of an organ complication of a systemic disease.",
+        "suggestion": "Consider FK6 (pathology) as primary, with FK1 and FK8 as secondary."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The key is the longest option (\"The brainstem at the base of the skull\", against three options of five or six words).",
+        "suggestion": "Shorten D to \"The brainstem at the skull base\"."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation describes the mechanism but never gives the terms the boards use: foramen magnum and central (versus obstructive) sleep apnea. Both are in GGD-32.",
+        "suggestion": "\"...the opening at the base of the skull (foramen magnum) is small...\" and \"This is central sleep apnea; a blocked airway causes obstructive sleep apnea.\""
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "\"Speak with his physician today\" is sound, but the explanation does not say how the cause is confirmed (GGD-32: a sleep study and an MRI, and one child can have both kinds of apnea) or when to call for emergency help.",
+        "suggestion": "Add: \"He needs an urgent sleep study and MRI. If he turns blue, goes limp or is hard to wake, call 911.\""
+      }
+    ]
+  }
+]
