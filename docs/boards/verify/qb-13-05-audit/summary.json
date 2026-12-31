@@ -1,0 +1,138 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0261",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Calling out Tuesday alone as a business day tips students toward B and C for the written notice. They still have to choose the trigger for Form 106.",
+          "suggestion": "Say that Monday through Friday are all business days that week."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0263",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0259",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0265",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0258",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem identifies loss of chart access as the failure. C is the only exercise in which anyone tries to access a chart. A and B inspect metadata and D routes a request, so a student can pick C by matching the task to the failure without knowing continuity planning.",
+          "suggestion": "Have all four drills involve opening charts. Vary the source and conditions, such as a live system, a local export, an offsite backup with the main office offline, or a copy sent by the main office. Ask which drill tests recovery during a full site closure."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0262",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem singles out D as the covered party and lists the practice’s equipment, trained staff and available time. A through C name parties outside the office. A student can identify the only party shown ready to help without deciding what the ADA requires.",
+          "suggestion": "Keep safe assistance feasible and ask which office policy meets the ADA duty. Compare offering trained staff assistance with reserving equipment while requiring a companion, asking the aide agency to provide a replacement before treatment, or making staff assistance contingent on insurer approval."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0266",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0260",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
