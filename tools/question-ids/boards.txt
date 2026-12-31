@@ -2520,6 +2520,17 @@ b-oper-0252
 b-oper-0253
 b-oper-0254
 b-oper-0255
+b-oper-0256
+b-oper-0257
+b-oper-0258
+b-oper-0259
+b-oper-0260
+b-oper-0261
+b-oper-0262
+b-oper-0263
+b-oper-0264
+b-oper-0265
+b-oper-0266
 b-micro-0189
 b-micro-0190
 b-micro-0191

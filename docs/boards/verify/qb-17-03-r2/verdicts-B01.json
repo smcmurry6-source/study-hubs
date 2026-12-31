@@ -1,0 +1,18 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation lists the later topics as facts that fit her worry, the child's own risk, then other fluoride sources. That is the order C, A, D, so a student matching 'the other three' to the options has to re-sort them.", "suggestion": "List them in option order: the child's own risk, facts that fit her worry, and other sources of fluoride."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The question line is hard to parse: 'What should the daughter try first, twice a day, with fluoride toothpaste?' puts 'first' and 'twice a day' side by side.", "suggestion": "Use 'The patient's teeth need brushing twice a day with fluoride toothpaste. What should the daughter try first?'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "Why D says bone 'would have to be moved back there as well'. Option D names no other tooth that needs bone removed, so 'as well' has nothing to refer to. 'Would have to' also ignores alternatives such as orthodontic extrusion.", "suggestion": "Use 'Tooth 21 has only 2 mm, so trimming gum alone isn't enough there.'"},
+    {"check": "style", "severity": "low", "detail": "The findings lines ('filling 1 mm, bone 5 mm') can't be understood without the stem and could be read as sizes.", "suggestion": "Label the values in the box, e.g. 'Below the gum's edge: filling's edge 1 mm, bone 5 mm'."},
+    {"check": "tags", "severity": "low", "detail": "FK3 (physics and chemistry of technologies and materials) is a loose fit. The reasoning is about the dimensions of the periodontal attachment, not the laser.", "suggestion": "Consider FK1 (structure and function)."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "tags", "severity": "low", "detail": "FK9 (behavioral science, ethics) doesn't match what is tested, which is the chemistry and biology of caries compared with erosion.", "suggestion": "Consider FK2 (physics and chemistry of normal biology and pathobiology)."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []}
+]

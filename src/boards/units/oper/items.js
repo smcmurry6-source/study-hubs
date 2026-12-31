@@ -3319,7 +3319,7 @@ const items = [
     refs: ["AMG-8","RST-5","CKD-1"], cc: "CC30", fk: "FK3", cog: 3, diff: 2, concept: "fda-amalgam-kidney", sec: "oper-amalgam", unnamed: {"RST-5":"The stem asks about FDA's advice. The ADA's ranking only confirms that composite suits this tooth."}
   },
   { // b-oper-0256
-    id: "b-oper-0256", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0256", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A dentist will trim gum with a diode laser while the patient breathes nitrous oxide and oxygen. The assistant asks what gauze to set out for wiping debris off the laser tip and for packing around the site. Which setup is safest?",
     choices: ["Alcohol-wet gauze for the tip, and water-wet gauze at the site","Alcohol-wet gauze for the tip, and dry gauze at the site","Water-wet gauze for the tip, and water-wet gauze at the site","Water-wet gauze for the tip, and dry gauze at the site"],
     answer: 2, fixed: false,
@@ -3329,7 +3329,7 @@ const items = [
     refs: ["LAS-3"], cc: "CC44", fk: "FK3", cog: 2, diff: 2, concept: "laser-fire-gauze", sec: "oper-prep"
   },
   { // b-oper-0257
-    id: "b-oper-0257", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0257", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient with dementia lives with a daughter and has three new root cavities. The patient has a strong grip, and can button a shirt alone once the daughter does the first button. Handed a toothbrush, the patient looks at it and puts it down. What should the daughter try first, twice a day, with fluoride toothpaste?",
     choices: ["Leave the brush and the toothpaste out by the sink","Do all of the brushing for the patient, start to finish","Put a hand over the patient's and start the brushing","Fit the brush with a thicker handle that is easy to hold"],
     answer: 2, fixed: false,
@@ -3339,7 +3339,7 @@ const items = [
     refs: ["CAR-18"], cc: "CC52", fk: "FK9", cog: 3, diff: 2, concept: "caregiver-level-of-help", sec: "oper-prevention"
   },
   { // b-oper-0258
-    id: "b-oper-0258", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0258", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient with Sjogren disease and no cavities has used a prescription fluoride gel every night for 6 months. Since pilocarpine was started last month, her mouth feels less dry. She asks whether she can stop the gel. Which answer fits the Sjogren's Foundation's 2016 guideline?",
     choices: ["Stop it; the guideline found proof that more saliva prevents decay","Stop it; the guideline saves it for patients who have already had decay","Keep it for now; the guideline ends it after a year without decay","Keep it; the guideline found no proof that more saliva prevents decay"],
     answer: 3, fixed: false,
@@ -3349,7 +3349,7 @@ const items = [
     refs: ["NRT-19"], cc: "CC52", fk: "FK5", cog: 3, diff: 2, concept: "sjogren-fluoride-with-pilocarpine", sec: "oper-prevention"
   },
   { // b-oper-0259
-    id: "b-oper-0259", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0259", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient eats lunch at work and can't brush until the evening. The patient wants to chew gum after lunch to help prevent decay, and has one brand made with sorbitol and one made with dextrose. Which plan has the best evidence behind it?",
     choices: ["The sorbitol gum, chewed for 20 minutes","The sorbitol gum, chewed for 2 minutes","The dextrose gum, chewed for 20 minutes","The dextrose gum, chewed for 2 minutes"],
     answer: 0, fixed: false,
@@ -3359,7 +3359,7 @@ const items = [
     refs: ["CAR-19","CAR-6"], cc: "CC52", fk: "FK7", cog: 2, diff: 1, concept: "sugar-free-gum-after-meals", sec: "oper-prevention"
   },
   { // b-oper-0260
-    id: "b-oper-0260", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0260", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A dentist will use a laser to remove a wart-like growth from a patient's lip. Everyone in the room already wears laser eyewear and a surgical mask. Which one added step would best protect the team from what the laser puts into the air?",
     choices: ["A fitted N95 respirator for each person in the room","A filtered suction nozzle held next to the growth","A full-length face shield over each surgical mask","A room air cleaner with a high-efficiency filter"],
     answer: 1, fixed: false,
@@ -3369,7 +3369,7 @@ const items = [
     refs: ["LAS-4"], cc: "CC51", fk: "FK3", cog: 2, diff: 2, concept: "laser-smoke-source-control", sec: "oper-prep"
   },
   { // b-oper-0261
-    id: "b-oper-0261", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0261", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Tooth 8 had a root canal after a blow. Six years ago it was whitened from the inside with heat and strong hydrogen peroxide. Today it has a good color, no symptoms and normal probing, and a periapical radiograph is clear. Which follow-up is most appropriate for this tooth?",
     choices: ["Repeat the periapical radiograph at regular intervals","Repeat the cold and percussion tests at each recall","Repeat the radiograph if pain or a pink spot appears","Repeat the probing, with a radiograph if it deepens"],
     answer: 0, fixed: false,
@@ -3379,7 +3379,7 @@ const items = [
     refs: ["EST-13","EST-8"], cc: "CC38", fk: "FK3", cog: 2, diff: 2, concept: "internal-bleach-follow-up", sec: "oper-esthetics"
   },
   { // b-oper-0262
-    id: "b-oper-0262", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0262", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     pbox: {"patient":"Male, 3 years old","cc":"Mother, by phone: \"He got into the family toothpaste and ate it.\" (15 minutes ago)","hx":["No medical conditions or medications","No known drug or food allergies","Had his first fluoride varnish 2 months ago"],"findings":["Weight 15 kg; playing, no vomiting","The tube: 1,100 ppm fluoride; about 40 g is missing"]},
     stem: "The mother will also call the Poison Control Center, as the label says. If all of the missing paste was swallowed, which plan fits the fluoride dose?",
     choices: ["Skip the milk, and take him to the hospital","Skip the milk, and watch him at home","Give him milk, and watch him at home","Give him milk, and take him to the hospital"],
@@ -3390,18 +3390,18 @@ const items = [
     refs: ["NRT-15","NRT-20"], cc: "CC16", fk: "FK8", cog: 3, diff: 2, concept: "fluoride-dose-home-care", sec: "oper-prevention"
   },
   { // b-oper-0263
-    id: "b-oper-0263", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0263", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     pbox: {"patient":"Female, 44 years old","cc":"\"I have holes near my gums.\"","hx":["No medical conditions"],"findings":["Tooth 5: filling 1 mm, bone 5 mm","Tooth 12: filling 3 mm, bone 6 mm","Tooth 21: filling 2 mm, bone 4 mm","Tooth 28: filling 3 mm, bone 4 mm"]},
     stem: "Four teeth with plenty of firm gum have decay that runs under it. The box shows how far below the gum's edge each filling would end and the bone starts. For which teeth can the dentist trim the gum with a laser, leave the bone alone and place a filling the gum will tolerate?",
     choices: ["Tooth 5 only","Teeth 5 and 12 only","Teeth 5, 12 and 21 only","All four teeth"],
     answer: 1, fixed: false,
     ex: "What counts is the distance from the filling's edge to the bone: 4 mm at tooth 5, 3 mm at tooth 12, 2 mm at tooth 21 and 1 mm at tooth 28. About 3 mm leaves room for the supracrestal tissue attachment (biologic width) and a shallow sulcus, and trimming gum doesn't change it. Tooth 21 is the tempting one. Its 2 mm is enough for the attachment but leaves nothing for the sulcus.",
-    why: ["Tooth 5 has 4 mm, but tooth 12 has 3 mm, and that is enough too.","Correct. These two have about 3 mm or more between the filling and the bone.","Tooth 21 has only 2 mm, so bone would have to be moved back there as well.","Teeth 21 and 28 have 2 mm and 1 mm, so trimming gum alone would leave each filling too close to the bone."],
+    why: ["Tooth 5 has 4 mm, but tooth 12 has 3 mm, and that is enough too.","Correct. These two have about 3 mm or more between the filling and the bone.","Tooth 21 has only 2 mm, so trimming gum alone isn't enough there.","Teeth 21 and 28 have 2 mm and 1 mm, so trimming gum alone would leave each filling too close to the bone."],
     cue: "Subtract first: about 3 mm from filling to bone, or trimming gum isn't enough.",
     refs: ["TPR-14","PS-11","LAS-2"], cc: "CC36", fk: "FK3", cog: 3, diff: 3, concept: "laser-gum-trim-or-crown-lengthening", sec: "oper-prep"
   },
   { // b-oper-0264
-    id: "b-oper-0264", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0264", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A school hands out a sports drink at team practices, and the players sip it for two hours. It plans to switch to the sugar-free version of the same drink. What should a dentist tell the school to expect for the players' teeth?",
     choices: ["Less decay and less acid wear","About the same decay and the same acid wear","Less acid wear, but about the same decay","Less decay, but about the same acid wear"],
     answer: 3, fixed: false,
@@ -3411,7 +3411,7 @@ const items = [
     refs: ["CAR-20","CAR-14","CAR-7"], cc: "CC53", fk: "FK9", cog: 3, diff: 2, concept: "sugar-free-sports-drink-policy", sec: "oper-caries", unnamed: {"CAR-7":"The key rests only on sugar feeding decay, which every source in the record agrees on. No threshold or form is used."}
   },
   { // b-oper-0265
-    id: "b-oper-0265", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0265", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A 15-year-old is unhappy with thin, even white lines across all of the front teeth. They have been there since the teeth came in. The enamel is smooth, with no pits or decay. A parent asks about veneers. Which treatment should be tried first?",
     choices: ["Porcelain veneers","Fluoride varnish every 3 months","Resin infiltration","Composite fillings"],
     answer: 2, fixed: false,
@@ -3421,7 +3421,7 @@ const items = [
     refs: ["EST-14","EST-9","FLU-9"], cc: "CC38", fk: "FK4", cog: 2, diff: 2, concept: "mild-fluorosis-first-treatment", sec: "oper-esthetics"
   },
   { // b-oper-0266
-    id: "b-oper-0266", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0266", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A 7-year-old has two white spots of early decay. When the hygienist offers fluoride varnish, the mother says, \"No thanks, we don't do fluoride.\" Which question should the dentist ask first?",
     choices: ["“What are some of the reasons you decided to skip it?”","“What have you heard about how safe fluoride varnish is?”","“What do you know about how these spots become cavities?”","“How would you feel about a fluoride toothpaste at home?”"],
     answer: 0, fixed: false,
