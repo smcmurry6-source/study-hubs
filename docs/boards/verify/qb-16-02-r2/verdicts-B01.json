@@ -1,0 +1,107 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A says too much color 'would show under the lamp too', but cited LAB-7 says dental unit lights are high in red-yellow, the light under which a yellow excess is easiest to miss. In daylight the crown does look too high in chroma, so a careful student can half-defend A.",
+    "suggestion": "Say in why A that lowering the chroma would fix the daylight view and break the match under the lamp, so chroma alone can't be the fault; or call the lamp 'color-corrected' in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Longer for people who had never worn one' is in the claim of CDN-32 but in none of the printed quotes (they carry the mean time, the 89 of 108 and nonregular wear). The key itself is supported.",
+    "suggestion": "Add the part of the abstract's sentence that names no previous lower denture to the record's quotes."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The statement that rules out B, that the face can keep growing after height levels off, is not in a quote. The quotes say only that facial growth continues after puberty and that cephalometric radiographs assess when it stops. The key is supported.",
+    "suggestion": "Add a source quote comparing height with facial growth, or word why B as 'The face keeps growing after puberty, so a steady height doesn't prove that the jaws have stopped'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C rests on beta-tricalcium phosphate being synthetic, which PDX-20 marks as general knowledge with no quote. It is correct, and the key itself is supported by the quotes.",
+    "suggestion": "Add a quote that beta-tricalcium phosphate is a synthetic ceramic."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The step that a closed bite widens the rest space is not in the records printed here; the quotes give the 2 to 4 mm norm and eruption that compensates for wear. The glossary's overclosure quote in CDN-13 states it directly.",
+    "suggestion": "Cite CDN-13 as well."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation relies on an 'exposed root', but the stem doesn't say whether the roots are bare or under metal copings.",
+    "suggestion": "Add 'cut down to the gum, with no metal caps' to the stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'How much it helps under a denture isn't well measured' understates CDN-33, where fluoride gel alone did no better than placebo in an 18-month trial on these roots.",
+    "suggestion": "Say 'Trials on these roots are few and mixed'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "That an implant can't be moved with braces, which rejects C and D, is marked general knowledge in IMP-30; the quotes say only that implants don't move with the growing jaw. It is correct.",
+    "suggestion": "Add a quote that osseointegrated implants don't move under orthodontic force."
+   }
+  ]
+ }
+]
