@@ -1,0 +1,138 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation's last sentence (an older patient with a deep tooth may be better off leaving it) goes beyond the quoted AAOMS text, which only says surgery gets harder with age.",
+    "suggestion": "Keep it as a general caution, or add a record that covers retaining a deep impaction under a denture in an older patient."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem says the front teeth sit 1 cm behind where they belong, and D is the only option that moves them forward, so D can be picked by matching directions without knowing that the tongue is attached there.",
+    "suggestion": "Optional: describe the finding as a loose front segment and let the student infer the backward displacement."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't say why the usual trauma maneuver, a jaw thrust, isn't on the list, or that turning the patient with the neck in line lets blood drain (both are in MFX-20).",
+    "suggestion": "Add a short clause: a jaw thrust is the usual move with a possible neck injury, but pushing on the angles may not bring a broken-off front piece forward."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C is a weak distractor: a tooth with one root has no roots to cut apart, so the stem's wording rules it out with no clinical judgment.",
+    "suggestion": "Optional: ask which is the best candidate for a planned surgical extraction with sectioning, or replace C with a two-rooted tooth that has short, parallel roots."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says keeping tooth 32 matters 'because tooth 30 is gone' but never says how tooth 32 helps, and the stem doesn't say whether tooth 31 is present. Since two flare-ups are NICE's usual reason for removal (option B), the reason to keep the tooth has to be clear.",
+    "suggestion": "State that tooth 31 is present, and add a clause such as 'with one molar already lost on that side, another working molar is worth keeping'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't use the terms pericoronitis or operculectomy, which students will meet on the exam, and doesn't warn that the gum can grow back.",
+    "suggestion": "Name both terms once in the explanation and add that the flap can regrow."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "All four patients have a swelling that spread into the cheek over two days. ODI-11 lists spreading cellulitis as a reason for urgent hospital referral in anyone, so saying the other three can start in the dental office is a little stronger than the source. 'Most needs' still leaves B as the single best answer.",
+    "suggestion": "Call the swelling soft and limited to the lower cheek, or note in the explanation that a fast-spreading swelling sends any of them to the hospital."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The CD4 counts (700 and 200) have no units, and AIDS is defined by a count under 200 or an opportunistic infection.",
+    "suggestion": "Write '700 cells/mm3' and 'under 200'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Dead jawbone' is never tied to the term the exam uses, medication-related osteonecrosis of the jaw (MRONJ).",
+    "suggestion": "Give the term and abbreviation once, in the stem or the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation leaves out two points in the cited record: many late cases were at implants placed before the bisphosphonate was started, and consent should also cover early and late implant failure.",
+    "suggestion": "Add a clause on implant failure to the consent sentence, and say the late cases were often at implants placed before the drug."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Teeth show on a radiograph and acrylic doesn't' is stated as absolute. Some acrylics have a radiopaque filler, which is why the dentist who made the denture is the one to ask.",
+    "suggestion": "Say 'ordinary denture acrylic doesn't' in the explanation or the cue."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem repeats 'the patient' three times, and '20 minutes, twice, but ... so ...' reads awkwardly.",
+    "suggestion": "For example: 'The patient takes no medicines and has bitten on moist gauze for 20 minutes twice, but the socket still bleeds.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't say that epinephrine can be a useful add-on while the socket is packed, so C may read as if the injection itself were wrong.",
+    "suggestion": "Add that it can help the dentist see and pack, but isn't enough alone."
+   }
+  ]
+ }
+]

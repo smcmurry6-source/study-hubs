@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Oral surgery (QB-18-01)
+
+Eleven new oral surgery questions, 2,477 in all: gum over a wisdom tooth that has room, a molar with spread roots that won't move, a socket that bleeds from the bone, a healthy wisdom tooth under a planned denture, an implant on alendronate, a jaw broken on both sides that blocks the airway, a transplant patient's swelling with no fever, which piece of broken root may stay, a lost acrylic denture that a chest radiograph can't show, an extraction order that names two teeth, and a biopsy report that never came.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found four that could be guessed. All of them passed the last read after their rewrites. Oral surgery is at 66 of 65 standalones. 4 helpers. Next in this chain is QB-18-02, perio. [Report](bank/reports/QB-18.md#qb-18-01).
+
 ### 2026-12-31 · Operative and prevention, fourth and last batch (QB-17-04)
 
 Eight new operative questions, 2,466 in all: whose reason for replacing sound amalgams is unethical, palatal wear in a teen who came with her mother, when to remove a hopeless lower first molar, a crumbling new molar in a 6-year-old, crowns in a teen with amelogenesis imperfecta, severe wear that doesn't bother the patient, what a chlorhexidine rinse does for decay, and gum-line notches beside wear facets.

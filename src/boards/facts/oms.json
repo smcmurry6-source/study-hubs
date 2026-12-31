@@ -4831,6 +4831,303 @@
    ],
    "topic": "mandible-fracture",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "EXO-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A broken root tip is normally taken out, because it can hold infection. Leaving it is reasonable when it is small (under about 2 to 3 mm), deep, not infected, has no dark area around it, and lies close to a structure such as a nerve canal or the sinus that getting it out could injure. The patient is told, it is charted, and it is followed up.",
+   "conditions": "Textbook criteria (2021), not a trial. The chapter gives 3 to 4 mm as the size of a broken apical third that should ideally come out, so keep a keyed tip at 2 mm. Referring to a surgeon can also be right: do not key against it.",
+   "cites": [
+    {
+     "src": "omfs-clin-13",
+     "loc": "13.11, Extraction of Root Fragments and Tips",
+     "quote": "it should be removed as it may act as a septic focus"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "13.11",
+     "quote": "if the risk during retrieval of root fragment is comparatively more than the benefit of its removal, it is advisable to leave the root in situ"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "13.11",
+     "quote": "If the surgeon decides to retain the root, it should be documented and informed to the patient."
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Box 13.6",
+     "quote": "If there is no presence of periapical infection"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Box 13.6",
+     "quote": "If it is in close proximity to vital structures which may be injured during retrieval"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Indications of exodontia",
+     "quote": "considerably small asymptomatic root fragments may be left alone but the patient needs to be kept under regular follow-up"
+    }
+   ],
+   "see": [
+    "TMX-12",
+    "OAC-6"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "exodontia",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EXO-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Heavy force on a tooth with roots that spread apart can break the roots. Roots that spread, dense bone and nearby vital structures are reasons to plan a surgical extraction from the start. An upper molar with a sound crown can have its buccal roots cut from the rest at the furcation, so that each part comes out along its own path. Rotation is only for single, cone-shaped roots.",
+   "conditions": "Textbook (2021). It says that opening and cutting an upper molar sometimes does less harm than forceps, so ask which tooth suits it best, not whether every upper molar needs it.",
+   "cites": [
+    {
+     "src": "omfs-clin-13",
+     "loc": "13.4",
+     "quote": "In cases where the roots are divergent, the application of heavy forces will lead to root fracture."
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Maxillary molar with an intact crown",
+     "quote": "as the extraction of maxillary molar requires excessive force during forceps’ extraction"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Maxillary molar with an intact crown",
+     "quote": "the mesiobuccal and distobuccal roots are sectioned horizontally at the level of trifurcation"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Box 13.2 Indications of transalveolar exodontia",
+     "quote": "Multiple divergent roots"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Box 13.2 Indications of transalveolar exodontia",
+     "quote": "Presence of dense bone"
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "13.9, forceps motions",
+     "quote": "This force must only be applied to the teeth with single and conical roots."
+    }
+   ],
+   "see": [
+    "EXO-3",
+    "EXO-5"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "exodontia",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EXO-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Before an extraction the referral, chart, consent, images and mouth are checked against each other, so that all name the same tooth. The site is confirmed before the local anesthetic is given, and the procedure waits until any mismatch is settled. Tooth numbers are backed by the tooth named in words. In one study, half of the wrong teeth taken out were extractions before orthodontics.",
+   "conditions": "UK toolkit and a Welsh audit. The toolkit is about stopping for a mismatch; that the referring dentist is the one to ask is the plain way to settle an unclear order.",
+   "cites": [
+    {
+     "src": "rcs-locssip-extraction",
+     "loc": "Consent and documentation checks",
+     "quote": "Check for consistent documentation (referral, consultation, consent and treatment plans)."
+    },
+    {
+     "src": "rcs-locssip-extraction",
+     "loc": "Time out",
+     "quote": "should not be performed until any omissions, discrepancies or uncertainties identified in the ‘sign in’ have been fully resolved"
+    },
+    {
+     "src": "anat-wrong-tooth-2021",
+     "loc": "Intervention",
+     "quote": "The \"sign-in\" phase, completed before delivery of local anaesthetic."
+    },
+    {
+     "src": "anat-wrong-tooth-2021",
+     "loc": "Introduction",
+     "quote": "50% of WSTEs were prior to orthodontics"
+    }
+   ],
+   "see": [
+    "MRP-13"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "wrong-tooth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TMX-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cutting away the gum over a lower third molar (operculectomy) can be considered when the tooth is partly through, has enough room to come into the bite, and is held back only by thick gum. If the tooth still does not come in, removal is considered.",
+   "conditions": "Textbook (2021). NICE treats a second episode as a reason to remove the tooth, so give a reason to keep it (a missing molar, the patient’s wish) and room to erupt.",
+   "cites": [
+    {
+     "src": "omfs-clin-14",
+     "loc": "Operculectomy",
+     "quote": "has sufficient space to come into occlusion, but is prevented from doing so by thick overlying mucoperiosteum"
+    },
+    {
+     "src": "omfs-clin-14",
+     "loc": "Operculectomy",
+     "quote": "If the tooth still fails to erupt fully, it has to be considered for removal."
+    },
+    {
+     "src": "pmc-pericoronitis-2021",
+     "loc": "B. Pericoronal tissue surgery",
+     "quote": "An alternative to tooth extraction is pericoronal tissue surgery."
+    }
+   ],
+   "see": [
+    "TMX-13",
+    "TMX-4"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "pericoronitis",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ODI-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "People who have had an organ transplant take drugs that can hide an infection: signs can be muted, and up to 40% of infections after a transplant may come without a fever. A normal temperature does not rule out a serious infection.",
+   "conditions": "The 40% is from a review of pneumonia after transplant and covers infections in general. Use it with ODI-11 (any clinical concern in an immunocompromised patient goes to hospital).",
+   "cites": [
+    {
+     "src": "sot-infections-pcp-2013",
+     "loc": "Key points and summary",
+     "quote": "SOT recipients can present with atypical and muted manifestations of infections"
+    },
+    {
+     "src": "transplant-pneumonia-2024",
+     "loc": "Clinical presentation",
+     "quote": "the absence of fever does not rule out infection, as up to 40% of infections in post-transplant patients may not present with fever"
+    }
+   ],
+   "see": [
+    "ODI-11",
+    "TX-3"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "spread",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BX-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A missing report is not a normal report. In 23 US primary care practices, 7.1% of abnormal results had no record that the patient was told, and the practices with simple steps for handling results missed fewer. An office needs a way to notice a result that has not come back, and calls the lab when one is late.",
+   "conditions": "The figures come from medical offices, not dental ones. The call to the lab is how a late report is chased; no source gives a number of days.",
+   "cites": [
+    {
+     "src": "casalino-results-2009",
+     "loc": "Results",
+     "quote": "The rate of apparent failures to inform or to document informing the patient was 7.1%"
+    },
+    {
+     "src": "casalino-results-2009",
+     "loc": "Conclusions",
+     "quote": "use of simple processes for managing results is associated with lower failure rates"
+    },
+    {
+     "src": "results-monitoring-2023",
+     "loc": "Introduction",
+     "quote": "most clinical settings operate according to ‘no news is good news’"
+    }
+   ],
+   "see": [
+    "OBR-9"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "biopsy-followup",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "MFX-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When the front of the lower jaw is broken on both sides, the loose front piece and the tongue can slide back and block the throat of someone lying on their back. Pulling the lower jaw forward opens the airway, and turning the patient on the side lets blood drain. Do not tilt the head back while the neck may be injured, and fit a neck collar with care, because it can push the jaw back.",
+   "conditions": "Reviews (2015, 2016, 2021). The 2021 review describes pulling the jaw forward for midface fractures; the 2015 one describes the jaw piece sliding back. The jaw thrust is standard care too, so do not key it as wrong.",
+   "cites": [
+    {
+     "src": "maxfac-airway-2015",
+     "loc": "2. Maxillofacial Trauma and Airway Injuries",
+     "quote": "may cause the fractured symphysis and the tongue to slide posteriorly and block the oropharynx in the supine patient"
+    },
+    {
+     "src": "maxfac-airway-2021",
+     "loc": "Airway management",
+     "quote": "by placing the patient in the lateral position and pulling the mandible forward"
+    },
+    {
+     "src": "maxfac-damage-control-2015",
+     "loc": "Airway",
+     "quote": "should be avoided in any patient with a potentially unstable cervical spine injury"
+    },
+    {
+     "src": "maxfac-emergency-2016",
+     "loc": "Airway",
+     "quote": "The spinal collars should be applied with extreme caution to prevent any inadvertent posterior displacement of mandible"
+    }
+   ],
+   "see": [
+    "MFX-1",
+    "MFX-2"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "trauma-airway",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "MFX-21",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A tooth or denture that is lost in an injury and cannot be found may have been inhaled or swallowed, so the chest is imaged. Teeth show on a radiograph, but acrylic does not, so a clear image does not rule out an acrylic denture. CT and bronchoscopy are preferred for objects that do not show.",
+   "conditions": "Textbook (2021) and a radiology review (2021). The review’s sentence is about denture plates in the throat.",
+   "cites": [
+    {
+     "src": "omfs-clin-13",
+     "loc": "Loss of tooth",
+     "quote": "If the object is not found in the oral cavity, the patient must be subjected to Chest radiography and Ultrasonography Abdomen."
+    },
+    {
+     "src": "omfs-clin-13",
+     "loc": "Loss of tooth",
+     "quote": "For radiolucent objects, bronchoscopy and Computed Tomography of Chest and Abdomen are preferred."
+    },
+    {
+     "src": "aerodigestive-foreign-bodies-2021",
+     "loc": "Dentures",
+     "quote": "the dental plates are radiolucent (unlike natural teeth, which can be visualised on plain radiographs)"
+    }
+   ],
+   "see": [
+    "EN-179",
+    "MFX-2"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "trauma-airway",
+   "recorded": "2026-12-31"
   }
  ]
 }

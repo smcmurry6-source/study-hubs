@@ -294,10 +294,11 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-17-03](reports/QB-17.md#qb-17-03). Eleven added. Now 118/125 standalones.
   - [x] 2026-12-31 · [QB-17-04](reports/QB-17.md#qb-17-04). Eight added. Now 126/125 standalones.
 
-  *Done December 31, 2026 (QB-17-01 to QB-17-04).* [Forty-two added](reports/QB-17.md), none with an image. Next is [QB-18-01](reports/QB-18.md#for-the-next-session-qb-18-01).
+  *Done December 31, 2026 (QB-17-01 to QB-17-04).* [Forty-two added](reports/QB-17.md), none with an image. Next was [QB-18-01](reports/QB-18.md#qb-18-01).
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
-  - [ ] QB-18-01, oral surgery, 10 to go, [from here](reports/QB-18.md#for-the-next-session-qb-18-01).
+  - [x] 2026-12-31 · [QB-18-01](reports/QB-18.md#qb-18-01), oral surgery. Eleven added. Now 66/65 standalones.
+  - [ ] QB-18-02, perio, 3 to go, [from here](reports/QB-18.md#for-the-next-session-qb-18-02). Then pediatrics (2) and ortho (2).
 
 ## Part 5 · Test, hand off, keep it current
 
