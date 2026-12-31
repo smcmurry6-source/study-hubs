@@ -6510,6 +6510,156 @@
     "prof"
    ],
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "EHR-4",
+   "status": "verified",
+   "risk": "low",
+   "topic": "downtime",
+   "claim": "Use paper forms for essential electronic health record functions during an outage. After recovery, reconcile the paper information with the electronic chart. One approach enters orders as coded data and scans material that was not otherwise entered.",
+   "conditions": "SAFER practice 1.3 gives an example of reconciliation. It does not mandate a single method or say when an elective procedure can proceed.",
+   "cites": [
+    {
+     "src": "safer-contingency",
+     "loc": "1.3",
+     "quote": "Paper forms are available to replace key EHR functions during downtimes."
+    },
+    {
+     "src": "safer-contingency",
+     "loc": "1.3, Implementation Guidance",
+     "quote": "recorded on paper during the downtime gets entered and reconciled into the EHR following its reactivation"
+    },
+    {
+     "src": "safer-contingency",
+     "loc": "1.3, Implementation Guidance",
+     "quote": "entering information, such as orders, as coded data along with scanning of paper documents whose contents are not otherwise entered into the EHR"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ERGO-4",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "carpal-tunnel",
+   "claim": "Compression of the median nerve at the wrist can cause tingling in the thumb, index, middle and thumb side of the ring finger. Symptoms often wake the person at night and recur during sustained wrist flexion.",
+   "conditions": "This pattern suggests carpal tunnel syndrome. It does not establish an occupational cause or prove the diagnosis.",
+   "cites": [
+    {
+     "src": "aaos-carpal-tunnel",
+     "loc": "Description",
+     "quote": "Carpal tunnel syndrome is caused by pressure on the median nerve as it travels through the carpal tunnel."
+    },
+    {
+     "src": "aaos-carpal-tunnel",
+     "loc": "Anatomy",
+     "quote": "These nerves allow for feeling in the thumb, index finger, middle finger, and half of the ring finger (the thumb side)."
+    },
+    {
+     "src": "aaos-carpal-tunnel",
+     "loc": "Symptoms",
+     "quote": "Because many people sleep with their wrists bent, symptoms may awaken you from sleep."
+    },
+    {
+     "src": "aaos-carpal-tunnel",
+     "loc": "Symptoms",
+     "quote": "symptoms often occur when holding something for a prolonged period of time with the wrist bent forward or backward"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "QI-8",
+   "status": "verified",
+   "risk": "low",
+   "topic": "self-assessment",
+   "claim": "Self-ratings alone can be misleading. In a systematic review of physician self-assessment most comparisons showed little, no or inverse association with external assessment. Seek an outside measure of performance.",
+   "conditions": "Physician studies. Apply the lesson about independent evidence to professional development without assuming a dental effect size or that every confident practitioner overestimates skill.",
+   "cites": [
+    {
+     "src": "davis-assessment",
+     "loc": "Abstract, Data synthesis",
+     "quote": "Of the 20 comparisons between self- and external assessment, 13 demonstrated little, no, or an inverse relationship and 7 demonstrated positive associations."
+    },
+    {
+     "src": "davis-assessment",
+     "loc": "Abstract, Conclusions",
+     "quote": "evaluate competence may need to focus more on external assessment."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SAFE-4",
+   "status": "verified",
+   "risk": "low",
+   "topic": "near-misses",
+   "claim": "An error that exposes a patient to potential harm but is intercepted before injury is a near miss. Record such events to identify hazards for investigation. An adverse event requires harm.",
+   "conditions": "PSNet terminology for internal learning. No external reporting requirement or incidence estimate follows from a voluntary report.",
+   "cites": [
+    {
+     "src": "psnet-near-miss",
+     "loc": "Summary",
+     "quote": "A patient is exposed to a hazardous situation, but does not experience harm either through luck or early detection."
+    },
+    {
+     "src": "psnet-near-miss",
+     "loc": "Summary",
+     "quote": "adverse events refer to harm from medical care rather than an underlying disease"
+    },
+    {
+     "src": "psnet-reporting-events",
+     "loc": "Background",
+     "quote": "passive form of surveillance for near misses or unsafe conditions"
+    },
+    {
+     "src": "psnet-reporting-events",
+     "loc": "Uses of reports",
+     "quote": "identifying issues that require further, more detailed investigation"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "ERGO-5",
+   "status": "verified",
+   "risk": "low",
+   "topic": "workplace-controls",
+   "claim": "Prefer feasible engineering controls such as equipment or workspace changes over administrative measures such as staff training, rotating assignments and adding breaks. The former can reduce exposure with less dependence on staff action.",
+   "conditions": "NIOSH hierarchy. Elimination and substitution take priority when feasible. Controls can be combined.",
+   "cites": [
+    {
+     "src": "niosh-hierarchy-controls",
+     "loc": "Key points",
+     "quote": "Elimination, substitution, and engineering controls are more effective because they control exposures without significant human interaction."
+    },
+    {
+     "src": "niosh-hierarchy-controls",
+     "loc": "Engineering controls",
+     "quote": "Engineering controls can include modifying equipment or the workspace"
+    },
+    {
+     "src": "niosh-hierarchy-controls",
+     "loc": "Administrative controls",
+     "quote": "Work process training Job rotation Ensuring adequate rest breaks"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-30"
   }
  ]
 }
