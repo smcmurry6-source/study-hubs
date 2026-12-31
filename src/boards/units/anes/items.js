@@ -16,6 +16,7 @@ const R3 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r3)',
 const R5 = { on: CHECKED_ON, by: 'claude checker x2, stage 4b (verify/anes-r5)', round: 5 };
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const QB09_1 = { on: '2026-12-31', by: 'verify', round: 1 };
+const QB09_2 = { on: '2026-12-31', by: 'verify', round: 1 };
 const BASE = {
   lec: 'anes', type: 'mcq',
   ov: { inbde: 'DoD2018/CG2026' },
@@ -2192,7 +2193,7 @@ const items = [
       'This waits 5.5 hours, the longest usual half-life. By then the effect is wearing off, not at its fullest.'],
     cue: 'Judge an oral sedative at its peak, not its onset: up to 2 hours for triazolam.',
     refs: ['LA-93'], cc: 'CC26', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'second-oral-sedative-dose-timing', sec: 'anes-nitrous-sedation', phase: 'tx', checked: null },
+    concept: 'second-oral-sedative-dose-timing', sec: 'anes-nitrous-sedation', phase: 'tx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0185',
     stem: 'A healthy 28-year-old man uses cannabis every evening. As the office asked, he last used it two evenings ago. He is clear-headed today, and his pulse and blood pressure are normal. How should the dentist plan his intravenous midazolam?',
@@ -2202,13 +2203,13 @@ const items = [
       'A larger first dose, then titrate; he may need more in all'],
     answer: 2,
     ex: 'People who use cannabis often may need more sedative than others, but how much more can\'t be predicted. So the dentist starts as usual, adds small amounts, waits for each to take effect, and isn\'t surprised if the total is higher. The most tempting wrong answer is a larger first dose, but he may turn out to need no more than anyone else, and then the first dose would be too much.',
-    why: ['Added drowsiness is a concern when someone is intoxicated now. He is clear-headed, and regular users tend to need more, not less.',
-      'The start is right, but the direction isn\'t. In studies, regular cannabis users were given more midazolam, not less.',
+    why: ['Added drowsiness is a concern when someone is intoxicated now. He is clear-headed, and regular users may need more, not less.',
+      'The start is right, but the direction isn\'t. In some studies, regular cannabis users were given more midazolam, not less.',
       'Correct. Small doses, each given time to work, find what he needs without guessing it ahead.',
       'The extra need varies from person to person. A bigger first dose could sedate him too deeply before anyone knows.'],
     cue: 'Regular cannabis user, sober today: usual starting dose, titrate, and expect a possibly higher total.',
     refs: ['LA-98'], cc: 'CC8', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'daily-cannabis-sedative-need', sec: 'anes-nitrous-sedation', phase: 'plan', checked: null },
+    concept: 'daily-cannabis-sedative-need', sec: 'anes-nitrous-sedation', phase: 'plan', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0186',
     stem: 'During intravenous sedation, a 40-year-old woman lies with her eyes closed. She doesn\'t answer to her name or to a firm shake of the shoulder. When the dentist pinches her hard, her arm jerks back, but her eyes stay closed and nothing else changes. She breathes 14 times a minute without help, and her oxygen saturation is 99%. Which level is she in?',
@@ -2221,7 +2222,7 @@ const items = [
       'Correct. Her only response to pain is a reflex, so she can\'t be roused, even though she is breathing on her own.'],
     cue: 'Only a reflex jerk to pain: general anesthesia, even with normal breathing.',
     refs: ['LA-97'], cc: 'CC5', fk: 'FK8', fk2: ['FK2'], cog: 2, diff: 2,
-    concept: 'reflex-withdrawal-is-general-anesthesia', sec: 'anes-nitrous-sedation', phase: 'dx', checked: null },
+    concept: 'reflex-withdrawal-is-general-anesthesia', sec: 'anes-nitrous-sedation', phase: 'dx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0187',
     stem: 'A dentist is giving an inferior alveolar nerve block with a 25-gauge needle. The needle is at the target, and one aspiration brings back no blood. Which next step would best show whether the tip is in a vessel after all?',
@@ -2237,10 +2238,10 @@ const items = [
       'That moves the tip to a new, untested place and shows nothing about it. Any new position needs its own aspiration.'],
     cue: 'One clear aspiration can be false: turn the needle, aspirate again, then inject slowly.',
     refs: ['LA-99', 'LA-37'], cc: 'CC19', fk: 'FK1', fk2: ['FK8'], cog: 2, diff: 2,
-    concept: 'two-plane-aspiration', sec: 'anes-techniques', phase: 'tx', checked: null },
+    concept: 'two-plane-aspiration', sec: 'anes-techniques', phase: 'tx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0188',
-    stem: 'Twenty minutes after benzocaine spray is used to control her gagging, a 35-year-old woman\'s lips turn gray-blue. Her lungs are clear and her blood pressure is normal. On a high flow of oxygen by mask, her oxygen saturation reading has stayed at 85% for ten minutes. She is taken to the hospital. Which blood test would best confirm the cause?',
+    stem: 'Twenty minutes after benzocaine spray is used to control her gagging, a 35-year-old woman\'s lips turn gray-blue. Her lungs are clear and her blood pressure is normal. With high-flow oxygen by mask, her oxygen saturation reading has stayed at 85% for ten minutes. She is taken to the hospital. Which blood test would best confirm the cause?',
     choices: ['Arterial oxygen tension', 'Serum tryptase level', 'G6PD enzyme activity', 'Hemoglobin co-oximetry'],
     answer: 3,
     ex: 'Benzocaine can change the iron in hemoglobin so that it no longer carries oxygen: methemoglobinemia. Extra oxygen doesn\'t help the color or the reading, and when much of the hemoglobin has changed, a standard oximeter tends to sit near 85%. Co-oximetry measures how much of the hemoglobin is methemoglobin. The most tempting wrong answer is the arterial oxygen tension, but it measures oxygen dissolved in the plasma, which methemoglobin doesn\'t lower.',
@@ -2250,7 +2251,7 @@ const items = [
       'Correct. It measures methemoglobin directly, which neither the pulse oximeter nor a routine oxygen tension does.'],
     cue: 'Benzocaine, blue lips, 85% that oxygen doesn\'t move: co-oximetry confirms methemoglobinemia.',
     refs: ['LA-100', 'LA-22'], cc: 'CC27', fk: 'FK2', fk2: ['FK8'], cog: 2, diff: 2,
-    concept: 'co-oximetry-for-methemoglobinemia', sec: 'anes-complications', phase: 'dx', checked: null },
+    concept: 'co-oximetry-for-methemoglobinemia', sec: 'anes-complications', phase: 'dx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0189',
     pbox: { patient: 'Female, 26 years old', cc: '"I\'m allergic to Novocain. My heart races and my hands shake."',
@@ -2259,14 +2260,14 @@ const items = [
     stem: 'How should these two episodes be recorded in her chart?',
     choices: ['Epinephrine effect', 'Lidocaine allergy', 'Sulfite allergy', 'Vasovagal reaction'],
     answer: 0,
-    ex: 'Epinephrine speeds the heart and makes the hands shake. When it starts within a minute of the injection and passes in minutes, it is the drug\'s own action, and it is stronger if some of the solution enters a vessel. Patients often call this an allergy, and the label can follow them for years. The most tempting wrong answer is sulfite allergy, since these cartridges contain a sulfite, but that would show as hives, swelling or wheezing.',
+    ex: 'Epinephrine speeds the heart and makes the hands shake. When it starts within a minute of the injection and passes in minutes, with no signs of allergy, it is most likely the drug\'s own action, and it is stronger if some of the solution enters a vessel. Patients often call this an allergy, and the label can follow them for years. The most tempting wrong answer is sulfite allergy, since these cartridges contain a sulfite, but that would show as hives, swelling or wheezing.',
     why: ['Correct. A racing heart and shaking hands for a few minutes are what epinephrine does in the body.',
       'True allergy to lidocaine is very rare, and it would bring signs such as hives, swelling or wheezing.',
       'The cartridge does hold a sulfite, but a reaction to it looks like an allergy or an asthma attack. She had neither.',
       'A vasovagal reaction brings faintness and a cold sweat, and the pulse then slows. She had no faintness or sweating.'],
     cue: 'Racing heart and shaking after an epinephrine cartridge, with no hives, swelling or wheeze: a drug effect.',
-    refs: ['LA-101', 'LA-65', 'SYN-3'], cc: 'CC27', fk: 'FK5', fk2: ['FK8'], cog: 2, diff: 1,
-    concept: 'epinephrine-effect-called-allergy', sec: 'anes-complications', phase: 'dx', checked: null },
+    refs: ['LA-101', 'LA-65', 'LA-10', 'SYN-3'], cc: 'CC27', fk: 'FK8', fk2: ['FK5'], cog: 2, diff: 1,
+    concept: 'epinephrine-effect-called-allergy', sec: 'anes-complications', phase: 'dx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0190',
     stem: 'A dentist with a deep sedation permit plans to sedate an adult deeply and then remove four third molars. An assistant calls in sick, and the dentist counts who is left. Under the ADA guidelines, what is the smallest team allowed in the room? (BLS: Basic Life Support)',
@@ -2282,7 +2283,7 @@ const items = [
       'A separate person to give the sedation is allowed but not required. A qualified dentist may do both with the right team.'],
     cue: 'Deep sedation: the dentist plus two with current BLS, one of them assigned to monitor.',
     refs: ['LA-102'], cc: 'CC49', fk: 'FK9', fk2: ['FK8'], cog: 2, diff: 2,
-    concept: 'deep-sedation-staffing', sec: 'anes-nitrous-sedation', phase: 'prof', checked: null },
+    concept: 'deep-sedation-staffing', sec: 'anes-nitrous-sedation', phase: 'prof', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0191',
     stem: 'For scaling, a dentist numbs the gums with a commercial gel that holds lidocaine 2.5% and prilocaine 2.5%. A compounding pharmacy offers a stronger gel with lidocaine 10%, prilocaine 10% and tetracaine 4%. To be careful, the dentist would apply half the usual volume of it. Compared with the usual volume of the commercial gel, how much anesthetic in all would the patient get?',
@@ -2296,23 +2297,23 @@ const items = [
       'Correct. 240 mg/mL at half the volume is 120 mg, against 50 mg. That is 2.4 times as much.'],
     cue: 'Topicals count too. Add all the percents, then multiply by 10 for mg per mL.',
     refs: ['LA-103'], cc: 'CC43', fk: 'FK8', fk2: ['FK10'], cog: 3, diff: 2,
-    concept: 'compounded-topical-gel', sec: 'anes-max-doses', phase: 'plan', checked: null },
+    concept: 'compounded-topical-gel', sec: 'anes-max-doses', phase: 'plan', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0192',
     stem: 'A healthy 30-year-old woman became too deeply sedated with intravenous midazolam and was given flumazenil. Fifteen minutes later she is wide awake with normal vital signs. Her sister is here to drive, and they ask to go home. What should the dentist do?',
     choices: ['Let her go once she can stand and walk steadily without help',
       'Let her go with her sister, who will watch for sleepiness at home',
-      'Watch her until she has been fully awake for 30 minutes in all',
-      'Watch her for up to 2 hours, based on how much midazolam she had'],
+      'Watch her for 30 minutes, since midazolam is a short-acting drug',
+      'Watch her for up to 2 hours after the flumazenil, based on her dose'],
     answer: 3,
-    ex: 'Flumazenil blocks midazolam for a time but doesn\'t remove it from the body. If the flumazenil wears off first, she can become sedated again and breathe poorly, perhaps in the car. Its label calls for watching her for up to 2 hours, depending on how much benzodiazepine she had and how long it lasts. The most tempting wrong answer is 30 minutes awake, but she is awake now because of the flumazenil, so being awake doesn\'t show that the danger has passed.',
+    ex: 'Flumazenil blocks midazolam for a time but doesn\'t remove it from the body. If the flumazenil wears off first, she can become sedated again and breathe poorly, perhaps in the car. Its label calls for watching her for up to 2 hours, depending on how much benzodiazepine she had and how long it lasts. The most tempting wrong answer is 30 minutes. Midazolam is short-acting, but it can still outlast the flumazenil that is keeping her awake.',
     why: ['She is steady because of the flumazenil. It can wear off while midazolam is still in her body.',
       'Her sister can\'t open an airway or give oxygen if she becomes sedated and stops breathing well.',
-      'Being awake shows only that the flumazenil is still working. Sedation can return after 30 minutes.',
+      'Even a short-acting benzodiazepine can outlast flumazenil, so sedation can return after 30 minutes.',
       'Correct. The time depends on the dose and how long the drug lasts, and staff can treat sedation if it returns.'],
     cue: 'Awake after flumazenil isn\'t ready to leave: watch for sedation to return, up to 2 hours.',
     refs: ['LA-104'], cc: 'CC37', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'resedation-after-flumazenil', sec: 'anes-nitrous-sedation', phase: 'fu', checked: null },
+    concept: 'resedation-after-flumazenil', sec: 'anes-nitrous-sedation', phase: 'fu', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0193',
     stem: 'An adult is breathing 30% nitrous oxide, with the flowmeters at 1.5 L/min of nitrous oxide and 3.5 L/min of oxygen. The reservoir bag shows that this total flow suits her, but she needs 40%. Which settings should the dentist choose (nitrous oxide / oxygen, in L/min)?',
@@ -2325,7 +2326,7 @@ const items = [
       'Correct. 2.0 / 5.0 is 40%, and the total stays at 5 L/min.'],
     cue: 'Keep the total: what you add to nitrous oxide, take from oxygen.',
     refs: ['LA-105'], cc: 'CC19', fk: 'FK10', fk2: ['FK8'], cog: 2, diff: 1,
-    concept: 'nitrous-flow-same-total', sec: 'anes-nitrous-sedation', phase: 'tx', checked: null },
+    concept: 'nitrous-flow-same-total', sec: 'anes-nitrous-sedation', phase: 'tx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0194',
     stem: 'Minutes after several cartridges of bupivacaine, a healthy 70-kg man has a seizure. The team calls EMS, gives oxygen with a bag-valve-mask and stops the seizure with midazolam through an IV line. His blood pressure then falls to 76/40, and the QRS on his monitor grows wide. Which drug should be given through the IV next?',
@@ -2338,7 +2339,7 @@ const items = [
       'It treats methemoglobinemia, which shows as gray-blue skin that oxygen doesn\'t help.'],
     cue: 'Severe anesthetic toxicity (a seizure or heart signs): airway first, then 20% lipid emulsion early.',
     refs: ['LA-106', 'LA-8'], cc: 'CC16', fk: 'FK8', fk2: ['FK2'], cog: 3, diff: 2,
-    concept: 'lipid-emulsion-for-last', sec: 'anes-complications', phase: 'tx', checked: null },
+    concept: 'lipid-emulsion-for-last', sec: 'anes-complications', phase: 'tx', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0195',
     pbox: { patient: 'Female, 45 years old', cc: '"I broke out in hives from a sulfa antibiotic."',
@@ -2357,7 +2358,7 @@ const items = [
       'Correct. A sulfa antibiotic allergy doesn\'t carry over to sulfites or to articaine.'],
     cue: 'Sulfa isn\'t sulfite: a sulfa antibiotic allergy doesn\'t rule out epinephrine cartridges.',
     refs: ['LA-107', 'LA-10'], cc: 'CC11', fk: 'FK5', fk2: ['FK8'], cog: 2, diff: 2,
-    concept: 'sulfa-allergy-is-not-sulfite', sec: 'anes-vasoconstrictors', phase: 'plan', checked: null },
+    concept: 'sulfa-allergy-is-not-sulfite', sec: 'anes-vasoconstrictors', phase: 'plan', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0196',
     stem: 'A handout says that dentists sent a safety agency 90 reports of lasting tongue numbness after drug A last year and 45 after drug B, both local anesthetics. It concludes that drug A is twice as risky. Which missing fact would do the most to test that conclusion?',
@@ -2373,7 +2374,7 @@ const items = [
       'Dose could help to explain single cases, but it still leaves out everyone who had the drug and had no numbness.'],
     cue: 'Reports give only a numerator. Without a count of injections, the risk can\'t be worked out.',
     refs: ['LA-108'], cc: 'CC41', fk: 'FK10', cog: 2, diff: 2,
-    concept: 'reports-without-a-denominator', sec: 'anes-complications', phase: 'prof', checked: null },
+    concept: 'reports-without-a-denominator', sec: 'anes-complications', phase: 'prof', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0197',
     stem: 'Ten minutes after a right inferior alveolar nerve block, a healthy 38-year-old man can\'t raise his right eyebrow, close his right eye or lift the right corner of his mouth. His speech, arms and legs are normal. What should the dentist do for him now?',
@@ -2388,8 +2389,8 @@ const items = [
       'A steroid treats inflammation of the nerve. Here an anesthetic has numbed it, and that wears off by itself.',
       'A stroke usually spares the forehead, and his brow is weak too. With normal speech and limbs, right after a block, the anesthetic is the likely cause.'],
     cue: 'Eye won\'t close after a block: ointment, and close the lid by hand until the anesthetic wears off.',
-    refs: ['LA-109', 'LA-40', 'FAC-6'], cc: 'CC27', fk: 'FK1', fk2: ['FK3'], cog: 2, diff: 2,
-    concept: 'eye-care-after-facial-nerve-block', sec: 'anes-complications', phase: 'tx', checked: null },
+    refs: ['LA-109', 'LA-40', 'FAC-6'], cc: 'CC27', fk: 'FK1', fk2: ['FK8'], cog: 2, diff: 2,
+    concept: 'eye-care-after-facial-nerve-block', sec: 'anes-complications', phase: 'tx', checked: QB09_2 },
 ];
 
 const cases = [

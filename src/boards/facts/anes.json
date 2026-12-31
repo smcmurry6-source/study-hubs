@@ -3970,7 +3970,7 @@
    "id": "LA-106",
    "status": "verified",
    "risk": "high",
-   "claim": "A 20% lipid emulsion given into a vein is the specific treatment for severe local anesthetic systemic toxicity. It draws the drug away from the heart and brain and supports the heart. It is given early, after the airway is managed, for toxicity that reaches the heart or for seizures; over 70 kg about 100 mL over 2 to 3 minutes, then an infusion. Benzodiazepines are preferred for the seizure itself, and more local anesthetic, such as intravenous lidocaine for the rhythm, is avoided.",
+   "claim": "A 20% lipid emulsion given into a vein is the specific treatment for severe local anesthetic systemic toxicity. It draws the drug away from the heart and brain and supports the heart. It is given early, after the airway is managed, for toxicity that reaches the heart or for seizures; over 70 kg about 100 mL over 2 to 3 minutes, then an infusion. Benzodiazepines are preferred for the seizure itself, and more local anesthetic, such as intravenous lidocaine for the rhythm, is avoided. Flumazenil is contraindicated when the benzodiazepine was given to control a life-threatening problem such as ongoing seizures.",
    "conditions": "Epinephrine is not forbidden: smaller doses than usual (1 mcg/kg or less) are advised, so don't use it as a flatly wrong choice. The numbers are ASRA's.",
    "units": [
     "anes",
@@ -3991,6 +3991,11 @@
      "src": "rhee-lipid-dental-2019",
      "loc": "Mechanism",
      "quote": "the drugs with high lipid-solubility are pulled from the tissue into the lipid emulsion"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Contraindications",
+     "quote": "in patients who have been given a benzodiazepine for control of a potentially life-threatening condition"
     }
    ],
    "see": [

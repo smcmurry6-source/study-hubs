@@ -1,0 +1,26 @@
+[
+ {"id":"R01","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"The stem says he can't close his right eye, and B is the only choice that mentions the eye, so B echoes the stem. A reader still has to rule out a stroke (C) and simple reassurance (D), so this does not decide the item by itself.","suggestion":"Optional: have another choice mention the eye too, for example D: 'Reassure him that the eye will close again in hours, and see him tomorrow'."},
+  {"check":"tags","severity":"low","detail":"The second foundation tag, FK3, fits poorly: nothing here turns on technologies or materials. The reasoning is facial nerve anatomy plus the action of a local anesthetic.","suggestion":"Change the secondary tag to FK8, or drop it."}
+ ]},
+ {"id":"R02","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"Answerable without knowing about resedation. B and C send her home now and A keeps her only 15 more minutes, so D is the longest and most cautious wait. D is also the only choice that names the drug and adjusts to the dose. A student who just picks the safest-sounding option for a patient who was too deeply sedated gets it right.","suggestion":"Replace B with a choice that also sounds careful and rests on a real misconception, for example 'Give a second dose of flumazenil now, then let her go with her sister' (why: another dose also wears off, so it doesn't make it safe to go home). Also give A a reason of its own, for example 'Watch her for 30 minutes, since midazolam is a short-acting drug'."},
+  {"check":"ambiguity","severity":"low","detail":"D does not say when the 'up to 2 hours' starts: from the flumazenil or from now, 15 minutes later. A's 'fully awake for 30 minutes in all' is also awkward to read.","suggestion":"D: 'Watch her for up to 2 hours after the flumazenil, based on her midazolam dose'."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"style","severity":"low","detail":"'On a high flow of oxygen by mask' is an awkward phrase.","suggestion":"'With high-flow oxygen by mask, her oxygen saturation reading has stayed at 85% for ten minutes.'"}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[]},
+ {"id":"R05","verdict":"pass","issues":[]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"The explanation says that when it starts within a minute and passes in minutes 'it is the drug's own action'. That is too certain: anxiety about the injection can cause the same racing heart and shaking, the cited LA-65 calls psychogenic reactions a likely cause of allergy-like reports, and no pulse or blood pressure was recorded. The key still stands because anxiety is not a choice.","suggestion":"'When it starts within a minute of the injection and passes in minutes, with no allergic signs, it is most likely the drug's own action...'"},
+  {"check":"citation","severity":"low","detail":"The explanation and A's why line say how a sulfite reaction looks (hives, swelling, wheezing, an asthma attack). The cited facts only name metabisulfite as a possible cause; LA-65 points to LA-10 and VC-11 for sulfite sensitivity, and neither is cited here.","suggestion":"Add the sulfite fact (LA-10 or VC-11) to the item's citations after checking that it supports the wording."},
+  {"check":"tags","severity":"low","detail":"The point tested is the pharmacologic effect of epinephrine, but the primary foundation tag is FK5 (host defense), with FK8 second.","suggestion":"Make FK8 primary and FK5 secondary."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"citation","severity":"low","detail":"The explanation's reasons against flumazenil, the most tempting wrong answer (midazolam can lower blood pressure but doesn't widen the QRS; flumazenil could bring the seizure back), are correct but no cited fact covers them.","suggestion":"Cite a flumazenil fact that covers the seizure risk when a benzodiazepine is controlling a seizure."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"C's why line says regular users 'tend to need more', and D's says 'In studies, regular cannabis users were given more midazolam'. LA-98 says to use 'may', because the evidence is mostly retrospective and not every study finds a difference (its own midazolam gap is small, 5.1 against 4.7 mg). The explanation itself correctly says 'may'.","suggestion":"C: 'regular users may need more, not less'. D: 'In some studies, regular cannabis users were given somewhat more midazolam, not less.'"}
+ ]}
+]
