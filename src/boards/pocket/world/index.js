@@ -65,7 +65,7 @@ module.exports = async function open(o) {
     if (closed || w.E.dead) return;
     raf = requestAnimationFrame(frame);
     const real = clamp((now - last) / 1000, 0, .12); last = now;
-    let dt = advance(w, real * w.pace); w.time += dt; owed += dt;
+    const dt = advance(w, real * w.pace); w.time += dt; owed += dt;
     if (mode === 'fight' && !w.film) B.advance(dt);
     for (let i = 0; i < tweens.length; i++) { const t = tweens[i]; t.t += dt * 1000; const k = t.d ? Math.min(1, t.t / t.d) : 1; if (t.f) t.f(k); if (k >= 1) { t.done = true; t.r(); } }
     tweens = tweens.filter(t => !t.done); w.moveBits(dt);
@@ -76,26 +76,36 @@ module.exports = async function open(o) {
     // Simulation continues even when drawing is backlogged. Poll before reading
     // cost so a newly completed GPU frame counts toward this decision.
     const left = w.E.waiting(now);
+    if (w.veiled && !w.film) { owed = 0; return; }      // a page is drawing over all of it (ui/oper.js)
     if (!canDraw(now - drawn, cpu, w.E.simple, left, w.E.cost)) return;
     const started = performance.now();
+    try { paint(now); failed = 0; } catch (e) { if (!failed++) console.error(e); if (failed === 8 && w.film && api.onbroken) api.onbroken(); }      // a film that can't be drawn is over, not a picture that never changes
+    cpu += (Math.min(80, performance.now() - started) - cpu) * .25;
+  }
+  let failed = 0;
+  function paint(now) {
     // Resizing the backing store clears it. Keep the previous frame visible until
     // the renderer can replace it, especially while waiting for a slow GPU.
     const dpr = scale(V.dpr, w.E.cost);
     const width = Math.round(W * dpr), height = Math.round(H * dpr);
     if (cv.width !== width) cv.width = width;
     if (cv.height !== height) cv.height = height;
-    drawn = now; dt = owed; owed = 0;
+    const dt = owed; drawn = now; owed = 0;
     // whole-pixel drawing, with the leftover fraction of the camera handled when it's scaled up, so scrolling stays smooth
     const fx = V.ax - V.x, fy = mode === 'fight' ? V.ay + V.y : V.ay - V.y, rx = Math.floor(fx) - fx, ry = Math.floor(fy) - fy, k0 = [V.ax, V.ay, V.y];
     V.ax += rx + 1; V.ay += ry + 1; V.top = V.ay; V.right = Math.ceil(W / V.s) + 3; w.E.begin(V.right, Math.ceil(H / V.s) + 3);
     if (mode !== 'fight' && K.sky().s.name !== dressing) season();
-    let env; if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { const y = V.y; V.y = -y; env = K.drawPractice(dt); V.y = y; }
-    [V.ax, V.ay, V.y] = k0;
+    let env; try { if (mode === 'fight') env = w.film ? w.film.draw(dt) : B.drawFight(dt); else { V.y = -V.y; env = K.drawPractice(dt); } } finally { [V.ax, V.ay, V.y] = k0; }
     const c = mode === 'fight' ? view({ x: B.middle(), y: 40 }) : { x: V.ax * V.s, y: V.ay * V.s };
     w.E.end({ ...env, gx: Math.floor(fx), gy: Math.floor(fy), t: w.time, scale: V.s * dpr, ox: 1 + rx, oy: 1 + ry, zoom: calm ? 1 : 1 + w.punch, zx: c.x * dpr, zy: c.y * dpr, ab: calm ? 0 : w.ab, flash: calm ? 0 : w.flash, flashC: w.flashC });
     w.E.sent(now); for (const f of ticks) f();
-    cpu += (Math.min(80, performance.now() - started) - cpu) * .25;
   }
+  /* one place into the next, with no dark between: the last picture of this one lies over the new one and goes. Asked for twice in a row, it's one */
+  let veil = null, veiled = -1e9;
+  w.fade = (ms = 620) => {
+    const now = performance.now(); if (calm || closed || !w.E || w.E.dead || w.E.simple || !drawn || drawn < 0 || now - veiled < 120 || document.hidden) return; veiled = now;
+    try { const c = document.createElement('canvas'), k = Math.min(1, 1400 / Math.max(cv.width, cv.height)); paint(now); c.width = Math.round(cv.width * k); c.height = Math.round(cv.height * k); c.getContext('2d').drawImage(cv, 0, 0, c.width, c.height); c.className = 'dp-veil'; c.setAttribute('aria-hidden', 'true'); if (veil) veil.remove(); veil = c; cv.after(c); const go = c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: ms / Math.max(1, w.pace), easing: 'ease-in-out', fill: 'forwards' }), off = () => { c.remove(); if (veil === c) veil = null; }; go.finished.then(off, off); } catch (e) { /* it cuts, then */ }
+  };
 
   const B = burrow(w), K = clinic(w); w.sky = K.sky; w.land = B.land; w.practice = K.drawPractice;      // the last two are for a film (ending.js)
   /* the season's own sheet, and the yard's: only the one it is. Without them the practice is still there, on a plain lawn */
@@ -108,7 +118,7 @@ module.exports = async function open(o) {
   }
   const api = {
     season, get sky() { return K.sky(); }, get film0() { return w.film; }, art, ...B.api,
-    showRooms: K.showRooms, build: K.build, wreck: K.wreck, mended: K.mended, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null,
+    showRooms: K.showRooms, build: K.build, wreck: K.wreck, mended: K.mended, dress: K.dress, things: K.things, land: K.land, seat: K.seat, unseat: K.unseat, out: K.out, sprite: n => w.E.SPR[n], wait: w.wait, later: w.later, onresize: null, onsound: null, onbroken: null,
     /* a place in the burrow on the page, back: how far behind Timmy it is drawn (1 is where he stands) */
     at: (x, y, back = 1) => ({ page: view({ x: x + V.x * (1 - back), y: y - V.y * (1 - back) }) }),
     project: p => p.page || view(p), settle: p => view(p, true), free(r) { const [x, y] = middle(), still = mode !== 'fight' && V.near === 1 && (V.tx === x && V.ty === y || !box().home && starter(r, K.reach())); w.area = r; if (still) home(); },      // nobody has looked around yet: the middle of what's free now
@@ -154,8 +164,8 @@ module.exports = async function open(o) {
     /* what Timmy has on and who came along (wear.js), and tonight's mood (weather.js): each is given the world, or null. help: whoever came along does its bit */
     wear(f) { w.fit = f && f(w); }, weather(f) { w.air = f && f(w); }, help() { if (w.fit) w.fit.hop(); },
     /* the opening, or the end of a region's story, in place of both (film.js, from open.js): f makes it. Nothing: it's over, and a scene() comes next */
-    film(f) { mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); },
-    scene(m) { if (m === mode && !w.film) return; if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') season(); w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = .6; w.flashC = [.08, .04, .1]; },
+    film(f) { w.fade(); mode = 'fight'; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.clearBits(); w.film = null; w.film = f(w); w.E.use('opening'); return w.film; }, sheet(n, s) { w.E.add(n, s); return w.E.load(n); }, turn: n => w.E.use(n),
+    fade: ms => w.fade(ms), veil(on) { w.veiled = on; }, scene(m) { if (m === mode && !w.film) return; w.fade(); if (w.film) { w.film = null; if (w.E.has('decor')) w.E.use('decor'); } mode = m; owed = w.stopT = w.shakeK = w.punch = w.ab = 0; w.E.use(m === 'fight' ? where : 'people'); w.E.use(m === 'fight' ? 'burrow' : 'rooms'); if (m !== 'fight') { if (w.stand) w.stand.stop(); w.stand = null; w.E.use('yard'); season(); } w.clearBits(); V.close = 0; home(); V.snap = true; w.flash = 0; },
     tick(f) { ticks.push(f); }, get pace() { return w.pace; }, get calm() { return calm; }, setSpeed(s) { w.pace = s; },
     close() {
       if (closed) return; closed = true; cancelAnimationFrame(raf); timers.forEach(clearTimeout); timers.clear(); tweens = []; sized.disconnect();

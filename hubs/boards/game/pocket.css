@@ -11,7 +11,7 @@
 .dp-game [hidden]{display:none!important}
 .dp-game :is(img,svg):where(:not(.qcard *)){image-rendering:pixelated;max-width:none}
 .dp-game:focus,.dp-game #dp-panel:focus{outline:none}
-.dp-game #dp-view{position:absolute;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}
+.dp-game #dp-view,.dp-game .dp-veil{position:absolute;left:0;top:0;display:block;image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}.dp-game .dp-veil{width:100%;height:100%;pointer-events:none}
 .dp-game #dp-load{position:absolute;inset:0;display:grid;place-items:center;background:#1f1130;color:var(--amber);font:400 35px var(--pix);z-index:9}
 .dp-game #dp-load p{max-width:22em;padding:0 20px;text-align:center}
 .dp-game .dp-sheet,.dp-game dialog,.dp-game .dp-card,.dp-game #dp-intent,.dp-game #dp-tools button,.dp-game #dp-look button,.dp-game #dp-end,.dp-game .dp-go,.dp-game .dp-lock,.dp-game .dp-big,.dp-game .dp-choice,.dp-game .dp-tag,.dp-game .dp-slot,.dp-game #dp-energy{--c:var(--dark);box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--px)*-1) 0 var(--c),0 var(--px) 0 var(--c)}
@@ -41,6 +41,11 @@
 .dp-game #dp-tools{position:absolute;z-index:6;top:13px;right:13px;display:flex;gap:10px}
 .dp-game :is(#dp-tools,#dp-look) button{width:44px;height:44px;background:var(--paper);font:400 30px/1 var(--pix);display:grid;place-items:center;border-bottom:4px solid var(--line)}
 .dp-game #dp-tools svg,.dp-game #dp-look svg{width:26px}
+.dp-game #dp-shut{position:absolute;z-index:3;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;background:#e4625a;border:3px solid #48243a;box-shadow:inset 3px 3px 0 #ff9d8c,inset -3px -3px 0 #a93746}
+.dp-game #dp-shut svg{width:20px;filter:brightness(0) invert(1)}.dp-game #dp-shut:is(:hover,:focus-visible){filter:brightness(1.12)}
+.dp-game .dp-sheet:has(>#dp-shut) .dp-body>:first-child{padding-right:50px}
+.dp-game .dp-sheet:has(>#dp-shut) .dp-body{--bt:15px;scroll-padding-top:66px}.dp-game .dp-sheet:has(>#dp-shut) .dp-body>:is(.dp-money,h2):first-child{position:sticky;top:calc(var(--bt)*-1);z-index:2;margin-top:calc(var(--bt)*-1);padding-top:var(--bt);padding-bottom:8px;min-height:58px;background:#fff6e1}
+.dp-game:has(#dp-panel:not([hidden]) #dp-shut) #dp-exit{display:none}
 .dp-game #dp-intent{position:absolute;z-index:2;left:0;top:0;padding:5px 12px 7px;background:var(--paper);white-space:nowrap;pointer-events:none;text-align:center;font:400 20px/1.1 var(--pix);color:var(--soft)}
 .dp-game #dp-intent strong{display:block;font:400 28px/1.1 var(--pix);color:#b2303f}
 .dp-game #dp-intent.dp-safe strong{color:#3b6aa8}
@@ -77,6 +82,14 @@
 .dp-game #dp-pops .dp-blk{color:#a7f0d0;font-size:32px}
 .dp-game #dp-pops .dp-heal{color:#a7f0d0;font-size:38px}
 .dp-game #dp-pops .dp-dose{color:#ffb79e}.dp-game #dp-pops .dp-note{color:#f3d9ff;font-size:32px}
+.dp-game #dp-pops .dp-cash{font-size:58px;color:#ffd257;animation:dp-cash 1.6s forwards}
+.dp-game #dp-pops .dp-cash span{position:relative;z-index:1;display:block;animation:dp-shine .5s .12s steps(3) 2}
+.dp-game #dp-pops .dp-cash i{position:absolute;left:50%;top:50%;width:21px;height:21px;margin:-10px;background:linear-gradient(#fff0a8,#fff0a8) 6px 6px/3px 9px no-repeat,linear-gradient(#d98a1c,#d98a1c) 12px 6px/3px 9px no-repeat,linear-gradient(#ffc83e,#ffc83e) 6px 3px/9px 15px no-repeat,linear-gradient(#ffc83e,#ffc83e) 3px 6px/15px 9px no-repeat,#5a2c18;clip-path:polygon(6px 0,15px 0,15px 3px,18px 3px,18px 6px,21px 6px,21px 15px,18px 15px,18px 18px,15px 18px,15px 21px,6px 21px,6px 18px,3px 18px,3px 15px,0 15px,0 6px,3px 6px,3px 3px,6px 3px);opacity:0;animation:dp-coin 1s var(--d) cubic-bezier(.2,.7,.5,1) forwards,dp-spin .24s var(--d) steps(2) infinite alternate}
+@keyframes dp-cash{0%{transform:translate(-50%,-20%) scale(.3)}12%{transform:translate(-50%,-70%) scale(1.3)}22%,74%{transform:translate(-50%,-70%) scale(1);opacity:1}100%{transform:translate(-50%,-150%);opacity:0}}
+@keyframes dp-shine{50%{color:#fffbe0}}
+@keyframes dp-coin{0%{translate:0 0;opacity:1}42%{translate:calc(var(--x)*.7) var(--up);animation-timing-function:cubic-bezier(.5,0,.8,.4)}84%{translate:var(--x) 46px;opacity:1}100%{translate:calc(var(--x)*1.1) 38px;opacity:0}}
+@keyframes dp-spin{to{scale:.3 1}}
+@media(prefers-reduced-motion:reduce){.dp-game #dp-pops .dp-cash,.dp-game #dp-pops .dp-cash span{animation:dp-fade 1.6s forwards;transform:translate(-50%,-70%)}.dp-game #dp-pops .dp-cash span{transform:none}}
 @keyframes dp-fade{75%{opacity:1}100%{opacity:0}}
 @keyframes dp-fly{0%{transform:translate(-50%,-20%) scale(.3)}16%{transform:translate(-50%,-60%) scale(1.25)}30%{transform:translate(-50%,-70%) scale(1)}70%{opacity:1}100%{transform:translate(calc(-50% + var(--dx,0px)),-200%);opacity:0}}
 .dp-game #dp-shout{position:absolute;z-index:4;display:grid;place-items:center;pointer-events:none;font:400 clamp(42px,6.5vw,92px)/1 var(--pix);color:#fff7e6;text-align:center}
@@ -127,6 +140,7 @@
 .dp-game .dp-big b{display:block;font:400 25px/1.1 var(--pix);color:var(--plum);margin-bottom:2px}
 .dp-game .dp-big span{display:block;font-size:15px;line-height:1.3}
 .dp-game .dp-big .dp-price{font:400 28px/1 var(--pix);color:var(--teal)}
+.dp-game .dp-big .dp-shut{display:block;margin-top:5px;color:#a3262f;font-weight:700}.dp-game .dp-locked .dp-pic{filter:grayscale(1);opacity:.55}.dp-game .dp-locked b{color:#6d5566}.dp-game .dp-locked.dp-poor .dp-price{color:#a3262f}
 .dp-game .dp-big:disabled{cursor:default}.dp-game .dp-big.dp-poor .dp-price{color:#80604f}.dp-game .dp-big.dp-built{--c:var(--teal);background:#d8f5e4}
 .dp-game .dp-big[aria-pressed=true]{--c:var(--teal);background:#d8f5e4;outline:3px solid var(--teal);outline-offset:3px}
 .dp-game .dp-big.dp-show{cursor:default}
@@ -219,7 +233,7 @@
 .dp-game .dp-map{height:calc(var(--high)*clamp(1.12px,.14vh,1.3px))}
 .dp-game .dp-tag{padding:2px 5px 4px;font-size:16px}.dp-game .dp-tag strong{font-size:24px}
 .dp-game:is([data-phase=title],[data-phase=practice],[data-phase=verdict],[data-phase=pick],[data-phase=charm],[data-phase=camp],[data-phase=peddler],[data-phase=encounter],[data-phase=talk],[data-phase=end],[data-phase=meet],[data-phase=chart],[data-phase=rounds],[data-phase=bye],.dp-held) #dp-panel{max-height:70%}
-.dp-game .dp-body{padding:12px 12px 8px}.dp-game .dp-foot{padding:8px 12px 13px}.dp-game .dp-stem{font-size:17px}.dp-game .dp-choice{font-size:15px}.dp-game .dp-choices{gap:11px;margin-top:12px}
+.dp-game .dp-body{padding:12px 12px 8px}.dp-game .dp-sheet:has(>#dp-shut) .dp-body{--bt:12px}.dp-game .dp-foot{padding:8px 12px 13px}.dp-game .dp-stem{font-size:17px}.dp-game .dp-choice{font-size:15px}.dp-game .dp-choices{gap:11px;margin-top:12px}
 .dp-game #dp-intent{padding:3px 9px 5px;font-size:18px}.dp-game #dp-intent strong{display:inline;font-size:23px;margin-left:6px}
 .dp-game #dp-play{padding:0 12px 16px;gap:10px}
 .dp-game #dp-row{grid-template-columns:58px 1fr 116px;gap:12px 8px;align-items:center}
@@ -452,7 +466,7 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 }
 @media(min-width:1500px) and (min-height:900px) and (aspect-ratio > 1/1){
 .dp-game .qcard{--fs-stem:21px;--fs-body:18px}
-.dp-game .dp-body{padding:21px 23px 18px}
+.dp-game .dp-body{padding:21px 23px 18px}.dp-game .dp-sheet:has(>#dp-shut) .dp-body{--bt:21px}
 .dp-game .dp-case dd{font-size:17px}
 .dp-game #dp-hint{font-size:17px;max-width:950px}
 .dp-game #dp-hand .dp-card{width:164px;padding:9px}
@@ -510,6 +524,7 @@ box-shadow:calc(var(--px)*-1) 0 0 var(--c),var(--px) 0 0 var(--c),0 calc(var(--p
 @media(max-width:1099px),(max-height:689px),(orientation:portrait){
 .dp-game #dp-home{--tile:24px;left:7px;right:7px;bottom:max(8px,env(safe-area-inset-bottom));border-image:var(--rim);padding:10px;gap:4px;filter:var(--lift)}
 .dp-game #dp-home button:is(.dp-plain,.dp-go){display:grid;grid-template-columns:24px 1fr;align-content:center;align-items:center;gap:2px 5px;margin:0;padding:6px;background:linear-gradient(#393851,#242239);box-shadow:inset 0 2px #625a77;color:var(--paper);border:0;font-size:clamp(18px,5.5vw,23px);text-align:left}
+.dp-game #dp-home button.dp-plain:hover{background:linear-gradient(#454362,#2e2b48)}
 .dp-game #dp-home button.dp-go{background:linear-gradient(#18796f,#0e4851);box-shadow:inset 0 2px #7dd1b6}
 .dp-game #dp-home button:is(.dp-plain,.dp-go) small{grid-column:2;color:#f5d191;font-size:12px;margin:0}
 .dp-game #dp-home i{min-width:20px;height:20px;font-size:18px;top:-5px;right:-3px;padding:1px 4px;text-align:center}

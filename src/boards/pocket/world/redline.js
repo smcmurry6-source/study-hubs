@@ -79,6 +79,8 @@ module.exports = function redline(w) {
     /* a wall of themselves, one more on top, and whatever is on the other side has had it */
     const wall = async (F, hits, land, n, m, tartar) => { await frames(F, 'wind', [0, 1], 100); for (let i = 0; i < n; i++) { pose(F, 'stack', i % 3); sfx('stomp', F.x); shake(1.5); F.sy = .92; F.sx = 1.06; for (const s of [-1, 1]) burst(F.x + s * 30 * F.w, 8 + i * 18, 4, { c: BRICKS, v: 70, up: 40, s: 2, spin: true, life: .5, z: 92 }); await wait(120); } sfx('grow', F.x); ring(F.x, 42 * F.k, BRICKS[2], 70, .45); pose(F, 'stack', 2); await wait(140); for (let i = 0; i < hits.length; i++) { sfx('throw', F.x); await lob(F, 56 * F.k, 26, 210, { c: BRICKS, spin: true }); sfx('rock', T.x); burst(T.x + 8, 34, 9, { c: BRICKS, v: 110, up: 40, s: 2, spin: true, life: .6, z: 94 }); land(hits[i], i); await wait(110); } };
     return {
+      /* The Clot puts its hand up. Nothing gets past */
+      async halt(F, hits, land) { const a = F.x, d = F.d, to = T.home + F.L.reach; pose(F, 'halt', 0); for (let j = 1; j < 3; j++) { await tween(170, k => { F.x = lerp(a, to, (j - 1 + k) / 2); F.d = lerp(d, 0, (j - 1 + k) / 2); F.y = Math.sin(k * PI) * 5; }); F.y = 0; sfx('stomp', F.x); shake(3); } for (let i = 0; i < hits.length; i++) { F.f = 0; await wait(60); F.f = 1; await wait(60); F.f = 2; F.sx = 1.08; sfx('braked', T.x + 20); ring(T.x + 22, 40, F.L.goo[0], 52, .3); ring(T.x + 22, 40, C.white, 34, .22); slash(T.x + 20, 42, PI, C.white, 42, .2); shake(5); land(hits[i], i); await wait(170); } await back(F, 380); },
       async stacking(F, hits, land) { await wall(F, hits, land, 3); },
       async plugging(F, hits, land) { await wall(F, hits, land, 4); },
       /* all of them, at a run, because somebody said go */

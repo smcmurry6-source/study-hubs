@@ -3,7 +3,7 @@
 'use strict';
 const { esc, count } = require('./kit.js'), { GERMS } = require('../data/germs.js'), { REGIONS } = require('../data/regions.js');
 const people = require('../data/patients.js'), kits = require('../data/kits.js'), moods = require('../data/moods.js');
-const giants = 'calculus cavity lodger bruxa shaggy wisdom storm ringmaster crater dentures whitespot redcomplex'.split(' ');
+const giants = 'calculus cavity lodger bruxa shaggy wisdom storm ringmaster crater dentures whitespot redcomplex gumboil groove brokenfile highspot blister drysocket clot jawbreaker'.split(' ');
 const patient = w => people[w.region].name;
 function ticket(w) {
   return `<div class="dp-ticket"><b>${patient(w)} · ${REGIONS.find(r => r.id === w.region).name}</b><br>${kits[w.kit].name} kit · ${moods[w.mood].name} · ${count(w.n,'question')}</div>

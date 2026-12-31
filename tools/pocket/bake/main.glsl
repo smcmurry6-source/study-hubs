@@ -1,6 +1,9 @@
+#ifndef ZOOM
+#define ZOOM 1. // how many pixels to a unit: 2 for what the page draws at its own size (win.js signs, menu.js)
+#endif
 vec4 M(vec3 p){R=vec4(1e5,0,0,0);model(p);return R;}
 void main(){
-  vec2 px=floor(gl_FragCoord.xy)+.5+uTile-uOrg; float cy=cos(uPitch),sy=sin(uPitch),ca=cos(uYaw),sa=sin(uYaw);
+  vec2 px=(floor(gl_FragCoord.xy)+.5+uTile-uOrg)/ZOOM; float cy=cos(uPitch),sy=sin(uPitch),ca=cos(uYaw),sa=sin(uYaw);
   vec3 rx=vec3(ca,0,-sa),f=vec3(sa*cy,sy,ca*cy),up=cross(f,rx); // f points at the viewer
   vec3 ro=rx*px.x+up*px.y+f*uNear,rd=-f; float t=0.,tmax=uNear*2.;vec4 h=vec4(1e5);bool hit=false;
   for(int i=0;i<220;i++){h=M(ro+rd*t);if(h.x<.06){hit=true;break;}t+=h.x*STEP;if(t>tmax)break;}

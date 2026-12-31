@@ -11,7 +11,7 @@
      over     pay(n); n.offer is the charms the Surgery suite can keep one of, after a night that was won */
 'use strict';
 const { DEF, BAG } = require('../data/instruments.js'), { taught } = require('../data/lessons.js'), CHARMS = require('../data/charms.js'), KITS = require('../data/kits.js'), { GERMS, FIRST, byRegion } = require('../data/germs.js');
-const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), { scenes } = require('../data/scenes.js'), B = require('../data/balance.js'), STAFF = require('../data/staff.js');
+const MOODS = require('../data/moods.js'), DEPTHS = require('../data/depths.js'), ROOM = require('../data/night-rooms.js'), TRADES = require('../data/encounters.js'), { scenes } = require('../data/scenes.js'), B = require('../data/balance.js'), PATIENTS = require('../data/patients.js'), STAFF = require('../data/staff.js');
 const fights = require('./fight.js'), path = require('./path.js'), { next, shuffle } = require('./rng.js'), LAST = 'finale';      // the region that isn't one: the night in Linwood's mouth (rules/dust.js). No map of it, and halfway a camp
 const HEALTH = 60, CAMP = .3, GIFT = 25, PRICE = { instrument: 50, charm: 120, rare: 180, remove: 40 }, PAY = fights.PAY, PRIZE = 40;      // PRIZE: the boss's, on a night with a peddler. On one path he comes early, so less is spent, and this keeps what a night brings home where it was (RULES.md, "One path")
 
@@ -22,7 +22,7 @@ function create({ seed = 1, region = 'gumwood', story = 0, kit = 'student', dept
   const K = KITS[kit], n = {
     v: 1, seed: seed | 0, teach, region, story, kit, depth, mood, rooms: { ...rooms }, staff: staff.slice(), helper, pool: pool.slice(), charms: carried ? [carried] : [], uid: 0, bag: [], tally: {}, coin: 0,
     max: 0, hp: 0, stage: 'path', at: -1, way: 0, trail: [], path: null, fight: null, offer: null, shop: null, meeting: null, after: null, family: null,
-    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), trim: staff.includes('theo') ? STAFF.theo.n : 0, flowers: 0, swapped: false, met: null, read: null,
+    asked: 0, right: 0, best: 0, streak: 0, stops: 0, earned: { tips: 0 }, spent: 0, lost: 0, won: null, friends: [], polish: room({ rooms }, 'hygiene', 'polish'), rolls: room({ rooms }, 'kids', 'reroll'), trim: staff.includes('theo') ? STAFF.theo.n : 0, flowers: 0, swapped: false, met: null, read: null, tough: Math.imul(seed ^ 0x5bd1e995, 0x9e3779b1) >>> 31,
   };
   if (want) n.want = want; if (gentle) n.gentle = true;      // only then: a night saved before there was any such thing has no line for it
   n.max = Math.min(K.health, depth >= 3 ? K.health - (HEALTH - DEPTHS[2].n) : K.health) + room(n, 'break', 'health'); n.hp = n.max;
@@ -80,20 +80,23 @@ function go(n, k) {
 function someone(n) {
   const can = s => s.offers.filter(id => taught(n.teach, TRADES[id].after || 'path')), all = scenes(n.region).filter(s => can(s).length > 1), fresh = all.filter(s => !(n.met || []).includes(s.id));
   const rare = room(n, 'garden', 'rare') ? s => can(s).some(id => RARE(TRADES[id].win)) : () => false, k = room(n, 'garden', 'pair') ? 3 : 2, best = l => l.some(rare) ? l.filter(rare) : l;
-  const s = shuffle(n, best(fresh.length ? fresh : all))[0], got = shuffle(n, can(s)), from = (rare(s) ? got.sort((a, b) => RARE(TRADES[b].win) - RARE(TRADES[a].win)) : got).slice(0, k); n.met = [...(n.met || []), s.id];
+  const s = shuffle(n, best(fresh.length ? fresh : all))[0], /* what he can take tonight comes first, so there's never nothing but what he can't */ mixed = shuffle(n, can(s)), got = [...mixed.filter(id => fair(n, id)), ...mixed.filter(id => !fair(n, id))], from = (rare(s) ? got.sort((a, b) => RARE(TRADES[b].win) - RARE(TRADES[a].win)) : got).slice(0, k); n.met = [...(n.met || []), s.id];
   return { scene: s.id, from: s.offers.filter(id => from.includes(id)), asked: null };
 }
 const RARE = w => w.charm || w.instrument ? 1 : 0;
 function helperN(n, id) { return fights.helped({ helper: n.helper, mood: n.mood }, id); }
+/* who's at the end of it: the region's boss, or one of its two tough germs on the first two nights of its story. And who's at a tough stop on the way, the i-th of the path: never the one at the end,
+   and never the same one twice running (Sam, 2026-12-30). n.tough: which of the two is first, on a night with no story to say */
+const first2 = n => (n.story === 1 || n.story === 2) && !!(PATIENTS[n.region] || {}).ends, last = n => first2(n) ? PATIENTS[n.region].ends[n.story - 1] : byRegion(n.region, 'boss')[0];
+function tough(n, i) { const two = byRegion(n.region, 'tough'); if (first2(n)) return two.find(id => id !== last(n)); return two[((n.tough || 0) + n.path.stops.slice(0, i).filter(st => st[0].kind === 'tough').length) % two.length]; }
 /* which germs, and how strong */
 function foes(n, kind) {
   const own = id => ({ hp: 1, pow: 1, ...B.germ[id] }), R = B.rested, rested = Math.min(R.most, Math.max(R.least, 1 + (R.usual - n.asked) * (n.depth ? R.depth : R.each))), deep = 1 + B.stop * n.at, tale = (n.story ? B.story[n.story - 1] : 1) * (B.teach[n.teach] || 1) * (n.gentle ? B.gentle : 1), one = (id, role, g = { hp: 1, pow: 1 }) => ({ id, scale: B[role].hp * (role === 'boss' ? rested : 1) * own(id).hp * g.hp * tale * (role === 'boss' ? 1 : deep), pow: B[role].pow * own(id).pow * g.pow * tale * (role === 'boss' ? 1 : deep) });
-  const [tough] = byRegion(n.region, 'tough'), [boss] = byRegion(n.region, 'boss');
   if (n.teach === 1) return [{ ...FIRST }]; if (n.region === LAST) return [{ id: 'dust', n: kind === 'boss' ? 4 : 0 }];
-  if (kind === 'tough') return [one(tough, 'tough')];
+  if (kind === 'tough') return [one(tough(n, n.at), 'tough')];
   if (kind === 'boss') {
     // a region's first two nights end with its tough germ, grown to a boss's size
-    const list = n.story === 1 || n.story === 2 ? [{ ...one(tough, 'tough'), scale: rested * tale * own(tough).hp * B.guest[n.story - 1].hp, pow: tale * own(tough).pow * B.guest[n.story - 1].pow }] : [one(boss, 'boss')];
+    const end = last(n), list = first2(n) ? [{ ...one(end, 'tough'), scale: rested * tale * own(end).hp * B.guest[n.story - 1].hp, pow: tale * own(end).pow * B.guest[n.story - 1].pow }] : [one(end, 'boss')];
     if (n.depth >= 12) list.push(one(shuffle(n, byRegion(n.region, 'small')).find(id => id !== 'raft'), 'small', B.group[2])); return list;
   }
   const who = n.path.stops[n.at][n.way].who || group(n); return who.map(id => one(id, 'small', who.length > 1 ? B.group[who.length] : undefined));
@@ -112,7 +115,8 @@ function begin(n, kind) {
 function settle(n) {
   const s = n.fight; if (n.stage !== 'fight' || !s.over) return n; const kind = n.path.stops[n.at][n.way].kind;
   if (s.grew) n.max += s.grew; n.hp = Math.min(n.max, s.hp); n.asked += s.asked; n.right += s.right; n.best = Math.max(n.best, s.best); n.streak = s.streak; n.tally = s.tally; n.coin = s.coin; n.lost += s.stolen; n.earned.tips += s.tips; if (room(n, 'pharmacy', 'free') && !s.f.med) n.dosed = 1;
-  s.friends.forEach(id => { if (!n.friends.includes(id)) n.friends.push(id); }); n.fight = null; n.offer = null;
+  s.friends.forEach(id => { if (!n.friends.includes(id)) n.friends.push(id); }); n.fight = null; n.offer = null; n.knew = { ...n.knew, ...Object.fromEntries(n.bag.filter(c => n.tally[c.u]).map(c => [c.u, c.id])) };      // what was played, by name, for the notice board: it may be left behind before the night's over
+ 
   if (s.over === 'lose') { n.won = false; n.stage = 'over'; return n; }
   cleared(n); if (n.region === LAST) { n.stops += 3; if (kind !== 'boss') { n.stage = 'path'; return n; } } if (kind === 'boss') { n.won = true; n.stage = 'over'; n.offer = room(n, 'surgery', 'carry') && n.charms.length ? n.charms.slice() : null; return n; }
   if (kind === 'tough' && n.charms.includes('lunchbox')) heal(n, CHARMS.lunchbox.n);
@@ -188,4 +192,4 @@ function pay(n) {
 }
 /* what it would pay if it ended now, the fight in progress and all: it goes in the save as it's earned */
 function soFar(n) { const s = n.fight; return pay(s ? { ...n, right: n.right + s.right, best: Math.max(n.best, s.best), lost: n.lost + s.stolen, earned: { tips: n.earned.tips + s.tips } } : n); }
-module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, polish, trim, studied, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes };
+module.exports = { soFar, some, create, ways, cable, go, settle, take, reroll, polish, trim, studied, wear, camp, buy, sell, leave, fair, meet, reply, offer, bet, STALLS, money, pay, foes, last, tough };

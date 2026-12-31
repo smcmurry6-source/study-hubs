@@ -138,7 +138,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [desktop, phone, game, game 2, game 3, game 4]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in four jobs of its own, a quarter in each
+        part: [desktop, phone, game, game 2, game 3, game 4, game 5, game 6, game 7]   # the desktop half has the question-bank lint and preview safety; the phone half the top bars; Deep Pocket is played in seven jobs of its own, a seventh in each (four ran past the time limit on slow runners, 2026-12-31; an odd number, so each has all four sizes in it)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -149,13 +149,13 @@ jobs:
       - name: Install headless Chromium
         # The system packages come from Ubuntu's mirror. When the runner can't reach it (2026-11-11: three runs in a row
         # couldn't resolve azure.archive.ubuntu.com, and every package that failed was an optional font), install the
-        # browser alone: the runner image already has the libraries Chromium needs.
+        # browser alone: the runner image already has the libraries Chromium needs. The same after three minutes (it takes
+        # about 20 seconds): on 2026-12-31 the mirror sent 32 KB a second, and two jobs spent 12 of their 20 minutes here.
         run: |
           npm i --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium || {
-            echo "::warning::Ubuntu's package mirror was unreachable: Chromium installed without its system packages (the runner image has the ones it needs)"
-            npx playwright install chromium
-          }
+          sudo env "PATH=$PATH" timeout -k 10 180 npx playwright install-deps chromium ||
+            echo "::warning::Ubuntu's package mirror was unreachable or too slow: Chromium installed without its system packages (the runner image has the ones it needs)"
+          npx playwright install chromium
       - name: Click through the hubs this PR changes (every hub on main or when a shared file changes) and lint their question banks
         if: ${{ !startsWith(matrix.part, 'game') }}
         env:
@@ -168,7 +168,7 @@ jobs:
           FULL: ${{ needs.scope.outputs.game }}
           PART: ${{ matrix.part }}
         run: |
-          if [ "$FULL" != no ]; then node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || 4 }}/4
+          if [ "$FULL" != no ]; then node tools/ci/game-play.js --part ${{ matrix.part == 'game' && 1 || matrix.part == 'game 2' && 2 || matrix.part == 'game 3' && 3 || matrix.part == 'game 4' && 4 || matrix.part == 'game 5' && 5 || matrix.part == 'game 6' && 6 || 7 }}/7
           elif [ "$PART" = game ]; then node tools/ci/game-play.js --only longest
           else echo "Only questions changed: the long-question fit check runs in the first game job."; fi
       - name: Deep Pocket's music, listened to through a scripted night (every change on a bar, none over a question)

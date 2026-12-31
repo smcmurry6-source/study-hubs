@@ -79,7 +79,7 @@
     /* the sheets, two pictures each: what every pixel is made of, exact, and its shape (which way it faces and how near), in gray at half the
        size. There is room for seven at a time. The first three are always here; the others take turns: the burrow or the practice's rooms, a region's own
        sheet or the practice's people, and one season. The last is the decorations', which atlas.js doesn't know: add(name, where its pictures are); tile(name, is it a floor?) is a wallpaper's number for a sprite's map. use(name) says whose turn it is. A sprite of a sheet that isn't in yet, or whose turn it isn't, isn't drawn */
-    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, enamel: 3, canals: 3, bridgeworks: 3, papilla: 3, echo: 3, redline: 3, fair: 3, finale: 3, people: 3, yard: 4, winter: 5, spring: 5, summer: 5, fall: 5, every: 5, decor: 6, opening: 6 }, PLACES = 7;
+    const PLACE = { pocket: 0, burrow: 1, rooms: 1, clinic: 2, gumwood: 3, enamel: 3, canals: 3, bridgeworks: 3, papilla: 3, echo: 3, redline: 3, fair: 3, finale: 3, people: 3, yard: 4, stands: 4, winter: 5, spring: 5, summer: 5, fall: 5, every: 5, decor: 6, opening: 6 }, PLACES = 7;
     const names = Object.keys(ART.sheets), sheets = names.map(() => null), SPR = {}, turn = [0, 1, 2, 3, names.indexOf('yard'), names.indexOf('winter'), names.indexOf('decor')], picture = n => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('Could not load ' + n)); url.sheet(i, n + '.webp'); });
     const UNITS = [0, PLACES].map(k => Array.from({ length: PLACES }, (_, i) => i + k)), none = g && [tex(g.NEAREST, 1, 1), tex(g.LINEAR, 1, 1)];
     async function load(n) {
@@ -251,6 +251,9 @@
     const due = []; let freeAt = 0; E.cost = 0;
     E.sent = now => { const s = g.fenceSync(g.SYNC_GPU_COMMANDS_COMPLETE, 0); g.flush(); if (s) due.push({ s, at: now }); };
     E.waiting = now => {
+      // Some phones never signal a fence that was waiting when the page was put away or memory ran short.
+      // Waiting for it would hold the last picture on the screen for good, so after a second it's let go.
+      while (due.length && now - due[0].at > 1000) { const d = due.shift(); g.deleteSync(d.s); freeAt = now; }
       while (due.length && g.clientWaitSync(due[0].s, 0, 0) !== g.TIMEOUT_EXPIRED) { const d = due.shift(); g.deleteSync(d.s); E.cost += (Math.min(!d.waited && now - d.at < 40 ? 17 : 500, now - Math.max(d.at, freeAt)) - E.cost) * .2; freeAt = now; }
       // A fence that passed on the very next poll only tells us the display cadence.
       // At 30 Hz, treating that as 33 ms of GPU work cuts a healthy device down to 10 fps.

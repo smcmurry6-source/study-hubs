@@ -7,7 +7,7 @@ function print(page, i, { day, art, onBack }) {
   const p = page.sheet(`<div class="dp-body"><article class="dp-molar"><header><h2>The Harbor Molar</h2><p><span>No. ${i.no.toLocaleString('en-US')}</span><span>${esc(day)}</span><span>One button</span></p></header>
     <div class="dp-m-top">${art ? `<img src="${art}" alt="">` : ''}<div><h3>${esc(i.head[0])}</h3><p>${esc(i.head[1])}</p>${i.brief ? `<p class="dp-m-brief"><b>Also:</b> ${esc(i.brief)}.</p>` : ''}</div></div>
     <p class="dp-m-log">From the lighthouse: ${esc(i.log)}</p>
-    <div class="dp-m-cols">${col('radio', 'The Night Cave, 3 am', i.radio)}${col('letter', 'Letters', i.letter)}
+    <div class="dp-m-cols">${col('radio', 'The Night Cave, 3 am', i.radio)}${col('letter', 'Letters from people you’ve helped', i.letter)}
     <section class="dp-m-ads"><h3>Small ads</h3><ul>${i.ads.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>${col('fixed', 'Corrections', i.fixed)}</div></article></div>
     <div class="dp-foot"><button type="button" class="dp-go" id="dp-fold">Fold it up</button></div>`, 'The Harbor Molar');
   page.$('fold').onclick = onBack; return p;

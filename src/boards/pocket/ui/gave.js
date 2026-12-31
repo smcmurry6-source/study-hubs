@@ -11,7 +11,7 @@ const SAYS = {
 };
 /* k: the trade (data/encounters.js); up: how much health; c: the instrument left behind or polished. pop puts a number up over Timmy. Nothing to say for the rest */
 function gave(n, k, up, c, pop) {
-  if (up) pop(up > 0 ? `+${up}` : `−${-up}`, up > 0 ? 'heal' : 'me'); else if (k === 'tip') pop('+$40', 'note');
+  if (up) pop(up > 0 ? `+${up}` : `−${-up}`, up > 0 ? 'heal' : 'me'); else if (k === 'tip') pop('+$40', 'cash');
   return SAYS[k] && (c || k === 'tip' || k === 'rest') ? `<p class="dp-new" id="dp-gave"><b>${esc(scene(n.met.at(-1)).name)}</b>${esc(SAYS[k](n, up, c))}</p>` : '';
 }
 module.exports = { gave, CSS };

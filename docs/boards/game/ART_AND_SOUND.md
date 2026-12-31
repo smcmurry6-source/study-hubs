@@ -29,7 +29,7 @@ generators and no bought art. Lanterns, the headlamp and hits really light the s
 | Part | Gumwood's | Where |
 |---|---|---|
 | Ground, houses, far layer, ceiling, foreground | 5 layers | `tools/pocket/bake/env.glsl` |
-| Five germs, each with its own silhouette and moves | Gingi, Trep, Fuso, Old Calculus, and The Red Complex, whose third is Tanny | a `.glsl` each, poses in `frames.js`, looks in `world/looks.js` |
+| Six germs, each with its own silhouette and moves | Gingi, Trep, Fuso, Old Calculus, The Gumboil, and The Red Complex, whose third is Tanny | a `.glsl` each (every region's second tough germ is in `toughs.glsl`), poses in `frames.js`, looks in `world/looks.js` |
 | What each turns into, beaten or befriended | 5 small ones, 4 frames each | the same model, smaller |
 | Where the boss is fought | the raft and its pool | `raft.glsl`, `world/gumwood.js` |
 | Five people to meet | picker, fairy, a hopeful germ, a locked box, two papillae | `props.glsl`, `PROPS` in `world/burrow.js`, words in `data/scenes.js` (another region's: `regions/<id>-scenes.js`) |
@@ -110,6 +110,8 @@ node tools/pocket/look.js <dir> pack moods --size phone,laptop             # kit
 
 What looking caught in Gumwood and no test did: the map hid its own boss on a laptop, a goodbye swung the camera about, and a big portrait pushed the button off a short phone.
 
+**What moves slowly mustn't shimmer** (Sam, 2026-12-30: "a weird scanning effect"). A sprite turned a degree or two is redrawn on the pixel grid, and its rows jump one after another as it swings. Lanterns, and the Red Complex's raft, move whole pixels and stay upright; only the rope bends.
+
 **Then the tests.** `game-data.test.js` checks a region as soon as it has scenes or a story: everyone in it is drawn, five people with true numbers, the story's length,
 and the weight, of its pictures and of its script.
 
@@ -142,7 +144,7 @@ What looking caught in Enamel Heights: lamps that burned holes in the snow, icic
 | | Pieces | Size, at most |
 |---|---|---|
 | Timmy | 14 animations, 6 kit outfits, 60 instruments in hand by family, headlamp | 200 KB |
-| Each region (8) | Ground, houses, far and near layers, ceiling, weather, 12 props, healed version, 5 germs, map backdrop | 700 KB |
+| Each region (8) | Ground, houses, far and near layers, ceiling, weather, 12 props, healed version, 6 germs, map backdrop | 820 KB |
 | Clinic | 14 rooms at 3 levels, yard, street, four seasons. *DP-08b: the first two rooms, what grows on the lawn and everyone in them 38 KB, the other rooms and the wreck 156, the yard 112, a season 5 to 21, of which only one is ever fetched* | 500 KB |
 | People | 9 regulars, 6 staff, 16 patients from parts, Mason the cat: walk, sit, lie, talk. *DP-07: eleven busts with five faces each, colored by `data/people.js`, two children and the thank-yous: 67 KB, fetched the first time by day. DP-09a: the staff and eight regulars are the town's builds in their own colors (`data/town.js`), with Mason (`floss`), the basket and the keepsakes on the same sheet, 72 KB in all* | 200 KB |
 | The opening | Graduation hall, ferry and harbor, the dark practice; Timmy in cap and gown ([OPENING.md](OPENING.md)) | 400 KB, only if watched |
