@@ -1640,7 +1640,8 @@
     "opath",
     "micro",
     "pros",
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "candidiasis",
    "recorded": "2026-12-19",
@@ -9594,7 +9595,8 @@
    "units": [
     "opath",
     "medcx",
-    "rad"
+    "rad",
+    "physio"
    ],
    "topic": "brown-tumor",
    "recorded": "2026-12-19"

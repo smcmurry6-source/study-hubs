@@ -1,0 +1,157 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Every distractor ends with him flying or delaying (B review in a week, C doctor after the flight, D clear him to fly), and A is the only option that stops the flight or acts urgently, so a test-wise student can pick A.",
+    "suggestion": "Make one distractor urgent but wrong, e.g. 'Send him to an emergency department for a cardiac check and let him fly if it is normal'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the only option that calls EMS or escalates in an obviously ill patient; A, B and D are all in-office or go-home actions.",
+    "suggestion": "Give one distractor an EMS call with the wrong reading, e.g. B 'Anxiety is driving it, so call EMS and coach him to slow down'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue says the needle 'falls only when the liquid is gone', but the cited fact's own condition says rapid use cools the cylinder and can lower the reading even with liquid left. 'A busy afternoon' with only room temperature held steady leaves that open (no option offers it, so A stays best).",
+    "suggestion": "Soften the cue to 'A steady fall means the nitrous liquid is gone' and add one sentence in the explanation that heavy flow can chill the cylinder and dip the reading for a while."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option D ('About the same share of nitrous is left as the needle shows of its usual reading') is hard to parse.",
+    "suggestion": "Reword: 'The share of gas left equals the reading divided by the usual reading'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation's management line (stimulate, support airway and breathing, monitor) omits calling for help/EMS for a sedated patient who is hard to rouse at 6 breaths a minute.",
+    "suggestion": "Add 'call for help and activate EMS if she does not respond promptly'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Gently raise the findings and arrange a prompt medical check' is the only tactful, referral-style option with a sound premise, a familiar test-wise pattern.",
+    "suggestion": "Trim 'Gently', or give one distractor the same tact, e.g. 'Gently advise her to stop acidic drinks and recheck the wear'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'At the monthly check' may suggest that a monthly check of emergency oxygen is enough.",
+    "suggestion": "Say 'At a routine check' instead."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box describes one crown recemented twice and then refers to 'the new crown' without ever saying a new one was made.",
+    "suggestion": "Add to History or Findings: 'A new full metal crown has been made'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line A says polycarboxylate 'has no evidence of holding up to pressure change'; neither cited fact mentions polycarboxylate, so the record does not support the statement.",
+    "suggestion": "Reword: 'It was not the cement shown to hold up in these tests; resin was'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Orange juice' is not specified as regular; calcium-fortified orange juice is common and far less erosive, which weakens the calcium contrast the key rests on.",
+    "suggestion": "Write 'regular (not calcium-fortified) orange juice'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B and its why line go straight to a workup on one 90% reading without saying to confirm it first (probe fit, cold hands, repeat reading).",
+    "suggestion": "Add to the explanation that the sea-level reading is rechecked first and worked up if it holds."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ }
+]

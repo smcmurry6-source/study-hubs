@@ -1665,7 +1665,8 @@
    ],
    "units": [
     "anes",
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "sedation-monitoring",
    "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
@@ -1727,7 +1728,8 @@
    ],
    "units": [
     "anes",
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "sedation-monitoring",
    "errata": "2026-12-05: verifier pass, before any item used it: claim corrected to match the source.",
