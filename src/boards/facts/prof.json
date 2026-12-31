@@ -6971,6 +6971,220 @@
     "prof"
    ],
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "QI-9",
+   "status": "verified",
+   "risk": "low",
+   "topic": "audit-sample",
+   "claim": "A simple random sample gives every unit in the target population an equal chance of inclusion. For an audit of visits, draw from all eligible visits. Sampling patients instead can underrepresent visits by frequent attenders.",
+   "conditions": "The audit defines the eligible population and criterion in advance. Other sampling designs can work with suitable weighting.",
+   "cites": [
+    {
+     "src": "statcan-srs",
+     "loc": "Simple random sampling",
+     "quote": "each sampling unit of a population has an equal chance of being included in the sample"
+    },
+    {
+     "src": "statcan-srs",
+     "loc": "Simple random sampling",
+     "quote": "To select a simple random sample, you need to list all of the units in the survey population."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ERGO-8",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "cubital-tunnel",
+   "claim": "Ulnar nerve compression at the elbow can cause tingling in the little finger and adjacent half of the ring finger. Reduce prolonged elbow flexion and direct pressure at the inner elbow.",
+   "conditions": "A suggestive pattern, not a definitive diagnosis or an alternative to evaluation.",
+   "cites": [
+    {
+     "src": "aaos-cubital",
+     "loc": "Anatomy and symptoms",
+     "quote": "The ulnar nerve gives feeling to the little finger and half of the ring finger."
+    },
+    {
+     "src": "aaos-cubital",
+     "loc": "Anatomy and symptoms",
+     "quote": "Numbness and tingling in the ring finger and little finger are common symptoms of ulnar nerve entrapment."
+    },
+    {
+     "src": "aaos-cubital",
+     "loc": "Home remedies",
+     "quote": "Avoid activities that require you to keep your arm bent for long periods of time."
+    },
+    {
+     "src": "aaos-cubital",
+     "loc": "Home remedies",
+     "quote": "Avoid leaning on your elbow or putting pressure on the inside of your arm."
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HPA-25",
+   "status": "verified",
+   "risk": "high",
+   "topic": "secured-phi",
+   "claim": "Federal HIPAA breach notices concern unsecured PHI. Qualifying encryption of stored data protects it for this purpose when the decryption process and key remain secure. A login password alone on unencrypted records does not qualify.",
+   "conditions": "Consider data at rest with no other accessible copies. Loss of protection alone does not establish a reportable breach. Apply the breach assessment and exceptions separately.",
+   "cites": [
+    {
+     "src": "hhs-phi-secure",
+     "loc": "Electronic PHI",
+     "quote": "such confidential process or key that might enable decryption has not been breached"
+    },
+    {
+     "src": "hhs-phi-secure",
+     "loc": "Electronic PHI",
+     "quote": "Valid encryption processes for data at rest are consistent with NIST Special Publication 800-111"
+    },
+    {
+     "src": "hhs-breach-rule",
+     "loc": "Unsecured Protected Health Information and Guidance",
+     "quote": "must only provide the required notifications if the breach involved unsecured protected health information"
+    },
+    {
+     "src": "hhs-breach-rule",
+     "loc": "Unsecured Protected Health Information and Guidance",
+     "quote": "specifies encryption and destruction as the technologies and methodologies"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PM-5",
+   "status": "verified",
+   "risk": "high",
+   "topic": "federal-exclusion",
+   "claim": "Medicaid cannot pay for services furnished by a person under active OIG exclusion, even under a nonexcluded dentist’s claim or as part of a bundle. OIG recommends checking the exclusion list before hiring.",
+   "conditions": "Assume confirmed identity and no waiver. An active state license does not resolve federal payment eligibility. This is not a universal ban on employment or a blanket legal mandate to screen.",
+   "cites": [
+    {
+     "src": "oig-exclusion",
+     "loc": "Footnote 1",
+     "quote": "health care programs are Medicare, Medicaid"
+    },
+    {
+     "src": "oig-exclusion",
+     "loc": "p. 6, Exclusion from federal health care programs",
+     "quote": "no Federal health care program payment may be made for any items or services furnished (1) by an excluded person"
+    },
+    {
+     "src": "oig-exclusion",
+     "loc": "p. 6, Exclusion from federal health care programs",
+     "quote": "other bundled payment"
+    },
+    {
+     "src": "oig-exclusion",
+     "loc": "p. 6, Exclusion from federal health care programs",
+     "quote": "even if the payment is made to a State agency or a person that is not excluded"
+    },
+    {
+     "src": "oig-exclusion",
+     "loc": "p. 15, screening",
+     "quote": "providers should check the LEIE prior to employing or contracting with persons"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "QI-10",
+   "status": "verified",
+   "risk": "low",
+   "topic": "run-chart-shift",
+   "claim": "A long run on one side of the median signals a possible shift. Eight consecutive readings below a baseline median in ten observations qualify across the compared rules even if values fluctuate. A steady fall tests a trend instead.",
+   "conditions": "Cutoffs vary by rule and series length. Use a fixed baseline and ten observations, none equal to the median. A signal alone cannot prove causation.",
+   "cites": [
+    {
+     "src": "plos-run-chart",
+     "loc": "Introduction and Fig. 1",
+     "quote": "unusually long runs of data points on one side of the median"
+    },
+    {
+     "src": "plos-run-chart",
+     "loc": "Introduction and Fig. 1",
+     "quote": "The median is calculated from the first 12 data points (baseline)."
+    },
+    {
+     "src": "plos-run-chart",
+     "loc": "Introduction and Fig. 1",
+     "quote": "Perla suggests runs of six or more data points"
+    },
+    {
+     "src": "plos-run-chart",
+     "loc": "Introduction and Fig. 1",
+     "quote": "while Carey suggests seven or eight"
+    },
+    {
+     "src": "plos-run-chart",
+     "loc": "Introduction and Fig. 1",
+     "quote": "in a run chart of 10 data points, a run of eight would be considered unusually long"
+    },
+    {
+     "src": "plos-run-chart",
+     "loc": "Introduction and Fig. 1",
+     "quote": "the trend test, which identifies unusually long runs of data points all going up or down"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ETH-46",
+   "status": "verified",
+   "risk": "medium",
+   "topic": "disclosure-preference",
+   "claim": "Ask how the patient wants information shared. Honor genuine requests to decline certain information or have a designated person receive it. A relative cannot make that choice for a capable patient. Disclosure can be paced to the patient’s wishes.",
+   "conditions": "Apply physician ethics guidance by analogy in dentistry. Nonemergency setting. Receiving information does not itself establish legal decision-making authority.",
+   "cites": [
+    {
+     "src": "ama-withholding",
+     "loc": "Opinion 2.1.3",
+     "quote": "withholding information without the patient’s knowledge or consent is ethically unacceptable"
+    },
+    {
+     "src": "ama-withholding",
+     "loc": "Opinion 2.1.3",
+     "quote": "Encourage the patient to specify preferences regarding communication of medical information"
+    },
+    {
+     "src": "ama-withholding",
+     "loc": "Opinion 2.1.3",
+     "quote": "Honor a patient’s request not to receive certain medical information or to convey the information to a designated surrogate"
+    },
+    {
+     "src": "ama-withholding",
+     "loc": "Opinion 2.1.3",
+     "quote": "provided these requests appear to represent the patient’s genuine wishes."
+    },
+    {
+     "src": "ama-withholding",
+     "loc": "Opinion 2.1.3",
+     "quote": "Information may be conveyed over time in keeping with the patient’s preferences"
+    }
+   ],
+   "units": [
+    "prof"
+   ],
+   "recorded": "2026-12-31"
   }
  ]
 }
