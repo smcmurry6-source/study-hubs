@@ -2165,6 +2165,226 @@ const items = [
     concept: "numb-lip-no-recovery",
     sec: "oms-complications"
   },
+  { // b-oms-0188
+    id: "b-oms-0188", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "The gum over tooth 32 has been sore twice this year and is calm today. The patient is 21 and healthy. Tooth 30 was lost to decay, and the patient hopes to keep tooth 32. A radiograph shows it standing upright, with room to come in against tooth 1. Thick gum covers half of its crown. Which plan fits best?",
+    choices: [
+      "Take out tooth 32, because its gum has flared up twice",
+      "Cut back the gum, because tooth 32 has room to come in",
+      "Take out tooth 1, because it may press on the lower gum",
+      "Leave everything alone, because the gum is calm today"
+    ],
+    answer: 1, fixed: false,
+    ex: "Tooth 32 is upright, has room and has a tooth to bite against. Only thick gum is in its way, so cutting the gum back gives it a chance to come in. That matters here, because tooth 30 is gone and the patient wants to keep tooth 32. If it still doesn't come in, taking it out is the next step. Taking it out now is the most tempting choice, since a second flare-up is a common reason to remove a wisdom tooth. It would fit a tooth that is tipped or has no room.",
+    why: [
+      "Two flare-ups often do lead to removal. This tooth is upright with room to come in, and the patient has a reason to keep it.",
+      "Correct. Thick gum is all that holds this tooth back. If it still fails to come in, removal is considered.",
+      "This can ease a sore flare-up, but the gum still covers tooth 32, and it would lose the tooth that it bites against.",
+      "The pocket under the gum is still there, so food and plaque will collect and the soreness is likely to return."
+    ],
+    cue: "Upright, with room, under thick gum: cut back the gum first. No room: take the tooth out.",
+    refs: ["TMX-19", "TMX-13", "TMX-4"], unnamed: { "TMX-4": "Cited only for a second flare-up being a common reason to remove the tooth; the key rests on TMX-19 and the patient's own reason to keep it." }, cc: "CC18", fk: "FK7", cog: 3, diff: 2, concept: "pericoronitis-operculectomy", sec: "oms-third-molars"
+  },
+  { // b-oms-0189
+    id: "b-oms-0189", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Each tooth below has a sound crown and has to come out. Which one is the best candidate for cutting its roots apart from the start?",
+    choices: [
+      "Tooth 14: three roots spread wide, loose, with bone loss to the root tips",
+      "Tooth 2: three roots fused into one cone, firm in dense bone",
+      "Tooth 8: one cone-shaped root, firm in dense bone",
+      "Tooth 3: three roots spread wide, firm in dense bone"
+    ],
+    answer: 3, fixed: false,
+    ex: "Roots that spread apart can't leave a tight socket along one path. Heavy force on them can break a root, or push one into the sinus. Cutting the buccal roots of tooth 3 away from the rest lets each part come out its own way with less force. Tooth 14 is the most tempting wrong answer, because its roots spread just as widely. But little bone is left to hold it, so it can come out whole. A single cone-shaped root can be turned to loosen it, even in dense bone.",
+    why: [
+      "Its roots spread as widely as those of tooth 3, but it is loose, with little bone left to hold them.",
+      "Fused roots act as one cone, so they share one path out.",
+      "A single cone-shaped root can be loosened by turning it, and there are no roots to separate.",
+      "Correct. Spread roots held in dense bone need a lot of force to come out together, and that can break them."
+    ],
+    cue: "Spread roots plus firm, dense bone: cut them apart before you force them.",
+    refs: ["EXO-14", "EXO-5", "EXO-3"], cc: "CC33", fk: "FK1", cog: 3, diff: 2, concept: "section-divergent-roots", sec: "oms-exodontia"
+  },
+  { // b-oms-0190
+    id: "b-oms-0190", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Tooth 19 was taken out this morning. The patient takes no medicines. The patient has bitten on moist gauze for 20 minutes, twice, but the socket still bleeds, so the patient comes back. With suction, the dentist sees blood welling up from the bone deep in the socket. The gum edges are dry. What should be done next?",
+    choices: [
+      "Pack the socket with a gelatin sponge, and stitch over it",
+      "Stitch the gum edges together, with nothing in the socket",
+      "Put fresh gauze over the socket for a third 20 minutes",
+      "Inject lidocaine with epinephrine, and send the patient home when it slows"
+    ],
+    answer: 0, fixed: false,
+    ex: "When pressure fails, find where the blood comes from. Here it is the bone deep in the socket, so the treatment has to reach it. A gelatin sponge or oxidized cellulose fills the socket and helps a clot form, and stitches hold the packing in place. Stitching the gum alone is tempting, but the gum isn't what is bleeding. Epinephrine narrows the vessels for a while, and the bleeding can return at home as it wears off. If packing fails too, look for a bleeding disorder.",
+    why: [
+      "Correct. The sponge works where the bone is bleeding, and the stitches hold it there.",
+      "This would suit a bleeding gum edge. Here the gum is dry, and blood would keep coming from the bone below.",
+      "Pressure from above has failed twice. The next step is to treat the source.",
+      "Epinephrine helps for a short time. The bleeding can start again at home when it wears off."
+    ],
+    cue: "Pressure failed twice: find the source. If it's the bone, pack the socket and stitch over it.",
+    refs: ["PXB-3", "PXB-2", "PXB-1", "PXB-5"], cc: "CC18", fk: "FK6", cog: 2, diff: 2, concept: "bleeding-socket-find-source", sec: "oms-complications"
+  },
+  { // b-oms-0191
+    id: "b-oms-0191", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 24-year-old will get a lower partial denture to replace teeth 29 to 31. Its base will rest on the gum over tooth 32, which lies impacted just below the surface. Tooth 32 has never hurt, its radiograph shows no disease, and its roots are well clear of the nerve canal. Which plan does AAOMS favor?",
+    choices: [
+      "Make the denture, and take out tooth 32 if the gum gets sore",
+      "Make the denture, and check tooth 32 with regular radiographs",
+      "Take out all of tooth 32, and then make the denture",
+      "Take out the crown of tooth 32, and then make the denture"
+    ],
+    answer: 2, fixed: false,
+    ex: "AAOMS usually has dentists watch a healthy third molar. It favors taking one out in a few situations, and one is a denture that will sit over it. The tooth is just below the surface, the patient is 24 and surgery gets harder with age, so this is a good time. Regular radiographs are the most tempting choice, because the tooth is healthy today. That plan suits a healthy tooth with nothing planned over it. In an older patient with a deep tooth, leaving it may be wiser.",
+    why: [
+      "Waiting for soreness means surgery at an older age, and the denture may no longer fit afterward.",
+      "This is right for a healthy third molar with no denture planned over it.",
+      "Correct. AAOMS favors removal when a removable denture will lie over the third molar.",
+      "Leaving the roots is meant for a tooth whose roots are close to the nerve canal. These are well clear of it."
+    ],
+    cue: "Healthy third molar under a planned denture, young patient: take it out first.",
+    refs: ["TMX-2", "TMX-1", "TMX-12"], cc: "CC32", fk: "FK4", cog: 2, diff: 2, concept: "third-molar-under-denture", sec: "oms-third-molars"
+  },
+  { // b-oms-0192
+    id: "b-oms-0192", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 66-year-old has taken alendronate by mouth for osteoporosis for 3 years and asks for an implant to replace tooth 30. She has no other illness and takes no other medicine. Going by AAOMS's 2022 paper, what should she be told about the risk of dead jawbone?",
+    choices: [
+      "The risk is high, unless she stops the drug for two months first",
+      "The risk is low, but trouble can still appear more than a year later",
+      "The risk is high, so implants are ruled out while she takes it",
+      "The risk is low, and it has passed once the implant is firm"
+    ],
+    answer: 1, fixed: false,
+    ex: "At osteoporosis doses the risk is low, so AAOMS allows implants after a talk about the risk. That talk should also cover late trouble. Most cases of dead bone around implants came more than 12 months after placement, so she needs regular checks for years. The most tempting wrong answer says that the risk ends when the implant is firm, but in many cases the bone died around implants that had fused well. AAOMS's experts did not agree on stopping these drugs before surgery. The ban on implants is for people who get these drugs by vein for cancer.",
+    why: [
+      "The risk is low at osteoporosis doses. AAOMS's experts could not agree that a break from the drug helps.",
+      "Correct. The risk is low, and most cases around implants appeared after more than a year. She needs regular checks.",
+      "This is the advice for people with cancer who get these drugs by vein.",
+      "The risk is low, but a firm implant doesn't end it. The bone around a well-fused implant can still die."
+    ],
+    cue: "Osteoporosis dose: an implant is possible with consent, and checks continue for years.",
+    refs: ["IMP-19", "MR-3", "MR-5"], cc: "CC31", fk: "FK6", cog: 2, diff: 2, concept: "implant-osteoporosis-consent", sec: "oms-implants"
+  },
+  { // b-oms-0193
+    id: "b-oms-0193", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "After a car crash, a 24-year-old lies on his back, gurgling. His lower jaw is broken on both sides near the canines, and his lower front teeth sit 1 cm behind where they belong. Suction brings up a little blood, but the gurgling goes on. A helper is holding his neck still. What should be done next to open the airway?",
+    choices: [
+      "Press the front piece of the jaw up against the upper teeth",
+      "Tilt the head back, and lift the chin",
+      "Fit a stiff collar snugly under the chin",
+      "Pull the front piece of the jaw forward"
+    ],
+    answer: 3, fixed: false,
+    ex: "The tongue is anchored to the inside of the chin. With the jaw broken on both sides, the front piece and the tongue slide back into the throat, more so when he lies on his back. Pulling that piece forward brings the tongue with it. Tilting the head back is the most tempting choice, because it opens the airway in many people who have passed out. It moves the neck, though, and his neck has to be treated as injured until it is cleared. Be ready for a breathing tube or a surgical airway if this fails.",
+    why: [
+      "This may steady the break, but it leaves the front piece, and the tongue with it, too far back.",
+      "This moves a neck that may be broken.",
+      "A snug collar can push the loose jaw farther back.",
+      "Correct. The tongue is attached to this piece, so pulling it forward clears the throat."
+    ],
+    cue: "Jaw broken on both sides in front: the tongue falls back. Pull the piece forward and keep the neck still.",
+    refs: ["MFX-20", "MFX-1", "MFX-2"], cc: "CC16", fk: "FK2", cog: 3, diff: 2, concept: "flail-mandible-airway", sec: "oms-trauma"
+  },
+  { // b-oms-0194
+    id: "b-oms-0194", lec: "oms", type: "mcq", phase: "dx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Four adults call on the same morning. Each has an aching lower molar and a swelling that has spread from the gum into the lower cheek over two days. None has a fever. All can swallow, breathe and open normally. Who most needs to go to the hospital today instead of the dental office?",
+    choices: [
+      "The one with HIV, on treatment, with a CD4 count of 700",
+      "The one with type 2 diabetes, on metformin, with an A1C of 6.8%",
+      "The one with a kidney transplant, on tacrolimus and prednisone",
+      "The one with asthma, on an inhaled steroid twice a day"
+    ],
+    answer: 2, fixed: false,
+    ex: "Transplant drugs weaken the body's defenses and can hide the signs of an infection. Up to 40% of infections after a transplant may come without a fever, so a normal temperature doesn't reassure here. A spreading infection in someone whose defenses are this weak belongs in a hospital the same day, with a call to the transplant team. HIV is the most tempting wrong answer, but with treatment and a CD4 count of 700, this patient is far from the level of 200 that defines AIDS. The other three need urgent dental care today, and the hospital if things get worse.",
+    why: [
+      "A CD4 count of 700 is far above 200, the level that defines AIDS. This patient can start in the dental office today.",
+      "Diabetes under good control raises the risk of infection only a little.",
+      "Correct. These drugs can mute the signs, so the infection may be worse than it looks.",
+      "An inhaled steroid acts mostly in the lungs and doesn't weaken the body's defenses the way transplant drugs do."
+    ],
+    cue: "Transplant plus a spreading dental swelling: hospital today, even with no fever.",
+    refs: ["ODI-16", "ODI-11", "TX-3", "HIV-1"], unnamed: { "ODI-11": "Both UK sources send a spreading infection in a patient with weak defenses to the hospital; no figure is asked." }, cc: "CC42", fk: "FK5", cog: 3, diff: 2, concept: "transplant-swelling-hospital", sec: "oms-infections"
+  },
+  { // b-oms-0195
+    id: "b-oms-0195", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "In four different patients, a 2 mm root tip breaks off while a lower molar is being taken out. In which one is it most reasonable to leave the tip where it is?",
+    choices: [
+      "It is deep, beside the nerve canal, with normal bone around it",
+      "It is deep, beside the nerve canal, with a dark area around it",
+      "It is loose, in plain view, with normal bone around it",
+      "It is loose, in plain view, with a dark area around it"
+    ],
+    answer: 0, fixed: false,
+    ex: "A root tip normally comes out, because it can hold infection. Leaving it is reasonable when it is tiny, deep and free of infection, and when digging for it could injure something nearby, such as the nerve. Tell the patient, write it in the chart and check it with radiographs later. The same tip with a dark area is the most tempting wrong answer, because the nerve is just as close. But an infected tip is likely to cause trouble, so refer that patient to an oral surgeon if you can't get it out safely.",
+    why: [
+      "Correct. The tip is small and shows no infection, and reaching for it puts the nerve at risk.",
+      "The nerve is close, but the dark area suggests infection. This tip should come out, by a surgeon if needed.",
+      "Nothing is in the way, so taking it out is easy and carries little risk.",
+      "It is easy to reach and likely infected, so it should come out."
+    ],
+    cue: "Leave a root tip only if it is tiny, deep, clean and next to something you could hurt. Tell the patient and chart it.",
+    refs: ["EXO-13"], cc: "CC50", fk: "FK9", cog: 3, diff: 2, concept: "leave-root-tip-criteria", sec: "oms-exodontia"
+  },
+  { // b-oms-0196
+    id: "b-oms-0196", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "After a fall, a 30-year-old is awake and coughs now and then. The temporary partial denture that replaced tooth 8 was all acrylic, without clasps, and can't be found. The hospital's chest radiograph looks clear. The doctor there calls the dentist who made it. What should the dentist say?",
+    choices: [
+      "\"It would show on that image, so look for it in the abdomen.\"",
+      "\"It wouldn't show on that image, so repeat it in a week.\"",
+      "\"It would show on that image, so it must still be at the scene.\"",
+      "\"It wouldn't show on that image, so use CT or a scope to look for it.\""
+    ],
+    answer: 3, fixed: false,
+    ex: "A lost tooth usually shows on a chest radiograph, but acrylic lets x-rays through. So a clear image doesn't rule out this denture, and the patient is coughing. The dentist knows what it was made of, and that changes the next test: CT, or a scope passed into the airway. Moving on to the abdomen is tempting, because lost dentures are often swallowed. But the image of the chest hasn't cleared the lungs. An object left in the lung can cause pneumonia or an abscess later.",
+    why: [
+      "Acrylic doesn't show, so the chest hasn't been cleared yet.",
+      "The first half is right, but another image of the same kind won't show it either, and waiting risks a lung infection.",
+      "Acrylic doesn't show, so a clear image says nothing about where the denture is.",
+      "Correct. CT or a scope can find an object that a plain radiograph misses."
+    ],
+    cue: "Teeth show on a radiograph and acrylic doesn't. Tell the hospital what the lost piece was made of.",
+    refs: ["MFX-21", "EN-179"], cc: "CC42", fk: "FK2", cog: 3, diff: 2, concept: "lost-acrylic-denture-imaging", sec: "oms-trauma"
+  },
+  { // b-oms-0197
+    id: "b-oms-0197", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Four teenagers are booked for extractions before braces. All of them have every premolar. The orthodontist's orders are below. Which order needs a call to the orthodontist before that patient is numbed?",
+    choices: [
+      "\"Tooth 5, the first premolar, next to the canine\"",
+      "\"Tooth 13, the second premolar, next to the first molar\"",
+      "\"Tooth 20, the first premolar, next to the canine\"",
+      "\"Tooth 29, the second premolar, next to the first molar\""
+    ],
+    answer: 2, fixed: false,
+    ex: "The lower left first premolar is tooth 21. Tooth 20 is the second premolar, next to the first molar. So this order names one tooth by number and another in words, and only the orthodontist can say which one the plan needs. Trusting the number is tempting, because it looks exact, but either half could be the slip. Check the order, the chart, the images and the mouth against each other before numbing anyone, and wait until any mismatch is settled. In one study, half of the wrong teeth taken out were extractions for braces.",
+    why: [
+      "The number and the words agree: tooth 5 is the upper right first premolar.",
+      "The number and the words agree: tooth 13 is the upper left second premolar.",
+      "Correct. Tooth 20 is the second premolar. The first premolar on that side is tooth 21.",
+      "The number and the words agree: tooth 29 is the lower right second premolar."
+    ],
+    cue: "The number and the words must name the same tooth. If not, call before you numb.",
+    refs: ["EXO-15", "MRP-13"], cc: "CC44", fk: "FK9", cog: 2, diff: 2, concept: "extraction-order-mismatch", sec: "oms-exodontia"
+  },
+  { // b-oms-0198
+    id: "b-oms-0198", lec: "oms", type: "mcq", phase: "eval", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A dentist comes back after two weeks away and finds four biopsy charts on the desk. All four lumps looked harmless, and the lab usually reports within a week. Which chart needs action first?",
+    choices: [
+      "Sent 4 weeks ago: no report yet, and the patient hasn't called",
+      "Sent 3 days ago: no report yet, and the patient calls every day",
+      "Sent 3 weeks ago: fibroma, and the patient hasn't been told",
+      "Sent 4 weeks ago: fibroma, and the patient is still a bit sore"
+    ],
+    answer: 0, fixed: false,
+    ex: "A report that is three weeks late is a warning. The specimen or the report may be lost, and no one knows what the lump is. Call the lab today, and tell the patient that the result isn't back. A lump that looked harmless can still turn out to be something else. The untold fibroma is the most tempting wrong answer, and that patient should hear today too. But the diagnosis is known, and it's harmless. A patient who hasn't called may think that no news is good news.",
+    why: [
+      "Correct. The result is weeks overdue, so the diagnosis is still unknown. Call the lab.",
+      "Three days is within the lab's usual time. Call the patient to explain, but nothing is late.",
+      "This patient should be told soon, but the diagnosis is known, and it's harmless.",
+      "The diagnosis is known. A little soreness needs a look, but it can wait."
+    ],
+    cue: "No report isn't a normal report. When one is late, call the lab.",
+    refs: ["BX-12", "OBR-9"], cc: "CC46", fk: "FK10", cog: 2, diff: 2, concept: "overdue-biopsy-report", sec: "oms-biopsy"
+  }
 ];
 
 const cases = [
