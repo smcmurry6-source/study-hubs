@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line A says alanine aminotransferase 'can rise a little'. In rhabdomyolysis the aminotransferases often rise to several times normal, so 'a little' understates it; the ranking (far less than creatine kinase) is still right.",
+        "suggestion": "'It often rises too, since muscle holds some of it, but far less than creatine kinase.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Why line D says his eyes and skin 'would be yellow' if bilirubin were darkening the urine. Dark urine can come before visible jaundice, so this is too absolute.",
+        "suggestion": "'...his eyes and skin would usually be yellow too, and it wouldn't explain the sore thighs.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The secondary tag FK5 (immune system) doesn't fit: this is toxic muscle breakdown, not an immune reaction.",
+        "suggestion": "Use FK6 (pathology) as the secondary tag."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Buprenorphine can save the patient's life, so it carries on' is awkward, and 'it' isn't a clear instruction not to stop the medicine.",
+        "suggestion": "'Buprenorphine can save the patient's life, so the patient should keep taking it.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The primary foundation tag is FK1, with FK8 second, but the item turns on a drug interaction and on telling drug toxicities apart.",
+        "suggestion": "Make FK8 primary; FK1 can be secondary."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation tells her only to 'call at once' for trouble swallowing or spreading swelling. Those can signal airway risk, and AB-4 sends rapidly spreading swelling or airway risk to urgent care or an emergency department.",
+        "suggestion": "'...tell her to call at once for fever, and to go to an emergency department for fast-spreading swelling or trouble swallowing or breathing.'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]
