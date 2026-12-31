@@ -1,0 +1,525 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Weak chewing plus a nasal voice is bulbar weakness, which carries a higher risk of swallowing and breathing trouble. 'Refer her to a physician soon' is vague about how fast.",
+          "suggestion": "Say 'Call her physician today or tomorrow', then keep the emergency line about swallowing or breathing."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the eyes are usually first to show it, but this patient began with her jaw and voice. A student may ask why the eyes were spared.",
+          "suggestion": "Add: 'Hers began in the jaw and voice, so ask about her eyes.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A offers two alternative findings joined by 'or', while B, C and D each describe one finding, so the key covers more ground.",
+          "suggestion": "Shorten A to 'Eyelids that droop late in the day' or 'Drooping eyelids'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The C why line (sleep clenching gives sore muscles and worn teeth) has no supporting cited fact.",
+          "suggestion": "Attach a bruxism fact record."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C is the only choice that explains itself ('D-dimer, for clots that break down too fast'), so it is not parallel with A, B and D and stands out as the longest.",
+          "suggestion": "Shorten it to 'D-dimer level' and leave the gloss to its why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option B is the only choice that names 'factor VIII', the product printed in the box, which gives a small word-match cue.",
+          "suggestion": "Use 'Inhibitor (antibody) test', or name factor VIII in another choice as well."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "None of the printed facts supports the why lines for A (von Willebrand factor carries factor VIII), C or D. The statements are correct.",
+          "suggestion": "Attach a fact on von Willebrand factor and on platelet-type bleeding if the bank has one."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Factor VIII is named in the box and, among the options, only in D, so a student can match the words without knowing what an inhibitor is.",
+          "suggestion": "Reword D as 'Inhibitor (antibody) level', or make another option mention factor VIII."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C is the only one that explains its own purpose ('for clots that break down too fast'), and its why line never mentions D-dimer. D-dimer also rises with ordinary clotting and is not specific to excess clot breakdown.",
+          "suggestion": "Shorten C to 'D-dimer', and say in the why line that it reflects clot formation and breakdown and does not explain why infused factor stopped working."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0211",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item is about confidentiality, but the brother's upcoming surgery appears as a chart fact ('also a patient here. His wisdom teeth come out in two weeks') and nothing says the sister knows. The explanation tells the dentist to 'Explain why he needs to know before surgery', which would share the brother's appointment and treatment with her. As written, following the key can breach his privacy while protecting hers.",
+          "suggestion": "Make her the source and move it to History: 'She says her brother, also a patient here, has his wisdom teeth out in two weeks under general anesthesia'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation covers refusal but not follow-up if she agrees and then forgets. It also leaves out the cited condition that a relative is treated as susceptible until testing says otherwise (GGD-4).",
+          "suggestion": "Add: 'Agree on a day and check that she has told him. Once he knows, his anesthesia team avoids the trigger drugs until he is tested.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C includes an open lie ('say it is a routine change'), so it can be ruled out without knowing the content.",
+          "suggestion": "Use 'Change his plan to local anesthesia without telling either of them why'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation covers a refusal but not silence: she may agree and then forget. The B why line faults the clinic route because 'two weeks could pass with no warning', and the keyed route has the same gap with a potentially fatal outcome.",
+          "suggestion": "Add one sentence: 'Check with her within a few days, well before his surgery date, that he has been told.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'About a 50% chance' is said of a brother, but GEN-3 only supports parent-to-child transmission. The sibling figure holds only if she inherited the variant from one heterozygous parent.",
+          "suggestion": "Say 'If she inherited it from a parent, he has about a 50% chance of carrying it too', or cite a source on first-degree relatives."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The second half of the B why line (a clinic 'usually relies on the patient to tell the family') is not in any cited fact; GGD-20 supports only the consent half.",
+          "suggestion": "Add a source for it, or cut the line to the consent point and the risk of delay."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0207",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The weaker grip is a key sign of cord pressure, but the explanation never uses it. The why line for C mentions only tingling, although a pinched wrist nerve can also weaken grip, so C's best argument goes unanswered.",
+          "suggestion": "Add to the explanation: 'Her weaker grip may be another sign.' In C: 'It can weaken the grip, but it does not send shocks down the back.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The keyed option gives no urgency; only the explanation says to call today. A reader could take A as an open-ended delay.",
+          "suggestion": "Reword A: 'Put it off, and have a physician examine her and image her neck promptly'. Check that it does not become the longest choice."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "GIM-19 notes that this shock has other causes (neck wear, multiple sclerosis). The explanation does not mention them.",
+          "suggestion": "Add a short clause: 'Other neck and nerve diseases can cause it too, and all need a physician.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D is clearly the longest choice and the only one with an added second instruction.",
+          "suggestion": "Shorten D to 'Treat her today with her neck level, and have her mention it at her next arthritis visit'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation presents a slip at the top two neck bones as the only cause and side-view radiographs as the whole workup. GIM-19 notes other causes of this sign, and a weaker grip suggests the cord may already be affected, which usually also calls for MRI.",
+          "suggestion": "Add: 'Other neck and nerve diseases can cause the same shocks. Her physician may also order an MRI to see the spinal cord.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation gives no advice for the time until she is seen, although it says severe cases can be fatal.",
+          "suggestion": "Add: 'Until then she should avoid bending her neck forward, and go to the emergency department for new weakness, trouble walking or loss of bladder control.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "One GIM-19 quote stops mid-sentence ('...is crucial as it can lead'), so it does not show what instability leads to.",
+          "suggestion": "Extend the quote to the end of the sentence."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0213",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nothing in the box points to hearing (no response to sound, no hearing aid status). The key rests only on how common hearing loss is, about half of patients. It is still the best of the four.",
+          "suggestion": "Add a neutral finding such as 'Looks up when touched on the arm, not when called'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which part of his syndrome' does not fit options A and D, which the rationale says are usually not part of it.",
+          "suggestion": "Use 'What most likely explains his silence?'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Nothing in the box shows that he misses sound; the only cue is that he 'won't answer', which also fits shyness or a parent who always speaks for him. The stem's 'most likely' and 'which part of his syndrome' keep D the single best answer.",
+          "suggestion": "Add one observed finding, such as 'Turns to look at his mother's face when she speaks', without naming hearing."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The advice to lower the mask at a safe distance or use a clear one is not in COM-16, which covers a normal tone and facing the person at eye level.",
+          "suggestion": "Cite a source for the mask advice, or shorten it to 'face him so he can see your mouth'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0206",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'Numbness without a crisis needs imaging, because a tumor can cause it too' implies that numbness during a crisis, as in this patient, needs no check for other causes. The cited review recommends careful evaluation for infection, tumor, metastasis and stroke in numb chin with sickle cell disease, with no such limit. The line also clashes with the why line for C, which says her physician should keep infection in mind. A normal panoramic image one day after onset does not rule out early bone infection.",
+          "suggestion": "Replace it with: 'Her physician should still check for infection, tumor and stroke, and may order imaging. This matters most if the numbness comes without a crisis or does not clear.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem asks about numbness, and A is the only choice that mentions a nerve.",
+          "suggestion": "Consider 'Blocked small blood vessels in the jaw' for A."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The C why line uses 'a normal image' as evidence against 'an early infection in the jawbone'. Early osteomyelitis typically looks normal on a panoramic radiograph, because bone loss takes about one to two weeks or more to show, and her pain began two days ago. This teaches false reassurance for a serious rival diagnosis that sickle cell disease makes more likely and that can itself numb the lip. The key still stands on the crisis pain at several sites and the lack of fever and swelling.",
+          "suggestion": "Rewrite C: 'Bone infection is more common in this disease and can numb the lip. Pain in several places at once, with no fever or swelling, fits a crisis better. A normal panoramic image does not rule out early infection, so her physician should still check for it.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "'Numbness without a crisis needs imaging, because a tumor can cause it too' implies that numbness during a crisis does not need a search for other causes. GGD-18 says otherwise: its source recommends careful evaluation to rule out infection, tumor, metastasis and stroke in sickle cell patients with a numb chin, with no exception for those in crisis.",
+          "suggestion": "Replace with: 'Even during a crisis, her physician should rule out infection, tumor and stroke, often with imaging. Numbness without a crisis makes those causes more likely.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'About half of the reported patients recovered fully' overstates the base. The quote is 52%, n = 11, which is about 21 patients with a known outcome, not all 33 published patients.",
+          "suggestion": "Say 'About half of the patients whose outcome was reported recovered fully.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0212",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "current",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "medium",
+          "detail": "The stem has the office screen for diabetes with a waived fingerstick A1C. The American Diabetes Association's Standards of Care limit point-of-care A1C for screening and diagnosis to FDA-approved devices in laboratories certified for moderate complexity or higher; waived A1C devices are generally labeled for monitoring known diabetes. Using a waived test outside its labeled use can also take it out of the waived category, which weakens the key and gives D an argument. (From reviewer knowledge; the printed facts do not cover it.)",
+          "suggestion": "Change the use: 'wants to check A1C by fingerstick in patients who already have diabetes'. Check that GBC-19's source covers testing for treatment as well as diagnosis or screening. If screening stays, say the device is cleared for it and add that a high result means referral, not a diagnosis."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'CLIA-waived' in the stem matches 'certificate of waiver' in the key. Option C also repeats 'waived', which softens the cue.",
+          "suggestion": "Acceptable. Naming a second real certificate in A, such as 'A certificate of accreditation', would weaken the match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem asks which one product he should be asked about, while the explanation and GHE-19 say to go through every product with him.",
+          "suggestion": "Ask only the factual point: 'Which of these products do Witnesses differ on accepting?'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes do not support 'made from animal skin, often from pigs' or 'made from plant fiber'. Both are correct.",
+          "suggestion": "Attach a product-label fact for the gelatin sponge and oxidized cellulose, or trim the detail."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0214",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A and C differ only in whether bands are added, and 'Neutrophils 54%' could be read as already including them. Listing bands separately makes the usual reading clear, but the label could be tighter.",
+          "suggestion": "Write 'Mature (segmented) neutrophils 54%, bands 4%'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The count has no date. CH-2 calls for blood work within 24 hours before surgery, and nine days after chemotherapy the count may still be falling.",
+          "suggestion": "Add 'drawn this morning' to the findings, and a line in the explanation that the count is often lowest one to two weeks after a dose."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C give the same, correct clinical decision and differ only by 60 cells, so a student who manages the patient correctly can still be marked wrong. The formula makes C the only correct count, but the bands never affect the plan.",
+          "suggestion": "Ask for the calculation directly ('What is her absolute neutrophil count, and what does it mean for the extraction?') so the number is clearly what is tested."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The blood count has no date, although CH-2 calls for blood work within 24 hours before an invasive procedure and counts change quickly nine days after chemotherapy. The key does not change, because a low count means waiting either way.",
+          "suggestion": "Add 'Blood drawn this morning' to the findings."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The counts in A, B and C have no units, and 'about 870' is an exact product.",
+          "suggestion": "Write '870/mm³', '810/mm³' and '1,000/mm³', and drop 'about'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The mother says the front teeth are loose, but the findings do not record mobility.",
+          "suggestion": "Add 'Lower incisors slightly loose' to the findings."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No printed fact supports the short roots in D or the low decay rate in the memory cue. Both are widely reported in Down syndrome.",
+          "suggestion": "Attach a fact for each, or drop 'few cavities' from the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0218",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option B does not say when he can play. Read without the Saturday in the chief complaint, 'he can play if his physician examines his belly first' sounds like ordinary physician clearance, which the explanation itself requires, so a careful student can half-defend it.",
+          "suggestion": "Tie B to the date, as A is: 'He can play Saturday if his physician feels his belly first and finds no swollen spleen'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited advice is rest for 3 weeks, then light activity, with contact sports later. The explanation says so, but option C and the memory cue give only 'at least three weeks', so a student who remembers the cue may think tackling is fine on day 21.",
+          "suggestion": "Extend the cue: 'Mono: no contact sports for at least three weeks, even if he feels well, and then only when his physician clears him.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The point tested is spleen enlargement and rupture, which is disease pathology (FK6). FK5 (host defense) is a loose fit as the primary tag.",
+          "suggestion": "Use FK6 as primary, with FK7 or FK5 as secondary."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The rule is stated without a limit ('blocking the receptor above it does nothing', 'Blocking it just makes no difference'). It holds for cetuximab used without a RAS inhibitor. For KRAS G12C-mutant colorectal cancer, the FDA has approved adagrasib together with cetuximab, so a RAS mutation no longer rules the drug out in every regimen. The key is still the single best answer.",
+          "suggestion": "Add 'by itself' to the stem ('Why would cetuximab by itself fail against his sister's tumor?') and to the memory cue and why line D."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says 'the receptor is normal here', but the box never describes her tumor's receptor. It only gives the RAS mutation.",
+          "suggestion": "Write 'a RAS mutation does not change the receptor, so the drug still attaches' in place of 'the receptor is normal here'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Cetuximab is treating my throat cancer' does not sound like a patient speaking.",
+          "suggestion": "Use 'I'm on cetuximab for my throat cancer. Why can't my sister take it for her colon cancer?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0216",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Why lines C and D rule out rheumatoid nodules and gout because those come with swollen, stiff joints or years of painful attacks, but the box never says his joints are normal or that he has had no attacks. The only negative is that the lumps themselves don't hurt, which is also true of most tophi and rheumatoid nodules. The key is still best because of the tendon findings and the early death, but the reason given against the 'most tempting wrong answer' (D) rests on a fact the student was not given.",
+          "suggestion": "Add a history line such as 'No joint pain, stiffness or swelling, now or in the past'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Each of his children has about a 50% chance of having it' assumes he has children (the box does not say) and that he carries one copy of the variant.",
+          "suggestion": "Write 'It is usually passed on as a dominant trait, so any child of his would have about a 50% chance of having it, and his close relatives should be offered an LDL test.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited fact supports why line A (high calcium, overactive parathyroid). GIM-13 describes the joint pattern of rheumatoid arthritis but says nothing about nodules, so why line C is only partly supported.",
+          "suggestion": "Cite a fact on hypercalcemia for A and one on rheumatoid nodules for C, or trim the lines to what the cited facts say."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem asks which test would confirm the suspected diagnosis. That matches the content area on selecting diagnostic tools (CC10) more closely than CC9 (links between oral health and systemic disease), since the item has no oral finding.",
+          "suggestion": "Retag to CC10."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

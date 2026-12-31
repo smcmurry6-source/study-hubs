@@ -1,0 +1,208 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0209",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for D (clenching during sleep gives sore muscles and worn teeth) is correct, but GIM-20 has no claim about sleep bruxism.",
+          "suggestion": "Cite a bruxism fact record for D, or leave as general knowledge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0217",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0211",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation stops at the brother knowing. What protects him is his surgical and anesthesia team knowing, and GGD-4's condition (treat a relative as susceptible until testing says otherwise) is not taught.",
+          "suggestion": "Add: 'He should tell his surgeon and anesthesia team, who treat him as at risk until he is tested.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C omits the ethical flaw: telling him only that local anesthesia is 'safer for him' withholds the real reason.",
+          "suggestion": "Add that it changes his care without telling him the true reason."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0207",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ends 'Image the neck before treatment', but the explanation never mentions imaging, although GIM-19 supports side-view radiographs in neutral and flexed positions.",
+          "suggestion": "Add to the explanation that the physician will order side-view neck radiographs, upright and bent forward."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for C (rheumatoid arthritis mostly spares the lower back) and D (it can pinch a nerve at the wrist) are correct but are not in GIM-19.",
+          "suggestion": "Add a supporting fact record, or leave as general knowledge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0215",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements in the explanation and the C why line that von Willebrand factor carries factor VIII and that a shortage shortens its life are correct, but none of the four cited records says so.",
+          "suggestion": "Cite a von Willebrand fact record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0206",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Almost all reported cases came with a pain crisis' slightly overstates the quote, which counts vaso-occlusive crisis and/or acute chest syndrome together (97%).",
+          "suggestion": "Say 'Most reported cases came with a pain crisis', as GGD-18's claim does."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0212",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The why line for D is wrong. It says a certificate plus an inspection before the first test 'is how it works for laboratories that run more complex tests'. Under CLIA those laboratories first get a certificate of registration, which lets them begin testing; the inspection follows, and the certificate of compliance or accreditation comes after it. The cited quote says only that a survey finds the laboratory compliant, not that it comes before testing. The key B is unaffected. (The registration step is from reviewer knowledge, not the printed facts.)",
+          "suggestion": "Replace with: 'Laboratories that run more complex tests do have routine inspections, but even they can start on a registration certificate before the first one. A waived-only office has none.' Add a CMS quote on the certificate of registration to GBC-19."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'This test is for following known diabetes: the American Diabetes Association cautions against using it to screen' is broad and beside the point of the item. The caution concerns point-of-care devices in waived settings, and a student could take it to mean dental offices should not screen for diabetes at all.",
+          "suggestion": "Narrow it: 'The American Diabetes Association cautions against using waived fingerstick A1C devices to screen or diagnose; refer those patients for a laboratory test.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0210",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0216",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for C (calcium settles in a worn tendon, not usually as lumps in both hands and heels) is reasonable but no cited record covers it.",
+          "suggestion": "Add a supporting fact record, or leave as general knowledge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0208",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option A, 'Neutrophils move and engulf poorly', leaves 'engulf' without an object and reads awkwardly.",
+          "suggestion": "Use 'Neutrophils reach and engulf bacteria poorly'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In the why line for C, 'redder and swollen' mixes a comparative with a plain adjective.",
+          "suggestion": "Use 'red and swollen'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
