@@ -703,6 +703,16 @@
      "src": "ada-abx-2019",
      "loc": "Discussion",
      "quote": "Although approximately 10% of the population self-reports a penicillin allergy, less than 1% of the entire population is truly allergic."
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Discussion",
+     "quote": "Bacterial resistance rates for azithromycin are higher than for other antibiotics"
+    },
+    {
+     "src": "ada-abx-2019",
+     "loc": "Discussion",
+     "quote": "clindamycin substantially increases the risk of C. difficile infection even after a single dose"
     }
    ],
    "units": [
@@ -4455,7 +4465,7 @@
    "id": "HERB-2",
    "status": "verified",
    "risk": "high",
-   "claim": "St. John's wort is taken for low mood. It is a strong inducer of CYP3A, so it can weaken many medicines, birth control pills included. Triazolam is a sensitive CYP3A substrate, so its level is expected to fall. With drugs that affect serotonin it can add to serotonin side effects, which can be serious.",
+   "claim": "St. John's wort is taken for low mood. It is a strong inducer of CYP3A, so it can weaken many medicines, birth control pills included. Triazolam is a sensitive CYP3A substrate, so its level is expected to fall. With drugs that affect serotonin it can add to serotonin side effects, which can be serious. The effect on CYP3A takes about a week to fade after the last dose.",
    "conditions": "The effect varies with the preparation. The triazolam effect is worked out from the two table entries; don't give a size.",
    "cites": [
     {
@@ -4477,6 +4487,11 @@
      "src": "nccih-st-johns-wort",
      "loc": "Safety",
      "quote": "certain antidepressants or other drugs that affect serotonin"
+    },
+    {
+     "src": "sjw-cyp3a-recovery-2008",
+     "loc": "Abstract, Conclusions",
+     "quote": "progressively returns to the basal level after approximately 1 week"
     }
    ],
    "see": [
@@ -4785,6 +4800,28 @@
     "medcx"
    ],
    "topic": "medication-history",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RX-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA: a child younger than 6 should not use a mouthrinse, fluoride rinses included, unless a dentist directs it, because young children may swallow it.",
+   "cites": [
+    {
+     "src": "ada-mouthrinse",
+     "loc": "Key points",
+     "quote": "Children younger than the age of 6 should not use mouthrinse, unless directed by a dentist"
+    }
+   ],
+   "see": [
+    "RX-18"
+   ],
+   "units": [
+    "pharm",
+    "peds"
+   ],
+   "topic": "oral-effects",
    "recorded": "2026-12-31"
   }
  ]

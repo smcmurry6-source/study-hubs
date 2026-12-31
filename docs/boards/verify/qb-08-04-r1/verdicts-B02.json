@@ -1,0 +1,74 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The arithmetic holds (log2(8) = 3 h per 500-mg dose, 9 h a day; log2(24) = 4.58 h for 1,500 mg; carry-over between 8-hourly doses is negligible at about 0.03 mcg/mL). But it only works if the clock starts at the peak: the stem never says that the level peaks at once, so the absorption phase, which also adds time above the MIC, is silently ignored.",
+    "suggestion": "Say it in the stem: \"In a simplified model, the level peaks right after each dose: 500 mg of amoxicillin brings it to 8 mcg/mL and 1,500 mg to 24 mcg/mL.\""
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is clearly the longest option (89 characters against 67 to 69), the only one with a statistical term, and the only one that compares the generic's blood levels with the brand's, so it can be picked on form. A student who wrongly thinks the averages themselves run 20% low to 25% high would also pick B, so the point the explanation stresses (the interval must fit, and the averages are close) isn't tested.",
+    "suggestion": "Trim B to the others' length, e.g. \"The confidence interval for the ratio of average blood levels\", and replace A with the real misconception, e.g. \"How far the generic's average blood level usually is from the brand's\" (false: about 4%)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Option B says \"the confidence interval for the generic's average blood levels, compared with the brand's\", which is loose: the limits apply to the 90% confidence interval of the ratio of the two averages, as the explanation and EV-4 say.",
+    "suggestion": "Name the ratio, as in the shorter wording above; the stem already says generic and brand."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for D, \"Generics are approved on blood levels, not on a new trial of cure rates\", is stated for all generics. It is true for an oral capsule like this one, but some locally acting products (certain topicals) do need a clinical-endpoint study.",
+    "suggestion": "\"An oral generic like this one is approved on blood levels, not on a new trial of cure rates.\""
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "D contains two false statements, but its why line corrects only one. \"It is only a supplement\" goes unanswered, and saying \"the advice is right, but the reason is wrong: one CBD drug is approved\" could leave students thinking that store CBD is a lawful dietary supplement. FDA's position is that CBD products can't be sold as dietary supplements.",
+    "suggestion": "Drop \"It is only a supplement\" from D (\"The FDA hasn't approved any CBD drug for any use, so stay with the ibuprofen.\"), or correct it in the why line with a cited fact."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The why line for A says \"he has no acid wear\" and the explanation says \"his problem is decay, not acid wear\", but the box reports only \"No wear on the palatal surfaces\". Absent palatal wear argues against stomach acid (reflux, vomiting); it doesn't exclude wear from an acid source outside the body, which typically shows on facial and occlusal surfaces. The finding meant to rule out A therefore doesn't, and it teaches the wrong surface for an outside acid.",
+    "suggestion": "Change the finding to \"No acid wear on any teeth\" (or \"No enamel wear on the facial, biting or palatal surfaces\"). The explanation and why line for A then follow from the box."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for A answers the acid half but not \"tar holds plaque on the teeth\", which is the more believable half of the option.",
+    "suggestion": "Add a few words: \"Tar stains teeth, but it isn't an established cause of decay either.\""
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "\"Cannabis can dry the mouth for hours\": SU-5 and its quote support only that it may lead to dry mouth, with no duration.",
+    "suggestion": "Delete \"for hours\", or cite a source for the duration."
+   }
+  ]
+ }
+]

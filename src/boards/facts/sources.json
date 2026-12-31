@@ -11916,5 +11916,20 @@
     "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/post-exposure-prophylaxis-pep",
     "kind": "html",
     "date": "2026-07-10"
+  },
+  "ada-mouthrinse": {
+    "title": "Mouthrinse (Mouthwash) (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/mouthrinse-mouthwash",
+    "kind": "html",
+    "date": "2026-08-07"
+  },
+  "sjw-cyp3a-recovery-2008": {
+    "title": "The recovery time-course of CYP3A after induction by St John's wort administration (abstract)",
+    "org": "British Journal of Clinical Pharmacology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18294328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18294328&rettype=xml",
+    "kind": "xml",
+    "date": "2008-05"
   }
 }
