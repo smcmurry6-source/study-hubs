@@ -2893,8 +2893,8 @@ const items = [
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0224', phase: 'plan',
     stem: "A patient takes propranolol for migraine. Blood pressure is 118/74, and there is no heart disease. A crown impression is next, and the assistant has set out cord soaked in epinephrine and cord soaked in aluminum chloride. Which cord should be used, and why?",
     choices: [
-      'Aluminum chloride; absorbed epinephrine could raise the blood pressure sharply',
-      'Aluminum chloride; epinephrine might not shrink the gum in someone on propranolol',
+      'Aluminum chloride; absorbed epinephrine can raise the blood pressure sharply',
+      'Aluminum chloride; epinephrine would not shrink the gum in someone on propranolol',
       'Epinephrine; the blood pressure is normal, so the usual warning does not apply',
       'Epinephrine; the propranolol would shield the heart from any that is absorbed'
     ],
