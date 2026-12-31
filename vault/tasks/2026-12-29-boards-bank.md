@@ -144,7 +144,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the endo chain) did QB-16-05 in [#852](https://github.com/smcmurry6-source/study-hubs/pull/852) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-05)): twelve prosthodontics questions, none dropped, 2,314 in all. It also repaired `EN-72`. Next in that chain is QB-16-06.
 - 2026-12-31. Claude Code (the gpath chain) did case E of QB-23 in [#853](https://github.com/smcmurry6-source/study-hubs/pull/853) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-e)): four linked questions about a suspicious patch, 2,318 in all. Case F is next.
 - 2026-12-31. Claude Code (the gpath chain) did case F of QB-23 in [#854](https://github.com/smcmurry6-source/study-hubs/pull/854) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-f)): four linked questions about a child's late and missing teeth, 2,336 in all. Case G is next.
-- 2026-12-31. Claude Code (the gpath chain) did case G of QB-23 in [#PRNUM](https://github.com/smcmurry6-source/study-hubs/pull/PRNUM) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-g)): four linked questions about a wisdom tooth near the nerve, 2,340 in all. Cases C and H are left, then QB-24.
+- 2026-12-31. Claude Code (the gpath chain) did case G of QB-23 in [#857](https://github.com/smcmurry6-source/study-hubs/pull/857) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-g)): four linked questions about a wisdom tooth near the nerve, 2,340 in all. Cases C and H are left, then QB-24.
 
 ## Outcome
 
