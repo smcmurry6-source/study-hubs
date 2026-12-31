@@ -37,7 +37,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-19. [Radiology](../../docs/boards/bank/reports/QB-19.md): 57 added, 25 of them needing their image.
 - [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
 - [x] [QB-13-02](../../docs/boards/bank/reports/QB-13.md) ([#817](https://github.com/smcmurry6-source/study-hubs/pull/817)). 9 new professionalism standalones, 7 in Practice and Profession.
-- [x] [QB-13-03](../../docs/boards/bank/reports/QB-13.md). Ten new professionalism standalones, nine in Practice and Profession.
+- [x] [QB-13-03](../../docs/boards/bank/reports/QB-13.md) ([#835](https://github.com/smcmurry6-source/study-hubs/pull/835)). Ten new professionalism standalones, nine in Practice and Profession.
 - [ ] QB-13-04 onward. Add 26 more prof standalones, at least 23 in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
@@ -51,7 +51,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-15-04](../../docs/boards/bank/reports/QB-15.md#qb-15-04). Twelve more, text only.
 - [x] [QB-15-05](../../docs/boards/bank/reports/QB-15.md#qb-15-05). Eleven more, text only. One was dropped.
 - [x] [QB-15-06](../../docs/boards/bank/reports/QB-15.md#qb-15-06). Twelve more, text only.
-- [ ] QB-15-07 onward (23 more in endodontics), then QB-16–18. Clinical dentistry.
+- [x] [QB-15-07](../../docs/boards/bank/reports/QB-15.md#qb-15-07). Thirteen more, text only.
+- [ ] QB-15-08 (the last 10 in endodontics), then QB-16–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
@@ -114,6 +115,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code did QB-15-06 in [#831](https://github.com/smcmurry6-source/study-hubs/pull/831) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-06)): twelve endodontics questions, 2,078 in all. Next in that chain is QB-15-07.
 - 2026-12-31. Claude Code (the gpath chain) did QB-10-06 in [#832](https://github.com/smcmurry6-source/study-hubs/pull/832) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-06)): twelve general pathology questions, 2,090 in all. Next is QB-10-07.
 - 2026-12-31. The pharm chain did QB-08-06 in [#833](https://github.com/smcmurry6-source/study-hubs/pull/833) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-06)): fourteen pharmacology questions, 2,104 in all. Next in its row is QB-08-07.
+- 2026-12-31. Claude Code did QB-15-07 in [#834](https://github.com/smcmurry6-source/study-hubs/pull/834) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-07)): thirteen endodontics questions, 2,117 in all. Next in that chain is QB-15-08.
 
 ## Outcome
 

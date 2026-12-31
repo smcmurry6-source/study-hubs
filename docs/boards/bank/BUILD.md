@@ -249,7 +249,7 @@ questions"). Nothing stops at 2,000.
 
 - [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
-  *December 31, 2026 (QB-15-01 to QB-15-06).* [Seventy added](reports/QB-15.md), one with an image: 128 of 151. **Next in this chain: QB-15-07**, [from here](reports/QB-15.md#for-the-next-session-qb-15-07).
+  *December 31, 2026 (QB-15-01 to QB-15-07).* [Eighty-three added](reports/QB-15.md), one with an image: 141 of 151. **Next in this chain: QB-15-08**, [from here](reports/QB-15.md#for-the-next-session-qb-15-08).
 - [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
