@@ -232,7 +232,8 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-30 · [QB-10-02](reports/QB-10.md#qb-10-02). Thirteen added, one of them FK6. Now 65/129 standalones.
   - [x] 2026-12-31 · [QB-10-03](reports/QB-10.md#qb-10-03). Thirteen added, none of them FK6. Now 78/129 standalones.
   - [x] 2026-12-31 · [QB-10-04](reports/QB-10.md#qb-10-04). Thirteen added, none of them FK6. Now 91/129 standalones.
-    QB-10-05 starts at `b-gpath-0206`, [from here](reports/QB-10.md#for-the-next-session-qb-10-05).
+  - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
+    QB-10-06 starts at `b-gpath-0219`, [from here](reports/QB-10.md#for-the-next-session-qb-10-06).
 - [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
