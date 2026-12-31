@@ -6,7 +6,7 @@
 // what patients left, moved by hand and by key and still there after a reload; the catalog, with a sofa bought, a rug under it, a wallpaper and a floor; somebody hired, and everyone who works there by day and by night; the newspaper, what answers a tap on the way down, the wrapper and the postcard; the longest
 // question in the bank and one half as long again, both timed blocks, opening it ten times, a browser with no WebGL, and the sound: on by default,
 // nothing downloaded without it, the right song in the right place, and files that never come. The music's own night is in game-music.js.
-//   node tools/ci/game-play.js [--shots <dir>] [--only entrance|opening|ending|finale|after|walk|home|place|decor|people|rides|packing|story|region|board|classmates|rooms|stops|trades|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320] [--region echo, with region or ending] [--part 1/4, every fourth one of them, from the first: CI plays the four at once]
+//   node tools/ci/game-play.js [--shots <dir>] [--only entrance|opening|ending|finale|after|walk|home|place|decor|people|rides|packing|story|region|board|classmates|rooms|stops|trades|visits|longest|quick|noWebGL|sound] [--size 1366|844|390|320] [--region echo, with region or ending] [--part 1/6, every sixth one of them, from the first: CI plays the six at once]
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
