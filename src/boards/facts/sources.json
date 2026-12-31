@@ -12334,5 +12334,109 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18294328&rettype=xml",
     "kind": "xml",
     "date": "2008-05"
+  },
+  "dm-amox-clav": {
+    "title": "Amoxicillin and clavulanate potassium: prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=36efc48d-f5cf-fdb4-e063-6294a90a720b",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/36efc48d-f5cf-fdb4-e063-6294a90a720b.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "dm-levofloxacin": {
+    "title": "Levofloxacin: prescribing information",
+    "org": "DailyMed (National Library of Medicine)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b1a4aabb-42af-4133-8e82-0c7ec8fa79c3",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b1a4aabb-42af-4133-8e82-0c7ec8fa79c3.xml",
+    "kind": "spl",
+    "date": "2026-11-02"
+  },
+  "sinusitis-abx-2004": {
+    "title": "Antimicrobial treatment guidelines for acute bacterial rhinosinusitis",
+    "org": "Otolaryngology–Head and Neck Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7118847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7118847&rettype=xml",
+    "kind": "xml",
+    "date": "2004-01"
+  },
+  "beta-lactam-resistance-perio-2012": {
+    "title": "Mechanisms of action of systemic antibiotics used in periodontal treatment and mechanisms of bacterial resistance to these drugs",
+    "org": "Journal of Applied Oral Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3881775/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3881775&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "prevotella-beta-lactamase-1999": {
+    "title": "β-Lactamase Production in Prevotella intermedia, Prevotella nigrescens, and Prevotella pallens Genotypes and In Vitro Susceptibilities to Selected Antimicrobial Agents",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC89487/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=89487&rettype=xml",
+    "kind": "xml",
+    "date": "1999-09",
+    "note": "Quotes are from the abstract."
+  },
+  "cdi-abx-meta-2013": {
+    "title": "Meta-Analysis of Antibiotics and the Risk of Community-Associated Clostridium difficile infection",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3632900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3632900&rettype=xml",
+    "kind": "xml",
+    "date": "2013-05",
+    "note": "Quotes are from the abstract."
+  },
+  "iodine-allergy-2022": {
+    "title": "\"Doctor I Have an Iodine Allergy\"",
+    "org": "Ophthalmology and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9114274/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9114274&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "bariatric-guideline-2013": {
+    "title": "Clinical Practice Guidelines for the Perioperative Nutritional, Metabolic, and Nonsurgical Support of the Bariatric Surgery Patient, 2013 Update",
+    "org": "American Association of Clinical Endocrinologists, The Obesity Society and American Society for Metabolic & Bariatric Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4142593/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4142593&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "bariatric-meds-2020": {
+    "title": "Medication Management after Bariatric Surgery: Providing Optimal Patient Care",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7290848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7290848&rettype=xml",
+    "kind": "xml",
+    "date": "2020-06"
+  },
+  "marginal-ulcer-meta-2024": {
+    "title": "Nonsurgical risk factors for marginal ulcer following Roux-en-Y gastric bypass for obesity: a systematic review and meta-analysis of 14 cohort studies",
+    "org": "International Journal of Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10942228&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "cfr-21-202-1": {
+    "title": "21 CFR 202.1: Prescription-drug advertisements",
+    "org": "Cornell Legal Information Institute copy of the Code of Federal Regulations",
+    "url": "https://www.law.cornell.edu/cfr/text/21/202.1",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "fda-surrogate-endpoints": {
+    "title": "Surrogate Endpoint Resources for Drug and Biologic Development",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/drugs/development-resources/surrogate-endpoint-resources-drug-and-biologic-development",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "greenland-pvalues-2016": {
+    "title": "Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations",
+    "org": "European Journal of Epidemiology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877414/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4877414&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
   }
 }
