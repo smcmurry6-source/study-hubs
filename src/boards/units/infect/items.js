@@ -1512,7 +1512,7 @@ const items = [
       'Correct. An unfinished hold means the load is treated as nonsterile, so it starts over with a full cycle.',
       'Two part-cycles don\'t add up to a whole one. The load has to go through a complete cycle.'],
     cue: 'Cycle cut short: the whole load is nonsterile. Start over, whatever the strips show.',
-    refs: ['SM-5', 'SM-1', 'SM-2'], cc: 'CC48', fk: 'FK7', cc2: ['CC51'], cog: 3, diff: 2,
+    refs: ['SM-5', 'SM-1'], cc: 'CC48', fk: 'FK7', cc2: ['CC51'], cog: 3, diff: 2,
     concept: 'interrupted-sterilizer-cycle', sec: 'infect-monitoring' },
   { ...BASE14, id: 'b-infect-0159', phase: 'prev',
     stem: 'A pipe leaks overnight onto a shelf of sealed instrument pouches. By morning they are dry and untorn, with a faint water stain. They were steam sterilized 2 days ago, and their indicators still show the right color. Under CDC guidance, what should happen to the stained pouches?',
