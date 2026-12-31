@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Complex patients, first batch (QB-12-01)
 
-Fourteen new questions on medically complex patients, 2,278 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
+Fourteen new questions on medically complex patients, 2,291 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
 No key was wrong and none was dropped. The check found five to fix and the audit six, mostly questions that could be guessed, and all were rewritten. `check-items.mjs` now runs on a unit whose question sits in another unit's case. 8 helpers. Next in the pharm chain is QB-12-02. [Report](bank/reports/QB-12.md#qb-12-01).
+
+### 2026-12-31 · Prosthodontics, third batch (QB-16-03)
+
+Thirteen new prosthodontics questions, 2,277 in all: crown lengthening that would open a molar's roots, the jaw position to record with no teeth, dentures that are too tall, short molar walls, an upper denture that drops and gags, a denture lost in a nursing home, new dentures with dementia, two missing front teeth and room for one implant, a plate placed during jaw surgery, an implant card, sertraline and implants, a low tuberosity, and a crown under a new partial denture.
+No key was wrong. A fourteenth, on when a bridge beats an implant, was dropped because its last read could defend a different answer. The check and the audit found six that could be guessed or misread, and all were rewritten. 4 helpers. Next in this chain is QB-16-04. [Report](bank/reports/QB-16.md#qb-16-03).
 
 ### 2026-12-31 · Physiology (QB-21-03)
 
