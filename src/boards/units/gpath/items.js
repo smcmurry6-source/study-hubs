@@ -15,7 +15,7 @@ const QB1002 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 
 const QB1003 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-03-r1, audit, r2)', round: 2 } };
 const QB1004 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-04-r1, audit, r2)', round: 2 } };
 const QB1005 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-05-r1, audit, r2)', round: 2 } };
-const QB1006 = { ...BASE, added: '2026-12-31', checked: null };
+const QB1006 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-06-r1, audit, r2)', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -1782,18 +1782,6 @@ const items = [
     cue: 'Mono: no contact sports for at least three weeks, even if he feels well, and then only once a physician clears him.',
     refs: ['GIM-21', 'VRL-5'], cc: 'CC13', fk: 'FK5', fk2: ['FK6', 'FK7'], cog: 2, diff: 2, concept: 'mono-spleen-sports', sec: 'gpath-systemic' },
 
-  { ...QB1006, id: 'b-gpath-0219', phase: 'plan',
-    pbox: { patient: 'Male, 58 years old', cc: '"I start rituximab for my arthritis in two weeks."',
-      hx: ['Rheumatoid arthritis', 'Never told he had hepatitis; no vaccine records'],
-      findings: ['Tooth 30 needs extraction', 'Surface antigen (HBsAg): negative', 'Surface antibody (anti-HBs): negative', 'Total core antibody (total anti-HBc): positive; IgM core antibody: negative'] },
-    stem: 'What concern do these hepatitis B results raise about the rituximab?',
-    choices: ['He may never have been exposed, and could catch it', 'He may have caught it recently, and it could get worse', 'He may be immune from a vaccine, and could lose that', 'He may have hidden virus, and it could flare'],
-    answer: 3,
-    ex: "The vaccine never produces core antibody. When it is the only positive marker, it may be a false alarm, an old infection whose surface antibody has faded, or a little virus still hiding in the liver. Rituximab removes B cells and can let that virus flare, sometimes with liver failure. \"Never exposed\" is the most tempting wrong answer because both surface tests are negative. Make sure his rheumatologist has seen this result before the first dose. The usual next steps are a repeat test, a hepatitis B DNA level and advice from a physician who manages hepatitis B. Use the same standard precautions for his extraction as for anyone.",
-    why: ['Someone never exposed should have a negative core antibody. His is positive, so hidden virus has to be ruled out first.', 'A recent infection usually shows surface antigen or IgM core antibody. Both are negative.', 'A vaccine produces surface antibody only. His surface antibody is negative and his core antibody is positive.', 'Correct. Core antibody alone can mean hidden virus, and rituximab can wake it.'],
-    cue: 'Core antibody never comes from the vaccine. Even alone, sort it out before rituximab, which can wake hidden virus.',
-    refs: ['GIM-22', 'GIM-2', 'HEP-1'], cc: 'CC7', fk: 'FK5', fk2: ['FK7', 'FK8'], cog: 3, diff: 3, concept: 'hbv-core-antibody', sec: 'gpath-inflammation' },
-
   { ...QB1006, id: 'b-gpath-0220', phase: 'dx',
     pbox: { patient: 'Female, 61 years old', cc: '"My tongue stopped burning, but now my feet are numb."',
       hx: ['Type 2 diabetes for nine years, A1C never above 6.8%', 'Metformin for nine years', 'Folic acid for four months, for anemia with large red cells'],
@@ -1849,7 +1837,7 @@ const items = [
     stem: 'He was born with a faulty factor IX gene and treated with a working one. Which will his daughter get from him?',
     choices: ['The faulty one', 'The working one', 'Either one, with equal chances', 'Neither one'],
     answer: 0,
-    ex: "The treatment put a working factor IX gene into his liver cells. It did not change his sperm, so he still passes on what he was born with. His faulty gene is on his only X chromosome, and every daughter gets that X. She will be a carrier, and some carriers have low enough levels to bleed, so her factor IX should be measured before any surgery. The working gene is the most tempting wrong answer because his own level has gone up, but only his liver has it. His own level can change over time, so get a current one before an extraction.",
+    ex: "The treatment put a working factor IX gene into his liver cells. It did not change his sperm, so he still passes on what he was born with. His faulty gene is on his only X chromosome, and every daughter gets that X. She will be a carrier, and some carriers have low enough levels to bleed, so her factor IX should be measured before any surgery. The working gene is the most tempting wrong answer because his own level has gone up, but it works in his liver and is not passed on. His own level can change over time, so get a current one before an extraction.",
     why: ['Correct. Gene therapy treats his liver, not his sperm.', 'The working gene is in his liver cells. It does not reach his children.', 'Equal chances fit a mother who carries the gene. He has one X chromosome, and every daughter gets it.', 'That is true of a son, who gets his Y chromosome. A daughter gets his X, and the gene is on it.'],
     cue: 'Gene therapy changes the patient\'s own cells, not what the children inherit.',
     refs: ['GGD-25', 'GEN-6', 'GGD-10'], cc: 'CC13', fk: 'FK1', fk2: ['FK4'], cog: 2, diff: 2, concept: 'gene-therapy-not-inherited', sec: 'gpath-hemostasis' },
@@ -1862,7 +1850,7 @@ const items = [
     choices: ['One where the faulty copy switches on', 'One that also loses its good copy', 'One that has stopped dividing', 'One the immune system cannot reach'],
     answer: 1,
     ex: "TP53 is a tumor suppressor gene: it works as a brake on cell division. He was born with one broken brake in every cell, and the good copy still holds each cell back. A tumor starts in a cell that loses the good copy too. Most people need two losses in the same cell, and he needs only one, which is why these cancers come so early. A faulty copy that switches on is the most tempting wrong answer, but that is an oncogene, which can drive growth with a single faulty copy. Check his mouth and neck carefully, and send any new lump for prompt evaluation.",
-    why: ['That is how an oncogene works. A faulty brake does harm when no working copy is left.', 'Correct. With both copies lost, nothing holds that cell\'s growth back.', 'A tumor needs cells that keep dividing. A cell that has stopped is an unlikely place to start.', 'The immune system can remove some abnormal cells, but the step that starts the tumor is losing the good copy.'],
+    why: ['That is how an oncogene works. A faulty brake does harm when no working copy is left.', 'Correct. With both copies lost, that cell has lost a major brake on its growth.', 'A tumor needs cells that keep dividing. A cell that has stopped is an unlikely place to start.', 'The immune system can remove some abnormal cells, but the step that starts the tumor is losing the good copy.'],
     cue: 'Tumor suppressor: usually both copies must be lost. Oncogene: one faulty copy is enough.',
     refs: ['NEO-19', 'NEO-18'], cc: 'CC9', fk: 'FK1', fk2: ['FK4', 'FK6'], cog: 2, diff: 2, concept: 'tumor-suppressor-two-hits', sec: 'gpath-neoplasia' },
 
@@ -1873,7 +1861,7 @@ const items = [
     stem: 'Which protein is most likely faulty?',
     choices: ['Fibrillin-1', 'Type I collagen', 'Von Willebrand factor', 'Type III collagen'],
     answer: 3,
-    ex: "Her torn bowel, her brother's burst artery, easy bruising and skin that shows the veins suggest vascular Ehlers-Danlos syndrome. Type III collagen, which strengthens skin, vessel walls and bowel, is faulty or scarce. Fibrillin-1 is the most tempting wrong answer because Marfan syndrome also tears the aorta, but those patients are usually tall with long fingers, and it doesn't tear the bowel. These teeth cause no trouble, so leave them alone and refer her for diagnosis before any surgery. An extraction she truly needs is planned with her physicians.",
+    ex: "Her torn bowel, her brother's burst artery, easy bruising and skin that shows the veins suggest vascular Ehlers-Danlos syndrome. Type III collagen, which strengthens skin, vessel walls and bowel, is faulty or scarce. Fibrillin-1 is the most tempting wrong answer because Marfan syndrome also tears the aorta, but those patients are usually tall with long fingers, and it doesn't tear the bowel. These teeth cause no trouble, so leave them in place, check them at regular visits and refer her for diagnosis before any surgery. An extraction she truly needs is planned with her physicians.",
     why: ['That is Marfan syndrome. It weakens the aorta, but it does not explain the torn bowel or see-through skin.', 'That is brittle bone disease. It causes repeated fractures, not a torn bowel and see-through skin.', 'Low von Willebrand factor causes bruises and long bleeding. It does not tear an artery or bowel.', 'Correct. Without enough type III collagen, vessels and bowel can tear on their own.'],
     cue: 'Type I collagen: bone. Type III: vessels and bowel. Fibrillin-1: tall, long fingers, aorta.',
     refs: ['GGD-26', 'GGD-7', 'GBC-2'], cc: 'CC9', fk: 'FK4', fk2: ['FK1', 'FK6'], cog: 3, diff: 3, concept: 'vascular-ehlers-danlos', sec: 'gpath-systemic' },
@@ -1933,7 +1921,7 @@ const items = [
     stem: 'Until he sees an allergist, which product should stay out of his mouth?',
     choices: ['Oxidized cellulose', 'Polyglactin 910 suture', 'Gelatin sponge', 'Tranexamic acid mouthwash'],
     answer: 2,
-    ex: "Hives several hours after beef, following tick bites, suggest alpha-gal syndrome, an allergy to a sugar found in mammals. The common gelatin sponge is made from pig skin, and in a socket the reaction could come within an hour. Oxidized cellulose is the most tempting wrong answer because it is also left in the socket, but it is made from plants. If the tooth can wait, have the allergy tested first. Bovine thrombin and animal collagen plugs carry the same risk, so check the label of anything you leave in the wound.",
+    ex: "Hives several hours after beef, following tick bites, suggest alpha-gal syndrome, an allergy to a sugar found in mammals. The common gelatin sponge is made from pig skin, and in a socket the reaction could come within an hour. Oxidized cellulose is the most tempting wrong answer because it is also left in the socket, but it is made from plants. If the tooth can wait, have the allergy tested first. Bovine thrombin and animal collagen plugs carry the same risk, so check the ingredients of anything you use in his mouth.",
     why: ['It is made from plants, not animals.', 'This suture is synthetic. Gut suture is the one made from animals.', 'Correct. The gelatin comes from pigs, which have the same sugar as beef.', 'It is a synthetic drug, not an animal product.'],
     cue: 'Hives hours after red meat: no gelatin, animal collagen or bovine thrombin in the socket.',
     refs: ['GIM-25'], cc: 'CC33', fk: 'FK5', fk2: ['FK3'], cog: 3, diff: 3, concept: 'alpha-gal-gelatin', sec: 'gpath-inflammation' },
