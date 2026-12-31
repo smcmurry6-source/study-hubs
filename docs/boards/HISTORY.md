@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Infection control (QB-14-01)
+
+Nine new questions on infection control, 2,361 in all: recapping between two injections, a power cut during a sterilizer cycle, pouches wet from a leak, the only sterilizer broken, proof of measles immunity, three needlesticks where the worker's hepatitis B record is incomplete, and one instrument needed while the wrapped cycle is down. Infection control is done at 56 of 55.
+No key was wrong and none was dropped. The check found one to fix and the audit two that could be guessed. 4 helpers. Next in the pharm chain is QB-11-01, its last brief. [Report](bank/reports/QB-14.md).
+
 ### 2026-12-31 · Complex patients, second batch (QB-12-02)
 
 Sixteen new questions on medically complex patients, 2,352 in all: tongue swelling from an ACE inhibitor and the drugs that would bring it back, hereditary angioedema before an extraction, faintness lying back in late pregnancy, possible and latent tuberculosis, a sore throat on methimazole, triazolam with an untreated thyroid, a dangerous blood pressure after a spinal cord injury, acute chest syndrome, angina that has changed, epinephrine with a controlled thyroid, overbreathing, high readings at one visit, a teen with Down syndrome who keeps tripping, and thyroid tests off methimazole. Complex patients is done at 109 of 108.

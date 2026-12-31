@@ -216,7 +216,8 @@ and move answers off the middle of its number scales.
   - [x] 2026-12-30 · [QB-13-02](reports/QB-13.md). 9 added (7 CC39–56). Now 107/143 standalones.
   - [x] 2026-12-31 · [QB-13-03](reports/QB-13.md). Ten added (nine CC39–56). Now 117/143 standalones.
     QB-13-04 starts at `b-prof-0248`. Rerun the prof map. At least 23 of the remaining 26 should be Practice and Profession.
-- [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
+- [x] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
+  *December 31, 2026 (QB-14-01).* [Nine added](reports/QB-14.md): 56 of 55. **QB-14 is done. Next in this chain: QB-11-01**, [from here](reports/QB-14.md#for-the-next-session-qb-11-01).
   Verify the source date and scope of each rule.
 - [x] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
   histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
