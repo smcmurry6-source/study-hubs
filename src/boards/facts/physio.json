@@ -2519,6 +2519,707 @@
     "physio"
    ],
    "recorded": "2026-12-18"
+  },
+  {
+   "id": "CVO-13",
+   "claim": "Alkalosis can cause numbness or tingling of the hands, feet or face, along with muscle twitching and spasm.",
+   "conditions": "General to alkalosis of any cause; the symptoms are not specific to hyperventilation.",
+   "risk": "low",
+   "topic": "hyperventilation",
+   "cites": [
+    {
+     "src": "physio-m46413",
+     "loc": "26.4 Acid-Base Balance",
+     "quote": "Some symptoms of alkalosis include cognitive impairment (which can progress to unconsciousness), tingling or numbness in the extremities, muscle twitching and spasm"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "CVO-11",
+    "CVO-12"
+   ]
+  },
+  {
+   "id": "CVO-14",
+   "claim": "Ongoing respiratory alkalosis from overbreathing can secondarily lower calcium in the blood, which can produce tingling, muscle spasm and tetany.",
+   "conditions": "From the background section of a single case report citing earlier work; potassium can fall too. Key the direction (lower ionized calcium) only.",
+   "risk": "medium",
+   "topic": "hyperventilation",
+   "cites": [
+    {
+     "src": "physio-hvs-hypocalcemia-2011",
+     "loc": "Introduction",
+     "quote": "Persistent respiratory alkalosis can induce secondary hypocalcemia and hypokalemia"
+    },
+    {
+     "src": "physio-hvs-hypocalcemia-2011",
+     "loc": "Introduction",
+     "quote": "paresthesia, hyperreflexia, convulsive disorders, muscle spasm and tetany"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "CVO-13",
+    "SYN-12"
+   ]
+  },
+  {
+   "id": "CVO-15",
+   "claim": "A pulse oximeter reports oxygen saturation, not ventilation. A normal reading does not rule out shallow breathing with carbon dioxide retention, and added oxygen can keep saturation up while ventilation is failing, delaying recognition.",
+   "conditions": "Supplemental oxygen's own effect on breathing is not settled; do not key that oxygen causes the hypoventilation. Capnography or observing respirations checks ventilation (LA-47, LA-49).",
+   "risk": "medium",
+   "topic": "pulse-oximetry",
+   "cites": [
+    {
+     "src": "physio-pulseox-periop-2026",
+     "loc": "Abstract or conclusions",
+     "quote": "a normal or near-normal SpO 2 does not exclude hypercapnia, hypoventilation, severe anemia, or impaired oxygen delivery."
+    },
+    {
+     "src": "physio-pulseox-periop-2026",
+     "loc": "Perioperative use",
+     "quote": "supplemental oxygen can preserve arterial saturation despite progressive ventilatory failure."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "CVO-12",
+    "LA-47",
+    "LA-49"
+   ]
+  },
+  {
+   "id": "CVO-16",
+   "claim": "In anemia the blood carries less oxygen in total while saturation is unchanged, so a pulse oximeter is a poor test of oxygen status in an anemic person.",
+   "conditions": "Severe anemia can also reduce oximeter accuracy. Do not key a specific hemoglobin cutoff.",
+   "risk": "medium",
+   "topic": "pulse-oximetry",
+   "cites": [
+    {
+     "src": "physio-pulseox-peds-2024",
+     "loc": "Anemia",
+     "quote": "there is a decrease in total O 2 content of the blood but no change in the O 2 saturation"
+    },
+    {
+     "src": "physio-pulseox-peds-2024",
+     "loc": "Anemia",
+     "quote": "oximetry is not an effective test to evaluate oxygen status in the presence of anemia or polycythemia"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "CVO-8"
+   ]
+  },
+  {
+   "id": "CVO-17",
+   "claim": "A conventional two-wavelength pulse oximeter cannot be trusted when carbon monoxide is bound to hemoglobin: it can read normal despite dangerous hypoxia. Measuring carboxyhemoglobin needs a CO-oximeter.",
+   "conditions": "Fingertip CO-oximeters exist and are a different device.",
+   "risk": "high",
+   "topic": "carbon-monoxide",
+   "cites": [
+    {
+     "src": "physio-cdc-co-clinical",
+     "loc": "Diagnosis",
+     "quote": "The conventional two-wavelength pulse oximeter is not accurate when COHgb is present."
+    },
+    {
+     "src": "physio-pulseox-periop-2026",
+     "loc": "Dyshemoglobinemias",
+     "quote": "readings may appear normal despite life-threatening hypoxia, requiring co-oximetry for diagnosis"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CVO-18",
+   "claim": "Carbon monoxide poisoning often shows as headache and dizziness, with nausea or vomiting, weakness, chest pain or confusion, and can affect everyone in the building. Get out to fresh air at once, then call 911; treatment is 100% oxygen.",
+   "conditions": "Fuel-burning appliances such as a faulty heater are a source; hyperbaric oxygen is considered in severe cases and pregnancy.",
+   "risk": "high",
+   "topic": "carbon-monoxide",
+   "cites": [
+    {
+     "src": "physio-cdc-co-clinical",
+     "loc": "Clinical presentation",
+     "quote": "The most common symptoms of CO poisoning are headache, dizziness, weakness, nausea, vomiting, chest pain, and altered mental status."
+    },
+    {
+     "src": "physio-cdc-co-clinical",
+     "loc": "Background",
+     "quote": "cause CO to build up in a home, garage, or camper and poison the people inside."
+    },
+    {
+     "src": "physio-cpsc-co",
+     "loc": "Information center",
+     "quote": "If you suspect CO poisoning, get outside to fresh air immediately, and then call 911."
+    },
+    {
+     "src": "physio-cdc-co-clinical",
+     "loc": "Management",
+     "quote": "Administer 100% oxygen until the patient is symptom-free"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "CVO-17"
+   ]
+  },
+  {
+   "id": "GLU-11",
+   "claim": "In diabetic ketoacidosis, deep Kussmaul breathing is the lungs' compensation for metabolic acidosis, and the breath can smell fruity from acetone. Vomiting is common.",
+   "conditions": "The deep breathing lowers carbon dioxide and is protective; a source does not say in words 'do not coach the breathing down'.",
+   "risk": "medium",
+   "topic": "ketoacidosis",
+   "cites": [
+    {
+     "src": "physio-hyperglycemic-crises-2024",
+     "loc": "Clinical presentation",
+     "quote": "The respiratory compensation for metabolic acidosis found in DKA is manifest by Kussmaul breathing"
+    },
+    {
+     "src": "physio-hyperglycemic-crises-2024",
+     "loc": "Clinical presentation",
+     "quote": "fruity odour smell because of the presence of acetone"
+    },
+    {
+     "src": "physio-hyperglycemic-crises-2024",
+     "loc": "Clinical presentation",
+     "quote": "Nausea, vomiting and abdominal pain are common in DKA"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GLU-12",
+   "claim": "Missed insulin can cause diabetic ketoacidosis, with fast deep breathing, fruity breath, nausea and vomiting. It is a medical emergency: call 911 or go to an emergency room right away.",
+   "conditions": "CDC patient page; in a dental office the action is to activate EMS.",
+   "risk": "high",
+   "topic": "ketoacidosis",
+   "cites": [
+    {
+     "src": "physio-cdc-dka",
+     "loc": "Causes",
+     "quote": "Missing insulin shots, a clogged insulin pump, or the wrong insulin dose."
+    },
+    {
+     "src": "physio-cdc-dka",
+     "loc": "Symptoms",
+     "quote": "Fast, deep breathing."
+    },
+    {
+     "src": "physio-cdc-dka",
+     "loc": "When to get care",
+     "quote": "Call 911 or go to the emergency room right away."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "GLU-11"
+   ]
+  },
+  {
+   "id": "CVO-19",
+   "claim": "When breathing disease such as emphysema retains carbon dioxide, the kidneys compensate by conserving bicarbonate, raising blood bicarbonate and bringing pH back toward normal. A high bicarbonate with near-normal pH therefore fits long-standing retention.",
+   "conditions": "The last step (long-standing) is an inference from renal compensation taking time; the quoted text does not give a timeline. Sedative and opioid risk is in RES-12.",
+   "risk": "medium",
+   "topic": "respiratory-compensation",
+   "cites": [
+    {
+     "src": "physio-m46413",
+     "loc": "26.4 Acid-Base Balance",
+     "quote": "Respiratory acidosis can result from anything that interferes with respiration, such as pneumonia, emphysema, or congestive heart failure."
+    },
+    {
+     "src": "physio-m46413",
+     "loc": "26.4 Acid-Base Balance",
+     "quote": "the kidney increases the conservation of bicarbonate and secretion of H+"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "RES-12",
+    "RES-16",
+    "CVO-12"
+   ]
+  },
+  {
+   "id": "CVO-20",
+   "claim": "Repeated self-induced vomiting causes metabolic alkalosis (high bicarbonate) with low serum potassium. The low potassium can prolong the QTc interval and lead to serious arrhythmias. Erosion typically affects the palatal or lingual surfaces of the upper teeth, and a dentist may be the first to notice.",
+   "conditions": "Low potassium is not sensitive: normal values do not exclude vomiting. The source does not say medical care must precede crowns.",
+   "risk": "high",
+   "topic": "purging",
+   "cites": [
+    {
+     "src": "physio-bulimia-complications-2015",
+     "loc": "Electrolytes",
+     "quote": "This results in a metabolic alkalosis and low serum potassium values"
+    },
+    {
+     "src": "physio-bulimia-complications-2015",
+     "loc": "Cardiac",
+     "quote": "The resultant hypokalaemia can result in a prolonged QTc interval putting the patient at risk for significant arrhythmias"
+    },
+    {
+     "src": "physio-bulimia-complications-2015",
+     "loc": "Oral",
+     "quote": "Dental erosions typically occur on the lingual surface of the maxillary teeth."
+    },
+    {
+     "src": "physio-bulimia-complications-2015",
+     "loc": "Oral",
+     "quote": "A patient’s dentist may be the first one to see signs of self-induced vomiting."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31",
+   "see": [
+    "XE-4"
+   ]
+  },
+  {
+   "id": "PRS-1",
+   "topic": "decompression-sickness",
+   "claim": "After diving on compressed gas, nitrogen that dissolved at depth can come out as bubbles in tissue. Joint pain, numbness or tingling and a marbled rash after a dive point to decompression sickness.",
+   "conditions": "Symptom list spans type I and II; a symptom soon after a dive is suspect, but no single sign is diagnostic. The CDC chapter gives no fixed 24-hour onset window.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Decompression sickness",
+     "quote": "some gas can supersaturate tissues, where it separates from solution to form bubbles"
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Decompression sickness",
+     "quote": "excess inert gas (usually nitrogen)"
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Table: manifestations",
+     "quote": "Joint aches or pain"
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Table: manifestations",
+     "quote": "Mottling or marbling of skin"
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Table: manifestations",
+     "quote": "Numbness or tingling"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRS-2",
+   "topic": "decompression-sickness",
+   "claim": "First aid for suspected dive-related decompression illness is 100% oxygen as soon as possible while arranging evaluation for recompression (Divers Alert Network or emergency services). A symptomatic diver should not fly before being assessed.",
+   "conditions": "Recompression is the definitive treatment; some mild cases in remote places may be managed without it on a dive physician's advice.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Treatment",
+     "quote": "Provide a high concentration (100%) of supplemental oxygen"
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Treatment",
+     "quote": "The definitive treatment of DCI is recompression and oxygen administration in a hyperbaric chamber."
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Flying after diving",
+     "quote": "Symptomatic divers should seek evaluation to rule out possible decompression illness before attempting any exposure to increased altitude."
+    },
+    {
+     "src": "physio-cdc-scuba",
+     "loc": "Dive contacts",
+     "quote": "DAN can help with the medical management of injured divers by deciding if recompression is needed"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRS-3",
+   "topic": "altitude-oxygenation",
+   "claim": "Near 10,000 ft the inspired oxygen pressure is about 69% of the sea-level value, and a healthy person newly arrived may saturate only around 88 to 91%.",
+   "conditions": "Acute exposure before acclimatization. The CDC page does not say to record a baseline; it says readings are normally in the expected range for the altitude.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-cdc-altitude",
+     "loc": "Introduction",
+     "quote": "At around 3,050 m (approximately 10,000 ft), for example, the inspired PO2 is only 69% of that at sea level; acute exposure to this reduced PO2 can lower arterial oxygen saturation to 88–91%."
+    },
+    {
+     "src": "physio-cdc-altitude",
+     "loc": "AMS",
+     "quote": "pulse oximetry is usually within the normal range for the altitude or slightly lower than normal"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRS-4",
+   "topic": "altitude-oxygenation",
+   "claim": "Air is about 20.9% oxygen at altitude as at sea level; hypoxia arises because total barometric pressure, and so oxygen partial pressure, falls.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-altitude-grimminger",
+     "loc": "Introduction",
+     "quote": "The percentage of oxygen in the air (20.9%) is mostly independent of region and height"
+    },
+    {
+     "src": "physio-cdc-altitude",
+     "loc": "Introduction",
+     "quote": "The biggest concern, however, is hypoxia, due to the decreased partial pressure of oxygen (PO2)."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRS-5",
+   "topic": "diving-cements",
+   "claim": "In extracted-tooth tests, pressure cycling like diving to 30 m lowered retention of full cast crowns held with zinc phosphate or glass ionomer, but not with resin cement. Resin cement is advised for divers.",
+   "conditions": "In vitro study, one group (two reports of it), cast crowns; does not extend to every material or ceramic.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-lyons-1997",
+     "loc": "Abstract",
+     "quote": "the retention of full cast crowns to extracted teeth is reduced after pressure cycling if the crowns are cemented with either zinc phosphate cement or glass ionomer cement"
+    },
+    {
+     "src": "physio-lyons-1997",
+     "loc": "Abstract",
+     "quote": "Dentists should consider using a resin cement when cementing crowns and fixed partial dentures for patients, such as divers"
+    },
+    {
+     "src": "physio-lyons-1999",
+     "loc": "Abstract",
+     "quote": "Microleakage was also detected in the zinc phosphate and glass ionomer cement groups"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRS-6",
+   "topic": "nitrous-cylinder",
+   "claim": "Nitrous oxide is stored as a liquid, so cylinder pressure reflects vapor pressure and stays constant until the liquid is gone, then falls. Remaining content is judged by weight.",
+   "conditions": "Assumes stable temperature; rapid use cools the cylinder and can lower the reading.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-gas-cylinders-2013",
+     "loc": "Liquefied gases",
+     "quote": "The pressure depends on the vapor pressure of liquid and so does not indicate the amount of gas remaining in the cylinder as long as the contents are partly in the liquid phase."
+    },
+    {
+     "src": "physio-gas-cylinders-2013",
+     "loc": "Liquefied gases",
+     "quote": "The pressure will remain same till all the liquid is converted to gas, after which the pressure falls until the cylinder is exhausted."
+    },
+    {
+     "src": "physio-gas-cylinders-2013",
+     "loc": "Liquefied gases",
+     "quote": "The contents of these cylinders can be accurately measured by weighing the cylinders"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRS-7",
+   "topic": "oxygen-cylinder-duration",
+   "claim": "Oxygen is a compressed gas, so content is proportional to gauge pressure. A full E cylinder holds about 660 L at about 2,000 psi, so half the pressure means about 330 L; minutes left is liters divided by flow in L/min.",
+   "conditions": "Nominal values; rated fill and capacity vary slightly by cylinder and supplier. Real practice keeps a reserve.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-openanesthesia-o2",
+     "loc": "Cylinders",
+     "quote": "an E-cylinder containing 660L of oxygen at 2000 psi will contain approximately 330L of oxygen at 1000 psi"
+    },
+    {
+     "src": "physio-gas-cylinders-2013",
+     "loc": "Compressed gases",
+     "quote": "The quantity of gas in these cylinders can be estimated by using a pressure gauge, as the quantity is directly proportional to gauge pressure."
+    },
+    {
+     "src": "physio-gas-cylinders-2013",
+     "loc": "Compressed gases",
+     "quote": "The service pressure is usually 2000-2015 psi."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ERO-1",
+   "topic": "erosion-calcium",
+   "claim": "pH alone does not set how erosive a food or drink is: calcium and phosphate content affect saturation with respect to tooth mineral. Yogurt, rich in both, is hardly erosive despite a low pH.",
+   "conditions": "Plain yogurt; sweetened or fruit products may differ, and titratable acidity and chelation also matter.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-lussi-2008",
+     "loc": "Chemical factors",
+     "quote": "The pH value, calcium, phosphate and fluoride content of a drink or foodstuff determine the degree of saturation with respect to the tooth mineral"
+    },
+    {
+     "src": "physio-lussi-2008",
+     "loc": "Chemical factors",
+     "quote": "Solutions oversaturated with respect to dental hard tissue will not dissolve it."
+    },
+    {
+     "src": "physio-lussi-2011",
+     "loc": "Abstract",
+     "quote": "For erosion, the critical pH is lower in products (e.g. yoghurt) containing more calcium and phosphate than plaque fluid"
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Diet",
+     "quote": "milk and yogurt products (presumably unsweetened) may have a protective effect against erosion"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ERO-2",
+   "topic": "stephan-time-below-critical",
+   "claim": "On a plaque pH curve, the area and time below the critical pH reflect how much demineralization occurs, not just the lowest point. Caries-affected people have been reported to show longer pH falls.",
+   "conditions": "The caries-status link is from cited studies; associative, not a prediction for one person. A small salivary-curve pilot did not find prediction of white spot lesions.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-nanohap-stephan-2024",
+     "loc": "Discussion",
+     "quote": "This refers to the part of the curve where the pH remains below the “critical” pH"
+    },
+    {
+     "src": "physio-nanohap-stephan-2024",
+     "loc": "Discussion",
+     "quote": "represents the amount of demineralization that occurred in the tooth tissue"
+    },
+    {
+     "src": "physio-ecc-biofilm-2021",
+     "loc": "Discussion",
+     "quote": "the biofilm pH profiles of caries-affected individuals have more prolonged pH falls than caries-free individuals"
+    },
+    {
+     "src": "physio-fluoride-2026",
+     "loc": "Saliva",
+     "quote": "during unstimulated flow, reduced bicarbonate prolongs the time biofilm pH remains below critical values, favoring net mineral loss"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NUT-11",
+   "topic": "riboflavin-angular",
+   "claim": "Riboflavin deficiency can cause angular stomatitis and cracked, swollen lips, usually along with other nutrient shortfalls.",
+   "conditions": "One cause among many of angular lesions; see WRL-10.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-ods-riboflavin",
+     "loc": "Riboflavin Deficiency",
+     "quote": "angular stomatitis (lesions at the corners of the mouth), cheilosis (swollen, cracked lips)"
+    },
+    {
+     "src": "physio-ods-riboflavin",
+     "loc": "Riboflavin Deficiency",
+     "quote": "People with riboflavin deficiency typically have deficiencies of other nutrients"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NUT-12",
+   "topic": "pellagra",
+   "claim": "Pellagra from severe niacin deficiency gives a pigmented rash on sun-exposed skin, a bright red tongue and gut symptoms; alcohol use disorder is a risk for low niacin intake.",
+   "conditions": "Tongue described as bright red; soreness is not stated.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-ods-niacin",
+     "loc": "Niacin Deficiency",
+     "quote": "a pigmented rash or brown discoloration on skin exposed to sunlight"
+    },
+    {
+     "src": "physio-ods-niacin",
+     "loc": "Niacin Deficiency",
+     "quote": "pellagra can cause a bright red tongue"
+    },
+    {
+     "src": "physio-ods-niacin",
+     "loc": "Groups at Risk",
+     "quote": "alcohol use disorder, AIDS, inflammatory bowel disease, or liver cirrhosis often have inadequate intakes of niacin"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NUT-13",
+   "topic": "b12-gastric-surgery",
+   "claim": "Removing all or part of the stomach loses cells that make acid and intrinsic factor, lowering B12 absorption even with adequate intake. Deficiency can take years to show.",
+   "conditions": "",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-ods-b12",
+     "loc": "Gastrointestinal surgery",
+     "quote": "Surgical procedures in the gastrointestinal tract, such as for weight loss or to remove all or part of the stomach, can cause a complete or partial loss of cells that secrete hydrochloric acid and cells that secrete intrinsic factor"
+    },
+    {
+     "src": "physio-ods-b12",
+     "loc": "Deficiency",
+     "quote": "The symptoms of vitamin B12 deficiency can take several years to appear."
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BCM-11",
+   "topic": "renal-osteodystrophy-jaw",
+   "claim": "Chronic kidney failure drives secondary hyperparathyroidism, which can cause generalized loss of lamina dura and a ground-glass trabecular pattern in the jaws.",
+   "conditions": "Not every patient shows it; loss of lamina dura may be uncommon. Does not by itself rule out coexisting periodontitis.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-shpt-oral-2015",
+     "loc": "Abstract/Introduction",
+     "quote": "Secondary hyperparathyroidism (HPT) which is associated with chronic renal failure"
+    },
+    {
+     "src": "physio-shpt-oral-2015",
+     "loc": "Discussion",
+     "quote": "Jaw bone changes are a generalized loss of lamina dura, osteopenia, and blurring of normal trabecular pattern causing ground glass appearance."
+    },
+    {
+     "src": "sdj-2024-renal-dental",
+     "loc": "Oral findings",
+     "quote": "Advanced renal osteodystrophy includes orofacial disorders such as decreased trabeculation, ground-glass appearance of bone"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SFL-10",
+   "topic": "saliva-reserve",
+   "claim": "Stimulating salivary flow works through gland tissue that still functions. The benefit falls as fewer secretory cells survive, and when stimulation fails, relief rests on palliative care such as saliva substitutes.",
+   "conditions": "Sources concern radiation damage and mostly drug stimulants; applying the same logic to chewing and taste stimulation is an inference from the shared gland mechanism.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "physio-rt-salivary-2020",
+     "loc": "Therapeutics",
+     "quote": "their effectiveness depends heavily on the number of surviving acinar cells"
+    },
+    {
+     "src": "physio-rt-xerostomia-2015",
+     "loc": "Management",
+     "quote": "When stimulation of salivary secretion fails, patients can be given palliative oral care"
+    }
+   ],
+   "status": "verified",
+   "units": [
+    "physio"
+   ],
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -1,0 +1,79 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A is the only option that calls EMS or sends him to any emergency care. In a type 1 diabetic who missed insulin and cannot stop vomiting, a student can pick A without interpreting the breathing, which is what the stem asks.",
+    "suggestion": "Give at least one or two distractors an EMS action with a wrong reading, e.g. 'He is short of oxygen, so call EMS and give oxygen' and 'His sugar is low, so call EMS and give glucose gel'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'let him breathe' is odd wording; D gives no reading of the breathing although the stem asks for a reading and an action.",
+    "suggestion": "A: 'His body is offsetting acid; call EMS and do not slow his breathing'. Give every option a reading of the breathing."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B is the only option that both fits a stable 12-year COPD history and advises caution with sedation. A is excluded by 'breathing feels the same as usual', C says lung function is unaffected in a man with COPD, and D clears routine sedation in COPD. A student who knows only 'COPD: careful with sedatives' answers without reading the blood gas.",
+    "suggestion": "Make distractors share the caution so the values decide, e.g. C: 'A metabolic alkalosis that his breathing is offsetting, so sedatives are risky'; D: 'A short-term CO2 rise the kidneys have not yet answered, so delay sedation a day'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and C are mirror images (lost versus retained carbon dioxide), which narrows a test-wise student to two options.",
+    "suggestion": "Optionally replace C with a non-CO2 mechanism, e.g. 'Fear has drained the glucose from her blood'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D ('Gently raise the findings and arrange a prompt medical check') is the generic safe, tactful answer and never needs the student to read the erosion or the blood values. The others are visibly poor: A cites acidic drinks that appear nowhere in the box, B defers the panel six months, C names kidney failure.",
+    "suggestion": "Make the options equally tactful and prompt-sounding, each following from a different reading, e.g. 'Privately review her diet and recheck the wear in three months', 'Arrange a reflux work-up, then plan the crowns', 'Refer promptly for likely kidney disease', 'Privately raise the findings and arrange a prompt medical check'. Add to the box a drink history that makes the diet option tempting."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for C (kidney failure gives low bicarbonate and high potassium) is correct but neither cited fact supports it.",
+    "suggestion": "Cite a kidney-failure acid-base and potassium fact record."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that keeps him off the plane or treats this as urgent, and the box flags the flight.",
+    "suggestion": "Consider one distractor that also grounds him, e.g. 'Delay the flight a day, rest and take an anti-inflammatory'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ }
+]
