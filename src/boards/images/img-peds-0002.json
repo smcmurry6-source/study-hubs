@@ -1,0 +1,22 @@
+{
+  "id": "img-peds-0002",
+  "file": "img-peds-0002.webp",
+  "kind": "radiograph",
+  "label": "Bitewing radiograph",
+  "alt": "Bitewing radiograph of a child's back teeth. Two upper and two lower smaller teeth meet at the image left. At the image right are one large upper and one large lower tooth with a dark gap between them. The front edge of the large upper tooth overlaps the back edge of the smaller tooth beside it.",
+  "shows": "Ectopic upper left first permanent molar (tooth 14) lodged against the distal of tooth J, which looks resorbed there, in a 5-year-old girl. The lower first permanent molar is partway in and lies close behind tooth K: don't ask whether it is caught.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10529219/",
+  "figure": "Figure 3, panel A: pretreatment radiograph showing the maxillary left ectopic permanent molar",
+  "title": "Ectopic Permanent Molars: A Review",
+  "author": "Alfuriji S, Alamro H, Kentab J, et al.; image courtesy of Abu-Hussein M (with permission, per the caption)",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to panel A without its letter; enlarged three times; converted to WebP.",
+  "credit": "Abu-Hussein M, in Alfuriji S et al., CC BY 4.0",
+  "sha256": "fcf794690a4d73ea3333d1481f2d7796dd828682a026878825eab12497366f9c",
+  "width": 1000,
+  "height": 552
+}

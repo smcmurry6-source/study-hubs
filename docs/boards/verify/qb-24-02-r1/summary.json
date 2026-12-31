@@ -1,0 +1,243 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "ortho",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-3 and NEO-16 (invasion, routes of spread) do not bear on a tissue-of-origin question; NEO-5 and NEO-6 carry the key and every why line.",
+          "suggestion": "Cite only NEO-5 and NEO-6."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0109",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"these cells still behave much like normal ones\" is loose for an invading cancer. Differentiation is about resemblance and maturation (NEO-9 says \"retain the appearance of normal cells\"), not behavior, and the explanation itself then says the tumor has invaded.",
+          "suggestion": "Change to \"so these cells still look and mature much like normal ones\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "NEO-11 and NEO-12 define TNM staging, which neither the key nor any why line uses; they also point ahead to R04 in the same set.",
+          "suggestion": "Keep NEO-8, NEO-9 and NEO-10 only."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D carry the same grade, so a test-wise student can drop both and choose between A and B. The image still has to be read to finish.",
+          "suggestion": "Optional: replace one with a different misreading, e.g. \"Moderately differentiated: invasion lowers the grade\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0139",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0112",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B and C pair a division with the opposite crown tilt, so a student who knows the definitions discards both without the photograph. The photograph still decides A versus D, and the forward tilt reads clearly at 300 px.",
+          "suggestion": "Acceptable as is."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0115",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem says \"the tracing\", but the box calls it \"Cephalometric analysis\"; nothing in the box is named a tracing.",
+          "suggestion": "Write \"what the cephalometric analysis means for growth modification\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0114",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0156",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The item turns on one chamber (D) versus several (C), but the image shows that weakly. What stands out is a single, round, well-defined dark chamber just behind and below the left premolars, at the old molar site. The compartments behind it are faint gray, and the one clear septum is a short hairline on that chamber's back edge, seen only on enlargement. At 300 px wide no septa can be made out and the picture reads as one round lucency in an extraction site, which makes D (residual cyst) a reasonable reading. The explanation's \"thin white partitions divide a large dark area into rounded chambers\" overstates what a phone shows.",
+          "suggestion": "Show an enlarged crop of the left posterior mandible and ramus (with the full panoramic for side-to-side comparison), and check that the septa read at 300 px. If they do not, use a clearer multilocular image. Then have the explanation point to the places: the round front chamber, the thin wall behind it, and the fainter chambers running back toward the ramus."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0146",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Breaks the printed image limit. The source note says tooth 19 lies close behind tooth K and \"don't ask whether it is caught\", yet the stem asks whether \"either one\" is caught, option A claims tooth 19 is, and the explanation and why lines A and D teach that it is not (\"only needs time\"). On the film the front of tooth 19 meets the back of tooth K with only a hairline between them on enlargement; at 300 px they look in contact, so a student can defend A and the image cannot settle it.",
+          "suggestion": "Ask only about tooth 14, e.g. \"Look at tooth 14, the upper first permanent molar. What does its position show?\" Replace A with another reading of tooth 14 (e.g. \"It is erupting straight down, just behind tooth J\"), reword D to tooth 14 only, and take the tooth 19 verdicts out of the explanation and why lines."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The box conflicts with the film. \"Gums over the first permanent molars look normal\" says all are still covered, but the source note says the lower first molar is partway in, and on the film the cusps of tooth 19 stand above the soft-tissue edge.",
+          "suggestion": "Change the finding to match, e.g. \"Tooth 19 partly erupted; tooth 14 not visible, gum over it normal\", and the mother's words to \"I can't see her big upper back tooth yet.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0101",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that is not a radiograph, so it stands out against three films, and the memory cue confirms that split.",
+          "suggestion": "Optional: swap one film for a non-radiographic record, such as intraoral photographs, with a why line that they show asymmetry but do not allow direct measurement."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0149",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item is straight recall of one AAPD list; the case adds only the dentition stage, so cognitive level 2 is generous.",
+          "suggestion": "Tag cognitive level 1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0103",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0104",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

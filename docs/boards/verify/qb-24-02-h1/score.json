@@ -1,0 +1,257 @@
+[
+ {
+  "id": "b-ortho-0101",
+  "key": "C",
+  "sure": [
+   93,
+   91
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "Direct measurement of space and arch asymmetry is what dental casts are for.",
+   "Direct measurement of available space and arch symmetry is what dental casts are for."
+  ]
+ },
+ {
+  "id": "b-ortho-0149",
+  "key": "A",
+  "sure": [
+   80,
+   68
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "Late mixed dentition plus 'besides premolars' points to the later-erupting teeth, canines and second molars; first molars and lateral incisors are already in.",
+   "In late mixed dentition the first molars and lateral incisors have already erupted, leaving canines and second molars to watch."
+  ]
+ },
+ {
+  "id": "b-ortho-0103",
+  "key": "B",
+  "sure": [
+   47,
+   45
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Midlines that coincide at first contact with tip-to-tip cusps mean a functional shift to correct now; the words don't give the side, so right versus left is nearly a guess.",
+   "Coincident midlines and tip-to-tip cusps at first contact mean a functional shift to correct now, but the words don't give the side, so right versus left is nearly a guess."
+  ]
+ },
+ {
+  "id": "b-ortho-0104",
+  "key": "B",
+  "sure": [
+   94,
+   93
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Skeletal widening from palatal expansion means new bone in the midpalatal suture, while socket-wall changes are dental movement.",
+   "Skeletal widening from palatal expansion means new bone at the midpalatal suture, while socket walls reflect tooth movement."
+  ]
+ },
+ {
+  "id": "b-peds-0146",
+  "key": "B",
+  "sure": [
+   66,
+   71
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "A named neighbor (tooth J) and a bitewing taken for an unerupted first molar at age 6 suggest ectopic eruption, though normal gums and her age keep normal eruption possible.",
+   "An unerupted first molar at age 6 with a bitewing naming tooth J suggests ectopic eruption caught on the second primary molar."
+  ]
+ },
+ {
+  "id": "b-ortho-0112",
+  "key": "A",
+  "sure": [
+   96,
+   95
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "The lower mesiobuccal groove is distal to the upper mesiobuccal cusp on both sides, which is bilateral Class II.",
+   "The lower molar groove lies distal to the upper mesiobuccal cusp on both sides, which is bilateral Class II."
+  ]
+ },
+ {
+  "id": "b-ortho-0113",
+  "key": "C",
+  "sure": [
+   27,
+   35
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A deep overbite with lower incisors touching the palate, and no mention of protrusion or overjet, suggests Division 2 with retroclined incisors.",
+   "The deep overbite with lower incisors touching the palate leans toward Division 2 with retroclined incisors, though Division 1 remains possible."
+  ]
+ },
+ {
+  "id": "b-ortho-0115",
+  "key": "D",
+  "sure": [
+   82,
+   82
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "The findings state mandibular retrusion with a normal maxilla, and growth modification response varies between patients.",
+   "The findings state mandibular retrusion with a normal maxilla, and growth modification response varies between patients."
+  ]
+ },
+ {
+  "id": "b-ortho-0114",
+  "key": "A",
+  "sure": [
+   96,
+   95
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "Overbite is the vertical overlap, given as 1 mm; the 3 mm is overjet.",
+   "Overbite is the vertical overlap, given as 1 mm; the 3 mm is overjet."
+  ]
+ },
+ {
+  "id": "b-rad-0156",
+  "key": "A",
+  "sure": [
+   46,
+   46
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Asking what should 'lead the list of possibilities' in the posterior mandible suggests a multilocular ameloblastoma, but the extracted molars with no records also fit a residual cyst.",
+   "The old extractions point to a residual cyst, but that history reads like a lure away from a multilocular lesion in the posterior mandible."
+  ]
+ },
+ {
+  "id": "b-gpath-0108",
+  "key": "C",
+  "sure": [
+   96,
+   96
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "Malignant cells arising from the stratified surface lining are squamous epithelium.",
+   "Malignant cells arising from the stratified surface lining in a smoker's floor of mouth mean squamous cell carcinoma."
+  ]
+ },
+ {
+  "id": "b-gpath-0109",
+  "key": "A",
+  "sure": [
+   97,
+   96
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "Invasion means tumor has crossed the basement membrane into connective tissue; the other findings also occur in carcinoma in situ.",
+   "Invasion is defined by tumor cells crossing into the underlying connective tissue."
+  ]
+ },
+ {
+  "id": "b-gpath-0110",
+  "key": "A",
+  "sure": [
+   76,
+   61
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "Grade depends on keratin rather than invasion, and 'look at the invading islands' suggests keratin pearls in well-formed nests.",
+   "Grading depends on keratin rather than invasion, and the phrase 'invading islands' suggests well-formed keratinizing nests."
+  ]
+ },
+ {
+  "id": "b-gpath-0139",
+  "key": "D",
+  "sure": [
+   97,
+   95
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "A regional cervical node counts under N and a liver deposit is distant metastasis under M.",
+   "A regional node is staged under N and a liver deposit is a distant metastasis under M."
+  ]
+ },
+ {
+  "id": "b-opath-0119",
+  "key": "D",
+  "sure": [
+   70,
+   76
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": false,
+  "clues": [
+   "Slow, painless buccal and lingual expansion of the posterior mandible and ramus in a 36-year-old with a mobile molar and normal sensation is classic for ameloblastoma.",
+   "Slow, painless buccal and lingual expansion of the posterior mandible in a 36-year-old with a mobile tooth and normal sensation fits ameloblastoma."
+  ]
+ }
+]

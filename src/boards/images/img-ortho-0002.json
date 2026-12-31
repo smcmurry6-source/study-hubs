@@ -1,0 +1,22 @@
+{
+  "id": "img-ortho-0002",
+  "file": "img-ortho-0002.webp",
+  "kind": "photo",
+  "label": "Photograph of the bite, right side",
+  "alt": "Side view of a closed bite with the front teeth at the image right. The upper front teeth slant forward, and their edges stand well in front of the lower front teeth. A dark filling shows on the lower back tooth at the far left.",
+  "shows": "Right side of a patient the article calls Angle Class II, division 1 with severe proclination of the maxillary incisors: overjet 10.5 mm, severe overbite with the lower incisors on the palate. The molar relation can't be read from this crop.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4816592/",
+  "figure": "Figure 1, right-side intraoral photograph",
+  "title": "Class II, Division 1 Angle malocclusion with severe proclination of maxillary incisors",
+  "author": "Montanha K",
+  "date": "2016",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the right-side intraoral photograph; enlarged four times; converted to WebP.",
+  "credit": "Montanha K, CC BY 4.0",
+  "sha256": "270953699c18edd41aeff430a89d97a08c8285815539aa51f439863d4e157121",
+  "width": 924,
+  "height": 512
+}
