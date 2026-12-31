@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem names the complication and asks only for the lowest risk of it. A is the one choice with no surgery; B, C and D all cut or wound bone. A student who only knows that osteoradionecrosis is bone death after radiation picks A as the odd one out. The hyperbaric oxygen choice (C) can't tempt anyone here either: even a student who believes it works would rank extraction with oxygen above no extraction at all for risk.",
+        "suggestion": "Don't name the complication or the ranking. Ask 'Which is the best treatment for tooth 19?' The student then has to see the danger in the 68 Gy history and weigh C and D as real plans. The key, the explanation and the why lines still work, and the cited review supports root canal treatment even on an unrestorable tooth to avoid the extraction."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Bone that took about 68 Gy heals poorly for life' is firmer than the cited facts, which say only that no controlled study has established a safe interval after radiation.",
+        "suggestion": "'Bone that took about 68 Gy heals poorly, and no waiting time has been shown to make an extraction safe.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Choice D states its own cause ('sore from clenching'), so it is crossed out without interpreting the pattern. The other three make the student work out the cause.",
+        "suggestion": "Drop the diagnosis from the quote: 'It's stiff and sore when I wake up, and gone by lunch.' The why line for D already explains the clenching."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The secondary tag FK5 (host defense and immune mechanisms) doesn't fit angina, trigeminal neuralgia, pulpitis or clenching.",
+        "suggestion": "Use FK6 (general and disease-specific pathology) as the secondary tag, or drop it."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation says a jaw muscle problem is ruled out because 'the headache and sore scalp don't fit one.' That is overstated and no cited fact supports it. Temporomandibular disorders commonly come with a temple headache, and a tender temporalis muscle can make the side of the head sore. A student could learn that headache argues against a jaw muscle disorder. What points to giant cell arteritis is the combination: age over 50, a new headache, scalp tenderness, and jaw pain that builds with chewing and stops within minutes of rest.",
+        "suggestion": "'A locked jaw is tempting because this looks like a jaw muscle problem, which can also cause headache. But a new headache at 74 with a sore scalp and jaw pain that fades within minutes of rest has to be treated as giant cell arteritis first.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The item tests recognizing a disease and its complication (vision loss), not immune mechanisms, so FK5 alone is a loose fit.",
+        "suggestion": "Make FK6 (general and disease-specific pathology) the primary tag and keep FK5 as secondary if wanted."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "The explanation ('neutrophils fall under 500') and the why line for A ('well above 500') give the threshold with no unit, and the platelet threshold is never given, although the item teaches that platelets change the plan.",
+        "suggestion": "Write 'under 500/mm³' and add the platelet figure from the cited record: 'platelets under 60,000/mm³ (bleeding) and neutrophils under 500/mm³ (infection).'"
+      }
+    ]
+  }
+]

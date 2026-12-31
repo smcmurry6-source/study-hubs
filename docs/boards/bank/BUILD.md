@@ -208,6 +208,7 @@ and move answers off the middle of its number scales.
 
 - [ ] **QB-12 · Complex patients (+29).** 43 questions already manage an emergency, so write only the untested ones the map lists:
   adrenal crisis, thyroid storm, very high blood pressure with symptoms. Then sleep apnea, heart failure, cancer care and HIV. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
+  *December 31, 2026 (QB-12-01).* [Fourteen added](reports/QB-12.md#qb-12-01): 93 of 108. **Next in this chain: QB-12-02**, [from here](reports/QB-12.md#for-the-next-session-qb-12-02).
 - [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
   - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
