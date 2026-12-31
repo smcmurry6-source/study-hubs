@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Professionalism, fourth batch (QB-13-04)
+
+Ten new questions bring professionalism to 127 standalones and 21 questions in cases. The HIPAA notes now explain what accompanies a disputed chart entry in a referral. The [report](bank/reports/QB-13.md) covers the audit, checks and next 16 standalones.
+
 ### 2026-12-31 · Prosthodontics, sixth and last batch (QB-16-06)
 
 Twelve new prosthodontics questions, 2,397 in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
