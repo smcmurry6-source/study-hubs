@@ -1,0 +1,295 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option C asks about change 'from one week to the next' while its why line and DVC-5 say the pattern changes 'from day to day'. Both are true, but the time scale shifts between option and rationale.",
+          "suggestion": "In C's why line say 'the pattern changes over days to weeks', or ask about change 'from day to day'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The photograph also shows a lower back tooth with a dark occlusal surface close to the lines. At 300 px it can pass for the amalgam, although the box places tooth 29 outside the photograph.",
+          "suggestion": "Extend the tooth 31 line in the box: 'caries (the dark lower tooth in the photograph)', if that is the tooth shown."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A's why line (a delayed reaction can develop after years of contact) is correct, but WRL-15 only says the reaction is delayed hypersensitivity. It gives no support for onset after long exposure.",
+          "suggestion": "Cite a record on late onset after long contact, or add that quote to WRL-15."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0108",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option (about 80 characters against 55 to 72) and one of two with a 'with ...' clause.",
+          "suggestion": "Trim C to 'A dense band of lymphocytes under the epithelium and damaged basal cells'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0109",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements that tacrolimus is second-line and that systemic corticosteroids are kept for severe or widespread disease are correct, but WRL-14, the only cited record, mentions neither drug.",
+          "suggestion": "Add a record from a treatment review covering topical calcineurin inhibitors and systemic corticosteroids in oral lichen planus."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "B, C and D name a drug while the key names only a class ('Topical corticosteroid gel'), which makes the key stand out as the textbook phrase.",
+          "suggestion": "Name the drug, e.g. 'Clobetasol gel, applied to the erosions', and give the class in the why line."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option that names a drug class and the only one with the word 'Topical'; A, C and D name single drugs. The mismatch draws the eye to the key.",
+          "suggestion": "Name a drug in B, for example 'Fluocinonide gel, applied to the erosions', and keep the class in the why line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "WRL-14 supports a topical corticosteroid with an antifungal as first line. It does not support tacrolimus as second line (why A) or systemic steroids being kept for severe or widespread disease (why C). Both statements are correct.",
+          "suggestion": "Add a record for second-line calcineurin inhibitors and for the role of systemic corticosteroids."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0110",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives color, size and pressure findings but no consistency, the bedside finding that best separates a fibroma from a mucocele or lipoma. The photograph (smooth, opaque, same pink as the lining) and the stable size still make A the best answer.",
+          "suggestion": "Consider adding 'Firm, does not fluctuate' to Current Findings."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "None of the cited records describes how a fibroma looks (smooth, mucosa-colored dome). STM-5 covers recurrence and LSN-3 only the smooth surface.",
+          "suggestion": "Add a record with a clinical description of the irritation fibroma."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Recurrent herpes is tempting because it comes back on the same schedule' is unclear: neither condition runs on a schedule.",
+          "suggestion": "Say 'because it also comes back several times a year and heals in under 2 weeks'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0135",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Temperature is given as 36.8 °C here, while the site's US readers and R09 use °F.",
+          "suggestion": "Write 'temperature 98.2°F'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0136",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements about salmeterol (opens the airways, not a predisposing factor) and warfarin have no cited record. They are correct.",
+          "suggestion": "Add a drug-class record for salmeterol, or leave as general knowledge."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0137",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why line D says using miconazole in the mouth does not make it safe with warfarin. That is true (the buccal tablet label warns about it), but the cited record only says azoles as a class potentiate warfarin and does not address a topical or buccal azole.",
+          "suggestion": "Cite a miconazole buccal label record for the warfarin warning, or leave the line and note the source gap."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-opath-0138",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ends at the diagnosis. A former 40-year smoker with a nodular red-and-white plaque at the commissure should still be watched, and WRL-9 reports a raised malignant transformation rate for this type of lesion.",
+          "suggestion": "Add one short sentence: 'He still needs the site checked at follow-up visits.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'the same organism' and 'a second, longer course of treatment' without saying the course was antifungal. A student who missed R01 cannot tell what kind of treatment cleared the plaque, and the whole key rests on that.",
+          "suggestion": "If the set allows it, say 'a second, longer course of antifungal treatment'. R03's options already make plain that the treatment is a drug against an infection."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D says the form is confirmed by 'the organism in the tissue'. The cited record requires Candida hyphae in the lesion, and it warns that the organism's presence alone proves little.",
+          "suggestion": "Say 'by hyphae of the organism in the tissue plus complete clearing after treatment'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}
