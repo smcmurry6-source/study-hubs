@@ -1,0 +1,132 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C says oxybutynin loosens a denture by drying the mouth. No cited record says oxybutynin causes dry mouth, and CDN-36 is about UPPER denture retention, while the stem's denture is a lower one.",
+    "suggestion": "Attach a record for anticholinergic dry mouth. The wording can stay, since it says 'a denture'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D (4:00 pm) is ruled out by the stem itself, which says late-afternoon records have already failed, so it needs no knowledge of levodopa timing.",
+    "suggestion": "Say only that records 'come out different at each visit', or change D to a time the stem has not already ruled out (for example 3:00 pm, 3 hours after the noon dose), and drop 'the time of day that has already failed' from why D."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation's last sentence (the good period gets briefer as the disease progresses) is true but not in CDN-42.",
+    "suggestion": "Drop the clause or cite it."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Flexible joint' and 'sunk' replace the terms the exam uses (nonrigid connector, intrusion). A student who knows the topic may not map them at once.",
+    "suggestion": "Give the terms once in the explanation: 'nonrigid (flexible) connector' and 'sank (intrusion)'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The key can be picked without dental knowledge. 'Cheap earrings' in the stem primes 'base-metal alloy' in A; B and D are both titanium and drop out together; C is 'high-gold'. Most lay readers know gold and titanium as safe for sensitive skin, so A is the only suspicious metal left. A is also the longest option.",
+    "suggestion": "Change the stem to 'A patient gets a rash from some earrings' and test the real misconception (blaming the implant) by asking for the best plan: 'Keep the titanium implant and change the base-metal crown' / 'Change to a zirconia implant and keep the base-metal crown' / 'Patch test for titanium before placing the implant' / 'Cancel the implant and make a base-metal bridge'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Base-metal alloy' does not always mean nickel: cobalt-chromium is also common. The explanation says 'likely source', but why A and the memory cue read as if every base-metal crown is a problem.",
+    "suggestion": "Memory cue: 'change the base-metal crown unless it is nickel-free'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'It is steady' can be read as good primary stability, which is the best argument for C. Only 'low torque' counters it, and why C opens with the uncertainty about contact and not with the low torque.",
+    "suggestion": "Open why C with the reason that decides it: 'Low torque means the grip is too weak for a crown this early, and it is unclear whether keeping it out of contact helps.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem says the patient has weak, stiff hands and asks for the option that is NOT an advantage. 'They hold more firmly' would make the denture harder to remove, so it is the exception for this patient whether or not it is true. It is also the only option about hold, while B, C and D are plainly helpful. A student who knows nothing about magnets can pick A.",
+    "suggestion": "Ask for the drawback directly: 'What is the main drawback of magnets for this patient?' with 'Their hold is weak and fades with time' (key) / 'They need more height than a bar' / 'The denture must be lined up exactly to seat' / 'They put heavy sideways force on the implants'. This also removes the negative stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Because a firmer hold is not a benefit for weak hands, why A ('generally hold less firmly') gives only one of two reasons the statement fails, and the explanation doesn't settle which one is being tested.",
+    "suggestion": "The rewrite above fixes this."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and B are both 'more nystatin' and fail for the same reason. The stem already says nystatin keeps failing, so both drop out without the sugar point, leaving C against D. 'Can safely take any of the usual antifungals' then leans toward the systemic drug.",
+    "suggestion": "Replace B with a different kind of wrong answer, such as 'Chlorhexidine rinse, in place of an antifungal', with its own cited why."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Contain sugar' is stated for all nystatin suspensions and troches. CDN-44's condition is that ingredients differ by maker.",
+    "suggestion": "Say 'most' or 'usually' in the explanation and cue, and add 'check the label'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A and C share 'grind the heavy contacts', which marks them as the live pair, and 'most accurate way' leans toward the more elaborate one (mounting with a new record).",
+    "suggestion": "Optional: ask 'Which is the best way to correct the likely cause?', or word A differently ('Adjust the bite in the mouth, using marking paper')."
+   }
+  ]
+ }
+]

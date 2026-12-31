@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,385 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,397 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B, D, E, F, G and H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) has two batches in on making image questions need their image (14 of 25 cases, 48 of 50 standalones). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -197,7 +197,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-p
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
 
 **Pros is complete at 84** (2026-12-18). Nine cases cover 42 decisions. The new items are 0185–0188.
-Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 62 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0283`. See `verify/pros-r4` through `pros-r8`.
+Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 74 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0295`. See `verify/pros-r4` through `pros-r8`.
 - At the source review, keep 0141 about attachment design. IMP-27 does not give individual insert ratings.
   Keep 0188 away from the disputed boundary of 0.40. For 0127, distinguish the patient’s hypertension
   from drug interactions specific to nonselective beta blockers. Review 0129’s cognitive level with Sam.
