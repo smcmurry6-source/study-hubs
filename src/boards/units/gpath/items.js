@@ -16,7 +16,8 @@ const QB1003 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 
 const QB1004 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-04-r1, audit, r2)', round: 2 } };
 const QB1005 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-05-r1, audit, r2)', round: 2 } };
 const QB1006 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-06-r1, audit, r2)', round: 2 } };
-const QB1007 = { ...BASE, added: '2026-12-31', checked: null };
+const QB1007 = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-07-r1, audit, r2)', round: 2 } };
+const QB1007A = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker and batch audit (verify/qb-10-07-r1, audit)', round: 1 } };
 
 const items = [
   { ...BASE,
@@ -1934,7 +1935,7 @@ const items = [
     stem: 'The infusion is rituximab. What is its main danger, given these hepatitis B results?',
     choices: ['A recent infection could become lifelong', 'He could lose the protection of a past vaccine', 'Virus hidden in his liver could flare', 'The core antibody could block the drug'],
     answer: 2,
-    ex: "True core antibody comes from infection, never from the vaccine. When it is the only positive marker, it can be a false alarm, or a little virus may still be hiding in the liver. Rituximab removes B cells and can let that virus flare, sometimes with liver failure. A recent infection is the most tempting wrong answer, but IgM core antibody would then be positive. The usual next steps are a repeat test and a hepatitis B DNA level. Call his rheumatologist before the first dose: a physician who manages hepatitis B may start an antiviral to prevent a flare, even if no virus DNA is found. Use the same standard precautions for his extraction as for anyone.",
+    ex: "True core antibody comes from infection, never from the vaccine. When it is the only positive marker, it can be a false alarm, or a little virus may still be hiding in the liver. Rituximab removes B cells and can let that virus flare, sometimes with liver failure. A recent infection is the most tempting wrong answer, but IgM core antibody would then be positive. The usual next steps are a repeat test and a hepatitis B DNA level. Call his rheumatologist before the first dose: a physician who manages hepatitis B may start an antiviral to prevent a flare, even if no virus DNA is found. Ask about the timing of the extraction too, and use the same standard precautions as for anyone.",
     why: ['A recent infection usually shows surface antigen or IgM core antibody. Both are negative.', 'A vaccine never makes core antibody, so it cannot explain this result.', 'Correct. Core antibody alone can mean hidden virus, and rituximab can wake it.', 'Core antibody is aimed at the virus. It does not act on rituximab.'],
     cue: 'Core antibody alone: check for hidden hepatitis B before rituximab.',
     refs: ['GIM-22', 'GIM-2', 'HEP-1'], cc: 'CC7', fk: 'FK5', fk2: ['FK7', 'FK8'], cog: 3, diff: 3, concept: 'hbv-core-antibody', sec: 'gpath-inflammation' },
@@ -1946,7 +1947,7 @@ const items = [
     stem: 'No one has looked for the cause of his anemia. Which fact is the strongest reason to check his stomach and bowel?',
     choices: ['He is a 63-year-old man', 'He gave up red meat', 'His hemoglobin fell below 10 g/dL', 'His tongue was smooth and sore'],
     answer: 0,
-    ex: "Men and women past menopause have no monthly blood loss, so iron deficiency anemia in them often comes from slow bleeding in the stomach or bowel. In studies of mostly these patients, about 1 in 11 had a cancer of the lower bowel. Giving up red meat is the most tempting wrong answer, but diet should not be blamed until bleeding has been ruled out. Iron pills can refill his stores even while he bleeds slowly, so feeling well does not settle it. Ask him to see his physician about an upper endoscopy and a colonoscopy. The crown can go ahead.",
+    ex: "Men, and women past menopause, have no monthly blood loss, so iron deficiency anemia in them often comes from slow bleeding in the stomach or bowel. In studies of mostly these patients, about 1 in 11 had a cancer of the lower bowel. Giving up red meat is the most tempting wrong answer, but diet should not be blamed until bleeding has been ruled out. Iron pills can refill his stores even while he bleeds slowly, so feeling well does not settle it. Ask him to see his physician about an upper endoscopy and a colonoscopy. The crown can go ahead.",
     why: ['Correct. A man has no monthly blood loss to explain low iron, so hidden bleeding has to be ruled out.', 'A diet low in iron can add to the problem, but it does not rule out bleeding.', 'The number shows how severe the anemia was, not where the iron went.', 'A smooth, sore tongue is a sign of low iron from any cause.'],
     cue: 'Low iron in a man, or after menopause: look for bleeding, even if iron pills work.',
     refs: ['GBC-24', 'GPS-2'], cc: 'CC7', fk: 'FK2', fk2: ['FK6'], cog: 2, diff: 2, concept: 'iron-deficiency-source', sec: 'gpath-systemic' },
@@ -1955,7 +1956,7 @@ const items = [
     stem: 'Two unrelated girls, Ana and Beth, have brittle bones. Each has a change in one of her two copies of COL1A1, a gene for type I collagen. Ana\'s changed copy makes no protein chain. Beth\'s makes a chain in which one glycine is replaced by another amino acid. Who most likely has more fractures, and why?',
     choices: ['Ana, because half of her collagen is missing', 'Neither, because each has one good copy', 'Beth, because the faulty chains spoil her collagen', 'Neither, because both changes are in one gene'],
     answer: 2,
-    ex: "Ana makes about half the usual amount of collagen, but all of it is normal. That is the mildest form of osteogenesis imperfecta. Beth's faulty chains are built into her collagen along with the good ones, so much of it is abnormal and her bones are usually weaker. \"Half is missing\" is the most tempting wrong answer because losing protein sounds worse than one small error. Teeth can be brittle in this disease too, so check both girls' teeth for discolored, worn crowns. The pattern is a guide: severity still varies from person to person.",
+    ex: "Ana makes about half the usual amount of collagen, but all of it is normal. That is the mildest form of osteogenesis imperfecta. Beth's faulty chains are built into her collagen along with the good ones, so much of it is abnormal and her bones are usually weaker. Picking Ana because half of her collagen is missing is the most tempting wrong answer, since losing protein sounds worse than one small error. Teeth can be brittle in this disease too, so check both girls' teeth for discolored, worn crowns. The pattern is a guide: severity still varies from person to person.",
     why: ['Half the amount is missing, but what she makes is normal, which gives the mildest form.', 'One good copy is not enough here. Both girls are affected, and the kind of change matters.', 'Correct. Faulty chains are built into the collagen and make it abnormal.', 'Two changes in the same gene can act very differently: one leaves a chain out, the other builds in a bad one.'],
     cue: 'Collagen: half as much is milder than faulty.',
     refs: ['GGD-28', 'GEN-8'], cc: 'CC4', fk: 'FK1', fk2: ['FK4'], cog: 3, diff: 3, concept: 'collagen-amount-vs-quality', sec: 'gpath-systemic' },
@@ -1972,7 +1973,7 @@ const items = [
     cue: 'Healthy brother or sister in a recessive disease: 2 in 3 carry it.',
     refs: ['GGD-34', 'GEN-4'], cc: 'CC13', fk: 'FK10', fk2: ['FK4'], cog: 2, diff: 2, concept: 'recessive-sibling-carrier', sec: 'gpath-systemic' },
 
-  { ...QB1007, id: 'b-gpath-0236', phase: 'dx',
+  { ...QB1007A, id: 'b-gpath-0236', phase: 'dx',
     pbox: { patient: 'Female, 14 years old', cc: '"She wants braces, but she is still so small." (mother)',
       hx: ['No periods or breast growth yet', 'Parents and brother are of average height', 'No medications'],
       findings: ['Height 4 ft 5 in, weight 80 lb', 'Broad neck; high, narrow palate', 'Blood pressure 146/90 in the right arm and 98/60 in the leg'] },
@@ -1991,7 +1992,7 @@ const items = [
     stem: 'What is the most likely cause of his crooked jaw?',
     choices: ['A condyle broken in the fall', 'Craniofacial microsomia', 'Juvenile arthritis of the left joint', 'Overgrowth of the right condyle'],
     answer: 1,
-    ex: "The lower jaw and the outer ear grow from the same parts of the embryo. A skin tag in front of the ear on the small side points to craniofacial microsomia, which is present from birth. A broken condyle is the most tempting wrong answer: a break at age 3 can also leave one side small, but it does not put a skin tag by the ear. Before planning jaw or bite treatment, refer him to a craniofacial team and ask about his hearing, spine, kidneys and heart, which can also be affected.",
+    ex: "The lower jaw and the outer ear grow from the same parts of the embryo. A skin tag in front of the ear on the small side points to craniofacial microsomia (also called hemifacial microsomia), which is present from birth. A broken condyle is the most tempting wrong answer: a break at age 3 can also leave one side small, but it does not put a skin tag by the ear. Before planning jaw or bite treatment, refer him to a craniofacial team and ask about his hearing, spine, kidneys and heart, which can also be affected.",
     why: ['A break in early childhood can leave the condyle small, but it does not explain the skin tag by the ear.', 'Correct. The jaw and the ear form together before birth, so a small jaw and an ear tag on one side go together.', 'Arthritis can wear down a condyle, but he has no pain or stiffness and opens wide. It does not explain the ear.', 'Overgrowth makes the condyle on that side large. His right one is normal, and the left one is small.'],
     cue: 'Small jaw on one side: look at the ear on that side.',
     refs: ['GGD-30', 'EMB-11'], cc: 'CC9', fk: 'FK4', cog: 2, diff: 2, concept: 'craniofacial-microsomia-ear', sec: 'gpath-systemic' },
@@ -2015,7 +2016,7 @@ const items = [
     stem: 'Another patient with the same disease is booked for the same time. What is the best plan for when they arrive?',
     choices: ['Do nothing special, because the disease is inherited', 'Mask only the one who is coughing', 'Mask both and seat them together, away from others', 'Mask both and take each to a separate room'],
     answer: 3,
-    ex: "Thick mucus, lung infections since infancy and enzyme capsules with meals mean he has cystic fibrosis. The disease is inherited, but people who have it can pass lung bacteria to one another, and some strains make them much sicker. Seating the two together is the most tempting wrong answer because it seems to protect everyone else, but they are the ones at risk from each other. Mask both, keep them at least 6 feet apart and take each straight to a room, so they never share the waiting area. Standard precautions apply as they do for everyone.",
+    ex: "Thick mucus, lung infections since infancy and enzyme capsules with meals mean he has cystic fibrosis. The disease is inherited, but people who have it can pass lung bacteria to one another, and some strains make them much sicker. Seating the two together is the most tempting wrong answer because it seems to protect everyone else, but they are the ones at risk from each other. Mask both, keep them at least 6 feet apart and take each straight to a room, so they never share the waiting area.",
     why: ['The disease is inherited, but the bacteria in their lungs can spread from one to the other.', 'A person can carry these bacteria without coughing much, so both need a mask.', 'This puts the two people most at risk from each other side by side.', 'Correct. Masks, distance and separate rooms keep them from trading harmful lung bacteria.'],
     cue: 'Two patients with cystic fibrosis: masks, 6 feet, separate rooms.',
     refs: ['GIM-28'], cc: 'CC51', fk: 'FK7', fk2: ['FK4'], cog: 2, diff: 2, concept: 'cystic-fibrosis-cross-infection', sec: 'gpath-systemic' },
@@ -2036,7 +2037,7 @@ const items = [
     stem: 'Which eye finding would best fit the likely cause?',
     choices: ['Blue sclerae (whites of the eyes)', 'Cloudy corneas', 'Irises of two different colors', 'Lenses out of place'],
     answer: 1,
-    ex: "Notched, narrow upper central incisors, crowded cusps on the first molars and hearing loss suggest syphilis passed on before birth. Inflamed, cloudy corneas complete the classic three signs. Blue sclerae are the most tempting wrong answer: osteogenesis imperfecta also affects teeth and hearing, but it makes teeth discolored and brittle, not notched. Refer her to a physician for syphilis blood tests before cosmetic work, and explain it privately and without blame. The teeth alone do not prove it.",
+    ex: "Notched, narrow upper central incisors, crowded cusps on the first molars and hearing loss suggest syphilis passed on before birth. Inflamed, cloudy corneas complete the classic three signs. Blue sclerae are the most tempting wrong answer: osteogenesis imperfecta also affects teeth and hearing, but it makes teeth discolored and brittle, not notched. Refer her to a physician for syphilis blood tests and an eye exam before cosmetic work. Explain it to her and her parent privately and without blame. The teeth alone do not prove it.",
     why: ['Blue sclerae fit osteogenesis imperfecta. It can affect hearing, but its teeth are discolored and brittle, not notched.', 'Correct. Cloudy corneas, notched incisors and hearing loss are the classic three signs.', 'Two-colored irises with hearing loss fit Waardenburg syndrome, which does not notch the incisors.', 'A slipped lens fits Marfan syndrome, which does not notch the incisors or explain her hearing loss.'],
     cue: 'Notched incisors + hearing loss + cloudy corneas: syphilis from before birth.',
     refs: ['GGD-31', 'GGD-7', 'GEN-8'], cc: 'CC4', fk: 'FK4', fk2: ['FK7'], cog: 3, diff: 3, concept: 'congenital-syphilis-triad', sec: 'gpath-systemic' },
@@ -2061,11 +2062,11 @@ const items = [
     choices: ['A tumor of the adrenal gland', 'Fear of the crown visit', 'Fluid held by the prednisone', 'Sudden damage to small kidney vessels'],
     answer: 3,
     ex: "Early, widespread systemic sclerosis can suddenly damage the small blood vessels of the kidneys. Blood pressure jumps, often with a headache, and the kidneys can fail quickly. This is scleroderma renal crisis. Prednisone is the most tempting wrong answer because it can raise blood pressure by holding fluid, but a jump this large in early, widespread disease points to the kidneys, and this dose makes the crisis itself more likely. Do not start the crown. Call her physician and send her to an emergency department now for kidney tests. Early treatment with an ACE inhibitor saves kidneys and lives. She should not stop the prednisone on her own.",
-    why: ['An adrenal tumor can cause headache and high blood pressure, but it is rare. Early, widespread scleroderma on prednisone makes a kidney crisis far more likely.', 'Fear can raise blood pressure for a short time. Hers was normal at three visits and stayed high after ten minutes.', 'Prednisone can raise blood pressure by holding fluid, but a sudden jump of more than 60 points in early, widespread scleroderma fits a kidney crisis better.', 'Correct. A sudden rise in early, widespread disease is a kidney crisis until tests show otherwise.'],
+    why: ['An adrenal tumor can cause headache and high blood pressure, but it is rare. Early, widespread scleroderma on prednisone makes a kidney crisis far more likely.', 'Fear can raise blood pressure for a short time. Hers was normal at her last three visits, and fear does not explain a week of headache.', 'Prednisone can raise blood pressure by holding fluid, but a sudden jump of more than 60 points in early, widespread scleroderma fits a kidney crisis better.', 'Correct. A sudden rise in early, widespread disease is a kidney crisis until tests show otherwise.'],
     cue: 'Scleroderma + a sudden jump in blood pressure = kidneys, today.',
     refs: ['GIM-27'], cc: 'CC9', fk: 'FK5', fk2: ['FK1', 'FK8'], cog: 3, diff: 3, concept: 'scleroderma-renal-crisis', sec: 'gpath-inflammation' },
 
-  { ...QB1007, id: 'b-gpath-0244', phase: 'dx',
+  { ...QB1007A, id: 'b-gpath-0244', phase: 'dx',
     stem: 'Amelogenesis imperfecta affects a woman, her son Carl and her daughter, and both of Carl\'s children, a boy and a girl. No one who married into the family has it, and none of their relatives do. Which passage rules out a gene on the X chromosome?',
     choices: ['From the woman to Carl', 'From the woman to her daughter', 'From Carl to his son', 'From Carl to his daughter'],
     answer: 2,
