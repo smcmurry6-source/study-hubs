@@ -8583,6 +8583,16 @@
    "conditions": "NIDCR and ADA caregiver pages, ADA's aging page and a 2017 systematic review of nine mostly uncontrolled studies. No study compares caregiver brushing with more office visits.",
    "cites": [
     {
+     "src": "mouthhealthy-caregivers-60",
+     "loc": "How much help",
+     "quote": "If the person in your care can do the basics, let them."
+    },
+    {
+     "src": "nidcr-brushing-caregivers",
+     "loc": "p. 1",
+     "quote": "Help brush by placing your hand"
+    },
+    {
      "src": "nidcr-brushing-caregivers",
      "loc": "p. 1",
      "quote": "he or she might need reminders"
