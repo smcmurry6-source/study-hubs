@@ -1,0 +1,74 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The key (D) is right, but the box's numbers do not bear out the explanation. 57 and 66 differ by the 2009 CKD-EPI race factor (57 x 1.159 = 66). For a 63-year-old man that means a creatinine near 1.32 mg/dL, and the 2021 CKD-EPI equation then gives about 61. So the recommended equation puts him above 60 (G2), the same category as the 66. The explanation says the 66 'could hide kidney disease and lead to unsafe drug choices', but in this case the 57 is the value that lands in a different category from the 2021 result. A student who runs the 2021 equation will find that the answer undercuts the teaching point.",
+    "suggestion": "Use numbers where the 2021 result falls below 60 and the race-adjusted one does not: creatinine 1.41 mg/dL, eGFR 53, 'if African American' 61, with the 2021 equation giving about 56. Change 57 and 66 in the chief complaint, the box, options A and B, and the explanation, and state the reworked result (about 56) in the explanation. Or keep 57/66, say the 2021 result is about 61, and drop the 'could hide kidney disease' claim for him."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box never gives the creatinine value or says which equation the lab used, though the key depends on the report using an old race-based equation and on 'the creatinine he already has'. The two race lines imply it, but the item could state it.",
+    "suggestion": "Give the creatinine in mg/dL and label the report, for example 'eGFR (2009 CKD-EPI equation)'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks what should guide the choice of medicines, but the item omits the cited record's own condition that some drug labels still dose by creatinine clearance. A student could take away that the 2021 eGFR is always the dosing number.",
+    "suggestion": "Add one sentence to the explanation: some labels give doses by creatinine clearance, so check the label for the drug."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks 'Which kidney number', but two of the four options answer 'Neither', including the key, so the options do not fit the question.",
+    "suggestion": "Reword the stem: 'What should guide the choice of his medicines?'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B, 'Twenty tests at 5% each do not come to 20%', is confusing. Simple adding gives 100%, so the line rules out a sum nobody would make and does not show the error.",
+    "suggestion": "Use: 'This is just the number of tests written as a percentage. It is not a probability worked out from 5% per test.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation applies the 64% to real patients without saying that real panels are partly linked, so the true chance is somewhat lower. The cited record states this condition.",
+    "suggestion": "Add: 'Real panels are partly linked, so the true figure is somewhat lower.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for B says rheumatoid arthritis usually affects the knuckles and wrists, and the explanation says early treatment protects the joints. Both are true, but neither is in the cited record GIM-13 or its quotes.",
+    "suggestion": "Add a fact record or quote for the joint pattern and for early treatment."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem mentions a sore jaw, but the explanation never says what it means, so the dental link is lost.",
+    "suggestion": "Add one sentence: rheumatoid arthritis can involve the jaw joint, but jaw soreness alone does not separate it from osteoarthritis."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue 'Under half an hour = wear' treats osteoarthritis as simple wear, and the explanation never uses that word for it.",
+    "suggestion": "Change the cue to 'Under half an hour = osteoarthritis.'"
+   }
+  ]
+ }
+]

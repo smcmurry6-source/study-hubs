@@ -11765,5 +11765,218 @@
     "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/preventing-problems/gum-disease-dental-problems",
     "kind": "html",
     "date": "2022"
+  },
+  "hhs-hiv-early": {
+    "title": "Early (Acute and Recent) HIV Infection",
+    "org": "HHS Panel on Antiretroviral Guidelines for Adults and Adolescents",
+    "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-arv/early-acute-and-recent-hiv-infection",
+    "kind": "html"
+  },
+  "hivinfo-testing": {
+    "title": "HIV Testing",
+    "org": "HIVinfo, National Institutes of Health",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/hiv-testing",
+    "kind": "html"
+  },
+  "mgfa-drugs": {
+    "title": "Cautionary Drugs",
+    "org": "Myasthenia Gravis Foundation of America",
+    "url": "https://myasthenia.org/living-with-mg/mg-emergency-preparedness/cautionary-drugs/",
+    "kind": "html"
+  },
+  "mg-antibiotics-2025": {
+    "title": "Frequency and Severity of Myasthenia Gravis Exacerbations Associated With the Use of Ciprofloxacin, Levofloxacin, and Azithromycin",
+    "org": "Muscle & Nerve",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12060600/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12060600&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "medlineplus-ra": {
+    "title": "Rheumatoid arthritis",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/000431.htm",
+    "kind": "html"
+  },
+  "aafp-oa-2012": {
+    "title": "Osteoarthritis: Diagnosis and Treatment",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2012/0101/p49.html",
+    "kind": "html",
+    "date": "2012"
+  },
+  "nhlbi-sickle-trait": {
+    "title": "Sickle Cell Trait",
+    "org": "National Heart, Lung, and Blood Institute",
+    "url": "https://www.nhlbi.nih.gov/health/sickle-cell-disease/sickle-cell-trait",
+    "kind": "html"
+  },
+  "sct-gbt440-2016": {
+    "title": "GBT440 Inhibits Sickling of Sickle Cell Trait Blood Under In Vitro Conditions Mimicking Strenuous Exercise",
+    "org": "Hematology Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5062624/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5062624&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "hae-guideline-2026": {
+    "title": "The International/Canadian hereditary angioedema guideline",
+    "org": "Allergy, Asthma & Clinical Immunology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13123228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13123228&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "medlineplus-hae": {
+    "title": "Hereditary angioedema",
+    "org": "MedlinePlus Medical Encyclopedia",
+    "url": "https://medlineplus.gov/ency/article/001456.htm",
+    "kind": "html"
+  },
+  "cleft-recurrence-2010": {
+    "title": "A cohort study of recurrence patterns among more than 54,000 relatives of oral cleft cases in Denmark",
+    "org": "Journal of Medical Genetics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2909851/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2909851&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "aml-oral-2020": {
+    "title": "Oral Manifestations and Complications in Childhood Acute Myeloid Leukemia",
+    "org": "Cancers",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7352340/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7352340&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "nci-aml-hp": {
+    "title": "Acute Myeloid Leukemia Treatment (PDQ), Health Professional Version",
+    "org": "National Cancer Institute",
+    "url": "https://www.cancer.gov/types/leukemia/hp/adult-aml-treatment-pdq",
+    "kind": "html"
+  },
+  "aafp-thalassemia-2009": {
+    "title": "Alpha and Beta Thalassemia",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2009/0815/p339.html",
+    "kind": "html",
+    "date": "2009"
+  },
+  "medlineplus-alt": {
+    "title": "ALT Blood Test",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/alt-blood-test/",
+    "kind": "html"
+  },
+  "medlineplus-albumin": {
+    "title": "Albumin Blood Test",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/albumin-blood-test/",
+    "kind": "html"
+  },
+  "medlineplus-pt": {
+    "title": "Prothrombin Time Test and INR (PT/INR)",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/prothrombin-time-test-and-inr-ptinr/",
+    "kind": "html"
+  },
+  "niddk-thyroid-tests": {
+    "title": "Thyroid Tests",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/thyroid",
+    "kind": "html"
+  },
+  "medlineplus-tsh": {
+    "title": "TSH (Thyroid-stimulating hormone) Test",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/tsh-thyroid-stimulating-hormone-test/",
+    "kind": "html"
+  },
+  "reference-interval-2024": {
+    "title": "The Role and Limitations of the Reference Interval Within Clinical Chemistry and Its Reliability for Disease Detection",
+    "org": "British Journal of Biomedical Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10932992/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10932992&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "medlineplus-lab-results": {
+    "title": "How to Understand Your Lab Results",
+    "org": "MedlinePlus Medical Tests",
+    "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/",
+    "kind": "html"
+  },
+  "niddk-egfr-equations": {
+    "title": "Estimated GFR equations",
+    "org": "National Institute of Diabetes and Digestive and Kidney Diseases",
+    "url": "https://www.niddk.nih.gov/research-funding/research-programs/kidney-clinical-research-epidemiology/laboratory/glomerular-filtration-rate-equations",
+    "kind": "html"
+  },
+  "egfr-race-review-2022": {
+    "title": "Kidney Function Assessment in African American Patients: A Narrative Review for Pharmacists",
+    "org": "Pharmacy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9230430/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9230430&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "sct-newborn-2021": {
+    "title": "The Alberta Newborn Screening Approach for Sickle Cell Disease: The Advantages of Molecular Testing",
+    "org": "International Journal of Neonatal Screening",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8628932/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8628932&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "aafp-leukemia-2014": {
+    "title": "Leukemia: An Overview for Primary Care",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2014/0501/p731.html",
+    "kind": "html",
+    "date": "2014"
+  },
+  "hae-brazil-2017": {
+    "title": "Brazilian Guidelines for Hereditary Angioedema Management - 2017 Update Part 1: Definition, Classification and Diagnosis",
+    "org": "Clinics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910635/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5910635&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "angioedema-histamine-2017": {
+    "title": "Current and future therapies for the treatment of histamine-induced angioedema",
+    "org": "Expert Opinion on Pharmacotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5515622/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5515622&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "nafld-normal-alt-2019": {
+    "title": "Histologic Findings of Advanced Fibrosis and Cirrhosis in Patients With Nonalcoholic Fatty Liver Disease Who Have Normal Aminotransferase Levels",
+    "org": "American Journal of Gastroenterology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6800246/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6800246&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dm-chlorhexidine-rinse": {
+    "title": "Chlorhexidine gluconate 0.12% oral rinse, Rising Pharma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1039435d-e249-4c25-9b26-deb8e0314a37",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/1039435d-e249-4c25-9b26-deb8e0314a37.xml",
+    "kind": "spl"
+  },
+  "aafp-ra-2011": {
+    "title": "Diagnosis and Management of Rheumatoid Arthritis",
+    "org": "American Family Physician",
+    "url": "https://www.aafp.org/pubs/afp/issues/2011/1201/p1245.html",
+    "kind": "html",
+    "date": "2011"
+  },
+  "nkf-ckdepi-2021": {
+    "title": "CKD-EPI Creatinine Equation (2021)",
+    "org": "National Kidney Foundation",
+    "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021",
+    "kind": "html"
   }
 }
