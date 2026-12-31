@@ -15834,5 +15834,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17931388&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2008"
+  },
+  "working-length-impedance-2010": {
+    "title": "In vivo assessment of the impedance ratio method used in electronic foramen locators",
+    "org": "BioMedical Engineering OnLine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20819212/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20819212&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
   }
 }
