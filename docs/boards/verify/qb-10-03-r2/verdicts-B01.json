@@ -1,0 +1,23 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation says the 2021 equation 'is now used for everyone'. The cited fact (GBC-13) says it is recommended for everyone; it is an adult equation, and this patient's own report shows some labs still use the older one.", "suggestion": "Change to 'and is now recommended for all adults'."},
+    {"check": "giveaway", "severity": "low", "detail": "Option C is the only choice that names a dated method, so a student who doesn't know the topic can guess that the newest equation is right.", "suggestion": "Optional: write C as 'Neither number: rework it with an equation refitted without race', and name the 2021 equation in the explanation."},
+    {"check": "style", "severity": "low", "detail": "'Black' stands alone as a bullet under High blood pressure, so it reads like a medical condition.", "suggestion": "Put it in the Patient line ('Male, 63 years old, Black') or write 'Describes himself as Black'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box never says whether her factor level has been measured. The explanation ('What isn't known is how much factor VIII she makes') depends on it.", "suggestion": "Add to the findings: 'No factor level on record'."},
+    {"check": "rationale", "severity": "low", "detail": "'Every daughter of a man with hemophilia carries the gene' drops the cited guideline's qualifier 'biological'.", "suggestion": "Write 'Every biological daughter'."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "GBC-11's own condition is that TSH may be kept low on purpose after some thyroid cancers. The box doesn't rule this out, so 'dose is about right' (C) has a thin defense. 'Underactive thyroid' and 'most likely' keep B as the best answer.", "suggestion": "Add 'No history of thyroid cancer' to the history, or add a sentence on this exception to the why for C."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The cue 'Swelling without hives that ignores epinephrine: check C4' and the explanation omit GGD-12's safety condition that epinephrine may still be given in a life-threatening reaction. A student could take away that epinephrine should be withheld.", "suggestion": "Add to the explanation: 'If a reaction threatens the airway and the cause isn't certain, still give epinephrine and call 911.'"},
+    {"check": "citation", "severity": "low", "detail": "The why for C says latex allergy brings hives, itching or wheezing. HYS-3 supports only the IgE mechanism and onset within minutes, not latex or those signs. The statement itself is correct.", "suggestion": "Cite a latex allergy fact record as well."}
+  ]},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue names fluoroquinolones, but the explanation and why lines never mention them, so the cue teaches something the item doesn't explain (GIM-12 does support it).", "suggestion": "Add to the explanation: 'Fluoroquinolones, such as ciprofloxacin, can do the same.'"}
+  ]}
+]
