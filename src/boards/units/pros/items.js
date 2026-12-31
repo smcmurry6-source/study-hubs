@@ -3703,7 +3703,7 @@ const items = [
     ],
     cue: 'Many implants per patient counted as separate: the confidence interval is too narrow',
     refs: ['IMP-35'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'clustered-implant-data', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0271', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0271', phase: 'prof',
     stem: "A patient with no teeth has a lower jaw 22 mm high at its shortest point and well-shaped ridges. Three sets of dentures in 5 years were well made and carefully adjusted, and the patient still can't manage with any of them. By the American College of Prosthodontists (ACP) index, which class is this, and what does it suggest?",
     choices: [
       'Class I, since bone height decides; make a fourth set',
@@ -3721,7 +3721,7 @@ const items = [
     ],
     cue: 'Good ridge, good dentures, lasting complaints: ACP Class IV, so think about referral',
     refs: ['PDX-28', 'PDX-5', 'PDX-4'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'refractory-denture-patient-referral', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0272', phase: 'fu', fmt: 'not',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0272', phase: 'fu', fmt: 'not',
     stem: "The screw under a lower first molar implant crown has come loose twice in 3 months. Each time it was tightened to the maker's torque. Which finding would NOT help to explain the loosening?",
     choices: [
       'The crown touches the upper teeth in side movements',
@@ -3739,7 +3739,7 @@ const items = [
     ],
     cue: 'Loose implant screw: look for side contacts, grinding and an external hex. A narrow biting surface protects it',
     refs: ['IMP-36', 'IMP-24'], cc: 'CC37', fk: 'FK2', cog: 2, diff: 2, concept: 'implant-screw-loosening', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0273', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0273', phase: 'tx',
     stem: "An acrylic temporary partial denture fits its stone cast exactly but won't seat in the mouth. It was made from an alginate impression. The record lists each step. Which one most likely caused the misfit?",
     choices: [
       'The impression was sprayed with disinfectant and bagged for 10 minutes',
@@ -3757,7 +3757,7 @@ const items = [
     ],
     cue: 'Fits the cast but not the mouth: suspect the impression. Pour alginate at once',
     refs: ['IMR-15', 'IMR-6'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 2, concept: 'alginate-delayed-pour', sec: 'pros-lab' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0274', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0274', phase: 'plan',
     stem: "A patient who smokes has read that in one meta-analysis smoking gave implants a 140% higher risk of failure, and is sure that an implant would fail. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
     choices: ['4', '7', '14', '42'],
     answer: 1, fixed: true,
@@ -3770,7 +3770,7 @@ const items = [
     ],
     cue: '"140% higher" is 2.4 times: 3 in 100 becomes about 7 in 100',
     refs: ['IMP-39', 'IMP-17'], cc: 'CC13', fk: 'FK10', cog: 2, diff: 2, concept: 'smoking-implant-absolute-risk', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0275', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0275', phase: 'plan',
     stem: "An office makes milled complete dentures in two visits: one for records and one for delivery. Several patients have asked for remakes because they disliked the look or the bite felt wrong. The office can add one visit between the two. Which use of it best addresses both complaints?",
     choices: [
       'Try in a printed base that has no teeth',
@@ -3788,7 +3788,7 @@ const items = [
     ],
     cue: 'Milled dentures: a try-in with teeth tests both look and bite before the final one is made',
     refs: ['CDN-38', 'CDN-17'], cc: 'CC13', fk: 'FK9', cog: 3, diff: 2, concept: 'milled-denture-trial', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0276', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0276', phase: 'tx',
     stem: "A healthy patient with no drug allergies is having one implant placed and asks for the week of amoxicillin that a friend took after the same surgery. Which statement does the 2013 Cochrane review on antibiotics for implants support?",
     choices: [
       'One dose an hour before surgery lowers the chance of implant failure',
@@ -3806,11 +3806,11 @@ const items = [
     ],
     cue: 'Cochrane on implants: one amoxicillin dose an hour before surgery means fewer failures. A week afterward is unproven',
     refs: ['IMP-38'], cc: 'CC26', fk: 'FK8', cog: 2, diff: 2, concept: 'implant-antibiotic-regimen', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0277', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0277', phase: 'fu',
     stem: "A lower implant was placed yesterday, and the patient's lip and chin on that side are still numb. A cone-beam scan shows the tip of the implant inside the mandibular canal. In a report of four patients whose implants were taken out early for this kind of injury, what was the longest delay after which feeling still came back?",
     choices: ['6 hours', '36 hours', '4 days', '1 month'],
     answer: 1, fixed: true,
-    ex: "In that report, the two patients treated at 18 and 36 hours got back almost all feeling, and one of them also had steroid treatment. The two treated at 2 and 4 days didn't improve. Four patients are weak evidence, but the surgeon should be called today, because taking the implant out early may help. Waiting is tempting, since most injuries to this nerve recover within 6 months. But that figure covers all causes, not an implant still sitting in the canal.",
+    ex: "In that report, the two patients treated at 18 and 36 hours got back almost all feeling, and one of them also had steroid treatment. The two treated at 2 and 4 days didn't improve. Four patients are weak evidence, so 36 hours isn't a proven cutoff. Still, the surgeon should be called today, because taking the implant out early may help. Most injuries to this nerve recover within 6 months, but that figure covers all causes, not an implant still sitting in the canal.",
     why: [
       'Feeling came back after longer delays than this, at 18 and 36 hours.',
       'Correct. The two patients who recovered had the implant out at 18 and 36 hours.',
@@ -3819,7 +3819,7 @@ const items = [
     ],
     cue: 'Numb lip and the implant tip in the canal: act the same day. In one report of four patients, feeling came back only when the implant was out by 36 hours',
     refs: ['IMP-37', 'IMP-11', 'IMP-9'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 3, concept: 'implant-nerve-injury-timing', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0278', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0278', phase: 'prof',
     stem: "A company sells a new ceramic for thin molar crowns and shows four results. Which one says the most about whether the crowns will hold up for years?",
     choices: [
       '200 crowns in patients: none broken at 6 months',
@@ -3837,7 +3837,7 @@ const items = [
     ],
     cue: 'Judge how long a crown lasts by years in patients, not by its breaking force or a perfect score at 6 months',
     refs: ['TPR-21', 'LOE-1', 'EV-6'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'crown-lab-test-evidence', sec: 'pros-fixed-clinical' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0279', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0279', phase: 'dx',
     stem: "Denture stomatitis has come back for the third time in a year. The denture is 2 years old, fits well, is disinfected every day and stays out at night. The patient took each antifungal as directed, doesn't smoke or use an inhaler, and has a moist mouth. Which next step fits this history best?",
     choices: [
       'Ask the physician to check for diabetes',
@@ -3846,7 +3846,7 @@ const items = [
       'Soak the denture in disinfectant twice a day'
     ],
     answer: 0,
-    ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. A longer course is tempting because the drug works each time, but it would leave the reason for the relapses in place.",
+    ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. A longer course is tempting, but it would leave the reason for the relapses in place.",
     why: [
       'Correct. With the local causes dealt with, look for a cause in general health, such as diabetes.',
       'The infection returned after each full course. More of the same drug leaves the cause in place.',
@@ -3855,7 +3855,7 @@ const items = [
     ],
     cue: 'Denture stomatitis that keeps coming back despite good care: check for diabetes and weak immunity',
     refs: ['CDN-39', 'CDN-23', 'CDN-30'], cc: 'CC10', fk: 'FK5', cog: 3, diff: 2, concept: 'recurrent-denture-stomatitis-workup', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0280', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0280', phase: 'dx',
     stem: "Radiographs show that a 15-year-old girl never formed eight of her permanent teeth, and her upper lateral incisors are cone-shaped. No teeth have been lost. She is healthy and looks otherwise normal. Before planning bridges, the dentist looks for an inherited cause. Which question about her family is most likely to find it?",
     choices: [
       'Does her brother or her mother\'s brother have thin hair and overheat easily?',
@@ -3873,7 +3873,7 @@ const items = [
     ],
     cue: 'Many missing teeth and cone-shaped ones in a girl: ask about male relatives with thin hair who overheat',
     refs: ['GGD-27', 'DVC-23', 'DVC-22', 'DVC-34', 'RXD-24'], cc: 'CC10', fk: 'FK4', cog: 3, diff: 2, concept: 'missing-teeth-family-history', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0281', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0281', phase: 'dx',
     stem: "A 68-year-old woman wears an upper complete denture and has all of her lower front teeth. The palate has been red and sore for 4 months, and two courses of antifungal haven't helped. Which finding points most toward mucous membrane pemphigoid rather than denture stomatitis?",
     choices: [
       'Cracked, red corners of the mouth',
@@ -3891,7 +3891,7 @@ const items = [
     ],
     cue: 'A sore palate under a denture plus peeling gum around natural teeth: biopsy for pemphigoid',
     refs: ['ULV-14', 'ULV-15', 'ULV-16', 'CDN-22', 'CDN-31'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'pemphigoid-vs-denture-stomatitis', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0282', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0282', phase: 'plan',
     stem: "A lower partial denture will replace the molars on both sides. One premolar that would hold a clasp had a root canal 2 years ago and now needs a crown. Which finding most makes that premolar a poor support as it stands?",
     choices: [
       'Its root filling ends 1 mm short of the root tip',
@@ -3900,7 +3900,7 @@ const items = [
       'Only 0.5 mm of sound dentin would stand above the crown margin'
     ],
     answer: 3,
-    ex: "A crown on this premolar needs a band of sound dentin to grip, ideally 1.5 to 2 mm high. With 0.5 mm there is almost nothing to hold, and a clasp beside a free-ending base adds bending load. Teeth without a living pulp are already lost about three times as often in people who wear partial dentures. Crown lengthening or slow eruption might gain height, but both cost bone or root support. The dark area is the tempting choice, but a shrinking one is healing and needs only follow-up.",
+    ex: "A crown on this premolar needs a band of sound dentin to grip, ideally 1.5 to 2 mm high. With 0.5 mm there is almost nothing to hold. Teeth without a living pulp are already lost about three times as often in people who wear partial dentures. Crown lengthening or slow eruption might gain height, but both cost bone or root support. The dark area is the tempting choice, but a shrinking one is healing and needs only follow-up.",
     why: [
       'A root filling that ends within 2 mm of the root tip on the radiograph is in the range that does best.',
       'Teeth that have lost even one-third to one-half of their support can serve when chosen with care.',
