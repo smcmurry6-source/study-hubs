@@ -1,0 +1,146 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Over the crown of tooth 8' can be read as 'above it, toward the nose' or as 'superimposed on it'. The image shows superimposition, with the tip projecting below the incisal edge of tooth 8.",
+    "suggestion": "Write 'superimposed on the crown of tooth 8' in the stem and explanation."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B and D are weak: a second view 'from the same beam angle' is self-evidently a repeat, so the localization half can be answered by logic and the item becomes A versus C on tip direction. The stem also asks two separate questions.",
+    "suggestion": "Use a more plausible wrong view in B and D (for example, the same angle with a longer exposure), or ask only one of the two questions."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation names the parallax rule but never says how to read it, so the palatal/facial half is left unfinished.",
+    "suggestion": "Add one sentence: the tooth that moves the same way as the tube is the palatal one; the one that moves the opposite way is facial."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks only 'how' to assess eruption, but the options differ in timing as well as method.",
+    "suggestion": "Ask 'when and how should the dentist first assess eruption of tooth 8, according to the AAPD?'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of one guideline sentence; the box and the image are not needed. Cognitive level 2 is generous.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OSP-8 is about the records needed before regaining space lost after tooth loss. It does not directly support the why line for B, which rests on the box's space measurement and on OSC-5's 'sufficient space exists'.",
+    "suggestion": "Drop OSP-8, or keep OSC-5 as the only support for this item."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The screen-reader text gives the diagnosis: 'an unerupted premolar... with a large, round, well-defined dark area around its crown, attached at the neck of the tooth' is the definition of a dentigerous cyst. It removes B and D without the image, leaving only the tooth number. It also states as seen what the explanation says is only 'confirmed at surgery' (attachment at the neck of the tooth). The other two images in this batch have neutral text. The visible label is fine.",
+    "suggestion": "Make it neutral, e.g. 'Panoramic view of a child's mixed dentition. In the lower jaw on the right side of the image, the primary molars, the first molar, the unerupted teeth and a dark area in the bone can be made out.' At the least, delete 'attached at the neck of the tooth'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The findings list only teeth 20 and 21 as not visible, but on the image tooth 22 also appears unerupted, in front of tooth 21. A student matching the box to the film finds one more unerupted tooth than the box allows, which can upset the 20-versus-21 numbering the item depends on.",
+    "suggestion": "Write 'Teeth 20, 21 and 22 not visible in the mouth'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem and explanation speak of separate 'areas', and the explanation says radicular cysts 'also sit at the apex as round lucencies'. The image shows one joined, shallow W-shaped radiolucency under teeth 24 and 25, not round ones.",
+    "suggestion": "Say 'the radiolucency at the apices of teeth 24 and 25' through the set, and change the explanation to 'because they also appear as lucencies at the apex'."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "Shared box: BP 120/78 mmHg is 'elevated' under the 2017 ACC/AHA guideline (systolic 120-129 with diastolic below 80), though the patient is presented as having no medical findings.",
+    "suggestion": "Use a normal reading such as 116/74 mmHg."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The site and appearance identify a harmless process' overstates the film: at this early radiolucent stage the appearance cannot be told from apical disease. The normal cold responses and sound teeth make the distinction.",
+    "suggestion": "Write 'The healthy pulps, the site and the lack of symptoms together identify a harmless process'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The infection risk cited against biopsy (FOB-2) comes from one florid case report and concerns densely mineralized tissue; this lesion is still fully radiolucent. The why line for D is acceptable as a general surgical risk but is extrapolated from that source.",
+    "suggestion": "Lead with 'the clinical picture already makes the diagnosis, so biopsy adds surgical risk without benefit' and keep infection secondary."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "At phone size the faint lucency has a lighter hump of bone rising between its two dips, below and between the apices. A student could take it for an opaque center and choose D.",
+    "suggestion": "Add to the explanation that the lighter area between the two dips is normal bone below the lesion, not an opaque center."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never names the disease whose stages it describes ('the areas... they then become mixed'), so it does not stand alone on review.",
+    "suggestion": "Name cemento-osseous dysplasia in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A ('separate from the root') and B ('fused to a root') are direct opposites, which signals that the answer is one of the two.",
+    "suggestion": "Shorten A to 'An opaque mass with a radiolucent rim at the apices of several teeth', and leave the point about separation to its why line."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The cue 'CementoBLASToma bonds to the root' stresses BLAST, which has no link to bonding or fusion.",
+    "suggestion": "Use a cue that carries the contrast, e.g. 'Cementoblastoma fuses; dysplasia stays separate.'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The box text alone settles the item (does not rub off, does not fade on stretching, nothing touches the area, negative smear, no change with nystatin), so the photograph the stem points to is not needed. The key itself is sound, and the image does show a flat white patch that fits it.",
+        "suggestion": "Acceptable for the opening item of a set. If the photograph should matter, move one descriptor (such as flat or thick surface) out of the text and refer to it in the explanation as seen in the image."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option D is slightly the longest option and the only fully noncommittal one; A, B and C each make a firm claim ('would have made', 'is expected'), so a test-wise student can lean to D.",
+        "suggestion": "Trim D, for example: 'No set finding is implied; even early invasive cancer is possible'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The next item's stem ('An oral surgeon will take the biopsy this week') gives this answer away if a student can look ahead in the set or go back and change an answer.",
+        "suggestion": "Keep the set's items locked in order, or accept it; no change to this item's wording is needed."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The image's screen-reader text says the patch 'spreads over both sides of the midline, on each side of the tongue's central fold', which is the exact finding the first half of each option asks for. The other image in this batch has neutral screen-reader text.",
+        "suggestion": "For this item, describe the location of the white areas without the word midline, or accept it as an accessibility need."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "BX-6 is cited (sampling error, careful site choice in large lesions), but neither the explanation nor a why line uses it, so the main drawback of an incisional biopsy in a patch this wide is never mentioned.",
+        "suggestion": "Add one sentence: in a large patch the sample must come from a representative area, sometimes more than one, because sampling error is the main cause of a misleading result. Otherwise drop BX-6."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem asks 'how long it will need follow-up', but no option gives a length of time; they only say whether the visits can stop if the patch fades.",
+        "suggestion": "Change to: 'He asks what he can do about the patch himself, and whether he can stop coming in if it fades. Which advice is best?'"
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The meta-analysis compared types and sizes of lesions as found, not a change within one patch over time. 'The change to mixed red and white raises the risk more' (why B) states slightly more than the source shows.",
+        "suggestion": "Reword why B: 'the mixed red-and-white type carries the higher risk of the two'."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The key names itself: the stem asks which step 'comes first' and option A is the only one with 'primary' in it. B, C and D are all jaw assessment (palpate, image, test the lip), so A is also the only option of a different kind. A student who knows nothing about trauma order can pick it, and no option tests the real errors (wrong order within the survey, unsafe airway handling).",
+        "suggestion": "Describe the step instead of naming it, for example A: 'Check for heavy bleeding, then the airway, with his neck held still'. Replace one or two jaw options with general ones that are clearly wrong here, such as 'Score his level of consciousness, then check his airway' or 'Ask him to turn and flex his neck to see whether it is injured'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The setting is not stated. The next-but-one item says he is 'then sent to a hospital emergency department', so he is apparently in a dental office here, but the stem does not say so. 'ATLS' is also not spelled out.",
+        "suggestion": "Add the setting ('arrives at your dental office') and write 'Advanced Trauma Life Support (ATLS)' at first use."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The first sentence of the explanation is one very long run-on (xABCDE, ATLS 11, hemorrhage, airway, spine, neck soreness, drinking).",
+        "suggestion": "Split it into three short sentences: the order, why the airway is next in him, why the neck is protected."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The finding that decides the item is the chin deviating to the right on opening, but the explanation and why lines B and D only say it 'fits' the right condyle. The rule is never stated: on opening, the jaw deviates toward the side of the fractured condyle, because that condyle does not move forward normally while the other side does. A student who misses the item will not learn why.",
+        "suggestion": "Add to the explanation: 'On opening, the jaw swings toward the side of a broken condyle, because that side no longer slides forward normally.' Refer to it in the why lines."
+      },
+      {
+        "check": "citation",
+        "severity": "medium",
+        "detail": "Neither cited record (MFX-5, MFX-6) says anything about deviation on opening, so the case-specific half of the key has no source. The Fig. 12 quote in MFX-5 also stops at 'the body of the mandible on one side' and never reaches the opposite condyle.",
+        "suggestion": "Cite a verified record on deviation toward the fractured condyle, and extend the Fig. 12 quote to include the contralateral condyle."
+      },
+      {
+        "check": "distractor",
+        "severity": "medium",
+        "detail": "C (right mandibular angle) is the strongest distractor: a body or parasymphysis fracture with an opposite angle fracture is a common double pattern in clinical series. Its why line rejects it only on absent retromolar ecchymosis, an imperfect sign, and on the 'classical' partner; it leaves out the deviation, which is what really separates it from D. Limited opening does not separate them, since MFX-6 ties trismus to angle fractures too.",
+        "suggestion": "Rewrite why C: 'A body fracture can pair with the opposite angle, but there is no retromolar ecchymosis, and an angle fracture does not explain the chin swinging to the right on opening.' Consider adding 'tenderness in front of the right ear' to the box so the key rests on two findings."
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem's phrase 'his face and jaw' is repeated in full only in the key ('of the face and jaws').",
+        "suggestion": "Change B to 'Computed tomography of the facial bones', or drop 'to his face and jaw' from the stem."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The explanation packs CT, the ring, the sore neck, the fallback role, two percentages and two limits of the panoramic image into two sentences, and why C repeats most of it.",
+        "suggestion": "Shorten the explanation and keep the 86% versus 100% comparison in one place only."
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says there is no 'drainage', but neither the box nor the stem reports this.",
+        "suggestion": "Add 'no drainage' to the stem's list, or take it out of the explanation."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A normal cold response in both teeth sits awkwardly with the numb left lower lip and chin: an inferior alveolar nerve injury near this fracture can also dull the response of the teeth in front of it, tooth 21 especially. A cold response is also not among the cited reasons to keep or remove a tooth, and including it may teach that a tooth that does not respond after trauma should come out.",
+        "suggestion": "Delete 'respond normally to cold' from the stem; intact, firm, no drainage and no periapical radiolucency are enough."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'The front of tooth 20's root' is loose wording for dental students.",
+        "suggestion": "Use 'the mesial surface of tooth 20's root'."
+      }
+    ]
+  }
+]

@@ -4798,6 +4798,39 @@
    ],
    "topic": "mandible-fracture",
    "recorded": "2026-12-16"
+  },
+  {
+   "id": "MFX-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A fracture of one mandibular condyle: the teeth on that side meet first, the bite opens on the other side, and on opening the chin swings toward the fractured side, because the lateral pterygoid no longer pulls that condyle forward. A blow to one side of the jaw can break it where it lands and at the condyle on the opposite side.",
+   "conditions": "Textbook chapter (2021). That the lateral pterygoid's pull is what is lost is the chapter's reason; 'chin swings toward the fractured side' is our wording of its 'affected side deviates on opening'.",
+   "cites": [
+    {
+     "src": "omfs-clin-53",
+     "loc": "53.6.1 Condylar Fractures: Unilateral",
+     "quote": "Affected side deviates on opening and is common because of the interruption of the action of the lateral pterygoid muscle."
+    },
+    {
+     "src": "omfs-clin-53",
+     "loc": "53.6.1 Condylar Fractures: Unilateral",
+     "quote": "Premature occlusion on the ipsilateral side"
+    },
+    {
+     "src": "omfs-clin-53",
+     "loc": "53.3, mechanism of injury",
+     "quote": "will result in a fracture both at the site of impact and at the"
+    }
+   ],
+   "see": [
+    "MFX-5",
+    "MFX-6"
+   ],
+   "units": [
+    "oms"
+   ],
+   "topic": "mandible-fracture",
+   "recorded": "2026-12-31"
   }
  ]
 }

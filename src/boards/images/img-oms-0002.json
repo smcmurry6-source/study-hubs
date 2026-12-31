@@ -1,0 +1,22 @@
+{
+  "id": "img-oms-0002",
+  "file": "img-oms-0002.webp",
+  "kind": "radiograph",
+  "label": "Panoramic radiograph (cropped), left side of the lower jaw",
+  "alt": "Part of a panoramic radiograph showing the left side of the lower jaw, with the front teeth at the left edge of the image and the molars at the right. The crowns, the roots, the bone between them and the lower border of the jaw can be made out.",
+  "shows": "A fracture of the left mandibular body: a dark line starts between teeth 21 and 20, follows the front of tooth 20's root and leaves through the lower border, with hardly any shift. A fainter line beside its lower half is most likely the same fracture through the other plate of bone, so don't ask how many fractures there are. The source patient had one fracture.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11392524/",
+  "figure": "Figure 1: \"A preoperative orthopantomogram showing an oblique fracture line between teeth 34 and 35, confirming left mandibular body fracture.\"",
+  "title": "Exploring Incision Options for Mandibular Fractures: A Review of Vestibular and Crevicular Approach",
+  "author": "Chittoria A, Kumar R, Malviya Y, et al.",
+  "date": "2024",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to the left side of the lower jaw, enlarged 3.5 times and converted to WebP.",
+  "credit": "Chittoria A et al., CC BY 4.0",
+  "sha256": "618718ea8cc3dde05432178ff080b341ac2ff9d61b8dde8485767f305a37fae2",
+  "width": 980,
+  "height": 584
+}
