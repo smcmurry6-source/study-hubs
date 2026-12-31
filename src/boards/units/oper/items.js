@@ -3086,7 +3086,7 @@ const items = [
   },
   // QB-17-01
   { // b-oper-0232
-    id: "b-oper-0232", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0232", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "While preparing the mesial of tooth 30 in a 15-year-old, the dentist scratches the enamel on the distal of tooth 29, which has no decay. The dentist tells the parent, who asks, \"Will that tooth need a filling in the next several years?\" Which answer best fits the evidence?",
     choices: ["\"It is no more likely than before, and it probably won't.\"","\"It is more likely than before, but it probably won't.\"","\"It is more likely than before, and it probably will.\"","\"It is no more likely than before, but it probably will.\""],
     answer: 1, fixed: false,
@@ -3096,7 +3096,7 @@ const items = [
     refs: ["PRP-10","ETH-7"], cc: "CC45", fk: "FK9", cog: 2, diff: 2, concept: "adjacent-tooth-nick", sec: "oper-prep"
   },
   { // b-oper-0233
-    id: "b-oper-0233", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0233", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "An assistant is about to light-cure a composite filling in tooth 3. What should the assistant do while the light is on?",
     choices: ["Watch the tip through clear safety glasses","Watch the tip through an orange filter","Watch the tip through dark gray glasses","Look away while wearing orange glasses"],
     answer: 1, fixed: false,
@@ -3106,17 +3106,17 @@ const items = [
     refs: ["CMP-16","CMP-11"], cc: "CC47", fk: "FK3", cog: 2, diff: 1, concept: "curing-light-eye-protection", sec: "oper-composite", unnamed: {"CMP-11":"The key rests on watching the tip through orange (CMP-16), not on the ADA's advice. The explanation names the ADA."}
   },
   { // b-oper-0234
-    id: "b-oper-0234", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0234", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "An adult who gets new decay every year needs a large filling in tooth 19. Nothing in the health history rules out amalgam or composite. The patient asks which one lasts longer. Which answer matches the 2021 Cochrane review of the two materials?",
     choices: ["Amalgam lasted longer in trials, and the evidence is of high certainty","They lasted about the same in trials, and the evidence is of high certainty","They lasted about the same in trials, but the evidence is of low certainty","Amalgam lasted longer in trials, but the evidence is of low certainty"],
     answer: 3, fixed: false,
     ex: "Composite fillings failed almost twice as often as amalgam in the review's main trials, and much more often from new decay. That matters for someone who gets new decay every year. But the review rated the certainty low. The trials were also old and done in children, and composites have improved since, so the result may not fit an adult today. So amalgam can be suggested, but not promised to be better.",
-    why: ["The direction is right, but the review rated the certainty low.","The trials did find a difference. Composite failed almost twice as often.","The low certainty is right, but the trials didn't find the two equal. What was about the same was the risk of the filling breaking.","Correct. Composites failed nearly twice as often, but the evidence is weak."],
+    why: ["The direction is right, but the review rated the certainty low.","The trials did find a difference. Composite failed almost twice as often.","The low certainty is right, but the trials didn't find the two equal. What was about the same was the risk of the filling breaking.","Correct. Composites failed nearly twice as often, but the evidence is of low certainty."],
     cue: "Amalgam or composite in back teeth: amalgam lasted longer in trials, with low certainty.",
     refs: ["AMG-16"], cc: "CC41", fk: "FK10", cog: 2, diff: 2, concept: "amalgam-composite-certainty", sec: "oper-amalgam"
   },
   { // b-oper-0235
-    id: "b-oper-0235", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0235", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     pbox: {"patient":"Male, 67 years old","cc":"\"My mouth is always dry, so I suck on mints.\" (8 months)","hx":["Takes amitriptyline for depression","Sucks on 20 mints a day, from breakfast to bedtime (40 g of sugar)","Drinks one can of cola with lunch (39 g of sugar)","Brushes twice a day with fluoride toothpaste"],"findings":["BP 128/78 mm Hg","Low saliva flow","New root decay on teeth 20, 21 and 28"]},
     stem: "He is willing to change one habit. Which change should do the most to slow the decay?",
     choices: ["Drink water with lunch in place of the cola","Rinse with water after each mint","Switch to sugar-free mints","Drink the cola through a straw"],
@@ -3127,7 +3127,7 @@ const items = [
     refs: ["CAR-5","CAR-6","CAR-14"], cc: "CC21", fk: "FK2", cog: 3, diff: 2, concept: "sugar-frequency-stephan", sec: "oper-caries"
   },
   { // b-oper-0236
-    id: "b-oper-0236", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0236", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient with morning sickness vomits at about 7 most mornings. What should the patient do afterward to protect the enamel best?",
     choices: ["Brush right away with a soft brush, then rinse with water","Rinse with water right away, then brush at once","Leave the mouth alone, then brush in about an hour","Rinse with water right away, then brush in about an hour"],
     answer: 3, fixed: false,
@@ -3137,17 +3137,17 @@ const items = [
     refs: ["CAR-16","CAR-14"], cc: "CC52", fk: "FK2", cog: 2, diff: 1, concept: "brushing-after-acid", sec: "oper-prevention"
   },
   { // b-oper-0237
-    id: "b-oper-0237", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0237", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Tooth 19 hurts when the patient bites on nuts and lets go. When the old MOD amalgam is taken out, a crack runs under the mesiolingual cusp. The pulp tests normal, and the tooth can be saved. The patient doesn't want a full crown. Which restoration is best?",
     choices: ["Bonded onlay","Gold inlay","Bonded MOD composite within the old outline","MOD amalgam with retention grooves"],
     answer: 0, fixed: false,
-    ex: "Biting pushes on the cracked cusp and spreads the crack, so the cusps need to be covered. An onlay covers them and takes away less tooth than a full crown. An inlay is the tempting mistake because it is also made in a laboratory, but it sits between the cusps and covers none. In studies of cracked teeth with living pulps, fillings that left the cusps uncovered did worse.",
+    ex: "Biting pushes on the cracked cusp and spreads the crack, so the cusps need to be covered. An onlay covers them and takes away less tooth than a full crown. An inlay is the tempting mistake because it is also made in a laboratory, but it sits between the cusps and covers none. In studies of cracked teeth with living pulps, fillings that left the cusps uncovered did worse than full crowns, which cover them.",
     why: ["Correct. It covers the weak cusps without the full reduction of a crown.","It fits between the cusps and covers none of them, so biting can still push them apart.","Bonding helps, but in one small seven-year study of painful cracked teeth, composites without cusp coverage failed about 6% a year and those with it didn't fail. The teeth and pulps themselves lasted about equally well.","It holds itself in with the walls of the cavity and leaves the cracked cusp to take the load, as the old one did."],
     cue: "Crack under a cusp, living pulp: cover the cusps. Onlay covers, inlay doesn't.",
     refs: ["PRP-9","PRP-8"], cc: "CC30", fk: "FK2", cog: 2, diff: 2, concept: "cusp-coverage-vital-crack", sec: "oper-restore"
   },
   { // b-oper-0238
-    id: "b-oper-0238", lec: "oper", type: "mcq", phase: "prof", fmt: "EXCEPT", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0238", lec: "oper", type: "mcq", phase: "prof", fmt: "EXCEPT", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "An office is writing a handout about charcoal toothpaste. Each of the following statements is supported by research EXCEPT one. Which is the EXCEPTION?",
     choices: ["Most charcoal toothpastes contain no fluoride","How much the pastes wear dentin varies widely from brand to brand","Charcoal ties up the fluoride in the pastes that contain it","Good clinical evidence for the safety claims is lacking"],
     answer: 2, fixed: false,
@@ -3157,7 +3157,7 @@ const items = [
     refs: ["NRT-16"], cc: "CC39", fk: "FK10", cog: 2, diff: 2, concept: "charcoal-toothpaste-claims", sec: "oper-prevention"
   },
   { // b-oper-0239
-    id: "b-oper-0239", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0239", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     pbox: {"patient":"Male, 30 years old","cc":"\"My teeth look thin, and cold drinks bother them.\" (1 year)","hx":["Takes no medicines","No vomiting and no heartburn","Drinks mostly water and milk; rarely has soda, juice, citrus, vinegar or sour candy","Brushes twice a day with a soft brush"],"findings":["BP 118/72 mm Hg; saliva flow normal","Smooth, glossy wear on the palatal surfaces of the upper front teeth","Cupped cusp tips on the lower molars; the amalgam in tooth 30 stands higher than the tooth around it"]},
     stem: "He asks to have the worn teeth built up. What should happen first?",
     choices: ["He should cut back on acidic foods and drinks","A night guard should be made for tooth grinding","A physician should check him for acid reflux","He should switch to a less abrasive toothpaste"],
@@ -3168,27 +3168,27 @@ const items = [
     refs: ["CAR-17","CAR-13","CAR-14"], cc: "CC9", fk: "FK2", cog: 3, diff: 2, concept: "silent-reflux-erosion", sec: "oper-caries"
   },
   { // b-oper-0240
-    id: "b-oper-0240", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0240", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient who drinks one bottle of sweet tea a day asks about its label. The per-serving column shows 24 g of added sugars, and the bottle holds 2.5 servings. On a 2,000-calorie diet, how much of the FDA's Daily Value for added sugars is in the bottle?",
     choices: ["24%","48%","60%","120%"],
     answer: 3, fixed: true,
     ex: "The Daily Value for added sugars is 50 g on a 2,000-calorie diet. The bottle has 24 g × 2.5 = 60 g, and 60 ÷ 50 is 120%. One bottle is already over the limit before anything else is eaten. Reading 24 g as the whole bottle gives 48%, which looks safe and isn't.",
-    why: ["This reads 24 g as 24%, and it counts only one serving.","This counts one serving (24 ÷ 50). The bottle holds 2.5.","This divides 60 g by 100 g, which is twice the Daily Value.","Correct. 60 g in the bottle against a Daily Value of 50 g."],
+    why: ["This reads 24 g as 24%, and it counts only one serving.","This counts one serving (24 ÷ 50). The bottle holds 2.5.","This reads 60 g as 60%, as if the Daily Value were 100 g. It is 50 g.","Correct. 60 g in the bottle against a Daily Value of 50 g."],
     cue: "Added sugar limit: 50 g a day. Multiply by the servings in the bottle first.",
     refs: ["CAR-15"], cc: "CC13", fk: "FK10", cog: 2, diff: 1, concept: "added-sugar-label", sec: "oper-prevention"
   },
   { // b-oper-0241
-    id: "b-oper-0241", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0241", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Four patients have white spots after braces. The office is thinking of sending each one home with a CPP-ACP (casein phosphopeptide-amorphous calcium phosphate) paste. Whose history rules the paste out?",
     choices: ["The one who gets a rash from pine rosin in bandages","The one who gets bloated from milk but not from lactose-free milk","The one who gets hives from milk, even lactose-free milk","The one who got an itchy rash from nickel in the brackets"],
     answer: 2, fixed: false,
-    ex: "CPP-ACP is made from casein, a milk protein, and the maker says not to use it in anyone allergic to milk protein or to parabens. Lactose-free milk still has its protein, so hives from it point to a protein allergy. Bloating from ordinary milk alone is lactose intolerance: trouble with milk sugar, not an allergy. For the others, the ADA still prefers fluoride, sealants or resin infiltration when they are available.",
+    ex: "CPP-ACP is made from casein, a milk protein, and the maker says not to use it in anyone allergic to milk protein or to parabens. Lactose-free milk still has its protein, so hives from it point to a protein allergy. Bloating from ordinary milk alone is lactose intolerance: trouble with milk sugar, not an allergy. For the others, the ADA still prefers care such as fluoride or resin infiltration when it is available. A varnish for the rosin allergy should be free of rosin.",
     why: ["Pine rosin is in some fluoride varnishes, so this matters for varnish. The paste is made from milk protein.","Lactose is a sugar. If lactose-free milk is fine, the milk protein isn't the trouble.","Correct. With the lactose gone, the protein is what is left to react to, and the paste is made from it.","Nickel isn't on the maker's warning. The paste is made from milk protein."],
     cue: "CPP-ACP comes from milk protein: milk allergy rules it out, lactose intolerance doesn't.",
     refs: ["NRT-17","NRT-6"], cc: "CC8", fk: "FK5", cog: 2, diff: 2, concept: "cpp-acp-milk-allergy", sec: "oper-prevention", unnamed: {"NRT-6":"The key rests on the maker's allergy warning, not on the guideline. The explanation names the ADA."}
   },
   { // b-oper-0242
-    id: "b-oper-0242", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0242", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Gel nail polish gave a patient a rash around the nails, and a patch test was positive to HEMA (2-hydroxyethyl methacrylate). The patient now needs a small filling at the gumline of tooth 28. All of the office's adhesives contain HEMA. Which filling avoids it?",
     choices: ["Conventional glass ionomer","Resin-modified glass ionomer","Composite over a conventional glass ionomer base","Compomer (polyacid-modified composite)"],
     answer: 0, fixed: false,
@@ -3198,7 +3198,7 @@ const items = [
     refs: ["MAT-12","GIC-8","GIC-1","GIC-2","GIC-7"], cc: "CC8", fk: "FK5", cog: 3, diff: 2, concept: "hema-allergy-filling-choice", sec: "oper-materials"
   },
   { // b-oper-0243
-    id: "b-oper-0243", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0243", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient whose teeth are often sensitive to cold wants them whitened in the office. The exam finds no decay, cracks or leaking fillings. The dentist can use a 35% or a 15% hydrogen peroxide gel. According to the review of trials that the ADA cites, how is the 15% gel likely to compare with the 35% gel?",
     choices: ["Less sensitivity, with at least as much whitening","Less sensitivity, but less whitening","About the same sensitivity, with at least as much whitening","About the same sensitivity, but less whitening"],
     answer: 0, fixed: false,
