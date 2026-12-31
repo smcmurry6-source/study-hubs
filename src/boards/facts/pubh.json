@@ -9083,6 +9083,271 @@
    ],
    "topic": "medicaid-orthodontics",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "EBD-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Combining search terms: AND finds only papers that contain every term joined by it, and OR finds papers that contain at least one. Build a search by joining the different names for one idea with OR, then joining the ideas with AND. Too many results: add a term or use narrower ones. Too few: take out extra or very specific terms and try other words.",
+   "conditions": "PubMed counts run on 2026-12-31 for silver diamine fluoride and root caries: OR inside each idea and AND between them found 115 papers; AND everywhere found 34; OR everywhere found 15,223. Counts change daily: teach the pattern, not the number.",
+   "cites": [
+    {
+     "src": "nlm-pubmed-help",
+     "loc": "Combining search terms with Boolean operators",
+     "quote": "AND retrieves results that include all the search terms."
+    },
+    {
+     "src": "nlm-pubmed-help",
+     "loc": "Combining search terms with Boolean operators",
+     "quote": "OR retrieves results that include at least one of the search terms."
+    },
+    {
+     "src": "cochrane-hb-ch04",
+     "loc": "4.4.2",
+     "quote": "Within each concept, terms are joined together with the Boolean ‘OR’ operator, and the concepts are combined with the Boolean ‘AND’ operator."
+    },
+    {
+     "src": "nlm-pubmed-help",
+     "loc": "I retrieved too many citations",
+     "quote": "Include additional terms in your query."
+    },
+    {
+     "src": "nlm-pubmed-help",
+     "loc": "I retrieved too few citations",
+     "quote": "Remove extraneous or specific terms from the search box."
+    }
+   ],
+   "see": [
+    "EBD-1",
+    "EBD-8"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "literature-search",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EBD-8",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Jaw osteonecrosis from bone drugs was first reported in 2003 and was called bisphosphonate-related osteonecrosis of the jaw (BRONJ). In 2014 the AAOMS changed the name to medication-related osteonecrosis of the jaw (MRONJ), because denosumab and antiangiogenic drugs cause it too. A search for the newer phrase alone misses the early papers.",
+   "conditions": "The last sentence is our inference, checked in PubMed on 2026-12-31: the MRONJ phrase in quotes AND \"tooth extraction\" found no paper dated 2000 to 2013, and adding the BRONJ phrase with OR found 35. Without quotation marks PubMed adds related terms by itself, so the stem must show the phrase in quotes.",
+   "cites": [
+    {
+     "src": "mronj-overview-japan-2019",
+     "loc": "Abstract",
+     "quote": "in its newest position paper (2014), the AAOMS changed the nomenclature from BRONJ to “medication-related osteonecrosis of the jaw” (MRONJ)"
+    },
+    {
+     "src": "mronj-exosomes-2020",
+     "loc": "Abstract",
+     "quote": "Bisphosphonates-related osteonecrosis of the jaw (BRONJ) was firstly reported by Marx in 2003."
+    },
+    {
+     "src": "aaoms-mronj-2022",
+     "loc": "Abstract",
+     "quote": "formerly referred to as bisphosphonate-related osteonecrosis of the jaw (BRONJ)"
+    }
+   ],
+   "see": [
+    "EBD-7"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "literature-search",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "STA-18",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In a bar chart the reader compares the lengths of the bars, so each length should be in proportion to its value: the axis starts at zero and has no break. A y-axis that starts above zero exaggerates the difference, and the exaggeration remains even when a break mark or another visual cue shows that the axis was cut.",
+   "conditions": "The experiments judged how large a difference looked, in an online sample, not clinical decisions. Line graphs are more debated; key bar charts only. That printing the values on the bars isn't enough is our inference.",
+   "cites": [
+    {
+     "src": "cdc-ss1978-l4-4",
+     "loc": "Bar charts",
+     "quote": "breaks in the scale could cause the data to be misinterpreted and should not be used in bar charts"
+    },
+    {
+     "src": "cdc-ss1978-l4-4",
+     "loc": "Bar charts",
+     "quote": "Make the length of bars in proportion to the frequency of the event."
+    },
+    {
+     "src": "correll-truncation-2020",
+     "loc": "Abstract",
+     "quote": "Bar charts with y-axes that don’t begin at zero can visually exaggerate effect sizes."
+    },
+    {
+     "src": "correll-truncation-2020",
+     "loc": "Abstract",
+     "quote": "We find that the subjective impact of axis truncation is persistent across visualizations designs, even for designs with explicit visual cues that indicate truncation has taken place."
+    }
+   ],
+   "see": [
+    "STA-19"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "misleading-graphs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "STA-19",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A cumulative curve plots the running total, not the count in each period. A running total of events can only rise or stay level, so its climb says nothing about whether events are becoming more common. Subtract each total from the next to get the count for each period.",
+   "conditions": "The last two sentences follow from the definition (our arithmetic).",
+   "cites": [
+    {
+     "src": "cdc-ss1978-l4-3",
+     "loc": "Cumulative frequency and survival curves",
+     "quote": "a cumulative frequency curve plots the cumulative frequency rather than the actual frequency distribution of a variable"
+    }
+   ],
+   "see": [
+    "STA-18"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "misleading-graphs",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BIA-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "A blank field in a record is missing data, not a \"no\". Leaving out the people with blanks can bias a comparison, and how much depends on why the data are missing, which the recorded data alone can't show. In 11 US dental schools' records for 2017 to 2019, tobacco use was filled in for only about a third of patients.",
+   "conditions": "That blanks should not be read as \"no\" is the plain meaning of missing data in the sources, in our words. Tobacco completeness was 27.1% to 34.9% a year (32.1% overall).",
+   "cites": [
+    {
+     "src": "sterne-missing-2009",
+     "loc": "Consequences of missing data",
+     "quote": "results of such analyses can be biased"
+    },
+    {
+     "src": "sterne-missing-2009",
+     "loc": "Consequences of missing data",
+     "quote": "The risk of bias due to missing data depends on the reasons why data are missing."
+    },
+    {
+     "src": "bigmouth-completeness-2025",
+     "loc": "Methods",
+     "quote": "If none of these responses were present, it was considred missing."
+    },
+    {
+     "src": "bigmouth-completeness-2025",
+     "loc": "Results",
+     "quote": "and tobacco use (27.1%–34.9%)"
+    }
+   ],
+   "see": [
+    "BIA-1"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "missing-data",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BIA-22",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Trial registers list trials that were started or finished but never published. When results are missing because they were unfavorable, a pooled result is biased. In one study of drug reviews, adding results found in trial registers changed the pooled effect by more than 10% in 5 of 14 reviews, and the change was almost always toward a smaller benefit.",
+   "conditions": "Unpublished doesn't prove unfavorable: word the key as \"probably\". The figures are Baudard 2017 as reported by the Cochrane Handbook.",
+   "cites": [
+    {
+     "src": "cochrane-hb-ch13",
+     "loc": "13.2.1.1",
+     "quote": "trials registers can be used to identify any initiated, ongoing or completed (but not necessarily published) studies"
+    },
+    {
+     "src": "cochrane-hb-ch13",
+     "loc": "13.2.1.1",
+     "quote": "in almost all cases the revised meta-analysis showed decreased efficacy of the drug"
+    },
+    {
+     "src": "cochrane-hb-ch13",
+     "loc": "13.2.1.1",
+     "quote": "greater than 10% for five of the 14 reviews and greater than 20% for two reviews"
+    }
+   ],
+   "see": [
+    "BIA-13",
+    "LOE-5"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "publication-bias",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LOE-9",
+   "status": "verified",
+   "risk": "low",
+   "claim": "In GRADE, inconsistency means the studies' results differ widely without a good explanation, and imprecision means few participants or events and so a wide confidence interval. Either lowers the certainty of the evidence, randomized trials included. Indirectness is about whether the patients, treatments and outcomes match the question.",
+   "conditions": "None.",
+   "cites": [
+    {
+     "src": "cochrane-hb-ch14",
+     "loc": "14.2.2 (2)",
+     "quote": "When studies yield widely differing estimates of effect (heterogeneity or variability in results), investigators should look for robust explanations for that heterogeneity."
+    },
+    {
+     "src": "cochrane-hb-ch14",
+     "loc": "14.2.2 (4)",
+     "quote": "When studies include few participants or few events, and thus have wide confidence intervals, review authors can lower their rating of the certainty of the evidence."
+    }
+   ],
+   "see": [
+    "LOE-8"
+   ],
+   "units": [
+    "pubh"
+   ],
+   "topic": "grade",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ACD-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Federally funded community health centers set discounts by income against the federal poverty guidelines: a full discount at or below the guideline (a small nominal fee may still be charged), no discount above twice the guideline, and in between a discount that depends on ability to pay.",
+   "conditions": "42 CFR 51c.303(f), as in force October 1, 2026. HRSA's Compliance Manual (chapter 9) covers the same tiers but refuses scripts, so it was not read. Dental care beyond prevention isn't required of every center (ACD-5): the stem must say the center has a dental clinic.",
+   "cites": [
+    {
+     "src": "cfr-42-51c-303",
+     "loc": "(f)",
+     "quote": "a corresponding schedule of discounts adjusted on the basis of the patient's ability to pay"
+    },
+    {
+     "src": "cfr-42-51c-303",
+     "loc": "(f)",
+     "quote": "such schedule of discounts shall provide for a full discount to individuals and families with annual incomes at or below those set forth in the poverty guidelines"
+    },
+    {
+     "src": "cfr-42-51c-303",
+     "loc": "(f)",
+     "quote": "for no discount to individuals and families with annual incomes greater than twice those set forth in such Guidelines, except that nominal fees for services may be collected"
+    }
+   ],
+   "see": [
+    "ACD-6",
+    "ACD-5"
+   ],
+   "units": [
+    "pubh",
+    "prof"
+   ],
+   "topic": "safety-net",
+   "recorded": "2026-12-31"
   }
  ]
 }

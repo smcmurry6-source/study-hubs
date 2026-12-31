@@ -15479,6 +15479,89 @@
     "kind": "xml",
     "date": "2015-02"
   },
+  "nlm-pubmed-help": {
+    "title": "PubMed User Guide",
+    "org": "National Library of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/help/",
+    "kind": "html",
+    "date": "viewed 2026-12-31"
+  },
+  "cochrane-hb-ch04": {
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 4: Searching for and selecting studies",
+    "org": "Cochrane",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+    "kind": "html",
+    "date": "viewed 2026-12-31"
+  },
+  "cochrane-hb-ch13": {
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 13: Assessing risk of bias due to missing results in a synthesis",
+    "org": "Cochrane",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13",
+    "kind": "html",
+    "date": "viewed 2026-12-31"
+  },
+  "mronj-overview-japan-2019": {
+    "title": "Imaging modalities for drug-related osteonecrosis of the jaw (2), Overview of the position paper on medication-related osteonecrosis of the jaw and the current status of the MRONJ in Japan",
+    "org": "Japanese Dental Science Review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430737/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6430737",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "mronj-exosomes-2020": {
+    "title": "The Case of Medication-Related Osteonecrosis of the Jaw Addressed from a Pathogenic Point of View. Innovative Therapeutic Strategies: Focus on the Most Recent Discoveries on Oral Mesenchymal Stem Cell-Derived Exosomes",
+    "org": "Peer-reviewed review (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760182/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7760182",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "sterne-missing-2009": {
+    "title": "Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls",
+    "org": "BMJ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2714692/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2714692",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "bigmouth-completeness-2025": {
+    "title": "Evaluating the completeness of electronic health records in dental education: a big data study",
+    "org": "Frontiers in Oral Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170648/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12170648",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "cdc-ss1978-l4-4": {
+    "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 4, Section 4: Other Data Displays",
+    "org": "CDC",
+    "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson4/section4.html",
+    "kind": "html",
+    "date": "2012-05-18"
+  },
+  "cdc-ss1978-l4-3": {
+    "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 4, Section 3: Graphs",
+    "org": "CDC",
+    "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson4/section3.html",
+    "kind": "html",
+    "date": "2012-05-18"
+  },
+  "correll-truncation-2020": {
+    "title": "Truncating the Y-Axis: Threat or Menace?",
+    "org": "Correll, Bertini and Franconeri (CHI 2020; author copy on arXiv)",
+    "url": "https://arxiv.org/abs/1907.02035",
+    "fetch": "https://arxiv.org/pdf/1907.02035",
+    "kind": "pdf",
+    "date": "2020-01-08"
+  },
+  "cfr-42-51c-303": {
+    "title": "42 CFR 51c.303: Project elements (community health centers)",
+    "org": "Electronic Code of Federal Regulations",
+    "url": "https://www.ecfr.gov/current/title-42/section-51c.303",
+    "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-42.xml?part=51c&section=51c.303",
+    "kind": "xml",
+    "date": "2026-10-01"
+  },
   "fullarch-scan-gauge-2025": {
     "title": "Passivity of complete arch implant-supported fixed dental prostheses fabricated using a scan gauge system and conventional scan bodies: An in vitro study",
     "org": "Journal of Prosthodontics",

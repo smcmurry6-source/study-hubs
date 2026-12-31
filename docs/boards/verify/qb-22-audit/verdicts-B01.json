@@ -1,0 +1,116 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem's one money detail is his income (one and a half times the poverty guideline), and A is the only choice that mentions income, so A echoes the stem. C is implausible for a man who says he can't afford a dentist, and B adds a Medicaid condition nothing in the stem raises. A student can pick A without knowing the discount tiers, which are what the explanation teaches (full at or below the guideline, partial up to twice, none above twice).",
+    "suggestion": "Make every choice use his income so the tiers decide it, for example: A. Part of the usual fee, since his income is between one and two times the guideline; C. The full fee, since his income is above the guideline; D. Nothing, since his income is low enough for the full discount. Then rewrite the why lines for C and D to match."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C is weak: 'four more trials would add to it' treats a pooled percentage as a sum, which few students would believe.",
+    "suggestion": "Give C a more believable reason, for example: 'The true benefit is probably larger, since small reviews tend to miss real effects.' Update its why line."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C and D both print the older name, so the choices reveal that the name changed, and B clearly can't add papers. What is left to decide is only AND versus OR, the same skill R05 tests.",
+    "suggestion": "Optional: replace B with a more tempting change, such as adding 'denosumab' to the first term with OR, so that the student also has to know which name is older."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "This works as a yes/no question that common sense settles. The stem announces the distortion ('so the new bar is three times as tall'), the fix is offered by a sales representative, and a mark at the bottom plainly leaves the bars as they are, so C only restates the stem. The other 'No' choice, B, is absurd (it leaves the 30 MPa bar with no height), so anyone who suspects 'No' lands on C.",
+    "suggestion": "Drop 'so the new bar is three times as tall' (keep it for the explanation), have a colleague suggest the break mark, and replace B with a believable 'No', for example: 'No, because the axis must also end at a round number above both values.' Rewrite B's why line."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why C says 'Most authors pick one name and stay with it.' No cited fact supports this, and for this drug it is misleading: papers commonly write 'silver diamine fluoride (SDF)' and so use both. SDF is an abbreviation, not a rival name.",
+    "suggestion": "Replace the sentence with one that follows from how AND works: 'A paper would have to use all four terms, so one that says only root caries, and never root surface caries, is left out.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem gives only the four point estimates. Without the trials' own confidence intervals or a heterogeneity statistic, the spread from 0.4 to 1.9 could be partly chance in small trials, so inconsistency is implied rather than shown. D is still clearly best because the stem rules out C.",
+    "suggestion": "Add one short clue, for example: 'The trials' own confidence intervals barely overlap.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Its climb says nothing about the trend' is a little too broad: the slowing of the climb does show the trend, as why D itself says.",
+    "suggestion": "Change to: 'A running total can't go down, so the fact that it climbs doesn't mean remakes are rising.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "The choices overlap. 'Below 82%' (A) includes 'About 45%' (C), so if C were true A would be true as well. A test-wise student can drop C on logic alone, and A is favored because it covers a wide range while C and D each name one value.",
+    "suggestion": "Make the ranges separate, for example A: 'Between 45% and 82%, since very high scores tend to be followed by lower ones.' Keep C as 'About 45%'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is worded so cautiously ('could change that gap') that it is hard to dispute, while A's 'can be set aside' sounds careless. The calculations in B and D still take work to reject.",
+    "suggestion": "Make A sound more reasoned, for example: '...and leaving out the blank charts keeps the comparison fair.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C says to 'ask those patients', but what matters is whether they smoked when the implant was placed and healing, not today.",
+    "suggestion": "Say: 'ask those patients whether they smoked at the time of the implant.'"
+   }
+  ]
+ }
+]
