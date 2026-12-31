@@ -1,0 +1,22 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem rules out a dirty or damaged tip and a low battery, but not a different output mode or tip position. Many lights have a standard and a high-power mode that differ about this much, so a careful student could defend B ('may be unchanged').", "suggestion": "Say the readings were taken the same way, e.g. 'The same meter, used in the same mode, now reads 700.'"},
+    {"check": "rationale", "severity": "low", "detail": "Why A states 'A longer cure can make up for a drop of up to about 20%' as a firm limit. The fact record calls it one paper's advice, and by the energy arithmetic used in why D a long enough cure could offset a bigger drop. The direct reason A fails is that half the output is not 'a little' and 5 seconds doesn't restore the lost energy.", "suggestion": "Why A: 'Half the output is not a small drop, and 5 more seconds would not replace the energy lost in a usual 10- or 20-second cure.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": []},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "key", "severity": "low", "detail": "The stem asks when the goggles 'would be safe', but B names only the wavelength. The cited rule also needs enough optical density at that wavelength, and the item itself says the stem's 'high optical density' counts only for erbium. B is still clearly the best answer, and the explanation supplies the missing half.", "suggestion": "Ask 'What must be true before they can be worn for diode cases?', or add to why B: 'with enough optical density at that wavelength.'"},
+    {"check": "rationale", "severity": "low", "detail": "'An erbium laser works at 2,940 nm' is true of Er:YAG only. The other common dental erbium laser, Er,Cr:YSGG, works at about 2,780 nm. The cited table says 'Er:YAG 2940 nm'.", "suggestion": "Write 'An Er:YAG laser, the erbium type used here, works at 2,940 nm', or 'Erbium lasers work near 2,800 to 2,940 nm' with a source for the lower figure."}
+  ]},
+  {"id": "R04", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem asks which plan is 'best for finding cervical resorption if it develops'. Taken literally, that is a question about detection alone, and D (a cone-beam scan now and every year) finds small or facial/lingual resorption better than periapical radiographs do. D is wrong because routine yearly CBCT isn't justified in a tooth with no signs, not because it finds less. Why D argues only the indication, so it doesn't answer a student who followed the stem's wording.", "suggestion": "Ask for the appropriate plan: 'Which follow-up plan is most appropriate to watch for cervical resorption?' Add to why D: 'It shows more detail, but the extra radiation isn't justified for routine checks of a tooth with no signs.'"},
+    {"check": "style", "severity": "low", "detail": "'Bleached from the inside' and 'inside bleaching' never give the term students will meet on the exam.", "suggestion": "Use 'internal (nonvital) bleaching' once in the stem or explanation."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The explanation says a photo can miss these signs, but no cited fact covers photographs (CDX-15 says so in its conditions). A photo can also show plaque or a broken surface; what it misses reliably is texture, and often luster.", "suggestion": "Narrow it: 'a photo can't show how the surface feels, and lighting can hide or fake a shine.'"}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The patient's high risk and two new cavities play no part in answering, and they can suggest that the paste failed, which the explanation then has to undo.", "suggestion": "Optional: shorten to 'A patient at high risk of decay asks about a hydroxyapatite toothpaste.' The closing advice about fluoride still fits."}
+  ]}
+]

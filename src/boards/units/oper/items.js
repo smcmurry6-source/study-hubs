@@ -3208,17 +3208,17 @@ const items = [
     refs: ["EST-11","EST-4"], cc: "CC38", fk: "FK3", cog: 2, diff: 2, concept: "whitening-gel-strength", sec: "oper-esthetics"
   },
   { // b-oper-0244
-    id: "b-oper-0244", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0244", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "An office that uses an erbium laser adds a diode laser for trimming gum. The new goggles for it haven't arrived. The assistant asks about wearing the erbium laser's goggles, which are unscratched and have a high optical density. When would they be safe to wear for diode cases?",
     choices: ["When the diode laser is set to a lower power than the erbium laser","When their lenses look darker than the ones made for the diode laser","When they are also rated for the diode laser's wavelength","When their optical density for the erbium laser is 7 or more"],
     answer: 2, fixed: false,
-    ex: "Laser eyewear works only for the wavelengths it is made for, so check the marking against the laser before each case. An erbium laser works at 2,940 nm and a dental diode laser at about 810 to 980 nm. A high optical density is the tempting answer, but that number holds only at the wavelength printed beside it. Everyone in the room, the patient included, needs eyewear marked for the laser in use, with enough optical density for it.",
-    why: ["Even a laser used only on gum can injure an eye. A lower setting doesn't make up for the wrong filter.","How dark a lens looks doesn't show which wavelengths it stops. Laser light may pass through a dark lens.","Correct. Some eyewear covers more than one laser. It has to be rated for the wavelength in use.","That number tells how well the goggles stop erbium light. It says nothing about diode light."],
+    ex: "Laser eyewear works only for the wavelengths it is made for, so check the marking against the laser before each case. An Er:YAG laser, a common erbium type, works at 2,940 nm and a dental diode laser at about 810 to 980 nm. A high optical density is the tempting answer, but that number holds only at the wavelength printed beside it. Everyone in the room, the patient included, needs eyewear marked for the laser in use, with enough optical density for it.",
+    why: ["Even a laser used only on gum can injure an eye. A lower setting doesn't make up for the wrong filter.","How dark a lens looks doesn't show which wavelengths it stops. Laser light may pass through a dark lens.","Correct. Some eyewear covers more than one laser. It has to be rated for the wavelength in use, with enough optical density at that wavelength.","That number tells how well the goggles stop erbium light. It says nothing about diode light."],
     cue: "Laser goggles: match the wavelength first, then the optical density.",
     refs: ["LAS-1"], cc: "CC47", fk: "FK3", cog: 2, diff: 2, concept: "laser-eyewear-wavelength", sec: "oper-materials"
   },
   { // b-oper-0245
-    id: "b-oper-0245", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0245", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient at high risk of decay switched to a hydroxyapatite toothpaste a year ago and now has two new cavities. The tube lists no active ingredient. It says \"helps rebuild enamel\" but not \"anticavity.\" Under FDA's rule for nonprescription toothpaste, why can't the maker print \"anticavity\" on this tube?",
     choices: ["The paste holds less hydroxyapatite than that claim requires","FDA's list of ingredients for that claim has only fluorides","The paste must earn the ADA Seal before it can make that claim","FDA ruled that hydroxyapatite doesn't prevent decay"],
     answer: 1, fixed: false,
@@ -3228,7 +3228,7 @@ const items = [
     refs: ["NRT-18"], cc: "CC39", fk: "FK7", cog: 2, diff: 2, concept: "hydroxyapatite-anticavity-label", sec: "oper-prevention"
   },
   { // b-oper-0246
-    id: "b-oper-0246", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0246", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A dentist buys an Er:YAG laser (2,940 nm) and hopes to use it in place of the bur whenever possible. The laser can be used for each of these jobs EXCEPT",
     choices: ["removing decay from dentin","taking out an old composite","reshaping bone","taking out an old amalgam"],
     answer: 3, fixed: false,
@@ -3238,27 +3238,27 @@ const items = [
     refs: ["LAS-2"], cc: "CC43", fk: "FK3", cog: 2, diff: 2, concept: "laser-choice-by-target", sec: "oper-prep", fmt: "except"
   },
   { // b-oper-0247
-    id: "b-oper-0247", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0247", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "When a curing light was new, the office's radiometer read 1,400 mW/cm². The same meter now reads 700. The light's tip is clean and undamaged, and the battery is fully charged. What do these readings tell the dentist?",
     choices: ["The light has faded, even if neither number is its true output","The light is still strong enough, since composite needs about 400","The light may be unchanged, since handheld meters are often off","The light has faded a little, and 5 more seconds a cure will do"],
     answer: 0, fixed: false,
     ex: "A handheld meter's number may not be the true output, but the same meter is consistent enough to show a change. Here it shows output cut in half. A drop of more than 20% is reason to consider replacing the light, so test the lights regularly and write the readings down. The tempting answer is that 700 is still above 400, but that figure goes with a long, 60-second cure.",
-    why: ["Correct. A handheld meter may not give the true output, but it is consistent enough to show a drop this large.","The 400 figure goes with a 60-second cure. At the same curing time, half the output delivers half the energy.","A handheld meter can miss the true value and still show change. Half the first reading is a large change.","A longer cure can make up for a drop of up to about 20%. This light has lost half its output."],
+    why: ["Correct. A handheld meter may not give the true output, but it is consistent enough to show a drop this large.","The 400 figure goes with a 60-second cure. At the same curing time, half the output delivers half the energy.","A handheld meter can miss the true value and still show change. Half the first reading is a large change.","Half the output isn't a small drop, and 5 more seconds may not replace the energy lost."],
     cue: "Track a curing light on one meter. Past a 20% drop, think about replacing it.",
     refs: ["CMP-17","CMP-8"], cc: "CC55", fk: "FK3", cog: 3, diff: 2, concept: "curing-light-output-drop", sec: "oper-composite"
   },
   { // b-oper-0248
-    id: "b-oper-0248", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0248", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A new dentist finds a brown groove on tooth 19. The old chart says only \"19: watch.\" From now on the office will save a photo with each entry. Which note for today's visit would best help the next dentist judge whether decay there has stopped or is moving on?",
     choices: ["\"Brown groove, narrow, bitewing clear, no pain\"","\"Brown groove, explorer doesn't stick, no pain\"","\"Brown groove, unbroken, smooth, shiny, no plaque\"","\"Brown groove, 3 mm long, darkest at the back end\""],
     answer: 2, fixed: false,
-    ex: "A chart entry for a lesion that isn't being filled should record the signs that show whether it is active or inactive, because later visits are compared with it. On enamel those signs are plaque, a dull or shiny look, and a rough or smooth feel, which a photo can miss. Noting that the explorer doesn't stick is tempting, but a catch isn't a valid sign of decay, so its absence tells little.",
+    ex: "A chart entry for a lesion that isn't being filled should record the signs that show whether it is active or inactive, because later visits are compared with it. On enamel those signs are plaque, a dull or shiny look, and a rough or smooth feel. A photo can't show how the surface feels. Noting that the explorer doesn't stick is tempting, but a catch isn't a valid sign of decay, so its absence tells little.",
     why: ["A clear bitewing and no pain don't show whether a lesion in the groove is active.","Whether an explorer sticks depends on the shape of the groove. It isn't a valid sign of decay.","Correct. It records the surface signs of an inactive lesion, so a rougher, duller or broken groove next time would show a change.","A photo already shows length and color, and color alone doesn't show activity."],
     cue: "Don't chart \"watch.\" Chart unbroken or broken, smooth or rough, shiny or dull, plaque or none.",
     refs: ["CDX-15","CDX-6","CDX-2"], cc: "CC46", fk: "FK2", cog: 3, diff: 2, concept: "charting-lesion-activity", sec: "oper-detection"
   },
   { // b-oper-0249
-    id: "b-oper-0249", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0249", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A patient wore whitening trays for four weeks, and every tooth lightened except tooth 12. Its facial side is still gray. An old amalgam in it was replaced with a composite 5 years ago. It responds normally to cold and has no decay or crack. Which next step is most likely to make this tooth match the others?",
     choices: ["Whitening it in the office with a stronger peroxide gel","Wearing the tray on this tooth for another three months","Polishing its enamel with an acid-abrasive paste","Covering its facial side with bonded composite or a veneer"],
     answer: 3, fixed: false,
@@ -3267,18 +3267,8 @@ const items = [
     cue: "Gray after amalgam is metal in the dentin: cover it, don't bleach it.",
     refs: ["EST-12","EST-2","EST-10"], cc: "CC38", fk: "FK3", cog: 3, diff: 2, concept: "amalgam-stain-cover", sec: "oper-esthetics"
   },
-  { // b-oper-0250
-    id: "b-oper-0250", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
-    stem: "Tooth 9 was injured when a patient was 14 and had root canal treatment. At 16 it was bleached from the inside with 30% hydrogen peroxide and heat. The patient is now 22, and the tooth looks normal and has no symptoms. Which plan is best for finding cervical resorption if it develops?",
-    choices: ["Take a periapical radiograph now, and no more if it is clear","Take a periapical radiograph now, and repeat it at intervals","Tap and probe the tooth each year, and take a radiograph if that changes","Take a cone-beam scan now, and repeat it each year"],
-    answer: 1, fixed: false,
-    ex: "External cervical resorption is uncommon after inside bleaching. In one study with 1 to 19 years of follow-up, about 2% of teeth had it. The reports are mostly of injured teeth bleached with heat and strong peroxide, and the injury may explain much of the risk. Resorption is usually painless and is most often found by chance on a radiograph, so waiting for a sign in the mouth is the tempting mistake. European endodontic advice is a radiograph after inside bleaching and regular ones later.",
-    why: ["One clear image shows only that nothing is visible today. Resorption can start later.","Correct. Regular radiographs can catch resorption while the tooth still has no symptoms.","These tests are worth doing, but early resorption often causes no symptoms and is usually found on a radiograph.","A cone-beam scan is considered when regular radiographs don't give enough information. Nothing here calls for one."],
-    cue: "Bleached inside after an injury: keep taking radiographs, because resorption is quiet.",
-    refs: ["EST-13","EST-8","EN-196","RXS-23"], cc: "CC38", fk: "FK3", cog: 3, diff: 2, concept: "internal-bleach-follow-up", sec: "oper-esthetics"
-  },
   { // b-oper-0251
-    id: "b-oper-0251", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0251", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A new patient's bitewing shows a dark area between a composite and the pulp of tooth 30. The last office's records say that 10 months ago the decay was deep, and soft dentin was left over the pulp on purpose under this final filling. They hold no radiograph taken after it was placed. Its margins are sealed. The tooth has no symptoms and responds normally to cold. What should the dentist do?",
     choices: ["Keep the filling, and compare this image with later ones","Keep the filling for now, but reopen it soon to remove the rest","Replace the filling, removing the soft dentin down to hard dentin","Replace the filling after root canal treatment"],
     answer: 0, fixed: false,
@@ -3288,7 +3278,7 @@ const items = [
     refs: ["RST-15","RST-3","RST-8"], cc: "CC21", fk: "FK6", cog: 3, diff: 2, concept: "residual-dentin-radiolucency", sec: "oper-restore", unnamed: {"RST-3":"The key rests on the record and the sealed, healthy tooth (RST-15, RST-8), not on the ADA's ranking."}
   },
   { // b-oper-0252
-    id: "b-oper-0252", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0252", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A Class V preparation on tooth 20 has been etched with phosphoric acid for an etch-and-rinse adhesive. Before the adhesive goes on, blood from the gum runs over the etched dentin. The dentist packs a new cord and the bleeding stops. Which next step is most likely to restore the bond strength?",
     choices: ["Wipe the dentin with aluminum chloride, rinse it, and apply the adhesive","Blot the blood until the dentin is moist, and apply the adhesive","Rinse off the blood, etch the dentin again, and apply the adhesive","Blot the blood until the dentin is dry, and apply two coats of adhesive"],
     answer: 2, fixed: false,
@@ -3298,7 +3288,7 @@ const items = [
     refs: ["ISO-7","ISO-6"], cc: "CC30", fk: "FK3", cog: 2, diff: 2, concept: "blood-on-etched-dentin", sec: "oper-isolation"
   },
   { // b-oper-0253
-    id: "b-oper-0253", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0253", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A new patient had a cleaning and polishing at another office this morning. No fluoride was applied, and no earlier records are available. The facial side of tooth 22 has an unbroken white spot of early decay near the gum. It is shiny and has no plaque on it. How should the dentist manage it today?",
     choices: ["Treat it as inactive, since it is shiny and has no plaque on it","Leave it untreated until a later visit shows whether it is active","Treat it as active, and place a composite filling","Treat it as active, start fluoride, and recheck it later"],
     answer: 3, fixed: false,
@@ -3308,7 +3298,7 @@ const items = [
     refs: ["CDX-6","CDX-15","NRT-4"], cc: "CC4", fk: "FK2", cog: 3, diff: 2, concept: "uncertain-activity-after-polish", sec: "oper-detection", unnamed: {"NRT-4":"The key rests on treating an uncertain lesion as active (CDX-6). The item keys no fluoride product, interval or ranking."}
   },
   { // b-oper-0254
-    id: "b-oper-0254", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0254", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A 12-year-old amalgam in tooth 3 has a gap along part of its edge. The dentist cleans and dries the area to decide whether there is decay beside the filling. Which finding there would point most strongly to decay?",
     choices: ["A dark gray line in the enamel next to the filling","Dentin in the gap that gives way under a ball-ended probe","A gap wide enough to let in the tip of a ball-ended probe","A sharp explorer that catches when it is pressed into the gap"],
     answer: 1, fixed: false,
@@ -3318,7 +3308,7 @@ const items = [
     refs: ["CDX-9","CDX-6","CDX-2","EST-12"], cc: "CC4", fk: "FK2", cog: 2, diff: 1, concept: "decay-beside-amalgam-signs", sec: "oper-detection"
   },
   { // b-oper-0255
-    id: "b-oper-0255", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0255", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     pbox: {"patient":"Male, 58 years old","cc":"\"Food packs between my back teeth.\" (1 month)","hx":["Type 2 diabetes; last HbA1c 7.1%","Estimated GFR 28 mL/min/1.73 m², stable for a year","Linagliptin 5 mg daily; lisinopril 10 mg daily","No known allergies"],"findings":["Tooth 30: mesial-occlusal decay into dentin; normal response to cold; can be kept dry","Tooth 19: 20-year-old amalgam, sealed margins, no decay"]},
     stem: "Which plan for teeth 30 and 19 fits FDA's 2020 advice on dental amalgam?",
     choices: ["Place composite in tooth 30, and leave the amalgam in tooth 19","Place composite in tooth 30, and replace the amalgam in tooth 19","Place amalgam in tooth 30, and leave the amalgam in tooth 19","Let a blood mercury test decide for tooth 30, and leave tooth 19's amalgam"],
