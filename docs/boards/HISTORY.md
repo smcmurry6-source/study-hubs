@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Anesthesia, last batch (QB-09-02)
 
-Fourteen new anesthesia and sedation questions, 2,236 in all: when a sedative pill has peaked, a daily cannabis user, a reflex jerk to pain, a missed vessel, blue lips after benzocaine, a racing heart called an allergy, the team for deep sedation, a strong compounded gel, going home after flumazenil, nitrous oxide flows, lipid emulsion, sulfa and sulfite, side-effect reports and an eye that won't close. Anesthesia is at its goal of 80, so QB-09 is done.
+Fourteen new anesthesia and sedation questions, 2,248 in all: when a sedative pill has peaked, a daily cannabis user, a reflex jerk to pain, a missed vessel, blue lips after benzocaine, a racing heart called an allergy, the team for deep sedation, a strong compounded gel, going home after flumazenil, nitrous oxide flows, lipid emulsion, sulfa and sulfite, side-effect reports and an eye that won't close. Anesthesia is at its goal of 80, so QB-09 is done.
 No key was wrong and none was dropped. The check found six to fix and the audit five that could be guessed, and all were rewritten. 4 helpers. Next in the pharm chain is QB-12-01. [Report](bank/reports/QB-09.md#qb-09-02).
+
+### 2026-12-31 · Prosthodontics, second batch (QB-16-02)
+
+Twelve new prosthodontics questions, 2,234 in all: "no pork" and a collagen membrane, a missing front tooth at 15, an implant crown that ended up short, stomatitis that came back, brushing roots under a denture, a first lower denture at five weeks, worn teeth with normal rest space, sore mouth corners and a short bite, bleach on a metal frame, a crown that matches under only one light, a margin the laboratory can't read, and final crowns four weeks after crown lengthening.
+No key was wrong. A thirteenth, on whether the crown or the partial denture comes first, was dropped because its sources didn't state the order. The check and the audit found four that could be guessed or argued, and all were fixed. 3 helpers. Next in this chain is QB-16-03. [Report](bank/reports/QB-16.md#qb-16-02).
 
 ### 2026-12-31 · Anesthesia, first batch (QB-09-01)
 

@@ -3036,7 +3036,223 @@ const items = [
       'The gum would hide the same spot again, and the rest of the scan was already good.'
     ],
     cue: 'Hole at the margin: uncover, dry and rescan it; never let anyone guess the edge',
-    refs: ['LAB-10', 'IMR-9', 'LAB-2'], cc: 'CC56', fk: 'FK3', fk2: ['FK10'], cog: 2, diff: 1, concept: 'scan-void-at-margin', sec: 'pros-lab' }
+    refs: ['LAB-10', 'IMR-9', 'LAB-2'], cc: 'CC56', fk: 'FK3', fk2: ['FK10'], cog: 2, diff: 1, concept: 'scan-void-at-margin', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0232', phase: 'plan',
+    stem: "A patient's health form says, \"No pork, for religious reasons.\" The plan for tooth 14 is an implant with a beta-tricalcium phosphate graft, a resorbable collagen membrane and PTFE sutures. What should the dentist do next?",
+    choices: [
+      'Ask the patient about the collagen membrane, since many come from pigs',
+      'Ask the patient about the tricalcium phosphate, since it comes from animal bone',
+      'Go ahead as planned, since purified collagen no longer counts as pork',
+      'Change to a cow collagen membrane, and go ahead with the rest as planned'
+    ],
+    answer: 0,
+    ex: "Many collagen membranes come from pigs, and a patient may not know it. Say so before consent, and let the patient decide. Some patients with this belief will accept the membrane and some won't. If not, look for one that the patient accepts, such as a synthetic membrane. Changing to cow collagen without a word is the tempting answer, but it still decides for the patient. Some people who avoid pork accept cow products only from animals slaughtered by religious rules.",
+    why: [
+      'Correct. The patient can only consent to a material whose source has been explained.',
+      'Beta-tricalcium phosphate is a synthetic ceramic. The animal product here is the membrane.',
+      'Whether processing changes it is the patient\'s belief to judge. In mainstream Sunni law, for one, it stays forbidden.',
+      'It avoids pork, but cow collagen may be unacceptable too, and the patient still hasn\'t been told.'
+    ],
+    cue: 'Before a graft or membrane: say which animal it comes from, and ask if that is acceptable',
+    refs: ['PDX-20'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 2, concept: 'graft-material-origin', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0233', phase: 'plan',
+    stem: "A 15-year-old was born without tooth 7. Orthodontic treatment has just finished, with enough space left for an implant. The patient's height hasn't changed in a year, and the family wants the tooth replaced before graduation. Which plan is best?",
+    choices: [
+      'Implant now, since a steady height shows that the jaws have stopped growing too',
+      'Implant now, with a longer crown later if the edges stop lining up',
+      'Bonded bridge now; implant at age 18, when the face has stopped growing',
+      'Bonded bridge now; implant when serial cephalometric radiographs show no growth'
+    ],
+    answer: 3,
+    ex: "An implant is fused to bone and stays where it is put, while the teeth beside it keep erupting as the face grows. Placed too early, it ends up short, with its gum line too high. Height can level off while the face is still growing, so neither height nor a birthday settles it. Cephalometric radiographs taken over time do. Until then, a resin-bonded bridge fills the gap and helps to keep the roots apart. The steady height is what makes an implant now so tempting.",
+    why: [
+      'The face keeps growing after puberty, so a steady height doesn\'t prove that the jaws have stopped.',
+      'A longer crown hides a small step but can\'t move the implant or its gum line. The step can be avoided by waiting.',
+      'The bridge is right, but at 18 some faces are still growing. Check the radiographs, not the birthday.',
+      'Correct. The radiographs show when growth has ended, and the bridge fills and holds the space until then.'
+    ],
+    cue: 'Teen missing a lateral: bonded bridge now, implant only when serial cephs show growth has stopped',
+    refs: ['IMP-29', 'FXP-10'], unnamed: { 'FXP-10': 'No survival figure is used, only that this bridge is recommended for a missing upper lateral incisor.' }, cc: 'CC32', fk: 'FK4', cog: 3, diff: 2, concept: 'implant-timing-growth', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0234', phase: 'tx',
+    stem: "A 29-year-old's implant crown at tooth 10 was placed at age 16 and matched tooth 7. Now its edge is 2 mm shorter than tooth 7's. The implant is firm, the bone and gum are healthy, and the gum line doesn't show in a full smile. The patient wants the edges even. Which plan and advice are right?",
+    choices: [
+      'Make a longer crown; the edges could drift apart again',
+      'Make a longer crown; the edges should stay even from now on',
+      'Bring the implant down with braces; the edges could drift apart again',
+      'Bring the implant down with braces; the edges should stay even from now on'
+    ],
+    answer: 0,
+    ex: "The implant didn't sink. It stayed still while the teeth beside it erupted. It can't be moved with braces, because it is fused to the bone and has no ligament. A longer crown evens the edges, and the high gum line doesn't matter in this smile. Front teeth can keep erupting slowly in adults too, by about 0.08 mm a year in one study, so the patient should hear that the step can return. Saying that it is over is tempting, because much of the change probably happened in the teens.",
+    why: [
+      'Correct. The crown can be changed and the implant can\'t be moved, and slow eruption can go on in adults.',
+      'The plan is right, but teeth beside implants can keep erupting in adults.',
+      'The advice is right, but an implant is fused to bone and doesn\'t respond to braces.',
+      'An implant doesn\'t respond to braces, and slow eruption can go on in adults.'
+    ],
+    cue: 'Implant crown now too short: the neighbors erupted. Remake the crown, and warn that it can happen again',
+    refs: ['IMP-30', 'IMP-29'], cc: 'CC32', fk: 'FK1', cog: 3, diff: 2, concept: 'implant-step-in-adults', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0235', phase: 'tx',
+    stem: "A patient with denture stomatitis used a topical antifungal on the palate for 2 weeks, as directed. The redness faded, then came back within a month. The upper denture is all acrylic and fits well. The patient brushes it daily with mild soap and leaves it out at night. Which change to the next round of treatment is most likely to prevent another relapse?",
+    choices: [
+      'Use the same antifungal for 4 weeks instead of 2',
+      'Use fluconazole tablets instead of the topical drug',
+      'Disinfect the denture during the treatment',
+      'Reline the denture before the treatment'
+    ],
+    answer: 2,
+    ex: "Yeast lives on the acrylic as well as on the palate. The drug treated only the palate, so the denture brought the yeast back. In a trial, 30 days of miconazole with no disinfection of the denture didn't clear the yeast. Disinfecting the denture did, and far less came back. A longer course is tempting because the first one seemed to work until it stopped. Daily brushing is still right, but acrylic is porous, and brushing alone may leave yeast behind.",
+    why: [
+      'Even 30 days of miconazole failed in a trial when the denture wasn\'t disinfected.',
+      'A tablet still doesn\'t clean the denture, and it exposes the whole body to the drug.',
+      'Correct. The denture holds the yeast, so it has to be treated along with the mouth.',
+      'A reline helps a denture that fits badly. This one fits well.'
+    ],
+    cue: 'Denture stomatitis that comes back: treat the denture, not just the palate',
+    refs: ['CDN-30', 'CDN-23', 'CDN-22'], cc: 'CC23', fk: 'FK7', cog: 2, diff: 1, concept: 'denture-disinfection-in-stomatitis', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0236', phase: 'prev',
+    stem: "Two lower canine roots, both with root canals, will support a new overdenture. The patient asks, \"They have no nerve, and the denture covers them. Do I still need to brush them?\" Which reply is best?",
+    choices: [
+      '"Yes, with regular toothpaste. High-fluoride toothpaste is for roots that have gone soft."',
+      '"Yes, with high-fluoride toothpaste from the first day. Covered roots decay easily."',
+      '"Yes, to keep the gum healthy. A root with no nerve can\'t decay."',
+      '"No. Clean the denture well, and it will keep food off the roots."'
+    ],
+    answer: 1,
+    ex: "A root canal takes away the warning pain, not the risk of decay. Under a denture, plaque sits on the root with little saliva to rinse it. In one clinic about 6.5% of these supporting teeth had new decay each year. In another study, patients who put no fluoride on the roots had a lot of decay. So daily brushing with high-fluoride toothpaste (5,000 ppm, by prescription) starts the day the denture is delivered, with regular recalls. Waiting until a root softens is tempting because high-fluoride toothpaste is also used to treat soft roots. Trials of fluoride on these roots are few and mixed, so don't promise that it will prevent decay.",
+    why: [
+      'Brushing is right, but extra fluoride is meant to prevent the softening. Don\'t wait for it.',
+      'Correct. The roots are at high risk from the first day, so the extra fluoride starts then.',
+      'Dentin decays with or without a living pulp. Without one, there is no pain to warn the patient.',
+      'Plaque grows under the denture too, and saliva reaches the roots less.'
+    ],
+    cue: 'Roots under an overdenture: brush daily with high-fluoride toothpaste from day one',
+    refs: ['CDN-33', 'RPD-23', 'NRT-5'], unnamed: { 'NRT-5': 'No figure from the record is used, only that high-fluoride toothpaste is used daily for root decay.' }, cc: 'CC52', fk: 'FK7', cog: 2, diff: 1, concept: 'overdenture-root-caries', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0237', phase: 'tx',
+    stem: "A patient's first complete dentures were delivered 5 weeks ago. The lower one still shifts at meals, and the patient asks whether it will ever settle. There are no sore spots, and the fit, borders and bite all check out well. The patient has already turned down implants. What should the dentist advise?",
+    choices: [
+      'Remake it now; one that shifts at 5 weeks won\'t settle',
+      'Reline it now, then judge it at about 3 months',
+      'Wear it only for meals, then judge it at about 3 months',
+      'Wear it all day, then judge it at about 3 months'
+    ],
+    answer: 3,
+    ex: "A first lower denture is held mostly by the tongue and cheeks, and they need time to learn. In one study the average was about 79 days, and longer for people who had never worn one. Five weeks is early, and nothing about the denture needs fixing. Regular wear is the practice that teaches the muscles. Wearing it only for meals is tempting because it spares the patient, but irregular wear went with slower adaptation. Three months is a time to check, not a deadline, since some people need 6 months or more. Leave it out at night, as with any denture.",
+    why: [
+      'Most people adapt, but it often takes longer than 5 weeks. A remake would start the learning over.',
+      'A reline fixes a base that doesn\'t fit. This one does.',
+      'People who wore the denture irregularly took longer to adapt.',
+      'Correct. Daily wear trains the muscles, and about 3 months is a fair time to judge.'
+    ],
+    cue: 'New lower denture: 2 to 3 months to adapt, often longer for a first one, with regular daily wear',
+    refs: ['CDN-32'], cc: 'CC13', fk: 'FK9', cog: 2, diff: 2, concept: 'first-denture-adaptation', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0238', phase: 'dx',
+    stem: "A 62-year-old who grinds has flat, shiny wear on every tooth, and the upper front teeth are half their original height. The jaw joints are painless. With the jaw at rest, the back teeth are 3 mm apart. The dentist suspects that the vertical dimension has been lost. Which finding argues most against that?",
+    choices: [
+      'Back teeth 3 mm apart at rest',
+      'Jaw joints without pain',
+      'Wear on every tooth, not only the front ones',
+      'Wear that is flat and shiny'
+    ],
+    answer: 0,
+    ex: "If the bite had closed as the teeth wore, the space at rest would have grown well past the usual 2 to 4 mm. At 3 mm, the likely story is that the teeth kept erupting as they wore, so the height was kept. That matters because there is no lost space to restore. Room for crowns has to be made, for instance by crown lengthening or by choosing to raise the bite. The painless joints are tempting, but pain neither proves nor rules out lost height. No measure of height is exact, so judge the rest space along with the face and speech.",
+    why: [
+      'Correct. A normal rest space suggests that eruption kept up with the wear.',
+      'Joints can be painless whether or not the height was lost.',
+      'Wear on every tooth makes lost height more likely, not less.',
+      'Flat, shiny wear points to grinding as the cause. It says nothing about height.'
+    ],
+    cue: 'Worn teeth with a normal 2 to 4 mm rest space: they probably erupted as they wore, and the height was kept',
+    refs: ['OCC-28', 'CDN-9', 'CDN-8', 'CDN-13'], cc: 'CC4', fk: 'FK2', cog: 3, diff: 2, concept: 'wear-with-kept-height', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0239', phase: 'tx',
+    stem: "A 74-year-old has cracked, sore skin at both corners of the mouth. Antifungal cream clears it, and it returns within weeks. Swabs grow Candida. Blood tests for iron, vitamin B12, folate and sugar are normal. The complete dentures are 14 years old and steady, and at rest the teeth are 8 mm apart. Which plan is most likely to stop the relapses?",
+    choices: [
+      'Fluconazole tablets, and keep the same dentures',
+      'Fluconazole tablets, and add a soft liner to both dentures',
+      'Antifungal cream, and make new dentures with a taller bite',
+      'Antifungal cream, and make new dentures with the same bite'
+    ],
+    answer: 2,
+    ex: "Teeth at rest are usually about 2 to 4 mm apart. Here the gap is 8 mm, so the bite has closed too far, most likely because the denture teeth have worn down. The corners of the mouth fold over and stay moist, and yeast returns each time the cream stops. A taller bite removes the fold, and the cream treats the infection already there. Tablets are the tempting answer because the swabs grew yeast, but the first drug worked each time. The link between lost height and sore corners comes from surveys, so follow up after the new dentures.",
+    why: [
+      'The yeast cleared with the cream each time. A stronger drug leaves the fold that lets it back.',
+      'A soft liner refits the base. These dentures are steady, and the bite would still be closed.',
+      'Correct. The 8 mm gap shows a closed bite, and raising it takes away the fold.',
+      'New dentures at the same height would leave the same folds.'
+    ],
+    cue: 'Sore mouth corners that keep coming back and a wide rest space: restore the height as well as treating the yeast',
+    refs: ['CDN-31', 'CDN-9', 'CDN-13', 'WRL-10'], cc: 'CC4', fk: 'FK1', cog: 3, diff: 2, concept: 'angular-cheilitis-lost-height', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0240', phase: 'prev',
+    stem: "A partial denture with a cobalt-chromium frame had a bright, smooth frame at delivery. A year later the metal is stained and rough. The pink acrylic is smooth, and the denture still fits. Which cleaning habit most likely caused this damage?",
+    choices: [
+      'Brushing it with toothpaste',
+      'Rinsing it in very hot water',
+      'Soaking it in diluted vinegar',
+      'Soaking it in diluted bleach'
+    ],
+    answer: 3,
+    ex: "Bleach attacks this alloy. In a laboratory test, repeated 10-minute soaks in 0.5% sodium hypochlorite, which is diluted household bleach, stained and roughened it, while diluted vinegar left it unchanged. Toothpaste and very hot water are bad for a denture too, but they leave different marks. Toothpaste scratches the acrylic, and hot water can warp it. Vinegar is the tempting answer because it is an acid. Suggest a nonabrasive denture cleanser that says it is safe for metal, with daily brushing outside the mouth.",
+    why: [
+      'Toothpaste is abrasive and would scratch the soft acrylic first. Here the acrylic is smooth.',
+      'Very hot water can warp the acrylic, and then the denture wouldn\'t fit.',
+      'Diluted vinegar left this alloy unchanged in the laboratory.',
+      'Correct. Bleach stains and roughens a cobalt-chromium frame.'
+    ],
+    cue: 'Metal frame stained and rough: suspect bleach soaks',
+    refs: ['RPD-26', 'RPD-24', 'CDN-20'], unnamed: { 'RPD-24': 'The ADA page is the only source for the toothpaste and hot-water advice, and nothing conflicts with it.', 'CDN-20': 'The ACP and the ADA both say to avoid bleach, so the answer is the same whoever is named.' }, cc: 'CC52', fk: 'FK3', cog: 2, diff: 2, concept: 'cleanser-damage-to-frame', sec: 'pros-rpd' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0241', phase: 'tx',
+    stem: "A new porcelain-fused-to-metal crown on tooth 9 matches tooth 8 under the operatory lamp, both at try-in and a month later. By a window it looks clearly too yellow. The dentist is sending it back to be remade. What should the laboratory be told about the mismatch?",
+    choices: [
+      'The crown\'s chroma is too high for this tooth',
+      'The crown\'s value is too low for this tooth',
+      'The crown and tooth have different spectral curves',
+      'The shade was taken while the tooth was dried out'
+    ],
+    answer: 2,
+    ex: "This is metamerism. Two surfaces that reflect light differently can match under one lamp and not under another source. The crown matched under the same lamp twice, so the light is what changed. Choose the shade again in daylight and in indoor light, and send the laboratory photographs of the tab beside tooth 8 in each. High chroma is the tempting answer, because the crown looks too yellow. But lowering the chroma to suit the window would spoil the match under the lamp, so chroma alone isn't the fault.",
+    why: [
+      'Less chroma might suit the window, but the match under the lamp would then be lost.',
+      'Low value makes a crown look too dark, and it would show under the lamp too.',
+      'Correct. The match depends on the light source, which is what metamerism means.',
+      'A dried tooth looks whiter, so the crown would come out too light. It also couldn\'t explain a match that changes with the light.'
+    ],
+    cue: 'Matches in one light, not in another: metamerism. Check the shade in daylight and indoor light',
+    refs: ['LAB-6', 'LAB-7', 'LAB-5', 'LAB-11'], cc: 'CC56', fk: 'FK3', cog: 3, diff: 2, concept: 'metamerism-remake', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0242', phase: 'tx',
+    stem: "The laboratory calls about a silicone impression for a crown on tooth 30. On the die, 3 mm of the lingual margin can't be made out. That part of the margin is 1 mm under the gum, and the impression is thin and torn there. What should the dentist tell the laboratory?",
+    choices: [
+      'Trim the die along the line that best joins the margin on either side',
+      'Trim the die to a line that the dentist will mark from photographs of the tooth',
+      'Hold the case; the dentist will take a new impression with a stiffer silicone',
+      'Hold the case; the dentist will take a new impression with two retraction cords'
+    ],
+    answer: 3,
+    ex: "No one can trim a die to a margin that isn't there, so the crown would be made to fit a guess. A new impression has to record that edge. It tore because the silicone was thin in a narrow gap between the tooth and the gum. Opening the gap with cord gives the material enough thickness to come out whole. When margins were under the gum, using two cords went with fewer repeat impressions. Marking the die from photographs is tempting because it saves a visit, but a photograph can't give a line accurate enough for a crown.",
+    why: [
+      'That is a guess, and the crown would fit the guess.',
+      'A photograph shows about where the edge is, not its exact shape or depth.',
+      'Silicone this thin can tear whatever its stiffness. The gap has to be opened first.',
+      'Correct. Two cords open the gap, so the material reaches the edge and is thick enough not to tear.'
+    ],
+    cue: 'Margin can\'t be read on the die: widen the gap beside the tooth with cord and take a new impression',
+    refs: ['IMR-9', 'LAB-10', 'LAB-2'], cc: 'CC56', fk: 'FK3', cog: 2, diff: 2, concept: 'unreadable-die-margin', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0244', phase: 'plan',
+    stem: "Teeth 7 to 10 had crown lengthening with bone removal 4 weeks ago. The gum looks pink and healed, and the temporary crowns look good. The patient has a high smile line and wants the final crowns this week. What should the dentist advise?",
+    choices: [
+      'Wait; the gum will probably creep down over the crown edges',
+      'Wait; the gum will probably shrink up and bare the crown edges',
+      'Go ahead, with the crown edges level with the healed gum',
+      'Go ahead, with the crown edges 1 mm deeper in case the gum shrinks'
+    ],
+    answer: 0,
+    ex: "The surface heals in a few weeks, but the gum usually keeps growing back toward the biting edges. A review found that it needs at least 3 months to settle, and it advises waiting up to 6 months where looks matter. Crowns made now could end up looking short, with edges deeper than planned. How much it grows depends partly on how close to the bone it was stitched, so the temporaries stay, and can be adjusted, until the gum settles. Going a little deeper to be safe is tempting, but it plans for the wrong direction and could put the edges too close to the bone.",
+    why: [
+      'Correct. The gum usually regrows toward the biting edges for at least 3 months.',
+      'Waiting is right, but the usual change is regrowth, not shrinkage.',
+      'The gum looks healed, but its level hasn\'t settled yet.',
+      'This plans for shrinkage. With regrowth, the edges would end up deeper still.'
+    ],
+    cue: 'After crown lengthening in front: keep temporaries 3 to 6 months while the gum grows back',
+    refs: ['TPR-18', 'TPR-16', 'TPR-14'], cc: 'CC12', fk: 'FK6', cog: 3, diff: 2, concept: 'margins-after-crown-lengthening', sec: 'pros-fixed-clinical' }
 ];
 
 const cases = [

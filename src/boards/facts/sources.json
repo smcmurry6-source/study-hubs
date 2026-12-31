@@ -14741,6 +14741,230 @@
     "kind": "xml",
     "date": "2026"
   },
+  "graft-religion-trials-2020": {
+    "title": "\"Religious Belief\": An Undervalued Ethical Inclusion Criterion for Clinical Trials on Bone Grafting Procedures",
+    "org": "Journal of Religion and Health",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31154591/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31154591&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fish-gelatin-membrane-2024": {
+    "title": "Evaluation of a hydroxyapatite-crosslinked fish gelatin membranes",
+    "org": "Journal of Dental Sciences",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38618111/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38618111&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "collagen-islamic-review-2026": {
+    "title": "Animal-derived collagen and Islamic religious prescriptions: a systematic review",
+    "org": "Clinical Rheumatology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42348129/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42348129&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "implants-adolescents-2001": {
+    "title": "Orthodontic aspects of the use of oral implants in adolescents: a 10-year follow-up study",
+    "org": "European Journal of Orthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11890067/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11890067&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "growth-cessation-implants-2007": {
+    "title": "Determining the cessation of vertical growth of the craniofacial structures to facilitate placement of single-tooth implants",
+    "org": "American Journal of Orthodontics and Dentofacial Orthopedics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17448387/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17448387&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "eruption-beside-implants-2020": {
+    "title": "Continuous tooth eruption adjacent to single-implant restorations in the anterior maxilla: aetiology, mechanism and outcomes",
+    "org": "International Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32149398/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32149398&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "implant-step-adults-2004": {
+    "title": "Long-term vertical changes of the anterior maxillary teeth adjacent to single implants in young and mature adults",
+    "org": "Journal of Clinical Periodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15491321/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15491321&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "implant-infraocclusion-adults-2020": {
+    "title": "Occlusal Migration of Teeth Adjacent to Implant Prostheses in Adults: A Long-Term Study",
+    "org": "International Journal of Oral and Maxillofacial Implants",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32142571/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32142571&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "ds-microwave-trial-2008": {
+    "title": "Effectiveness of microwave disinfection of complete dentures on the treatment of Candida-related denture stomatitis",
+    "org": "Journal of Oral Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18466276/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18466276&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "ds-microwave-review-2021": {
+    "title": "Effectiveness of denture microwave disinfection for treatment of denture stomatitis: A systematic review and meta-analysis",
+    "org": "International Journal of Dental Hygiene",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33022878/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33022878&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "denture-lesions-geriatric-2014": {
+    "title": "Risk factors for denture-related oral mucosal lesions in a geriatric population",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24355508/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24355508&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "denture-lesions-maxillary-2019": {
+    "title": "Analysis of risk factors for maxillary denture-related oral mucosal lesions: A cross-sectional study",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31011141/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31011141&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "denture-adaptation-time-2023": {
+    "title": "Nonadaptation to New Mandibular Complete Dentures: A Survival Analysis and Interpretation of the Time to Adaptation",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37699180/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37699180&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "denture-adaptation-2015": {
+    "title": "Changes in patient satisfaction and masticatory efficiency during adaptation to new dentures",
+    "org": "Compendium of Continuing Education in Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25822743/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25822743&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "mh-dentures": {
+    "title": "MouthHealthy: Dentures",
+    "org": "American Dental Association (MouthHealthy)",
+    "citation": "American Dental Association. MouthHealthy: Dentures. mouthhealthy.org.",
+    "url": "https://www.mouthhealthy.org/all-topics-a-z/dentures",
+    "kind": "html",
+    "date": "accessed 2026-12-31"
+  },
+  "overdenture-caries-1990": {
+    "title": "Caries: a problem in an overdenture population",
+    "org": "Community Dentistry and Oral Epidemiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2404655/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2404655&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "overdenture-tissue-1978": {
+    "title": "Tissue response to overdenture therapy",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/364011/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=364011&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1978"
+  },
+  "overdenture-gel-trial-1990": {
+    "title": "Caries control in overdenture patients: 18-month evaluation on fluoride and chlorhexidine therapies",
+    "org": "Caries Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2261610/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2261610&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "reflect-trial-2026": {
+    "title": "REFLECT: A Randomised controlled trial to Evaluate the effectiveness and cost benefit of prescribing high dose FLuoride toothpaste in preventing and treating dEntal Caries in high-risk older adulTs",
+    "org": "JDR Clinical and Translational Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43191681/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43191681&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cocr-bleach-vinegar-2024": {
+    "title": "Effects of disinfection with a vinegar-hydrogen peroxide mixture on the surface composition and topography of a cobalt chromium alloy",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36543703/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36543703&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "rpd-abutment-crowns-1994": {
+    "title": "The construction of crowns for removable partial denture abutment teeth",
+    "org": "Quintessence International",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7991768/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7991768&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "ovd-increase-review-2012": {
+    "title": "Clinical considerations for increasing occlusal vertical dimension: a review",
+    "org": "Australian Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22369551/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22369551&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "eruption-attrition-1995": {
+    "title": "The relation between tooth eruption and alveolar crest height in a human skeletal sample",
+    "org": "Archives of Oral Biology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7605245/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7605245&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1995"
+  },
+  "eruption-spitalfields-1990": {
+    "title": "Continuing tooth eruption and alveolar crest height in an eighteenth-century population from Spitalfields, east London",
+    "org": "Archives of Oral Biology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2188638/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2188638&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "crown-lengthening-review-2010": {
+    "title": "Contemporary crown-lengthening therapy: a review",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20516094/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20516094&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "metamerism-zirconia-2024": {
+    "title": "Illuminant metamerism between natural teeth and zirconia restorations evaluated with a chromatic adaptation transform",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37696745/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37696745&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "crown-lengthening-margin-2020": {
+    "title": "Stability of the gingival margin after an aesthetic crown lengthening procedure in the anterior region by means of a replaced flap and buccal osseous surgery: a prospective study",
+    "org": "Clinical Oral Investigations",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32124069/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32124069&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "rpd-retrofit-crown-2023": {
+    "title": "Retrofitting of an implant-supported surveyed crown under an existing removable partial denture by using an acrylic resin template",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34187700/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34187700&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
   "asa-sedation-continuum-2024": {
     "title": "Statement on Continuum of Depth of Sedation: Definition of General Anesthesia and Levels of Sedation/Analgesia",
     "org": "American Society of Anesthesiologists",
