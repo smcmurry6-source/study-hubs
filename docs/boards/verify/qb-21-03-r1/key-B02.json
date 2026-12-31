@@ -1,0 +1,16 @@
+{
+ "R01": {
+  "item": "b-physio-0169",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-physio-0168",
+  "seeded": false,
+  "keyLetter": "C",
+  "inCase": false,
+  "changed": true
+ }
+}

@@ -1,0 +1,354 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 18,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C and D each state a mechanism that reads as self-defeating (dialysis removing PTH; failing kidneys making extra vitamin D), so B stands out somewhat.",
+          "suggestion": "Consider one more believable distractor, such as high blood calcium from the failing kidneys being deposited into the bone."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's first sentence (failing kidneys make less active vitamin D) is true, but no cited claim states it directly.",
+          "suggestion": "Cite a fact that states reduced calcitriol in kidney failure, if the bank has one."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0153",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says to call for emergency help only 'if she does not respond promptly'. She is already hard to rouse, breathing 6 shallow breaths a minute after oral sedation. Waiting before getting help is unsafe teaching, and no cited fact supports the delay.",
+          "suggestion": "Say: 'Stop treatment, call for emergency help, stimulate her, open the airway and support breathing, and watch the chest and exhaled carbon dioxide.'"
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A ('true saturation is near 70%') is implausibly specific and easy to discard.",
+          "suggestion": "Use 'The cannula raises the reading, so the number can be ignored either way', or a similar believable error."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The printed '(low)' potassium and D's mention of the heart let a student choose D without linking the erosion to vomiting.",
+          "suggestion": "Consider giving reference ranges instead of the '(low)' and '(high)' labels."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0164",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense answers this: orange juice is widely known as acidic and yogurt as healthy and full of calcium, so B is picked without knowing that saturation, not pH alone, governs erosion. C ('brush hard') is also plainly wrong.",
+          "suggestion": "Test the reason, not the product: offer two 'cut back the juice' choices with different reasons (for example, 'its sugar feeds the bacteria that cause erosion' versus 'it has less calcium and phosphate than the yogurt') and replace C. Or use two less familiar products at the same pH with their mineral content not named in the choices."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0157",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D can be chosen from the history alone: 'COPD for 12 years; breathing feels the same as usual' points to 'long-standing' and rules out A (sudden, today) and B (new) without reading the blood gas.",
+          "suggestion": "Drop 'breathing feels the same as usual' or make the choices differ only in how they read the numbers."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The explanation says 'The normal pH is the trap', but no choice offers that trap. A (call EMS for a patient who feels as usual) is implausible.",
+          "suggestion": "Replace A with: 'Normal acid-base status, since the pH is normal, so sedate as usual.' Add a matching why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B is incoherent: the first adult has the lower saturation, so a 2% edge for that adult does not follow from the gap in saturation.",
+          "suggestion": "Use 'The second, but only about 2% more'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0155",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense answers this: several people sick beside a fuel-burning heater means get everyone out and call 911, and A is the only choice that does both at once. The oximeter lesson in the explanation is never needed.",
+          "suggestion": "Have more than one choice evacuate, so the oximeter knowledge decides. For example: 'Get everyone outside, then call 911 only for anyone whose oximeter reads low.' Use that in place of B or D."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0159",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only choice that treats this as urgent and keeps him off the plane. A, B and C all delay or clear him, so D is picked by caution alone.",
+          "suggestion": "Make at least one distractor also cautious but wrong, such as 'Give 100% oxygen and let him fly if the pain eases' or 'Tell him not to fly and have him dive again to push the bubbles back into solution'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Everyday knowledge that oxygen is 'thin' in the mountains gives A. B (90% normal at any height) and C (the same lung fault in both) are implausible, leaving only the reversed option D.",
+          "suggestion": "Test the mechanism: have two choices accept the mountain reading but differ on the reason (lower pressure versus a smaller percentage of oxygen), and drop C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0162",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D ('About the same share of nitrous is left as the needle shows of its usual reading') is hard to parse.",
+          "suggestion": "Use: 'The nitrous left is in proportion to the needle, as with oxygen' or 'A needle at half its usual reading means half the nitrous is left.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only choice that mentions a liquid, which hints at the concept.",
+          "suggestion": "Mention the liquid in one distractor, such as 'The liquid has chilled and stopped turning to gas for good'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0166",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0169",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says radiation 'destroyed much of both parotid and submandibular glands', so common sense says destroyed glands cannot make more saliva. The key then follows with no physiology.",
+          "suggestion": "State the exposure instead of the damage, for example 'Patient B finished 70 Gy of radiation to both parotid and submandibular areas two years ago', so the student must know it destroys secretory cells."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0163",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0152",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "With the same low point, common sense says the mouth that stays acidic longer is worse off, so B is picked without knowing the curve. The only competing idea, D, is weak, and C is implausible.",
+          "suggestion": "Set up a trade-off: A dips to 4.5 but is back above 5.5 at 20 minutes; B dips only to 5.1 but stays below 5.5 until 60 minutes. Then the student must know that time and area below the critical pH matter more than the lowest point."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0161",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "A's why line, 'It was not shown to hold up in these tests', implies that zinc polycarboxylate was tested and failed. The cited facts name only zinc phosphate, glass ionomer and resin cements.",
+          "suggestion": "Say: 'The cited pressure tests did not include it, so there is no evidence it would hold better. Resin cement was tested and held.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0167",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem says the end of the small intestine was removed, and C is the choice that says the absorbing 'part' is gone. 'Stomach is healthy' also rules out B outright, so this can be answered by echo and elimination.",
+          "suggestion": "Remove 'Stomach is healthy' and name sites or mechanisms in all choices without 'is gone', for example intrinsic factor production, uptake of the B12 complex in the ileum, release of B12 from food by acid, and absorption with fat in the jejunum."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Let him breathe' in D is terse and could read oddly.",
+          "suggestion": "Use 'and do not coach him to slow down', adjusting the other choices to keep them parallel."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

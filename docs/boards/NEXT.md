@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,248 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,264 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -135,7 +135,8 @@ Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-
 Sam's ten-question spot check. The build now measures the combined gzip size of the content files (2.2 MB limit since QB-02).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
-The third case uses 0137 in place of retired 0111. Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
+The third case uses 0137 in place of retired 0111.
+[QB-21-03](bank/reports/QB-21.md#qb-21-03) added 16 standalones on 2026-12-31 (54 of 56; next free ID `b-physio-0170`). Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
 - Recheck 12 shared records online. Both sessions found all 74 citations unread across 19 endpoints.
   Run `node tools/boards/check-quotes.mjs --fact PK-3,PK-4,PK-6,EMB-10,PDL-5,PDL-6,PDL-7,PDL-8,PDL-9,CAR-1,CAR-5,CAR-6`.
   PK-6 and EMB-10 are high risk. Only 0132 cites a high-risk record (EMB-10). See

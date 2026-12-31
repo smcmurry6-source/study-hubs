@@ -1,0 +1,264 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "physio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 16,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-physio-0159",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B and D both open with 100% oxygen, and D lets him fly, so a test-wise student reaches B quickly.",
+          "suggestion": "Optional: make one other option also forbid flying, e.g. 'Tell him not to fly and recheck him tomorrow'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0162",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "D ('The nitrous left matches the needle's drop, as with oxygen') is defensible. Once the liquid is gone, only gas remains and its pressure is proportional to the amount left, as with oxygen. That is the state B describes, so D is true of the falling phase. Its why line ('It does not work for a liquid with gas above it') does not apply, because no liquid is left. The wording is also hard to parse.",
+          "suggestion": "Replace D with a clearly false reading, e.g. 'The regulator is failing, so the cylinder may still be nearly full', with a matching why line."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A's 'for good' is an implausible absolute that makes it easy to discard.",
+          "suggestion": "Use 'Heavy use has chilled the liquid, so the reading will soon recover'; the why line already rules this out (steady temperature, steady fall)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0154",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0155",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0157",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Recent blood panel' does not say whether a physician has already seen and is managing the low potassium, which affects what 'next' means.",
+          "suggestion": "Add 'she has not discussed the results with anyone' to the history."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0168",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives only low active vitamin D as the driver of secondary hyperparathyroidism and omits phosphate retention, a main driver.",
+          "suggestion": "Add 'and they retain phosphate' to the first sentence, if a fact record supports it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0164",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not say the orange juice is not calcium-fortified. Fortified juice is far less erosive, which would undercut the key's reason.",
+          "suggestion": "Write 'drinks regular (not calcium-fortified) orange juice'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed facts support yogurt being rich in calcium and phosphate, but none states that orange juice holds less.",
+          "suggestion": "Add a source line for orange juice."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0169",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Cognitive level 3 is generous: B, C and D each rest on an implausible premise.",
+          "suggestion": "Tag as level 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0161",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0153",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The chief complaint is the daughter's question during the visit, not the patient's words.",
+          "suggestion": "Use the patient's own pretreatment words, e.g. 'I'm nervous about these crowns', and drop the daughter."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0165",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "The data do not clearly make B's loss larger. B stays below 5.5 about three times as long, but A goes 2.5 times as far below it (1.0 vs 0.4 pH units), and dissolution speeds up as pH falls. Rough triangular areas are similar, and the onset times are not given. The explanation says time and depth count together and then decides on time alone. The why line's 'area ... larger for B' cannot be read reliably from the stem, so A stays arguable.",
+          "suggestion": "Widen the contrast, e.g. A dips to 4.9 and is back above 5.5 at 12 minutes, while B dips to 5.2 and stays below 5.5 until 60 minutes. Alternatively, state that the area below 5.5 is about three times larger on B's curve. Update the explanation and why lines to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0160",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "'The other lives at sea level and is being seen there.' 'There' can be read as the clinic near 10,000 feet just mentioned, which would put both patients at altitude and change the item.",
+          "suggestion": "'The other lives at sea level and is being seen at a sea-level clinic.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0167",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The history says the end of the small intestine was removed, and only C says a site has been lost, so the match is easy.",
+          "suggestion": "Optional: reword D or B so that it also refers to something lost with the operation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0156",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
