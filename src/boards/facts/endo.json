@@ -4210,6 +4210,429 @@
    ],
    "status": "verified",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-166",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Shaping canals with modern engine-driven nickel-titanium files, rather than stainless steel hand files, was linked to more healing on radiographs in teeth with apical periodontitis (three pooled studies, 332 patients, at least 1 year). The certainty is low. No nickel-titanium system has been shown to heal more teeth than another.",
+   "conditions": "A 2022 systematic review for the ESE, read as an abstract, and the ESE S3 summary. The healing result is for radiographs only; other outcomes did not differ. Do not key a success rate, or that hand files fail.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "canal-instrumentation-healing-2023",
+     "loc": "Abstract, Results",
+     "quote": "contemporary instrumentation was associated with a more favourable outcome (p = .005) compared with root canal preparation with stainless steel instruments"
+    },
+    {
+     "src": "canal-instrumentation-healing-2023",
+     "loc": "Abstract, Discussion",
+     "quote": "Compelling evidence indicating significantly different outcome rates using different endodontic instruments when treating teeth with apical periodontitis is lacking"
+    },
+    {
+     "src": "endo-ese-s3-bdj-2025",
+     "loc": "Table 4 and text",
+     "quote": "there was no evidence suggestive of an advantage of one particular file system over another"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-104"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-167",
+   "topic": "endo-irrigation-obturation",
+   "claim": "Adding laser treatment, ultrasonic activation, photodynamic disinfection or ozone to needle irrigation has not been shown to heal more teeth with apical periodontitis. Two trials of ultrasonic activation could be pooled, and healing at 12 months was no different.",
+   "conditions": "A 2022 systematic review for the ESE, read as an abstract; certainty is low or very low, so this is no proof of benefit rather than proof of no benefit. A later review reports less soreness in the first two days with some lasers than with ultrasonics; do not key pain.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "endo-adjunct-therapy-2023",
+     "loc": "Abstract, Results",
+     "quote": "meta-analysis was only possible for UAI (two studies), showing no statistically significant difference in healing after 12 months"
+    },
+    {
+     "src": "endo-adjunct-therapy-2023",
+     "loc": "Abstract, Conclusions",
+     "quote": "There is insufficient evidence to recommend any adjunctive therapy for the treatment of apical periodontitis"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-105",
+    "EN-114"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-168",
+   "topic": "endo-planning",
+   "claim": "In dentinogenesis imperfecta, restore the teeth early so that the pulps don't become diseased. A root canal started after the canals have closed has a guarded prognosis, because the canals are hard to find and the dentin is abnormal. Guided access from a cone-beam scan has worked in single patients.",
+   "conditions": "Two case reports (1998, read as an abstract, and 2024) with RXD-32's review. Pulp disease is said to be uncommon in this condition, so do not key that most teeth will need treatment. Neither report tests treating healthy pulps in advance.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "di-endodontic-implications-1998",
+     "loc": "Abstract",
+     "quote": "the need for appropriate and timely restorative treatment to prevent pulpal pathosis"
+    },
+    {
+     "src": "di-endodontic-implications-1998",
+     "loc": "Abstract",
+     "quote": "has a guarded prognosis if initiated after pulp canal obliteration has occurred"
+    },
+    {
+     "src": "di-guided-endo-2024",
+     "loc": "Abstract",
+     "quote": "The root canal orifices were successfully negotiated and endodontic treatments were successfully accomplished"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "RXD-32",
+    "DVC-22"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-169",
+   "topic": "endo-diagnosis",
+   "claim": "An infection from a dead pulp can drain along the periodontal ligament and open into the gum crevice, which looks like a periodontal pocket. After the canals are cleaned and sealed, that tract usually closes without periodontal treatment. Judge the result after two or three months, and treat the periodontium then only if a pocket remains.",
+   "conditions": "Two narrative reviews (2008, 2014). A 2022 systematic review of three weak studies favors the root canal first but could not settle the best timing, so key this only for one isolated pocket at a dead pulp with no periodontitis elsewhere. A crack or vertical root fracture gives the same narrow pocket (EN-46) and has to be looked for.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "perio-endo-continuum-2008",
+     "loc": "Primary endodontic lesion",
+     "quote": "it would be a sinus tract originating from the pulp that opens into the periodontal ligament"
+    },
+    {
+     "src": "perio-endo-continuum-2008",
+     "loc": "Primary endodontic lesion",
+     "quote": "The sinus tract extending into the gingival sulcus or furcation area disappears at an early stage, if the necrotic pulp has been removed and the root canals are well sealed"
+    },
+    {
+     "src": "endo-perio-approach-2014",
+     "loc": "Discussion",
+     "quote": "The treatment results should be evaluated after two or three months and only then, should the periodontal treatment be considered"
+    },
+    {
+     "src": "endo-perio-timing-2023",
+     "loc": "Abstract, Conclusions",
+     "quote": "it is not possible to assure the best treatment sequence for endodontic-periodontal lesions"
+    }
+   ],
+   "units": [
+    "endo",
+    "perio"
+   ],
+   "see": [
+    "PA-3",
+    "EN-46"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-170",
+   "topic": "endo-errors",
+   "claim": "Sodium hypochlorite, chlorhexidine, chloroform and other clear liquids have been injected by mistake for local anesthetic, with dead soft tissue and bone, lost teeth and lasting numbness. Label every solution, dispense each one in its own way, and don't put any of them in an anesthetic syringe.",
+   "conditions": "A 2018 review with a case and a 2006 case report, both read as abstracts. In the 2018 case, chloroform had been loaded into the anesthetic syringe. No trial compares preventive steps. The Joint Commission's labeling goal could not be opened (403).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "accidental-injection-review-2018",
+     "loc": "Abstract",
+     "quote": "The dentist accidentally injected chloroform instead of local anesthesia because chloroform was loaded into the anesthetic syringe"
+    },
+    {
+     "src": "accidental-injection-review-2018",
+     "loc": "Abstract",
+     "quote": "Such disastrous events can be prevented by appropriate labeling and separate dispensing methods for each solution"
+    },
+    {
+     "src": "naocl-injection-palate-2006",
+     "loc": "Abstract",
+     "quote": "NaOCl should not be dispensed in a way that could allow it to be mistaken for local anaesthetic solutions"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof",
+    "anes"
+   ],
+   "see": [
+    "LA-37"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-171",
+   "topic": "endo-nonodontogenic",
+   "claim": "The masseter can send pain to the lower molars. Pressing on the sore spot in the muscle brings on the patient's toothache, while the tooth itself tests normal. If numbing the tooth's nerves doesn't change the ache, the source is somewhere else.",
+   "conditions": "A study of 230 patients with TMD (2000, abstract) and two case reports. In the 2024 case the trigger point was in the masseter of the opposite side, so check both. Diagnosis follows the DC/TMD: the pressure must reproduce the patient's own pain, and other causes are excluded (TMD-4, TMD-6).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tmd-referred-pain-2000",
+     "loc": "Abstract, Results",
+     "quote": "palpation over the trapezius muscle, lateral pterygoid area and masseter muscle were the most common sources of referred pain to the craniofacial region"
+    },
+    {
+     "src": "masseter-molar-pain-2013",
+     "loc": "Abstract",
+     "quote": "Referred pain radiating to the right mandibular molars was observed when pressure was applied to the central portion of the right masseter muscle"
+    },
+    {
+     "src": "masseter-tooth-pain-2024",
+     "loc": "Case report",
+     "quote": "the pain persisted at its original intensity, suggesting a non-odontogenic pain source"
+    }
+   ],
+   "units": [
+    "endo",
+    "ortho"
+   ],
+   "see": [
+    "TMD-4",
+    "TMD-6"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-172",
+   "topic": "endo-planning",
+   "claim": "When a patient stops partway through a root canal, chart each missed visit and each contact, and tell the patient what can happen if the treatment isn't finished. The ADA's booklet on records lists missed appointments and correspondence among the things to keep.",
+   "conditions": "The ADA booklet (2010) says to document missed appointments and noncompliance; the duty to explain the consequences of declining care is ICR-10. That a letter is good proof is our practical reading, not a rule in either source. State law varies.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "What to include in the record",
+     "quote": "patient noncompliance and missed appointment notes"
+    },
+    {
+     "src": "ada-dental-records-2010",
+     "loc": "Documentation",
+     "quote": "refusal to accept the recommended treatment plan and cancelled appointments"
+    }
+   ],
+   "units": [
+    "endo",
+    "prof"
+   ],
+   "see": [
+    "ICR-10",
+    "EN-114"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-173",
+   "topic": "endo-trauma-iadt",
+   "claim": "In a lateral luxation, the tooth is pushed sideways, usually with a break in the socket wall. The root tip is locked in the bone, so the tooth often doesn't move and sounds high and metallic when tapped. Numb it, free it, move it back and splint it with a flexible splint for 4 weeks. Check the pulp at about 2 weeks: with a complete root it will probably die, and root canal treatment starts then.",
+   "conditions": "IADT 2020, permanent teeth. Add 4 weeks of splinting when the socket wall or marginal bone is broken down. The metallic sound is shared with intrusion and with ankylosis, which takes weeks or longer to develop.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "immobile as the apex of the root is"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "Reposition the tooth digitally by disengaging it"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "Stabilize the tooth for 4 weeks using a passive"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 12",
+     "quote": "The pulp will likely become necrotic"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds",
+    "oms"
+   ],
+   "see": [
+    "EN-82",
+    "EN-117"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-174",
+   "topic": "endo-trauma-iadt",
+   "claim": "Let an intruded permanent tooth with an incomplete root come down by itself, however far it was pushed in. If it doesn't start to, move it orthodontically. A tooth with a complete root is left only when it went in less than 3 mm; a deeper one is repositioned, and its root canal starts at about 2 weeks because the pulp almost always dies.",
+   "conditions": "IADT 2020, read as the accepted manuscript, which gives 8 weeks as the point to start orthodontic movement; copies of the guideline may differ on that number, so do not key it. The manuscript gives no splint time for a complete root that went in more than 3 mm, so do not state one. EN-117 names intruded teeth for early root canal treatment without separating open tips; this record governs those. In immature teeth, start root canal treatment only if the pulp dies and becomes infected or inflammatory resorption appears.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 13",
+     "quote": "Allow re-eruption without intervention"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 13",
+     "quote": "teeth independent of the degree of intrusion"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 13",
+     "quote": "pulp almost always becomes necrotic"
+    },
+    {
+     "src": "intrusive-luxation-60-2012",
+     "loc": "Abstract, Conclusions",
+     "quote": "In teeth with immature root development, no active treatment appears to result in fewer healing complications"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds",
+    "ortho"
+   ],
+   "see": [
+    "EN-117",
+    "EN-82"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-175",
+   "topic": "endo-trauma-iadt",
+   "claim": "After a root fracture, put the crown piece back and splint it for 4 weeks, with no root canal at the emergency visit. If the pulp dies later, it usually dies only in the crown piece, so treat only that piece's canal, down to the fracture line. A dark area at the fracture line is a sign of this.",
+   "conditions": "IADT 2020, permanent teeth. A fracture near the neck of the tooth may need up to 4 months of splinting. No response to a pulp test alone is not a reason to treat. Root canal treatment of both pieces, or removing the root-tip piece, is for when disease is found at the root tip; the guideline table does not cover that.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 7",
+     "quote": "endodontic treatment of the coronal segment only"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 7",
+     "quote": "usually occurs in the coronal fragment only"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 7",
+     "quote": "No endodontic treatment should be started at the"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-82",
+    "EN-118"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-176",
+   "topic": "endo-trauma-iadt",
+   "claim": "When a crown fracture exposes a living pulp, a partial pulpotomy is preferred even if the root is fully formed. In small studies the size of the exposure and the time it was open made no difference. If a full-grown tooth needs a post to hold its crown, a root canal is preferred.",
+   "conditions": "IADT 2020; a 1996 study of 30 incisors read as an abstract; a 2026 study of 47 mature teeth, a fifth of them treated more than 12 hours after the injury. It holds while the pulp is alive and the bleeding can be stopped (EN-117). Do not key a time limit.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 4",
+     "quote": "is also the preferred treatment in teeth with completed root development"
+    },
+    {
+     "src": "iadt-fractures-ms-2020",
+     "loc": "Table 4",
+     "quote": "If a post is required for crown"
+    },
+    {
+     "src": "partial-pulpotomy-crown-fracture-1996",
+     "loc": "Abstract",
+     "quote": "regardless of the size of exposure, the maturity of the root, or the interval between accident and dental treatment"
+    },
+    {
+     "src": "pulpotomy-mature-fractures-2026",
+     "loc": "Abstract, Results",
+     "quote": "time to treatment, pulp exposure size, depth of pulp removal, and type of restoration, were not significantly associated with outcomes"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-117",
+    "EN-55",
+    "EN-85"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-177",
+   "topic": "endo-biology",
+   "claim": "At the second revitalization visit, rinse the canal with 17% EDTA before starting the bleeding. EDTA frees growth factors stored in the dentin and helps stem cells attach and survive. Strong sodium hypochlorite and chlorhexidine harm those cells, so hypochlorite is kept at 1.5% to 3% at the first visit and chlorhexidine isn't advised.",
+   "conditions": "A 2022 consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document could not be opened. The cell findings are from the laboratory. The ESE adds a small saline rinse after the EDTA.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "promote the release of endogenous growth factors from the dentin"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "17% EDTA in the second appointment of REPs"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "with 6% NaOCl significantly reducing the stem cell survival"
+    },
+    {
+     "src": "regen-endo-consensus-2022",
+     "loc": "Irrigation",
+     "quote": "does not have tissue dissolution capability and has been shown to be cytotoxic to stem cells"
+    }
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "see": [
+    "EN-138",
+    "EN-75"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }

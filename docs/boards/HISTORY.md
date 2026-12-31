@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · General pathology, fifth batch (QB-10-05)
 
-Thirteen new general pathology questions, 2,041 in all: a numb chin in a sickle cell crisis, shocks down the back in rheumatoid arthritis, a jaw that tires, a DNA result her brother needs to know, what "CLIA-waived" asks of an office, hemophilia factor that stopped working, and football after mono.
+Thirteen new general pathology questions, 2,052 in all: a numb chin in a sickle cell crisis, shocks down the back in rheumatoid arthritis, a jaw that tires, a DNA result her brother needs to know, what "CLIA-waived" asks of an office, hemophilia factor that stopped working, and football after mono.
 No key was wrong and none was dropped. The audit found four that could be guessed, and all were rewritten. The last read passed nine of ten and found one wrong line in an explanation, now fixed. 5 helpers. Next in this chain is QB-10-06. [Report](bank/reports/QB-10.md#qb-10-05).
+
+### 2026-12-31 · Endodontics, fifth batch (QB-15-05)
+
+Eleven new endodontics questions, 2,039 in all: a numb tooth that still aches, one deep pocket beside a dead pulp, front teeth knocked sideways, driven in and broken, a syringe mix-up with hypochlorite, a patient who stops halfway, and what new files can and can't promise.
+No key was wrong. The audit found five that could be guessed and one that read like a different problem, and all were rewritten. A twelfth, on which change heals more teeth, was dropped because its setup left out a fact the answer needed. 4 helpers. Next in this chain is QB-15-06. [Report](bank/reports/QB-15.md#qb-15-05).
 
 ### 2026-12-31 · General pathology, fourth batch (QB-10-04)
 
