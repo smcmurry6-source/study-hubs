@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pictures for three patients we already had (QB-24-02)
+
+No new questions, 2,369 as before. Three published cases got a picture that one of their questions needs: a crossbite, Class II teeth and a floor of mouth cancer. A question about a molar caught on its neighbor got its bitewing, which helps but isn't needed. Six other questions in those cases were reworded. Two more were tried and put back as they were.
+No published answer was wrong. 14 of the 25 cases we want now need their image, and 48 of 50 standalones. 15 helpers. Next in this chain is case C, once pros is free, otherwise QB-24-03. [Report](bank/reports/QB-24.md#qb-24-02).
+
 ### 2026-12-31 · Image questions that gave themselves away (QB-24-01)
 
 No new questions, 2,369 as before. Ten image questions could be answered from their words alone. Six now need the image: thrush, geographic tongue, a cheek fibroma, a jaw cyst, a lip mucocele and the dark band on a panoramic image. One more is harder to guess but still doesn't need its photo, one went back to its published wording and two stay text questions. Five others in the same cases were fixed after the audit.
