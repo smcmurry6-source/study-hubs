@@ -1,9 +1,10 @@
 /* The way down, alive (docs/boards/game/ART_AND_SOUND.md, "The map"): one trail through the region's own picture, in the dark, and Timmy lights it as he goes.
    Everything on it is a sprite the game already has, and it's all worked out from the clock, so nothing here is saved. The stops are buttons over it (screens.js). In more.js.
 
-     trail(box, n, o)   box: .dp-map. o: { W, sound, boss: a germ's id, tough, small, bent(stop, i), fresh: the first look since something changed }
+     trail(box, n, o)   box: .dp-map. o: { W, sound, boss: a germ's id, tough(i): the one at that stop, small, bent(stop, i), fresh: the first look since something changed }
                         gives walk(k), done when he's there: 0 along the trail, 1 by cable car over the next stop */
 'use strict';
+const nights = require('../rules/night.js'), { scene } = require('../data/scenes.js');
 const NIGHT = '#6d62a6', PI = Math.PI, TOP = 58, ROW = 50, END = 88, FOOT = 14, clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k);
 /* the dark, a stone of the trail and its light, and what's in the air: its colors, how it drifts, how big */
 const LOOK = {
@@ -36,6 +37,8 @@ function trail(box, n, { W, sound, boss, tough, small, bent, fresh, again }) {
   const pic = box.querySelector('img'), hole = (x, y, r, a) => { for (const k of [1, .76, .5]) { d.globalAlpha = a * .46; d.beginPath(); d.arc(x, y, r * k, 0, PI * 2); d.fill(); } };
   const glow = (x, y, r, color, a) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, color); q.addColorStop(1, 'transparent'); g.globalCompositeOperation = 'lighter'; g.globalAlpha = a; g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1; };
 
+  /* who's at a place where there's someone to meet. The ones he's met are written down; the next is whoever the night is about to bring, which is the same however often it's asked; further on, nobody knows yet */
+  const folk = {}; { const met = n.met || [], before = i => stops.slice(0, i).filter(s => s.kind === 'encounter').length; let next = null; if (stops[n.at + 1] && stops[n.at + 1].kind === 'encounter') try { next = nights.go(JSON.parse(JSON.stringify(n)), 0).meeting.scene; } catch (e) { /* just a light, then */ } stops.forEach((s, i) => { if (s.kind === 'encounter') { const id = i <= n.at ? met[before(i)] : i === n.at + 1 ? next : null, q = id && scene(id).sprite; if (q && W.sprite(q)) folk[i] = q; } }); }
   /* ---------- the stones, a step apart ---------- */
   const stones = []; { let [px, py] = at(-1), left = 0; for (let u = -1; u < H - 1; u += .01) { const [x, y] = at(u); left += Math.hypot(x - px, y - py); px = x; py = y; if (left > 7.5) { left = 0; stones.push([x + (chance(stones.length + 20) - .5) * 2.4, y, u]); } } }
   const t0 = performance.now(), start = n.at < 0 ? -.42 : n.at, intro = fresh && n.at < 0 && !calm ? 1500 : 0; let u = start, car = null, arrived = 0, moving = 0, popped = 0;
@@ -67,11 +70,11 @@ function trail(box, n, { W, sound, boss, tough, small, bent, fresh, again }) {
     if (bent(s, i)) return fog(x, y - 12, t, i);
     g.fillStyle = 'rgba(10,4,14,.5)'; g.beginPath(); g.ellipse(x, y, (last(i) ? 42 : 25) * k, last(i) ? 8 : 5, 0, 0, PI * 2); g.fill();
     if (s.kind === 'boss' || s.kind === 'tough' && !been) {
-      const L = looks(s.kind === 'boss' ? boss : tough), [a, m] = idle(L.big), f = a + beat(6) % m, size = W.sprite(L.big), big = s.kind === 'boss' ? 88 : 50, fit = size ? big / Math.max(size.f[0][3], size.f[0][2] * .92) : .5, stir = i === next && !calm ? Math.sin(t * 3) * .03 : 0;
+      const L = looks(s.kind === 'boss' ? boss : tough(i)), [a, m] = idle(L.big), f = a + beat(6) % m, size = W.sprite(L.big), big = s.kind === 'boss' ? 88 : 50, fit = size ? big / Math.max(size.f[0][3], size.f[0][2] * .92) : .5, stir = i === next && !calm ? Math.sin(t * 3) * .03 : 0;
       if (s.kind === 'boss') glow(x, y - 34, 62, '#ff3b4e', .2 + (calm ? 0 : .1 * Math.sin(t * 2.2)) + (i === next ? .12 : 0)); put(L.big, f, x, y, fit * k, { map: L.map, how, flip: !out, sy: 1 + stir });
     } else if (s.kind === 'camp') { put('camp', beat(7) % 4, x + 2, y, .56 * k, { how }); glow(x - 3, y - 7, 24, '#ff9a3c', how ? .25 : .5); }
     else if (s.kind === 'peddler') { put('snail', been ? 0 : beat(3) % 4, x, y, .58 * k, { how, flip: !out }); if (!how) glow(x + 5, y - 14, 20, '#ffd27a', .3); }
-    else if (s.kind === 'encounter') { put('picker', been ? 0 : beat(3) % 4, x, y, .66 * k, { how: been ? '' : 'who' }); glow(x + 12, y - 12, 18, '#ffd27a', .7); dot(x + 11, y - 14, 3, 4, '#fff0b0'); }
+    else if (s.kind === 'encounter') { const who = folk[i], f = who && W.sprite(who).f, fit = who ? Math.min(.66, 44 / Math.max(f[0][3], f[0][2])) : 0; if (who) { put(who, been ? 0 : beat(3) % Math.min(4, f.length), x, y, fit * k); glow(x + 12, y - 12, 18, '#ffd27a', .5); } else { dot(x, y - 25, 1, 26, '#2a1a22'); dot(x - 7, y - 25, 8, 1, '#2a1a22'); dot(x - 10, y - 23, 7, 9, '#2a1a22'); dot(x - 9, y - 21, 5, 6, '#fff0b0'); glow(x - 6, y - 18, 22, '#ffd27a', .7); } }
     else if (!been) (s.who || [small]).forEach((id, j, l) => { const L = looks(id), w = l.length > 1 ? 20 : 0, jump = i === next && !calm ? Math.abs(Math.sin(t * 5 + j * 1.3)) * 3 : 0; put(L.baby, (beat(5) + j) % 4, x + (j - (l.length - 1) / 2) * w, y - jump + (j % 2) * 3, (l.length > 1 ? .8 : 1.05) * k, { map: L.map, how, flip: !out }); });
     if (been && ['germ', 'tough'].includes(s.kind)) for (let j = 0; j < 7; j++) { const fx = x + (chance(i * 9 + j) - .5) * 44, fy = y + (chance(i * 5 + j + 3) - .5) * 9, up = i === n0 ? clamp(1.6 - flare * 2 - j * .06, 0, 1) : 1, h = Math.round(7 * up); dot(fx, fy - h, 1, h, '#4fae6a'); if (up > .5) { dot(fx - 1, fy - h - 2, 3, 3, ['#ffe08a', '#ff9ac0', '#fff6e6'][j % 3]); dot(fx, fy - h - 1, 1, 1, '#e08a3a'); } }      // cleared: it's a garden now
     if (s.bleeding && !been) { const q = calm ? 1 : .75 + .25 * Math.sin(t * 4); glow(X(i), y - 2, 17, '#ff2a40', .8 * q); for (let j = 0; j < 3; j++) dot(X(i) - 6 + j * 5, y - 6 + (j % 2) * 3, 3, 4, j % 2 ? '#ff9a9a' : '#e4344a', q); }

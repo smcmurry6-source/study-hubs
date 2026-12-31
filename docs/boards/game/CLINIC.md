@@ -42,7 +42,7 @@ record, so one you've started missing at night comes back sooner.
 ## Rooms
 
 Two to start, twelve to buy, three levels each. A room shows its level: better tools, more light, more people, more life.
-Every room changes the night in one way you can feel.
+Every room changes the night in one way you can feel. They're offered in the order of the table, and each touches one that's already there, so the practice grows outward from the first two (`cell` in `world/plan.js`; Sam, 2026-12-30: the hygiene bay "goes diagonal to the sterilization room and isnt really connected").
 
 **A room you haven't bought is lawn,** with whatever grows there by itself: a few wildflowers, a small shrub, stones, a stump. No signs or outlines. A tap on the spot opens Build at that room,
 the Build button says how many you can afford, and buying one plays a short build. Sam, 2026-12-23, on seeing them all drawn as ruins: "Dont have the entire layout be in ruins to start with. To begin with it should
@@ -60,8 +60,8 @@ The two starting rooms' wrecked state is in layers that come off one at a time (
 | Pharmacy | Medicine starts 1 stronger | The first one each night is free | 2 stronger | $600 |
 | Break room | Set out with 2 more health | 4 | 6 | $600 |
 | Second operatory | One more patient a day | Two more | Every visit pays 25% more | $1,000 |
-| Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8 | Two sections, two units | $1,250 |
-| Dental lab | Choose one more instrument, of three, before you go | One you carry sets out polished | Choose of five | $1,500 |
+| Dental lab | Choose one more instrument, of three, before you go | One you carry sets out polished | Choose of five | $1,250 |
+| Library | Read a section of the notes first, and its unit's right answers pay $5 more tonight | $8 | Two sections, two units | $1,500 |
 | Terrarium | A home for two germs who made friends | Four, and a waterfall | Six, and a house in a tree | $1,800 |
 | Kids' corner | See other instruments to choose from, once a night | Twice | Three times | $2,100 |
 | Surgery suite | Tough germs drop three charms to choose from, not two | Four | Win, and keep one for the next night | $2,500 |

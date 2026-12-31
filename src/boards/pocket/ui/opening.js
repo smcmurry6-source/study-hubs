@@ -70,7 +70,6 @@ const CSS = `
 .dp-game .dp-band p:not(:empty){animation:dp-line .24s steps(4)}@keyframes dp-line{0%{transform:translateY(9px);opacity:0}}
 .dp-game .dp-band div{display:flex;gap:12px}.dp-game .dp-band button{min-width:48px;height:48px;padding:0 15px 4px;background:#3a2350;color:#fff7e6;font:400 25px/1 var(--pix);box-shadow:-3px 0 0 #0d0615,3px 0 0 #0d0615,0 -3px 0 #0d0615,0 3px 0 #0d0615}
 .dp-game .dp-band #dp-on{color:var(--amber);animation:dp-on 1.2s steps(2) infinite}@keyframes dp-on{50%{color:#fff7e6}}
-.dp-game .dp-dip{position:absolute;inset:0;background:#0d0615;pointer-events:none!important;opacity:0;animation:dp-dip .7s linear}@keyframes dp-dip{0%,20%{opacity:1}100%{opacity:0}}
 @media(max-aspect-ratio:1/1){.dp-game .dp-band{grid-template-columns:1fr;grid-template-rows:1fr auto;padding:12px 16px 14px}.dp-game .dp-band p{font-size:29px}.dp-game .dp-band div{justify-content:space-between}}
 @media(max-width:379px){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band{padding:10px 13px 12px}}
 @media(max-height:500px) and (min-aspect-ratio:1/1){.dp-game .dp-band p{font-size:25px}.dp-game .dp-band p b{font-size:19px;margin-bottom:1px}}
@@ -140,7 +139,9 @@ module.exports = function opening(g) {
   function set(mode, html = '') { afterFrame = null; on = mode; turn++; hot = null; box.innerHTML = html; el.classList.toggle('dp-intro', mode === 'title' || mode === 'film'); el.classList.toggle('dp-film1', mode === 'film'); if (mode) g.to('opening'); if (mode !== 'step') $('panel').hidden = true; /* the last sheet has a Go on of its own */ if (mode && mode !== 'step') $('panel').innerHTML = ''; page.layout(); }
   let openingSheet;
   const fetched = () => openingSheet ||= W.sheet('opening', SHEET).then(() => { ready = true; }, e => { openingSheet = null; throw e; });
-  const reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); }, dip = () => { box.querySelectorAll('.dp-dip').forEach(x => x.remove()); if (!still) { const d = document.createElement('i'); d.className = 'dp-dip'; box.append(d); } };
+  const reel = () => { film = W.film(w => FILM(w, roll === MINE ? null : roll)); W.free({ x: 0, y: 0, w: el.clientWidth, h: el.clientHeight }); };
+  /* a film that can't be drawn is over: nobody is left looking at its last picture */
+  W.onbroken = () => { if (on === 'film') over(); };
 
   /* ---------- the title ---------- */
   /* The renderer calls tick after submitting a frame. Capture the outgoing canvas
@@ -256,7 +257,7 @@ module.exports = function opening(g) {
   /* the band the words are in: as tall as the longest of them needs, the whole way through, so the picture never jumps */
   function size() { const w = el.clientWidth, h = el.clientHeight, tall = h > w, b = tall ? w < 380 ? 176 : 172 : h < 500 ? 84 : 118; el.style.setProperty('--band', b + 'px'); if (film) film.low = b; }
   function show(i, cut) {
-    const l = roll.beats, b = l[i]; turn++; if (cut || l[beat].s !== b.s) { dip(); if (roll.air) sound.air(roll.air[b.s], roll.air[b.s] === 'practice' ? g.outside : null); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
+    const l = roll.beats, b = l[i]; turn++; if (cut || l[beat].s !== b.s) { W.fade(); if (roll.air) sound.air(roll.air[b.s], roll.air[b.s] === 'practice' ? g.outside : null); if (!seen1) mark((SCENES.indexOf(b.s) + 1) / 10); } beat = i; film.go(i);
     const p = $('line'), q = p.cloneNode(); q.className = b.who ? '' : 'dp-told'; q.innerHTML = b.say ? `${b.who ? `<b>${esc(b.who)}</b>` : ''}${esc(b.say)}` : ''; p.replaceWith(q); page.say([b.read ? b.read(roll.has) : b.alt, b.who && b.say ? `${b.who}: ${b.say}` : b.say].filter(Boolean).join(' '));
     sound.song(roll.song); sound.mood(roll.heard[b.s]); for (const [at, name, k] of b.fx || []) wait(at * 1000, () => sound.play(name, k)); wait(b.ms, next);
   }
@@ -264,7 +265,7 @@ module.exports = function opening(g) {
   function next() { if (on !== 'film') return; if (beat < last()) show(beat + 1); else over(); }
   /* once: its last picture. Again: on with it */
   function skip() { if (on !== 'film') return; sound.play('tap'); if (beat < last()) { show(last(), true); turn++; wait(1900, over); } else over(); }
-  function over() { turn++; if (!seen1) mark(1); const f = then; then = null; f(); }
+  function over() { turn++; if (!seen1) mark(1); const f = then; then = null; if (f) f(); }
   const out = () => { set(null); film = null; g.inside(false); g.home(); };
   /* seen again. back: where it was opened from, if it wasn't the title */
   const returned = back => { out(); if (back && g.phase() === 'home') back(); };

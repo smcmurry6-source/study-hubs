@@ -8,6 +8,7 @@ const ICONS = {
   on: ['....k......', '...kk...k..', 'kkkkk.k..k.', 'kkkkk..k.k.', 'kkkkk..k.k.', 'kkkkk.k..k.', '...kk...k..', '....k......'],
   off: ['....k......', '...kk......', 'kkkkk.k..k.', 'kkkkk..kk..', 'kkkkk..kk..', 'kkkkk.k..k.', '...kk......', '....k......'],
   close: ['kk.....kk', 'kkk...kkk', '.kkk.kkk.', '..kkkkk..', '...kkk...', '..kkkkk..', '.kkk.kkk.', 'kkk...kkk', 'kk.....kk'],
+  door: ['kkkkkk....', 'k....k....', 'k....k.k..', 'k....k.kk.', 'k..kkkkkkk', 'k..kkkkkkk', 'k....k.kk.', 'k....k.k..', 'k....k....', 'kkkkkk....'],
   closer: ['...kkk...', '...kkk...', '...kkk...', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '...kkk...', '...kkk...', '...kkk...'],
   further: ['.........', '.........', '.........', 'kkkkkkkkk', 'kkkkkkkkk', 'kkkkkkkkk', '.........', '.........', '.........'],
   house: ['....k....', '...kkk...', '..kkkkk..', '.kkkkkkk.', 'kkkkkkkkk', '.kkkkkkk.', '.kkk.kkk.', '.kkk.kkk.', '.kkk.kkk.'],

@@ -42,6 +42,14 @@ const TRUE = {
   mirrormaze: { ref: 'COM-4', text: 'Ask somebody to tell it back in their own words. It shows how well you explained it, not how well they remember.' },
   ringmaster: { ref: 'CAR-5', text: 'After something sugary, plaque turns acid in minutes. Saliva puts it right again in time, if it’s left alone.' },
   wisdom: { ref: 'EXO-5', text: 'A tooth that’s hard to get out can be cut into pieces first. Each piece asks less of the bone than the whole tooth would.' },
+  gumboil: { ref: 'PA-1', text: 'A gum abscess is pus shut in the wall of a pocket beside a tooth. Most start in a pocket that was already there.' },
+  groove: { ref: 'CPG-2', text: 'Nine in ten cavities are in the permanent molars. Two years after a sealant covers the grooves, it has prevented more than 80% of them.' },
+  brokenfile: { ref: 'EN-108', text: 'A file can break inside a root canal. If it can be taken out or passed by, the tooth does just as well as any other.' },
+  highspot: { ref: 'OCC-20', text: 'Reshaping where teeth meet is called occlusal adjustment. The cusps that hold the bite are left alone.' },
+  blister: { ref: 'SGL-1', text: 'A mucocele is a soft, bluish bump, usually on the lower lip after a bite. It doesn’t hurt. It can burst and fill up again until it’s taken out.' },
+  drysocket: { ref: 'DSO-1', text: 'After a tooth comes out, a blood clot covers the socket. If the clot is lost, bad pain can start two or three days later. That’s a dry socket.' },
+  clot: { ref: 'GHE-12', text: 'Blood is likelier to clot where it stands still, where a vessel is hurt, or when it clots too easily. Those three have a name: Virchow’s triad.' },
+  jawbreaker: { ref: 'OMI-2', text: 'Bacteria split table sugar into glucose and fructose. Some of the glucose goes into the sticky stuff that holds plaque together.' },
 };
 /* which region's wrapper has which word, in the order they read (docs/boards/game/OUTLINE.md). Where each one is hidden is ui/notice.js WRAPS */
 const WORDS = [['echo', 'come'], ['papilla', 'and'], ['canals', 'see'], ['redline', 'me'], ['fair', 'I'], ['gumwood', 'kept'], ['enamel', 'your'], ['bridgeworks', 'seat']];

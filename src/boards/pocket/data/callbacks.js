@@ -40,6 +40,7 @@ module.exports = [
   ['germ', 'beat:redcomplex', 'The three on the raft sent us a postcard. It’s wet. We think it’s nice things.'],
   ['juno', 'old:beat:redcomplex', 'Passed a raft the size of a tooth. Three aboard, all arguing. I gave them right of way.'],
   ['letter', 'old:beat:redcomplex', 'We have reached a beach. It is mostly sand. The air is fresh and we hate it. We’re staying. Yours, all three.'],
+  ['letter', 'old:beat:gumboil', 'Dear Timmy, the pressure is off. I had no idea how loud it was in there. I have taken up breathing. Yours, much smaller.'],
 
   /* ---------- how it's been going ---------- */
   ['nell', 'climb:3', 'Three good nights running, I heard. On my line we’d give you a hat for that.'],
@@ -104,6 +105,7 @@ module.exports = [
   ['quill', 'old:did:canary:drawer', 'A canary tells me you filled her stove. We did not discuss who’s running the mine. I know, of course.'],
   ['germ', 'beat:cavity', 'You filled in the big one? I used to do my echoes in there.'],
   ['letter', 'old:beat:whitespot', 'I was hit forty times before anyone thought to give me something back. I’m nearly see-through. I mean that kindly. Yours, a spot.'],
+  ['letter', 'old:beat:groove', 'They painted a roof over me. Nothing falls in now. I was bored for a day, and then I noticed I wasn’t hungry. Yours, G.'],
   ['dot', 'told1 old:dot2', 'Eight tastes yesterday. I’ve put it on the wall in flour, like Marlo with his book. Don’t tell Marlo.'],
   ['dot', 'dot3', 'Cold water, first thing. I stand there and grin at it. Pip thinks I’ve gone wrong.'],
   ['pip', 'dot3', 'Mom’s got a filling and I’m not allowed to see it anymore today. I’ve seen it nine times.'],
@@ -126,6 +128,7 @@ module.exports = [
   ['germ', 'beat:lodger', 'You got the old fellow out? He owed me a chair.'],
   ['germ', 'did:box3:bargain', 'You’re the one who fell in after the box! It says the water was lovely till then.'],
   ['letter', 'old:beat:fourthcanal', 'Nobody had ever found me before. I’d gotten very good at it. I’ve put a light on, now. Yours, the fourth one.'],
+  ['letter', 'old:beat:brokenfile', 'I went round the bend and I came back out. Nobody was angry. Somebody had saved me a drawer. Yours, in one piece, nearly.'],
   ['radio', 'did:troll:rest', 'A troll has asked for airtime. He says a dentist sat through all nine verses. I have heard of courage. I had not heard of that.'],
   ['radio', 'wrap:gumwood wrap:enamel wrap:canals', 'Three wrappers now. “Kept.” “Your.” “See.” I know how every film ends, and I don’t know how this one does. It’s wonderful. I hate it.'],
   /* ---------- the Bridgeworks, and Gus ---------- */
@@ -144,6 +147,7 @@ module.exports = [
   ['germ', 'beat:bruxa', 'You’re the one who sat with her! We’ve all been able to sleep. It’s horrible. It’s so quiet.'],
   ['germ', 'did:box4:bargain', 'The box went abroad. It’s back. It says they wanted a password there too.'],
   ['letter', 'old:beat:dentures', 'We have been put in a glass by a window, and we can see the harbor. We chatter less. There is more to look at.'],
+  ['letter', 'old:beat:highspot', 'I am level with everyone. It turns out they have faces. I had only ever seen the tops. Yours, H. S.'],
   ['radio', 'gus3', 'And the time is now. Gus tells me I may say so with confidence. He slept through my entire show, and asked me to thank whoever did it.'],
   /* ---------- Papilla Meadows, and Fern ---------- */
   ['fern', 'fern1', 'I rinse after the inhaler now. The yeast is gone. I’d started to think of it as company.'],
@@ -161,6 +165,7 @@ module.exports = [
   ['juno', 'fern3', 'Fern rode the ferry and spoke. To me! She said “nice water.” I’ve told everyone.'],
   ['germ', 'beat:shaggy', 'You’re the one who gave him the bath! He smells of soap. We keep not recognizing him.'],
   ['letter', 'old:beat:crater', 'You sat with me until I stopped. I am a pond now. A frog has moved in, and I am trying not to be proud.'],
+  ['letter', 'old:beat:blister', 'I was full of it, and then I wasn’t. I live in a pond now, next to somebody who used to be a crater. We’re quiet. It’s nice.'],
   ['radio', 'fern3', 'A listener asks what that humming is, out past the meadow. It’s the wind, says everyone. I held up a finger. There was no wind.'],
   /* ---------- Echo Caverns, and Professor Quill ---------- */
   ['quill', 'quill1', 'My sinus has cleared. I said so on air. Somebody called in and wept. It may have been a wrong number.'],
@@ -180,6 +185,7 @@ module.exports = [
   ['germ', 'did:box6:bargain', 'You shook the box! It’s telling everyone it had a sock in it. It’s never been so proud.'],
   ['letter', 'old:beat:wisdom', 'I have thought of the end of that riddle. Come by when you have an afternoon. Bring a cushion. Yours, lying down.'],
   ['letter', 'old:beat:nerve', 'Nobody has touched me in a week, and I am so calm. You may visit. Do not touch anything.'],
+  ['letter', 'old:beat:drysocket', 'Somebody packed me full of something soft, and it smells of cloves. I slept all night. I’d forgotten how. Yours, D. S.'],
   ['radio', 'quill3', 'We’ll close tonight with something I can’t explain. Five notes, from a long way out. If they’re yours, call in. If you’re small, somebody will hold the telephone.'],
 
   /* ---------- The Red Line, and Nell ---------- */
@@ -201,6 +207,7 @@ module.exports = [
   ['germ', 'did:box7:bargain', 'You opened somebody’s luggage! It says it was going on vacation. It’s going to go anyway.'],
   ['letter', 'old:beat:storm', 'Dear Timmy, I have been stood still for a week. There is so much to look at. Did you know about hedges? Yours, in the siding.'],
   ['letter', 'old:beat:gauge', 'I am at a hundred and eighteen. I sat in a deck chair and nobody hit me. I am writing to everyone I know.'],
+  ['letter', 'old:beat:clot', 'I moved! Only as far as the next bench, but there were people on it, and one of them moved up for me. Yours, going places.'],
   ['radio', 'nell3', 'And the night train’s late, for the best of reasons: it stopped. If you were on the platform, and it’s you we think it is, it’ll stop tomorrow, too.'],
 
   /* ---------- you were gone a while. Nobody minds ---------- */
@@ -231,6 +238,7 @@ module.exports = [
   ['germ', 'did:teller:swap', 'She told your fortune? She told me I’d meet somebody small in a hat. And here I am. Meeting you.'],
   ['germ', 'beat:ringmaster', 'You saw who’s under that hat? We all knew. We thought it’d be rude to say.'],
   ['letter', 'old:beat:mirrormaze', 'You were the best I ever reflected. I have kept one of you, if you don’t mind. It waves. Yours, and yours, and yours.'],
+  ['letter', 'old:beat:jawbreaker', 'You got to the middle. It’s a little pink seed. I always hoped it would be something like that. Yours, all the way through.'],
   ['radio', 'pip3', 'It’s past three, and there’s music from up the hill. The right way around, tonight. I had something to read you, but I think I’ll just open the window.'],
 
   /* ---------- The ending (docs/boards/game/FINALE.md, "What people bring up later"), and what nobody had got round to mentioning ---------- */

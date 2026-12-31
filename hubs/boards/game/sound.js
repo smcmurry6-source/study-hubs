@@ -52,7 +52,7 @@ const s = F.songs[id], bus = gain(0, songs), layer = {}, bar = s.seconds / 8; le
 const named = l => l === 'color' ? st.color : l === 'bed' && s.grow ? 'bed' + Math.min(s.grow, st.grown) : l, file = (l, q) => `${id}-${named(l)}` + (s.layers[l] === '*' ? '' : '-' + q);
 let once = null; const part = (l, q) => { const small = l !== 'bed' || s.lite || st.heat > 0; if (s.layers[l] !== '*') return load(file(l, q), small); if (!once) { once = load(file(l, q), small); once.catch(() => { once = null; }); } return once; };
 const me = { id, root, key: s.key, bar, token: null, from, end: () => end, stop, tick, begun: () => secs.length > 0, names: LAYERS.filter(l => s.layers[l] || l === 'color' && s.colors) };
-me.names.forEach(l => { layer[l] = gain(l === 'bed' || l === 'color' ? 1 : 0, bus); }); if (from) { bus.gain.setValueAtTime(0, now()); bus.gain.setTargetAtTime(1, Math.max(now(), from - .05), .012); } else bus.gain.setTargetAtTime(1, now(), .25);
+me.names.forEach(l => { layer[l] = gain(l === 'bed' || l === 'color' ? 1 : 0, bus); }); if (from) { bus.gain.setValueAtTime(0, now()); bus.gain.setTargetAtTime(1, Math.max(now(), from - .05), .012); } else { bus.gain.setValueAtTime(0, now()); bus.gain.setTargetAtTime(1, now(), .25); }
 const need = (q, f = me.token) => wants(id, q, f);
 function join(sec, l, buf) {
 if (over || sec.src[l] !== true) return; const n = ac.createBufferSource(), at0 = sec.at - F.lead, t = now() + .03; let to2 = layer[l]; n.buffer = buf;
@@ -64,7 +64,7 @@ const nextQ = () => { const f = s.form[at % s.form.length]; return f.length > 1 
 async function more() {
 if (s.once && at >= s.form.length) { end = end || next; return; } if (me.rounds && at >= s.form.length * me.rounds) { end = end || next; return; } const q = q0 || nextQ(), ls = need(q), color = st.color; busy = true; if (s.form[at % s.form.length].length > 1) turn++;
 try {
-const got = bufs || await Promise.all(ls.map(l => part(l, q))); if (over || !ac) return; if (next < now() + F.lead + .05 && !bufs) next = now() + F.lead + .08; if (!me.from) me.from = next;
+const got = bufs || await Promise.all(ls.map(l => part(l, q))); if (over || !ac) return; if (next < now() + F.lead + .05 && !bufs) next = now() + F.lead + .08; if (!me.from) { me.from = next; if (!from) { bus.gain.cancelScheduledValues(now()); bus.gain.setValueAtTime(0, now()); bus.gain.setTargetAtTime(1, Math.max(now(), next - .05), going ? .6 : .3); } }
 const sec = { q, at: next, src: {} }; ls.forEach((l, i) => { sec.src[l] = true; join(sec, l, got[i]); }); bufs = q0 = null; secs.push(sec); if (s.colors && me.color !== color) { if (color || me.color) note('color', next, { color, bar: 0 }); me.color = color; } next += s.seconds; at++; place[id] = F.songs[root].snap ? 0 : at % (s.form.length * 2);
 if (!st.heat && !me.rounds && !s.once && at % (s.form.length * 2) === 0 && id === root) next += F.rest;
 busy = false;
@@ -92,10 +92,12 @@ if (first) { const f = first; first = null; return f; } const all = (F.cycles[id
 if (!b.length) { all.forEach(k => b.splice(Math.random() * (b.length + 1) | 0, 0, k)); if (b[0] === bags.was) b.push(b.shift()); } return b.shift();
 }
 const day = id => !!(F.cycles[id] && F.cycles[id].length && F.day.includes(id));
+let going = null, since = 0;
+const leave = () => { if (going) going.stop(.3); going = song; since = now(); song = null; }, crossed = () => { if (!going) return; if (song && song.begun() || now() - since > 8) { going.stop(song ? .7 : 1.1); going = null; } else going.tick(); };
 function songNow() {
-if (!live() || !F) return; const t = now();
-if (song && song.of !== songId) { if (songId === 'night' && st.home && modes().home && (song.id === modes().home ? !song.end() || t < song.end() + 1 : t < homeBy)) return; drop(); song.stop(); song = null; }
-if (song && song.end() && t > song.end() + 1.5 && !st.home) { song.stop(); song = null; rest = day(songId) ? t + F.rest : 0; }
+if (!live() || !F) return; const t = now(); crossed();
+if (song && song.of !== songId) { if (songId === 'night' && st.home && modes().home && (song.id === modes().home ? !song.end() || t < song.end() + 1 : t < homeBy)) return; drop(); if (songId) leave(); else { song.stop(.7); song = null; } }
+if (song && song.end() && t > song.end() - .5 && !st.home) { rest = day(songId) ? song.end() + F.rest : 0; leave(); }
 if (song || !songId || t < rest) return; const l = F.cycles[songId], id = day(songId) ? pick(songId) : l ? l[nth % l.length] : songId; if (!F.songs[id]) return; if (day(songId)) { bags.was = id; delete place[id]; }
 const s = song = Song(id, id); s.of = songId; if (day(songId)) s.rounds = 2; s.token = 'calm'; const f = face(), own = modes()[f]; if (own) { song = Song(own, id); song.of = songId; } song.token = f; song.mix(); hold = 0; st.home = false; note('begin', t, { song: song.id, face: f });
 }
@@ -120,7 +122,7 @@ if (st.five === true) { st.five = 'here'; load(song.id + '-five', true).then(b =
 }
 const early = new Set(); function soon() { const m = modes(), s = F.songs[song.root]; for (const f of [...['low', 'last'].filter(k => m[k]).flatMap(k => Object.entries(F.songs[m[k]].layers).map(([l, q]) => `${m[k]}-${l}-${q[0]}`)), s.layers.build && song.root + '-build', s.five && song.root + '-five']) if (f && F.files[f] && !early.has(f)) { early.add(f); fetch(`${base}${f}.${F.files[f][0]}.mp3`, { cache: 'force-cache' }).catch(() => early.delete(f)); } }
 function end(won, big, kind) {
-if (!live() || !F || !song) return; if (!won) { Object.assign(st, calm, { home: true }); hold = 0; homeBy = now() + 6; return react(); } landed(); drop(); const t = now(); if (!kind) play('chord'); note('win', t, { song: song.id, from: song.token, bar: 0, reading: st.asking }); song.stop(.05); song = null; rest = t + (big ? 5.4 : 3.6); Object.assign(st, { low: false, near: false, last: false, streak: 0, five: false });
+if (!live() || !F || !song) return; if (!won) { Object.assign(st, calm, { home: true }); hold = 0; homeBy = now() + 6; return react(); } landed(); drop(); const t = now(); if (!kind) play('chord'); note('win', t, { song: song.id, from: song.token, bar: 0, reading: st.asking }); song.stop(.05); if (going) going.stop(.05); song = going = null; rest = t + (big ? 5.4 : 3.6); Object.assign(st, { low: false, near: false, last: false, streak: 0, five: false });
 }
 function set1(k, v) { if (st[k] === v) return; st[k] = v; react(); }
 function Loop(id, up, how) {
@@ -168,9 +170,9 @@ out = gain(1, lid); songs = gain(LEVEL.music * vol.music, out); sounds = gain(LE
 if (ac.state !== 'running' && !document.hidden) ac.resume().catch(() => { });
 if (out.gain.value < 1) to(out, 1, .05); (async () => { if (!F) { try { const f = await list(); if (!f || dead) return; F = f; for (const p in F.cues) for (const k in F.cues[p]) where[k] = p; } catch (e) { lost = !dead; setTimeout(() => { if (live() && !F) start(); }, 15000); return; } } await pack('fx'); ready = true; if (!live()) return; songNow(); airNow(); outNow(); pack('fx-gumwood'); })();
 }
-function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) { song.tick(); react(); if (st.heat && !st.asking) soon(); } if (ready) { airNow(); if (++ticks % 4 === 0) outNow(); } }
+function tick() { if (!live() || ac.state !== 'running') return; songNow(); if (song) { song.tick(); crossed(); react(); if (st.heat && !st.asking) soon(); } if (ready) { airNow(); if (++ticks % 4 === 0) outNow(); } }
 function set(v) {
-wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); drop(); if (song) song.stop(); song = null; warm = null; for (const l of [air, ...Object.values(over)]) if (l) l.stop(200); air = null; over = {};
+wanted = v; if (v) return start(); if (!ac) return; to(out, 0, .03); drop(); if (song) song.stop(); if (going) going.stop(); song = going = null; warm = null; for (const l of [air, ...Object.values(over)]) if (l) l.stop(200); air = null; over = {};
 setTimeout(() => { if (ac && !wanted) ac.suspend().catch(() => {}); }, 250);
 }
 const hush = () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else if (wanted) ac.resume().catch(() => {}); };
@@ -180,7 +182,7 @@ if (here) { document.addEventListener('visibilitychange', hush); for (const e of
 return {
 here, start, play, duck, set,
 song(id, turn = 0) { if (id === songId) return; songId = id; nth = turn; if (!st.home) Object.assign(st, calm); if (id !== 'night') st.home = false; rest = 0; songNow(); },
-radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && live() && F && day(songId)) { first = now1; if (song) { drop(); song.stop(1); song = null; } rest = now() + 1.5; } },
+radio(have, now1) { tunes = have; for (const k in bags) if (Array.isArray(bags[k])) bags[k] = []; if (now1 && live() && F && day(songId)) { first = now1; if (song) { drop(); leave(); } rest = 0; } },
 air(id, sky = null) { airId = id; outside = sky; if (live() && ready) { airNow(); outNow(); } },
 heat(h) { if (!h) Object.assign(st, calm, { asking: st.asking, home: st.home, place: st.place }); st.heat = h; if (h) { st.place = null; st.home = false; } react(); },
 streak(n) { if (n < 8) st.five = false; else if (st.streak < 8) st.five = true; set1('streak', n); },

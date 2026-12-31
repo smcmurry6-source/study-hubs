@@ -13,7 +13,7 @@ const BUILDS = { f: [['pigtails', 0, 11], ['long', 9, 49], ['curls', 12, 99], ['
 /* the numbers are ramps in tools/pocket/bake/mats.js: the first is what the picture is baked in, the second what it's drawn in */
 const SKIN = [46, 46, 54, 54, 37, 55], HAIR = [47, 47, 9, 5, 41, 49, 21], GRAY = [38, 38, 8, 10], TOPS = [45, 56, 3, 51, 52, 44, 7, 50, 19, 28, 43, 40], TROUSERS = [56, 47, 9, 14, 20, 43];
 /* what they leave when it went well, and where it goes is world/clinic.js's */
-const GIFTS = { letter: ['a letter', 'A letter for the wall'], plant: ['a plant', 'A plant for the waiting room'], drawing: ['a drawing', 'A drawing for the wall'] };
+const GIFTS = { letter: ['a letter', 'A thank-you letter to hang on your wall'], plant: ['a plant', 'A plant for the waiting room'], drawing: ['a drawing', 'A drawing to hang on your wall'] };
 /* hello: what's under their name while they wait on the first page. thanks and later: the last page, when it went well and when it didn't */
 const SAYS = {
   adult: { thanks: ['Thank you for taking your time with me. This is for your wall.', 'You explained every bit of it. I wrote you something.', 'Nobody has ever gone through it that carefully. Here, it’s not much.', 'I was nervous all week. I didn’t need to be. This is for you.'], later: ['Thank you for being straight with me. I’ll see them, and then I’ll come back.', 'A second pair of eyes sounds right to me. See you again soon.', 'I’m glad you told me. I’ll be back in a few days.'] },

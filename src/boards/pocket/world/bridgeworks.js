@@ -67,6 +67,8 @@ module.exports = function bridgeworks(w) {
     /* pieces of tooth, not of Timmy's */
     const chips = (x, y, n) => burst(x, y, n, { k: 0, c: CHIPS, v: 130, up: 70, s: 2, spin: true, life: .8, z: 94 });
     return {
+      /* The High Spot always gets there first. All of it */
+      async topple(F, hits, land) { for (let i = 0; i < hits.length; i++) { pose(F, 'topple', 0); for (let j = 0; j < 4; j++) { F.x = F.home + (j % 2 ? 4 : -4); sfx('step', F.x); shake(1 + j); await wait(95); } F.x = F.home; F.f = 1; await wait(170); F.ghost = 1; await tween(240, k => { near(F, k, F.home, T.home + F.L.reach - 6, 14); if (k > .55) F.f = 2; }, 'in'); F.y = 0; F.ghost = 0; F.f = 3; F.sx = 1.2; F.sy = .78; sfx('slam', T.x + 18); w.punch = Math.max(w.punch, .07); shake(12); chips(T.x + 22, 12, 14); puffs(T.x + 18, 2, 16, { w: 46 }); ring(T.x + 16, 8, C.white, 70, .35); land(hits[i], i, true); await wait(360); F.f = 1; await back(F, 420); } },
       /* the Loose Screw rattles until whatever you were holding falls out of your hand */
       async rattleoff(F, hits, land) { setA(F, 'rattle', 20); for (let i = 0; i < hits.length; i++) { for (let j = 0; j < 5; j++) { if (j % 2 === 0) sfx('rattle', F.x); F.x = F.home + (j % 2 ? 3 : -3); ring(F.x, 44 * F.k, C.white, 22 + j * 18, .26); shake(1.6); await wait(52); } F.x = F.home; for (let j = 0; j < 3; j++) ring(lerp(F.x, T.x, (j + 1) / 3), 38, GOLD[1], 26, .25); T.sx = 1.12; T.sy = .9; sfx('knocked', T.x); burst(T.x + 14, 40, 6, { k: 0, c: [C.snow[2], C.gold], v: 110, up: 90, s: 2.2, spin: true, life: .8, z: 94 }); land(hits[i], i); await wait(130); } },
       /* and goes round once too often */

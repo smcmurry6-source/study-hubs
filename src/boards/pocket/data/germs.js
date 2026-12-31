@@ -1,4 +1,4 @@
-/* The forty germs, five a region (docs/boards/game/WORLD.md). Moves repeat in order, so a player can learn them. `habit` is what it
+/* The forty-eight germs, six a region: three small, two tough and a boss (docs/boards/game/WORLD.md). Moves repeat in order, so a player can learn them. `habit` is what it
    does that no other germ does, in a line a player reads; the code for it is rules/habits.js, by the germ's id. `n` is the
    habit's number. A move: dmg (each hit), hits, tartar it puts on, block it takes. `extra` is the move a boss adds at Depth 5.
    `help` is what a befriended one does on Timmy's shoulder, at each of its four sizes. `parts` are germs that come with it. `hello` is what it says the first time it's met. */
@@ -14,7 +14,7 @@ const GERMS = {
     moves: [m('link', 'Link up', 5, 1, { tartar: 5, share: 1 }), m('spear', 'Spear', 9), m('swing', 'Swing', 4, 2)] },
   calculus: { name: 'Old Calculus', region: 'gumwood', role: 'tough', hp: 74, tartar: 12, n: 6, habit: 'Grows 6 tartar at the end of any turn you don’t break through.', hello: 'I was soft once, you know.',
     moves: [m('slab', 'Slab', 9), m('grind', 'Grind', 5, 2), m('fall', 'Rockfall', 14)] },
-  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. When one falls, the others hit 2 harder.', hello: 'Three of us, one of you. Count again.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 10, 1, { tartar: 5, share: 1 }),
+  redcomplex: { name: 'The Red Complex', region: 'gumwood', role: 'boss', hp: 58, tartar: 6, n: 2, habit: 'Three on one raft. They float in it because fresh air makes them ill. When one falls, the others hit 2 harder.', hello: 'Three of us, one of you. Count again.', parts: ['redtrep', 'redtan'], extra: m('raft', 'Rock the raft', 10, 1, { tartar: 5, share: 1 }),
     moves: [m('bite', 'Bite', 6), m('harden', 'Harden', 2, 1, { tartar: 6 }), m('chomp', 'Big chomp', 10)] },
   /* ---- Enamel Heights ---- */
   mutans: { name: 'Mutans', latin: 'S. mutans', region: 'enamel', role: 'small', hp: 45, tartar: 0, habit: 'Any Block you have left, it eats: 1 health for every 2.', hello: 'Something sweet’s come down. Oh. It’s you.', help: { text: 'Right answers melt {n} tartar.', n: [2, 3, 4, 6] },
@@ -93,6 +93,23 @@ const GERMS = {
     moves: [m('glint', 'Glint', 6), m('double', 'Double', 3, 2), m('shatter', 'Shatter', 10)] },
   ringmaster: { name: 'The Ringmaster', region: 'fair', role: 'boss', hp: 170, tartar: 6, n: 2, habit: 'Three acts: grinds like Bruxa, digs in like the Lodger, burns like the Crater.', hello: 'Every seat’s free tonight! Not that one.', extra: m('encore', 'Encore', 8, 3),
     moves: [m('whip', 'Crack the whip', 8), m('juggle', 'Juggle', 3, 3), m('finale', 'Big finish', 14)] },
+  /* ---- the other tough one of each region (Sam, 2026-12-30: "so you dont just get that one over and over"). At the end, because a save knows a germ by its place in this list (rules/memory.js) ---- */
+  gumboil: { name: 'The Gumboil', region: 'gumwood', role: 'tough', hp: 76, tartar: 0, n: 14, habit: 'Fills up every turn, and on the third it bursts: 12 to you, past your Block. 14 damage in one turn drains it.', hello: 'Don’t press. Everybody wants to press.',
+    moves: [m('throb', 'Throb', 7), m('squirt', 'Squirt', 4, 2), m('gush', 'Gush', 12)] },
+  groove: { name: 'The Deep Groove', region: 'enamel', role: 'tough', hp: 66, tartar: 4, n: 8, habit: 'Food packs into it at the end of your turn: 8 tartar, less 1 for each Block you have.', hello: 'Is that a crumb? Drop it. I’ll find it.',
+    moves: [m('munch', 'Munch', 4, 2), m('crumbs', 'Crumbs', 3, 3), m('crunch', 'Crunch', 13)] },
+  brokenfile: { name: 'The Broken File', region: 'canals', role: 'tough', hp: 68, tartar: 0, n: .5, habit: 'Your first instrument each turn gets stuck in it. If that’s an attack, it does half.', hello: 'I only went round the bend for a minute.',
+    moves: [m('poke', 'Poke', 8), m('twist', 'Twist', 4, 2), m('fling', 'Fling', 14)] },
+  highspot: { name: 'The High Spot', region: 'bridgeworks', role: 'tough', hp: 80, tartar: 0, n: 2, habit: 'Grows taller each turn, and hits 2 harder for it. A Handpiece takes it down again.', hello: 'You’ll notice me every time you close.',
+    moves: [m('tap', 'Tap, tap', 4, 2), m('rock', 'Rock', 7), m('topple', 'First contact', 11)] },
+  blister: { name: 'The Big Blister', region: 'papilla', role: 'tough', hp: 72, tartar: 0, n: 12, habit: 'A bubble soaks up the first 12 damage. Popped, it’s full again two turns later.', hello: 'I come and go. Mostly I come.',
+    moves: [m('bounce', 'Bounce', 8), m('squirt', 'Squirt', 4, 2), m('flop', 'Belly flop', 14)] },
+  drysocket: { name: 'The Dry Socket', region: 'echo', role: 'tough', hp: 74, tartar: 0, n: 3, habit: 'Aches when your turn ends: 3 to you, past your Block. A Medicine that turn packs it, and it doesn’t.', hello: 'Do you feel a draft? I AM the draft.',
+    moves: [m('draft', 'Draft', 3, 3), m('splinter', 'Splinter', 9), m('throb', 'Throb', 13)] },
+  clot: { name: 'The Clot', region: 'redline', role: 'tough', hp: 80, tartar: 4, n: 5, habit: 'Thickens when things stand still: 5 tartar for each energy you don’t spend.', hello: 'Nobody’s going anywhere. Me neither.',
+    moves: [m('jam', 'Jam', 9), m('halt', 'Halt', 5, 2), m('plug', 'Plug', 14)] },
+  jawbreaker: { name: 'The Jawbreaker', region: 'fair', role: 'tough', hp: 76, tartar: 0, n: 12, habit: 'Layer under layer: no hit does more than 12.', hello: 'Nobody’s ever got to the middle. Not even me.',
+    moves: [m('crack', 'Crack', 4, 2), m('roll', 'Roll', 9), m('stopper', 'Gobstop', 13)] },
 };
 /* what comes with some of them; never met on their own */
 const PARTS = {

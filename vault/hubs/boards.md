@@ -177,13 +177,13 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Crown Harbor, or
   `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
-  `hubs/boards/game/`. Its loading screens are `load.js` (opening the game) and `trip.js` (the ride to and from each region; #806), each a script of its own:
+  `hubs/boards/game/`. Its loading screens are `load.js` (opening the game) and `trip.js` (the ride to and from each region; #806, and with `onward.js` in it, the walk between two stops), each a script of its own:
 
   Check [clinic frame times](../../docs/boards/verify/dp-21/README.md#rendering-performance), rotation during the four-target Storm fight, zoom, the short phone card tray and furnished rooms in both graphics modes during the [phone trial](../../docs/boards/verify/dp-21/README.md#motion-and-clipping).
 
   | Folder | What it holds |
   |---|---|
-  | `data/` | 60 instruments, 40 charms, 40 germs, kits, moods, Depths, rooms; what each of the first ten nights teaches and the order instruments are found in (`lessons.js`); `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
+  | `data/` | 60 instruments, 40 charms, 48 germs, kits, moods, Depths, rooms; what each of the first ten nights teaches and the order instruments are found in (`lessons.js`); `balance.js`, the tuned numbers; and `regions.js`, the only list that ties units to the game |
   | `rules/` | a fight (`fight.js`, with `verbs.js` for instruments and `habits.js` for germs) and a night (`night.js`, `path.js`), as plain data with their own seeded chance; no page, so Node tests them. `tonight.js` packs and checks the one in the save |
   | `save.js`, `server.js` | the one save, on the device and the server; the calls |
   | `learn/` | which questions the sheet can ask, which comes next, and which patients come in by day (`cases.js`) |
