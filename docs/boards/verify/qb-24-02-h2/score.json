@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-peds-0146",
+  "key": "B",
+  "sure": [
+   56,
+   47
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "Asking whether a first permanent molar is 'caught' on the primary molar points to ectopic eruption, which is far more common in the maxillary first molar (tooth 14), though the normal gums, firm primary teeth and 'is that normal?' leave room for a normal-path answer.",
+   "Asking whether a molar is 'caught' on the primary molar in front suggests ectopic eruption, which is far more common in maxillary first molars, though the normal findings and the mother's 'Is that normal?' keep the 'neither, just needs time' choice close."
+  ]
+ },
+ {
+  "id": "b-gpath-0110",
+  "key": "A",
+  "sure": [
+   67,
+   64
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "'How closely does it still resemble normal squamous tissue' and the specific description of islands with layered keratin whorls fit the classic keratin-pearl photomicrograph of well-differentiated squamous cell carcinoma, while D misuses invasion as a grading criterion.",
+   "Asking how closely the tumor 'still resembles' normal squamous tissue fits the classic photomicrograph of keratin pearls in well-differentiated squamous cell carcinoma, and nothing in the words points to a loss of keratin."
+  ]
+ }
+]
