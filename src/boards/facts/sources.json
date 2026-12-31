@@ -16132,6 +16132,42 @@
     "kind": "html",
     "date": "2008"
   },
+  "caries-delphi-when-2019": {
+    "title": "When to intervene in the caries process? An expert Delphi consensus statement",
+    "org": "Clinical Oral Investigations (abstract)",
+    "citation": "Schwendicke F et al. Clin Oral Investig. 2019;23(10):3691-3703. doi:10.1007/s00784-019-03058-w",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31444695/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31444695&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "caries-delphi-adults-2020": {
+    "title": "How to intervene in the caries process in adults: proximal and secondary caries? An EFCD-ORCA-DGZ expert Delphi consensus statement",
+    "org": "Clinical Oral Investigations (abstract)",
+    "citation": "Schwendicke F et al. Clin Oral Investig. 2020;24(9):3315-3321. doi:10.1007/s00784-020-03431-0",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32643090/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32643090&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "bitewing-quality-2026": {
+    "title": "Operator-related low diagnostic quality in bitewing examinations performed with sensors",
+    "org": "Acta Odontologica Scandinavica",
+    "citation": "Olsson et al. Acta Odontol Scand. 2026;85:46001. doi:10.2340/aos.v85.46001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13162787/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13162787&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ai-bitewing-caries-2026": {
+    "title": "Performance evaluation of AI-based caries detection technology and its educational training module: a dual-phase investigation",
+    "org": "Frontiers in Dental Medicine",
+    "citation": "Caldwell J, Parekh K, Crowther B, et al. Front Dent Med. 2026;6:1741855. doi:10.3389/fdmed.2025.1741855",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12894254/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12894254&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
   "cdc-flu-keyfacts": {
     "title": "Key Facts About Seasonal Flu Vaccine",
     "org": "CDC",

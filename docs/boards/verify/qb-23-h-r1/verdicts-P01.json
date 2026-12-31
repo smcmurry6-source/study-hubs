@@ -1,0 +1,86 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The next item in the set opens 'Clear images now show both spots.' If a student can see or go back to R01 after reading it, that rules out D (judge both on this image) and leans toward C (retake for both), because it does not say which spot needed the new image.",
+    "suggestion": "Open R02 with neutral wording, e.g. 'You can now read both spots.', or lock each answer before the next item shows."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B is a weak distractor: it calls the lesion a cavity and then delays the filling 3 months, so it contradicts itself and D beats it on its own reading. It also leaves A as the only option with no filling in it.",
+    "suggestion": "Make the options a clean two-by-two of reading and plan: change B to 'Probably a cavity: use varnish now, and add resin infiltration', with a why such as 'Misreads the depth. Resin infiltration is for an unbroken surface, so it would not suit a true cavity.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say whose guidance adds infiltration to varnish. RST-14 (European consensus) says to consider it when risk is high or decay reaches dentin, while the ADA list in NRT-4 ranks 5% varnish first and is conditional with low certainty. A student could take the combination as the ADA's first choice. No option offers varnish alone, so the key is still the single best answer.",
+    "suggestion": "Add a short clause: 'European experts advise considering this; the ADA lists varnish first and also accepts varnish with infiltration.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "R04 later says both spots 'look the same on every set of bitewings', which implies tooth 30 was never filled. A is the only option without a filling, so this confirms the R02 key to anyone who can go back in the set.",
+    "suggestion": "Lock answers as the set advances, or reword R04 (see there). The two-by-two change to B also softens this."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D has a partial defense: the stem describes the open cavity as a feature of each enrolled adult ('Each had high decay risk and one open cavity'), so 'the patients it enrolled' could be said to differ from her. C is still more exact, and 'best explains' protects the key.",
+    "suggestion": "Separate patients from lesions: 'a randomized trial of 240 adults at high risk of decay. The trial treated one open cavity in a back tooth of each.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The trial and its 70% and 45% results have no source among the cited facts and look invented for the item. A student could remember them as real silver diamine fluoride data.",
+    "suggestion": "Say in the explanation that the trial was made up for this question."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say when the oxybutynin and lemon drops started, only 'since then'. If it was last week, new decay could not yet show, and waiting until nearer 18 months would be reasonable. That choice is not offered, so D is still the single best answer.",
+    "suggestion": "Give a time, e.g. 'About a year ago she started oxybutynin, and since then she has sucked on sugary lemon drops all day for her dry mouth.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem states the old 24 to 36 month plan, and A and C are simply its two ends. A student who sees only that her risk rose can reach D without knowing the 6 to 18 month interval.",
+    "suggestion": "Acceptable if the point tested is that a change in risk changes the interval. To test the interval too, drop 'and you planned the next set at 24 to 36 months' from the stem and keep it in the explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Both spots look the same on every set of bitewings' tells a student who can go back that tooth 30 was not filled, which confirms the R02 key.",
+    "suggestion": "Lock earlier answers, or write 'Four years later, she has had no new decay and her bitewings have been stable.' and adjust the explanation's last sentence to match."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box lists sweetened coffee through the workday and high decay risk, but the stem says her risk was low at the last set without saying the coffee habit stopped.",
+    "suggestion": "Add a few words, e.g. 'She stopped sweetening her coffee'."
+   }
+  ]
+ }
+]

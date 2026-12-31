@@ -5,6 +5,10 @@
 "b-oms-0185": {"image":"img-oms-0001","reads":"no","why":"Asks whether a scan would change the care of a patient who is keeping the tooth","hidden":"not tested"},
 "b-oms-0186": {"image":"img-oms-0001","reads":"helps","why":"The text says which tooth is erupted and what the dentist can do; the image shows why tooth 32 needs surgery","hidden":"2 of 2 right without the image, at most 86% sure, on the first draft"},
 "b-oms-0187": {"image":"img-oms-0001","reads":"no","why":"Asks what unchanged numbness at 12 weeks calls for","hidden":"not tested"},
+"b-oper-0228": {"image":"img-oper-0001","reads":"decides","why":"Which contact is overlapped and which is open is only on the image","hidden":"0 of 2 right without the image, at most 22% sure"},
+"b-oper-0229": {"image":"img-oper-0001","reads":"no","why":"Asks about a second set of images, described in the text","hidden":"not tested"},
+"b-oper-0230": {"image":"img-oper-0001","reads":"no","why":"Asks whether a trial of open cavities fits an unbroken spot","hidden":"not tested"},
+"b-oper-0231": {"image":"img-oper-0001","reads":"no","why":"Asks when bitewings are due four years later","hidden":"not tested"},
 "b-opath-0101": {"image":"img-opath-0001","reads":"helps","why":"The text rules out wiping off, stretching and rubbing, which leaves one name","hidden":"2 of 2 right without the image, at most 95% sure"},
 "b-opath-0106": {"image":"img-opath-0002","reads":"helps","why":"Both cheeks and lace-edged tongue sores in the text already say it","hidden":"2 of 2 right without the image, at most 93% sure"},
 "b-opath-0119": {"image":"img-opath-0004","reads":"helps","why":"The text narrows it to two jaw lesions; the partitions and resorbed roots are only on the image","hidden":"2 of 2 right without the image, at most 88% sure"},
@@ -120,8 +124,6 @@
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
 {"row":"t-pros-155","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case C. A periapical of an abutment tooth with bone loss, and a chart written to match"},
-{"row":"t-oper-125","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case H. A bitewing with overlapped contacts"},
-{"row":"t-oper-126","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case H. A second bitewing with an enamel-only lesion"},
 {"row":"t-rad-068","slots":1,"brief":"QB-19","kind":"radiograph","instead":"A clearer film of pulp horns near the enamel; or text only, with the horns described"},
 {"row":"t-rad-070","slots":1,"brief":"QB-19","kind":"radiograph","instead":"The second question only: a child of 4 to 6 whose premolar buds are not visible yet, clear on a phone; or text only"},
 {"row":"t-rad-071","slots":1,"brief":"QB-19","kind":"radiograph","instead":"A clear photo of the pearl on an extracted molar exists (PMC11157986 Fig. 7, CC BY 4.0), but it tests a different skill; otherwise text only"},
@@ -427,6 +429,11 @@
 {"row":"t-oms-065","source":"PMC13903813 Fig. 1; PMC10329615 Fig. 1; PMC8465178 Fig. 2","why":"Letters or arrows on the film; the sign in the last is faint"},
 {"row":"t-oms-065","source":"PMC5303328 Fig. 1","why":"The roots' relation to the canal is faint"},
 {"row":"t-oms-065","source":"PMC10001295; PMC12815485; PMC7335605; PMC9123869; PMC8465495; PMC10942925; PMC8540951; PMC6011159","why":"Whole panoramic films, too small on a phone; some carry arrows or boxes"},
-{"row":"t-oms-065","source":"PMC6888772; PMC12298314; PMC8844031; PMC10743649; PMC11803391; PMC10492667; PMC12638138; PMC13417458","why":"CBCT panels that are tiny or carry arrows, marks or letters"}
+{"row":"t-oms-065","source":"PMC6888772; PMC12298314; PMC8844031; PMC10743649; PMC11803391; PMC10492667; PMC12638138; PMC13417458","why":"CBCT panels that are tiny or carry arrows, marks or letters"},
+{"row":"t-oper-125","source":"PMC10672833 f001, f002, f006 to f008 and f010","why":"Scored surface by surface, but the enamel-only spots are faint at 300 px. Good spares: Fig. 1b for an overlapped contact, Fig. 10b for decay in dentin"},
+{"row":"t-oper-126","source":"PMC10405558 FIG2 and FIG8; PMC5842834 Fig. 3; PMC7600310 f009, f011 and f013","why":"Circles, arrows or numbers printed on the finding"},
+{"row":"t-oper-126","source":"PMC12295031 f005; PMC10378036 f004; PMC10810142 FIG7; PMC5689175 Fig2; PMC11330057 Fig. 4; PMC7959286 Fig. 6","why":"Printed arrows or labels; one shows primary teeth"},
+{"row":"t-oper-126","source":"PMC13162787 f0002; PMC11242122 Fig. 4","why":"Panels too small on a phone"},
+{"row":"t-oper-126","source":"PMC12939269; PMC3508587; PMC10290356; PMC12675547; PMC10928413 Fig. 5","why":"Extracted or single teeth, a faint or overlaid spot, or no enamel-only spot named"}
 ]
 }
