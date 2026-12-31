@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Endodontics, seventh batch (QB-15-07)
+
+Thirteen new endodontics questions, 2,103 in all: hypochlorite pushed past a root tip, a lesion that keeps growing, teeth that ache as the plane lands, a post in the way, an incisor driven 8 mm into its socket, a gum boil between two suspects, a crack the scan can't show, what to teach coaches, and a 14% drop in odds.
+No key was wrong and none was dropped. The check found one that could be guessed and the audit two, and all were rewritten. The last read passed all thirteen. 4 helpers. Next in this chain is QB-15-08, the last endodontics batch. [Report](bank/reports/QB-15.md#qb-15-07).
+
 ### 2026-12-31 · General pathology, sixth batch (QB-10-06)
 
 Twelve new general pathology questions, 2,090 in all: folic acid that hid a lack of B12, calcium tablets that blocked a thyroid pill, pneumonia in chronic leukemia, low factor XI, what gene therapy doesn't change for a daughter, a dog bite without a spleen, "lupus anticoagulant" that causes clots, and gelatin sponges in a red meat allergy.
