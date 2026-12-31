@@ -249,8 +249,9 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
   - [x] 2026-12-31 · [QB-10-06](reports/QB-10.md#qb-10-06). Twelve added, none of them FK6, and one dropped. Now 116/129 standalones.
   - [x] 2026-12-31 · [QB-10-07](reports/QB-10.md#qb-10-07). Thirteen added, none of them FK6. Now 129/129 standalones. Done.
-- [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
+- [x] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
+  *December 31, 2026 (QB-11-01).* [Sixteen added](reports/QB-11.md): 82 of 82. **QB-11 is done, and so is the pharm chain's row.**
 - [x] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
   - [x] 2026-12-31 · [QB-21-01](reports/QB-21.md#qb-21-01), anatomy. Sixteen added. Now 97/112 standalones.

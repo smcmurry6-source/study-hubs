@@ -4222,8 +4222,8 @@
   {
    "id": "OBF-13",
    "topic": "Sampling anaerobes from a deep infection",
-   "claim": "Obligate anaerobes are killed by oxygen and need oxygen-free handling to grow. In 89 patients with deep neck abscesses from infected teeth, needle aspiration of pus recovered significantly more obligate anaerobes than swabbing. Most abscesses held a mix of aerobes and anaerobes, including Prevotella, which also lives in the mouth.",
-   "conditions": "One study, read as an abstract. It compared methods between patients. It shows what the sampling recovered, not patient outcomes.",
+   "claim": "Obligate anaerobes are killed by oxygen and need oxygen-free handling to grow. In 89 patients with deep neck abscesses from infected teeth, needle aspiration of pus recovered significantly more obligate anaerobes than swabbing. Most abscesses held a mix of aerobes and anaerobes, including Prevotella, which also lives in the mouth. The genus Prevotella is classed as obligate anaerobes.",
+   "conditions": "One study, read as an abstract. It compared methods between patients. It shows what the sampling recovered, not patient outcomes. A 2026 laboratory study found that one species, P. melaninogenica, can grow with some oxygen, so say that air can kill Prevotella, not that it always does.",
    "risk": "medium",
    "cites": [
     {
@@ -4250,6 +4250,16 @@
      "src": "poeschl-2011",
      "loc": "Results",
      "quote": "The majority of patients presented a mixed aerobic-anaerobic population of bacterial flora (62%)."
+    },
+    {
+     "src": "prevotella-2024",
+     "loc": "Abstract",
+     "quote": "The Prevotella genus consists of obligate anaerobic Gram-negative bacteria that are symbiotic with the oral, intestinal, and vaginal mucosa."
+    },
+    {
+     "src": "p-melaninogenica-oxygen-2026",
+     "loc": "Importance",
+     "quote": "This study provides a correction to the 100-year-old classification of Prevotella melaninogenica as a strict obligate anaerobe."
     }
    ],
    "units": [

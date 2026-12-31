@@ -2480,3 +2480,20 @@ b-oper-0228
 b-oper-0229
 b-oper-0230
 b-oper-0231
+b-micro-0189
+b-micro-0190
+b-micro-0191
+b-micro-0192
+b-micro-0193
+b-micro-0194
+b-micro-0195
+b-micro-0196 retired
+b-micro-0197
+b-micro-0198
+b-micro-0199
+b-micro-0200
+b-micro-0201
+b-micro-0202
+b-micro-0203
+b-micro-0204
+b-micro-0205

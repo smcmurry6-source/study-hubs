@@ -16403,5 +16403,21 @@
     "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6204a1.htm",
     "kind": "html",
     "date": "2013-06-14"
+  },
+  "prevotella-2024": {
+    "title": "A rare case report of Prevotella lung abscess diagnosed using third-generation metagenomic sequencing",
+    "org": "Journal of International Medical Research (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39324179/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39324179&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024-09"
+  },
+  "p-melaninogenica-oxygen-2026": {
+    "title": "Aerotolerant capacity of the lung symbiont Prevotella melaninogenica",
+    "org": "Journal of Bacteriology (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42447308/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42447308&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026-08-20"
   }
 }

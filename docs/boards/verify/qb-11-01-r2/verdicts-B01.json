@@ -1,0 +1,26 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "B (vaccine antigen still in the arm muscle after 14 years) is implausible and will draw almost no one, so the item works as three options.", "suggestion": "Optional: replace B with a passive-immunity misconception, e.g. 'Antibody passed on from the vaccine itself'."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The 'place of care decides' rule rests on an ADA teledentistry policy plus one state's statute. The quotes support it by extension, not directly for an in-person visit.", "suggestion": "Optional: add to LAW-1 a dental board or practice-act source stating that the act governs dentistry practiced within the state."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": []},
+  {"id": "R05", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "In A, 'with no record' doesn't say a record of what. The reader has to supply 'of chickenpox, vaccination or a blood test'. D's 'no record' is clear because chickenpox is named just before it.", "suggestion": "A: '... born in the United States in 1975, with no vaccine or lab records'."}
+  ]},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation says the immune globulin 'keeps things from getting worse'. That is overclaimed: tetanus often worsens for days after TIG, because toxin already bound or inside nerves still takes effect. The cited record says only that TIG removes unbound toxin and that spasms go on. A student could wrongly expect this man, two days into trismus with trouble swallowing, to stop progressing once he has TIG.", "suggestion": "Replace with: 'So it can limit further harm, but spasms go on and may still worsen at first, and recovery can take months.' In why A, change 'It keeps loose toxin from reaching the nerves' to 'It helps keep loose toxin from reaching the nerves'."},
+    {"check": "style", "severity": "low", "detail": "In key A, 'It binds toxin that is still loose, so recovery can still take months' doesn't follow: binding toxin isn't why recovery is slow. The missing link is that it binds ONLY loose toxin. B has the same loose 'so'.", "suggestion": "Use 'but' in A and B ('It binds toxin that is still loose, but recovery can still take months'; 'It makes him build his own antibodies, but recovery can still take months') and keep 'so' in C and D."}
+  ]},
+  {"id": "R08", "verdict": "fix", "issues": [
+    {"check": "ambiguity", "severity": "medium", "detail": "The stem's 88% coverage undercuts the key. It asks what the family should 'count on', and D says the immunity of the people around her, yet the explanation says 88% is under the more than 95% needed and 'leaves her at risk'. A student who uses the 88% correctly concludes that the family can't count on the people around her, rejects D and moves to C. C is then defensible: the cited Pink Book quote says maternal antibodies can protect an infant 'within the first few months after birth', and she is 4 months old. Neither shield is reliable as asked.", "suggestion": "Ask for the action, not a guarantee: '...when is the earliest she could get an MMR dose, and what should the family do to protect her until then?' Second halves: A and D 'make sure the people close to her are up to date on MMR'; B and C 'rely on her mother's antibodies'. Then 88% supports the key. Alternatively, drop the 88% from the stem and explanation."},
+    {"check": "rationale", "severity": "low", "detail": "Why D says 'the people close to her shield her by being immune' as if that were already true, while the explanation says they 'need to be up to date on MMR' and that she is at risk.", "suggestion": "Why D: 'Correct. She can't have the vaccine for 2 more months, so the people close to her should be up to date on MMR.'"}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "pass", "issues": [
+    {"check": "style", "severity": "low", "detail": "The stem uses only the brand name Shingrix. The generic name appears first in the explanation, against the generic-names-in-stems rule.", "suggestion": "Stem: 'Which statement about the recombinant zoster vaccine (Shingrix), the shingles vaccine now used in the United States, is accurate for her?'"}
+  ]}
+]
