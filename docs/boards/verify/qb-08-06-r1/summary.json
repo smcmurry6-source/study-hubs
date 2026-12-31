@@ -1,0 +1,305 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0260",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0266",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ends 'check creatine kinase today', while the explanation says to send him to an emergency department now. A student who keeps only the cue could think the dentist orders the test and waits.",
+          "suggestion": "End the cue with the action: '... suspect muscle breakdown (high creatine kinase), send to the emergency department'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ends 'check creatine kinase today', while the explanation says to send him to an emergency department now. The cue is what students keep, and it can read as ordering a routine lab test.",
+          "suggestion": "End the cue with the referral, e.g. 'think rhabdomyolysis, high creatine kinase, emergency department now'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0262",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option C says 'sweetened' methadone liquid, but the explanation and why line C say 'its sugar' and 'it contains sugar'. Sugar-free liquid methadone also exists, and none of the cited facts mentions sugar.",
+          "suggestion": "Say 'sugar-sweetened methadone liquid' in option C, or 'it may contain sugar' in the explanation and why line C."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Don't advise stopping the medicine, which can save the patient's life' can be misread as stopping being what saves the life.",
+          "suggestion": "Reword: 'Don't advise stopping it: this medicine can save the patient's life.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0258",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0264",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0257",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The stem says the ADA guideline adds an antibiotic because of the fever. That is true, but neither cited fact (AL-3, AB-5) states the systemic-involvement recommendation.",
+          "suggestion": "Also cite the fact record for an acute apical abscess with systemic involvement."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0263",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0261",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Explanation: 'He takes no more of either drug' comes right after the sentences on diphenhydramine, so 'either' is unclear, although tramadol and sertraline are meant.",
+          "suggestion": "Name them: 'He takes no more tramadol or sertraline until a physician decides.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest option because of the drug name and the 500/125 mg dose.",
+          "suggestion": "Acceptable, since the name is unavoidable; dropping the doses from all four options would even them out."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line D says clindamycin 'carries a high risk of C. difficile'. The cited guideline quote says it substantially increases the risk, not that the absolute risk is high.",
+          "suggestion": "Say 'it raises the risk of C. difficile more than the other choices' or 'it substantially raises the risk of C. difficile'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0259",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem turns on 'the least' in lowercase; the style rule puts LEAST in capitals, and a fast reader could look for the biggest change.",
+          "suggestion": "'Which drug's blood level will his COVID medicine change the LEAST?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0270",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line C says plaque 'is what makes the gums bleed'. She takes warfarin, which can make inflamed gums bleed more easily, and nothing in the rationale mentions it although it is in the box.",
+          "suggestion": "Say 'plaque is the main reason the gums bleed', and add that warfarin at INR 2.6 can add to the bleeding but is no reason to stop brushing."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The keyed option B is the longest and the only one with three clauses and a 'but', so it reads as the balanced answer.",
+          "suggestion": "Trim it, e.g. 'Brushing can put bacteria in the blood, but plaque is riskier, so start again now'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "IE-13 and IE-11 support good oral health and daily exposure to bacteria from brushing, but neither directly states that plaque left in place is the bigger risk; that comparison is a sound inference.",
+          "suggestion": "Add a source linking plaque or bleeding gums to more bacteremia after brushing."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pharm-0268",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The primary tag is FK8 (pharmacology), but the item is about what a device clearance proves and how to judge a marketing claim, which belongs with research and evidence (FK10).",
+          "suggestion": "Make FK10 the primary tag, with FK8 secondary or dropped."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0269",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A real drug approved for psoriasis, apremilast, is also FDA approved for the mouth ulcers of Behçet disease. A well-read student may think of it and question the premise that FDA hasn't judged the drug for mouth ulcers. The key still holds as the stem is written.",
+          "suggestion": "Change psoriasis to a condition without that overlap, or write 'approved only for psoriasis' and 'canker sores' in place of 'mouth ulcers'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In option A, 'each drug' could be read to include the morphine in the box, which doesn't need activating.",
+          "suggestion": "Write 'His liver turns too little codeine or tramadol into the stronger form'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation treats the cause as settled. The cited fact says the story only suggests it, and that a genetic test (or ruling out a CYP2D6 inhibitor) settles it. 'Almost no relief from either' is also a little strong for tramadol, which the source says 'more often' fails.",
+          "suggestion": "Add 'His story suggests this; a genetic test would confirm it', and say 'often get little or no relief'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The keyed option D says 'each drug', but the box names three drugs, and morphine (which worked) isn't turned into a stronger form in this sense. The monitoring report line 'no opioids in the past 5 years' also looks at odds with the hospital morphine last year.",
+          "suggestion": "D: 'His liver turns too little codeine and tramadol into their stronger forms' (or 'some opioids'). Box: 'no opioid prescriptions filled in the past 5 years'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Get almost no relief from either' and 'His story isn't drug seeking' are firmer than OPI-32, which says the drugs 'often fail' and that the story only suggests poor metabolism. Tramadol keeps some effect without CYP2D6.",
+          "suggestion": "Use 'often get little relief from either' and 'His story fits a known enzyme difference, not drug seeking.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

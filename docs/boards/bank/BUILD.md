@@ -218,7 +218,8 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-08-02).* [Fourteen added, two repeats retired](reports/QB-08.md#qb-08-02): 77 of 149.
   *December 30, 2026 (QB-08-03).* [Fourteen added](reports/QB-08.md#qb-08-03): 91 of 149.
   *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149.
-  *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149. **Next: QB-08-06**, [from here](reports/QB-08.md#for-the-next-session-qb-08-06).
+  *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149.
+  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149. **Next: QB-08-07**, [from here](reports/QB-08.md#for-the-next-session-qb-08-07).
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
