@@ -3478,6 +3478,483 @@
    ],
    "status": "verified",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "GGD-14",
+   "topic": "Desmopressin on a medicine list",
+   "claim": "Desmopressin has different jobs at different strengths. Tablets and low-strength products treat diabetes insipidus and bed-wetting. The high-strength nasal spray, 150 micrograms a spray, is for bleeding disorders: an adult uses one spray in each nostril. It fits mild or moderate hemophilia A and most type 1 von Willebrand disease, and does nothing for hemophilia B.",
+   "conditions": "The hematologist decides whether it is enough for a given procedure. See BLD-7, BLD-8 and BLD-11 for when it fails or is unsafe.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "DDAVP dosage",
+     "quote": "some lower-dose preparations are used for other medical purposes"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "DDAVP dosage",
+     "quote": "A single metered intranasal DDAVP spray of 1.5 mg/mL in each nostril is appropriate for an adult"
+    },
+    {
+     "src": "wfh-hemophilia-2020",
+     "loc": "DDAVP dosage",
+     "quote": "150 μg per metered dose as nasal spray"
+    },
+    {
+     "src": "medlineplus-desmopressin",
+     "loc": "Why is this medication prescribed?",
+     "quote": "diabetes insipidus ('water diabetes'; condition in which the body produces an abnormally large amount of urine)"
+    },
+    {
+     "src": "medlineplus-desmopressin",
+     "loc": "How should this medicine be used?",
+     "quote": "If you are taking desmopressin to treat bed-wetting, avoid drinking fluids"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-15",
+   "topic": "Pseudocholinesterase deficiency",
+   "claim": "Pseudocholinesterase, an enzyme in the blood, normally breaks down succinylcholine within minutes. A person who lacks it can stay paralyzed and unable to breathe for hours and needs a ventilator until the drug clears. The inherited form is usually autosomal recessive and causes no other signs, so a bad reaction in the family may be the only clue. Succinylcholine is not recommended when the enzyme is low. The enzyme also breaks down the ester anesthetic procaine.",
+   "conditions": "Malignant hyperthermia is a different problem: fast heartbeat, high temperature and rigid muscles. The deficiency can also be acquired, for example with pregnancy or liver disease.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-pche",
+     "loc": "Description",
+     "quote": "may not be able to move or breathe on their own for a few hours after succinylcholine and mivacurium are administered"
+    },
+    {
+     "src": "medlineplus-pche",
+     "loc": "Description",
+     "quote": "have an increased sensitivity to other substances, including cocaine and the local anesthetic procaine"
+    },
+    {
+     "src": "medlineplus-pche",
+     "loc": "Description",
+     "quote": "Because affected individuals typically have no other signs or symptoms"
+    },
+    {
+     "src": "medlineplus-pche",
+     "loc": "Inheritance",
+     "quote": "the condition is inherited in an autosomal recessive pattern"
+    },
+    {
+     "src": "dm-anectine",
+     "loc": "5.9",
+     "quote": "not recommended in patients with reduced plasma cholinesterase (pseudocholinesterase) activity"
+    },
+    {
+     "src": "medlineplus-mh",
+     "loc": "Description",
+     "quote": "may experience a rapid increase in heart rate and body temperature"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-16",
+   "topic": "Methylene blue in G6PD deficiency",
+   "claim": "In glucose-6-phosphate dehydrogenase (G6PD) deficiency, red cells lack protection from oxidizing chemicals and break down when exposed to certain drugs, infections or fava beans. Methylene blue, the usual antidote for methemoglobinemia, is contraindicated: it can cause severe breakdown of red cells and anemia, and it may not work, because it may not be turned into its active form.",
+   "conditions": "It is an enzyme problem, not an allergy. Supportive care, exchange transfusion and hyperbaric oxygen are the other treatments the prilocaine label lists (LA-9).",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-provayblue",
+     "loc": "5.4",
+     "quote": "may result in severe hemolysis and severe anemia"
+    },
+    {
+     "src": "dm-provayblue",
+     "loc": "5.4",
+     "quote": "is contraindicated for use in patients with glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+    },
+    {
+     "src": "dm-provayblue",
+     "loc": "5.3",
+     "quote": "may not be effective in patients with glucose-6-phosphate dehydrogenase (G6PD) deficiency"
+    },
+    {
+     "src": "medlineplus-g6pd",
+     "loc": "Description",
+     "quote": "most often triggered by bacterial or viral infections or by certain drugs"
+    },
+    {
+     "src": "medlineplus-g6pd",
+     "loc": "Causes",
+     "quote": "protects red blood cells from the effects of potentially harmful molecules called reactive oxygen species"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-17",
+   "topic": "Clopidogrel and CYP2C19",
+   "claim": "Clopidogrel does nothing until liver enzymes, mainly CYP2C19, turn it into its active form. A poor metabolizer has two nonworking copies of the gene, makes less of the active form and gets less antiplatelet effect, so a stent is less protected from clots. The label says to consider another P2Y12 inhibitor for these patients. Stopping clopidogrel raises the risk of heart attack and stroke.",
+   "conditions": "The prescriber changes the drug, not the dentist. For most drugs a poor metabolizer has higher levels; clopidogrel is the reverse because it is a prodrug.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-clopidogrel-apotex",
+     "loc": "Boxed warning",
+     "quote": "forms less of the active metabolite and so has a reduced effect on platelet activity in patients who are homozygous for nonfunctional alleles of the CYP2C19 gene"
+    },
+    {
+     "src": "dm-clopidogrel-apotex",
+     "loc": "Boxed warning",
+     "quote": "Consider use of another platelet P2Y"
+    },
+    {
+     "src": "dm-clopidogrel-apotex",
+     "loc": "5.3",
+     "quote": "Discontinuation of clopidogrel tablets increases the risk of cardiovascular events"
+    },
+    {
+     "src": "medlineplus-clopidogrel-resistance",
+     "loc": "Description",
+     "quote": "those with stents can develop blood clots (thromboses) within the stents, impeding blood flow"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-14",
+   "topic": "Hydroxychloroquine on a medicine list",
+   "claim": "Hydroxychloroquine treats lupus and rheumatoid arthritis as well as malaria. For lupus or arthritis it is taken once or twice a day. To prevent malaria it is taken once a week, around a trip.",
+   "conditions": "It is also used for some other conditions, such as porphyria cutanea tarda. The drug alone does not make the diagnosis.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "Why is this medication prescribed?",
+     "quote": "systemic lupus erythematosus (SLE or lupus; an autoimmune disease"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "How should this medicine be used?",
+     "quote": "it is usually taken once or twice a day"
+    },
+    {
+     "src": "medlineplus-hydroxychloroquine",
+     "loc": "How should this medicine be used?",
+     "quote": "one dose is usually taken once a week on exactly the same day of each week"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-15",
+   "topic": "Lupus before surgery: platelets and kidneys",
+   "claim": "Lupus can lower the platelet count, sometimes severely, and can damage the kidneys. Up to half of adults with lupus have kidney disease. It can show as swollen legs or ankles, foamy urine and high blood pressure. A blood test for creatinine and a urine test check for it.",
+   "conditions": "Blood thinners or lupus anticoagulant are separate questions. A high blood pressure or swelling has other causes too.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-sle",
+     "loc": "Other parts of the body",
+     "quote": "Severely low blood platelet count called thrombocytopenia (platelets are needed to stop any bleeding)"
+    },
+    {
+     "src": "medlineplus-sle",
+     "loc": "Symptoms",
+     "quote": "Blood abnormalities including anemia , low white blood cell or platelet count"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "How common",
+     "quote": "In adults who have lupus, as many as 5 out of 10 will have kidney disease"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "Symptoms",
+     "quote": "usually in the legs, feet, or ankles, and less often in the hands or face"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "Symptoms",
+     "quote": "You may also develop high blood pressure"
+    },
+    {
+     "src": "niddk-lupus-nephritis",
+     "loc": "Tests",
+     "quote": "The blood test measures creatinine"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-16",
+   "topic": "Prick test or patch test",
+   "claim": "A skin prick test is read in 15 to 20 minutes and looks for immediate reactions, which IgE causes. A patch test holds the substance on the skin for 48 hours and is read at 72 to 96 hours. It looks for delayed contact reactions, such as a nickel rash, which T cells cause.",
+   "conditions": "A negative patch test makes a contact allergy much less likely, but no skin test is perfect.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Skin prick test",
+     "quote": "Results are usually seen within 15 to 20 minutes"
+    },
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Patch testing",
+     "quote": "Patch testing is a method to diagnose the cause of skin reactions that occur after the substance touches the skin"
+    },
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Patch testing",
+     "quote": "Possible allergens are taped to the skin for 48 hours"
+    },
+    {
+     "src": "medlineplus-allergy-skin-test",
+     "loc": "Patch testing",
+     "quote": "The provider will look at the area in 72 to 96 hours"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-17",
+   "topic": "A positive ANA by itself",
+   "claim": "More than 95% of people with lupus have a positive antinuclear antibody (ANA) test, but up to 15% of healthy people do too. Only about 11 to 13% of people with a positive test have lupus or another autoimmune or connective tissue disease. A low titer with no other findings carries a very low chance of lupus later. A negative test makes lupus much less likely.",
+   "conditions": "Some laboratories call only 1:160 or higher positive. New joint swelling, sun rash, mouth sores or low blood counts change the odds.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "acr-ana-2025",
+     "loc": "Relationship to disease",
+     "quote": "More than 95% of people with lupus will test positive for ANA, so a negative ANA test may help exclude that diagnosis"
+    },
+    {
+     "src": "acr-ana-2025",
+     "loc": "Relationship to disease",
+     "quote": "Up to 15% of completely healthy people have a positive ANA test"
+    },
+    {
+     "src": "acr-ana-2025",
+     "loc": "Relationship to disease",
+     "quote": "only about 11-13% of people with a positive ANA test actually have lupus"
+    },
+    {
+     "src": "medlineplus-ana-panel",
+     "loc": "Considerations",
+     "quote": "There is a very low chance of developing SLE at some time later in life if the only finding is a low titer of ANA"
+    },
+    {
+     "src": "medlineplus-ana-panel",
+     "loc": "Abnormal results",
+     "quote": "A positive ANA is not enough to make a diagnosis"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-18",
+   "topic": "Testing for cyclic neutropenia",
+   "claim": "In cyclic neutropenia the neutrophil count is low for only a few days in each cycle of about 21 days, so one count between attacks can be normal. A complete blood count two or three times a week for six weeks shows whether the count rises and falls or stays low.",
+   "conditions": "Gene testing of ELANE can confirm it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "hematolrep-child-neutropenia-2024",
+     "loc": "Diagnostic approach",
+     "quote": "complete blood count should be repeated 2–3 per week for 6 weeks to differentiate cyclic neutropenia from severe chronic neutropenia"
+    },
+    {
+     "src": "medlineplus-cyclic-neutropenia",
+     "loc": "Description",
+     "quote": "neutropenia recurs every 21 days and lasts about 3 to 5 days"
+    },
+    {
+     "src": "medlineplus-cyclic-neutropenia",
+     "loc": "Description",
+     "quote": "People with cyclic neutropenia have these health problems only during episodes of neutropenia"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-14",
+   "topic": "Hydroxyurea and blood counts",
+   "claim": "Hydroxyurea for sickle cell disease can hold back the bone marrow and lower the neutrophils and platelets. The label calls for a blood count every two weeks and stops the drug when neutrophils fall under 2,000/mm³ or platelets under 80,000/mm³. Counts usually recover in about two weeks. A rise in fetal hemoglobin shows that the drug is working.",
+   "conditions": "The cutoffs are for the drug, not for dental care. Do not key them as a limit for an extraction.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "dm-droxia",
+     "loc": "5.1",
+     "quote": "DROXIA may cause severe myelosuppression"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "2.1",
+     "quote": "Monitor the patient's blood count every two weeks"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "Table 1",
+     "quote": "platelets <80,000/mm"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "Table 1",
+     "quote": "neutrophils <2000 cells/mm"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "6",
+     "quote": "Hematologic recovery usually occurred in two weeks"
+    },
+    {
+     "src": "dm-droxia",
+     "loc": "2",
+     "quote": "Monitor for an increase in HbF of at least two-fold over the baseline value"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-15",
+   "topic": "Jaundice or carotene",
+   "claim": "Jaundice colors the skin, the whites of the eyes and the inside of the mouth yellow, because bilirubin has built up. It often comes with dark urine, pale stools and itching, and points to the liver, gallbladder, bile ducts or pancreas. Eating a lot of carrots can turn the skin yellow, most on the palms, soles, forehead and tip of the nose, but it spares the whites of the eyes and the lining of the mouth.",
+   "conditions": "Jaundice from a cancer may cause no pain. The cause needs a bilirubin test and an examination by a physician.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Symptoms",
+     "quote": "Yellow skin and the white part of the eyes (sclera)"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Symptoms",
+     "quote": "Yellow color inside the mouth"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Causes",
+     "quote": "Cancer of the liver, bile ducts or pancreas"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Symptoms",
+     "quote": "Cancers may produce no symptoms, or there may be fatigue, weight loss, or other symptoms"
+    },
+    {
+     "src": "medlineplus-jaundice",
+     "loc": "Causes",
+     "quote": "Jaundice is often a sign of a problem with the liver, gallbladder, or pancreas"
+    },
+    {
+     "src": "cureus-carotenemia-2019",
+     "loc": "Discussion",
+     "quote": "Pigmentation spares the sclera and mucous membranes (unlike jaundice) and concentrates on the palms"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-16",
+   "topic": "Prednisone and the white count",
+   "claim": "Corticosteroids can raise the white blood cell count without any infection. In hospital patients with no infection the count peaked about two days after the first dose, and high doses raised it by about 4,800/mm³ on average. A normal count is about 4,500 to 11,000.",
+   "conditions": "Steroids can also hide the signs of infection, so the patient is told what to watch for. A larger rise than expected needs another explanation.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-wbc",
+     "loc": "Considerations",
+     "quote": "Corticosteroids"
+    },
+    {
+     "src": "medlineplus-wbc",
+     "loc": "Normal results",
+     "quote": "The normal number of WBCs in the blood is 4,500 to 11,000 WBCs per microliter"
+    },
+    {
+     "src": "jhm-steroid-wbc-2025",
+     "loc": "Abstract",
+     "quote": "WBC response peaked at 48 h after steroid administration"
+    },
+    {
+     "src": "jhm-steroid-wbc-2025",
+     "loc": "Results",
+     "quote": "4.84 × 10"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-17",
+   "topic": "One low GFR is not chronic kidney disease",
+   "claim": "Chronic kidney disease needs proof that the problem has lasted at least three months. One low estimated GFR may come from a recent acute kidney injury, so it is checked against older results and repeated.",
+   "conditions": "Kidney damage lasting three months also counts, even with a normal GFR. A suspected acute injury is rechecked sooner.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "kdigo-ckd-2024",
+     "loc": "Practice Point 1.1.3.2",
+     "quote": "Do not assume chronicity based upon a single abnormal level for eGFR and ACR"
+    },
+    {
+     "src": "kdigo-ckd-2024",
+     "loc": "Practice Point 1.1.3.1",
+     "quote": "Proof of chronicity (duration of a minimum of 3 months) can be established by"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -11978,5 +11978,129 @@
     "org": "National Kidney Foundation",
     "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021",
     "kind": "html"
+  },
+  "medlineplus-pche": {
+    "title": "Pseudocholinesterase deficiency",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/pseudocholinesterase-deficiency/",
+    "kind": "html"
+  },
+  "dm-anectine": {
+    "title": "Anectine (succinylcholine chloride) injection, Sandoz",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=04a4e6f5-6fa1-42e1-a3f9-21fca7786b15",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/04a4e6f5-6fa1-42e1-a3f9-21fca7786b15.xml",
+    "kind": "spl",
+    "date": "2026-08-03"
+  },
+  "dm-provayblue": {
+    "title": "ProvayBlue (methylene blue) injection, American Regent",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4f6848e5-35ed-4046-b13c-3032b5ba3232.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "medlineplus-g6pd": {
+    "title": "Glucose-6-phosphate dehydrogenase deficiency",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/",
+    "kind": "html"
+  },
+  "medlineplus-desmopressin": {
+    "title": "Desmopressin",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a608010.html",
+    "kind": "html"
+  },
+  "medlineplus-hydroxychloroquine": {
+    "title": "Hydroxychloroquine",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a601240.html",
+    "kind": "html"
+  },
+  "dm-droxia": {
+    "title": "Droxia (hydroxyurea) capsules, Waylis Therapeutics",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4ad13dc6-a2ab-4308-96b3-7c642c92cc23",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ad13dc6-a2ab-4308-96b3-7c642c92cc23.xml",
+    "kind": "spl",
+    "date": "2025-09-15"
+  },
+  "hematolrep-child-neutropenia-2024": {
+    "title": "Neutropenia in Childhood: A Narrative Review and Practical Diagnostic Approach",
+    "org": "Hematology Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11203312/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11203312&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "niddk-lupus-nephritis": {
+    "title": "Lupus and Kidney Disease (Lupus Nephritis)",
+    "org": "NIDDK, National Institutes of Health",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/lupus-nephritis",
+    "kind": "html"
+  },
+  "medlineplus-allergy-skin-test": {
+    "title": "Allergy testing - skin",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003519.htm",
+    "kind": "html"
+  },
+  "dm-clopidogrel-apotex": {
+    "title": "Clopidogrel tablets, Apotex",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=edae8df1-caf9-ff72-1304-5ae8b355f8e7",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/edae8df1-caf9-ff72-1304-5ae8b355f8e7.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "medlineplus-clopidogrel-resistance": {
+    "title": "Clopidogrel resistance",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/clopidogrel-resistance/",
+    "kind": "html"
+  },
+  "acr-ana-2025": {
+    "title": "Antinuclear Antibodies (ANA)",
+    "org": "American College of Rheumatology",
+    "url": "https://rheumatology.org/patients/antinuclear-antibodies-ana",
+    "kind": "html",
+    "date": "2025-02"
+  },
+  "medlineplus-ana-panel": {
+    "title": "Antinuclear antibody panel",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003535.htm",
+    "kind": "html"
+  },
+  "medlineplus-jaundice": {
+    "title": "Jaundice",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000210.htm",
+    "kind": "html"
+  },
+  "cureus-carotenemia-2019": {
+    "title": "Carotenemia: A Case Report",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6758952/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6758952&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "medlineplus-wbc": {
+    "title": "WBC count",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003643.htm",
+    "kind": "html",
+    "date": "2025-02-03"
+  },
+  "jhm-steroid-wbc-2025": {
+    "title": "Elevation in white blood cell count after corticosteroid use in noninfected hospitalized patients",
+    "org": "Journal of Hospital Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12318454/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12318454&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
   }
 }
