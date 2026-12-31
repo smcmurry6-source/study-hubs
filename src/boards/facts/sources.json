@@ -16055,6 +16055,51 @@
     "kind": "xml",
     "date": "2026-08"
   },
+  "3m-pano-cbct-2017": {
+    "title": "Differences between panoramic and Cone Beam-CT in the surgical evaluation of lower third molars",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Rodriguez Y Baena R et al. J Clin Exp Dent. 2017;9(2):e259-e265. doi:10.4317/jced.53234",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5303328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5303328&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "3m-real-contact-2021": {
+    "title": "Artificial Intelligence Model to Detect Real Contact Relationship between Mandibular Third Molars and Inferior Alveolar Nerve Based on Panoramic Radiographs",
+    "org": "Diagnostics (Basel)",
+    "citation": "Zhu T et al. Diagnostics (Basel). 2021;11(9):1664. doi:10.3390/diagnostics11091664",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8465495/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8465495&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "3m-expert-consensus-2026": {
+    "title": "Expert consensus on the management of third molar health",
+    "org": "International Journal of Oral Science",
+    "citation": "Sun R et al. Int J Oral Sci. 2026;18(1). doi:10.1038/s41368-025-00413-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13079848&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ian-ln-injury-2024": {
+    "title": "Clinical insights into traumatic injury of the inferior alveolar and lingual nerves: a comprehensive approach from diagnosis to therapeutic interventions",
+    "org": "Clinical Oral Investigations",
+    "citation": "Kämmerer PW et al. Clin Oral Investig. 2024;28(4):216. doi:10.1007/s00784-024-05615-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942925/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10942925&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ian-repair-review-2025": {
+    "title": "Nerve Repair Strategies in Iatrogenic Inferior Alveolar Nerve Injuries: A Systematic Review",
+    "org": "Cureus",
+    "citation": "Olmedo Verdezoto JA et al. Cureus. 2025;17(6):e86657. doi:10.7759/cureus.86657",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12288704/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12288704&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
   "midmark-m9-m11-quick": {
     "title": "M9 / M11 Steam Sterilizer: quick reference (cycle parameters)",
     "org": "Midmark",

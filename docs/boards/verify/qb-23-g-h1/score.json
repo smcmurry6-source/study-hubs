@@ -1,0 +1,36 @@
+[
+ {
+  "id": "b-oms-0184",
+  "key": "D",
+  "sure": [
+   65,
+   62
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "The stem takes care to point out the canal's upper edge near the root ends, and D's hedge that a flat image can show overlap without proving contact is the classic teaching point, while C's 'must' is too absolute.",
+   "The hedged wording 'may not be touching' fits the standard teaching that overlap on a two-dimensional image doesn't prove contact, while B and C are overstated; whether the roots actually reach the canal can't be told without the image, so A stays possible."
+  ]
+ },
+ {
+  "id": "b-oms-0186",
+  "key": "A",
+  "sure": [
+   86,
+   86
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": false,
+  "clues": [
+   "The tooth is 'lying on its side' and the dentist has never raised a flap, while tooth 1 is erupted with short, fused roots and is biting on the sore gum, so the simple extraction is tooth 1 and the surgical one is referred.",
+   "The tooth is 'lying on its side' and the dentist 'has never raised a flap', while tooth 1 is erupted with short, fused roots and bites on the sore gum, so only tooth 1 is within the dentist's skills."
+  ]
+ }
+]
