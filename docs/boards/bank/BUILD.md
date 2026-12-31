@@ -209,7 +209,8 @@ and move answers off the middle of its number scales.
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
   - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
   - [x] 2026-12-30 · [QB-13-02](reports/QB-13.md). 9 added (7 CC39–56). Now 107/143 standalones.
-    QB-13-03 starts at `b-prof-0238`. Rerun the prof map and reserve at least 32 of the remaining 36 for Practice and Profession.
+  - [x] 2026-12-31 · [QB-13-03](reports/QB-13.md). Ten added (nine CC39–56). Now 117/143 standalones.
+    QB-13-04 starts at `b-prof-0248`. Rerun the prof map. At least 23 of the remaining 26 should be Practice and Profession.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   Verify the source date and scope of each rule.
 - [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication

@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,104 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,114 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md) and [general pathology](bank/reports/QB-10.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -263,7 +263,7 @@ readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
   lean on the Part A hospital-stay rule three times. Re-check the CMS dental page (FIN-6, FIN-7) at each release.
 
 **Professionalism Part B complete** (2026-12-22). All 72 checked, 22 across five cases.
-[QB-13-02](bank/reports/QB-13.md) brings prof to 107 standalones and 21 case questions, none pending. See the report for QB-13-03.
+[QB-13-03](bank/reports/QB-13.md) brings prof to 117 standalones and 21 case questions, none pending. See the report for QB-13-04.
 At yearly review, recheck the HIPAA access deadlines in HPA-12 and the status of Section 1557.
 Keep the disability law written out and state-specific limits out of keys.
 

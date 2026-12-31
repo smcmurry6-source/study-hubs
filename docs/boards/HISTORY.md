@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Professionalism, third batch (QB-13-03)
+
+Ten new standalones cover downtime recovery, communication, hand symptoms, limits of training, self-assessment, near misses, workspace design, marketing, emergency plans and remote care. Nine count toward Practice and Profession. The [report](bank/reports/QB-13.md) records the review and the next 26 standalones.
+
 ### 2026-12-31 · Pharmacology, sixth batch (QB-08-06)
 
 Fourteen new pharmacology questions, 2,104 in all, which takes pharmacology to 132 of the 149 planned: which antibiotic repeats a cephalexin reaction, a sedative that gets along with Paxlovid, codeine while breastfeeding, serotonin syndrome after tramadol, what comes first in an overdose, and what "FDA cleared" really means.
