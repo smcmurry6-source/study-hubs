@@ -2296,21 +2296,21 @@ const items = [
     refs: ['PT-3', 'PT-4', 'MG-6', 'PH-5'],
     cc: 'CC37', cc2: ['CC22'], fk: 'FK10', fk2: ['FK7'], cog: 3, diff: 3, concept: 'reevaluation-change-vs-goal', sec: 'perio-maintenance' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0204', phase: 'prev',
-    stem: 'A 58-year-old\'s periodontitis is under control, and he flosses between all his teeth every day. His gums have receded at the lower front teeth, leaving open dark triangles there. Between his back teeth, the papillae fill the spaces, and the smallest interdental brush won\'t go through. What should he use to clean between his teeth?',
+    stem: 'A 58-year-old\'s periodontitis is under control. His gums have receded, and there are open dark triangles between his lower front teeth. He flosses there every day with good technique, but plaque and bleeding remain. What should he change in those spaces?',
     choices: [
-      'Floss between all of the teeth',
-      'Interdental brushes in front, floss in back',
-      'Interdental brushes in front, a toothbrush alone in back',
-      'A water flosser between all of the teeth'
+      'Floss twice a day instead of once',
+      'Use an antiseptic rinse after the floss',
+      'Use an interdental brush instead of floss',
+      'Use a water flosser instead of floss'
     ],
-    answer: 1,
+    answer: 2,
     fixed: false,
-    ex: 'Interdental brushes clean better than floss, so they come first wherever they fit. Open triangles have plenty of room for one. Floss is thin enough for the back spaces, where a brush would be forced. Flossing everywhere is tempting because he already does it daily. But a flat strand of floss misses plaque that a brush reaches in an open space. A water flosser can calm the gums, but it hasn\'t clearly been shown to remove more plaque.',
+    ex: 'In an open space, floss touches only part of the root surface. An interdental brush fills the space, and studies found that it cleans better than floss. So it comes first wherever it fits. Floss is still right where the papilla fills the space and a brush won\'t go through. The water flosser is the tempting choice. It can calm the gums, but it hasn\'t clearly been shown to remove more plaque.',
     why: [
-      'Floss still suits the back teeth. In the open front spaces, a brush cleans better.',
-      'Correct. The brush goes where there is room for it, and floss goes where there isn\'t.',
-      'The front is right. But a toothbrush doesn\'t reach between the back teeth, and floss still fits there.',
-      'In the trials behind the European guideline, a water flosser calmed the gums but didn\'t clearly remove more plaque.'
+      'His technique is good already. The trouble is the tool, because floss cleans an open space poorly.',
+      'A rinse doesn\'t take the place of removing plaque, and floss is still leaving plaque there.',
+      'Correct. The space is open enough for a brush, and a brush cleans it better than floss.',
+      'In the trials behind the European guideline, a water flosser calmed the gums but didn\'t clearly remove more plaque. He has both problems.'
     ],
     cue: 'Brush between the teeth where it fits. Floss where it doesn\'t.',
     refs: ['PT-14'],
@@ -2323,7 +2323,7 @@ const items = [
     sec: 'perio-maintenance'
   },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0205', phase: 'dx',
-    pbox: { patient: 'Female, 35 years old', cc: '"My last dentist said I have gum disease." (never treated)', hx: ['No diabetes; no medications', 'Never smoked'], findings: ['Worst site, tooth 14 mesial: bone loss 40% of the root length', 'The same site on a radiograph from 5 years ago: 1 mm less bone loss', 'No other site has lost more bone since then', 'Light plaque'] },
+    pbox: { patient: 'Female, 35 years old', cc: '"My last dentist said I have gum disease." (never treated)', hx: ['No diabetes; no medications', 'Never smoked'], findings: ['Worst site, tooth 14 mesial: bone loss 40% of the root length', 'The same site on a radiograph from 5 years ago: 1 mm less bone loss', 'No other site has lost bone since then', 'Light plaque'] },
     stem: 'Which grade fits her periodontitis, and why?',
     choices: [
       'Grade A, because she doesn\'t smoke or have diabetes',
@@ -2350,12 +2350,12 @@ const items = [
     sec: 'perio-staging-grading'
   },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0206', phase: 'dx',
-    stem: 'A 24-year-old student has had painful, bleeding gums for four days. The tips of several papillae are dead and covered by a gray layer. It is finals week, and she smokes and sleeps about four hours a night. She has no fever and hasn\'t seen a doctor in years. The dentist gently cleans the area today. Which test should the dentist also recommend?',
+    stem: 'A 24-year-old student has had painful, bleeding gums for four days. The tips of several papillae are dead and covered by a gray layer. It is finals week, and she smokes and sleeps about four hours a night. She has no fever and no known medical problems. The dentist gently cleans the area and will see her again in two days. What else, if anything, should the dentist do now?',
     choices: [
-      'No test unless it comes back',
-      'A biopsy of one of the papillae',
-      'A culture of the gray layer',
-      'A blood test for HIV infection'
+      'Nothing more unless it comes back',
+      'Take a biopsy of one of the papillae',
+      'Take a culture of the gray layer',
+      'Offer her a blood test for HIV'
     ],
     answer: 3,
     fixed: false,

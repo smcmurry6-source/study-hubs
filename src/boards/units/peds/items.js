@@ -2527,14 +2527,14 @@ const items = [
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0195', phase: 'prev',
     stem: "An 11-year-old basketball player got braces on her upper teeth this week. Her upper front teeth stick out, and she still has a few baby teeth. The dentist orders a custom mouthguard. What should the lab be told?",
     choices: [
-      "Make it for the lower teeth, which have no brackets",
-      "Cover the upper front teeth only, so it is easy to breathe",
-      "Fit it closely around each upper bracket, so it stays in",
-      "Leave some space around the upper brackets and teeth"
+      "Make it for the lower teeth instead of the upper",
+      "Cover the upper front teeth and leave out the rest",
+      "Fit it closely around each of the upper brackets",
+      "Leave space around the upper brackets and teeth"
     ],
     answer: 3,
     fixed: false,
-    ex: "Her teeth are about to move, her last baby teeth will fall out, and new teeth will come in. A guard made to today's exact shape may soon stop fitting. The lab can build in space for the brackets and for those changes. A close fit is the tempting choice, because it is what makes a custom guard good for a child without braces. Hers still needs checking at each visit and a new one when it no longer fits.",
+    ex: "Her teeth are about to move, her last baby teeth will fall out, and new teeth will come in. A guard made to today's exact shape may soon stop fitting. The lab can build in space for the brackets and for those changes. A close fit is the tempting choice, because it is what makes a custom guard good for a child without braces. Hers still needs checking as her teeth move, and she needs a new one when it no longer fits.",
     why: [
       "Upper front teeth take most of the blows, and hers stick out. A guard usually covers the upper arch.",
       "A guard should cover all the teeth in the arch.",
@@ -2561,7 +2561,7 @@ const items = [
     ],
     answer: 0,
     fixed: false,
-    ex: "Most primary teeth that are pushed in come back down by themselves, so the dentist leaves tooth E alone and follows it. Taking it out is the tempting answer: older guidelines advised it when the root pointed toward the permanent tooth. The 2020 guideline dropped that advice, because taking the tooth out can hurt the permanent tooth bud further. Tell the parents that tooth 8 may still be affected by the fall.",
+    ex: "Most primary teeth that are pushed in come back down by themselves, so the dentist leaves tooth E alone and follows it. Taking it out is the tempting answer: older guidelines advised it when the root pointed toward the permanent tooth. The 2020 guideline dropped that advice, because taking the tooth out can hurt the permanent tooth bud further. Tell the parents that tooth 8 may still be affected by the fall. If tooth E gets infected later, it will need treatment.",
     why: [
       "Correct. It will probably come down without help, and leaving it avoids more harm to tooth 8.",
       "This was once the advice when the root pointed toward the permanent tooth. It can add to the damage, and the tooth usually comes down.",
@@ -2578,21 +2578,21 @@ const items = [
     sec: "peds-trauma"
   },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0197', phase: 'plan',
-    stem: "A 6-year-old's father is worried about \"two rows of teeth.\" Teeth 24 and 25 have come in behind teeth O and P, which are a little loose. Her lower arch has about enough room. If the dentist does nothing now, what will most likely happen?",
+    stem: "A 6-year-old's father is worried about \"two rows of teeth.\" Teeth 24 and 25 have come in behind teeth O and P. Teeth O and P are slightly loose, and her lower arch has about enough room. What should the dentist do?",
     choices: [
-      "Teeth O and P will stay until they are taken out",
-      "Teeth O and P will fall out by themselves",
-      "Teeth 24 and 25 will stop coming in",
-      "Teeth 24 and 25 will push out teeth N and Q"
+      "Take out teeth O and P today",
+      "Leave teeth O and P, and look again at her next visit",
+      "Take out teeth N, O, P and Q today to make room",
+      "Leave teeth O and P, and move teeth 24 and 25 with a wire"
     ],
     answer: 1,
     fixed: false,
-    ex: "In a two-year study of children with this double row, about 70% lost the baby incisors with no help. Only about 15% needed one taken out. So the dentist can reassure the father, have her wiggle the teeth, and look again in a few months. Expecting the baby teeth to stay is tempting, because the new teeth are behind them and not under them.",
+    ex: "In a two-year study of children with this double row, about 70% lost the baby incisors with no help. Only about 15% needed one taken out. The authors concluded that waiting is a reasonable plan. So the dentist can reassure the father and watch. Taking out teeth O and P is tempting because the new teeth are already in. It is still there as a choice later, if they don't fall out.",
     why: [
-      "This happened to only about 15% of the children in the study.",
-      "Correct. It is what happened to most of the children, so watching comes first.",
-      "Permanent incisors keep coming in behind the baby teeth. That is how the double row forms.",
-      "This can happen when the arch is short of room. Hers has about enough."
+      "Most of these teeth fall out without help, so taking them out now is probably not needed.",
+      "Correct. Most children with a double row lose the baby incisors without help.",
+      "This takes out four teeth when even two probably don't need it, and her arch has about enough room.",
+      "It is too early for a wire. Most children lose the baby incisors first, without any treatment."
     ],
     cue: "Double row of lower incisors at age 6: watch first.",
     refs: ["OSC-20"],

@@ -1833,12 +1833,12 @@ const items = [
     choices: [
       "Grinding tooth 2 until all the teeth meet together",
       "Braces to open the deep bite",
-      "A removable splint over all the upper teeth",
+      "A hard splint over all the upper teeth",
       "A steroid injection into the right jaw joint"
     ],
     answer: 2,
     fixed: false,
-    ex: "The pain comes from her muscles, and home care has only partly worked. The next step should be one that can be undone. A splint doesn't change the teeth or the bite, and there is some evidence that it eases the pain. Grinding tooth 2 is tempting because the early contact is easy to see. But grinding can't be undone, and reviews found that it doesn't help. A painless click needs no treatment.",
+    ex: "The pain comes from her muscles, and home care has only partly worked. The next step should be one that can be undone. A splint comes out whenever she likes and doesn't change the teeth or the bite, and there is some evidence that it eases the pain. Grinding tooth 2 is tempting because the early contact is easy to see. But grinding can't be undone, and reviews have found no sign that it helps. A painless click needs no treatment.",
     why: [
       "Reviews found no benefit from grinding the bite for jaw pain, and the enamel doesn't grow back.",
       "There is little evidence that braces ease this pain, and they change the bite for good.",
@@ -1848,7 +1848,7 @@ const items = [
     cue: "Jaw muscle pain after home care: a splint, not a new bite.",
     refs: ["TMD-11", "TMD-14", "TMD-15"],
     cc: "CC35",
-    fk: "FK7",
+    fk: "FK1",
     cog: 2,
     diff: 2,
     concept: "splint-before-bite-change",
@@ -1875,7 +1875,7 @@ const items = [
     refs: ["OSC-19"],
     cc: "CC34",
     fk: "FK4",
-    fk2: ["FK7"],
+    fk2: ["FK1"],
     cog: 3,
     diff: 3,
     concept: "palatal-canine-interception",
@@ -1887,14 +1887,14 @@ const items = [
       "Keep the teeth moving, but with a lighter force",
       "Take the braces off until the gums are healthy",
       "Close the last spaces first, and then treat the gums",
-      "Stop the force, but leave the braces on to hold the teeth"
+      "Stop the force, but leave the braces on"
     ],
     answer: 3,
     fixed: false,
-    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The European guideline is to stop the active force, hold the teeth where they are, and treat the gums. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
+    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The European guideline, in its UK version, says to stop the active force, hold the teeth where they are, and treat the gums. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
     why: [
       "A lighter force still moves the teeth while the disease is active.",
-      "This stops the force, but it also lets go of the teeth. They need to be held where they are.",
+      "This stops the force, but it also lets go of the teeth. They need to be held where they are for now.",
       "This keeps moving the teeth, and it leaves deep, bleeding pockets untreated for longer.",
       "Correct. The teeth rest where they are while the gums are treated. Then they can start moving again."
     ],
@@ -1902,7 +1902,6 @@ const items = [
     refs: ["OTM-12"],
     cc: "CC12",
     fk: "FK6",
-    fk2: ["FK7"],
     cog: 3,
     diff: 2,
     concept: "periodontitis-returns-during-braces",
