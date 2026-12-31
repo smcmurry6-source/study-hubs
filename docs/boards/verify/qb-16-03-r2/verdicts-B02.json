@@ -1,0 +1,12 @@
+[
+ {"id": "R01", "verdict": "pass", "issues": []},
+ {"id": "R02", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "The explanation argues against pausing the drug but never says that any change to it is the prescriber's decision, which IMP-33's conditions state. Option B names the prescriber, so a student could take the lesson to be that contacting the prescriber is the mistake.", "suggestion": "Add to the why line for B: 'Changes to the drug are the prescriber's decision, and an implant is no reason to ask for one.'"}
+ ]},
+ {"id": "R03", "verdict": "pass", "issues": [
+  {"check": "ambiguity", "severity": "low", "detail": "Keyed option D reads as if the final impressions could follow the surgery directly. The healing wait appears only in the explanation.", "suggestion": "Write D as 'Radiograph of the site, then tuberosity surgery, then final impressions after healing', and trim it or lengthen C so that D isn't clearly the longest."}
+ ]},
+ {"id": "R04", "verdict": "pass", "issues": [
+  {"check": "rationale", "severity": "low", "detail": "'The system decides which screw and driver fit' (why line for C) is slightly overstated. Within one system the screw can also depend on the platform size and on the abutment used, so diameter (option A) is not irrelevant. C is still the best answer, because size means little until the system is known.", "suggestion": "Write 'They name the system, which is the first thing needed to find the right screw and driver', and add to A 'Size helps only once the system is known.'"}
+ ]}
+]

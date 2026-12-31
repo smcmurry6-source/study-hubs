@@ -3253,7 +3253,7 @@ const items = [
     ],
     cue: 'After crown lengthening in front: keep temporaries 3 to 6 months while the gum grows back',
     refs: ['TPR-18', 'TPR-16', 'TPR-14'], cc: 'CC12', fk: 'FK6', cog: 3, diff: 2, concept: 'margins-after-crown-lengthening', sec: 'pros-fixed-clinical' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0245', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0245', phase: 'plan',
     stem: "A lower first molar broke on the cheek side, and the sound edge is now level with the bone. Crown lengthening with bone removal is being considered. Which finding argues most against it?",
     choices: [
       'A root canal filling is already in place',
@@ -3271,25 +3271,7 @@ const items = [
     ],
     cue: 'Before crown lengthening on a molar: check how far the furcation is below the bone',
     refs: ['TPR-19', 'TPR-14', 'TPR-16'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'crown-lengthening-furcation', sec: 'pros-fixed-clinical' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0246', phase: 'plan',
-    stem: "A patient is missing tooth 19 and is choosing between an implant crown and a bridge from tooth 18 to tooth 20. Which finding would most favor the bridge?",
-    choices: [
-      'Teeth 18 and 20 have never been filled, and their bone support is good',
-      'Bone above the nerve canal is 13 mm tall, and the ridge is 8 mm wide',
-      'Tooth 19 was lost to a root fracture, and the site has healed',
-      'Teeth 18 and 20 have each lost two cusps around a large filling'
-    ],
-    answer: 3,
-    ex: "The usual argument for an implant is that it leaves healthy neighbors uncut. With two cusps gone, teeth 18 and 20 will probably need crowns either way, so the bridge takes little more from them. An implant crown is still a fair choice, and one review found similar failure rates for the two. Sound, well-supported neighbors are the tempting answer because they can carry a bridge, but cutting them down is the very cost an implant avoids.",
-    why: [
-      'They could carry a bridge, but cutting two sound teeth is the main reason to choose an implant.',
-      'This is room for an implant, so it favors the implant if anything.',
-      'A healed site can take either one, and the way the tooth was lost doesn\'t decide it.',
-      'Correct. Crowns would cut these teeth down anyway, so the main cost of a bridge mostly disappears.'
-    ],
-    cue: 'Sound neighbors favor an implant; neighbors that need crowns make a bridge fair',
-    refs: ['PDX-21', 'TPR-2'], cc: 'CC29', fk: 'FK3', cog: 3, diff: 2, concept: 'bridge-when-neighbors-need-crowns', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0247', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0247', phase: 'tx',
     stem: "A patient with no natural teeth has worn the same dentures for 15 years. The denture teeth are flat, and the jaw now slides forward to find a bite. Which jaw position should be recorded for new dentures, and why?",
     choices: [
       'Centric relation, because it can be found again at each visit',
@@ -3307,7 +3289,7 @@ const items = [
     ],
     cue: 'No teeth to guide the bite: record centric relation, which the condyles set',
     refs: ['OCC-1', 'OCC-2', 'OCC-3'], cc: 'CC31', fk: 'FK1', cog: 2, diff: 2, concept: 'centric-relation-edentulous', sec: 'pros-occlusion' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0248', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0248', phase: 'fu',
     stem: "Two weeks after getting new complete dentures, a patient has a lower ridge that is sore all over and jaws that are tired by evening. The borders fit, and the bite is even. On repeated readings, nose to chin is 71 mm at rest and 70 mm with the teeth together. Which change is most likely to help?",
     choices: [
       'Reset the teeth so the jaw closes about 2 mm farther',
@@ -3325,7 +3307,7 @@ const items = [
     ],
     cue: 'Sore all over with tired jaws: measure the rest space. Under 2 mm suggests that the dentures are too tall',
     refs: ['CDN-34', 'CDN-9', 'CDN-12'], cc: 'CC37', fk: 'FK1', cog: 3, diff: 2, concept: 'denture-too-tall-discomfort', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0249', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0249', phase: 'tx',
     stem: "A lower molar is being prepared for a cast metal crown. The walls are 3 mm tall and converge 12 degrees in total, and the margin can't go any deeper. Which addition best helps the crown resist tipping?",
     choices: [
       'Grooves in the cheek and tongue walls',
@@ -3343,7 +3325,7 @@ const items = [
     ],
     cue: 'Molar walls under 4 mm: add grooves or boxes on the mesial and distal',
     refs: ['TPR-20', 'TPR-6'], cc: 'CC31', fk: 'FK3', cog: 2, diff: 2, concept: 'short-molar-proximal-grooves', sec: 'pros-fixed-prep' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0250', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0250', phase: 'fu',
     stem: "A new upper complete denture drops when the patient coughs, and it also makes the patient gag. Its back edge ends on the hard palate, in front of the hamular notches. Which change is most likely to help both problems?",
     choices: [
       'Shorten the back edge a little more',
@@ -3361,7 +3343,7 @@ const items = [
     ],
     cue: 'Upper denture drops and gags: check that the back edge reaches the vibrating line',
     refs: ['CDN-4', 'CDN-5'], cc: 'CC37', fk: 'FK1', cog: 2, diff: 2, concept: 'short-posterior-border', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0251', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0251', phase: 'prof',
     stem: "A resident of a Medicare-certified nursing home lost a lower denture in the laundry. The dentist's next visit to the home is in 5 weeks. The family asks what federal rules require of the home. Which answer is correct?",
     choices: [
       'A dental referral within 3 days, with the reasons for any delay on record',
@@ -3379,7 +3361,7 @@ const items = [
     ],
     cue: 'Nursing home, lost or broken denture: refer within 3 days',
     refs: ['PDX-22'], cc: 'CC54', fk: 'FK9', cog: 1, diff: 2, concept: 'nursing-home-lost-denture', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0252', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0252', phase: 'plan',
     stem: "A patient with moderate dementia has worn the same complete dentures every day for 14 years. They are now loose, and the teeth are worn. A new set is planned. What should guide its shape?",
     choices: [
       'Set the teeth over the crests of the ridges, for the best stability',
@@ -3388,7 +3370,7 @@ const items = [
       'Use larger front teeth and more lip support, for a younger look'
     ],
     answer: 1,
-    ex: "The tongue, lips and cheeks learn the outer shape and tooth positions of a denture, and learning a new shape gets harder with age and with dementia. A copy keeps that shape and still corrects what is wrong, here the fit and the worn bite. The evidence is limited, mostly expert papers and case reports. Better stability is a tempting goal, but a set that feels strange may not be worn at all.",
+    ex: "The tongue, lips and cheeks learn the outer shape and tooth positions of a denture, and learning a new shape gets harder with age and is probably harder still with dementia. A copy keeps that shape and still corrects what is wrong, here the fit and the worn bite. The evidence is limited, mostly expert papers and case reports. Better stability is a tempting goal, but a set that feels strange may not be worn at all.",
     why: [
       'It may be stable, but it moves the teeth away from where the tongue and cheeks expect them.',
       'Correct. The new set feels familiar, and its fit and bite can still be corrected.',
@@ -3397,7 +3379,7 @@ const items = [
     ],
     cue: 'Dementia and a familiar old denture: copy the shape, fix the fit and the bite',
     refs: ['CDN-35'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 1, concept: 'copy-denture-dementia', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0253', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0253', phase: 'plan',
     stem: "Teeth 9 and 10 have been missing for years. The neighbors have drifted in, so the gap is only 12 mm wide. The narrowest implant suited to the site is 3.5 mm. The patient wants fixed teeth, accepts narrow ones and won't wear braces. Which plan is best?",
     choices: [
       'Two implants, each 1.5 mm from the nearest tooth and 2 mm apart',
@@ -3415,7 +3397,7 @@ const items = [
     ],
     cue: 'Two implants side by side: 1.5 mm to each tooth, 3 mm between. If two won\'t fit in front, one can carry both',
     refs: ['IMP-6', 'IMP-31', 'PDX-17'], unnamed: { 'IMP-6': 'The 1.5 mm and 3 mm minimums are the same in every source we cite.', 'PDX-17': 'No figure is used, only that tooth-to-implant bridges did worst.' }, cc: 'CC12', fk: 'FK1', cog: 3, diff: 2, concept: 'two-missing-teeth-one-implant', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0254', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0254', phase: 'plan',
     stem: "In 10 days, surgeons will remove half of a patient's upper jaw for cancer. The teeth on the other side are sound. Which plan is best for the first plate that covers the opening?",
     choices: [
       'Impressions now, and the plate placed when the packing comes out',
@@ -3433,7 +3415,7 @@ const items = [
     ],
     cue: 'Upper jaw surgery planned: impressions before, a plate placed in the operating room',
     refs: ['PDX-23'], cc: 'CC12', fk: 'FK6', cog: 2, diff: 2, concept: 'surgical-obturator-timing', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0255', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0255', phase: 'prof',
     stem: "A patient with a screw-retained implant crown at tooth 30 is moving abroad. The dentist gives the patient a card to carry. If the crown's screw breaks, which entry on the card would help a new dentist most to find the right replacement?",
     choices: [
       'The implant\'s diameter and length',
@@ -3444,14 +3426,14 @@ const items = [
     answer: 3,
     ex: "Screw types and tightening torques differ from one implant system to another. When nobody knows the system, repairs are harder, and the implant or its parts can be damaged. The FDA tells patients to ask for the brand and model and keep them. Diameter and length are the tempting choice because they describe the implant, but many systems share the same sizes and use different screws.",
     why: [
-      'Implants of the same size come in different systems, each with its own screws.',
+      'Size helps only once the system is known. Implants of the same size come in different systems.',
       'It helps when the new screw goes in, but it can be looked up once the system is known.',
       'These would help to remake the crown, not to find its screw.',
-      'Correct. They name the system, and the system decides which screw and driver fit.'
+      'Correct. They name the system, the first thing anyone needs to find the right screw and driver.'
     ],
     cue: 'Give every implant patient a card with the maker and model',
     refs: ['IMP-32'], cc: 'CC46', fk: 'FK9', cog: 2, diff: 1, concept: 'implant-identity-record', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0256', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0256', phase: 'prof',
     stem: "A patient whose depression is well controlled with sertraline wants an implant. A pooled analysis of six retrospective cohort studies found that implants failed about 2.4 times as often in people who took drugs of this type. What should the dentist do?",
     choices: [
       'Discuss the link during consent, and leave the drug as it is',
@@ -3464,12 +3446,12 @@ const items = [
     why: [
       'Correct. The patient learns about a possible risk, and a treatment that works isn\'t disturbed.',
       'A link that is unproven as a cause can still matter to the patient. The authors advise raising it.',
-      'This treats a link as a cause. Stopping has known harms and no proven benefit for the implant.',
+      'This treats a link as a cause. Stopping has known harms and no proven benefit for the implant, so there is nothing to ask the prescriber for.',
       'A higher risk doesn\'t make failure likely. In these studies, most people on the drug had no failure.'
     ],
     cue: 'A link in cohort studies: tell the patient, but don\'t stop a drug that is working',
     refs: ['IMP-33'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'ssri-and-implant-failure', sec: 'pros-implants' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0257', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0257', phase: 'plan',
     stem: "A patient needs upper and lower complete dentures. With the jaw held at the planned bite, there is 4 mm between the right maxillary tuberosity and the retromolar pad. Which sequence is best?",
     choices: [
       'Final impressions, then dentures with thinner bases in that area',
@@ -3487,7 +3469,7 @@ const items = [
     ],
     cue: 'Under 1 cm at the tuberosity: radiograph for the sinus, reduce it, then impressions',
     refs: ['PPS-4', 'CDN-9'], cc: 'CC12', fk: 'FK1', cog: 2, diff: 2, concept: 'tuberosity-before-impressions', sec: 'pros-planning' },
-  { ...BASE, added: '2026-12-31', id: 'b-pros-0258', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0258', phase: 'plan',
     stem: "A new lower partial denture will be supported by tooth 28, which has a failing filling and needs a crown. The partial denture has been designed. Which order gives the best fit?",
     choices: [
       'Framework impression, then a crown shaped to fit the finished framework',
