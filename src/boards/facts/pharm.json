@@ -5944,7 +5944,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Sunitinib, a cancer drug that blocks blood vessel growth, has caused jaw necrosis by itself. Its label says to stop it for at least 3 weeks before an invasive dental procedure. The oncologist decides.",
-   "conditions": "A bisphosphonate or dental disease adds to the risk. AAOMS lists the drug group (MR-4).",
+   "conditions": "A bisphosphonate or dental disease adds to the risk. AAOMS lists the drug group (MR-4), though its case definition needs a bone drug too (MR-1). The full labels of anastrozole, leuprolide and trastuzumab were searched on 2026-12-31 and don't mention the jaw.",
    "units": [
     "pharm",
     "medcx",
@@ -5972,7 +5972,7 @@
    "id": "ONC-3",
    "status": "verified",
    "risk": "medium",
-   "claim": "Cetuximab blocks the epidermal growth factor receptor (EGFR). Normal skin and hair follicles carry that receptor too, and the drug binds to it there as well as on the tumor. An acne-like rash follows in about 8 in 10 patients, usually within the first two weeks.",
+   "claim": "Cetuximab blocks the epidermal growth factor receptor (EGFR). Normal skin and hair follicles carry that receptor too, and the drug binds to it there as well as on the tumor. An acne-like rash follows in about 8 in 10 patients, usually within the first two weeks, and mouth sores are more common too (31% against 19% when it was added to chemotherapy in one trial).",
    "conditions": "The label's mechanism text names skin and hair follicle; the mouth lining is also an epithelium, but the label doesn't name it. The oncologist decides whether to hold or reduce the drug.",
    "units": [
     "pharm",
@@ -5993,6 +5993,16 @@
      "src": "dm-erbitux",
      "loc": "Warnings 5.4",
      "quote": "Acneiform rash occurred in 82% of the 1373 patients"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "Warnings 5.4",
+     "quote": "Acneiform rash usually developed within the first two weeks of therapy"
+    },
+    {
+     "src": "dm-erbitux",
+     "loc": "Adverse reactions 6.1, table",
+     "quote": "Stomatitis 31 3 19 1"
     }
    ],
    "see": [
@@ -6039,7 +6049,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "Adalimumab (a TNF blocker for rheumatoid arthritis, Crohn disease and psoriasis) raises the risk of serious infections that can put patients in the hospital or kill them. Its label says to discontinue it if a serious infection or sepsis develops.",
-   "conditions": "The prescriber decides when it restarts. A mild local infection isn't what the warning describes. Celecoxib's label only warns that it can hide fever and other signs of infection.",
+   "conditions": "The prescriber decides when it restarts. A mild local infection isn't what the warning describes. The labels of hydroxychloroquine and omeprazole have no such warning (hydroxychloroquine's full text was searched on 2026-12-31). Celecoxib's label only warns that it can hide fever and other signs of infection.",
    "units": [
     "pharm",
     "medcx"
@@ -6155,6 +6165,11 @@
      "src": "dm-dilantin",
      "loc": "Drug interactions",
      "quote": "Phenytoin is extensively bound to plasma proteins"
+    },
+    {
+     "src": "dm-dilantin",
+     "loc": "Adverse reactions, Nervous system",
+     "quote": "Reactions include nystagmus, ataxia, slurred speech"
     }
    ],
    "see": [
