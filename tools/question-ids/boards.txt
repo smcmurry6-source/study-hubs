@@ -2231,3 +2231,20 @@ b-prof-0243
 b-prof-0244
 b-prof-0246
 b-prof-0247
+b-pharm-0284
+b-pharm-0280
+b-pharm-0281
+b-pharm-0276
+b-pharm-0279
+b-pharm-0287
+b-pharm-0271
+b-pharm-0272 retired
+b-pharm-0274
+b-pharm-0275
+b-pharm-0277
+b-pharm-0278
+b-pharm-0285
+b-pharm-0282
+b-pharm-0283
+b-pharm-0286
+b-pharm-0273

@@ -13563,7 +13563,7 @@
   },
   "dm-afinitor": {
     "title": "Afinitor (everolimus) tablets, Novartis",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2150f73a-179b-4afc-b8ce-67c85cc72f04",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2150f73a-179b-4afc-b8ce-67c85cc72f04.xml",
     "kind": "spl",
@@ -13571,7 +13571,7 @@
   },
   "dm-humira": {
     "title": "Humira (adalimumab) injection, AbbVie",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=608d4f0d-b19f-46d3-749a-7159aa5f933d",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/608d4f0d-b19f-46d3-749a-7159aa5f933d.xml",
     "kind": "spl",
@@ -13579,7 +13579,7 @@
   },
   "dm-sutent": {
     "title": "Sutent (sunitinib malate) capsules, Pfizer",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c.xml",
     "kind": "spl",
@@ -13587,7 +13587,7 @@
   },
   "dm-dilantin": {
     "title": "Dilantin (extended phenytoin sodium) capsules",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db8c69b0-4697-433e-98c7-b0b2d2c52a83",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/db8c69b0-4697-433e-98c7-b0b2d2c52a83.xml",
     "kind": "spl",
@@ -13595,7 +13595,7 @@
   },
   "dm-cosentyx": {
     "title": "Cosentyx (secukinumab) injection, Novartis",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=77c4b13e-7df3-42d4-81db-3d0cddb7f67a",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/77c4b13e-7df3-42d4-81db-3d0cddb7f67a.xml",
     "kind": "spl",
@@ -13603,7 +13603,7 @@
   },
   "dm-dupixent": {
     "title": "Dupixent (dupilumab) injection, Sanofi-Aventis",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=595f437d-2729-40bb-9c62-c8ece1f82780",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/595f437d-2729-40bb-9c62-c8ece1f82780.xml",
     "kind": "spl",
@@ -13611,7 +13611,7 @@
   },
   "dm-nemluvio": {
     "title": "Nemluvio (nemolizumab-ilto) injection, Galderma",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9229ef1-ac60-4c24-afb6-009d3c781687",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/e9229ef1-ac60-4c24-afb6-009d3c781687.xml",
     "kind": "spl",
@@ -13619,7 +13619,7 @@
   },
   "dm-adbry": {
     "title": "Adbry (tralokinumab-ldrm) injection, LEO Pharma",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8020b69-3001-44e2-9b5d-5f93d9aaf6e1",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d8020b69-3001-44e2-9b5d-5f93d9aaf6e1.xml",
     "kind": "spl",
@@ -13635,7 +13635,7 @@
   },
   "dm-bismuth": {
     "title": "Bismuth subsalicylate suspension 525 mg per 30 mL",
-    "org": "DailyMed (NLM)",
+    "org": "FDA label (DailyMed)",
     "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=609b5203-cd98-8a25-e063-6394a90aedf8",
     "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/609b5203-cd98-8a25-e063-6394a90aedf8.xml",
     "kind": "spl",
