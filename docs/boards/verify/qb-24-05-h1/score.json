@@ -1,0 +1,70 @@
+[
+ {
+  "id": "b-pros-0132",
+  "key": "B",
+  "sure": [
+   41,
+   43
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "A cement-retained crown with bleeding, suppuration and bone loss points to excess cement, but the findings are the same mesially and distally, so the side is a guess.",
+   "A cement-retained crown with bleeding and suppuration points to retained cement and 'crown intact' argues against a gap, but the mesial and distal findings are identical, so the side is nearly a guess."
+  ]
+ },
+ {
+  "id": "b-rad-0127",
+  "key": "A",
+  "sure": [
+   47,
+   46
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A ghost image falls on the opposite side and higher than the real object, which leaves only A or C; nothing in the words says which ear.",
+   "Ghost images always fall higher and on the opposite side, which rules out the 'lower' choices, but nothing in the words says which ear has the piercing."
+  ]
+ },
+ {
+  "id": "b-rad-0251",
+  "key": "A",
+  "sure": [
+   35,
+   23
+  ],
+  "picked": [
+   "A",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "The pregnancy and the need to see the apices suggest the point is not to repeat an image that still shows the root tips, though a cone cut over the apices would mean a retake; the side of the blank area is a guess.",
+   "Pain on biting and an old bitewing that excludes the apices make the root tips the area that matters, though the pregnancy hints at avoiding an unnecessary retake if only a crown is cut off."
+  ]
+ },
+ {
+  "id": "b-opath-0319",
+  "key": "C",
+  "sure": [
+   82,
+   81
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "The enlargement involves the right body, angle and ramus with a mobile tooth 30, so thinning of the lower border would run from the angle to the first molar, not to the chin.",
+   "A year-long enlargement of the body, angle and ramus on both cheek and tongue sides with a mobile tooth 30 suggests a large tumor thinning the lower border from the angle to the first molar, not toward the chin."
+  ]
+ }
+]

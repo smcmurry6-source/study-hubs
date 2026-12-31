@@ -1,0 +1,238 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem names ADA '2024 safety recommendations', but none of the cited records or quotes carries that date (RXS-6 only says 'no longer recommended').",
+    "suggestion": "Add the 2024 date to RXS-6 with a supporting quote, or drop the year from the stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue (patient shielding and staff precautions follow separate guidance) is about staff, which the item never tests. It does not help recall the keyed point.",
+    "suggestion": "Use a cue on the key, e.g. 'Indicated image: any trimester, no apron, no collar.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says 'the bone around them' is in view, that the image 'can answer the question', and (why B) that 'Everything needed to judge tooth 30 is in view'. The question in this case is suspected apical periodontitis at tooth 30. On the enlarged image the root ends of tooth 30 sit only about 1 mm (mesial) to a little over 1 mm (distal) above the lower edge, judged against the length of the tooth. The usual teaching standard is at least 2 mm of bone beyond the apex, so a knowledgeable student can argue for a retake because of the apical coverage. This also runs against the image's printed limit ('The bone under the root tips is a thin strip, so never ask about a lesion there'). B is still the best option, because A and C misplace the blank area.",
+    "suggestion": "Limit the item to the cone cut. Stem: 'Judging only the blank area, what should be done with this image?' Explanation and why B: say the blank area hides nothing needed for tooth 30, and delete 'It can answer the question' and 'Everything needed to judge tooth 30 is in view'. Say the strip of bone below the root tips is thin. Or use an image with at least 2 mm of bone below the apices."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Why A says the root tips are in view 'with bone below them', which overstates a very thin strip.",
+    "suggestion": "Say 'Both root tips of tooth 30 are in view; the blank area is at the top of the image, over tooth 31.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The right side' and 'the left side' in the options could mean the patient's side or the image's side, which is the very confusion the item tests. 'Higher' has no stated reference point.",
+    "suggestion": "Write 'his left ear' and 'his right side', and 'higher than the piercing' / 'lower than the piercing'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem credits the AAOMS review, but the statement that two or more signs suggest higher risk (RXS-17) is from Elkhateeb 2018. The AAOMS quotes list the signs and give their predictive values.",
+    "suggestion": "Drop 'According to the AAOMS review', or add an AAOMS quote saying that high-risk signs raise the risk of injury."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C and D are the same sentence with 'Increased' and 'Average' swapped, which points to that pair.",
+    "suggestion": "Replace D with a different misreading, e.g. 'Certain contact between nerve and root'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem supplies the whole indication: lower-exposure views leave the position unclear, and the position would change the approach. Option C ('map the canal before choosing a procedure') restates those two sentences, and D (use the border break to locate the canal) contradicts the first one. A student can pick C by matching the stem without knowing when CBCT is indicated, so difficulty 3 is not earned.",
+    "suggestion": "Remove the conclusion from the stem: 'The surgeon is deciding between full removal and coronectomy of tooth 32. Based on the AAOMS review, which is the best use of CBCT?' Keep A and B, and change D to a plausible CBCT misuse such as 'Order CBCT routinely before all lower third molar removals'. Otherwise lower the difficulty to 1-2."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Which recommendation fits the AAOMS review' suggests AAOMS recommends CBCT here. In TMX-10 the recommendation for CBCT comes from Elkhateeb 2018; AAOMS says only that knowing the position informs the approach and may decrease injury.",
+    "suggestion": "Ask which statement or use of CBCT is consistent with the AAOMS review, and say in the explanation that it is not a mandate."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The item does not use the patient at all, although it is printed in his case set.",
+    "suggestion": "Make it a standalone item, or tie the stem to comparing a panoramic image with a CBCT scan for tooth 32."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (energy deposited) is a weaker near-copy of A (absorbed dose is energy deposited per mass), so few students would choose it.",
+    "suggestion": "Replace C with 'Air kerma' or 'Dose area product'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key relies on nuclei polarized away from the basement membrane. The OTU-1 claim says so, but none of its quotes mentions reverse polarity.",
+    "suggestion": "Add a quote that describes reverse polarity to OTU-1."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The next item says 'The surgeon would like a marginal resection', which gives away this key (resection) if the set's questions are visible together.",
+    "suggestion": "Show the set one question at a time, or put the R13 stem in terms of keeping the lower border without naming resection."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation puts the molar 'close to the lower border'. On the image its root tips are roughly half a tooth length above the thin line of the border. It is clearly lower than tooth 30, but what rules out a rim is the lucency reaching the border, not the molar's position.",
+    "suggestion": "Say 'pushed well below the level of tooth 30', and in why D rest the decision on the dark area reaching the lower border."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the longest option and stacks three descriptions of the same feature (ragged, indistinct, fades gradually).",
+    "suggestion": "Shorten it to 'A ragged border that fades into the nearby bone'."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem names no classification, although the key rests on the 2017 World Workshop case definition for patients with no previous data.",
+    "suggestion": "Add 'Under the 2017 World Workshop case definitions' to the stem."
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Small white specks lie beside the implant' oversells the finding. Most are faint gray flecks spread across the gap, several nearer tooth 18 than the implant, and they are subtle at phone width. Two much brighter white dots lie lower down in the bone on the same side and could be taken for the finding.",
+    "suggestion": "Describe them as 'faint, pale flecks in the dark area between the implant and tooth 18, below the crown', and make sure the image can be enlarged."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Tartar can look similar, but it isn't one of the choices' argues from the option list, not from the case.",
+    "suggestion": "Say that calculus can look the same, and that the cemented crown makes cement more likely."
+   }
+  ]
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the longest option and the only one listing several components.",
+    "suggestion": "Trim it to 'Nonsurgical cleaning of the implant and prosthesis, then reevaluation'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The previous item finds leftover cement, but this explanation never says that removing it is part of the nonsurgical step, although PI-9 includes controlling biofilm-retentive factors.",
+    "suggestion": "Add 'including removing the leftover cement' to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Initial treatment' does not say that the nonsurgical step was completed or that the cement found earlier was removed. If cement remained, option B (repeat the initial treatment) would be easier to defend.",
+    "suggestion": "Write 'At reevaluation after the nonsurgical step, with the leftover cement removed and good home care, ...' and change B to 'Repeat the nonsurgical step and reevaluate once more'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The options are not parallel: B starts with a verb, and A, C and D are noun phrases.",
+    "suggestion": "Start B with 'Repetition of' or make all four options verbs."
+   }
+  ]
+ }
+]

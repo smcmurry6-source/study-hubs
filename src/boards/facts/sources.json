@@ -17117,5 +17117,32 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5783310&rettype=xml",
     "kind": "xml",
     "date": "2017"
+  },
+  "marginal-ameloblastoma-2023": {
+    "title": "Mixed-Pattern Ameloblastoma of the Anterior Mandible: A Rare Histopathological Presentation at an Infrequent Location",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Schoinohoriti O, Tsami C, et al. Cureus. 2023;15(8):e42840.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10472321/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10472321&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "segmental-cof-2021": {
+    "title": "Use of the Cover-Lifting Technique in Mandibular Cemento-Ossifying Fibroma Excision to Preserve the Inferior Alveolar Nerve",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Qiu JY, Huang KM, Lin NC, et al. Medicina. 2021;57(12):1383.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8707243/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8707243&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "segmental-ceot-2019": {
+    "title": "Calcifying Epithelial Odontogenic (Pindborg) Tumor in a Child: A Case Report and Literature Review",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Fazeli SR, Giglou KR, Soliman ML, et al. Head Neck Pathol. 2019;13(4):580.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6853849/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6853849&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
   }
 }

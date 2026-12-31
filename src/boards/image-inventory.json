@@ -132,7 +132,11 @@
 "b-ortho-0107": {"image":"img-ortho-0003","reads":"no","why":"Asks what to do a year later","hidden":"not tested"},
 "b-perio-0120": {"image":"img-perio-0002","reads":"decides","why":"Both implants bleed and probe deeper in the text; whether each has lost bone is only on the radiograph","hidden":"0 of 2 right without the image, at most 31% sure, on the first try"},
 "b-perio-0121": {"image":"img-perio-0002","reads":"no","why":"Asks what the ADA/FDA guide says about recall images","hidden":"not tested"},
-"b-perio-0122": {"image":"img-perio-0002","reads":"no","why":"Asks what counts toward the outlook of tooth 3, which the image does not show","hidden":"not tested"}
+"b-perio-0122": {"image":"img-perio-0002","reads":"no","why":"Asks what counts toward the outlook of tooth 3, which the image does not show","hidden":"not tested"},
+"b-opath-0319": {"image":"img-opath-0004","reads":"decides","why":"Which way the molar was pushed is only on the image; the text hints that the lower border is thin","hidden":"2 of 2 right without the image, at most 52% sure, on the second try"},
+"b-pros-0132": {"image":"img-pros-0002","reads":"decides","why":"Which side the white specks lie on is only on the radiograph","hidden":"2 of 2 right without the image, at most 43% sure, on the first try"},
+"b-rad-0127": {"image":"img-rad-0043","reads":"decides","why":"Which ear has the piercing is only on the image","hidden":"2 of 2 right without the image, at most 47% sure, on the first try"},
+"b-rad-0251": {"image":"img-rad-0044","reads":"decides","why":"What the blank area hides is only on the image","hidden":"1 of 2 right without the image, at most 35% sure, on the first try"}
 },
 "reserved": [
 {"id":"img-endo-0003","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 9 (FDI 21): infolding inside the root and an apical lucency toward tooth 10","limits":"Case A backup. No pain in the source, grainy. Tooth 10's test isn't reported. State the tests; don't offer fusion.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (80% sure)"},
@@ -492,6 +496,13 @@
 {"row":"t-oms-023","source":"PMC8722306 Fig. 3; PMC13764162 f001; PMC9785702 f001, f002 and f004","why":"Arrows or circles on the breaks, or plates and arch bars already in place"},
 {"row":"t-opath-063","source":"PMC10973809 panel A; PMC5012755 F0003; PMC9168016","why":"Poorer color or framing, or a skin tumor"},
 {"row":"t-pros-155","source":"PMC12525208 Fig. 18, panel a","why":"The blind reader was only 40% sure which tooth had the least bone; a tilted molar and the gap dominate"},
-{"row":"t-pros-155","source":"PMC9756689 Fig. 3; PMC13717812 FIG3; the other views in PMC8665541 Fig. 2","why":"Bone lost at every tooth, or photos of radiographs, so no clear difference between two end teeth"}
+{"row":"t-pros-155","source":"PMC9756689 Fig. 3; PMC13717812 FIG3; the other views in PMC8665541 Fig. 2","why":"Bone lost at every tooth, or photos of radiographs, so no clear difference between two end teeth"},
+{"row":"t-rad-045","source":"PMC10001295 Fig. 1","why":"Too little contrast at the lower third molar root to see the dark band"},
+{"row":"t-oms-002","source":"PMC8898578 Fig. 2","why":"Tooth 32 has deep decay, which would undercut the coronectomy question, and the canal cannot be made out"},
+{"row":"t-oms-002","source":"PMC8465178 Fig. 2, panels A and B; PMC8700465; PMC13903813 Fig. 1; PMC10765331 Fig. 1","why":"Too small to judge the angle, rebuilt from a CBCT scan, or with arrows or drawings on them"},
+{"row":"t-pros-022","source":"PMC10721072 g001 and g003; PMC13090421 Fig. 4","why":"Arrows or colored lines drawn on the crown edges"},
+{"row":"t-rad-030","source":"PMC8271642 Fig. 17a","why":"Earrings on both sides, so it cannot ask which ear"},
+{"row":"t-perio-052","source":"PMC12989046 Fig. 1; PMC13198921 Fig. 1","why":"The first shows overgrown inflamed gum, not plain recession; the second has recession on several teeth, unlike c-perio-0012"},
+{"row":"t-opath-023","source":"PMC10297657 Fig. 1b","why":"Good: a green net between the cells, read at 95%. Not used because c-opath-0003 already gives away pemphigus in words, so most of its questions would need rewriting"}
 ]
 }

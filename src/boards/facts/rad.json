@@ -4263,6 +4263,44 @@
    ],
    "topic": "bitewing-interval-raised-risk",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXQ-48",
+   "status": "verified",
+   "risk": "low",
+   "claim": "On a periapical image of the back teeth, a cone cut that hides a root tip, a whole crown or the bone level beside the teeth makes the image unusable. A cone cut that hides none of these leaves it usable.",
+   "conditions": "Scoring rules from one study of phosphor plate images. They judge the cone cut only, not other faults. The study's Fig. 2 shows a lower molar periapical with the crown of the last tooth partly hidden, scored usable (img-rad-0044).",
+   "cites": [
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Methods",
+     "quote": "The apex was not visible due to cone cut"
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Methods",
+     "quote": "The entire crown was missing due to cone cut"
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Methods",
+     "quote": "The bone level next to the teeth was not visible due to cone cut"
+    },
+    {
+     "src": "radi-0030-bitewing-2023",
+     "loc": "Fig. 2 caption",
+     "quote": "Score 1: cone cutting that does not affect diagnostic value."
+    }
+   ],
+   "see": [
+    "RXQ-35",
+    "RXQ-15"
+   ],
+   "units": [
+    "rad"
+   ],
+   "topic": "img-rad-0044",
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -1,0 +1,191 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by common sense. A (average risk) and C (increased risk) are a direct pair, and nobody asks what two named warning findings 'most strongly suggest' if the answer is average risk. B (existing compression) and D (between the roots) are firm conclusions that a flat image can't settle, so C, the safe general statement, wins without knowing the Rood and Shehab signs. The next question's choice B ('two warning signs') repeats the hint.",
+    "suggestion": "Make the choices compete on what the signs mean. For example ask how to read the two signs together: 'Close contact is possible, but most such patients may still avoid nerve injury' against 'Contact is confirmed', 'The signs are too unreliable to change the plan' and 'Only narrowing of the canal would raise concern'. Or ask which pair of findings raises concern, with look-alike signs as the wrong choices."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem credits the AAOMS review, but the cited support for two signs together raising the risk (RXS-17) is from the Elkhateeb study. The AAOMS quotes list the signs and give the predictive values only.",
+    "suggestion": "Drop 'According to the AAOMS review' from the stem, or credit the statement about two or more signs to the study it comes from."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The signs have limited predictive value for an individual outcome' blurs the cited data: a positive sign predicts injury poorly (30-70%), but having no high-risk sign predicts well (over 90%).",
+    "suggestion": "Say: 'A warning sign often doesn't lead to injury, while having no warning signs makes injury unlikely.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B uses 'dose equivalent', the term in the cited physics text. Current radiation protection teaching calls the radiation-weighted tissue dose 'equivalent dose', which is also the closest rival to effective dose.",
+    "suggestion": "If a source supports it, use 'Equivalent dose' for B, or mention both terms in B's why line."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C (peri-implant health) is ruled out at once by the bleeding and pus in the box, so it does little work.",
+    "suggestion": "Consider a stronger rival, such as normal bone remodeling after placement with mucosal inflammation."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The specks are small and faint. At 300 px wide they are only just visible beside the implant, so a phone user may miss the finding the side depends on.",
+    "suggestion": "Keep the image, but make sure it opens enlarged, or crop it closer to the implant and tooth 18."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'That step is also when the leftover cement comes out' isn't in the cited EFP records, which mention controlling biofilm-retentive factors but not cement.",
+    "suggestion": "Say: 'Leftover cement holds plaque, so it should be removed during this step', and cite the cement record, PCR-7, with it."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "B's why line is ungrammatical: 'supportive care follows the nonsurgical step and reevaluation, not in place of them.'",
+    "suggestion": "Write: 'supportive care comes after the nonsurgical step and reevaluation; it doesn't replace them.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "'Where regulations permit' tells the student that the answer is something a rule might forbid, which can only be leaving the shields off. That removes B and C. 'Indicated' plus three days of pain on biting then removes D (wait), so A can be reached without knowing the ADA guidance.",
+    "suggestion": "Take 'Where regulations permit' out of the stem, since it already asks what the ADA guidance says. Put the point in the explanation: 'Some states may still require a shield, so follow local rules.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue ('no apron and no collar, in any trimester') is absolute, and neither it nor the explanation mentions the condition in RXS-6 to follow federal, state and local rules.",
+    "suggestion": "Add the local rules sentence to the explanation and soften the cue: 'Needed now? Take it now, in any trimester. The ADA no longer advises an apron or collar.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "C and D fall together: the box says the old bitewing excludes the apices, and D's own words ('with the same coverage') announce its flaw. Only A against B is a real decision.",
+    "suggestion": "Reword D without the hint, for example 'Take a new bitewing of the right side', or use a panoramic image as the choice."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem names the 2026 ADA selection recommendations, but the cited ADA records give only general advice (examine first, decide by need, CBCT when lower exposure can't answer). The periapical-first advice comes from the ESE guideline.",
+    "suggestion": "Credit the ESE guideline alone in the stem, or say 'consistent with ADA imaging advice'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue doesn't carry the main lesson, which is periapical first and CBCT only if doubt remains.",
+    "suggestion": "Use: 'Suspect a problem at the root tip? Periapical first, CBCT only if doubt remains.'"
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'Part of the crown behind tooth 30' (B) and 'part of the crown in front of tooth 30' (C) can be misread as a part of tooth 30's own crown. The explanation also says 'much of the crown', while B says 'part'.",
+    "suggestion": "Write 'part of the crown of the tooth behind tooth 30' and 'part of the crown of the tooth in front of tooth 30'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Ragged' is a loaded word that sounds malignant next to three neutral descriptions, and it doesn't sit well with 'fades into', which describes a blurred edge.",
+    "suggestion": "Write 'A poorly defined border that blends into the nearby bone', and match the cue: 'Judge the edge: a poorly defined border is the real worry.'"
+   }
+  ]
+ }
+]
