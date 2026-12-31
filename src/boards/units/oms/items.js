@@ -2166,7 +2166,7 @@ const items = [
     sec: "oms-complications"
   },
   { // b-oms-0188
-    id: "b-oms-0188", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0188", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "The gum over tooth 32 has been sore twice this year and is calm today. The patient is 21 and healthy. Tooth 30 was lost to decay, tooth 31 is sound, and the patient hopes to keep tooth 32. A radiograph shows it standing upright, with room to come in against tooth 1. Thick gum covers half of its crown. Which plan fits best?",
     choices: [
       "Take out tooth 32",
@@ -2175,7 +2175,7 @@ const items = [
       "Leave it all alone for now"
     ],
     answer: 1, fixed: false,
-    ex: "This is pericoronitis: sore gum over a tooth that is partly through. Tooth 32 is upright, has room and has a tooth to bite against. Only thick gum is in its way, so cutting the gum back (an operculectomy) gives it a chance to come in. One molar is already gone on that side, so another working molar is worth keeping. Check it again, and take it out if it still doesn't come in or the soreness returns. Taking it out now is the most tempting choice, since a second flare-up is a common reason to remove a wisdom tooth. It would fit a tooth that is tipped or has no room.",
+    ex: "This is pericoronitis: sore gum over a tooth that is partly through. Tooth 32 is upright, has room and has a tooth to bite against. Only thick gum is in its way, so cutting the gum back (an operculectomy) gives it a chance to come in. One molar is already gone on that side, so another working molar is worth keeping. Check it again, and take it out if it still doesn't come in or the soreness returns. Taking it out now is the most tempting choice, since a second flare-up is an accepted reason to remove a wisdom tooth. Here the room, the bite and the lost molar tip the balance toward keeping it.",
     why: [
       "Two flare-ups often do lead to removal. This tooth is upright with room to come in, and the patient has a reason to keep it.",
       "Correct. Thick gum is all that holds this tooth back. If it still fails to come in, removal is considered.",
@@ -2186,7 +2186,7 @@ const items = [
     refs: ["TMX-19", "TMX-13", "TMX-4"], unnamed: { "TMX-4": "Cited only for a second flare-up being a common reason to remove the tooth; the key rests on TMX-19 and the patient's own reason to keep it." }, cc: "CC18", fk: "FK7", cog: 3, diff: 2, concept: "pericoronitis-operculectomy", sec: "oms-third-molars"
   },
   { // b-oms-0189
-    id: "b-oms-0189", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0189", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Tooth 3 has to come out. Its crown is sound, its three roots spread wide apart, and the bone around it is dense. Elevators and steady forceps pressure haven't moved it. What should be done next?",
     choices: [
       "Rock it toward the cheek with more forceps pressure",
@@ -2206,7 +2206,7 @@ const items = [
     refs: ["EXO-14", "EXO-5", "EXO-3"], cc: "CC33", fk: "FK1", cog: 3, diff: 2, concept: "section-divergent-roots", sec: "oms-exodontia"
   },
   { // b-oms-0190
-    id: "b-oms-0190", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0190", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Tooth 19 was taken out this morning. The patient is healthy, takes no medicines and has bitten on moist gauze for 20 minutes twice, but the socket still bleeds. Back at the office, with suction, the dentist sees blood welling up from the bone deep in the socket. What is the best next step?",
     choices: [
       "Pack the socket with a gelatin sponge, and stitch over it",
@@ -2226,7 +2226,7 @@ const items = [
     refs: ["PXB-3", "PXB-2", "PXB-1", "PXB-5"], cc: "CC18", fk: "FK6", cog: 2, diff: 2, concept: "bleeding-socket-find-source", sec: "oms-complications"
   },
   { // b-oms-0191
-    id: "b-oms-0191", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0191", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A 24-year-old will get a lower partial denture to replace teeth 29 to 31. Its base will rest on the gum over tooth 32, which is impacted just under the gum. Tooth 32 has never hurt, its radiograph shows no disease, and its roots are well clear of the nerve canal. Which plan does AAOMS favor?",
     choices: [
       "Make the denture, and take out tooth 32 if the gum gets sore",
@@ -2246,7 +2246,7 @@ const items = [
     refs: ["TMX-2", "TMX-1", "TMX-12"], cc: "CC32", fk: "FK4", cog: 2, diff: 2, concept: "third-molar-under-denture", sec: "oms-third-molars"
   },
   { // b-oms-0192
-    id: "b-oms-0192", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0192", lec: "oms", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A 66-year-old has taken alendronate by mouth for osteoporosis for 3 years and asks for an implant to replace tooth 30. She has no other illness and takes no other medicine. Going by AAOMS's 2022 paper, what should she be told about the risk of dead jawbone (MRONJ)?",
     choices: [
       "The risk is high, unless she stops the drug for two months beforehand",
@@ -2266,7 +2266,7 @@ const items = [
     refs: ["IMP-19", "MR-3", "MR-5"], cc: "CC31", fk: "FK6", cog: 2, diff: 2, concept: "implant-osteoporosis-consent", sec: "oms-implants"
   },
   { // b-oms-0193
-    id: "b-oms-0193", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0193", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "After a car crash, a drowsy 24-year-old lies on his back, gurgling. His lower jaw is broken on both sides near the canines, and the front piece is loose. Suction brings up a little blood, but the gurgling goes on. A helper is holding his neck still. What should be done next to open the airway?",
     choices: [
       "Press the front piece of the jaw up against the upper teeth",
@@ -2286,7 +2286,7 @@ const items = [
     refs: ["MFX-20", "MFX-1", "MFX-2"], cc: "CC16", fk: "FK2", cog: 3, diff: 2, concept: "flail-mandible-airway", sec: "oms-trauma"
   },
   { // b-oms-0194
-    id: "b-oms-0194", lec: "oms", type: "mcq", phase: "dx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0194", lec: "oms", type: "mcq", phase: "dx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Four adults call on the same morning. Each has an aching lower molar and a soft swelling of the gum and lower cheek that came up over two days. None has a fever. All can swallow, breathe and open normally. Who most needs to go to the hospital today instead of the dental office?",
     choices: [
       "The one with HIV, on treatment, with a CD4 count of 700 cells/mm³",
@@ -2306,7 +2306,7 @@ const items = [
     refs: ["ODI-16", "ODI-11", "TX-3", "HIV-1"], unnamed: { "ODI-11": "Both UK sources send a spreading infection in a patient with weak defenses to the hospital; no figure is asked." }, cc: "CC42", fk: "FK5", cog: 3, diff: 2, concept: "transplant-swelling-hospital", sec: "oms-infections"
   },
   { // b-oms-0195
-    id: "b-oms-0195", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0195", lec: "oms", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "In four healthy patients, a piece of root breaks off while a lower molar is being taken out. In which one is it most reasonable to leave the piece where it is?",
     choices: [
       "2 mm long, beside the nerve canal, with normal bone around it",
@@ -2326,7 +2326,7 @@ const items = [
     refs: ["EXO-13"], cc: "CC50", fk: "FK9", cog: 3, diff: 2, concept: "leave-root-tip-criteria", sec: "oms-exodontia"
   },
   { // b-oms-0196
-    id: "b-oms-0196", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0196", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "After a fall, a 30-year-old is awake and coughs now and then. The temporary partial denture that replaced tooth 8 was all acrylic, without clasps, and can't be found. The hospital's chest radiograph looks clear. The doctor there calls the dentist who made it. What should the dentist say?",
     choices: [
       "\"It would show on that image, so look for it in the abdomen.\"",
@@ -2346,7 +2346,7 @@ const items = [
     refs: ["MFX-21", "EN-179"], cc: "CC42", fk: "FK2", fk2: ["FK3"], cog: 3, diff: 2, concept: "lost-acrylic-denture-imaging", sec: "oms-trauma"
   },
   { // b-oms-0197
-    id: "b-oms-0197", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0197", lec: "oms", type: "mcq", phase: "prof", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "Four teenagers are booked for extractions before braces. All of them have every premolar. The orthodontist's orders are below. Which order needs a call to the orthodontist before that patient is numbed?",
     choices: [
       "\"Tooth 5, the first premolar, next to the canine\"",
@@ -2366,7 +2366,7 @@ const items = [
     refs: ["EXO-15", "MRP-13"], cc: "CC44", fk: "FK9", cog: 2, diff: 2, concept: "extraction-order-mismatch", sec: "oms-exodontia"
   },
   { // b-oms-0198
-    id: "b-oms-0198", lec: "oms", type: "mcq", phase: "eval", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oms-0198", lec: "oms", type: "mcq", phase: "eval", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "A dentist goes through the charts of four patients who had a biopsy. Which chart needs action first?",
     choices: [
       "Lump that looked harmless, sent 4 weeks ago: no report yet, patient hasn't asked",
@@ -2375,7 +2375,7 @@ const items = [
       "Sore that looked like cancer, sent 4 weeks ago: cancer, patient now with the surgeon"
     ],
     answer: 0, fixed: false,
-    ex: "Four weeks without a report is a warning. The specimen or the report may be lost, no one knows what the lump is, and a patient who hasn't asked may think that no news is good news. Call the lab today, and tell the patient that the result isn't back. A lump that looked harmless can still turn out to be something else. The sore that looked like cancer is the most tempting wrong answer, because it is the most worrying. But it went out yesterday, and its report isn't late. The patient with the fibroma should also hear today, after the call to the lab.",
+    ex: "Most reports are back well before four weeks, so this one is a warning. The specimen or the report may be lost, no one knows what the lump is, and a patient who hasn't asked may think that no news is good news. Call the lab today, and tell the patient that the result isn't back. A lump that looked harmless can still turn out to be something else. The sore that looked like cancer is the most tempting wrong answer, because it is the most worrying. But it went out yesterday, and its report isn't late. The patient with the fibroma should also hear today, after the call to the lab.",
     why: [
       "Correct. The result is long overdue, so the diagnosis is still unknown. Call the lab.",
       "It is the most worrying sore, but it went out yesterday. Call the patient back, and watch for the report.",
