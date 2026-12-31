@@ -7430,6 +7430,310 @@
    ],
    "topic": "anticoagulants",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "BP-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A blood pressure over 180/120 is a hypertensive emergency only when it comes with new organ damage (brain, eyes, heart, blood vessels or kidneys). New headache, vision changes, confusion, chest pain or breathlessness at rest point to it and need emergency care now. The same reading with no such signs is severe hypertension: it is confirmed, the cause is looked for (missed pills, pain, stress), and it can often be managed as an outpatient with close follow-up.",
+   "conditions": "The cutoff differs by guideline: 180/110 in Europe, 180/120 in the United States. How fast the pressure rose matters more than the number. The dental response for a confirmed reading with no symptoms is BP-3. Ankle swelling after starting amlodipine is a drug effect, not organ damage.",
+   "cites": [
+    {
+     "src": "aic-htn-crisis-2026",
+     "loc": "Hypertensive emergencies",
+     "quote": "Hypertensive emergencies are diagnosed when both significantly elevated BP and acute target organ damage are present"
+    },
+    {
+     "src": "aic-htn-crisis-2026",
+     "loc": "Severe hypertension",
+     "quote": "patients presenting with severe hypertension, without evidence of acute target organ injury, can often be managed in the outpatient setting"
+    },
+    {
+     "src": "aic-htn-crisis-2026",
+     "loc": "Clinical presentation",
+     "quote": "Neurological involvement: headache, visual disturbances, confusion, vertigo"
+    },
+    {
+     "src": "dm-amlodipine",
+     "loc": "6 Adverse Reactions",
+     "quote": "Most common adverse reaction to amlodipine is edema which occurred in a dose related manner"
+    }
+   ],
+   "see": [
+    "BP-1",
+    "BP-3"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "blood-pressure",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HF-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In a patient with known heart failure, a weight gain of more than 2 to 3 lb in a day or 5 lb in a week means fluid is building up and the heart failure may be getting worse, even before the patient feels bad. New breathlessness lying flat, waking short of breath and new leg swelling say the same. The patient’s own heart failure provider needs to hear about it, and the dentist consults that physician before elective care.",
+   "conditions": "What counts is a change from the patient’s usual. Stable symptoms the physician already knows about are not a new warning. The weight cutoffs are patient advice from MedlinePlus; heart failure clinics may set their own.",
+   "cites": [
+    {
+     "src": "medlineplus-hf-monitor",
+     "loc": "Checking your weight",
+     "quote": "Contact your provider if your weight goes up by more than 2 to 3 pounds (1 to 1.5 kilograms, kg) in a day or 5 pounds (2 kilograms) in a week"
+    },
+    {
+     "src": "medlineplus-hf-monitor",
+     "loc": "When to call the doctor",
+     "quote": "You have shortness of breath when you lie down, or an hour or two after falling asleep"
+    },
+    {
+     "src": "medlineplus-hf",
+     "loc": "Living with heart failure",
+     "quote": "can be a sign that your body is holding on to extra fluid and your heart failure is getting worse"
+    },
+    {
+     "src": "jada-hf-2010",
+     "loc": "Abstract",
+     "quote": "Often it is necessary for dentists to consult with patients' physicians to coordinate care and determine whether treatment can be rendered appropriately in a routine dental setting"
+    }
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "heart-failure",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSA-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After an oral appliance for sleep apnea is fitted, a follow-up sleep test with the appliance in the mouth shows whether it controls the apnea. The dentist keeps seeing the patient to look for tooth and bite changes, and the sleep physician follows the apnea.",
+   "conditions": "AASM/AADSM 2015; both are guideline-level suggestions, not standards. Feeling better or snoring less does not confirm the breathing pauses are gone.",
+   "cites": [
+    {
+     "src": "aasm-aadsm-oa-2015",
+     "loc": "Recommendations",
+     "quote": "We suggest that sleep physicians conduct follow-up sleep testing to improve or confirm treatment efficacy, rather than conduct follow-up without sleep testing, for patients fitted with oral appliances"
+    },
+    {
+     "src": "aasm-aadsm-oa-2015",
+     "loc": "Recommendations",
+     "quote": "to survey for dental-related side effects or occlusal changes and reduce their incidence"
+    }
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "sleep-apnea",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSA-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Opioids can cause central sleep apnea: the brain stops signaling the breathing muscles for a time, so airflow stops with no effort to breathe. In obstructive apnea the airway closes and the chest keeps working against it. The opioid effect grows with the dose.",
+   "conditions": "Central apnea has other causes too (brainstem disease, heart failure, high altitude, and pressure treatment itself), so a stem needs a new opioid and the timing.",
+   "cites": [
+    {
+     "src": "dm-hydrocodone-apap",
+     "loc": "Warnings",
+     "quote": "Opioids can cause sleep-related breathing disorders including central sleep apnea (CSA) and sleep-related hypoxemia. Opioid use increases the risk of CSA in a dose-dependent fashion."
+    },
+    {
+     "src": "medlineplus-central-apnea",
+     "loc": "Causes",
+     "quote": "Central sleep apnea results when the brain temporarily stops sending signals to the muscles that cause breathing"
+    },
+    {
+     "src": "medlineplus-central-apnea",
+     "loc": "Causes",
+     "quote": "Certain medicines, such as narcotic painkillers"
+    },
+    {
+     "src": "ada-sleep-apnea",
+     "loc": "Definitions",
+     "quote": "despite respiratory effort"
+    }
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "sleep-apnea",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EM-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For a suspected heart attack with EMS on the way, about 300 to 325 mg of aspirin is chewed and swallowed, for example three or four 81 mg tablets. Chewing blocks platelets sooner than swallowing the tablet whole (half the effect in about 5 minutes against 12 in one study). It is not given to someone allergic to aspirin.",
+   "conditions": "The dental review says 300 mg. The timing study used 12 healthy, fasting volunteers and buffered 325 mg tablets. A single 81 mg tablet is under the dose.",
+   "cites": [
+    {
+     "src": "anesthprog-drugkits-2014",
+     "loc": "Acute coronary syndrome",
+     "quote": "aspirin 300 mg should be administered. This is accomplished ideally by chewing and swallowing 3–4 baby aspirin tablets"
+    },
+    {
+     "src": "aspirin-chewed-1999",
+     "loc": "Abstract",
+     "quote": "Chewing an aspirin tablet is the most effective way of accelerating absorption of aspirin into the blood and shortening the time required for an antiplatelet effect"
+    },
+    {
+     "src": "aspirin-chewed-1999",
+     "loc": "Abstract",
+     "quote": "occurred more quickly after chewing a tablet than after a tablet was swallowed whole"
+    }
+   ],
+   "see": [
+    "EM-10",
+    "EM-2"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "chest-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CH-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "During cancer treatment, oral herpes and chemotherapy mucositis can look the same. In a patient who has carried the virus and is not on antiviral prevention, herpes usually returns at the white cell low point. In healthy patients recurrent oral herpes keeps to the hard palate and gums, but not reliably when immunity is low. A viral test of the sores is needed to tell them apart.",
+   "conditions": "Site alone does not settle it: in an immunocompromised patient oral herpes can involve nonkeratinized mucosa too (ULV-9). The source names viral culture and also lists faster antigen tests.",
+   "cites": [
+    {
+     "src": "nci-pdq-oral",
+     "loc": "Herpes simplex virus",
+     "quote": "HSV stomatitis can be confused with cancer therapy–induced ulcerative mucositis. Viral cultures from lesions in HSV-seropositive patients are essential for accurate diagnoses."
+    },
+    {
+     "src": "nci-pdq-oral",
+     "loc": "Herpes simplex virus",
+     "quote": "In patients who are not receiving antiviral prophylaxis, oral lesions typically emerge concurrent with chemotherapy or chemoradiation therapy during the period of most significant immunosuppression (white blood cell nadir)"
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Recurrent intraoral herpes",
+     "quote": "In the immunocompromised host, RIH may involve both keratinized and non-keratinized mucosa"
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "Recurrent HSV",
+     "quote": "Recurrent HSV infections occur on the lips and keratinized oral mucosal areas such as palate and gingiva."
+    }
+   ],
+   "see": [
+    "CH-14"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "cancer-therapy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HIV-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A low CD4 count alone is no reason to put off an extraction or give antibiotics. In 231 patients with HIV, complications after extraction were not more common with a CD4 count under 200, and the authors advise deciding on dental need, not waiting for the count to rise. The indications for extraction are the same as for anyone else.",
+   "conditions": "One retrospective study plus the ADA page. The platelet and neutrophil counts that do change the plan are HIV-2.",
+   "cites": [
+    {
+     "src": "jjid-hiv-extraction-2021",
+     "loc": "Abstract",
+     "quote": "A low CD4 count is not a risk factor for post-extraction complications in patients with HIV infection"
+    },
+    {
+     "src": "jjid-hiv-extraction-2021",
+     "loc": "Abstract",
+     "quote": "not delayed until CD4 count improvement"
+    },
+    {
+     "src": "ada-hiv",
+     "loc": "Dental considerations",
+     "quote": "Indications for dental extractions and other oral surgical procedures are the same for HIV-positive patients as for any other patient"
+    }
+   ],
+   "see": [
+    "HIV-1",
+    "HIV-2"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "hiv",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "JP-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Jaw pain from the heart (angina) usually starts with exertion or stress, lasts about 1 to 10 minutes and eases with rest. Chewing and pressing on the jaw don’t make it worse. It needs urgent medical evaluation. Pain from the jaw muscles or joint is worse with chewing, and tooth pain responds to cold, heat or biting.",
+   "conditions": "Jaw pain can be the only symptom of heart disease. Pain at rest or with sweating, nausea or breathlessness is a 911 call.",
+   "cites": [
+    {
+     "src": "cardiac-ofp-2012",
+     "loc": "Angina",
+     "quote": "Episodes of angina last between 1 and 10 minutes. Stopping the activity that brought on the pain, resting or taking sublingual nitroglycerin tablets will relieve the pain."
+    },
+    {
+     "src": "rmmj-referred-ofp-2026",
+     "loc": "Cardiac pain",
+     "quote": "Pain usually occurs during exertion or stress, passes with rest, and is not exacerbated by masticatory function or palpation"
+    },
+    {
+     "src": "rmmj-referred-ofp-2026",
+     "loc": "Table 1",
+     "quote": "Pain triggered by exertion or stress Cardiac ischemia Emergency cardiovascular evaluation"
+    }
+   ],
+   "see": [
+    "CNV-14"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "referred-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GCA-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After age 50, jaw pain that builds with chewing and eases on stopping, with a new headache and a tender scalp, suggests giant cell arteritis. It can take the sight of one or both eyes, sometimes suddenly, so the patient is referred the same day and steroids are not held up for a biopsy.",
+   "conditions": "A physician makes the diagnosis (ESR, CRP, ultrasound or biopsy). Stroke is the other serious harm.",
+   "cites": [
+    {
+     "src": "rmmj-referred-ofp-2026",
+     "loc": "Table 1",
+     "quote": "Age ≥50 with new headache or jaw claudication Giant cell arteritis Same-day ED or rheumatology"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Treatment",
+     "quote": "Getting prompt treatment can help prevent severe problems such as blindness or stroke"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Treatment",
+     "quote": "These medicines are often started even before a biopsy is done"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Jaw pain that occurs when chewing (called jaw claudication)"
+    }
+   ],
+   "see": [
+    "GIM-20"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "referred-pain",
+   "recorded": "2026-12-31"
   }
  ]
 }
