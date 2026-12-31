@@ -3206,6 +3206,127 @@ const items = [
     why: ["Correct. In trials of in-office gels, going weaker cost nothing in color and hurt less.","The first half is right. The loss of whitening is what most people expect, and the trials didn't find it.","The color is right, but sensitivity was higher with the 35% gels.","Both halves are wrong. The 35% gels caused more sensitivity and didn't whiten better."],
     cue: "In-office whitening: a weaker gel hurts less and whitens as well.",
     refs: ["EST-11","EST-4"], cc: "CC38", fk: "FK3", cog: 2, diff: 2, concept: "whitening-gel-strength", sec: "oper-esthetics"
+  },
+  { // b-oper-0244
+    id: "b-oper-0244", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "An office that uses an erbium laser adds an 810 nm diode laser for trimming gum. For the first diode case, the assistant puts on the erbium laser's goggles. They are unscratched, and their only marking reads \"OD 7 at 2,940 nm.\" Will they protect the assistant's eyes from the diode laser?",
+    choices: ["Yes, because a high optical density blocks laser light of any wavelength","Yes, because a laser that trims only gum is too weak to injure an eye","No, because they aren't marked as filtering the diode laser's wavelength","No, because a diode laser needs a higher optical density than an erbium"],
+    answer: 2, fixed: false,
+    ex: "Laser eyewear works only for the wavelengths it is made for, so check the marking against the laser before each case. These goggles are rated at 2,940 nm, and the diode laser gives off light at 810 nm. OD 7 sounds like strong protection, but that number holds only at the wavelength printed beside it. Everyone in the room, the patient included, needs eyewear marked for 810 nm.",
+    why: ["Optical density is given for a stated wavelength. At 810 nm these goggles might let the light straight through.","Soft-tissue lasers can injure eyes too. Everyone in the room needs eyewear whenever one is on.","Correct. Eyewear has to match the wavelength of the laser in use, and nothing on these goggles covers 810 nm.","A higher number at 2,940 nm wouldn't help. The problem is the wavelength, not how dark the filter is."],
+    cue: "Laser goggles: match the wavelength first, then the optical density.",
+    refs: ["LAS-1"], cc: "CC47", fk: "FK3", cog: 2, diff: 2, concept: "laser-eyewear-wavelength", sec: "oper-materials"
+  },
+  { // b-oper-0245
+    id: "b-oper-0245", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient at high risk of decay switched to a hydroxyapatite toothpaste a year ago and now has two new cavities. The tube says that it \"helps rebuild enamel\" but not that it is \"anticavity.\" Under FDA's rule for nonprescription toothpaste, why can't the maker print \"anticavity\" on this tube?",
+    choices: ["The paste holds less hydroxyapatite than that claim requires","FDA's list of ingredients for that claim has only fluorides","The paste must earn the ADA Seal before it can make that claim","FDA ruled that hydroxyapatite doesn't prevent decay"],
+    answer: 1, fixed: false,
+    ex: "FDA's rule lists the active ingredients a nonprescription anticavity toothpaste may use, and all of them are fluoride compounds. A hydroxyapatite paste without one can't be sold under that rule as anticavity. It is tempting to read this as a ruling that hydroxyapatite fails, but the rule doesn't mention it, and some trials found it did about as well as fluoride. For a high-risk patient, go back to a fluoride toothpaste, which has far more evidence behind it.",
+    why: ["The rule sets no amount of hydroxyapatite, because hydroxyapatite isn't on its list at all.","Correct. Sodium fluoride, sodium monofluorophosphate and stannous fluoride are the ingredients listed for anticavity toothpaste.","The ADA Seal is voluntary, and FDA's rule doesn't depend on it. The Seal for cavity protection also requires fluoride.","The rule makes no finding about hydroxyapatite. Being off the list isn't the same as being shown not to work."],
+    cue: "No \"anticavity\" on the tube? Look for fluoride in the active ingredients.",
+    refs: ["NRT-18"], cc: "CC39", fk: "FK7", cog: 2, diff: 2, concept: "hydroxyapatite-anticavity-label", sec: "oper-prevention"
+  },
+  { // b-oper-0246
+    id: "b-oper-0246", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A dentist buys an Er:YAG laser (2,940 nm) and hopes to use it in place of the bur whenever possible. The laser can be used for each of these jobs EXCEPT",
+    choices: ["removing decay from dentin","taking out an old composite","reshaping bone","taking out an old amalgam"],
+    answer: 3, fixed: false,
+    ex: "Water and tooth mineral absorb the Er:YAG laser's light strongly, so it cuts enamel, dentin, decay and bone. In a clinical study it also took out old fillings, but not amalgam or other metal. That job still needs a bur. Bone is a tempting answer because many offices know lasers only from diode units, which are for soft tissue.",
+    why: ["Decayed dentin holds a lot of water, so this laser removes it well.","A clinical study took out old nonmetal fillings with this laser.","Erbium lasers can contour bone with little damage. A diode laser is the one kept to soft tissue.","Correct. This laser doesn't take out amalgam or other metal, so the dentist still needs a bur."],
+    cue: "Erbium cuts tooth and bone, diode cuts gum, and amalgam still needs a bur.",
+    refs: ["LAS-2"], cc: "CC43", fk: "FK3", cog: 2, diff: 2, concept: "laser-choice-by-target", sec: "oper-prep", fmt: "except"
+  },
+  { // b-oper-0247
+    id: "b-oper-0247", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Of eight composites that came loose in three months, seven were placed in room 2. Every room has the same dentists and materials. Room 2's curing light read 1,400 mW/cm² on the office's radiometer when new. The same meter now reads 700, with a clean, undamaged tip. What should the office do with this light?",
+    choices: ["Take it out of use now, until it is repaired or replaced","Take it out of use only if another brand of meter reads low","Keep it in use, since composite needs only about 400","Keep it in use, since a handheld meter can't show a change"],
+    answer: 0, fixed: false,
+    ex: "The failures follow the room, not the dentist or the adhesive, and room 2's light has lost half its output on the same meter. A drop of more than 20% is reason to consider replacing a light. The tempting answer is that 700 is still enough, but a handheld meter's number may not be the true output. What it shows reliably is the change.",
+    why: ["Correct. The same meter shows output cut in half, and the failures cluster where this light is used.","Another brand may give a different number for the same light, so it can't settle whether this one has faded. The same meter's earlier reading already does.","A handheld meter's number may be off, so 700 can't be taken as the true output. The drop by half is the warning.","Handheld meters may miss the true value, but they are consistent enough to show a change over time."],
+    cue: "Track a curing light on one meter. A drop past 20% means act.",
+    refs: ["CMP-17","CMP-8"], cc: "CC55", fk: "FK3", cog: 3, diff: 2, concept: "curing-light-output-drop", sec: "oper-composite"
+  },
+  { // b-oper-0248
+    id: "b-oper-0248", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A new dentist finds a brown groove on tooth 19. The old chart says only \"19: watch,\" with no word on how it looked then. From now on the office will save a photo with each entry. Which note for today's visit would best help the next dentist judge whether decay there has stopped or is moving on?",
+    choices: ["\"Brown groove, early decay, high risk, varnish applied\"","\"Brown groove, bitewing clear, recheck in 3 months\"","\"Brown groove, unbroken, hard, shiny, no plaque on it\"","\"Brown groove, likely stain, patient told, recheck in 6 months\""],
+    answer: 2, fixed: false,
+    ex: "A chart entry for a lesion that isn't being filled should say whether it looks active or inactive, because later visits are compared with it. Plaque, shine and hardness are the signs of activity, and a photo can't show hardness. Noting the risk and the varnish is tempting and worth doing, but neither one describes the groove itself.",
+    why: ["Risk and treatment belong in the chart, but this note doesn't say what the surface was like.","A clear bitewing doesn't show whether a lesion in the groove is active, and a recall date doesn't describe it.","Correct. It records the surface signs of an inactive lesion, so a softer, duller or broken groove next time would show a change.","This records an opinion without the findings behind it, so the next dentist can't check it."],
+    cue: "Don't chart \"watch.\" Chart unbroken or broken, hard or soft, shiny or dull, plaque or none.",
+    refs: ["CDX-15","CDX-6"], cc: "CC46", fk: "FK2", cog: 3, diff: 2, concept: "charting-lesion-activity", sec: "oper-detection"
+  },
+  { // b-oper-0249
+    id: "b-oper-0249", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient wore whitening trays for four weeks, and every tooth lightened except tooth 12. Its facial side is still gray. An old amalgam in it was replaced with a composite 5 years ago. It responds normally to cold and has no decay or crack. Which next step is most likely to hide the gray?",
+    choices: ["Whitening it in the office with a stronger peroxide gel","Wearing the tray on this tooth for another three months","Polishing its enamel with an acid-abrasive paste","Covering its facial side with bonded composite or a veneer"],
+    answer: 3, fixed: false,
+    ex: "Metals from an old amalgam can stay in the dentin and keep it dark after the filling is gone. Peroxide lightens colored organic compounds, but metal stains respond poorly. More peroxide is tempting because it worked on the other teeth, but this stain is a different kind. A bonded composite or a veneer covers it.",
+    why: ["A stronger gel still works on organic color. Stain from metal responds poorly to peroxide.","Longer wear can help some deep organic stains, but this gray most likely comes from amalgam metals.","An acid-abrasive paste removes a thin layer of surface enamel. This stain is in the dentin below.","Correct. When metal has stained the dentin, covering it works better than bleaching it."],
+    cue: "Gray after amalgam is metal in the dentin: cover it, don't bleach it.",
+    refs: ["EST-12","EST-2","EST-10"], cc: "CC38", fk: "FK3", cog: 3, diff: 2, concept: "amalgam-stain-cover", sec: "oper-esthetics"
+  },
+  { // b-oper-0250
+    id: "b-oper-0250", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Tooth 9 was injured when a patient was 14 and had root canal treatment. At 16 it was bleached from the inside with 30% hydrogen peroxide and heat. The patient is now 22, and the tooth looks normal and has no symptoms. How should the dentist watch for cervical resorption?",
+    choices: ["Take a radiograph only if the tooth hurts, since resorption is painful early","Take a periapical radiograph now, and repeat it at regular intervals","Take no more images, since resorption can't start without a live pulp","Take a cone-beam scan each year, since radiographs can't show resorption"],
+    answer: 1, fixed: false,
+    ex: "Injury, strong peroxide and heat are all linked with external cervical resorption, which can turn up years after bleaching. It is usually painless and is most often found by chance on a radiograph, so waiting for pain is the tempting mistake. European endodontic advice is a radiograph after inside bleaching and regular ones later. A cone-beam scan is for a tooth where those images leave a question.",
+    why: ["Early resorption usually doesn't hurt. By the time there is pain, a lot of the root may be gone.","Correct. Regular radiographs can catch resorption while the tooth still has no symptoms.","External resorption starts from the outside of the root, so a root-filled tooth can still get it.","Radiographs do find many of these lesions. Yearly cone-beam scans would add radiation with no finding to explain."],
+    cue: "Bleached inside after an injury: keep taking radiographs, because resorption is quiet.",
+    refs: ["EST-13","EST-8","EN-196","RXS-23"], cc: "CC38", fk: "FK3", cog: 3, diff: 2, concept: "internal-bleach-follow-up", sec: "oper-esthetics"
+  },
+  { // b-oper-0251
+    id: "b-oper-0251", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A new patient's bitewing shows a dark area in the dentin under a composite on tooth 30. The last office's records say that 10 months ago the decay was deep, and soft dentin was left over the pulp on purpose. They hold no image taken after the filling. Its margins are sealed. The tooth has no symptoms and responds normally to cold. What should the dentist do?",
+    choices: ["Keep the filling, and compare this image with later ones","Keep the filling for now, but reopen it soon to remove the rest","Replace the filling, removing the soft dentin down to hard dentin","Replace the filling after root canal treatment"],
+    answer: 0, fixed: false,
+    ex: "Soft dentin left on purpose still looks dark on a radiograph, and the image alone can't tell it from new decay. The record explains this one, and the sealed margins and healthy pulp fit. Replacing the filling is the tempting mistake, and it would risk exposing the pulp for no gain. In a study that followed such teeth for about 40 months, the lesions stopped growing. Today's image is the baseline for later ones.",
+    why: ["Correct. The dark area is what the record predicts, and later images will show if it grows.","Going back in to finish is the older two-step plan. A sealed tooth with a healthy pulp doesn't need it.","Digging to hard dentin over a deep lesion raises the risk of exposing the pulp. Nothing here shows new decay.","The pulp responds normally and the tooth has no symptoms, so it doesn't need root canal treatment."],
+    cue: "Dark under a sealed filling? Read the old record before you drill.",
+    refs: ["RST-15","RST-3","RST-8"], cc: "CC21", fk: "FK6", cog: 3, diff: 2, concept: "residual-dentin-radiolucency", sec: "oper-restore", unnamed: {"RST-3":"The key rests on the record and the sealed, healthy tooth (RST-15, RST-8), not on the ADA's ranking."}
+  },
+  { // b-oper-0252
+    id: "b-oper-0252", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A Class V preparation on tooth 20 has been etched with phosphoric acid for an etch-and-rinse adhesive. Before the adhesive goes on, blood from the gum runs over the etched dentin. The dentist packs a new cord and the bleeding stops. Which next step is most likely to win back the bond strength?",
+    choices: ["Wipe the dentin with aluminum chloride, rinse it, and apply the adhesive","Blot the blood until the dentin is moist, and apply the adhesive","Rinse off the blood, etch the dentin again, and apply the adhesive","Blot the blood until the dentin is dry, and apply two coats of adhesive"],
+    answer: 2, fixed: false,
+    ex: "Blood on etched dentin weakens the bond. In a laboratory study, rinsing and etching again brought most of the bond strength back. Aluminum chloride is tempting because it stops bleeding, but that is a job for the gum. It isn't recommended for cleaning blood off dentin. Recovery isn't guaranteed, so control the bleeding before the first etch.",
+    why: ["A hemostatic agent can stop the gum from bleeding, but it isn't recommended for cleaning blood off dentin.","Etch-and-rinse adhesives like moist dentin, but this moisture is blood, and it weakens the bond.","Correct. With the bleeding stopped, rinsing and etching again gives a clean etched surface for the adhesive.","Extra adhesive over dried blood still bonds to blood, not to clean dentin."],
+    cue: "Blood on the etch: stop it, rinse it, etch again.",
+    refs: ["ISO-7","ISO-6"], cc: "CC30", fk: "FK3", cog: 2, diff: 2, concept: "blood-on-etched-dentin", sec: "oper-isolation"
+  },
+  { // b-oper-0253
+    id: "b-oper-0253", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A new patient had a cleaning and polishing at another office this morning. The facial side of tooth 22 has an unbroken white spot near the gum. No earlier records or photos are available. After the polish, every surface is clean and shiny, so the dentist can't tell whether the spot is active. How should the dentist manage it today?",
+    choices: ["Treat it as inactive, since it is shiny and has no plaque on it","Leave it untreated until a later visit shows whether it is active","Treat it as active, and place a composite filling","Treat it as active, start fluoride, and recheck it later"],
+    answer: 3, fixed: false,
+    ex: "A clean, shiny surface usually points to an inactive lesion, but a polish this morning would make any spot look that way. When an unbroken lesion's activity is uncertain, treat it as active until it can be checked again. For an unbroken spot on a smooth surface, that means fluoride such as varnish, not a filling. Calling it inactive is the tempting mistake.",
+    why: ["This morning's polish took the plaque off and added the shine, so those signs can't be trusted today.","If the spot is active, waiting lets it lose more mineral. Fluoride varnish costs little and carries little risk.","The surface is unbroken, so fluoride can still help it. A filling would remove tooth for no reason.","Correct. An unbroken lesion of uncertain activity is managed as active until it is checked again."],
+    cue: "Can't tell if it's active? Treat it as active, and look again.",
+    refs: ["CDX-6","CDX-15","NRT-4"], cc: "CC4", fk: "FK2", cog: 3, diff: 2, concept: "uncertain-activity-after-polish", sec: "oper-detection", unnamed: {"NRT-4":"The key rests on treating an uncertain lesion as active (CDX-6). The item keys no fluoride product, interval or ranking."}
+  },
+  { // b-oper-0254
+    id: "b-oper-0254", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 12-year-old amalgam in tooth 3 has a gap along part of its edge. The dentist cleans and dries the area to decide whether there is decay beside the filling. Which finding there would point most strongly to decay?",
+    choices: ["A dark gray line in the enamel next to the filling","Dentin in the gap that gives way under a ball-ended probe","A gap wide enough to let in the tip of a ball-ended probe","A sharp explorer that catches when it is pressed into the gap"],
+    answer: 1, fixed: false,
+    ex: "Decay beside a filling is judged by the same signs as any other decay, and soft dentin is one of them. A gap alone is only a place where decay could start. The gray line is tempting, but amalgam often darkens the tooth around it. A sharp explorer can catch in any gap, and pushing it in can damage the tooth.",
+    why: ["Metals from the amalgam can darken the tooth beside it, so color alone doesn't show decay.","Correct. Soft dentin at the edge of a filling is a sign of decay, felt gently with a rounded tip.","A gap is a risk, but by itself it doesn't show that the tooth is losing mineral.","A catch shows only that the tip fits. It isn't a valid sign of decay, and forcing it can do harm."],
+    cue: "At an old filling's edge, soft dentin counts. Color, gaps and catches don't.",
+    refs: ["CDX-9","CDX-6","CDX-2","EST-12"], cc: "CC4", fk: "FK2", cog: 2, diff: 1, concept: "decay-beside-amalgam-signs", sec: "oper-detection"
+  },
+  { // b-oper-0255
+    id: "b-oper-0255", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Male, 58 years old","cc":"\"Food packs between my back teeth.\" (1 month)","hx":["Type 2 diabetes; last HbA1c 7.1%","Estimated GFR 28 mL/min/1.73 m², stable for a year","No known allergies"],"findings":["Tooth 30: mesial-occlusal decay into dentin; normal response to cold; can be kept dry","Tooth 19: 20-year-old amalgam, sealed margins, no decay"]},
+    stem: "Which plan for teeth 30 and 19 fits FDA's 2020 advice on dental amalgam?",
+    choices: ["Place composite in tooth 30, and leave the amalgam in tooth 19","Place composite in tooth 30, and replace the amalgam in tooth 19","Place amalgam in tooth 30, and leave the amalgam in tooth 19","Place amalgam in tooth 30 if his blood mercury level is normal"],
+    answer: 0, fixed: false,
+    ex: "An estimated GFR of 28 means that his kidney function is severely reduced. FDA names impaired kidney function among the conditions in which it strongly encourages other filling materials, and composite suits a tooth that can be kept dry. Replacing the old amalgam too is the tempting step, but FDA advises against removing a sound one. Removal costs healthy tooth and briefly raises exposure to mercury vapor.",
+    why: ["Correct. FDA's advice favors another material for the new filling and leaves a sound amalgam alone.","FDA doesn't recommend removing a sound amalgam, even in the groups it lists, unless there is a medical need.","FDA strongly encourages other materials in people with impaired kidneys, and composite will work here.","FDA's advice goes by the patient's group, not by a blood test."],
+    cue: "Weak kidneys: no new amalgam when another filling will do, and leave the sound old one.",
+    refs: ["AMG-8","RST-5","CKD-1"], cc: "CC30", fk: "FK3", cog: 3, diff: 2, concept: "fda-amalgam-kidney", sec: "oper-amalgam", unnamed: {"RST-5":"The stem asks about FDA's advice. The ADA's ranking only confirms that composite suits this tooth."}
   }
 ];
 
