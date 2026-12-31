@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Pharmacology, fifth batch (QB-08-05)
 
-Fourteen new pharmacology questions, 2,042 in all, which takes pharmacology to 118 of the 149 planned: which reaction goes to MedWatch, "something strong, just in case" for a teenager, rifampin and birth control, thrush on methadone, one abscess with two histories and two different antibiotics, and an ad that says "stronger than ibuprofen".
+Fourteen new pharmacology questions, 2,053 in all, which takes pharmacology to 118 of the 149 planned: which reaction goes to MedWatch, "something strong, just in case" for a teenager, rifampin and birth control, thrush on methadone, one abscess with two histories and two different antibiotics, and an ad that says "stronger than ibuprofen".
 No key was wrong and none was dropped. The audit found one to fix, a right answer that didn't fit its explanation, and the last read passed all six it saw. 4 helpers. Next in the pharm chain is QB-08-06. [Report](bank/reports/QB-08.md#qb-08-05).
+
+### 2026-12-31 · Endodontics, fifth batch (QB-15-05)
+
+Eleven new endodontics questions, 2,039 in all: a numb tooth that still aches, one deep pocket beside a dead pulp, front teeth knocked sideways, driven in and broken, a syringe mix-up with hypochlorite, a patient who stops halfway, and what new files can and can't promise.
+No key was wrong. The audit found five that could be guessed and one that read like a different problem, and all were rewritten. A twelfth, on which change heals more teeth, was dropped because its setup left out a fact the answer needed. 4 helpers. Next in this chain is QB-15-06. [Report](bank/reports/QB-15.md#qb-15-05).
 
 ### 2026-12-31 · General pathology, fourth batch (QB-10-04)
 

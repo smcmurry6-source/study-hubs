@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The cue says 'EDTA last, then start the bleeding', while the explanation says a small saline rinse can follow the EDTA.",
+    "suggestion": "Cue: 'Revitalization, second visit: EDTA, then start the bleeding'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "EN-75 is cited, but its conditions say EDTA should not be the final irrigation in ordinary root canal treatment. That conflicts on its face with this item and isn't explained.",
+    "suggestion": "Drop EN-75, or add that this order is specific to revitalization."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A 22-year-old's upper incisor is expected to have a closed tip, so D isn't really an 'added finding' and is easy to discount.",
+    "suggestion": "Ask 'Which finding would best support a root canal instead?'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Pulps open for about a day still healed' is more exact than EN-176, which gives 'more than 12 hours' for a fifth of one study's teeth and says not to key a time limit.",
+    "suggestion": "Why line for B: 'In small studies, a longer wait before treatment made no difference.'"
+   }
+  ]
+ }
+]

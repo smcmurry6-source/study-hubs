@@ -12300,6 +12300,141 @@
     "kind": "xml",
     "date": "2019"
   },
+  "canal-instrumentation-healing-2023": {
+    "title": "Effectiveness of root canal instrumentation for the treatment of apical periodontitis: a systematic review and meta-analysis",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2023;56 Suppl 3:395-421; PMID 35670625",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35670625/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35670625&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "endo-adjunct-therapy-2023": {
+    "title": "Effectiveness of adjunct therapy for the treatment of apical periodontitis: a systematic review and meta-analysis",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2023;56 Suppl 3:455-474; PMID 36156804",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36156804/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36156804&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "di-endodontic-implications-1998": {
+    "title": "Dentinogenesis imperfecta: endodontic implications. Case report",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 1998;86(6):733-7; PMID 9868734",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9868734/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9868734&retmode=xml",
+    "kind": "xml",
+    "date": "1998"
+  },
+  "di-guided-endo-2024": {
+    "title": "Endodontic management of dentinogenesis imperfecta using guided endodontics: a case report",
+    "org": "Iranian Endodontic Journal",
+    "citation": "Iran Endod J 2024;19(4):308-312",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11512706/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11512706&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "perio-endo-continuum-2008": {
+    "title": "The periodontal-endodontic continuum: a review",
+    "org": "Journal of Conservative Dentistry",
+    "citation": "J Conserv Dent 2008",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2813095/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2813095&rettype=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "endo-perio-approach-2014": {
+    "title": "Endo-periodontal lesion: endodontic approach",
+    "org": "Journal of Medicine and Life",
+    "citation": "J Med Life 2014",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4316135/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4316135&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "endo-perio-timing-2023": {
+    "title": "Influence of the timing of periodontal intervention on periapical/periodontal repair in endodontic-periodontal lesions: a systematic review",
+    "org": "Clinical Oral Investigations",
+    "citation": "Clin Oral Investig 2023;27(3):933-942; PMID 36585525",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36585525/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36585525&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "accidental-injection-review-2018": {
+    "title": "Hazards of improper dispensary: literature review and report of an accidental chloroform injection",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2018;44(6):1042-1047; PMID 29703617",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29703617/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29703617&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "naocl-injection-palate-2006": {
+    "title": "Palatal mucosa necrosis because of accidental sodium hypochlorite injection instead of anaesthetic solution",
+    "org": "International Endodontic Journal",
+    "citation": "Int Endod J 2006;39(2):157-61; PMID 16454797",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16454797/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16454797&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "tmd-referred-pain-2000": {
+    "title": "Referred craniofacial pain patterns in patients with temporomandibular disorder",
+    "org": "Journal of the American Dental Association",
+    "citation": "J Am Dent Assoc 2000;131(9):1307-15; PMID 10986831",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10986831/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10986831&retmode=xml",
+    "kind": "xml",
+    "date": "2000"
+  },
+  "masseter-tooth-pain-2024": {
+    "title": "Mirror-image tooth pain referred from superficial masseter muscle: a case report",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "J Dent Anesth Pain Med 2024;24(5):367",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11471347/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11471347&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "masseter-molar-pain-2013": {
+    "title": "Non-odontogenic mandibular molar pain referred from masseter muscle: a case report",
+    "org": "Bulletin of Tokyo Dental College",
+    "citation": "Bull Tokyo Dent Coll 2013;54(3):171-5; PMID 24334631",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24334631/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24334631&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "intrusive-luxation-60-2012": {
+    "title": "Intrusive luxation of 60 permanent incisors: a retrospective study of treatment and outcome",
+    "org": "Dental Traumatology",
+    "citation": "Dent Traumatol 2012;28(6):416-22; PMID 22107160",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22107160/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22107160&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "partial-pulpotomy-crown-fracture-1996": {
+    "title": "Treatment of crown fractures with pulp exposure",
+    "org": "Oral Surgery, Oral Medicine, Oral Pathology",
+    "citation": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod 1996;82(5):564-8; PMID 8936522",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8936522/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8936522&retmode=xml",
+    "kind": "xml",
+    "date": "1996"
+  },
+  "pulpotomy-mature-fractures-2026": {
+    "title": "Outcomes and risk factors of pulpotomy in mature permanent teeth with complicated crown fractures: a 12-60-month prospective clinical study",
+    "org": "Journal of Dental Sciences",
+    "citation": "J Dent Sci 2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13535951/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13535951&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
   "aafp-drug-cost-2019": {
     "title": "Addressing patients' prescription drug cost concerns (FPM, May-June 2019)",
     "org": "American Academy of Family Physicians",
