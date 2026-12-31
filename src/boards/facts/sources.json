@@ -12966,5 +12966,21 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2978438&rettype=xml",
     "kind": "xml",
     "date": "2010"
+  },
+  "leukostasis-cll-2020": {
+    "title": "Leukostasis in Chronic Lymphocytic Leukemia",
+    "org": "American Journal of Case Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7360358/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7360358&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "eta-levothyroxine-2025": {
+    "title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
+    "org": "European Thyroid Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12323320&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
   }
 }

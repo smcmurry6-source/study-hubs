@@ -1,0 +1,47 @@
+[
+ {"id":"R01","verdict":"fix","issues":[
+  {"check":"ambiguity","severity":"medium","detail":"Choice B (factor VIII) is not fully ruled out. Type 2N von Willebrand disease is autosomal recessive, lowers factor VIII, lengthens the aPTT, and leaves the usual von Willebrand antigen and activity tests normal. It fits two bleeding sisters with unaffected parents and brothers, mouth and throat bleeding, and no joint bleeds. The only argument the item gives against B is that hemophilia A is X-linked, which does not cover this. (This comes from general knowledge, not from the cited facts.)","suggestion":"Close the gap in the findings: 'PT, platelet count and von Willebrand tests, including factor VIII binding: normal'. Or add the ancestry clue from GGD-24 (both parents' families are Ashkenazi Jewish) so factor XI is clearly the most likely."},
+  {"check":"rationale","severity":"low","detail":"'A long aPTT with a normal PT points to factor VIII, IX, XI or XII' leaves out other causes, such as heparin or lupus anticoagulant (taught in R12).","suggestion":"Say 'In someone who bleeds and takes no blood thinner, a long aPTT with a normal PT suggests low factor VIII, IX or XI. Low factor XII gives the same result without bleeding.'"},
+  {"check":"rationale","severity":"low","detail":"Choice C's why line says factor XI deficiency 'spares the joints'. GGD-24 says usually not into joints.","suggestion":"Write 'usually spares the joints'."}
+ ]},
+ {"id":"R02","verdict":"pass","issues":[
+  {"check":"rationale","severity":"low","detail":"Choice C's why line rejects iron deficiency only by cell size and never addresses the numb feet the stem asks about.","suggestion":"Add that iron deficiency does not explain the lost vibration sense and balance."},
+  {"check":"copy","severity":"low","detail":"'goes on damaging them out of sight' does not fit a patient who already has numb feet and poor balance.","suggestion":"Write 'goes on damaging them even as the blood count improves'."}
+ ]},
+ {"id":"R03","verdict":"pass","issues":[
+  {"check":"copy","severity":"low","detail":"'Tears in the bowel and arteries' reads as if she had both. The artery tear was her brother's.","suggestion":"Write 'Her torn bowel, her brother's burst artery, easy bruising and skin that shows the veins suggest...'"}
+ ]},
+ {"id":"R04","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"Hives at 2 a.m. after dinner is about 7 to 8 hours for a usual dinner time, outside the 3 to 6 hours in GIM-25.","suggestion":"Say 'at a late dinner both nights' or change the time to midnight."}
+ ]},
+ {"id":"R05","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"Choice A ('Either one') and choice B ('Neither') refer to two genes that are not named until choices C and D, so a student reading in order does not know what they mean.","suggestion":"Name them in the stem: 'Which factor IX gene will his daughter get from him, the faulty one he was born with or the working one from treatment?' Or spell them out in A and B."},
+  {"check":"style","severity":"low","detail":"Choice B is the only one that carries a reason, so it stands out from the others.","suggestion":"Shorten it to 'Neither one' and keep the reason in the why line."}
+ ]},
+ {"id":"R06","verdict":"pass","issues":[
+  {"check":"copy","severity":"low","detail":"'she very likely carries the gene' and 'her own teeth suggest she has the gene' are loose. Everyone has the EDA gene; she carries a changed copy.","suggestion":"Write 'the changed gene' in the explanation and in the why lines for A and D."}
+ ]},
+ {"id":"R07","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"Cetirizine (C) and ibuprofen (D) have no link to thyroid tests or absorption, so the item is really a choice between A and B. Their why lines are the same sentence.","suggestion":"Swap one for a more tempting supplement that is not a known binder, such as vitamin D alone, if a source supports it."},
+  {"check":"copy","severity":"low","detail":"The cue says to stop biotin 'two days before'. The label says at least 2 days.","suggestion":"Write 'at least two days before a thyroid test'."}
+ ]},
+ {"id":"R08","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"Choice B repeats the patient's own claim in the chief complaint, which marks it as the mistake to be corrected.","suggestion":"Make the chief complaint neutral, for example 'My clotting test came back last week. Can you pull it today?'"}
+ ]},
+ {"id":"R09","verdict":"pass","issues":[
+  {"check":"giveaway","severity":"low","detail":"Key A is the only choice that hedges the diagnosis ('may have'). B, C and D state theirs as fact. D also names a danger to others, not a concern about the rituximab, which is what the stem asks.","suggestion":"Match the form: 'He may be immune from a vaccine...', 'He may never have been exposed...', 'He may have an active infection that rituximab would worsen'. Then check that D's why line still rules it out."},
+  {"check":"rationale","severity":"low","detail":"The cited label says to consult a physician who manages hepatitis B when core antibody is positive. The explanation mentions only the rheumatologist.","suggestion":"Add 'and a physician who manages hepatitis B should be consulted'."}
+ ]},
+ {"id":"R10","verdict":"pass","issues":[
+  {"check":"distractor","severity":"low","detail":"Choice C (a torn tendon) is the only noninfectious choice, and the findings rule it out: two small punctures that barely bled.","suggestion":"Replace it with another infection whose risk does not depend on the spleen."}
+ ]},
+ {"id":"R11","verdict":"pass","issues":[
+  {"check":"ambiguity","severity":"low","detail":"'Where does a tumor start' can be read as asking for a place in the body, but the choices describe kinds of cell.","suggestion":"Ask 'Which of his cells is most likely to become a tumor?' and drop 'In' from each choice."},
+  {"check":"rationale","severity":"low","detail":"Choice C's why line ('every one of his cells is already at risk because of the lost brake') blurs the explanation's point that the good copy still holds each cell back, and it does not say what is missing.","suggestion":"Write 'The immune system can remove some abnormal cells, but the step that starts the tumor is losing the good copy.'"},
+  {"check":"rationale","severity":"low","detail":"The cue 'both copies must be lost' is absolute. It is the standard model, but some tumor suppressor changes, including some in TP53, can do harm with one good copy left.","suggestion":"Write 'usually both copies must be lost'."}
+ ]},
+ {"id":"R12","verdict":"pass","issues":[]},
+ {"id":"R13","verdict":"fix","issues":[
+  {"check":"giveaway","severity":"medium","detail":"The key can be reached without knowing that this leukemia lowers antibody. B, C and D are all cell counts that the printed findings settle: D (too few lymphocytes) contradicts 'flagged high', C (too few monocytes) is not flagged and works out to about 1,700/mm³, and B falls to one multiplication. A is the odd one out and the only choice the chart does not test, so it wins by elimination.","suggestion":"Keep A and B. Replace C and D with wrong causes the chart does not settle, for example 'Leukemic neutrophils that cannot kill bacteria' (wrong because this leukemia is of lymphocytes) and 'Leukemia cells blocking his airways'. Rewrite their why lines and source them."}
+ ]}
+]

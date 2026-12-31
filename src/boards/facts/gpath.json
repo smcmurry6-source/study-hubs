@@ -4554,7 +4554,7 @@
   {
    "id": "GBC-21",
    "topic": "Levothyroxine with calcium or biotin",
-   "claim": "Calcium carbonate binds levothyroxine in the gut, so less is absorbed and hypothyroidism can return. Take them at least 4 hours apart. Biotin does not change the thyroid. It interferes with some lab tests, and in the common assays it makes TSH read falsely low. Stop biotin at least 2 days before the test.",
+   "claim": "Calcium carbonate binds levothyroxine in the gut, so less is absorbed and hypothyroidism can return. Take them at least 4 hours apart. Biotin does not change the thyroid. It interferes with some lab tests, and in the common assays it makes TSH read falsely low. Stop biotin at least 2 days before the test. Vitamin C does not block levothyroxine and can help absorption in some patients.",
    "conditions": "The direction of the biotin error depends on the assay. Ferrous sulfate and some other binders act like calcium.",
    "risk": "medium",
    "cites": [
@@ -4577,6 +4577,11 @@
      "src": "biotin-thyroid-2020",
      "loc": "Results",
      "quote": "while the level of TSH significantly decreased"
+    },
+    {
+     "src": "eta-levothyroxine-2025",
+     "loc": "Interference with absorption",
+     "quote": "vitamin C can improve LT4 absorption, presumably by providing an acidic gastric environment"
     }
    ],
    "units": [
@@ -4588,7 +4593,7 @@
   {
    "id": "GIM-23",
    "topic": "Chronic lymphocytic leukemia: low antibodies",
-   "claim": "In chronic lymphocytic leukemia, the leukemia cells keep healthy B cells from making enough antibody. Low immunoglobulin is common, before treatment too, and predicts more infections. The usual ones are bacterial and often come back, with Streptococcus pneumoniae and Haemophilus influenzae leading and the lungs a common site. Selected patients are given immunoglobulin.",
+   "claim": "In chronic lymphocytic leukemia, the leukemia cells keep healthy B cells from making enough antibody. Low immunoglobulin is common, before treatment too, and predicts more infections. The usual ones are bacterial and often come back, with Streptococcus pneumoniae and Haemophilus influenzae leading and the lungs a common site. Selected patients are given immunoglobulin. Before treatment, neutrophils usually are normal in number and work normally. White cells clogging the lung vessels (leukostasis) is extremely rare in this leukemia, even with very high counts.",
    "conditions": "Infections in this leukemia have several causes, and neutropenia matters after chemotherapy. Some patients with normal levels still get infections.",
    "risk": "medium",
    "cites": [
@@ -4606,6 +4611,16 @@
      "src": "cll-infections-2012",
      "loc": "CLL-Related Risk Factors",
      "quote": "CLL patients with hypogammaglobulinemia usually show bacterial infections, often recurrent"
+    },
+    {
+     "src": "cll-infections-2012",
+     "loc": "Neutropenia, neutrophil function and complement",
+     "quote": "The absolute neutrophil count and neutrophil function are usually normal in untreated CLL patients"
+    },
+    {
+     "src": "leukostasis-cll-2020",
+     "loc": "Abstract",
+     "quote": "symptomatic hyperleukocytosis (leukostasis) is an extremely uncommon presentation of CLL"
     },
     {
      "src": "cll-igrt-2023",
