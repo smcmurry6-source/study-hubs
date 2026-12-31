@@ -7282,7 +7282,7 @@
    "status": "partial",
    "risk": "high",
    "claim": "Most inferior alveolar nerve injuries recover: about 80% regain normal sensation within 6 months and 91% fully recover by 1 year (figures cited for IAN injuries in general). For neuropathic pain after implant placement, one case series of 26 patients found improvement when the implant was removed within three months but not when it was removed after four months, so early recognition matters. CBCT is recommended (ACP) to evaluate postoperative neurosensory impairment.",
-   "conditions": "Partial: the recovery figures are a secondary citation in the 2025 review's introduction, about IAN lesions generally (mainly iatrogenic), not implant-specific; the removal-timing finding is from a single case series the review cites. Specific protocols (e.g., removal within 36 hours, steroids, removing an implant that encroaches on the canal) are not in these sources: don't key them. CBCT indication from ACP (IMP-4). OMS management details belong to the oms unit.",
+   "conditions": "Partial: the recovery figures are a secondary citation in the 2025 review's introduction, about IAN lesions generally (mainly iatrogenic), not implant-specific; the removal-timing finding is from a single case series the review cites. Specific protocols (e.g., steroids) are not in these sources: don't key them. Removal within 36 hours is in IMP-37, from four patients. CBCT indication from ACP (IMP-4). OMS management details belong to the oms unit.",
    "cites": [
     {
      "src": "ian-safety-distance",
@@ -9739,6 +9739,432 @@
     "pubh"
    ],
    "topic": "clustered-implant-data",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In the ACP index for patients with no teeth, a refractory patient, one whose complaints go on after appropriate treatment, is Class IV however good the bone and ridges are, because one criterion of a higher class is enough. Class IV care calls for specialized prosthodontic techniques, and the index is offered as an aid in deciding whether to refer.",
+   "conditions": "The index helps with the decision to refer. It doesn't require it, so say 'consider'. Complaints that follow poor dentures don't make a patient refractory: the stem must say that the treatment was sound.",
+   "cites": [
+    {
+     "src": "acp-pdi-complete",
+     "loc": "Class IV conditions",
+     "quote": "Refractory patient (a patient who has chronic complaints following appropriate therapy)"
+    },
+    {
+     "src": "acp-pdi-complete",
+     "loc": "Class IV conditions",
+     "quote": "These patients continue to have difficulty in achieving their treatment expectations despite the thoroughness or frequency of the treatment provided"
+    },
+    {
+     "src": "acp-pdi-complete",
+     "loc": "Guidelines",
+     "quote": "any single criteria of a more complex class will move the patient into that respective class"
+    },
+    {
+     "src": "acp-pdi-complete",
+     "loc": "Class IV",
+     "quote": "prosthodontic techniques of a specialized nature must be used in order to achieve an adequate treatment outcome"
+    },
+    {
+     "src": "acp-pdi-partial",
+     "loc": "Benefits of the system",
+     "quote": "aid in the decision to refer a patient"
+    }
+   ],
+   "see": [
+    "PDX-4",
+    "PDX-5",
+    "ETH-11"
+   ],
+   "units": [
+    "pros",
+    "prof"
+   ],
+   "topic": "acp-pdi-referral",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-36",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An implant crown's screw loosens more with sideways force, an external hex connection and night grinding or other overload. Narrowing the biting surface of a molar crown on one implant helps to prevent it, because more of the load runs down the implant. Retightening is acceptable, but repeated loosening and tightening should be kept to a minimum.",
+   "conditions": "Literature reviews, mostly of laboratory studies. No trial shows that adjusting the bite stops a screw that has loosened twice. Connection type: IMP-24, where the clinical comparison is weaker than the laboratory one.",
+   "cites": [
+    {
+     "src": "screw-loosening-review-2020",
+     "loc": "Lateral screw loosening",
+     "quote": "Lateral forces exerted on implants appear to increase the incidence of screw loosening"
+    },
+    {
+     "src": "screw-loosening-review-2020",
+     "loc": "Width of the occlusal table",
+     "quote": "narrowing the occlusal table is beneficial to reduce screw loosening"
+    },
+    {
+     "src": "screw-loosening-review-2020",
+     "loc": "Implant abutment connection designs",
+     "quote": "a systematic review on screw loosening concluded that internal hex is better than external hex"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Natural tooth vs implant",
+     "quote": "Occlusal overloading of implants may also lead to mechanical complications of the supported prostheses, such as screw loosening or fracture"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Introduction",
+     "quote": "the parafunctional activity of the patient"
+    },
+    {
+     "src": "yuan-implant-occl-2013",
+     "loc": "Occlusal scheme and morphology",
+     "quote": "A narrow occlusal table may increase axial loading and decrease nonaxial loading for the implants"
+    }
+   ],
+   "see": [
+    "IMP-24",
+    "OCC-18"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "screw-loosening",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-37",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When a lower implant injures the inferior alveolar nerve, removing it early may help, and the reported window is short. In four patients whose implants came out early, the two treated at 18 and 36 hours got back almost all feeling, and the two treated at 2 and 4 days didn't improve.",
+   "conditions": "Four cases, so the evidence is weak and the stem must say so. Most nerve injuries in general recover by themselves (IMP-11), and pain improved in some patients whose implants came out within three months. One of the two who recovered also had steroid and anti-inflammatory treatment. Don't key a drug.",
+   "cites": [
+    {
+     "src": "ian-implant-removal-2009",
+     "loc": "Abstract",
+     "quote": "who had their implants removed at 18 and 36 hours post-injury respectively, regained almost complete sensory recovery"
+    },
+    {
+     "src": "ian-implant-removal-2009",
+     "loc": "Abstract",
+     "quote": "did not experience any improvement in sensation following removal of their implants at two and four days post-injury respectively"
+    },
+    {
+     "src": "ian-implant-removal-2009",
+     "loc": "Abstract",
+     "quote": "early removal of implants associated with IAN injury (less than 36 hours post-injury) may assist in minimising or even resolution of IAN neuropathy"
+    }
+   ],
+   "see": [
+    "IMP-9",
+    "IMP-11",
+    "IMP-4"
+   ],
+   "units": [
+    "pros",
+    "oms"
+   ],
+   "topic": "implant-nerve-injury",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-38",
+   "status": "verified",
+   "risk": "high",
+   "claim": "The 2013 Cochrane review found that one dose of 2 g or 3 g of amoxicillin by mouth an hour before surgery reduces implant failure. It found no significant effect on infection, and said that the value of antibiotics after surgery isn't known. A 2019 network meta-analysis found that courses after surgery don't seem justified.",
+   "conditions": "Name Cochrane in the stem, because reviews differ: a 2015 review found a 2% lower risk of losing an implant overall and no benefit for simple surgery in healthy patients. So don't key that every patient needs the dose, or that giving none is wrong. Penicillin allergy isn't covered.",
+   "cites": [
+    {
+     "src": "cochrane-implant-antibiotics-2013",
+     "loc": "Abstract",
+     "quote": "2 g or 3 g of amoxicillin given orally, as a single administration, one hour preoperatively significantly reduces failure of dental implants"
+    },
+    {
+     "src": "cochrane-implant-antibiotics-2013",
+     "loc": "Abstract",
+     "quote": "no statistically significant differences for infections (RR 0.69; 95% CI 0.36 to 1.35)"
+    },
+    {
+     "src": "cochrane-implant-antibiotics-2013",
+     "loc": "Abstract",
+     "quote": "It is still unknown whether postoperative antibiotics are beneficial"
+    },
+    {
+     "src": "implant-antibiotics-nma-2019",
+     "loc": "Abstract",
+     "quote": "The use of post-operative courses does not seem however to be justified by the available literature"
+    },
+    {
+     "src": "implant-antibiotics-review-2015",
+     "loc": "Abstract",
+     "quote": "there is no benefit of antibiotic prophylaxis in uncomplicated implant surgery in healthy patient"
+    }
+   ],
+   "see": [],
+   "units": [
+    "pros",
+    "pharm",
+    "oms"
+   ],
+   "topic": "implant-antibiotics",
+   "recorded": "2026-12-31",
+   "stem_names": [
+    "Cochrane"
+   ]
+  },
+  {
+   "id": "IMP-39",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An odds ratio for implant failure means little to a patient until it is joined to how often implants fail in people without the risk. With an odds ratio of 2.4 for smokers and 3 failures in 100 for nonsmokers, about 7 in 100 fail in smokers: odds of 3/97 times 2.4 give 0.074, a risk of 6.9%.",
+   "conditions": "The 3 in 100 is an example, not a measured rate: the stem must give it as an assumption. When an outcome is uncommon, the odds ratio is close to the risk ratio.",
+   "cites": [
+    {
+     "src": "smoking-implants-sr-2021",
+     "loc": "Abstract: conclusions",
+     "quote": "Implants placed in smokers present a 140.2% higher risk of failure than implants placed in non-smokers."
+    },
+    {
+     "src": "cochrane-hb-ch15",
+     "loc": "15.4.4.4",
+     "quote": "combined with an assumed comparator group risk to be expressed as an absolute risk difference"
+    },
+    {
+     "src": "cochrane-hb-ch15",
+     "loc": "15.4",
+     "quote": "even if relative effects are similar across subgroups, absolute effects will differ according to baseline risk"
+    }
+   ],
+   "see": [
+    "IMP-17"
+   ],
+   "units": [
+    "pros",
+    "pubh"
+   ],
+   "topic": "smoking-absolute-risk",
+   "recorded": "2026-12-31",
+   "data": {
+    "odds_ratio": 2.4,
+    "baseline_per_100": 3,
+    "smokers_per_100": 7
+   }
+  },
+  {
+   "id": "CDN-38",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Dissatisfied patients and poor looks are common complaints with computer-made complete dentures, and the on-screen preview is hard to judge. Adding a trial denture that the patient can wear before the final one is made could lead to fewer remakes.",
+   "conditions": "A systematic review of five articles. Its authors say 'could': no trial compared dentures made with and without the step.",
+   "cites": [
+    {
+     "src": "cecd-complications-sr-2017",
+     "loc": "Abstract",
+     "quote": "Patient dissatisfaction, inadequate retention, and inadequate esthetics were the most common complications with CECDs"
+    },
+    {
+     "src": "cecd-complications-sr-2017",
+     "loc": "Abstract",
+     "quote": "The addition of a trial placement option for CECDs could result in a better clinical outcome"
+    },
+    {
+     "src": "cecd-complications-sr-2017",
+     "loc": "Abstract",
+     "quote": "improving patient satisfaction, and reducing remakes"
+    },
+    {
+     "src": "cecd-complications-sr-2017",
+     "loc": "Abstract",
+     "quote": "The difficulty in reading the digital preview for an objective assessment before fabrication"
+    }
+   ],
+   "see": [
+    "CDN-17"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "milled-denture-trial",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-39",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Denture stomatitis that comes back when the denture and its care are sound calls for a look at the patient's general health. Poorly controlled diabetes, a weak immune system, dry mouth, poor nutrition, blood disorders and long use of steroids or antibiotics all raise the risk.",
+   "conditions": "Narrative review. It lists the risk factors and doesn't rank them or name a test, so don't offer a blood count, an HIV test or a vitamin or iron level as a wrong choice beside a diabetes test.",
+   "cites": [
+    {
+     "src": "ds-review-2023",
+     "loc": "Systemic risk factors",
+     "quote": "Systemic risk factors include debilitating physiological aging, poorly controlled diabetes mellitus, xerostomia, radiation therapy, neoplasm, nutritional deficiency, immunocompromised conditions"
+    },
+    {
+     "src": "ds-review-2023",
+     "loc": "Identification of risk factors",
+     "quote": "The local and systemic risk factors for DS must be evaluated comprehensively with a thorough medical, dental, and social history"
+    }
+   ],
+   "see": [
+    "CDN-22",
+    "CDN-23",
+    "CDN-30"
+   ],
+   "units": [
+    "pros",
+    "opath",
+    "medcx"
+   ],
+   "topic": "denture-stomatitis-systemic",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TPR-21",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A test that loads a ceramic crown once until it breaks doesn't show how long the crown will last. Repeated loading damages ceramics in ways that a single load can't reveal, so predictions that leave it out can be far too high.",
+   "conditions": "One review. It also says that no laboratory method is best and that repeated-load curves have limits too. That patients followed over time are the best evidence of how long crowns last is a general principle of evidence, not a line in this source.",
+   "cites": [
+    {
+     "src": "ceramic-fatigue-2013",
+     "loc": "Fatigue mechanisms",
+     "quote": "Mechanical fatigue operates exclusively in cyclic loading and cannot be inferred from static or monotonic loading tests"
+    },
+    {
+     "src": "ceramic-fatigue-2013",
+     "loc": "Discussion",
+     "quote": "such tests do not come close to representing the long-term behavior of real prostheses"
+    },
+    {
+     "src": "ceramic-fatigue-2013",
+     "loc": "Discussion",
+     "quote": "Even S–n diagrams are limited in their usefulness, especially in crown configurations"
+    },
+    {
+     "src": "ceramic-fatigue-2013",
+     "loc": "Abstract",
+     "quote": "Neglecting to account for mechanical fatigue can lead to gross overestimates in predicted survival rates"
+    }
+   ],
+   "see": [
+    "TPR-9",
+    "TPR-12"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "ceramic-fatigue",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RPD-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Teeth without a living pulp are lost more often in people who wear removable partial dentures. A 2025 meta-analysis put their risk of extraction at about three times that of other teeth, and in a study of 385 abutments with telescopic crowns, root canal treatment carried about three times the odds of loss.",
+   "conditions": "Links from follow-up studies. In the second study, broken teeth didn't explain the loss. So key a lack of sound tooth structure (TPR-15), not the root canal by itself, as the reason that a tooth is a poor support.",
+   "cites": [
+    {
+     "src": "rpd-long-term-sr-2025",
+     "loc": "Abstract",
+     "quote": "nonvital teeth (HR=2.961; 95% CI=2.023 to 4.335; P<.001) presented a higher risk of extraction after 5 years"
+    },
+    {
+     "src": "telescopic-abutment-survival-2008",
+     "loc": "Abstract",
+     "quote": "for teeth with root canal treatment (odds ratio: 3.298)"
+    }
+   ],
+   "see": [
+    "TPR-15",
+    "PDX-11",
+    "EN-116"
+   ],
+   "units": [
+    "pros",
+    "endo"
+   ],
+   "topic": "root-filled-abutment",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMR-15",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Pour an alginate impression at once, or within about 15 minutes. In open air it loses water and shrinks. If it has to wait, keep it in a humidor. Even then it should be poured within 4 hours, and wrapping it in wet tissue gives the least predictable result.",
+   "conditions": "The limits differ by brand and study: 15 minutes in sealed bags with no added moisture (2021), 4 hours in a humidor and 2 hours in a bag with wet tissue (2012). Some alginates shrink even in water, so don't key swelling.",
+   "cites": [
+    {
+     "src": "alginate-storage-2021",
+     "loc": "Discussion",
+     "quote": "pour the dental stone immediately or at the most in 15 min"
+    },
+    {
+     "src": "alginate-storage-2021",
+     "loc": "Discussion",
+     "quote": "once removed from the mouth, experience some contraction associated with syneresis and evaporation"
+    },
+    {
+     "src": "alginate-storage-2021",
+     "loc": "Introduction",
+     "quote": "Therefore, its immediate pouring or right after disinfection is recommended."
+    },
+    {
+     "src": "alginate-humidor-2012",
+     "loc": "Abstract",
+     "quote": "If humidor storage is used, IH impressions should be poured within 4 hours"
+    },
+    {
+     "src": "alginate-humidor-2012",
+     "loc": "Abstract",
+     "quote": "Storage in the bag/tissue resulted in the most unpredictable results"
+    },
+    {
+     "src": "alginate-humidor-2012",
+     "loc": "Abstract",
+     "quote": "IH impressions should be poured as soon as possible"
+    }
+   ],
+   "see": [
+    "IMR-6"
+   ],
+   "units": [
+    "pros",
+    "ortho"
+   ],
+   "topic": "alginate-storage",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RPD-30",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Root canal treatment does better when the filling ends within 2 mm of the root tip on the radiograph and has no voids, when there was no dark area at the root tip beforehand, and when the tooth has a sound restoration. A filling that ends about 1 mm short is therefore acceptable in a tooth that will hold a partial denture.",
+   "conditions": "A systematic review of 63 studies, read as an abstract. It is about healing after the root canal, not about teeth that hold a partial denture. Don't key one exact distance.",
+   "cites": [
+    {
+     "src": "endo-outcomes-part2-2008",
+     "loc": "Abstract",
+     "quote": "root filling extending to 2 mm within the radiographic apex"
+    },
+    {
+     "src": "endo-outcomes-part2-2008",
+     "loc": "Abstract",
+     "quote": "were found to improve the outcome of primary root canal treatment significantly"
+    }
+   ],
+   "see": [
+    "RPD-29",
+    "EN-72",
+    "EN-110"
+   ],
+   "units": [
+    "pros",
+    "endo"
+   ],
+   "topic": "root-filling-length",
    "recorded": "2026-12-31"
   }
  ]
