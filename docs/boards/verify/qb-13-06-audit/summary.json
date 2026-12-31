@@ -1,0 +1,107 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0273",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D repeats both halves of the patient's quoted instructions in the same order. A and C each drop one half and B adds the diagnosis. A student can match the quote to D without considering the ethical limits of withholding information.",
+          "suggestion": "Describe the preference indirectly and ask what the dentist should establish before honoring the sister-only disclosure of diagnostic details. Contrast confirming the patient's genuine wishes with obtaining the spouse's agreement, confirming the sister has legal decision-making authority, or establishing that disclosure would harm the patient."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0268",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "B alone repeats the stem's exact target, 'all treatment visits.' A student can match those words without considering how office volume and repeat visits affect selection probabilities.",
+          "suggestion": "Give all options the same starting point in the stem, a merged file with one row per eligible visit. Ask how to draw 100 records. Offer a simple random draw of 100 rows, 50 rows per office, one row per randomly selected patient, and equal numbers of rows per provider with differing workloads."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0271",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0270",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0272",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only sequence that starts with both double-digit rates and then drops to single digits for the rest of the line. All three distractors scatter the same two high values among the low ones. The visual outlier also looks like an ordinary downward step, so students can pick it without distinguishing a run-chart shift from a trend.",
+          "suggestion": "Give at least one distractor a conspicuous downward trend that crosses the median but leaves too few points on either side for a shift. For example, use 15, 14, 13, 12, 11, 9, 8, 7, 6, 5. Update its rationale to distinguish the decline from D's sustained run below the median."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0269",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "D's rationale discusses wrist flexion, while the option proposes relieving wrist pressure. It leaves the student to infer why both the nerve and the site fit poorly.",
+          "suggestion": "Explain that the little finger falls outside the usual median nerve distribution and that symptoms recur with a bent elbow even when the palm is unsupported."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

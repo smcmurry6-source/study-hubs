@@ -17390,5 +17390,68 @@
     "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4843570/fullTextXML",
     "kind": "xml",
     "date": "2016"
+  },
+  "statcan-srs": {
+    "title": "Probability sampling",
+    "org": "Statistics Canada",
+    "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+    "fetch": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+    "kind": "html",
+    "date": "2021-09-02",
+    "citation": "Statistics: Power from Data! 3.2.2, Simple random sampling."
+  },
+  "aaos-cubital": {
+    "title": "Ulnar Nerve Entrapment at the Elbow (Cubital Tunnel Syndrome)",
+    "org": "American Academy of Orthopaedic Surgeons",
+    "url": "https://orthoinfo.aaos.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow/",
+    "fetch": "https://orthoinfo.aaos.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow/",
+    "kind": "html",
+    "date": "2024-04-04",
+    "citation": "OrthoInfo, Cubital Tunnel Syndrome."
+  },
+  "hhs-phi-secure": {
+    "title": "Guidance to Render Unsecured Protected Health Information Unusable, Unreadable, or Indecipherable to Unauthorized Individuals",
+    "org": "HHS",
+    "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/guidance/index.html",
+    "fetch": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/guidance/index.html",
+    "kind": "html",
+    "date": "2013-07-26",
+    "citation": "HHS HIPAA breach notification guidance, electronic PHI."
+  },
+  "hhs-breach-rule": {
+    "title": "Breach Notification Rule",
+    "org": "HHS",
+    "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+    "fetch": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+    "kind": "html",
+    "date": "2013-07-26",
+    "citation": "HHS overview of 45 CFR 164.400–414."
+  },
+  "oig-exclusion": {
+    "title": "Updated Special Advisory Bulletin on the Effect of Exclusion from Participation in Federal Health Care Programs",
+    "org": "HHS Office of Inspector General",
+    "url": "https://oig.hhs.gov/exclusions/files/sab-05092013.pdf",
+    "fetch": "https://oig.hhs.gov/exclusions/files/sab-05092013.pdf",
+    "kind": "pdf",
+    "date": "2013-05-08",
+    "citation": "OIG special advisory bulletin, May 8, 2013, pp. 6 and 15."
+  },
+  "plos-run-chart": {
+    "title": "Diagnostic Value of Run Chart Analysis: Using Likelihood Ratios to Compare Run Chart Rules on Simulated Data Series",
+    "org": "PLOS ONE",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121349",
+    "fetch": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121349",
+    "kind": "html",
+    "date": "2015",
+    "citation": "Anhøj J. PLoS ONE 2015;10:e0121349. doi:10.1371/journal.pone.0121349."
+  },
+  "ama-withholding": {
+    "title": "Withholding Information from Patients",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/withholding-information-patients",
+    "fetch": "https://code-medical-ethics.ama-assn.org/ethics-opinions/withholding-information-patients",
+    "kind": "html",
+    "date": "2024-12-17",
+    "citation": "AMA Code of Medical Ethics, Opinion 2.1.3."
   }
 }

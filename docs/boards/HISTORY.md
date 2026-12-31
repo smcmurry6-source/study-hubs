@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Professionalism (QB-13-06)
+
+[Five standalones](bank/reports/QB-13.md#qb-13-06) bring professionalism to 142 plus 21 questions in cases. Four of the five are in Practice and Profession. The final read found multiple defensible answers in 0268. That ID is retired and QB-13 remains one short. All 28 new excerpts matched. The bank has 2,482 questions. The Codex chain stops here.
+
 ### 2026-12-31 · Oral surgery (QB-18-01)
 
 Eleven new oral surgery questions, 2,477 in all: gum over a wisdom tooth that has room, a molar with spread roots that won't move, a socket that bleeds from the bone, a healthy wisdom tooth under a planned denture, an implant on alendronate, a jaw broken on both sides that blocks the airway, a transplant patient's swelling with no fever, which piece of broken root may stay, a lost acrylic denture that a chest radiograph can't show, an extraction order that names two teeth, and a biopsy report that never came.
