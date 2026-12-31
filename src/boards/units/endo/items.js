@@ -3515,7 +3515,7 @@ const items = [
     cue: 'A cut in odds: turn the chance into odds, multiply, then turn it back into a chance',
     refs: ['EN-111'], cc: 'CC4', fk: 'FK10', cog: 3, diff: 3, concept: 'odds-per-millimeter', sec: 'endo-outcomes' },
   // QB-15-08 (2026-12-31): the last endodontics batch
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0290', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0290', phase: 'fu',
     stem: "Tooth 9 of an 18-year-old was knocked loose and pushed partway out, then splinted for two weeks. At three months it gave no response to cold, and a small dark area had appeared at the root tip. At six months the dark area is the same size, the tooth responds to cold, and nothing has ever hurt. What is the best reading and plan?",
     choices: [
       'The cold response is probably false; start a root canal',
@@ -3526,14 +3526,14 @@ const items = [
     answer: 2,
     ex: "After a tooth is loosened, bone at the root tip can break down for a while and the pulp can stop responding, and then both can recover. A cold response that comes back is the sign to trust here, so hold off on a root canal and keep testing and imaging. Infection is the tempting reading, because a dark area usually means one. Pain, swelling or a growing dark area would change the plan.",
     why: [
-      'A false response can happen, but this one fits a dark area that has stopped growing and a tooth that never hurt. Test it again before giving up a pulp that may be alive.',
+      'A false response can happen, but this tooth went from no response to a response while the dark area stopped growing. Test it again before giving up a pulp that may be alive.',
       'Usually it does, but bone can also break down for a while as a loosened tooth heals. A root canal now would remove a recovering pulp.',
       'Correct. The returning response fits a pulp that is recovering, and the dark area often fades over the following months.',
       'The dark area is still there, and the pulp of an injured tooth can still die later. Keep checking until it clears.'
     ],
     cue: 'Dark area after a loosened tooth, but cold response coming back: healing, so watch and hold the root canal',
     refs: ['EN-197'], cc: 'CC7', fk: 'FK6', cog: 3, diff: 2, concept: 'transient-apical-breakdown', sec: 'endo-biology' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0291', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0291', phase: 'plan',
     stem: "An adult about to get braces asks about tooth 10. It had a root canal three years ago because of deep decay, the dark area at its root tip has healed, and it has no symptoms. What should the dentist advise about moving it?",
     choices: [
       'Move it with the others; its root is no more likely to shorten than a living tooth\'s',
@@ -3551,7 +3551,7 @@ const items = [
     ],
     cue: 'Root-filled tooth with healed bone: braces can move it like any other; wait if the dark area has not healed',
     refs: ['EN-198'], cc: 'CC34', fk: 'FK2', cog: 2, diff: 2, concept: 'braces-root-filled-tooth', sec: 'endo-planning' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0292', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0292', phase: 'plan',
     stem: "A routine radiograph shows a smooth oval bulge in the canal of tooth 8, halfway down the root. It is larger than it was two years ago. A CBCT scan shows it centered on the canal, with no hole in the root. The tooth is comfortable and responds normally to cold. Which plan is best?",
     choices: [
       'Pulpotomy; removing the pulp in the crown will calm the rest',
@@ -3569,7 +3569,7 @@ const items = [
     ],
     cue: 'Internal resorption that is growing: root canal now, even though the tooth responds to cold',
     refs: ['EN-199', 'EN-81'], cc: 'CC28', fk: 'FK6', cog: 3, diff: 2, concept: 'internal-resorption-treat-now', sec: 'endo-biology' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0293', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0293', phase: 'dx',
     stem: "For eight months a healthy 50-year-old has had a blocked left nostril and an aching left cheek. Two courses of antibiotics have not helped. Tooth 14 had a root canal five years ago. It has no symptoms, and the bone at its root tips looks normal. A CT scan shows the sinus above it filled, with a speck as dense as metal in the middle and its bony walls intact. What is most likely, and what should be done?",
     choices: [
       'Bacteria leaking from tooth 14; redo its root canal',
@@ -3578,7 +3578,7 @@ const items = [
       'A ball of fungus in the sinus; prescribe an antifungal'
     ],
     answer: 2,
-    ex: "Root filling material that slips into the sinus can become the center of a fungus ball, even in a healthy person. The clues are one blocked sinus for months and a speck as dense as metal, which is the escaped material. It sits in the sinus without invading, so it is cleared out by surgery. Redoing the root canal is tempting, because an upper molar can infect the sinus. But the bone at these root tips is normal.",
+    ex: "Root filling material that slips into the sinus can become the center of a fungus ball, even in a healthy person. The clues are one blocked sinus for months and a speck as dense as metal, most likely filling material that escaped. It sits in the sinus without invading, so it is cleared out by surgery. Redoing the root canal is tempting, because an upper molar can infect the sinus. But the bone at these root tips is normal.",
     why: [
       'An infected molar can do this, but the bone at its root tips would usually show it. It would not explain the metal-dense speck.',
       'Two courses have failed, and no antibiotic will clear a ball of fungus.',
@@ -3587,7 +3587,7 @@ const items = [
     ],
     cue: 'One blocked sinus for months, a metal-dense speck and a root-filled upper molar: fungus ball; refer for sinus surgery',
     refs: ['EN-200'], cc: 'CC27', fk: 'FK7', cog: 3, diff: 3, concept: 'sinus-fungus-ball', sec: 'endo-errors' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0294', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0294', phase: 'prof',
     stem: "A dentist who works with the unaided eye often misses the second mesiobuccal canal of upper first molars. The dentist plans to buy loupes now and a microscope in a few years. How much are the loupes likely to help in finding this canal?",
     choices: [
       'Very little; openings this small need a microscope',
@@ -3596,7 +3596,7 @@ const items = [
       'More than a microscope would add'
     ],
     answer: 2,
-    ex: "The opening of this canal is small and easy to miss, so seeing better is what helps. In one study of endodontists, it was found in 17% of upper first molars with the unaided eye, 63% with loupes and 71% with a microscope. The big step is the first one. Waiting for the microscope is tempting because it is the stronger tool, but it adds much less once loupes are on. A general dentist may find fewer, but the first step should still help most.",
+    ex: "The opening of this canal is small and easy to miss, so seeing better is what helps. In one study of endodontists, it was found in 17% of upper first molars with the unaided eye, 63% with loupes and 71% with a microscope. The big step is the first one. The microscope is the stronger tool, so it's tempting to think only it will show the canal. But it adds much less once loupes are on. A general dentist may find fewer, but the first step should still help most.",
     why: [
       'The microscope did find the most, but loupes had already taken the share from 17% to 63%.',
       'Loupes can help posture, but they also enlarge the view, and more of these canals were found with them.',
@@ -3604,8 +3604,8 @@ const items = [
       'The microscope found a few more than loupes in first molars: 71% against 63%.'
     ],
     cue: 'Finding the second mesiobuccal canal: the biggest gain is from the unaided eye to loupes',
-    refs: ['EN-201', 'EN-73'], cc: 'CC43', fk: 'FK3', cog: 2, diff: 2, concept: 'magnification-finds-canals', sec: 'endo-access' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0295', phase: 'plan',
+    refs: ['EN-201'], cc: 'CC43', fk: 'FK3', cog: 2, diff: 2, concept: 'magnification-finds-canals', sec: 'endo-access' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0295', phase: 'plan',
     stem: "Tooth 10 of a 9-year-old has an extra cusp on its tongue side that hits the lower teeth. The pulp is healthy, and a horn of it runs into the cusp. The dentist will grind the cusp down a little at a time, at visits six to eight weeks apart. What is the main reason for the gaps between visits?",
     choices: [
       'New dentin forms inside the cusp',
@@ -3623,7 +3623,7 @@ const items = [
     ],
     cue: 'Talon cusp: grind a little every 6 to 8 weeks, so new dentin protects the pulp horn',
     refs: ['EN-202'], cc: 'CC34', fk: 'FK4', cog: 2, diff: 2, concept: 'talon-cusp-gradual-grinding', sec: 'endo-biology' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0296', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0296', phase: 'fu',
     stem: "A 70-year-old gets monthly intravenous zoledronic acid for breast cancer that has spread to bone. Her jaws were never irradiated. Soon after a root canal on tooth 19, done with the usual isolation, bare bone appeared on the tongue side, next to the neck of the tooth. It is still bare ten weeks later. The tooth is comfortable to bite on, and the bone around the root tips looks normal. What most likely set this off?",
     choices: [
       'Bacteria pushed past the root tip',
@@ -3641,7 +3641,7 @@ const items = [
     ],
     cue: 'Root canal on zoledronic acid: safer than an extraction, but keep the dam clamp off the gum',
     refs: ['EN-203'], cc: 'CC27', fk: 'FK8', cog: 3, diff: 2, concept: 'dam-clamp-jaw-necrosis', sec: 'endo-errors' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0297', phase: 'fu',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0297', phase: 'fu',
     stem: "To loosen a metal post in tooth 8, a dentist holds an ultrasonic tip against it until it comes out. No sodium hypochlorite has been used yet. Two days later the gum over the root is gray and dead, and the tooth is sore to bite on. It probes normally all around. Which change would most likely have prevented this?",
     choices: [
       'Moving the tip around the post the whole time',
@@ -3650,7 +3650,7 @@ const items = [
       'Turning the power up to finish sooner'
     ],
     answer: 2,
-    ex: "The ultrasonic tip heats the post, and metal carries that heat through the root to the ligament, bone and gum. A numb patient cannot feel it. Water and short turns with pauses keep the root cooler. Moving the tip is tempting because it is how a scaler is kept from hurting a tooth. But the whole post heats up wherever the tip touches it.",
+    ex: "The ultrasonic tip heats the post, and metal carries that heat through the root to the ligament, bone and gum. A numb patient cannot feel it. This tip ran without a break until the post came out. Water and short turns with pauses keep the root cooler. Moving the tip is tempting because it is how a scaler is kept from hurting a tooth. But the whole post heats up wherever the tip touches it.",
     why: [
       'The post is metal, so heat made at any point spreads through all of it and on into the root.',
       'A dam keeps rinses off the gum, and none had been used. It does not stop heat that travels through the root.',
@@ -3659,7 +3659,7 @@ const items = [
     ],
     cue: 'Ultrasonic tip on a metal post: water and pauses, or the heat burns the tissue around the root',
     refs: ['EN-204'], cc: 'CC28', fk: 'FK2', cog: 3, diff: 2, concept: 'ultrasonic-post-heat', sec: 'endo-errors' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0298', phase: 'dx', fmt: 'least',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0298', phase: 'dx', fmt: 'least',
     stem: "During a root canal on tooth 4, the patient's cheek swells. The dentist can't tell whether air has entered the tissues or this is an allergic reaction. Which clue helps LEAST in telling them apart?",
     choices: [
       'The swelling crackles when it is pressed',
@@ -3675,9 +3675,9 @@ const items = [
       'This helps. An allergic swelling often, though not always, comes with itching or hives. Air does not cause them.',
       'This helps. Pressurized air can go through the root tip into the tissues, so canals are dried with paper points.'
     ],
-    cue: 'Sudden soft swelling that crackles: air in the tissues, not an allergy',
+    cue: 'Swelling within minutes fits air or allergy: a crackle means air, hives and itching mean allergy',
     refs: ['EN-205'], cc: 'CC18', fk: 'FK2', cog: 2, diff: 2, concept: 'air-in-tissues-or-allergy', sec: 'endo-errors' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0299', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-endo-0299', phase: 'prof',
     stem: "A patient is thinking about root-end surgery on tooth 9 and has read online that it heals 94% of the time. The surgeon he has chosen works with the unaided eye and shapes the root end with a bur. What should the dentist tell him about the likely success with this surgeon?",
     choices: [
       'About the same; the method changes comfort more than healing',
@@ -3686,7 +3686,7 @@ const items = [
       'No one can say; studies of this method were never pooled'
     ],
     answer: 2,
-    ex: "A healing rate belongs to the method that was studied. The 94% comes from pooled studies of surgery with high magnification, ultrasonic tips and newer filling materials. The older way, with a bur and the unaided eye, gave 59%. A small drop is the tempting guess, because it is the same operation on the same tooth. The two figures come from separate studies, so the true gap may be smaller.",
+    ex: "A healing rate belongs to the method that was studied. The 94% comes from pooled studies of surgery with high magnification, ultrasonic tips and newer filling materials. The older way, with a bur and the unaided eye, gave 59%. A small drop is the tempting guess, because it is the same operation on the same tooth. The two figures come from separate studies that also used different filling materials, so 59% is a guide, not this surgeon's own rate.",
     why: [
       'The two methods had very different success rates in the pooled studies: 94% and 59%.',
       'The pooled figure for this method was 59%, a much bigger drop than that.',
@@ -3694,25 +3694,7 @@ const items = [
       'They were: one analysis pooled 12 studies of this method and 9 of the newer one.'
     ],
     cue: 'Root-end surgery: about 94% with a microscope and ultrasonic tips, 59% the older way; match the rate to the method',
-    refs: ['EN-206'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'surgery-rate-fits-method', sec: 'endo-outcomes' },
-  { ...BASE, added: '2026-12-31', id: 'b-endo-0300', phase: 'fu',
-    stem: "A dentist is shaping a sharply curved canal with a new rotary nickel-titanium file. Short of full length, he looks away at the chart for several seconds with the file still turning. It breaks several millimeters from its tip. The motor never reached its torque limit. What most likely broke the file, and what should change next time?",
-    choices: [
-      'Bending in the curve; keep the file moving up and down',
-      'Bending in the curve; set a lower torque limit',
-      'Twisting as the tip caught; widen the path first with a small file',
-      'Twisting as the tip caught; set a lower torque limit'
-    ],
-    answer: 0,
-    ex: "In a curve, one side of the file is stretched while the other is squeezed, and they trade places with every turn. Held at one depth, the same spot takes all of it and tires until it breaks. Moving up and down spreads the bending along the file. Once it reaches length, take it out. A caught tip is the tempting cause and breaks many files, but it drives the torque up, and here the torque stayed low.",
-    why: [
-      'Correct. The file turned at one depth in a curve with little torque on it. Moving it spreads the strain.',
-      'The cause is right, but a torque limit guards against twisting. A file can tire from bending while the torque stays low.',
-      'A wider path does help when a tip catches. But a caught tip would have driven the torque up to the limit.',
-      'A lower limit helps against twisting, but the torque never reached the limit it had.'
-    ],
-    cue: 'Rotary file in a curve: keep it moving up and down, and take it out once it reaches length',
-    refs: ['EN-207'], cc: 'CC28', fk: 'FK3', cog: 3, diff: 2, concept: 'file-fatigue-at-the-bend', sec: 'endo-errors' }
+    refs: ['EN-206'], cc: 'CC41', fk: 'FK10', cog: 2, diff: 2, concept: 'surgery-rate-fits-method', sec: 'endo-outcomes' }
 ];
 
 const cases = [
