@@ -186,3 +186,5 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   the 2026-12-09 rule for the bank only: [one chain per agent](bank/BUILD.md#one-chain-per-subject) (since later that day, one chain per subject: three Claude chains and Codex).
 - **No person reads the questions** (Sam, 2026-12-30): the checkpoint at 2,000 and the ten-per-unit spot check are both
   dropped ("Drop it too"). This replaces the spot check above. The automated checks are the whole review.
+- **Students see it as the INBDE Hub** (Sam, 2026-12-31: "Lets change boards hub to INBDE Hub"; "INDBE" in the message, read as a typo). "INBDE" is the short form. The id, folder, address, branch and
+  saved progress stay `boards`, and so does "boards hub" in notes for agents.

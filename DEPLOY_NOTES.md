@@ -32,6 +32,7 @@ Hub-specific knowledge (sources, build steps, quirks, what's pending) is in `vau
 
 ## Recent major changes (newest first — add a line when you ship something)
 
+- **2026-12-31 (Boards branch only)** — The Boards Hub is now the **INBDE Hub** wherever students read it (Sam). Its id, folder and address stay `boards`, so no link or saved progress changes. `main`'s Coming soon card gets the new name at the launch.
 - **2026-12-31 (Boards branch only)** — The whole question bank tested as an exam (QB-25). Practice exams take new cases first, then the ones met longest ago: before, about 36 of a Full's 52 patients
   came back in the next one after heavy practice. A question retired mid-exam or in Today's set no longer counts, and handing in a section no longer gives its score away. In shared code (`mock-exam.js`,
   `hub-bank.js`, `drill.js`, `hub-rewards.js`, `v3.js`), so every hub's Daily drill gets the fix when this branch merges. New: `tools/boards/exam-forms.mjs`, `tools/ci/boards-paths.js`. [Report](docs/boards/bank/reports/QB-25.md).

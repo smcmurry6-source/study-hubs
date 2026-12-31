@@ -53,7 +53,7 @@ const seal = `<script>
 </script>
 `;
 const page = fs.readFileSync(path.join(root, 'hubs/boards/index.html'), 'utf8').replace(/<link rel="(icon|apple-touch-icon|manifest)".*\n/g, '').replace(/<meta (property="og|name="twitter).*\n/g, '').replaceAll('../../about/', '#home').replaceAll('../../', './')
-  .replace('<title>Boards Hub</title>', '<title>Crown Harbor</title>\n<meta name="claude:search" content="Crown Harbor, a cozy pixel-art game inside a study hub for dental boards. Answer a board-style question each turn, play dental instruments to clear a grumpy green germ out of a gum pocket, and spend the pay on rooms for a small dental practice that follows the real seasons. Notes and a question bank sit around it.">').replace('<script>', seal + '<script>');
+  .replace('<title>INBDE Hub</title>', '<title>Crown Harbor</title>\n<meta name="claude:search" content="Crown Harbor, a cozy pixel-art game inside a study hub for dental boards. Answer a board-style question each turn, play dental instruments to clear a grumpy green germ out of a gum pocket, and spend the pay on rooms for a small dental practice that follows the real seasons. Notes and a question bank sit around it.">').replace('<script>', seal + '<script>');
 put('index.html', page.replace(seal, seal + '<script src="./switch.js"></script>\n')); 
 // the eight pictures past Depth 6: a night at Depth 7 for each, with a quiet stop next
 const need = createRequire(import.meta.url), deep = need('../pocket/deep.js'), { pack } = need('../../src/boards/pocket/rules/tonight.js'), N = need('../../src/boards/pocket/rules/night.js'), queue = need('../../src/boards/pocket/learn/queue.js'), { REGIONS } = need('../../src/boards/pocket/data/regions.js');

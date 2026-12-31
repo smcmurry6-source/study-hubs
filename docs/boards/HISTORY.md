@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · The hub is called the INBDE Hub
+
+Sam asked for the name. It changed everywhere students read it: the hub, the dashboard's card, the About page, the trophies, Timmy's collections and the game. The address and everyone's saved progress are the same.
+
 ### 2026-12-31 · The whole bank tested (QB-25)
 
 3,000 practice exams drawn from recorded seeds: every size, time and split was right. **Practice exams repeated patients far too soon:** after heavy practice, about 36 of the 52 in a Full were
