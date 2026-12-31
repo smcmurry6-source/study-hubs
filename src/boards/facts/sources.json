@@ -1608,8 +1608,8 @@
     "org": "Open-access case report (Europe PMC)",
     "citation": "Jenyon T, Panthagani J, Green D. BMJ Case Rep. 2020;13(9):e234753. doi:10.1136/bcr-2020-234753",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
-    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7478029/fullTextXML",
-    "kind": "xml",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
+    "kind": "html",
     "date": "2020"
   },
   "dm-oraverse": {
@@ -14740,5 +14740,123 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13694214&rettype=xml",
     "kind": "xml",
     "date": "2026"
+  },
+  "asa-sedation-continuum-2024": {
+    "title": "Statement on Continuum of Depth of Sedation: Definition of General Anesthesia and Levels of Sedation/Analgesia",
+    "org": "American Society of Anesthesiologists",
+    "url": "https://www.asahq.org/standards-and-practice-parameters/statement-on-continuum-of-depth-of-sedation-definition-of-general-anesthesia-and-levels-of-sedation-analgesia",
+    "kind": "html",
+    "date": "2024-10-23"
+  },
+  "goudra-cannabis-sedation-2025": {
+    "title": "Perioperative Repercussions of Cannabis Use-Implications for GI Endoscopy Sedation",
+    "org": "J Clin Med",
+    "citation": "Goudra B, Green M. J Clin Med. 2025;14(19):7028. doi:10.3390/jcm14197028",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12525429/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12525429&rettype=xml",
+    "kind": "xml",
+    "date": "2025-10-04"
+  },
+  "ripperger-cannabis-oms-2023": {
+    "title": "Cannabis Users Require More Anesthetic Agents for General Anesthesia in Ambulatory Oral and Maxillofacial Surgery Procedures",
+    "org": "J Oral Maxillofac Surg",
+    "citation": "Ripperger D, Atte A, Ritto F. J Oral Maxillofac Surg. 2023;81(12):1460-1465. doi:10.1016/j.joms.2023.09.008",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37783364/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37783364%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2023"
+  },
+  "alsebaei-dental-myths-2023": {
+    "title": "A Knowledge and Practice Survey Among Dentists in Saudi Arabia Analysing Myths and Misconceptions in Dentistry and Oral Surgery: What Do Dentists Believe?",
+    "org": "Cureus",
+    "citation": "Al-Sebaei M, Sindi MA. Cureus. 2023;15(3):e36625. doi:10.7759/cureus.36625",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10122836/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10122836&rettype=xml",
+    "kind": "xml",
+    "date": "2023-03-24"
+  },
+  "wang-ophthalmic-dental-2025": {
+    "title": "Ophthalmic Complications After Dental Procedures: Scoping Review",
+    "org": "Diseases",
+    "citation": "Wang XC, Zhao C, Wu KY, Marchand M. Diseases. 2025;13(8):244. doi:10.3390/diseases13080244",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12385263/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12385263&rettype=xml",
+    "kind": "xml",
+    "date": "2025-08-04"
+  },
+  "afzal-methemoglobinemia-2014": {
+    "title": "Methemoglobinemia precipitated by benzocaine used during intubation",
+    "org": "Proc (Bayl Univ Med Cent)",
+    "citation": "Afzal A, Collazo R, Fenves AZ, Schwartz J. Proc (Bayl Univ Med Cent). 2014;27(2):133-135. doi:10.1080/08998280.2014.11929087",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3954671/",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3954671/",
+    "kind": "html",
+    "date": "2014-04"
+  },
+  "veltri-methemoglobinemia-2016": {
+    "title": "Benzocaine-Induced Methemoglobinemia: A Case Report",
+    "org": "P T",
+    "citation": "Veltri KT, Rudnick E. P T. 2016;41(3):180-191",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4771088/",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4771088/",
+    "kind": "html",
+    "date": "2016-03"
+  },
+  "park-compound-topical-2020": {
+    "title": "Comparing the Efficacy of a Compound Topical Anesthetic Versus Benzocaine: A Pilot Study",
+    "org": "Anesth Prog",
+    "citation": "Park L, Tom J, Bui N, Wilson M, Tanbonliong T. Anesth Prog. 2020;67(1):9-15. doi:10.2344/anpr-66-03-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7083119/",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7083119/",
+    "kind": "html",
+    "date": "2020"
+  },
+  "dm-oraqix": {
+    "title": "Oraqix (lidocaine and prilocaine periodontal gel) 2.5%/2.5%",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b501d239-923b-48b2-82ed-6c5c253a67e2",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b501d239-923b-48b2-82ed-6c5c253a67e2.xml",
+    "kind": "spl",
+    "date": "2026-04-21"
+  },
+  "rhee-lipid-dental-2019": {
+    "title": "Lipid emulsion therapy of local anesthetic systemic toxicity due to dental anesthesia",
+    "org": "J Dent Anesth Pain Med",
+    "citation": "Rhee SH, Park SH, Ryoo SH, Karm MH. J Dent Anesth Pain Med. 2019;19(4):181-189. doi:10.17245/jdapm.2019.19.4.181",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6726891/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6726891&rettype=xml",
+    "kind": "xml",
+    "date": "2019-08-30"
+  },
+  "asra-last-checklist-2020": {
+    "title": "Local Anesthetic Systemic Toxicity Checklist",
+    "org": "ASRA Pain Medicine",
+    "url": "https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf?sfvrsn=33b348e_2",
+    "kind": "pdf",
+    "date": "2020"
+  },
+  "ccjm-sulfa-2025": {
+    "title": "Can my patient with a 'sulfa allergy' receive celecoxib or other nonantimicrobial sulfonamides?",
+    "org": "Cleveland Clinic Journal of Medicine",
+    "citation": "Cleve Clin J Med. 2025;92(3):147",
+    "url": "https://www.ccjm.org/content/92/3/147",
+    "kind": "html",
+    "date": "2025-03"
+  },
+  "fda-adverse-event-dashboard": {
+    "title": "Adverse event reports: public dashboard (questions and limits of the data)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/drugs/fdas-adverse-event-reporting-system-faers/fda-adverse-event-reporting-system-faers-public-dashboard",
+    "kind": "html",
+    "date": "2026-03-11"
+  },
+  "garisto-paresthesia-2010": {
+    "title": "Occurrence of paresthesia after dental local anesthetic administration in the United States",
+    "org": "JADA",
+    "citation": "Garisto GA, Gaffen AS, Lawrence HP, Tenenbaum HC, Haas DA. J Am Dent Assoc. 2010;141(7):836-844. doi:10.14219/jada.archive.2010.0281",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20592403/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20592403%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2010-07"
   }
 }

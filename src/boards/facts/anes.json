@@ -3645,6 +3645,439 @@
    ],
    "topic": "local-anesthetics",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-97",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Pulling away from pain by reflex isn't a purposeful response. A patient whose only response, even to a painful stimulus, is reflex withdrawal can't be aroused and is under general anesthesia, not deep or moderate sedation, even while still breathing alone. Deep sedation needs a purposeful response to repeated or painful stimulation.",
+   "conditions": "Level is set by responsiveness. Breathing often weakens at this level, but normal breathing doesn't make it a lighter level. Say in the stem that eyes stay closed and nothing else happens.",
+   "units": [
+    "anes"
+   ],
+   "cites": [
+    {
+     "src": "asa-sedation-continuum-2024",
+     "loc": "Table notes",
+     "quote": "Reflex withdrawal from a painful stimulus is NOT considered a purposeful response"
+    },
+    {
+     "src": "asa-sedation-continuum-2024",
+     "loc": "General anesthesia, responsiveness",
+     "quote": "Unarousable even with painful stimulus"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions, moderate sedation",
+     "quote": "a patient whose only response is reflex withdrawal from a painful stimulus is not considered to be in a state of moderate sedation"
+    }
+   ],
+   "see": [
+    "LA-57",
+    "LA-58",
+    "LA-79"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-98",
+   "status": "verified",
+   "risk": "high",
+   "claim": "People who use cannabis regularly may need more sedative than usual, and how much more can't be predicted. In oral surgery patients, regular users received somewhat more midazolam (5.1 against 4.7 mg) and propofol (152.5 against 117.5 mg) than nonusers. The practical step is to start as usual, titrate to effect and expect that the total may be higher. Someone who is intoxicated now is postponed.",
+   "conditions": "Say 'may': the evidence is mostly retrospective and not every study finds a difference. Acute intoxication is a different problem (SU-2, b-pharm-0203). Don't key a fixed higher starting dose.",
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "goudra-cannabis-sedation-2025",
+     "loc": "Discussion",
+     "quote": "Cannabis users often require higher—and sometimes unpredictable—doses of propofol and other sedatives"
+    },
+    {
+     "src": "goudra-cannabis-sedation-2025",
+     "loc": "Guidance on acute intoxication",
+     "quote": "recommends postponing or canceling elective procedures in patients with evidence of acute cannabis intoxication"
+    },
+    {
+     "src": "ripperger-cannabis-oms-2023",
+     "loc": "Abstract, conclusion",
+     "quote": "Cannabis users required more propofol, midazolam, ketamine, and fentanyl than non-cannabis users during outpatient oral and maxillofacial surgery procedures"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Titration",
+     "quote": "one must know whether the previous dose has taken full effect before administering an additional drug increment"
+    }
+   ],
+   "see": [
+    "SU-2",
+    "LA-93"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-99",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A clean aspiration doesn't prove that the needle tip is outside a vessel: suction can pull the vessel wall against the bevel and give a false negative. Turning the needle and aspirating again in a second plane lowers that chance, and slow injection limits the harm if it is missed.",
+   "conditions": "Lowers the chance, doesn't remove it. If blood shows, withdraw 2 to 3 mm and aspirate again before injecting.",
+   "units": [
+    "anes"
+   ],
+   "cites": [
+    {
+     "src": "alsebaei-dental-myths-2023",
+     "loc": "Discussion",
+     "quote": "rotating the needle 180 degrees to aspirate in two planes, can contribute to a lower failure rate"
+    },
+    {
+     "src": "wang-ophthalmic-dental-2025",
+     "loc": "Prevention",
+     "quote": "Preventive measures involve aspirating in two planes and injecting slowly"
+    }
+   ],
+   "see": [
+    "LA-37",
+    "LA-8"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-100",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In methemoglobinemia a pulse oximeter tends to settle near 85% whatever the true oxygenation, oxygen doesn't raise it or help the color, and the dissolved oxygen tension (PaO2) stays normal. Co-oximetry of a blood sample measures methemoglobin and confirms the diagnosis.",
+   "conditions": "Near 85% is typical at higher methemoglobin levels, not exact. Testing doesn't delay emergency help. G6PD status matters before methylene blue but doesn't make the diagnosis.",
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "afzal-methemoglobinemia-2014",
+     "loc": "Discussion",
+     "quote": "the pulse oximeter will display an oxygen saturation of approximately 85% regardless of the patient's real oxygenation status"
+    },
+    {
+     "src": "afzal-methemoglobinemia-2014",
+     "loc": "Discussion",
+     "quote": "No symptomatic improvement is seen with oxygen administration"
+    },
+    {
+     "src": "veltri-methemoglobinemia-2016",
+     "loc": "Diagnosis",
+     "quote": "a definitive diagnosis should be confirmed by co-oximetry in patients who present with cyanosis of an uncertain cause"
+    }
+   ],
+   "see": [
+    "LA-10"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-101",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A pounding heart, trembling and anxiety that start within minutes of an injection with epinephrine and pass quickly are effects of the epinephrine, more so if some of it enters a vessel. Without hives, swelling, wheeze or low blood pressure they aren't an allergy, though patients often call them one.",
+   "conditions": "Applies when the stem gives the solution, the timing, a short course and no allergic signs. Any allergic sign sends the patient to an allergist (b-anes-0147).",
+   "units": [
+    "anes"
+   ],
+   "cites": [
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Precautions / vasoconstrictor",
+     "quote": "the beta-adrenergic receptor-stimulating action of epinephrine may lead to excitatory cardiovascular responses, such as tachycardia, palpitations, and hypertension"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Allergy",
+     "quote": "Patients may report an allergy to local anesthetic agents even though they experienced a reaction to the vasoconstrictor"
+    }
+   ],
+   "see": [
+    "LA-65"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-102",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When one dentist both gives deep sedation or general anesthesia and does the dental work, at least three people must be in the room: the dentist and two others with current Basic Life Support certification, one of whom is designated to monitor the patient. For moderate sedation, one additional BLS-certified person is the minimum.",
+   "conditions": "ADA guidelines; state rules may ask for more. The reason is that the operating dentist can't watch the patient all the time.",
+   "units": [
+    "anes"
+   ],
+   "cites": [
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.C Deep sedation or general anesthesia, personnel",
+     "quote": "A minimum of three (3) individuals must be present"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.C Deep sedation or general anesthesia, personnel",
+     "quote": "one of the additional appropriately trained team members must be designated for patient monitoring"
+    }
+   ],
+   "see": [
+    "LA-79"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31",
+   "stem_names": [
+    "ADA"
+   ]
+  },
+  {
+   "id": "LA-103",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Compounded topical gels can hold far more drug than approved ones. A gel with 10% lidocaine, 10% prilocaine and 4% tetracaine carries 240 mg of anesthetic in each mL, mixes amides with an ester, and isn't FDA approved, so its safe dose hasn't been set. Spread over a large area it can cause systemic toxicity. The approved lidocaine 2.5%/prilocaine 2.5% periodontal gel holds 50 mg per mL, is for scaling and root planing in adults, and has a stated maximum of five 1.7-mL cartridges a session.",
+   "conditions": "Compounded isn't illegal by itself, and FDA doesn't review each compounded product before use: say 'not FDA approved', never 'banned'. 10% + 10% + 4% = 24% = 240 mg/mL; 2.5% + 2.5% = 5% = 50 mg/mL.",
+   "units": [
+    "anes",
+    "prof",
+    "perio"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "Topical anesthetics, compounded",
+     "quote": "Compounded topical anesthetics may contain very high combined levels of both amide and ester agents which can lead to serious adverse reactions"
+    },
+    {
+     "src": "park-compound-topical-2020",
+     "loc": "Introduction",
+     "quote": "not directly regulated by the Food and Drug Administration"
+    },
+    {
+     "src": "dm-oraqix",
+     "loc": "2.2 Maximum Recommended Dosage",
+     "quote": "The maximum recommended dose of Oraqix at one treatment session is 5 cartridges, i.e., 8.5g gel"
+    },
+    {
+     "src": "dm-oraqix",
+     "loc": "3 Dosage Forms and Strengths",
+     "quote": "Each cartridge contains 1.7 mL (42.5 mg of lidocaine and 42.5 mg of prilocaine)"
+    }
+   ],
+   "see": [
+    "LA-7",
+    "LA-8"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31",
+   "data": {
+    "compounded": {
+     "lidocaine_pct": 10,
+     "prilocaine_pct": 10,
+     "tetracaine_pct": 4,
+     "total_mg_per_ml": 240
+    },
+    "oraqix": {
+     "total_mg_per_ml": 50,
+     "max_cartridges": 5,
+     "ml_per_cart": 1.7
+    }
+   }
+  },
+  {
+   "id": "LA-104",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Flumazenil can wear off before the benzodiazepine it reversed, so a patient who wakes well can become sedated again and breathe poorly. The label says to watch for this for an appropriate time, up to 120 minutes, set by the dose and the length of action of the benzodiazepine. More flumazenil is given if sedation returns.",
+   "conditions": "Up to 120 minutes, not a fixed two hours. The label also lets the clinician repeat a dose at 30 and 60 minutes where resedation must be prevented, so never key 'a preventive dose is always wrong': key that a dose doesn't let the patient go home.",
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "dm-flumazenil",
+     "loc": "Precautions / Return of sedation",
+     "quote": "should be monitored for resedation, respiratory depression, or other residual benzodiazepine effects for an appropriate period (up to 120 minutes)"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Warnings or Precautions",
+     "quote": "The effects of flumazenil may wear off before a long-acting benzodiazepine is completely cleared from the body"
+    }
+   ],
+   "see": [
+    "LA-81",
+    "LA-92"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-105",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "With nitrous oxide, the percent is the nitrous flow divided by the total flow. The total is set first for the patient (about 5 to 7 L/min in older children and adults) and is kept while the percent changes, so each increase in nitrous oxide is matched by an equal cut in oxygen. The reservoir bag, which should pulse gently, shows whether the total is right.",
+   "conditions": "Arithmetic plus the stated flow range. Keep oxygen at 30% or more.",
+   "units": [
+    "anes"
+   ],
+   "cites": [
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Technique, flow rate",
+     "quote": "A flow rate of 5 to 7 L/min generally is acceptable for older children and adult patients"
+    },
+    {
+     "src": "aapd-n2o-2023",
+     "loc": "Technique, reservoir bag",
+     "quote": "The bag should pulsate gently with each breath and should not be either over- or underinflated"
+    }
+   ],
+   "see": [
+    "LA-51"
+   ],
+   "topic": "nitrous-oxide",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-106",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A 20% lipid emulsion given into a vein is the specific treatment for severe local anesthetic systemic toxicity. It draws the drug away from the heart and brain and supports the heart. It is given early, after the airway is managed, for toxicity that reaches the heart or for seizures; over 70 kg about 100 mL over 2 to 3 minutes, then an infusion. Benzodiazepines are preferred for the seizure itself, and more local anesthetic, such as intravenous lidocaine for the rhythm, is avoided.",
+   "conditions": "Epinephrine is not forbidden: smaller doses than usual (1 mcg/kg or less) are advised, so don't use it as a flatly wrong choice. The numbers are ASRA's.",
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "asra-last-checklist-2020",
+     "loc": "Checklist",
+     "quote": "Bolus ~100 mL over 2-3 min"
+    },
+    {
+     "src": "asra-last-checklist-2020",
+     "loc": "Checklist",
+     "quote": "Benzodiazepine preferred"
+    },
+    {
+     "src": "rhee-lipid-dental-2019",
+     "loc": "Mechanism",
+     "quote": "the drugs with high lipid-solubility are pulled from the tissue into the lipid emulsion"
+    }
+   ],
+   "see": [
+    "LA-8"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-107",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A sulfonamide antibiotic (\"sulfa\") allergy isn't a sulfite allergy. Sulfites such as metabisulfite, the antioxidant in cartridges that hold a vasoconstrictor, aren't sulfonamides, so these patients can have them. Sulfite sensitivity is the history that matters for those cartridges. Articaine has a sulfur atom in its ring (a thiophene) but isn't a sulfonamide either.",
+   "conditions": "Ask about sulfite reactions separately (often asthma). Sulfonamide, sulfite and sulfate are different chemicals.",
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "ccjm-sulfa-2025",
+     "loc": "Sulfates and sulfites",
+     "quote": "may also receive medications or other agents that contain sulfates or sulfites, such as morphine sulfate, ferrous sulfate, potassium metabisulfite, and sodium bisulfite, as these are not sulfonamides"
+    },
+    {
+     "src": "dm-xylocaine-dental",
+     "loc": "Warnings, sulfites",
+     "quote": "contain potassium metabisulfite, a sulfite that may cause allergic-type reactions"
+    },
+    {
+     "src": "dm-septocaine",
+     "loc": "11 Description",
+     "quote": "4-methyl-3-[2-(propylamino)-propionamido]-2-thiophene-carboxylic acid"
+    }
+   ],
+   "see": [
+    "VC-11"
+   ],
+   "topic": "vasoconstrictors",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-108",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A count of reported reactions can't show which drug is riskier. Reports are voluntary, don't prove cause, and say nothing about how many injections were given. Risk needs a denominator: events divided by uses. A US study compared numbness reports with sales and found them 3.6 times (4% articaine) and 7.3 times (4% prilocaine) more frequent than use would predict.",
+   "conditions": "Sales are a stand-in for injections, and the reports were still voluntary. Never key that articaine has been proven to cause the numbness.",
+   "units": [
+    "anes",
+    "prof"
+   ],
+   "cites": [
+    {
+     "src": "fda-adverse-event-dashboard",
+     "loc": "Limits of the data",
+     "quote": "The information in these reports cannot be used to estimate the incidence (occurrence rates) of the events reported"
+    },
+    {
+     "src": "garisto-paresthesia-2010",
+     "loc": "Abstract, results",
+     "quote": "7.3 and 3.6 times, respectively, greater than expected"
+    }
+   ],
+   "see": [
+    "LA-11"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-109",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After an inferior alveolar block that reaches the facial nerve, the eye on that side may not close until the drug wears off, usually within hours. The open cornea dries quickly, so it is protected: lubricating ointment, closing the lid by hand often, and taping the lid shut sideways; a pad isn't advised, because the open eye can rub against it. Weakness that outlasts the anesthetic needs medical review.",
+   "conditions": "Applies when it starts soon after a block, the entire side of the face is weak and the limbs and speech are normal (b-anat-0232 covers telling it from a stroke). The published case advised review if weakness lasted past 7 hours.",
+   "units": [
+    "anes",
+    "anat"
+   ],
+   "cites": [
+    {
+     "src": "facial-palsy-dental",
+     "loc": "Discussion",
+     "quote": "Failure of eyelid closure leads to rapid drying of the cornea"
+    },
+    {
+     "src": "facial-palsy-dental",
+     "loc": "Treatment",
+     "quote": "to manually close the eyelids regularly and to tape the lids closed horizontally at night"
+    },
+    {
+     "src": "facial-palsy-dental",
+     "loc": "Treatment",
+     "quote": "vertical lid taping and/or padding is not advised"
+    },
+    {
+     "src": "facial-palsy-dental",
+     "loc": "Outcome and follow-up",
+     "quote": "full facial nerve function including eyelid closure had returned within 5 hours"
+    }
+   ],
+   "see": [
+    "LA-40"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
   }
  ]
 }
