@@ -3662,6 +3662,679 @@
    ],
    "status": "verified",
    "recorded": "2026-12-18"
+  },
+  {
+   "id": "VAX-1",
+   "topic": "Why the flu vaccine is yearly",
+   "claim": "A flu vaccine is needed every year for two reasons. Protection from the vaccine fades with time, and influenza viruses keep changing, so the vaccine is updated for the coming season. Two MMR doses at 12 months or older are expected to protect against measles for life, so the yearly rule does not carry over.",
+   "conditions": "CDC page dated September 1, 2026. Everyone 6 months and older with rare exceptions. For adults, ACP, AAFP and IDSA also advise a yearly dose. Federal childhood advice was in dispute in 2026, so key adults only.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-flu-keyfacts",
+     "loc": "Why you need flu vaccine every year",
+     "quote": "First, a person's immune protection from vaccination declines over time, so an annual flu vaccine is needed for optimal protection."
+    },
+    {
+     "src": "cdc-flu-keyfacts",
+     "loc": "Why you need flu vaccine every year",
+     "quote": "because influenza viruses are constantly changing, the composition of flu vaccines is reviewed annually"
+    },
+    {
+     "src": "cdc-flu-keyfacts",
+     "loc": "What to know",
+     "quote": "Everyone 6 months and older in the United States, with rare exception, should get a flu vaccine every season."
+    },
+    {
+     "src": "cdc-measles-questions",
+     "loc": "Do I ever need a booster vaccine?",
+     "quote": "you should be protected for life, and do not need a booster dose for measles protection"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VAX-2",
+   "topic": "Tetanus booster after a wound",
+   "claim": "After a dirty or major wound, someone with a complete tetanus series needs a vaccine dose if the last one was 5 or more years ago. After a clean, minor wound the cutoff is 10 years. Tetanus immune globulin (TIG) is added for a dirty or major wound only when the series is unknown, never started or unfinished, or the person has HIV or severe immunodeficiency.",
+   "conditions": "CDC wound guidance, September 8, 2026. Dirt, soil, feces or saliva make a wound dirty. Antibiotics are not used to prevent tetanus. The IADT avulsion guideline says to check tetanus status. The dentist can refer for the dose.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-tetanus-wound",
+     "loc": "Vaccination recommended",
+     "quote": "People with a complete tetanus primary series who received their last tetanus vaccine 5 or more years ago."
+    },
+    {
+     "src": "cdc-tetanus-wound",
+     "loc": "Vaccination recommended",
+     "quote": "People with a complete tetanus primary series who received their last tetanus vaccine 10 or more years ago."
+    },
+    {
+     "src": "cdc-tetanus-wound",
+     "loc": "Wound assessment",
+     "quote": "Wounds containing dirt, soil, feces, or saliva (e.g., animal or human bites)"
+    },
+    {
+     "src": "cdc-tetanus-wound",
+     "loc": "TIG prophylaxis indications",
+     "quote": "People with an incomplete tetanus vaccine primary series"
+    },
+    {
+     "src": "cdc-tetanus-wound",
+     "loc": "TIG prophylaxis indications",
+     "quote": "TIG is never indicated for clean and minor wounds."
+    },
+    {
+     "src": "cdc-tetanus-wound",
+     "loc": "Vaccination not recommended",
+     "quote": "Received last tetanus vaccination less than 5 years ago"
+    },
+    {
+     "src": "iadt-avulsion-2020",
+     "loc": "Treatment guidelines",
+     "quote": "Check tetanus status"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VAX-3",
+   "topic": "Live vaccines in pregnancy",
+   "claim": "Live vaccines such as varicella, MMR and nasal spray flu vaccine are contraindicated in pregnancy. A pregnant person who needs varicella vaccine gets it after the pregnancy. An inactivated or recombinant flu shot is advised in any trimester during flu season.",
+   "conditions": "CDC pregnancy vaccine guidelines. Accidental vaccination is not a reason to end a pregnancy. A pregnant household member is not a reason to withhold varicella vaccine from someone else.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-pregnancy-vaccines",
+     "loc": "Varicella",
+     "quote": "varicella vaccine is contraindicated for use during pregnancy"
+    },
+    {
+     "src": "cdc-pregnancy-vaccines",
+     "loc": "Vaccine table, Varicella (VAR)",
+     "quote": "Contraindicated. If indicated, vaccinate after pregnancy."
+    },
+    {
+     "src": "cdc-pregnancy-vaccines",
+     "loc": "Influenza (Inactivated or Recombinant)",
+     "quote": "Women who are or will be pregnant during influenza season should receive inactivated influenza vaccine (IIV) or recombinant influenza vaccine (RIV)."
+    },
+    {
+     "src": "cdc-pregnancy-vaccines",
+     "loc": "Influenza (Inactivated or Recombinant)",
+     "quote": "Influenza vaccination can be administered at any time during pregnancy"
+    },
+    {
+     "src": "cdc-pregnancy-vaccines",
+     "loc": "Influenza (LAIV)",
+     "quote": "Live attenuated influenza vaccine (LAIV) is contraindicated for use during pregnancy."
+    },
+    {
+     "src": "cdc-pregnancy-vaccines",
+     "loc": "MMR",
+     "quote": "MMR vaccine is contraindicated for use during pregnancy"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VAX-4",
+   "topic": "Live and non-live vaccines with weak immunity",
+   "claim": "Severely immunocompromised people generally should not get live vaccines, because the weakened organism could multiply unchecked. Non-live vaccines are safe for them, though the response may be weaker. The inactivated flu shot can be given during chemotherapy, but the live nasal spray should not. Susceptible people who live with them should get MMR and varicella vaccine when due. No one is known to have caught the measles vaccine virus from a vaccinated person.",
+   "conditions": "CDC general best practices. Other non-live vaccines are avoided during chemotherapy when possible because they may not work well. After varicella vaccine, a contact who gets a rash avoids the patient until it clears.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-gbp-contraindications",
+     "loc": "Contraindications and precautions",
+     "quote": "Severely immunocompromised persons generally should not receive live vaccines"
+    },
+    {
+     "src": "cdc-gbp-altered-immunity",
+     "loc": "Altered immunocompetence",
+     "quote": "might be at increased risk for an adverse reaction because of uninhibited growth of the"
+    },
+    {
+     "src": "cdc-gbp-altered-immunity",
+     "loc": "Non-live Vaccines: Safety",
+     "quote": "All non-live vaccines can be administered safely to persons with altered immunocompetence"
+    },
+    {
+     "src": "cdc-gbp-altered-immunity",
+     "loc": "Household contacts",
+     "quote": "The live MMR, varicella, and rotavirus vaccines should be administered to susceptible household contacts and other close contacts of immunocompromised patients when indicated."
+    },
+    {
+     "src": "cdc-gbp-altered-immunity",
+     "loc": "Non-live Vaccines: Effectiveness",
+     "quote": "Except for inactivated influenza vaccine, vaccination during chemotherapy or radiation therapy should be avoided if possible because antibody response might be suboptimal."
+    },
+    {
+     "src": "cdc-gbp-contraindications",
+     "loc": "Table footnote f",
+     "quote": "ACIP recommends LAIV not be used for pregnant women, immunosuppressed persons"
+    },
+    {
+     "src": "acip-mmr-2013",
+     "loc": "Contacts of pregnant women and immunocompromised persons",
+     "quote": "No reports of transmission of measles or mumps vaccine virus exist from vaccine recipients to susceptible contacts"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VAX-5",
+   "topic": "Recombinant shingles vaccine and weak immunity",
+   "claim": "The recombinant shingles vaccine (RZV, Shingrix) contains no live virus. CDC advises two doses for adults 19 and older whose immunity is weak, or will be, because of disease or treatment, and for all adults 50 and older. Past shingles does not remove the need.",
+   "conditions": "CDC. The older live shingles vaccine has not been used in the United States since November 2020. Varicella vaccine is live and is contraindicated in most immunocompromised patients. The person managing the treatment may advise on timing.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-rzv-immunocompromised",
+     "loc": "Antiviral medications",
+     "quote": "Since RZV is not a live virus vaccine, RZV may be administered while patients are taking antiviral medications if indicated."
+    },
+    {
+     "src": "cdc-rzv-immunocompromised",
+     "loc": "Background",
+     "quote": "ACIP recommended 2 doses of RZV in adults aged ≥19 years who are or will be immunodeficient or immunosuppressed."
+    },
+    {
+     "src": "cdc-rzv-immunocompromised",
+     "loc": "Recommendations",
+     "quote": "Two doses of RZV are necessary regardless of previous history of shingles or previous receipt of zoster vaccine live"
+    },
+    {
+     "src": "cdc-rzv-immunocompromised",
+     "loc": "Varicella vaccines",
+     "quote": "Varicella vaccines contain live virus and are contraindicated for most immunocompromised patients."
+    },
+    {
+     "src": "cdc-shingles-clinical",
+     "loc": "Prevention",
+     "quote": "to prevent shingles and related complications in adults 50 years and older"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VAX-6",
+   "topic": "Passive and active immunity",
+   "claim": "Passive immunity comes from ready-made antibodies, such as immune globulin or those passed through the placenta. It works at once but fades in weeks to months. Active immunity comes from infection or vaccination. It usually takes weeks to build but lasts, because memory cells remain and make antibody rapidly on a later exposure.",
+   "conditions": "General immunology. How long protection lasts varies by vaccine. Maternal antibody protects an infant only for about the first few months.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "cdc-immunity-types",
+     "loc": "Passive immunity",
+     "quote": "The major advantage to passive immunity is that protection is immediate, whereas active immunity takes time (usually several weeks) to develop. However, passive immunity lasts only for a few weeks or months."
+    },
+    {
+     "src": "cdc-pinkbook-ch1",
+     "loc": "Passive Immunity",
+     "quote": "The antibodies will degrade during a period of weeks to months, and the recipient will no longer be protected."
+    },
+    {
+     "src": "cdc-pinkbook-ch1",
+     "loc": "Active Immunity",
+     "quote": "Upon re-exposure to the antigen, these memory cells begin to replicate and produce antibody rapidly to reestablish protection."
+    },
+    {
+     "src": "cdc-pinkbook-ch1",
+     "loc": "Passive Immunity",
+     "quote": "These antibodies can protect the infant from certain diseases within the first few months after birth."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VAX-7",
+   "topic": "Hepatitis B protection after antibody fades",
+   "claim": "Anti-HBs falls with time after hepatitis B vaccination. In healthy people who responded to the vaccine, protection against acute symptomatic and chronic infection lasts at least 22 years. A documented responder needs no treatment after an exposure, whatever the level is now.",
+   "conditions": "CDC 2013 guidance for health care personnel. Healthy responders only (anti-HBs once 10 mIU/mL or more after a full series).",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Duration of Vaccine Protection among Responders",
+     "quote": "Among immunocompetent HepB vaccine responders, studies suggest protection against acute symptomatic and chronic hepatitis B infection persists for ≥22 years"
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Persistence of Vaccine-Induced Antibody",
+     "quote": "Anti-HBs levels after vaccination decline over time."
+    },
+    {
+     "src": "cdc-hbv-hcp-2013",
+     "loc": "Response to a Challenge Dose of Vaccine",
+     "quote": "can be used to determine the presence of vaccine-induced immunologic memory through generation of an anamnestic response"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "MSL-1",
+   "topic": "Recognizing and containing measles",
+   "claim": "Measles starts with fever, cough, runny nose and red eyes, and Koplik spots in the mouth, before the rash. A patient can spread it from 4 days before the rash to 4 days after. The virus spreads by droplets and through the air, and stays infectious there for up to 2 hours after the patient leaves. Anyone who shared that air in those 2 hours counts as exposed. Suspected cases are masked, isolated and reported to the health department at once. Koplik spots appear 1 to 2 days before the rash.",
+   "conditions": "CDC, November 20, 2026 and August 19, 2025. The 2 hours is a maximum: ventilation can shorten it.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-measles-clinical",
+     "loc": "Clinical features",
+     "quote": "Patients are considered to be contagious from 4 days before to 4 days after the rash appears."
+    },
+    {
+     "src": "cdc-measles-clinical",
+     "loc": "How it spreads",
+     "quote": "Measles virus can remain infectious in the air for up to 2 hours after an infected person leaves an area."
+    },
+    {
+     "src": "cdc-measles-clinical",
+     "loc": "Clinical features",
+     "quote": "A pathognomonic enanthema (Koplik spots)"
+    },
+    {
+     "src": "cdc-measles-clinical",
+     "loc": "Clinical features",
+     "quote": "A prodrome of fever (as high as 105°F), malaise, and cough, coryza, and conjunctivitis"
+    },
+    {
+     "src": "cdc-measles-ipc",
+     "loc": "Background",
+     "quote": "In a shared air space vacated by an infectious measles patient within the prior 2 hours."
+    },
+    {
+     "src": "cdc-measles-clinical",
+     "loc": "Diagnosis",
+     "quote": "Healthcare providers are required to report suspected measles cases to their local health department."
+    },
+    {
+     "src": "cdc-measles-clinical",
+     "loc": "How it spreads",
+     "quote": "Direct contact with infectious droplets."
+    },
+    {
+     "src": "cdc-pinkbook-measles",
+     "loc": "Clinical features",
+     "quote": "They occur 1 to 2 days before the measles rash"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "MSL-2",
+   "topic": "Infants and measles immunity in the community",
+   "claim": "The first routine MMR dose is given at 12 to 15 months. The earliest dose CDC advises, for travel or an outbreak, is at 6 months. Younger babies depend on the immunity of people around them. When more than 95% of a community is vaccinated, most people are protected by community immunity.",
+   "conditions": "CDC, December 2026. An outbreak dose at 6 to 11 months is the health department's call and does not count toward the usual two. Antibodies from the mother fade over the first months. How long they last varies, and it is shorter when the mother's immunity came from vaccine.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-measles-vaccine-hcp",
+     "loc": "Routine schedule",
+     "quote": "First dose at ages 12–15 months"
+    },
+    {
+     "src": "cdc-measles-vaccine-hcp",
+     "loc": "Outbreaks",
+     "quote": "the health department may recommend an early MMR dose for infants ages 6–11 months"
+    },
+    {
+     "src": "cdc-measles-data",
+     "loc": "Vaccination coverage",
+     "quote": "When more than 95% of people in a community are vaccinated (coverage >95%), most people are protected through community immunity (herd immunity)."
+    },
+    {
+     "src": "cdc-pinkbook-ch1",
+     "loc": "Passive Immunity",
+     "quote": "These antibodies can protect the infant from certain diseases within the first few months after birth."
+    },
+    {
+     "src": "acip-mmr-2013",
+     "loc": "Evidence of immunity, infants",
+     "quote": "Women with vaccine-derived measles immunity have lower antibody titers and transfer shorter term protection than women who have had measles disease"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ZOS-1",
+   "topic": "Who can care for someone with shingles",
+   "claim": "Shingles blisters spread varicella-zoster virus by contact with their fluid or by breathing in particles from them, until they dry and scab. People without immunity to varicella should keep away. Two documented doses of varicella vaccine count as immunity, for a pregnant worker too. A remembered illness that no one verified does not count.",
+   "conditions": "CDC. Pregnant people without varicella immunity are at high risk of severe disease. Birth in the United States before 1980 is not accepted as proof for health care personnel, pregnant people or the immunocompromised. The other accepted proof is a lab result or a clinician's diagnosis.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-shingles-clinical",
+     "loc": "How it spreads",
+     "quote": "Active herpes zoster lesions are infectious through direct contact with vesicular fluid; or breathing in virus particles from the blisters until they dry and scab over."
+    },
+    {
+     "src": "cdc-shingles-clinical",
+     "loc": "How it spreads",
+     "quote": "avoid contact with susceptible people in their household and occupational settings until their lesions are dry and scabbed"
+    },
+    {
+     "src": "cdc-varicella-vaccine",
+     "loc": "Evidence of immunity",
+     "quote": "For school-age children, adolescents, and adults: 2 doses"
+    },
+    {
+     "src": "cdc-varicella-vaccine",
+     "loc": "Evidence of immunity",
+     "quote": "should not be considered evidence of immunity for healthcare personnel, pregnant women, and immunocompromised people"
+    },
+    {
+     "src": "cdc-varicella-clinical",
+     "loc": "People at high risk",
+     "quote": "Pregnant women without evidence of immunity to varicella."
+    },
+    {
+     "src": "acip-hcp-2011",
+     "loc": "Varicella / Recommendations",
+     "quote": "written documentation of vaccination with 2 doses of varicella vaccine, laboratory evidence of immunity"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TTN-1",
+   "topic": "What tetanus immune globulin can do",
+   "claim": "Tetanus is an emergency that needs hospital care. Tetanus immune globulin (TIG) binds toxin that is still free. It cannot act on toxin already bound to nerve endings, so spasms go on and recovery can take months. Having tetanus does not make a person immune, so vaccination is still needed. The wound is cleaned and an antibiotic is given too.",
+   "conditions": "CDC. Tetanus is diagnosed from the clinical picture. No lab test confirms it or rules it out.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Treatment recommendations",
+     "quote": "TIG helps remove unbound tetanus toxin from the body. It can't affect toxin already bound to nerve endings."
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Key points",
+     "quote": "Tetanus is a medical emergency that requires hospitalization."
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Care timeline",
+     "quote": "Complete recovery from tetanus can take months."
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Vaccinate during recovery",
+     "quote": "Tetanus disease doesn't result in tetanus immunity."
+    },
+    {
+     "src": "cdc-tetanus-signs",
+     "loc": "Clinical features",
+     "quote": "Trismus, or lockjaw painful muscle contractions"
+    },
+    {
+     "src": "cdc-tetanus-signs",
+     "loc": "Clinical features",
+     "quote": "Difficulty in swallowing or breathing"
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Treatment recommendations",
+     "quote": "Clean all wounds. Remove or debride necrotic tissue."
+    },
+    {
+     "src": "cdc-tetanus-care",
+     "loc": "Treatment recommendations",
+     "quote": "Appropriate antibiotic therapy is recommended to reduce the number of tetanus bacteria."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ABR-1",
+   "topic": "How an antibiotic selects for resistance",
+   "claim": "Resistance mutations arise in a few bacteria. An antibiotic then kills the susceptible cells and leaves the resistant ones to multiply, so they can come to dominate a population that is exposed again and again. The drug gives resistant cells the advantage. Overuse speeds this up.",
+   "conditions": "Selection acts on the bacteria, not on the patient's body.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58862",
+     "loc": "Drug Resistance",
+     "quote": "Exposure of a pathogen to an antimicrobial compound can select for chromosomal mutations conferring resistance"
+    },
+    {
+     "src": "micro-m58862",
+     "loc": "Drug Resistance",
+     "quote": "eventually become predominant in a microbial population that is repeatedly exposed to the antimicrobial"
+    },
+    {
+     "src": "micro-m58862",
+     "loc": "Drug Resistance",
+     "quote": "another selective pressure that promotes further evolution"
+    },
+    {
+     "src": "micro-m58862",
+     "loc": "Drug Resistance",
+     "quote": "These include the overuse and misuse of antimicrobials"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ABR-2",
+   "topic": "Resistance genes on plasmids",
+   "claim": "Many resistance genes sit on plasmids or transposons, which can move between bacteria by horizontal gene transfer. In conjugation, one cell passes DNA directly to another. One plasmid can carry resistance to several drug classes at once.",
+   "conditions": "Inheritance when a cell divides is vertical transfer. The multi-drug plasmid quote is about gram-negative ESBL plasmids.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58862",
+     "loc": "Drug Resistance",
+     "quote": "many genes responsible for drug resistance are found on plasmids or in transposons that can be transferred easily between microbes through horizontal gene transfer"
+    },
+    {
+     "src": "micro-m58862",
+     "loc": "Multidrug-resistant microbes",
+     "quote": "mobile plasmids that also contain genes for resistance to other drug classes"
+    },
+    {
+     "src": "micro-m58845",
+     "loc": "Conjugation",
+     "quote": "DNA is directly transferred from one prokaryote to another by means of a conjugation pilus"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "BCT-14",
+   "topic": "Mycoplasma has no cell wall",
+   "claim": "Mycoplasma species have no cell wall and do not take a Gram stain. Mycoplasma pneumoniae causes atypical (\"walking\") pneumonia. Drugs that act on peptidoglycan have no target in it.",
+   "conditions": "The last sentence follows from BCT-8 and BCT-9. No treatment recommendation.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "micro-m58798",
+     "loc": "Mycoplasmas",
+     "quote": "do not possess a cell wall and, therefore, are not stained by Gram-stain reagents"
+    },
+    {
+     "src": "micro-m58798",
+     "loc": "Mycoplasmas",
+     "quote": "low G+C gram-positive bacteria that lack cell walls. M. pneumoniae causes atypical pneumonia."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OBF-13",
+   "topic": "Sampling anaerobes from a deep infection",
+   "claim": "Obligate anaerobes are killed by oxygen and need oxygen-free handling to grow. In 89 patients with deep neck abscesses from infected teeth, needle aspiration of pus recovered significantly more obligate anaerobes than swabbing. Most abscesses held a mix of aerobes and anaerobes, including Prevotella, which also lives in the mouth. The genus Prevotella is classed as obligate anaerobes.",
+   "conditions": "One study, read as an abstract. It compared methods between patients. It shows what the sampling recovered, not patient outcomes. A 2026 laboratory study found that one species, P. melaninogenica, can grow with some oxygen, so say that air can kill Prevotella, not that it always does.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "micro-m58829",
+     "loc": "Oxygen requirements",
+     "quote": "Those are obligate anaerobes, which are killed by oxygen."
+    },
+    {
+     "src": "micro-m58829",
+     "loc": "Obligate anaerobes",
+     "quote": "Obligate anaerobic bacteria must be grown under conditions devoid of oxygen."
+    },
+    {
+     "src": "poeschl-2011",
+     "loc": "Results",
+     "quote": "A statistically significant greater number of obligate anaerobes were found in the aspiration group."
+    },
+    {
+     "src": "poeschl-2011",
+     "loc": "Results",
+     "quote": "The predominant bacteria observed were streptococci (36%), staphylococci (13%), Prevotella (8%), and Peptostreptococcus (6%)."
+    },
+    {
+     "src": "poeschl-2011",
+     "loc": "Results",
+     "quote": "The majority of patients presented a mixed aerobic-anaerobic population of bacterial flora (62%)."
+    },
+    {
+     "src": "prevotella-2024",
+     "loc": "Abstract",
+     "quote": "The Prevotella genus consists of obligate anaerobic Gram-negative bacteria that are symbiotic with the oral, intestinal, and vaginal mucosa."
+    },
+    {
+     "src": "p-melaninogenica-oxygen-2026",
+     "loc": "Importance",
+     "quote": "This study provides a correction to the 100-year-old classification of Prevotella melaninogenica as a strict obligate anaerobe."
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "VRL-13",
+   "topic": "Antiviral drugs and latent herpes",
+   "claim": "Dental treatment can bring back a cold sore in someone who gets them. Valacyclovir around the visit made this less likely in a trial of 125 adults. Its active form stops viral DNA copying. No drug clears the latent virus, so sores can come back later.",
+   "conditions": "Trial read as an abstract: lesions in 11.3% with valacyclovir and 20.6% with placebo over one week. Healthy adults with yearly cold sores.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "miller-2004-vacv",
+     "loc": "Conclusion",
+     "quote": "HSV recrudescence after routine dental treatment is suppressed by valacyclovir prophylaxis."
+    },
+    {
+     "src": "micro-m58861",
+     "loc": "Antiviral drugs",
+     "quote": "when added to a growing DNA strand during replication, causes chain termination"
+    },
+    {
+     "src": "koyuncu-2018",
+     "loc": "Abstract",
+     "quote": "Currently, there is no cure to clear latent infections."
+    },
+    {
+     "src": "dm-valacyclovir",
+     "loc": "17 Patient counseling, Cold sores",
+     "quote": "valacyclovir tablets is not a cure for cold sores"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LAW-1",
+   "topic": "Dentists giving vaccines",
+   "claim": "Whether a dentist may give vaccines, and which ones, is set by the law of the state where the patient receives care. Minnesota, for example, lets trained dentists give flu vaccine to patients 16 and older. A national recommendation for a vaccine does not give a dentist the authority to give it.",
+   "conditions": "State laws differ and change: check the practice act and the dental board. The ADA teledentistry policy states the rule for remote care: license and scope follow the state where the patient is.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ada-teledentistry",
+     "loc": "Licensure",
+     "quote": "must be licensed or credentialed in accordance with the laws of the state in which the patient receives service"
+    },
+    {
+     "src": "ada-teledentistry",
+     "loc": "Licensure",
+     "quote": "must comply with the state’s scope of practice laws, regulations or rules"
+    },
+    {
+     "src": "mn-150a-055",
+     "loc": "Subdivision 1",
+     "quote": "shall be deemed to be practicing dentistry while participating in the administration of an influenza vaccine"
+    },
+    {
+     "src": "mn-150a-055",
+     "loc": "Subdivision 2",
+     "quote": "The vaccine shall be administered only to eligible patients 16 years of age and older and only by licensed dentists"
+    }
+   ],
+   "units": [
+    "micro"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }

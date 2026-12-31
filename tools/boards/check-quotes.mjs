@@ -129,7 +129,10 @@ async function browserText(url) {
     const r = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
     await page.waitForTimeout(2500);
     if (!r || r.status() >= 400) throw new Error('HTTP ' + (r && r.status()) + ' in browser');
-    return await page.evaluate(() => document.body ? document.body.innerText : '');
+    // innerText leaves out closed accordions (CDC pages, 2026-12-31), so their text is read from the markup and added at the end.
+    const seen = await page.evaluate(() => document.body ? document.body.innerText : '');
+    const closed = await page.evaluate(() => [...document.querySelectorAll('.collapse:not(.show), details:not([open])')].map(e => e.outerHTML).join('\n'));
+    return seen + (closed ? '\n' + markupToText(closed) : '');
   } finally { await browser.close(); }
 }
 

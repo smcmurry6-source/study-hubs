@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The stem says 'A swab grows only streptococci' without saying what was swabbed. A reader could picture a swab of the mouth or skin instead of the abscess pus, which would add a second reason to distrust it. The key does not change.", "suggestion": "Write 'A swab dipped in the pus grows only streptococci.'"},
+    {"check": "citation", "severity": "low", "detail": "The key depends on Prevotella being an obligate anaerobe, but no printed quote says so. The quotes say only that obligate anaerobes are killed by oxygen and that Prevotella was among the bacteria found. The statement is true.", "suggestion": "Add a quote that names Prevotella as an obligate (strict) anaerobe to OBF-13."},
+    {"check": "style", "severity": "low", "detail": "The first sentence of the explanation changes number: 'Prevotella is a strict anaerobe, which oxygen kills, so a swab exposed to air can miss them.'", "suggestion": "Write 'Prevotella is a strict anaerobe. Oxygen kills it, so a swab exposed to air can miss it.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Option C says 'both genes', but the stem never mentions genes, only resistance to two drugs. The reader has to infer which genes are meant.", "suggestion": "Write 'Species B took up a plasmid with genes for resisting both drugs', and check that it does not become the longest option."},
+    {"check": "citation", "severity": "low", "detail": "The why line for B and the explanation say that mutations are rare and random, but neither cited record (ABR-2, OBF-8) covers this. Also, ABR-2's quote on multidrug plasmids is about gram-negative ESBL plasmids, as its own condition notes. Both teaching points are correct.", "suggestion": "Also cite ABR-1 (resistance mutations arise in a few bacteria), or a record on how rare mutations are."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "distractor", "severity": "low", "detail": "A careful student can partly defend D: with fewer competitors, the resistant cells may indeed divide faster than before, as an indirect effect of the drug. C is still clearly best, because it names the killing that explains the rise in share, but the why line for D does not address this reading.", "suggestion": "Change D to 'The drug acted on the resistant cells to make them divide faster', or say in its why line that the drug has no direct effect on their growth and that any extra growth comes from losing competitors."},
+    {"check": "style", "severity": "low", "detail": "'Amoxicillin killed many of the streptococci it could' in the explanation is awkward and hard to parse.", "suggestion": "Write 'Amoxicillin killed many of the susceptible streptococci and left this strain with less competition, so its share grew.'"}
+  ]}
+]

@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Microbiology and immunity (QB-11-01)
+
+Sixteen new questions on microbiology and immunity, 2,385 in all: why the flu shot is yearly, a tetanus booster after a dirty wound, live vaccines in pregnancy and beside a patient on chemotherapy, the shingles vaccine with weak immunity, immune globulin with vaccine, a child who may have measles, whose law decides if a dentist may vaccinate, tetanus that has already started, who can treat someone with shingles, two on antibiotic resistance, why some drugs fail or can't cure, and how to sample a deep abscess. Microbiology and immunity is done at 82 of 82.
+No key was wrong. The check found two to fix and the audit eight that could be guessed, and all were rewritten. One draft was dropped after the last read, because a second answer could be argued. 7 helpers. The pharm chain is finished. [Report](bank/reports/QB-11.md).
+
 ### 2026-12-31 · Pictures for three patients we already had (QB-24-02)
 
 No new questions, 2,369 as before. Three published cases got a picture that one of their questions needs: a crossbite, Class II teeth and a floor of mouth cancer. A question about a molar caught on its neighbor got its bitewing, which helps but isn't needed. Six other questions in those cases were reworded. Two more were tried and put back as they were.
