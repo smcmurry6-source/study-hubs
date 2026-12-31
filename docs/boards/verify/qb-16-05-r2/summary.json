@@ -1,0 +1,208 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0274",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Smoking gave implants a 140% higher risk' states cause, but the source is pooled observational data (IMP-17, IMP-39).",
+          "suggestion": "Say 'found a 140% higher risk of implant failure in smokers'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0272",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0280",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option D's 'loose baby teeth' is normal in any school-age brother or sister, so as asked it does not describe Papillon-Lefevre syndrome, where primary teeth are lost by about age 4 or 5.",
+          "suggestion": "Write 'thick palms and baby teeth that fell out by age 4'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option A is the longest choice and the only one that names a specific pattern of relatives (brother or mother's brother), which hints at X-linked inheritance.",
+          "suggestion": "Shorten A, for example 'Do any male relatives have thin hair and overheat easily?', and leave the mother's side to the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0275",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A ('no teeth') and B ('teeth in place') are a mirrored pair, and a base with no teeth plainly cannot address looks or bite, so A does little work.",
+          "suggestion": "Optional: replace A with a more plausible use of the visit, such as checking the fit of the milled denture with pressure paste."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0278",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0282",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's claim that a clasp beside a free-ending base adds bending load is sound, but none of the cited facts states it.",
+          "suggestion": "Add a fact on distal-extension abutment loading, or drop the clause."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0276",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0271",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0279",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem says 'each antifungal', which can mean different drugs, while option D says 'the same antifungal'. It also never says the lesion cleared, which the explanation assumes ('the drug works each time').",
+          "suggestion": "Write 'It cleared each time with a full course of the same antifungal, taken as directed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0277",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The question asks for one data point from a report of four patients. The vignette (numb lip, implant tip in the canal, placed yesterday) is not needed to answer, and a student who knows exactly what to do for this patient can still miss it. The point that matters, call the surgeon today about early removal, is only in the explanation. Keying the number also invites students to learn 36 hours as a cutoff, although the explanation itself calls the evidence weak.",
+          "suggestion": "Keep the vignette and ask for the best next step. Key: contact the surgeon today about removing the implant early. Distractors: recheck feeling in 6 months because most cases recover; start a drug for nerve pain and review in a month; restore the implant and watch. Keep the 18- and 36-hour cases in the explanation as weak support."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls 'waiting' the tempting answer, but no option is to wait: the options are only time intervals.",
+          "suggestion": "Name the tempting option by its content, or fix it with the new lead-in above."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0281",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0273",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for C (stone set by about 45 minutes) and D (set stone keeps its size for days) are standard teaching, but neither cited fact covers gypsum.",
+          "suggestion": "Add a gypsum fact on separation time and stability of the set cast."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

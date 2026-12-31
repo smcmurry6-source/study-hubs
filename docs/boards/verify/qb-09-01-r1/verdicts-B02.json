@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Option A says she 'would rather be asleep', but the stem is about oral sedation, which at minimal or moderate depth isn't sleep. The why line doesn't correct this.",
+        "suggestion": "Change to 'but would rather take a pill', or add to the A why line that oral sedation isn't meant to put her to sleep."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The stem rules out a loose or blocked sampling line but not mouth breathing or displaced prongs, which are common causes of a flat nasal-cannula tracing in a dental patient whose mouth is open. With a strong pulse and SpO2 98%, that leaves a real argument for option B (breathing, false reading). It also makes the explanation's 'No wave, with a working line, means that no air is coming out' too absolute; LA-90 says a flat wave is treated as no airflow until the airway and chest have been checked.",
+        "suggestion": "Add to the stem 'The prongs sit in his nose, and his mouth is closed.' Soften the explanation to 'is taken to mean that no air is coming out until the patient has been checked'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem doesn't say why she takes clonazepam. It is also a seizure medicine, and if she has epilepsy the seizure risk comes from that as well as from dependence, which blurs the reasoning the item tests.",
+        "suggestion": "Add the reason, e.g. 'has taken clonazepam every night for 8 years for panic disorder'."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation relies on midazolam wearing off but doesn't say that she needs continued assisted breaths and monitoring until then, or that the decision is revisited if ventilation fails. LA-92's condition is to hold it only while breathing is well supported.",
+        "suggestion": "Add: 'Keep supporting and monitoring her, and reconsider flumazenil if her breathing can't be supported.'"
+      }
+    ]
+  }
+]

@@ -1,0 +1,16 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The image supports the key: two small, pointed, unerupted teeth lie side by side on image left (her right), and one rounded lateral incisor lies on image right. It still reads at phone width. But the screen-reader text says only that 'smaller unerupted teeth lie on each side', so a student who relies on it has no way to answer.", "suggestion": "Optional: give the count without the diagnosis, e.g. 'Two small pointed unerupted teeth lie side by side on the left of the image; one unerupted tooth lies on the right.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "The key (B) is the only hedged reply ('may last'). A ('never forms'), C ('comes out at 12') and D ('then has a clear path') are all flat statements, so a test-wise student can lean to B. The content still has to be known to rule out C.", "suggestion": "Soften one distractor, e.g. D: 'An adult tooth that starts late may then have a clear path to come in.'"},
+    {"check": "citation", "severity": "low", "detail": "The stem's finding (no lower right second premolar forming under tooth T) rests on RXI-29, which is cited on R01 but not here.", "suggestion": "Add RXI-29 to this item's cited facts."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "She is 7, but the quote for 'more than 3 between-meal sugary snacks or drinks a day' is from AAPD Table 1 and the quotes for the 3-month and 6-month fluoride intervals are from Table 3, which are the age 0-5 tables. The claims say the forms and intervals match for age 6 and older, and the key is right, but no printed quote shows it.", "suggestion": "Add the matching quotes from Table 2 (risk form, age 6 and older) and Table 4 (management, age 6 and older) to CAR-7 and CAR-12."},
+    {"check": "rationale", "severity": "low", "detail": "The why line for A gives the wrong interval and the unneeded tablet but not that the plan leaves her deep grooves unsealed, which the line for B does mention.", "suggestion": "Add 'and her grooves are left open' to A's why line."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "'Doesn't move at all when pressed' is a weak sign to a reader who thinks any firm molar feels still. The 3 mm step that is growing, with no successor, carries the diagnosis, so the key is not in doubt.", "suggestion": "Optional: 'has none of the slight movement its neighbors have'."}
+  ]}
+]

@@ -348,6 +348,11 @@
      "src": "aapd-dietary-2026",
      "loc": "Policy statement",
      "quote": "limiting consumption of sugar to less than 5% of total energy intake to reduce children’s risks of weight gain and dental caries"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 2 (age 6 and older)",
+     "quote": "Patient has frequent exposure (>3 times/day) between-meal sugar-containing snacks or beverages per day"
     }
    ],
    "see": [
@@ -576,7 +581,7 @@
    "id": "CAR-12",
    "status": "verified",
    "risk": "high",
-   "claim": "AAPD caries management pathways set recall and radiograph intervals by risk (same intervals in both age tables): low risk, recall every 6 to 12 months and radiographs every 12 to 24 months; moderate risk, recall every 6 months and radiographs every 6 to 12 months, with professional topical fluoride every 6 months; high risk, recall every 3 months and radiographs every 6 months, with professional topical fluoride every 3 months. Management of moderate- and high-risk children includes active surveillance of noncavitated lesions and restoring cavitated or enlarging lesions.",
+   "claim": "AAPD caries management pathways set recall and radiograph intervals by risk (same intervals in both age tables): low risk, recall every 6 to 12 months and radiographs every 12 to 24 months; moderate risk, recall every 6 months and radiographs every 6 to 12 months, with professional topical fluoride every 6 months; high risk, recall every 3 months and radiographs every 6 months, with professional topical fluoride every 3 months. Management of moderate- and high-risk children includes active surveillance of noncavitated lesions and restoring cavitated or enlarging lesions. At moderate and high risk the pathways give fluoridated water, with supplements only as the alternative where the water is low in fluoride.",
    "conditions": "AAPD pediatric pathways only (children and adolescents). ORCA-EFCD (2024) likewise says recall and radiograph intervals should be adjusted to active lesions and recent progression; ADA's forms set no recall interval. Radiograph timing for individual patients also follows FDA/ADA selection criteria.",
    "stem_names": [
     "AAPD"
@@ -648,6 +653,21 @@
      "src": "aapd-cra-2026",
      "loc": "Table 3",
      "quote": "Restore cavitated or enlarging caries lesions"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 4, moderate and high risk",
+     "quote": "Drink optimally-fluoridated water (alternatively, take fluoride supplements with fluoride-deficient water supplies)"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 4 (age 6 and older), high risk",
+     "quote": "Professional topical treatment every 3 months"
+    },
+    {
+     "src": "aapd-cra-2026",
+     "loc": "Table 4 (age 6 and older), moderate risk",
+     "quote": "Professional topical treatment every 6 months"
     }
    ],
    "see": [
@@ -708,7 +728,8 @@
     "oper",
     "opath",
     "pros",
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "tooth-wear",
    "recorded": "2026-12-12"
@@ -7594,6 +7615,123 @@
    ],
    "topic": "mat-pulp-response",
    "recorded": "2026-12-12"
+  },
+  {
+   "id": "CDX-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "On a bitewing, the facing surfaces of neighboring teeth should not overlap. Overlap that covers more than half of the enamel thickness takes away the diagnostic value of that contact, so those two surfaces can't be judged for early decay on that image.",
+   "conditions": "European quality criteria as summarized in a 2026 study. The half-enamel limit is a quality rule, not a measured accuracy. Each contact is judged separately: one can be unreadable while the next is fine. The cause (horizontal angle) is RXQ-14.",
+   "cites": [
+    {
+     "src": "bitewing-quality-2026",
+     "loc": "Introduction",
+     "quote": "there should be no horizontal overlap between adjacent teeth from the distal surfaces of the canines to the mesial surfaces of the most posterior erupted teeth"
+    },
+    {
+     "src": "bitewing-quality-2026",
+     "loc": "Introduction",
+     "quote": "If overlap is present, it should not obscure more than half the enamel thickness to maintain diagnostic value."
+    }
+   ],
+   "see": [
+    "RXQ-14",
+    "RXQ-35",
+    "CDX-3"
+   ],
+   "units": [
+    "oper",
+    "rad"
+   ],
+   "topic": "bitewing-overlap-limit",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDX-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Between the teeth, a cavity is hard to see or feel, so the depth on the radiograph is used to judge how likely one is. Decay that stays in enamel is taken as unbroken. In the outer third of dentin a cavity is unlikely, and the decay is managed as unbroken unless something else points to a cavity. In the middle or inner third of dentin a cavity can be assumed for most.",
+   "conditions": "Expert consensus, 2019 (abstract). It is about proximal surfaces only. The depth gives a likelihood: it does not show whether the surface is broken. A cavity that is seen or felt overrides it.",
+   "cites": [
+    {
+     "src": "caries-delphi-when-2019",
+     "loc": "Abstract, Results",
+     "quote": "On proximal surfaces, cavitation is hard to assess visually or by using tactile methods. Hence, radiographic lesion depth is used to determine the likelihood of cavitation."
+    },
+    {
+     "src": "caries-delphi-when-2019",
+     "loc": "Abstract, Results",
+     "quote": "Most lesions radiographically extending into the middle or inner third of the dentine (D2/3) can be assumed to be cavitated, while those restricted to the enamel (E1/2) are not cavitated."
+    },
+    {
+     "src": "caries-delphi-when-2019",
+     "loc": "Abstract, Results",
+     "quote": "For lesions radiographically extending into the outer third of the dentine (D1), cavitation is unlikely, and these lesions should be managed as if they were non-cavitated unless otherwise indicated."
+    }
+   ],
+   "see": [
+    "RST-9",
+    "CDX-4",
+    "RST-14"
+   ],
+   "units": [
+    "oper",
+    "rad"
+   ],
+   "topic": "proximal-depth-cavitation",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDX-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The bitewing img-oper-0001 shows, from left to right, the front part of tooth 30, tooth 29 and part of tooth 28, all lower right. The enamel of teeth 30 and 29 overlaps as a bright white band, so the mesial of 30 and the distal of 29 can't be judged. A thin dark line separates teeth 29 and 28, so the mesial of 29 and the distal of 28 can be judged.",
+   "conditions": "This image only. The source marked the 30/29 contact as overlapped and left it out. Its software marked early enamel decay on the distal of 28, which is faint at this size: never ask a student to find it. The tooth numbers are our reading, from the standard mounting.",
+   "cites": [
+    {
+     "src": "ai-bitewing-caries-2026",
+     "loc": "Figure 1 caption",
+     "quote": "the X indicates surfaces with overlap that did not qualify for consideration"
+    }
+   ],
+   "see": [
+    "CDX-12"
+   ],
+   "units": [
+    "oper",
+    "rad"
+   ],
+   "topic": "img-oper-0001",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RST-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In adults, only cavitated decay between the teeth is restored: a cavity that is seen or felt, or decay that reaches the middle or inner third of dentin on the radiograph. Unbroken decay is treated without drilling. When the patient's risk is high or the decay reaches dentin, sealing or resin infiltration should be considered on top of home care and fluoride.",
+   "conditions": "European expert consensus, 2020 (abstract; EFCD, ORCA and DGZ). It agrees with the ADA list for noncavitated approximal lesions (NRT-4), which includes varnish with resin infiltration.",
+   "cites": [
+    {
+     "src": "caries-delphi-adults-2020",
+     "loc": "Abstract, Results",
+     "quote": "For proximal lesions, only cavitated lesions (confirmed by visual-tactile, or radiographically extending into the middle/inner dentine third) should be treated invasively/restoratively."
+    },
+    {
+     "src": "caries-delphi-adults-2020",
+     "loc": "Abstract, Results",
+     "quote": "In high-risk individuals or if radiographically extended into dentine, for these lesions, additional micro-invasive (lesion sealing and infiltration) treatment should be considered."
+    }
+   ],
+   "see": [
+    "CDX-13",
+    "NRT-4",
+    "RST-9"
+   ],
+   "units": [
+    "oper"
+   ],
+   "topic": "proximal-restore-threshold-adults",
+   "recorded": "2026-12-31"
   }
  ]
 }

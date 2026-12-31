@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The key and cue say only to keep the file moving up and down. The file had already reached full length, where the safer habit is also to take it out at once; a student could learn to keep pecking at length.",
+    "suggestion": "Add to the explanation: 'Once it reaches length, take it out.'"
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A's 'press harder' is unsafe on its face and its cause is ruled out by 'spins freely', so A is dropped for two reasons and does little work.",
+    "suggestion": "Try 'Twisting as the tip caught; use a stiffer file next time'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say whether the file was new. Earlier use also tires a file, and discarding used files is a common answer to fatigue.",
+    "suggestion": "Add 'a new' before 'rotary nickel-titanium file'."
+   }
+  ]
+ }
+]

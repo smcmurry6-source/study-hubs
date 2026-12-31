@@ -1,0 +1,16 @@
+{
+ "R01": {
+  "item": "b-pros-0270",
+  "seeded": false,
+  "keyLetter": "A",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-pros-0269",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ }
+}

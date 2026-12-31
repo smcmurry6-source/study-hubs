@@ -8,6 +8,8 @@ const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05
 const QB05B = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r2, r2b)', round: 2 };
 const QB05D = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r4, r4b)', round: 4 };
 const QB05E = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r5, r5b)', round: 5 };
+const QB23F = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } };
+const QB2402 = { on: '2026-12-31', by: 'verify', round: 2 };
 
 const items = [
   { ...BASE,
@@ -920,15 +922,16 @@ const items = [
   },
   { ...BASE,
     id: "b-peds-0146",
+    img: "img-peds-0002",
     phase: "dx",
-    pbox: {"patient": "Male, 7 years old", "cc": "Father reports, \"The back tooth on his left came in four months ago, but the right one is still missing.\"", "hx": ["Sealants on teeth 19 and 30"], "findings": ["Tooth A is intact. Only the distal cusps of tooth 3 are visible", "The maxillary incisors are erupting."]},
-    stem: "Which bitewing finding would best support ectopic eruption of tooth 3?",
-    choices: ["The crown tips distally away from tooth A", "The crown catches under the distal bulge of tooth A", "The crown stands upright just distal to tooth A", "The crown tips mesially but clears the contour of tooth A"],
+    pbox: {"patient": "Female, 6 years old", "cc": "Her mother says, \"Her lower back teeth are coming in, but I can't see the upper ones yet. Is that normal?\"", "hx": ["Healthy. No medications", "First dental visit in two years"], "findings": ["Teeth 19 and 30 partly erupted", "Teeth 3 and 14 not visible, normal gum over both", "Left bitewing: see image"]},
+    stem: "Where does the bitewing show the front edge of tooth 14, her upper left first permanent molar?",
+    choices: ["Just behind tooth J, with a clear path into the mouth", "Caught against the back of tooth J, near its neck", "Well behind tooth J, with the crown tipped backward", "Caught high up, beyond the root tips of tooth J"],
     answer: 1,
-    ex: "The exposed distal cusps suggest that the mesial part of the crown may be caught. The bitewing should show the permanent molar wedged beneath the back of the primary molar. A mesial tilt with clearance would leave the eruption path open.",
-    why: ["A distal inclination takes the crown away from the primary molar that would block it.", "Correct. The mesial part of tooth 3 is trapped beneath the distal contour of the second primary molar.", "An upright crown behind tooth A lacks the characteristic mesial angulation and obstruction.", "Mesial inclination raises the question, but a crown that clears tooth A lacks the characteristic impaction."],
-    cue: "Look for the point where the primary molar traps the erupting crown.",
-    refs: ["OSC-6"],
+    ex: "Follow the front edge of the large upper tooth. It overlaps the back of tooth J near its neck, so tooth 14 is lodged there: ectopic eruption. Some of these molars free themselves, so the dentist follows it closely or steps in, depending on how badly it is caught and how much of tooth J has resorbed.",
+    why: ["A clear path needs open space in front of the molar. This one runs into the back of tooth J.", "Correct. The front edge of tooth 14 is lodged against the back of tooth J near its neck.", "A backward tilt would open a space between the two crowns. Here they overlap.", "The two teeth meet low down, near the neck of tooth J, not up by its root tips."],
+    cue: "Trace the front edge of the permanent molar: clear space, or caught on the primary molar?",
+    refs: ["OSC-6", "OSC-7"],
     cc: "CC34",
     fk: "FK4",
     cog: 2,
@@ -936,7 +939,7 @@ const items = [
     concept: "ectopic-molar",
     sec: "peds-space",
     hy: null,
-    checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+    checked: QB2402
   },
   { ...BASE,
     id: "b-peds-0147",
@@ -2448,6 +2451,79 @@ const items = [
    added: '2026-12-26',
    checked: SECOND2
  },
+  // Case F (QB-23): a gap that needs more than waiting, and a baby molar with nothing under it.
+  { ...QB23F,
+    id: "b-peds-0191",
+    case: "c-peds-0007",
+    phase: "dx",
+    stem: "The image is shown the usual way, facing the patient. Compare the areas above the two gaps beside her big front teeth. Which gap needs more than waiting, and why?",
+    choices: ["Her left, because no lateral incisor is forming there", "Her right, because no lateral incisor is forming there", "Her left, because an extra tooth lies beside the lateral incisor", "Her right, because an extra tooth lies beside the lateral incisor"],
+    answer: 3,
+    ex: "The left side of the image is her right. Two small, pointed teeth lie side by side there, where only the lateral incisor belongs. One of them is extra, and it can block the other. Above the left gap, one normal lateral incisor is on its way down, so that side can wait. Neither small tooth is the canine: her canines are the large crowns near the top of the image. The next step is a second view or a small CBCT to show which tooth is extra and where it lies, then a referral to have it taken out. The sooner that happens, while the incisor root is still short, the better the chance that the lateral incisor comes in by itself. Swapping the sides is the easy mistake.",
+    why: ["One normal lateral incisor is above this gap, on the right of the image, and it is on its way down.", "There are two teeth above this gap, not none. One is the lateral incisor and the other is extra.", "This swaps the sides. The two small teeth are on the left of the image, which is her right.", "Correct. Two small teeth lie side by side above this gap, so one is extra and can block the other."],
+    cue: "Count the teeth on each side. Two where one belongs means that one is extra.",
+    refs: ["RXI-29", "OSC-3", "OSC-4", "OSC-13"],
+    cc: "CC5",
+    fk: "FK4",
+    cog: 3,
+    diff: 2,
+    concept: "late-incisor-film",
+    sec: "peds-space"
+  },
+  { ...QB23F,
+    id: "b-peds-0192",
+    case: "c-peds-0007",
+    phase: "plan",
+    stem: "Lower on the same radiograph, outside this view, no second premolar is forming under tooth T, her lower right second baby molar. Tooth T is sound and level with its neighbors. Her grandmother asks, “What do we do about that one?” Which reply is most accurate?",
+    choices: ["“Keep it and X-ray again. If no adult tooth forms, it comes out at 12 for an implant.”", "“Keep it and X-ray again. If no adult tooth forms, it may last into her adult years.”", "“Keep it, with no more X-rays. An adult tooth that isn't visible by age 7 never forms.”", "“Take it out this year. An adult tooth that starts late may then have a clear path in.”"],
+    answer: 1,
+    ex: "At 7, a lower second premolar that isn't on the radiograph may be missing or may only be late, so a later radiograph settles it. A sound baby molar can hold the place in the meantime. In a study of people who still had theirs at 12 to 13, more than 9 in 10 kept it into their 20s. If the premolar never forms, the family and an orthodontist can choose to keep the baby molar, close the space or replace the tooth. An implant has to wait until her jaws stop growing. Don't promise a late tooth either: most second premolars that are missing on a radiograph at 9 never form.",
+    why: ["The later X-ray is right, but a sound baby molar can stay past 12, and an implant at 12 would be left behind as the jaw grows.", "Correct. A later radiograph shows whether the premolar is missing or late, and a sound baby molar can hold its place for years.", "Some second premolars start late. A few that are missing on a radiograph at 9 show up by 12, so 7 is too early to be sure.", "No adult tooth is there to clear a path for. Taking out a sound tooth now gives up the space it holds."],
+    cue: "No premolar on the radiograph at 7: keep the sound baby molar and look again.",
+    refs: ["RXI-29", "OSC-14", "OSC-16", "IMP-29"],
+    cc: "CC13",
+    fk: "FK9",
+    cog: 3,
+    diff: 2,
+    concept: "missing-premolar-talk",
+    sec: "peds-behavior"
+  },
+  { ...QB23F,
+    id: "b-peds-0193",
+    case: "c-peds-0007",
+    phase: "prev",
+    stem: "Under AAPD guidance, which plan best fits her risk of new decay?",
+    choices: ["Varnish every 3 months, plus sealants on her first molars", "Varnish every 6 months, plus sealants on her first molars", "Varnish every 3 months, plus a daily fluoride tablet", "Varnish every 6 months, plus a daily fluoride tablet"],
+    answer: 0,
+    ex: "Her risk is high. The AAPD counts more than three sugary drinks or snacks between meals a day as high risk, and new white spots show that decay is already active. At high risk, the AAPD calls for professional fluoride every 3 months. Every 6 months is the moderate-risk schedule. The ADA and AAPD also recommend sealing sound molars, and hers are fully in, with deep grooves. Fluoride tablets are for children at raised risk whose water is low in fluoride, and hers has 0.7 ppm. She also needs to brush twice a day and cut down on sweet drinks between meals.",
+    why: ["Correct. Five sugary drinks a day and new white spots make her high risk, and deep, sound grooves are worth sealing.", "The sealants are right, but every 6 months is the schedule for moderate risk. She is at high risk.", "The interval is right, but her water already has enough fluoride, and her grooves are left open.", "This is the moderate-risk interval, the tablet adds nothing she needs with fluoride in her water, and her grooves are left open."],
+    cue: "High risk: varnish every 3 months. Tablets only when the water is low in fluoride.",
+    refs: ["CAR-12", "CAR-7", "CAR-11", "NRT-8"],
+    cc: "CC52",
+    fk: "FK7",
+    cog: 3,
+    diff: 2,
+    concept: "risk-sets-interval",
+    sec: "peds-prevention"
+  },
+  { ...QB23F,
+    id: "b-peds-0194",
+    case: "c-peds-0007",
+    phase: "fu",
+    stem: "She is now 10, and a new radiograph still shows no premolar under tooth T. The tooth sits 3 mm below its neighbors, lower than last year, and has none of the slight movement its neighbors have. What should happen to tooth T?",
+    choices: ["Keep it whole, because a sunken baby molar usually falls out on time", "Keep it whole, because it saves the bone until she can have an implant", "Remove it or its crown soon, because keeping it whole can leave the bone too low", "Remove it or its crown soon, because its roots can damage the molar beside it"],
+    answer: 2,
+    ex: "A baby molar that keeps falling below its neighbors and has no normal movement is fused to the bone (ankylosis). It stays where it is while the jaw and the teeth beside it grow, so the difference in height keeps growing and the bone around it ends up low. With no premolar under it, the AAPD advises acting before that gets large: take the tooth out, or remove its crown and leave the roots to hold the bone (decoronation). Plan it with an orthodontist, since the space has to be closed or held until she stops growing. A sunken molar with a premolar under it is different: it usually falls out on time and can be watched.",
+    why: ["That holds when a premolar is coming in under it. Nothing is under this one, and it is falling further behind.", "The bone around a fused tooth stops gaining height while the bone beside it grows. That can leave a defect where the implant would go.", "Correct. It is fused, nothing will replace it, and a deep gap in the bone makes a later implant harder. Taking it out, or taking off its crown and leaving the roots, are both accepted.", "The timing is right but the reason is not. The trouble is the low bone, and neighbors that can tip over it, not its roots."],
+    cue: "Sinking with a premolar under it: watch. Sinking with nothing under it: act before it gets deep.",
+    refs: ["OSC-15", "OSC-17", "ERP-8", "IMP-29"],
+    cc: "CC4",
+    fk: "FK4",
+    cog: 3,
+    diff: 3,
+    concept: "sinking-molar-no-premolar",
+    sec: "peds-space"
+  },
 ];
 
 const cases = [
@@ -2510,6 +2586,16 @@ const cases = [
     beats: {},
     added: "2026-12-15",
     checked: {"on": "2026-12-15", "by": "verify", "round": 1}
+  },
+  {
+    id: "c-peds-0007",
+    units: ["peds"],
+    box: {"patient": "Female, 7 years old", "cc": "Her grandmother says, “The baby teeth beside her big front teeth fell out four months ago, and nothing has come in.”", "hx": ["Healthy. No medications", "Her grandmother is her legal guardian", "Juice or soda between meals about five times a day", "Brushes once a day with fluoride toothpaste. Tap water has 0.7 ppm fluoride", "Last fluoride varnish a year ago"], "findings": ["Upper front teeth: see image", "New white spots along the gums on two baby molars", "All four first permanent molars fully in, with deep, sound grooves and no sealants"]},
+    stim: ["img-peds-0001"],
+    items: ["b-peds-0191", "b-peds-0192", "b-peds-0193", "b-peds-0194"],
+    beats: {},
+    added: "2026-12-31",
+    checked: {"on": "2026-12-31", "by": "verify", "round": 2}
   }
 ];
 

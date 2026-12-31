@@ -1,0 +1,97 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A sharp student can reach A without the material. 'Saliva flow not measured yet' announces that the flow is the open question, and A alone answers it with a hedged 'may still be very low'. The history says prednisone was given for the dry mouth, which rules out B's reason outright. C and D both ask the reader to trust a feeling or a drug and do less, so the cautious plan wins on common sense.",
+    "suggestion": "Delete 'Saliva flow not measured yet'. Make B's reason one the stem doesn't contradict, for example 'because prednisone weakens enamel', and take the hedge out of A or hedge every reason equally. A stronger version asks what her measured flow will most likely show now that she feels better, and what that means for her recall."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "'A full course at the right dose does nothing to it' is a little absolute; the cited label says the species should be considered resistant.",
+    "suggestion": "Say 'a full course at the right dose usually fails'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The wording of the choices gives C away. The stem names a 'prescription' monitoring report; A and B say 'prescribed by' and D says 'filled at a pharmacy', while C alone is 'given out by a treatment program'. A student who knows nothing about reporting rules picks the one drug that isn't described as a prescription.",
+    "suggestion": "Describe each drug by its use rather than its route, for example 'Alprazolam for panic attacks', 'Oxycodone for back pain', 'Methadone for opioid addiction' and 'Tramadol for knee pain'. Leave the treatment program and pharmacy reporting to the explanation, and keep the buprenorphine contrast there."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line says 'The report covers every prescriber'. It is one state's report, so a prescription filled in another state may not show unless the states share data.",
+    "suggestion": "Say 'The report covers every prescriber whose prescription is filled in the state'."
+   },
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "Choice A says 'his physician', but the stem never says who the patient is.",
+    "suggestion": "Say 'prescribed by a physician'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "FK4 (genetic and developmental conditions) doesn't fit a drug level changed by acquired kidney disease.",
+    "suggestion": "Use FK6 as the second tag."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on interleukin-17 defending the mouth against Candida, but BIO-2's quotes show only that thrush is more common with the drugs, not why.",
+    "suggestion": "Add a quote on interleukin-17 and mucosal defense against Candida."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls the thrush 'usually mild', while BIO-2 says 'usually mild or moderate'.",
+    "suggestion": "Say 'usually mild or moderate'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The question is about a side effect of a cancer drug, not about using data to reach a diagnosis, so CC4 is a loose fit.",
+    "suggestion": "Consider CC27 or CC8, as the similar drug side-effect questions use."
+   }
+  ]
+ }
+]

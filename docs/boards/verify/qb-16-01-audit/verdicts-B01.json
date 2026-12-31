@@ -1,0 +1,173 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Choice B argues against the splint that the stem says was just offered, so it falls on logic alone.",
+        "suggestion": "Drop 'it adds little now' and give B a wrong reason that still supports wearing it, e.g. 'Probably not, until the bite is adjusted so that the teeth meet evenly.' Rewrite its why line: permanent bite adjustment has no basis in evidence (OCC-27)."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "Choice C says flatly that the splint 'takes the wear that your teeth would get', but the review (OCC-27) says only that there may be some benefit for tooth wear, as the explanation itself says.",
+        "suggestion": "Word C as 'Probably not, but it can take some of the wear that your teeth would get.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Choice A is the only one with an absolute word ('proves'), which marks it as wrong beside the hedged B.",
+        "suggestion": "Word A as 'Take them out at night; with swallowing adjusted for, the dentures are the cause.'"
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The deciding skill is reading an adjusted hazard ratio and its interval, yet FK7 (microbiology) is the main foundation tag.",
+        "suggestion": "Make FK10 the main tag and FK7 the second."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable without the 0.1% limit. The stem puts 'nickel-free' in quotation marks and then lists nickel at 0.5% for a patient with a proven allergy, so sending it back is the common-sense move. Of the two 'send it back' choices, D just restates the stem ('this much nickel does not count as nickel-free') while A makes a sweeping claim about all cobalt-chromium. The tested number appears in no choice except the wrong cutoff in B.",
+        "suggestion": "Make the choices compete on the cutoff: 'Send it back; nickel-free means under 0.1%', 'Try it in; nickel-free means under 1%', 'Send it back; nickel-free means none can be detected', 'Try it in; the chromium keeps the nickel from reaching the gum'. Take the quotation marks off nickel-free in the stem, and rewrite the why lines to match."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem gives the cause ('the gum has slumped back over the edge') and D is the only choice that undoes it ('Move the gum aside'). The other three all send a scan with a known defect, so D can be picked with no knowledge of scanning. The lead-in also asks what to do 'before sending the scan', which A ('Send it as it is') and B ('Send it with the hole closed...') do not answer.",
+        "suggestion": "Ask 'What should the dentist do next?'. Describe only what the scan shows (a 1 mm hole at the distal margin, 1 mm under the gum) and leave the cause to the student. Replace A or B with a rival that also corrects the scan, such as 'Delete the scan and record the whole arch again' or 'Rescan the spot from more angles without touching the gum'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The point is what an optical scanner can and cannot record, which is physics of a technology (FK3), not research or informatics.",
+        "suggestion": "Make FK3 the main tag and FK10 the second."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C says decay 'comes back at the edge of a crown when plaque stays heavy' as if it always does; the cited study found it at 18.4% of prostheses in patients with poor hygiene.",
+        "suggestion": "Write 'Decay can come back at the edge of a crown, and it does so more often when plaque stays heavy.'"
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The stem states both the 1.5 mm needed and the 0.6 mm available, so D (a 1.5 mm crown in a 0.6 mm space, then ground down) falls to arithmetic, and the thickness that lithium disilicate needs is never tested.",
+        "suggestion": "Drop 'It needs 1.5 mm of ceramic over the biting surface' from the stem and say only that the laboratory reports 0.6 mm of room; the explanation can give the 1.5 mm. Or replace D with 'Keep the order and seat it with a conventional cement'."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C calls a mean 'a middle value', which describes a median.",
+        "suggestion": "Write 'A mean is an average, so many single errors are larger.'"
+      }
+    ]
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable without knowing how thick enamel is. The stem says the laboratory needs at least 6 mm, so A (3 mm) and D (3 + 2 = 5 mm) fail on arithmetic. The stem then points at braces: the tooth is sound, the patient doesn't want it crowned and 'is in no hurry'. That leaves cutting 4 mm off a sound tooth against the keyed answer.",
+        "suggestion": "Delete 'and is in no hurry' (keep the refusal of a crown). Change D so that it reaches 6 mm and fails only on enamel thickness, e.g. 'Reshape the enamel of tooth 3 by 3 mm, then restore'. Keep C at 4 mm (the full correction). Give A a reason that the stem doesn't already rule out, such as 'Leave tooth 3 alone; a crown on an implant can be made shorter than one on a tooth', and move the 6 mm figure from the stem to the explanation."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'Reshaping can correct about that much and no more' reads as if all 1 to 1.5 mm of enamel could safely be removed; taking the full thickness already exposes dentin.",
+        "suggestion": "Write 'Reshaping can correct less than that, because some enamel has to stay.' Match the cue: 'dropped 1 mm or more'."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The fold is 'much smaller' after the trim, so a student can argue for B that the irritation, and with it the red flag, has gone. The stem does not say outright that the fold is still there.",
+        "suggestion": "Write 'a month later the fold is smaller but still there'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "'If part of the fold stays, it is removed and sent for biopsy' is not carried by either cited record; CDN-24 says that excision is standard teaching outside its quotes.",
+        "suggestion": "Cite a source for excision and biopsy, or cut the sentence."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK3 (physics and chemistry of materials) does not fit an overgrowth from chronic irritation.",
+        "suggestion": "Use FK6 (pathology)."
+      }
+    ]
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "'It removes little or no tooth' is true of a resin-bonded cantilever bridge, but FXP-10 covers only its survival and where it is recommended.",
+        "suggestion": "Add a record that covers the minimal preparation for resin-bonded bridges."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": []
+  }
+]

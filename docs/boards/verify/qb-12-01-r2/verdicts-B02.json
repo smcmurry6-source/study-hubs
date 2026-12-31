@@ -1,0 +1,13 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation ends at 'the sealed roots can stay' and never says the retained roots need follow-up, or that an extraction that becomes unavoidable belongs with a hospital or oral surgery team that can check the dose at the site (ORN-9). A student could take the plan as finished and unmonitored.", "suggestion": "Add one sentence: 'Recheck the roots regularly, and if one ever has to come out, refer him to a hospital team that can check the dose at that site.'"},
+    {"check": "citation", "severity": "low", "detail": "The why line for C says antibiotics and sutures are 'sensible if a tooth has to come out'. None of the printed facts (ORN-9, ORN-6, ORN-3) covers perioperative antibiotics or primary closure in irradiated bone. The statement matches common practice and doesn't affect the key.", "suggestion": "Cite a fact for it, or shorten the line to 'Antibiotics and sutures don't change the main problem: the irradiated bone is still wounded.'"}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The why line for A ('Scarring them shut isn't what makes this urgent') and the one for D ('Hearing loss isn't the harm that makes this urgent') say the option is not the answer without saying why. Hearing loss can occur in giant cell arteritis, so D should be ruled out as much less typical than sight loss.", "suggestion": "A: 'The chewing muscles hurt because they are short of blood during use. Pain that clears within minutes of rest isn't scarring.' D: 'Hearing can be affected, but far less typically than sight, which is the classic permanent loss.' Add a source if the hearing claim is used."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation opens with 'yard work or stairs, not chewing', and the memory cue repeats 'not chewing', but option C mentions only mowing the lawn and sitting down. Stairs and the lack of pain on chewing are not in the item. The key still holds on exertion and relief with rest.", "suggestion": "Reword to what C says: 'An ache that comes on with mowing and leaves with rest follows the heart's need for oxygen', then add as a general point that chewing doesn't usually bring on heart pain."},
+    {"check": "citation", "severity": "low", "detail": "The why line for B (soreness on waking that wears off by midday fits clenching at night) has no support in JP-1 or CNV-14. JP-1 says only that muscle or joint pain is worse with chewing. The statement is clinically sound.", "suggestion": "Add a sleep bruxism or masticatory muscle pain fact to the item's citations."}
+  ]}
+]

@@ -191,20 +191,29 @@ and move answers off the middle of its number scales.
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.
   *December 30, 2026 (the pilot).* Case A is done: [`c-endo-0009`](reports/QB-07.md), four questions. Seven cases to go, starting with B.
-  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go, starting with C, [from here](reports/QB-23.md#for-the-next-session-case-c).
+  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go, starting with C, [from here](reports/QB-23.md#case-c-when-pros-is-free).
+  *December 31, 2026 (QB-23-D).* Case D is done: [`c-perio-0013`](reports/QB-23.md#qb-23-d), four questions, one needing its radiograph. Five cases to go. C and H wait until the endo chain is done in `pros` and `oper`.
+  *December 31, 2026 (QB-23-E).* Case E is done: [`c-opath-0011`](reports/QB-23.md#qb-23-e), four questions, two needing their photo. Four cases to go.
+  *December 31, 2026 (QB-23-F).* Case F is done: [`c-peds-0007`](reports/QB-23.md#qb-23-f), four questions, one needing its radiograph. Three cases to go.
+  *December 31, 2026 (QB-23-G).* Case G is done: [`c-oms-0008`](reports/QB-23.md#qb-23-g), four questions, one needing its radiograph. Two cases to go, C (pros) and H (oper), each once the endo chain has no batch open on that unit.
+  *December 31, 2026 (QB-23-H).* Case H is done: [`c-oper-0009`](reports/QB-23.md#qb-23-h), four questions, one needing its bitewing. Only case C (pros) is left, then QB-24, [from here](reports/QB-23.md#for-the-next-session-case-c-or-qb-24).
 - [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
   *Done when* the inventory shows the measured totals, interpretation tests, license records and screenshots.
   Explain any shortfall and assign follow-up. No credit for decorative pictures.
   Also settle the [pilot's small notes](reports/QB-07.md#the-review), with two fresh passes for each changed question.
+  *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25.
+  *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50. Next in this chain: case C if pros is free, otherwise QB-24-03, [from here](reports/QB-24.md#for-the-next-session-case-c-or-qb-24-03).
 
 ## Part 4 · The rest of the subjects
 
 ### The practice, patients and drugs
 
-- [ ] **QB-12 · Complex patients (+29).** 43 questions already manage an emergency, so write only the untested ones the map lists:
+- [x] **QB-12 · Complex patients (+29).** 43 questions already manage an emergency, so write only the untested ones the map lists:
   adrenal crisis, thyroid storm, very high blood pressure with symptoms. Then sleep apnea, heart failure, cancer care and HIV. Chief concern and conflicting history (CC2, CC11) come from cases A and B.
+  *December 31, 2026 (QB-12-01).* [Fourteen added](reports/QB-12.md#qb-12-01): 93 of 108.
+  *December 31, 2026 (QB-12-02).* [Sixteen added](reports/QB-12.md#qb-12-02): 109 of 108. **QB-12 is done. Next in this chain: QB-14-01**, [from here](reports/QB-12.md#for-the-next-session-qb-14-01).
 - [ ] **QB-13 · Professionalism (+53).** Consent, capacity, communication, supervision (CC49), records, quality (CC55),
   referral, self-assessment (CC50) and ergonomics (2.5). Distinguish national standards from local requirements.
   - [x] 2026-12-30 · [QB-13-01](reports/QB-13.md). Nine added (eight CC39–56), one draft dropped, one repeat retired, one scale revised. Now 98/143 standalones.
@@ -212,18 +221,22 @@ and move answers off the middle of its number scales.
   - [x] 2026-12-31 · [QB-13-03](reports/QB-13.md). Ten added (nine CC39–56). Now 117/143 standalones.
   - [x] 2026-12-31 · [QB-13-04](reports/QB-13.md). Ten added (nine CC39–56). Now 127/143 standalones.
     QB-13-05 starts at `b-prof-0258`. Rerun the prof map. At least 14 of the remaining 16 should be Practice and Profession, ideally 15.
-- [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
+- [x] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
+  *December 31, 2026 (QB-14-01).* [Nine added](reports/QB-14.md): 56 of 55. **QB-14 is done. Next in this chain: QB-11-01**, [from here](reports/QB-14.md#for-the-next-session-qb-11-01).
   Verify the source date and scope of each rule.
-- [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
+- [x] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
   histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
   *December 30, 2026 (QB-08-01).* [Thirteen added](reports/QB-08.md): 65 of 149.
   *December 30, 2026 (QB-08-02).* [Fourteen added, two repeats retired](reports/QB-08.md#qb-08-02): 77 of 149.
   *December 30, 2026 (QB-08-03).* [Fourteen added](reports/QB-08.md#qb-08-03): 91 of 149.
   *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149.
   *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149.
-  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149. **Next: QB-08-07**, [from here](reports/QB-08.md#for-the-next-session-qb-08-07).
-- [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
+  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149.
+  *December 31, 2026 (QB-08-07).* [Sixteen added, one draft dropped](reports/QB-08.md#qb-08-07): 148 of 149. The last rows repeat published questions in other units. **QB-08 is done. Next in this chain: QB-09-01**, [from here](reports/QB-08.md#for-the-next-session-qb-09-01).
+- [x] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
+  *December 31, 2026 (QB-09-01).* [Twelve added, one draft dropped](reports/QB-09.md#qb-09-01): 66 of 80.
+  *December 31, 2026 (QB-09-02).* [Fourteen added](reports/QB-09.md#qb-09-02): 80 of 80. **QB-09 is done. Next in this chain: QB-12-01**, [from here](reports/QB-09.md#for-the-next-session-qb-12-01).
 
 **QB-28, a checkpoint at 2,000, is dropped** (Sam, December 30, 2026: "Lets take out the checkpoint. Im not going to read the
 questions"). Nothing stops at 2,000.
@@ -239,21 +252,34 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-10-05](reports/QB-10.md#qb-10-05). Thirteen added, none of them FK6. Now 104/129 standalones.
   - [x] 2026-12-31 · [QB-10-06](reports/QB-10.md#qb-10-06). Twelve added, none of them FK6, and one dropped. Now 116/129 standalones.
   - [x] 2026-12-31 · [QB-10-07](reports/QB-10.md#qb-10-07). Thirteen added, none of them FK6. Now 129/129 standalones. Done.
-- [ ] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
+- [x] **QB-11 · Microbiology and immunity (+16).** Vaccines (5.3), normal flora (7.3), resistance and transmission.
   Separate immune mechanisms from office infection control.
-- [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
+  *December 31, 2026 (QB-11-01).* [Sixteen added](reports/QB-11.md): 82 of 82. **QB-11 is done, and so is the pharm chain's row.**
+- [x] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
-    QB-21-01 is anatomy, from `b-anat-0202`, [from here](reports/QB-10.md#for-the-next-session-qb-21-01).
-- [ ] **QB-22 · Research (+8).** Health informatics (10.4), searching (10.3) and misleading charts. Other research decisions (FK10) are written in clinical units,
+  - [x] 2026-12-31 · [QB-21-01](reports/QB-21.md#qb-21-01), anatomy. Sixteen added. Now 97/112 standalones.
+  - [x] 2026-12-31 · [QB-21-02](reports/QB-21.md#qb-21-02), anatomy. Fifteen added. Now 112/112 standalones. Anatomy is done.
+  - [x] 2026-12-31 · [QB-21-03](reports/QB-21.md#qb-21-03), physiology. Sixteen added, two drafts dropped. Now 54/56 standalones:
+    rows `t-physio-043` and `046` stay empty after their drafts failed the last read.
+    **QB-21 is done. Next in this chain: QB-22**, [from here](reports/QB-21.md#for-the-next-session-qb-22).
+- [x] **QB-22 · Research (+8).** Health informatics (10.4), searching (10.3) and misleading charts. Other research decisions (FK10) are written in clinical units,
   where the evidence is about a treatment. Verify all calculations.
+  - [x] 2026-12-31 · [QB-22](reports/QB-22.md). Nine added. Now 102/101 standalones. Done.
+    **Next in this chain: QB-23, case D**, [from here](reports/QB-22.md#for-the-next-session-qb-23-case-d); case C waits until the endo chain is done in `pros`.
 
 ### Clinical dentistry
 
-- [ ] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
+- [x] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
-  *December 31, 2026 (QB-15-01 to QB-15-07).* [Eighty-three added](reports/QB-15.md), one with an image: 141 of 151. **Next in this chain: QB-15-08**, [from here](reports/QB-15.md#for-the-next-session-qb-15-08).
+  *Done December 31, 2026 (QB-15-01 to QB-15-08).* [Ninety-three added](reports/QB-15.md), one with an image: 151 of 151. **Next in this chain: QB-16-01**, [from here](reports/QB-15.md#for-the-next-session-qb-16-01).
 - [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
+  - [x] 2026-12-31 · [QB-16-01](reports/QB-16.md#qb-16-01). Thirteen added. Now 85/145 standalones.
+  - [x] 2026-12-31 · [QB-16-02](reports/QB-16.md#qb-16-02). Twelve added, one dropped. Now 97/145 standalones.
+  - [x] 2026-12-31 · [QB-16-03](reports/QB-16.md#qb-16-03). Thirteen added, one dropped. Now 110/145 standalones.
+  - [x] 2026-12-31 · [QB-16-04](reports/QB-16.md#qb-16-04). Twelve added. Now 122/145 standalones.
+  - [x] 2026-12-31 · [QB-16-05](reports/QB-16.md#qb-16-05). Twelve added. Now 134/145 standalones.
+    QB-16-06 is next, from `b-pros-0283`, [from here](reports/QB-16.md#for-the-next-session-qb-16-06).
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)

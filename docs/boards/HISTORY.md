@@ -7,6 +7,126 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 Ten new questions bring professionalism to 127 standalones and 21 questions in cases. The HIPAA notes now explain what accompanies a disputed chart entry in a referral. The [report](bank/reports/QB-13.md) covers the audit, checks and next 16 standalones.
 
+### 2026-12-31 · Microbiology and immunity (QB-11-01)
+
+Sixteen new questions on microbiology and immunity, 2,385 in all: why the flu shot is yearly, a tetanus booster after a dirty wound, live vaccines in pregnancy and beside a patient on chemotherapy, the shingles vaccine with weak immunity, immune globulin with vaccine, a child who may have measles, whose law decides if a dentist may vaccinate, tetanus that has already started, who can treat someone with shingles, two on antibiotic resistance, why some drugs fail or can't cure, and how to sample a deep abscess. Microbiology and immunity is done at 82 of 82.
+No key was wrong. The check found two to fix and the audit eight that could be guessed, and all were rewritten. One draft was dropped after the last read, because a second answer could be argued. 7 helpers. The pharm chain is finished. [Report](bank/reports/QB-11.md).
+
+### 2026-12-31 · Pictures for three patients we already had (QB-24-02)
+
+No new questions, 2,369 as before. Three published cases got a picture that one of their questions needs: a crossbite, Class II teeth and a floor of mouth cancer. A question about a molar caught on its neighbor got its bitewing, which helps but isn't needed. Six other questions in those cases were reworded. Two more were tried and put back as they were.
+No published answer was wrong. 14 of the 25 cases we want now need their image, and 48 of 50 standalones. 15 helpers. Next in this chain is case C, once pros is free, otherwise QB-24-03. [Report](bank/reports/QB-24.md#qb-24-02).
+
+### 2026-12-31 · Image questions that gave themselves away (QB-24-01)
+
+No new questions, 2,369 as before. Ten image questions could be answered from their words alone. Six now need the image: thrush, geographic tongue, a cheek fibroma, a jaw cyst, a lip mucocele and the dark band on a panoramic image. One more is harder to guess but still doesn't need its photo, one went back to its published wording and two stay text questions. Five others in the same cases were fixed after the audit.
+No key was wrong. 48 of the 50 standalones we want now need their image, and 11 of 25 cases. 9 helpers. Next in this chain is case C, once pros is free, otherwise QB-24-02. [Report](bank/reports/QB-24.md).
+
+### 2026-12-31 · Linked case H (QB-23-H)
+
+Four new questions about one patient, 2,369 in all: a 34-year-old whose last dentist was watching two spots of early decay. They ask which spot the new bitewing can answer and which needs a retake, what decay in the outer third of dentin calls for, why a trial of open cavities doesn't settle the choice for an unbroken spot, and when bitewings are due once a drying medicine and lemon drops raise her risk.
+No key was wrong. The check found one question that gave another away and one wrong choice that could be defended, and the audit found one that caution alone could answer. All were fixed. 7 helpers. Next in this chain is case C, once pros is free, then QB-24. [Report](bank/reports/QB-23.md#qb-23-h).
+
+### 2026-12-31 · Infection control (QB-14-01)
+
+Nine new questions on infection control, 2,365 in all: recapping between two injections, a power cut during a sterilizer cycle, pouches wet from a leak, the only sterilizer broken, proof of measles immunity, three needlesticks where the worker's hepatitis B record is incomplete, and one instrument needed while the wrapped cycle is down. Infection control is done at 56 of 55.
+No key was wrong and none was dropped. The check found one to fix and the audit two that could be guessed. 4 helpers. Next in the pharm chain is QB-11-01, its last brief. [Report](bank/reports/QB-14.md).
+
+### 2026-12-31 · Linked case G (QB-23-G)
+
+Four new questions about one patient, 2,356 in all: a 26-year-old with a lower wisdom tooth lying on its side. They ask what the radiograph can and can't say about the nerve, whether to scan a tooth she is keeping, which wisdom tooth a dentist who refers surgical extractions should take out, and what to do about a lip that is still numb at 12 weeks.
+No key was wrong. The audit found one question that its own wording answered and one explanation that left out the referral at 4 to 6 weeks. Both were fixed. 10 helpers. Next in this chain are cases C and H, once the endo chain is done in pros or oper, then QB-24. [Report](bank/reports/QB-23.md#qb-23-g).
+
+### 2026-12-31 · Complex patients, second batch (QB-12-02)
+
+Sixteen new questions on medically complex patients, 2,352 in all: tongue swelling from an ACE inhibitor and the drugs that would bring it back, hereditary angioedema before an extraction, faintness lying back in late pregnancy, possible and latent tuberculosis, a sore throat on methimazole, triazolam with an untreated thyroid, a dangerous blood pressure after a spinal cord injury, acute chest syndrome, angina that has changed, epinephrine with a controlled thyroid, overbreathing, high readings at one visit, a teen with Down syndrome who keeps tripping, and thyroid tests off methimazole. Complex patients is done at 109 of 108.
+No key was wrong and none was dropped. The check found three to fix and the audit six, all of which could be guessed, and all were rewritten. Seven older facts whose quotes no longer matched were repaired. 8 helpers. Next in the pharm chain is QB-14-01. [Report](bank/reports/QB-12.md#qb-12-02).
+
+### 2026-12-31 · Linked case F (QB-23-F)
+
+Four new questions about one patient, 2,336 in all: a 7-year-old with two gaps beside her front teeth. They ask which gap needs more than waiting, from the radiograph, what to tell her grandmother about a missing lower premolar, which prevention plan fits her risk, and what to do three years later when the baby molar over that gap is sinking.
+No key was wrong. The check found one wrong choice that was too close to a real option, and the audit found two questions that could be answered without the material. All were fixed. 8 helpers. Next in this chain is case G. [Report](bank/reports/QB-23.md#qb-23-f).
+
+### 2026-12-31 · Complex patients, first batch (QB-12-01)
+
+Fourteen new questions on medically complex patients, 2,332 in all: adrenal crisis, thyroid storm, a very high blood pressure with blurred vision, weight gain in heart failure, a sleep test with an oral appliance in, an opioid on CPAP, what to do first before radiation and before chemotherapy, chewing aspirin, herpes at the white cell low point, HIV with a low CD4 count, jaw pain from the heart, giant cell arteritis and a broken tooth in irradiated bone. Complex patients is at 93 of 108.
+No key was wrong and none was dropped. The check found five to fix and the audit six, mostly questions that could be guessed, and all were rewritten. `check-items.mjs` now runs on a unit whose question sits in another unit's case. 8 helpers. Next in the pharm chain is QB-12-02. [Report](bank/reports/QB-12.md#qb-12-01).
+
+### 2026-12-31 · Linked case E (QB-23-E)
+
+Four new questions about one patient, 2,318 in all: a smoker with a red and white patch on his tongue. They ask how to describe it from the photo, what to do when the surgeon can't see him for seven weeks, where and how to take the sample, and when his name can come off the referral list.
+No key was wrong. The check found one choice that could be read as a second right answer, and the audit found two questions that common sense could answer. All three were fixed. 7 helpers. Next in this chain is case F. [Report](bank/reports/QB-23.md#qb-23-e).
+
+### 2026-12-31 · Prosthodontics, fifth batch (QB-16-05)
+
+Twelve new prosthodontics questions, 2,314 in all: when to consider referring a patient whose sound dentures keep failing, an implant screw that keeps loosening, a partial that fits its cast but not the mouth, what "140% higher risk" means, a try-in for milled dentures, antibiotics for an implant, a numb lip after an implant, judging how long crowns last, denture stomatitis that keeps coming back, eight teeth that never formed, pemphigoid under a denture, and a root-filled tooth for a clasp.
+No key was wrong and none was dropped. The check found two to fix and the audit five. The last read passed eleven and noted that `0277` asks for a number from a very small report. Fact `EN-72` was repaired. 4 helpers. Next in this chain is QB-16-06. [Report](bank/reports/QB-16.md#qb-16-05).
+
+### 2026-12-31 · Linked case D (QB-23-D)
+
+Four new questions about one patient, 2,302 in all: a 38-year-old with diabetes who has lost half the bone on one side of a molar. They ask for the worst surface and its grade from the radiograph, what light smoking and a good HbA1c do to that grade, what comes first for an 8 mm pocket, and which pocket still needs treatment.
+No key was wrong. The audit found two that gave their answers away and one explanation that disagreed with itself, and all three were fixed. Fact `MG-5`, whose quotes no longer matched their source, was repaired. 6 helpers. Next in this chain is case E. [Report](bank/reports/QB-23.md#qb-23-d).
+
+### 2026-12-31 · Prosthodontics, fourth batch (QB-16-04)
+
+Twelve new prosthodontics questions, 2,298 in all: when a bridge beats an implant, checking a full-arch implant scan, clenching after sertraline, a denture that drops after a drying drug, implants with Sjogren disease, a partial denture after periodontitis, a short soft palate after cleft repair, dentures at age 5 with ectodermal dysplasia, fast-wearing molars in dentinogenesis imperfecta, a firm fold under a denture edge, crowns remade for a flaw no one else sees, and a study that counts implants instead of patients.
+No key was wrong and none was dropped. The check found three to fix. The audit found six: five could be guessed, and one had a second answer that could be defended. All twelve passed the last read. 4 helpers. Next in this chain is QB-16-05. [Report](bank/reports/QB-16.md#qb-16-04).
+
+### 2026-12-31 · Research (QB-22)
+
+Nine new research questions, 2,286 in all: AND and OR in a search, a disease that changed its name in 2014, a blank smoking box, a bar chart that starts at 29, a running total that always climbs, four trials that disagree, trials that were never reported, the worst scorers who improve anyway, and the fee at a community health center.
+No key was wrong and none was dropped. The check passed all nine, and the audit found four to fix, three of them because the wording gave the answer away or two choices overlapped. 3 helpers. Next in this chain is QB-23, case D. [Report](bank/reports/QB-22.md).
+
+### 2026-12-31 · Prosthodontics, third batch (QB-16-03)
+
+Thirteen new prosthodontics questions, 2,277 in all: crown lengthening that would open a molar's roots, the jaw position to record with no teeth, dentures that are too tall, short molar walls, an upper denture that drops and gags, a denture lost in a nursing home, new dentures with dementia, two missing front teeth and room for one implant, a plate placed during jaw surgery, an implant card, sertraline and implants, a low tuberosity, and a crown under a new partial denture.
+No key was wrong. A fourteenth, on when a bridge beats an implant, was dropped because its last read could defend a different answer. The check and the audit found six that could be guessed or misread, and all were rewritten. 4 helpers. Next in this chain is QB-16-04. [Report](bank/reports/QB-16.md#qb-16-03).
+
+### 2026-12-31 · Physiology (QB-21-03)
+
+Sixteen new physiology questions, 2,264 in all, which leaves physiology at 54 of 56: cramping hands before an injection, a saturation that hides carbon dioxide, severe anemia at 99%, carbon monoxide by a heater, ketoacidosis breathing, a blood gas in COPD, low potassium with worn teeth, aches after a dive, 90% on a mountain, a diver's crown, how long an oxygen cylinder lasts, yogurt against juice, pellagra, B12 after bowel surgery, lost lamina dura on dialysis and who gains from chewing gum.
+The last read found a second answer in the nitrous gauge question and a shaky one in the plaque pH graph, so both were dropped. The audit also caught an unsafe "call for help only if" line, which was fixed. 6 helpers. Next in this chain is QB-22, research. [Report](bank/reports/QB-21.md#qb-21-03).
+
+### 2026-12-31 · Anesthesia, last batch (QB-09-02)
+
+Fourteen new anesthesia and sedation questions, 2,248 in all: when a sedative pill has peaked, a daily cannabis user, a reflex jerk to pain, a missed vessel, blue lips after benzocaine, a racing heart called an allergy, the team for deep sedation, a strong compounded gel, going home after flumazenil, nitrous oxide flows, lipid emulsion, sulfa and sulfite, side-effect reports and an eye that won't close. Anesthesia is at its goal of 80, so QB-09 is done.
+No key was wrong and none was dropped. The check found six to fix and the audit five that could be guessed, and all were rewritten. 4 helpers. Next in the pharm chain is QB-12-01. [Report](bank/reports/QB-09.md#qb-09-02).
+
+### 2026-12-31 · Prosthodontics, second batch (QB-16-02)
+
+Twelve new prosthodontics questions, 2,234 in all: "no pork" and a collagen membrane, a missing front tooth at 15, an implant crown that ended up short, stomatitis that came back, brushing roots under a denture, a first lower denture at five weeks, worn teeth with normal rest space, sore mouth corners and a short bite, bleach on a metal frame, a crown that matches under only one light, a margin the laboratory can't read, and final crowns four weeks after crown lengthening.
+No key was wrong. A thirteenth, on whether the crown or the partial denture comes first, was dropped because its sources didn't state the order. The check and the audit found four that could be guessed or argued, and all were fixed. 3 helpers. Next in this chain is QB-16-03. [Report](bank/reports/QB-16.md#qb-16-02).
+
+### 2026-12-31 · Anesthesia, first batch (QB-09-01)
+
+Twelve new anesthesia and sedation questions, 2,222 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.
+No key was wrong. The check and the audit found five that could be guessed, argued or misread, and all were rewritten. One of them, on when to give a second sedative tablet, was dropped because its time was too early for some patients. 4 helpers. Next in the pharm chain is QB-09-02. [Report](bank/reports/QB-09.md#qb-09-01).
+
+### 2026-12-31 · Anatomy, second and last batch (QB-21-02)
+
+Fifteen new anatomy questions, 2,210 in all, which finishes anatomy at 112 of 112 standalones: one pitted premolar, when a cleft gets its bone graft, what happened while the palate was closing, braces that Medicaid turned down, a cheek that swelled after a block, thrush in 22q11.2 deletion, a flat band on a grooved root, an implant after three empty years, when a lingual arch goes in, a crown in group function, the cusps that hold a crossbite, food that packs past tight floss, a newborn's tooth and a sore tongue, ear blisters with a weak face, and a droop after a mandibular block.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 4 helpers. Next in this chain is QB-21-03, physiology. [Report](bank/reports/QB-21.md#qb-21-02).
+
+### 2026-12-31 · Prosthodontics, first batch (QB-16-01)
+
+Thirteen new prosthodontics questions, 2,195 in all: the yearly visit for someone with no teeth, sleeping in dentures and pneumonia, too little room for the ceramic, a deep margin that seeps, what a night splint can't do, cord with propranolol, a fold of gum under a denture, a "nickel-free" framework with nickel in it, a bridge before a wedding, a molar that dropped 4 mm, a gap too narrow for an implant, a surgical guide's average error, and a hole at the margin of a scan.
+No key was wrong and none was dropped. The check and the audit found five that could be guessed or argued and one whose source didn't back its cement, and all were fixed. 4 helpers. Next in this chain is QB-16-02. [Report](bank/reports/QB-16.md#qb-16-01).
+
+### 2026-12-31 · Pharmacology, seventh and last batch (QB-08-07)
+
+Sixteen new pharmacology questions, 2,182 in all, which finishes pharmacology at 148 of the 149 planned: what a Class III recall means, thrush at 10 weeks pregnant, "ants on the wall" after a cold sore drug, a monitoring report that misses methadone, why a cancer drug causes a rash like acne, and when a normal phenytoin level isn't.
+No key was wrong. The audit found four that could be guessed, and all were rewritten. A seventeenth, on what turned a tongue black, was dropped because a second choice could be argued. 4 helpers. Next in the pharm chain is QB-09-01, anesthesia. [Report](bank/reports/QB-08.md#qb-08-07).
+
+### 2026-12-31 · Anatomy, first batch (QB-21-01)
+
+Sixteen new anatomy questions, 2,166 in all: a sinking baby molar, a clicking jaw, a boy of 7 with no adult teeth, molars renumbered by an old extraction, what has formed by the first prenatal visit, a peg lateral, a node behind the chin, ears after a cleft repair, bleeding under the tongue during implant drilling, a lump that drains through the ear, braces after leukemia, a consent form that leaves out the tongue, a tongue-tie ad, a neck "cyst" at 52, a split uvula and grooves that date an illness.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-02, the last 15 in anatomy. [Report](bank/reports/QB-21.md#qb-21-01).
+
+### 2026-12-31 · Endodontics, eighth and last batch (QB-15-08)
+
+Ten new endodontics questions, 2,150 in all, which takes endodontics to its goal of 151: a loosened tooth whose cold response comes back, braces on a root-filled tooth, a bulge growing inside a canal, a fungus ball around old filling material, what loupes add, a talon cusp ground down over months, bare bone from a dam clamp, a post removed too hot, air or allergy, and a 94% that belongs to another surgeon's method.
+No key was wrong. An eleventh, on why a file broke, was dropped because a second answer could be defended. The audit found six to rewrite. 4 helpers. It also fixed a Crown Harbor bug that let a fifth question in a row come from one unit. Next in this chain is QB-16-01, prosthodontics. [Report](bank/reports/QB-15.md#qb-15-08).
+
 ### 2026-12-31 · General pathology, seventh and last batch (QB-10-07)
 
 Thirteen new general pathology questions, 2,140 in all, which finishes general pathology at 129: hepatitis B results before rituximab, iron deficiency in an older man, a sister's chance of carrying cystic fibrosis, Turner syndrome, a vaccine that is unsafe for a baby without working immunity, two cystic fibrosis patients on one morning, syphilis before birth, and a kidney crisis in scleroderma.
@@ -1089,7 +1209,6 @@ outcome has the details. Spot check: `node tools/boards/item-sheet.js pharm --sa
 84 (T-21):** a quote for RX-5's corticosteroid claim (0132 keys around it), and a fact record for acetaminophen raising
 the INR with warfarin at sustained doses (0102 is silent on it).
 
-
 ## First: the move onto the engine (2026-11-22)
 
 Sam said yes to moving boards onto the hub engine before it ships (`vault/decisions.md` on `main`, 2026-11-22; the task is
@@ -1118,7 +1237,6 @@ lose it when next edited.
 
 What follows is the earlier handoff (2026-10-14, after Session 7); where it talks about rebuilding
 `hubs/boards/index.html`, the generated page, read it as rebuilding `hubs/boards/content/` (T-07).
-
 
 Start here. Branch `claude/boards-hub`, draft PR #70. Read, in order: `DECISIONS.md`, `PLAN_V2.md` (approved), then
 only the parts of `BUILD_SPEC.md` and `research/*.md` the current step needs (grep headings; never read big files

@@ -1,0 +1,136 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation cites 'A Cochrane review' with no date. It is from 2007 and pooled five small trials, so a reader may take it for a recent verdict.",
+    "suggestion": "Say 'A 2007 Cochrane review' or 'A small, older Cochrane review'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The why line for A and the explanation rest on the study being observational, but the stem only says that it 'followed people' and never says what the night wearers were compared with.",
+    "suggestion": "Stem: 'A 3-year observational study followed denture wearers aged 85 and older... sleeping in dentures, compared with taking them out, had a hazard ratio...'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option B is a little self-defeating: the fillings are done this week, so 'temporary partial denture now; bridge as soon as the fillings are done' leaves the temporary almost no time in use.",
+    "suggestion": "Reword B: 'Temporary partial denture now; bridge next month, since the fillings will be done'. The error (filled equals controlled) stays the same."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation says 'bridges and crowns', while PDX-19 and its quotes say only 'fixed dental prostheses' (FDPs).",
+    "suggestion": "Check that the study included single crowns; otherwise write 'fixed prostheses such as bridges'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The 1.5 mm figure is a laboratory paper's account of manufacturers' advice, and some lithium disilicate products now allow about 1 mm when bonded. The stem is safe because the laboratory states the need, and 0.6 mm is below either figure, but the explanation does not say so.",
+    "suggestion": "Add to the explanation or why C: 'Some products allow about 1 mm when bonded, but 0.6 mm is below that too', if a source is on file."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The item argues that one guided implant can miss by more than the mean, then the cue ends on 'keep the 2 mm'. A student could take 2 mm as covering the guide's error, although the same logic says a single miss can exceed 2 mm. IMP-5's condition asks for a margin beyond the guide's error. The explanation only hints at this ('not a promise').",
+    "suggestion": "Add a short clause: 'and a single miss can exceed 2 mm too, so check the depth during surgery and leave more room where the bone allows'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation, why D and the memory cue teach that enamel on a biting surface is 'only 1 to 1.5 mm thick' and that 3 mm is 'at least twice' that. The figure matches the one cited paper, but standard dental anatomy and histology teaching puts molar cusp-tip enamel at about 2 to 2.5 mm, and the cusps are exactly what gets reshaped. 'At least twice' is then false at the cusps, and the cue fixes a number that conflicts with what students learn elsewhere for the boards. The key is unaffected: 3 or 4 mm still passes through the enamel.",
+    "suggestion": "Explanation: 'Enamel on a biting surface is about 1 to 1.5 mm thick in the cited study, and no more than about 2.5 mm even at a molar's cusp tips'. Why D: 'That reaches 6 mm of room, but 3 mm still cuts through the enamel into dentin'. Cue: 'Opposing tooth dropped farther than its enamel is thick: think intrusion or a crown'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'The fold is also watched until it is gone' leaves out the usual next step. A firm, fibrous fold often does not disappear after the edge is trimmed, and one that persists is excised and sent for histology.",
+    "suggestion": "Write: 'The fold is also followed; if it does not go away, it is removed and sent to pathology.'"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option D states a threshold (1 mm is enough) and the stem names no standard. The 1.5 mm figure is a rule of thumb (IMP-6), and some would accept less with a narrow or platform-switched implant.",
+    "suggestion": "Add 'By the usual spacing rule' to the stem."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not say whether the seepage is at the preparation visit or at seating. If it is at the preparation visit, a student could argue that the tissue will be healthy and dry by cementation, which would make A or D acceptable.",
+    "suggestion": "Make the forecast explicit: 'fluid keeps seeping over the margin, and the same is expected at the seating visit'."
+   }
+  ]
+ }
+]

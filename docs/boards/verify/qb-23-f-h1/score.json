@@ -1,0 +1,19 @@
+[
+ {
+  "id": "b-peds-0191",
+  "key": "D",
+  "sure": [
+   18,
+   16
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Comparing the teeth above two gaps where nothing has come in mildly suggests one lateral is missing, since agenesis is more common than an extra tooth there, but nothing in the words tells the side, so left over right is close to a guess.",
+   "A congenitally missing lateral incisor is far more common than an extra tooth beside one, and 'compare the teeth above the two gaps' hints that one side has no tooth forming, but nothing in the words tells her left from her right."
+  ]
+ }
+]

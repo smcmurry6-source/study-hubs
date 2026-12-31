@@ -1,0 +1,91 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cited facts support persistent low flow and the caries risk, but none supports the 3-month visit interval or prescription-strength fluoride that the keyed plan names.",
+    "suggestion": "Add a caries-risk recall/fluoride record, or write 'Fluoride and more frequent visits' in A and B."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A is the only option with a hedged reason ('may still be very low'); B, C and D state theirs as certain.",
+    "suggestion": "Hedge one distractor too, e.g. C: 'because feeling better suggests her glands have recovered'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation names itraconazole and posaconazole for a patient in leukemia treatment without saying that these azoles interact with some leukemia drugs (vincristine, for example). 'Tell her cancer team' is there, but not the reason it matters.",
+    "suggestion": "Add: 'Both interact with some leukemia drugs, so the cancer team chooses.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that isn't 'prescribed by' someone, so its form stands out from the other three.",
+    "suggestion": "Optionally vary a distractor, e.g. A: 'Alprazolam, filled at a mail-order pharmacy', keeping its why line true."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "PK-9 claims that unsteady walking, slurred speech and jerky eye movements are signs of too much phenytoin, but none of its quotes shows this, and the item depends on it.",
+    "suggestion": "Add the label's overdose/toxicity sentence (nystagmus, ataxia, dysarthria) as a quote."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The explanation says 'Secukinumab blocks interleukin-17, a signal that clears psoriasis but also helps the mouth keep Candida in check.' As written, interleukin-17 clears psoriasis. That is backward: interleukin-17 drives psoriasis, and blocking it clears the skin.",
+    "suggestion": "Rewrite: 'Secukinumab blocks interleukin-17. That signal drives psoriasis, so blocking it clears the skin, but the same signal helps the mouth keep Candida in check.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Why A says 'It also blocks an allergy signal', which refers to dupilumab in B, a line the student hasn't read yet.",
+    "suggestion": "Drop 'also': 'It blocks an allergy signal, and its label doesn't list thrush.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The stem asks how cetuximab causes both the rash and the sore mouth, but the cited label text names only skin and hair follicle, and the record's conditions admit that the mouth lining isn't named. 'Usually within two weeks' also has no quote.",
+    "suggestion": "Add the label's mucositis/stomatitis entry and its rash-onset sentence as quotes."
+   }
+  ]
+ }
+]

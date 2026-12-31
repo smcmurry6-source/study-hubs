@@ -53,6 +53,8 @@ use 0185–0188. The original IDs remain retired. See [the handoff](../../docs/b
 **Physiology** (2026-12-18) has both levels of notes and 36 checked questions, 11 in three cases.
 The bone formation question is now 0137. ID 0111 is retired. See the [handoff](../../docs/boards/NEXT.md)
 for the shared source recheck and Sam's spot check.
+Sixteen more standalones were published on 2026-12-31 ([QB-21-03](../../docs/boards/bank/reports/QB-21.md#qb-21-03)): 54 of 56.
+Next free ID is `b-physio-0170`.
 
 **Microbiology and immunology** (2026-12-18) has ten sections at both reading levels and 60 checked
 questions, including 18 in five cases. See the [review](../../docs/boards/verify/micro-notes/review.md)
@@ -77,8 +79,8 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,150
-  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) and [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md) and [linked case B](../../docs/boards/bank/reports/QB-23.md), [professionalism](../../docs/boards/bank/reports/QB-13.md), [pharmacology](../../docs/boards/bank/reports/QB-08.md), [endodontics](../../docs/boards/bank/reports/QB-15.md) and [general pathology](../../docs/boards/bank/reports/QB-10.md)). **The topic map is built**
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,395
+  published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) and [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md) and [linked cases B, D, E, F, G and H](../../docs/boards/bank/reports/QB-23.md), [professionalism](../../docs/boards/bank/reports/QB-13.md), [pharmacology](../../docs/boards/bank/reports/QB-08.md), [anesthesia](../../docs/boards/bank/reports/QB-09.md), [complex patients](../../docs/boards/bank/reports/QB-12.md), [infection control](../../docs/boards/bank/reports/QB-14.md), [microbiology and immunity](../../docs/boards/bank/reports/QB-11.md), [endodontics](../../docs/boards/bank/reports/QB-15.md), [prosthodontics](../../docs/boards/bank/reports/QB-16.md) and [general pathology](../../docs/boards/bank/reports/QB-10.md) and [anatomy](../../docs/boards/bank/reports/QB-21.md) and [research](../../docs/boards/bank/reports/QB-22.md)). **48 of 50 standalones and 14 of 25 cases need their image** ([QB-24](../../docs/boards/bank/reports/QB-24.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are
   inventoried** ([QB-06](../../docs/boards/bank/reports/QB-06.md)): `node tools/boards/image-inventory.mjs` lists which image is saved for which question and

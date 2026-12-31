@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0033",
+  "file": "img-opath-0033.webp",
+  "kind": "photo",
+  "label": "Clinical photograph, tongue",
+  "alt": "Close view of a tongue held out of the mouth, its tip toward the image left. Its upper surface is at the top center, and its side runs across the image down to the lower teeth. A patch on the tongue is in view.",
+  "shows": "Squamous cell carcinoma of the side of the tongue (one patient of a series in which every cancer was confirmed under the microscope): a large mixed red and white plaque with a raised, knobby ridge. The cream layer on top of the tongue is ordinary coating.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10227788/",
+  "figure": "Fig. 1, upper left panel",
+  "title": "Evaluation of recurrence, mortality and treatment complications of oral squamous cell carcinoma in public health centers in Shiraz during 2010 to 2020",
+  "author": "Rezazadeh F, Andisheh-Tadbir A, Malek Mansouri Z, et al.",
+  "date": "2023",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to one of four photographs and trimmed at its edges; converted to WebP.",
+  "credit": "Rezazadeh F et al., CC BY 4.0",
+  "sha256": "d39891c2c761f2773216c3374fd65460312461a74ab9f7756cd3568dd0f328b1",
+  "width": 298,
+  "height": 224
+}

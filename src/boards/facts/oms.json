@@ -944,6 +944,11 @@
     {
      "src": "pmc-pericoronitis-2021",
      "loc": "Local intervention",
+     "quote": "Extraction of antagonist tooth may be considered."
+    },
+    {
+     "src": "pmc-pericoronitis-2021",
+     "loc": "Local intervention",
      "quote": "0.12–0.2% chlorhexidine two times daily for 1 min"
     },
     {
@@ -1042,6 +1047,109 @@
    ],
    "topic": "third-molar-socket",
    "recorded": "2026-12-16"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "TMX-16",
+   "claim": "Taking out an impacted third molar is surgery: it involves raising a flap and removing bone. Cutting the tooth into pieces takes away what holds it and limits the trauma. A lower third molar lying on its side deep in the ramus needs a lot of bone removed.",
+   "conditions": "An expert consensus from China (2026). An erupted tooth that forceps can deliver is a closed extraction (EXO-1).",
+   "cites": [
+    {
+     "src": "3m-expert-consensus-2026",
+     "loc": "Application of implant materials",
+     "quote": "The extraction of impacted third molars involves flap elevation and bone removal, resulting in relatively greater surgical trauma"
+    },
+    {
+     "src": "3m-expert-consensus-2026",
+     "loc": "Tooth sectioning",
+     "quote": "Sectioning effectively resolves resistance, reduces trauma, and minimizes complications."
+    },
+    {
+     "src": "3m-expert-consensus-2026",
+     "loc": "Bone removal",
+     "quote": "horizontally impacted third molars largely embedded in the mandibular ramus, significant bone removal is needed to eliminate resistance."
+    }
+   ],
+   "see": [
+    "EXO-1",
+    "TMX-6",
+    "TMX-8"
+   ],
+   "units": [
+    "oms",
+    "rad"
+   ],
+   "topic": "third-molar-surgery",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "TMX-17",
+   "claim": "CBCT is considered for a lower third molar when a panoramic image suggests a raised risk to the inferior alveolar nerve, and used only when its findings will affect the treatment decision or the risk assessment.",
+   "conditions": "ADA and AAOMR, 2026 (Box 2, sections 4.4 and 4.5). The European academy (EADMFR, 2019) agrees: not as a routine step before removal, only for a specific question that other images can't answer.",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.5",
+     "quote": "CBCT should only be used if the radiographic findings obtained will affect treatment decision making or risk assessment"
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.4",
+     "quote": "When panoramic radiography indicates an increased risk of developing an inferior alveolar nerve injury"
+    },
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Box 2, 4.4",
+     "quote": "CBCT imaging should be considered"
+    }
+   ],
+   "see": [
+    "RXS-23",
+    "TMX-9"
+   ],
+   "units": [
+    "oms",
+    "rad"
+   ],
+   "topic": "cbct-changes-plan",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "TMX-18",
+   "claim": "A panoramic image is flat. Roots that reach or overlap the nerve canal on it may touch the canal, or may lie to the cheek or tongue side of it with bone between. Only a 3D image tells the two apart.",
+   "conditions": "The overlap still counts as a risk sign (TMX-9). Don't key it as harmless.",
+   "cites": [
+    {
+     "src": "3m-pano-cbct-2017",
+     "loc": "Discussion",
+     "quote": "it provides a two-dimensional (2D) image of three-dimensional (3D) structures"
+    },
+    {
+     "src": "3m-pano-cbct-2017",
+     "loc": "Figure 1",
+     "quote": "The CBCT 3D reconstruction of (a) shows no contact between the tooth and the mandibular canal"
+    },
+    {
+     "src": "3m-real-contact-2021",
+     "loc": "Figure 1",
+     "quote": "the dental roots were in contact with the IAN in the panoramic radiograph but not in contact in CBCT"
+    }
+   ],
+   "see": [
+    "TMX-9",
+    "TMX-10"
+   ],
+   "units": [
+    "oms",
+    "rad"
+   ],
+   "topic": "pano-overlap-not-contact",
+   "recorded": "2026-12-31"
   },
   {
    "status": "verified",
@@ -2186,6 +2294,45 @@
    ],
    "topic": "nerve-injury-assessment-referral",
    "errata": "2026-12-16: 'mapping the affected area' dropped (not in a source); conditions no longer say a witnessed transection is repaired early (no timing in the source)."
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "NVI-7",
+   "claim": "When a numb lip or tongue hasn't improved about 3 months after an injury, the patient is assessed for surgical repair then, not at 6 months: repair within about 3 to 6 months gives back more feeling than later repair. New burning or pain is not a sign of recovery.",
+   "conditions": "Reviews, not a guideline, and they differ on the exact cutoff (some authors explore at 3 to 6 months). Key being assessed for repair when nothing has improved at 3 months. Don't key surgery itself, or a date after which it fails. Improving feeling is watched instead (NVI-6).",
+   "cites": [
+    {
+     "src": "ian-repair-review-2025",
+     "loc": "Introduction",
+     "quote": "Performing the repair soon after the injury, within three to six months, results in better recovery of sensation than repair done later on"
+    },
+    {
+     "src": "ian-ln-injury-2024",
+     "loc": "Treatment",
+     "quote": "if there is no improvement in nerve function after 3–6 months"
+    },
+    {
+     "src": "ian-repair-review-2025",
+     "loc": "Introduction",
+     "quote": "Persistent tingling or pain, such as dysesthesia or neuropathic pain, may suggest a poorer outcome."
+    },
+    {
+     "src": "tn-injury-review-2025",
+     "loc": "Management",
+     "quote": "The presence of dysesthesia or worsening hypoesthesia further supports the need for surgery"
+    }
+   ],
+   "see": [
+    "NVI-1",
+    "NVI-6"
+   ],
+   "units": [
+    "oms",
+    "prof"
+   ],
+   "topic": "nerve-repair-timing",
+   "recorded": "2026-12-31"
   },
   {
    "id": "ODI-1",
@@ -3543,6 +3690,11 @@
      "src": "aapd-frenulum",
      "loc": "Lingual frenulum",
      "quote": "The tongue’s ability to elevate rather than protrude is the most important quality for nursing, feeding, speech, and development of the dental arches."
+    },
+    {
+     "src": "aapd-frenulum",
+     "loc": "Management of the frenulum",
+     "quote": "further evidence is needed to determine the benefit of surgical correction of ankyloglossia and its relation to speech pathology"
     }
    ],
    "see": [
@@ -3550,7 +3702,8 @@
    ],
    "units": [
     "oms",
-    "peds"
+    "peds",
+    "anat"
    ],
    "topic": "frenectomy",
    "recorded": "2026-12-16"

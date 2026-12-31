@@ -6487,6 +6487,942 @@
    ],
    "topic": "developmental-anomalies-classification",
    "recorded": "2026-12-16"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "ERP-8",
+   "claim": "A primary molar that sinks below the bite (infraocclusion, usually from ankylosis) but has its premolar underneath usually still falls out at the normal time, and the bone around the premolar comes out at a normal height. In a study of children with a sunken molar on both sides, taking one side out mostly cost space. So keep it and watch it; step in when it blocks the premolar or the teeth beside it tip or drift.",
+   "conditions": "The study was small (15 children) and covers molars with a successor only. A primary molar with no premolar under it is managed differently. A severe step or tipping neighbors changes the plan.",
+   "cites": [
+    {
+     "src": "anat-infraocclusion-1985",
+     "loc": "Abstract",
+     "quote": "All infraoccluded deciduous molars exfoliated within the normal time. There was a normal alveolar bone height on both sides after eruption of the successors. Extraction resulted in a gradually increasing space loss in fourteen of the fifteen children."
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Ankylosis: treatment",
+     "quote": "Management of an ankylosed primary molar with a successor consists of maintaining it until an interference with eruption or tipping/drifting of adjacent"
+    }
+   ],
+   "see": [
+    "ERP-7"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds"
+   ],
+   "topic": "infraoccluded-primary-molar",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "ERP-9",
+   "claim": "In a 2025 table of tooth emergence in Hungarian children, the lower first molar came in at 4.87 years (5th percentile), 6.27 years (median), 6.84 years (75th) and 7.66 years (95th) in boys. The matching ages in girls are lower. A boy of 7 years 2 months with no lower first molar is later than three quarters of boys, but still short of the 95th percentile.",
+   "conditions": "One population. Timing differs between populations, so a question must print the table or name the standard. The first permanent tooth a child gets can be a molar or a lower front tooth.",
+   "cites": [
+    {
+     "src": "anat-perm-emergence-2025",
+     "loc": "Table 2",
+     "quote": "M1 4.87 5.69 6.27 6.84 7.66 4.63 5.45 6.02 6.59 7.41"
+    },
+    {
+     "src": "anat-perm-emergence-2025",
+     "loc": "Results",
+     "quote": "Even among children with late-erupting teeth, these teeth had emerged into the oral cavity by 7.5 years."
+    }
+   ],
+   "see": [
+    "ERP-4"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds"
+   ],
+   "topic": "emergence-percentile-table-boys",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "ERP-10",
+   "claim": "On the AAPD growth chart, hard tissue starts forming at birth in the permanent first molars, at 3 to 4 months in the central incisors and lower lateral incisors, at 4 to 5 months in the canines, at 10 to 12 months in the upper lateral incisors, at 18 to 24 months in the first premolars, at 24 to 30 months in the second premolars and at 30 to 36 months in the second molars. A thin band of enamel that marks the central incisors, canines and first molars but spares the upper lateral incisors therefore dates to about 5 to 10 months of age. First molars erupt at 5.5 to 7 years and second molars at 12 to 14 years, so at age 8 the first molar is the only permanent molar in the mouth. The baby incisors start to harden in the fourth month of pregnancy, and the whole tooth, root included, is complete at 18 to 24 months.",
+   "conditions": "The ages are averages from a 1933 chart, adapted in 2003. Canine enamel starts later in some newer studies. Many normal children fall outside the chart, so do not separate ages that are only a month or two apart.",
+   "cites": [
+    {
+     "src": "aapd-dental-growth",
+     "loc": "Permanent dentition",
+     "quote": "Lateral incisors Maxilla: 10-12 mo"
+    },
+    {
+     "src": "aapd-dental-growth",
+     "loc": "Permanent dentition",
+     "quote": "Canines 4-5 mo 6-7 y"
+    },
+    {
+     "src": "aapd-dental-growth",
+     "loc": "Permanent dentition",
+     "quote": "First molars Birth 30-36 mo 9-10 y 5.5-7 y (1) 5.5-7 y (1a) Second molars 30-36 mo 7-8 y 14-16 y 12-14 y (12)"
+    },
+    {
+     "src": "aapd-dental-growth",
+     "loc": "Footnote",
+     "quote": "Many otherwise normal infants do not conform strictly to the stated schedule."
+    },
+    {
+     "src": "aapd-dental-growth",
+     "loc": "Primary dentition",
+     "quote": "Central incisors 4th fetal mo 18-24 mo"
+    }
+   ],
+   "see": [
+    "EDP-1"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds",
+    "oper"
+   ],
+   "topic": "permanent-tooth-calcification-chart",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "ERP-11",
+   "claim": "A peg-shaped upper lateral incisor goes with an upper canine that is off course toward the palate: in a 2026 meta-analysis the odds were about 6.6 times as high. An upper canine should be checked for when its bulge can't be felt, when the two sides erupt unevenly or when a lateral incisor is peg-shaped. The link is with the palatal side: canines displaced toward the cheek or lip seem to have other causes.",
+   "conditions": "The meta-analysis shows an association, not a cause. Peg laterals also go with other small or missing teeth.",
+   "cites": [
+    {
+     "src": "anat-peg-canine-2026",
+     "loc": "Abstract",
+     "quote": "Peg-shaped lateral incisors showed the strongest association (OR 6.59; 95% CI 3.85–11.29)"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Ectopic eruption: canines",
+     "quote": "Maxillary canine impaction should be suspected when the canine bulge is not palpable, asymmetric canine eruption is evident, or peg shaped lateral incisors are present."
+    },
+    {
+     "src": "anat-tooth-eruption-2014",
+     "loc": "Ectopic eruption",
+     "quote": "an association exists between palatally ectopic canines and small malformed and missing teeth in the dentition"
+    },
+    {
+     "src": "anat-tooth-eruption-2014",
+     "loc": "Ectopic eruption",
+     "quote": "different aetiologies for the occurrence of buccal versus palatine canine ectopia"
+    }
+   ],
+   "see": [
+    "ERP-7",
+    "OSC-8"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds"
+   ],
+   "topic": "peg-lateral-palatal-canine",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "ERP-12",
+   "claim": "Children treated for cancer before about age 6 can grow up with missing or small teeth and with short, blunted roots. AAPD: braces can start after all therapy is finished and the child has been free of disease for at least 2 years. Moving teeth can shorten roots (root resorption), so the plan uses appliances that keep that risk low, lighter forces, an earlier finish than usual and the simplest method that meets the need, and it leaves the lower jaw untreated.",
+   "conditions": "AAPD says these strategies may be considered and that specific guidelines are lacking. Bone drugs such as bisphosphonates raise separate questions.",
+   "cites": [
+    {
+     "src": "aapd-immunosupp-2022",
+     "loc": "Orthodontic treatment",
+     "quote": "after at least a 2-year disease-free survival when the risk of relapse is decreased and the patient is no longer using immunosuppressive drugs."
+    },
+    {
+     "src": "aapd-immunosupp-2022",
+     "loc": "Orthodontic treatment",
+     "quote": "(1) use appliances that minimize the risk of root resorption, (2) use lighter forces, (3) terminate treatment earlier than normal, (4) choose the simplest method for the treatment needs, and (5) do not treat the lower jaw."
+    },
+    {
+     "src": "aapd-immunosupp-2022",
+     "loc": "Long-term concerns",
+     "quote": "usually develop among children who were less than 6 years of age at the time of their cancer therapy."
+    }
+   ],
+   "see": [
+    "TX-1"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds",
+    "medcx"
+   ],
+   "topic": "orthodontics-after-childhood-cancer",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "JNT-7",
+   "claim": "A clicking jaw joint without pain usually needs no treatment: the joint adapts to a disc that sits forward and clicks back into place. The finding is common in people with no jaw symptoms (about a third in one series). Treat when the patient has pain, locking or trouble using the jaw.",
+   "conditions": "The third refers to a displaced disc on imaging in people without symptoms. A painful click is a different problem.",
+   "cites": [
+    {
+     "src": "anat-tmj-ddwr-2019",
+     "loc": "Abstract",
+     "quote": "DDWR is usually asymptomatic and requires no treatment, since the TMJ structures adapt very well and painlessly to different disc positions."
+    },
+    {
+     "src": "anat-tmj-ddwr-2019",
+     "loc": "Introduction",
+     "quote": "DDWR can occur in 33% of asymptomatic individuals."
+    }
+   ],
+   "see": [
+    "JNT-6"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "oms",
+    "pubh"
+   ],
+   "topic": "tmj-click-without-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "MRP-13",
+   "claim": "Unclear molar numbering is a known cause of pulling the wrong tooth, more so when a tooth is missing and the ones behind it have moved forward. Poor communication and an inadequate referral were two of the three most common reasons dentists gave in one survey. A referral is clearest when it gives the number and also says where the tooth stands, which teeth are missing, and marks the tooth on the image.",
+   "conditions": "The advice to describe the tooth and mark the image follows from the causes; no trial tests it. The survey covers dentists in one country (37% answered).",
+   "cites": [
+    {
+     "src": "anat-wrong-tooth-2017",
+     "loc": "Abstract",
+     "quote": "ambiguity regarding notation of molar teeth"
+    },
+    {
+     "src": "anat-wrong-tooth-2019",
+     "loc": "Abstract",
+     "quote": "The three most common reasons for extracting a wrong tooth were miscommunication (31.6%), inadequate referral (28.9%), and exhaustion of an overworked dentist (28.9%)."
+    },
+    {
+     "src": "anat-wrong-tooth-2021",
+     "loc": "Introduction",
+     "quote": "Ambiguous tooth notation also increases the risk of WSTE, particularly when patients are missing teeth"
+    }
+   ],
+   "see": [
+    "ERP-10"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "prof"
+   ],
+   "topic": "wrong-tooth-numbering",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "EMB-14",
+   "claim": "Smoking is linked to cleft lip and palate whether it happens before pregnancy or during it (relative risk about 1.3 in a study of 12 million births). The lip and most of the palate form in the first weeks, often before the first prenatal visit. ACOG: stop before pregnancy if possible; stopping during pregnancy is still better than not stopping.",
+   "conditions": "The raised risk is small for any one baby. Sources give slightly different weeks for lip and palate, so do not ask for an exact week.",
+   "cites": [
+    {
+     "src": "acog-tobacco-pregnancy",
+     "loc": "When should I stop smoking?",
+     "quote": "Ideally, you should stop smoking before pregnancy. But stopping smoking during pregnancy is better than not stopping at all."
+    },
+    {
+     "src": "acog-tobacco-pregnancy",
+     "loc": "How else can my baby be affected",
+     "quote": "Birth defects such as cleft lip (a split in the upper lip)"
+    },
+    {
+     "src": "anat-smoking-anomalies-2022",
+     "loc": "Results",
+     "quote": "cleft lip with or without cleft palate of infants born to women who smoked cigarettes before pregnancy, and in the first, second, and third trimesters were 1.28 (1.18–1.38), 1.26 (1.16–1.37)"
+    }
+   ],
+   "see": [
+    "EMB-9",
+    "EMB-10"
+   ],
+   "units": [
+    "anat",
+    "prof",
+    "peds"
+   ],
+   "topic": "smoking-before-pregnancy-cleft",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "EMB-15",
+   "claim": "The tensor veli palatini opens the ear (Eustachian) tube. In a cleft palate it attaches in the wrong place, the tube stays shut and fluid collects behind the eardrum: this happens in up to 97% of children with a cleft palate, and it can come back after the palate is repaired. The fluid dulls hearing and can slow speech, so these children need regular hearing tests.",
+   "conditions": "The levator veli palatini lifts the palate and helps the tube a little, but the tensor is its main opener.",
+   "cites": [
+    {
+     "src": "anat-cleft-ome-2026",
+     "loc": "Introduction",
+     "quote": "OME occurs in the presence of a cleft palate due to an abnormal insertion of the tensor veli palatini muscle causing failure of the eustachian tube to open leading to poor ventilation of the middle ear."
+    },
+    {
+     "src": "anat-tvp-ear-2016",
+     "loc": "Abstract",
+     "quote": "Several studies confirm the important role of the tensor veli palatini muscle in the Eustachian tube opening mechanism."
+    },
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Ears, Eustachian tube dysfunction, hearing",
+     "quote": "patients with a cleft palate are at an increased risk for middle ear disease."
+    }
+   ],
+   "see": [
+    "EMB-9"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "peds",
+    "medcx"
+   ],
+   "topic": "cleft-tensor-veli-palatini-ear",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "medium",
+   "id": "EMB-16",
+   "claim": "A first branchial anomaly is a leftover tract that runs from the ear canal toward the angle of the jaw, close to the parotid gland and the facial nerve. It is often taken for an abscess: in a series of 30 children, 22 had already been cut and drained, some of them three times. It keeps coming back until the whole tract is removed, by a surgeon who can protect the facial nerve. Recurrent parotitis in children can look alike, but it is swelling without pus.",
+   "conditions": "Rare: 1% to 8% of branchial anomalies. Not every child has a visible opening in the ear canal.",
+   "cites": [
+    {
+     "src": "anat-first-branchial-2017",
+     "loc": "Results",
+     "quote": "22 cases had been treated by abscess incision and drainage, 7 cases had received 2 abscess incision and drainage procedures, and 4 cases had received abscess incision and drainage three times."
+    },
+    {
+     "src": "anat-first-branchial-2017",
+     "loc": "Discussion",
+     "quote": "FBCA can occur in any part of the external auditory canal (EAC) to the mandibular angle, including the parotid gland area."
+    },
+    {
+     "src": "anat-first-branchial-2014",
+     "loc": "Abstract",
+     "quote": "Majority of patients give a history of previous incision and drainage."
+    },
+    {
+     "src": "anat-jrp-2023",
+     "loc": "Introduction",
+     "quote": "recurrent parotid inflammation of a non-obstructive and non-suppurative nature in a child aged 1–16 years."
+    }
+   ],
+   "see": [
+    "EMB-13"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "peds"
+   ],
+   "topic": "first-branchial-anomaly-misdiagnosed",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "EMB-17",
+   "claim": "A split (bifid) uvula, a bluish strip down the middle of the soft palate and a notch at the back of the hard palate point to a cleft hidden under the lining (submucous cleft palate). The soft palate may be too short or weak to close off the nose, and the adenoid may be helping to fill the gap. Taking the adenoid out can leave air escaping through the nose in speech (hypernasal speech), so the surgeon needs to know first.",
+   "conditions": "ACPA calls adenoid removal relatively contraindicated in patients at risk, and says a partial removal may be used. A bifid uvula alone is not proof of a submucous cleft.",
+   "cites": [
+    {
+     "src": "anat-bifid-uvula-1985",
+     "loc": "Abstract",
+     "quote": "in all but two cases, children with bifid uvula had some or all of the landmarks of submucous cleft palate."
+    },
+    {
+     "src": "anat-bifid-uvula-1985",
+     "loc": "Abstract",
+     "quote": "This finding prompts caution in the recommendation of adenoidectomy in the presence of bifid uvula."
+    },
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Airway and breathing",
+     "quote": "Adenoidectomy may be relatively contraindicated in patients at risk of velopharyngeal dysfunction, including children with a history of a cleft palate."
+    },
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Airway and breathing",
+     "quote": "partial adenoidectomy may be beneficial to retain a portion of the adenoid to assist in velopharyngeal closure."
+    }
+   ],
+   "see": [
+    "EMB-9"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "peds"
+   ],
+   "topic": "submucous-cleft-adenoid-removal",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "VAS-8",
+   "claim": "Drilling for an implant in the front of the lower jaw can go through the tongue-side plate and tear the sublingual artery or a branch. Blood spreads in the floor of the mouth and pushes the tongue up and back, which can close the airway within minutes. First aid is firm pressure with fingers inside and outside the mouth while the patient is moved to a hospital, where the airway can be secured.",
+   "conditions": "Drawn from case reports and reviews. Swelling can also start hours later.",
+   "cites": [
+    {
+     "src": "anat-implant-fom-2019",
+     "loc": "Abstract",
+     "quote": "There is a potential for sublingual hematoma that could compromise the airway by pressing the tongue against the soft palate into the pharynx."
+    },
+    {
+     "src": "anat-implant-fom-2019",
+     "loc": "Case 1",
+     "quote": "In less than 20 mins an expanding hematoma forced the tongue against the palate that hindered but did not block normal breathing"
+    },
+    {
+     "src": "anat-implant-fom-2015",
+     "loc": "Discussion",
+     "quote": "As first therapeutic option one may perform bidigital compression"
+    }
+   ],
+   "see": [
+    "VAS-1"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "perio",
+    "pros"
+   ],
+   "topic": "implant-floor-of-mouth-bleed",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "LYM-7",
+   "claim": "A new cyst-like lump at the side of an adult's neck is treated as possible cancer until shown otherwise. Throat cancers, mostly from tonsil tissue (the tonsils and the base of the tongue), can spread to a node that turns into a pocket of fluid with a thin solid rim, so an image can look like a simple cyst and a needle sample can miss the cancer. AAO-HNS: keep looking until there is a diagnosis; don't assume it is benign because the needle or the image says cyst. Cancer that starts in a true branchial cyst is rare, and experts still argue over whether it happens.",
+   "conditions": "In children, most such lumps are benign. The next steps after an unclear needle sample are the specialist's: a throat exam, a repeat sample guided by ultrasound, or removal of the lump.",
+   "cites": [
+    {
+     "src": "anat-cystic-node-2006",
+     "loc": "Abstract",
+     "quote": "most of the volume made up of a liquid center surrounded by a thin solid rim."
+    },
+    {
+     "src": "anat-cystic-node-2006",
+     "loc": "Abstract",
+     "quote": "Adult patients who are initially seen with a lateral cystic neck mass must be presumed to have a cancer until proven otherwise."
+    },
+    {
+     "src": "anat-cystic-node-2006",
+     "loc": "Abstract",
+     "quote": "negative FNA findings may be misleading"
+    },
+    {
+     "src": "aaohns-neck-mass-2017",
+     "loc": "Statement 8",
+     "quote": "continue evaluation of patients with a cystic neck mass, as determined by FNA or imaging studies, until a diagnosis is obtained and should not assume that the mass is benign."
+    },
+    {
+     "src": "anat-neck-cysts-2021",
+     "loc": "Malignancy",
+     "quote": "the distinction between primary carcinoma developed on an underlying congenital branchial cyst and cystic metastasis from oropharyngeal cancer remains controversial"
+    }
+   ],
+   "see": [
+    "OCA-20"
+   ],
+   "units": [
+    "anat",
+    "opath",
+    "oms"
+   ],
+   "topic": "cystic-neck-mass-adult",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "CNV-16",
+   "claim": "The lingual nerve lies close to the inner side of the lower third molar. Before that tooth comes out, consent covers nerve injury and is written in the chart: numbness of the lower lip and chin (inferior alveolar nerve), and numbness of the tongue with changed taste (lingual nerve). Either can be lasting.",
+   "conditions": "Most cases recover. The tongue still moves normally, because its muscles are run by the hypoglossal nerve.",
+   "cites": [
+    {
+     "src": "anat-lingual-injury-2025",
+     "loc": "Legal aspects",
+     "quote": "clinicians should clearly document that informed consent was obtained, explicitly discussing the potential risk of nerve damage."
+    },
+    {
+     "src": "anat-lingual-injury-2025",
+     "loc": "Introduction",
+     "quote": "profoundly affecting patients' quality of life due to impaired sensation, speech, taste alterations"
+    }
+   ],
+   "see": [
+    "CNV-11",
+    "CNV-12"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "prof"
+   ],
+   "topic": "lingual-nerve-consent",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "LYM-8",
+   "claim": "Lymph from the cheek lining and from the gums and tooth-bearing ridge of both jaws goes first to the submandibular nodes, under the side of the jaw, and then to the upper deep neck nodes. The incisors are the exception: they also drain to the submental nodes, in the midline behind the chin.",
+   "conditions": "Lymph routes overlap, so a node suggests where to look and does not prove the source.",
+   "cites": [
+    {
+     "src": "anat-node-drainage-2011",
+     "loc": "Table 1",
+     "quote": "buccal mucosa, outer part of alveolar ridge LN submandibulares 3 LN ventrales jugulares superiores inner part of alveolar ridge LN submandibulares"
+    },
+    {
+     "src": "anat-neck-triangles-2019",
+     "loc": "Submental triangle",
+     "quote": "It contains submental lymph nodes that receive lymphatic drainage from the mental region, apex of the tongue, lower lip, and incisor teeth."
+    }
+   ],
+   "see": [
+    "LYM-1",
+    "LYM-2"
+   ],
+   "units": [
+    "anat",
+    "oms",
+    "opath"
+   ],
+   "topic": "tooth-node-drainage",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "TDV-12",
+   "claim": "When a single adult premolar is pitted and discolored and the other teeth are sound (Turner's tooth), the most likely cause is an old infection of the baby molar that stood above or below it. The adult premolar's crown forms between that baby molar's roots. Causes that affect the whole body mark every tooth that was forming at the time.",
+   "conditions": "The strongest cohort study looked only at upper front teeth: a decayed baby incisor made a defect in its adult successor about twice as likely (adjusted odds ratio 2.2). The premolar statement is from a case report's review of the literature.",
+   "cites": [
+    {
+     "src": "anat-turner-2010",
+     "loc": "Discussion",
+     "quote": "the most likely cause is an infection that was present when the primary tooth was still in the mouth"
+    },
+    {
+     "src": "anat-turner-2010",
+     "loc": "Introduction",
+     "quote": "Turner's hypoplasia usually affects only one tooth in the mouth"
+    },
+    {
+     "src": "anat-primary-caries-enamel-2005",
+     "loc": "Abstract",
+     "quote": "Where a primary tooth had been carious, the permanent successor was more likely"
+    }
+   ],
+   "see": [
+    "ERP-10",
+    "EDP-1"
+   ],
+   "units": [
+    "anat",
+    "peds",
+    "oper"
+   ],
+   "topic": "turner-tooth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "EMB-18",
+   "claim": "The timing of a bone graft for a cleft through the upper gum ridge follows tooth development, not birthdays, and the orthodontist helps set it. It is usually done before the adult teeth next to the cleft come in, most often before the canine erupts. A graft placed after that can leave the teeth beside the cleft with too little bone.",
+   "conditions": "A patient who comes late can still be grafted. ACPA 2024 parameters (version 2.0, 2026). RXD-34 has the root lengths.",
+   "cites": [
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Alveolar Bone Grafting",
+     "quote": "Timing of bone grafting of the alveolar cleft should be determined by the stage of dental development"
+    },
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Alveolar Bone Grafting",
+     "quote": "can be associated with insufficient bone support, leading to decreased survival of teeth adjacent to the cleft"
+    }
+   ],
+   "see": [
+    "RXD-34",
+    "EMB-9"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "oms",
+    "peds"
+   ],
+   "topic": "cleft-graft-timing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "EMB-19",
+   "claim": "Children with 22q11.2 deletion often have a small thymus, so about two thirds to four fifths of them have fewer T cells than normal. Everyone with the diagnosis should have an immune workup, starting with T, B and natural killer cell counts, and it is repeated when infections keep coming back or are unusual.",
+   "conditions": "Infections from low T cells such as thrush are not typical of the usual mild loss; they raise concern for a more serious one. Antibody problems also occur and often show up later. Do not claim that thrush is common in this syndrome.",
+   "cites": [
+    {
+     "src": "anat-22q-immune-2023",
+     "loc": "Introduction",
+     "quote": "a small thymus can result in a quantitative T cell deficiency"
+    },
+    {
+     "src": "anat-22q-immune-2023",
+     "loc": "Immune evaluation",
+     "quote": "any person diagnosed with 22q11.2del, CHARGE syndrome, or other condition associated with DTD should undergo an immune evaluation"
+    },
+    {
+     "src": "anat-22q-immune-2023",
+     "loc": "Immune evaluation",
+     "quote": "between 67 and 80% of patients with 22q11.2del"
+    }
+   ],
+   "see": [
+    "EMB-6",
+    "EMB-10"
+   ],
+   "units": [
+    "anat",
+    "gpath",
+    "medcx",
+    "peds"
+   ],
+   "topic": "22q11-t-cells",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-14",
+   "claim": "The upper first premolar usually has a hollow running down its root, most often on the mesial side, starting near the neck of the tooth. Fewer upper second premolars have one. A flat band or a straight instrument can miss the bottom of the hollow.",
+   "conditions": "Studies differ: in 200 upper premolars called first premolars all had a mesial hollow; a larger CT study found a hollow somewhere in about 80% of first and a third of second premolars, mesial most often (about 60% of the hollows, distal about 35%). The band and instrument sentence is inference from the shape.",
+   "cites": [
+    {
+     "src": "anat-premolar-concavity-2024",
+     "loc": "Results",
+     "quote": "All the teeth in the study presented mesial root concavity (100%, n = 200)."
+    },
+    {
+     "src": "anat-premolar-concavity-2024",
+     "loc": "Results",
+     "quote": "The starting point of concavity was mostly on the cervical third of the root (58.5%)."
+    },
+    {
+     "src": "anat-premolar-concavity-2026",
+     "loc": "Abstract",
+     "quote": "Mesial concavities were the most prevalent"
+    }
+   ],
+   "see": [
+    "MRP-13"
+   ],
+   "units": [
+    "anat",
+    "oper",
+    "perio"
+   ],
+   "topic": "premolar-root-concavity",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-15",
+   "claim": "Baby molars are wider than the premolars that replace them, and the second baby molar has the most to give. The spare room (leeway space) is larger in the lower jaw, about 2 to 2.5 mm a side, than in the upper, about 1 to 1.5 mm. If nothing holds the first molars, they drift forward into it. A lingual arch placed before the second baby molar is lost can save it for mildly crowded front teeth.",
+   "conditions": "Averages; some children have little or none. The review defines the space from the second baby molar alone; most define it from the canine and both molars.",
+   "cites": [
+    {
+     "src": "anat-leeway-2021",
+     "loc": "Introduction",
+     "quote": "Primary molars have greater mesiodistal crown widths than the permanent premolars that replace them, especially the primary second molar"
+    },
+    {
+     "src": "anat-leeway-arch-2025",
+     "loc": "Introduction",
+     "quote": "averaging 2.5 mm per hemiarch in the lower arch and 1.5 mm in the upper arch"
+    },
+    {
+     "src": "anat-leeway-arch-2025",
+     "loc": "Abstract",
+     "quote": "proves to be advantageous for correcting mild anterior crowding"
+    }
+   ],
+   "see": [
+    "ERP-4",
+    "ERP-5"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds"
+   ],
+   "topic": "leeway-space",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-16",
+   "claim": "In a sideways slide, several back teeth touching together on the working side (group function) is common in healthy natural teeth and gets more common with age. By itself it is not a reason to grind teeth. A new crown is made to fit the pattern the patient already has.",
+   "conditions": "One group of Chinese adults: group function rose from 61% (ages 18 to 29) to 86% (45 and older) and went with more tooth wear. Leaving it alone and fitting a new crown to it is usual practice for a common pattern with no symptoms; no quote here tests it.",
+   "cites": [
+    {
+     "src": "anat-group-function-2025",
+     "loc": "Results",
+     "quote": "while GFO prevalence increased from 60.9% (18–29 years) to 85.5% (≥ 45 years)"
+    },
+    {
+     "src": "anat-group-function-2025",
+     "loc": "Introduction",
+     "quote": "whereas GFO distributes forces across"
+    }
+   ],
+   "see": [
+    "OCC-12",
+    "OCC-10",
+    "OCC-11"
+   ],
+   "units": [
+    "anat",
+    "pros",
+    "ortho",
+    "oper"
+   ],
+   "topic": "group-function-normal",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-17",
+   "claim": "In a posterior crossbite the usual fit is reversed: the outer (buccal) cusps of the upper teeth sit in the central fossae of the lower teeth. Those buccal cusps then hold the bite, the job the lingual cusps do in a normal arrangement.",
+   "conditions": "That the seated cusp is the one that holds the bite is inference from the definition of a supporting cusp. A scissor bite is different.",
+   "cites": [
+    {
+     "src": "anat-crossbite-2012",
+     "loc": "Introduction",
+     "quote": "the buccal cusps of the maxillary teeth are in contact with the central fossae of the mandibular teeth"
+    }
+   ],
+   "see": [
+    "OCC-12"
+   ],
+   "units": [
+    "anat",
+    "pros",
+    "ortho",
+    "oper"
+   ],
+   "topic": "crossbite-supporting-cusps",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "ERP-13",
+   "claim": "When a lower molar is lost, the upper molar with nothing to bite on usually moves down. In one study 78% did, by about 0.9 mm on average, during the months of implant treatment. The space for a crown shrinks: an implant crown needs about 8 mm from the bone crest to the opposing tooth.",
+   "conditions": "65 patients, all with an implant planned; none moved 2 mm or more. Measured over months, so do not multiply the rate over years.",
+   "cites": [
+    {
+     "src": "anat-supraeruption-2020",
+     "loc": "Results",
+     "quote": "Supraeruption occurred in 51 (78%) of the patients."
+    },
+    {
+     "src": "anat-supraeruption-2020",
+     "loc": "Introduction",
+     "quote": "Excessive supraeruption of opposing teeth reduces the height available for a crown restoration."
+    },
+    {
+     "src": "anat-supraeruption-2020",
+     "loc": "Introduction",
+     "quote": "Implant restorations require an interocclusal space of at least 8 mm from the alveolar bone crest"
+    }
+   ],
+   "see": [
+    "PDX-15"
+   ],
+   "units": [
+    "anat",
+    "pros",
+    "ortho",
+    "oms"
+   ],
+   "topic": "unopposed-molar",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "ERP-14",
+   "claim": "A sore under a baby's tongue from a natal tooth (Riga-Fede disease) is treated by keeping the tooth when it is not very loose: smooth or cover its sharp edge, then recheck. Take the tooth out if it is very loose (more than 1 mm), because it could be swallowed or breathed in, or if the sore does not heal.",
+   "conditions": "If extraction is needed, it is often put off until the baby is 10 days old unless vitamin K was given. Numbing gels with benzocaine are not for children under 2 (FDA warning, as AAPD reports it). Case reports and reviews, not trials.",
+   "cites": [
+    {
+     "src": "anat-riga-fede-2015",
+     "loc": "Discussion",
+     "quote": "The first option for RFD treatment should always be conservative"
+    },
+    {
+     "src": "anat-natal-teeth-2025",
+     "loc": "Discussion",
+     "quote": "sharp edges of natal and neonatal teeth that are not excessively mobile should be trimmed"
+    },
+    {
+     "src": "anat-natal-teeth-2025",
+     "loc": "Discussion",
+     "quote": "Mobility of more than 1 mm is an indication for extraction of natal/neonatal teeth"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Recommendations",
+     "quote": "Use of benzocaine is contraindicated in patients with a history of methemoglobinemia and in children younger than 2 years of age."
+    }
+   ],
+   "see": [
+    "ERP-7"
+   ],
+   "units": [
+    "anat",
+    "peds",
+    "oms"
+   ],
+   "topic": "natal-tooth-ulcer",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "PDL-12",
+   "claim": "A tight contact does not rule out food packing. If floss snaps through and food still packs, look at the biting surface: uneven marginal ridges, a tooth standing above its neighbors, wear, or a pointed opposing cusp that drives food between the teeth.",
+   "conditions": "A narrative review.",
+   "cites": [
+    {
+     "src": "anat-food-impaction-2023",
+     "loc": "Causes",
+     "quote": "Tight, well-positioned contacts do not always assure that teeth or restorations will be free of food impaction."
+    },
+    {
+     "src": "anat-food-impaction-2023",
+     "loc": "Causes",
+     "quote": "uneven marginal ridges, extrusion beyond the occlusal plane"
+    }
+   ],
+   "see": [
+    "MRP-14"
+   ],
+   "units": [
+    "anat",
+    "perio",
+    "oper"
+   ],
+   "topic": "food-impaction-tight-contact",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "VAS-9",
+   "claim": "Quick swelling of the cheek after a posterior superior alveolar block is usually a hematoma: the needle has gone too far back and nicked a vessel there, such as the pterygoid plexus of veins. Press at once. The bruise turns greenish and fades over about 2 to 3 weeks. Without signs of infection it needs no antibiotic.",
+   "conditions": "From a case report with a short review. Hives, wheeze, or swelling on both sides or of the tongue points to allergy instead and needs emergency care.",
+   "cites": [
+    {
+     "src": "anat-psa-hematoma-2022",
+     "loc": "Discussion",
+     "quote": "when the needle is positioned more posteriorly and reaches the pterygoid plexus"
+    },
+    {
+     "src": "anat-psa-hematoma-2022",
+     "loc": "Discussion",
+     "quote": "without antibiotics, if there are no signs of infection"
+    },
+    {
+     "src": "anat-psa-hematoma-2022",
+     "loc": "Case report",
+     "quote": "After 3 weeks, the edema resolved completely"
+    }
+   ],
+   "see": [
+    "LA-38",
+    "LA-39"
+   ],
+   "units": [
+    "anat",
+    "anes",
+    "oms"
+   ],
+   "topic": "psa-hematoma",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "FAC-10",
+   "claim": "Sudden weakness of one whole side of the face with blisters in the ear or mouth and ear pain is Ramsay Hunt syndrome: the chickenpox virus waking up in the facial nerve's ganglion. Usual treatment is an antiviral together with a steroid, started as early as possible. Bell palsy has no blisters.",
+   "conditions": "The evidence is thin: Merck says these are the only possibly useful treatments, and no good trial proves them. Patients treated within 3 days recovered fully more often in one series of 80. Do not key the antiviral as proven.",
+   "cites": [
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Treatment",
+     "quote": "they are the only possibly useful treatments"
+    },
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Overview",
+     "quote": "Treatment is with glucocorticoids, antivirals, and supportive medications for symptomatic relief."
+    },
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Treatment",
+     "quote": "Either oral acyclovir 5 times a day or valacyclovir 2 times a day for 10 days may shorten the clinical course"
+    },
+    {
+     "src": "anat-ramsay-hunt-2018",
+     "loc": "Introduction",
+     "quote": "reactivation of the varicella-zoster virus in the geniculate ganglion"
+    }
+   ],
+   "see": [
+    "FAC-7",
+    "FAC-6"
+   ],
+   "units": [
+    "anat",
+    "opath",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "ramsay-hunt",
+   "recorded": "2026-12-31"
   }
  ]
 }

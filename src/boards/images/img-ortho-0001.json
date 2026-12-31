@@ -1,0 +1,22 @@
+{
+  "id": "img-ortho-0001",
+  "file": "img-ortho-0001.webp",
+  "kind": "photo",
+  "label": "Frontal photograph of the bite at full closure",
+  "alt": "Front view of a child's closed bite. Two large upper front teeth have a gap between them and spaces beside them. On the image left, the upper teeth behind the front teeth overlap the outside of the lower teeth. On the image right, the lower teeth show in front of the upper ones. The gap between the two lower front teeth sits to the right of the gap between the upper two.",
+  "shows": "Unilateral posterior crossbite of the patient's left side in the mixed dentition, with the lower midline off to the same side, at full closure. The article doesn't name the side or say whether this child shifts on closing: both the first contact and the shift are stated in the case. The upper lateral incisors aren't in.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9688623/",
+  "figure": "Figure 4: unilateral posterior crossbite patient in the mixed dentition",
+  "title": "Condylar Asymmetry in Children with Unilateral Posterior Crossbite Malocclusion: A Comparative Cross-Sectional Study",
+  "author": "Tortarolo A, Rotolo R, Nucci L, et al.",
+  "date": "2022",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Thin white border cropped; enlarged; converted to WebP.",
+  "credit": "Tortarolo A et al., CC BY 4.0",
+  "sha256": "74fd8737ae42019845a6aa2d9cecc7ba09991bd15fe95bfa4bda2d2250671f84",
+  "width": 1000,
+  "height": 408
+}

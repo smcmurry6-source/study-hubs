@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for C says the thyroid is making too much \"on its own\". In Graves disease, which the box names, antibodies that stimulate the TSH receptor drive the gland; it is independent of TSH, not acting by itself. The key is unaffected.",
+        "suggestion": "Reword C: \"Correct. In Graves disease, antibodies drive the thyroid to make too much hormone, so the pituitary cuts back TSH.\""
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for B lists hypothyroid signs (cold, tired, gaining weight, slow pulse). They are correct, but none of the cited records (GBC-11, END-4, END-3) states them; GBC-11 supports only the high TSH pattern.",
+        "suggestion": "Cite a fact record that lists hypothyroid signs, or shorten B to \"This is the pattern of an underactive thyroid, which doesn't fit her weight loss, heat and fast pulse.\""
+      }
+    ]
+  }
+]

@@ -1,0 +1,113 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue drops the condition the cited fact depends on (no hives, swelling, wheeze or low blood pressure). A racing heart alone right after an injection doesn't rule out an allergy.",
+    "suggestion": "Cue: 'Racing heart and shaking right after an epinephrine cartridge, with no hives, swelling or wheeze: a drug effect, not an allergy.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D lists pallor, a cold sweat and faintness, then says 'She describes none of these', but the case only rules out faintness; pallor and sweating are never mentioned.",
+    "suggestion": "Add 'no sweating or paleness' to the history line, or end why D with 'She had no faintness, and her heart raced instead of slowing.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable without knowing anything about cannabis. C is the only choice that titrates and the only one that hedges ('may need more'), and titrating from the usual dose is the safe answer for any intravenous midazolam patient. A, B and D each commit to a fixed departure from normal care. The point of the item (regular users may need more, not less) isn't tested, because a student who has the direction backward still picks C.",
+    "suggestion": "Have every choice titrate, so the student must know both the first dose and the direction: 'Usual first dose, then titrate; expect he may need more' (key) / 'Usual first dose, then titrate; expect he may need less' / 'Larger first dose, then titrate; expect he may need more' / 'Half the first dose, then titrate; expect he may need less'. Rewrite the why lines to match."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Gum and pockets absorb these drugs' isn't in the cited quotes. It is true and supports the point, but it has no source here.",
+    "suggestion": "Add a supporting quote on absorption from the periodontal gel's label, or cut the clause."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by caution alone. A, C and D all give the second tablet now or within 5 minutes; B is the only choice that waits. A student who doesn't know when triazolam peaks still picks B, so the tested fact (a peak that can take up to 2 hours) isn't needed.",
+    "suggestion": "Make the choices different waiting times, each with a reason: 'Judge the need at 8:30, when it has started to work' / 'Judge the need at 9:00, when most of it has been absorbed' / 'Judge the need at 10:00, when even a slow peak has passed' (key) / 'Give it now, since the two tablets together stay under the maximum'. Avoid a time near 9:15, which the 75-minute average peak would make defensible."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The wording removes every wrong choice without the rule. 'What is the least that must change' says that something must change (out goes B, 'Nothing') and that the smallest change wins (out goes D, a second dentist or anesthesiologist). 'Her card has run out' removes C. 'One of the two assistants calls in sick' also gives away that two helpers is the right number, so A just restores the original team.",
+    "suggestion": "Don't reveal the planned number or that a change is needed: 'A dentist with a deep sedation permit will sedate an adult deeply and remove four third molars. Working today are one assistant with current BLS certification and a receptionist whose BLS card ran out last year. Under the ADA guidelines, which is the minimum team in the room?' Choices: the dentist and the assistant / the dentist, the assistant and the receptionist / the dentist, the assistant and another person with current BLS (key) / the dentist, the assistant and a separate anesthesia provider."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'A standard oximeter tends to sit near 85% whatever the true level' is a little too broad: the cited record limits this to higher methemoglobin levels and says it isn't exact.",
+    "suggestion": "Say 'at higher methemoglobin levels a standard oximeter tends to sit near 85%, whatever the true oxygen level'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by caution and elimination. The stem says she is wide awake, which rules out B ('until the flumazenil has fully worked') and makes D (another dose now for an awake patient) pointless. That leaves going home now against the only choice that keeps her for a real period, and A also states the mechanism ('in case the midazolam outlasts it').",
+    "suggestion": "Use plausible ways to decide when she can go, and take the reason out of the key: 'Watch her for up to 2 hours after the flumazenil' (key) / 'Watch her until she has been fully awake for 30 minutes' / 'Let her go once she can walk steadily and her vital signs are normal' / 'Let her go with her sister, who is told to watch for sleepiness'. Move the mechanism to the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Up to 2 hours' has no minimum, so B's 15 more minutes technically falls inside A; only B's stated reason makes it wrong.",
+    "suggestion": "Fixed by the new choices above, or say in A 'as long as the midazolam could last, up to 2 hours'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

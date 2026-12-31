@@ -1,0 +1,26 @@
+[
+{"id":"R01","verdict":"pass","issues":[]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"citation","severity":"low","detail":"The cited records support the small thymus and low T cell count, but none states directly that T cells are the main guard against oral yeast, that low IgG shows up as ear, sinus and chest infections (why C), or that low calcium affects nerves, muscles and heartbeat (why A). The statements are correct; only the support is missing.","suggestion":"Cite a fact record on T cells and mucosal candidiasis, and one on the infection pattern of antibody deficiency."},
+ {"check":"rationale","severity":"low","detail":"Why D lists only fever, ulcers and red gums. Low neutrophils can also allow Candida infection, so a strong student could think the line is incomplete. T cells are still clearly the best answer in 22q11.2 deletion.","suggestion":"Add to why D: 'and they are not the usual immune problem in this syndrome.'"}]},
+{"id":"R03","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"'This block is given high behind the last upper molar' describes where the solution is deposited, not where the needle enters. The needle enters the fold beside the upper second molar and is aimed up, in and back.","suggestion":"Say 'The needle enters the fold above the upper second molar and is aimed up and back, behind the upper jaw.'"},
+ {"check":"citation","severity":"low","detail":"No cited record covers the course of the facial artery or the parotid duct, which why B and why C rely on. VAS-1 only lists the external carotid branches. The anatomy stated is correct.","suggestion":"Replace VAS-1 with a record that describes the facial artery's course."}]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"'Every lower premolar is seen on the image' does not say what image.","suggestion":"Write 'on the panoramic X-ray'."}]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"Option D is the longest option and the only one that names the upper left canine, which the box has just described as not yet in, so a test-wise student gets a small cue.","suggestion":"Shorten D to 'How far the canine root has formed', or name a tooth in another option."}]},
+{"id":"R06","verdict":"pass","issues":[]},
+{"id":"R07","verdict":"pass","issues":[]},
+{"id":"R08","verdict":"pass","issues":[
+ {"check":"distractor","severity":"low","detail":"Option C combines a step some dentists would defend (keeping a new molar crown out of side contact) with a result that cannot happen here (canine guidance while the premolars still touch). It is wrong only because of the second half, and the why line depends on the word 'alone', which the option leaves out.","suggestion":"Reword C: 'Clear them, so that the canine alone guides the slide'."},
+ {"check":"citation","severity":"low","detail":"MRP-16 itself says that no quote tests fitting a new crown to the existing pattern. The explanation is honest ('usual practice'), but the central teaching point has no direct source.","suggestion":"Add a source on the conformative approach to single crowns."},
+ {"check":"style","severity":"low","detail":"'In side slides' in the stem is awkward.","suggestion":"Write 'when he slides his jaw to the side'."}]},
+{"id":"R09","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"Why A and why C are nearly the same sentence, and why A does not mention the mesial side, although mesial of tooth 13 is the choice of a student who knows 'mesial' but mixes up the two premolars.","suggestion":"Why A: 'The right side but the wrong premolar: fewer second premolars have a mesial hollow.'"}]},
+{"id":"R10","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The box does not say which surface of tooth 19 was filled. The packing is at its distal contact with tooth 18, so the link to the new filling is left to assumption.","suggestion":"Write 'New filling on the back (distal) half of tooth 19 one month ago'."},
+ {"check":"rationale","severity":"low","detail":"'Level the ridges' does not say how. A student could read it as grinding down sound tooth 18, when the low ridge is on the newly filled tooth 19.","suggestion":"Say 'Build the ridge of tooth 19 up to match tooth 18, then see whether the packing stops.'"}]},
+{"id":"R11","verdict":"pass","issues":[
+ {"check":"rationale","severity":"low","detail":"The explanation tells the reader to appeal but does not mention that Medicaid appeals have a deadline, which is printed on the denial notice.","suggestion":"Add 'by the deadline on the letter'."}]}
+]

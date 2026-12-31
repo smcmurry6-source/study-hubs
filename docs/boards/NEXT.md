@@ -9,8 +9,8 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,150 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md) and [general pathology](bank/reports/QB-10.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 2,395 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B, D, E, F, G and H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) has two batches in on making image questions need their image (14 of 25 cases, 48 of 50 standalones). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
@@ -131,11 +131,12 @@ For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One ex
 conflates them. The record's claim distinguishes them and the questions avoid the source's wording.
 
 **Micro Parts A and B complete** (U3, 2026-12-18). All 60 checked, including 18 across five cases.
-Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0189`. Keep the [source limits](verify/micro-notes/review.md) in mind for
+Second questions drafted (2026-12-26): 24 new standalones (`b-micro-0165` to `b-micro-0188`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/micro-second-r1/`). The next available ID is `b-micro-0206` (0189 to 0205 went to [QB-11](bank/reports/QB-11.md)). Keep the [source limits](verify/micro-notes/review.md) in mind for
 Sam's ten-question spot check. The build now measures the combined gzip size of the content files (2.2 MB limit since QB-02).
 
 **Physio Parts A and B complete** (U2, 2026-12-18). All 36 checked, 11 across three cases.
-The third case uses 0137 in place of retired 0111. Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
+The third case uses 0137 in place of retired 0111.
+[QB-21-03](bank/reports/QB-21.md#qb-21-03) added 16 standalones on 2026-12-31 (54 of 56; next free ID `b-physio-0170`). Second questions drafted (2026-12-26): 14 new standalones (`b-physio-0138` to `b-physio-0151`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/physio-second-r1/`). Next free ID is `b-physio-0152`.
 - Recheck 12 shared records online. Both sessions found all 74 citations unread across 19 endpoints.
   Run `node tools/boards/check-quotes.mjs --fact PK-3,PK-4,PK-6,EMB-10,PDL-5,PDL-6,PDL-7,PDL-8,PDL-9,CAR-1,CAR-5,CAR-6`.
   PK-6 and EMB-10 are high risk. Only 0132 cites a high-risk record (EMB-10). See
@@ -145,7 +146,7 @@ The third case uses 0137 in place of retired 0111. Second questions drafted (202
   0126 requires level 3 reasoning and check the clinical context for 0107 (FAD) and 0114 (proton leak).
 
 **Anat Parts A and B complete** (U1, 2026-12-22), the last of the 19 units. All 60 checked, 18 in five cases, levels 6/39/15, eight
-negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Second questions drafted (2026-12-27): 40 new standalones (`b-anat-0162` to `b-anat-0201`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anat-second-r1/`). Next free ID is `b-anat-0202`.
+negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Second questions drafted (2026-12-27): 40 new standalones (`b-anat-0162` to `b-anat-0201`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anat-second-r1/`). Those are published, and so are 31 more ([QB-21](bank/reports/QB-21.md)): 112 standalones of 112, so anatomy is done. Next free ID is `b-anat-0233`.
 - **For Sam's spot check:** `node tools/boards/item-sheet.js anat --sample 10`. Look at 0147 (that electric testing stimulates A-delta fibers
   directly is standard physiology, but no record says it in so many words), 0145 (EMB-10's quotes don't tie the 22q11.2 deletion to the
   thymus and low calcium) and 0153 (the implant half rests largely on animal and histological studies, PDL-4).
@@ -196,7 +197,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-p
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
 
 **Pros is complete at 84** (2026-12-18). Nine cases cover 42 decisions. The new items are 0185–0188.
-Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). The next free ID is `b-pros-0219`. See `verify/pros-r4` through `pros-r8`.
+Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 62 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0283`. See `verify/pros-r4` through `pros-r8`.
 - At the source review, keep 0141 about attachment design. IMP-27 does not give individual insert ratings.
   Keep 0188 away from the disputed boundary of 0.40. For 0127, distinguish the patient’s hypertension
   from drug interactions specific to nonselective beta blockers. Review 0129’s cognitive level with Sam.
@@ -214,7 +215,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-p
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
-Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0290` (0201 to 0204 went to the pilot, 0205 to 0289 to [QB-15](bank/reports/QB-15.md)). Case 0007 again includes 0129 with two new decisions. For Sam's
+Second questions drafted (2026-12-26): 23 new standalones (`b-endo-0178` to `b-endo-0200`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/endo-second-r1/`). Next ID is `b-endo-0301` (0201 to 0204 went to the pilot, 0205 to 0300 to [QB-15](bank/reports/QB-15.md)). Case 0007 again includes 0129 with two new decisions. For Sam's
 spot check, look at 0173 (EN-28 supports localization only), 0174 (EN-49 is a case report)
 and 0176 (hemostasis, no fixed cutoff). Review the bite-test wording in 0173, the distinction
 between seal and coverage in 0136 and the material tag on 0177. Keep EN-37 and EN-89 out
@@ -222,7 +223,7 @@ of keys. Use EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 within their condition
 a proposal. Name ADA for AB-3 and AB-5 and Ng for EN-109.
 
 **Anesthesia Part B complete** (2026-12-22). All 36 checked, 13 across three cases.
-Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0171`. For Sam's spot check, review the low-dose tricyclic caveat in
+Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0198` (0171 to 0197 went to [QB-09](bank/reports/QB-09.md)). For Sam's spot check, review the low-dose tricyclic caveat in
 0111, the two palatal distractors in 0112 and the 220 mg starting calculation in 0136.
 Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within their partial
 records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
@@ -239,15 +240,15 @@ placement in the explanation for 0179. See the [review history](HISTORY.md).
 
 **Medcx Part B complete** (2026-12-20). All 84 checked, 42 in cases including the two shared with
 `c-perio-0010`. Keep the shared case in perio. For single-file review of medcx’s own cases use
-`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. Second questions drafted (2026-12-27): 39 new standalones (`b-medcx-0191` to `b-medcx-0229`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/medcx-second-r1/`). Next free ID is `b-medcx-0230`. See the
+`--items docs/boards/verify/medcx-growth.cjs`. Retired 0113, 0115 and 0118. Second questions drafted (2026-12-27): 39 new standalones (`b-medcx-0191` to `b-medcx-0229`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/medcx-second-r1/`). Next free ID is `b-medcx-0264` (0234 to 0263 went to [QB-12](bank/reports/QB-12.md)). See the
 [review history](HISTORY.md) and use `node tools/boards/item-sheet.js medcx --sample 10` for Sam’s spot check.
 
-**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-26): 20 new standalones (`b-infect-0137` to `b-infect-0156`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/infect-second-r1/`). Next free ID is `b-infect-0157`. If it grows, the
+**Infect is complete at 36** (#641, 2026-12-11: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-26): 20 new standalones (`b-infect-0137` to `b-infect-0156`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/infect-second-r1/`). Next free ID is `b-infect-0166` (0157 to 0165 went to [QB-14](bank/reports/QB-14.md)). If it grows, the
 blueprint's `plan.notes` still hold its limits; five items lean on a fact beyond their blueprint row (the count check's
 EXTRA-REF lines: 0104 SM-2, 0117 OS-1, 0125 IM-3, 0130 IM-2 and OS-4, 0132 IM-1): add them to the rows or leave them. The
 readers' low notes (polish only) are in `verify/infect-r1/summary.json`.
 
-**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-27): 39 new standalones (`b-pubh-0173` to `b-pubh-0211`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pubh-second-r1/`). Next free ID is `b-pubh-0212`. If it grows:
+**Pubh is complete at 72** (T-21 part B, 2026-12-12: every blueprint item checked, nothing dropped). Second questions drafted (2026-12-27): 39 new standalones (`b-pubh-0173` to `b-pubh-0211`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pubh-second-r1/`). [QB-22](bank/reports/QB-22.md) checked nine more research questions into it (2026-12-31), which meets its goal. Next free ID is `b-pubh-0221`. If it grows:
 - The blueprint's `plan.notes` still hold the limits (partial records, `stem_names`, the 2025-26 fluoridation and Medicare
   facts, CDC's 25% against Cochrane 2024). The lint doesn't recompute calculations: a drafter and a checker each work every
   number.
@@ -282,7 +283,7 @@ have five and four questions respectively. Second questions drafted (2026-12-27)
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
 **Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Second questions drafted (2026-12-26): 7 new standalones (`b-pharm-0181` to `b-pharm-0187`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pharm-second-r1/`). Next ID is
-`b-pharm-0271` (0188 to 0270 went to [QB-08](bank/reports/QB-08.md)). RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+`b-pharm-0288` (0188 to 0287 went to [QB-08](bank/reports/QB-08.md)). RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
 doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
 with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
 The [history](HISTORY.md) links all rounds.

@@ -1,0 +1,176 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option B is presented as a 'note in her chart', but the dose was taken at home at 2 PM, two hours after the visit, so it could not normally be in a chart written at noon.",
+    "suggestion": "Ask 'Which detail most likely explains this?' or make B something recorded at the visit, e.g. 'Ibuprofen 600 mg given before she left; first time taking it'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The chart shows a month without methimazole, yet elective surgery went ahead. The explanation never says that this should have delayed the extraction, which is the lesson a dentist can use.",
+    "suggestion": "Add one sentence: elective surgery waits until her physician confirms the thyroid is controlled."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option D says 'since they raised my water pill'. A recently raised diuretic implies that the care team was treating new fluid buildup, so a careful student can defend calling the physician about D: it is a recent change, and the explanation itself says 'new or worse is what counts'. The why line treats it only as dry mouth and never deals with the reason for the increase.",
+    "suggestion": "Remove the recent dose change: 'My mouth has been dry for years. It's the water pill.' Or date it and make it stable: 'since they raised my water pill two years ago'. Adjust why D to match."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'hers hasn't changed and her cardiologist knows' about option C, but the stem and options never give that patient's sex.",
+    "suggestion": "Use 'that patient's hasn't changed' or 'theirs'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Six pounds in a week is fluid, not fat' and 'means fluid is building up' are stated as certain. The gain is a warning sign of fluid, not proof.",
+    "suggestion": "Say 'is most likely fluid, not fat' and 'suggests fluid is building up'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The reason given ('picks the teeth most likely to flare') is an inference; the cited NCI text gives the criteria but no reason.",
+    "suggestion": "Say 'the NCI protocol limits treatment to the most urgent teeth', or leave the reason out."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says 'a temporary can go in at the end of today', which contradicts the stem's 'There is time for one procedure today'.",
+    "suggestion": "Delete that clause: 'It hurts, but a filling needs no bone healing, so it can be done next week.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Tooth 19, a painless, broken-down root' is loose wording for a two-rooted molar.",
+    "suggestion": "'Extract the painless retained roots of tooth 19'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The advice 'stop the opioid and call his physician today' gives no emergency step. Witnessed 20-second apneas on an opioid can be the start of respiratory depression.",
+    "suggestion": "Add: 'If he is hard to wake or his breathing is slow, call 911 and give naloxone if it is available.' Optionally add that a nonopioid such as ibuprofen plus acetaminophen is preferred for him."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue says 'symptoms gone', but the stem gives only a comfortable jaw and an unchanged bite. It never says his symptoms resolved.",
+    "suggestion": "Change the cue to 'Oral appliance fitted: repeat the sleep test with it in, even if symptoms are gone.'"
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem names the drug, says the dentist has it and is trained to give it, puts EMS 15 minutes away and shows a patient in shock. The key is the only 'now' option and the other three all wait. A student who never recognizes adrenal crisis can still pick A, so the item does not test the level-3 reasoning it is tagged for.",
+    "suggestion": "Make the student recognize the crisis: drop the hydrocortisone sentence and ask 'Which drug should she get first, before EMS arrives?' with hydrocortisone 100 mg IM against epinephrine 0.3 mg IM, glucagon 1 mg IM and diphenhydramine 50 mg IM. Keep 'before any test result' in the explanation. If the timing question stays, retag it to cognitive level 2, difficulty 1."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says only 'injected' and gives no route. A dental office will usually have no IV access.",
+    "suggestion": "Say 'hydrocortisone 100 mg into a muscle, or a vein if there is a line'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A confused, vomiting patient is described as lying flat, with no mention of protecting the airway.",
+    "suggestion": "Change to 'Lying down with her legs raised hasn't helped', and mention turning her on her side if she vomits."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Four 81 mg tablets' appears in two options and 'chewed and swallowed' in two. The key is the only option with both repeated features, so a test-wise student can converge on it.",
+    "suggestion": "Change B to 'One 325 mg plain tablet, swallowed whole with water', so the dose wording no longer points to A."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "'A full dose of about 300 to 325 mg' and '300 mg or more used here' leave out that US guidance commonly gives 162 to 325 mg. The key and the rejection of 81 mg hold either way.",
+    "suggestion": "Add 'US guidance accepts 162 to 325 mg; 81 mg is too little by any of them.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The 5 versus 12 minute figures are in the fact claim, but neither printed quote contains them.",
+    "suggestion": "Add the abstract's sentence with the times to EM-13."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says testing matters because herpes has a treatment, but it does not say whether treatment waits for the result in a patient with 200 neutrophils.",
+    "suggestion": "Add that her oncology team is called the same day and may start an antiviral while the test is pending."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The item is meant to teach that symptoms, not the number, make the emergency. But D (188/124) is the only reading with a diastolic above 120; A, B and C are 112, 118 and 116. A student who matches 'over 180/120' to both numbers lands on D without reading the symptoms. It also undercuts the cue 'not the biggest number', because D has the highest diastolic.",
+    "suggestion": "Move the number cue off the key: make D 188/114 and B 226/128, or give all four a diastolic above 120 with D the lowest (e.g. A 192/122, B 226/128, C 204/126, D 188/121)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls 226/118 'the highest reading', which is true only of the systolic; D's diastolic is higher.",
+    "suggestion": "If the numbers are changed as above this resolves; otherwise say 'the highest systolic reading'."
+   }
+  ]
+ }
+]

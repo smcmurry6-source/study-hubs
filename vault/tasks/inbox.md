@@ -512,3 +512,8 @@ lands here or in a task note ([to-dos-go-in-the-vault](../rules/to-dos-go-in-the
   own PR into `main` with Sam's "merge". Sam's call.
 - [ ] **The full-length exam cheers between sections** (2026-12-30, the boards pilot): scores are held until the end, but "5 in a row!" and the XP count (`widget/v3.js`, the streak
   cheer after a section is handed in) show how the section went. Hold both until the exam is finished. Shared engine, so its own PR into `main`.
+- [ ] **Ask Timmy's test needs a hub with a cram sheet** (2026-12-31, QB-09-01): `tools/timmy/test.mjs` tests its course checks on Review of Systems, the only hub of courses that has one.
+  When that hub's page comes down, only boards is left, and the cram sheet check will fail. Give the test a small made-up cram sheet then.
+- [ ] **`tools/ci/quiet.js` can fail at midnight Central** (2026-12-31, #845's "smoke (desktop)" job at 06:00 UTC): its phase 2 check expects the tenth answer to be worked out on
+  the page, but `shRankLocal` (`widget/v3.js`) rightly reads the rank again on a new Central day, so a run that crosses midnight fails. A re-run passes. Run the check's page on a fixed
+  date, away from midnight. A test only; its own PR into `main`.

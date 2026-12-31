@@ -1,0 +1,172 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation says there is nothing to correct, but a cusp has just broken on a tooth that touches in this slide and the box never says why. A student could argue the pattern overloaded tooth 30 and defend keeping the crown clear (B or D). C is still best.",
+    "suggestion": "Add a cause to Findings, such as 'Large old filling in tooth 30, thin cusps', and mention it in the explanation."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The quotes under MRP-16 and OCC-12 support group function being common and normal. None of them supports 'a new crown is made to fit the pattern the patient already has', which is what the key rests on.",
+    "suggestion": "Add a source for the conformative approach to a single crown, or note in the fact record that this step is usual practice, not quoted."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem asks how soon he 'should be seen', but the reasoning is about when the graft should be placed. A boy of 9 with no team visit for 4 years should be seen promptly whatever the root shows.",
+    "suggestion": "Ask 'Which detail most decides when the graft should be placed?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item does not say how the weeks are counted. The cited source uses gestational weeks; many embryology texts count from conception, about 2 weeks less. The key holds either way, but the closing dates in the rationale shift.",
+    "suggestion": "Say 'week of pregnancy' in the stem or the box ('weeks counted from her last period') and keep the same count in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the needle 'nicked a vein'. VAS-9 says a vessel, such as the pterygoid plexus; the posterior superior alveolar artery is also a recognized source, and fast swelling within minutes fits it.",
+    "suggestion": "Write 'nicked a blood vessel behind the upper jaw'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Temperature is given only in Celsius for a US exam audience.",
+    "suggestion": "Write '98.2 °F (36.8 °C)'."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'The lower teeth sit outside the upper ones' could be read as the upper teeth lying completely inside the lower arch, where the upper buccal cusps would not seat in the lower fossae.",
+    "suggestion": "Write 'the lower buccal cusps sit outside the upper buccal cusps'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "B (eyebrow stays flat) and C (eye will not close) are the same finding in effect: both mean upper-face weakness on the droop side, and their why lines give the same reason. If one were right the other would be too, so a test-wise student drops both. D is the expected effect of the block, so A is left without knowing that a stroke spares the forehead. A is also the direct opposite of B and C and the longest option.",
+    "suggestion": "Keep C, which the explanation names as most tempting, and replace B with a finding that fits either cause, such as 'The droop came on suddenly' (why: an anesthetic palsy is also sudden, so this does not separate them). Shorten A to 'Both eyebrows lift normally' and mention the eyelids in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Anesthetic that reaches only a lower branch of the facial nerve can also droop the mouth and spare the upper face (FAC-9 notes lower-lip weakness after a mental block). The explanation hedges with 'tends to', but the why line for A does not.",
+    "suggestion": "In A's why line, write 'fits a problem in the brain until proven otherwise, so call 911'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem uses 'the spare room' without saying what it is. The box describes a shortage of room, so a student may not connect it with leeway space.",
+    "suggestion": "Write 'the spare room (leeway space)' in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "C's why line says tooth 29 looks normal, but the box never says tooth 29 is in. At 12 it may not have erupted, and 'the other teeth are smooth' would then not cover it.",
+    "suggestion": "Add 'Tooth 29 is in and looks normal' to Findings, or 'All other adult teeth through the second molars are in'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "PDL-12 supports uneven ridges and a pointed opposing cusp only. Nothing cited supports the claims that a wide, tight contact leaves less room for food (D, called the most tempting wrong answer) or that gum filling the space prevents packing (B).",
+    "suggestion": "Add a fact on contact width and open gum embrasures, or soften D's why line to 'A wide contact that is still tight is not the usual cause'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The options measure 'from the ridge', which clinically is the gum surface, while the 8 mm in the explanation is from the bone crest. The gum's thickness makes these different numbers.",
+    "suggestion": "In the explanation, say the 8 mm is from the bone, so the gum's thickness has to be added to what is measured in the mouth."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key says 'correct her condition', while the legal test is correct or improve (ameliorate), as the explanation says. A student could take the key as needing a full correction.",
+    "suggestion": "Make D 'Does she need braces to correct or improve her condition?' and lengthen another option slightly to balance it."
+   }
+  ]
+ }
+]

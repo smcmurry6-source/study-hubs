@@ -1,0 +1,25 @@
+{
+  "kind": "unit",
+  "unit": "opath",
+  "itemsFile": "src/boards/units/opath/items.js",
+  "highRisk": [
+    "b-opath-0314",
+    "b-opath-0315",
+    "b-opath-0316"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 4,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-31"
+}

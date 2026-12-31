@@ -24,6 +24,7 @@ const BASE = {
   ov: { inbde: 'DoD2018/CG2026' },
   added: ADDED, checked: null
 };
+const QB23G = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -2089,6 +2090,81 @@ const items = [
    added: '2026-12-27',
    checked: SECOND2
  },
+  // Case G (QB-23): a lower wisdom tooth whose roots reach the nerve canal.
+  { ...QB23G,
+    id: "b-oms-0184",
+    case: "c-oms-0008",
+    phase: "dx",
+    stem: "The thin white line that rises from the bottom of the image to its upper left is the edge of the nerve canal nearest the teeth. Judging from this image, what do the root ends of tooth 32 tell you about the nerve?",
+    choices: ["Bone separates them from the canal, so nerve injury is unlikely","Bone separates them from the canal, but a 3D scan has to confirm it","They reach the canal, which shows that they touch the nerve","They reach the canal, which leaves open whether they touch the nerve"],
+    answer: 3,
+    ex: "The root ends run right up to the white line, with no bone showing between them. That is a warning sign: the nerve could be hurt if this tooth is taken out. But a panoramic image is flat. The roots may touch the canal, or they may pass to the cheek side or the tongue side of it with bone between. In studies that compared the two kinds of image, some roots that met the canal on the panoramic image were clear of it on a 3D scan. So the image raises the risk and leaves contact unproven. The easy mistake is to read closeness on a flat image as proof of contact.",
+    why: ["That would hold if you could see bone between the root ends and the white line. Here the root ends reach it.","No bone shows between them on this image. A scan might find some to one side, but this image doesn't show it.","The root ends do reach the line, but a flat image can't show whether they touch the canal or lie to one side of it.","Correct. Roots and canal meet on the image, which raises the risk, and only a 3D image can show whether they touch."],
+    cue: "Roots that meet the canal on a panoramic image: a warning, not proof of contact.",
+    refs: ["TMX-18","TMX-9","NVI-3"],
+    cc: "CC7",
+    fk: "FK3",
+    cog: 3,
+    diff: 2,
+    concept: "pano-canal-overlap-reading",
+    sec: "oms-third-molars"
+  },
+  { ...QB23G,
+    id: "b-oms-0185",
+    case: "c-oms-0008",
+    phase: "plan",
+    stem: "The dentist explains the risks of keeping tooth 32 and of taking it out. She decides to keep it and have it checked every year. The assistant asks whether she should have a CBCT scan now to look at the nerve. What is the best reply?",
+    choices: ["“Yes. The roots look close to the nerve, so we need to know how close.”","“Yes. We'll need a scan from today to see if the roots move closer.”","“No. The scan wouldn't change what we do for her at this point.”","“No. The scan wouldn't show the nerve canal better than this image.”"],
+    answer: 2,
+    ex: "A CBCT is worth its radiation when the answer would change what happens next. The ADA and the American Academy of Oral and Maxillofacial Radiology (AAOMR) say to consider one when a panoramic image shows a raised risk to the nerve, and to use it only if the findings will affect treatment or the judgment of risk. The risk a scan would measure is the risk of taking the tooth out, and she has decided not to do that now. If the tooth has to come out later, the surgeon can order one then, and it will show the roots as they are at that time. Wanting to know how close the roots are is the tempting answer. It is a good reason to scan before surgery, but not before a yearly check.",
+    why: ["The roots do look close, but knowing exactly how close would change nothing today. It matters once surgery is being planned.","A kept tooth is followed with regular exams and ordinary dental images. They don't need a 3D scan to compare with.","Correct. No surgery is planned, so a scan would add radiation without changing her care.","A CBCT shows the canal and the roots in three planes, which the flat image can't. That is why it helps when surgery is planned."],
+    cue: "Keeping the tooth, nothing to plan: no CBCT now. Scan when the answer will change the plan.",
+    refs: ["TMX-17","TMX-1","TMX-18","RXS-7"],
+    unnamed: {"TMX-1":"The patient has already decided. The item uses only that a kept third molar is followed with exams and images, which no source cited disputes."},
+    cc: "CC10",
+    fk: "FK3",
+    cog: 3,
+    diff: 2,
+    concept: "cbct-only-if-plan-changes",
+    sec: "oms-third-molars"
+  },
+  { ...QB23G,
+    id: "b-oms-0186",
+    case: "c-oms-0008",
+    phase: "plan",
+    stem: "Two years later, the gum over tooth 32 has swollen twice. Today it is sore where tooth 1 bites on it. She has no fever and opens normally. Tooth 1 is erupted in healthy gum, and its roots look fused and straight on her panoramic image. She asks for both teeth out. This dentist takes out teeth with elevators and forceps and refers surgical extractions. After cleaning under the gum, what should the dentist take out today?",
+    choices: ["Tooth 1 only, because it is the one that can come out without a flap","Tooth 32 only, because it is the tooth whose gum keeps getting infected","Both teeth, because the crown of tooth 32 is already partly through the gum","Neither tooth today, because the gum around tooth 32 is still inflamed"],
+    answer: 0,
+    ex: "Match each tooth to what the dentist can do. Tooth 1 is erupted, and its fused, straight roots suit elevators and forceps. Taking it out also stops the bite that keeps the gum sore, an accepted option in treating this kind of infection (pericoronitis). Tooth 32 is different. It lies on its side, jammed against tooth 31, with its roots at the nerve canal, so it needs a flap, bone removal and usually cutting the tooth into pieces. This dentist refers that kind of surgery, and the patient, now 28, is past the age (about 24) at which nerve injury becomes more likely. The ADA Code asks dentists to know their limits and refer, so tooth 32 goes to an oral surgeon, who can also decide on a CBCT.",
+    why: ["Correct. Tooth 1 is a simple extraction that relieves the sore gum. Tooth 32 needs a flap and bone removal, which this dentist refers.","Tooth 32 is the source of the infection, but it needs surgery that this dentist refers. Tooth 1 can come out today and stop the bite on the sore gum.","Seeing part of the crown doesn't give a path out. The tooth lies on its side against tooth 31.","Tooth 1 sits in healthy gum, and its bite is part of what keeps the lower gum sore. With no fever or spread, there is no reason to wait."],
+    cue: "An upper wisdom tooth biting the sore gum can come out simply. Refer the lower one that needs a flap.",
+    refs: ["TMX-13","TMX-16","ETH-4","NVI-3","EXO-1"],
+    cc: "CC50",
+    fk: "FK9",
+    cog: 3,
+    diff: 3,
+    concept: "which-third-molar-is-mine",
+    sec: "oms-third-molars"
+  },
+  { ...QB23G,
+    id: "b-oms-0187",
+    case: "c-oms-0008",
+    phase: "fu",
+    stem: "Tooth 32 is later removed. Her right lower lip and chin stay numb, and an oral surgeon tests them at 1, 6 and 12 weeks. Each time the numb area is the same size, and she can't feel a light brush or a pinprick in it. At 12 weeks, the area has also started to burn on its own. What should happen next?",
+    choices: ["Keep testing until 6 months, because a numb lip usually recovers by then","Assess her for nerve repair now, because repair works best within 6 months","Keep testing until 6 months, because burning shows that the nerve is healing","Assess her for nerve repair now, because numbness past 6 weeks is permanent"],
+    answer: 1,
+    ex: "Three tests in a row show no change: the same area, with no light touch and no pinprick. With no recovery at about 3 months, and burning that is new, she should be assessed for repair now. Repair within about 3 to 6 months of the injury gives back more feeling than later repair, so waiting for the 6-month mark uses up that time. Most numb lips after third molar surgery do recover, usually within 4 to 8 weeks, and that shows up as a shrinking area or touch coming back. If hers were improving, more testing would be right. A general dentist shouldn't wait this long to act: refer a numb lip that lasts beyond about 4 to 6 weeks. The decision about repair comes at about 3 months. Reviews put the cutoff anywhere from 3 to 6 months, and the new burning is a reason to act at the early end.",
+    why: ["Most do recover, but recovery shows up on testing, and hers shows none after three tests. Waiting can cost her the better time for repair.","Correct. Nothing has improved by about 3 months and the area now burns, so she is assessed while repair works best.","New burning is a painful change in feeling (dysesthesia). It is a reason to look at repair, not a sign of healing.","The timing is right but the reason isn't. Loss is usually called permanent only after about 6 months."],
+    cue: "Still numb at 4 to 6 weeks: refer. No recovery at 3 months: assess for repair.",
+    refs: ["NVI-7","NVI-6","NVI-1"],
+    unnamed: {"NVI-6":"The other sources cited (NVI-7) also assess or repair from about 3 months when nothing has improved, and the item keys an assessment, not surgery.","NVI-1":"The item uses only that most of these injuries recover, usually within weeks, and that loss past about 6 months is called permanent."},
+    cc: "CC37",
+    fk: "FK1",
+    cog: 3,
+    diff: 2,
+    concept: "numb-lip-no-recovery",
+    sec: "oms-complications"
+  },
 ];
 
 const cases = [
@@ -2112,7 +2188,10 @@ const cases = [
     stim: [], items: ["b-oms-0118","b-oms-0119","b-oms-0120","b-oms-0121"], beats: {}, added: ADDED, checked: R3 },
   { id: "c-oms-0007", units: ["oms"],
     box: {"patient":"Male, 62 years old","cc":"\"There's a sore spot under my tongue that won't go away.\" (about 2 months)","hx":["Hypertension; gastroesophageal reflux","Amlodipine 5 mg daily; omeprazole 20 mg daily","Lower removable partial denture, 8 years old; clasp and flange adjusted 6 weeks ago with no change in the sore","No known drug allergies","Smokes 20 cigarettes a day for 40 years; drinks 3 to 4 beers a day"],"findings":["BP 142/88 mmHg, pulse 76/min","Left floor of mouth and ventral tongue: 2.5 x 1.5 cm red-and-white patch with a 6 mm central ulcer, firm at its base, not tender","Denture flange does not touch the area","No palpable cervical lymph nodes","Generalized moderate plaque; teeth 18, 19 and 30 replaced by the partial denture"]},
-    stim: [], items: ["b-oms-0122","b-oms-0149","b-oms-0124"], beats: {}, added: ADDED, checked: R5 }
+    stim: [], items: ["b-oms-0122","b-oms-0149","b-oms-0124"], beats: {}, added: ADDED, checked: R5 },
+  { id: "c-oms-0008", units: ["oms"],
+    box: {"patient":"Female, 26 years old","cc":"“I was told that I have a wisdom tooth lying on its side. Should I worry?”","hx":["Healthy. No medications","No pain or swelling around the tooth so far","Nonsmoker","No known allergies"],"findings":["Tooth 32: partly through the gum; see image","Tooth 31: sound, with 3 mm probing depths behind it and no bleeding","Tooth 1: fully erupted and sound","Lower lip, chin and tongue: normal feeling on both sides"]},
+    stim: ["img-oms-0001"], items: ["b-oms-0184","b-oms-0185","b-oms-0186","b-oms-0187"], beats: {}, added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 } }
 ];
 
 module.exports = { items, cases };

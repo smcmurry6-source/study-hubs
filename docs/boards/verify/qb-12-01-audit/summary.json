@@ -1,0 +1,357 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "medcx",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0237",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The wrong choices clear themselves. A says \"same as last year\", D says \"My cardiologist knows\", and B gives its own harmless cause (cetirizine) and has nothing to do with the heart. C is the only unexplained change, so a student who has never heard of the weight-gain warning still picks it by elimination.",
+          "suggestion": "Remove the reassurance from the wrong choices and make each one a recent change that could worry a student. For example, A: \"I get winded on the second flight of stairs.\" with \"His chart from last year says the same\" moved to the explanation or stem; B: a heart-related but expected change, such as \"I'm up at night to urinate since my water pill was moved to the evening\"; D: \"I sleep on two pillows\" with the baseline given in a short chart line for all four patients."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In C, \"since last Friday\" can mean a few days or more than a week, while the explanation and cue depend on \"in a week\".",
+          "suggestion": "Write \"I'm up six pounds in the past week, but I feel fine.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0243",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what would best show whether herpes is in the ulcers, and C is \"a swab of the ulcers sent for viral testing\". That answers the question by common sense: it is the only choice that looks for the virus in the sores. The points worth testing (herpes mimics mucositis at the white cell low point, and site is unreliable when immunity is low) aren't needed.",
+          "suggestion": "Ask for the decision without naming herpes, for example \"What should be done about these ulcers?\", with choices such as: treat as mucositis with rinses and pain control and recheck when counts recover; swab for virus and call the oncology team today; rule out herpes because the ulcers are on the movable mucosa (state that site in the stem); start a topical steroid for aphthous ulcers. Keep the cold sore history and the missing antiviral as the clues."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says that in healthy patients recurrent herpes \"keeps to the hard palate and gums\". Its most common site is the lips, as the cited source says and as this patient's own cold sores show.",
+          "suggestion": "Write \"inside the mouth, recurrent herpes in healthy patients usually keeps to the hard palate and gums\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"They may start an antiviral before the result is back\" is sound advice, but CH-16 doesn't cover it.",
+          "suggestion": "Cite a record for early antiviral treatment, or shorten to \"Call her oncology team the same day.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0239",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is weak: few students will believe that a dental injection is still numbing the throat on the second night, or that numbness would stop the chest from moving.",
+          "suggestion": "Replace D with a believable cause of new apnea, such as \"Air is leaking through his mouth because his jaw is sore\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The advice makes \"hard to wake\" the only trigger for 911 and naloxone. Slow or shallow breathing and blue lips are also overdose signs, and the text never says to wake him now.",
+          "suggestion": "Write \"Wake him now, stop the opioid and call his physician today. If he is hard to wake, breathing slowly or blue around the lips, his wife should give naloxone if she has it and call 911.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0235",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only detail in which something went wrong (a drug ran out and was not refilled), so it stands out slightly. The first-ever ibuprofen dose still pulls in a student who doesn't know methimazole.",
+          "suggestion": "Make C a lapse as well, for example \"Lisinopril ran out last week and was not refilled\", and explain why that wouldn't cause fever and confusion."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0241",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D is the only tooth with an acutely painful infection, so common sense picks it, and it would be treated under any protocol. The 5 mm half of the rule is never tested, because no symptomatic lesion under 5 mm is offered. B (brief cold sensitivity) is filler that no one would rush to treat before chemotherapy.",
+          "suggestion": "Replace B with \"Tooth 8: 3 mm periapical radiolucency, tender to biting since Friday\". Then a student has to know both parts of the rule: B fails on size and C fails on symptoms. Rewrite B's why line to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says that tooth 30 is treated but not how or by when, although chemotherapy starts in 10 days and the cited CH-8 gives timing.",
+          "suggestion": "Add one sentence, for example \"Root canal treatment in one visit, ideally at least a week before chemotherapy, fits her schedule\", and name the AAPD as the source of the interval."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 is too high as written, since the painful tooth is the natural guess.",
+          "suggestion": "Use 2, or keep 3 once B is a symptomatic lesion under 5 mm."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0234",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient nearly faints on standing, but nothing tells students how he should get to the hospital. \"An emergency department visit\" could be read as driving himself.",
+          "suggestion": "Add to the explanation: \"He should not drive. Have him call 911.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"His adrenal glands can't make enough cortisol on their own\" is stated as certain. The guideline describes a risk that varies widely from person to person.",
+          "suggestion": "Write \"his adrenal glands probably can't make enough cortisol on their own\"."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The claim that three years of prednisone 10 mg suppresses the adrenal glands isn't supported by END-13 or END-14.",
+          "suggestion": "Also cite END-10, which gives the dose and duration thresholds."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0240",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "B's why line calls extraction \"the only procedure that needs healing time\", but D's why line says the gums need days to recover after scaling.",
+          "suggestion": "Write \"It is the only procedure that needs weeks to heal; it should be done at least 14 days before radiation starts.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"Next week would leave 9\" is true only exactly seven days from now. A's \"there is time to make them\" is also tight, because the cited ORN-8 has fluoride trays in use about a week before radiation.",
+          "suggestion": "Write \"waiting a week would leave only 9\", and in A say \"impressions leave nothing to heal, and trays can still be ready if they are taken early next week\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0238",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what shows that the appliance controls his apnea, and A is \"Few breathing pauses on a sleep test with it in place\". Apnea means breathing pauses, so A restates the question and is the only choice that measures the disease. No knowledge of follow-up after an oral appliance is needed.",
+          "suggestion": "Put the tempting evidence in the stem and ask for the next step: \"Three months after delivery he feels rested, his wife hears no snoring and his bite is unchanged. What should happen next?\" Choices: refer him back to the sleep physician for a sleep test with the appliance in; see him yearly for bite checks, since his symptoms are gone; move the jaw further forward for a safety margin; repeat the sleepiness questionnaire in six months."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0242",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Each wrong choice carries its own harmless explanation (feels well and ran out of pills, started amlodipine, toothache), so blurred vision stands out. The highest reading in A is still a real lure, and telling symptoms from numbers is the point of the question.",
+          "suggestion": "Drop \"feels well, but\" from A so that students must notice for themselves that he reports no symptoms: \"226/128: ran out of his pills last week, no complaints today\"."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The readings have no unit.",
+          "suggestion": "Write \"Four adults have these blood pressures (mm Hg)\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0247",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names the complication and asks only for the lowest risk of it. A is the one choice with no surgery; B, C and D all cut or wound bone. A student who only knows that osteoradionecrosis is bone death after radiation picks A as the odd one out. The hyperbaric oxygen choice (C) can't tempt anyone here either: even a student who believes it works would rank extraction with oxygen above no extraction at all for risk.",
+          "suggestion": "Don't name the complication or the ranking. Ask 'Which is the best treatment for tooth 19?' The student then has to see the danger in the 68 Gy history and weigh C and D as real plans. The key, the explanation and the why lines still work, and the cited review supports root canal treatment even on an unrestorable tooth to avoid the extraction."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Bone that took about 68 Gy heals poorly for life' is firmer than the cited facts, which say only that no controlled study has established a safe interval after radiation.",
+          "suggestion": "'Bone that took about 68 Gy heals poorly, and no waiting time has been shown to make an extraction safe.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0245",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Choice D states its own cause ('sore from clenching'), so it is crossed out without interpreting the pattern. The other three make the student work out the cause.",
+          "suggestion": "Drop the diagnosis from the quote: 'It's stiff and sore when I wake up, and gone by lunch.' The why line for D already explains the clenching."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The secondary tag FK5 (host defense and immune mechanisms) doesn't fit angina, trigeminal neuralgia, pulpitis or clenching.",
+          "suggestion": "Use FK6 (general and disease-specific pathology) as the secondary tag, or drop it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0246",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation says a jaw muscle problem is ruled out because 'the headache and sore scalp don't fit one.' That is overstated and no cited fact supports it. Temporomandibular disorders commonly come with a temple headache, and a tender temporalis muscle can make the side of the head sore. A student could learn that headache argues against a jaw muscle disorder. What points to giant cell arteritis is the combination: age over 50, a new headache, scalp tenderness, and jaw pain that builds with chewing and stops within minutes of rest.",
+          "suggestion": "'A locked jaw is tempting because this looks like a jaw muscle problem, which can also cause headache. But a new headache at 74 with a sore scalp and jaw pain that fades within minutes of rest has to be treated as giant cell arteritis first.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The item tests recognizing a disease and its complication (vision loss), not immune mechanisms, so FK5 alone is a loose fit.",
+          "suggestion": "Make FK6 (general and disease-specific pathology) the primary tag and keep FK5 as secondary if wanted."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-medcx-0244",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation ('neutrophils fall under 500') and the why line for A ('well above 500') give the threshold with no unit, and the platelet threshold is never given, although the item teaches that platelets change the plan.",
+          "suggestion": "Write 'under 500/mm³' and add the platelet figure from the cited record: 'platelets under 60,000/mm³ (bleeding) and neutrophils under 500/mm³ (infection).'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

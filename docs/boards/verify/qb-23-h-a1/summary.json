@@ -1,0 +1,121 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The image agrees with the key, and the overlap at 30/29 and the open 29/28 contact both show at 300 px wide. But the front of tooth 30 also has a dark, blurred area at its neck, below the contact and just above the bone. A student may take it for the mesial decay in the note and pick C or D. The explanation and the why lines for C and D never mention it.",
+          "suggestion": "Add one sentence saying that the spot to judge is at the contact, under the white band, and that the shadow lower down at the neck of tooth 30 doesn't make the contact readable. Naming the shadow as cervical burnout would need its own cited fact."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The next stem in the set (R02) opens with \"You can now read both spots,\" which tells a student who reads ahead that at least one spot could not be read on this image, so it rules out D here.",
+          "suggestion": "If the case player lets students go back or see all items at once, reword R02's opening to \"Here is what the images show at tooth 30:\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0229",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "\"In the outer third of dentin a cavity is unlikely\" is stated as plain fact. The cited source is an expert consensus, and it allows \"unless otherwise indicated.\" The patient's high decay risk is the best argument for C, and neither the explanation nor C's why line answers it. The explanation uses her risk only as a reason to add infiltration.",
+          "suggestion": "Attribute the reading, for example \"European experts judge a cavity unlikely in the outer third of dentin,\" and add to C's why line that high risk is a reason to add sealing or infiltration, not to drill decay that is probably unbroken."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says varnish comes first on the ADA list, then credits the infiltration only to European experts. A student could conclude that the keyed combination is not an ADA option, but the cited guide lists resin infiltration plus 5% sodium fluoride varnish for these lesions.",
+          "suggestion": "Add that varnish together with resin infiltration is also on the ADA list."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The one mismatch is spelled out in everyday words in the stem: \"the surface is unbroken\" at tooth 28, then \"one open cavity\" in the trial. A careful reader can match the two with little knowledge of trials or decay. It is still a fair test of applying a trial to a patient, because the other three features must be checked against the case, but it is easier than its difficulty tag of 2.",
+          "suggestion": "Tag it difficulty 1, or make the student recognize the lesion type by describing the trial's lesions clinically, for example \"one lesion in a back tooth of each, with soft dentin exposed.\""
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The stem states \"the surface is unbroken\" as an observed fact, while R02 has just taught that a radiograph can't show whether a surface between the teeth is broken.",
+          "suggestion": "Write \"the decay stays in the enamel, so you take the surface to be unbroken.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0231",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A student can key A without knowing any interval. The stem says her risk \"was low\" at the last set, then adds a drying drug and sugar all day, so the answer must be \"sooner.\" A is the soonest choice, and B, C and D all wait. No wrong choice is too early, so the point being taught (6 to 18 months at raised risk) is never tested.",
+          "suggestion": "Move the last set closer so that \"today\" is too soon, for example 4 months ago, before she started oxybutynin (change \"a year ago\" to \"3 months ago\"). Offer: today, 4 months after the last set; in 8 months, 12 months after (key); in 20 months, 24 months after; in 32 months, 36 months after. Also cut \"when her decay risk was low\" and give the findings instead (no new decay, no sugar between meals, normal saliva), so the student has to judge the change in risk. Then update the explanation and the why lines."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D (\"When an exam finds new decay, whatever the date\") is the only choice with no date, and its absolute wording makes it easy to drop.",
+          "suggestion": "Replace it with a fourth dated interval, as in the set above."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "C's why line says waiting \"would leave new decay between the teeth unseen for 3 years.\" She has no known new decay, and any that formed could start at any time in those 3 years.",
+          "suggestion": "Write \"which could leave new decay between the teeth unseen for much of 3 years.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

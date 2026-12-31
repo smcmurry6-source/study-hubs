@@ -633,7 +633,7 @@
     "org": "CDC",
     "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
     "kind": "html",
-    "date": "undated (checked 2026-10-11)"
+    "date": "2026-12-15"
   },
   "cdc-seizure": {
     "title": "First Aid for Seizures",
@@ -1566,8 +1566,7 @@
     "org": "Open-access review (Europe PMC)",
     "citation": "Reed KL, Malamed SF, Fonner AM. Anesth Prog. 2012;59(3):127-137.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3468291/",
-    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3468291/fullTextXML",
-    "kind": "xml",
+    "kind": "html",
     "date": "2012"
   },
   "regional-anesthesia-review": {
@@ -1608,8 +1607,8 @@
     "org": "Open-access case report (Europe PMC)",
     "citation": "Jenyon T, Panthagani J, Green D. BMJ Case Rep. 2020;13(9):e234753. doi:10.1136/bcr-2020-234753",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
-    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7478029/fullTextXML",
-    "kind": "xml",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478029/",
+    "kind": "html",
     "date": "2020"
   },
   "dm-oraverse": {
@@ -13512,6 +13511,266 @@
     "kind": "xml",
     "date": "2021"
   },
+  "tab-incidence-2025": {
+    "title": "Transient apical breakdown: incidence, pathogenesis, and healing",
+    "org": "Dent Traumatol (open access)",
+    "citation": "Dent Traumatol. 2025. PMID 39445627",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11791466/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11791466",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "tab-patterns-2024": {
+    "title": "Radiographic characteristics and chronological patterns of transient apical breakdown in luxated permanent teeth (abstract)",
+    "org": "Clin Oral Investig",
+    "citation": "Clin Oral Investig. 2024;28:660. PMID 39604634",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39604634/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39604634&retmode=xml",
+    "kind": "xml",
+    "date": "2024",
+    "note": "Quotes are from the abstract."
+  },
+  "root-filled-orthodontics-2023": {
+    "title": "Orthodontically induced external apical root resorption of root-filled teeth vs vital pulp teeth: systematic review and meta-analysis",
+    "org": "BMC Oral Health (open access)",
+    "citation": "BMC Oral Health. 2023. PMID 37098519",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10131310/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10131310",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "root-filled-orthodontics-2026": {
+    "title": "External apical root resorption in endodontically treated versus vital teeth following orthodontic treatment: a systematic review (abstract)",
+    "org": "Minerva Dent Oral Sci",
+    "citation": "Minerva Dent Oral Sci. 2026;75:214-222. PMID 41773286",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41773286/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41773286&retmode=xml",
+    "kind": "xml",
+    "date": "2026",
+    "note": "Quotes are from the abstract."
+  },
+  "internal-resorption-2013": {
+    "title": "Management of internal root resorption on permanent teeth",
+    "org": "Int J Dent (open access)",
+    "citation": "Int J Dent. 2013. PMID 24348560",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3857824/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3857824",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "internal-resorption-2010": {
+    "title": "Internal root resorption: a review (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010. PMID 20630282",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20630282/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20630282&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "fungus-ball-zinc-2015": {
+    "title": "Maxillary fungus ball: zinc-oxide endodontic materials as a risk factor",
+    "org": "Acta Otorhinolaryngol Ital (open access)",
+    "citation": "Acta Otorhinolaryngol Ital. 2015. PMID 26019392",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4443559/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4443559",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "fungus-ball-case-control-2007": {
+    "title": "Risk of maxillary fungus ball in patients with endodontic treatment on maxillary teeth: a case-control study (abstract)",
+    "org": "Oral Surg Oral Med Oral Pathol Oral Radiol Endod",
+    "citation": "2007;103:433-436. PMID 17142068",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17142068/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17142068&retmode=xml",
+    "kind": "xml",
+    "date": "2007",
+    "note": "Quotes are from the abstract."
+  },
+  "fungus-ball-treatment-2021": {
+    "title": "Treatment of paranasal sinus fungus ball: a systematic review and meta-analysis (abstract)",
+    "org": "Ann Otol Rhinol Laryngol",
+    "citation": "2021;130:1302-1310. PMID 33733891",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33733891/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33733891&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "fungus-ball-ct-2022": {
+    "title": "Characterization of fungus ball CT-hyperdensities within maxillary and sphenoid sinuses (abstract)",
+    "org": "Dentomaxillofac Radiol",
+    "citation": "2022;51:20180384. PMID 35762348",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35762348/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35762348&retmode=xml",
+    "kind": "xml",
+    "date": "2022",
+    "note": "Quotes are from the abstract."
+  },
+  "mb2-magnification-2002": {
+    "title": "Effect of magnification on locating the MB2 canal in maxillary molars (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2002. PMID 12043874",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12043874/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12043874&retmode=xml",
+    "kind": "xml",
+    "date": "2002",
+    "note": "Quotes are from the abstract."
+  },
+  "talon-cusp-2022": {
+    "title": "Bilateral talon cusp in permanent maxillary lateral incisors: case report and clinico-pathological review",
+    "org": "J Oral Maxillofac Pathol (open access)",
+    "citation": "2022. PMID 35571304",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9106236/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9106236",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "talon-gemination-2026": {
+    "title": "Geminated maxillary incisors with talon cusp: a case report with management and narrative review",
+    "org": "Case Rep Dent (open access)",
+    "citation": "2026. PMID 43036530",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13770282/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13770282",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "antiresorptive-root-canal-2025": {
+    "title": "Endodontic treatment and management of patients under antiresorptive treatment: a scoping review on MRONJ risk",
+    "org": "Clin Oral Investig (open access)",
+    "citation": "Clin Oral Investig. 2025;29:466. PMID 40971002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12449421/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12449421",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "ultrasonic-burn-2005": {
+    "title": "Thermal injury through intraradicular heat transfer using ultrasonic devices (abstract)",
+    "org": "J Am Dent Assoc",
+    "citation": "J Am Dent Assoc. 2005. PMID 16196235",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16196235/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16196235&retmode=xml",
+    "kind": "xml",
+    "date": "2005",
+    "note": "Quotes are from the abstract."
+  },
+  "ultrasonic-post-heat-2006": {
+    "title": "The effect of ultrasonic post instrumentation on root surface temperature (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2006. PMID 17055912",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17055912/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17055912&retmode=xml",
+    "kind": "xml",
+    "date": "2006",
+    "note": "Quotes are from the abstract."
+  },
+  "ultrasonic-post-coolants-2010": {
+    "title": "Analysis of temperature rise and the use of coolants in the dissipation of ultrasonic heat buildup during post removal (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010. PMID 20951308",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20951308/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20951308&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "emphysema-root-canal-2019": {
+    "title": "Subcutaneous emphysema in patients undergoing root canal treatment: a systematic review (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2019;52:1586-1604. PMID 31271657",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31271657/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31271657&retmode=xml",
+    "kind": "xml",
+    "date": "2019",
+    "note": "Quotes are from the abstract."
+  },
+  "emphysema-mediastinal-2023": {
+    "title": "Pronounced mediastinal emphysema after restorative treatment of the lower left molar: a case report and systematic review",
+    "org": "Oral Maxillofac Surg (open access)",
+    "citation": "2023. PMID 35680758",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10457226/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10457226",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "emphysema-dental-1989": {
+    "title": "Cervicofacial emphysema following dental procedures (abstract)",
+    "org": "Aust Dent J",
+    "citation": "Aust Dent J. 1989. PMID 2684113",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2684113/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2684113&retmode=xml",
+    "kind": "xml",
+    "date": "1989",
+    "note": "Quotes are from the abstract."
+  },
+  "root-end-surgery-meta-2010": {
+    "title": "Outcome of endodontic surgery: a meta-analysis, part 1: traditional root-end surgery and endodontic microsurgery (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2010;36:1757-1765. PMID 20951283",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20951283/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20951283&retmode=xml",
+    "kind": "xml",
+    "date": "2010",
+    "note": "Quotes are from the abstract."
+  },
+  "surgical-endodontics-2022": {
+    "title": "Present status and future directions: Surgical endodontics (abstract)",
+    "org": "Int Endod J",
+    "citation": "Int Endod J. 2022. PMID 35670053",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/35670053/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=35670053&retmode=xml",
+    "kind": "xml",
+    "date": "2022",
+    "note": "Quotes are from the abstract."
+  },
+  "operating-microscope-2026": {
+    "title": "The dental operating microscope in endodontics: a narrative review",
+    "org": "Cureus (open access)",
+    "citation": "Cureus. 2026. PMID 42807697",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13618980/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13618980",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "torque-controlled-motors-2001": {
+    "title": "Advantages and disadvantages of new torque-controlled endodontic motors and low-torque NiTi rotary instrumentation (abstract)",
+    "org": "Aust Endod J",
+    "citation": "Aust Endod J. 2001. PMID 12360669",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12360669/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12360669&retmode=xml",
+    "kind": "xml",
+    "date": "2001",
+    "note": "Quotes are from the abstract."
+  },
+  "niti-fracture-types-2021": {
+    "title": "Incidence of different types of intracanal fracture of nickel-titanium rotary instruments: a systematic review (abstract)",
+    "org": "J Contemp Dent Pract",
+    "citation": "J Contemp Dent Pract. 2021. PMID 34267014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34267014/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34267014&retmode=xml",
+    "kind": "xml",
+    "date": "2021",
+    "note": "Quotes are from the abstract."
+  },
+  "niti-cyclic-fatigue-2002": {
+    "title": "Cyclic fatigue of endodontic nickel titanium rotary instruments: static and dynamic tests (abstract)",
+    "org": "J Endod",
+    "citation": "J Endod. 2002;28:448-451. PMID 12067126",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12067126/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12067126&retmode=xml",
+    "kind": "xml",
+    "date": "2002",
+    "note": "Quotes are from the abstract."
+  },
+  "glide-path-2024": {
+    "title": "Glide path in endodontics: a literature review of current knowledge",
+    "org": "Dent J (Basel) (open access)",
+    "citation": "Dent J (Basel). 2024. PMID 39195101",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11352993/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11352993",
+    "kind": "xml",
+    "date": "2024"
+  },
   "safer-contingency": {
     "title": "SAFER Guide 2. Contingency Planning",
     "org": "ASTP/ONC",
@@ -13754,6 +14013,2412 @@
     "url": "https://medlineplus.gov/hiv.html",
     "kind": "html",
     "date": "2026-12-31"
+  },
+  "anat-infraocclusion-1985": {
+    "title": "The effect of extraction of infraoccluded deciduous molars: a longitudinal study (abstract)",
+    "org": "American Journal of Orthodontics, via PubMed",
+    "citation": "Kurol J, Koch G. Am J Orthod. 1985;87(1):46-55. PMID 3855349",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3855349/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=3855349&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1985-01"
+  },
+  "anat-wrong-tooth-2017": {
+    "title": "Patient safety: reducing the risk of wrong tooth extraction (abstract)",
+    "org": "British Dental Journal, via PubMed",
+    "citation": "Cullingham P, Saksena A, Pemberton MN. Br Dent J. 2017;222(10):759-763. PMID 28546594",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28546594/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28546594&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017-05"
+  },
+  "anat-wrong-tooth-2019": {
+    "title": "The prevalence and causes of wrong tooth extraction (abstract)",
+    "org": "Nigerian Journal of Clinical Practice, via PubMed",
+    "citation": "Jan AM, Albenayan R, Alsharkawi D, et al. Niger J Clin Pract. 2019;22(12):1706-1714. PMID 31793478",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31793478/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31793478&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019-12"
+  },
+  "anat-cystic-node-2006": {
+    "title": "Cystic metastasis from head and neck squamous cell cancer: a distinct disease variant? (abstract)",
+    "org": "Head & Neck, via PubMed",
+    "citation": "Goldenberg D, Sciubba J, Koch WM. Head Neck. 2006;28(7):633-638. PMID 16477605",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16477605/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16477605&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006-07"
+  },
+  "anat-bifid-uvula-1985": {
+    "title": "Morphologic significance of bifid uvula (abstract)",
+    "org": "Pediatrics, via PubMed",
+    "citation": "Shprintzen RJ, Schwartz RH, Daniller A, et al. Pediatrics. 1985;75(3):553-561. PMID 3975126",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/3975126/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=3975126&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1985-03"
+  },
+  "anat-wrong-tooth-2021": {
+    "title": "Preventing Wrong Tooth Extraction",
+    "org": "Acta Stomatologica Croatica",
+    "citation": "Jacob O, Gough E, Thomas H. Acta Stomatol Croat. 2021;55(3):316-324. doi:10.15644/asc55/3/9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8514230/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8514230",
+    "kind": "xml",
+    "date": "2021-09"
+  },
+  "anat-peg-canine-2026": {
+    "title": "Association Between Lateral-Incisor Morphology and Palatally Impacted Maxillary Canines: A Systematic Review and Meta-Analysis",
+    "org": "Diagnostics",
+    "citation": "Nader A, Macari AT. Diagnostics (Basel). 2026;16(22). doi:10.3390/diagnostics16223724",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801771/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13801771",
+    "kind": "xml",
+    "date": "2026-11"
+  },
+  "anat-smoking-anomalies-2022": {
+    "title": "Maternal cigarette smoking before or during pregnancy increases the risk of birth congenital anomalies: a population-based retrospective cohort study of 12 million mother-infant pairs",
+    "org": "BMC Medicine",
+    "citation": "Yang L, Wang H, Yang L, et al. BMC Med. 2022;20(1):4. doi:10.1186/s12916-021-02196-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8750764/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8750764",
+    "kind": "xml",
+    "date": "2022-01"
+  },
+  "anat-cleft-ome-2026": {
+    "title": "Otitis Media With Effusion in Patients With Cleft Palate",
+    "org": "Clinical Pediatrics",
+    "citation": "McGlone M, Solomon D, Bjorling A, et al. Clin Pediatr (Phila). 2026;65(3):429-436. doi:10.1177/00099228251375281",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12864531/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12864531",
+    "kind": "xml",
+    "date": "2026-03"
+  },
+  "anat-tvp-ear-2016": {
+    "title": "The role of the tensor veli palatini muscle in the development of cleft palate-associated middle ear problems",
+    "org": "Clinical Oral Investigations",
+    "citation": "Heidsieck DS, Smarius BJ, Oomen KP, et al. Clin Oral Investig. 2016;20(7):1389-1401. doi:10.1007/s00784-016-1828-x",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4992026/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4992026",
+    "kind": "xml",
+    "date": "2016-09"
+  },
+  "anat-implant-fom-2019": {
+    "title": "Floor of the mouth hemorrhage subsequent to dental implant placement in the anterior mandible",
+    "org": "Clinical, Cosmetic and Investigational Dentistry",
+    "citation": "Peñarrocha-Diago M, Balaguer-Martí JC, Peñarrocha-Oltra D, et al. Clin Cosmet Investig Dent. 2019;11:235-242. doi:10.2147/CCIDE.S207120",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6690045/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6690045",
+    "kind": "xml",
+    "date": "2019-08"
+  },
+  "anat-implant-fom-2015": {
+    "title": "Vital Life-Threatening Hematoma after Implant Insertion in the Anterior Mandible: A Case Report and Review of the Literature",
+    "org": "Case Reports in Dentistry",
+    "citation": "Schiegnitz E, Moergel M, Wagner W. Case Rep Dent. 2015;2015:531865. doi:10.1155/2015/531865",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4628691/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4628691",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "anat-first-branchial-2017": {
+    "title": "First branchial cleft anomalies in children: Experience with 30 cases",
+    "org": "Experimental and Therapeutic Medicine",
+    "citation": "Li W, Zhao L, Xu H, et al. Exp Ther Med. 2017;14(1):333-337. doi:10.3892/etm.2017.4511",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5488406/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5488406",
+    "kind": "xml",
+    "date": "2017-07"
+  },
+  "anat-first-branchial-2014": {
+    "title": "First branchial cleft anomaly: clinical insight into its relevance in otolaryngology with pediatric considerations (abstract)",
+    "org": "Indian Journal of Otolaryngology and Head & Neck Surgery",
+    "citation": "Maithani T, Pandey A, Dey D, et al. Indian J Otolaryngol Head Neck Surg. 2014;66(Suppl 1):271-276. doi:10.1007/s12070-012-0482-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3918325/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3918325",
+    "kind": "xml",
+    "date": "2014-01"
+  },
+  "anat-lingual-injury-2025": {
+    "title": "Lingual nerve injuries: recognized complications or preventable errors?",
+    "org": "Frontiers in Oral Health",
+    "citation": "Van der Cruyssen F, Willaert R, Miloro M. Front Oral Health. 2025;6:1608292. doi:10.3389/froh.2025.1608292",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12245760/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12245760",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "aapd-dental-growth": {
+    "title": "Dental Growth and Development (chart)",
+    "org": "American Academy of Pediatric Dentistry, adapted from Logan and Kronfeld with ADA permission",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/r_dentalgrowth.pdf",
+    "kind": "pdf",
+    "date": "2003",
+    "citation": "The Reference Manual of Pediatric Dentistry, Resources: Growth and Development, p. 616. Adapted 2003."
+  },
+  "acpa-parameters-2024": {
+    "title": "Parameters of Care for Evaluation and Treatment of Individuals with Cleft Lip/Palate and/or Other Craniofacial Conditions",
+    "org": "American Cleft Palate Craniofacial Association",
+    "url": "https://acpacares.org/wp-content/uploads/2026/11/2024-ACPA_ParametersOfCare_Final-v2.0-2026.pdf",
+    "kind": "pdf",
+    "date": "2024",
+    "citation": "ACPA. Parameters of Care, 2024 (version 2.0, 2026)."
+  },
+  "acog-tobacco-pregnancy": {
+    "title": "Tobacco, Alcohol, Drugs, and Pregnancy (FAQ)",
+    "org": "American College of Obstetricians and Gynecologists",
+    "url": "https://www.acog.org/womens-health/faqs/tobacco-alcohol-drugs-and-pregnancy",
+    "kind": "html",
+    "date": "2025-11"
+  },
+  "anat-node-drainage-2011": {
+    "title": "Guidelines for delineation of lymphatic clinical target volumes for high conformal radiotherapy: head and neck region",
+    "org": "Radiation Oncology",
+    "citation": "Vorwerk H, Hess CF. Radiat Oncol. 2011;6:97. doi:10.1186/1748-717X-6-97",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3178490/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3178490",
+    "kind": "xml",
+    "date": "2011-08"
+  },
+  "anat-jrp-2023": {
+    "title": "Juvenile Recurrent Parotitis: Video-Documented Sialendoscopy",
+    "org": "Journal of Clinical Medicine",
+    "citation": "Soriano-Martín D, García-Consuegra L, Junquera L, et al. J Clin Med. 2023;12(21). doi:10.3390/jcm12216842",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10649241/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10649241",
+    "kind": "xml",
+    "date": "2023-10"
+  },
+  "dm-afinitor": {
+    "title": "Afinitor (everolimus) tablets, Novartis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2150f73a-179b-4afc-b8ce-67c85cc72f04",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2150f73a-179b-4afc-b8ce-67c85cc72f04.xml",
+    "kind": "spl",
+    "date": "2026-06-11"
+  },
+  "dm-humira": {
+    "title": "Humira (adalimumab) injection, AbbVie",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=608d4f0d-b19f-46d3-749a-7159aa5f933d",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/608d4f0d-b19f-46d3-749a-7159aa5f933d.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "dm-sutent": {
+    "title": "Sutent (sunitinib malate) capsules, Pfizer",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c.xml",
+    "kind": "spl",
+    "date": "2026-02-23"
+  },
+  "dm-dilantin": {
+    "title": "Dilantin (extended phenytoin sodium) capsules",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db8c69b0-4697-433e-98c7-b0b2d2c52a83",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/db8c69b0-4697-433e-98c7-b0b2d2c52a83.xml",
+    "kind": "spl",
+    "date": "2026-12-07"
+  },
+  "dm-cosentyx": {
+    "title": "Cosentyx (secukinumab) injection, Novartis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=77c4b13e-7df3-42d4-81db-3d0cddb7f67a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/77c4b13e-7df3-42d4-81db-3d0cddb7f67a.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "dm-dupixent": {
+    "title": "Dupixent (dupilumab) injection, Sanofi-Aventis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=595f437d-2729-40bb-9c62-c8ece1f82780",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/595f437d-2729-40bb-9c62-c8ece1f82780.xml",
+    "kind": "spl",
+    "date": "2026-08-07"
+  },
+  "dm-nemluvio": {
+    "title": "Nemluvio (nemolizumab-ilto) injection, Galderma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9229ef1-ac60-4c24-afb6-009d3c781687",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/e9229ef1-ac60-4c24-afb6-009d3c781687.xml",
+    "kind": "spl",
+    "date": "2025-12-16"
+  },
+  "dm-adbry": {
+    "title": "Adbry (tralokinumab-ldrm) injection, LEO Pharma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8020b69-3001-44e2-9b5d-5f93d9aaf6e1",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d8020b69-3001-44e2-9b5d-5f93d9aaf6e1.xml",
+    "kind": "spl",
+    "date": "2025-12-19"
+  },
+  "il17-candida-2022": {
+    "title": "A Practical Guide to the Management of Oral Candidiasis in Patients with Plaque Psoriasis Receiving Treatments That Target Interleukin-17",
+    "org": "Dermatology and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8941045/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8941045&rettype=xml",
+    "kind": "xml",
+    "date": "2022-03"
+  },
+  "dm-bismuth": {
+    "title": "Bismuth subsalicylate suspension 525 mg per 30 mL",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=609b5203-cd98-8a25-e063-6394a90aedf8",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/609b5203-cd98-8a25-e063-6394a90aedf8.xml",
+    "kind": "spl",
+    "date": "2026-12-23"
+  },
+  "bmj-rule-of-three-1995": {
+    "title": "Probability of adverse events that have not yet occurred: a statistical reminder",
+    "org": "BMJ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2550668&rettype=xml",
+    "kind": "xml",
+    "date": "1995-09-02"
+  },
+  "cfr-42-2-36": {
+    "title": "42 CFR 2.36, Disclosures to prescription drug monitoring programs",
+    "org": "HHS (Code of Federal Regulations)",
+    "url": "https://www.ecfr.gov/current/title-42/section-2.36",
+    "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol1/xml/CFR-2024-title42-vol1-sec2-36.xml",
+    "kind": "xml",
+    "date": "2024-10-01"
+  },
+  "ky-pdmp-otp-2023": {
+    "title": "Drugs involved in Kentucky drug poisoning deaths and relation with antecedent controlled substance prescription dispensing",
+    "org": "Substance Abuse Treatment, Prevention, and Policy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10474700/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10474700&rettype=xml",
+    "kind": "xml",
+    "date": "2023-09-01"
+  },
+  "vacv-neuro-2025": {
+    "title": "Valacyclovir-induced neurotoxicity and nephrotoxicity in an elderly patient with a history of nephrectomy: a case report",
+    "org": "BMC Nephrology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123862/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12123862&rettype=xml",
+    "kind": "xml",
+    "date": "2025-05-30"
+  },
+  "merck-anaerobes": {
+    "title": "Overview of Anaerobic Bacteria",
+    "org": "Merck Manual, Professional Edition",
+    "url": "https://www.merckmanuals.com/professional/infectious-diseases/anaerobic-bacteria/overview-of-anaerobic-bacteria",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cureus-dental-labs-2024": {
+    "title": "Role of Laboratory Tests in Enhancing Diagnosis and Treatment Planning for Dentists: A Review of Evidence-Based Practices",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11563189/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11563189&rettype=xml",
+    "kind": "xml",
+    "date": "2024-11"
+  },
+  "idsa-candidiasis-2016": {
+    "title": "Clinical Practice Guideline for the Management of Candidiasis: 2016 Update by IDSA",
+    "org": "Infectious Diseases Society of America",
+    "url": "https://www.idsociety.org/practice-guideline/candidiasis/",
+    "kind": "html",
+    "date": "2015-12-16"
+  },
+  "ici-sicca-2019": {
+    "title": "Sicca Syndrome Associated with Immune Checkpoint Inhibitor Therapy",
+    "org": "The Oncologist",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738284/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6738284&rettype=xml",
+    "kind": "xml",
+    "date": "2019-09"
+  },
+  "krusei-2020": {
+    "title": "Current Aspects in the Biology, Pathogeny, and Treatment of Candida krusei, a Neglected Fungal Pathogen",
+    "org": "Infection and Drug Resistance",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7293913/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7293913&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fda-recall-defs": {
+    "title": "Recalls Background and Definitions",
+    "org": "FDA",
+    "url": "https://www.fda.gov/safety/industry-guidance-recalls/recalls-background-and-definitions",
+    "kind": "html",
+    "date": "2014-07-31"
+  },
+  "cfr-21-7-49": {
+    "title": "21 CFR 7.49, Recall communications",
+    "org": "Cornell Legal Information Institute",
+    "url": "https://www.law.cornell.edu/cfr/text/21/7.49",
+    "kind": "html",
+    "date": "2026"
+  },
+  "elf-acp-dentures-2011": {
+    "title": "Guidelines for the care and maintenance of complete dentures (summary of the ACP 2011 guideline)",
+    "org": "National Elf Service (The Dental Elf)",
+    "url": "https://www.nationalelfservice.net/publication-types/guideline/guidelines-for-the-care-and-maintenance-of-complete-dentures/",
+    "kind": "html",
+    "date": "2011"
+  },
+  "edentulous-oral-cancer-2025": {
+    "title": "Detecting oral cancer in edentulous patients during denture fabrication by Prosthodontists",
+    "org": "Bioinformation",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12357708/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12357708&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "denture-sleep-pneumonia-2015": {
+    "title": "Denture wearing during sleep doubles the risk of pneumonia in the very elderly",
+    "org": "Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25294364/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25294364&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "cochrane-splints-bruxism-2007": {
+    "title": "Occlusal splints for treating sleep bruxism (tooth grinding)",
+    "org": "Cochrane Database of Systematic Reviews",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17943862/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17943862&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "bdj-sleep-bruxism-2018": {
+    "title": "Sleep bruxism: an overview for clinicians",
+    "org": "British Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30237554/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30237554&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "supraeruption-implant-2020": {
+    "title": "Supraeruption as a consideration for implant restoration",
+    "org": "Journal of Periodontal & Implant Science",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7443384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7443384&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "molar-intrusion-case-2023": {
+    "title": "Adjunctive controlled intrusion of the maxillary first molar using orthodontic miniscrews",
+    "org": "Journal of Surgical Case Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9928228/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9928228&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "molar-intrusion-space-2020": {
+    "title": "Miniscrew Implants for Intrusion of Supraerupted Molar: A Noninvasive Approach for Space Regaining",
+    "org": "Contemporary Clinical Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6974985/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6974985&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "treatment-planning-phases-2012": {
+    "title": "Treatment planning in conservative dentistry",
+    "org": "Journal of Pharmacy & Bioallied Sciences",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3467905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3467905&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "fdp-secondary-caries-2022": {
+    "title": "Secondary caries in fixed dental prostheses: Long-term clinical evaluation",
+    "org": "Clinical and Experimental Dental Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9932257/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9932257&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "lateral-implant-space-2010": {
+    "title": "Postorthodontic root approximation after opening space for maxillary lateral incisor implants",
+    "org": "American Journal of Orthodontics and Dentofacial Orthopedics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20152659/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20152659&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "anterior-implant-space-2019": {
+    "title": "Frequency of adequate mesiodistal space and faciolingual alveolar width for implant placement at anterior tooth positions",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31439205/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31439205&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "lab-impression-quality-2017": {
+    "title": "The quality of fixed prosthodontic impressions: An assessment of crown and bridge impressions received at commercial laboratories",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28601188/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28601188&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "ios-margin-factors-2017": {
+    "title": "Confounding factors affecting the marginal quality of an intra-oral scan",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28189718/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28189718&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "ios-rescan-holes-2022": {
+    "title": "Influence of rescanning mesh holes on the accuracy of an intraoral scanner: An in vivo study",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34656658/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34656658&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "zirconia-rmgi-sac-2023": {
+    "title": "Comparison of the clinical outcomes of resin-modified glass ionomer and self-adhesive resin cementations for full-coverage zirconia restorations",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37230241/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37230241&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "zirconia-gi-rct-2025": {
+    "title": "Influence of Glass Ionomer-based Luting Cements on the Clinical Success of Zirconia Crowns: Randomized Clinical Trial",
+    "org": "Operative Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39905803/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39905803&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "cadcam-crown-strength-2006": {
+    "title": "Strength and fracture pattern of monolithic CAD/CAM-generated posterior crowns",
+    "org": "Dental Materials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16040113/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16040113&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "ld-occlusal-thickness-2024": {
+    "title": "Evaluating fatigue resistance in occlusal veneers: a comparative study of processing techniques and material thickness of lithium disilicate (IPS e.max Press vs. IPS e.max CAD)",
+    "org": "BMC Oral Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11665127/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11665127&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "thin-ceramic-crowns-2026": {
+    "title": "Mechanical behavior and laboratory survival of thin and ultrathin ceramic crowns: A systematic review and meta-analysis",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41084098/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41084098&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "anat-turner-2010": {
+    "title": "Turner's hypoplasia and non-vitality: A case report of sequelae in permanent tooth",
+    "org": "Contemporary Clinical Dentistry",
+    "citation": "Geetha Priya PR, John JB, Elango I. Contemp Clin Dent. 2010;1(4):251-254. doi:10.4103/0976-237X.76395",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3220148/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3220148",
+    "kind": "xml",
+    "date": "2010-10"
+  },
+  "anat-primary-caries-enamel-2005": {
+    "title": "Does caries in primary teeth predict enamel defects in permanent teeth? A longitudinal study (abstract)",
+    "org": "Journal of Dental Research",
+    "citation": "Broadbent JM, Thomson WM, Williams SM. J Dent Res. 2005;84(3):260-264. doi:10.1177/154405910508400310",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15723867/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15723867&retmode=xml",
+    "kind": "xml",
+    "date": "2005-03"
+  },
+  "cms-cib-dental-2018": {
+    "title": "CMCS Informational Bulletin: Aligning Dental Payment Policies and Periodicity Schedules in the Medicaid and CHIP Programs",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib050418.pdf",
+    "kind": "pdf",
+    "date": "2018-05-04"
+  },
+  "anat-psa-hematoma-2022": {
+    "title": "Edema and hematoma after local anesthesia via posterior superior alveolar nerve block: a case report",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "Marques ALN, Figueroba SR, Mafra MAT, et al. J Dent Anesth Pain Med. 2022;22(3):227-231. doi:10.17245/jdapm.2022.22.3.227",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9171334/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9171334",
+    "kind": "xml",
+    "date": "2022-05"
+  },
+  "anat-22q-immune-2023": {
+    "title": "Clinical Practice Guidelines for the Immunological Management of Chromosome 22q11.2 Deletion Syndrome and Other Defects in Thymic Development",
+    "org": "Journal of Clinical Immunology",
+    "citation": "Mustillo PJ, Sullivan KE, Chinn IK, et al. J Clin Immunol. 2023;43(2):247-270. doi:10.1007/s10875-022-01418-y",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892161/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9892161",
+    "kind": "xml",
+    "date": "2023-01"
+  },
+  "anat-premolar-concavity-2026": {
+    "title": "Prevalence, symmetry and characterization of radicular concavities in human upper premolars (abstract)",
+    "org": "Annals of Anatomy",
+    "citation": "Mäder L, Deschner J, Mildenberger P, et al. Ann Anat. 2026;263:152746. doi:10.1016/j.aanat.2025.152746",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41077096/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41077096&retmode=xml",
+    "kind": "xml",
+    "date": "2025-10"
+  },
+  "anat-premolar-concavity-2024": {
+    "title": "Evaluation of the relationship between periodontal bone destruction and mesial root concavity of the maxillary first premolar",
+    "org": "BMC Oral Health",
+    "citation": "Beycioglu Z, Acar B, Ocak M, et al. BMC Oral Health. 2024;24:735. doi:10.1186/s12903-024-04494-1",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11210086/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11210086",
+    "kind": "xml",
+    "date": "2024-06"
+  },
+  "anat-supraeruption-2020": {
+    "title": "Supraeruption as a consideration for implant restoration",
+    "org": "Journal of Periodontal & Implant Science",
+    "citation": "Lee BA, Kim B, Kim YT. J Periodontal Implant Sci. 2020;50(4):260-267. doi:10.5051/jpis.2000140007",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7443384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7443384",
+    "kind": "xml",
+    "date": "2020-07"
+  },
+  "anat-leeway-arch-2025": {
+    "title": "Managing the Leeway Space in Mixed Dentition Using a Passive Lingual Arch: A Systematic Review",
+    "org": "Dentistry Journal",
+    "citation": "Dent J (Basel). 2025;13(3):135. doi:10.3390/dj13030135",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11941238/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11941238",
+    "kind": "xml",
+    "date": "2025-03"
+  },
+  "anat-leeway-2021": {
+    "title": "Effects of Gender and Age in Mandibular Leeway Space for Taiwanese Children",
+    "org": "Children",
+    "citation": "Sun KT, Wu YZ, Hsu JT, et al. Children (Basel). 2021;8(11):999. doi:10.3390/children8110999",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8621971/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8621971",
+    "kind": "xml",
+    "date": "2021-11"
+  },
+  "anat-group-function-2025": {
+    "title": "Clinical investigation of the correlation between tooth wear and dynamic functional occlusal condition in Chinese cohort",
+    "org": "BMC Oral Health",
+    "citation": "Guo C, Yang C, Li Y, et al. BMC Oral Health. 2025;25:1495. doi:10.1186/s12903-025-06924-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12482874/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12482874",
+    "kind": "xml",
+    "date": "2025-09"
+  },
+  "anat-food-impaction-2023": {
+    "title": "Food Impaction in Dentistry: Revisited",
+    "org": "Oral Health & Preventive Dentistry",
+    "citation": "Truong VM, Kim S, Yi YJ, et al. Oral Health Prev Dent. 2023;21:229-242. doi:10.3290/j.ohpd.b4172837",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11619868/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11619868",
+    "kind": "xml",
+    "date": "2023-06"
+  },
+  "anat-crossbite-2012": {
+    "title": "Posterior crossbite - treatment and stability",
+    "org": "Journal of Applied Oral Science",
+    "citation": "Almeida RR, Almeida MR, Oltramari-Navarro PV, et al. J Appl Oral Sci. 2012;20(2):286-294. doi:10.1590/S1678-77572012000200026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3894776/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3894776",
+    "kind": "xml",
+    "date": "2012-03"
+  },
+  "anat-riga-fede-2015": {
+    "title": "Riga-Fede Disease Associated with Natal Teeth: Two Different Approaches in the Same Case",
+    "org": "Case Reports in Dentistry",
+    "citation": "Volpato LE, Simões CA, Simões F, et al. Case Rep Dent. 2015;2015:234961. doi:10.1155/2015/234961",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4569785/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4569785",
+    "kind": "xml",
+    "date": "2015-09"
+  },
+  "anat-natal-teeth-2025": {
+    "title": "Natal and neonatal teeth in newborns and infants: a case-control study",
+    "org": "Scientific Reports",
+    "citation": "Krasuska-Sławińska E, Turska-Szybka A, Pham A, et al. Sci Rep. 2025;15:36912. doi:10.1038/s41598-025-20907-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12546940/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12546940",
+    "kind": "xml",
+    "date": "2025-10"
+  },
+  "merck-zoster-oticus": {
+    "title": "Herpes Zoster Oticus",
+    "org": "Merck Manual Professional Edition",
+    "url": "https://www.merckmanuals.com/professional/ear-nose-and-throat-disorders/inner-ear-disorders/herpes-zoster-oticus",
+    "kind": "html",
+    "date": "2026"
+  },
+  "anat-ramsay-hunt-2018": {
+    "title": "Ramsay Hunt syndrome",
+    "org": "Journal of Dental Anesthesia and Pain Medicine",
+    "citation": "Jeon Y, Lee H. J Dent Anesth Pain Med. 2018;18(6):333-337. doi:10.17245/jdapm.2018.18.6.333",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6323042/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6323042",
+    "kind": "xml",
+    "date": "2018-12"
+  },
+  "ada-sleep-apnea": {
+    "title": "Sleep Apnea (Obstructive) (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/sleep-apnea-obstructive",
+    "kind": "html",
+    "date": "2023-01-09"
+  },
+  "anesthprog-oral-sedation-2007": {
+    "title": "Oral Sedation: A Primer on Anxiolysis for the Adult Patient",
+    "org": "Anesthesia Progress (peer-reviewed CE review)",
+    "citation": "Donaldson M, Gizzarelli G, Chanpong B. Anesth Prog 2007;54(3):118-129",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1993866/",
+    "kind": "html",
+    "date": "2007"
+  },
+  "sasm-osa-screening-2016": {
+    "title": "Society of Anesthesia and Sleep Medicine Guidelines on Preoperative Screening and Assessment of Adult Patients With Obstructive Sleep Apnea",
+    "org": "Anesth Analg",
+    "citation": "Chung F, et al. Anesth Analg 2016;123(2):452-473",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4956681/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4956681&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "cfr-42-416-52": {
+    "title": "42 CFR 416.52, Conditions for coverage: Patient admission, assessment and discharge (ambulatory surgical centers)",
+    "org": "CMS (Code of Federal Regulations)",
+    "url": "https://www.ecfr.gov/current/title-42/section-416.52",
+    "fetch": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-11-01/title-42?part=416&section=416.52",
+    "kind": "html",
+    "date": "2019-09-30"
+  },
+  "aapd-aap-sedation-2019": {
+    "title": "Guidelines for Monitoring and Management of Pediatric Patients Before, During, and After Sedation for Diagnostic and Therapeutic Procedures",
+    "org": "AAPD and American Academy of Pediatrics",
+    "citation": "Coté CJ, Wilson S, AAPD, AAP. Pediatr Dent 2019;41(4):E26-E52",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_monitoringsedation.pdf",
+    "kind": "pdf",
+    "date": "2019"
+  },
+  "dm-flumazenil": {
+    "title": "Flumazenil injection, Fresenius Kabi",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a72d9fc1-121c-455d-93a9-002378c9968f",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a72d9fc1-121c-455d-93a9-002378c9968f.xml",
+    "kind": "spl",
+    "date": "2025-03-27"
+  },
+  "ada-nitrous-oxide": {
+    "title": "Nitrous Oxide (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/nitrous-oxide",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "osha-waste-anesthetic-gases": {
+    "title": "Anesthetic Gases: Guidelines for Workplace Exposures",
+    "org": "OSHA",
+    "url": "https://www.osha.gov/waste-anesthetic-gases/workplace-exposures-guidelines",
+    "kind": "html",
+    "date": "2000-05-18"
+  },
+  "bdj-trauma-informed-2025": {
+    "title": "Safe haven: a trauma-informed care model for oral health practitioners (commentary)",
+    "org": "Br Dent J",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12662799/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12662799&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "bdj-trauma-phrases-2026": {
+    "title": "Communication phrases to support trauma-informed care in oral health: a concise review",
+    "org": "Br Dent J",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13694214/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13694214&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "graft-religion-trials-2020": {
+    "title": "\"Religious Belief\": An Undervalued Ethical Inclusion Criterion for Clinical Trials on Bone Grafting Procedures",
+    "org": "Journal of Religion and Health",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31154591/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31154591&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fish-gelatin-membrane-2024": {
+    "title": "Evaluation of a hydroxyapatite-crosslinked fish gelatin membranes",
+    "org": "Journal of Dental Sciences",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38618111/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38618111&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "collagen-islamic-review-2026": {
+    "title": "Animal-derived collagen and Islamic religious prescriptions: a systematic review",
+    "org": "Clinical Rheumatology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42348129/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42348129&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "implants-adolescents-2001": {
+    "title": "Orthodontic aspects of the use of oral implants in adolescents: a 10-year follow-up study",
+    "org": "European Journal of Orthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11890067/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11890067&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "growth-cessation-implants-2007": {
+    "title": "Determining the cessation of vertical growth of the craniofacial structures to facilitate placement of single-tooth implants",
+    "org": "American Journal of Orthodontics and Dentofacial Orthopedics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17448387/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17448387&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "eruption-beside-implants-2020": {
+    "title": "Continuous tooth eruption adjacent to single-implant restorations in the anterior maxilla: aetiology, mechanism and outcomes",
+    "org": "International Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32149398/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32149398&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "implant-step-adults-2004": {
+    "title": "Long-term vertical changes of the anterior maxillary teeth adjacent to single implants in young and mature adults",
+    "org": "Journal of Clinical Periodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15491321/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15491321&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "implant-infraocclusion-adults-2020": {
+    "title": "Occlusal Migration of Teeth Adjacent to Implant Prostheses in Adults: A Long-Term Study",
+    "org": "International Journal of Oral and Maxillofacial Implants",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32142571/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32142571&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "ds-microwave-trial-2008": {
+    "title": "Effectiveness of microwave disinfection of complete dentures on the treatment of Candida-related denture stomatitis",
+    "org": "Journal of Oral Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18466276/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18466276&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "ds-microwave-review-2021": {
+    "title": "Effectiveness of denture microwave disinfection for treatment of denture stomatitis: A systematic review and meta-analysis",
+    "org": "International Journal of Dental Hygiene",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33022878/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33022878&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "denture-lesions-geriatric-2014": {
+    "title": "Risk factors for denture-related oral mucosal lesions in a geriatric population",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24355508/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24355508&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "denture-lesions-maxillary-2019": {
+    "title": "Analysis of risk factors for maxillary denture-related oral mucosal lesions: A cross-sectional study",
+    "org": "Medicina Oral, Patologia Oral y Cirugia Bucal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31011141/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31011141&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "denture-adaptation-time-2023": {
+    "title": "Nonadaptation to New Mandibular Complete Dentures: A Survival Analysis and Interpretation of the Time to Adaptation",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37699180/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37699180&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "denture-adaptation-2015": {
+    "title": "Changes in patient satisfaction and masticatory efficiency during adaptation to new dentures",
+    "org": "Compendium of Continuing Education in Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25822743/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25822743&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "mh-dentures": {
+    "title": "MouthHealthy: Dentures",
+    "org": "American Dental Association (MouthHealthy)",
+    "citation": "American Dental Association. MouthHealthy: Dentures. mouthhealthy.org.",
+    "url": "https://www.mouthhealthy.org/all-topics-a-z/dentures",
+    "kind": "html",
+    "date": "accessed 2026-12-31"
+  },
+  "overdenture-caries-1990": {
+    "title": "Caries: a problem in an overdenture population",
+    "org": "Community Dentistry and Oral Epidemiology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2404655/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2404655&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "overdenture-tissue-1978": {
+    "title": "Tissue response to overdenture therapy",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/364011/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=364011&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1978"
+  },
+  "overdenture-gel-trial-1990": {
+    "title": "Caries control in overdenture patients: 18-month evaluation on fluoride and chlorhexidine therapies",
+    "org": "Caries Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2261610/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2261610&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "reflect-trial-2026": {
+    "title": "REFLECT: A Randomised controlled trial to Evaluate the effectiveness and cost benefit of prescribing high dose FLuoride toothpaste in preventing and treating dEntal Caries in high-risk older adulTs",
+    "org": "JDR Clinical and Translational Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/43191681/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=43191681&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cocr-bleach-vinegar-2024": {
+    "title": "Effects of disinfection with a vinegar-hydrogen peroxide mixture on the surface composition and topography of a cobalt chromium alloy",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36543703/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36543703&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "rpd-abutment-crowns-1994": {
+    "title": "The construction of crowns for removable partial denture abutment teeth",
+    "org": "Quintessence International",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7991768/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7991768&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "ovd-increase-review-2012": {
+    "title": "Clinical considerations for increasing occlusal vertical dimension: a review",
+    "org": "Australian Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22369551/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22369551&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "eruption-attrition-1995": {
+    "title": "The relation between tooth eruption and alveolar crest height in a human skeletal sample",
+    "org": "Archives of Oral Biology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/7605245/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=7605245&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1995"
+  },
+  "eruption-spitalfields-1990": {
+    "title": "Continuing tooth eruption and alveolar crest height in an eighteenth-century population from Spitalfields, east London",
+    "org": "Archives of Oral Biology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/2188638/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=2188638&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1990"
+  },
+  "crown-lengthening-review-2010": {
+    "title": "Contemporary crown-lengthening therapy: a review",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20516094/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20516094&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "metamerism-zirconia-2024": {
+    "title": "Illuminant metamerism between natural teeth and zirconia restorations evaluated with a chromatic adaptation transform",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37696745/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37696745&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "crown-lengthening-margin-2020": {
+    "title": "Stability of the gingival margin after an aesthetic crown lengthening procedure in the anterior region by means of a replaced flap and buccal osseous surgery: a prospective study",
+    "org": "Clinical Oral Investigations",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32124069/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32124069&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "rpd-retrofit-crown-2023": {
+    "title": "Retrofitting of an implant-supported surveyed crown under an existing removable partial denture by using an acrylic resin template",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34187700/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34187700&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "crown-lengthening-furcation-2003": {
+    "title": "Crown lengthening in mandibular molars: a 5-year retrospective radiographic analysis",
+    "org": "Journal of Periodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12886991/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12886991&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2003"
+  },
+  "implant-vs-bridge-economics-2012": {
+    "title": "Implants versus short-span fixed bridges: survival, complications, patients' benefits. A systematic review on economic aspects",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23062127/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23062127&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "complete-crown-preps-2001": {
+    "title": "Tooth preparations for complete crowns: an art form based on scientific principles",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11319534/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11319534&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "short-molar-resistance-2011": {
+    "title": "The influence of auxiliary features on the resistance form of short molars prepared for complete cast crowns",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22024180/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22024180&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "auxiliary-features-2004": {
+    "title": "The effectiveness of auxiliary features on a tooth preparation with inadequate resistance form",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14739891/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14739891&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "denture-ovd-2011": {
+    "title": "Occlusal vertical dimension in removable complete dentures (Dutch, English abstract)",
+    "org": "Nederlands Tijdschrift voor Tandheelkunde",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22292357/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22292357&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "copy-denture-dementia-2021": {
+    "title": "Complete Denture Fabrication Using Digitally Fabricated Copy Dentures for a Patient with Moderate Dementia",
+    "org": "Case Reports in Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8331307/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8331307&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "copy-denture-technique-2014": {
+    "title": "Complete denture copy technique: a practical application",
+    "org": "Singapore Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25496588/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25496588&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "copy-denture-critique-1994": {
+    "title": "Copy denture technique: a critique",
+    "org": "Dental Update",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8056111/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8056111&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "edentate-elders-2014": {
+    "title": "Interventions for edentate elders: what is the evidence?",
+    "org": "Gerodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24446979/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24446979&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "implant-cantilever-esthetic-2017": {
+    "title": "How to treat two adjacent missing teeth with dental implants: a systematic review on single implant-supported two-unit cantilever FDPs and results of a 5-year prospective comparative study in the aesthetic zone",
+    "org": "Journal of Oral Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28301683/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28301683&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "implant-cantilever-esthetic-2023": {
+    "title": "Dental implant treatment for two adjacent missing teeth in the esthetic region: a systematic review and 10-year results of a prospective comparative pilot study",
+    "org": "Clinical and Experimental Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37592440/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37592440&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "maxillectomy-prosthetics-1979": {
+    "title": "Prosthetic management of the maxillectomy patient",
+    "org": "Head & Neck Surgery",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/387670/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=387670&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1979"
+  },
+  "obturator-immediate-vs-delayed-1996": {
+    "title": "Comparison of maxillectomy patients with immediate versus delayed obturator prosthesis placement",
+    "org": "Journal of Otolaryngology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8902689/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8902689&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1996"
+  },
+  "obturator-immediate-2018": {
+    "title": "The Effect of Immediate Obturator Reconstruction after Radical Maxillary Resections on Speech and other Functions",
+    "org": "Dentistry Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162668/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6162668&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "fda-dental-implants": {
+    "title": "Dental Implants: What You Should Know",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+    "kind": "html",
+    "date": "2021"
+  },
+  "implant-registry-anz-2026": {
+    "title": "The Australian and New Zealand Dental Implant Registry: Regulatory Requirements and Registry Development",
+    "org": "PMC (open access)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506664/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13506664&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ssri-implants-ma-2023": {
+    "title": "Selective Serotonin Reuptake Inhibitors and Dental Implant Failure: A Systematic Review and Meta-Analysis",
+    "org": "Journal of Oral Implantology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37527173/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37527173&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "drugs-implants-cohort-2022": {
+    "title": "The effect of the use of proton pump inhibitors, serotonin uptake inhibitors, antihypertensive, and anti-inflammatory drugs on clinical outcomes of functional dental implants: A retrospective study",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541960/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9541960&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "dm-zoloft": {
+    "title": "Zoloft (sertraline hydrochloride) tablets and oral solution, Viatris",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/fda754f6-d0f3-4dce-a17a-927d64f912f7.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "cfr-42-483-55": {
+    "title": "42 CFR 483.55: Dental services (requirements for long-term care facilities)",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.ecfr.gov/current/title-42/section-483.55",
+    "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-42.xml?part=483&section=483.55",
+    "kind": "xml",
+    "date": "2024-05-10"
+  },
+  "rpd-crown-existing-1993": {
+    "title": "Fabricating crowns to fit existing removable partial dentures: an illustration of two techniques",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8298726/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8298726&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1993"
+  },
+  "antidepressant-stop-trial-2021": {
+    "title": "Maintenance or Discontinuation of Antidepressants in Primary Care",
+    "org": "New England Journal of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34587384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34587384&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021-09-30"
+  },
+  "asa-sedation-continuum-2024": {
+    "title": "Statement on Continuum of Depth of Sedation: Definition of General Anesthesia and Levels of Sedation/Analgesia",
+    "org": "American Society of Anesthesiologists",
+    "url": "https://www.asahq.org/standards-and-practice-parameters/statement-on-continuum-of-depth-of-sedation-definition-of-general-anesthesia-and-levels-of-sedation-analgesia",
+    "kind": "html",
+    "date": "2024-10-23"
+  },
+  "goudra-cannabis-sedation-2025": {
+    "title": "Perioperative Repercussions of Cannabis Use-Implications for GI Endoscopy Sedation",
+    "org": "J Clin Med",
+    "citation": "Goudra B, Green M. J Clin Med. 2025;14(19):7028. doi:10.3390/jcm14197028",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12525429/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12525429&rettype=xml",
+    "kind": "xml",
+    "date": "2025-10-04"
+  },
+  "ripperger-cannabis-oms-2023": {
+    "title": "Cannabis Users Require More Anesthetic Agents for General Anesthesia in Ambulatory Oral and Maxillofacial Surgery Procedures",
+    "org": "J Oral Maxillofac Surg",
+    "citation": "Ripperger D, Atte A, Ritto F. J Oral Maxillofac Surg. 2023;81(12):1460-1465. doi:10.1016/j.joms.2023.09.008",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37783364/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:37783364%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2023"
+  },
+  "alsebaei-dental-myths-2023": {
+    "title": "A Knowledge and Practice Survey Among Dentists in Saudi Arabia Analysing Myths and Misconceptions in Dentistry and Oral Surgery: What Do Dentists Believe?",
+    "org": "Cureus",
+    "citation": "Al-Sebaei M, Sindi MA. Cureus. 2023;15(3):e36625. doi:10.7759/cureus.36625",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10122836/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10122836&rettype=xml",
+    "kind": "xml",
+    "date": "2023-03-24"
+  },
+  "wang-ophthalmic-dental-2025": {
+    "title": "Ophthalmic Complications After Dental Procedures: Scoping Review",
+    "org": "Diseases",
+    "citation": "Wang XC, Zhao C, Wu KY, Marchand M. Diseases. 2025;13(8):244. doi:10.3390/diseases13080244",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12385263/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12385263&rettype=xml",
+    "kind": "xml",
+    "date": "2025-08-04"
+  },
+  "afzal-methemoglobinemia-2014": {
+    "title": "Methemoglobinemia precipitated by benzocaine used during intubation",
+    "org": "Proc (Bayl Univ Med Cent)",
+    "citation": "Afzal A, Collazo R, Fenves AZ, Schwartz J. Proc (Bayl Univ Med Cent). 2014;27(2):133-135. doi:10.1080/08998280.2014.11929087",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3954671/",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3954671/",
+    "kind": "html",
+    "date": "2014-04"
+  },
+  "veltri-methemoglobinemia-2016": {
+    "title": "Benzocaine-Induced Methemoglobinemia: A Case Report",
+    "org": "P T",
+    "citation": "Veltri KT, Rudnick E. P T. 2016;41(3):180-191",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4771088/",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4771088/",
+    "kind": "html",
+    "date": "2016-03"
+  },
+  "park-compound-topical-2020": {
+    "title": "Comparing the Efficacy of a Compound Topical Anesthetic Versus Benzocaine: A Pilot Study",
+    "org": "Anesth Prog",
+    "citation": "Park L, Tom J, Bui N, Wilson M, Tanbonliong T. Anesth Prog. 2020;67(1):9-15. doi:10.2344/anpr-66-03-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7083119/",
+    "fetch": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7083119/",
+    "kind": "html",
+    "date": "2020"
+  },
+  "dm-oraqix": {
+    "title": "Oraqix (lidocaine and prilocaine periodontal gel) 2.5%/2.5%",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b501d239-923b-48b2-82ed-6c5c253a67e2",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b501d239-923b-48b2-82ed-6c5c253a67e2.xml",
+    "kind": "spl",
+    "date": "2026-04-21"
+  },
+  "rhee-lipid-dental-2019": {
+    "title": "Lipid emulsion therapy of local anesthetic systemic toxicity due to dental anesthesia",
+    "org": "J Dent Anesth Pain Med",
+    "citation": "Rhee SH, Park SH, Ryoo SH, Karm MH. J Dent Anesth Pain Med. 2019;19(4):181-189. doi:10.17245/jdapm.2019.19.4.181",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6726891/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6726891&rettype=xml",
+    "kind": "xml",
+    "date": "2019-08-30"
+  },
+  "asra-last-checklist-2020": {
+    "title": "Local Anesthetic Systemic Toxicity Checklist",
+    "org": "ASRA Pain Medicine",
+    "url": "https://asra.com/docs/default-source/guidelines-articles/local-anesthetic-systemic-toxicity-rgb.pdf?sfvrsn=33b348e_2",
+    "kind": "pdf",
+    "date": "2020"
+  },
+  "ccjm-sulfa-2025": {
+    "title": "Can my patient with a 'sulfa allergy' receive celecoxib or other nonantimicrobial sulfonamides?",
+    "org": "Cleveland Clinic Journal of Medicine",
+    "citation": "Cleve Clin J Med. 2025;92(3):147",
+    "url": "https://www.ccjm.org/content/92/3/147",
+    "kind": "html",
+    "date": "2025-03"
+  },
+  "fda-adverse-event-dashboard": {
+    "title": "Adverse event reports: public dashboard (questions and limits of the data)",
+    "org": "FDA",
+    "url": "https://www.fda.gov/drugs/fdas-adverse-event-reporting-system-faers/fda-adverse-event-reporting-system-faers-public-dashboard",
+    "kind": "html",
+    "date": "2026-03-11"
+  },
+  "garisto-paresthesia-2010": {
+    "title": "Occurrence of paresthesia after dental local anesthetic administration in the United States",
+    "org": "JADA",
+    "citation": "Garisto GA, Gaffen AS, Lawrence HP, Tenenbaum HC, Haas DA. J Am Dent Assoc. 2010;141(7):836-844. doi:10.14219/jada.archive.2010.0281",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20592403/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:20592403%20AND%20SRC:MED&resultType=core&format=json",
+    "kind": "html",
+    "date": "2010-07"
+  },
+  "physio-hvs-hypocalcemia-2011": {
+    "title": "Hypocalcemia and hypokalemia due to hyperventilation syndrome in spinal anesthesia: a case report",
+    "org": "Korean Journal of Anesthesiology",
+    "citation": "Moon HS et al. Korean J Anesthesiol. 2011;61(6):519-523. doi:10.4097/kjae.2011.61.6.519",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3249577/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3249577",
+    "kind": "xml",
+    "date": "2011-12"
+  },
+  "physio-pulseox-periop-2026": {
+    "title": "Pulse Oximetry: A Perioperative Perspective",
+    "org": "Diagnostics",
+    "citation": "Moon K et al. Diagnostics. 2026;16(12):1812. doi:10.3390/diagnostics16121812",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13298035/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13298035",
+    "kind": "xml",
+    "date": "2026-06"
+  },
+  "physio-pulseox-peds-2024": {
+    "title": "Pulse oximetry in pediatric care: Balancing advantages and limitations",
+    "org": "World Journal of Clinical Pediatrics",
+    "citation": "Al-Beltagi M et al. World J Clin Pediatr. 2024;13(3):96950. doi:10.5409/wjcp.v13.i3.96950",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11438930/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11438930",
+    "kind": "xml",
+    "date": "2024-09"
+  },
+  "physio-hyperglycemic-crises-2024": {
+    "title": "Hyperglycaemic crises in adults with diabetes: a consensus report",
+    "org": "ADA, EASD and partner societies (Diabetologia)",
+    "citation": "Umpierrez GE et al. Diabetologia. 2024;67(8):1455-1479. doi:10.1007/s00125-024-06183-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11343900/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11343900",
+    "kind": "xml",
+    "date": "2024-08"
+  },
+  "physio-bulimia-complications-2015": {
+    "title": "Bulimia nervosa: medical complications",
+    "org": "Journal of Eating Disorders",
+    "citation": "Mehler PS, Rylander M. J Eat Disord. 2015;3:12. doi:10.1186/s40337-015-0044-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4392812/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4392812",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "physio-cdc-co-clinical": {
+    "title": "Clinical Guidance for Carbon Monoxide Poisoning",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/carbon-monoxide/hcp/clinical-guidance/index.html",
+    "kind": "html",
+    "date": "2026-08-21",
+    "citation": "CDC. Clinical Guidance for Carbon Monoxide Poisoning."
+  },
+  "physio-cpsc-co": {
+    "title": "Carbon Monoxide Information Center",
+    "org": "US Consumer Product Safety Commission",
+    "url": "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center",
+    "kind": "html",
+    "date": "2026-12-31",
+    "citation": "US Consumer Product Safety Commission. Carbon Monoxide Information Center."
+  },
+  "physio-cdc-dka": {
+    "title": "About Diabetic Ketoacidosis",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/diabetes/about/diabetic-ketoacidosis.html",
+    "kind": "html",
+    "date": "2024-05-15",
+    "citation": "CDC. About Diabetic Ketoacidosis."
+  },
+  "physio-cdc-scuba": {
+    "title": "Scuba Diving: Decompression Illness (CDC Yellow Book)",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/scuba-diving-decompression-illness-and-other-dive-related-injuries.html",
+    "kind": "html",
+    "date": "2025"
+  },
+  "physio-cdc-altitude": {
+    "title": "High-Altitude Travel and Altitude Illness (CDC Yellow Book)",
+    "org": "CDC",
+    "url": "https://www.cdc.gov/yellow-book/hcp/environmental-hazards-risks/high-altitude-travel-and-altitude-illness.html",
+    "kind": "html",
+    "date": "2025"
+  },
+  "physio-lyons-1997": {
+    "title": "The effect of environmental pressure changes during diving on the retentive strength of different luting agents for full cast crowns",
+    "org": "Journal of Prosthetic Dentistry",
+    "citation": "Lyons KM, Rodda JC, Hood JA. J Prosthet Dent. 1997;78(5):522-7",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9399198/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9399198&retmode=xml",
+    "kind": "xml",
+    "date": "1997"
+  },
+  "physio-lyons-1999": {
+    "title": "Barodontalgia: a review, and the influence of simulated diving on microleakage and on the retention of full cast crowns",
+    "org": "Military Medicine",
+    "citation": "Lyons KM, Rodda JC, Hood JA. Mil Med. 1999;164(3):221-7",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10091498/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10091498&retmode=xml",
+    "kind": "xml",
+    "date": "1999"
+  },
+  "physio-gas-cylinders-2013": {
+    "title": "Anaesthesia gas supply: gas cylinders",
+    "org": "Indian Journal of Anaesthesia",
+    "citation": "Srivastava U. Indian J Anaesth. 2013;57(5):500-6",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3821267/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3821267",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "physio-openanesthesia-o2": {
+    "title": "Oxygen Supply",
+    "org": "OpenAnesthesia",
+    "url": "https://www.openanesthesia.org/keywords/oxygen-supply/",
+    "kind": "html"
+  },
+  "physio-lussi-2008": {
+    "title": "Erosion--diagnosis and risk factors",
+    "org": "Clinical Oral Investigations",
+    "citation": "Lussi A, Jaeggi T. Clin Oral Investig. 2008;12 Suppl 1:S5-13",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2238777/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2238777",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "physio-lussi-2011": {
+    "title": "Dental erosion--an overview with emphasis on chemical and histopathological aspects",
+    "org": "Caries Research",
+    "citation": "Lussi A, Schlueter N, Rakhmatullina E, Ganss C. Caries Res. 2011;45 Suppl 1:2-12. doi:10.1159/000325915",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21625128/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21625128&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "physio-nanohap-stephan-2024": {
+    "title": "Clinical Evaluation of the Effect of Nanohydroxyapatite Lozenge on the pH of Dental Plaque",
+    "org": "Clinical, Cosmetic and Investigational Dentistry",
+    "citation": "Mankar S, Amaechi BT, Kanthaiah K, Iftikhar N. Clin Cosmet Investig Dent. 2024;16:285-293",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11380479/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11380479",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "physio-ecc-biofilm-2021": {
+    "title": "The role of mechanical control of biofilm in the salivary pH after sucrose exposure in children with early childhood caries",
+    "org": "Scientific Reports",
+    "citation": "Lima-Holanda AT, et al. Sci Rep. 2021;11:7496",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8021547/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8021547",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "physio-fluoride-2026": {
+    "title": "The Cariostatic Mechanisms of Fluoride: An Updated Review",
+    "org": "Dentistry Journal",
+    "citation": "Šutej I, Bašić K, Peroš K. Dent J (Basel). 2026;14(7)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13407426/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13407426",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "physio-ods-riboflavin": {
+    "title": "Riboflavin: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/",
+    "kind": "html"
+  },
+  "physio-ods-niacin": {
+    "title": "Niacin: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/Niacin-HealthProfessional/",
+    "kind": "html"
+  },
+  "physio-ods-b12": {
+    "title": "Vitamin B12: Fact Sheet for Health Professionals",
+    "org": "NIH Office of Dietary Supplements",
+    "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+    "kind": "html"
+  },
+  "physio-shpt-oral-2015": {
+    "title": "Oral manifestations of secondary hyperparathyroidism: A case report",
+    "org": "Contemporary Clinical Dentistry",
+    "citation": "Kakade SP, Gogri AA, Umarji HR, Kadam SG. Contemp Clin Dent. 2015;6(4):552-8",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4678558/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4678558",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "physio-altitude-grimminger": {
+    "title": "Thin Air Resulting in High Pressure: Mountain Sickness and Hypoxia-Induced Pulmonary Hypertension",
+    "org": "Peer-reviewed review (PMC)",
+    "citation": "Grimminger J, Richter M, Tello K, Sommer N, et al. Can Respir J. 2017;2017:8381653",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5385916/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5385916",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "physio-rt-salivary-2020": {
+    "title": "Radiation-Induced Salivary Gland Dysfunction: Mechanisms, Therapeutics and Future Directions",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7767137/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7767137",
+    "kind": "xml",
+    "date": "2020-12"
+  },
+  "physio-rt-xerostomia-2015": {
+    "title": "Xerostomia induced by radiotherapy: an overview of the physiopathology, clinical evidence, and management of the oral damage",
+    "org": "Therapeutics and Clinical Risk Management",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4325830/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4325830",
+    "kind": "xml",
+    "date": "2015-02"
+  },
+  "nlm-pubmed-help": {
+    "title": "PubMed User Guide",
+    "org": "National Library of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/help/",
+    "kind": "html",
+    "date": "viewed 2026-12-31"
+  },
+  "cochrane-hb-ch04": {
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 4: Searching for and selecting studies",
+    "org": "Cochrane",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04",
+    "kind": "html",
+    "date": "viewed 2026-12-31"
+  },
+  "cochrane-hb-ch13": {
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 13: Assessing risk of bias due to missing results in a synthesis",
+    "org": "Cochrane",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-13",
+    "kind": "html",
+    "date": "viewed 2026-12-31"
+  },
+  "mronj-overview-japan-2019": {
+    "title": "Imaging modalities for drug-related osteonecrosis of the jaw (2), Overview of the position paper on medication-related osteonecrosis of the jaw and the current status of the MRONJ in Japan",
+    "org": "Japanese Dental Science Review",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6430737/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6430737",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "mronj-exosomes-2020": {
+    "title": "The Case of Medication-Related Osteonecrosis of the Jaw Addressed from a Pathogenic Point of View. Innovative Therapeutic Strategies: Focus on the Most Recent Discoveries on Oral Mesenchymal Stem Cell-Derived Exosomes",
+    "org": "Peer-reviewed review (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7760182/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7760182",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "sterne-missing-2009": {
+    "title": "Multiple imputation for missing data in epidemiological and clinical research: potential and pitfalls",
+    "org": "BMJ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2714692/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2714692",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "bigmouth-completeness-2025": {
+    "title": "Evaluating the completeness of electronic health records in dental education: a big data study",
+    "org": "Frontiers in Oral Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12170648/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12170648",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "cdc-ss1978-l4-4": {
+    "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 4, Section 4: Other Data Displays",
+    "org": "CDC",
+    "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson4/section4.html",
+    "kind": "html",
+    "date": "2012-05-18"
+  },
+  "cdc-ss1978-l4-3": {
+    "title": "Principles of Epidemiology in Public Health Practice, 3rd ed. (SS1978): Lesson 4, Section 3: Graphs",
+    "org": "CDC",
+    "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson4/section3.html",
+    "kind": "html",
+    "date": "2012-05-18"
+  },
+  "correll-truncation-2020": {
+    "title": "Truncating the Y-Axis: Threat or Menace?",
+    "org": "Correll, Bertini and Franconeri (CHI 2020; author copy on arXiv)",
+    "url": "https://arxiv.org/abs/1907.02035",
+    "fetch": "https://arxiv.org/pdf/1907.02035",
+    "kind": "pdf",
+    "date": "2020-01-08"
+  },
+  "cfr-42-51c-303": {
+    "title": "42 CFR 51c.303: Project elements (community health centers)",
+    "org": "Electronic Code of Federal Regulations",
+    "url": "https://www.ecfr.gov/current/title-42/section-51c.303",
+    "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-42.xml?part=51c&section=51c.303",
+    "kind": "xml",
+    "date": "2026-10-01"
+  },
+  "fullarch-scan-gauge-2025": {
+    "title": "Passivity of complete arch implant-supported fixed dental prostheses fabricated using a scan gauge system and conventional scan bodies: An in vitro study",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40515547/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40515547&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "verification-jig-fit-2012": {
+    "title": "The influence of verification jig on framework fit for nonsegmented fixed implant-supported complete denture",
+    "org": "Clinical Implant Dentistry and Related Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22176765/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22176765&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "ssri-bruxism-sr-2018": {
+    "title": "SSRI-associated bruxism: A systematic review of published case reports",
+    "org": "Neurology: Clinical Practice",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29708207/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29708207&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "buspirone-ssri-bruxism-1999": {
+    "title": "Buspirone as an antidote to SSRI-induced bruxism in 4 cases",
+    "org": "Journal of Clinical Psychiatry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10665633/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10665633&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1999"
+  },
+  "adhesive-xerostomia-2018": {
+    "title": "Denture adhesives' effect on retention of prostheses in patients with xerostomia",
+    "org": "Advances in Clinical and Experimental Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30024660/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30024660&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "saliva-denture-retention-1992": {
+    "title": "Salivary secretion and denture retention",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1538328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1538328&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1992"
+  },
+  "hyposalivation-denture-sr-2008": {
+    "title": "Hyposalivation, xerostomia and the complete denture: a systematic review",
+    "org": "Journal of the American Dental Association",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18245681/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18245681&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "sjogren-overdenture-2023": {
+    "title": "Implant supported overdentures in Sjögren's disease patients: a multicentre prospective cohort study",
+    "org": "Clinical and Experimental Rheumatology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38019170/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38019170&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "rpd-hygienic-design-2002": {
+    "title": "Removable partial denture design: a need to focus on hygienic principles?",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12170852/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12170852&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2002"
+  },
+  "rpd-perio-review-2001": {
+    "title": "Periodontal considerations in removable partial denture treatment: a review of the literature",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11843454/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11843454&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "speech-bulb-2016": {
+    "title": "The Soft Palate Friendly Speech Bulb for Velopharyngeal Insufficiency",
+    "org": "Journal of Clinical and Diagnostic Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5072089/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5072089&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "speech-aid-neurogenic-2000": {
+    "title": "Speech-aid prostheses for neurogenic velopharyngeal incompetence",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10633028/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10633028&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2000"
+  },
+  "palatal-lift-2013": {
+    "title": "A simplified palatal lift prosthesis for neurogenic velopharyngeal incompetence",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23387878/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23387878&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "fistula-obturator-2022": {
+    "title": "Obturator Manufacturing for Oronasal Fistula after Cleft Palate Repair: A Review from Handicraft to the Application of Digital Techniques",
+    "org": "Journal of Functional Biomaterials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36412892/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36412892&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "hed-prostho-sr-2018": {
+    "title": "Prosthetic rehabilitation of patients with hypohidrotic ectodermal dysplasia: A systematic review",
+    "org": "Journal of Oral Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/29679503/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=29679503&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "epulis-case-2025": {
+    "title": "Multidisciplinary treatment of epulis fissuratum: A case report",
+    "org": "World Journal of Clinical Cases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12068180/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12068180&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "nice-cg31": {
+    "title": "Obsessive-compulsive disorder and body dysmorphic disorder: treatment (CG31), recommendations",
+    "org": "NICE",
+    "citation": "NICE clinical guideline CG31, 2005",
+    "url": "https://www.nice.org.uk/guidance/cg31/chapter/Recommendations",
+    "kind": "html",
+    "date": "2005"
+  },
+  "bdd-cosmetic-surgery-2006": {
+    "title": "Body dysmorphic disorder and cosmetic surgery",
+    "org": "Plastic and Reconstructive Surgery",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17102719/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17102719&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "bdd-dental-2017": {
+    "title": "Body dysmorphic disorder: Diagnosis, clinical aspects and treatment strategies",
+    "org": "Indian Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28611331/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28611331&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "cochrane-hb-ch06": {
+    "title": "Cochrane Handbook for Systematic Reviews of Interventions, Chapter 6: Choosing effect measures and computing estimates of effect",
+    "org": "Cochrane",
+    "citation": "Higgins JPT, Li T, Deeks JJ (eds). Cochrane Handbook v6.5, 2024.",
+    "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-06",
+    "kind": "html",
+    "date": "2024"
+  },
+  "implant-survival-clustered-2001": {
+    "title": "Kaplan-Meier analysis of dental implant survival: a strategy for estimating survival with clustered observations",
+    "org": "Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11759013/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11759013&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "di-cadcam-crowns-2020": {
+    "title": "Case report: Rehabilitation of a child with dentinogenesis imperfecta with CAD/CAM approach: Three-year follow-up",
+    "org": "Special Care in Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32713056/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32713056&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "joddd-probing-2007": {
+    "title": "Assessment of intra- and inter-examiner reproducibility of probing depth measurements with a manual periodontal probe",
+    "org": "Peer-reviewed study",
+    "citation": "Lafzi A, Mohammadi AS, Eskandari A, Pourkhamneh S. J Dent Res Dent Clin Dent Prospects. 2007;1(1):19-25.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3522905/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3522905&rettype=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "screw-loosening-review-2020": {
+    "title": "Abutment screw loosening in implants: A literature review",
+    "org": "Journal of Family Medicine and Primary Care",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7842481/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7842481",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "ian-implant-removal-2009": {
+    "title": "Case studies on implant removal influencing the resolution of inferior alveolar nerve injury",
+    "org": "British Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19357667/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19357667&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "cochrane-implant-antibiotics-2013": {
+    "title": "Interventions for replacing missing teeth: antibiotics at dental implant placement to prevent complications",
+    "org": "Cochrane",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23904048/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23904048&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "implant-antibiotics-review-2015": {
+    "title": "Complex systematic review - Perioperative antibiotics in conjunction with dental implant placement",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/26080862/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=26080862&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "implant-antibiotics-nma-2019": {
+    "title": "Antibiotic prophylaxis at dental implant placement: Which is the best protocol? A systematic review and network meta-analysis",
+    "org": "Journal of Clinical Periodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30729548/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30729548&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "cecd-complications-sr-2017": {
+    "title": "Clinical complications and quality assessments with computer-engineered complete dentures: A systematic review",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28222878/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28222878&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "ceramic-fatigue-2013": {
+    "title": "Fatigue of dental ceramics",
+    "org": "Journal of Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3877306/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3877306",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "rpd-long-term-sr-2025": {
+    "title": "Long-term assessment of the periodontal health of removable partial denture wearers: A systematic review and meta-analysis",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39043477/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39043477&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "telescopic-abutment-survival-2008": {
+    "title": "Survival of abutment teeth used for telescopic abutment retainers in removable partial dentures",
+    "org": "International Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18717090/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18717090&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "alginate-humidor-2012": {
+    "title": "Dimensional stability of contemporary irreversible hydrocolloids: humidor versus wet tissue storage",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22867808/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22867808&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "endo-outcomes-part2-2008": {
+    "title": "Outcome of primary root canal treatment: systematic review of the literature - Part 2. Influence of clinical factors",
+    "org": "International Endodontic Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17931388/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17931388&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "working-length-impedance-2010": {
+    "title": "In vivo assessment of the impedance ratio method used in electronic foramen locators",
+    "org": "BioMedical Engineering OnLine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20819212/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20819212&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "bjorl-speckled-2009": {
+    "title": "Oral Erythroplakia and Speckled Leukoplakia: retrospective analysis of 13 cases",
+    "org": "Peer-reviewed study",
+    "citation": "Hosni ES, Salum FG, Cherubini K, Yurgel LS, Figueiredo MAZ. Braz J Otorhinolaryngol. 2009;75(2):295-299.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9450733/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9450733&rettype=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "ihi-closing-loop-2017": {
+    "title": "Closing the Loop: A Guide to Safer Ambulatory Referrals in the EHR Era",
+    "org": "Institute for Healthcare Improvement / National Patient Safety Foundation",
+    "citation": "Institute for Healthcare Improvement / National Patient Safety Foundation. Closing the Loop: A Guide to Safer Ambulatory Referrals in the EHR Era. Cambridge, MA: IHI; 2017.",
+    "url": "https://www.ihi.org/library/publications/closing-loop-guide-safer-ambulatory-referrals-ehr-era",
+    "fetch": "https://www.ihi.org/sites/default/files/IHI_NPSF_Closing_the_Loop_Referral_Management_in_EHR.pdf",
+    "kind": "pdf",
+    "date": "2017"
+  },
+  "aic-htn-crisis-2026": {
+    "title": "Hypertensive crisis in the critically ill",
+    "org": "Annals of Intensive Care",
+    "citation": "Demiselle J, et al. Ann Intensive Care 2026;16:100158",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13634295/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13634295&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "medlineplus-hf-monitor": {
+    "title": "Heart failure - home monitoring",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/patientinstructions/000113.htm",
+    "kind": "html"
+  },
+  "medlineplus-hf": {
+    "title": "Heart failure",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000158.htm",
+    "kind": "html"
+  },
+  "jada-hf-2010": {
+    "title": "Dental care for patients with heart failure: an update",
+    "org": "JADA",
+    "citation": "Herman WW, Ferguson HW. J Am Dent Assoc 2010;141(7):845-853",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20592404/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20592404&retmode=xml",
+    "kind": "xml",
+    "date": "2010-07"
+  },
+  "aasm-aadsm-oa-2015": {
+    "title": "Clinical Practice Guideline for the Treatment of Obstructive Sleep Apnea and Snoring with Oral Appliance Therapy: An Update for 2015",
+    "org": "AASM and AADSM",
+    "citation": "J Clin Sleep Med 2015;11(7):773-827",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4481062/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4481062&rettype=xml",
+    "kind": "xml",
+    "date": "2015-07"
+  },
+  "jjid-hiv-extraction-2021": {
+    "title": "Risk Factors for Post-Tooth Extraction Complications in HIV-Infected Patients: a Retrospective Study",
+    "org": "Japanese Journal of Infectious Diseases",
+    "citation": "Nakagawa Y, et al. Jpn J Infect Dis 2021;74(5):392-398",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33518617/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=33518617&retmode=xml",
+    "kind": "xml",
+    "date": "2021-09"
+  },
+  "cardiac-ofp-2012": {
+    "title": "Orofacial pain of cardiac origin: review literature and clinical cases",
+    "org": "Medicina Oral Patologia Oral y Cirugia Bucal",
+    "citation": "López-López J, et al. Med Oral Patol Oral Cir Bucal 2012;17(4):e538-44",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3476012/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3476012&rettype=xml",
+    "kind": "xml",
+    "date": "2012-07"
+  },
+  "rmmj-referred-ofp-2026": {
+    "title": "Differential Diagnosis of Orofacial and Jaw Pain: A Clinical Review for Physicians",
+    "org": "Rambam Maimonides Medical Journal",
+    "citation": "Abboud WA, et al. Rambam Maimonides Med J 2026;17(4)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13719273/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13719273&rettype=xml",
+    "kind": "xml",
+    "date": "2026-10"
+  },
+  "aspirin-chewed-1999": {
+    "title": "Aspirin absorption rates and platelet inhibition times with 325-mg buffered aspirin tablets (chewed or swallowed intact) and with buffered aspirin solution",
+    "org": "American Journal of Cardiology",
+    "citation": "Feldman M, Cryer B. Am J Cardiol 1999;84(4):404-409",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10468077/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10468077&retmode=xml",
+    "kind": "xml",
+    "date": "1999-08"
+  },
+  "radi-hypohyperdontia-2025": {
+    "title": "Hypohyperodontia in a sample of Chinese population: a retrospective study",
+    "org": "Peer-reviewed article (PMC)",
+    "citation": "Li S, Zhou X, Yu G. BMC Oral Health. 2025;25:1861.",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12667131/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12667131&rettype=xml",
+    "kind": "xml",
+    "date": "2025-12"
+  },
+  "ortho-retained-molars-2008": {
+    "title": "Agenesis of mandibular second premolars with retained primary molars: a longitudinal radiographic study of 99 subjects from 12 years of age to adulthood (abstract)",
+    "org": "European Journal of Orthodontics, via PubMed",
+    "citation": "Bjerklin K, Al-Najjar M, Kårestedt H, Andrén A. Eur J Orthod. 2008;30(3):254-261. PMID 18540014",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18540014/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18540014&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008-06"
+  },
+  "ortho-retained-molars-2000": {
+    "title": "The long-term survival of lower second primary molars in subjects with agenesis of the premolars (abstract)",
+    "org": "European Journal of Orthodontics, via PubMed",
+    "citation": "Bjerklin K, Bennett J. Eur J Orthod. 2000;22(3):245-255. PMID 10920557",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10920557/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10920557&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2000-06"
+  },
+  "ortho-late-premolars-1993": {
+    "title": "Hypodontia in 9-year-old Norwegians related to need of orthodontic treatment (abstract)",
+    "org": "Scandinavian Journal of Dental Research, via PubMed",
+    "citation": "Aasheim B, Ogaard B. Scand J Dent Res. 1993;101(5):257-260. PMID 8248724",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8248724/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8248724&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1993"
+  },
+  "dm-benazepril": {
+    "title": "Benazepril hydrochloride tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4d5a8b50-dd2f-4329-9e28-93608e8fe8da",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4d5a8b50-dd2f-4329-9e28-93608e8fe8da.xml",
+    "kind": "spl",
+    "date": "2026-12-18"
+  },
+  "dm-methimazole": {
+    "title": "Methimazole tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b53f84ac-4263-478c-883d-aca7ab44fef5",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b53f84ac-4263-478c-883d-aca7ab44fef5.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "acei-angioedema-2016": {
+    "title": "ACE-I Angioedema: Accurate Clinical Diagnosis May Prevent Epinephrine-Induced Harm",
+    "org": "Western Journal of Emergency Medicine",
+    "citation": "Curtis RM, et al. West J Emerg Med 2016;17(3):283-289",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4899059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4899059&rettype=xml",
+    "kind": "xml",
+    "date": "2016-05"
+  },
+  "pregnancy-oral-surgery-2023": {
+    "title": "Protocol for management of pregnant patients requiring emergency minor oral surgical procedures: a prospective study in 52 patients",
+    "org": "Journal of the Korean Association of Oral and Maxillofacial Surgeons",
+    "citation": "Jadhav AN, et al. J Korean Assoc Oral Maxillofac Surg 2023;49(1):21-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9985993/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9985993&rettype=xml",
+    "kind": "xml",
+    "date": "2023-02"
+  },
+  "supine-hypotension-2026": {
+    "title": "Factors Associated with Supine Hypotensive Syndrome in Pregnant Women at 24, 32, and 38 Weeks of Gestation: A Retrospective Cohort Study",
+    "org": "International Journal of Women's Health",
+    "citation": "Ning J, et al. Int J Womens Health 2026;18:655615",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13795218/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13795218&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "autonomic-dysreflexia-2018": {
+    "title": "Autonomic Dysreflexia after Spinal Cord Injury: Systemic Pathophysiology and Methods of Management",
+    "org": "Autonomic Neuroscience: Basic and Clinical",
+    "citation": "Eldahan KC, Rabchevsky AG. Auton Neurosci 2018;209:59-70",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677594/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5677594&rettype=xml",
+    "kind": "xml",
+    "date": "2018-01"
+  },
+  "medlineplus-autonomic-dysreflexia": {
+    "title": "Autonomic dysreflexia",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/article/001431.htm",
+    "kind": "html",
+    "date": "2026-05-04"
+  },
+  "acs-children-err-2024": {
+    "title": "Respiratory management of acute chest syndrome in children with sickle cell disease",
+    "org": "European Respiratory Review",
+    "citation": "Ahmed B, et al. Eur Respir Rev 2024;33(173):240005",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409057/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11409057&rettype=xml",
+    "kind": "xml",
+    "date": "2024-07"
+  },
+  "medlineplus-unstable-angina": {
+    "title": "Unstable angina",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/article/000201.htm",
+    "kind": "html",
+    "date": "2025-01-01"
+  },
+  "down-syndrome-dental-2026": {
+    "title": "Oral Health and Dental Management of Children With Down Syndrome: A Comprehensive Review",
+    "org": "Cureus",
+    "citation": "Alshamrani AS, et al. Cureus 2026;18(8):e114489",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472481/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13472481&rettype=xml",
+    "kind": "xml",
+    "date": "2026-08"
+  },
+  "3m-pano-cbct-2017": {
+    "title": "Differences between panoramic and Cone Beam-CT in the surgical evaluation of lower third molars",
+    "org": "Journal of Clinical and Experimental Dentistry",
+    "citation": "Rodriguez Y Baena R et al. J Clin Exp Dent. 2017;9(2):e259-e265. doi:10.4317/jced.53234",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5303328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5303328&rettype=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "3m-real-contact-2021": {
+    "title": "Artificial Intelligence Model to Detect Real Contact Relationship between Mandibular Third Molars and Inferior Alveolar Nerve Based on Panoramic Radiographs",
+    "org": "Diagnostics (Basel)",
+    "citation": "Zhu T et al. Diagnostics (Basel). 2021;11(9):1664. doi:10.3390/diagnostics11091664",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8465495/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8465495&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "3m-expert-consensus-2026": {
+    "title": "Expert consensus on the management of third molar health",
+    "org": "International Journal of Oral Science",
+    "citation": "Sun R et al. Int J Oral Sci. 2026;18(1). doi:10.1038/s41368-025-00413-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13079848/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13079848&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ian-ln-injury-2024": {
+    "title": "Clinical insights into traumatic injury of the inferior alveolar and lingual nerves: a comprehensive approach from diagnosis to therapeutic interventions",
+    "org": "Clinical Oral Investigations",
+    "citation": "Kämmerer PW et al. Clin Oral Investig. 2024;28(4):216. doi:10.1007/s00784-024-05615-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10942925/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10942925&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ian-repair-review-2025": {
+    "title": "Nerve Repair Strategies in Iatrogenic Inferior Alveolar Nerve Injuries: A Systematic Review",
+    "org": "Cureus",
+    "citation": "Olmedo Verdezoto JA et al. Cureus. 2025;17(6):e86657. doi:10.7759/cureus.86657",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12288704/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12288704&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "midmark-m9-m11-quick": {
+    "title": "M9 / M11 Steam Sterilizer: quick reference (cycle parameters)",
+    "org": "Midmark",
+    "citation": "Midmark, M9/M11 quick reference, 003-10155-00 Rev. AA5, March 15, 2024",
+    "url": "https://technicallibrary.midmark.com/PDF/003-10155-00.pdf",
+    "kind": "pdf",
+    "date": "2024-03-15"
+  },
+  "midmark-m9-m11-errors": {
+    "title": "M9 / M11 Sterilizer: control error codes",
+    "org": "Midmark",
+    "citation": "Midmark Technical Library, M9/M11 sterilizer (-05x) troubleshooting: control error codes",
+    "url": "https://technicallibrary.midmark.com/Sterilizer/SR/SmartM9M11-SR-00020.htm",
+    "kind": "html",
+    "date": "undated (checked 2026-12-31)"
+  },
+  "cdc-dental-sterilization-faq": {
+    "title": "Best Practices for Sterilization in Dental Settings",
+    "org": "CDC",
+    "citation": "CDC, Dental Infection Prevention and Control, December 15, 2026",
+    "url": "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-sterilization.html",
+    "kind": "html",
+    "date": "2026-12-15"
+  },
+  "cdc-sterilizing-practices-2008": {
+    "title": "Sterilizing Practices: Guideline for Disinfection and Sterilization in Healthcare Facilities, 2008",
+    "org": "CDC",
+    "citation": "CDC (HICPAC), Guideline for Disinfection and Sterilization in Healthcare Facilities, 2008, web edition",
+    "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/sterilizing-practices.html",
+    "kind": "html",
+    "date": "2008"
+  },
+  "caries-delphi-when-2019": {
+    "title": "When to intervene in the caries process? An expert Delphi consensus statement",
+    "org": "Clinical Oral Investigations (abstract)",
+    "citation": "Schwendicke F et al. Clin Oral Investig. 2019;23(10):3691-3703. doi:10.1007/s00784-019-03058-w",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31444695/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31444695&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "caries-delphi-adults-2020": {
+    "title": "How to intervene in the caries process in adults: proximal and secondary caries? An EFCD-ORCA-DGZ expert Delphi consensus statement",
+    "org": "Clinical Oral Investigations (abstract)",
+    "citation": "Schwendicke F et al. Clin Oral Investig. 2020;24(9):3315-3321. doi:10.1007/s00784-020-03431-0",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32643090/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32643090&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "bitewing-quality-2026": {
+    "title": "Operator-related low diagnostic quality in bitewing examinations performed with sensors",
+    "org": "Acta Odontologica Scandinavica",
+    "citation": "Olsson et al. Acta Odontol Scand. 2026;85:46001. doi:10.2340/aos.v85.46001",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13162787/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13162787&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ai-bitewing-caries-2026": {
+    "title": "Performance evaluation of AI-based caries detection technology and its educational training module: a dual-phase investigation",
+    "org": "Frontiers in Dental Medicine",
+    "citation": "Caldwell J, Parekh K, Crowther B, et al. Front Dent Med. 2026;6:1741855. doi:10.3389/fdmed.2025.1741855",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12894254/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12894254&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "cdc-flu-keyfacts": {
+    "title": "Key Facts About Seasonal Flu Vaccine",
+    "org": "CDC",
+    "citation": "CDC, Key Facts About Seasonal Flu Vaccine, 2026-09-01",
+    "url": "https://www.cdc.gov/flu/vaccines/keyfacts.html",
+    "kind": "html",
+    "date": "2026-09-01"
+  },
+  "cdc-tetanus-wound": {
+    "title": "Clinical Guidance for Wound Management to Prevent Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Guidance for Wound Management to Prevent Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-tetanus-care": {
+    "title": "Clinical Care of Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Care of Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-care/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-tetanus-signs": {
+    "title": "Clinical Features of Tetanus",
+    "org": "CDC",
+    "citation": "CDC, Clinical Features of Tetanus, 2026-09-08",
+    "url": "https://www.cdc.gov/tetanus/hcp/clinical-signs/index.html",
+    "kind": "html",
+    "date": "2026-09-08"
+  },
+  "cdc-pregnancy-vaccines": {
+    "title": "Guidelines for Vaccinating Pregnant Women",
+    "org": "CDC",
+    "citation": "CDC, Guidelines for Vaccinating Pregnant Women, 2025-08-22",
+    "url": "https://www.cdc.gov/vaccines-pregnancy/hcp/vaccination-guidelines/index.html",
+    "kind": "html",
+    "date": "2025-08-22"
+  },
+  "cdc-gbp-altered-immunity": {
+    "title": "General Best Practice Guidelines for Immunization: Altered Immunocompetence",
+    "org": "CDC",
+    "citation": "CDC, General Best Practice Guidelines for Immunization: Altered Immunocompetence, 2024-06-26",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html",
+    "kind": "html",
+    "date": "2024-06-26"
+  },
+  "cdc-gbp-contraindications": {
+    "title": "General Best Practice Guidelines for Immunization: Contraindications and Precautions",
+    "org": "CDC",
+    "citation": "CDC, General Best Practice Guidelines for Immunization: Contraindications and Precautions, 2024-07-25",
+    "url": "https://www.cdc.gov/vaccines/hcp/imz-best-practices/contraindications-precautions.html",
+    "kind": "html",
+    "date": "2024-07-25"
+  },
+  "cdc-rzv-immunocompromised": {
+    "title": "Clinical Considerations for Shingrix Use in Immunocompromised Adults Aged 19 Years and Older",
+    "org": "CDC",
+    "citation": "CDC, Clinical Considerations for Shingrix Use in Immunocompromised Adults Aged 19 Years and Older, 2024-07-09",
+    "url": "https://www.cdc.gov/shingles/hcp/vaccine-considerations/immunocompromised-adults.html",
+    "kind": "html",
+    "date": "2024-07-09"
+  },
+  "cdc-shingles-clinical": {
+    "title": "Clinical Overview of Shingles (Herpes Zoster)",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Shingles (Herpes Zoster), 2024-06-27",
+    "url": "https://www.cdc.gov/shingles/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2024-06-27"
+  },
+  "cdc-varicella-vaccine": {
+    "title": "Varicella Vaccine Recommendations",
+    "org": "CDC",
+    "citation": "CDC, Varicella Vaccine Recommendations, 2024-07-15",
+    "url": "https://www.cdc.gov/chickenpox/hcp/vaccine-considerations/index.html",
+    "kind": "html",
+    "date": "2024-07-15"
+  },
+  "cdc-varicella-clinical": {
+    "title": "Clinical Overview of Chickenpox (Varicella)",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Chickenpox (Varicella), 2024-07-15",
+    "url": "https://www.cdc.gov/chickenpox/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2024-07-15"
+  },
+  "cdc-immunity-types": {
+    "title": "Immunity Types",
+    "org": "CDC",
+    "citation": "CDC, Immunity Types, 2024-07-30",
+    "url": "https://www.cdc.gov/vaccines/basics/immunity-types.html",
+    "kind": "html",
+    "date": "2024-07-30"
+  },
+  "cdc-pinkbook-ch1": {
+    "title": "Pink Book, Chapter 1: Principles of Vaccination",
+    "org": "CDC",
+    "citation": "CDC, Pink Book, Chapter 1: Principles of Vaccination, 2024-03-22",
+    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-1-principles-of-vaccination.html",
+    "kind": "html",
+    "date": "2024-03-22"
+  },
+  "cdc-measles-clinical": {
+    "title": "Clinical Overview of Measles",
+    "org": "CDC",
+    "citation": "CDC, Clinical Overview of Measles, 2026-11-20",
+    "url": "https://www.cdc.gov/measles/hcp/clinical-overview/index.html",
+    "kind": "html",
+    "date": "2026-11-20"
+  },
+  "cdc-measles-ipc": {
+    "title": "Interim Infection Prevention and Control Recommendations for Measles in Healthcare Settings",
+    "org": "CDC",
+    "citation": "CDC, Interim Infection Prevention and Control Recommendations for Measles in Healthcare Settings, 2025-08-19",
+    "url": "https://www.cdc.gov/infection-control/hcp/measles/index.html",
+    "kind": "html",
+    "date": "2025-08-19"
+  },
+  "cdc-measles-vaccine-hcp": {
+    "title": "Measles Vaccine Recommendations",
+    "org": "CDC",
+    "citation": "CDC, Measles Vaccine Recommendations, 2026-12-10",
+    "url": "https://www.cdc.gov/measles/hcp/vaccine-considerations/index.html",
+    "kind": "html",
+    "date": "2026-12-10"
+  },
+  "cdc-measles-data": {
+    "title": "Measles Cases and Outbreaks",
+    "org": "CDC",
+    "citation": "CDC, Measles Cases and Outbreaks, 2026-12-29",
+    "url": "https://www.cdc.gov/measles/data-research/index.html",
+    "kind": "html",
+    "date": "2026-12-29"
+  },
+  "micro-m58862": {
+    "title": "Microbiology, 14.5 Drug Resistance",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-5-drug-resistance",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58862/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.5 (m58862), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58798": {
+    "title": "Microbiology, 4.4 Gram-Positive Bacteria",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/4-4-gram-positive-bacteria",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58798/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 4.4 (m58798), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58829": {
+    "title": "Microbiology, 9.2 Oxygen Requirements for Microbial Growth",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/9-2-oxygen-requirements-for-microbial-growth",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58829/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 9.2 (m58829), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58845": {
+    "title": "Microbiology, 11.7 How Asexual Prokaryotes Achieve Genetic Diversity",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/11-7-how-asexual-prokaryotes-achieve-genetic-diversity",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58845/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 11.7 (m58845), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "micro-m58861": {
+    "title": "Microbiology, 14.4 Mechanisms of Other Antimicrobial Drugs",
+    "org": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/14-4-mechanisms-of-other-antimicrobial-drugs",
+    "fetch": "https://raw.githubusercontent.com/openstax/osbooks-microbiology/ccd8e2339acd2a31c0008eef93bb9f71eb2e57c7/modules/m58861/index.cnxml",
+    "kind": "xml",
+    "date": "2026-11-18",
+    "citation": "Parker N et al. Microbiology. OpenStax. Section 14.4 (m58861), publisher revision ccd8e233 (CC BY-NC-SA 4.0)."
+  },
+  "poeschl-2011": {
+    "title": "Endodontic pathogens causing deep neck space infections: clinical impact of different sampling techniques and antibiotic susceptibility",
+    "org": "Journal of Endodontics (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/21846534/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=21846534&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011-09"
+  },
+  "miller-2004-vacv": {
+    "title": "The efficacy of valacyclovir in preventing recurrent herpes simplex virus infections associated with dental procedures",
+    "org": "Journal of the American Dental Association (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15493396/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15493396&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004-09"
+  },
+  "koyuncu-2018": {
+    "title": "Latent versus productive infection: the alpha herpesvirus switch",
+    "org": "Future Virology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6021814/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6021814&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "mn-150a-055": {
+    "title": "Minnesota Statutes, section 150A.055: Administration of Vaccines",
+    "org": "Minnesota Office of the Revisor of Statutes",
+    "url": "https://www.revisor.mn.gov/statutes/cite/150A.055",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cdc-measles-questions": {
+    "title": "Questions About Measles",
+    "org": "CDC",
+    "citation": "CDC, Questions About Measles, 2026-11-20",
+    "url": "https://www.cdc.gov/measles/about/questions.html",
+    "kind": "html",
+    "date": "2026-11-20"
+  },
+  "cdc-pinkbook-measles": {
+    "title": "Pink Book, Chapter 13: Measles",
+    "org": "CDC",
+    "citation": "CDC, Pink Book, Chapter 13: Measles, 2024-04-24",
+    "url": "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html",
+    "kind": "html",
+    "date": "2024-04-24"
+  },
+  "acip-mmr-2013": {
+    "title": "Prevention of Measles, Rubella, Congenital Rubella Syndrome, and Mumps, 2013: Summary Recommendations of ACIP",
+    "org": "CDC",
+    "citation": "MMWR Recomm Rep 2013;62(RR-04):1-34",
+    "url": "https://www.cdc.gov/mmwr/preview/mmwrhtml/rr6204a1.htm",
+    "kind": "html",
+    "date": "2013-06-14"
+  },
+  "prevotella-2024": {
+    "title": "A rare case report of Prevotella lung abscess diagnosed using third-generation metagenomic sequencing",
+    "org": "Journal of International Medical Research (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39324179/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39324179&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024-09"
+  },
+  "p-melaninogenica-oxygen-2026": {
+    "title": "Aerotolerant capacity of the lung symbiont Prevotella melaninogenica",
+    "org": "Journal of Bacteriology (abstract)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42447308/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42447308&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026-08-20"
   },
   "niosh-worker-stress": {
     "title": "Risk Factors for Stress and Burnout",

@@ -1,0 +1,430 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0223",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says flatly that the splint \"protects the teeth from wear\", while the explanation and OCC-27 (Cochrane: \"it may be that there is some benefit with regard to tooth wear\") only support \"may\".",
+          "suggestion": "Soften the why line: \"It is meant to take the wear, and it has not been shown to stop the grinding.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0220",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The patient coughs when drinking, a possible sign of aspiration, but the rationale uses it only for the statistics and never says that it needs its own follow-up.",
+          "suggestion": "Add one sentence to the explanation: coughing when drinking should also be reported to the physician for a swallowing evaluation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue rounds a hazard ratio of 2.38 to \"about twice the pneumonia\".",
+          "suggestion": "Use \"more than twice the rate of pneumonia\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0226",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for A (\"Many cobalt-chromium alloys meet the limit\") is true, but no printed record says so; RPD-22 gives the composition without a nickel content.",
+          "suggestion": "Cite a source for nickel-free cobalt-chromium alloys, or reword: \"Cobalt-chromium is not defined by nickel, and an alloy can be made within the limit. This batch is not.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The FDA wants a caution' is a little strong: the cited guidance says 'we recommend' a caution statement when the alloy has more than 1% nickel.",
+          "suggestion": "Say 'the FDA recommends a caution about nickel on the label' in the explanation and in D's why line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why line ('Many cobalt-chromium alloys meet the limit') is true but none of the printed facts carries it; RPD-22 gives only the cobalt and chromium ranges.",
+          "suggestion": "Add a source for nickel-free cobalt-chromium alloys, or soften it to 'Cobalt-chromium alloys can be made to meet the limit'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Always' in option B is the only absolute word in the options and marks it as wrong.",
+          "suggestion": "'B. Send it back; cobalt-chromium alloys contain too much nickel for this patient'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0224",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "key",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Option B says that absorbed epinephrine \"would raise the blood pressure sharply\". The labels in VC-3 say \"may\", and the response depends on the dose absorbed.",
+          "suggestion": "Change B to \"absorbed epinephrine could raise the blood pressure sharply\"."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"A crown impression is next, and the tray holds cord...\" can be misread as the impression tray.",
+          "suggestion": "Write \"the instrument tray holds\" or \"the assistant has set out\"."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Option A says that absorbed epinephrine 'would raise the blood pressure sharply'. The labels say 'may': the reaction is dose-dependent and varies with how much is absorbed.",
+          "suggestion": "Use 'could raise the blood pressure sharply' in A, and 'can climb' in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The mechanism (beta-2 vasodilation blocked, alpha vasoconstriction unopposed, reflex slowing) is correct, but the printed quotes carry only the outcome (hypertension and bradycardia) and the contraindication.",
+          "suggestion": "Add a pharmacology source for unopposed alpha stimulation with a nonselective beta-blocker."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0227",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed option D never says that the decay on teeth 19 and 21 is treated: \"Temporary partial denture now; bridge once recalls show no new decay.\" Option B is the only one that mentions filling the teeth. Read literally, D leaves two active root lesions unrestored while the patient waits, so a careful student can defend B as the more complete plan. The intended contrast (wait for proof of control, or go straight ahead after the fillings) is blurred.",
+          "suggestion": "Make the fillings common to both. B: \"Fill both teeth and fit a temporary partial denture; make the bridge as soon as they are filled\". D: \"Fill both teeth and fit a temporary partial denture; make the bridge once recalls show no new decay\". Or put the fillings in the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation does not name the disease-control steps (hygiene, high-fluoride toothpaste, diet), and the 18% and 4% figures show an association in one clinic, with hygiene graded at follow-up (PDX-19 conditions).",
+          "suggestion": "Name the control steps in one phrase and call the figures an association."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Key A never says that the two decayed teeth get treated: it goes from a temporary partial denture to waiting for 'no new decay'. D is the only option that restores the existing root decay, so a careful student can reject A as leaving active lesions untreated and choose D for a sound reason. The intended contrast (fillings alone versus proven control) is blurred by that omission.",
+          "suggestion": "Put the fillings in the stem so that every option shares them: 'Both teeth have new root decay, which will be filled this week, and plaque is heavy.' Then D becomes 'Temporary partial denture now; bridge as soon as the fillings are done'. Or write them into A: 'Fill both teeth and place a temporary partial denture; bridge once recalls show no new decay'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The key puts a removable partial denture in a mouth with heavy plaque and active root decay. The cited RPD-23 says that these dentures hold plaque and are linked to root caries, but the explanation doesn't mention it.",
+          "suggestion": "Add: 'The partial also holds plaque, so it needs daily cleaning, good home care and close recall.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 18% and 4% figures are given without their limit: one university clinic, an association, with hygiene graded at follow-up.",
+          "suggestion": "Add 'an association in one clinic's patients' or 'over about 7 years at one clinic'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0221",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "current",
+        "ambiguity",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "current",
+          "severity": "low",
+          "detail": "The rationale gives only 1.5 to 2 mm and calls 0.8 mm \"half the usual\". From general knowledge, manufacturer guidance for some lithium disilicate products now allows about 1 mm occlusally when the crown is adhesively bonded, which is the argument a student would make for C. The key still holds, because 0.8 mm is below that too.",
+          "suggestion": "In the why line for C, add that even the thinner minimum allowed for bonded crowns (about 1 mm) is not met, once a source for it is on record."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Going from 0.8 mm to the full 2 mm removes 1.2 mm and leaves a 5 mm preparation at 3.8 mm, under the 4 mm molar minimum in TPR-6. Only the 1.5 mm end of the quoted range keeps it above 4 mm.",
+          "suggestion": "Make the preparation 6 mm tall, or say in the explanation that reducing to 1.5 mm leaves 4.3 mm."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "TPR-9's conditions ask that the 2021 Dent J paper be named when 1.5 to 2 mm is used. The explanation says \"usually given\" and adds \"on a molar's biting surface\", which the quote does not say.",
+          "suggestion": "Attribute the range: \"A 2021 Dent J paper gives a suggested reduction of 1.5 to 2 mm\"."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option C is the strongest distractor, because thinner lithium disilicate is accepted when it is adhesively bonded (manufacturer guidance for a common brand goes down to about 1 mm on the biting surface). 0.8 mm is still too thin, so the key holds, but C's why line argues only from the 1.5 to 2 mm figure.",
+          "suggestion": "Add to C's why line, with a source: 'Even bonded crowns are usually given at least about 1 mm.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Usually given 1.5 to 2 mm' is stated without its source. TPR-9's own condition says to name the 2021 Dent J paper, whose figure rests on an in vitro study.",
+          "suggestion": "'One 2021 paper suggests 1.5 to 2 mm of reduction for lithium disilicate, and there is only about half of that.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The height margin is not worked out. Going from 0.8 to 1.5 mm takes 0.7 mm and leaves 4.3 mm, above the 4 mm molar minimum in TPR-6, but going to 2 mm leaves 3.8 mm.",
+          "suggestion": "Show the numbers in the explanation: 'Taking off about 0.7 mm leaves 4.3 mm, still above the 4 mm advised for a molar'; or make the preparation 5.5 mm tall."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 1.44 mm is an overall deviation of the tip, which can be in any direction, not a depth error toward the canal. The explanation compares it with the 1.6 mm gap as if every miss were downward.",
+          "suggestion": "Add: \"The error can be in any direction, and the plan has to allow for one that goes toward the canal.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The reason in B (one implant can miss by more) applies to 2 mm as well, so a student may wonder why 2 mm is enough. The explanation does not say that 2 mm is a conventional minimum rather than a guarantee.",
+          "suggestion": "Add that 2 mm is the customary minimum margin, not a promise that no implant misses by more."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 1.44 mm figure is total deviation at the tip in any direction, not depth error toward the canal. The item compares it directly with a vertical gap. The key stands, but the explanation doesn't say this.",
+          "suggestion": "Add a clause: 'That error can be in any direction, and only part of it is toward the canal, but no one can say which part for this patient.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Some by more than 1.6 mm' is stated as a finding, but the cited meta-analysis gives only the pooled mean and its interval, not the spread. It is a safe inference, not a reported result.",
+          "suggestion": "Write 'and some were very likely off by more than 1.6 mm'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0219",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's 'an early cancer often causes no pain' is correct but not in the cited facts; CDN-28 covers only delayed diagnosis when people without teeth stop routine care.",
+          "suggestion": "Cite an oral cancer fact, or say that people without teeth often stop routine visits, which delays the diagnosis of oral cancer."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "\"Which plan makes the room?\" is literally met by C as well: 3 mm plus 4 mm is 7 mm. C is wrong because of what it does to a sound tooth, not because it fails to make room.",
+          "suggestion": "Ask \"Which plan is best?\" or \"Which plan makes the room and keeps tooth 3 intact?\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key depends on months of orthodontic treatment, but the stem does not say whether the patient would accept it.",
+          "suggestion": "Add \"and is willing to wait several months\" or \"is open to orthodontic treatment\"."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0225",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "distractor",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The fold is smaller but not gone after a month. The rationale says nothing about following it, or about removing and biopsying tissue that persists, so a student could take trim-and-evaluate as the whole of the care.",
+          "suggestion": "Add one sentence: keep checking the fold, and remove what remains and send it for biopsy if it does not resolve."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option C (\"a trimmed edge leaves a denture too weak to use\") is not a belief that many students hold, so it does little work.",
+          "suggestion": "Use a more plausible wrong reason, such as \"a denture should be remade every 3 years\"."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what to do 'by the ACP red flags', and only option C uses the words 'red flag' ('a fold like this is a red flag by itself'). A student who has never seen the ACP list can match the phrase and pick C.",
+          "suggestion": "Take the phrase out of the option: 'C. Evaluate it for replacement; long-standing irritation is reason enough, even if it feels fine'. Or change the stem to 'By American College of Prosthodontists (ACP) guidance, what should happen to the denture?' and keep the red-flag wording for the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option B's reason (a trimmed edge leaves the denture too weak to use) is not a belief many students hold, since flanges are trimmed routinely. It mostly works as a filler for the 'evaluate' pair.",
+          "suggestion": "Use a more tempting wrong reason, e.g. 'Evaluate it for replacement; a denture is due for replacement at 3 years'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D is the strongest distractor: the ACP wording is that chronic irritation 'exists' beneath the base, and here it is settling after the trim. The explanation says no one has checked the fit, but doesn't say that the fold being there at all is what triggers the evaluation.",
+          "suggestion": "Add a short clause to D's why line: 'The fold took months of irritation to form, so the denture still needs a full check.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Neither the options nor the explanation gives the name used on the exam for the keyed treatment.",
+          "suggestion": "In the explanation, name it once: a cantilever resin-bonded bridge (resin-bonded fixed dental prosthesis)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0222",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The printed evidence does not support the keyed pair and partly contradicts it. PCR-5 claims that full zirconia can take resin-modified glass ionomer, but its Table 3 quote lists RMGIC for \"1,3,9,10\", without 12 (\"full zirconia and zirconia-based ceramic restorations\"), and adds \"Avoid with ceramic restorations\". Only glass ionomer (\"1,3,6,9,10,12\") and resin cement (\"5-12\") include 12. The key is right in current practice, but a student who opens the source finds it advising against the answer.",
+          "suggestion": "Correct the PCR-5 claim and cite a source that states that zirconia crowns with good retention can be cemented with resin-modified glass ionomer. If none can be found, key conventional glass ionomer in C, and change B to match."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A margin 2 mm under the gum, with no probing depth given, raises possible invasion of the supracrestal attached tissues, so a student may think that the margin should be exposed or the crown lengthened first.",
+          "suggestion": "Say \"1 mm under the gum\", or add a probing depth and bone level showing that the margin is clear of the attachment."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statements that zirconia is strong without a bond and that leucite ceramic is weak and relies on bonding are correct, but no printed quote carries them (IND-1 only classifies the ceramics).",
+          "suggestion": "Add a strength or indication record for zirconia and leucite ceramics."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Seepage weakens every cement (PCR-8), and the stem says that fluid keeps coming. The explanation could be read as permission to cement into a wet margin.",
+          "suggestion": "Add that the seepage is still controlled as far as possible before cementing."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

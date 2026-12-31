@@ -729,8 +729,11 @@ async function checkModel(model) {
 
 // Code checks first: never spend a checker on what a script can prove (PLAN_V2 item 9).
 function lintFirst(file) {
+  // A unit's own file is linted as the unit, so a question whose case is homed in another unit finds that case.
+  const unit = /^src\/boards\/units\/([^/]+)\/items\.js$/.exec(rel(file));
+  const what = unit ? ['--unit', unit[1]] : [file];
   try {
-    execFileSync(process.execPath, [path.join(ROOT, 'tools/boards/lint-items.mjs'), file, '--quiet'], { cwd: ROOT, stdio: 'pipe' });
+    execFileSync(process.execPath, [path.join(ROOT, 'tools/boards/lint-items.mjs'), ...what, '--quiet'], { cwd: ROOT, stdio: 'pipe' });
   } catch (err) {
     const detail = [err.stdout, err.stderr].map(x => (x ? String(x).trim() : '')).filter(Boolean).join('\n');
     throw new Error('the code checks failed on ' + rel(file) + ' (fix these first; they cost no tokens):\n' + detail);

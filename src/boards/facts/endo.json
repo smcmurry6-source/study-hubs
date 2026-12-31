@@ -1570,12 +1570,12 @@
    "status": "verified",
    "risk": "medium",
    "claim": "Working length is the measurement from a coronal reference point to where canal preparation and obturation are meant to end. AAE's Treatment Standards summary gives the ideal apical termination as 0.5 to 1.0 mm from the anatomical apex, a distance it says was established empirically, and recommends an electronic apex locator used with verifying radiographs. A 2025 imaging review describes measuring to the apical constriction with an electronic apex locator, and says a working length radiograph may be unnecessary when the readings agree.",
-   "conditions": "The definition is the AAE glossary's, repeated in a 2010 study on extracted teeth (a small laboratory-type study, not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (2010 study; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
+   "conditions": "The definition is the AAE glossary's, repeated in the abstract of a 2010 study of electronic apex locators (not a guideline; its own findings are not needed here). The 0.5 to 1.0 mm figure is from the AAE Treatment Standards executive summary (2019), which says it was established empirically, and the apical constriction is not found reliably on a radiograph (an older study of extracted teeth, `endo-working-length-2016`; imaging review 2025). The apical constriction is not the radiographic apex; with open apices or resorption it may be lost, so a radiograph is used. Do not key a single millimeter distance as exact.",
    "cites": [
     {
-     "src": "endo-working-length-2016",
-     "loc": "Introduction",
-     "quote": "the distance from a coronal reference point to the point at which canal preparation and obturation should terminate"
+     "src": "working-length-impedance-2010",
+     "loc": "Abstract",
+     "quote": "a coronal reference point to the point at which canal preparation and filling should terminate"
     },
     {
      "src": "endo-imaging-2025",
@@ -2428,6 +2428,11 @@
      "src": "endo-outcomes-bdj-2025",
      "loc": "Table 1",
      "quote": "Complete resolution of preoperative periapical radiolucency at recall (strict criteria)"
+    },
+    {
+     "src": "endo-outcomes-bdj-2025",
+     "loc": "Table 1",
+     "quote": "Either complete resolution or reduction of the preoperative periapical radiolucency at recall (loose criteria)"
     }
    ],
    "units": [
@@ -5268,6 +5273,421 @@
      "src": "ecr-review-2021",
      "loc": "Causes",
      "quote": "orthodontic treatment (28.4%) was the most common factor"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-197",
+   "topic": "endo-biology",
+   "claim": "After a tooth is loosened or partly pushed out, a dark area can appear at the root tip and the tooth can stop responding to tests, then both can recover by themselves. This is transient apical breakdown. When the response is coming back and there is no sign of infection, keep watching and hold off on a root canal.",
+   "conditions": "Mature teeth in two retrospective groups of 56 patients (2024 abstract, 2025 paper). Most resolved within a year, some later. Pain, swelling, a sinus tract or a growing dark area means infection instead. Do not key an incidence: it was 4% in 1986 and far higher in 2025.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "tab-incidence-2025",
+     "loc": "Abstract",
+     "quote": "a decision to perform endodontic treatment in these cases might be postponed until clear evidence for an infection exists"
+    },
+    {
+     "src": "tab-incidence-2025",
+     "loc": "Abstract",
+     "quote": "recovery of dark discoloration of the crown, disappearance of a periapical radiolucent lesion and return to normal response to EPT as long as 12 months after the traumatic injury"
+    },
+    {
+     "src": "tab-patterns-2024",
+     "loc": "Abstract",
+     "quote": "while most teeth (53.3%) did not respond to pulp sensibility tests at the time of TAB onset, this proportion decreased to 17.6% by the time of TAB resolution"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-174"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-198",
+   "topic": "endo-planning",
+   "claim": "A root-filled tooth with healed bone can be moved with braces like any other. Its root shortens no more than that of a tooth with a living pulp, and in several studies less. If a dark area at the root tip has not healed, wait before moving the tooth.",
+   "conditions": "Two systematic reviews (2023, 8 studies; 2026, 6 studies, read as an abstract) of small observational studies. How long to wait after a root canal is not settled, so do not key a number of months. A tooth with a recent injury also waits.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "root-filled-orthodontics-2026",
+     "loc": "Abstract",
+     "quote": "orthodontic treatment does not increase EARR in ETT compared with VPT"
+    },
+    {
+     "src": "root-filled-orthodontics-2026",
+     "loc": "Abstract",
+     "quote": "Orthodontic loading should be delayed in ETT presenting with untreated periapical lesions"
+    },
+    {
+     "src": "root-filled-orthodontics-2023",
+     "loc": "Abstract",
+     "quote": "The EARR rate of RFT was significantly lower than that of VPT"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-199",
+   "topic": "endo-biology",
+   "claim": "Internal resorption is fed by living, inflamed pulp tissue inside the root. The tooth usually has no symptoms and still responds to pulp tests until the damage breaks through the root. A root canal is the treatment of choice, because it takes away the resorbing tissue and its blood supply.",
+   "conditions": "Reviews of 2010 (abstract), 2013 and 2022. The 2022 review shows one lesion that stopped by itself, so the setup must say the damage is growing. EN-80 and EN-81 tell internal from external.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "internal-resorption-2013",
+     "loc": "Abstract",
+     "quote": "Root canal treatment remains the treatment of choice of internal root resorption as it removes the granulation tissue and blood supply of the clastic cells"
+    },
+    {
+     "src": "internal-resorption-2013",
+     "loc": "Clinical signs",
+     "quote": "The response to vitality tests, thermal and electrical, is positive until the lesion grows significantly in size resulting in a perforation"
+    },
+    {
+     "src": "internal-resorption-2010",
+     "loc": "Abstract",
+     "quote": "root canal treatment remains the treatment of choice for this pathologic condition"
+    },
+    {
+     "src": "endo-resorption-2022",
+     "loc": "Internal root resorption",
+     "quote": "the clastic cells being sustained by nutrients from the vital pulp tissue apical to the resorption site"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-80",
+    "EN-81"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-200",
+   "topic": "endo-errors",
+   "claim": "Root filling material that escapes into the maxillary sinus can become the center of a fungus ball, even in a healthy person. It shows as a long-lasting blocked sinus on one side, often with a spot as dense as metal on CT. The treatment is sinus surgery to clear it out.",
+   "conditions": "A case-control study (2007), a metal analysis (2015) and a CT study (2022) show a link, not proof of cause. The treatment review (2021) is mostly case series, and all of its studies used endoscopic surgery. This is the noninvasive form in people with normal immunity.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "fungus-ball-case-control-2007",
+     "loc": "Abstract",
+     "quote": "Endodontic treatment on maxillary teeth is a strong risk factor for FB of the maxillary sinus"
+    },
+    {
+     "src": "fungus-ball-ct-2022",
+     "loc": "Abstract",
+     "quote": "association between metal-type HD and endodontic treatments"
+    },
+    {
+     "src": "fungus-ball-treatment-2021",
+     "loc": "Abstract",
+     "quote": "All studies relied on endoscopic sinus surgery"
+    },
+    {
+     "src": "fungus-ball-treatment-2021",
+     "loc": "Abstract",
+     "quote": "common non-invasive mycosis with excellent long-term surgical treatment results"
+    },
+    {
+     "src": "fungus-ball-zinc-2015",
+     "loc": "Abstract",
+     "quote": "Endodontic materials accidentally pushed into the maxillary sinus during endodontic treatments may play a crucial role"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-195"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-201",
+   "topic": "endo-access",
+   "claim": "Magnification helps a dentist find the second mesiobuccal canal, and most of the gain comes from moving off the unaided eye. In upper first molars it was found in 17% of teeth without magnification, 63% with loupes and 71% with a microscope. Across all the molars, loupes and the microscope did not differ significantly.",
+   "conditions": "One clinical study of endodontists (2002, abstract), 312 cases, not randomized. It counted canals found, not teeth healed.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "mb2-magnification-2002",
+     "loc": "Abstract",
+     "quote": "the frequency of MB2 canal detection for the microscope, dental loupes, and no magnification groups was 71.1%, 62.5%, and 17.2%, respectively"
+    },
+    {
+     "src": "mb2-magnification-2002",
+     "loc": "Abstract",
+     "quote": "There was no significant difference between the use of the microscope and dental loupes in the frequency of locating the MB2 canal"
+    },
+    {
+     "src": "operating-microscope-2026",
+     "loc": "Abstract",
+     "quote": "magnification consistently improves the detection of canal orifices"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-73",
+    "EN-103"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-202",
+   "topic": "endo-biology",
+   "claim": "A talon cusp is an extra cusp on the tongue side of a front tooth, made of enamel and dentin and sometimes a horn of pulp. If it gets in the way of the bite, grind it down a little at a time, with six to eight weeks between visits, so new dentin can form inside and protect the pulp. Fluoride varnish helps with sensitivity.",
+   "conditions": "Case reports with reviews (2022, 2026). The interval is custom, not tested. If the pulp is exposed, it needs pulp treatment.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "talon-cusp-2022",
+     "loc": "Discussion",
+     "quote": "consecutive visits with 6-week to 8-week intervals should be planned to allow for the deposition of reparative dentine"
+    },
+    {
+     "src": "talon-cusp-2022",
+     "loc": "Discussion",
+     "quote": "We reduced the TC occlusally bilaterally by periodical grinding to allow deposition of reactionary dentine necessary for pulp protection"
+    },
+    {
+     "src": "talon-cusp-2022",
+     "loc": "Introduction",
+     "quote": "composed of normal enamel, dentine and the horn of pulp tissue"
+    },
+    {
+     "src": "talon-gemination-2026",
+     "loc": "Case report",
+     "quote": "gradually ground down to encourage more reparative dentin formation"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-203",
+   "topic": "endo-errors",
+   "claim": "A root canal is a safe choice for a patient on a bone drug such as zoledronic acid, and is preferred to pulling the tooth. Jaw necrosis after one is rare and has been seen in cancer patients. In one case the clamp of the dental dam injured the gum and set it off, so place the clamp clear of the gum.",
+   "conditions": "A 2025 scoping review of 15 papers and 133 patients. The clamp link is one case report. Whether to avoid passing a file beyond the root tip is debated, so do not key it. Leaving out the vasoconstrictor rests on theory only.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "antiresorptive-root-canal-2025",
+     "loc": "Abstract",
+     "quote": "Dentists can safely perform RCT in patients undergoing bisphosphonate therapy"
+    },
+    {
+     "src": "antiresorptive-root-canal-2025",
+     "loc": "Abstract",
+     "quote": "appeared only in oncological patients"
+    },
+    {
+     "src": "antiresorptive-root-canal-2025",
+     "loc": "Discussion",
+     "quote": "observed a case of MRONJ following traumatic placement of a rubber dam clamp"
+    },
+    {
+     "src": "antiresorptive-root-canal-2025",
+     "loc": "Discussion",
+     "quote": "minimizing periodontal trauma during treatment should be considered a priority"
+    },
+    {
+     "src": "antiresorptive-root-canal-2025",
+     "loc": "Discussion",
+     "quote": "clearly lower than the incidence of MRONJ following tooth extraction"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-204",
+   "topic": "endo-errors",
+   "claim": "An ultrasonic tip held on a metal post makes heat, and the post carries it through the root. Used dry for minutes, it can burn the ligament, bone and gum. Water on the post keeps the root surface cooler, and short turns with cooling between them lower the chance of a burn.",
+   "conditions": "A report of three burned patients (2005, abstract) and two bench tests (2006 and 2010, abstracts). The 2010 one found harmful heat in under a minute when dry, but only on a model, so do not key minutes or degrees.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "ultrasonic-burn-2005",
+     "loc": "Abstract",
+     "quote": "three cases of patients who experienced serious burn injuries during application of ultrasonic energy"
+    },
+    {
+     "src": "ultrasonic-burn-2005",
+     "loc": "Abstract",
+     "quote": "considerable heat transfer that occurs during use of ultrasonic devices to remove posts"
+    },
+    {
+     "src": "ultrasonic-post-heat-2006",
+     "loc": "Abstract",
+     "quote": "Root surface temperatures were significantly higher (p < 0.001) when posts were instrumented dry"
+    },
+    {
+     "src": "ultrasonic-post-coolants-2010",
+     "loc": "Abstract",
+     "quote": "Cycles of short instrumentation times with active coolants were effective in reducing the probability of tissue damage"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-205",
+   "topic": "endo-errors",
+   "claim": "Air blown into a canal or under a flap can enter the tissues and swell the face within minutes to hours. The swelling is soft, crackles when pressed and is usually painless. It is often mistaken for an allergic reaction, which also comes on fast but brings itching or hives. Never dry a canal with pressurized air.",
+   "conditions": "Reviews of 1989 and 2019 (abstracts) and 2023, built on case reports. Air can track to the neck and chest: trouble breathing, chest pain or a voice change goes to the hospital. Antibiotics are often given, but no treatment was shown to speed recovery, so do not key one.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "emphysema-root-canal-2019",
+     "loc": "Abstract",
+     "quote": "Pressurized air streams or air-water sprays should not be directed towards the root canals or areas with mucosal discontinuity"
+    },
+    {
+     "src": "emphysema-dental-1989",
+     "loc": "Abstract",
+     "quote": "The use of air instruments, immediate onset, crepitus"
+    },
+    {
+     "src": "emphysema-dental-1989",
+     "loc": "Abstract",
+     "quote": "Pain is not usually a feature"
+    },
+    {
+     "src": "emphysema-mediastinal-2023",
+     "loc": "Discussion",
+     "quote": "soft tissue emphysema is often misdiagnosed as an allergic reaction or acute postoperative swelling"
+    },
+    {
+     "src": "emphysema-mediastinal-2023",
+     "loc": "Discussion",
+     "quote": "may occur within minutes to hours after dental surgery"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-159"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-206",
+   "topic": "endo-outcomes",
+   "claim": "Root-end surgery heals far more often with modern methods. Pooled studies gave 94% success for microsurgery (high magnification, ultrasonic tips to shape the root end and a biocompatible filling) and 59% for the traditional method. A quoted rate applies only to the method it came from.",
+   "conditions": "A 2010 meta-analysis (abstract) of 21 separate studies, 12 traditional and 9 microsurgical. They were not head-to-head trials, so part of the gap may come from differences in patients and years. The traditional method used a bur and the unaided eye.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "root-end-surgery-meta-2010",
+     "loc": "Abstract",
+     "quote": "showed 59% positive outcome for TRS"
+    },
+    {
+     "src": "root-end-surgery-meta-2010",
+     "loc": "Abstract",
+     "quote": "94% for EMS"
+    },
+    {
+     "src": "surgical-endodontics-2022",
+     "loc": "Abstract",
+     "quote": "incorporates high magnification, ultrasonic root-end preparation and root-end filling with biocompatible filling materials"
+    },
+    {
+     "src": "operating-microscope-2026",
+     "loc": "History",
+     "quote": "traditional apicoectomy, performed with a bur under direct vision"
+    }
+   ],
+   "units": [
+    "endo"
+   ],
+   "see": [
+    "EN-113",
+    "EN-191"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-207",
+   "topic": "endo-errors",
+   "claim": "A nickel-titanium file turning in a curved canal is stretched and squeezed at the bend with every turn, and this fatigue can break it there. It lasts less time in a sharper curve or at a higher speed, and longer when it keeps moving up and down. A file can also break by twisting, when its tip catches in a canal narrower than it is. A torque limit on the motor guards against twisting: it stops or reverses the file when the tip locks.",
+   "conditions": "The fatigue figures come from one bench test in metal blocks (2002, abstract). The twisting mechanism is from a 2024 review, the torque limit from a 2001 paper and the share of breaks from a 2021 systematic review (abstracts). Follow the maker for the speed.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "niti-cyclic-fatigue-2002",
+     "loc": "Abstract",
+     "quote": "the time to failure significantly decreased as the angles of curvature or the rotational speeds increased"
+    },
+    {
+     "src": "niti-cyclic-fatigue-2002",
+     "loc": "Abstract",
+     "quote": "as pecking distances increased, the time to failure increased"
+    },
+    {
+     "src": "niti-cyclic-fatigue-2002",
+     "loc": "Abstract",
+     "quote": "This stress is localized at the point of curvature"
+    },
+    {
+     "src": "niti-cyclic-fatigue-2002",
+     "loc": "Abstract",
+     "quote": "appropriate rotational speeds and continuous pecking motion in the root canals are recommended"
+    },
+    {
+     "src": "glide-path-2024",
+     "loc": "File separation",
+     "quote": "Torsional stress mostly appears when an instrument tip is larger than the canal section that it passes through"
+    },
+    {
+     "src": "torque-controlled-motors-2001",
+     "loc": "Abstract",
+     "quote": "if a torque-controlled motor is loaded right up to the instrument-specific torque, the motor stops momentarily and/or starts rotating counter-clockwise"
+    },
+    {
+     "src": "niti-fracture-types-2021",
+     "loc": "Abstract",
+     "quote": "the major cause of separation of rotary instruments is flexural fatigue"
     }
    ],
    "units": [

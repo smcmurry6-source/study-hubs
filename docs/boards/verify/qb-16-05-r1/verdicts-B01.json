@@ -1,0 +1,163 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option D's why line says it 'adds 14 points to 3', but nothing in the stem gives 14. A student who read 140% as points would add 140, so 17 isn't a clean product of the error described.",
+    "suggestion": "Say where 14 comes from, or use a value with a clear wrong path, such as 24 (reading the odds ratio 2.4 as 24 in 100), and rewrite the why line to match."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option C says 'The crown is narrower than a natural molar', but the evidence (IMP-36) and the explanation are about a narrow biting surface. A crown can also be narrow mesiodistally, or because it sits on a narrow implant, and neither of those is what protects the screw. The key still holds as the best answer.",
+    "suggestion": "Change C to 'The biting surface is narrower than a natural molar's'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem says only that she 'is missing eight permanent teeth'. It doesn't say that they never formed. The why lines reject C because cleidocranial dysplasia causes late eruption and extra teeth, and D because in Papillon-Lefevre syndrome the teeth form and are then lost. At 15, unerupted teeth (C) or permanent teeth already lost (D) would also look 'missing', so the fact that rules both out isn't in the stem. Only the cone-shaped laterals favor A.",
+    "suggestion": "Write: 'A panoramic radiograph of a 15-year-old girl shows that eight permanent teeth never formed, and her upper lateral incisors are cone-shaped. No teeth have been extracted or lost.'"
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option A says 'uncle', but the X-linked reasoning in the explanation needs the mother's brother. A father's brother would not fit.",
+    "suggestion": "Write 'Has a brother or a maternal uncle had thin hair and trouble cooling down?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "TPR-21 supports rejecting B and the limits of laboratory tests, but its own conditions say that the keyed point (patients followed over time are the best evidence) is a general principle, not in the source.",
+    "suggestion": "Add a fact record on clinical studies versus laboratory tests, or leave it as a stated general principle."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue says the tooth 'needs 1.5 to 2 mm', while the explanation says 'ideally' and TPR-15 warns that no exact ferrule height is clinically proven.",
+    "suggestion": "Change the cue to 'ideally has 1.5 to 2 mm of sound dentin for its crown to grip'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem says 'the Cochrane review' with no year. The cited review is from 2013, and reviews differ on this question.",
+    "suggestion": "Write 'the 2013 Cochrane review' in the stem."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'22 mm of bone at the lowest point of the lower jaw' can be read as the lower border. The index measures at the least vertical height of the mandible.",
+    "suggestion": "Write '22 mm of bone where the lower jaw is shortest in height'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Why line C says that thyroid disease is not among the usual risks. Some reviews of oral candidiasis list endocrine disorders, including hypothyroidism, as predisposing factors, and the cited record doesn't address the thyroid. A1c is still clearly the best choice.",
+    "suggestion": "Replace TSH with a test that has no link, such as a cholesterol level, or soften the line to 'Thyroid disease is a much weaker and less common link than diabetes'."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key is the only option in hours and the only one with no added condition. B, C and D all describe waiting, so 'remove it soon' picks A without knowing the reported window.",
+    "suggestion": "Trim the trailing clauses and replace one late option with a near miss, such as '7 days'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue turns a four-patient report into a flat rule ('take it out within about 36 hours'), though the stem and explanation call the evidence weak. The item also never mentions urgent referral.",
+    "suggestion": "Cue: 'a few cases suggest removal within about 36 hours'. Add to the explanation that the patient needs urgent contact with a surgeon."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Most nerve injuries recover within 6 months' rests on IMP-11, a partial record with a secondary citation about inferior alveolar nerve injuries. The explanation says it covers 'nerve injuries of all kinds'.",
+    "suggestion": "Say 'injuries of this nerve from all causes'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The advice to biopsy with immunofluorescence is correct standard care, but none of the cited records states it.",
+    "suggestion": "Cite a record on diagnosing pemphigoid by biopsy with direct immunofluorescence."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'This patient needs a biopsy', but the stem never says she has the peeling gum. It only asks which finding would point to pemphigoid.",
+    "suggestion": "Write 'If she has it, she needs a biopsy with immunofluorescence'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for C (stone can be separated at about 45 minutes) and D (set stone keeps its size for days) are correct, but no cited record covers gypsum setting or stability.",
+    "suggestion": "Add a gypsum record for the separation time and the stability of set stone."
+   }
+  ]
+ }
+]

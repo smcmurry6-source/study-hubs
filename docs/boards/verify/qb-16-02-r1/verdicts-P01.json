@@ -1,0 +1,38 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The key survives as the cause of the damage: only bleach (C) explains a stained, rough cobalt-chromium frame with smooth acrylic and an unchanged fit. But the lead-in asks which habit the dentist should ask the patient to stop, and the item's own cited facts say that toothpaste (B) and very hot water (D) should also be stopped. Three options answer the question as literally worded.",
+    "suggestion": "Change the lead-in to 'Which cleaning habit most likely caused this damage?' The options, key and explanation can stay."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'0.5% bleach' misstates the test solution, which was 0.5% sodium hypochlorite. Household bleach is itself several percent hypochlorite, so 0.5% bleach would be far weaker.",
+    "suggestion": "Write '0.5% sodium hypochlorite (diluted household bleach)'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The explanation says that plaque sits on 'bare dentin', but the stem does not say whether the roots have metal copings. The key holds either way, because decay starts at a coping's edge too.",
+    "suggestion": "Add 'with no metal copings' to the stem, or say 'on the exposed root' in the explanation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The strength of 'high-fluoride toothpaste' is never given; the cited facts are about 5,000 ppm paste.",
+    "suggestion": "Add '(5,000 ppm, by prescription)' once in the explanation."
+   }
+  ]
+ }
+]

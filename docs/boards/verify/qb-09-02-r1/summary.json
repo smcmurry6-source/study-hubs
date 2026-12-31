@@ -1,0 +1,470 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and D end 'then inject' and B and C end 'then aspirate again'. Since the stem asks how to catch a missed vessel, A and D drop out on wording alone, leaving a 50/50 guess.",
+          "suggestion": "End A with 'then aspirate again' too ('Pull back harder on the plunger for a second aspiration'), so the choice turns on how the false negative happens."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for C says a thinner needle 'makes a missed vessel more likely'. LA-37's conditions say its source names a small gauge as a cause but doesn't compare gauges.",
+          "suggestion": "Soften to: 'A needle that is too thin is itself a cause of a false negative, so this doesn't fix the problem.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The stem asks which step 'best lowers the chance that the tip is in a vessel after all'. Turning the needle and aspirating again (D) doesn't move the tip out of a vessel; it lowers the chance of MISSING that it is in one (a false-negative aspiration), which is what LA-99 says. Read literally, the only option that changes where the tip lies is C.",
+          "suggestion": "Ask: 'Which next step would best show whether the tip is in a vessel after all?'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem turns on a doubtful aspiration, and only B and D aspirate again; A and C inject straight away, so two options fall without knowing about the bevel and the vessel wall.",
+          "suggestion": "End A with 'then aspirate again' or 'and hold it longer' so that three options repeat the test."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for B says a thinner needle makes a missed vessel more likely. LA-37 names too small a gauge as a cause of a false negative but warns that the review doesn't compare gauges.",
+          "suggestion": "Soften: 'A thin needle is itself a possible cause of a false negative, so changing to one doesn't help.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0193",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 (research methods and data analysis) is the only foundation tag, but the item is about delivering an inhaled sedative. Arithmetic checked: 1.5/5 = 30%, 2.0/5 = 40%, 1.5/3.75 = 40%, 2.5/5 = 50%, 2.0/5.5 = 36.4%.",
+          "suggestion": "Consider FK8 (+FK10), as on the gel calculation item in this batch."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0189",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The why for D depends on there having been no pallor, sweating or faintness, but the box is silent on these; it only rules out rash, swelling and trouble breathing. SYN-3 says early presyncope can include a fast pulse, so D is excluded only by omission.",
+          "suggestion": "Add to the history: 'She did not feel faint, and no one saw her turn pale.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Which entry in her chart best describes these two episodes?' reads as if the entries were already in the chart.",
+          "suggestion": "'How should these two episodes be recorded in her chart?'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0185",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest option and the only hedged one ('may need more'), sitting between a larger and a smaller dose. A student could pick it as the safe middle without knowing about cannabis.",
+          "suggestion": "Shorten C to 'Start with the usual dose, then titrate; the total may be higher', and trim it to the length of the others."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation relies on small, spaced doses, but C says only 'the usual dose', which can be read as one full bolus.",
+          "suggestion": "Put 'titrate' or 'in small steps' in option C."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Option C says 'the usual dose'. Read literally that could mean the usual full dose given at once; the titration that makes C safe appears only in the explanation.",
+          "suggestion": "C: 'Start with the usual first dose and titrate; he may need more in total'. Reword A to 'half the usual first dose' to match."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0191",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable without the content. The stem calls one gel 'FDA-approved' and the other 'from a compounding pharmacy', and A pairs 'approved' with 'up to the number of cartridges on its label'. B ('as often as needed') has no limit, so A wins as the rule-following choice with no need to add the percents, which is the level 3 skill being tested.",
+          "suggestion": "Take 'approved' and 'label' out of the options and make the student use the strengths. For example, ask how the drug in 1 mL of each gel compares (240 mg against 50 mg), or name the products only by their contents and give options as volumes, with the approval status and limit left for the explanation. Also give B a plausible stated limit, such as 'one cartridge per tooth'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable from the wording alone. The stem calls one gel 'FDA-approved' and the other 'from a compounding pharmacy', and D is the only option that pairs the approved product with following its label, while A says 'as often as needed'. A student needs neither the percent-to-mg conversion nor the five-cartridge limit. The arithmetic itself is right (24% = 240 mg/mL, 5% = 50 mg/mL, half volume = 120/50 = 2.4 times), but nothing makes the student do it.",
+          "suggestion": "Drop 'FDA-approved' and 'approved' (say 'a commercial periodontal gel') and take 'on its label' out of the key. Make the choices need the content, for example: commercial gel, up to five 1.7-mL cartridges / commercial gel, no set limit because it stays in the pockets / compounded gel, same volume / compounded gel, half the volume."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0184",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option A's time doesn't match its reason. The dose was at 8:00, so 'starts to work within 30 minutes' points to 8:30, not 8:45. The why then says of 8:45 'That is when the effect starts', which puts onset at 45 minutes and contradicts the option, the explanation and LA-93.",
+          "suggestion": "Change A to 'Wait until 8:30' and update 8:45 in the explanation and the why for A. Or keep 8:45 and write: 'The effect has usually started by then, but the level hasn't peaked.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A says only 'Wait until 10:00', which can read as giving the second tablet automatically at 10:00. The explanation says the dentist then judges whether she needs it.",
+          "suggestion": "A: 'Wait until 10:00 and then reassess, since the first tablet may still be building'; trim to keep the length even."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B's reason doesn't match its time: onset within 30 minutes of 8:00 is 8:30, not 8:45.",
+          "suggestion": "Use 8:30 in B, its why line and the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0190",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "giveaway",
+        "rationale",
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B is also a compliant and arguably safer plan. If an anesthesiologist or second dentist gives the sedation, the room has the operating dentist, the sedation provider and the BLS-certified assistant: three people. The why says only that B 'isn't required', which doesn't make it wrong for 'what is the best plan?'",
+          "suggestion": "Ask for the requirement: 'Under the ADA guidelines, what is the least that must change before he can start?' Or replace B with something clearly wrong, such as going ahead because the dentist's own BLS certification counts as the second one."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem contrasts 'current' BLS certification with an 'expired' card, and D is the only option that mentions current BLS certification. The stem points to D without knowledge of the three-person rule.",
+          "suggestion": "Name the credential in more than one option (for example C: 'Go ahead, since the dentist and one assistant with current BLS are enough'), or make D 'Wait until a second qualified helper can be in the room'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Does nothing but monitor' and 'whose only job' go further than the quoted ADA text, which says a team member 'must be designated for patient monitoring'.",
+          "suggestion": "'One of the two is assigned to monitor the patient.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK8 (pharmacology) is the only foundation tag on an item about staffing rules.",
+          "suggestion": "Consider FK9 as the primary tag, with FK8 second."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option D also satisfies the ADA rule. If an anesthesiologist or a second qualified dentist comes to give the sedation, the room holds the operating dentist, that person and the BLS-certified assistant: three people, with someone other than the operator watching the patient. The why line says only that this 'isn't required', which doesn't make it wrong when the stem asks for the 'best plan'.",
+          "suggestion": "Ask for the minimum: 'Under the ADA guidelines, what is the least that must change before the dentist can go ahead?' Or replace D with a noncompliant plan, such as 'Go ahead, with the dentist watching the monitors while operating'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Current ... BLS certification' in the stem is repeated only in the key, and the note that the receptionist's card has expired points at the test point.",
+          "suggestion": "A: 'Wait until another certified person can join them in the room'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The two quotes support three people and a designated monitor, but neither one shows that both helpers need current BLS certification, the fact that rules out C.",
+          "suggestion": "Add the guideline's line on the two additional individuals' current BLS certification to LA-102's quotes."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key 'co-oximetry' echoes 'pulse oximeter' in the stem; no other option shares a stem word.",
+          "suggestion": "Reword the stem to 'her oxygen saturation reading has stayed at 85%', or make the key 'Measured methemoglobin level' if that isn't judged too direct."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for C depends on a normal PaO2. LA-100 claims it, but none of its three printed quotes says it.",
+          "suggestion": "Add a quote for the normal PaO2 to LA-100."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and C's why line say the arterial oxygen tension 'stays normal' or 'is normal' here. She is on high-flow oxygen by mask, so it would be expected to be above normal. The conclusion (falsely reassuring) stands.",
+          "suggestion": "Say 'which is normal or high here'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0192",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only option with real observation; the other three send her home now or in 15 minutes. The most cautious choice can be picked without knowing about resedation.",
+          "suggestion": "Replace A with a cautious but wrong plan, such as 'Give a second dose of flumazenil now, then let her go'. LA-104 supports that a further dose doesn't let the patient go home."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest option and plainly the most cautious one, so a test-wise student can lean to it.",
+          "suggestion": "Shorten D: 'Keep her under watch for up to 2 hours, in case sedation returns', and lengthen C slightly."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0197",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "citation",
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key tapes the lid now, in the daytime. The quoted source says 'to manually close the eyelids regularly and to tape the lids closed horizontally at night'. LA-109's claim leaves out 'at night', so the source doesn't support taping as the immediate step; its daytime measure is closing the lid by hand.",
+          "suggestion": "Key what the source supports: 'Put lubricating ointment in the eye, and have him close the lid often with a finger', with sideways taping for sleep. Otherwise cite a source for daytime taping, and correct the LA-109 claim."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "C is close to common dental teaching: standard local anesthesia texts advise an eye patch until muscle tone returns, or closing the lid by hand. A well-taught student can defend C, and the case against it rests on one case report ('padding is not advised').",
+          "suggestion": "Replace C with a clearly wrong choice (for example, 'Give eye drops that numb the cornea, and let him go home'). If a pad stays, say in the explanation that some texts advise a patch, and that the lid must be fully closed under it."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Contact lenses aren't mentioned, and they should come out before ointment goes in or the lid is taped.",
+          "suggestion": "Add 'He doesn't wear contact lenses' to the stem, or a line on removing them to the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "B is defensible. Standard dental local anesthesia teaching for transient facial paralysis after an inferior alveolar block (Malamed's handbook) is to cover the affected eye with an eye patch until muscle tone returns, or to have the patient close the lid by hand. A well-prepared student will pick B, a pad over the eye until the numbness wears off. The item marks it wrong on one case report's advice against padding.",
+          "suggestion": "Replace B with a choice that doesn't protect the eye, such as 'Reassure him that the eye needs no care, since the weakness wears off in hours'. Then drop the pad from the explanation as the most tempting wrong answer, and name the new B instead."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The key has him tape the lid shut now, in the daytime. The quoted source says to close the eyelids by hand regularly and to tape them horizontally 'at night'. LA-109's claim drops 'at night', and no printed quote supports the ointment. The source's main daytime measure, closing the lid by hand, is missing from the key and the explanation.",
+          "suggestion": "Key: 'Lubricate the eye, and keep the lid closed by hand or with tape until it recovers'. Correct LA-109's claim and add the source's quote on lubrication."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Contact lenses aren't mentioned, and a lens should come out before ointment goes in and the lid is taped.",
+          "suggestion": "Add 'He doesn't wear contact lenses' to the stem, or a line in the explanation."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0195",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "distractor",
+        "style",
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "B, 'Any with either one', comes before C and D and has nothing to refer to. 'Either one' only makes sense after reading the two options below it, and the student has to guess that it means epinephrine or articaine.",
+          "suggestion": "Write it out ('Any with epinephrine or articaine') and put it last, or drop it for a stand-alone option."
+        },
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B, C and D overlap. Articaine dental cartridges in the US all contain epinephrine (both strengths cited here do), so 'any with epinephrine' already includes articaine, and B rules out the same cartridges as C. Two options with the same meaning can both be crossed out.",
+          "suggestion": "Use separate choices, for example: which solution to choose, with 'lidocaine 2% with epinephrine 1:100,000, as planned' as the key and different avoidance plans as distractors."
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "A, 'None of the usual ones', works as 'none of the above', and B as 'both of the below', formats the style rules exclude. 'Usual' is also undefined.",
+          "suggestion": "Ask 'What should the dentist do about the cartridges?' and key an action: 'Put the epinephrine cartridges back; her history doesn't rule them out.'"
+        },
+        {
+          "check": "style",
+          "severity": "medium",
+          "detail": "C, 'None of the usual ones', is a none-of-the-above option, and D, 'Any with either one', is A and B combined (both of the above). The options also overlap: if D were true, A and B would be true too. The format rule bars all/none-of-the-above choices.",
+          "suggestion": "Ask 'Which cartridge plan fits her history?' with separate plans, for example: lidocaine with epinephrine is acceptable (key) / plain mepivacaine only, because of the sulfite in epinephrine cartridges / any amide except articaine, because of its sulfur atom / no amide until an allergist has tested her."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The finding that the assistant has taken every epinephrine cartridge off the tray reads as a mistake waiting to be corrected, which steers students away from B and D.",
+          "suggestion": "Drop that line, or reword it neutrally: 'The tray has lidocaine with epinephrine, articaine with epinephrine and plain mepivacaine'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls the sulfite 'a preservative'. In these cartridges it is an antioxidant that protects the epinephrine, as LA-107 and LA-10 say.",
+          "suggestion": "Say 'an antioxidant that protects the epinephrine'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-anes-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0194",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "B is the only option with a concentration ('20%'), so it looks the most specific.",
+          "suggestion": "Drop '20%' from the option and keep it in the explanation and memory cue."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says 'a large dose of bupivacaine', but the stem says only 'several cartridges'. For a 70-kg man several can be within the maximum, and an injection into a vessel can also cause this.",
+          "suggestion": "Say 'after several cartridges of bupivacaine', and note that a vessel injection can do it at a normal dose."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

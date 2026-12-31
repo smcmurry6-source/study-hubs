@@ -1,0 +1,85 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Set order: R02's stem opens 'Taken together, today's images show a dark area at tooth 30', which tells anyone who reads ahead that a second image was taken and that tooth 30 could then be read. That removes option C here, though not A or B.",
+          "suggestion": "No change needed if the set shows one item at a time or the answers lock in order. Otherwise start R02 with 'Tooth 30 shows a dark area on the radiograph that crosses the enamel...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0229",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cited ADA record (NRT-4) says infiltration, alone or with varnish, is for when varnish isn't feasible, while key D adds infiltration to varnish from the start. The key holds because RST-14 says to consider infiltration or sealing when decay reaches dentin or risk is high, and no varnish-only option competes. The explanation gives both sources but never says that the ADA ranks varnish alone higher.",
+          "suggestion": "Add a short clause: 'The ADA ranks varnish alone first; the reason to add infiltration here is the European advice for decay that has reached dentin in a high-risk patient.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The case set displays only the first bitewing, where the mesial of tooth 30 is hidden by overlap. A student may search that image for the dark area this stem describes and not find it.",
+          "suggestion": "If the image stays on screen with this item, add '(the new image isn't shown)' to the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The shared box still reads 'Decay risk: high'. A student who carries that line forward lands on the 6-to-18-month interval and option B without noticing that her risk fell and then rose again, which is the point of the item. The stem also never says what her risk was at the last set, although the whys for C and D assume it was low.",
+          "suggestion": "State it in the stem: 'Four years later, she has given up sweetened coffee, has had no new decay, and was rated low risk at her last bitewings, 4 months ago, which showed nothing new.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

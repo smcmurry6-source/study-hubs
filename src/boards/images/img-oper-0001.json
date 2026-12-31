@@ -1,0 +1,22 @@
+{
+  "id": "img-oper-0001",
+  "file": "img-oper-0001.webp",
+  "kind": "radiograph",
+  "label": "Bitewing radiograph, lower right teeth",
+  "alt": "Close-up of a bitewing radiograph of the lower right back teeth. From left to right: the front part of tooth 30, tooth 29 and part of tooth 28. A bright white band lies where the edges of teeth 30 and 29 meet. A thin dark line runs between the edges of teeth 29 and 28.",
+  "shows": "Lower right teeth 30 (front part), 29 and 28. The 30/29 contact is overlapped: the source marks it with an X and leaves its surfaces out. The 29/28 contact is open. The source's software marked early enamel decay on the distal of 28, which is faint at this size. The source's marks are in separate panels, not on this one.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12894254/",
+  "figure": "Figure 1, panel A",
+  "title": "Performance evaluation of AI-based caries detection technology and its educational training module: a dual-phase investigation",
+  "author": "Caldwell J, Parekh K, Crowther B, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to three lower right teeth; panel letter cropped out; enlarged four times; converted to WebP.",
+  "credit": "Caldwell J et al., CC BY 4.0",
+  "sha256": "62ed46796d45778d7475c2eaa3aa82ebf44abf6324ff625ab4a437540dad46e7",
+  "width": 840,
+  "height": 556
+}

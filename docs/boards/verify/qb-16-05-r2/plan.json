@@ -1,0 +1,26 @@
+{
+  "kind": "unit",
+  "unit": "pros",
+  "itemsFile": "src/boards/units/pros/items.js",
+  "highRisk": [
+    "b-pros-0274",
+    "b-pros-0276",
+    "b-pros-0277",
+    "b-pros-0280"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 12,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 12,
+  "prepared": "2026-12-31"
+}

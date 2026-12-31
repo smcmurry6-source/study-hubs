@@ -2799,6 +2799,1116 @@ const items = [
    added: '2026-12-26',
    checked: SECOND2
  },
+  // QB-16-01 (2026-12-31): docs/boards/bank/reports/QB-16.md
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0219', phase: 'prev',
+    stem: "A 68-year-old has worn complete dentures for 2 years. They are stable and comfortable, and the patient sees no reason to come back. Following the American College of Prosthodontists (ACP) guideline, which recall fits, and why?",
+    choices: [
+      'Every year, to reline the bases before the shrinking ridge loosens them',
+      'Every year, to look for bone loss and changes in the mouth lining',
+      'At 5 years, when a denture is first due to be judged for replacement',
+      'When the fit changes, since looseness is the first sign of bone loss'
+    ],
+    answer: 1,
+    ex: "The ACP advises a yearly visit for everyone who wears dentures. The visit checks the fit, the bone and the mouth lining. People without teeth often stop coming, which delays the diagnosis of mouth cancer. Waiting for the 5-year mark is the tempting answer. That age is one reason to evaluate a denture for replacement, not a recall interval for the patient.",
+    why: [
+      'The interval is right, but a reline is done when the denture no longer fits the ridge, not on a yearly schedule.',
+      'Correct. The yearly visit looks for lesions and bone loss as well as fit, even when nothing hurts.',
+      'Five years is one ACP red flag for evaluating the denture. The mouth is checked every year.',
+      'Bone can shrink and lesions can grow while a denture still feels secure.'
+    ],
+    cue: 'No teeth still means a yearly visit: mouth lining, bone and denture fit',
+    refs: ['CDN-28', 'CDN-19', 'CDN-26'], cc: 'CC52', fk: 'FK9', cog: 2, diff: 1, concept: 'edentulous-recall', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0220', phase: 'prev',
+    stem: "An 87-year-old coughs when drinking and sleeps in both dentures. A 3-year study followed people aged 85 and older. After adjusting for trouble swallowing, sleeping in dentures had a hazard ratio for pneumonia of 2.38 (95% CI, 1.25 to 4.56). What should the caregiver be told?",
+    choices: [
+      'Take them out at night; they are linked with pneumonia, though not proven to cause it',
+      'Take them out at night; with swallowing adjusted for, the dentures are the cause',
+      'Leaving them in is fine; the trouble swallowing explains the link',
+      'Leaving them in is fine; an interval this wide shows no link'
+    ],
+    answer: 0,
+    ex: "The interval stays above 1, so the link holds even with swallowing taken into account. The study watched what people did and assigned nothing, so it can't prove cause. Taking dentures out at night costs little and also helps prevent denture stomatitis, so the advice is sound without proof. The cough when drinking should go to the physician too. The proof claim is tempting because adjusting removes some other explanations, but never all of them.",
+    why: [
+      'Correct. An observational study shows a link, and the advice is easy and low in risk.',
+      'Adjusting for one factor leaves others, such as general frailty. Only a trial could come close to proof.',
+      'Swallowing was already in the model, and the link remained.',
+      'The interval is wide, but all of it is above 1, so it does show a link.'
+    ],
+    cue: 'Frail and sleeping in dentures: take them out at night; more than twice the pneumonia risk, a link and not proof',
+    refs: ['CDN-29', 'CDN-23'], cc: 'CC9', fk: 'FK10', fk2: ['FK7'], cog: 3, diff: 2, concept: 'denture-night-wear-pneumonia', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0221', phase: 'tx',
+    stem: "The laboratory calls about a monolithic lithium disilicate crown for tooth 30. It needs 1.5 mm of ceramic over the biting surface, and the scan shows 0.6 mm of room. The preparation is 6 mm tall, and the pulp is healthy. What should the dentist do?",
+    choices: [
+      'Have it made 0.6 mm thick and bond it with resin cement',
+      'Have it made 1.5 mm thick and adjust its biting surface at the seating visit',
+      'Change the order to layered zirconia on the same preparation',
+      'Reduce the tooth further and send a new scan'
+    ],
+    answer: 3,
+    ex: "The crown is 0.9 mm short of room. Taking that off a 6 mm preparation leaves about 5 mm, still above the 4 mm advised to hold a molar crown, so the fix belongs on the tooth. Bonding a thin crown is the tempting answer. It does strengthen the ceramic, but thin crowns still break at lower loads than thick ones in laboratory tests.",
+    why: [
+      'Bonding helps, but this is less than half of what the laboratory asks for, and the tooth has height to spare.',
+      'The crown would be 0.9 mm too high, and grinding it down leaves it thin again.',
+      'A layered crown needs 1.0 to 1.5 mm in all. Only full-contour zirconia works at 0.5 mm or so.',
+      'Correct. More reduction gives the material its thickness, and the new scan lets the laboratory use it.'
+    ],
+    cue: 'Too little room for the ceramic: reduce the tooth and rescan, not a thinner crown',
+    refs: ['TPR-17', 'IND-5', 'TPR-6', 'LAB-2'], cc: 'CC56', fk: 'FK3', cog: 2, diff: 2, concept: 'lab-reports-low-clearance', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0222', phase: 'plan',
+    stem: "The distal margin for a crown on tooth 18 lies 1 mm under the gum. After cord and a hemostatic agent the bleeding stops, but fluid keeps seeping over the margin. The preparation is tall with little taper. Which crown and cement suit it best?",
+    choices: [
+      'Leucite glass ceramic with resin-modified glass ionomer cement',
+      'Lithium disilicate with adhesive resin cement',
+      'Monolithic zirconia with resin-modified glass ionomer cement',
+      'Monolithic zirconia with adhesive resin cement'
+    ],
+    answer: 2,
+    ex: "Bonding needs a dry field, and this margin can't be kept dry. The preparation holds the crown by its shape, so a cement that tolerates some moisture is enough. That calls for a crown strong enough not to depend on a bond. The seepage still has to be held back as far as it can be, because moisture weakens every cement. Bonded lithium disilicate is the tempting choice, but the bond would be weakest at the wet margin, where excess resin is also hard to remove.",
+    why: [
+      'The cement copes with moisture, but a leucite crown is weak unless it is bonded.',
+      'A strong pair in a dry field. Here the seepage would spoil the bond at the margin.',
+      'Correct. Zirconia does well with this cement in clinical studies, and the cement tolerates some moisture.',
+      'The crown is suitable, but resin needs a dry margin, and this preparation does not need the extra hold.'
+    ],
+    cue: 'Deep, damp margin with good retention: strong crown, moisture-tolerant cement',
+    refs: ['PCR-8', 'PCR-9', 'PCR-6', 'IND-1', 'IND-8'], cc: 'CC30', fk: 'FK3', cog: 3, diff: 2, concept: 'deep-margin-crown-and-cement', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0223', phase: 'prev',
+    stem: "A patient who grinds at night has just had ceramic crowns placed on several molars. Offered a night splint, the patient asks, \"Will this stop my grinding?\" Which reply is best?",
+    choices: [
+      '"Yes, on the nights you wear it, because it keeps your teeth apart."',
+      '"Yes, over time. It retrains your jaw, and then you can stop wearing it."',
+      '"Probably not, until your bite is adjusted so that the teeth meet evenly."',
+      '"Probably not, but it can take some of the wear that your teeth would get."'
+    ],
+    answer: 3,
+    ex: "A night splint is a shield, not a cure. A small 2007 Cochrane review found too little evidence that splints treat sleep bruxism, though they may reduce tooth wear. The brain drives the grinding, so it can go on against the splint. The idea that keeping the teeth apart stops it is tempting, but the muscles still work, and the splint is what wears.",
+    why: [
+      'The teeth no longer touch each other, but the jaw can still grind on the splint.',
+      'No good evidence shows that a splint retrains the jaw or that the habit ends.',
+      'The brain drives the grinding, not an uneven bite, and permanent adjustment for it has no evidence behind it.',
+      'Correct. It is there to take the wear, and it has not been shown to stop the grinding.'
+    ],
+    cue: 'Night splint: a shield against wear, not a cure for grinding',
+    refs: ['OCC-27'], cc: 'CC13', fk: 'FK2', cog: 2, diff: 1, concept: 'night-splint-expectations', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0224', phase: 'plan',
+    stem: "A patient takes propranolol for migraine. Blood pressure is 118/74, and there is no heart disease. A crown impression is next, and the assistant has set out cord soaked in epinephrine and cord soaked in aluminum chloride. Which cord should be used, and why?",
+    choices: [
+      'Aluminum chloride; absorbed epinephrine risks a sharp rise in blood pressure',
+      'Aluminum chloride; epinephrine would not shrink the gum in someone on propranolol',
+      'Epinephrine; the blood pressure is normal, so the usual warning does not apply',
+      'Epinephrine; the propranolol would shield the heart from any that is absorbed'
+    ],
+    answer: 0,
+    ex: "Propranolol blocks beta receptors throughout the body, including those that widen blood vessels. Epinephrine absorbed from the cord then only narrows them, so the pressure can climb and the heart can slow. A soaked cord can hold more epinephrine than several cartridges of anesthetic. The normal reading is the tempting reason to go ahead, but the risk comes from the drug, not from today's pressure.",
+    why: [
+      'Correct. With a nonselective beta-blocker, absorbed epinephrine narrows vessels with nothing to oppose it.',
+      'The cord is right, but the reason is not. Vessels still narrow, because propranolol leaves alpha receptors open.',
+      'A normal reading does not remove the interaction with propranolol.',
+      'It blocks the direct effect on the heart, but the narrowed vessels can still drive the pressure up.'
+    ],
+    cue: 'Nonselective beta-blocker: no epinephrine cord, even with a normal reading',
+    refs: ['IMR-11', 'IMR-10', 'VC-3'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2, concept: 'epinephrine-cord-beta-blocker', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0225', phase: 'fu',
+    stem: "A firm, painless fold of gum lies along the front edge of a lower denture made 3 years ago. The dentist trims the edge, and a month later the fold is smaller but still there. The patient says that the denture has always fit well. By American College of Prosthodontists (ACP) guidance, what should happen to the denture?",
+    choices: [
+      'Keep it as it is; trimming the edge settled the problem',
+      'Keep it as it is; a denture is first judged at 5 years',
+      'Evaluate it for replacement; long-standing irritation is reason enough',
+      'Evaluate it for replacement; a denture is due for that every 3 years'
+    ],
+    answer: 2,
+    ex: "The fold is epulis fissuratum, extra tissue that grows where a denture keeps irritating the gum. The ACP lists chronic irritation like this as a reason to evaluate the denture, whatever its age and whatever the patient feels. Stopping at the trim is tempting because the fold shrank, but no one has yet asked whether the base still fits the ridge. The result may be a reline or a new denture. The fold is also followed, and it may have to be removed if it stays.",
+    why: [
+      'Trimming treats the spot. The fold took months of irritation to grow, so the whole base still needs a check.',
+      'Being over 5 years old is one red flag. Any other one counts sooner.',
+      'Correct. Chronic irritation under a denture calls for an evaluation, even if the patient is happy with the fit.',
+      'The evaluation is right, but the age is not the reason. The ACP uses 5 years.'
+    ],
+    cue: 'Fold of gum at a denture edge: trim it, then evaluate the denture itself',
+    refs: ['CDN-19', 'CDN-24'], cc: 'CC37', fk: 'FK6', fk2: ['FK3'], cog: 3, diff: 2, concept: 'denture-red-flag-epulis', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0226', phase: 'tx',
+    stem: "A patient with a nickel allergy proven by patch test needs a partial denture. The dentist orders a nickel-free framework. It arrives with a certificate: cobalt 64%, chromium 29%, molybdenum 5%, nickel 0.5%, other 1.5%. By the standard that the American Dental Association (ADA) cites, what should be done?",
+    choices: [
+      'Try it in; nickel-free means under 1% nickel',
+      'Send it back; nickel-free means under 0.1% nickel',
+      'Try it in; the chromium keeps the nickel from reaching the gum',
+      'Send it back; nickel-free means no nickel can be detected'
+    ],
+    answer: 1,
+    unnamed: { 'MAT-9': 'The FDA figure is only in a wrong choice, and the reasons name the FDA.' },
+    ex: "An alloy may be labeled nickel-free only if it has less than 0.1% nickel, and this one has five times that. The certificate caught it before the metal touched the patient. The 1% cutoff is tempting because it is a real number: above it, the FDA recommends a caution about nickel on the label. That is a different rule, and being below it does not make an alloy nickel-free.",
+    why: [
+      'One percent is the level above which the FDA recommends a caution. Nickel-free means less than 0.1%.',
+      'Correct. At 0.5%, this alloy is five times over the limit for that label.',
+      'Chromium slows corrosion, but it does not make an alloy safe for someone with a proven allergy.',
+      'The label allows a trace, as long as it is under 0.1%.'
+    ],
+    cue: 'Nickel-free means under 0.1%: read the certificate before the try-in',
+    refs: ['ALY-3', 'LAB-2', 'RPD-22', 'MAT-9'], cc: 'CC56', fk: 'FK5', cog: 2, diff: 2, concept: 'nickel-allergy-lab-certificate', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0227', phase: 'plan',
+    stem: "Tooth 20 is missing, and a patient wants a bridge from tooth 19 to tooth 21 before a wedding in 6 weeks. Both teeth have new root decay, which will be filled this week, and plaque is heavy. Which plan is best?",
+    choices: [
+      'Bridge now; its crowns will cover the filled root surfaces',
+      'Bridge now; start a high-fluoride toothpaste the day it is placed',
+      'Temporary partial denture now; bridge as soon as the fillings are done',
+      'Temporary partial denture now; bridge once recalls show no new decay'
+    ],
+    answer: 3,
+    unnamed: { 'NRT-5': 'No figure from the record is used, only that high-fluoride toothpaste is used for root decay.' },
+    ex: "The decay is a sign of a disease that is still active. Treatment goes in phases: control the disease with fillings, better cleaning and high-fluoride toothpaste, check that the control holds, then do the definitive work. A temporary partial denture fills the gap for the wedding, and it needs daily cleaning because it holds plaque too. Going ahead as soon as the teeth are filled is tempting, but fillings repair the damage and leave the cause. At one clinic, decay was found at 18% of fixed prostheses in patients with poor hygiene and 4% in those with good hygiene.",
+    why: [
+      'Decay can come back at the edge of a crown, and does so more often when plaque stays heavy.',
+      'The toothpaste helps, but it needs time to work, and nobody has yet seen whether home care will improve.',
+      'Filling the teeth repairs them. It does not show that new decay has stopped.',
+      'Correct. The gap is filled for the wedding, and the bridge waits until the disease is under control.'
+    ],
+    cue: 'Active decay: fill the gap for now, and make the bridge when control has held',
+    refs: ['PDX-19', 'RPD-23', 'NRT-5'], cc: 'CC12', fk: 'FK7', cog: 3, diff: 2, concept: 'disease-control-before-bridge', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0228', phase: 'plan',
+    stem: "An implant crown is planned at tooth 30. Tooth 3 has dropped 4 mm into the space, which leaves 3 mm between it and the top of the planned implant. Tooth 3 is sound, and the patient doesn't want it crowned. Which plan is best?",
+    choices: [
+      'Move tooth 3 back up with braces and miniscrews, then restore',
+      'Reshape the enamel of tooth 3 by 4 mm to level the bite, then restore',
+      'Reshape the enamel of tooth 3 by 3 mm to make just enough room, then restore',
+      'Leave tooth 3 alone; an implant crown can be made shorter than one on a tooth'
+    ],
+    answer: 0,
+    ex: "An implant crown needs about 6 mm of height, so 3 mm is missing. The enamel on a biting surface is thin, typically 1 to 1.5 mm in one study and thicker over the cusps, and some of it has to stay. Taking off 3 or 4 mm would go deep into dentin or reach the pulp, and the tooth would need the crown that the patient doesn't want. Moving the tooth back regains the full 4 mm with the tooth intact. The cost is several months in braces.",
+    why: [
+      'Correct. Intrusion regains the space without cutting into a sound tooth.',
+      'That is far deeper than the enamel, so the tooth would need a crown and perhaps a root canal.',
+      'That reaches 6 mm of room, but 3 mm still cuts through the enamel into dentin.',
+      'The parts of an implant crown need about 6 mm, and there is only half of that.'
+    ],
+    cue: 'Opposing tooth dropped farther than its enamel is thick: think intrusion or a crown, not reshaping',
+    refs: ['PDX-18', 'PDX-15'], cc: 'CC12', fk: 'FK1', cog: 3, diff: 2, concept: 'supraerupted-opposing-tooth', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0229', phase: 'plan',
+    stem: "An adult was born without tooth 7. The gap is 5.5 mm wide between the crowns and between the roots. Both neighbors are sound, and the patient won't wear braces. The narrowest implant available is 3.5 mm. Which replacement fits best, and why?",
+    choices: [
+      'Implant; 1 mm of bone on each side of it is enough',
+      'Implant; it needs more room only when it stands next to another implant',
+      'Bridge bonded to one neighbor; the implant would be too close to both teeth',
+      'Bridge bonded to one neighbor; implants do poorly at upper lateral incisors'
+    ],
+    answer: 2,
+    unnamed: { 'IMP-6': 'The minimum beside a tooth is 1.5 to 2 mm in the record, and 1 mm falls short of either figure.', 'FXP-10': 'No survival figure is used, only that this bridge is recommended for a missing upper lateral incisor.' },
+    ex: "An implant needs at least 1.5 mm of bone between it and each neighboring tooth, so a 3.5 mm implant needs a gap of about 6.5 mm. Here it would have 1 mm on each side. Without braces the gap can't be widened, so a bridge bonded to one neighbor (a resin-bonded cantilever bridge) fits. It holds mainly to etched enamel, so neither tooth is cut down for a crown. Doubting implants at this site in general is tempting, but they work well there when there is room.",
+    why: [
+      'The usual minimum beside a tooth is 1.5 mm.',
+      'Two implants need 3 mm between them, but an implant beside a tooth has its own minimum, 1.5 mm.',
+      'Correct. The space is about 1 mm short, and this bridge needs no crown on either sound tooth.',
+      'The site is not the problem. With about 6.5 mm between the teeth, an implant would be a good choice.'
+    ],
+    cue: 'Implant width plus 1.5 mm on each side: 3.5 mm needs a gap of about 6.5 mm',
+    refs: ['IMP-6', 'IMP-28', 'FXP-10', 'FXP-8'], cc: 'CC29', fk: 'FK4', cog: 2, diff: 2, concept: 'lateral-incisor-implant-space', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0230', phase: 'plan',
+    stem: "A printed guide will be used to place an implant with its tip 1.6 mm above the mandibular canal. In a meta-analysis of such guides, tips were off by a mean of 1.44 mm (95% CI, 1.34 to 1.54). Is 1.6 mm enough?",
+    choices: [
+      'No, keep the usual 2 mm; the interval is for the mean, and one implant can miss by more',
+      'No, keep the usual 2 mm; the interval holds 95% of implants, so 1 in 20 misses by more',
+      'Yes; the interval holds nearly all implants, and it ends below 1.6 mm',
+      'Yes; the mean is the most that a guided implant should miss by'
+    ],
+    answer: 0,
+    ex: "A confidence interval says how precisely the average is known. It doesn't say how far single implants strayed. With a mean of 1.44 mm, many were off by more than that, and some very likely by more than 1.6 mm. A miss can go in any direction, and the plan has to allow for one toward the canal. The usual 2 mm is a customary minimum, and a single miss can exceed even that, so leave more room where the bone allows. Reading the interval as the range for 95% of implants is the common mistake, even when it leads to the same advice.",
+    why: [
+      'Correct. The interval describes the average, so it can\'t promise anything about one patient.',
+      'The advice is right, but the interval doesn\'t describe single implants. Far more than 1 in 20 can fall above 1.54 mm.',
+      'The interval is narrow because many implants were pooled, not because each one was close.',
+      'A mean is an average, so many single errors are larger.'
+    ],
+    cue: 'A confidence interval is about the average, not the next patient: keep the 2 mm above the canal',
+    refs: ['IMP-5', 'IMP-9'], cc: 'CC32', fk: 'FK10', cog: 3, diff: 3, concept: 'guided-implant-error-margin', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0231', phase: 'tx',
+    stem: "The scan for a crown on tooth 3 shows a 1 mm hole at the distal margin, which lies just under the gum. The rest of the margin is sharp, and the software offers to close the hole. What should the dentist do next?",
+    choices: [
+      'Let the software close the hole, then check it from every side',
+      'Move the gum aside, dry the margin and rescan that spot',
+      'Send the scan, and ask the technician to mark the margin there',
+      'Delete the scan and record the whole arch again without stopping'
+    ],
+    answer: 1,
+    ex: "The camera records only what it can see, and here the gum most likely hid the margin. When software closes a hole, it guesses the surface from what lies around it, and the crown is then made to fit the guess. Uncovering the margin and rescanning one small spot costs very little accuracy. Letting the software do it is tempting because the hole is tiny, but the margin is where the crown has to fit best.",
+    why: [
+      'The filled surface is an estimate. It can look smooth from every side and still miss the real edge.',
+      'Correct. The margin has to be seen to be recorded, and a small rescan changes the rest very little.',
+      'The technician has the same missing data and would have to guess too.',
+      'The gum would hide the same spot again, and the rest of the scan was already good.'
+    ],
+    cue: 'Hole at the margin: uncover, dry and rescan it; never let anyone guess the edge',
+    refs: ['LAB-10', 'IMR-9', 'LAB-2'], cc: 'CC56', fk: 'FK3', fk2: ['FK10'], cog: 2, diff: 1, concept: 'scan-void-at-margin', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0232', phase: 'plan',
+    stem: "A patient's health form says, \"No pork, for religious reasons.\" The plan for tooth 14 is an implant with a beta-tricalcium phosphate graft, a resorbable collagen membrane and PTFE sutures. What should the dentist do next?",
+    choices: [
+      'Ask the patient about the collagen membrane, since many come from pigs',
+      'Ask the patient about the tricalcium phosphate, since it comes from animal bone',
+      'Go ahead as planned, since purified collagen no longer counts as pork',
+      'Change to a cow collagen membrane, and go ahead with the rest as planned'
+    ],
+    answer: 0,
+    ex: "Many collagen membranes come from pigs, and a patient may not know it. Say so before consent, and let the patient decide. Some patients with this belief will accept the membrane and some won't. If not, look for one that the patient accepts, such as a synthetic membrane. Changing to cow collagen without a word is the tempting answer, but it still decides for the patient. Some people who avoid pork accept cow products only from animals slaughtered by religious rules.",
+    why: [
+      'Correct. The patient can only consent to a material whose source has been explained.',
+      'Beta-tricalcium phosphate is a synthetic ceramic. The animal product here is the membrane.',
+      'Whether processing changes it is the patient\'s belief to judge. In mainstream Sunni law, for one, it stays forbidden.',
+      'It avoids pork, but cow collagen may be unacceptable too, and the patient still hasn\'t been told.'
+    ],
+    cue: 'Before a graft or membrane: say which animal it comes from, and ask if that is acceptable',
+    refs: ['PDX-20'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 2, concept: 'graft-material-origin', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0233', phase: 'plan',
+    stem: "A 15-year-old was born without tooth 7. Orthodontic treatment has just finished, with enough space left for an implant. The patient's height hasn't changed in a year, and the family wants the tooth replaced before graduation. Which plan is best?",
+    choices: [
+      'Implant now, since a steady height shows that the jaws have stopped growing too',
+      'Implant now, with a longer crown later if the edges stop lining up',
+      'Bonded bridge now; implant at age 18, when the face has stopped growing',
+      'Bonded bridge now; implant when serial cephalometric radiographs show no growth'
+    ],
+    answer: 3,
+    ex: "An implant is fused to bone and stays where it is put, while the teeth beside it keep erupting as the face grows. Placed too early, it ends up short, with its gum line too high. Height can level off while the face is still growing, so neither height nor a birthday settles it. Cephalometric radiographs taken over time do. Until then, a resin-bonded bridge fills the gap and helps to keep the roots apart. The steady height is what makes an implant now so tempting.",
+    why: [
+      'The face keeps growing after puberty, so a steady height doesn\'t prove that the jaws have stopped.',
+      'A longer crown hides a small step but can\'t move the implant or its gum line. The step can be avoided by waiting.',
+      'The bridge is right, but at 18 some faces are still growing. Check the radiographs, not the birthday.',
+      'Correct. The radiographs show when growth has ended, and the bridge fills and holds the space until then.'
+    ],
+    cue: 'Teen missing a lateral: bonded bridge now, implant only when serial cephs show growth has stopped',
+    refs: ['IMP-29', 'FXP-10'], unnamed: { 'FXP-10': 'No survival figure is used, only that this bridge is recommended for a missing upper lateral incisor.' }, cc: 'CC32', fk: 'FK4', cog: 3, diff: 2, concept: 'implant-timing-growth', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0234', phase: 'tx',
+    stem: "A 29-year-old's implant crown at tooth 10 was placed at age 16 and matched tooth 7. Now its edge is 2 mm shorter than tooth 7's. The implant is firm, the bone and gum are healthy, and the gum line doesn't show in a full smile. The patient wants the edges even. Which plan and advice are right?",
+    choices: [
+      'Make a longer crown; the edges could drift apart again',
+      'Make a longer crown; the edges should stay even from now on',
+      'Bring the implant down with braces; the edges could drift apart again',
+      'Bring the implant down with braces; the edges should stay even from now on'
+    ],
+    answer: 0,
+    ex: "The implant didn't sink. It stayed still while the teeth beside it erupted. It can't be moved with braces, because it is fused to the bone and has no ligament. A longer crown evens the edges, and the high gum line doesn't matter in this smile. Front teeth can keep erupting slowly in adults too, by about 0.08 mm a year in one study, so the patient should hear that the step can return. Saying that it is over is tempting, because much of the change probably happened in the teens.",
+    why: [
+      'Correct. The crown can be changed and the implant can\'t be moved, and slow eruption can go on in adults.',
+      'The plan is right, but teeth beside implants can keep erupting in adults.',
+      'The advice is right, but an implant is fused to bone and doesn\'t respond to braces.',
+      'An implant doesn\'t respond to braces, and slow eruption can go on in adults.'
+    ],
+    cue: 'Implant crown now too short: the neighbors erupted. Remake the crown, and warn that it can happen again',
+    refs: ['IMP-30', 'IMP-29'], cc: 'CC32', fk: 'FK1', cog: 3, diff: 2, concept: 'implant-step-in-adults', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0235', phase: 'tx',
+    stem: "A patient with denture stomatitis used a topical antifungal on the palate for 2 weeks, as directed. The redness faded, then came back within a month. The upper denture is all acrylic and fits well. The patient brushes it daily with mild soap and leaves it out at night. Which change to the next round of treatment is most likely to prevent another relapse?",
+    choices: [
+      'Use the same antifungal for 4 weeks instead of 2',
+      'Use fluconazole tablets instead of the topical drug',
+      'Disinfect the denture during the treatment',
+      'Reline the denture before the treatment'
+    ],
+    answer: 2,
+    ex: "Yeast lives on the acrylic as well as on the palate. The drug treated only the palate, so the denture brought the yeast back. In a trial, 30 days of miconazole with no disinfection of the denture didn't clear the yeast. Disinfecting the denture did, and far less came back. A longer course is tempting because the first one seemed to work until it stopped. Daily brushing is still right, but acrylic is porous, and brushing alone may leave yeast behind.",
+    why: [
+      'Even 30 days of miconazole failed in a trial when the denture wasn\'t disinfected.',
+      'A tablet still doesn\'t clean the denture, and it exposes the whole body to the drug.',
+      'Correct. The denture holds the yeast, so it has to be treated along with the mouth.',
+      'A reline helps a denture that fits badly. This one fits well.'
+    ],
+    cue: 'Denture stomatitis that comes back: treat the denture, not just the palate',
+    refs: ['CDN-30', 'CDN-23', 'CDN-22'], cc: 'CC23', fk: 'FK7', cog: 2, diff: 1, concept: 'denture-disinfection-in-stomatitis', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0236', phase: 'prev',
+    stem: "Two lower canine roots, both with root canals, will support a new overdenture. The patient asks, \"They have no nerve, and the denture covers them. Do I still need to brush them?\" Which reply is best?",
+    choices: [
+      '"Yes, with regular toothpaste. High-fluoride toothpaste is for roots that have gone soft."',
+      '"Yes, with high-fluoride toothpaste from the first day. Covered roots decay easily."',
+      '"Yes, to keep the gum healthy. A root with no nerve can\'t decay."',
+      '"No. Clean the denture well, and it will keep food off the roots."'
+    ],
+    answer: 1,
+    ex: "A root canal takes away the warning pain, not the risk of decay. Under a denture, plaque sits on the root with little saliva to rinse it. In one clinic about 6.5% of these supporting teeth had new decay each year. In another study, patients who put no fluoride on the roots had a lot of decay. So daily brushing with high-fluoride toothpaste (5,000 ppm, by prescription) starts the day the denture is delivered, with regular recalls. Waiting until a root softens is tempting because high-fluoride toothpaste is also used to treat soft roots. Trials of fluoride on these roots are few and mixed, so don't promise that it will prevent decay.",
+    why: [
+      'Brushing is right, but extra fluoride is meant to prevent the softening. Don\'t wait for it.',
+      'Correct. The roots are at high risk from the first day, so the extra fluoride starts then.',
+      'Dentin decays with or without a living pulp. Without one, there is no pain to warn the patient.',
+      'Plaque grows under the denture too, and saliva reaches the roots less.'
+    ],
+    cue: 'Roots under an overdenture: brush daily with high-fluoride toothpaste from day one',
+    refs: ['CDN-33', 'RPD-23', 'NRT-5'], unnamed: { 'NRT-5': 'No figure from the record is used, only that high-fluoride toothpaste is used daily for root decay.' }, cc: 'CC52', fk: 'FK7', cog: 2, diff: 1, concept: 'overdenture-root-caries', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0237', phase: 'tx',
+    stem: "A patient's first complete dentures were delivered 5 weeks ago. The lower one still shifts at meals, and the patient asks whether it will ever settle. There are no sore spots, and the fit, borders and bite all check out well. The patient has already turned down implants. What should the dentist advise?",
+    choices: [
+      'Remake it now; one that shifts at 5 weeks won\'t settle',
+      'Reline it now, then judge it at about 3 months',
+      'Wear it only for meals, then judge it at about 3 months',
+      'Wear it all day, then judge it at about 3 months'
+    ],
+    answer: 3,
+    ex: "A first lower denture is held mostly by the tongue and cheeks, and they need time to learn. In one study the average was about 79 days, and longer for people who had never worn one. Five weeks is early, and nothing about the denture needs fixing. Regular wear is the practice that teaches the muscles. Wearing it only for meals is tempting because it spares the patient, but irregular wear went with slower adaptation. Three months is a time to check, not a deadline, since some people need 6 months or more. Leave it out at night, as with any denture.",
+    why: [
+      'Most people adapt, but it often takes longer than 5 weeks. A remake would start the learning over.',
+      'A reline fixes a base that doesn\'t fit. This one does.',
+      'People who wore the denture irregularly took longer to adapt.',
+      'Correct. Daily wear trains the muscles, and about 3 months is a fair time to judge.'
+    ],
+    cue: 'New lower denture: 2 to 3 months to adapt, often longer for a first one, with regular daily wear',
+    refs: ['CDN-32'], cc: 'CC13', fk: 'FK9', cog: 2, diff: 2, concept: 'first-denture-adaptation', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0238', phase: 'dx',
+    stem: "A 62-year-old who grinds has flat, shiny wear on every tooth, and the upper front teeth are half their original height. The jaw joints are painless. With the jaw at rest, the back teeth are 3 mm apart. The dentist suspects that the vertical dimension has been lost. Which finding argues most against that?",
+    choices: [
+      'Back teeth 3 mm apart at rest',
+      'Jaw joints without pain',
+      'Wear on every tooth, not only the front ones',
+      'Wear that is flat and shiny'
+    ],
+    answer: 0,
+    ex: "If the bite had closed as the teeth wore, the space at rest would have grown well past the usual 2 to 4 mm. At 3 mm, the likely story is that the teeth kept erupting as they wore, so the height was kept. That matters because there is no lost space to restore. Room for crowns has to be made, for instance by crown lengthening or by choosing to raise the bite. The painless joints are tempting, but pain neither proves nor rules out lost height. No measure of height is exact, so judge the rest space along with the face and speech.",
+    why: [
+      'Correct. A normal rest space suggests that eruption kept up with the wear.',
+      'Joints can be painless whether or not the height was lost.',
+      'Wear on every tooth makes lost height more likely, not less.',
+      'Flat, shiny wear points to grinding as the cause. It says nothing about height.'
+    ],
+    cue: 'Worn teeth with a normal 2 to 4 mm rest space: they probably erupted as they wore, and the height was kept',
+    refs: ['OCC-28', 'CDN-9', 'CDN-8', 'CDN-13'], cc: 'CC4', fk: 'FK2', cog: 3, diff: 2, concept: 'wear-with-kept-height', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0239', phase: 'tx',
+    stem: "A 74-year-old has cracked, sore skin at both corners of the mouth. Antifungal cream clears it, and it returns within weeks. Swabs grow Candida. Blood tests for iron, vitamin B12, folate and sugar are normal. The complete dentures are 14 years old and steady, and at rest the teeth are 8 mm apart. Which plan is most likely to stop the relapses?",
+    choices: [
+      'Fluconazole tablets, and keep the same dentures',
+      'Fluconazole tablets, and add a soft liner to both dentures',
+      'Antifungal cream, and make new dentures with a taller bite',
+      'Antifungal cream, and make new dentures with the same bite'
+    ],
+    answer: 2,
+    ex: "Teeth at rest are usually about 2 to 4 mm apart. Here the gap is 8 mm, so the bite has closed too far, most likely because the denture teeth have worn down. The corners of the mouth fold over and stay moist, and yeast returns each time the cream stops. A taller bite removes the fold, and the cream treats the infection already there. Tablets are the tempting answer because the swabs grew yeast, but the first drug worked each time. The link between lost height and sore corners comes from surveys, so follow up after the new dentures.",
+    why: [
+      'The yeast cleared with the cream each time. A stronger drug leaves the fold that lets it back.',
+      'A soft liner refits the base. These dentures are steady, and the bite would still be closed.',
+      'Correct. The 8 mm gap shows a closed bite, and raising it takes away the fold.',
+      'New dentures at the same height would leave the same folds.'
+    ],
+    cue: 'Sore mouth corners that keep coming back and a wide rest space: restore the height as well as treating the yeast',
+    refs: ['CDN-31', 'CDN-9', 'CDN-13', 'WRL-10'], cc: 'CC4', fk: 'FK1', cog: 3, diff: 2, concept: 'angular-cheilitis-lost-height', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0240', phase: 'prev',
+    stem: "A partial denture with a cobalt-chromium frame had a bright, smooth frame at delivery. A year later the metal is stained and rough. The pink acrylic is smooth, and the denture still fits. Which cleaning habit most likely caused this damage?",
+    choices: [
+      'Brushing it with toothpaste',
+      'Rinsing it in very hot water',
+      'Soaking it in diluted vinegar',
+      'Soaking it in diluted bleach'
+    ],
+    answer: 3,
+    ex: "Bleach attacks this alloy. In a laboratory test, repeated 10-minute soaks in 0.5% sodium hypochlorite, which is diluted household bleach, stained and roughened it, while diluted vinegar left it unchanged. Toothpaste and very hot water are bad for a denture too, but they leave different marks. Toothpaste scratches the acrylic, and hot water can warp it. Vinegar is the tempting answer because it is an acid. Suggest a nonabrasive denture cleanser that says it is safe for metal, with daily brushing outside the mouth.",
+    why: [
+      'Toothpaste is abrasive and would scratch the soft acrylic first. Here the acrylic is smooth.',
+      'Very hot water can warp the acrylic, and then the denture wouldn\'t fit.',
+      'Diluted vinegar left this alloy unchanged in the laboratory.',
+      'Correct. Bleach stains and roughens a cobalt-chromium frame.'
+    ],
+    cue: 'Metal frame stained and rough: suspect bleach soaks',
+    refs: ['RPD-26', 'RPD-24', 'CDN-20'], unnamed: { 'RPD-24': 'The ADA page is the only source for the toothpaste and hot-water advice, and nothing conflicts with it.', 'CDN-20': 'The ACP and the ADA both say to avoid bleach, so the answer is the same whoever is named.' }, cc: 'CC52', fk: 'FK3', cog: 2, diff: 2, concept: 'cleanser-damage-to-frame', sec: 'pros-rpd' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0241', phase: 'tx',
+    stem: "A new porcelain-fused-to-metal crown on tooth 9 matches tooth 8 under the operatory lamp, both at try-in and a month later. By a window it looks clearly too yellow. The dentist is sending it back to be remade. What should the laboratory be told about the mismatch?",
+    choices: [
+      'The crown\'s chroma is too high for this tooth',
+      'The crown\'s value is too low for this tooth',
+      'The crown and tooth have different spectral curves',
+      'The shade was taken while the tooth was dried out'
+    ],
+    answer: 2,
+    ex: "This is metamerism. Two surfaces that reflect light differently can match under one lamp and not under another source. The crown matched under the same lamp twice, so the light is what changed. Choose the shade again in daylight and in indoor light, and send the laboratory photographs of the tab beside tooth 8 in each. High chroma is the tempting answer, because the crown looks too yellow. But lowering the chroma to suit the window would spoil the match under the lamp, so chroma alone isn't the fault.",
+    why: [
+      'Less chroma might suit the window, but the match under the lamp would then be lost.',
+      'Low value makes a crown look too dark, and it would show under the lamp too.',
+      'Correct. The match depends on the light source, which is what metamerism means.',
+      'A dried tooth looks whiter, so the crown would come out too light. It also couldn\'t explain a match that changes with the light.'
+    ],
+    cue: 'Matches in one light, not in another: metamerism. Check the shade in daylight and indoor light',
+    refs: ['LAB-6', 'LAB-7', 'LAB-5', 'LAB-11'], cc: 'CC56', fk: 'FK3', cog: 3, diff: 2, concept: 'metamerism-remake', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0242', phase: 'tx',
+    stem: "The laboratory calls about a silicone impression for a crown on tooth 30. On the die, 3 mm of the lingual margin can't be made out. That part of the margin is 1 mm under the gum, and the impression is thin and torn there. What should the dentist tell the laboratory?",
+    choices: [
+      'Trim the die along the line that best joins the margin on either side',
+      'Trim the die to a line that the dentist will mark from photographs of the tooth',
+      'Hold the case; the dentist will take a new impression with a stiffer silicone',
+      'Hold the case; the dentist will take a new impression with two retraction cords'
+    ],
+    answer: 3,
+    ex: "No one can trim a die to a margin that isn't there, so the crown would be made to fit a guess. A new impression has to record that edge. It tore because the silicone was thin in a narrow gap between the tooth and the gum. Opening the gap with cord gives the material enough thickness to come out whole. When margins were under the gum, using two cords went with fewer repeat impressions. Marking the die from photographs is tempting because it saves a visit, but a photograph can't give a line accurate enough for a crown.",
+    why: [
+      'That is a guess, and the crown would fit the guess.',
+      'A photograph shows about where the edge is, not its exact shape or depth.',
+      'Silicone this thin can tear whatever its stiffness. The gap has to be opened first.',
+      'Correct. Two cords open the gap, so the material reaches the edge and is thick enough not to tear.'
+    ],
+    cue: 'Margin can\'t be read on the die: widen the gap beside the tooth with cord and take a new impression',
+    refs: ['IMR-9', 'LAB-10', 'LAB-2'], cc: 'CC56', fk: 'FK3', cog: 2, diff: 2, concept: 'unreadable-die-margin', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0244', phase: 'plan',
+    stem: "Teeth 7 to 10 had crown lengthening with bone removal 4 weeks ago. The gum looks pink and healed, and the temporary crowns look good. The patient has a high smile line and wants the final crowns this week. What should the dentist advise?",
+    choices: [
+      'Wait; the gum will probably creep down over the crown edges',
+      'Wait; the gum will probably shrink up and bare the crown edges',
+      'Go ahead, with the crown edges level with the healed gum',
+      'Go ahead, with the crown edges 1 mm deeper in case the gum shrinks'
+    ],
+    answer: 0,
+    ex: "The surface heals in a few weeks, but the gum usually keeps growing back toward the biting edges. A review found that it needs at least 3 months to settle, and it advises waiting up to 6 months where looks matter. Crowns made now could end up looking short, with edges deeper than planned. How much it grows depends partly on how close to the bone it was stitched, so the temporaries stay, and can be adjusted, until the gum settles. Going a little deeper to be safe is tempting, but it plans for the wrong direction and could put the edges too close to the bone.",
+    why: [
+      'Correct. The gum usually regrows toward the biting edges for at least 3 months.',
+      'Waiting is right, but the usual change is regrowth, not shrinkage.',
+      'The gum looks healed, but its level hasn\'t settled yet.',
+      'This plans for shrinkage. With regrowth, the edges would end up deeper still.'
+    ],
+    cue: 'After crown lengthening in front: keep temporaries 3 to 6 months while the gum grows back',
+    refs: ['TPR-18', 'TPR-16', 'TPR-14'], cc: 'CC12', fk: 'FK6', cog: 3, diff: 2, concept: 'margins-after-crown-lengthening', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0245', phase: 'plan',
+    stem: "A lower first molar broke on the cheek side, and the sound edge is now level with the bone. Crown lengthening with bone removal is being considered. Which finding argues most against it?",
+    choices: [
+      'A root canal filling is already in place',
+      'Probing depths are only 2 mm all around',
+      'The furcation starts 2 mm below the bone edge',
+      'The roots sit 12 mm deep in the bone'
+    ],
+    answer: 2,
+    ex: "The crown edge needs about 3 mm between it and the bone, so at least 3 mm of bone would have to come off. Here that would open the space between the roots. In a study of 26 lower molars, 10 had furcation involvement 5 years after crown lengthening, against none of the crowned molars that had no surgery. Extraction or another plan is safer. The shallow probing depths are the tempting choice, but they only rule out trimming gum alone.",
+    why: [
+      'A sound root canal filling doesn\'t make bone removal riskier.',
+      'This means there is no extra gum to trim. It is why bone has to come off, not a reason against it.',
+      'Correct. Taking off 3 mm or more of bone would expose the opening between the roots.',
+      'Long roots in bone help. The tooth can lose a little support and still carry a crown.'
+    ],
+    cue: 'Before crown lengthening on a molar: check how far the furcation is below the bone',
+    refs: ['TPR-19', 'TPR-14', 'TPR-16'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'crown-lengthening-furcation', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0247', phase: 'tx',
+    stem: "A patient with no natural teeth has worn the same dentures for 15 years. The denture teeth are flat, and the jaw now slides forward to find a bite. Which jaw position should be recorded for new dentures, and why?",
+    choices: [
+      'Centric relation, because it can be found again at each visit',
+      'Centric relation, because it holds the condyles as far back as they go',
+      'The forward bite, because the jaw muscles have adapted to it',
+      'The forward bite, because it keeps the height the patient is used to'
+    ],
+    answer: 0,
+    ex: "With no teeth and a worn-out bite, there is no reliable tooth position to copy. Centric relation is set by the condyles, not by tooth contact, and it can be found again from visit to visit. The current Glossary puts the condyles up and forward against the slopes in front of them, not as far back as possible. The forward bite is tempting because it feels normal, but it came from worn denture teeth.",
+    why: [
+      'Correct. It depends on the joints, so it can be found again when there are no teeth to guide the jaw.',
+      'The position is right, but this is the old definition. The condyles sit up and forward.',
+      'The slide forward follows the worn denture teeth. It isn\'t a stable position to build new ones on.',
+      'Height is set separately. The worn teeth have probably lost some of it.'
+    ],
+    cue: 'No teeth to guide the bite: record centric relation, which the condyles set',
+    refs: ['OCC-1', 'OCC-2', 'OCC-3'], cc: 'CC31', fk: 'FK1', cog: 2, diff: 2, concept: 'centric-relation-edentulous', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0248', phase: 'fu',
+    stem: "Two weeks after getting new complete dentures, a patient has a lower ridge that is sore all over and jaws that are tired by evening. The borders fit, and the bite is even. On repeated readings, nose to chin is 71 mm at rest and 70 mm with the teeth together. Which change is most likely to help?",
+    choices: [
+      'Reset the teeth so the jaw closes about 2 mm farther',
+      'Reset the teeth so the jaw closes about 2 mm less',
+      'Add a soft liner to the lower denture',
+      'Shorten the borders of the lower denture'
+    ],
+    answer: 0,
+    ex: "The space between the teeth at rest is only 1 mm. About 2 to 4 mm is usual. The dentures are too tall, so the teeth meet too soon, the muscles tire and the ridge is loaded too often. Closing the bite about 2 mm brings the space back to 3 mm. A soft liner is tempting because it cushions a sore ridge, but the denture would still be too tall.",
+    why: [
+      'Correct. It raises the rest space from 1 mm to about 3 mm, inside the usual 2 to 4 mm.',
+      'This would make the dentures taller still and take away the last of the rest space.',
+      'It cushions the ridge but leaves the height, which is the cause, as it is.',
+      'A long border makes a sore spot along that edge, not soreness all over. These borders fit.'
+    ],
+    cue: 'Sore all over with tired jaws: measure the rest space. Under 2 mm suggests that the dentures are too tall',
+    refs: ['CDN-34', 'CDN-9', 'CDN-12'], cc: 'CC37', fk: 'FK1', cog: 3, diff: 2, concept: 'denture-too-tall-discomfort', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0249', phase: 'tx',
+    stem: "A lower molar is being prepared for a cast metal crown. The walls are 3 mm tall and converge 12 degrees in total, and the margin can't go any deeper. Which addition best helps the crown resist tipping?",
+    choices: [
+      'Grooves in the cheek and tongue walls',
+      'Grooves in the mesial and distal walls',
+      'A wider shoulder at the margin',
+      'A long bevel at the margin'
+    ],
+    answer: 1,
+    ex: "A molar needs walls about 4 mm tall, so 3 mm is too short even though the 12-degree taper is good. Grooves or boxes make up for it. Guidelines prefer them on the mesial and distal walls, because chewing pushes a crown toward the cheek or tongue, and grooves there stand across that path. Cheek and tongue grooves are the tempting choice, but they line up with the push.",
+    why: [
+      'Grooves are the right idea, but here they line up with the cheek-to-tongue push.',
+      'Correct. Guidelines prefer the mesial and distal walls, where grooves block a cheek-to-tongue tip.',
+      'A shoulder makes room for material at the edge. It doesn\'t make up for short walls.',
+      'A bevel changes how the edge fits. It doesn\'t make up for short walls.'
+    ],
+    cue: 'Molar walls under 4 mm: add grooves or boxes on the mesial and distal',
+    refs: ['TPR-20', 'TPR-6'], cc: 'CC31', fk: 'FK3', cog: 2, diff: 2, concept: 'short-molar-proximal-grooves', sec: 'pros-fixed-prep' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0250', phase: 'fu',
+    stem: "A new upper complete denture drops when the patient coughs, and it also makes the patient gag. Its back edge ends on the hard palate, in front of the hamular notches. Which change is most likely to help both problems?",
+    choices: [
+      'Shorten the back edge a little more',
+      'Thin the back edge and keep its length',
+      'Extend it to where the soft palate starts to move, with a seal',
+      'Extend it onto the part of the soft palate that moves, with a seal'
+    ],
+    answer: 2,
+    ex: "The back edge should run through both hamular notches along the vibrating line, where the soft palate starts to move, with a seal that presses gently into the tissue. That seal holds the denture up, and close contact there also lessens gagging. Shortening is tempting in a patient who gags, but it leaves the edge on hard palate, where it can't seal.",
+    why: [
+      'Less coverage loses more seal, so the denture drops more, and a loose edge can keep setting off the gag.',
+      'A thinner edge may feel better, but it still ends on hard palate with no seal.',
+      'Correct. A seal along this line improves hold and lessens gagging.',
+      'The moving palate would break the seal and push the denture down.'
+    ],
+    cue: 'Upper denture drops and gags: check that the back edge reaches the vibrating line',
+    refs: ['CDN-4', 'CDN-5'], cc: 'CC37', fk: 'FK1', cog: 2, diff: 2, concept: 'short-posterior-border', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0251', phase: 'prof',
+    stem: "A resident of a Medicare-certified nursing home lost a lower denture in the laundry. The dentist's next visit to the home is in 5 weeks. The family asks what federal rules require of the home. Which answer is correct?",
+    choices: [
+      'A dental referral within 3 days, with the reasons for any delay on record',
+      'A dental referral within 3 days, and a new denture paid for by the home',
+      'A dental referral within 14 days, or sooner if the resident is losing weight',
+      'A soft diet right away, with the denture handled at the next scheduled dental visit'
+    ],
+    answer: 0,
+    ex: "The home has 3 days to refer a resident whose denture is lost or damaged. If it takes longer, it still has to refer, and it has to document why it was late and what it did so the resident could eat and drink. Who pays is a separate question. The home must have a policy that says when the loss is its responsibility, and it can't charge the resident then. Leaving it for the next visit is tempting, but the referral itself can't wait 5 weeks.",
+    why: [
+      'Correct. A late referral has to be explained, along with how the resident could still eat and drink.',
+      'The time is right, but the home pays only when its own policy makes the loss its responsibility.',
+      'The rule gives 3 days, and it doesn\'t wait for weight loss.',
+      'A soft diet may help for now, but it doesn\'t replace the referral.'
+    ],
+    cue: 'Nursing home, lost or broken denture: refer within 3 days',
+    refs: ['PDX-22'], cc: 'CC54', fk: 'FK9', cog: 1, diff: 2, concept: 'nursing-home-lost-denture', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0252', phase: 'plan',
+    stem: "A patient with moderate dementia has worn the same complete dentures every day for 14 years. They are now loose, and the teeth are worn. A new set is planned. What should guide its shape?",
+    choices: [
+      'Set the teeth over the crests of the ridges, for the best stability',
+      'Keep the outer shape and tooth positions of the old set',
+      'Make the borders and outer surfaces fuller, for the best hold',
+      'Use larger front teeth and more lip support, for a younger look'
+    ],
+    answer: 1,
+    ex: "The tongue, lips and cheeks learn the outer shape and tooth positions of a denture, and learning a new shape gets harder with age and is probably harder still with dementia. A copy keeps that shape and still corrects what is wrong, here the fit and the worn bite. The evidence is limited, mostly expert papers and case reports. Better stability is a tempting goal, but a set that feels strange may not be worn at all.",
+    why: [
+      'It may be stable, but it moves the teeth away from where the tongue and cheeks expect them.',
+      'Correct. The new set feels familiar, and its fit and bite can still be corrected.',
+      'Hold comes from correcting the fit. Extra bulk gives the patient a new shape to learn.',
+      'It may please the family, but it is another new shape to learn.'
+    ],
+    cue: 'Dementia and a familiar old denture: copy the shape, fix the fit and the bite',
+    refs: ['CDN-35'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 1, concept: 'copy-denture-dementia', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0253', phase: 'plan',
+    stem: "Teeth 9 and 10 have been missing for years. The neighbors have drifted in, so the gap is only 12 mm wide. The narrowest implant suited to the site is 3.5 mm. The patient wants fixed teeth, accepts narrow ones and won't wear braces. Which plan is best?",
+    choices: [
+      'Two implants, each 1.5 mm from the nearest tooth and 2 mm apart',
+      'Two implants, each 1 mm from the nearest tooth and 3 mm apart',
+      'One implant, with a bridge from it to natural tooth 11',
+      'One implant, with the second tooth cantilevered from its crown'
+    ],
+    answer: 3,
+    ex: "Two implants need at least 1.5 mm beside each tooth and 3 mm between them. With 3.5 mm implants that adds up to 13 mm, and there are 12. One implant can carry both teeth, with the second one hanging from the first. In front teeth, small studies found about the same implant survival as with two implants over about 3 years. Each two-implant plan is tempting because it keeps one of the limits, but it breaks the other.",
+    why: [
+      'The implants are too close to each other. They need about 3 mm to keep the bone between them.',
+      'The implants are too close to the teeth. They need at least 1.5 mm.',
+      'In one long-term study, bridges that join an implant to a tooth had the lowest survival.',
+      'Correct. It keeps every spacing limit, and it is an accepted choice for two front teeth.'
+    ],
+    cue: 'Two implants side by side: 1.5 mm to each tooth, 3 mm between. If two won\'t fit in front, one can carry both',
+    refs: ['IMP-6', 'IMP-31', 'PDX-17'], unnamed: { 'IMP-6': 'The 1.5 mm and 3 mm minimums are the same in every source we cite.', 'PDX-17': 'No figure is used, only that tooth-to-implant bridges did worst.' }, cc: 'CC12', fk: 'FK1', cog: 3, diff: 2, concept: 'two-missing-teeth-one-implant', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0254', phase: 'plan',
+    stem: "In 10 days, surgeons will remove half of a patient's upper jaw for cancer. The teeth on the other side are sound. Which plan is best for the first plate that covers the opening?",
+    choices: [
+      'Impressions now, and the plate placed when the packing comes out',
+      'Impressions now, and the plate placed during the operation',
+      'Impressions when the packing comes out, and the plate placed that week',
+      'Impressions at 3 months, and the plate placed once healing is complete'
+    ],
+    answer: 1,
+    ex: "Surgery leaves an opening from the mouth into the nose, so speech turns nasal and food and drink leak through. A surgical obturator, a plate made on a cast from before surgery, covers the opening from day one. In a small study, patients who got one in the operating room returned to normal function faster than those with only a dressing. Waiting for the packing to come out is tempting because the opening can then be seen, but the surgeon can trim the plate to fit.",
+    why: [
+      'The timing of the impressions is right, but the patient would go without a plate in the first days.',
+      'Correct. The plate closes the opening right away, and it can be adjusted in the operating room.',
+      'The opening would stay uncovered at first, and the mouth is sore and hard to take an impression of.',
+      'This is the timing of the final plate, about 3 to 4 months after surgery.'
+    ],
+    cue: 'Upper jaw surgery planned: impressions before, a plate placed in the operating room',
+    refs: ['PDX-23'], cc: 'CC12', fk: 'FK6', cog: 2, diff: 2, concept: 'surgical-obturator-timing', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0255', phase: 'prof',
+    stem: "A patient with a screw-retained implant crown at tooth 30 is moving abroad. The dentist gives the patient a card to carry. If the crown's screw breaks, which entry on the card would help a new dentist most to find the right replacement?",
+    choices: [
+      'The implant\'s diameter and length',
+      'The screw\'s tightening torque',
+      'The crown\'s material and laboratory',
+      'The implant\'s maker and model'
+    ],
+    answer: 3,
+    ex: "Screw types and tightening torques differ from one implant system to another. When nobody knows the system, repairs are harder, and the implant or its parts can be damaged. The FDA tells patients to ask for the brand and model and keep them. Diameter and length are the tempting choice because they describe the implant, but many systems share the same sizes and use different screws.",
+    why: [
+      'Size helps only once the system is known. Implants of the same size come in different systems.',
+      'It helps when the new screw goes in, but it can be looked up once the system is known.',
+      'These would help to remake the crown, not to find its screw.',
+      'Correct. They name the system, the first thing anyone needs to find the right screw and driver.'
+    ],
+    cue: 'Give every implant patient a card with the maker and model',
+    refs: ['IMP-32'], cc: 'CC46', fk: 'FK9', cog: 2, diff: 1, concept: 'implant-identity-record', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0256', phase: 'prof',
+    stem: "A patient whose depression is well controlled with sertraline wants an implant. A pooled analysis of six retrospective cohort studies found that implants failed about 2.4 times as often in people who took drugs of this type. What should the dentist do?",
+    choices: [
+      'Discuss the link during consent, and leave the drug as it is',
+      'Leave the drug as it is, and don\'t raise a link that isn\'t proven',
+      'Ask the prescriber to pause the drug until the implant heals',
+      'Advise a bridge, since the drug more than doubles the risk'
+    ],
+    answer: 0,
+    ex: "The link is worth telling the patient about, but cohort studies like these can't show that the drug is the cause. People who take it may differ in other ways, and a 2022 cohort found no clear link. No study shows that pausing the drug saves implants. Stopping it has known risks: in a trial of people who felt well on antidepressants, depression came back within a year in 56% of those who tapered off and 39% of those who stayed on. Pausing is the tempting answer because it treats the link as a cause.",
+    why: [
+      'Correct. The patient learns about a possible risk, and a treatment that works isn\'t disturbed.',
+      'A link that is unproven as a cause can still matter to the patient. The authors advise raising it.',
+      'This treats a link as a cause. Stopping has known harms and no proven benefit for the implant, so there is nothing to ask the prescriber for.',
+      'A higher risk doesn\'t make failure likely. In these studies, most people on the drug had no failure.'
+    ],
+    cue: 'A link in cohort studies: tell the patient, but don\'t stop a drug that is working',
+    refs: ['IMP-33'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'ssri-and-implant-failure', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0257', phase: 'plan',
+    stem: "A patient needs upper and lower complete dentures. With the jaw held at the planned bite, there is 4 mm between the right maxillary tuberosity and the retromolar pad. Which sequence is best?",
+    choices: [
+      'Final impressions, then dentures with thinner bases in that area',
+      'Final impressions, then dentures with a bite 6 mm taller than planned',
+      'Radiograph of the site, then final impressions, then tuberosity surgery at delivery',
+      'Radiograph of the site, then tuberosity surgery, then final impressions'
+    ],
+    answer: 3,
+    ex: "Two denture bases need at least about 1 cm between the tuberosity and the pad at the planned bite, and this patient has 4 mm. So the tuberosity should be reduced. The sinus can reach down into it, so a radiograph comes first, to show how much can safely come off. Final impressions wait until the new shape has healed. Thinner bases are tempting because they avoid surgery, but 4 mm is well short of the space needed.",
+    why: [
+      'Both bases would have to share 4 mm. Thin ones are likely to touch or break.',
+      'The bite was set for this face. A bite 6 mm taller would probably leave no space between the teeth at rest.',
+      'The impressions would record the bulk that is about to be removed, so the denture wouldn\'t fit.',
+      'Correct. The radiograph shows the sinus, and the impressions record the final shape.'
+    ],
+    cue: 'Under 1 cm at the tuberosity: radiograph for the sinus, reduce it, then impressions',
+    refs: ['PPS-4', 'CDN-9'], cc: 'CC12', fk: 'FK1', cog: 2, diff: 2, concept: 'tuberosity-before-impressions', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0258', phase: 'plan',
+    stem: "A new lower partial denture will be supported by tooth 28, which has a failing filling and needs a crown. The partial denture has been designed. Which order gives the best fit?",
+    choices: [
+      'Framework impression, then a crown shaped to fit the finished framework',
+      'Crown shaped for the rest and clasp, then the framework impression',
+      'Crown matched to the original tooth, then the framework impression',
+      'Framework impression, with the crown made after the denture is delivered'
+    ],
+    answer: 1,
+    ex: "The crown has to be part of the design. It is built with a seat for the rest, a flat guiding side and an undercut for the clasp, and the new framework is then made to fit it. Fitting a crown to a finished framework can be done, and is useful when a good partial denture already exists. That makes it tempting, but it is harder, and here the framework hasn't been made yet.",
+    why: [
+      'This is a rescue for a partial denture that already exists. It is complex, and here it can be avoided.',
+      'Correct. The crown carries the features the design needs, and the framework is made to fit it.',
+      'The original shape leaves out the rest seat, guiding side and undercut that the design needs.',
+      'The crown would change the tooth under a framework that already fits.'
+    ],
+    cue: 'Crown on a partial denture tooth: design first, crown second, framework third',
+    refs: ['RPD-27', 'RPD-16', 'RPD-11'], cc: 'CC12', fk: 'FK3', cog: 2, diff: 2, concept: 'crown-before-framework', sec: 'pros-rpd' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0259', phase: 'plan',
+    stem: "Four patients are each missing only tooth 19, and each has enough bone for an implant. They differ in the state of teeth 18 and 20, and any crowns needed have plenty of sound tooth to hold them. In which patient is the case for a conventional bridge, instead of an implant crown, strongest?",
+    choices: [
+      'Small sound fillings in both teeth, with normal bone support',
+      'Both teeth need crowns, with normal bone support',
+      'Both teeth need crowns, with half the bone support lost',
+      'No fillings in either tooth, with half the bone support lost'
+    ],
+    answer: 1,
+    ex: "A review found that single implant crowns and bridges on teeth fail at similar rates. What usually favors the implant is that it leaves healthy neighbors uncut. When both neighbors need crowns anyway, that advantage is gone, and one bridge can restore all three positions. The neighbors still have to be able to carry the extra tooth, so good bone support matters too. Teeth that have lost up to half of it can sometimes serve, but they are weaker candidates.",
+    why: [
+      'Crowns would cut away sound tooth that small fillings leave in place.',
+      'Correct. Both teeth need crowns anyway, and their bone can carry a bridge.',
+      'These teeth need crowns, but weak support makes them riskier choices to carry a third tooth.',
+      'Nothing here calls for crowns, and the support is weak, so a bridge has both drawbacks.'
+    ],
+    cue: 'Neighbors that need crowns and have good bone: the bridge gains ground on the implant',
+    refs: ['PDX-21', 'PDX-11', 'TPR-2'], cc: 'CC29', fk: 'FK3', cog: 3, diff: 2, concept: 'bridge-when-neighbors-need-crowns', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0260', phase: 'tx',
+    stem: "A dentist whose scans for single crowns have fit well scans a patient with six upper implants and no upper teeth. Before a one-piece bridge is made, which check is most likely to catch an error in the scan?",
+    choices: [
+      'Scan the arch with a second scanner and compare the two scans',
+      'Make a model and a rigid jig from the scan and try them together',
+      'Make a rigid jig from the scan and try it in the mouth',
+      'Compare the scan with the planned implant positions'
+    ],
+    answer: 2,
+    ex: "Scans work well for single crowns, but errors can build up across an arch with no teeth to guide the scanner. A verification jig is a rigid bar that joins the implants. If it won't seat passively in the mouth, the scan (or the jig made from it) is wrong, and the bridge has to wait until that is sorted out. In a study that used conventional impressions, all 16 full-arch frameworks made with a jig fit, against 2 of 14 made without one. A second scan is tempting, but it has the same lack of landmarks and can be wrong too.",
+    why: [
+      'Two scans can agree and both be wrong. If they differ, nothing shows which one is right.',
+      'Both come from the same scan, so they share its error and still fit each other.',
+      'Correct. Only the mouth has the true implant positions, so a poor fit there exposes the error.',
+      'Implants are rarely placed exactly as planned, so a difference wouldn\'t show which one is wrong.'
+    ],
+    cue: 'Full-arch implant scan: try a verification jig in the mouth before making the bridge',
+    refs: ['IMR-14', 'IMR-13'], cc: 'CC43', fk: 'FK10', cog: 3, diff: 2, concept: 'full-arch-scan-verification', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0261', phase: 'tx',
+    stem: "Three weeks after starting sertraline, a patient began to clench all day and wake with jaw pain. Depression has improved. The prescriber asks the dentist for advice. Based on published case reports, which change is most likely to ease the clenching?",
+    choices: [
+      'Changing to fluoxetine',
+      'Changing to venlafaxine',
+      'Taking sertraline at bedtime',
+      'Adding buspirone'
+    ],
+    answer: 3,
+    ex: "Clenching that starts within weeks of an antidepressant may be a side effect of it. In a series of four patients who had recently started sertraline, all four improved when buspirone was added. Changing the dose or the drug has also helped in case reports, but fluoxetine and venlafaxine are, with sertraline, the drugs most often blamed. The evidence is only case reports. The prescriber makes the decision after checking the patient's other drugs, because sertraline and buspirone together raise the risk of serotonin syndrome.",
+    why: [
+      'Fluoxetine is one of the three antidepressants most often linked to clenching, so the problem could continue.',
+      'Venlafaxine belongs to a different class, but it is also one of the three antidepressants most often linked to clenching.',
+      'Moving the dose isn\'t among the changes reported to help, and the clenching goes on all day.',
+      'Correct. It eased the clenching in reported cases, and the sertraline could continue.'
+    ],
+    cue: 'Clenching within weeks of an SSRI: call the prescriber; buspirone has helped in case reports',
+    refs: ['OCC-29'], cc: 'CC2', fk: 'FK8', cog: 2, diff: 2, concept: 'ssri-bruxism', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0262', phase: 'tx',
+    stem: "An upper complete denture stayed put for 2 years but has dropped during speech since the patient started oxybutynin a month ago. Pressure paste shows even contact, the borders are right and the bite is balanced. The mirror sticks to the cheek. The physician plans to continue the drug. What should the dentist suggest first?",
+    choices: [
+      'Refitting the denture with a laboratory reline',
+      'Using a denture adhesive with the present denture',
+      'Remaking the denture from a new impression',
+      'Keeping the denture as it is while the mouth adapts to the drug'
+    ],
+    answer: 1,
+    ex: "The denture still fits. What changed is the saliva: oxybutynin dries the mouth, and an upper denture depends on a thin layer of saliva to stay in place. In 60 patients with dry mouth, upper dentures held much better with adhesive. The evidence is limited, but adhesive is simple and can be stopped if the drug changes. A reline is the tempting answer to a loose denture, but it corrects a poor fit, and this fit is good.",
+    why: [
+      'A reline refits the base to the tissue. Even contact shows that the base already fits.',
+      'Correct. It makes up for the lost saliva between a good base and the palate.',
+      'A new base would rest on the same dry palate, so it would probably drop too.',
+      'The dryness is an effect of the drug and is likely to last while the patient takes it.'
+    ],
+    cue: 'Good denture turns loose after a drying drug: the saliva changed, not the fit, so try adhesive before a reline',
+    refs: ['CDN-36', 'XE-2'], cc: 'CC11', fk: 'FK8', cog: 3, diff: 2, concept: 'dry-mouth-denture-retention', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0263', phase: 'plan',
+    stem: "A patient with Sjogren disease and no teeth has a well-made lower denture that moves and rubs. Bone is adequate, and there is no history of radiation or bone-altering drugs. The patient asks how a lower denture held by implants compares with the same treatment in people without the disease. What does the small amount of evidence suggest?",
+    choices: [
+      'Implants survive about as well, and tough food is about as easy to chew',
+      'Implants survive about as well, but tough food stays harder to chew',
+      'Implants fail more often, but tough food is about as easy to chew',
+      'Implants fail more often, and tough food stays harder to chew'
+    ],
+    answer: 1,
+    ex: "Sjogren disease doesn't rule out implants. In a study of 12 patients with the disease and 12 without it, implant survival at 18 months was 100% and 98%. Quality of life improved, but patients with Sjogren disease still found tough and hard food harder to chew. The study is short, with few patients, so it supports offering the option, not promising a result.",
+    why: [
+      'Survival is right, but in the study chewing tough food stayed harder with the disease.',
+      'Correct. The implants did as well, but chewing tough food didn\'t catch up.',
+      'Both parts are reversed. The implants did as well, and chewing tough food was harder.',
+      'Chewing is right, but implant survival was about the same in both groups.'
+    ],
+    cue: 'Sjogren disease: implants survive about as well, but tough food is harder to chew than without it',
+    refs: ['IMP-34'], cc: 'CC29', fk: 'FK5', cog: 2, diff: 2, concept: 'sjogren-implant-overdenture', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0264', phase: 'plan', fmt: 'except',
+    stem: "A patient whose periodontitis has been treated needs an upper partial denture. Each of these choices helps protect the gums around the remaining teeth EXCEPT one. Which is the EXCEPTION?",
+    choices: [
+      'A cobalt-chromium base in place of an acrylic one, to hold less plaque',
+      'A plate that rests on the gum margins, to keep food from packing there',
+      'As few parts as the retention and support allow, to simplify cleaning',
+      'A rigid major connector in place of a flexible one, to limit movement'
+    ],
+    answer: 1,
+    ex: "Covering the gum margins sounds protective, but plaque collects under the plate, and gums that a plate rests on react the worst. Open designs leave the margins clear; one study proposed 5 to 6 mm. A simple design, a rigid major connector, good home care and frequent recall visits also help keep the remaining teeth healthy. Most of this evidence isn't from patients who have already lost bone.",
+    why: [
+      'This helps. Cobalt-chromium holds less plaque than an all-acrylic partial denture.',
+      'Correct. This is the exception. Covered margins trap plaque and get inflamed more.',
+      'This helps. A simple design is one of the features linked to healthy gums over time.',
+      'This helps. A rigid connector is one of the basic design rules linked to healthy gums.'
+    ],
+    cue: 'Partial denture after periodontitis: open, simple and rigid, with the gum margins uncovered',
+    refs: ['RPD-28', 'RPD-23', 'RPD-22'], cc: 'CC29', fk: 'FK7', cog: 2, diff: 2, concept: 'open-partial-denture-design', sec: 'pros-rpd' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0265', phase: 'plan',
+    stem: "A teenager with a repaired cleft palate sounds nasal. The palate has no holes. On \"ah,\" the soft palate rises normally but stops well short of the throat wall. The family doesn't want more surgery. Which appliance fits best?",
+    choices: [
+      'Palatal obturator',
+      'Palatal lift',
+      'Speech bulb',
+      'Maxillary expander'
+    ],
+    answer: 2,
+    ex: "This soft palate moves well but is too short, so air escapes through the space behind it. A speech bulb, also called a pharyngeal obturator, extends back from a plate and fills that space. A palatal lift is the tempting choice, since it also treats nasal speech, but it is for a soft palate that is long enough and doesn't rise. A palatal obturator covers a hole that is still open.",
+    why: [
+      'It covers a hole in the palate. Here there is none.',
+      'It holds up a soft palate that doesn\'t rise. This one already rises, and lifting won\'t make it longer.',
+      'Correct. The bulb fills the space that the short soft palate can\'t reach across.',
+      'It widens a narrow upper arch. It doesn\'t close the space at the throat.'
+    ],
+    cue: 'Soft palate too short: speech bulb. Long enough but doesn\'t rise: palatal lift. Hole in the hard palate: palatal obturator',
+    refs: ['PDX-24'], cc: 'CC29', fk: 'FK4', cog: 2, diff: 2, concept: 'cleft-speech-appliance', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0266', phase: 'plan',
+    stem: "A healthy, cooperative 5-year-old with ectodermal dysplasia has two cone-shaped upper front teeth and no lower teeth. Radiographs show no other teeth forming. Which plan is best?",
+    choices: [
+      'Build up the two teeth now, and make dentures when growth ends',
+      'A fixed bridge on the two teeth now, and a lower denture when growth ends',
+      'Implant bridges in both jaws now, remade as the jaws grow',
+      'An upper denture over the two teeth and a lower denture now, remade as the jaws grow'
+    ],
+    answer: 3,
+    ex: "Children with ectodermal dysplasia are treated early, not once growth ends. From age 2 to 17, the standard treatment is removable dentures, which can sit over the teeth that are there. They are adjusted or remade as the jaws grow. Fixed bridges have mostly been used when a jaw has more than six teeth. Waiting for growth to end is tempting, because early dentures won't last, but it leaves the child almost without teeth for years.",
+    why: [
+      'Building up the teeth improves their shape, but the child would still have almost nothing to chew with.',
+      'Two front teeth are too few to carry a bridge for the whole arch, and the lower jaw would stay empty for years.',
+      'Bridges on several implants per jaw are adult treatment. The jaws still have years of growth ahead.',
+      'Correct. Dentures start in early childhood, use the teeth that are there and change with growth.'
+    ],
+    cue: 'Ectodermal dysplasia: dentures in early childhood, over the teeth that are there, remade with growth',
+    refs: ['PDX-25'], cc: 'CC14', fk: 'FK4', cog: 2, diff: 1, concept: 'ectodermal-dysplasia-dentures', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0267', phase: 'plan',
+    stem: "A 12-year-old has dentinogenesis imperfecta. The first molars are losing enamel and wearing down quickly, but the bite height is still normal. Their roots are short and thin, and the teeth narrow sharply at the neck. Which plan is best for these molars?",
+    choices: [
+      'Ceramic crowns now, with a full crown preparation on each molar',
+      'Fluoride and a night guard now, with a wear check every 6 months',
+      'Cast metal onlays now, with a decision on full rehabilitation in adulthood',
+      'Bonded composite repairs now, renewed each time that enamel chips'
+    ],
+    answer: 2,
+    ex: "The aim is to limit the wear before bite height is lost, while keeping as much tooth as possible. Cast onlays cover the chewing surface with very little drilling, and full rehabilitation can be considered in adulthood. Metal crowns that need little drilling have been used in the same way. Ceramic crowns are tempting because they cover everything, but their preparation removes much more tooth, and teeth with short, thin roots and narrow necks are often poor candidates for crowns.",
+    why: [
+      'A full preparation for ceramic removes much more tooth, and these roots and necks make crowns a poor bet.',
+      'A wear check suits slow wear. Here the molars are wearing quickly, and bite height would be lost.',
+      'Correct. The onlays limit the wear and help hold the bite height, and later choices stay open.',
+      'The repairs follow the damage. They leave the rest of the chewing surface to wear, and the bite height with it.'
+    ],
+    cue: 'Dentinogenesis imperfecta, molars wearing fast in a child: metal coverage with little drilling, full plan in adulthood',
+    refs: ['PDX-26', 'TPR-2'], cc: 'CC12', fk: 'FK4', cog: 2, diff: 2, concept: 'dentinogenesis-molar-onlays', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0268', phase: 'plan',
+    stem: "A patient wants a new lower denture. A thick, firm fold of tissue lies where the old denture's edge used to press. The edge was cut back 6 weeks ago, and the fold is still there. Which order is best?",
+    choices: [
+      'Remove the fold and send it to pathology; final impressions after healing',
+      'Remove the fold and send it to pathology; final impressions a week later',
+      'Line the old denture with a soft conditioner for 3 months; then final impressions',
+      'Final impressions now; remove the fold on the day the new denture is delivered'
+    ],
+    answer: 0,
+    ex: "Small, soft folds can settle once the denture stops pressing on them, sometimes with a soft conditioner. A large, fibrous one like this usually has to be cut out, and pathology confirms what it is. The new denture has to fit the shape that is left, so the usual order is to let the site heal before final impressions. In one report that took 3 months, after a graft as well. The conditioner is tempting because it avoids surgery, but it suits small, early folds.",
+    why: [
+      'Correct. The tissue is removed and checked, and the impression records its final shape.',
+      'At a week the site is still healing and will change shape, so the denture may not fit for long.',
+      'Conditioning can work alone on small folds. A thick, fibrous one usually needs to be removed.',
+      'The impression would record the fold, so the denture\'s edge would be shaped around it, or by a guess at the healed shape.'
+    ],
+    cue: 'Firm, fibrous fold that stays after the edge is cut back: remove, pathology, heal, then impressions',
+    refs: ['CDN-37', 'PPS-10'], cc: 'CC12', fk: 'FK6', cog: 2, diff: 1, concept: 'epulis-before-impressions', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0269', phase: 'prof',
+    stem: "A patient asks for new crowns on teeth 8 and 9. Three dentists have made them in 2 years, and each time the patient was unhappy with a \"crooked\" edge. The dentist and an assistant see no flaw. The patient checks the teeth in a mirror for hours a day. What should the dentist do next?",
+    choices: [
+      'Make the crowns once the patient signs a consent form that notes the concern',
+      'Tell the patient that this is body dysmorphic disorder, and end the care',
+      'Make the crowns, and suggest a mental health assessment if they disappoint',
+      'Hold off on new crowns, and suggest a mental health assessment first'
+    ],
+    answer: 3,
+    ex: "Hours of mirror checking over a flaw that others can't see suggest body dysmorphic disorder. People who have it often ask for one cosmetic treatment after another and stay unhappy with the results. NICE, the British guideline body, advises a mental health assessment before cosmetic surgery, and the same reasoning fits elective crowns. Medication and cognitive behavioral therapy can help. The dentist can raise the concern but doesn't make the diagnosis. A signed consent form is tempting, but it protects the dentist without making a good result any more likely.",
+    why: [
+      'A form doesn\'t change the likely result. A fourth set would probably disappoint like the first three.',
+      'A dentist can suspect this but doesn\'t diagnose it, and ending care leaves the patient without help.',
+      'The first three sets already disappointed. A fourth delays the help and removes more tooth.',
+      'Correct. More dental work is unlikely to help, and there is treatment that can help with the distress.'
+    ],
+    cue: 'Unseen flaw, repeated remakes, hours at the mirror: suggest a mental health assessment before more treatment',
+    refs: ['PDX-27'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 1, concept: 'body-dysmorphic-requests', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0270', phase: 'prof',
+    stem: "A study follows 200 implants in 40 patients. Ten implants fail, eight of them in two patients. The authors treat each implant as a separate case and report a failure rate of 5% (95% confidence interval, 2% to 9%). What is most likely wrong with this interval?",
+    choices: [
+      'It is too narrow, because implants in one mouth share risks',
+      'It is too narrow, because 10 failures are too few for an interval',
+      'It is too wide, because two patients had most of the failures',
+      'It is too wide, because 200 implants came from only 40 patients'
+    ],
+    answer: 0,
+    ex: "Implants in the same mouth share the patient's bone, habits and health, so their results tend to go together. Here two patients had eight of the ten failures. Two hundred implants in 40 patients therefore hold less information than 200 implants in 200 patients. Counting each one as separate makes the study look more precise than it is. The analysis should allow for implants grouped within patients.",
+    why: [
+      'Correct. Treating grouped implants as separate overstates how much the study knows.',
+      'An interval can be worked out from 10 failures. Few failures make it wide, not wrong.',
+      'Failures bunched in two patients mean less certainty, so a correct interval would be wider.',
+      'Having only 40 patients is part of the problem, but it makes the reported interval too narrow.'
+    ],
+    cue: 'Many implants per patient counted as separate: the confidence interval is too narrow',
+    refs: ['IMP-35'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'clustered-implant-data', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0271', phase: 'prof',
+    stem: "A patient with no teeth has a lower jaw 22 mm high at its shortest point and well-shaped ridges. Three sets of dentures in 5 years were well made and carefully adjusted, and the patient still can't manage with any of them. By the American College of Prosthodontists (ACP) index, which class is this, and what does it suggest?",
+    choices: [
+      'Class I, since bone height decides; make a fourth set',
+      'Class II, one level up for the complaints; make a fourth set',
+      'Class III, two levels up for the complaints; consider referral',
+      'Class IV, since good care has not settled the complaints; consider referral'
+    ],
+    answer: 3, fixed: true,
+    ex: "In the ACP index, a patient whose complaints go on after appropriate care is called refractory, and that alone makes the case Class IV. One feature of a higher class is enough, however good the bone is. The ACP offers its index as an aid in deciding when to refer, and Class IV care calls for specialized techniques. Class I is the tempting answer, because 22 mm of bone and good ridges fit it.",
+    why: [
+      'Bone of 21 mm or more fits Class I, but one feature of a higher class moves the whole case up.',
+      'The index has no one-level step for lasting complaints. They put the patient in Class IV.',
+      'Referral is worth considering, but the index puts a refractory patient in Class IV, not Class III.',
+      'Correct. Lasting complaints after sound treatment are a Class IV feature by themselves.'
+    ],
+    cue: 'Good ridge, good dentures, lasting complaints: ACP Class IV, so think about referral',
+    refs: ['PDX-28', 'PDX-5', 'PDX-4'], cc: 'CC42', fk: 'FK9', cog: 3, diff: 2, concept: 'refractory-denture-patient-referral', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0272', phase: 'fu', fmt: 'not',
+    stem: "The screw under a lower first molar implant crown has come loose twice in 3 months. Each time it was tightened to the maker's torque. Which finding would NOT help to explain the loosening?",
+    choices: [
+      'The crown touches the upper teeth in side movements',
+      'The biting surface is narrower than a natural molar\'s',
+      'The crown sits on an external hex connection',
+      'The patient grinds at night'
+    ],
+    answer: 1,
+    ex: "A narrow biting surface keeps more of the load running down the implant, so it helps to protect the screw. Sideways contact, an external hex and night grinding all make the screw more likely to loosen. Look for these before tightening the screw a third time, because tightening alone leaves the cause in place. A narrow crown can look like the flaw, since it doesn't match the natural tooth.",
+    why: [
+      'Sideways force on an implant crown makes loosening more likely.',
+      'Correct. A narrow biting surface is recommended on a single molar implant because it lowers sideways load.',
+      'In most laboratory studies, an external hex joint resists loosening less well than an internal one.',
+      'Grinding overloads the implant crown, and overload can loosen its screw.'
+    ],
+    cue: 'Loose implant screw: look for side contacts, grinding and an external hex. A narrow biting surface protects it',
+    refs: ['IMP-36', 'IMP-24'], cc: 'CC37', fk: 'FK2', cog: 2, diff: 2, concept: 'implant-screw-loosening', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0273', phase: 'tx',
+    stem: "An acrylic temporary partial denture fits its stone cast exactly but won't seat in the mouth. It was made from an alginate impression. The record lists each step. Which one most likely caused the misfit?",
+    choices: [
+      'The impression was sprayed with disinfectant and bagged for 10 minutes',
+      'The impression stayed on the counter for 90 minutes before it was poured',
+      'The cast was separated from the impression 45 minutes after pouring',
+      'The cast stayed on a shelf for 2 days before the denture was made'
+    ],
+    answer: 1, fixed: true,
+    ex: "A denture that fits its cast but not the mouth points to a cast that is the wrong size or shape. Alginate loses water in open air and shrinks, so it should be poured at once or within about 15 minutes. After 90 minutes on the counter, the cast copied a changed impression. If the wait can't be avoided, keep the impression in a humidor and still pour it as soon as possible. Disinfecting is the tempting answer, but a short spray and a prompt pour is the normal routine.",
+    why: [
+      'A short spray in a sealed bag is routine. Alginate can be poured right after it is disinfected.',
+      'Correct. Alginate left in open air loses water and shrinks, and the cast copies the change.',
+      'Stone has set by about 45 minutes, so the cast can be separated then.',
+      'Set stone keeps its size for days. The impression is the part that changes with time.'
+    ],
+    cue: 'Fits the cast but not the mouth: suspect the impression. Pour alginate at once',
+    refs: ['IMR-15', 'IMR-6'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 2, concept: 'alginate-delayed-pour', sec: 'pros-lab' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0274', phase: 'plan',
+    stem: "A patient who smokes has read that in one meta-analysis smoking gave implants a 140% higher risk of failure, and is sure that an implant would fail. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
+    choices: ['4', '7', '14', '42'],
+    answer: 1, fixed: true,
+    ex: "A risk that is 140% higher is the starting risk plus 1.4 times more, or 2.4 times in all. That takes 3 in 100 to about 7 in 100, so about 93 of 100 implants in smokers would still last. The study reported an odds ratio of 2.4, which means nearly the same thing when failure is uncommon. The risk is real and worth lowering by quitting, but it is far from certain failure. Four is the tempting answer, from reading \"140% higher\" as 1.4 times.",
+    why: [
+      'This multiplies 3 by 1.4. A risk that is 140% higher is 2.4 times as large, not 1.4 times.',
+      'Correct. Three in 100 times about 2.4 is about 7 in 100.',
+      'This turns 140% into 14 in 100 and ignores the starting risk.',
+      'This multiplies 3 by 14. A rise of 140% makes the risk 2.4 times as large.'
+    ],
+    cue: '"140% higher" is 2.4 times: 3 in 100 becomes about 7 in 100',
+    refs: ['IMP-39', 'IMP-17'], cc: 'CC13', fk: 'FK10', cog: 2, diff: 2, concept: 'smoking-implant-absolute-risk', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0275', phase: 'plan',
+    stem: "An office makes milled complete dentures in two visits: one for records and one for delivery. Several patients have asked for remakes because they disliked the look or the bite felt wrong. The office can add one visit between the two. Which use of it best addresses both complaints?",
+    choices: [
+      'Try in a printed base that has no teeth',
+      'Review the on-screen design with the patient',
+      'Try in a printed copy with the teeth in place',
+      'Repeat the jaw records on the milled bases'
+    ],
+    answer: 2,
+    ex: "A trial denture with teeth shows the look, the speech and the bite in the patient's own mouth, while changes are still easy. A review of computer-made dentures found that dissatisfaction and poor looks were among the most common complaints, and that adding a trial denture could mean fewer remakes. Reviewing the design on a screen is the tempting shortcut. But a preview is hard to judge, and it can't test the bite.",
+    why: [
+      'A base without teeth tests the fit. It shows nothing about the look or the bite.',
+      'A preview on a screen is hard to judge, and it cannot test the bite in the mouth.',
+      'Correct. The patient and dentist can judge the look and the bite before the denture is final.',
+      'New jaw records may correct the bite, but the patient still has not seen the teeth in place.'
+    ],
+    cue: 'Milled dentures: a try-in with teeth tests both look and bite before the final one is made',
+    refs: ['CDN-38', 'CDN-17'], cc: 'CC13', fk: 'FK9', cog: 3, diff: 2, concept: 'milled-denture-trial', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0276', phase: 'tx',
+    stem: "A healthy patient with no drug allergies is having one implant placed and asks for the week of amoxicillin that a friend took after the same surgery. Which statement does the 2013 Cochrane review on antibiotics for implants support?",
+    choices: [
+      'One dose an hour before surgery lowers the chance of implant failure',
+      'One dose an hour before surgery lowers infection, but not implant failure',
+      'A week of doses after surgery lowers the chance of implant failure',
+      'A week of doses after surgery lowers infection, but not implant failure'
+    ],
+    answer: 0,
+    ex: "The Cochrane review found fewer implant failures after one dose of amoxicillin, 2 g or 3 g by mouth, an hour before surgery. It found no clear drop in infections, and it said that the value of doses after surgery isn't known. A later analysis found that courses after surgery don't seem justified. So there is no good reason to give this patient the friend's week of tablets. Reviews still differ on whether a healthy patient having simple surgery needs even the one dose.",
+    why: [
+      'Correct. That is the one regimen the review found to lower implant failure.',
+      'This is backward. Failures fell, and the difference in infections could have been chance.',
+      'The review found no evidence that settles whether doses after surgery help.',
+      'The review did not show that doses after surgery prevent infection either.'
+    ],
+    cue: 'Cochrane on implants: one amoxicillin dose an hour before surgery means fewer failures. A week afterward is unproven',
+    refs: ['IMP-38'], cc: 'CC26', fk: 'FK8', cog: 2, diff: 2, concept: 'implant-antibiotic-regimen', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0277', phase: 'fu',
+    stem: "A lower implant was placed yesterday, and the patient's lip and chin on that side are still numb. A cone-beam scan shows the tip of the implant inside the mandibular canal. In a report of four patients whose implants were taken out early for this kind of injury, what was the longest delay after which feeling still came back?",
+    choices: ['6 hours', '36 hours', '4 days', '1 month'],
+    answer: 1, fixed: true,
+    ex: "In that report, the two patients treated at 18 and 36 hours got back almost all feeling, and one of them also had steroid treatment. The two treated at 2 and 4 days didn't improve. Four patients are weak evidence, so 36 hours isn't a proven cutoff. Still, the surgeon should be called today, because taking the implant out early may help. Most injuries to this nerve recover within 6 months, but that figure covers all causes, not an implant still sitting in the canal.",
+    why: [
+      'Feeling came back after longer delays than this, at 18 and 36 hours.',
+      'Correct. The two patients who recovered had the implant out at 18 and 36 hours.',
+      'The patient treated at 4 days did not get feeling back, and neither did the one treated at 2 days.',
+      'All four implants came out within 4 days, so the report has no recovery this late.'
+    ],
+    cue: 'Numb lip and the implant tip in the canal: act the same day. In one report of four patients, feeling came back only when the implant was out by 36 hours',
+    refs: ['IMP-37', 'IMP-11', 'IMP-9'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 3, concept: 'implant-nerve-injury-timing', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0278', phase: 'prof',
+    stem: "A company sells a new ceramic for thin molar crowns and shows four results. Which one says the most about whether the crowns will hold up for years?",
+    choices: [
+      '200 crowns in patients: none broken at 6 months',
+      '20 crowns in a chewing machine: none broken after 1.2 million cycles',
+      '60 crowns in patients: 4 broken at 5 years',
+      '20 crowns in a press: all held three times the force of a hard bite'
+    ],
+    answer: 2,
+    ex: "Ceramic crowns tend to fail from years of small loads, so the best result is one from real patients over years. The 5-year study is that result, even though 4 of its crowns broke. A perfect score at 6 months is tempting, but damage from repeated loading hasn't had time to show. A chewing machine repeats the loads, yet it can't copy a real mouth, and laboratory studies rank low as evidence. One hard press shows strength on the first day only.",
+    why: [
+      'Six months is too short to show the slow damage that breaks ceramic crowns.',
+      'Repeated loading is a better laboratory test, but a machine cannot copy years in a mouth.',
+      'Correct. It counts real failures in patients over years.',
+      'One press to breaking shows strength on day one. It misses the damage from repeated loading.'
+    ],
+    cue: 'Judge how long a crown lasts by years in patients, not by its breaking force or a perfect score at 6 months',
+    refs: ['TPR-21', 'LOE-1', 'EV-6'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'crown-lab-test-evidence', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0279', phase: 'dx',
+    stem: "Denture stomatitis has come back for the third time in a year. The denture is 2 years old, fits well, is disinfected every day and stays out at night. The patient took each antifungal as directed, doesn't smoke or use an inhaler, and has a moist mouth. Which next step fits this history best?",
+    choices: [
+      'Ask the physician to check for diabetes',
+      'Prescribe a 4-week course of the same antifungal',
+      'Make a new denture in a less porous material',
+      'Soak the denture in disinfectant twice a day'
+    ],
+    answer: 0,
+    ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. A longer course is tempting, but it would leave the reason for the relapses in place.",
+    why: [
+      'Correct. With the local causes dealt with, look for a cause in general health, such as diabetes.',
+      'The infection returned after each full course. More of the same drug leaves the cause in place.',
+      'A denture that fits well and is kept clean is an unlikely cause, so a remake can wait.',
+      'The denture is already disinfected every day and left out at night.'
+    ],
+    cue: 'Denture stomatitis that keeps coming back despite good care: check for diabetes and weak immunity',
+    refs: ['CDN-39', 'CDN-23', 'CDN-30'], cc: 'CC10', fk: 'FK5', cog: 3, diff: 2, concept: 'recurrent-denture-stomatitis-workup', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0280', phase: 'dx',
+    stem: "Radiographs show that a 15-year-old girl never formed eight of her permanent teeth, and her upper lateral incisors are cone-shaped. No teeth have been lost. She is healthy and looks otherwise normal. Before planning bridges, the dentist looks for an inherited cause. Which question about her family is most likely to find it?",
+    choices: [
+      'Does her brother or her mother\'s brother have thin hair and overheat easily?',
+      'Does either parent have gray or brown teeth that wore down early?',
+      'Does a brother or sister have thick palms and loose baby teeth?',
+      'Does any relative have shoulders that can touch together in front?'
+    ],
+    answer: 0,
+    ex: "Many missing teeth with cone-shaped ones suggest ectodermal dysplasia. The common form is carried on the X chromosome. A girl with one changed copy may have only dental signs, while a brother or her mother's brother has thin hair, little sweat and dangerous overheating. A yes would be a reason for a genetics referral before any bridge is planned. Her normal looks are the trap, because they don't rule it out. A no doesn't end the search, since missing teeth can also run in families with no other signs.",
+    why: [
+      'Correct. Affected male relatives show the full disease, and she may be a carrier with mild signs.',
+      'That is dentinogenesis imperfecta. It changes the color and strength of teeth, not how many there are.',
+      'That is Papillon-Lefevre syndrome. Its teeth form, then loosen early from severe gum disease.',
+      'That is cleidocranial dysplasia. It causes extra teeth and late eruption, not missing teeth.'
+    ],
+    cue: 'Many missing teeth and cone-shaped ones in a girl: ask about male relatives with thin hair who overheat',
+    refs: ['GGD-27', 'DVC-23', 'DVC-22', 'DVC-34', 'RXD-24'], cc: 'CC10', fk: 'FK4', cog: 3, diff: 2, concept: 'missing-teeth-family-history', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0281', phase: 'dx',
+    stem: "A 68-year-old woman wears an upper complete denture and has all of her lower front teeth. The palate has been red and sore for 4 months, and two courses of antifungal haven't helped. Which finding points most toward mucous membrane pemphigoid rather than denture stomatitis?",
+    choices: [
+      'Cracked, red corners of the mouth',
+      'Grainy bumps in the middle of the palate',
+      'Peeling gum around the lower front teeth',
+      'Pinpoint red spots on the palate'
+    ],
+    answer: 2,
+    ex: "Mucous membrane pemphigoid most often affects the gums, so peeling gum around natural teeth points to it. Denture stomatitis stays under the denture. Lichen planus and pemphigus can make the gum peel too, so the next step is a biopsy that includes direct immunofluorescence, not a reline or a third antifungal. Cracked corners of the mouth are the tempting choice, since they are also outside the denture, but they go with yeast and a bite that has closed down.",
+    why: [
+      'Cracked corners often come with yeast infection or a bite that has closed down.',
+      'Grainy bumps on the palate are a long-standing form of denture stomatitis.',
+      'Correct. The gums are the most common site of pemphigoid, and no denture covers these.',
+      'Pinpoint red spots are the mildest form of denture stomatitis, often from the denture rubbing.'
+    ],
+    cue: 'A sore palate under a denture plus peeling gum around natural teeth: biopsy for pemphigoid',
+    refs: ['ULV-14', 'ULV-15', 'ULV-16', 'CDN-22', 'CDN-31'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'pemphigoid-vs-denture-stomatitis', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0282', phase: 'plan',
+    stem: "A lower partial denture will replace the molars on both sides. One premolar that would hold a clasp had a root canal 2 years ago and now needs a crown. Which finding most makes that premolar a poor support as it stands?",
+    choices: [
+      'Its root filling ends 1 mm short of the root tip',
+      'Its bone loss reaches one-fourth of the root',
+      'The dark area at its root tip has shrunk by half in 2 years',
+      'Only 0.5 mm of sound dentin would stand above the crown margin'
+    ],
+    answer: 3,
+    ex: "A crown on this premolar needs a band of sound dentin to grip, ideally 1.5 to 2 mm high. With 0.5 mm there is almost nothing to hold. Teeth without a living pulp are already lost about three times as often in people who wear partial dentures. Crown lengthening or slow eruption might gain height, but both cost bone or root support. The dark area is the tempting choice, but a shrinking one is healing and needs only follow-up.",
+    why: [
+      'A root filling that ends within 2 mm of the root tip on the radiograph is in the range that does best.',
+      'Teeth that have lost even one-third to one-half of their support can serve when chosen with care.',
+      'A dark area that is shrinking is healing. Follow it, but it does not rule the tooth out.',
+      'Correct. There is too little sound dentin for a crown to grip.'
+    ],
+    cue: 'A root-filled clasp tooth ideally has 1.5 to 2 mm of sound dentin for its crown to grip',
+    refs: ['RPD-29', 'TPR-15', 'PDX-11', 'RPD-30', 'EN-110'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' }
 ];
 
 const cases = [

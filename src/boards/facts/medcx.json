@@ -1068,12 +1068,17 @@
    "status": "verified",
    "risk": "high",
    "claim": "Newer evidence: the HOPON randomized trial found no reduction in ORN with prophylactic hyperbaric oxygen for extractions/implants in mandibular sites over 50 Gy, and the 2024 ISOO-MASCC-ASCO guideline does not recommend routine prophylactic HBO (selective use may be considered); it gives only a weak recommendation for perioperative pentoxifylline (with tocopherol) in selected high-risk patients. Risk rises with dose to the bone (implant failure strongly predicted above ~50 Gy at the site; same review). For exam keys: \"HBO before extraction in irradiated bone\" is the older NIDCR teaching; avoid making it the single right answer.",
-   "conditions": "Secondary source: the 2024 ISOO-MASCC-ASCO guideline itself was not opened. HOPON and pentoxifylline details are from the same review (quotes not yet added).",
+   "conditions": "Secondary source: the 2024 ISOO-MASCC-ASCO guideline itself was not opened. HOPON and pentoxifylline details are from the same review (the pentoxifylline quote is not yet added).",
    "cites": [
     {
      "src": "healthcare-2026-orn",
      "loc": "Discussion",
      "quote": "the 2024 ISOO–MASCC–ASCO guideline does not recommend routine prophylactic HBO before invasive dental procedures after head and neck RT, although selective use may be considered in high-risk situations"
+    },
+    {
+     "src": "healthcare-2026-orn",
+     "loc": "Adjunctive interventions",
+     "quote": "the HOPON randomized trial found no reduction in ORN with prophylactic HBO among patients undergoing extraction or implant placement in mandibular regions exposed to >50 Gy"
     }
    ],
    "units": [
@@ -1246,21 +1251,38 @@
   },
   {
    "id": "PG-2",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "Late in pregnancy, position the patient to avoid supine hypotension (aortocaval compression), e.g., tilted toward the left side.",
-   "conditions": "Supine hypotension positioning is standard teaching but no opened source confirms it yet. Don't key an item on it.",
-   "cites": [],
+   "claim": "Late in pregnancy, lying back can let the uterus press on the inferior vena cava. Less blood returns to the heart, and the patient turns pale and dizzy with a falling blood pressure. Turning to the left, with the right hip raised on a pillow or wedge, relieves it quickly.",
+   "conditions": "A small tilt may not be enough; turn fully onto the left side if it is not. The pulse can be fast or slow. Do not key a tilt angle: sources differ. Do not offer a turn to the right as a wrong choice: a full turn to either side takes some weight off.",
+   "cites": [
+    {
+     "src": "pregnancy-oral-surgery-2023",
+     "loc": "Discussion",
+     "quote": "To prevent pressure from an enlarged uterus on the inferior vena cava, it is advisable to assume a left lateral posture with the right hip elevated"
+    },
+    {
+     "src": "pregnancy-oral-surgery-2023",
+     "loc": "Methods",
+     "quote": "the patient is rolled to the left side with the right hip elevated by a pillow or wedge"
+    },
+    {
+     "src": "supine-hypotension-2026",
+     "loc": "Introduction",
+     "quote": "experience decreased cardiac output and venous return due to compression of the inferior vena cava (IVC) by the enlarged uterus, resulting in clinical manifestations such as dizziness"
+    },
+    {
+     "src": "supine-hypotension-2026",
+     "loc": "Discussion",
+     "quote": "After changing to a lateral position, symptoms can be rapidly relieved"
+    }
+   ],
    "units": [
     "medcx",
     "pharm"
    ],
    "topic": "pregnancy",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-12-31"
   },
   {
    "id": "PG-3",
@@ -1637,21 +1659,37 @@
     {
      "src": "cdc-stroke",
      "loc": "Signs and symptoms",
-     "quote": "Sudden numbness or weakness in the face, arm, or leg, especially on one side of the body. Sudden confusion, trouble speaking, or difficulty understanding speech."
+     "quote": "The signs and symptoms of a stroke are sudden"
     },
     {
      "src": "cdc-stroke",
      "loc": "Signs and symptoms",
-     "quote": "Call 9-1-1 right away if you or someone else has any of these symptoms."
+     "quote": "Numbness or weakness in the face, arm, or leg, especially on one side of the body"
     },
     {
      "src": "cdc-stroke",
-     "loc": "B.E. F.A.S.T.",
-     "quote": "F—Face: Ask the person to smile. Does one side of the face droop? A—Arms: Ask the person to raise both arms. Does one arm drift downward?"
+     "loc": "Signs and symptoms",
+     "quote": "Confusion, trouble speaking, or difficulty understanding speech"
+    },
+    {
+     "src": "cdc-stroke",
+     "loc": "Signs and symptoms",
+     "quote": "Severe headache with no known cause"
+    },
+    {
+     "src": "cdc-stroke",
+     "loc": "Signs and symptoms",
+     "quote": "BE FAST to help recognize the signs and symptoms of stroke"
+    },
+    {
+     "src": "cdc-stroke",
+     "loc": "Key points",
+     "quote": "If you think you or someone else is having a stroke, call 9-1-1 right away"
     }
    ],
    "units": [
-    "medcx"
+    "medcx",
+    "anat"
    ],
    "topic": "medical-emergencies",
    "exam": [
@@ -2478,7 +2516,8 @@
    ],
    "units": [
     "medcx",
-    "pharm"
+    "pharm",
+    "physio"
    ],
    "topic": "asthma-copd",
    "exam": [
@@ -3268,7 +3307,8 @@
     "SYN-11"
    ],
    "units": [
-    "medcx"
+    "medcx",
+    "physio"
    ],
    "topic": "syncope",
    "exam": [
@@ -5424,7 +5464,7 @@
    "id": "END-14",
    "status": "verified",
    "risk": "high",
-   "claim": "Emergency treatment of suspected adrenal crisis: an immediate parenteral injection of hydrocortisone 100 mg (50 mg/m2 in children), then fluid resuscitation (in adults, rapid infusion of 1,000 mL isotonic saline within the first hour) and hydrocortisone 200 mg per 24 hours as a continuous IV infusion. Give it right away, before diagnostic test results are available. The 2024 ESE/Endocrine Society guideline likewise says suspected adrenal crisis in a current or recent glucocorticoid user is treated with parenteral glucocorticoids and fluid resuscitation. The 2016 Endocrine Society guideline recommends that patients with primary adrenal insufficiency carry a steroid emergency card and medical alert identification.",
+   "claim": "Emergency treatment of suspected adrenal crisis: an immediate parenteral injection of hydrocortisone 100 mg (50 mg/m2 in children), then fluid resuscitation (in adults, rapid infusion of 1,000 mL isotonic saline within the first hour) and hydrocortisone 200 mg per 24 hours as a continuous IV infusion. Give it right away, before diagnostic test results are available. The 2024 ESE/Endocrine Society guideline likewise says suspected adrenal crisis in a current or recent glucocorticoid user is treated with parenteral glucocorticoids and fluid resuscitation. The 2016 Endocrine Society guideline recommends that patients with primary adrenal insufficiency carry a steroid emergency card and medical alert identification. A steroid user with prolonged vomiting or an unstable blood pressure gets the glucocorticoid by injection, not by mouth; oral doses are for minor stress without either.",
    "conditions": "Hospital or emergency-service regimen from the endocrine guidelines. Neither guideline describes dental-office steps (calling EMS, positioning, oxygen), so those are not keyed from this record.",
    "data": {
     "hydrocortisone_bolus_mg": 100,
@@ -5461,6 +5501,16 @@
      "src": "es-pai-2016",
      "loc": "Table 3, acute adrenal crisis",
      "quote": "Hydrocortisone 100 mg iv immediately followed by hydrocortisone 200 mg/d as a continuous infusion for 24 h"
+    },
+    {
+     "src": "ese-es-giai-2024",
+     "loc": "R3.1A",
+     "quote": "Oral glucocorticoids should be used in case of minor stress and when there are no signs of hemodynamic instability or prolonged vomiting or diarrhea"
+    },
+    {
+     "src": "ese-es-giai-2024",
+     "loc": "R3.1B",
+     "quote": "when there are signs of hemodynamic instability or prolonged vomiting or diarrhea"
     }
    ],
    "see": [
@@ -7429,6 +7479,680 @@
    ],
    "topic": "anticoagulants",
    "recorded": "2026-12-30"
+  },
+  {
+   "id": "BP-7",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A blood pressure over 180/120 is a hypertensive emergency only when it comes with new organ damage (brain, eyes, heart, blood vessels or kidneys). New headache, vision changes, confusion, chest pain or breathlessness at rest point to it and need emergency care now. The same reading with no such signs is severe hypertension: it is confirmed, the cause is looked for (missed pills, pain, stress), and it can often be managed as an outpatient with close follow-up.",
+   "conditions": "The cutoff differs by guideline: 180/110 in Europe, 180/120 in the United States. How fast the pressure rose matters more than the number. The dental response for a confirmed reading with no symptoms is BP-3. Ankle swelling after starting amlodipine is a drug effect, not organ damage.",
+   "cites": [
+    {
+     "src": "aic-htn-crisis-2026",
+     "loc": "Hypertensive emergencies",
+     "quote": "Hypertensive emergencies are diagnosed when both significantly elevated BP and acute target organ damage are present"
+    },
+    {
+     "src": "aic-htn-crisis-2026",
+     "loc": "Severe hypertension",
+     "quote": "patients presenting with severe hypertension, without evidence of acute target organ injury, can often be managed in the outpatient setting"
+    },
+    {
+     "src": "aic-htn-crisis-2026",
+     "loc": "Clinical presentation",
+     "quote": "Neurological involvement: headache, visual disturbances, confusion, vertigo"
+    },
+    {
+     "src": "dm-amlodipine",
+     "loc": "6 Adverse Reactions",
+     "quote": "Most common adverse reaction to amlodipine is edema which occurred in a dose related manner"
+    }
+   ],
+   "see": [
+    "BP-1",
+    "BP-3"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "blood-pressure",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HF-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "In a patient with known heart failure, a weight gain of more than 2 to 3 lb in a day or 5 lb in a week means fluid is building up and the heart failure may be getting worse, even before the patient feels bad. New breathlessness lying flat, waking short of breath and new leg swelling say the same. The patient’s own heart failure provider needs to hear about it, and the dentist consults that physician before elective care.",
+   "conditions": "What counts is a change from the patient’s usual. Stable symptoms the physician already knows about are not a new warning. The weight cutoffs are patient advice from MedlinePlus; heart failure clinics may set their own.",
+   "cites": [
+    {
+     "src": "medlineplus-hf-monitor",
+     "loc": "Checking your weight",
+     "quote": "Contact your provider if your weight goes up by more than 2 to 3 pounds (1 to 1.5 kilograms, kg) in a day or 5 pounds (2 kilograms) in a week"
+    },
+    {
+     "src": "medlineplus-hf-monitor",
+     "loc": "When to call the doctor",
+     "quote": "You have shortness of breath when you lie down, or an hour or two after falling asleep"
+    },
+    {
+     "src": "medlineplus-hf",
+     "loc": "Living with heart failure",
+     "quote": "can be a sign that your body is holding on to extra fluid and your heart failure is getting worse"
+    },
+    {
+     "src": "jada-hf-2010",
+     "loc": "Abstract",
+     "quote": "Often it is necessary for dentists to consult with patients' physicians to coordinate care and determine whether treatment can be rendered appropriately in a routine dental setting"
+    }
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "heart-failure",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSA-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After an oral appliance for sleep apnea is fitted, a follow-up sleep test with the appliance in the mouth shows whether it controls the apnea. The dentist keeps seeing the patient to look for tooth and bite changes, and the sleep physician follows the apnea.",
+   "conditions": "AASM/AADSM 2015; both are guideline-level suggestions, not standards. Feeling better or snoring less does not confirm the breathing pauses are gone.",
+   "cites": [
+    {
+     "src": "aasm-aadsm-oa-2015",
+     "loc": "Recommendations",
+     "quote": "We suggest that sleep physicians conduct follow-up sleep testing to improve or confirm treatment efficacy, rather than conduct follow-up without sleep testing, for patients fitted with oral appliances"
+    },
+    {
+     "src": "aasm-aadsm-oa-2015",
+     "loc": "Recommendations",
+     "quote": "to survey for dental-related side effects or occlusal changes and reduce their incidence"
+    }
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "sleep-apnea",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSA-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Opioids can cause central sleep apnea: the brain stops signaling the breathing muscles for a time, so airflow stops with no effort to breathe. In obstructive apnea the airway closes and the chest keeps working against it. The opioid effect grows with the dose.",
+   "conditions": "Central apnea has other causes too (brainstem disease, heart failure, high altitude, and pressure treatment itself), so a stem needs a new opioid and the timing.",
+   "cites": [
+    {
+     "src": "dm-hydrocodone-apap",
+     "loc": "Warnings",
+     "quote": "Opioids can cause sleep-related breathing disorders including central sleep apnea (CSA) and sleep-related hypoxemia. Opioid use increases the risk of CSA in a dose-dependent fashion."
+    },
+    {
+     "src": "medlineplus-central-apnea",
+     "loc": "Causes",
+     "quote": "Central sleep apnea results when the brain temporarily stops sending signals to the muscles that cause breathing"
+    },
+    {
+     "src": "medlineplus-central-apnea",
+     "loc": "Causes",
+     "quote": "Certain medicines, such as narcotic painkillers"
+    },
+    {
+     "src": "ada-sleep-apnea",
+     "loc": "Definitions",
+     "quote": "despite respiratory effort"
+    }
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "sleep-apnea",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EM-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For a suspected heart attack with EMS on the way, about 300 to 325 mg of aspirin is chewed and swallowed, for example three or four 81 mg tablets. Chewing blocks platelets sooner than swallowing the tablet whole (half the effect in about 5 minutes against 12 in one study). It is not given to someone allergic to aspirin.",
+   "conditions": "The dental review says 300 mg. The timing study used 12 healthy, fasting volunteers and buffered 325 mg tablets. A single 81 mg tablet is under the dose.",
+   "cites": [
+    {
+     "src": "anesthprog-drugkits-2014",
+     "loc": "Acute coronary syndrome",
+     "quote": "aspirin 300 mg should be administered. This is accomplished ideally by chewing and swallowing 3–4 baby aspirin tablets"
+    },
+    {
+     "src": "aspirin-chewed-1999",
+     "loc": "Abstract",
+     "quote": "Chewing an aspirin tablet is the most effective way of accelerating absorption of aspirin into the blood and shortening the time required for an antiplatelet effect"
+    },
+    {
+     "src": "aspirin-chewed-1999",
+     "loc": "Abstract",
+     "quote": "occurred more quickly after chewing a tablet than after a tablet was swallowed whole"
+    },
+    {
+     "src": "aspirin-chewed-1999",
+     "loc": "Abstract",
+     "quote": "5.0 +/- 0.6 minutes with the chewed tablet versus 12.0 +/- 2.3 minutes when the tablet was swallowed"
+    }
+   ],
+   "see": [
+    "EM-10",
+    "EM-2"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "chest-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CH-16",
+   "status": "verified",
+   "risk": "high",
+   "claim": "During cancer treatment, oral herpes and chemotherapy mucositis can look the same. In a patient who has carried the virus and is not on antiviral prevention, herpes usually returns at the white cell low point. In healthy patients recurrent oral herpes keeps to the hard palate and gums, but not reliably when immunity is low. A viral test of the sores is needed to tell them apart.",
+   "conditions": "Site alone does not settle it: in an immunocompromised patient oral herpes can involve nonkeratinized mucosa too (ULV-9). The source names viral culture and also lists faster antigen tests.",
+   "cites": [
+    {
+     "src": "nci-pdq-oral",
+     "loc": "Herpes simplex virus",
+     "quote": "HSV stomatitis can be confused with cancer therapy–induced ulcerative mucositis. Viral cultures from lesions in HSV-seropositive patients are essential for accurate diagnoses."
+    },
+    {
+     "src": "nci-pdq-oral",
+     "loc": "Herpes simplex virus",
+     "quote": "In patients who are not receiving antiviral prophylaxis, oral lesions typically emerge concurrent with chemotherapy or chemoradiation therapy during the period of most significant immunosuppression (white blood cell nadir)"
+    },
+    {
+     "src": "ijd-ras-2022",
+     "loc": "Recurrent intraoral herpes",
+     "quote": "In the immunocompromised host, RIH may involve both keratinized and non-keratinized mucosa"
+    },
+    {
+     "src": "jfmpc-oral-viral-2020",
+     "loc": "Recurrent HSV",
+     "quote": "Recurrent HSV infections occur on the lips and keratinized oral mucosal areas such as palate and gingiva."
+    }
+   ],
+   "see": [
+    "CH-14"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "cancer-therapy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HIV-6",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A low CD4 count alone is no reason to put off an extraction or give antibiotics. In 231 patients with HIV, complications after extraction were not more common with a CD4 count under 200, and the authors advise deciding on dental need, not waiting for the count to rise. The indications for extraction are the same as for anyone else.",
+   "conditions": "One retrospective study plus the ADA page. The platelet and neutrophil counts that do change the plan are HIV-2.",
+   "cites": [
+    {
+     "src": "jjid-hiv-extraction-2021",
+     "loc": "Abstract",
+     "quote": "A low CD4 count is not a risk factor for post-extraction complications in patients with HIV infection"
+    },
+    {
+     "src": "jjid-hiv-extraction-2021",
+     "loc": "Abstract",
+     "quote": "not delayed until CD4 count improvement"
+    },
+    {
+     "src": "ada-hiv",
+     "loc": "Dental considerations",
+     "quote": "Indications for dental extractions and other oral surgical procedures are the same for HIV-positive patients as for any other patient"
+    }
+   ],
+   "see": [
+    "HIV-1",
+    "HIV-2"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "hiv",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "JP-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Jaw pain from the heart (angina) usually starts with exertion or stress, lasts about 1 to 10 minutes and eases with rest. Chewing and pressing on the jaw don’t make it worse. It needs urgent medical evaluation. Pain from the jaw muscles or joint is worse with chewing, and tooth pain responds to cold, heat or biting.",
+   "conditions": "Jaw pain can be the only symptom of heart disease. Pain at rest or with sweating, nausea or breathlessness is a 911 call.",
+   "cites": [
+    {
+     "src": "cardiac-ofp-2012",
+     "loc": "Angina",
+     "quote": "Episodes of angina last between 1 and 10 minutes. Stopping the activity that brought on the pain, resting or taking sublingual nitroglycerin tablets will relieve the pain."
+    },
+    {
+     "src": "rmmj-referred-ofp-2026",
+     "loc": "Cardiac pain",
+     "quote": "Pain usually occurs during exertion or stress, passes with rest, and is not exacerbated by masticatory function or palpation"
+    },
+    {
+     "src": "rmmj-referred-ofp-2026",
+     "loc": "Table 1",
+     "quote": "Pain triggered by exertion or stress Cardiac ischemia Emergency cardiovascular evaluation"
+    }
+   ],
+   "see": [
+    "CNV-14"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "referred-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GCA-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After age 50, jaw pain that builds with chewing and eases on stopping, with a new headache and a tender scalp, suggests giant cell arteritis. It can take the sight of one or both eyes, sometimes suddenly, so the patient is referred the same day and steroids are not held up for a biopsy.",
+   "conditions": "A physician makes the diagnosis (ESR, CRP, ultrasound or biopsy). Stroke is the other serious harm.",
+   "cites": [
+    {
+     "src": "rmmj-referred-ofp-2026",
+     "loc": "Table 1",
+     "quote": "Age ≥50 with new headache or jaw claudication Giant cell arteritis Same-day ED or rheumatology"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Treatment",
+     "quote": "Getting prompt treatment can help prevent severe problems such as blindness or stroke"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Treatment",
+     "quote": "These medicines are often started even before a biopsy is done"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Jaw pain that occurs when chewing (called jaw claudication)"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Tenderness when touching the scalp"
+    },
+    {
+     "src": "medlineplus-gca",
+     "loc": "Symptoms",
+     "quote": "Sudden reduced vision (blindness in one or both eyes)"
+    }
+   ],
+   "see": [
+    "GIM-20"
+   ],
+   "units": [
+    "medcx"
+   ],
+   "topic": "referred-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ACE-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Swelling from an ACE inhibitor is driven by bradykinin, not histamine, so there are no hives, and antihistamines, corticosteroids and epinephrine do little. It can start from a day to years after the first dose. It is a class effect: the drug is stopped, and no ACE inhibitor (names ending in -pril) is given again.",
+   "conditions": "If anaphylaxis cannot be ruled out, epinephrine is still given and 911 called. The airway is the danger. Whether an angiotensin receptor blocker is safe afterward is debated, so do not key one as safe or unsafe.",
+   "cites": [
+    {
+     "src": "acei-angioedema-2016",
+     "loc": "Introduction",
+     "quote": "the bradykinin mediated forms of angioedema, such as AAE and hereditary angioedema, are not associated with histamine release and urticaria"
+    },
+    {
+     "src": "acei-angioedema-2016",
+     "loc": "Treatment",
+     "quote": "interventions such as antihistamines, corticosteroids and epinephrine offer limited therapeutic value"
+    },
+    {
+     "src": "acei-angioedema-2016",
+     "loc": "ACE inhibitor angioedema",
+     "quote": "from one day, up to eight years of therapy"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "5 Warnings and Precautions, Angioedema",
+     "quote": "Patients with involvement of the tongue, glottis or larynx are likely to experience airway obstruction"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "4 Contraindications",
+     "quote": "a history of angioedema or hypersensitivity related to previous treatment with an angiotensin converting enzyme inhibitor"
+    },
+    {
+     "src": "dm-benazepril",
+     "loc": "4 Contraindications",
+     "quote": "with a history of angioedema with or without previous ACE inhibitor treatment"
+    }
+   ],
+   "see": [
+    "ACE-1",
+    "GGD-12",
+    "HAE-1"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "ace-inhibitor-angioedema",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HAE-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Hereditary angioedema from low C1 inhibitor: dental work can set off airway swelling, so short-term prevention is made available for any dental procedure. C1 inhibitor concentrate is given into a vein as close as possible to the start of the procedure. Antihistamines, corticosteroids and epinephrine treat mast-cell swelling, not this.",
+   "conditions": "The allergist or hematologist arranges it. An attack is still possible after prevention, so treatment for one should be on hand. Attenuated androgens and tranexamic acid are older alternatives; do not key against them.",
+   "cites": [
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Short-term prophylaxis",
+     "quote": "made available for any medical, surgical, or dental procedures in patients with HAE due to C1INH deficiency"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Short-term prophylaxis",
+     "quote": "Intravenous pdC1INH or rhC1INH should be used for short-term prophylaxis in patients with HAE due to C1INH deficiency"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Short-term prophylaxis",
+     "quote": "as close as possible to the start of high-risk procedures"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Treatment of attacks",
+     "quote": "antihistamines, corticosteroids, or epinephrine, which treat mast cell–mediated but not bradykinin-mediated angioedema"
+    }
+   ],
+   "see": [
+    "GGD-12",
+    "ACE-2"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "angioedema",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TB-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Latent tuberculosis (a positive test, no symptoms, a normal chest radiograph) is not infectious. The patient is treated in the dental office with standard precautions: no respirator, isolation or delay.",
+   "conditions": "A new cough, weight loss or night sweats changes this (TB-3).",
+   "cites": [
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "A person with latent tuberculosis is not infectious; he or she can be treated in the dental office under standard infection control precautions"
+    }
+   ],
+   "see": [
+    "TB-1",
+    "TB-3"
+   ],
+   "units": [
+    "medcx",
+    "infect"
+   ],
+   "topic": "infectious-disease",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TB-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Suspected active tuberculosis (cough for more than 3 weeks, unexplained weight loss, night sweats): move the patient away from others, have the patient wear a surgical or procedure mask, judge how urgent the dental problem is, and refer promptly for medical care. Elective care waits until a physician says the patient is not infectious.",
+   "conditions": "Urgent dental care goes to a place with an airborne isolation room and a respiratory protection program. An N95 on the dentist does not make an ordinary operatory suitable.",
+   "cites": [
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "symptoms including coughing for more than three weeks, loss of appetite, unexplained weight loss, night sweats"
+    },
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "instructed to wear a surgical or procedure mask, assessed for the urgency of their dental care and promptly referred for medical care"
+    },
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "Elective dental treatment should be deferred until the patient has been declared noninfectious by a physician"
+    },
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "should be provided in a facility that has the capacity for airborne infection isolation and has a respiratory protection program in place"
+    }
+   ],
+   "see": [
+    "TB-1",
+    "TB-2"
+   ],
+   "units": [
+    "medcx",
+    "infect"
+   ],
+   "topic": "infectious-disease",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "END-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Methimazole, for an overactive thyroid, can nearly wipe out the neutrophils (agranulocytosis), which can be fatal. A fever or sore throat in someone taking it calls for a white blood cell count with a differential right away.",
+   "conditions": "It is rare. The label does not say how soon after starting the drug it comes, so do not key that. Replacement thyroid hormone does not carry this warning.",
+   "cites": [
+    {
+     "src": "dm-methimazole",
+     "loc": "Warnings, Agranulocytosis",
+     "quote": "Agranulocytosis is potentially a life-threatening adverse reaction of methimazole therapy"
+    },
+    {
+     "src": "dm-methimazole",
+     "loc": "Warnings, Agranulocytosis",
+     "quote": "immediately report to their physicians any symptoms suggestive of agranulocytosis, such as fever or sore throat"
+    },
+    {
+     "src": "dm-methimazole",
+     "loc": "Precautions",
+     "quote": "white-blood-cell and differential counts should be obtained to determine whether agranulocytosis has developed"
+    }
+   ],
+   "see": [
+    "END-6"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "thyroid",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SCI-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Autonomic dysreflexia: a spinal cord injury at T6 or above, plus something irritating below the injury (most often an overfull bladder or bowel), drives the blood pressure dangerously high. A pounding headache with sweating above the injury is typical. Sit the patient up, loosen tight clothing, call for help, and look for the trigger, such as a kinked or blocked urinary catheter.",
+   "conditions": "The pulse may be slow or fast. The resting blood pressure is often low, so a \"normal\" reading can be high for that person. It can cause a stroke.",
+   "cites": [
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Abstract",
+     "quote": "at or above the sixth thoracic (T6) spinal cord segment"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Abstract",
+     "quote": "often results in the development of a potentially life-threatening syndrome called autonomic dysreflexia"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Symptoms",
+     "quote": "headache and sweating above the lesion"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Triggers",
+     "quote": "the most common triggers are over-distension of the bowel or bladder"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Management",
+     "quote": "it is advised to move patients into an upright position"
+    },
+    {
+     "src": "medlineplus-autonomic-dysreflexia",
+     "loc": "Treatment",
+     "quote": "your provider will check for a blocked urinary catheter"
+    },
+    {
+     "src": "medlineplus-autonomic-dysreflexia",
+     "loc": "Possible Complications",
+     "quote": "A sudden severe increase in blood pressure can cause a stroke or bleeding into the brain"
+    }
+   ],
+   "see": [],
+   "units": [
+    "medcx",
+    "physio"
+   ],
+   "topic": "medical-emergencies",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SCD-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Acute chest syndrome in sickle cell disease: chest pain, fever, cough, short breath and low oxygen, often within days of a pain crisis. Sickled cells, infection or fat block the small vessels of the lung. It can look like asthma, can worsen fast, and needs a hospital.",
+   "conditions": "Adult and child courses differ: in adults most cases follow a pain crisis. A chest radiograph confirms it.",
+   "cites": [
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Clinical presentation",
+     "quote": "The clinical presentation includes fever, chest pain, dyspnoea, cough, wheeze and hypoxia"
+    },
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Clinical presentation",
+     "quote": "In adults, most cases occur following a vaso-occlusive crisis"
+    },
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Management",
+     "quote": "Patients with ACS may deteriorate rapidly"
+    },
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Diagnosis",
+     "quote": "Respiratory symptoms may overlap with those of acute asthma"
+    }
+   ],
+   "see": [
+    "SCD-8"
+   ],
+   "units": [
+    "medcx",
+    "physio"
+   ],
+   "topic": "sickle-cell",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EM-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Unstable angina is angina that has changed: it comes with less effort or at rest, or is stronger, longer or more frequent. It warns of a heart attack and needs care right away, so elective dental treatment stops. Stable angina comes with a set amount of effort and does not get worse over time.",
+   "conditions": "The change matters more than how often the pain comes. Relief with one tablet does not make it stable. Taking nitroglycerin before known effort is an accepted way to prevent stable angina.",
+   "cites": [
+    {
+     "src": "medlineplus-unstable-angina",
+     "loc": "Overview",
+     "quote": "Starts to feel different, is more severe, comes more often, or occurs with less activity or while you are at rest"
+    },
+    {
+     "src": "medlineplus-unstable-angina",
+     "loc": "Overview",
+     "quote": "The pain does not occur more often or get worse over time"
+    },
+    {
+     "src": "medlineplus-unstable-angina",
+     "loc": "Overview",
+     "quote": "a warning sign that a heart attack may happen soon and needs to be treated right away"
+    },
+    {
+     "src": "dm-nitrostat",
+     "loc": "2 Dosage and Administration",
+     "quote": "may be used prophylactically 5 to 10 minutes prior to engaging in activities that might precipitate an acute attack"
+    }
+   ],
+   "see": [
+    "EM-12"
+   ],
+   "units": [
+    "medcx",
+    "physio"
+   ],
+   "topic": "cardiovascular",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AAI-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "About 10% to 20% of people with Down syndrome have looseness between the first two neck bones. A few develop pressure on the spinal cord: neck pain, a tilted head, a change in walking, weakness or clumsiness. New signs like these need medical evaluation before dental care. In the chair, keep the head and neck in a neutral, supported position.",
+   "conditions": "Routine neck radiographs in children without symptoms are not supported.",
+   "cites": [
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "in approximately 10-20% of affected individuals"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "symptomatic cervical spinal cord compression, which can result in neck pain, torticollis, gait disturbance, weakness"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "hyperreflexia, clonus, loss of coordination"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "maintenance of a neutral, well-supported head and cervical spine position"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "should be referred for medical evaluation"
+    }
+   ],
+   "see": [
+    "GGD-19"
+   ],
+   "units": [
+    "medcx",
+    "peds"
+   ],
+   "topic": "down-syndrome",
+   "recorded": "2026-12-31"
   }
  ]
 }
