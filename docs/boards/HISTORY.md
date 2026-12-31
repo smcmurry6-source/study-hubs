@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Anesthesia, first batch (QB-09-01)
+
+Twelve new anesthesia and sedation questions, 2,207 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.
+No key was wrong. The check and the audit found five that could be guessed, argued or misread, and all were rewritten. One of them, on when to give a second sedative tablet, was dropped because its time was too early for some patients. 4 helpers. Next in the pharm chain is QB-09-02. [Report](bank/reports/QB-09.md#qb-09-01).
+
 ### 2026-12-31 · Prosthodontics, first batch (QB-16-01)
 
 Thirteen new prosthodontics questions, 2,195 in all: the yearly visit for someone with no teeth, sleeping in dentures and pneumonia, too little room for the ceramic, a deep margin that seeps, what a night splint can't do, cord with propranolol, a fold of gum under a denture, a "nickel-free" framework with nickel in it, a bridge before a wedding, a molar that dropped 4 mm, a gap too narrow for an implant, a surgical guide's average error, and a hole at the margin of a scan.

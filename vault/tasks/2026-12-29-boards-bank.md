@@ -42,7 +42,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A and B of QB-23.)
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.
-- [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs.
+- [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. (QB-09 so far: [12 of 26](../../docs/boards/bank/reports/QB-09.md).)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31. QB-21 so far: [16 of 31 in anatomy](../../docs/boards/bank/reports/QB-21.md).)
@@ -124,6 +124,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-21-01 in [#840](https://github.com/smcmurry6-source/study-hubs/pull/840) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-01)): sixteen anatomy questions, 2,166 in all. Next is QB-21-02.
 - 2026-12-31. The pharm chain did QB-08-07 in [#837](https://github.com/smcmurry6-source/study-hubs/pull/837) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-07)): sixteen pharmacology questions, 2,182 in all. QB-08 is done, and next in its row is QB-09-01.
 - 2026-12-31. Claude Code (the endo chain) did QB-16-01 in [#841](https://github.com/smcmurry6-source/study-hubs/pull/841) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-01)): thirteen prosthodontics questions, 2,195 in all. Next in that chain is QB-16-02, which Sam has to start: this was the last session the chain could launch.
+- 2026-12-31. The pharm chain did QB-09-01 in [#843](https://github.com/smcmurry6-source/study-hubs/pull/843) ([report](../../docs/boards/bank/reports/QB-09.md#qb-09-01)): twelve anesthesia questions, one draft dropped, 2,207 in all. Next in its row is QB-09-02.
 
 ## Outcome
 
