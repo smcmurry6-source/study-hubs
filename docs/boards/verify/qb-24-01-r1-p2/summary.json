@@ -1,0 +1,200 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The film also shows a fairly flat occlusal plane and the bright hard-palate line running just above the band, the two signs the item gives for a raised chin (B). The explanation says only that the palate 'appears bright', so a student who chose B from that line is not told why it is wrong here. C is still best, because the band over the root tips is dark.",
+          "suggestion": "Add to the explanation: 'The bright line of the hard palate is there, but it lies above the root tips; what covers them is dark.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says slumping 'can cast a shadow' without its color. Students may read 'shadow' as dark, when the ghost of the spine is bright.",
+          "suggestion": "Say 'a bright ghost shadow of the spine over the front of the lower jaw'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem states that 'a dark band crosses the upper incisor apices', which is the observation R01 asks students to make. Anyone who reads ahead or goes back can drop R01's option B.",
+          "suggestion": "Say 'The upper incisor apices are hard to read on the panoramic image' instead."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "R02 has one recent periapical image on file, while this item has 'two available periapical images' at different angles. The set does not say where the second came from.",
+          "suggestion": "Open with 'Two periapical images from the referring clinician, taken at different horizontal tube angles, show...', or say a second view was later justified and taken."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and memory cue say to use parallax but never how to read it, and the cue only repeats the key.",
+          "suggestion": "Add the rule: the object that moves the same way as the tube lies palatal, the opposite way labial. Cue: 'Same Lingual, Opposite Buccal.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited record covers the right-angle technique described in why line D. The line is correct.",
+          "suggestion": "Add a source record for right-angle (cross-sectional occlusal) localization."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0146",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The box pairs a sulfa allergy with sumatriptan, which has a sulfonamide group. Cross-reaction is unlikely, but it is a side issue that could distract a careful student and has nothing to do with the item.",
+          "suggestion": "Change the allergy to penicillin or latex, or to no known drug allergies."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0175",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "At 300 px the lesion is low in contrast: its white scalloped border shows as a faint heart-shaped outline in the ramus. It can be found because the stem names the right mandible, but the scalloping is hard to appreciate.",
+          "suggestion": "Crop tighter on the right posterior mandible, keeping the R marker, so the border is larger on a phone."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box gives size, color on pressure and nodes but not how the bump feels, which any dentist would record. A deep mucocele can be normal pink, so firmness is the finding that best separates A from B. The photograph, the stable size and base rates still make A the best answer.",
+          "suggestion": "Add 'Feels firm; not tender' to the findings, or say in the explanation that a fibroma feels firm and a mucocele soft."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "No cited record describes what an irritation fibroma looks like (smooth, dome-shaped, same color as the lining). STM-5 covers only recurrence and LSN-3 only surface texture.",
+          "suggestion": "Add a record for the clinical appearance of the irritation fibroma."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The screen-reader text calls the swelling 'pink with a slightly bluish' look. In the photograph it is reddish to amber, and the explanation also says 'reddish'.",
+          "suggestion": "Change the text to 'reddish, translucent look' so it agrees with the photograph and the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0152",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Temperature is given only as 98.4°F, while another box in this review round uses °C.",
+          "suggestion": "Give it in the bank's usual unit, for example 36.9 °C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

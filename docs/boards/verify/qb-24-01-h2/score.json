@@ -1,0 +1,87 @@
+[
+ {
+  "id": "b-opath-0106",
+  "key": "C",
+  "sure": [
+   70,
+   70
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": false,
+  "clues": [
+   "Matching lesions on both cheeks with burning on spicy food suggest the reticular form, and its presence is what lets erosions elsewhere count as lichen planus.",
+   "Matching lesions on both cheeks with bilateral lateral tongue erosions fit reticular lichen planus, and erosive lesions count toward the diagnosis when reticular lesions are present elsewhere."
+  ]
+ },
+ {
+  "id": "b-opath-0146",
+  "key": "A",
+  "sure": [
+   58,
+   60
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A stinging tongue with nothing that wipes off and no firm areas fits geographic tongue, whose pattern moves from week to week, though the vegetarian diet and heavy periods pull toward iron deficiency.",
+   "Stinging with food, nothing wiping off and an otherwise normal mouth fit geographic tongue, while the vegetarian diet and heavy periods read like a lure toward iron-deficiency glossitis."
+  ]
+ },
+ {
+  "id": "b-opath-0152",
+  "key": "B",
+  "sure": [
+   74,
+   71
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Single 5 mm sores recurring since the teens that heal in under 2 weeks without a scar fit minor aphthae, and the braces came years after the sores began.",
+   "Single 5 mm sores recurring since age 15, long before the braces, and healing in under 2 weeks without a scar fit minor aphthae, though recurrence on the lip in the same kind of place keeps herpes possible."
+  ]
+ },
+ {
+  "id": "b-opath-0175",
+  "key": "D",
+  "sure": [
+   55,
+   55
+  ],
+  "picked": [
+   "D",
+   "D"
+  ],
+  "pass": true,
+  "clues": [
+   "A painless incidental finding with no widening of the jaw on CT fits a keratocyst growing along the marrow space, with a Stafne defect the main rival.",
+   "A painless incidental finding with no jaw widening on CT suggests a keratocyst growing along the marrow space, though an incidental finding in a middle-aged man also fits a Stafne defect."
+  ]
+ },
+ {
+  "id": "b-opath-0181",
+  "key": "C",
+  "sure": [
+   65,
+   61
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Lip chewing with a painless bump inside the lip, and a color test that rules out a blood-filled lesion, implies a bluish swelling such as a mucocele, with a fibroma the main rival.",
+   "A painless bump inside the lip of a lip chewer that does not blanch under a glass slide suggests a bluish mucocele rather than a varix, with fibroma the main alternative."
+  ]
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option B: the occlusal plane on this image is itself fairly flat, one of the two chin-up signs the why line names, so a careful student has a small argument for B. The dark band under the palate line still decides for A, and the stem limits the question to the root tips.",
+    "suggestion": "Optional: in why B, add that a flat curve alone would not darken the root tips."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the parallax rule can locate the tooth but never says how, so a student who misses the item does not learn to use it.",
+    "suggestion": "Add one sentence: an object that moves the same way as the tube, relative to the incisors, lies palatal; one that moves the opposite way lies labial."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C (two views at right angles) has no cited record behind it. The statement is correct.",
+    "suggestion": "Add a record for the right-angle (occlusal plus periapical) technique."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Read as one timeline, R02 rejects a new exposure and R03 says the existing pair is enough; R04 then opens with 'She needs one new intraoral view' without saying why, which can look like a reversal and lend support to R02's option C.",
+    "suggestion": "Open with a separate reason, e.g. 'Later, she needs one new periapical view of the edentulous area.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The 'about one fifth' figure in why D comes from F-speed film or phosphor plates (RXS-27), while this office uses a digital sensor. Why C's claim that plates do not need less exposure than a sensor has no cited record.",
+    "suggestion": "Say 'In one study of a full-mouth series with film or phosphor plates' and add a record for plate versus sensor exposure."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B calls chronic hyperplastic candidiasis 'one firmly attached white plaque'; it can be more than one plaque. Adherence is the real difference.",
+    "suggestion": "Write 'This is a firmly attached white plaque, even or nodular.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation treats the infection but never mentions the correctable cause shown in the box: he does not rinse after the fluticasone inhaler. The cited WRL-7 calls removing predisposing factors the cornerstone of treatment.",
+    "suggestion": "Add: 'He should also rinse and spit after each inhaler dose.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Options C and D propose 'a longer antifungal course' in the same patient on warfarin whose azole interaction was just tested in R07, with no word on it. A student may assume a long azole course is now fine.",
+    "suggestion": "Add to the explanation that he still takes warfarin, so an azole course would need his physician and INR checks."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option B, 'Reticular: the erosions need a separate diagnosis', can be defended. It can be read as 'the erosions must be diagnosed in their own right', which is sound care: they are on the lateral tongue, where the cited WRL-14 says biopsy should be considered to exclude dysplasia or carcinoma, and this item's own explanation says 'A biopsy may still be needed to rule out dysplasia.' The key says only that they 'can count' as lichen planus, so B and C can both be true.",
+    "suggestion": "Make B plainly false, e.g. 'Reticular: the erosions must be a different disease', and keep why B ('one patient can have both forms'). Leave the biopsy sentence in the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The photograph shows dark marks on the biting surfaces of the upper right molars, beside the affected cheek. The box explains tooth 31 and tooth 29 but not these, so a student could take them for more fillings touching the right cheek. The key is unaffected because the left cheek has no restorations.",
+    "suggestion": "Add to the box that the upper right teeth have no restorations (stained grooves only)."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The only cited record (WRL-14) supports the topical corticosteroid and the antifungal. Nothing cited supports tacrolimus as second line (why C) or keeping systemic corticosteroids for severe or widespread disease (why D). Both statements are clinically correct.",
+    "suggestion": "Add a record on second-line calcineurin inhibitors and on systemic corticosteroids in oral lichen planus."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ }
+]
