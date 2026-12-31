@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · General pathology, third batch (QB-10-03)
+
+Thirteen new general pathology questions, 1,976 in all: a hemophilia carrier who can bleed, early HIV that an antibody test misses, a myasthenia flare after azithromycin, sickle cell trait against the disease, and two kidney numbers on one report.
+No key was wrong. The audit found two that could be guessed, and both were rewritten. The last read passed all seven it saw. 5 helpers. Next in this chain is QB-10-04. [Report](bank/reports/QB-10.md#qb-10-03).
+
 ### 2026-12-30 · Endodontics, third batch (QB-15-03)
 
 Eleven new endodontics questions, 1,963 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.
