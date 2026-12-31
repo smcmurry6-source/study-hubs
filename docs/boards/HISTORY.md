@@ -5,7 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Professionalism complete (QB-13-07)
 
-[One new question](bank/reports/QB-13.md#qb-13-07) asks how logging procedures changes which visits enter a chart audit. The independent check and audit both passed without revisions. Prof has 143 standalones and 21 case questions. The bank has 2,483 questions. The Codex chain is finished.
+[One new question](bank/reports/QB-13.md#qb-13-07) asks how logging procedures changes which visits enter a chart audit. The independent check and audit both passed without revisions. Prof has 143 standalones and 21 case questions. The bank has 2,493 questions. The Codex chain is finished.
+
+### 2026-12-31 · Perio, pediatrics and ortho (QB-18-02), the endo chain's last batch
+
+Ten new questions, 2,492 in all. Perio: a brush or floss for open spaces, a grade from old records, an HIV test for a stressed student with dead papillae, and which finding makes stage III. Pediatrics: a mouthguard over new braces, a baby incisor pushed in, and a double row at 6. Ortho: jaw muscle pain after home care, a canine drifting to the palate, and deep pockets that come back during braces.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found three that could be guessed. All of them passed the last read after their rewrites. Every unit in QB-18 has reached its goal, so **QB-18 is done and the endo chain stops**. 3 helpers. [Report](bank/reports/QB-18.md#qb-18-02).
 
 ### 2026-12-31 · Professionalism (QB-13-06)
 

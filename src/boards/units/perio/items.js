@@ -2295,6 +2295,112 @@ const items = [
     cue: 'Over 4 mm and bleeding, or 6 mm and up: keep treating, even if it improved. A 1 mm change can be probing error.',
     refs: ['PT-3', 'PT-4', 'MG-6', 'PH-5'],
     cc: 'CC37', cc2: ['CC22'], fk: 'FK10', fk2: ['FK7'], cog: 3, diff: 3, concept: 'reevaluation-change-vs-goal', sec: 'perio-maintenance' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-perio-0204', phase: 'prev',
+    stem: 'A 58-year-old\'s periodontitis is under control. His gums have receded, and there are open dark triangles between his lower front teeth. He flosses there every day with good technique, but plaque and bleeding remain. What should he change in those spaces?',
+    choices: [
+      'Floss twice a day instead of once',
+      'Use an antiseptic rinse after the floss',
+      'Use an interdental brush instead of floss',
+      'Use a water flosser instead of floss'
+    ],
+    answer: 2,
+    fixed: false,
+    ex: 'In an open space, floss touches only part of the root surface. An interdental brush of the right size fills the space, and studies found that it cleans better than floss. So it comes first wherever it fits. Floss is still right where the papilla fills the space and a brush won\'t go through. The water flosser is the tempting choice. It can calm the gums, but it hasn\'t clearly been shown to remove more plaque.',
+    why: [
+      'His technique is good already. The trouble is the tool, because floss cleans an open space poorly.',
+      'A rinse doesn\'t take the place of removing plaque, and floss is still leaving plaque there.',
+      'Correct. The space is open enough for a brush, and a brush cleans it better than floss.',
+      'In the trials behind the European guideline, a water flosser calmed the gums but didn\'t clearly remove more plaque. He has both problems.'
+    ],
+    cue: 'Brush between the teeth where it fits. Floss where it doesn\'t.',
+    refs: ['PT-14'],
+    cc: 'CC52',
+    cc2: ['CC22'],
+    fk: 'FK7',
+    cog: 2,
+    diff: 2,
+    concept: 'interdental-brush-or-floss',
+    sec: 'perio-maintenance'
+  },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-perio-0205', phase: 'dx',
+    pbox: { patient: 'Female, 35 years old', cc: '"My last dentist said I have gum disease." (never treated)', hx: ['No diabetes; no medications', 'Never smoked'], findings: ['Worst site, tooth 14 mesial: bone loss 40% of the root length', 'The same site on a radiograph from 5 years ago: 1 mm less bone loss', 'No other site has lost bone since then', 'Light plaque'] },
+    stem: 'Which grade fits her periodontitis, and why?',
+    choices: [
+      'Grade A, because she doesn\'t smoke or have diabetes',
+      'Grade B, because she lost 1 mm of bone in 5 years',
+      'Grade C, because she has lost so much bone by age 35',
+      'Grade C, because she lost bone with so little plaque'
+    ],
+    answer: 1,
+    fixed: false,
+    ex: 'Grade is about how fast the disease moves. When records go back 5 years, the loss they show is used first, and some loss, but under 2 mm in that time, is grade B. Grade C from her age is the tempting answer: 40% bone loss at age 35 gives a ratio over 1.0, which points to C. But that ratio, and the match between plaque and bone loss, only estimate the speed. They are for patients without older records.',
+    why: [
+      'Not smoking and not having diabetes means that nothing raises her grade. Grade A would need no bone loss in the 5 years.',
+      'Correct. Her own records show the speed directly, and 1 mm in 5 years is under the 2 mm limit for grade C.',
+      'Bone loss divided by age does point to grade C here. It is an estimate for when there are no older records.',
+      'Bone loss out of line with plaque is also indirect evidence. The measured loss is used before it.'
+    ],
+    cue: 'Old records beat estimates: some loss, but under 2 mm in 5 years, is grade B.',
+    refs: ['PS-7', 'PS-8', 'PS-9'],
+    cc: 'CC11',
+    fk: 'FK6',
+    cog: 3,
+    diff: 3,
+    concept: 'direct-evidence-over-age-ratio',
+    sec: 'perio-staging-grading'
+  },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-perio-0206', phase: 'dx',
+    stem: 'A 24-year-old student has had painful, bleeding gums for four days. The tips of several papillae are dead and covered by a gray layer. It is finals week, and she smokes and sleeps about four hours a night. She has no fever and no known medical problems. The dentist gently cleans the area and will see her again in two days. What else, if anything, should the dentist do now?',
+    choices: [
+      'Nothing more unless it comes back',
+      'Take a biopsy of one of the papillae',
+      'Take a culture of the gray layer',
+      'Offer her a blood test for HIV'
+    ],
+    answer: 3,
+    fixed: false,
+    ex: 'This is necrotizing gingivitis, one of the mouth lesions most often tied to HIV. Her stress, smoking and lack of sleep are enough to explain it, so waiting is tempting. But they don\'t rule out HIV, and an early diagnosis can change her life. The CDC also advises everyone aged 13 to 64 to be tested at least once. Most people with this condition don\'t have HIV, so offer the test as a routine step.',
+    why: [
+      'Smoking and stress are common causes, but HIV can be there too. Waiting could miss it.',
+      'The diagnosis is made from what the dentist sees. A biopsy is for an unusual case or one that doesn\'t heal.',
+      'Many kinds of bacteria live in this layer, so a culture wouldn\'t change today\'s care. It is for an unusual case or one that doesn\'t heal.',
+      'Correct. Offer it to anyone with this diagnosis, even when stress or smoking seems to explain it.'
+    ],
+    cue: 'Dead papillae: offer an HIV test, even in a stressed smoker.',
+    refs: ['PA-2', 'PA-4'],
+    cc: 'CC10',
+    fk: 'FK5',
+    cog: 3,
+    diff: 2,
+    concept: 'hiv-test-with-necrotizing-gingivitis',
+    sec: 'perio-acute'
+  },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 1 }, id: 'b-perio-0207', phase: 'dx',
+    stem: 'Four patients have periodontitis. In each, the worst interdental attachment loss is 4 mm, the deepest pocket is 5 mm, and no teeth have been lost. Each has one more finding. Which patient has stage III?',
+    choices: [
+      'Class I furcation involvement at two molars',
+      'Bleeding on probing at 80% of the sites',
+      'A vertical bone defect 3 mm deep',
+      'Horizontal bone loss at every tooth'
+    ],
+    answer: 2,
+    fixed: false,
+    ex: 'Attachment loss of 4 mm is stage II. Some findings make treatment harder and move the stage up: a pocket of 6 mm or more, a vertical defect of 3 mm or more, or Class II or III furcation involvement. The vertical defect is on that list. The furcations are the tempting choice, but Class I isn\'t enough.',
+    why: [
+      'Furcation involvement raises the stage from Class II up.',
+      'Bleeding shows inflammation now. It isn\'t part of the stage.',
+      'Correct. A vertical defect of 3 mm or more moves stage II up to stage III.',
+      'Bone loss at every tooth makes the disease generalized. Horizontal loss fits stage II.'
+    ],
+    cue: 'A 3 mm vertical defect lifts stage II to stage III.',
+    refs: ['PS-3', 'PS-4', 'PS-5'],
+    cc: 'CC4',
+    fk: 'FK6',
+    cog: 2,
+    diff: 2,
+    concept: 'vertical-defect-raises-stage',
+    sec: 'perio-staging-grading'
+  },
 ];
 
 const cases = [

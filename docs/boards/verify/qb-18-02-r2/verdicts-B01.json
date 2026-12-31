@@ -1,0 +1,92 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Option A, 'Leave space around the upper brackets and teeth', can be read literally as asking for a loose guard, which would not stay in. The cited fact is narrower: room over the brackets and for teeth that will move or come in. The key is still clearly best against B, C and D.",
+        "suggestion": "Reword A to something like 'Leave room over the brackets and for the teeth to move', and say in the explanation that the guard must still stay in place."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The stem gives no HIV testing history. A student could say that a recent negative test would make D unnecessary; 'no known medical problems' does not settle it.",
+        "suggestion": "Add 'She has never had an HIV test' only if it does not cue the key too strongly; otherwise 'offer' already covers it and the item can stand."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The line for D (little evidence that braces ease this pain) rests on TMD-14, a pediatric statement, while the patient is 34. The adult support is TMD-11, which advises against permanent bite changes but does not name braces.",
+        "suggestion": "Lead D's line with the reason that applies to adults: braces change the bite for good, so they are not an early treatment for jaw muscle pain."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation never says that the brush has to match the size of the space, which is what makes it clean well and avoids forcing it.",
+        "suggestion": "Add a short clause: 'in a size that fits snugly without being forced'."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "'Look again at her next visit' in D gives no interval. The next visit could be weeks or a year away, and waiting is only sound if someone rechecks the teeth.",
+        "suggestion": "Give an interval in D, such as 'look again in a few months', if the wording can be supported, or say in the explanation that the recheck is what makes waiting safe."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "About 70% lost the teeth unaided and about 15% needed an extraction, which leaves about 15% unexplained for a careful reader.",
+        "suggestion": "Add a few words on the rest only if the source says what happened to them; otherwise leave the figures as they are."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The Chief Complaint line has '(never treated)' after the patient's words. That is history, not part of the quote.",
+        "suggestion": "Move 'Gum disease never treated' to the history section."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation admits that braces trap plaque but does not say what is done about it while they stay on. The cited guideline quote pairs periodontal treatment with oral hygiene reinforcement.",
+        "suggestion": "Add 'and go over how to clean around the braces' to the treatment sentence."
+      }
+    ]
+  }
+]

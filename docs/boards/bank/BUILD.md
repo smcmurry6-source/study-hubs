@@ -43,7 +43,7 @@ sessions are taking forever"; "Yes, set up both").
 | Chain | Takes, in this order | About |
 |---|---|---:|
 | Claude, pharm | QB-08, QB-09, QB-12, QB-14, QB-11 | 176 |
-| Claude, endo | QB-15, QB-16, QB-17, QB-18 | 224 |
+| Claude, endo | QB-15, QB-16, QB-17, QB-18. Done December 31, 2026. | 224 |
 | Claude, gpath | QB-10, QB-21, QB-22, then QB-23's cases and QB-24 | 175 and QB-24 |
 | Codex | QB-13 only. Complete through QB-13-07. The chain has stopped. | 0 |
 
@@ -296,10 +296,12 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-17-04](reports/QB-17.md#qb-17-04). Eight added. Now 126/125 standalones.
 
   *Done December 31, 2026 (QB-17-01 to QB-17-04).* [Forty-two added](reports/QB-17.md), none with an image. Next was [QB-18-01](reports/QB-18.md#qb-18-01).
-- [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
+- [x] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
   - [x] 2026-12-31 · [QB-18-01](reports/QB-18.md#qb-18-01), oral surgery. Eleven added. Now 66/65 standalones.
-  - [ ] QB-18-02, perio, 3 to go, [from here](reports/QB-18.md#for-the-next-session-qb-18-02). Then pediatrics (2) and ortho (2).
+  - [x] 2026-12-31 · [QB-18-02](reports/QB-18.md#qb-18-02), perio, pediatrics and ortho together. Four, three and three added. Now 59/58, 69/68 and 61/60 standalones.
+
+  *Done December 31, 2026 (QB-18-01 and QB-18-02).* [Twenty-one added](reports/QB-18.md), none with an image. The endo chain stops here.
 
 ## Part 5 · Test, hand off, keep it current
 

@@ -9,10 +9,10 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,483 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [oral surgery](bank/reports/QB-18.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) is done: all 25 cases and 50 standalones we wanted need their image. The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 2,493 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [oral surgery, perio, pediatrics and ortho](bank/reports/QB-18.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) is done: all 25 cases and 50 standalones we wanted need their image. The original launch checklist still applies.
 
-**Radiology, oral pathology and professionalism are done.** Find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
+**Radiology and oral pathology are done. Codex finished QB-13, and the endo chain after QB-18.** Find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
 lists the saved images and what is still missing. An image question passes only when [two readers can't settle it without the image](bank/REVIEW.md#images-and-cases).
 [QB-05](bank/reports/QB-05.md) closed the audit's leftovers. Sam settled its two open calls ([what changed](bank/reports/near-repeats.md)). The [topic map](bank/TOPICS.md#using-it) is built:
@@ -188,7 +188,7 @@ replace the retired 0123, 0133 and 0137 ([history](HISTORY.md); `verify/oms-r1` 
 - Sam's spot check is due: `node tools/boards/item-sheet.js oms --sample 10`.
 
 **Peds is complete at 60** (2026-12-15). Six cases of four, 36 standalones and eight negatives.
-Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-peds-0190`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/peds-second-r1/`). The next free ID is `b-peds-0191`. See `verify/peds-r1` through `peds-r3` for the checks.
+Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-peds-0190`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/peds-second-r1/`). Those are published, and so are the four of `c-peds-0007` and [three more](bank/reports/QB-18.md#qb-18-02): 69 standalones of 68, so pediatrics is done. The next free ID is `b-peds-0198`. See `verify/peds-r1` through `peds-r3` for the checks.
 - Recheck all 92 records with `node tools/boards/check-quotes.mjs` on a network that reaches the 45 sources.
   All 347 citations were still unread in Part B. Review the AAPD mepivacaine table (LA-5, 0155–0157),
   the 2018 ADA arrest priorities and AAPD guidance. Read full EN-84 and LA-75 passages before using their exceptions.
@@ -211,7 +211,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-p
   2 mm only as the traditional standard, and the fact gaps in the blueprint's plan notes. Sources a cloud session couldn't
   read: Felton 2011 (ACP denture care), McGill 2002, Albrektsson 1986, Tarnow 1992 (cited through later papers).
 
-**Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. Second questions drafted (2026-12-26): 30 new standalones (`b-ortho-0150` to `b-ortho-0179`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/ortho-second-r1/`). The next free ID is `b-ortho-0180`.
+**Ortho is complete at 48** (2026-12-15). The first case uses 0149 in place of retired 0102. Second questions drafted (2026-12-26): 30 new standalones (`b-ortho-0150` to `b-ortho-0179`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/ortho-second-r1/`). Those are published, and so are [three more](bank/reports/QB-18.md#qb-18-02): 61 standalones of 60, so ortho is done. The next free ID is `b-ortho-0183`.
 For the yearly source review, check the adult DC/TMD criteria (2014) and NHS trigeminal neuralgia page (reviewed 2023).
 
 **Endodontics Part B complete** (2026-12-22). All 72 checked, 36 across eight cases.
@@ -229,8 +229,8 @@ Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within the
 records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
 the AAPD tables. Do not rank levonordefrin or key the 0.05 mg proposal in VC-5.
 
-**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Second questions drafted (2026-12-26): 13 new standalones (`b-perio-0187` to `b-perio-0199`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/perio-second-r1/`). Next ID is
-`b-perio-0200`. Keep case 0010 in perio. For single-file checks use
+**Perio Part B complete** (2026-12-21). All 84 checked, 42 in 12 cases. Second questions drafted (2026-12-26): 13 new standalones (`b-perio-0187` to `b-perio-0199`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/perio-second-r1/`). Those are published, and so are the four of `c-perio-0013` and
+[four more](bank/reports/QB-18.md#qb-18-02): 59 standalones of 58, so perio is done. Next ID is `b-perio-0208`. Keep case 0010 in perio. For single-file checks use
 `--items docs/boards/verify/perio-growth.cjs` to include its two medcx questions.
 For Sam’s spot check, review 0102 on grade modifiers, 0167 on the EFP surgical endpoint
 and 0168 on estimated attachment loss. Keep MG-3 and MG-4 out of answer keys.
