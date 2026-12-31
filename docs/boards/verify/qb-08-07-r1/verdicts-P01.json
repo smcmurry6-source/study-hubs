@@ -1,0 +1,152 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The time frame undercuts option D. The patient asks what to take 'when the numbness wears off' and the stem asks about 'tonight', but the time of surgery isn't given. A bupivacaine block lasts roughly 5 to 9 hours, so after a morning surgery it could be gone by night, and by the chief complaint's own framing D isn't working any more. A student can argue D relieves tonight's pain as little as C.",
+    "suggestion": "Take the clock out: 'Which would do the LEAST for his pain after surgery?' and change the chief complaint to 'What can I take for the pain afterward?'. Or state that surgery is late this afternoon."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why A ('It works in his case, and more so when taken with ibuprofen') never says why naltrexone doesn't matter.",
+    "suggestion": "'It doesn't use opioid receptors, so naltrexone doesn't block it. It works better with ibuprofen.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "At 10 weeks, D has a defense the item doesn't answer: metronidazole labels have carried a first-trimester contraindication when it is used for trichomoniasis. ADA and CDC accept the drug in pregnancy, so A is still the best answer, but 'It worries many people' doesn't tell the student why the worry is set aside.",
+    "suggestion": "In why D: 'Older cautions about the first trimester worry many people, but later studies haven't shown harm and the ADA lists it as safe in pregnancy.' Add a fact record if this is used."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation rests on a single 150 mg dose, but thrush needs about 2 weeks of daily fluconazole, a larger exposure. The student isn't told that this makes the case stronger.",
+    "suggestion": "Add: 'Thrush takes about two weeks of daily doses, so her exposure would be larger.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "Why C says local anesthetic can be used 'at any stage of pregnancy'. The printed PG-4 quote supports safety with or without epinephrine but says nothing about stage.",
+    "suggestion": "Say 'The ADA lists local anesthetic, with or without epinephrine, as safe in pregnancy', or cite a record that covers every trimester."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "D is ruled out only because kidney function was 'unchanged for a year', but no value from today is given, and high-dose valacyclovir can itself injure the kidneys. C still fits best because of the dose and the timing.",
+    "suggestion": "In why D add the timing: 'Waste builds up slowly, and her kidney function had been steady for a year. The new thing is yesterday's drug.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation and why C say hydroxychloroquine doesn't carry the infection warning, and why A clears omeprazole, but no printed fact covers either drug. Both statements are correct.",
+    "suggestion": "Add a short record on the hydroxychloroquine label, the most tempting distractor."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem says the drug 'has itself been shown to cause jaw necrosis' and why C says such drugs do it 'on their own'. The printed label quote says only that ONJ 'occurred in patients treated with SUTENT', and the explanation itself says 'has been reported'. The AAOMS 2022 case definition of MRONJ also requires antiresorptive therapy, alone or with an antiangiogenic drug, so proven causation by sunitinib alone is overstated. The key is still the only fit.",
+    "suggestion": "Stem: 'Whose cancer drug carries a label warning about jaw necrosis?' Why C: 'Correct. Jaw necrosis has been reported with drugs that block blood vessel growth, even without a bone drug.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines on trastuzumab, leuprolide and anastrozole (heart harm, bone thinning, not linked to jaw necrosis) have no printed fact behind them. They are correct.",
+    "suggestion": "Add a brief supporting record or accept as background knowledge."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Right after teaching the recall classes, the explanation says 'Medical devices are numbered the other way: there, Class III is the highest risk.' That is true of device risk classification, not of device recalls: FDA device recalls use the same order as drugs, with Class I the most serious. In an answer about recalls, a student will read this as 'device recalls are reversed', which is wrong and could make them underrate a Class I device recall.",
+    "suggestion": "'Don't mix this up with the risk classes FDA gives medical devices, where Class III is the highest risk. A recall of a device is still ranked like a drug recall, with Class I the worst.' If space is short, delete the sentence."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The stem asks two things at once ('What does Class III mean, and what should the office do?').",
+    "suggestion": "'What should the office do with the cartridges, and why?' or ask only for the action. Optional."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option 'given out by a treatment program'; the other three are all 'prescribed by' someone. The odd wording points to the key, though the difference is also the content being tested.",
+    "suggestion": "Vary the sources of the distractors, for example 'Buprenorphine, filled at a pharmacy' and 'Alprazolam, mailed by an in-state pharmacy'."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'Pharmacies send the controlled drugs they dispense to the state's report' reads as if the drugs are sent.",
+    "suggestion": "'Pharmacies report the controlled drugs they dispense to the state.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C. glabrata, the other species well known for reduced fluconazole susceptibility, isn't mentioned, so the cue 'think of Candida krusei' reads as the only answer. Leaving it out of the options is right.",
+    "suggestion": "Add to the explanation: 'C. glabrata is another species that often resists it.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Alcohol-free is what makes this rinse suitable, and the explanation warns against alcohol, but option D says only 'Dexamethasone rinse'. Some dexamethasone elixirs contain alcohol.",
+    "suggestion": "Keep the option short to avoid a length cue, and put 'alcohol-free' in why D: 'Correct. An alcohol-free steroid rinse from the first day...'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'warn her off mouthwashes' is an idiom that some readers will stumble on.",
+    "suggestion": "'tell her to avoid mouthwashes with alcohol or peroxide.'"
+   }
+  ]
+ }
+]
