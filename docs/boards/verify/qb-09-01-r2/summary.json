@@ -1,0 +1,169 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "anes",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-anes-0176",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option in which trained staff watch the boy; B, C and D each leave a parent or other adult in charge. A test-wise student can pick the safest-sounding option without knowing the rule, so the item plays easier than difficulty 2.",
+          "suggestion": "Lower the difficulty to 1, or let one distractor use staff in a flawed way, e.g. 'At the office, and staff check on him in the waiting room every 15 minutes'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0183",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says behavioral methods 'haven't been tried yet', but option A says only that it is her or his first visit to this office. Methods may have been tried and failed elsewhere. C is still the strongest documented reason.",
+          "suggestion": "Put the fact in the option ('Scores high on a fear questionnaire, and hasn't tried any coping method yet'), or change the why line to 'nothing here shows that behavioral methods were tried'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "LA-85 lists dental phobia and unwillingness to try behavioral methods as reasons for sedation in their own right. A very high score can suggest phobia (A), and 'would rather take a pill' leans toward unwillingness (B). 'Strongest reason' and B's past success keep C best, but why A doesn't say that a score alone doesn't diagnose phobia.",
+          "suggestion": "Add to why A: 'A high score alone doesn't diagnose a dental phobia.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0171",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why line C says an oral appliance treats sleep apnea that a physician has diagnosed. LA-86 supports only that a physician or sleep specialist makes the diagnosis; none of the printed quotes covers appliance therapy. The statement is clinically correct.",
+          "suggestion": "Cite a fact record on oral appliance therapy after a physician's diagnosis, or limit the why line to the missing diagnosis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0179",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The key, option B, says 'a hood that seals around his nose', but the stem never gives the 8-year-old's sex, and the person described next, and named in the question, is the assistant. 'His' has no clear antecedent and can be read as the assistant's nose, next to option C, which does put a device on the assistant.",
+          "suggestion": "Change B to 'Use a hood that seals around the child's nose', or write 'an 8-year-old boy' in the stem and 'the boy's nose' in B."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'The office buys one standard nasal hood for all its patients' can be read as a single hood shared by everyone. The point needed is that only one size is stocked.",
+          "suggestion": "Write 'the office stocks nasal hoods in one standard size'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue says 'with good hoses and vacuum', but the stem says nothing about the hoses or connections, which are another common source of leaks.",
+          "suggestion": "Add that the hoses and connections passed a leak check to the stem, or change the cue to 'with a good vacuum and room air'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0177",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0180",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why line C says that by 75 minutes to 2 hours 'the first dose has peaked', and the explanation says no one can judge the first tablet until the peak, which 'can take up to 2 hours'. At the early end of the keyed range that isn't assured: 75 minutes is an approximate typical peak and the label says only within 2 hours. The key therefore allows a second dose before the first has peaked in some patients, the stacking the item warns against.",
+          "suggestion": "Key 'Decide about more at about 2 hours after the first dose' and explain that the peak usually comes at about 75 minutes but can take up to 2 hours. If the range stays, why C should say 'has usually peaked' and tell the dentist to allow up to 2 hours."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the longest option and the only one that gives a range; B and D each give one time. It stands out as the carefully worded answer and sits in the middle of the times.",
+          "suggestion": "Use a single time in C ('about 2 hours'), which also fixes the issue above."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem asks what to do 'now', but B, C and D say only when to decide later.",
+          "suggestion": "Ask 'When should the dentist decide whether to give more?' and make A 'Now, ...', or start B to D with 'Wait, and decide ...'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0173",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The findings say she is 'relaxed while sitting up' and pushes the mask away, and D repeats both ('sitting up with no mask'), so it can be matched to the box. D is also the longest option and the only one that offers her a choice.",
+          "suggestion": "Change the finding to 'Relaxed until the chair moves', or shorten D to 'Ask if she'd like to stay upright without the mask, and agree on a stop signal'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

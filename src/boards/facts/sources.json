@@ -14662,5 +14662,83 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6323042",
     "kind": "xml",
     "date": "2018-12"
+  },
+  "ada-sleep-apnea": {
+    "title": "Sleep Apnea (Obstructive) (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/sleep-apnea-obstructive",
+    "kind": "html",
+    "date": "2023-01-09"
+  },
+  "anesthprog-oral-sedation-2007": {
+    "title": "Oral Sedation: A Primer on Anxiolysis for the Adult Patient",
+    "org": "Anesthesia Progress (peer-reviewed CE review)",
+    "citation": "Donaldson M, Gizzarelli G, Chanpong B. Anesth Prog 2007;54(3):118-129",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1993866/",
+    "kind": "html",
+    "date": "2007"
+  },
+  "sasm-osa-screening-2016": {
+    "title": "Society of Anesthesia and Sleep Medicine Guidelines on Preoperative Screening and Assessment of Adult Patients With Obstructive Sleep Apnea",
+    "org": "Anesth Analg",
+    "citation": "Chung F, et al. Anesth Analg 2016;123(2):452-473",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4956681/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4956681&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "cfr-42-416-52": {
+    "title": "42 CFR 416.52, Conditions for coverage: Patient admission, assessment and discharge (ambulatory surgical centers)",
+    "org": "CMS (Code of Federal Regulations)",
+    "url": "https://www.ecfr.gov/current/title-42/section-416.52",
+    "fetch": "https://www.ecfr.gov/api/renderer/v1/content/enhanced/2026-11-01/title-42?part=416&section=416.52",
+    "kind": "html",
+    "date": "2019-09-30"
+  },
+  "aapd-aap-sedation-2019": {
+    "title": "Guidelines for Monitoring and Management of Pediatric Patients Before, During, and After Sedation for Diagnostic and Therapeutic Procedures",
+    "org": "AAPD and American Academy of Pediatrics",
+    "citation": "Coté CJ, Wilson S, AAPD, AAP. Pediatr Dent 2019;41(4):E26-E52",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/bp_monitoringsedation.pdf",
+    "kind": "pdf",
+    "date": "2019"
+  },
+  "dm-flumazenil": {
+    "title": "Flumazenil injection, Fresenius Kabi",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a72d9fc1-121c-455d-93a9-002378c9968f",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/a72d9fc1-121c-455d-93a9-002378c9968f.xml",
+    "kind": "spl",
+    "date": "2025-03-27"
+  },
+  "ada-nitrous-oxide": {
+    "title": "Nitrous Oxide (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/nitrous-oxide",
+    "kind": "html",
+    "date": "2026-12-31"
+  },
+  "osha-waste-anesthetic-gases": {
+    "title": "Anesthetic Gases: Guidelines for Workplace Exposures",
+    "org": "OSHA",
+    "url": "https://www.osha.gov/waste-anesthetic-gases/workplace-exposures-guidelines",
+    "kind": "html",
+    "date": "2000-05-18"
+  },
+  "bdj-trauma-informed-2025": {
+    "title": "Safe haven: a trauma-informed care model for oral health practitioners (commentary)",
+    "org": "Br Dent J",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12662799/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12662799&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "bdj-trauma-phrases-2026": {
+    "title": "Communication phrases to support trauma-informed care in oral health: a concise review",
+    "org": "Br Dent J",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13694214/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13694214&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
   }
 }
