@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Research (QB-22)
+
+Nine new research questions, 2,286 in all: AND and OR in a search, a disease that changed its name in 2014, a blank smoking box, a bar chart that starts at 29, a running total that always climbs, four trials that disagree, trials that were never reported, the worst scorers who improve anyway, and the fee at a community health center.
+No key was wrong and none was dropped. The check passed all nine, and the audit found four to fix, three of them because the wording gave the answer away or two choices overlapped. 3 helpers. Next in this chain is QB-23, case D. [Report](bank/reports/QB-22.md).
+
 ### 2026-12-31 · Prosthodontics, third batch (QB-16-03)
 
 Thirteen new prosthodontics questions, 2,277 in all: crown lengthening that would open a molar's roots, the jaw position to record with no teeth, dentures that are too tall, short molar walls, an upper denture that drops and gags, a denture lost in a nursing home, new dentures with dementia, two missing front teeth and room for one implant, a plate placed during jaw surgery, an implant card, sertraline and implants, a low tuberosity, and a crown under a new partial denture.
