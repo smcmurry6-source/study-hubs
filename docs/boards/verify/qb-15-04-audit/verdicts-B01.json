@@ -1,0 +1,41 @@
+[
+{"id":"R01","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"The stem says it is looking for a reason for 'allergy testing', and only D describes a picture everyone knows as an allergy (itchy welts away from the contact site). A is chapped hands, B is a dislike of the smell and C calls itself a burn. A person with no dental training would pick D, so nothing about irrigants or hypochlorite is tested.","suggestion":"Take the word allergy out of the stem and make the student act on the story. For example, give the welts history in the stem and ask what to do about the canal irrigant: use dilute hypochlorite with a dental dam; use hypochlorite after an antihistamine; use an irrigant without hypochlorite until she is tested; use hypochlorite as planned because household bleach only irritates."},
+{"check":"distractor","severity":"low","detail":"B is not a skin or body reaction at all, so it is ruled out at a glance.","suggestion":"If the four-story format stays, replace B with a more believable irritant story, such as coughing and watery eyes while cleaning a small closed bathroom with bleach."}
+]},
+{"id":"R02","verdict":"pass","issues":[]},
+{"id":"R03","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation deals with the 98% as if it were a real finding. EN-164's conditions say the figure has no study behind it, and students answering a real patient should know that.","suggestion":"Add: 'No study backs the 98% figure either.'"}
+]},
+{"id":"R04","verdict":"pass","issues":[
+{"check":"distractor","severity":"low","detail":"The stem itself rules out two choices: 'the exposed dentin is hard' removes A (hardens the dentin), and 'nothing else does' removes C (cushions the pulp during chewing). Only B and D are really in play.","suggestion":"Make A and C believable ways to stop cold pain, such as 'A slow release of fluoride that calms the nerve' and 'A material that expands and shrinks with cold at the same rate as the tooth'."}
+]},
+{"id":"R05","verdict":"pass","issues":[]},
+{"id":"R06","verdict":"pass","issues":[
+{"check":"giveaway","severity":"low","detail":"'So that it can act before more teeth are lost' rules out D, the main trap, for a student who doesn't know what a process measure is. 'The bone around their roots has healed' does the same for B.","suggestion":"End the stem at 'It wants a process measure to check every quarter. Which one fits best?'"},
+{"check":"rationale","severity":"low","detail":"The measure and the cue read as if every root-filled molar needs its cusps covered. EN-115 says the decision is made case by case, with no absolute rule. The four-month figure also comes from one retrospective study, which shows a link and not a cause.","suggestion":"Add: 'Not every root-filled molar needs a crown, so count the ones planned for cuspal coverage.' Say 'In one study that looked back at records'."}
+]},
+{"id":"R07","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says 'a few of these pulps do die later', but EN-160 gives 8.5% in one study and 7% to 27% in a review. 'A few' undersells the upper end.","suggestion":"Say 'some of these pulps do die later'."},
+{"check":"rationale","severity":"low","detail":"D's why line says the canal of a dead pulp 'would stay open'. A pulp can narrow the canal first and die afterward, as the explanation itself says.","suggestion":"Say 'A dead pulp makes no new dentin, so it can't have closed this canal, and the bone shows no sign of infection.'"}
+]},
+{"id":"R08","verdict":"pass","issues":[
+{"check":"citation","severity":"low","detail":"'Blocking the pump killed most of it' goes further than the record. The quote says only that a working proton pump is 'critical for survival' at high pH.","suggestion":"Say 'and it needed a working pump to survive', or add the abstract's sentence about the pump inhibitor to EN-146."}
+]},
+{"id":"R09","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"A is the only cautious choice: stop and take radiographs. C and D keep cutting blind after 15 minutes in solid dentin, and B gives up for an absurd reason (a narrow canal 'can't hold bacteria'). A student who knows none of the distances picks A on prudence alone. A also prints the key number ('the furcation may be 1 mm away'), so the anatomy the question is meant to test is never needed.","suggestion":"Test the anatomy directly. Keep the stem and ask 'Where is the tip of the bur most likely to be?' with: still in the chamber roof; about at the chamber floor; past the floor level and about 1 mm from the furcation; already about 2 mm past the furcation. Move 'stop and take angled radiographs, or refer' to the explanation."},
+{"check":"copy","severity":"low","detail":"The cue gives the 2 mm and 5 mm as fixed distances. They are averages from extracted teeth (the roof-to-furcation distance varied by about 1 mm either way), and EN-163 says to treat the 5 mm as an estimate.","suggestion":"Say 'on average, floor about 2 mm below and furcation about 5 mm below'."}
+]},
+{"id":"R10","verdict":"pass","issues":[
+{"check":"ambiguity","severity":"low","detail":"The stem says the filling sits 'to one side' without saying which. With the beam from the mesial, that side tells the student whether the filled canal is toward the lip or the tongue, so leaving it out hides a real clue and makes the item rest on 'usually'.","suggestion":"Say the filling sits distal to the root's center, and add to the explanation that with a beam from the mesial, the lip-side canal shifts distally, so the missed one is on the tongue side."},
+{"check":"citation","severity":"low","detail":"No cited record supports the root's shape (narrow from side to side, deep from lip to tongue), which the explanation and the why lines for A and C depend on.","suggestion":"Add a record for the cross-section of lower incisor roots."}
+]},
+{"id":"R11","verdict":"fix","issues":[
+{"check":"giveaway","severity":"medium","detail":"The stem already supplies the dental part (an old filling with a gap at its edge), so all that is left is whether air expands or is squeezed as a plane climbs. That is everyday knowledge. B and C don't use the gap and are easy to drop, and A and D are exact opposites, which shows where the answer is. No dental knowledge is needed.","suggestion":"Ask for a transfer instead. Keep the stem and ask which other event should set off the same pain: a scuba diver swimming down; a scuba diver coming back up; breathing cold air on a ski run; an airliner coming in to land. The key is the diver coming up, because the pressure falls then too."},
+{"check":"rationale","severity":"low","detail":"'Leaking fillings and decay were the most common causes' leaves out how close second place was: 29.2% against 27.8% for a dead pulp or disease at the root tip (EN-165). Students could stop looking at the filling.","suggestion":"Add: 'A dead pulp or disease at the root tip was nearly as common, so test the pulp too.'"},
+{"check":"rationale","severity":"low","detail":"C's why line, 'Healthy pulps fly without pain', doesn't answer the choice, because nobody says this pulp is healthy.","suggestion":"Say 'A slight drop in oxygen would affect every tooth, not just the one with the leaking filling.'"}
+]},
+{"id":"R12","verdict":"pass","issues":[
+{"check":"rationale","severity":"low","detail":"The explanation says 'a neutrophil count this low' and the cue says 'very low', but neither gives the cutoffs a student needs for the next patient.","suggestion":"Add: 'Severe means under 500/µL, and fever means about 38 °C (100.5 °F) or higher.'"}
+]}
+]

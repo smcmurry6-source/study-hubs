@@ -1,0 +1,8 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Option B says 'within 4 months' without saying of what. Because the stem checks the measure every 4 months and option A says 'in the past 4 months', a reader could take B as the reporting window instead of the time since the root canal. The key does not change, since B is still the only process measure.", "suggestion": "Reword B: 'Share of root-filled molars whose cusps were covered within 4 months of the root canal'. If length becomes a cue, change the stem's checking interval to 'every quarter' or shorten B elsewhere."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "giveaway", "severity": "low", "detail": "Options A and D are mirror images (air squeezed as pressure rises / air expands as pressure falls), which hints that the key is one of the two. It still tests the point being taught, the direction of the pressure change, so knowledge is needed to choose between them.", "suggestion": "Acceptable as is. To soften the cue, make B or C a pressure-based explanation too, e.g. 'Fluid in the dentin is pushed toward the pulp as the cabin pressure rises'."}
+  ]}
+]
