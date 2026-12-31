@@ -3,6 +3,10 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Professionalism, fifth batch (QB-13-05)
+
+Ten new Practice and Profession questions bring the bank to 2,429. They cover disaster recovery, arm position, clinician reactions, error disclosure, transfer help, informed refusal, causation, teledentistry, identification of a decedent and reporting controlled substance theft. [Review and handoff](bank/reports/QB-13.md). Six standalones remain for QB-13-06.
+
 ### 2026-12-31 · Operative and prevention, first batch (QB-17-01)
 
 Twelve new operative questions, 2,419 in all: a scratched neighbor tooth, where to look while curing, amalgam or composite, all-day mints with a dry mouth, morning sickness and brushing, a cracked cusp without a full crown, charcoal toothpaste, silent reflux, added sugar on a label, who can't use a milk-protein paste, a filling for a HEMA allergy, and a weaker or stronger whitening gel.
