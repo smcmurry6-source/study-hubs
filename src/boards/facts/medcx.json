@@ -1251,21 +1251,38 @@
   },
   {
    "id": "PG-2",
-   "status": "unverified",
+   "status": "verified",
    "risk": "high",
-   "claim": "Late in pregnancy, position the patient to avoid supine hypotension (aortocaval compression), e.g., tilted toward the left side.",
-   "conditions": "Supine hypotension positioning is standard teaching but no opened source confirms it yet. Don't key an item on it.",
-   "cites": [],
+   "claim": "Late in pregnancy, lying back can let the uterus press on the inferior vena cava. Less blood returns to the heart, and the patient turns pale and dizzy with a falling blood pressure. Turning to the left, with the right hip raised on a pillow or wedge, relieves it quickly.",
+   "conditions": "A small tilt may not be enough; turn fully onto the left side if it is not. The pulse can be fast or slow. Do not key a tilt angle: sources differ. Do not offer a turn to the right as a wrong choice: a full turn to either side takes some weight off.",
+   "cites": [
+    {
+     "src": "pregnancy-oral-surgery-2023",
+     "loc": "Discussion",
+     "quote": "To prevent pressure from an enlarged uterus on the inferior vena cava, it is advisable to assume a left lateral posture with the right hip elevated"
+    },
+    {
+     "src": "pregnancy-oral-surgery-2023",
+     "loc": "Methods",
+     "quote": "the patient is rolled to the left side with the right hip elevated by a pillow or wedge"
+    },
+    {
+     "src": "supine-hypotension-2026",
+     "loc": "Introduction",
+     "quote": "experience decreased cardiac output and venous return due to compression of the inferior vena cava (IVC) by the enlarged uterus, resulting in clinical manifestations such as dizziness"
+    },
+    {
+     "src": "supine-hypotension-2026",
+     "loc": "Discussion",
+     "quote": "After changing to a lateral position, symptoms can be rapidly relieved"
+    }
+   ],
    "units": [
     "medcx",
     "pharm"
    ],
    "topic": "pregnancy",
-   "exam": [
-    "inbde",
-    "adex"
-   ],
-   "recorded": "2026-10-04"
+   "recorded": "2026-12-31"
   },
   {
    "id": "PG-3",
@@ -7765,6 +7782,346 @@
     "medcx"
    ],
    "topic": "referred-pain",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ACE-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Swelling from an ACE inhibitor is driven by bradykinin, not histamine, so there are no hives, and antihistamines, corticosteroids and epinephrine do little. It can start from a day to years after the first dose. It is a class effect: the drug is stopped, and no ACE inhibitor (names ending in -pril) is given again.",
+   "conditions": "If anaphylaxis cannot be ruled out, epinephrine is still given and 911 called. The airway is the danger. Whether an angiotensin receptor blocker is safe afterward is debated, so do not key one as safe or unsafe.",
+   "cites": [
+    {
+     "src": "acei-angioedema-2016",
+     "loc": "Introduction",
+     "quote": "the bradykinin mediated forms of angioedema, such as AAE and hereditary angioedema, are not associated with histamine release and urticaria"
+    },
+    {
+     "src": "acei-angioedema-2016",
+     "loc": "Treatment",
+     "quote": "interventions such as antihistamines, corticosteroids and epinephrine offer limited therapeutic value"
+    },
+    {
+     "src": "acei-angioedema-2016",
+     "loc": "ACE inhibitor angioedema",
+     "quote": "from one day, up to eight years of therapy"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "5 Warnings and Precautions, Angioedema",
+     "quote": "Patients with involvement of the tongue, glottis or larynx are likely to experience airway obstruction"
+    },
+    {
+     "src": "dm-lisinopril",
+     "loc": "4 Contraindications",
+     "quote": "a history of angioedema or hypersensitivity related to previous treatment with an angiotensin converting enzyme inhibitor"
+    },
+    {
+     "src": "dm-benazepril",
+     "loc": "4 Contraindications",
+     "quote": "with a history of angioedema with or without previous ACE inhibitor treatment"
+    }
+   ],
+   "see": [
+    "ACE-1",
+    "GGD-12",
+    "HAE-1"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "ace-inhibitor-angioedema",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "HAE-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Hereditary angioedema from low C1 inhibitor: dental work can set off airway swelling, so short-term prevention is made available for any dental procedure. C1 inhibitor concentrate is given into a vein as close as possible to the start of the procedure. Antihistamines, corticosteroids and epinephrine treat mast-cell swelling, not this.",
+   "conditions": "The allergist or hematologist arranges it. An attack is still possible after prevention, so treatment for one should be on hand. Attenuated androgens and tranexamic acid are older alternatives; do not key against them.",
+   "cites": [
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Short-term prophylaxis",
+     "quote": "made available for any medical, surgical, or dental procedures in patients with HAE due to C1INH deficiency"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Short-term prophylaxis",
+     "quote": "Intravenous pdC1INH or rhC1INH should be used for short-term prophylaxis in patients with HAE due to C1INH deficiency"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Short-term prophylaxis",
+     "quote": "as close as possible to the start of high-risk procedures"
+    },
+    {
+     "src": "hae-guideline-2026",
+     "loc": "Treatment of attacks",
+     "quote": "antihistamines, corticosteroids, or epinephrine, which treat mast cell–mediated but not bradykinin-mediated angioedema"
+    }
+   ],
+   "see": [
+    "GGD-12",
+    "ACE-2"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "angioedema",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TB-2",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Latent tuberculosis (a positive test, no symptoms, a normal chest radiograph) is not infectious. The patient is treated in the dental office with standard precautions: no respirator, isolation or delay.",
+   "conditions": "A new cough, weight loss or night sweats changes this (TB-3).",
+   "cites": [
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "A person with latent tuberculosis is not infectious; he or she can be treated in the dental office under standard infection control precautions"
+    }
+   ],
+   "see": [
+    "TB-1",
+    "TB-3"
+   ],
+   "units": [
+    "medcx",
+    "infect"
+   ],
+   "topic": "infectious-disease",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TB-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Suspected active tuberculosis (cough for more than 3 weeks, unexplained weight loss, night sweats): move the patient away from others, have the patient wear a surgical or procedure mask, judge how urgent the dental problem is, and refer promptly for medical care. Elective care waits until a physician says the patient is not infectious.",
+   "conditions": "Urgent dental care goes to a place with an airborne isolation room and a respiratory protection program. An N95 on the dentist does not make an ordinary operatory suitable.",
+   "cites": [
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "symptoms including coughing for more than three weeks, loss of appetite, unexplained weight loss, night sweats"
+    },
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "instructed to wear a surgical or procedure mask, assessed for the urgency of their dental care and promptly referred for medical care"
+    },
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "Elective dental treatment should be deferred until the patient has been declared noninfectious by a physician"
+    },
+    {
+     "src": "ada-tb",
+     "loc": "Dental considerations",
+     "quote": "should be provided in a facility that has the capacity for airborne infection isolation and has a respiratory protection program in place"
+    }
+   ],
+   "see": [
+    "TB-1",
+    "TB-2"
+   ],
+   "units": [
+    "medcx",
+    "infect"
+   ],
+   "topic": "infectious-disease",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "END-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Methimazole, for an overactive thyroid, can nearly wipe out the neutrophils (agranulocytosis), which can be fatal. A fever or sore throat in someone taking it calls for a white blood cell count with a differential right away.",
+   "conditions": "The source gives no timing, so do not key one. Replacement thyroid hormone does not carry this warning.",
+   "cites": [
+    {
+     "src": "dm-methimazole",
+     "loc": "Warnings, Agranulocytosis",
+     "quote": "Agranulocytosis is potentially a life-threatening adverse reaction of methimazole therapy"
+    },
+    {
+     "src": "dm-methimazole",
+     "loc": "Warnings, Agranulocytosis",
+     "quote": "immediately report to their physicians any symptoms suggestive of agranulocytosis, such as fever or sore throat"
+    },
+    {
+     "src": "dm-methimazole",
+     "loc": "Precautions",
+     "quote": "white-blood-cell and differential counts should be obtained to determine whether agranulocytosis has developed"
+    }
+   ],
+   "see": [
+    "END-6"
+   ],
+   "units": [
+    "medcx",
+    "pharm"
+   ],
+   "topic": "thyroid",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SCI-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Autonomic dysreflexia: a spinal cord injury at T6 or above, plus something irritating below the injury (most often an overfull bladder or bowel), drives the blood pressure dangerously high. A pounding headache with sweating above the injury is typical. Sit the patient up, loosen tight clothing, call for help, and look for the trigger, such as a kinked or blocked urinary catheter.",
+   "conditions": "The pulse may be slow or fast. The resting blood pressure is often low, so a \"normal\" reading can be high for that person. It can cause a stroke.",
+   "cites": [
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Abstract",
+     "quote": "often results in the development of a potentially life-threatening syndrome called autonomic dysreflexia"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Symptoms",
+     "quote": "headache and sweating above the lesion"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Triggers",
+     "quote": "the most common triggers are over-distension of the bowel or bladder"
+    },
+    {
+     "src": "autonomic-dysreflexia-2018",
+     "loc": "Management",
+     "quote": "it is advised to move patients into an upright position"
+    },
+    {
+     "src": "medlineplus-autonomic-dysreflexia",
+     "loc": "Treatment",
+     "quote": "your provider will check for a blocked urinary catheter"
+    },
+    {
+     "src": "medlineplus-autonomic-dysreflexia",
+     "loc": "Possible Complications",
+     "quote": "A sudden severe increase in blood pressure can cause a stroke or bleeding into the brain"
+    }
+   ],
+   "see": [],
+   "units": [
+    "medcx",
+    "physio"
+   ],
+   "topic": "medical-emergencies",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "SCD-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Acute chest syndrome in sickle cell disease: chest pain, fever, cough, short breath and low oxygen, often within days of a pain crisis. Sickled cells, infection or fat block the small vessels of the lung. It can look like asthma, can worsen fast, and needs a hospital.",
+   "conditions": "Adult and child courses differ: in adults most cases follow a pain crisis. A chest radiograph confirms it.",
+   "cites": [
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Clinical presentation",
+     "quote": "The clinical presentation includes fever, chest pain, dyspnoea, cough, wheeze and hypoxia"
+    },
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Clinical presentation",
+     "quote": "In adults, most cases occur following a vaso-occlusive crisis"
+    },
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Management",
+     "quote": "Patients with ACS may deteriorate rapidly"
+    },
+    {
+     "src": "acs-children-err-2024",
+     "loc": "Diagnosis",
+     "quote": "Respiratory symptoms may overlap with those of acute asthma"
+    }
+   ],
+   "see": [
+    "SCD-8"
+   ],
+   "units": [
+    "medcx",
+    "physio"
+   ],
+   "topic": "sickle-cell",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EM-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Unstable angina is angina that has changed: it comes with less effort or at rest, or is stronger, longer or more frequent. It warns of a heart attack and needs care right away, so elective dental treatment stops. Stable angina comes with a set amount of effort and does not get worse over time.",
+   "conditions": "The change matters more than how often the pain comes. Relief with one tablet does not make it stable.",
+   "cites": [
+    {
+     "src": "medlineplus-unstable-angina",
+     "loc": "Overview",
+     "quote": "Starts to feel different, is more severe, comes more often, or occurs with less activity or while you are at rest"
+    },
+    {
+     "src": "medlineplus-unstable-angina",
+     "loc": "Overview",
+     "quote": "The pain does not occur more often or get worse over time"
+    },
+    {
+     "src": "medlineplus-unstable-angina",
+     "loc": "Overview",
+     "quote": "a warning sign that a heart attack may happen soon and needs to be treated right away"
+    }
+   ],
+   "see": [
+    "EM-12"
+   ],
+   "units": [
+    "medcx",
+    "physio"
+   ],
+   "topic": "cardiovascular",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "AAI-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "About 10% to 20% of people with Down syndrome have looseness between the first two neck bones. A few develop pressure on the spinal cord: neck pain, a tilted head, a change in walking, weakness or clumsiness. New signs like these need medical evaluation before dental care. In the chair, keep the head and neck in a neutral, supported position.",
+   "conditions": "Routine neck radiographs in children without symptoms are not supported.",
+   "cites": [
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "in approximately 10-20% of affected individuals"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "symptomatic cervical spinal cord compression, which can result in neck pain, torticollis, gait disturbance, weakness"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "maintenance of a neutral, well-supported head and cervical spine position"
+    },
+    {
+     "src": "down-syndrome-dental-2026",
+     "loc": "Atlantoaxial instability",
+     "quote": "should be referred for medical evaluation"
+    }
+   ],
+   "see": [
+    "GGD-19"
+   ],
+   "units": [
+    "medcx",
+    "peds"
+   ],
+   "topic": "down-syndrome",
    "recorded": "2026-12-31"
   }
  ]

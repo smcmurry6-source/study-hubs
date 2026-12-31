@@ -1566,8 +1566,7 @@
     "org": "Open-access review (Europe PMC)",
     "citation": "Reed KL, Malamed SF, Fonner AM. Anesth Prog. 2012;59(3):127-137.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3468291/",
-    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC3468291/fullTextXML",
-    "kind": "xml",
+    "kind": "html",
     "date": "2012"
   },
   "regional-anesthesia-review": {
@@ -15935,5 +15934,89 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10468077&retmode=xml",
     "kind": "xml",
     "date": "1999-08"
+  },
+  "dm-benazepril": {
+    "title": "Benazepril hydrochloride tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4d5a8b50-dd2f-4329-9e28-93608e8fe8da",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4d5a8b50-dd2f-4329-9e28-93608e8fe8da.xml",
+    "kind": "spl",
+    "date": "2026-12-18"
+  },
+  "dm-methimazole": {
+    "title": "Methimazole tablets",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b53f84ac-4263-478c-883d-aca7ab44fef5",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b53f84ac-4263-478c-883d-aca7ab44fef5.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "acei-angioedema-2016": {
+    "title": "ACE-I Angioedema: Accurate Clinical Diagnosis May Prevent Epinephrine-Induced Harm",
+    "org": "Western Journal of Emergency Medicine",
+    "citation": "Curtis RM, et al. West J Emerg Med 2016;17(3):283-289",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4899059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4899059&rettype=xml",
+    "kind": "xml",
+    "date": "2016-05"
+  },
+  "pregnancy-oral-surgery-2023": {
+    "title": "Protocol for management of pregnant patients requiring emergency minor oral surgical procedures: a prospective study in 52 patients",
+    "org": "Journal of the Korean Association of Oral and Maxillofacial Surgeons",
+    "citation": "Jadhav AN, et al. J Korean Assoc Oral Maxillofac Surg 2023;49(1):21-29",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9985993/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9985993&rettype=xml",
+    "kind": "xml",
+    "date": "2023-02"
+  },
+  "supine-hypotension-2026": {
+    "title": "Factors Associated with Supine Hypotensive Syndrome in Pregnant Women at 24, 32, and 38 Weeks of Gestation: A Retrospective Cohort Study",
+    "org": "International Journal of Women's Health",
+    "citation": "Ning J, et al. Int J Womens Health 2026;18:655615",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13795218/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13795218&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "autonomic-dysreflexia-2018": {
+    "title": "Autonomic Dysreflexia after Spinal Cord Injury: Systemic Pathophysiology and Methods of Management",
+    "org": "Autonomic Neuroscience: Basic and Clinical",
+    "citation": "Eldahan KC, Rabchevsky AG. Auton Neurosci 2018;209:59-70",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677594/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=5677594&rettype=xml",
+    "kind": "xml",
+    "date": "2018-01"
+  },
+  "medlineplus-autonomic-dysreflexia": {
+    "title": "Autonomic dysreflexia",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/article/001431.htm",
+    "kind": "html",
+    "date": "2026-05-04"
+  },
+  "acs-children-err-2024": {
+    "title": "Respiratory management of acute chest syndrome in children with sickle cell disease",
+    "org": "European Respiratory Review",
+    "citation": "Ahmed B, et al. Eur Respir Rev 2024;33(173):240005",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11409057/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11409057&rettype=xml",
+    "kind": "xml",
+    "date": "2024-07"
+  },
+  "medlineplus-unstable-angina": {
+    "title": "Unstable angina",
+    "org": "MedlinePlus (U.S. National Library of Medicine)",
+    "url": "https://medlineplus.gov/ency/article/000201.htm",
+    "kind": "html",
+    "date": "2025-01-01"
+  },
+  "down-syndrome-dental-2026": {
+    "title": "Oral Health and Dental Management of Children With Down Syndrome: A Comprehensive Review",
+    "org": "Cureus",
+    "citation": "Alshamrani AS, et al. Cureus 2026;18(8):e114489",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13472481/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13472481&rettype=xml",
+    "kind": "xml",
+    "date": "2026-08"
   }
 }
