@@ -2103,3 +2103,16 @@ b-endo-0249
 b-endo-0248
 b-endo-0250
 b-endo-0252
+b-gpath-0196
+b-gpath-0200
+b-gpath-0202
+b-gpath-0204
+b-gpath-0195
+b-gpath-0197
+b-gpath-0201
+b-gpath-0193
+b-gpath-0194
+b-gpath-0198
+b-gpath-0199
+b-gpath-0203
+b-gpath-0205
