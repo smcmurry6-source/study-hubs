@@ -149,13 +149,13 @@ jobs:
       - name: Install headless Chromium
         # The system packages come from Ubuntu's mirror. When the runner can't reach it (2026-11-11: three runs in a row
         # couldn't resolve azure.archive.ubuntu.com, and every package that failed was an optional font), install the
-        # browser alone: the runner image already has the libraries Chromium needs.
+        # browser alone: the runner image already has the libraries Chromium needs. The same after three minutes (it takes
+        # about 20 seconds): on 2026-12-31 the mirror sent 32 KB a second, and two jobs spent 12 of their 20 minutes here.
         run: |
           npm i --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium || {
-            echo "::warning::Ubuntu's package mirror was unreachable: Chromium installed without its system packages (the runner image has the ones it needs)"
-            npx playwright install chromium
-          }
+          sudo env "PATH=$PATH" timeout -k 10 180 npx playwright install-deps chromium ||
+            echo "::warning::Ubuntu's package mirror was unreachable or too slow: Chromium installed without its system packages (the runner image has the ones it needs)"
+          npx playwright install chromium
       - name: Click through the hubs this PR changes (every hub on main or when a shared file changes) and lint their question banks
         if: ${{ !startsWith(matrix.part, 'game') }}
         env:
