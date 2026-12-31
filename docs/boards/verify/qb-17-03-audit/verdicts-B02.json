@@ -1,0 +1,20 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "D can be picked with no material. It is the only open question ('What are some of the reasons...'), while A, B and C are yes/no questions ('Would', 'Can', 'Did you know'). It is also the common-sense first reply to 'we don't do fluoride', and B and C read as arguing.",
+        "suggestion": "Make all four open and polite so that the choice turns on what to ask first. For example: A 'How would you feel about a fluoride toothpaste at home?', B 'What have you heard about how safe fluoride is?' (guesses the worry), C 'What do you know about how these spots turn into cavities?', D as it is. Adjust the whys."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "NRT-21 is one expert's strategies, and that article says no tested approach exists yet. The explanation states the sequence as settled.",
+        "suggestion": "Add 'Expert advice is to...' to the first or second sentence of the explanation."
+      }
+    ]
+  }
+]

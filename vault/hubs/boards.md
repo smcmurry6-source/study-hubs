@@ -70,7 +70,7 @@ Six licensed radiographs appear in three cases and three standalones. The hub no
 See the [review](../../docs/boards/verify/rad-notes/review.md)
 and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assignments.
 
-**Crown Harbor (DP-19b, 2026-12-26).** The [reward list](../../docs/boards/game/REWARDS.md) lives in Collections.
+**Crown Harbor (DP-19b, 2026-12-26).** The [reward list](../../docs/boards/game/REWARDS.md) lives in Collections. Its 26 drawings were made again from nothing on 2026-12-31 (Sam), from the game's own pictures: `tools/figures/site/packs/crownharbor.mjs`. A shaded shape there is drawn with `FS` (the outline goes on last) and a hand with `fist()`, over what it holds.
 Only the Boards shelf gets the 15 extra trophies. At launch, wait for the site art on main before applying v112.
 The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step.
 
@@ -79,7 +79,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,445
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,456
   published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) and [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md) and [linked cases B to H](../../docs/boards/bank/reports/QB-23.md), [professionalism](../../docs/boards/bank/reports/QB-13.md), [pharmacology](../../docs/boards/bank/reports/QB-08.md), [anesthesia](../../docs/boards/bank/reports/QB-09.md), [complex patients](../../docs/boards/bank/reports/QB-12.md), [infection control](../../docs/boards/bank/reports/QB-14.md), [microbiology and immunity](../../docs/boards/bank/reports/QB-11.md), [endodontics](../../docs/boards/bank/reports/QB-15.md), [prosthodontics](../../docs/boards/bank/reports/QB-16.md), [operative](../../docs/boards/bank/reports/QB-17.md) and [general pathology](../../docs/boards/bank/reports/QB-10.md) and [anatomy](../../docs/boards/bank/reports/QB-21.md) and [research](../../docs/boards/bank/reports/QB-22.md)). **All 50 standalones and 21 of 25 cases need their image** ([QB-24](../../docs/boards/bank/reports/QB-24.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are

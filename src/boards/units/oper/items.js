@@ -3317,6 +3317,118 @@ const items = [
     why: ["Correct. FDA's advice favors another material for the new filling and leaves a sound amalgam alone.","FDA doesn't recommend removing a sound amalgam, even in the groups it lists, unless there is a medical need.","FDA strongly encourages other materials in people with impaired kidneys, and composite will work here.","Leaving tooth 19 is right. For the new filling, though, FDA's advice goes by the patient's group, not by a blood test."],
     cue: "Weak kidneys: no new amalgam when another filling will do, and leave the sound old one.",
     refs: ["AMG-8","RST-5","CKD-1"], cc: "CC30", fk: "FK3", cog: 3, diff: 2, concept: "fda-amalgam-kidney", sec: "oper-amalgam", unnamed: {"RST-5":"The stem asks about FDA's advice. The ADA's ranking only confirms that composite suits this tooth."}
+  },
+  { // b-oper-0256
+    id: "b-oper-0256", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A dentist will trim gum with a diode laser while the patient breathes nitrous oxide and oxygen. The assistant asks what gauze to set out for wiping debris off the laser tip and for packing around the site. Which setup is safest?",
+    choices: ["Alcohol-wet gauze for the tip, and water-wet gauze at the site","Alcohol-wet gauze for the tip, and dry gauze at the site","Water-wet gauze for the tip, and water-wet gauze at the site","Water-wet gauze for the tip, and dry gauze at the site"],
+    answer: 2, fixed: false,
+    ex: "The danger here is fire. The laser can light one, nitrous oxide and oxygen both feed it, and alcohol and dry gauze are fuel. Wetting both pieces of gauze with water takes the fuel away. Dry gauze at the site is tempting because it keeps the area dry, but a stray beam can light it. The nitrous oxide also needs working scavenging.",
+    why: ["Water is right at the site, but alcohol burns, so it can't go near the beam or the hot tip.","Both are fuel for a fire: the alcohol on the tip and the dry gauze beside the beam.","Correct. Gauze kept wet with water is very unlikely to burn, on the tip or at the site.","Water is right for the tip, but dry gauze beside the beam can catch fire."],
+    cue: "Near a laser, gauze is wet, and with water.",
+    refs: ["LAS-3"], cc: "CC44", fk: "FK3", cog: 2, diff: 2, concept: "laser-fire-gauze", sec: "oper-prep"
+  },
+  { // b-oper-0257
+    id: "b-oper-0257", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient with dementia lives with a daughter and has three new root cavities. The patient has a strong grip, and can button a shirt alone once the daughter does the first button. Handed a toothbrush, the patient looks at it and puts it down. What should the daughter try first, twice a day, with fluoride toothpaste?",
+    choices: ["Leave the brush and the toothpaste out by the sink","Do all of the brushing for the patient, start to finish","Put a hand over the patient's and start the brushing","Fit the brush with a thicker handle that is easy to hold"],
+    answer: 2, fixed: false,
+    ex: "How much a caregiver does depends on what the person can still do. The shirt shows that this patient can finish a task once it is started, so the daughter starts the brushing with a hand over the patient's and lets the patient go on. Doing all of it is tempting with three new cavities. It becomes the right plan when the patient can no longer brush, even with a guided hand.",
+    why: ["This helps someone who forgets to brush. This patient had the brush in hand and didn't start.","This is for someone who can't brush. This patient may still be able to, once it is started.","Correct. A guided hand gives the start that this patient seems to need.","This helps a weak grip. This patient's grip is strong."],
+    cue: "Can do part of it? Guide the hand. Can't do any? Brush for them.",
+    refs: ["CAR-18"], cc: "CC52", fk: "FK9", cog: 3, diff: 2, concept: "caregiver-level-of-help", sec: "oper-prevention"
+  },
+  { // b-oper-0258
+    id: "b-oper-0258", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient with Sjogren disease and no cavities has used a prescription fluoride gel every night for 6 months. Since pilocarpine was started last month, her mouth feels less dry. She asks whether she can stop the gel. Which answer fits the Sjogren's Foundation's 2016 guideline?",
+    choices: ["Stop it; the guideline found proof that more saliva prevents decay","Stop it; the guideline saves it for patients who have already had decay","Keep it for now; the guideline ends it after a year without decay","Keep it; the guideline found no proof that more saliva prevents decay"],
+    answer: 3, fixed: false,
+    ex: "The guideline's strong recommendation is topical fluoride for every patient with this disease and a dry mouth. Raising saliva with a drug such as pilocarpine may be added, but that advice is weak, because no study had tied better flow to less decay. Stopping the gel once the mouth feels better is tempting, but comfort isn't proof of protection.",
+    why: ["It found no study that linked better saliva flow to less decay.","It recommends fluoride for all patients with a dry mouth from this disease, not only those with decay.","It recommends fluoride for all of these patients with no exception for those who stay free of decay.","Correct. Fluoride is for every such patient, and better flow isn't proven to take its place."],
+    cue: "Sjogren disease with a dry mouth: fluoride for everyone, even when pilocarpine helps.",
+    refs: ["NRT-19"], cc: "CC52", fk: "FK5", cog: 3, diff: 2, concept: "sjogren-fluoride-with-pilocarpine", sec: "oper-prevention"
+  },
+  { // b-oper-0259
+    id: "b-oper-0259", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient eats lunch at work and can't brush until the evening. The patient wants to chew gum after lunch to help prevent decay, and has one brand made with sorbitol and one made with dextrose. Which plan has the best evidence behind it?",
+    choices: ["The sorbitol gum, chewed for 20 minutes","The sorbitol gum, chewed for 2 minutes","The dextrose gum, chewed for 20 minutes","The dextrose gum, chewed for 2 minutes"],
+    answer: 0, fixed: false,
+    ex: "Chewing raises saliva, which clears sugar and buffers acid. Trials found less decay in people who chewed sugar-free gum after meals for 20 minutes, and sorbitol is a sugar-free sweetener that decay bacteria can't use well. Dextrose is glucose, so that gum raises saliva but feeds the bacteria too. The gum adds to brushing with fluoride toothpaste and doesn't replace it.",
+    why: ["Correct. This is the kind of gum and the time that trials linked to less decay.","The gum is right, but people in the trials chewed it for 20 minutes.","The time is right, but dextrose is glucose, which decay bacteria turn into acid.","Dextrose is glucose, which feeds decay bacteria, and the trials used a longer chew."],
+    cue: "After meals: sugar-free gum for 20 minutes.",
+    refs: ["CAR-19","CAR-6"], cc: "CC52", fk: "FK7", cog: 2, diff: 1, concept: "sugar-free-gum-after-meals", sec: "oper-prevention"
+  },
+  { // b-oper-0260
+    id: "b-oper-0260", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A dentist will use a laser to remove a wart-like growth from a patient's lip. Everyone in the room already wears laser eyewear and a surgical mask. Which one added step would best protect the team from what the laser puts into the air?",
+    choices: ["A fitted N95 respirator for each person in the room","A filtered suction nozzle held next to the growth","A full-length face shield over each surgical mask","A room air cleaner with a high-efficiency filter"],
+    answer: 1, fixed: false,
+    ex: "The laser makes smoke. From a wart-like growth it can carry papillomavirus as well as irritants. The most effective protection is a smoke evacuator, which is filtered suction held where the smoke forms, because then little of it reaches anyone. An N95 is the tempting answer. It filters far better than a surgical mask and is advised too, but it leaves the smoke in the room.",
+    why: ["This is worth adding, since a surgical mask isn't enough. But it leaves the smoke in the air, and removing the smoke works best.","Correct. Removing the smoke at its source is the most effective protection.","A shield stops splashes. Smoke drifts around its edges and is breathed in.","Cleaner room air helps some, but the smoke passes the team's faces before it gets there."],
+    cue: "Laser smoke: catch it at the source, then add a better mask.",
+    refs: ["LAS-4"], cc: "CC51", fk: "FK3", cog: 2, diff: 2, concept: "laser-smoke-source-control", sec: "oper-prep"
+  },
+  { // b-oper-0261
+    id: "b-oper-0261", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Tooth 8 had a root canal after a blow. Six years ago it was whitened from the inside with heat and strong hydrogen peroxide. Today it has a good color, no symptoms and normal probing, and a periapical radiograph is clear. Which follow-up is most appropriate for this tooth?",
+    choices: ["Repeat the periapical radiograph at regular intervals","Repeat the cold and percussion tests at each recall","Repeat the radiograph if pain or a pink spot appears","Repeat the probing, with a radiograph if it deepens"],
+    answer: 0, fixed: false,
+    ex: "This tooth has the history that goes with resorption of the root near the gum: an injury, then whitening with heat and strong peroxide. It is uncommon: about 2% of 204 teeth whitened this way had it when they were reviewed, 1 to 19 years later. It often causes no symptoms and is found by chance on a radiograph. So one clear image is reassuring, but European specialists advise regular ones after this kind of whitening.",
+    why: ["Correct. Resorption is often silent, so the radiograph is repeated even when the tooth feels fine.","A root-filled tooth has no pulp to answer a cold test, and neither test shows the root's surface.","Many of these lesions cause no symptoms, so waiting for a sign can mean finding it late.","These lesions are often found by chance on a radiograph, so normal probing isn't a reason to skip one."],
+    cue: "Whitened from the inside: keep taking radiographs, even when it feels fine.",
+    refs: ["EST-13","EST-8"], cc: "CC38", fk: "FK3", cog: 2, diff: 2, concept: "internal-bleach-follow-up", sec: "oper-esthetics"
+  },
+  { // b-oper-0262
+    id: "b-oper-0262", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Male, 3 years old","cc":"Mother, by phone: \"He got into the family toothpaste and ate it.\" (15 minutes ago)","hx":["No medical conditions or medications","No known drug or food allergies","Had his first fluoride varnish 2 months ago"],"findings":["Weight 15 kg; playing, no vomiting","The tube: 1,100 ppm fluoride; about 40 g is missing"]},
+    stem: "The mother will also call the Poison Control Center, as the label says. If all of the missing paste was swallowed, which plan fits the fluoride dose?",
+    choices: ["Skip the milk, and take him to the hospital","Skip the milk, and watch him at home","Give him milk, and watch him at home","Give him milk, and take him to the hospital"],
+    answer: 2, fixed: false,
+    ex: "A paste with 1,100 ppm fluoride has 1.1 mg in each gram, so 40 g holds 44 mg. For a 15 kg child that is about 2.9 mg/kg, well under the 5 mg/kg above which hospital care is advised. Below that level, he is given milk for its calcium, which eases the stomach, and watched. That can be done at home if the Poison Control Center agrees and he stays well. The hospital is tempting because 40 g sounds like a lot.",
+    why: ["His dose is under 5 mg/kg, so the hospital isn't needed for it, and milk helps.","Watching him at home fits the dose, but milk should be given for its calcium.","Correct. He swallowed about 2.9 mg/kg, and under 5 mg/kg the plan is milk and watching.","Milk is right, but the hospital is for doses over 5 mg/kg. His is about 2.9."],
+    cue: "Swallowed fluoride: under 5 mg/kg, milk and watch. Over 5, hospital.",
+    refs: ["NRT-15","NRT-20"], cc: "CC16", fk: "FK8", cog: 3, diff: 2, concept: "fluoride-dose-home-care", sec: "oper-prevention"
+  },
+  { // b-oper-0263
+    id: "b-oper-0263", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Female, 44 years old","cc":"\"I have holes near my gums.\"","hx":["No medical conditions"],"findings":["Tooth 5: filling 1 mm, bone 5 mm","Tooth 12: filling 3 mm, bone 6 mm","Tooth 21: filling 2 mm, bone 4 mm","Tooth 28: filling 3 mm, bone 4 mm"]},
+    stem: "Four teeth with plenty of firm gum have decay that runs under it. The box shows how far below the gum's edge each filling would end and the bone starts. For which teeth can the dentist trim the gum with a laser, leave the bone alone and place a filling the gum will tolerate?",
+    choices: ["Tooth 5 only","Teeth 5 and 12 only","Teeth 5, 12 and 21 only","All four teeth"],
+    answer: 1, fixed: false,
+    ex: "What counts is the distance from the filling's edge to the bone: 4 mm at tooth 5, 3 mm at tooth 12, 2 mm at tooth 21 and 1 mm at tooth 28. About 3 mm leaves room for the supracrestal tissue attachment (biologic width) and a shallow sulcus, and trimming gum doesn't change it. Tooth 21 is the tempting one. Its 2 mm is enough for the attachment but leaves nothing for the sulcus.",
+    why: ["Tooth 5 has 4 mm, but tooth 12 has 3 mm, and that is enough too.","Correct. These two have about 3 mm or more between the filling and the bone.","Tooth 21 has only 2 mm, so trimming gum alone isn't enough there.","Teeth 21 and 28 have 2 mm and 1 mm, so trimming gum alone would leave each filling too close to the bone."],
+    cue: "Subtract first: about 3 mm from filling to bone, or trimming gum isn't enough.",
+    refs: ["TPR-14","PS-11","LAS-2"], cc: "CC36", fk: "FK3", cog: 3, diff: 3, concept: "laser-gum-trim-or-crown-lengthening", sec: "oper-prep"
+  },
+  { // b-oper-0264
+    id: "b-oper-0264", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A school hands out a sports drink at team practices, and the players sip it for two hours. It plans to switch to the sugar-free version of the same drink. What should a dentist tell the school to expect for the players' teeth?",
+    choices: ["Less decay and less acid wear","About the same decay and the same acid wear","Less acid wear, but about the same decay","Less decay, but about the same acid wear"],
+    answer: 3, fixed: false,
+    ex: "Decay needs sugar, which plaque bacteria turn into acid. Acid wear doesn't: the drink's own acid softens the enamel. Taking out the sugar leaves that acid in place, and sports drinks are often well below the pH of about 5.5 at which enamel starts to wear. It is tempting to think that sugar-free means safe for teeth. Water has neither the sugar nor the acid.",
+    why: ["The sugar is gone, so decay should drop, but a sugar-free sports drink is still acidic.","The acid wear should stay about the same, but less sugar gives decay bacteria less to work with.","This is backward. The sugar changes and the acid doesn't.","Correct. The sugar is gone, but the drink is still acidic."],
+    cue: "Sugar feeds decay. Acid wears enamel. Sugar-free fixes only the first.",
+    refs: ["CAR-20","CAR-14","CAR-7"], cc: "CC53", fk: "FK9", cog: 3, diff: 2, concept: "sugar-free-sports-drink-policy", sec: "oper-caries", unnamed: {"CAR-7":"The key rests only on sugar feeding decay, which every source in the record agrees on. No threshold or form is used."}
+  },
+  { // b-oper-0265
+    id: "b-oper-0265", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 15-year-old is unhappy with thin, even white lines across all of the front teeth. They have been there since the teeth came in. The enamel is smooth, with no pits or decay. A parent asks about veneers. Which treatment should be tried first?",
+    choices: ["Porcelain veneers","Fluoride varnish every 3 months","Resin infiltration","Composite fillings"],
+    answer: 2, fixed: false,
+    ex: "Even white lines on all the front teeth since they came in point to mild fluorosis. Start with a treatment that hides the lines and keeps the enamel. Resin infiltration does both: an acid opens the surface, then a thin resin soaks into the porous enamel, with no drilling. Bleaching and microabrasion keep the enamel too, and are other ways to start. Veneers are tempting because the parent asked for them, but they are for later, if simpler treatment fails.",
+    why: ["Veneers would cover the lines, but for mild fluorosis, treatments that keep the enamel come first.","Varnish helps prevent decay, but it hides white marks far less well than resin infiltration.","Correct. It hides mild fluorosis well and needs no drilling.","Fillings mean cutting away smooth enamel with no decay to treat a problem of color."],
+    cue: "Mild fluorosis that bothers someone: soak it with resin before you cut.",
+    refs: ["EST-14","EST-9","FLU-9"], cc: "CC38", fk: "FK4", cog: 2, diff: 2, concept: "mild-fluorosis-first-treatment", sec: "oper-esthetics"
+  },
+  { // b-oper-0266
+    id: "b-oper-0266", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 7-year-old has two white spots of early decay. When the hygienist offers fluoride varnish, the mother says, \"No thanks, we don't do fluoride.\" Which question should the dentist ask first?",
+    choices: ["“What are some of the reasons you decided to skip it?”","“What have you heard about how safe fluoride varnish is?”","“What do you know about how these spots become cavities?”","“How would you feel about a fluoride toothpaste at home?”"],
+    answer: 0, fixed: false,
+    ex: "The dentist doesn't yet know what worries her. Expert advice is to start with an open, respectful question about her reasons, and to listen. Her answer decides what helps next. The other three may have their turn later: facts that fit her worry, the child's own risk, and other sources of fluoride. Asking about safety is the tempting mistake, because it guesses at a worry that she hasn't named.",
+    why: ["Correct. It asks for her reasons without guessing at them, and the answer shapes what comes next.","This guesses that safety is her worry. It could be something else.","Her child's risk matters, but raising it before hearing her reasons can sound like pressure.","This is a good fallback if she still says no, but her reasons may cover toothpaste too."],
+    cue: "“No” to fluoride: ask why, and listen, before you explain.",
+    refs: ["NRT-21"], cc: "CC14", fk: "FK9", cog: 2, diff: 2, concept: "fluoride-refusal-first-question", sec: "oper-prevention"
   }
 ];
 
