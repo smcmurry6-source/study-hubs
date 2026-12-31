@@ -1,0 +1,15 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "The box says she 'grew up in Thailand', but the label (AS-1) ties testing to ancestry, not to where someone was raised. The memory cue says 'Asian ancestry' and the why line for A says 'her part of Asia', so the reader has to infer the one fact that triggers the test. The key stays unique because the carbamazepine label calls for none of the other tests.", "suggestion": "In the box, write 'Thai ancestry' (or 'born in Thailand to Thai parents'), and in the explanation say 'it is common in people with Thai ancestry' instead of 'common in Thailand'."},
+    {"check": "citation", "severity": "low", "detail": "The explanation and the why line for C say CYP2D6 matters for codeine and tramadol, but the cited record on this (OPI-19) covers only codeine's activation. The statement is true; the tramadol half has no mechanism record under this item.", "suggestion": "Add OPI-20 (tramadol activation by CYP2D6) to the item's cited facts, or name only codeine."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "Options C and D use the idiom 'Half again as high' for 1.5 times. Some readers, especially non-native speakers, may take it as 'half as high', which tests English instead of pharmacokinetics. The key isn't affected.", "suggestion": "Write 'One and a half times as high' in C and D."}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "citation", "severity": "low", "detail": "The why lines for C and D rest on 3% mepivacaine having no vasoconstrictor and wearing off sooner than bupivacaine. This is correct, but the cited records only call bupivacaine long-acting and prefer it to 3% mepivacaine before discharge (RX-5, RX-15); none states mepivacaine's formulation or duration.", "suggestion": "Cite a local anesthetic record that gives the durations of plain 3% mepivacaine and 0.5% bupivacaine with epinephrine."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue says that after 4 to 5 half-lives the level 'stops climbing'. PK-7 gives 94% of steady state after four half-lives, and the explanation itself shows 15.5 still below 16, so the level is nearly flat, not stopped.", "suggestion": "Change the cue to 'After 4 to 5 half-lives it has almost stopped climbing.'"}
+  ]}
+]

@@ -3732,7 +3732,7 @@
     {
      "src": "dm-lisinopril",
      "loc": "7.3",
-     "quote": "coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
+     "quote": "In patients who are elderly, volume-depleted (including those on diuretic therapy), or with compromised renal function, coadministration of NSAIDs, including selective COX-2 inhibitors, with ACE inhibitors, including lisinopril, may result in deterioration of renal function, including possible acute renal failure"
     },
     {
      "src": "dm-lisinopril",
@@ -3745,6 +3745,577 @@
     "medcx"
    ],
    "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AB-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cochrane (2021): compared with placebo, antibiotics may cut infections after removal of impacted third molars in healthy people by about 66% (risk ratio 0.34), which means 19 people must take one to prevent one infection (95% CI 15 to 34). The certainty is low. The effect on adverse effects is uncertain. Because of resistance, the need is judged patient by patient.",
+   "conditions": "The number is for impacted third molars in healthy people, not for simple extractions or immunocompromised patients. Don't key that no such patient should ever get an antibiotic: the review leaves that to individual risk.",
+   "cites": [
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, main results",
+     "quote": "which means that 19 people (95% CI 15 to 34) need to be treated with antibiotics to prevent one infection following extraction of impacted wisdom teeth"
+    },
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, main results",
+     "quote": "in patients undergoing third molar extractions by approximately 66% (RR 0.34, 95% CI 0.19 to 0.64; 1728 participants; 12 studies; low-certainty evidence)"
+    },
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, main results",
+     "quote": "healthy people who had surgical extraction of third molars. Consequently, the results of this review may not be generalisable to all people undergoing tooth extractions"
+    },
+    {
+     "src": "cochrane-extraction-abx-2021",
+     "loc": "Abstract, conclusions",
+     "quote": "Due to the increasing prevalence of bacteria that are resistant to antibiotic treatment"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "antibiotic-stewardship",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-13",
+   "status": "verified",
+   "risk": "high",
+   "claim": "NSAIDs after a recent heart attack: the ibuprofen label says to avoid them unless the benefit is expected to outweigh the risk of another cardiovascular event. In a Danish registry, NSAID users after a heart attack had more repeat heart attacks and deaths starting in the first week of treatment, and the higher relative risk of death lasted at least 4 more years. The celecoxib label carries the same warning.",
+   "conditions": "The label sets no number of days or months for 'recent': don't key a cutoff. The evidence is observational.",
+   "cites": [
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Post-MI Patients",
+     "quote": "patients treated with NSAIDs in the post-MI period were at increased risk of reinfarction, CV-related death, and all-cause mortality beginning in the first week of treatment"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Post-MI Patients",
+     "quote": "the increased relative risk of death in NSAID users persisted over at least the next four years to follow-up"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Warnings, Post-MI Patients",
+     "quote": "Avoid the use of ibuprofen in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events"
+    },
+    {
+     "src": "dm-ibuprofen",
+     "loc": "Medication Guide",
+     "quote": "Avoid taking NSAIDs after a recent heart attack, unless your healthcare provider tells you to"
+    },
+    {
+     "src": "dm-celebrex",
+     "loc": "5.1, Post-MI Patients",
+     "quote": "Avoid the use of CELEBREX in patients with a recent MI unless the benefits are expected to outweigh the risk of recurrent CV thrombotic events"
+    }
+   ],
+   "see": [
+    "RX-7"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "nsaid-cardiovascular",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Gabapentin with an opioid or another CNS depressant, or in someone with breathing disease, has been linked to serious, life-threatening or fatal respiratory depression. If the two are prescribed together, the label says to watch for respiratory depression and sedation. Gabapentin doesn't raise the hydrocodone level: it lowers it, by about 21% to 22% at a 500 mg dose.",
+   "conditions": "The pair isn't contraindicated on the label.",
+   "cites": [
+    {
+     "src": "dm-neurontin",
+     "loc": "5.8 Respiratory Depression",
+     "quote": "associating gabapentin with serious, life-threatening, or fatal respiratory depression when coadministered with CNS depressants, including opioids, or in the setting of underlying respiratory impairment"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "5.8 Respiratory Depression",
+     "quote": "monitor patients for symptoms of respiratory depression and sedation"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "Gabapentin is not appreciably metabolized in humans"
+    },
+    {
+     "src": "dm-neurontin",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "decreases hydrocodone (10 mg; N=50) C max and AUC values in a dose-dependent manner relative to administration of hydrocodone alone"
+    }
+   ],
+   "see": [
+    "OPI-6",
+    "RES-12"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "opioid-cns-depressants",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "SU-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "ADA: decay from methamphetamine use has a distinct pattern, on the buccal smooth surfaces at the gumline and between the front teeth. Fast, unexplained decay in a teenager or young adult, dry mouth, clenching and grinding, jaw joint pain, trismus and weight loss add to the picture. The drug stimulates the sympathetic nervous system and lowers saliva flow, and many users drink a lot of sugared soda.",
+   "conditions": "The pattern raises suspicion. It doesn't prove use.",
+   "cites": [
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "A distinct and often severe pattern of decay can often be seen on the buccal smooth surface of the teeth at the cementoenamel junction and the interproximal surfaces of the anterior teeth"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Dental care implications",
+     "quote": "Unaccounted for and accelerated decay in teenagers and young adults"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Dental care implications",
+     "quote": "Malnourished appearance in heavy users, because methamphetamine acts as an appetite suppressant"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "methamphetamine stimulates the sympathetic nervous system, acting on adrenergic receptors and causing decreased salivary flow"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "may also consume large quantities of carbonated, sugared soda to both quench thirst and satisfy a craving for sweets"
+    },
+    {
+     "src": "ada-meth",
+     "loc": "Oral effects",
+     "quote": "bruxism, grinding/clenching, disorders of the temporomandibular joint, myofacial pain, and trismus"
+    }
+   ],
+   "see": [
+    "SU-1",
+    "SU-3"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "substance-use",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "XE-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Stomach acid from repeated vomiting (bulimia) or reflux dissolves enamel. After repeated vomiting the palatal surfaces of the upper front teeth tend to be hit hardest. Worn surfaces look smooth, glossy or cupped.",
+   "cites": [
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Chronic alcoholism",
+     "quote": "As in bulimia, the palatal surfaces of anterior maxillary teeth tend to be the most affected"
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Intrinsic causes",
+     "quote": "Other erosive challenges from gastric acid occur from recurrent vomiting, such as occurs in bulimia nervosa"
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Examination",
+     "quote": "silky, glossy or “melted” appearance, with cupped, flattened or smoothed occlusal surfaces"
+    }
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "erosion",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "XE-5",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Diabetes and the mouth: diabetes raises the risk of cavities and dry mouth. Untreated type 1 diabetes can also cause unexplained weight loss, and its symptoms usually come on quickly.",
+   "cites": [
+    {
+     "src": "niddk-diabetes-symptoms",
+     "loc": "Symptoms of type 1 diabetes",
+     "quote": "may also have an unexplained weight loss"
+    },
+    {
+     "src": "niddk-diabetes-mouth",
+     "loc": "Other common mouth problems",
+     "quote": "In addition to gum disease, diabetes also increases your risk for"
+    }
+   ],
+   "see": [
+    "XE-4",
+    "SU-4"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "xerostomia",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-10",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Epinephrine with a nonselective beta-blocker such as propranolol: with the beta-receptors blocked, epinephrine's alpha effect is unopposed. Blood pressure can rise sharply and the heart slows in response. The size of the reaction depends on the dose, and an injection into a vessel makes it worse.",
+   "conditions": "The first quote says 'beta blockers'; the second and the labels (VC-3) limit it to nonselective ones.",
+   "cites": [
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Discussion",
+     "quote": "If patients are on beta blockers, the unopposed alpha-agonism could result in severe hypertension accompanied by significant bradycardia"
+    },
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Table, Hersh and Giannakopoulos 2010",
+     "quote": "a rare but serious interaction can arise between epinephrine or levonordefrin and nonselective beta-blockers, causing notable hypertension and reflex bradycardia"
+    },
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Table, Hersh and Giannakopoulos 2010",
+     "quote": "Accidental intravascular injections or high doses can intensify the response"
+    },
+    {
+     "src": "jdapm-vasoconstrictors-2023",
+     "loc": "Table, Mackie and Lam 1991",
+     "quote": "epinephrine increased heart rate by 20±4% before beta-blockade but decreased it by 38±3% after using propranolol"
+    }
+   ],
+   "see": [
+    "VC-3",
+    "VC-4"
+   ],
+   "units": [
+    "pharm",
+    "anes",
+    "medcx"
+   ],
+   "topic": "vasoconstrictor-interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-14",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Suzetrigine (Journavx) is a nonopioid for moderate to severe acute pain in adults. It blocks the NaV1.8 sodium channel in peripheral sensory nerves, so pain signals don't reach the spinal cord. Strong CYP3A inhibitors raise its level and are contraindicated with it. A moderate inhibitor calls for a lower dose.",
+   "conditions": "Don't key how well it works against ibuprofen or an opioid.",
+   "cites": [
+    {
+     "src": "dm-journavx",
+     "loc": "1 Indications",
+     "quote": "sodium channel blocker indicated for the treatment of moderate to severe acute pain, including postoperative pain, in adults"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "2.3 Dosage modifications",
+     "quote": "is contraindicated in patients taking strong CYP3A inhibitors"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "5.1",
+     "quote": "Strong and moderate CYP3A inhibitors increase suzetrigine and M6-SUZ (active metabolite) exposures"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "5.1",
+     "quote": "Reduce the JOURNAVX dosage with moderate CYP3A inhibitors"
+    },
+    {
+     "src": "dm-journavx",
+     "loc": "12.1 Mechanism of action",
+     "quote": "suzetrigine inhibits transmission of pain signals to the spinal cord and brain"
+    }
+   ],
+   "see": [
+    "PK-1"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "EM-18",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Epinephrine nasal spray (neffy) is approved for emergency treatment of anaphylaxis from 15 kg up: one 2-mg spray at 30 kg or more, one 1-mg spray from 15 to under 30 kg. If there is no improvement, or symptoms worsen, a second new spray goes in the same nostril starting 5 minutes after the first. Emergency care is still needed. Two sprays should be within reach at all times.",
+   "conditions": "Brand label. Injector doses are EM-1.",
+   "cites": [
+    {
+     "src": "dm-neffy",
+     "loc": "1 Indications",
+     "quote": "indicated for emergency treatment of type I allergic reactions, including anaphylaxis, in adult and pediatric patients who weigh 15 kg or greater"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "2.1",
+     "quote": "30 kg or Greater One spray of neffy 2 mg 15 kg to less than 30 kg One spray of neffy 1 mg"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "2.1",
+     "quote": "in the same nostril with a new nasal spray starting 5 minutes after the first dose"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "Patient information",
+     "quote": "Get emergency medical help for further treatment of the allergic emergency"
+    },
+    {
+     "src": "dm-neffy",
+     "loc": "2.1",
+     "quote": "have immediate access to two neffy nasal sprays at all times"
+    }
+   ],
+   "see": [
+    "EM-1",
+    "EM-9"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "anaphylaxis",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "PK-7",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Repeated dosing (first-order drug): the level climbs until the amount lost in each interval equals the amount taken in, which is steady state. The average steady level rises in proportion to the dosing rate (dose divided by interval). How long it takes depends only on the half-life: about 88% of the way after three half-lives and 94% after four. Changing the dose or the interval doesn't make it faster.",
+   "conditions": "First-order drugs only.",
+   "cites": [
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Description",
+     "quote": "At steady state, the amount of drug lost in each interval equals the amount gained"
+    },
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Description",
+     "quote": "Rate of dose administration (unit dose divided by dosing interval), which affects proportionally the steady state plasma concentration"
+    },
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Description",
+     "quote": "The time required to reach steady state is determined by the drug’s half-life"
+    },
+    {
+     "src": "unil-repeated-administration",
+     "loc": "Rate of accumulation to plateau",
+     "quote": "after three elimination half-lives 88%, and after four half-lives 94 % of the steady state concentration is reached"
+    }
+   ],
+   "see": [
+    "PK-3"
+   ],
+   "units": [
+    "pharm",
+    "physio"
+   ],
+   "topic": "pharmacokinetics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "AS-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Carbamazepine label (boxed warning): it can cause Stevens-Johnson syndrome and toxic epidermal necrolysis, and the inherited HLA-B*15:02 variant, found almost only in people with Asian ancestry, raises the risk. Test for it before the first dose in anyone whose ancestry carries the risk, and don't use the drug in someone who tests positive unless the benefit clearly outweighs the risk. Over 90% of these reactions come in the first few months. A blood count is also needed before starting, because of aplastic anemia and agranulocytosis.",
+   "conditions": "The label writes the variant as HLA-B*1502. It is rare in Japan and Korea (under 1%).",
+   "cites": [
+    {
+     "src": "dm-tegretol",
+     "loc": "Warnings",
+     "quote": "testing for HLA-B*1502 should be performed in patients with ancestry in populations in which HLA-B*1502 may be present"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Boxed warning",
+     "quote": "HLA-B*1502 is found almost exclusively in patients with ancestry across broad areas of Asia"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Warnings",
+     "quote": "Greater than 15% of the population is reported positive in Hong Kong, Thailand, Malaysia, and parts of the Philippines"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Warnings",
+     "quote": "will experience SJS/TEN have this reaction within the first few months of treatment"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Boxed warning",
+     "quote": "complete pretreatment hematological testing should be obtained as a baseline"
+    },
+    {
+     "src": "dm-tegretol",
+     "loc": "Medication Guide",
+     "quote": "certain types of nerve pain (trigeminal and glossopharyngeal neuralgia)"
+    }
+   ],
+   "see": [
+    "CNV-14"
+   ],
+   "units": [
+    "pharm",
+    "medcx",
+    "ortho",
+    "opath"
+   ],
+   "topic": "carbamazepine",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-15",
+   "status": "verified",
+   "risk": "high",
+   "claim": "ADA (2024): when a patient has a history of a substance use disorder, take special care before prescribing an opioid, and talk with the patient's other clinicians. Nonopioid pain relievers come first. Bupivacaine or articaine given before the patient leaves is suggested over 2% lidocaine or 3% mepivacaine.",
+   "conditions": "The bupivacaine suggestion is conditional.",
+   "cites": [
+    {
+     "src": "ada-pain-2024",
+     "loc": "Good practice statements",
+     "quote": "Special care should be taken when prescribing opioids to a patient with a substance use disorder"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Recommendation 3",
+     "quote": "infiltration injection instead of 2% lidocaine plus 1:100,000 epinephrine or 3% mepivacaine"
+    },
+    {
+     "src": "ada-pain-2024",
+     "loc": "Local anesthetics",
+     "quote": "bupivacaine administered before discharge could reduce the need for rescue analgesia 8 through 48 hours postoperatively"
+    }
+   ],
+   "see": [
+    "RX-5",
+    "OPI-10"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "opioid-sparing",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "RX-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "How long two dental anesthetics last on their labels: plain 3% mepivacaine gives about 20 minutes of operating anesthesia in the upper jaw and 40 in the lower. Bupivacaine 0.5% with epinephrine may last two to three times longer than lidocaine or mepivacaine, in many patients up to 7 hours.",
+   "cites": [
+    {
+     "src": "dm-carbocaine",
+     "loc": "Clinical pharmacology",
+     "quote": "will ordinarily provide operating anesthesia of 20 minutes in the upper jaw and 40 minutes in the lower jaw"
+    },
+    {
+     "src": "dm-vivacaine",
+     "loc": "Clinical pharmacology",
+     "quote": "anesthesia may last two or three times longer than lidocaine and mepivacaine for dental use, in many patients up to 7 hours"
+    }
+   ],
+   "see": [
+    "RX-5",
+    "RX-15",
+    "LA-10"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "analgesics",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "NSAIDs can raise the blood potassium level, even in some people with healthy kidneys.",
+   "cites": [
+    {
+     "src": "dm-celebrex",
+     "loc": "5.6, Hyperkalemia",
+     "quote": "Increases in serum potassium concentration, including hyperkalemia, have been reported with use of NSAIDs, even in some patients without renal impairment"
+    }
+   ],
+   "see": [
+    "DI-9"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "DI-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Propranolol slows the clearance of lidocaine and raises its level (by about 25% in the label's study). Lidocaine toxicity has been reported with the pair.",
+   "cites": [
+    {
+     "src": "dm-propranolol",
+     "loc": "7 Drug interactions",
+     "quote": "The clearance of lidocaine is reduced with administration of propranolol."
+    },
+    {
+     "src": "dm-propranolol",
+     "loc": "12.3 Pharmacokinetics, drug interactions",
+     "quote": "The metabolism of lidocaine is inhibited by co-administration of propranolol, resulting in a 25% increase in lidocaine concentrations."
+    }
+   ],
+   "see": [
+    "DI-10",
+    "VC-3"
+   ],
+   "units": [
+    "pharm"
+   ],
+   "topic": "interactions",
+   "recorded": "2026-12-30"
+  },
+  {
+   "id": "OPI-28",
+   "status": "verified",
+   "risk": "high",
+   "claim": "CDC (2022): sleep-disordered breathing, including sleep apnea, raises the risk of dangerous breathing problems on an opioid. Avoid opioids when possible if it is moderate or severe, and offer naloxone if one is prescribed.",
+   "cites": [
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 8, sleep-disordered breathing",
+     "quote": "Clinicians should avoid prescribing opioids to patients with moderate or severe sleep-disordered breathing, whenever possible, to minimize risks for respiratory depression"
+    },
+    {
+     "src": "cdc-opioids-2022",
+     "loc": "Recommendation 8, sleep-disordered breathing",
+     "quote": "sleep apnea was associated with increased risk for life-threatening respiratory/central nervous system depression or overdose"
+    }
+   ],
+   "see": [
+    "OPI-4"
+   ],
+   "units": [
+    "pharm",
+    "medcx"
+   ],
+   "topic": "opioid-naloxone",
    "recorded": "2026-12-30"
   }
  ]
