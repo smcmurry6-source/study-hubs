@@ -1,0 +1,28 @@
+{
+  "kind": "unit",
+  "unit": "endo",
+  "itemsFile": "src/boards/units/endo/items.js",
+  "highRisk": [
+    "b-endo-0230",
+    "b-endo-0232",
+    "b-endo-0236",
+    "b-endo-0237",
+    "b-endo-0238",
+    "b-endo-0239"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 10,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 12,
+  "prepared": "2026-12-30"
+}

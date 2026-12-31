@@ -46,7 +46,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence.
 - [x] [QB-15-01](../../docs/boards/bank/reports/QB-15.md). Twelve endodontics questions, text only.
 - [x] [QB-15-02](../../docs/boards/bank/reports/QB-15.md#qb-15-02). Twelve more, one of them needing its image.
-- [ ] QB-15-03 onward (69 more in endodontics), then QB-16–18. Clinical dentistry.
+- [x] [QB-15-03](../../docs/boards/bank/reports/QB-15.md#qb-15-03). Eleven more, text only. One was dropped.
+- [ ] QB-15-04 onward (58 more in endodontics), then QB-16–18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
@@ -97,6 +98,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-30. Claude Code did QB-15-02 in [#820](https://github.com/smcmurry6-source/study-hubs/pull/820) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-02)): twelve endodontics questions, 1,927 in all. Next in that chain is QB-15-03.
 - 2026-12-30. The pharm chain did QB-08-02 in [#819](https://github.com/smcmurry6-source/study-hubs/pull/819) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-02)): fourteen pharmacology questions, two repeats out, 1,939 in all. Next in its row is QB-08-03.
 - 2026-12-30. Claude Code (the gpath chain) did QB-10-02 in [#821](https://github.com/smcmurry6-source/study-hubs/pull/821) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-02)): thirteen general pathology questions, 1,952 in all. Next is QB-10-03.
+- 2026-12-30. Claude Code did QB-15-03 in [#822](https://github.com/smcmurry6-source/study-hubs/pull/822) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-03)): eleven endodontics questions, one dropped, 1,963 in all. Next in that chain is QB-15-04.
 
 ## Outcome
 
