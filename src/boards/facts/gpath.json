@@ -4994,6 +4994,429 @@
    ],
    "status": "verified",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "GBC-24",
+   "topic": "Iron deficiency anemia in men and after menopause",
+   "claim": "Iron deficiency anemia in an adult man, or in a woman past menopause, often comes from slow bleeding in the stomach or bowel that no one has noticed. The standard of care is to look for the source with an upper endoscopy and a colonoscopy, even without bowel symptoms. In studies of mostly these patients, about 9% had a cancer of the lower bowel and 2% a cancer higher up. In younger women, monthly periods and childbirth often explain it.",
+   "conditions": "A good response to iron pills does not show where the iron went. Younger women may still need a bowel check. The review found no trial comparing endoscopy with iron alone.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "aga-ida-review-2020",
+     "loc": "Introduction",
+     "quote": "IDA in adult men and postmenopausal women is often the result of chronic occult gastrointestinal bleeding"
+    },
+    {
+     "src": "aga-ida-review-2020",
+     "loc": "Fecal occult blood testing",
+     "quote": "the standard of care for postmenopausal women and men with IDA is to evaluate the gastrointestinal tract in search of a bleeding lesion"
+    },
+    {
+     "src": "aga-ida-review-2020",
+     "loc": "Bidirectional endoscopy",
+     "quote": "Bidirectional endoscopy detected lower gastrointestinal malignancy in 8.9%"
+    },
+    {
+     "src": "aga-ida-review-2020",
+     "loc": "Premenopausal women",
+     "quote": "blood loss through childbirth and menstruation may explain IDA in many patients"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-28",
+   "topic": "Too little collagen or faulty collagen",
+   "claim": "Osteogenesis imperfecta usually comes from a change in one of the two copies of a type I collagen gene. When that copy makes no usable chain (for example, an early stop signal), cells make about half the normal amount of normal collagen, and the disease is the mildest form (type I). When one amino acid, usually glycine, is swapped for another, the faulty chain is built into the collagen, the collagen itself is abnormal, and the disease is usually more severe.",
+   "conditions": "A general pattern. Severity still varies between people with the same kind of change, and some glycine swaps are mild.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-col1a1",
+     "loc": "Osteogenesis imperfecta",
+     "quote": "With fewer pro-α1(I) chains available, cells can make only half the normal amount of type I collagen"
+    },
+    {
+     "src": "medlineplus-col1a1",
+     "loc": "Osteogenesis imperfecta",
+     "quote": "usually replacing the amino acid glycine with a different amino acid"
+    },
+    {
+     "src": "medlineplus-col1a1",
+     "loc": "Osteogenesis imperfecta",
+     "quote": "When this abnormal collagen is incorporated into developing bones and other connective tissues, it causes the serious health problems associated with severe forms of osteogenesis imperfecta"
+    },
+    {
+     "src": "oi-genetics-2024",
+     "loc": "Type I collagen defects",
+     "quote": "Mutations leading to haploinsufficiency in COL1A1 cause the mildest form of OI, type I"
+    },
+    {
+     "src": "oi-genetics-2024",
+     "loc": "Type I collagen defects",
+     "quote": "causing quantitative defects of structurally normal collagen"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-34",
+   "topic": "Carrier chance for a healthy brother or sister",
+   "claim": "When both parents carry one altered copy of a recessive gene, a child has a 25% chance of being affected, 50% of being a healthy carrier and 25% of having two working copies. A brother or sister known to be healthy cannot be in the affected quarter, so two of the three equal outcomes left are carriers: a chance of 2 in 3.",
+   "conditions": "Worked out from the ratio. It assumes that both parents are carriers, that the healthy person truly does not have the disease, and that no carrier test has been done.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "physio-m46311",
+     "loc": "Mendel’s Theory of Inheritance",
+     "quote": "250 (25 percent) of the offspring would be AA ; 500 (50 percent) would be Aa (that is, Aa plus aA ); and 250 (25 percent) would be aa"
+    },
+    {
+     "src": "medlineplus-cf",
+     "loc": "Inheritance",
+     "quote": "The parents of an individual with an autosomal recessive condition each carry one copy of the mutated gene, but they typically do not show signs and symptoms of the condition"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-33",
+   "topic": "Father to son rules out X-linked inheritance",
+   "claim": "A father gives each son his Y chromosome, so he cannot pass an X-linked trait to a son. Amelogenesis imperfecta can be dominant, recessive or X-linked, so the family tree helps tell which. One affected father with an affected son makes X-linked inheritance very unlikely.",
+   "conditions": "The son could still get an X-linked change from his mother if she carries one, so the mother's side has to be clear.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "medlineplus-ai",
+     "loc": "Inheritance",
+     "quote": "A characteristic of X-linked inheritance is that fathers cannot pass X-linked traits to their sons"
+    },
+    {
+     "src": "medlineplus-ai",
+     "loc": "Inheritance",
+     "quote": "it can be inherited in either an autosomal dominant or an autosomal recessive pattern"
+    },
+    {
+     "src": "medlineplus-ai",
+     "loc": "Inheritance",
+     "quote": "When amelogenesis imperfecta is caused by variants in the AMELX gene, it is inherited in an X-linked pattern"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-29",
+   "topic": "Turner syndrome",
+   "claim": "In Turner syndrome one X chromosome is missing or altered. Girls are short, and most do not start puberty without hormones. A broad or webbed neck and a high, narrow palate are common. A chromosome count (karyotype) is the standard test, and unexplained short stature or delayed puberty in a girl is reason enough to order it. A third to a half are born with a heart defect, such as coarctation, a narrowed aorta that makes the blood pressure higher in the arms than in the legs.",
+   "conditions": "Noonan syndrome looks similar, with normal chromosomes and usually a different heart defect.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-turner",
+     "loc": "Description",
+     "quote": "The most common feature of Turner syndrome is short stature"
+    },
+    {
+     "src": "medlineplus-turner",
+     "loc": "Description",
+     "quote": "do not undergo puberty unless they receive hormone therapy"
+    },
+    {
+     "src": "medlineplus-turner",
+     "loc": "Description",
+     "quote": "One-third to one-half of individuals with Turner syndrome are born with a heart defect, such as a narrowing of the large artery that leaves the heart ( coarctation of the aorta )"
+    },
+    {
+     "src": "turner-guideline-2024",
+     "loc": "Diagnostic strategy",
+     "quote": "Karyotyping is the gold standard test to diagnose TS"
+    },
+    {
+     "src": "turner-guideline-2024",
+     "loc": "Craniofacial anomalies",
+     "quote": "high-arched and narrowed palate, micrognathia, malocclusion"
+    },
+    {
+     "src": "medlineplus-coarctation",
+     "loc": "Exams and Tests",
+     "quote": "The blood pressure in the legs is usually less than in the arms"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-30",
+   "topic": "Craniofacial microsomia",
+   "claim": "Craniofacial microsomia is present from birth. The parts of the embryo that form the lower jaw also form the ear, so a small jaw, usually worse on one side, comes with skin tags in front of the ear, a small or missing ear, or a closed ear canal. Hearing loss is common, and the spine, kidneys and heart can also be malformed.",
+   "conditions": "Mild cases may be missed. A jaw injury in early childhood can also leave one side small, but it does not change the ear.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-cfm",
+     "loc": "Description",
+     "quote": "They may have growths of skin (skin tags) in front of the ear (preauricular tags), an underdeveloped or absent external ear"
+    },
+    {
+     "src": "medlineplus-cfm",
+     "loc": "Description",
+     "quote": "Abnormalities in other parts of the body, such as malformed bones of the spine (vertebrae), abnormally shaped kidneys, and heart defects, may also occur"
+    },
+    {
+     "src": "medlineplus-cfm",
+     "loc": "Causes",
+     "quote": "the first and second pharyngeal arches develop into the lower jaw, the nerves and muscles used for chewing and facial expression, the external ear , and the bones of the middle ear"
+    },
+    {
+     "src": "condyle-children-2024",
+     "loc": "Treatment",
+     "quote": "a yearly follow-up is advised until growth completion to exclude asymmetries and ankylosis"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-31",
+   "topic": "Late congenital syphilis",
+   "claim": "Syphilis caught before birth can show itself after age 2. The classic three signs are notched upper central incisors (Hutchinson teeth), hearing loss from the inner ear and inflamed, cloudy corneas (interstitial keratitis). The first molars can have small, crowded cusps (mulberry molars). Blood tests for syphilis check for it. Other causes of hearing loss have their own eye signs: blue whites in osteogenesis imperfecta, and pale or two-colored irises in Waardenburg syndrome.",
+   "conditions": "The three signs rarely all appear in one person. Teeth alone do not prove it.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "congenital-syphilis-2023",
+     "loc": "Clinical features",
+     "quote": "the triad of congenital syphilis: interstitial keratitis, sensorineural hearing loss, and notched central incisors"
+    },
+    {
+     "src": "congenital-syphilis-2023",
+     "loc": "Clinical features",
+     "quote": "mulberry molars (rudimentary cusps in first molars)"
+    },
+    {
+     "src": "medlineplus-congenital-syphilis",
+     "loc": "Symptoms",
+     "quote": "Clouding of the cornea (the covering of the eyeball)"
+    },
+    {
+     "src": "medlineplus-waardenburg",
+     "loc": "Description",
+     "quote": "People with this condition often have very pale blue eyes or different colored eyes, such as one blue eye and one brown eye"
+    },
+    {
+     "src": "medlineplus-oi",
+     "loc": "Description",
+     "quote": "typically have a blue or grey tint to the part of the eye that is usually white"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GGD-32",
+   "topic": "Achondroplasia and the opening at the skull base",
+   "claim": "In achondroplasia the opening at the base of the skull (foramen magnum) is small and can squeeze the brainstem, most often in the first year. That can stop the signal to breathe, so the baby pauses in sleep without trying to breathe (central apnea). In obstructive apnea the airway is blocked instead. Keep the head and neck supported, avoid uncontrolled head movement, and get medical care quickly when a baby shows signs.",
+   "conditions": "Obstructive apnea is also very common in achondroplasia, and one person can have both. A sleep study and an MRI sort them out.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-achondroplasia",
+     "loc": "Description",
+     "quote": "This complication can cause compression of the brain stem, which can lead to pauses in breathing during sleep (sleep apnea)"
+    },
+    {
+     "src": "achondroplasia-review-2019",
+     "loc": "Craniocervical junction",
+     "quote": "all individuals with achondroplasia must be managed as having a small foramen magnum"
+    },
+    {
+     "src": "achondroplasia-review-2019",
+     "loc": "Craniocervical junction",
+     "quote": "Uncontrolled head movement should, then, be avoided"
+    },
+    {
+     "src": "medlineplus-central-apnea",
+     "loc": "Causes",
+     "quote": "Central sleep apnea results when the brain temporarily stops sending signals to the muscles that cause breathing"
+    },
+    {
+     "src": "medlineplus-central-apnea",
+     "loc": "Causes",
+     "quote": "breathing stops and starts because the airway is narrowed or blocked"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-26",
+   "topic": "Severe combined immunodeficiency and live vaccines",
+   "claim": "A baby with severe combined immunodeficiency (SCID) gets thrush that keeps coming back, chronic diarrhea, poor growth and life-threatening infections. Live vaccines can cause the disease they are meant to prevent. The rotavirus vaccine is a live virus given by mouth and must not be given: it has caused severe, lasting diarrhea in these babies. Newborn screening finds most cases in the United States.",
+   "conditions": "The other vaccines due at 4 months (diphtheria, tetanus and whooping cough; hepatitis B; pneumococcus) contain no live germ.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "medlineplus-xscid",
+     "loc": "Description",
+     "quote": "infants with X-linked SCID can develop poor growth, chronic diarrhea, a fungal infection called thrush, skin rashes, and life-threatening infections"
+    },
+    {
+     "src": "dm-rotateq",
+     "loc": "4.2",
+     "quote": "RotaTeq is contraindicated in infants with Severe Combined Immunodeficiency Disease (SCID)"
+    },
+    {
+     "src": "dm-rotateq",
+     "loc": "6.2",
+     "quote": "Gastroenteritis associated with prolonged vaccine viral shedding in infants with Severe Combined Immunodeficiency Disease (SCID) resulting in severe diarrhea"
+    },
+    {
+     "src": "medlineplus-vaccines",
+     "loc": "Vaccine safety",
+     "quote": "People with weakened immune systems should not receive these live virus vaccines"
+    },
+    {
+     "src": "medlineplus-vaccines",
+     "loc": "Types of vaccines",
+     "quote": "Examples are the diphtheria and tetanus vaccines"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-27",
+   "topic": "Scleroderma renal crisis",
+   "claim": "In systemic sclerosis (scleroderma), a sudden, large rise in blood pressure with kidney injury is scleroderma renal crisis. Headache and blurred vision are common. It is most likely in the first few years of the widespread (diffuse) form and with prednisone above 15 mg a day. Prompt treatment with an ACE inhibitor improves the outcome, but a third of patients die within a year.",
+   "conditions": "About one in ten has no high reading. A small rise matters when the usual pressure is low.",
+   "risk": "high",
+   "cites": [
+    {
+     "src": "src-update-2023",
+     "loc": "Clinical Presentation",
+     "quote": "The two hallmark features of SRC are accelerated hypertension and AKI but patients can present with a variety of symptoms including headache, blurred vision"
+    },
+    {
+     "src": "src-update-2023",
+     "loc": "Risk factors",
+     "quote": "the condition can be rapidly recognised and treatment with ACEi initiated promptly. Prompt treatment improves patient outcome"
+    },
+    {
+     "src": "src-update-2023",
+     "loc": "Outcomes",
+     "quote": "Results from the ISRCS showed 36% mortality"
+    },
+    {
+     "src": "ssc-french-2021",
+     "loc": "Table 2",
+     "quote": "Prednisone treatment > 15 mg/day within the last 3 months"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "GIM-28",
+   "topic": "Cystic fibrosis: keep patients apart from each other",
+   "claim": "Thick, sticky mucus and lung infections from early life mark cystic fibrosis. People with cystic fibrosis can pass lung bacteria such as Pseudomonas aeruginosa and Burkholderia to one another, and some strains have caused more illness and death. The 2013 guideline has every patient wear a mask in a clinic and stay at least 6 feet from others with cystic fibrosis. Taking them straight to a room avoids the shared waiting area.",
+   "conditions": "The rule is about contact between people with cystic fibrosis who do not live together. Usual infection control still applies to everyone.",
+   "risk": "medium",
+   "cites": [
+    {
+     "src": "medlineplus-cf",
+     "loc": "Description",
+     "quote": "the body produces mucus that is abnormally thick and sticky"
+    },
+    {
+     "src": "cf-cross-infection-2018",
+     "loc": "Abstract",
+     "quote": "There is considerable evidence of transmission of pathogens between CF patients"
+    },
+    {
+     "src": "cf-cross-infection-2018",
+     "loc": "Introduction",
+     "quote": "Infamous strains associated with increased morbidity and mortality were described"
+    },
+    {
+     "src": "cf-ipc-debate-2020",
+     "loc": "Introduction",
+     "quote": "Mask use by all CF patients and widening the distance from 3 feet to 6 feet"
+    },
+    {
+     "src": "cf-ipc-debate-2020",
+     "loc": "Discussion",
+     "quote": "immediate rooming without a communal waiting area"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NEO-20",
+   "topic": "Tumor shrinkage and living longer",
+   "claim": "A drug for a serious illness can be approved early on a surrogate, a measure such as tumor shrinkage on a scan that is thought to predict a benefit but is not one. Living longer has to be measured directly: compare deaths over the same time in patients who got the drug and similar patients who got the usual treatment.",
+   "conditions": "A surrogate can be well proven for some diseases. An early approval still means a real effect on the tumor.",
+   "risk": "low",
+   "cites": [
+    {
+     "src": "fda-accelerated-approval",
+     "loc": "Accelerated Approval",
+     "quote": "is thought to predict clinical benefit, but is not itself a measure of clinical benefit"
+    },
+    {
+     "src": "fda-accelerated-approval",
+     "loc": "Accelerated Approval",
+     "quote": "These regulations allowed drugs for serious conditions that filled an unmet medical need to be approved based on a surrogate endpoint"
+    },
+    {
+     "src": "fda-surrogate-endpoints",
+     "loc": "Surrogate endpoints",
+     "quote": "A surrogate endpoint does not measure the clinical benefit of primary interest in and of itself"
+    }
+   ],
+   "units": [
+    "gpath"
+   ],
+   "status": "verified",
+   "recorded": "2026-12-31"
   }
  ]
 }
