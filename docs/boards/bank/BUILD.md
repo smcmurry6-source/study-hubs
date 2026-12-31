@@ -204,7 +204,8 @@ and move answers off the middle of its number scales.
   Explain any shortfall and assign follow-up. No credit for decorative pictures.
   Also settle the [pilot's small notes](reports/QB-07.md#the-review), with two fresh passes for each changed question.
   *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25.
-  *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50. Next in this chain: case C if pros is free, otherwise QB-24-03, [from here](reports/QB-24.md#for-the-next-session-case-c-or-qb-24-03).
+  *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50.
+  *December 31, 2026 (QB-24-03).* [Two more cases and one more standalone need their image](reports/QB-24.md#qb-24-03), and the pilot's small notes are done. Cases 16 of 25, standalones 49 of 50. Next in this chain: case C, now that pros is free, then QB-24-04, [from here](reports/QB-24.md#for-the-next-session-case-c-then-qb-24-04).
 
 ## Part 4 · The rest of the subjects
 
@@ -281,9 +282,11 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-16-05](reports/QB-16.md#qb-16-05). Twelve added. Now 134/145 standalones.
   - [x] 2026-12-31 · [QB-16-06](reports/QB-16.md#qb-16-06). Twelve added. Now 146/145 standalones.
 
-  *Done December 31, 2026 (QB-16-01 to QB-16-06).* [Seventy-four added](reports/QB-16.md), none with an image. **Next in this chain: QB-17-01**, [from here](reports/QB-17.md#for-the-next-session-qb-17-01).
+  *Done December 31, 2026 (QB-16-01 to QB-16-06).* [Seventy-four added](reports/QB-16.md), none with an image. Next was [QB-17-01](reports/QB-17.md#qb-17-01).
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
+  - [x] 2026-12-31 · [QB-17-01](reports/QB-17.md#qb-17-01). Twelve added. Now 96/125 standalones.
+  - [ ] QB-17-02 onward, 29 to go, [from here](reports/QB-17.md#for-the-next-session-qb-17-02).
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
 

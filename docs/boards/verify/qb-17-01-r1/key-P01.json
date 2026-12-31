@@ -1,0 +1,16 @@
+{
+ "R01": {
+  "item": "b-oper-0242",
+  "seeded": false,
+  "keyLetter": "B",
+  "inCase": false,
+  "changed": true
+ },
+ "R02": {
+  "item": "b-oper-0241",
+  "seeded": false,
+  "keyLetter": "D",
+  "inCase": false,
+  "changed": true
+ }
+}

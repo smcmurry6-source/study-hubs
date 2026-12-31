@@ -1,0 +1,89 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item gives no patient facts, and the image record says no diagnosis from the image alone unless the item supplies the words the source rests on. The key asks for a referral and the explanation says 'suggest', so it stays inside the limit, but only just.",
+    "suggestion": "Add a short line to the stem, such as the patient's age and 'the hard lumps at both jaw angles have been there for years'."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The image shows shortened roots on tooth 30, which support ameloblastoma over a simple bone cyst and may explain the mobility in the box. The explanation never mentions them.",
+    "suggestion": "Add 'the roots of tooth 30 look shortened' to the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The lesion fills the body, angle and ramus, yet the box is silent on swelling and lip sensation, which a reader would expect.",
+    "suggestion": "Add a finding such as 'Firm swelling at the right jaw angle; lip sensation normal'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'What should the dentist look for?' does not say where; the options are body signs, not image findings.",
+    "suggestion": "Write 'what should the dentist look for on examination?'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The screen-reader text says there is 'a gap between the two central incisors', while the explanation says the crowns nearly touch, which is what the image shows. The same text also states the keyed finding.",
+    "suggestion": "Change the text to 'crowns nearly touching' and describe the roots and dark area as neutrally as access allows."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Three options say the roots spread apart and two say 'broad radiolucency', so overlap alone narrows it to A or D.",
+    "suggestion": "Optional: vary C, e.g. 'Parallel roots around a dense mass'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Heat-tolerant' in the stem points straight at the only heat option.",
+    "suggestion": "Acceptable at difficulty 1, because CDC's rule turns on heat tolerance. No change needed."
+   }
+  ]
+ }
+]

@@ -41,7 +41,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-13-04](../../docs/boards/bank/reports/QB-13.md) ([#839](https://github.com/smcmurry6-source/study-hubs/pull/839)). Ten new professionalism standalones, nine in Practice and Profession.
 - [ ] QB-13-05 onward. Add 16 more prof standalones, at least 14 in Practice and Profession, ideally 15.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
-- [ ] QB-23, QB-24. Cases and images. (Done so far: cases A, B, D, E, F, G and H of QB-23; case C is left. QB-24 so far: [QB-24-01](../../docs/boards/bank/reports/QB-24.md), six more questions that need their image, and [QB-24-02](../../docs/boards/bank/reports/QB-24.md#qb-24-02), three more cases. Its [next steps](../../docs/boards/bank/reports/QB-24.md#for-the-next-session-case-c-or-qb-24-03) are QB-24-03.)
+- [ ] QB-23, QB-24. Cases and images. (Done so far: cases A, B, D, E, F, G and H of QB-23; case C is left. QB-24 so far: [QB-24-01](../../docs/boards/bank/reports/QB-24.md), six more questions that need their image, [QB-24-02](../../docs/boards/bank/reports/QB-24.md#qb-24-02), three more cases, and [QB-24-03](../../docs/boards/bank/reports/QB-24.md#qb-24-03), two more cases and the loose ends. [Next](../../docs/boards/bank/reports/QB-24.md#for-the-next-session-case-c-then-qb-24-04): case C, then QB-24-04.)
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.
 - [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. ([QB-09](../../docs/boards/bank/reports/QB-09.md) is done: 26 of 26. [QB-12](../../docs/boards/bank/reports/QB-12.md) is done: 30, one over its 29. [QB-14](../../docs/boards/bank/reports/QB-14.md) is done: 9, one over its 8. Only QB-13 is left here.)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
@@ -64,14 +64,15 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-16-04](../../docs/boards/bank/reports/QB-16.md#qb-16-04). Twelve more, text only. None was dropped.
 - [x] [QB-16-05](../../docs/boards/bank/reports/QB-16.md#qb-16-05). Twelve more, text only. None was dropped.
 - [x] [QB-16-06](../../docs/boards/bank/reports/QB-16.md#qb-16-06). Twelve more, text only. None was dropped. **QB-16 is done.**
-- [ ] QB-17-01 (operative and prevention, 41 to go, [from here](../../docs/boards/bank/reports/QB-17.md#for-the-next-session-qb-17-01)), then the rest of QB-17 and QB-18. Clinical dentistry.
+- [x] [QB-17-01](../../docs/boards/bank/reports/QB-17.md#qb-17-01). Twelve operative and prevention questions, text only. None was dropped.
+- [ ] QB-17-02 (operative and prevention, 29 to go, [from here](../../docs/boards/bank/reports/QB-17.md#for-the-next-session-qb-17-02)), then the rest of QB-17 and QB-18. Clinical dentistry.
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
   retired and 22 questions shuffle ([report](../../docs/boards/bank/reports/near-repeats.md)).
 - [ ] The other 57 near-repeats, and answers in the middle of number scales: each writing brief settles its unit's. (Radiology's four pairs stay.)
 - [x] Sam's calls: the size limit is 2.2 MB (2026-12-29), and no dentist or faculty reader is available, so the work goes on without one (2026-12-30).
-- [ ] The pilot's [small notes](../../docs/boards/bank/reports/QB-07.md#the-review), with QB-24.
+- [x] The pilot's [small notes](../../docs/boards/bank/reports/QB-07.md#the-review), with QB-24. (#863; `b-rad-0199` stays as it is, right at the 65% limit.)
 - [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
 
 ## Log
@@ -154,6 +155,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-02 in [#862](https://github.com/smcmurry6-source/study-hubs/pull/862) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-02)): three published cases got a picture that one of their questions needs, ten questions changed, 2,369 in all. Case C or QB-24-03 is next.
 - 2026-12-31. The pharm chain did QB-11-01 in [#860](https://github.com/smcmurry6-source/study-hubs/pull/860) ([report](../../docs/boards/bank/reports/QB-11.md)): sixteen questions on microbiology and immunity, 2,385 in all. QB-11 is done, and with it the whole pharm row (QB-08, QB-09, QB-12, QB-14, QB-11).
 - 2026-12-31. Claude Code (the endo chain) did QB-16-06 in [#855](https://github.com/smcmurry6-source/study-hubs/pull/855) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-06)): twelve prosthodontics questions, none dropped, 2,397 in all. **QB-16 is done.** Next in that chain is QB-17-01.
+- 2026-12-31. Claude Code (the gpath chain) did QB-24-03 in [#863](https://github.com/smcmurry6-source/study-hubs/pull/863) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-03)): two more published cases and one standalone need their image, fifteen questions changed, 2,407 in all. Case C is next, then QB-24-04.
+- 2026-12-31. Claude Code (the endo chain) did QB-17-01 in [#865](https://github.com/smcmurry6-source/study-hubs/pull/865) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-01)): twelve operative and prevention questions, none dropped, 2,419 in all. Next in that chain is QB-17-02.
 
 ## Outcome
 

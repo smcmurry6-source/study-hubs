@@ -1,0 +1,22 @@
+{
+  "id": "img-perio-0002",
+  "file": "img-perio-0002.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, lower front teeth and bridge",
+  "alt": "Periapical radiograph of a lower three-unit bridge held by two threaded implants. A natural tooth stands to the left of the bridge, and part of another shows at the right edge. The edge of the bone can be followed beside each implant. The tips of both implants are outside the view.",
+  "shows": "Bone loss from peri-implantitis around both implants of a lower front bridge. At the implant on the image left, the bone is several threads down on both sides. At the one on the image right, it is several threads down on the left side; the right side is near the first threads and hard to judge. The tooth at the image left has bone only near its root tip on the side facing the bridge.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13881251/",
+  "figure": "Figure 22, panel B: \"The corresponding periapical radiograph showing bone loss as a consequence of peri-implantitis.\"",
+  "title": "Peri-implantitis—Is it mainly a clinician-initiated complication of implant therapy?",
+  "author": "Chen ST, Monje A, Strauss FJ, et al.",
+  "date": "2026",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to one panel without its letter; converted to WebP.",
+  "credit": "Chen ST et al., CC BY 4.0",
+  "sha256": "25362dea193998b8129da754bacf03cc232a5d5c9460ca42626ad8d9ca67a9bc",
+  "width": 707,
+  "height": 907
+}

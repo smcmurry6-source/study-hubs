@@ -16593,5 +16593,169 @@
     "kind": "pdf",
     "date": "2019-10-02",
     "citation": "Elite Dental Associates resolution agreement"
+  },
+  "qvist-iatrogenic-damage-1992": {
+    "title": "Progression of approximal caries in relation to iatrogenic preparation damage",
+    "org": "Journal of Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1629452/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=1629452&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1992-07"
+  },
+  "cracked-teeth-outcomes-2024": {
+    "title": "The treatment outcomes of cracked teeth: A systematic review and meta-analysis",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38272437/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=38272437&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2024-03"
+  },
+  "opdam-cracked-composite-2008": {
+    "title": "Seven-year clinical evaluation of painful cracked teeth restored with a direct composite restoration",
+    "org": "Journal of Endodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18570984/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18570984&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008-07"
+  },
+  "curing-light-output-brazil-2026": {
+    "title": "Evaluation of light output from light-curing units used in a public oral health service in Brazil",
+    "org": "Brazilian Dental Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13502927/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13502927",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "light-cure-units-review-2021": {
+    "title": "Utilizing Light Cure Units: A Concise Narrative Review",
+    "org": "Polymers",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8157231/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8157231",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "curing-light-survey-2021": {
+    "title": "Knowledge and Attitude of Dental Clinicians towards Light-Curing Units: A Cross-Sectional Study",
+    "org": "International Journal of Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8219411/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8219411",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "brooks-charcoal-2017": {
+    "title": "Charcoal and charcoal-based dentifrices: A literature review",
+    "org": "JADA",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28599961/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28599961&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017-09"
+  },
+  "zoller-charcoal-abrasivity-2023": {
+    "title": "Relative dentin and enamel abrasivity of charcoal toothpastes",
+    "org": "International Journal of Dental Hygiene",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/36303293/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36303293&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023-02"
+  },
+  "charcoal-fluoride-availability-2025": {
+    "title": "Concentration and Stability of Fluoride Chemically Available in Charcoal-Containing Toothpastes",
+    "org": "Caries Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39527921/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39527921&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "gc-mi-paste": {
+    "title": "MI Paste product page (Recaldent, CPP-ACP)",
+    "org": "GC America",
+    "url": "https://www.gc.dental/america/products/operatory/preventive/mi-paste",
+    "kind": "html",
+    "date": "2026"
+  },
+  "fda-added-sugars-label": {
+    "title": "Added Sugars on the Nutrition Facts Label",
+    "org": "FDA",
+    "url": "https://www.fda.gov/food/nutrition-facts-label/added-sugars-nutrition-facts-label",
+    "kind": "html",
+    "date": "2024"
+  },
+  "who-healthy-diet": {
+    "title": "Healthy diet (fact sheet)",
+    "org": "WHO",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+    "kind": "html",
+    "date": "2026"
+  },
+  "ada-mouthhealthy-dietary-acids": {
+    "title": "Dietary Acids and Your Teeth",
+    "org": "ADA (MouthHealthy)",
+    "url": "https://www.mouthhealthy.org/all-topics-a-z/dietary-acids-and-your-teeth",
+    "kind": "html",
+    "date": "2025"
+  },
+  "ali-silent-gerd-2002": {
+    "title": "Dental erosion caused by silent gastroesophageal reflux disease",
+    "org": "JADA",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12083649/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12083649&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2002-06"
+  },
+  "obayashi-resin-allergy-2023": {
+    "title": "A case report of allergic reaction with acute facial swelling: a rare complication of dental acrylic resin",
+    "org": "Journal of International Medical Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37480276/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37480276&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023-07"
+  },
+  "lazarov-artificial-nails-2007": {
+    "title": "Sensitization to acrylates is a common adverse reaction to artificial fingernails",
+    "org": "Journal of the European Academy of Dermatology and Venereology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17243950/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17243950&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007-02"
+  },
+  "bishop-methacrylate-dental-2020": {
+    "title": "Methacrylate perspective in current dental practice",
+    "org": "Journal of Esthetic and Restorative Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32744420/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32744420&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020-10"
+  },
+  "pontes-bleaching-concentration-2020": {
+    "title": "Effect of Bleaching Gel Concentration on Tooth Color and Sensitivity: A Systematic Review and Meta-analysis",
+    "org": "Operative Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32396502/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=32396502&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2020-05"
+  },
+  "colophony-dentistry-2025": {
+    "title": "Colophony in Dentistry: Routes of Exposure and Reported Reactions",
+    "org": "Dermatitis",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39818979/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39818979&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025-09"
+  },
+  "compomer-composite-umbrella-2022": {
+    "title": "Clinical Effectiveness of Restorative Materials for the Restoration of Carious Primary Teeth: An Umbrella Review",
+    "org": "Peer-reviewed article (PMC)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9225564/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9225564&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "compomer-adhesive-1999": {
+    "title": "Esthetic compomer restorations in posterior teeth using a new all-in-one adhesive: case presentation",
+    "org": "J Esthet Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/10825880/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10825880&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1999"
   }
 }

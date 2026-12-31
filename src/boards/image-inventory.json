@@ -35,9 +35,9 @@
 "b-rad-0113": {"image":"img-rad-0004","reads":"no","why":"A collimation question","hidden":"2 of 2 right without the image, at most 98% sure"},
 "b-rad-0145": {"image":"img-rad-0005","reads":"decides","why":"The direction of the curve is only on the image","hidden":"2 of 2 right without the image, at most 55% sure"},
 "b-rad-0147": {"image":"img-rad-0006","reads":"decides","why":"What hides the area is only on the image","hidden":"1 of 2 right without the image, at most 62% sure"},
-"b-rad-0156": {"image":"img-opath-0004","reads":"helps","why":"The text narrows it to two lesions; the partitions and displaced molar are only on the image","hidden":"2 of 2 right without the image, at most 75% sure. QB-24-02 brought it to 57%, but the last reader could defend a second choice, so the published wording stayed"},
+"b-rad-0156": {"image":"img-opath-0004","reads":"decides","why":"The text says only that tooth 30 is a little loose; the partitions, the pushed molar and where the lesion lies are only on the image","hidden":"2 of 2 right without the image, at most 58% sure"},
 "b-endo-0201": {"image":"img-endo-0001","reads":"no","why":"Asks for the next test, before the image is read","hidden":"2 of 2 right without the image, at most 78% sure"},
-"b-endo-0202": {"image":"img-endo-0001","reads":"decides","why":"How far the dark area reaches is only on the image","hidden":"2 of 2 right without the image, at most 54% sure"},
+"b-endo-0202": {"image":"img-endo-0001","reads":"decides","why":"How far the dark area reaches is only on the image","hidden":"2 of 2 right without the image, at most 44% sure, after QB-24-03 reworded it"},
 "b-endo-0203": {"image":"img-endo-0001","reads":"decides","why":"Fall, fold or resorption: the inside of the tooth is only on the image","hidden":"2 of 2 right without the image, at most 60% sure"},
 "b-endo-0204": {"image":"img-endo-0001","reads":"decides","why":"Whether the root end is open is only on the image","hidden":"2 of 2 right without the image, at most 54% sure"},
 "b-endo-0226": {"image":"img-endo-0002","reads":"decides","why":"Which of the two premolars has the dark area is only on the image","hidden":"2 of 2 right without the image, at most 57% sure, on the first draft"},
@@ -112,7 +112,11 @@
 "b-gpath-0109": {"image":"img-gpath-0001","reads":"no","why":"What makes a carcinoma invasive follows from the text","hidden":"2 of 2 right without the image, at most 97% sure, before the audit reworded it"},
 "b-gpath-0110": {"image":"img-gpath-0001","reads":"decides","why":"Only the photomicrograph shows whether the tumor forms islands and keratin","hidden":"2 of 2 right without the image, at most 60% sure, on the third try"},
 "b-gpath-0139": {"image":"img-gpath-0001","reads":"no","why":"The two deposits are described in the text","hidden":"2 of 2 right without the image, at most 97% sure, before the audit reworded it"},
-"b-peds-0146": {"image":"img-peds-0002","reads":"helps","why":"Whether tooth 14 is caught is only on the image, but a missing upper molar at this age already suggests it","hidden":"2 of 2 right without the image, at most 67% sure, on the last of four tries"}
+"b-peds-0146": {"image":"img-peds-0002","reads":"helps","why":"Whether tooth 14 is caught is only on the image, but a missing upper molar at this age already suggests it","hidden":"2 of 2 right without the image, at most 67% sure, on the last of four tries"},
+"b-opath-0125": {"image":"img-opath-0034","reads":"decides","why":"The text says only that a palatal lump was biopsied; how the cells are arranged is only on the image","hidden":"2 of 2 right without the image, at most 51% sure, on the first try"},
+"b-perio-0120": {"image":"img-perio-0002","reads":"decides","why":"Both implants bleed and probe deeper in the text; whether each has lost bone is only on the radiograph","hidden":"0 of 2 right without the image, at most 31% sure, on the first try"},
+"b-perio-0121": {"image":"img-perio-0002","reads":"no","why":"Asks what the ADA/FDA guide says about recall images","hidden":"not tested"},
+"b-perio-0122": {"image":"img-perio-0002","reads":"no","why":"Asks what counts toward the outlook of tooth 3, which the image does not show","hidden":"not tested"}
 },
 "reserved": [
 {"id":"img-endo-0003","rows":["t-endo-152","t-endo-153","t-endo-154"],"case":"A","unit":"endo","brief":"QB-23","spare":true,"finding":"Tooth 9 (FDI 21): infolding inside the root and an apical lucency toward tooth 10","limits":"Case A backup. No pain in the source, grainy. Tooth 10's test isn't reported. State the tests; don't offer fusion.","reader":"Fresh reader, 2026-12-30: read it the same way unprompted (80% sure)"},
@@ -456,6 +460,16 @@
 {"row":"t-ortho-001","source":"PMC12791180 FIG1; PMC5712114 Fig1 and Fig2; PMC13450904 f2, f4 and f5","why":"Printed letters or small lettered panels"},
 {"row":"t-oms-004","source":"PMC4538768 fig4; PMC8286183 fig1; PMC8147526 fig1","why":"The nerve canal or the depth of the tooth is too faint"},
 {"row":"t-oms-004","source":"PMC4206058 F2; PMC9440348 FIG1; PMC13184778 FIG6 and FIG8; PMC8012125 fig2 and fig3","why":"Arrows or lines drawn on the finding"},
-{"row":"t-oms-023","source":"PMC8855022 FIG1; PMC11559113 F2","why":"Old plates already in place, or too small"}
+{"row":"t-oms-023","source":"PMC8855022 FIG1; PMC11559113 F2","why":"Old plates already in place, or too small"},
+{"row":"t-perio-056","source":"PMC13881251 Fig. 20, panel C","why":"The loss at the back implant is about one thread: the fresh reader picked the wrong implant at phone size"},
+{"row":"t-perio-056","source":"PMC10396069 FIG2","why":"An uncovered implant with clear loss, but the image is so dark that the bone beside it is hard to follow on a phone"},
+{"row":"t-perio-056","source":"PMC12767556 Fig. 3","why":"A one-piece implant: its smooth part can be taken for a normal collar. A usable spare"},
+{"row":"t-perio-056","source":"PMC11176276; PMC10501983","why":"Arrows or boxes on the bone loss"},
+{"row":"t-ortho-008","source":"PMC5034090 Fig. 2","why":"The caption counts two extra teeth and an unerupted incisor; the fresh reader was only 55% sure of the count, and 60% that two teeth can be told apart on a phone. Fine for \"an extra tooth is in the way\", not for a count"},
+{"row":"t-ortho-008","source":"PMC11563462 FIG2 and FIG3; PMC13406281 f004","why":"Arrows, or braces across the finding"},
+{"row":"t-anat-003","source":"PMC10726080 FIG2","why":"A clear, unmarked stone, but it can't decide the nerve question, and naming the stone repeats a rad question"},
+{"row":"t-anat-003","source":"PMC9009967; PMC11513440; PMC6504031; PMC4166645; PMC13590245","why":"Arrows or circles on the stone"},
+{"row":"t-oms-023","source":"PMC8722306 Fig. 3; PMC13764162 f001; PMC9785702 f001, f002 and f004","why":"Arrows or circles on the breaks, or plates and arch bars already in place"},
+{"row":"t-opath-063","source":"PMC10973809 panel A; PMC5012755 F0003; PMC9168016","why":"Poorer color or framing, or a skin tumor"}
 ]
 }

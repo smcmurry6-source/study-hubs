@@ -1,0 +1,50 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Option A says only \"a glass ionomer base\", but its why line states flatly \"The base has no HEMA\". Many glass ionomer bases and liners in everyday use are resin-modified and do contain HEMA (GIC-8). The item's whole lesson is the conventional versus resin-modified distinction, so this line teaches that an unspecified glass ionomer base is safe in a HEMA-allergic patient. The key is unaffected: A is wrong either way because of the adhesive.",
+        "suggestion": "Change option A to \"Composite, bonded with an adhesive over a conventional glass ionomer base\", or change the why line to \"Even if the base is a conventional glass ionomer with no HEMA, the adhesive that bonds the composite has it.\""
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "C and D are the same material and fail for the same reason, and the stem itself removes A (\"All of the office's adhesives contain HEMA\"). A test-wise student can lean to B. D still works as a real trap for someone who doesn't know that resin-modified glass ionomer contains HEMA, but C adds little.",
+        "suggestion": "Replace C with a different material, such as \"Compomer (polyacid-modified composite), bonded with an adhesive\", and rewrite its why line to match."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Conventional glass ionomer is usually given a protective surface coat after placement, and many of those coats are light-cured methacrylate resins. The explanation doesn't mention it, so a reader could follow the key and still expose the patient to methacrylate.",
+        "suggestion": "Add to the explanation: \"Protect the surface with petroleum jelly or another resin-free coat, not a light-cured resin coat.\" Support it with a cited fact."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The cited facts support the HEMA content of adhesives and resin-modified glass ionomer and the acid-base set of the conventional material. None of them says that conventional glass ionomer bonds to tooth without an adhesive, or covers the polyacrylic acid conditioner, though the explanation and B's why line rely on the first and options B and D on the second. Both statements are correct.",
+        "suggestion": "Also cite the glass ionomer fact on chemical adhesion and polyacrylic acid conditioning."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "The key (milk protein allergy) is right. But the stem has the office considering CPP-ACP for white spots, and the explanation calls lactose intolerance \"no reason to avoid the paste\", with nothing on how well it works. From memory (not checked here), the ADA's 2018 nonrestorative caries guideline favors fluoride options such as 5% sodium fluoride varnish for noncavitated lesions and conditionally suggests against 10% CPP-ACP when those are available. A student could take the paste as a first-line treatment.",
+        "suggestion": "Add one sentence to the explanation, after checking the guideline: the item is about who can't use the paste, and fluoride is the better-supported treatment for white spots."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "D mentions hives only from lactose-free milk, so a literal reader could blame the added lactase or wonder whether ordinary milk is tolerated. Milk protein allergy is still by far the best reading.",
+        "suggestion": "Reword D to \"The one who gets hives from milk, even lactose-free milk\"."
+      }
+    ]
+  }
+]
