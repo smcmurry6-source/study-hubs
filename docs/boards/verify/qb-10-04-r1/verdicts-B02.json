@@ -1,0 +1,80 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says to ask her physician to repeat the test but not when, and the memory cue stresses three months. A low eGFR on day three of vomiting may be an acute kidney injury, which GBC-17's own condition says is rechecked sooner. A student could conclude that the repeat waits three months.",
+        "suggestion": "Say 'Ask her physician to repeat the test soon, since a short illness can injure the kidneys; if it stays low for three months, it is chronic.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The eGFR of 52 in the box and the 60 to 89 range in the why line for D have no units.",
+        "suggestion": "Write 'eGFR 52 mL/min/1.73 m²' in the box."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "Option D is weak: 52 is outside the G2 range, so anyone who knows the ranges drops it at once, and it fails for the same three-month reason as A.",
+        "suggestion": "Optional: replace it with a different error, such as 'Acute kidney injury, confirmed', with a why line that one value with no baseline can't confirm it."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The box gives 'mostly mature neutrophils' and a count from last month, but the explanation never uses the first and only says the rise 'matches his'. The student is not told that the rise is 4,700 or that a lack of immature forms also argues against infection.",
+        "suggestion": "Add 'His rose by 4,700, and the cells are mature, not the young forms an infection often brings out.'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The memory cue ('blame the prednisone') is broader than GBC-16, whose condition says a larger rise than expected needs another explanation. The explanation leaves that limit out too.",
+        "suggestion": "Add one sentence to the explanation: 'A much larger rise would need another explanation.'"
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "GBC-16 supports the key, but no cited fact supports the why line for C (an antibiotic without signs of infection adds risk without proven benefit) or for D (stopping prednisone during an asthma flare could be dangerous). Both statements are correct.",
+        "suggestion": "Cite an antibiotic stewardship record for C and a corticosteroid or asthma record for D."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box does not mention pain at day four, although the explanation lists worse pain as a warning sign.",
+        "suggestion": "Add 'Mild soreness, less each day' to the box."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "'Which further finding would best tell jaundice from the effect of the juice?' can be read as asking for any finding that separates the two, in either direction. The why lines for C and D say those findings fit or support the juice, so by the item's own account they help separate them too. A student who picks C (deeper yellow on the tip of the nose, a typical carotene site) has an argument; only the word 'best' protects the key.",
+        "suggestion": "Give the stem a direction: 'Which further finding would point to jaundice rather than the juice?' Then C and D are wrong exactly as their why lines say, and A stays neutral."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for C names the folds beside the nose, and the explanation says carotene shows most where skin is thick or oily. Both are correct, but GBC-15 lists only the palms, soles, forehead and tip of the nose.",
+        "suggestion": "Drop the folds and 'thick or oily', or add a quote that covers them."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "'Here to have a crown seated' is the reason for the visit, not a finding, but it is listed under Current Findings.",
+        "suggestion": "Move it to Background and/or Patient History."
+      }
+    ]
+  }
+]
