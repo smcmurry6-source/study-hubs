@@ -15817,5 +15817,13 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22867808&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2012"
+  },
+  "endo-outcomes-part2-2008": {
+    "title": "Outcome of primary root canal treatment: systematic review of the literature - Part 2. Influence of clinical factors",
+    "org": "International Endodontic Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17931388/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17931388&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
   }
 }

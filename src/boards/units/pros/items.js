@@ -3730,11 +3730,11 @@ const items = [
       'The patient grinds at night'
     ],
     answer: 1,
-    ex: "A narrow biting surface keeps more of the load running down the implant, so it helps to protect the screw. Sideways contact, an external hex and night grinding all work against it. Look for these before tightening the screw a third time, because tightening alone leaves the cause in place. A narrow crown can look like the flaw, since it doesn't match the natural tooth.",
+    ex: "A narrow biting surface keeps more of the load running down the implant, so it helps to protect the screw. Sideways contact, an external hex and night grinding all make the screw more likely to loosen. Look for these before tightening the screw a third time, because tightening alone leaves the cause in place. A narrow crown can look like the flaw, since it doesn't match the natural tooth.",
     why: [
       'Sideways force on an implant crown makes loosening more likely.',
       'Correct. A narrow biting surface is recommended on a single molar implant because it lowers sideways load.',
-      'An external hex allows more small movement under load than an internal connection does.',
+      'In most laboratory studies, an external hex joint resists loosening less well than an internal one.',
       'Grinding overloads the implant crown, and overload can loosen its screw.'
     ],
     cue: 'Loose implant screw: look for side contacts, grinding and an external hex. A narrow biting surface protects it',
@@ -3758,36 +3758,36 @@ const items = [
     cue: 'Fits the cast but not the mouth: suspect the impression. Pour alginate at once',
     refs: ['IMR-15', 'IMR-6'], cc: 'CC31', fk: 'FK3', cog: 3, diff: 2, concept: 'alginate-delayed-pour', sec: 'pros-lab' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0274', phase: 'plan',
-    stem: "A patient who smokes has read that smoking gives implants a 140% higher risk of failure and is sure that an implant would fail. In the meta-analysis behind that figure, the odds ratio was 2.4. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
-    choices: ['4', '5', '7', '24'],
-    answer: 2, fixed: true,
-    ex: "When failure is uncommon, an odds ratio of 2.4 means about 2.4 times the risk. That takes 3 in 100 to about 7 in 100, so about 93 of 100 implants in smokers would still last. The risk is real and worth lowering by quitting, but it is far from certain failure. A percentage increase means little to a patient until it is joined to the starting risk. Four is the tempting answer, from reading \"140% higher\" as 1.4 times.",
+    stem: "A patient who smokes has read that in one meta-analysis smoking gave implants a 140% higher risk of failure, and is sure that an implant would fail. If 3 of every 100 implants fail in people who don't smoke, about how many of every 100 would fail in people who do?",
+    choices: ['4', '7', '14', '42'],
+    answer: 1, fixed: true,
+    ex: "A risk that is 140% higher is the starting risk plus 1.4 times more, or 2.4 times in all. That takes 3 in 100 to about 7 in 100, so about 93 of 100 implants in smokers would still last. The study reported an odds ratio of 2.4, which means nearly the same thing when failure is uncommon. The risk is real and worth lowering by quitting, but it is far from certain failure. Four is the tempting answer, from reading \"140% higher\" as 1.4 times.",
     why: [
       'This multiplies 3 by 1.4. A risk that is 140% higher is 2.4 times as large, not 1.4 times.',
-      'This adds 2.4 to 3. A ratio multiplies the starting risk.',
       'Correct. Three in 100 times about 2.4 is about 7 in 100.',
-      'This reads the odds ratio of 2.4 as 24 in 100. A ratio has to be applied to the starting risk.'
+      'This turns 140% into 14 in 100 and ignores the starting risk.',
+      'This multiplies 3 by 14. A rise of 140% makes the risk 2.4 times as large.'
     ],
     cue: '"140% higher" is 2.4 times: 3 in 100 becomes about 7 in 100',
     refs: ['IMP-39', 'IMP-17'], cc: 'CC13', fk: 'FK10', cog: 2, diff: 2, concept: 'smoking-implant-absolute-risk', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0275', phase: 'plan',
-    stem: "A patient who cares a great deal about how the front teeth look chooses milled complete dentures. The usual two-visit plan goes from records and an on-screen preview straight to the final dentures. Which added step is most likely to prevent a remake over looks?",
+    stem: "An office makes milled complete dentures in two visits: one for records and one for delivery. Several patients have asked for remakes because they disliked the look or the bite felt wrong. The office can add one visit between the two. Which use of it best addresses both complaints?",
     choices: [
-      'Sign off on the on-screen preview with the patient before milling',
-      'Match the preview to photographs of the natural teeth',
-      'Let the patient pick the tooth shape and shade from samples',
-      'Try in a trial denture made from the same design'
+      'Try in a printed base that has no teeth',
+      'Review the on-screen design with the patient',
+      'Try in a printed copy with the teeth in place',
+      'Repeat the jaw records on the milled bases'
     ],
-    answer: 3,
-    ex: "A preview on a screen is hard to judge. A trial denture shows the teeth in the patient's own face, with the lips moving and speaking, while changes are still easy. A review of computer-made dentures found that poor looks and dissatisfaction were common complaints, and that adding a trial denture could mean fewer remakes. Signing off on the preview is the tempting shortcut, but it records approval of something that the patient can't really see yet.",
+    answer: 2,
+    ex: "A trial denture with teeth shows the look, the speech and the bite in the patient's own mouth, while changes are still easy. A review of computer-made dentures found that dissatisfaction and poor looks were among the most common complaints, and that adding a trial denture could mean fewer remakes. Reviewing the design on a screen is the tempting shortcut. But a preview is hard to judge, and it can't test the bite.",
     why: [
-      'A signature records approval, but the patient is still judging a picture on a screen.',
-      'Old photographs help with the design. They do not show how the new teeth look in the mouth.',
-      'Samples help to choose teeth. They do not show the length, position or lip support.',
-      'Correct. The patient sees the real arrangement in the mouth before it is final.'
+      'A base without teeth tests the fit. It shows nothing about the look or the bite.',
+      'A preview on a screen is hard to judge, and it cannot test the bite in the mouth.',
+      'Correct. The patient and dentist can judge the look and the bite before the denture is final.',
+      'New jaw records may correct the bite, but the patient still has not seen the teeth in place.'
     ],
-    cue: 'Looks matter to the patient: try the denture in before the final one is made, even with a digital preview',
-    refs: ['CDN-38', 'CDN-17'], cc: 'CC13', fk: 'FK9', cog: 2, diff: 1, concept: 'milled-denture-trial', sec: 'pros-complete' },
+    cue: 'Milled dentures: a try-in with teeth tests both look and bite before the final one is made',
+    refs: ['CDN-38', 'CDN-17'], cc: 'CC13', fk: 'FK9', cog: 3, diff: 2, concept: 'milled-denture-trial', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0276', phase: 'tx',
     stem: "A healthy patient with no drug allergies is having one implant placed and asks for the week of amoxicillin that a friend took after the same surgery. Which statement does the 2013 Cochrane review on antibiotics for implants support?",
     choices: [
@@ -3807,61 +3807,61 @@ const items = [
     cue: 'Cochrane on implants: one amoxicillin dose an hour before surgery means fewer failures. A week afterward is unproven',
     refs: ['IMP-38'], cc: 'CC26', fk: 'FK8', cog: 2, diff: 2, concept: 'implant-antibiotic-regimen', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0277', phase: 'fu',
-    stem: "A lower implant was placed 24 hours ago, and the patient's lip and chin on that side are still numb. A cone-beam scan shows the tip of the implant inside the mandibular canal. In a report of four patients whose implants were taken out early, feeling came back only in those treated within what time of the injury?",
-    choices: ['6 hours', '36 hours', '1 week', '1 month'],
+    stem: "A lower implant was placed yesterday, and the patient's lip and chin on that side are still numb. A cone-beam scan shows the tip of the implant inside the mandibular canal. In a report of four patients whose implants were taken out early for this kind of injury, what was the longest delay after which feeling still came back?",
+    choices: ['6 hours', '36 hours', '4 days', '1 month'],
     answer: 1, fixed: true,
-    ex: "In that report, the two patients treated at 18 and 36 hours got back almost all feeling, and one of them also had steroid treatment. The two treated at 2 and 4 days didn't improve. Four patients are weak evidence, but at 24 hours this patient is still inside the window. The surgeon should be called today, and the implant should come out as soon as possible. Waiting is tempting because most injuries to this nerve recover within 6 months, but that figure covers all causes, not an implant still sitting in the canal.",
+    ex: "In that report, the two patients treated at 18 and 36 hours got back almost all feeling, and one of them also had steroid treatment. The two treated at 2 and 4 days didn't improve. Four patients are weak evidence, but the surgeon should be called today, because taking the implant out early may help. Waiting is tempting, since most injuries to this nerve recover within 6 months. But that figure covers all causes, not an implant still sitting in the canal.",
     why: [
-      'Too short. Patients treated at 18 and 36 hours recovered, so it is not too late at 24 hours.',
-      'Correct. Both patients who recovered had the implant out by 36 hours.',
-      'Too long. Patients treated at 2 and 4 days did not get feeling back.',
-      'Too long. Pain has eased in some patients treated within 3 months, but that is not the return of feeling.'
+      'Feeling came back after longer delays than this, at 18 and 36 hours.',
+      'Correct. The two patients who recovered had the implant out at 18 and 36 hours.',
+      'The patient treated at 4 days did not get feeling back, and neither did the one treated at 2 days.',
+      'All four implants came out within 4 days, so the report has no recovery this late.'
     ],
-    cue: 'Numb lip and the implant tip in the canal: act the same day. The few reported recoveries came within 36 hours',
+    cue: 'Numb lip and the implant tip in the canal: act the same day. In one report of four patients, feeling came back only when the implant was out by 36 hours',
     refs: ['IMP-37', 'IMP-11', 'IMP-9'], cc: 'CC27', fk: 'FK1', cog: 2, diff: 3, concept: 'implant-nerve-injury-timing', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0278', phase: 'prof',
-    stem: "A company sells a new ceramic for thin molar crowns. Which result says the most about how long these crowns will last in patients?",
+    stem: "A company sells a new ceramic for thin molar crowns and shows four results. Which one says the most about whether the crowns will hold up for years?",
     choices: [
-      'In a press, the crowns held three times the force of a hard bite',
-      'In a chewing machine, none of 20 crowns broke in 1.2 million cycles',
-      'In a 5-year study of patients, 4 of 60 crowns broke',
-      'In a computer model, peak stress was half of what the ceramic can bear'
+      '200 crowns in patients: none broken at 6 months',
+      '20 crowns in a chewing machine: none broken after 1.2 million cycles',
+      '60 crowns in patients: 4 broken at 5 years',
+      '20 crowns in a press: all held three times the force of a hard bite'
     ],
     answer: 2,
-    ex: "Crowns fail from years of small loads, and one hard press can't show that kind of damage. A chewing machine comes closer, which makes its perfect score tempting. But it can't copy a real mouth, with its changing forces, prepared teeth and cement. Patients followed for years show what happens in use, even though some of their crowns broke. A result can look worse and still be better evidence.",
+    ex: "Ceramic crowns tend to fail from years of small loads, so the best result is one from real patients over years. The 5-year study is that result, even though 4 of its crowns broke. A perfect score at 6 months is tempting, but damage from repeated loading hasn't had time to show. A chewing machine repeats the loads, yet it can't copy a real mouth, and laboratory studies rank low as evidence. One hard press shows strength on the first day only.",
     why: [
-      'One press to breaking shows strength on day one. It misses the damage from repeated loading.',
-      'Repeated loading is a better laboratory test, but a machine still cannot copy years in a mouth.',
-      'Correct. It counts real failures in real use over time.',
-      'A model depends on its assumptions, and it leaves out cracks that grow with use.'
+      'Six months is too short to show the slow damage that breaks ceramic crowns.',
+      'Repeated loading is a better laboratory test, but a machine cannot copy years in a mouth.',
+      'Correct. It counts real failures in patients over years.',
+      'One press to breaking shows strength on day one. It misses the damage from repeated loading.'
     ],
-    cue: 'Judge how long a crown lasts by years in patients, not by its breaking force',
-    refs: ['TPR-21'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'crown-lab-test-evidence', sec: 'pros-fixed-clinical' },
+    cue: 'Judge how long a crown lasts by years in patients, not by its breaking force or a perfect score at 6 months',
+    refs: ['TPR-21', 'LOE-1', 'EV-6'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'crown-lab-test-evidence', sec: 'pros-fixed-clinical' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0279', phase: 'dx',
-    stem: "Denture stomatitis has come back for the third time in a year. The denture fits well, is disinfected and stays out at night. The patient took each antifungal as directed, doesn't smoke or use an inhaler, and has a moist mouth. Which blood test is most useful to ask the physician for?",
+    stem: "Denture stomatitis has come back for the third time in a year. The denture is 2 years old, fits well, is disinfected every day and stays out at night. The patient took each antifungal as directed, doesn't smoke or use an inhaler, and has a moist mouth. Which next step fits this history best?",
     choices: [
-      'Hemoglobin A1c',
-      'Liver enzymes',
-      'Total cholesterol',
-      'Uric acid'
+      'Ask the physician to check for diabetes',
+      'Prescribe a 4-week course of the same antifungal',
+      'Make a new denture in a less porous material',
+      'Soak the denture in disinfectant twice a day'
     ],
-    answer: 0, fixed: true,
-    ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks, and hemoglobin A1c checks for it. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. Repeating the antifungal without looking further invites a fourth round.",
+    answer: 0,
+    ex: "The usual local causes have been dealt with: fit, cleaning, night wear, smoking, dry mouth and missed doses. The next step is to look for a reason in the patient's general health. Poorly controlled diabetes is one of the known risks. A weak immune system, blood disorders and poor nutrition also belong on the list, so the physician may order more tests. A longer course is tempting because the drug works each time, but it would leave the reason for the relapses in place.",
     why: [
-      'Correct. Poorly controlled diabetes makes yeast infection under a denture more likely.',
-      'Liver tests matter for some antifungal tablets. They do not explain why the infection returns.',
-      'Cholesterol matters for the heart. It is not among the known risks for denture stomatitis.',
-      'Uric acid is checked for gout. It has no known link with yeast infection.'
+      'Correct. With the local causes dealt with, look for a cause in general health, such as diabetes.',
+      'The infection returned after each full course. More of the same drug leaves the cause in place.',
+      'A denture that fits well and is kept clean is an unlikely cause, so a remake can wait.',
+      'The denture is already disinfected every day and left out at night.'
     ],
     cue: 'Denture stomatitis that keeps coming back despite good care: check for diabetes and weak immunity',
-    refs: ['CDN-39', 'CDN-23', 'CDN-30'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 1, concept: 'recurrent-denture-stomatitis-workup', sec: 'pros-complete' },
+    refs: ['CDN-39', 'CDN-23', 'CDN-30'], cc: 'CC10', fk: 'FK5', cog: 3, diff: 2, concept: 'recurrent-denture-stomatitis-workup', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0280', phase: 'dx',
     stem: "Radiographs show that a 15-year-old girl never formed eight of her permanent teeth, and her upper lateral incisors are cone-shaped. No teeth have been lost. She is healthy and looks otherwise normal. Before planning bridges, the dentist looks for an inherited cause. Which question about her family is most likely to find it?",
     choices: [
-      'Has her brother or her mother\'s brother had thin hair and overheated?',
-      'Has a parent had gray or brown teeth that wore down early?',
-      'Has a brother or sister had thick palms and loose baby teeth?',
-      'Has a relative been able to touch both shoulders together in front?'
+      'Does her brother or her mother\'s brother have thin hair and overheat easily?',
+      'Does either parent have gray or brown teeth that wore down early?',
+      'Does a brother or sister have thick palms and loose baby teeth?',
+      'Does any relative have shoulders that can touch together in front?'
     ],
     answer: 0,
     ex: "Many missing teeth with cone-shaped ones suggest ectodermal dysplasia. The common form is carried on the X chromosome. A girl with one changed copy may have only dental signs, while a brother or her mother's brother has thin hair, little sweat and dangerous overheating. A yes would be a reason for a genetics referral before any bridge is planned. Her normal looks are the trap, because they don't rule it out. A no doesn't end the search, since missing teeth can also run in families with no other signs.",
@@ -3879,36 +3879,36 @@ const items = [
       'Cracked, red corners of the mouth',
       'Grainy bumps in the middle of the palate',
       'Peeling gum around the lower front teeth',
-      'Redness that matches the outline of the denture'
+      'Pinpoint red spots on the palate'
     ],
     answer: 2,
-    ex: "Mucous membrane pemphigoid most often affects the gums, so peeling gum around natural teeth points to it. Denture stomatitis stays under the denture. If she has it, the next step is a biopsy that includes direct immunofluorescence, not a reline or a third antifungal. Cracked corners of the mouth are the tempting choice, since they are also outside the denture, but they go with yeast and a low bite.",
+    ex: "Mucous membrane pemphigoid most often affects the gums, so peeling gum around natural teeth points to it. Denture stomatitis stays under the denture. Lichen planus and pemphigus can make the gum peel too, so the next step is a biopsy that includes direct immunofluorescence, not a reline or a third antifungal. Cracked corners of the mouth are the tempting choice, since they are also outside the denture, but they go with yeast and a bite that has closed down.",
     why: [
       'Cracked corners often come with yeast infection or a bite that has closed down.',
       'Grainy bumps on the palate are a long-standing form of denture stomatitis.',
       'Correct. The gums are the most common site of pemphigoid, and no denture covers these.',
-      'Redness that follows the outline is typical of denture stomatitis.'
+      'Pinpoint red spots are the mildest form of denture stomatitis, often from the denture rubbing.'
     ],
     cue: 'A sore palate under a denture plus peeling gum around natural teeth: biopsy for pemphigoid',
     refs: ['ULV-14', 'ULV-15', 'ULV-16', 'CDN-22', 'CDN-31'], cc: 'CC10', fk: 'FK5', cog: 2, diff: 2, concept: 'pemphigoid-vs-denture-stomatitis', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0282', phase: 'plan',
-    stem: "A lower partial denture will replace the molars on both sides. One premolar that would hold a clasp had a root canal years ago and now needs a crown. Which finding most makes that premolar a poor support as it stands?",
+    stem: "A lower partial denture will replace the molars on both sides. One premolar that would hold a clasp had a root canal 2 years ago and now needs a crown. Which finding most makes that premolar a poor support as it stands?",
     choices: [
-      'It has no response to cold',
+      'Its root filling ends 1 mm short of the root tip',
       'Its bone loss reaches one-fourth of the root',
-      'The dark area at its root tip has healed',
-      'The dentin above the gum is 0.5 mm high'
+      'The dark area at its root tip has shrunk by half in 2 years',
+      'Only 0.5 mm of sound dentin would stand above the crown margin'
     ],
     answer: 3,
-    ex: "A crown on this premolar needs a band of sound dentin to grip, ideally 1.5 to 2 mm high. With 0.5 mm there is almost nothing to hold, and a clasp beside a free-ending base adds bending load. Teeth without a living pulp are already lost about three times as often in people who wear partial dentures. Crown lengthening or slow eruption might gain height, but both cost bone or root support. A good root filling doesn't make up for missing tooth.",
+    ex: "A crown on this premolar needs a band of sound dentin to grip, ideally 1.5 to 2 mm high. With 0.5 mm there is almost nothing to hold, and a clasp beside a free-ending base adds bending load. Teeth without a living pulp are already lost about three times as often in people who wear partial dentures. Crown lengthening or slow eruption might gain height, but both cost bone or root support. The dark area is the tempting choice, but a shrinking one is healing and needs only follow-up.",
     why: [
-      'A tooth with a root canal has no pulp, so no response to cold is expected.',
+      'A root filling that ends within 2 mm of the root tip on the radiograph is in the range that does best.',
       'Teeth that have lost even one-third to one-half of their support can serve when chosen with care.',
-      'Healing at the root tip is a good sign for the tooth.',
+      'A dark area that is shrinking is healing. Follow it, but it does not rule the tooth out.',
       'Correct. There is too little sound dentin for a crown to grip.'
     ],
     cue: 'A root-filled clasp tooth ideally has 1.5 to 2 mm of sound dentin for its crown to grip',
-    refs: ['RPD-29', 'TPR-15', 'PDX-11'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' }
+    refs: ['RPD-29', 'TPR-15', 'PDX-11', 'RPD-30', 'EN-110'], cc: 'CC4', fk: 'FK2', cog: 2, diff: 2, concept: 'root-filled-rpd-abutment', sec: 'pros-rpd' }
 ];
 
 const cases = [

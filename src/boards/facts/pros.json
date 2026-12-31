@@ -10136,6 +10136,36 @@
    ],
    "topic": "alginate-storage",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "RPD-30",
+   "status": "verified",
+   "risk": "low",
+   "claim": "Root canal treatment does better when the filling ends within 2 mm of the root tip on the radiograph and has no voids, when there was no dark area at the root tip beforehand, and when the tooth has a sound restoration. A filling that ends about 1 mm short is therefore acceptable in a tooth that will hold a partial denture.",
+   "conditions": "A systematic review of 63 studies, read as an abstract. It is about healing after the root canal, not about teeth that hold a partial denture. Don't key one exact distance.",
+   "cites": [
+    {
+     "src": "endo-outcomes-part2-2008",
+     "loc": "Abstract",
+     "quote": "root filling extending to 2 mm within the radiographic apex"
+    },
+    {
+     "src": "endo-outcomes-part2-2008",
+     "loc": "Abstract",
+     "quote": "were found to improve the outcome of primary root canal treatment significantly"
+    }
+   ],
+   "see": [
+    "RPD-29",
+    "EN-72",
+    "EN-110"
+   ],
+   "units": [
+    "pros",
+    "endo"
+   ],
+   "topic": "root-filling-length",
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -1,0 +1,285 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0274",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem supplies both the 2.4 and the 3 in 100, so C falls out of multiplying the only two numbers given. It also undercuts the intended trap in A (reading '140% higher' as 1.4 times), because the correct multiplier is printed in the stem.",
+          "suggestion": "Drop the sentence that gives the odds ratio and ask for the number from '140% higher' and the 3 in 100 alone. Keep the odds ratio for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0272",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D states as settled that an external hex 'allows more small movement under load than an internal connection does'. IMP-24 says this is mostly laboratory evidence, that the source words it as 'speculated', and that no qualitative data directly compare loosening.",
+          "suggestion": "Soften why D: 'In most laboratory studies, an external hex joint resists screw loosening less well than an internal one.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "In the explanation, 'all work against it' has an unclear 'it' (the narrow surface, the load or the screw).",
+          "suggestion": "Write 'all make the screw more likely to loosen'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0280",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "Choice A, 'had thin hair and overheated', is awkward: it can read as one overheating episode, and it leaves out the poor sweating that makes the clue specific.",
+          "suggestion": "Reword A: 'Does her brother or her mother's brother have thin hair and overheat easily?' and put B to D in the same form."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0275",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense. The stem announces the gap ('goes from records and an on-screen preview straight to the final dentures') and asks for the added step that prevents a remake over looks. C is the only choice in which the patient wears anything. A and D only rework the preview, and B only picks teeth. No knowledge of digital dentures is needed.",
+          "suggestion": "Take 'straight to the final dentures' out of the stem and make the wrong choices real in-mouth or design steps that miss the problem, such as a printed base tried in without teeth to check retention, a bite record repeated on the milled base, or a second scan of the ridges. Or ask what a trial denture shows that the on-screen preview can't."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0278",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks how long the crowns will last 'in patients', and A opens 'In a 5-year study of patients'. A is the only choice with patients or years in it; B, C and D name a press, a computer model and a machine. The echo and the odd one out give the answer with no knowledge of ceramic fatigue.",
+          "suggestion": "Remove the echo and the odd one out. Either offer at least two clinical results of different worth (for example, 60 crowns followed for 5 years with 4 broken, 200 crowns followed for 6 months with none broken, a survey of dentists who like the crowns) beside the chewing machine, or ask only about laboratory results: why a high single-load breaking force does not predict how long a crown lasts."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The keyed principle, that patients followed over time are the best evidence, isn't in the cited source. TPR-21 says so itself; it supports only the point about single-load tests and repeated loading.",
+          "suggestion": "Add a fact record on clinical follow-up versus laboratory evidence, or build the key on the fatigue point that TPR-21 supports."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0282",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and D can't tempt anyone. D says that the dark area 'has healed', which is good news in plain words, and the stem has already said that the tooth had a root canal, so B is expected. That leaves a mild one-fourth bone loss against a tiny 0.5 mm, and C wins by elimination without knowing about the ferrule.",
+          "suggestion": "Replace B and D with findings that sound worrying but are acceptable, such as 'It has slight mobility within the normal range', 'Its root filling ends 1 mm short of the root tip' or 'It has an old post that is still firmly in place'. Check each one against a fact record."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "C measures dentin 'above the gum', but TPR-15 measures the ferrule from the crown margin. A margin can sit slightly below the gum, so 0.5 mm above the gum isn't always 0.5 mm for the crown to grip.",
+          "suggestion": "Reword C: 'Only 0.5 mm of sound dentin would be left above the crown's margin'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0276",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0271",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The statement that the index is meant to help a dentist decide when to refer is quoted only from the ACP's partial edentulism presentation, while this patient has no teeth.",
+          "suggestion": "Cite the same benefit from the complete edentulism paper if it is there, or word it as a purpose of the ACP index system."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0279",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Only A has any link with infection. Total cholesterol, uric acid and liver enzymes are implausible for a yeast infection that keeps returning, so general knowledge that diabetes brings infections answers it, and none of the careful denture history is needed. CDN-39 rules out the plausible rival tests (blood count, HIV, iron or vitamins) because they would also be defensible, so this format can't have good wrong choices.",
+          "suggestion": "Change what is asked. For example, 'What is the best next step?' with: a longer course of the same antifungal; a remake of the denture; a medical evaluation that includes a diabetes test; a stronger denture disinfectant. The history in the stem then decides it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0277",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Read literally, C and D are also true. All four patients were treated within 4 days, so feeling did come back 'only in those treated within' 1 week, and within 1 month. The question means the longest delay that was still followed by recovery, but it doesn't say so.",
+          "suggestion": "Ask: 'In a report of four patients whose implants were taken out early, what was the longest delay after which feeling still came back?' with choices such as 6 hours, 36 hours, 4 days and 1 month."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The cue says 'The few reported recoveries came within 36 hours', as if this covered everything published. IMP-37 is one report of four patients, and the explanation itself says that most injuries to this nerve recover.",
+          "suggestion": "Change the cue to: 'Numb lip and the implant tip in the canal: act the same day. In one report of four patients, feeling came back only when the implant was out by 36 hours'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's patient is at 24 hours. A window of 6 hours would already have closed, so A is easy to drop, and the patient's details aren't otherwise needed to answer.",
+          "suggestion": "Leave out the 24 hours, or ask what should be done now so that the case matters."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'The implant should come out as soon as possible' is a firm instruction resting on four cases, while IMP-37 says only that early removal 'may help'.",
+          "suggestion": "Write 'the surgeon should be called today, because taking the implant out early may help'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0281",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C names the denture itself ('matches the outline of the denture'), so it rules itself out in a question that asks what points away from denture stomatitis.",
+          "suggestion": "Replace C with a finding that needs knowledge, such as 'Pinpoint red spots on the palate'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation moves from peeling gum to pemphigoid without saying that lichen planus and pemphigus can look the same (ULV-15), which is the reason for the biopsy.",
+          "suggestion": "Add: 'Lichen planus and pemphigus can cause peeling gum too, so a biopsy has to tell them apart.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'A low bite' in the explanation is unclear and doesn't match why B ('a bite that has closed down').",
+          "suggestion": "Use 'a bite that has closed down' in both places."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0273",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why C (stone has set by about 45 minutes) and why D (set stone keeps its size for days) have no support in the cited facts, which cover only alginate.",
+          "suggestion": "Add a fact record on gypsum setting time and the stability of set stone."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
