@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, third batch (QB-16-03)
+
+Thirteen new prosthodontics questions, 2,277 in all: crown lengthening that would open a molar's roots, the jaw position to record with no teeth, dentures that are too tall, short molar walls, an upper denture that drops and gags, a denture lost in a nursing home, new dentures with dementia, two missing front teeth and room for one implant, a plate placed during jaw surgery, an implant card, sertraline and implants, a low tuberosity, and a crown under a new partial denture.
+No key was wrong. A fourteenth, on when a bridge beats an implant, was dropped because its last read could defend a different answer. The check and the audit found six that could be guessed or misread, and all were rewritten. 4 helpers. Next in this chain is QB-16-04. [Report](bank/reports/QB-16.md#qb-16-03).
+
 ### 2026-12-31 · Physiology (QB-21-03)
 
 Sixteen new physiology questions, 2,264 in all, which leaves physiology at 54 of 56: cramping hands before an injection, a saturation that hides carbon dioxide, severe anemia at 99%, carbon monoxide by a heater, ketoacidosis breathing, a blood gas in COPD, low potassium with worn teeth, aches after a dive, 90% on a mountain, a diver's crown, how long an oxygen cylinder lasts, yogurt against juice, pellagra, B12 after bowel surgery, lost lamina dura on dialysis and who gains from chewing gum.

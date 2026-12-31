@@ -3252,7 +3252,241 @@ const items = [
       'This plans for shrinkage. With regrowth, the edges would end up deeper still.'
     ],
     cue: 'After crown lengthening in front: keep temporaries 3 to 6 months while the gum grows back',
-    refs: ['TPR-18', 'TPR-16', 'TPR-14'], cc: 'CC12', fk: 'FK6', cog: 3, diff: 2, concept: 'margins-after-crown-lengthening', sec: 'pros-fixed-clinical' }
+    refs: ['TPR-18', 'TPR-16', 'TPR-14'], cc: 'CC12', fk: 'FK6', cog: 3, diff: 2, concept: 'margins-after-crown-lengthening', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0245', phase: 'plan',
+    stem: "A lower first molar broke on the cheek side, and the sound edge is now level with the bone. Crown lengthening with bone removal is being considered. Which finding argues most against it?",
+    choices: [
+      'A root canal filling is already in place',
+      'Probing depths are only 2 mm all around',
+      'The furcation starts 2 mm below the bone edge',
+      'The roots sit 12 mm deep in the bone'
+    ],
+    answer: 2,
+    ex: "The crown edge needs about 3 mm between it and the bone, so at least 3 mm of bone would have to come off. Here that would open the space between the roots. In a study of 26 lower molars, 10 had furcation involvement 5 years after crown lengthening, against none of the crowned molars that had no surgery. Extraction or another plan is safer. The shallow probing depths are the tempting choice, but they only rule out trimming gum alone.",
+    why: [
+      'A sound root canal filling doesn\'t make bone removal riskier.',
+      'This means there is no extra gum to trim. It is why bone has to come off, not a reason against it.',
+      'Correct. Taking off 3 mm or more of bone would expose the opening between the roots.',
+      'Long roots in bone help. The tooth can lose a little support and still carry a crown.'
+    ],
+    cue: 'Before crown lengthening on a molar: check how far the furcation is below the bone',
+    refs: ['TPR-19', 'TPR-14', 'TPR-16'], cc: 'CC36', fk: 'FK1', cog: 2, diff: 2, concept: 'crown-lengthening-furcation', sec: 'pros-fixed-clinical' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0247', phase: 'tx',
+    stem: "A patient with no natural teeth has worn the same dentures for 15 years. The denture teeth are flat, and the jaw now slides forward to find a bite. Which jaw position should be recorded for new dentures, and why?",
+    choices: [
+      'Centric relation, because it can be found again at each visit',
+      'Centric relation, because it holds the condyles as far back as they go',
+      'The forward bite, because the jaw muscles have adapted to it',
+      'The forward bite, because it keeps the height the patient is used to'
+    ],
+    answer: 0,
+    ex: "With no teeth and a worn-out bite, there is no reliable tooth position to copy. Centric relation is set by the condyles, not by tooth contact, and it can be found again from visit to visit. The current Glossary puts the condyles up and forward against the slopes in front of them, not as far back as possible. The forward bite is tempting because it feels normal, but it came from worn denture teeth.",
+    why: [
+      'Correct. It depends on the joints, so it can be found again when there are no teeth to guide the jaw.',
+      'The position is right, but this is the old definition. The condyles sit up and forward.',
+      'The slide forward follows the worn denture teeth. It isn\'t a stable position to build new ones on.',
+      'Height is set separately. The worn teeth have probably lost some of it.'
+    ],
+    cue: 'No teeth to guide the bite: record centric relation, which the condyles set',
+    refs: ['OCC-1', 'OCC-2', 'OCC-3'], cc: 'CC31', fk: 'FK1', cog: 2, diff: 2, concept: 'centric-relation-edentulous', sec: 'pros-occlusion' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0248', phase: 'fu',
+    stem: "Two weeks after getting new complete dentures, a patient has a lower ridge that is sore all over and jaws that are tired by evening. The borders fit, and the bite is even. On repeated readings, nose to chin is 71 mm at rest and 70 mm with the teeth together. Which change is most likely to help?",
+    choices: [
+      'Reset the teeth so the jaw closes about 2 mm farther',
+      'Reset the teeth so the jaw closes about 2 mm less',
+      'Add a soft liner to the lower denture',
+      'Shorten the borders of the lower denture'
+    ],
+    answer: 0,
+    ex: "The space between the teeth at rest is only 1 mm. About 2 to 4 mm is usual. The dentures are too tall, so the teeth meet too soon, the muscles tire and the ridge is loaded too often. Closing the bite about 2 mm brings the space back to 3 mm. A soft liner is tempting because it cushions a sore ridge, but the denture would still be too tall.",
+    why: [
+      'Correct. It raises the rest space from 1 mm to about 3 mm, inside the usual 2 to 4 mm.',
+      'This would make the dentures taller still and take away the last of the rest space.',
+      'It cushions the ridge but leaves the height, which is the cause, as it is.',
+      'A long border makes a sore spot along that edge, not soreness all over. These borders fit.'
+    ],
+    cue: 'Sore all over with tired jaws: measure the rest space. Under 2 mm suggests that the dentures are too tall',
+    refs: ['CDN-34', 'CDN-9', 'CDN-12'], cc: 'CC37', fk: 'FK1', cog: 3, diff: 2, concept: 'denture-too-tall-discomfort', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0249', phase: 'tx',
+    stem: "A lower molar is being prepared for a cast metal crown. The walls are 3 mm tall and converge 12 degrees in total, and the margin can't go any deeper. Which addition best helps the crown resist tipping?",
+    choices: [
+      'Grooves in the cheek and tongue walls',
+      'Grooves in the mesial and distal walls',
+      'A wider shoulder at the margin',
+      'A long bevel at the margin'
+    ],
+    answer: 1,
+    ex: "A molar needs walls about 4 mm tall, so 3 mm is too short even though the 12-degree taper is good. Grooves or boxes make up for it. Guidelines prefer them on the mesial and distal walls, because chewing pushes a crown toward the cheek or tongue, and grooves there stand across that path. Cheek and tongue grooves are the tempting choice, but they line up with the push.",
+    why: [
+      'Grooves are the right idea, but here they line up with the cheek-to-tongue push.',
+      'Correct. Guidelines prefer the mesial and distal walls, where grooves block a cheek-to-tongue tip.',
+      'A shoulder makes room for material at the edge. It doesn\'t make up for short walls.',
+      'A bevel changes how the edge fits. It doesn\'t make up for short walls.'
+    ],
+    cue: 'Molar walls under 4 mm: add grooves or boxes on the mesial and distal',
+    refs: ['TPR-20', 'TPR-6'], cc: 'CC31', fk: 'FK3', cog: 2, diff: 2, concept: 'short-molar-proximal-grooves', sec: 'pros-fixed-prep' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0250', phase: 'fu',
+    stem: "A new upper complete denture drops when the patient coughs, and it also makes the patient gag. Its back edge ends on the hard palate, in front of the hamular notches. Which change is most likely to help both problems?",
+    choices: [
+      'Shorten the back edge a little more',
+      'Thin the back edge and keep its length',
+      'Extend it to where the soft palate starts to move, with a seal',
+      'Extend it onto the part of the soft palate that moves, with a seal'
+    ],
+    answer: 2,
+    ex: "The back edge should run through both hamular notches along the vibrating line, where the soft palate starts to move, with a seal that presses gently into the tissue. That seal holds the denture up, and close contact there also lessens gagging. Shortening is tempting in a patient who gags, but it leaves the edge on hard palate, where it can't seal.",
+    why: [
+      'Less coverage loses more seal, so the denture drops more, and a loose edge can keep setting off the gag.',
+      'A thinner edge may feel better, but it still ends on hard palate with no seal.',
+      'Correct. A seal along this line improves hold and lessens gagging.',
+      'The moving palate would break the seal and push the denture down.'
+    ],
+    cue: 'Upper denture drops and gags: check that the back edge reaches the vibrating line',
+    refs: ['CDN-4', 'CDN-5'], cc: 'CC37', fk: 'FK1', cog: 2, diff: 2, concept: 'short-posterior-border', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0251', phase: 'prof',
+    stem: "A resident of a Medicare-certified nursing home lost a lower denture in the laundry. The dentist's next visit to the home is in 5 weeks. The family asks what federal rules require of the home. Which answer is correct?",
+    choices: [
+      'A dental referral within 3 days, with the reasons for any delay on record',
+      'A dental referral within 3 days, and a new denture paid for by the home',
+      'A dental referral within 14 days, or sooner if the resident is losing weight',
+      'A soft diet right away, with the denture handled at the next scheduled dental visit'
+    ],
+    answer: 0,
+    ex: "The home has 3 days to refer a resident whose denture is lost or damaged. If it takes longer, it still has to refer, and it has to document why it was late and what it did so the resident could eat and drink. Who pays is a separate question. The home must have a policy that says when the loss is its responsibility, and it can't charge the resident then. Leaving it for the next visit is tempting, but the referral itself can't wait 5 weeks.",
+    why: [
+      'Correct. A late referral has to be explained, along with how the resident could still eat and drink.',
+      'The time is right, but the home pays only when its own policy makes the loss its responsibility.',
+      'The rule gives 3 days, and it doesn\'t wait for weight loss.',
+      'A soft diet may help for now, but it doesn\'t replace the referral.'
+    ],
+    cue: 'Nursing home, lost or broken denture: refer within 3 days',
+    refs: ['PDX-22'], cc: 'CC54', fk: 'FK9', cog: 1, diff: 2, concept: 'nursing-home-lost-denture', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0252', phase: 'plan',
+    stem: "A patient with moderate dementia has worn the same complete dentures every day for 14 years. They are now loose, and the teeth are worn. A new set is planned. What should guide its shape?",
+    choices: [
+      'Set the teeth over the crests of the ridges, for the best stability',
+      'Keep the outer shape and tooth positions of the old set',
+      'Make the borders and outer surfaces fuller, for the best hold',
+      'Use larger front teeth and more lip support, for a younger look'
+    ],
+    answer: 1,
+    ex: "The tongue, lips and cheeks learn the outer shape and tooth positions of a denture, and learning a new shape gets harder with age and is probably harder still with dementia. A copy keeps that shape and still corrects what is wrong, here the fit and the worn bite. The evidence is limited, mostly expert papers and case reports. Better stability is a tempting goal, but a set that feels strange may not be worn at all.",
+    why: [
+      'It may be stable, but it moves the teeth away from where the tongue and cheeks expect them.',
+      'Correct. The new set feels familiar, and its fit and bite can still be corrected.',
+      'Hold comes from correcting the fit. Extra bulk gives the patient a new shape to learn.',
+      'It may please the family, but it is another new shape to learn.'
+    ],
+    cue: 'Dementia and a familiar old denture: copy the shape, fix the fit and the bite',
+    refs: ['CDN-35'], cc: 'CC14', fk: 'FK9', cog: 2, diff: 1, concept: 'copy-denture-dementia', sec: 'pros-complete' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0253', phase: 'plan',
+    stem: "Teeth 9 and 10 have been missing for years. The neighbors have drifted in, so the gap is only 12 mm wide. The narrowest implant suited to the site is 3.5 mm. The patient wants fixed teeth, accepts narrow ones and won't wear braces. Which plan is best?",
+    choices: [
+      'Two implants, each 1.5 mm from the nearest tooth and 2 mm apart',
+      'Two implants, each 1 mm from the nearest tooth and 3 mm apart',
+      'One implant, with a bridge from it to natural tooth 11',
+      'One implant, with the second tooth cantilevered from its crown'
+    ],
+    answer: 3,
+    ex: "Two implants need at least 1.5 mm beside each tooth and 3 mm between them. With 3.5 mm implants that adds up to 13 mm, and there are 12. One implant can carry both teeth, with the second one hanging from the first. In front teeth, small studies found about the same implant survival as with two implants over about 3 years. Each two-implant plan is tempting because it keeps one of the limits, but it breaks the other.",
+    why: [
+      'The implants are too close to each other. They need about 3 mm to keep the bone between them.',
+      'The implants are too close to the teeth. They need at least 1.5 mm.',
+      'In one long-term study, bridges that join an implant to a tooth had the lowest survival.',
+      'Correct. It keeps every spacing limit, and it is an accepted choice for two front teeth.'
+    ],
+    cue: 'Two implants side by side: 1.5 mm to each tooth, 3 mm between. If two won\'t fit in front, one can carry both',
+    refs: ['IMP-6', 'IMP-31', 'PDX-17'], unnamed: { 'IMP-6': 'The 1.5 mm and 3 mm minimums are the same in every source we cite.', 'PDX-17': 'No figure is used, only that tooth-to-implant bridges did worst.' }, cc: 'CC12', fk: 'FK1', cog: 3, diff: 2, concept: 'two-missing-teeth-one-implant', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0254', phase: 'plan',
+    stem: "In 10 days, surgeons will remove half of a patient's upper jaw for cancer. The teeth on the other side are sound. Which plan is best for the first plate that covers the opening?",
+    choices: [
+      'Impressions now, and the plate placed when the packing comes out',
+      'Impressions now, and the plate placed during the operation',
+      'Impressions when the packing comes out, and the plate placed that week',
+      'Impressions at 3 months, and the plate placed once healing is complete'
+    ],
+    answer: 1,
+    ex: "Surgery leaves an opening from the mouth into the nose, so speech turns nasal and food and drink leak through. A surgical obturator, a plate made on a cast from before surgery, covers the opening from day one. In a small study, patients who got one in the operating room returned to normal function faster than those with only a dressing. Waiting for the packing to come out is tempting because the opening can then be seen, but the surgeon can trim the plate to fit.",
+    why: [
+      'The timing of the impressions is right, but the patient would go without a plate in the first days.',
+      'Correct. The plate closes the opening right away, and it can be adjusted in the operating room.',
+      'The opening would stay uncovered at first, and the mouth is sore and hard to take an impression of.',
+      'This is the timing of the final plate, about 3 to 4 months after surgery.'
+    ],
+    cue: 'Upper jaw surgery planned: impressions before, a plate placed in the operating room',
+    refs: ['PDX-23'], cc: 'CC12', fk: 'FK6', cog: 2, diff: 2, concept: 'surgical-obturator-timing', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0255', phase: 'prof',
+    stem: "A patient with a screw-retained implant crown at tooth 30 is moving abroad. The dentist gives the patient a card to carry. If the crown's screw breaks, which entry on the card would help a new dentist most to find the right replacement?",
+    choices: [
+      'The implant\'s diameter and length',
+      'The screw\'s tightening torque',
+      'The crown\'s material and laboratory',
+      'The implant\'s maker and model'
+    ],
+    answer: 3,
+    ex: "Screw types and tightening torques differ from one implant system to another. When nobody knows the system, repairs are harder, and the implant or its parts can be damaged. The FDA tells patients to ask for the brand and model and keep them. Diameter and length are the tempting choice because they describe the implant, but many systems share the same sizes and use different screws.",
+    why: [
+      'Size helps only once the system is known. Implants of the same size come in different systems.',
+      'It helps when the new screw goes in, but it can be looked up once the system is known.',
+      'These would help to remake the crown, not to find its screw.',
+      'Correct. They name the system, the first thing anyone needs to find the right screw and driver.'
+    ],
+    cue: 'Give every implant patient a card with the maker and model',
+    refs: ['IMP-32'], cc: 'CC46', fk: 'FK9', cog: 2, diff: 1, concept: 'implant-identity-record', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0256', phase: 'prof',
+    stem: "A patient whose depression is well controlled with sertraline wants an implant. A pooled analysis of six retrospective cohort studies found that implants failed about 2.4 times as often in people who took drugs of this type. What should the dentist do?",
+    choices: [
+      'Discuss the link during consent, and leave the drug as it is',
+      'Leave the drug as it is, and don\'t raise a link that isn\'t proven',
+      'Ask the prescriber to pause the drug until the implant heals',
+      'Advise a bridge, since the drug more than doubles the risk'
+    ],
+    answer: 0,
+    ex: "The link is worth telling the patient about, but cohort studies like these can't show that the drug is the cause. People who take it may differ in other ways, and a 2022 cohort found no clear link. No study shows that pausing the drug saves implants. Stopping it has known risks: in a trial of people who felt well on antidepressants, depression came back within a year in 56% of those who tapered off and 39% of those who stayed on. Pausing is the tempting answer because it treats the link as a cause.",
+    why: [
+      'Correct. The patient learns about a possible risk, and a treatment that works isn\'t disturbed.',
+      'A link that is unproven as a cause can still matter to the patient. The authors advise raising it.',
+      'This treats a link as a cause. Stopping has known harms and no proven benefit for the implant, so there is nothing to ask the prescriber for.',
+      'A higher risk doesn\'t make failure likely. In these studies, most people on the drug had no failure.'
+    ],
+    cue: 'A link in cohort studies: tell the patient, but don\'t stop a drug that is working',
+    refs: ['IMP-33'], cc: 'CC41', fk: 'FK10', cog: 3, diff: 2, concept: 'ssri-and-implant-failure', sec: 'pros-implants' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0257', phase: 'plan',
+    stem: "A patient needs upper and lower complete dentures. With the jaw held at the planned bite, there is 4 mm between the right maxillary tuberosity and the retromolar pad. Which sequence is best?",
+    choices: [
+      'Final impressions, then dentures with thinner bases in that area',
+      'Final impressions, then dentures with a bite 6 mm taller than planned',
+      'Radiograph of the site, then final impressions, then tuberosity surgery at delivery',
+      'Radiograph of the site, then tuberosity surgery, then final impressions'
+    ],
+    answer: 3,
+    ex: "Two denture bases need at least about 1 cm between the tuberosity and the pad at the planned bite, and this patient has 4 mm. So the tuberosity should be reduced. The sinus can reach down into it, so a radiograph comes first, to show how much can safely come off. Final impressions wait until the new shape has healed. Thinner bases are tempting because they avoid surgery, but 4 mm is well short of the space needed.",
+    why: [
+      'Both bases would have to share 4 mm. Thin ones are likely to touch or break.',
+      'The bite was set for this face. A bite 6 mm taller would probably leave no space between the teeth at rest.',
+      'The impressions would record the bulk that is about to be removed, so the denture wouldn\'t fit.',
+      'Correct. The radiograph shows the sinus, and the impressions record the final shape.'
+    ],
+    cue: 'Under 1 cm at the tuberosity: radiograph for the sinus, reduce it, then impressions',
+    refs: ['PPS-4', 'CDN-9'], cc: 'CC12', fk: 'FK1', cog: 2, diff: 2, concept: 'tuberosity-before-impressions', sec: 'pros-planning' },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0258', phase: 'plan',
+    stem: "A new lower partial denture will be supported by tooth 28, which has a failing filling and needs a crown. The partial denture has been designed. Which order gives the best fit?",
+    choices: [
+      'Framework impression, then a crown shaped to fit the finished framework',
+      'Crown shaped for the rest and clasp, then the framework impression',
+      'Crown matched to the original tooth, then the framework impression',
+      'Framework impression, with the crown made after the denture is delivered'
+    ],
+    answer: 1,
+    ex: "The crown has to be part of the design. It is built with a seat for the rest, a flat guiding side and an undercut for the clasp, and the new framework is then made to fit it. Fitting a crown to a finished framework can be done, and is useful when a good partial denture already exists. That makes it tempting, but it is harder, and here the framework hasn't been made yet.",
+    why: [
+      'This is a rescue for a partial denture that already exists. It is complex, and here it can be avoided.',
+      'Correct. The crown carries the features the design needs, and the framework is made to fit it.',
+      'The original shape leaves out the rest seat, guiding side and undercut that the design needs.',
+      'The crown would change the tooth under a framework that already fits.'
+    ],
+    cue: 'Crown on a partial denture tooth: design first, crown second, framework third',
+    refs: ['RPD-27', 'RPD-16', 'RPD-11'], cc: 'CC12', fk: 'FK3', cog: 2, diff: 2, concept: 'crown-before-framework', sec: 'pros-rpd' }
 ];
 
 const cases = [

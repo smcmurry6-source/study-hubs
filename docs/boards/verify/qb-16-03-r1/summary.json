@@ -1,0 +1,339 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0248",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key rests on one pair of face-height readings with a 1 mm difference, and rest position is known to vary between readings (CDN-9).",
+          "suggestion": "Say 'On repeated measurements, nose to chin is 71 mm at rest and 70 mm with the teeth together.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option C only lengthens the denture. The explanation credits the improvement to a seal pressed gently into the tissue, which the option never mentions.",
+          "suggestion": "Make C 'Extend it to where the soft palate starts to move, and add a seal there', and give D a matching second clause so that C isn't the longest."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0246",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Keyed option A, 'It would cost little healthy tooth that crowns would have spared', is very hard to parse. A student who knows the concept can read it as saying that crowns spare tooth and a bridge costs it, which is an argument against the bridge. The item then tests sentence parsing instead of the abutment decision.",
+          "suggestion": "Reword A to something like 'It would remove little more tooth than those two teeth already need to lose', keeping the other options at a similar length."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says teeth 18 and 20 are 'due for crowns either way'. A vital tooth that has lost two cusps could also take a bonded partial-coverage restoration, so the need for full crowns is a planning judgment that the stem leaves out.",
+          "suggestion": "State in the stem that both teeth are planned for crowns, or say in the explanation 'usually need full or partial crowns either way'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B (switching between two shapes makes it harder to adapt) is reasonable but nothing in CDN-35 supports it.",
+          "suggestion": "Tie it to the fact: 'The new shape is still unfamiliar, and the patient is likely to go back to the old, ill-fitting set.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0251",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "key",
+        "rationale",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "Keyed option C, 'A dental referral within 3 days, or a record of how the resident is eating meanwhile', reads as a free choice between a referral and a note about eating. 42 CFR 483.55 doesn't allow that: the referral is always owed, and when it is late the home must document both what it did so the resident could eat and drink adequately and the circumstances that caused the delay. As worded, the key teaches that charting can replace the referral, and it makes D (soft diet now, denture at the next visit) look compliant if the diet is charted.",
+          "suggestion": "Reword C to 'A dental referral within 3 days, with any delay explained and the resident's eating documented'. Trim or lengthen the others to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'A lost denture is tempting to leave for the next visit, but 5 weeks is far too long' mixes up the time to refer with the time to be seen. PDX-22 says the rule sets only the time to refer, so a home that refers on day 2 for a visit in 5 weeks has met the 3-day limit.",
+          "suggestion": "Say 'Waiting for the next visit before telling the dentist would miss the 3-day limit for the referral.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The rule applies to homes that take Medicare or Medicaid, and the stem doesn't say that this one does.",
+          "suggestion": "Start with 'A resident of a Medicare-certified nursing home lost a lower denture in the laundry.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The printed quotes don't include the words requiring the reason for the delay, although the explanation and the why line for C rely on it.",
+          "suggestion": "Add the rest of the sentence from (a)(5) and (b)(3) about the extenuating circumstances that led to the delay."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0249",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The cited facts support the preference for proximal grooves, but not the stated mechanism (chewing pushes the crown toward the cheek or tongue, and proximal grooves stand across that path). The mechanism is correct standard teaching.",
+          "suggestion": "Add a source for the buccolingual direction of tipping, or note in the fact record that it is standard teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The spacing arithmetic works (13 mm needed, 12 mm available), but a central and a lateral incisor together usually need about 15 mm, so a 12 mm gap also leaves too little width for normal-looking teeth. The stem doesn't address it.",
+          "suggestion": "Add that the patient's teeth are small or that the narrow teeth in the trial setup are acceptable to the patient."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'It works well for two front teeth' and 'about the same implant survival' leave out that follow-up averaged about 3 years and that the direct comparisons had five patients in each group (IMP-31).",
+          "suggestion": "Add 'over about 3 years, in small studies'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The arithmetic holds (A and B each total exactly 12 mm; the minimum is 13 mm), but 12 mm is narrow for teeth 9 and 10: an average central (about 8.5 mm) plus lateral (about 6.5 mm) needs about 15 mm. The stem doesn't say why the gap is small, and two crowns in 12 mm would not match teeth 7 and 8. The key is still the best of the four options.",
+          "suggestion": "Say that the neighboring teeth have drifted into the space, or that the patient accepts narrower crowns."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C ('it works well for two front teeth') and the explanation's 'about the same implant survival' give no time frame or strength of evidence. IMP-31 reports a mean follow-up of about 3 years, and only five patients per group in the direct comparisons.",
+          "suggestion": "Write 'about the same implant survival over about 3 years', and soften C's why line to 'it is an accepted option for two front teeth'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Option C says the second tooth is 'hung from its crown'. The exam term, 'cantilever', appears only in the explanation.",
+          "suggestion": "Reword C: 'One implant, with the second tooth cantilevered from its crown'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0247",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'no natural teeth' is echoed only in the key ('without any teeth').",
+          "suggestion": "Make B 'because it can be found again from visit to visit'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says 'at least one of the studies', meaning one of the six pooled cohorts, didn't control well for other factors. The supporting quote comes from a different paper, the 2022-era cohort on PPIs and SSRIs, and the printed excerpt doesn't show which study it describes. The relapse risk is also not in the printed quotes, which cover only gradual dose reduction.",
+          "suggestion": "Confirm that the criticized study is one of the six, or write 'some of this research didn't control well for that'. Add a source for relapse."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "IMP-33 records that some later cohorts found no clear link, which strengthens the point about cause. The explanation leaves it out, so a student may take the 2.4 figure as settled.",
+          "suggestion": "Add 'Some later studies found no clear link.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation says stopping the drug can cause 'a relapse' and names smoking as a confounder. IMP-33 and its quotes support only a discontinuation syndrome and 'important risk factors ... not adequately controlled'. Both statements are clinically correct, but neither is in the cited record.",
+          "suggestion": "Add a source for relapse after stopping an antidepressant and for smoking as a confounder, or shorten to 'can cause withdrawal symptoms' and 'may differ in other risk factors'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation leaves out that some later cohorts found no clear link (IMP-33 claim and the second study's conclusion). That is a strong reason not to treat the 2.4 figure as causal, and without it the evidence sounds more uniform than it is.",
+          "suggestion": "Add one short sentence: 'Some later cohort studies found no clear link.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-pros-0257",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem gives a 4 mm space but never says that the tuberosity is the enlarged part. The explanation then says flatly that the tuberosity 'has to be reduced'.",
+          "suggestion": "Describe the right tuberosity as large and hanging low in the stem."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The radiograph is justified only by the sinus. It also helps to tell bony from fibrous enlargement, which decides what kind of reduction is done (PPS-4 conditions).",
+          "suggestion": "Add a short clause: 'and whether the bulk is bone or soft tissue'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0255",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Options C and D overlap: the 'size' in C includes the 'length' in D, so D reads as a weaker version of C.",
+          "suggestion": "Change D to 'The bone level on the last radiograph'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'A wrong part can damage the implant' goes a little past the record, which says that parts can be damaged, and no printed quote covers the damage claim.",
+          "suggestion": "Say 'a wrong part can cause damage', and add the supporting quote."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

@@ -14965,6 +14965,189 @@
     "kind": "xml",
     "date": "2023"
   },
+  "crown-lengthening-furcation-2003": {
+    "title": "Crown lengthening in mandibular molars: a 5-year retrospective radiographic analysis",
+    "org": "Journal of Periodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12886991/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=12886991&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2003"
+  },
+  "implant-vs-bridge-economics-2012": {
+    "title": "Implants versus short-span fixed bridges: survival, complications, patients' benefits. A systematic review on economic aspects",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23062127/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=23062127&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "complete-crown-preps-2001": {
+    "title": "Tooth preparations for complete crowns: an art form based on scientific principles",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/11319534/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=11319534&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2001"
+  },
+  "short-molar-resistance-2011": {
+    "title": "The influence of auxiliary features on the resistance form of short molars prepared for complete cast crowns",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22024180/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22024180&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "auxiliary-features-2004": {
+    "title": "The effectiveness of auxiliary features on a tooth preparation with inadequate resistance form",
+    "org": "Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/14739891/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=14739891&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "denture-ovd-2011": {
+    "title": "Occlusal vertical dimension in removable complete dentures (Dutch, English abstract)",
+    "org": "Nederlands Tijdschrift voor Tandheelkunde",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22292357/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22292357&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "copy-denture-dementia-2021": {
+    "title": "Complete Denture Fabrication Using Digitally Fabricated Copy Dentures for a Patient with Moderate Dementia",
+    "org": "Case Reports in Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8331307/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8331307&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "copy-denture-technique-2014": {
+    "title": "Complete denture copy technique: a practical application",
+    "org": "Singapore Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25496588/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25496588&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "copy-denture-critique-1994": {
+    "title": "Copy denture technique: a critique",
+    "org": "Dental Update",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8056111/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8056111&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "edentate-elders-2014": {
+    "title": "Interventions for edentate elders: what is the evidence?",
+    "org": "Gerodontology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/24446979/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=24446979&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "implant-cantilever-esthetic-2017": {
+    "title": "How to treat two adjacent missing teeth with dental implants: a systematic review on single implant-supported two-unit cantilever FDPs and results of a 5-year prospective comparative study in the aesthetic zone",
+    "org": "Journal of Oral Rehabilitation",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28301683/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28301683&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "implant-cantilever-esthetic-2023": {
+    "title": "Dental implant treatment for two adjacent missing teeth in the esthetic region: a systematic review and 10-year results of a prospective comparative pilot study",
+    "org": "Clinical and Experimental Dental Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37592440/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37592440&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "maxillectomy-prosthetics-1979": {
+    "title": "Prosthetic management of the maxillectomy patient",
+    "org": "Head & Neck Surgery",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/387670/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=387670&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1979"
+  },
+  "obturator-immediate-vs-delayed-1996": {
+    "title": "Comparison of maxillectomy patients with immediate versus delayed obturator prosthesis placement",
+    "org": "Journal of Otolaryngology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8902689/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8902689&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1996"
+  },
+  "obturator-immediate-2018": {
+    "title": "The Effect of Immediate Obturator Reconstruction after Radical Maxillary Resections on Speech and other Functions",
+    "org": "Dentistry Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6162668/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6162668&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "fda-dental-implants": {
+    "title": "Dental Implants: What You Should Know",
+    "org": "FDA",
+    "url": "https://www.fda.gov/medical-devices/dental-devices/dental-implants-what-you-should-know",
+    "kind": "html",
+    "date": "2021"
+  },
+  "implant-registry-anz-2026": {
+    "title": "The Australian and New Zealand Dental Implant Registry: Regulatory Requirements and Registry Development",
+    "org": "PMC (open access)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13506664/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13506664&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "ssri-implants-ma-2023": {
+    "title": "Selective Serotonin Reuptake Inhibitors and Dental Implant Failure: A Systematic Review and Meta-Analysis",
+    "org": "Journal of Oral Implantology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37527173/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37527173&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "drugs-implants-cohort-2022": {
+    "title": "The effect of the use of proton pump inhibitors, serotonin uptake inhibitors, antihypertensive, and anti-inflammatory drugs on clinical outcomes of functional dental implants: A retrospective study",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9541960/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9541960&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "dm-zoloft": {
+    "title": "Zoloft (sertraline hydrochloride) tablets and oral solution, Viatris",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fda754f6-d0f3-4dce-a17a-927d64f912f7",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/fda754f6-d0f3-4dce-a17a-927d64f912f7.xml",
+    "kind": "spl",
+    "date": "2026"
+  },
+  "cfr-42-483-55": {
+    "title": "42 CFR 483.55: Dental services (requirements for long-term care facilities)",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.ecfr.gov/current/title-42/section-483.55",
+    "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-42.xml?part=483&section=483.55",
+    "kind": "xml",
+    "date": "2024-05-10"
+  },
+  "rpd-crown-existing-1993": {
+    "title": "Fabricating crowns to fit existing removable partial dentures: an illustration of two techniques",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8298726/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8298726&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1993"
+  },
+  "antidepressant-stop-trial-2021": {
+    "title": "Maintenance or Discontinuation of Antidepressants in Primary Care",
+    "org": "New England Journal of Medicine",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34587384/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34587384&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021-09-30"
+  },
   "asa-sedation-continuum-2024": {
     "title": "Statement on Continuum of Depth of Sedation: Definition of General Anesthesia and Levels of Sedation/Analgesia",
     "org": "American Society of Anesthesiologists",
