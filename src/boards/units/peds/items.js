@@ -2524,6 +2524,85 @@ const items = [
     concept: "sinking-molar-no-premolar",
     sec: "peds-space"
   },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0195', phase: 'prev',
+    stem: "An 11-year-old basketball player got braces on her upper teeth this week. Her upper front teeth stick out, and she still has a few baby teeth. The dentist orders a custom mouthguard. What should the lab be told?",
+    choices: [
+      "Make it for the lower teeth, which have no brackets",
+      "Cover the upper front teeth only, so it is easy to breathe",
+      "Fit it closely around each upper bracket, so it stays in",
+      "Leave room over the upper brackets and next to the teeth"
+    ],
+    answer: 3,
+    fixed: false,
+    ex: "Her teeth are about to move, her last baby teeth will fall out, and new teeth will come in. A guard made to today's exact shape may soon stop fitting. The lab can build in space for the brackets and for those changes. A close fit is the tempting choice, because it is what makes a custom guard good for a child without braces. Hers still needs checking at each visit and a new one when it no longer fits.",
+    why: [
+      "Upper front teeth take most of the blows, and hers stick out. A guard usually covers the upper arch.",
+      "A guard should cover all the teeth in the arch.",
+      "A close fit holds well today. But it leaves no room for the teeth to move, so it may soon stop fitting.",
+      "Correct. The space lets the teeth move and new ones come in, so the guard fits for longer."
+    ],
+    cue: "Braces and a mouthguard: leave room for teeth to move.",
+    refs: ["OAP-5"],
+    cc: "CC52",
+    fk: "FK2",
+    fk2: ["FK4"],
+    cog: 3,
+    diff: 2,
+    concept: "mouthguard-with-braces",
+    sec: "peds-prevention"
+  },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0196', phase: 'tx',
+    stem: "A 2-year-old fell an hour ago, and tooth E has been pushed all the way into the gum. On the radiograph, its root tip points toward the developing tooth 8. He is calm, and nothing else is hurt. What should the dentist do with tooth E?",
+    choices: [
+      "Leave it alone and watch for it to come back down",
+      "Take it out today",
+      "Pull it down to its old place and splint it",
+      "Leave it in place and treat its pulp within two weeks"
+    ],
+    answer: 0,
+    fixed: false,
+    ex: "Most primary teeth that are pushed in come back down by themselves, so the dentist leaves tooth E alone and follows it. Taking it out is the tempting answer: older guidelines advised it when the root pointed toward the permanent tooth. The 2020 guideline dropped that advice, because taking the tooth out can hurt the permanent tooth bud further. Tell the parents that tooth 8 may still be affected by the fall.",
+    why: [
+      "Correct. It will probably come down without help, and leaving it avoids more harm to tooth 8.",
+      "This was once the advice when the root pointed toward the permanent tooth. It can add to the damage, and the tooth usually comes down.",
+      "Pulling it down could also hurt the bud of tooth 8, and it usually comes down without help.",
+      "A primary tooth that was pushed in doesn't need its pulp treated in advance. Early root canal treatment is for some permanent teeth."
+    ],
+    cue: "Pushed-in baby tooth: leave it and watch.",
+    refs: ["EN-208"],
+    cc: "CC17",
+    fk: "FK2",
+    cog: 2,
+    diff: 2,
+    concept: "intruded-primary-incisor",
+    sec: "peds-trauma"
+  },
+  { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0197', phase: 'plan',
+    stem: "A 6-year-old's father is worried about \"two rows of teeth.\" Teeth 24 and 25 have come in behind teeth O and P, which are a little loose. Her lower arch has about enough room. If the dentist does nothing now, what will most likely happen?",
+    choices: [
+      "Teeth O and P will stay until they are taken out",
+      "Teeth O and P will fall out by themselves",
+      "Teeth 24 and 25 will stop coming in",
+      "Teeth 24 and 25 will push out teeth N and Q"
+    ],
+    answer: 1,
+    fixed: false,
+    ex: "In a two-year study of children with this double row, about 70% lost the baby incisors with no help. Only about 15% needed one taken out. So the dentist can reassure the father, have her wiggle the teeth, and look again in a few months. Expecting the baby teeth to stay is tempting, because the new teeth are behind them and not under them.",
+    why: [
+      "This happened to only about 15% of the children in the study.",
+      "Correct. It is what happened to most of the children, so watching comes first.",
+      "Permanent incisors keep coming in behind the baby teeth. That is how the double row forms.",
+      "This can happen when the arch is short of room. Hers has about enough."
+    ],
+    cue: "Double row of lower incisors at age 6: watch first.",
+    refs: ["OSC-20"],
+    cc: "CC5",
+    fk: "FK4",
+    cog: 2,
+    diff: 1,
+    concept: "lingual-permanent-incisors",
+    sec: "peds-space"
+  },
 ];
 
 const cases = [

@@ -2553,6 +2553,99 @@
    ],
    "topic": "periodontal-examination",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "PT-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Use interdental brushes wherever they fit: open spaces suit them, and they clean better than floss. Where the space is too tight for a brush, use floss. A water flosser may calm the gums, but it has not been shown to remove more plaque.",
+   "conditions": "The EFP recommendation is for periodontal maintenance. The ADA page also names patients with periodontitis for brushes, so a question that keys floss anywhere must say that a brush will not go through. The irrigator result comes from three trials with a high risk of bias.",
+   "cites": [
+    {
+     "src": "ada-floss",
+     "loc": "Interdental cleaning",
+     "quote": "dental floss may be indicated in individuals with tight interdental spaces, and interproximal brushes in patients with periodontitis or those with more open interproximal spaces"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.6",
+     "quote": "If anatomically possible, we recommend that tooth brushing should be supplemented by the use of interdental brushes."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.7",
+     "quote": "We do not suggest flossing as the first choice for interdental cleaning in periodontal maintenance patients."
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.7, Available evidence",
+     "quote": "a significantly better cleaning effect of interdental brushes than of flossing"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.8, Intervention",
+     "quote": "not all interdental spaces are readily accessible with interdental brushes"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.8, Available evidence",
+     "quote": "demonstrated a significant effect of the irrigator on measures of gingival inflammation, but not on plaque scores"
+    }
+   ],
+   "see": [],
+   "units": [
+    "perio"
+   ],
+   "topic": "perio-therapy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PA-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Necrotizing gingivitis is one of the mouth lesions most often tied to HIV, so offer an HIV test when it is diagnosed. Stress, smoking and poor sleep are common causes too, but having them does not rule HIV out. A biopsy or culture is for an unusual picture or one that does not respond to treatment.",
+   "conditions": "The advice to test comes from reviews. The CDC already recommends one HIV test for everyone aged 13 to 64, so a test is never out of place. Most people with necrotizing gingivitis do not have HIV: do not say that they probably do.",
+   "cites": [
+    {
+     "src": "necrotizing-review-2024",
+     "loc": "Predisposing factors, HIV",
+     "quote": "the diagnosis of necrotizing periodontal disease should raise the possibility that the patient may be HIV positive, and the affected subjects should undergo HIV screening"
+    },
+    {
+     "src": "hiv-early-detection-2012",
+     "loc": "Introduction",
+     "quote": "recommended the routine prescription of HIV tests in patients with clinical markers suggestive of infection"
+    },
+    {
+     "src": "hiv-early-detection-2012",
+     "loc": "Oral lesions, Group 1",
+     "quote": "necrotizing gingivitis (NG); necrotizing periodontitis (NP)"
+    },
+    {
+     "src": "ada-hiv",
+     "loc": "Testing",
+     "quote": "recommended that all people between age 13 and 64 get tested for HIV at least once as part of routine health care"
+    },
+    {
+     "src": "wws-herrera-2018",
+     "loc": "Necrotizing periodontal diseases, diagnosis",
+     "quote": "Microbiological or biopsy assessment may be recommended in cases"
+    },
+    {
+     "src": "wws-herrera-2018",
+     "loc": "Necrotizing periodontal diseases, smoking",
+     "quote": "Most adult patients with NPD are smokers."
+    }
+   ],
+   "see": [
+    "PA-2"
+   ],
+   "units": [
+    "perio",
+    "micro"
+   ],
+   "topic": "perio-acute",
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -17390,5 +17390,100 @@
     "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4843570/fullTextXML",
     "kind": "xml",
     "date": "2016"
+  },
+  "ada-floss": {
+    "title": "Floss/Interdental Cleaners (Oral Health Topics)",
+    "org": "ADA",
+    "citation": "ADA Library & Archives, updated August 2026",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/floss",
+    "kind": "html",
+    "date": "2026-08"
+  },
+  "ada-mouthguards": {
+    "title": "Athletic Mouth Protectors (Mouthguards) (Oral Health Topics)",
+    "org": "ADA",
+    "citation": "ADA Library & Archives, updated August 2026",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/athletic-mouth-protectors-mouthguards",
+    "kind": "html",
+    "date": "2026-08"
+  },
+  "aapd-sports-2023": {
+    "title": "Policy on Prevention of Sports-Related Orofacial Injuries",
+    "org": "American Academy of Pediatric Dentistry",
+    "citation": "The Reference Manual of Pediatric Dentistry. Revised 2023",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/p_sports.pdf",
+    "kind": "pdf",
+    "date": "2023"
+  },
+  "iadt-primary-2020": {
+    "title": "IADT guidelines for the management of traumatic dental injuries: 3. Injuries in the primary dentition",
+    "org": "International Association of Dental Traumatology",
+    "citation": "Day PF, Flores MT, O'Connell AC, et al. Dent Traumatol 2020;36(4):343-359 (copy in the AAPD reference manual)",
+    "url": "https://www.aapd.org/globalassets/media/policies_guidelines/e_iadt-injuries25.pdf",
+    "kind": "pdf",
+    "date": "2020-05"
+  },
+  "primary-trauma-2025": {
+    "title": "Contemporary Approach for Traumatic Dental Injuries in the Primary Dentition",
+    "org": "Dental Traumatology",
+    "citation": "O'Connell AC. Dent Traumatol 2025;41 Suppl 1:17-26. doi:10.1111/edt.13011",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11791467/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11791467&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "lingual-incisors-2009": {
+    "title": "Lingual eruption of mandibular permanent incisors: a space correlated phenomenon? (abstract)",
+    "org": "Cohort study",
+    "citation": "Aminabadi NA, Farahani RM, Sohrabi A, Pouralibaba F. J Contemp Dent Pract 2009;10(1):25-32",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19142253/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19142253&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2009-01"
+  },
+  "tmd-reviews-2010": {
+    "title": "Management of TMD: evidence from systematic reviews and meta-analyses (abstract)",
+    "org": "Review of systematic reviews",
+    "citation": "List T, Axelsson S. J Oral Rehabil 2010;37(6):430-451",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20438615/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20438615&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2010-05"
+  },
+  "necrotizing-review-2024": {
+    "title": "Clinical Features, Etiopathogenesis, and Therapeutic Approaches of Acute Gingival Lesions: A Narrative Review",
+    "org": "Review",
+    "citation": "Bhagat S, Jaiswal P, Kotecha SV. Cureus 2024;16(8):e67129",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11407791/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11407791&rettype=xml",
+    "kind": "xml",
+    "date": "2024-08"
+  },
+  "hiv-early-detection-2012": {
+    "title": "Role of the dental surgeon in the early detection of adults with underlying HIV infection/AIDS",
+    "org": "Med Oral Patol Oral Cir Bucal",
+    "citation": "Campo J, Cano J, del Romero J, et al. 2012. doi:10.4317/medoral.17527",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3476100/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3476100&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "stage4-uk-2026": {
+    "title": "Treating Stage IV periodontitis: the UK adolopment of the EFP Stage IV Periodontitis Treatment Guidelines",
+    "org": "British Society of Periodontology",
+    "citation": "Raindi DS, Kebschull M, Chapple I. Br Dent J 2026;241(5):329-338. doi:10.1038/s41415-026-9887-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13569423/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13569423&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "canine-cochrane-2021": {
+    "title": "Interventions for promoting the eruption of palatally displaced permanent canine teeth, without the need for surgical exposure, in children aged 9 to 14 years (abstract)",
+    "org": "Cochrane",
+    "citation": "Benson PE, Atwal A, Bazargani F, et al. Cochrane Database Syst Rev 2021;12:CD012851",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34967448/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34967448&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021-12"
   }
 }
