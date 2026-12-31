@@ -13024,5 +13024,228 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4922223&rettype=xml",
     "kind": "xml",
     "date": "2015"
+  },
+  "dm-rituxan": {
+    "title": "Rituxan (rituximab) injection, Genentech",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b172773b-3905-4a1c-ad95-bab4b6126563",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b172773b-3905-4a1c-ad95-bab4b6126563.xml",
+    "kind": "spl",
+    "date": "2026-12-21"
+  },
+  "isolated-antihbc-2020": {
+    "title": "Isolated Anti-HBc: Significance and Management",
+    "org": "Journal of Clinical Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7019847/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7019847&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "merck-b12": {
+    "title": "Vitamin B12 Deficiency",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/nutritional-disorders/vitamin-deficiency-dependency-and-toxicity/vitamin-b12-deficiency",
+    "kind": "html",
+    "date": "2026-06"
+  },
+  "biotin-thyroid-2020": {
+    "title": "Assessment of biotin interference in thyroid function tests",
+    "org": "Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7478465/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7478465&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "cll-infections-2012": {
+    "title": "Infectious complications in chronic lymphocytic leukemia",
+    "org": "Mediterranean Journal of Hematology and Infectious Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3507529/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3507529&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "cll-igrt-2023": {
+    "title": "Should treatment of hypogammaglobulinemia with immunoglobulin replacement therapy (IgRT) become standard of care in patients with chronic lymphocytic leukemia?",
+    "org": "Frontiers in Immunology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10140292/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10140292&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "medlineplus-factor-xi": {
+    "title": "Factor XI deficiency",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/factor-xi-deficiency/",
+    "kind": "html"
+  },
+  "merck-rare-factors": {
+    "title": "Uncommon Hereditary Coagulation Disorders",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/coagulation-disorders/uncommon-hereditary-coagulation-disorders",
+    "kind": "html"
+  },
+  "medlineplus-gene-therapy-ethics": {
+    "title": "What are the ethical issues surrounding gene therapy?",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/understanding/therapy/ethics/",
+    "kind": "html"
+  },
+  "genome-somatic-cells": {
+    "title": "Somatic Cells",
+    "org": "National Human Genome Research Institute",
+    "url": "https://www.genome.gov/genetics-glossary/Somatic-Cells",
+    "kind": "html",
+    "date": "2026-12-10"
+  },
+  "dm-hemgenix": {
+    "title": "Hemgenix (etranacogene dezaparvovec) kit, CSL Behring",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=35b2db65-4c6c-4173-ab56-b2bca69193bd",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/35b2db65-4c6c-4173-ab56-b2bca69193bd.xml",
+    "kind": "spl",
+    "date": "2026-05-11"
+  },
+  "medlineplus-li-fraumeni": {
+    "title": "Li-Fraumeni syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/li-fraumeni-syndrome/",
+    "kind": "html"
+  },
+  "medlineplus-ehlers-danlos": {
+    "title": "Ehlers-Danlos syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/ehlers-danlos-syndrome/",
+    "kind": "html"
+  },
+  "medlineplus-col3a1": {
+    "title": "COL3A1 gene",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/gene/col3a1/",
+    "kind": "html"
+  },
+  "veds-children-2025": {
+    "title": "Vascular Ehlers-Danlos syndrome in children: evaluating the importance of diagnosis and follow-up during childhood",
+    "org": "European Journal of Human Genetics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11893879/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11893879&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "veds-elective-2026": {
+    "title": "Elective Cholecystectomy in Vascular Ehlers-Danlos Syndrome",
+    "org": "Case Reports in Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13887092/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13887092&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "xlhed-sisters-2021": {
+    "title": "No evidence for preferential X-chromosome inactivation as the main cause of divergent phenotypes in sisters with X-linked hypohidrotic ectodermal dysplasia",
+    "org": "Orphanet Journal of Rare Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7901220/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7901220&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "capnocytophaga-eid-2006": {
+    "title": "Diagnosing Capnocytophaga canimorsus infections",
+    "org": "Emerging Infectious Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3373098/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3373098&rettype=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "capnocytophaga-dog-2018": {
+    "title": "Why Asplenic Patients Should Not Take Care of the Neighbour's Dog? A Fatal Course of Capnocytophaga canimorsus Sepsis",
+    "org": "Case Reports in Infectious Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6098898/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6098898&rettype=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "capnocytophaga-meningitis-2019": {
+    "title": "Capnocytophaga canimorsus Meningitis: Diagnosis Using Polymerase Chain Reaction Testing and Systematic Review of the Literature",
+    "org": "Infectious Diseases and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6374236/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6374236&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "dog-bites-children-2020": {
+    "title": "Pet dog bites in children: management and prevention",
+    "org": "BMJ Paediatrics Open",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7422634/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7422634&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "merck-aps": {
+    "title": "Antiphospholipid Syndrome (APS)",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/thrombotic-disorders/antiphospholipid-syndrome-aps",
+    "kind": "html",
+    "date": "2025-07"
+  },
+  "medlineplus-aps": {
+    "title": "Antiphospholipid syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/antiphospholipid-syndrome/",
+    "kind": "html"
+  },
+  "dm-hemlibra": {
+    "title": "Hemlibra (emicizumab-kxwh) injection, Genentech",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=2483adba-fab6-4d1b-96c5-c195577ed071",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2483adba-fab6-4d1b-96c5-c195577ed071.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "emicizumab-review-2024": {
+    "title": "Emicizumab: the hemophilia A game-changer",
+    "org": "Haematologica",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11063855/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11063855&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "alpha-gal-periop-2026": {
+    "title": "Perioperative Considerations for Alpha-Gal Syndrome: A Literature Review and Single-Center Experience in a Highly Endemic Area",
+    "org": "Diseases",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13512492/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13512492&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "alpha-gal-neuro-2024": {
+    "title": "Neurosurgical Management of Patients with Alpha-Gal Syndrome",
+    "org": "Journal of Neurological Surgery Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11216800/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11216800&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "hemostats-urology-2010": {
+    "title": "Evolution of hemostatic agents in surgical practice",
+    "org": "Indian Journal of Urology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2978438/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2978438&rettype=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "leukostasis-cll-2020": {
+    "title": "Leukostasis in Chronic Lymphocytic Leukemia",
+    "org": "American Journal of Case Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7360358/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7360358&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "eta-levothyroxine-2025": {
+    "title": "ETA guidelines for the use of levothyroxine sodium preparations in monotherapy to optimize the treatment of hypothyroidism",
+    "org": "European Thyroid Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12323320/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12323320&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
   }
 }
