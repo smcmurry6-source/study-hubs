@@ -1,0 +1,170 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Keyed option B names only the three-month mark. The early repeat that a possible acute kidney injury needs appears only in the explanation, so B alone could be read as 'wait three months'. A stays wrong because it calls the disease chronic after one week.",
+    "suggestion": "Optional: B 'Low eGFR once; repeat soon, chronic if still low at three months', with the other options kept to a similar length."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Keyed option B is the longest option (about 95 characters against 70 to 82) and carries the most detail.",
+    "suggestion": "Trim B, e.g. 'Her neutrophils could still be the cause: count them twice a week for six weeks'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Early bone loss around the primary molars is the strongest clue against option A (periodic fever syndrome), but A's why line never uses it. No cited fact mentions bone loss either.",
+    "suggestion": "Add to A's why: 'It also does not explain the bone loss', and cite a fact linking neutropenia with early periodontal bone loss."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option A 'refer her for a periodic fever syndrome' reads awkwardly.",
+    "suggestion": "'refer her to be checked for a periodic fever syndrome'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says to call the hematologist but not that the label stops hydroxyurea when platelets are under 80,000/mm³ (GBC-14). It also does not say that 14,000 with gum bleeding needs care the same day.",
+    "suggestion": "Add: 'At this level the drug is stopped, and he needs to be seen the same day; his hematologist directs that.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Clopidogrel does nothing until the liver enzyme CYP2C19 turns it into its active form' implies one enzyme does all the work. GGD-17 says liver enzymes, mainly CYP2C19, which is why a poor metabolizer keeps some effect and why A's 'weak protection is still protection' holds.",
+    "suggestion": "'until liver enzymes, mainly CYP2C19, turn it into its active form'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Benzocaine has changed his hemoglobin into methemoglobin' reads as all of it.",
+    "suggestion": "'has changed some of his hemoglobin'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The case has benzocaine given to a patient with known G6PD deficiency, a stated risk factor for methemoglobinemia (LA-9), and the explanation never comments on it.",
+    "suggestion": "Add a short line: 'His deficiency also raised his risk from the benzocaine.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key rests on carotene sparing the lining of the mouth, supported here by one case report. The whites of the eyes are the better established sign, and 'a yellow soft palate, or yellow eyes, means jaundice' is worded as certain.",
+    "suggestion": "Soften to 'points to jaundice', name the eyes as the surest place to look, and add a second source for the mouth if one is available."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box is silent on the whites of his eyes, the first thing a clinician would check.",
+    "suggestion": "Optional: add 'Wearing tinted glasses; eyes not yet checked', or leave it, since the stem asks for a further finding."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says the lack is usually inherited but not how likely she is to share it. The pattern is autosomal recessive (GGD-15), so a sister may well be unaffected, which is why the enzyme test matters.",
+    "suggestion": "Add: 'It is usually recessive, so she may or may not have it.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why does not say that lupus can be present at 1:80, the actual error in that option; it says only that a low level does not exclude it.",
+    "suggestion": "'Some people with lupus have a level this low, so it does not rule lupus out.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Creatinine can still be normal early in lupus kidney disease. The explanation asks for a urine protein test but does not say why creatinine alone is not enough.",
+    "suggestion": "'She needs a urine test for protein too, because creatinine can be normal early on.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Mostly mature neutrophils' is a planted clue that the explanation never uses.",
+    "suggestion": "Add: 'Mature cells fit the drug; many young ones (bands) would make infection more likely.'"
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "B's why line (an antibiotic with no sign of infection adds risk with no proven benefit) has no supporting record under the item.",
+    "suggestion": "Cite an antibiotic stewardship fact."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The 150-microgram spray brand (Stimate) was recalled in the United States in 2020 and supply has been limited since, so a yearly retail fill may not match current practice. I could not check present availability.",
+    "suggestion": "Confirm current US availability; if it is still limited, keep the item but note this in the explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Mild hemophilia A' and 'Mild hemophilia B' are a matched pair, which hints that the answer is one of them.",
+    "suggestion": "Optional: replace B with another bleeding disorder, such as severe type 3 von Willebrand disease, or accept, since A versus B is the point tested."
+   }
+  ]
+ }
+]

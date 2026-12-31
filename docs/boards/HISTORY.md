@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Endodontics, fifth batch (QB-15-05)
 
-Eleven new endodontics questions, 2,026 in all: a numb tooth that still aches, one deep pocket beside a dead pulp, front teeth knocked sideways, driven in and broken, a syringe mix-up with hypochlorite, a patient who stops halfway, and what new files can and can't promise.
+Eleven new endodontics questions, 2,039 in all: a numb tooth that still aches, one deep pocket beside a dead pulp, front teeth knocked sideways, driven in and broken, a syringe mix-up with hypochlorite, a patient who stops halfway, and what new files can and can't promise.
 No key was wrong. The audit found five that could be guessed and one that read like a different problem, and all were rewritten. A twelfth, on which change heals more teeth, was dropped because its setup left out a fact the answer needed. 4 helpers. Next in this chain is QB-15-06. [Report](bank/reports/QB-15.md#qb-15-05).
+
+### 2026-12-31 · General pathology, fourth batch (QB-10-04)
+
+Thirteen new general pathology questions, 2,028 in all: a brother who couldn't move after surgery, methylene blue and G6PD deficiency, a nickel rash that a prick test misses, a gene report on clopidogrel, a low-positive lupus test, and yellow skin from carrot juice.
+No key was wrong and none was dropped. The audit found four that could be guessed, and all were rewritten. The last read passed all eleven it saw. 5 helpers. Next in this chain is QB-10-05. [Report](bank/reports/QB-10.md#qb-10-04).
 
 ### 2026-12-31 · Pharmacology, fourth batch (QB-08-04)
 
