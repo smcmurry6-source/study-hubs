@@ -177,6 +177,7 @@ function lintItems(L, { all, cases }, { facts, sources }, opts = {}) {
     why.forEach((w, i) => { if (i !== it.answer && /^Correct\b/i.test(w || '')) err(id, 'why', `why[${i}] starts with "Correct" but is not the key`); });
     // 4 negatives
     const neg = /\b(EXCEPT|NOT|LEAST)\b/.test(it.stem || '');
+    if (it.fmt && !['except', 'not', 'least'].includes(it.fmt)) err(id, 'fmt', `fmt "${it.fmt}" must be except, not or least, in lowercase (the bank's filter reads it)`);
     if (neg && !it.fmt) err(id, 'fmt', 'stem has EXCEPT/NOT/LEAST in capitals but fmt is not set');
     if (!neg && it.fmt) err(id, 'fmt', `fmt ${it.fmt} set but the stem has no capitalized EXCEPT/NOT/LEAST`);
     if (/\b(except|not|least)\b/.test(it.stem || '') && /which|what/i.test(it.stem || '') && !neg && /\bnot\b.*\?$/.test(it.stem || '')) warn(id, 'fmt', 'lowercase negative in the question: capitalize it and set fmt, or reword');

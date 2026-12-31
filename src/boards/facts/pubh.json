@@ -8752,33 +8752,34 @@
    "id": "FIN-14",
    "status": "verified",
    "risk": "high",
-   "claim": "National Health Expenditure data (CMS): US spending on dental services was $189.2 billion in 2024 (about 4% of national health spending; 3.6% of total health expenditure by ADA HPI's count), up 6.6% from 2023. Out-of-pocket payments and private health insurance together paid 80% of dental spending in 2024; government programs (Medicaid, Medicare, CHIP and others) paid most of the rest.",
-   "conditions": "CMS NHE 2024 Highlights (released January 2026) and ADA HPI analysis. The out-of-pocket share alone is not stated in these sources (in 2023 CMS tables it was roughly 39%, computed, not quoted): don't key a single out-of-pocket percentage. 'Government paid most of the rest' is inferred from the 80% figure. Name CMS (NHE) and the year.",
+   "claim": "National Health Expenditure data (CMS): US spending on dental services was $191.6 billion in 2025 (about 3% of national health spending; 3.4% of total health expenditure by ADA HPI's count), up 3.6% from 2024. Private health insurance paid 41% of it and patients paid 38% out of pocket; government programs (Medicaid, Medicare, CHIP and others) paid most of the rest.",
+   "conditions": "CMS NHE 2025 Highlights and ADA HPI analysis, both read December 31, 2026. They are replaced every year, so name CMS (NHE) and the year, and don't key an exact percentage. 'Government paid most of the rest' is inferred from the two shares.",
    "stem_names": [
     "CMS"
    ],
    "data": {
-    "year": 2024,
-    "dental_spending_billion": 189.2,
-    "growth_pct": 6.6,
-    "oop_plus_private_share_pct": 80,
-    "share_of_nhe_pct": 3.6
+    "year": 2025,
+    "dental_spending_billion": 191.6,
+    "growth_pct": 3.6,
+    "private_share_pct": 41,
+    "oop_share_pct": 38,
+    "share_of_nhe_pct": 3.4
    },
    "cites": [
     {
      "src": "cms-nhe-highlights",
      "loc": "Dental Services",
-     "quote": "Dental Services (4 percent share): Spending for dental services increased 6.6 percent in 2024 to $189.2 billion"
+     "quote": "Dental Services (3 percent share): Spending for dental services increased 3.6 percent in 2025 to reach $191.6 billion"
     },
     {
      "src": "cms-nhe-highlights",
      "loc": "Dental Services",
-     "quote": "Out-of-pocket spending increased 5.8 percent in 2024 following growth of 1.0 percent in 2023 and private health insurance spending increased 4.8 percent in 2024 following growth of 5.1 percent in 2023. Together these two payers accounted for 80 percent of dental spending in 2024."
+     "quote": "private health insurance (41 percent share) increased 3.3 percent and out-of-pocket spending (38 percent share) increased 2.9 percent"
     },
     {
      "src": "ada-hpi-dental-expenses",
      "loc": "Findings",
-     "quote": "National dental expenditure was $189 billion in 2024 , representing 3.6% of total health expenditure."
+     "quote": "National dental expenditure was $192 billion in 2025 , representing 3.4% of total health expenditure."
     },
     {
      "src": "ada-hpi-dental-expenses",
@@ -8795,7 +8796,8 @@
    "topic": "dental-spending",
    "recorded": "2026-12-11",
    "errata": [
-    "2026-12-11: fresh check: dropped the unquoted comparison with health care overall; extended the 80% quote so it names the two payers."
+    "2026-12-11: fresh check: dropped the unquoted comparison with health care overall; extended the 80% quote so it names the two payers.",
+    "2026-12-31: CMS and the ADA replaced their 2024 pages with 2025 data (QB-26); every figure and quote updated."
    ]
   },
   {

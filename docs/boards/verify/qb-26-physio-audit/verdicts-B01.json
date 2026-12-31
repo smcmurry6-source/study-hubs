@@ -1,0 +1,44 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK10 is research methods, analysis and informatics. The item tests acid chemistry and salivary buffering in caries, not study design or data analysis.",
+        "suggestion": "Retag to FK2 (chemistry and physics explaining normal biology and disease). CC7 (interpreting diagnostic results) fits."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "B partly restates the stem's one changed finding (25 minutes became 60 minutes) as 'keeps the pH low for longer'. A and C are still real competitors, so the student must know that time below the critical pH matters as well as the low point.",
+        "suggestion": "Optional: make B name the idea instead of the data, e.g. 'It is higher, because her enamel can lose more mineral after each sugar exposure'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only hedged choice ('may be') and the only one that says to check ('so weigh it to find out'); B, C and D are flat claims. 'May be nearly empty, so weigh it' is safe whatever the student believes about the gauge. The stem also has an assistant say both 'must be full', which signals that this is wrong and weakens C ('still close to full'), the best distractor. A test-wise student can pick A without knowing that nitrous oxide is stored as a liquid.",
+        "suggestion": "Make A a flat claim that depends on the fact, in the same form as the others: 'It still holds some liquid, but only its weight can show how much'. Drop the assistant's claim from the stem: 'Both gauges read 745 psi. What does this reading show about the used cylinder?' Then match the why line for A."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "B's 'because the reading falls below that point' is hard to follow: 'that point' could mean half full or 745 psi.",
+        "suggestion": "'It is at least half full, because the pressure starts to drop once half is gone'."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "FK2 is chemistry and physics applied to normal biology and disease. This item applies the physics of a liquefied gas to equipment.",
+        "suggestion": "Retag to FK3 (chemistry and physics explaining the characteristics and use of technologies and materials)."
+      }
+    ]
+  }
+]

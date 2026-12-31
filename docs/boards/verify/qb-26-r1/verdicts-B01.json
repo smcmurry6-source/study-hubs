@@ -1,0 +1,169 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation reads as if the lens must stay in for the full 15 minutes. That follows the cited MedlinePlus wording, but other first-aid advice has the lens taken out during the flush if it comes out easily; what matters is that the flushing starts first and does not stop.",
+    "suggestion": "Say: 'If the lens hasn't washed out, take it out after the flushing and flush again; never delay or stop the water for it.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option C (3 mm of cotton, 3 mm of filling) is defensible. Many endodontic texts teach a minimum of 3 to 4 mm of this kind of temporary, so a student taught '3 mm minimum' who follows the stem's instruction to use as much cotton as still seals would pick C. The item then turns on 3.0 versus the 3.5 mm of one dye study on extracted teeth.",
+    "suggestion": "Remove the borderline option. For example, make the depth 5 mm, ask which split seals best, and offer cotton/filling of 1/4 (key), 2/3, 3/2 and 4/1; or keep the 6 mm and replace C with a split whose filling is clearly under 3 mm."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem's goal ('as much cotton over the openings as she can have') is not a real clinical aim. Usual teaching is a thin cotton layer so the filling can be thick, and the goal is what makes the safer option A (5 mm of filling) wrong. A student could leave thinking thick cotton is desirable.",
+    "suggestion": "Ask for the most reliable seal with a thin cotton layer, so that the thickest filling is the key, and rewrite A's why line."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "B's why line says 'no more cotton would fit under it', but by the cited 3.5 mm threshold 2.5 mm of cotton would also fit.",
+    "suggestion": "Say 'of these choices, it leaves the most cotton with a filling thick enough to seal'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The sentence 'The jaw muscles haven't been examined yet' sits right before 'What is the best next step?' and names what only option D does (press on the masseter). A student can pick D without interpreting the failed response to the block.",
+    "suggestion": "Delete that sentence. The stem already lists what was tested, so the missing muscle exam is there to be noticed; or bury it in a neutral list, e.g. 'The jaw joints, muscles and sinuses have not been examined.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Options A and D overlap. D says to watch 'for up to 2 hours ... based on her dose', which can include 30 minutes, and the midazolam dose is not given. A student can defend A: after a small dose, 30 more minutes (45 after the flumazenil) fits the label's 'appropriate period (up to 120 minutes)'.",
+    "suggestion": "Make the two exclusive: give a sizable total midazolam dose in the stem, change A to 'Let her go in 30 minutes if she is still awake, since midazolam is short-acting', and change D to 'Keep watching for sedation to return, for as long as 2 hours after the flumazenil'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only option that mentions flumazenil or fitting the time to the dose, and it is among the longest.",
+    "suggestion": "Trim D ('based on her dose' can move to the explanation)."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B and D open with the same sentence ('I'll start a root canal on tooth 3 now'), which marks the pair as the real choice and makes A and C easy to drop.",
+    "suggestion": "Reword one of the pair so the shared opening is less visible."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The stem already says the pain eases as the plane comes down, so option A (an airliner coming in to land) can be crossed out by reading alone.",
+    "suggestion": "Replace A with another setting that needs the pressure reasoned out, such as riding a fast elevator down from a mountain-top station, or drop 'and eases as it comes down' from the stem."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'The office stocks nasal hoods in one standard size', next to a vacuum and a room system both called fine, points straight at the hood option.",
+    "suggestion": "Move the hood size earlier in the stem, or describe it as an observation (the hood rocks when the child turns his head)."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "D's why line says 'what he breathes out', but the stem gives no sex for the child.",
+    "suggestion": "Use 'what the child breathes out'."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the longest option and the only one that uses 'unethical', echoing 'ethics code' in the stem; it also answers the consent point the stem sets up.",
+    "suggestion": "Shorten D, e.g. 'Unneeded treatment is wrong even when the patient consents'."
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The grading rests on a consensus of Chinese experts, while US students are taught the AAE case difficulty form. The answer does not change (the AAE form also puts S-shaped canals in its hardest group), and the explanation is open about the source.",
+    "suggestion": "When the AAE form can be read, cite it alongside."
+   }
+  ]
+ }
+]

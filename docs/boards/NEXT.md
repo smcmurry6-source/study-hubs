@@ -1,4 +1,4 @@
-# Boards hub: what the next session does (handoff, updated 2026-12-30)
+# Boards hub: what the next session does (handoff, updated 2026-12-31)
 
 Every boards session reads this file, so it is kept short: where things stand, how a session runs, the open lists and the
 next steps. What each session did is in `HISTORY.md` (this folder; grep it, don't read it whole).
@@ -9,10 +9,10 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,493 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,495 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [cases B to H](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [complex patients](bank/reports/QB-12.md), [infection control](bank/reports/QB-14.md), [microbiology and immunity](bank/reports/QB-11.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md), [operative](bank/reports/QB-17.md), [oral surgery, perio, pediatrics and ortho](bank/reports/QB-18.md), [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) and [research](bank/reports/QB-22.md) in). [QB-24](bank/reports/QB-24.md) is done: all 25 cases and 50 standalones we wanted need their image. The original launch checklist still applies.
 
-**The whole bank is tested ([QB-25](bank/reports/QB-25.md)). Next is QB-26,** the recount and the handoff. Every writing chain is finished.
+**The bank is done: tested ([QB-25](bank/reports/QB-25.md)), recounted and handed off ([QB-26](bank/reports/QB-26.md), which lists what is open and who has it).** No person has read the questions. Next are the [launch steps](../../vault/tasks/2026-12-05-boards-audit.md). QB-27 comes after the launch.
 
 **Radiology and oral pathology are done. Codex finished QB-13, and the endo chain after QB-18.** Find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`

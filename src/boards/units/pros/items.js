@@ -3671,7 +3671,7 @@ const items = [
     ],
     cue: 'Firm, fibrous fold that stays after the edge is cut back: remove, pathology, heal, then impressions',
     refs: ['CDN-37', 'PPS-10'], cc: 'CC12', fk: 'FK6', cog: 2, diff: 1, concept: 'epulis-before-impressions', sec: 'pros-complete' },
-  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-pros-0269', phase: 'prof',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 }, id: 'b-pros-0269', phase: 'prof',
     stem: "A patient asks for new crowns on teeth 8 and 9. Three dentists have made them in 2 years, and each time the patient was unhappy with a \"crooked\" edge. The dentist and an assistant see no flaw. The patient checks the teeth in a mirror for hours a day. What should the dentist do next?",
     choices: [
       'Make the crowns once the patient signs a consent form that notes the concern',
@@ -3680,7 +3680,7 @@ const items = [
       'Hold off on new crowns, and suggest a mental health assessment first'
     ],
     answer: 3,
-    ex: "Hours of mirror checking over a flaw that others can't see suggest body dysmorphic disorder. People who have it often ask for one cosmetic treatment after another and stay unhappy with the results. NICE, the British guideline body, advises a mental health assessment before cosmetic surgery, and the same reasoning fits elective crowns. Medication and cognitive behavioral therapy can help. The dentist can raise the concern but doesn't make the diagnosis. A signed consent form is tempting, but it protects the dentist without making a good result any more likely.",
+    ex: "Hours of mirror checking over a flaw that others can't see suggest body dysmorphic disorder. People who have it often ask for one cosmetic treatment after another and stay unhappy with the results. For people who may have it, NICE, the British guideline body, advises a mental health assessment before cosmetic surgery, and the same reasoning fits elective crowns. Medication and cognitive behavioral therapy can help. The dentist can raise the concern but doesn't make the diagnosis. A signed consent form is tempting, but it protects the dentist without making a good result any more likely.",
     why: [
       'A form doesn\'t change the likely result. A fourth set would probably disappoint like the first three.',
       'A dentist can suspect this but doesn\'t diagnose it, and ending care leaves the patient without help.',

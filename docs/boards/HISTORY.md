@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · The bank recounted and handed off (QB-26)
+
+2,495 questions, 132 cases, "about 2,500" to students. **No person has read them.** Forty-seven had been reworded after their last reader saw them, so they were read again, with 83 whose explanations had gained a claim. No key was wrong.
+Twenty-five questions were fixed, one of them for safety (bent-neck X-rays). Physiology got its last two questions. `tools/boards/review-trail.mjs` now shows whether each question was read as published. [Report](bank/reports/QB-26.md).
+
 ### 2026-12-31 · The hub is called the INBDE Hub
 
 Sam asked for the name. It changed everywhere students read it: the hub, the dashboard's card, the About page, the trophies, Timmy's collections and the game. The address and everyone's saved progress are the same.

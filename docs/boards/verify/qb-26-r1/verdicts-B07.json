@@ -1,0 +1,42 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The key adds 'while keeping her lips closed', which the image cannot confirm; a student may hunt for a sign of lip position.",
+    "suggestion": "Shorten B to 'The patient let her tongue drop away from the palate.' and match the other options' length."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "CBCT (option A) is defensible as the stem is written. The stem asks only which method the dentist 'should use' to tell labial from palatal, with no 'first' and no mention of limiting exposure, and CBCT answers that question directly. The item's own cited source (OSC-4) recommends 'either a CBCT scan or 2 periapical or occlusal films reviewed by the parallax rule', so it supports A as much as C.",
+    "suggestion": "Add the deciding condition to the stem: 'To keep exposure as low as possible, which method should the dentist use first to tell whether...'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never says how parallax gives the answer (which way the tooth moves), so a student who misses it still cannot do it.",
+    "suggestion": "Add one sentence: the object that moves the same way as the tube is on the palatal side, and the one that moves the opposite way is on the labial side."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ }
+]

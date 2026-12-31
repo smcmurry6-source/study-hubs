@@ -1,0 +1,499 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "rad",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-medcx-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0207",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0290",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0212",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The last sentence of the explanation ('send anyone who needs screening ... for a laboratory test') is firmer than the cited record, which says the ADA 'cautions against' point-of-care devices for screening or diagnosis. The key does not depend on it.",
+          "suggestion": "Optional: 'so use a laboratory test to screen or diagnose' framed as following the ADA's caution, or 'confirm with a laboratory test'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0139",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option C carries its own false reason ('since drainage replaces antibiotics'), which makes it easier to rule out than A, B or D.",
+          "suggestion": "Optional: 'Incision and drainage alone, with a recheck in 24 hours'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'The jaw joints, jaw muscles and sinuses haven't been examined' points toward the only option that examines one of them (B). It is still needed to make B the next step, and the student must still see that the block worked and rule out D.",
+          "suggestion": "Leave as is, or shorten to 'No other source has been looked for yet.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0287",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-anes-0192",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all let her go and only D keeps her, so a cautious guesser can lean to D. Each of the three does rest on a real misconception (short-acting drug, escort, steady gait), so the item still works.",
+          "suggestion": "Optional: make one distractor a stay-in-office plan, e.g. 'Keep watching her for 15 more minutes, then let her go with her sister'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0155",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key repeats the box's own words (20 minutes, firm biting, moist gauze), so it stands out from the other options.",
+          "suggestion": "Optional: in the box, write 'Held pressure with damp gauze once, as instructed; oozing persists'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The phase tag is blank ('-').",
+          "suggestion": "Set phase to tx."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "SDCEP is a Scottish body most US students won't know, and it is never spelled out.",
+          "suggestion": "Spell it out once in the explanation: 'Scottish Dental Clinical Effectiveness Programme (SDCEP)'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-infect-0158",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0264",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for C and D say 'a repeated refusal fits' the current exception. The quoted 2026 text says 'when a biopsy is not possible or indicated'; only the 2017 guideline names a patient who declines. The key still stands, because the 2026 recommendation is conditional and not a ban, and the explanation already names the 2017 source.",
+          "suggestion": "Optional: in the why for D, 'The 2017 guideline named a patient who declines as an example.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "In the why for A, 'A patch that stays still needs a biopsy' can be misread as 'stays still'.",
+          "suggestion": "'A patch that doesn't go away needs a biopsy, whatever the cells look like.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0261",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Those pulps almost always die' follows a sentence about one hypothetical tooth, so a quick reader could take it to mean open-tip teeth, the opposite of the point.",
+          "suggestion": "'In teeth with a complete root the pulp almost always dies, so they also need a root canal at about 2 weeks.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0003",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0269",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0226",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0228",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0229",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The explanation says to start with ibuprofen and acetaminophen, but the box gives no medical history, allergies or NSAID contraindications (only 'No daily medicines'). The keyed answer doesn't depend on it.",
+          "suggestion": "Change the box line to 'Healthy; no daily medicines; no known drug allergies'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0225",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for C and D and the explanation say that a cement that doesn't bond 'can't support a thin, brittle crown'. This is true, but the cited records support only the durable bond and the choice of resin cement, not the strengthening effect.",
+          "suggestion": "Attach a fact on bonded resin cement supporting low-strength glass ceramics, or cut the lines back to 'doesn't bond to the etched ceramic'."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase is '-'; choosing the cement at delivery is treatment.",
+          "suggestion": "Set phase to tx if a phase is wanted here."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation covers lithium with metronidazole but not NSAIDs, which also raise lithium levels and are what a student would reach for in this dental patient.",
+          "suggestion": "Optional: add 'Avoid ibuprofen and other NSAIDs for the same reason; use acetaminophen', with a cited fact."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0219",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-physio-0160",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why for C says healthy lungs can give this reading but never answers the option's claim that cold, thin air narrows the airways.",
+          "suggestion": "Try: 'Low oxygen pressure explains this reading in healthy lungs; no airway narrowing is needed. The sea-level reading is the more worrying one.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why for D ('At sea level a healthy adult should read well above 90%') is correct, but neither cited record gives the normal sea-level range.",
+          "suggestion": "Attach a fact with the normal resting saturation at sea level, about 95% or higher."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0143",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C all give an antibiotic and D is the only option that doesn't, so the key stands out in form. The lure is still strong, so content knowledge is needed.",
+          "suggestion": "Optional: replace A with a second no-antibiotic plan that is wrong for another reason."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The guideline remark in AB-2 (a delayed prescription when definitive care isn't feasible) is not mentioned. A student who knows it may wonder whether the 5-day wait calls for one.",
+          "suggestion": "Add one sentence: a delayed prescription, filled only if swelling or pus develops, is for when definitive care isn't feasible; here a visit is booked."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0145",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0110",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Option D: the why line says a raised chin can flatten the occlusal curve but does not say that the curve in this image also looks fairly flat, which is the best argument a student has for D. The key still holds: the stem asks about the root tips, and what covers them is a dark band below the bright palate line.",
+          "suggestion": "Optionally add to the D why line: 'The curve here is fairly flat too, but a raised chin alone does not make a dark band over the root tips.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0111",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0165",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation's direction rule (moves with the tube = palatal, moves opposite = labial) is correct, but the cited facts support only the use of two films with the parallax rule, not the direction of movement.",
+          "suggestion": "Add a fact record that states the same-lingual, opposite-buccal rule, or leave as is, since the key does not depend on it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-rad-0113",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

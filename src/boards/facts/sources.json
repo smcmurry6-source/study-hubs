@@ -3335,7 +3335,7 @@
     "date": "2026"
   },
   "ada-hpi-dental-expenses": {
-    "title": "National Dental Expenditures, 2024",
+    "title": "National Dental Expenditures, 2025",
     "org": "American Dental Association, Health Policy Institute",
     "citation": "ADA HPI, National Dental Expenditures",
     "url": "https://www.ada.org/resources/research/health-policy-institute/dental-care-market/national-dental-expenses",
@@ -3343,12 +3343,12 @@
     "date": "2026"
   },
   "cms-nhe-highlights": {
-    "title": "National Health Expenditures 2024 Highlights",
+    "title": "National Health Expenditures 2025 Highlights",
     "org": "Centers for Medicare & Medicaid Services, Office of the Actuary",
     "citation": "CMS NHE highlights",
     "url": "https://www.cms.gov/files/document/highlights.pdf",
     "kind": "pdf",
-    "date": "2026-01"
+    "date": "2026-12"
   },
   "ada-glossary-admin": {
     "title": "Glossary of Dental Administrative Terms (CDT)",

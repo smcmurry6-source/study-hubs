@@ -2300,11 +2300,11 @@ const items = [
     concept: 'compounded-topical-gel', sec: 'anes-max-doses', phase: 'plan', checked: QB09_2 },
 
   { ...BASE09, id: 'b-anes-0192',
-    stem: 'A healthy 30-year-old woman became too deeply sedated with intravenous midazolam and was given flumazenil. Fifteen minutes later she is wide awake with normal vital signs. Her sister is here to drive, and they ask to go home. What should the dentist do?',
+    stem: 'A healthy 30-year-old woman became too deeply sedated after a large total dose of intravenous midazolam and was given flumazenil. Fifteen minutes later she is wide awake with normal vital signs. Her sister is here to drive, and they ask to go home. What should the dentist do?',
     choices: ['Let her go once she can stand and walk steadily without help',
       'Let her go with her sister, who will watch for sleepiness at home',
-      'Watch her for 30 minutes, since midazolam is a short-acting drug',
-      'Watch her for up to 2 hours after the flumazenil, based on her dose'],
+      'Let her go in 30 minutes if she is still awake, since midazolam is short-acting',
+      'Keep watching for sedation to return, for as long as 2 hours after the flumazenil'],
     answer: 3,
     ex: 'Flumazenil blocks midazolam for a time but doesn\'t remove it from the body. If the flumazenil wears off first, she can become sedated again and breathe poorly, perhaps in the car. Its label calls for watching her for up to 2 hours, depending on how much benzodiazepine she had and how long it lasts. The most tempting wrong answer is 30 minutes. Midazolam is short-acting, but it can still outlast the flumazenil that is keeping her awake.',
     why: ['She is steady because of the flumazenil. It can wear off while midazolam is still in her body.',
@@ -2313,7 +2313,7 @@ const items = [
       'Correct. The time depends on the dose and how long the drug lasts, and staff can treat sedation if it returns.'],
     cue: 'Awake after flumazenil isn\'t ready to leave: watch for sedation to return, up to 2 hours.',
     refs: ['LA-104'], cc: 'CC37', fk: 'FK8', cog: 2, diff: 2,
-    concept: 'resedation-after-flumazenil', sec: 'anes-nitrous-sedation', phase: 'fu', checked: QB09_2 },
+    concept: 'resedation-after-flumazenil', sec: 'anes-nitrous-sedation', phase: 'fu', checked: { on: '2026-12-31', by: 'claude checker, fresh read of QB-26 fixes (verify/qb-26-r3)', round: 3 } },
 
   { ...BASE09, id: 'b-anes-0193',
     stem: 'An adult is breathing 30% nitrous oxide, with the flowmeters at 1.5 L/min of nitrous oxide and 3.5 L/min of oxygen. The reservoir bag shows that this total flow suits her, but she needs 40%. Which settings should the dentist choose (nitrous oxide / oxygen, in L/min)?',

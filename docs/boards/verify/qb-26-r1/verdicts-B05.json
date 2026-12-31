@@ -1,0 +1,150 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The NRT-8 quote about adults ends mid-word (\"adult patie\"), so it can't be matched to the source as printed.",
+    "suggestion": "Complete the quote or cut it at a word boundary. It isn't needed for this item."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The item can be answered without the patient box; it is a stand-alone recall question sitting in a case set.",
+    "suggestion": "Tie it to her, for example ask which record measures whether the unerupted lateral incisors will have room."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why lines for A, C and D only repeat that the AAPD list names other teeth. They never say why lateral incisors and first molars drop off the list, so the student memorizes a list.",
+    "suggestion": "Add the reason: by late mixed dentition the first molars and incisors have normally erupted, so their paths were checked earlier; canines, premolars and second molars are the ones still coming in."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "The box says the finding is the same on both sides, so D (right Class II, left Class I) can be ruled out without knowing Angle's classes, and the paired right/left wording adds nothing.",
+    "suggestion": "Give the two sides different findings in the box (and check the later items still fit), or accept D as a weak option."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "A, B and C are each a confident promise about the outcome (\"works better...\", \"works better...\", \"works well enough to rule out jaw surgery\"). D is the only cautious option (\"Results vary\"), so a test-wise student picks it without knowing anything about growth modification.",
+    "suggestion": "Make at least one distractor equally cautious, for example A: \"Results vary, and the size of the setback predicts his\" and C: \"Results vary, but it removes the need for jaw surgery\", so the student has to know that no reliable predictor has been found."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Option D ends with \"predicts his\", which is hard to read because the noun is missing.",
+    "suggestion": "Write \"no finding reliably predicts his response\"."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Pure definition item: the stem says the teeth \"overlap them vertically by 1 mm\" and asks for the overbite. Nothing in the case is used.",
+    "suggestion": "Acceptable as a level 1 item. To raise it, describe the incisal edge positions and let the student work out the overlap."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem asks for the \"best plan\" without naming whose threshold applies. D (fill it) is still taught and practiced widely in the US for proximal decay that has passed the enamel into dentin, above all in a high-risk patient with three recent cavities, and published cavitation rates for outer-dentin lesions vary a lot. The key rests on a European expert consensus (CDX-13, RST-14) that the student only meets in the explanation.",
+    "suggestion": "Name the frame in the stem, for example \"Under the European expert consensus on when to restore decay between the teeth, which fits the American Dental Association's list for unbroken decay, what is the best reading of tooth 30, and the best plan?\""
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation gives no follow-up, although the whole plan depends on the lesion not progressing.",
+    "suggestion": "Add one sentence: repeat the bitewing at her high-risk interval and fill the tooth if the decay gets deeper or a cavity is found."
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "The options run 32, 8, 20 and 4 months, so the student has to sort the times.",
+    "suggestion": "List them in order of time."
+   }
+  ]
+ }
+]

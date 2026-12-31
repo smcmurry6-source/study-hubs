@@ -1,0 +1,139 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The last sentence of the explanation ('send anyone who needs screening ... for a laboratory test') is firmer than the cited record, which says the ADA 'cautions against' point-of-care devices for screening or diagnosis. The key does not depend on it.",
+    "suggestion": "Optional: 'so use a laboratory test to screen or diagnose' framed as following the ADA's caution, or 'confirm with a laboratory test'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "Option C carries its own false reason ('since drainage replaces antibiotics'), which makes it easier to rule out than A, B or D.",
+    "suggestion": "Optional: 'Incision and drainage alone, with a recheck in 24 hours'."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'The jaw joints, jaw muscles and sinuses haven't been examined' points toward the only option that examines one of them (B). It is still needed to make B the next step, and the student must still see that the block worked and rule out D.",
+    "suggestion": "Leave as is, or shorten to 'No other source has been looked for yet.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, B and C all let her go and only D keeps her, so a cautious guesser can lean to D. Each of the three does rest on a real misconception (short-acting drug, escort, steady gait), so the item still works.",
+    "suggestion": "Optional: make one distractor a stay-in-office plan, e.g. 'Keep watching her for 15 more minutes, then let her go with her sister'."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key repeats the box's own words (20 minutes, firm biting, moist gauze), so it stands out from the other options.",
+    "suggestion": "Optional: in the box, write 'Held pressure with damp gauze once, as instructed; oozing persists'."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The phase tag is blank ('-').",
+    "suggestion": "Set phase to tx."
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "SDCEP is a Scottish body most US students won't know, and it is never spelled out.",
+    "suggestion": "Spell it out once in the explanation: 'Scottish Dental Clinical Effectiveness Programme (SDCEP)'."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why lines for C and D say 'a repeated refusal fits' the current exception. The quoted 2026 text says 'when a biopsy is not possible or indicated'; only the 2017 guideline names a patient who declines. The key still stands, because the 2026 recommendation is conditional and not a ban, and the explanation already names the 2017 source.",
+    "suggestion": "Optional: in the why for D, 'The 2017 guideline named a patient who declines as an example.'"
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "In the why for A, 'A patch that stays still needs a biopsy' can be misread as 'stays still'.",
+    "suggestion": "'A patch that doesn't go away needs a biopsy, whatever the cells look like.'"
+   }
+  ]
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "'Those pulps almost always die' follows a sentence about one hypothetical tooth, so a quick reader could take it to mean open-tip teeth, the opposite of the point.",
+    "suggestion": "'In teeth with a complete root the pulp almost always dies, so they also need a root canal at about 2 weeks.'"
+   }
+  ]
+ }
+]

@@ -1,0 +1,147 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C: the new clause 'the need for follow-up holds whatever the treatment' does not directly answer option C, which is about smoking again, and repeats the wording of why A and the explanation.",
+    "suggestion": "'...But follow-up goes on even if he never smokes again, because quitting lowers the cancer risk only over years.'"
+   }
+  ]
+ },
+ {
+  "id": "R19",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R20",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R21",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R22",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why C: 'He has had one, so both that guideline and a US group advise every year' ties the US advice to the first cyst. The cited US consensus advises a yearly jaw film from age 8, cyst or not.",
+    "suggestion": "'He has had one, so that guideline now says every year; a US group advises every year from age 8 anyway.'"
+   }
+  ]
+ },
+ {
+  "id": "R23",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R24",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R25",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation now says the slide can also mimic cancer, then says only to watch the site. It drops what to do if it does not heal, though the cited record warns that a small biopsy can mislead.",
+    "suggestion": "Add after 'usually within 2 to 3 months': 'A sore that doesn't heal needs another biopsy.'"
+   }
+  ]
+ },
+ {
+  "id": "R26",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R27",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R28",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R32",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R33",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R34",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem asks about current ADA guidance, but the explanation names the 2017 guideline without saying that the 2026 one replaced it. The key holds under both.",
+    "suggestion": "'...and its earlier (2017) guideline named a patient who declines one as an example.'"
+   }
+  ]
+ },
+ {
+  "id": "R35",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "'A varnish for the rosin allergy should be free of rosin' reads as if the varnish treats the allergy.",
+    "suggestion": "'If the patient with the rosin allergy gets a fluoride varnish, choose one without rosin.'"
+   }
+  ]
+ },
+ {
+  "id": "R36",
+  "verdict": "pass",
+  "issues": []
+ }
+]
