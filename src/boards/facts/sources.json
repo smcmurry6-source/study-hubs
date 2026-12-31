@@ -16099,5 +16099,37 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12288704&rettype=xml",
     "kind": "xml",
     "date": "2025"
+  },
+  "midmark-m9-m11-quick": {
+    "title": "M9 / M11 Steam Sterilizer: quick reference (cycle parameters)",
+    "org": "Midmark",
+    "citation": "Midmark, M9/M11 quick reference, 003-10155-00 Rev. AA5, March 15, 2024",
+    "url": "https://technicallibrary.midmark.com/PDF/003-10155-00.pdf",
+    "kind": "pdf",
+    "date": "2024-03-15"
+  },
+  "midmark-m9-m11-errors": {
+    "title": "M9 / M11 Sterilizer: control error codes",
+    "org": "Midmark",
+    "citation": "Midmark Technical Library, M9/M11 sterilizer (-05x) troubleshooting: control error codes",
+    "url": "https://technicallibrary.midmark.com/Sterilizer/SR/SmartM9M11-SR-00020.htm",
+    "kind": "html",
+    "date": "undated (checked 2026-12-31)"
+  },
+  "cdc-dental-sterilization-faq": {
+    "title": "Best Practices for Sterilization in Dental Settings",
+    "org": "CDC",
+    "citation": "CDC, Dental Infection Prevention and Control, December 15, 2026",
+    "url": "https://www.cdc.gov/dental-infection-control/hcp/dental-ipc-faqs/dental-sterilization.html",
+    "kind": "html",
+    "date": "2026-12-15"
+  },
+  "cdc-sterilizing-practices-2008": {
+    "title": "Sterilizing Practices: Guideline for Disinfection and Sterilization in Healthcare Facilities, 2008",
+    "org": "CDC",
+    "citation": "CDC (HICPAC), Guideline for Disinfection and Sterilization in Healthcare Facilities, 2008, web edition",
+    "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/sterilizing-practices.html",
+    "kind": "html",
+    "date": "2008"
   }
 }
