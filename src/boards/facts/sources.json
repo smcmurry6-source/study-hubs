@@ -17144,5 +17144,146 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6853849&rettype=xml",
     "kind": "xml",
     "date": "2019"
+  },
+  "severe-wear-consensus-2017": {
+    "title": "Severe Tooth Wear: European Consensus Statement on Management Guidelines",
+    "org": "J Adhes Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28439579/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28439579&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "twes-2-2020": {
+    "title": "Diagnosing tooth wear, a new taxonomy based on the revised version of the Tooth Wear Evaluation System (TWES 2.0)",
+    "org": "J Oral Rehabil",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7384115/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7384115&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "rcs-first-molar-extraction-2023": {
+    "title": "A Guideline for the Extraction of First Permanent Molars in Children",
+    "org": "Faculty of Dental Surgery, Royal College of Surgeons of England",
+    "url": "https://www.rcseng.ac.uk/-/media/FDS/Guidance-for-the-extraction-of-first-permanent-molars-in-children.pdf",
+    "kind": "pdf",
+    "date": "2023"
+  },
+  "first-molar-timing-sr-2026": {
+    "title": "Timing of extraction of compromised first permanent molars and spontaneous space closure without adjunctive orthodontic treatment: a systematic review and meta-analysis",
+    "org": "Eur Arch Paediatr Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/42832156/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42832156&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026-10-05"
+  },
+  "eapd-mih-2022": {
+    "title": "Best clinical practice guidance for clinicians dealing with children presenting with molar-incisor-hypomineralisation (MIH): an updated EAPD policy document",
+    "org": "Eur Arch Paediatr Dent",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8926988/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8926988&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ai-crowns-rct-2015": {
+    "title": "A Randomized Controlled Trial of Crown Therapy in Young Individuals with Amelogenesis Imperfecta",
+    "org": "J Dent Res",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25924855/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25924855&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "ai-crowns-followup-2018": {
+    "title": "Crown therapy in young individuals with amelogenesis imperfecta: Long term follow-up of a randomized controlled trial",
+    "org": "J Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30004001/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30004001&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "ai-restorations-2014": {
+    "title": "Outcome of restorative treatment in young patients with amelogenesis imperfecta: a cross-sectional, retrospective study",
+    "org": "J Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25107287/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=25107287&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2014"
+  },
+  "chx-rinse-elders-rct-2007": {
+    "title": "Chlorhexidine and preservation of sound tooth structure in older adults: a placebo-controlled trial",
+    "org": "Caries Res",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17284909/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17284909&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "cochrane-chx-rinse-2017": {
+    "title": "Chlorhexidine mouthrinse as an adjunctive treatment for gingival health",
+    "org": "Cochrane Database Syst Rev",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/28362061/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=28362061&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017-03-31"
+  },
+  "ada-mouthrinse": {
+    "title": "Mouthrinse (Mouthwash) (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/mouthrinse-mouthwash",
+    "kind": "html",
+    "date": "2026-08-07"
+  },
+  "abfraction-review-2016": {
+    "title": "Abfraction lesions: etiology, diagnosis, and treatment options",
+    "org": "Clin Cosmet Investig Dent",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4861607/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4861607&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "abfraction-facts-2009": {
+    "title": "Abfraction: separating fact from fiction",
+    "org": "Aust Dent J",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19228125/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19228125&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "cervical-loss-review-2008": {
+    "title": "Non-carious cervical tooth surface loss: a literature review",
+    "org": "J Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18656296/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18656296&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "cps-adolescent-privacy-2023": {
+    "title": "Considerations for privacy and confidentiality in adolescent health care service delivery",
+    "org": "Canadian Paediatric Society",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10186092/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10186092&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "nice-ng69": {
+    "title": "Eating disorders: recognition and treatment (NG69)",
+    "org": "NICE",
+    "url": "https://www.nice.org.uk/guidance/ng69/chapter/Recommendations",
+    "kind": "html",
+    "date": "2020-12"
+  },
+  "eat-framework-2012": {
+    "title": "Evaluate, assess, treat: development and evaluation of the EAT framework to increase effective communication regarding sensitive oral-systemic health issues",
+    "org": "Eur J Dent Educ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3471784/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3471784&rettype=xml",
+    "kind": "xml",
+    "date": "2012"
+  },
+  "eating-disorders-perio-2021": {
+    "title": "Eating disorders through the periodontal lens",
+    "org": "Periodontol 2000",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8637500/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8637500&rettype=xml",
+    "kind": "xml",
+    "date": "2021"
   }
 }

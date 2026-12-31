@@ -3429,6 +3429,89 @@ const items = [
     why: ["Correct. It asks for her reasons without guessing at them, and the answer shapes what comes next.","This guesses that safety is her worry. It could be something else.","Her child's risk matters, but raising it before hearing her reasons can sound like pressure.","This is a good fallback if she still says no, but her reasons may cover toothpaste too."],
     cue: "“No” to fluoride: ask why, and listen, before you explain.",
     refs: ["NRT-21"], cc: "CC14", fk: "FK9", cog: 2, diff: 2, concept: "fluoride-refusal-first-question", sec: "oper-prevention"
+  },
+  { // b-oper-0267
+    id: "b-oper-0267", lec: "oper", type: "mcq", phase: "prof", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Four patients have amalgam fillings with no defects or decay. Each patient has been told that the fillings are sound, and none has an allergy unless the choice says so. Which dentist does something that the American Dental Association (ADA) Code of Ethics calls unethical?",
+    choices: ["One suggests replacing the filling beside a sore patch, after a skin test shows a mercury allergy","One suggests replacing them all to clear mercury from the body, and the patient signs a consent form","One replaces them all because the patient wants whiter teeth for a new job and keeps asking for it","One replaces them all because the patient has read about mercury and asks for it at two visits"],
+    answer: 1, fixed: false,
+    ex: "The ADA Code says that a dentist may not present care in a false or misleading way. Its advice on amalgam names three things together: the patient has no allergy, the stated purpose is to rid the body of toxins, and the dentist is the one who recommends it. A signed form doesn't fix that, because the patient agreed to a benefit that isn't real. The patient who read about mercury is the tempting choice, but there the patient did the asking, so this advice doesn't apply.",
+    why: ["An allergy is a real reason to replace a filling, and the Code's advice is about patients without one.","Correct. The dentist recommends it for a health benefit that isn't true, and consent doesn't change that.","The patient asked for it, for looks, and knows that the fillings are sound. No false claim was made.","The dentist should explain that amalgam is safe, but the request is the patient's, so this advice doesn't cover it."],
+    cue: "No allergy, “gets the toxins out,” dentist's idea: unethical, even with a signature.",
+    refs: ["ETH-28","AMG-14"], cc: "CC45", fk: "FK9", cog: 3, diff: 2, concept: "amalgam-detox-ethics", sec: "oper-amalgam"
+  },
+  { // b-oper-0268
+    id: "b-oper-0268", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Female, 16 years old","cc":"\"My front teeth feel thin.\" (6 months)","hx":["No medical conditions or medicines","Here with her mother, who says there is no heartburn and little soda or juice","Brushes twice a day with a soft brush"],"findings":["Smooth, glossy wear on the palatal surfaces of teeth 6 to 11","Facial surfaces normal; no fillings or decay"]},
+    stem: "What should the dentist do first about the cause of the wear?",
+    choices: ["With them both, describe the wear and ask what could be causing it","With them both, explain that vomiting caused the wear and offer a referral","With the patient alone, describe the wear and ask what could be causing it","With the patient alone, explain that vomiting caused the wear and offer a referral"],
+    answer: 2, fixed: false,
+    ex: "Wear on the palatal side only, with little acid in the diet, raises the question of repeated vomiting. People often find that hard to talk about, and time alone is a normal part of care for teens. Start with what the teeth show and an open question, without blame. The wear is a clue, not a diagnosis, and silent reflux can look the same. If an eating disorder still seems likely after they talk, refer her promptly. If it doesn't, and nothing else explains the wear, have a physician check for reflux. If she is vomiting, wait on permanent crowns until it has stopped.",
+    why: ["The question is a good one, but she may not be able to answer it honestly with her mother there.","The teeth can't show whether vomiting or reflux did this, and she hasn't been able to speak freely.","Correct. She gets privacy, and an open question lets her explain without being accused.","Privacy is right, but the wear can't prove vomiting. Silent reflux can look the same, so ask first."],
+    cue: "Palatal wear in a teen: talk alone, describe, ask. Refer if you still suspect vomiting.",
+    refs: ["CAR-21","CAR-17","CAR-13"], cc: "CC15", fk: "FK9", cog: 2, diff: 2, concept: "suspected-vomiting-first-talk", sec: "oper-caries"
+  },
+  { // b-oper-0269
+    id: "b-oper-0269", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Four children each have a lower first molar that can't be saved but doesn't hurt. None has crowding or is known to be missing a third molar, and the second molars are angled alike. In which child is the second molar most likely to move forward and close the space by itself if the first molar comes out now?",
+    choices: ["Age 7: the second molar's crown is still forming","Age 9: the second molar's roots are starting to form","Age 12: the second molar is halfway through the gum","Age 14: the second molar meets the tooth above it"],
+    answer: 1, fixed: true,
+    ex: "The best window is usually 8 to 10 years, while the second molar is still in bone and its roots are just starting. It can then come up further forward, into the first molar's place. Outside that window, the second molar and the second premolar can drift, tip and leave gaps. The 12-year-old is the tempting choice, because the second molar is on its way in, but by then it's late. An orthodontist should see the child before the first molar comes out. A sore tooth may not be able to wait for the best time.",
+    why: ["The second molar is in bone but too early in its growth. Before about age 8, the teeth can drift and tip.","Correct. The roots are just starting and the tooth is still in bone, so it can come up further forward.","This is late. A second molar that is already coming in tends to tip into the space.","A second molar in the bite won't move forward by itself. It would take braces."],
+    cue: "Hopeless lower first permanent molar: think 8 to 10, before the second molar comes in.",
+    refs: ["RST-17"], cc: "CC12", fk: "FK4", cog: 2, diff: 2, concept: "first-molar-extraction-timing", sec: "oper-restore"
+  },
+  { // b-oper-0270
+    id: "b-oper-0270", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Male, 6 years old","cc":"Mother: \"He won't let me brush that back tooth.\" (2 weeks)","hx":["No medical conditions","No known drug allergies","Cried and pulled away from the needle at his last visit"],"findings":["Tooth 30: a flap of gum still covers the back third","Yellow-brown enamel has broken off one cusp; dentin shows","No decay; no swelling; radiograph normal","Tooth 19: a small creamy patch, no breakdown"]},
+    stem: "Which treatment is best for tooth 30 today?",
+    choices: ["Glass ionomer over the broken-down area","Composite, after trimming to sound enamel","Resin sealant over the whole biting surface","Fluoride varnish, and a filling once it's fully in"],
+    answer: 0, fixed: false,
+    ex: "This is molar-incisor hypomineralization: enamel that formed with too little mineral can chip away soon after the tooth comes in, and the tooth gets sore. It needs a cover now. Composite does best in these teeth with a rubber dam and all the weak enamel removed, and that isn't possible with gum over the tooth and a child who isn't ready to be numbed. Glass ionomer copes with some moisture and needs little or no drilling. It wears out under biting, so plan a longer-lasting cover later, such as composite or a metal crown.",
+    why: ["Correct. It covers the sore dentin today and tolerates some moisture. It is a stopgap, not the final repair.","This is a good later choice. Today the tooth can't be kept dry, and trimming would mean numbing him.","Resin needs a dry tooth, and sealants suit mild, fully erupted molars that haven't broken down.","Varnish is worth adding, but on its own the dentin stays bare and more enamel can break off."],
+    cue: "Weak new molar, wet and sore: glass ionomer now, the lasting cover later.",
+    refs: ["RST-18","CDX-11"], cc: "CC30", fk: "FK4", cog: 3, diff: 2, concept: "mih-molar-interim-cover", sec: "oper-glass-ionomer"
+  },
+  { // b-oper-0271
+    id: "b-oper-0271", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 15-year-old has severe amelogenesis imperfecta, with composite on the molars. The father asks whether ceramic crowns should wait until age 20. Which reply fits the research?",
+    choices: ["“No. Crowns have lasted well at this age, and they make teeth less sensitive.”","“No. Crowns have lasted well at this age, but teeth stay just as sensitive.”","“Yes. Before 20, many of the crowned teeth soon need a root canal.”","“Yes. Before 20, many of the crowns soon need replacing as the gums move.”"],
+    answer: 0, fixed: false,
+    ex: "In amelogenesis imperfecta, fillings often fail and need replacing. In a trial of patients 11 to 22 years old with severe disease, more than 99% of 227 ceramic crowns were still in place after about 5 years, and sensitivity dropped. Older advice was to keep using composite until adulthood. Harm to the pulp is a fair worry, but in the trial about 3% of the crowned teeth had root-end infections, mostly after an injury to the tooth.",
+    why: ["Correct. In the trial nearly every crown lasted, and the teeth became less sensitive.","The crowns did last, but sensitivity dropped too.","This was uncommon. About 3% had infections at the root end, mostly after an injury.","Nearly every crown was still in place after about 5 years. The composite is what tends to need replacing."],
+    cue: "Severe amelogenesis imperfecta in a teen: crowns needn't wait for adulthood.",
+    refs: ["RST-19"], cc: "CC30", fk: "FK4", cog: 2, diff: 2, concept: "amelogenesis-crowns-in-teens", sec: "oper-indirect"
+  },
+  { // b-oper-0272
+    id: "b-oper-0272", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Male, 52 years old","cc":"\"My wife says my teeth look short. They don't bother me.\"","hx":["No medical conditions; no heartburn or vomiting","Sips citrus sparkling water all day"],"findings":["Upper front teeth: a third of the height lost, smooth and glossy, with dentin showing; the lower teeth have no matching flat spots","No sensitivity; chews everything; no chips or decay","Pulp tests normal"]},
+    stem: "Which plan is best for now?",
+    choices: ["Cut back on the acid, scan the teeth, and compare them in a year","Cut back on the acid, scan the teeth, and build them up with composite now","Cut back on the acid, scan the teeth, and crown them once the wear stops","Scan the teeth, compare them in a year, and cut back on the acid if they wear more"],
+    answer: 0, fixed: false,
+    ex: "The wear is severe, but he has no pain, chews well and doesn't mind how the teeth look. European experts advise putting off rebuilding as long as possible in cases like this. Treat the cause now, and record the teeth so that any further loss will show. Building them up now is tempting because so much is gone, but every restoration will need replacing one day. If the wear goes on, or he develops a complaint, restore them conservatively.",
+    why: ["Correct. It treats the cause and gives a record to compare, and it keeps the option to restore later.","He has no complaint that a build-up would fix, and once teeth are restored they need upkeep for life.","If the wear has stopped and he's still content, there is even less reason to crown the teeth.","The record is right, but a likely cause is known today. Waiting lets the acid take more tooth."],
+    cue: "Severe wear, no complaint: stop the cause, record it, watch it.",
+    refs: ["RST-16","CAR-14","CAR-13"], cc: "CC12", fk: "FK2", cog: 3, diff: 2, concept: "severe-wear-no-complaint", sec: "oper-restore"
+  },
+  { // b-oper-0273
+    id: "b-oper-0273", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A 66-year-old has mild gingivitis and gets a new cavity most years. A dentist adds a 0.12% chlorhexidine rinse to the patient's fluoride toothpaste. Compared with a placebo rinse, what result should be expected?",
+    choices: ["Less plaque and gingivitis, and fewer cavities on crowns and roots","Less plaque and gingivitis, and fewer cavities on roots only","Less plaque and gingivitis, but about as many cavities","Less plaque, but about the same gingivitis and as many cavities"],
+    answer: 2, fixed: false,
+    ex: "In trials of regular rinsing, chlorhexidine lowers plaque and mild gingivitis. It seems natural that a rinse that kills bacteria would prevent decay too. But in a trial of about 1,100 older adults, rinsing with it in cycles (daily for a month, then weekly for five) for up to 5 years didn't clearly protect crowns or roots better than a placebo. Fluoride is what helps prevent decay, so the patient shouldn't trade a fluoride product for this rinse. It also stains teeth.",
+    why: ["The gums should improve, but the trial found no clear protection for crowns or roots.","Roots are where many older adults get decay, but the trial found no clear benefit there either.","Correct. It treats the gums, and the patient still needs fluoride for the teeth.","It does more than lower plaque. In trials, mild gingivitis improved too."],
+    cue: "Chlorhexidine for gums, fluoride for decay.",
+    refs: ["NRT-22"], cc: "CC26", fk: "FK8", cog: 2, diff: 2, concept: "chlorhexidine-not-for-caries", sec: "oper-prevention"
+  },
+  { // b-oper-0274
+    id: "b-oper-0274", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A speaker shows that teeth with wedge-shaped notches near the gum often have wear facets too. A patient has both on three premolars. The notches are painless and less than 1 mm deep, and the patient scrubs with a hard brush. Which plan best fits the evidence?",
+    choices: ["Adjust the bite on these teeth, and fill the notches","Adjust the bite on these teeth, and change the brushing","Leave the bite alone, and fill the notches","Leave the bite alone, and change the brushing"],
+    answer: 3, fixed: false,
+    ex: "Notches and facets on the same tooth show that the two occur together, not that the bite causes the notches. Reviews found no good evidence that adjusting the bite stops them, and enamel that is ground away doesn't come back. Filling the notches is tempting, but fillings haven't been shown to stop them from growing either. Shallow, painless notches can be measured and checked every 6 to 12 months while brushing and acid in the diet are addressed.",
+    why: ["Neither step has been shown to stop the notches, and the hard scrubbing goes on.","Changing the brushing makes sense, but adjusting the bite can't be undone and isn't backed by evidence.","Leaving the bite alone is right, but a filling hasn't been shown to stop a notch from growing.","Correct. It changes a likely cause and removes no tooth. Measure the notches to see whether they grow."],
+    cue: "Notch plus facet isn't proof: leave the bite, fix the brushing, measure.",
+    refs: ["CAR-22","CAR-13"], cc: "CC41", fk: "FK10", cog: 3, diff: 2, concept: "cervical-notches-occlusal-adjustment", sec: "oper-prevention"
   }
 ];
 

@@ -70,7 +70,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-17-01](../../docs/boards/bank/reports/QB-17.md#qb-17-01). Twelve operative and prevention questions, text only. None was dropped.
 - [x] [QB-17-02](../../docs/boards/bank/reports/QB-17.md#qb-17-02). Eleven more, text only. One was dropped.
 - [x] [QB-17-03](../../docs/boards/bank/reports/QB-17.md#qb-17-03). Eleven more, text only. None was dropped.
-- [ ] QB-17-04 (operative and prevention, the last 7, [from here](../../docs/boards/bank/reports/QB-17.md#for-the-next-session-qb-17-04)), then QB-18. Clinical dentistry.
+- [x] [QB-17-04](../../docs/boards/bank/reports/QB-17.md#qb-17-04). Eight more, text only. None was dropped. **QB-17 is done.**
+- [ ] QB-18-01 (oral surgery, 10 to go, [from here](../../docs/boards/bank/reports/QB-18.md#for-the-next-session-qb-18-01)), then perio, pediatrics and ortho (7 between them). Clinical dentistry.
 - [ ] Make `tools/boards/lint-core.cjs` fail a question whose `fmt` isn't exactly `except`, `not` or `least`. One was saved as `EXCEPT`, and the question bank's EXCEPT filter missed it (fixed in QB-17-02).
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
@@ -168,6 +169,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-04 in [#869](https://github.com/smcmurry6-source/study-hubs/pull/869) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-04)): four more published cases and one standalone need their image, one question added and fifteen changed, 2,445 in all. Next in that chain is QB-24-05.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-03 in [#870](https://github.com/smcmurry6-source/study-hubs/pull/870) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-03)): eleven operative and prevention questions, none dropped, 2,456 in all. Next in that chain is QB-17-04, and Sam starts it: the chain reached the limit on sessions starting sessions.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-05 in [#873](https://github.com/smcmurry6-source/study-hubs/pull/873) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-05)): the last four cases need their image, two questions added and nine changed, 2,458 in all. **QB-24 is done, and the gpath row with it,** except two physiology questions.
+- 2026-12-31. Claude Code (the endo chain) did QB-17-04 in [#874](https://github.com/smcmurry6-source/study-hubs/pull/874) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-04)): eight operative and prevention questions, none dropped, 2,466 in all. **QB-17 is done.** Next in that chain is QB-18-01.
 
 ## Outcome
 
