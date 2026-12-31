@@ -829,7 +829,7 @@ saveNow();
 if (ctx === "drill" && window.shDrill && window.shDrill.mark) { try { window.shDrill.mark(qid, correct); } catch (e) {} }
 bowlRun(qid, correct, ctx);
 more = more || {};
-document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
+document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), ...(more.quiet ? { quiet: true } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
 self: kind === "self", order: (kind === "order" && Array.isArray(more.order) ? more.order.slice() : null), session: more.session || (ctx === "arcade" ? arcSession() : null) || null } }));
 RANK.local += xp + (first ? 20 : 0);
 return { xp: xp, met: met, dayBonus: first, mult: mult };
@@ -1264,14 +1264,22 @@ if (!plan) return "";
 var set, label = "Review due questions first";
 try { set = JSON.parse(ls("sh_drill_" + HX.HUB)); } catch (e) {}
 if (set && set.day === day(0) && set.items) {
-var done = set.items.filter(function(q){ return set.res[q.id] != null; }).length;
-label = done + " of " + set.items.length + (set.done ? " complete" : " done");
+var live = set.items.filter(function(q){ return set.res[q.id] !== "x"; }), done = live.filter(function(q){ return set.res[q.id] != null; }).length;
+label = done + " of " + live.length + (set.done ? " complete" : " done");
 }
 return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day === day(0) && set.done ? "check" : "drill", 22) +
 "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
 }
+function rightToday(t){
+var n = t.n, r = t.r || 0, d = day(0), all = STATE.exams || {};
+Object.keys(all).forEach(function(k){
+var x = all[k]; if (!x || x.end || !Array.isArray(x.done) || !Array.isArray(x.secs) || x.done.length >= x.secs.length) return;
+x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; } });
+});
+return [Math.max(0, n), Math.max(0, r)];
+}
 function todayPanel(){
-var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
+var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null, rt = rightToday(t);
 var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
 var G = window.shGame, ringPay = G && G.live && G.live() && G.prizes ? G.prizes.ring * g : 0;
 if (ringPay) cap += dn >= g ? " +" + fmt(ringPay) + " XP and " + fmt(ringPay) + " crowns." : " Fill the ring for +" + fmt(ringPay) + " XP and " + fmt(ringPay) + " crowns.";
@@ -1281,7 +1289,7 @@ spot("today", { tint: T.ink, light: T.light, line: T.ink }, "today-art") + "</di
 planLink() + '<ul class="today-stats">' +
 '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
 '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
-'<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(t.r || 0) + " of " + fmt(t.n) + "</b><small>Right today</small></span></li>" +
+'<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(rt[1]) + " of " + fmt(rt[0]) + "</b><small>Right today</small></span></li>" +
 (t.k ? '<li class="ts-cards">' + icon("cards", 26) + '<span><b class="num">' + fmt(t.k) + "</b><small>" + (t.k === 1 ? "Flashcard" : "Flashcards") + " today</small></span></li>" : "") +
 (w ? '<li class="ts-crowns"><a href="#more/shop"' + (w.earned ? ' title="' + fmt(w.earned) + ' Shiny Gold Crowns earned in all"' : "") + ">" + HX.shopCoin(30) + '<span><b class="num">' + fmt(w.balance) + "</b><small>" + (w.balance === 1 ? "Gold crown" : "Gold crowns") + '<span class="sr"> to spend in Timmy’s shop</span></small>' +
 (t.c > 0 ? '<small class="ts-plus">+' + fmt(t.c) + " today</small>" : "") + "</span></a></li>" : "") +
@@ -2539,6 +2547,7 @@ $(".qsum", el).innerHTML = "";
 if (m && !m.picks) { if (m.ids && Object.keys(m.res || {}).length >= m.ids.length) { m.picks = {}; m.submitted = true; } else STATE.mock = m = null; saveState(); }
 if (!m || !m.ids || !m.ids.length) { mockIntro(host, el, total, X); return; }
 docEl.classList.toggle("sh-mock-on", !m.submitted);
+if (!m.submitted) m.ids = m.ids.filter(function(id){ return QBY[id]; });
 var need = m.ids.some(function(id){ return needsFig(QBY[id]); });
 var ready = m.block && !m.submitted && !window.shGame ? new Promise(function(resolve){ whenWidget("shGame", resolve); }) : null;
 Promise.all([need ? needFigures() : null, ready]).then(function(){
@@ -2686,30 +2695,31 @@ function submit(timeout){
 if (m.submitted || STATE.mock !== m) return;
 clearInterval(mockTimer);
 m.submitted = true; m.tEnd = timeout ? m.t0 + lim * 1000 : Date.now(); m.res = {}; m.pts = pts = {};
-var sid = mockSid(m);
+var sid = mockSid(m), quiet = !!m.exam;
 m.ids.forEach(function(id){
 var q = QBY[id]; if (!q) return;
 if (q.type === "match") {
 pts[id] = q.pairs.filter(function(x, k){ return matched(q, k); }).length / q.pairs.length; m.res[id] = pts[id] === 1;
 var rowsSent = q.pairs.map(function(x, k){ var v = (Array.isArray(m.picks[id]) ? m.picks[id] : [])[k]; return matched(q, k) ? k : set(v) && q.pairs[v] ? v : (k + 1) % q.pairs.length; });
-if (has(id)) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, null, { session: sid, order: rowsSent });
+if (has(id)) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, null, { session: sid, quiet: quiet, order: rowsSent });
 return;
 }
 if (q.type === "multi") {
 var pk = Array.isArray(m.picks[id]) ? m.picks[id] : [], hit = pk.filter(function(i){ return q.correct.indexOf(i) > -1; }).length;
 pts[id] = pk.length ? Math.max(0, (hit - (pk.length - hit)) / q.correct.length) : 0; m.res[id] = pts[id] === 1;
-if (pk.length) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, pk, { session: sid });
+if (pk.length) HX.recordAnswer(q.id, q.lec, m.res[id], "mock", null, pk, { session: sid, quiet: quiet });
 return;
 }
 var ok = has(id) && m.picks[id] === (oc[id] ? oc[id].answer : q.answer); m.res[id] = ok; pts[id] = ok ? 1 : 0;
 var seq = oc[id] && q.steps ? q.steps.map(function(x, k){ return ok ? k : k === 0 ? 1 : k === 1 ? 0 : k; }) : null;
-if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, order: seq });
+if (has(id)) HX.recordAnswer(q.id, q.lec, ok, "mock", oc[id] ? null : m.picks[id], null, { session: sid, quiet: quiet, order: seq });
 });
 var nRight = m.ids.filter(function(id){ return m.res[id]; }).length;
 var byL = mockLecsOf(m).map(function(lec){ var qs = m.ids.filter(function(id){ return QBY[id] && QBY[id].lec === lec; }); return { label: lecName(lec), correct: qs.filter(function(id){ return m.res[id]; }).length, total: qs.length }; });
 if (!m.exam) document.dispatchEvent(new CustomEvent("sh:mock-done", { detail: { correct: nRight, total: m.ids.length, byLec: byL, session: sid } }));
 if (sid) window.shGame.finishSession(sid, nRight, m.ids.length);
-if (m.exam && (STATE.exams || {})[m.exam]) { STATE.exams[m.exam].done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
+if (m.exam && (STATE.exams || {})[m.exam]) { m.held = [HX.day(0), m.ids.filter(has).length, nRight];
+STATE.exams[m.exam].done.push(m); STATE.mock = null; docEl.classList.remove("sh-mock-on"); }
 saveNow(); HX.paintMeters(); track("mock:submit");
 if (m.exam) { if (host.isConnected) drawQuestions(el, "mock"); } else drawMock(host, el); if (HX.view === "questions") window.scrollTo(0, 0);
 }

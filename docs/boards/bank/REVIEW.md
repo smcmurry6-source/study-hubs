@@ -156,6 +156,8 @@ or disable the size check to make a batch pass.
   in a test harness. Verify 300/200, 150/100 and 75/50 standalone/case questions, timing, full cases in order,
   unique IDs per paper and the existing two-question clinical mix tolerance. Report FK spread separately.
   Compare repeats on consecutive papers with the available pool. Do not promise five fresh papers from 525 case items.
+- `node tools/boards/exam-forms.mjs --seeds 40 --papers 8` draws those papers and prints every table, and `node tools/ci/boards-paths.js`
+  runs the study, review, exam, game and changed-bank paths below ([QB-25](reports/QB-25.md)). Both are in CI, the first with fewer seeds.
 - Run `node tools/ci/cases.js`, `node tools/ci/plan.test.js` and `node tools/ci/game-bank.test.js`.
   Try a new item, a case and a retired ID with a saved game. Verify daily review, no early case feedback,
   one recorded answer per choice, source links, resume, phone and desktop layouts and cache refresh.

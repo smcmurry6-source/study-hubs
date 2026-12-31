@@ -305,10 +305,11 @@ questions"). Nothing stops at 2,000.
 
 ## Part 5 · Test, hand off, keep it current
 
-- [ ] **QB-25 · Test the whole experience.** Run [integration checks](REVIEW.md#integration). Draw repeated Full,
+- [x] **QB-25 · Test the whole experience.** Run [integration checks](REVIEW.md#integration). Draw repeated Full,
   Mini and Micro exams, including a heavily practiced account made from fixtures.
   *Done when* a report gives section counts, primary mix, FK spread, image exposure, repeated cases across forms,
   and results for device, study, review and game paths. Fix failures and rerun the affected checks.
+  *December 31, 2026.* [The report](reports/QB-25.md): 3,000 papers drawn, every count right. Practice exams repeated patients far too soon, fixed with four smaller bugs. No question changed. Next is QB-26.
 - [ ] **QB-26 · Independent assessment and handoff.** Recount, reconcile the remaining blueprint differences,
   and write the handoff. No one reads the questions: there is no dentist or faculty reader, and Sam dropped their own spot check
   (December 30, 2026). The handoff says so plainly. If one turns up, send them `reader-packet.js`'s PDF.

@@ -75,7 +75,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-18-01](../../docs/boards/bank/reports/QB-18.md#qb-18-01). Eleven oral surgery questions, text only. None was dropped.
 - [x] [QB-18-02](../../docs/boards/bank/reports/QB-18.md#qb-18-02). Four perio, three pediatrics and three ortho questions, text only. None was dropped. **QB-18 is done, and the endo chain with it.**
 - [ ] Make `tools/boards/lint-core.cjs` fail a question whose `fmt` isn't exactly `except`, `not` or `least`. One was saved as `EXCEPT`, and the question bank's EXCEPT filter missed it (fixed in QB-17-02).
-- [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
+- [x] [QB-25](../../docs/boards/bank/reports/QB-25.md). Repeated exams, and the study, review, game and device checks. Five bugs in the hub's code fixed; no question changed.
+- [ ] QB-26. The recount, the remaining blueprint differences and the launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
   retired and 22 questions shuffle ([report](../../docs/boards/bank/reports/near-repeats.md)).
@@ -174,6 +175,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-04 in [#874](https://github.com/smcmurry6-source/study-hubs/pull/874) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-04)): eight operative and prevention questions, none dropped, 2,466 in all. **QB-17 is done.** Next in that chain is QB-18-01.
 - 2026-12-31. Claude Code (the endo chain) did QB-18-01 in [#875](https://github.com/smcmurry6-source/study-hubs/pull/875) ([report](../../docs/boards/bank/reports/QB-18.md#qb-18-01)): eleven oral surgery questions, none dropped, 2,477 in all. Next in that chain is QB-18-02, perio.
 - 2026-12-31. Claude Code (the endo chain) did QB-18-02 in [#877](https://github.com/smcmurry6-source/study-hubs/pull/877) ([report](../../docs/boards/bank/reports/QB-18.md#qb-18-02)): ten perio, pediatrics and ortho questions, none dropped, 2,492 in all. **QB-18 is done.** The endo chain stops here.
+- 2026-12-31. Claude Code did QB-25 in PR_LINK ([report](../../docs/boards/bank/reports/QB-25.md)): 3,000 practice exams drawn, cases no longer come back too soon, and four smaller bugs fixed. Next is QB-26.
 
 ## Outcome
 

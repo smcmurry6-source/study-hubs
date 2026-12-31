@@ -101,7 +101,7 @@
     if (ctx === "drill" && window.shDrill && window.shDrill.mark) { try { window.shDrill.mark(qid, correct); } catch (e) {} }
     bowlRun(qid, correct, ctx);
     more = more || {};
-    document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
+    document.dispatchEvent(new CustomEvent(EVT, { detail: { ...(more.conf ? { conf: more.conf } : {}), ...(more.quiet ? { quiet: true } : {}), qid: qid, lec: lecId, correct: !!correct, ctx: ctx || "bank", choice: (typeof choice === "number" ? choice : null), picks: (Array.isArray(picks) && picks.length ? picks.slice() : null),
       self: kind === "self", order: (kind === "order" && Array.isArray(more.order) ? more.order.slice() : null), session: more.session || (ctx === "arcade" ? arcSession() : null) || null } }));
     RANK.local += xp + (first ? 20 : 0);
     return { xp: xp, met: met, dayBonus: first, mult: mult };
@@ -640,14 +640,23 @@
     var set, label = "Review due questions first";
     try { set = JSON.parse(ls("sh_drill_" + HX.HUB)); } catch (e) {}
     if (set && set.day === day(0) && set.items) {
-      var done = set.items.filter(function(q){ return set.res[q.id] != null; }).length;
-      label = done + " of " + set.items.length + (set.done ? " complete" : " done");
+      var live = set.items.filter(function(q){ return set.res[q.id] !== "x"; }), done = live.filter(function(q){ return set.res[q.id] != null; }).length;   /* "x": retired since (widget/drill.js) */
+      label = done + " of " + live.length + (set.done ? " complete" : " done");
     }
     return '<a class="today-plan" href="#questions/drill">' + icon(set && set.day === day(0) && set.done ? "check" : "drill", 22) +
       "<b>Today's " + fmt(plan.daily) + "</b><span>" + label + "</span></a>";
   }
+  /* today's [answers, right], without the sections of an exam still under way: their scores wait until it ends */
+  function rightToday(t){
+    var n = t.n, r = t.r || 0, d = day(0), all = STATE.exams || {};
+    Object.keys(all).forEach(function(k){
+      var x = all[k]; if (!x || x.end || !Array.isArray(x.done) || !Array.isArray(x.secs) || x.done.length >= x.secs.length) return;
+      x.done.forEach(function(m){ if (m.held && m.held[0] === d) { n -= m.held[1]; r -= m.held[2]; } });
+    });
+    return [Math.max(0, n), Math.max(0, r)];
+  }
   function todayPanel(){
-    var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null;
+    var t = todayRec(), g = goal(), n = streakDays(), dn = doneToday(t), left = Math.max(0, g - dn), hp = HX.petHp(), T = AH.tint || { ink: "#6B5A68", light: "#ECE6EA" }, w = HX.wallet ? HX.wallet() : null, rt = rightToday(t);
     var cap = dn >= g ? "Goal met for today." : left === g ? "Your goal today: " + g + " questions or flashcards. One keeps your streak going." : left + " more meets today's goal.";
     /* what filling the ring pays (migration_v68): 5 XP and crowns a question of the goal */
     var G = window.shGame, ringPay = G && G.live && G.live() && G.prizes ? G.prizes.ring * g : 0;
@@ -658,7 +667,7 @@
       planLink() + '<ul class="today-stats">' +
         '<li class="ts-flame">' + flame(n, "ts-art") + '<span><b class="num">' + (n ? pl(n, "day") : "Not yet") + "</b><small>Streak</small></span></li>" +
         '<li class="ts-xp">' + artSvg(A.xp, "0 0 24 24", "ts-art", "") + '<span><b class="num">+' + fmt(t.xp) + "</b><small>XP today</small></span></li>" +
-        '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(t.r || 0) + " of " + fmt(t.n) + "</b><small>Right today</small></span></li>" +
+        '<li class="ts-right">' + icon("check", 26) + '<span><b class="num">' + fmt(rt[1]) + " of " + fmt(rt[0]) + "</b><small>Right today</small></span></li>" +
         (t.k ? '<li class="ts-cards">' + icon("cards", 26) + '<span><b class="num">' + fmt(t.k) + "</b><small>" + (t.k === 1 ? "Flashcard" : "Flashcards") + " today</small></span></li>" : "") +
         /* the Shiny Gold Crowns you have (Sam, 2026-11-17), from the page's bootstrap, the shop's replies and every paying
            reply (migration_v68), and what this page saw you earn today: a tap opens the shop */

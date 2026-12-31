@@ -2724,6 +2724,13 @@ take(spread.map(hyItem), n);
 take(due, n); take(missed, n); take(near.map(hyItem), n); take(far.map(hyItem), n);
 return shuffle(out);
 }
+function prune(s){
+var in_ = {}, P = pool(), was = JSON.stringify(s.res); if (!P.length) return s;
+P.forEach(function(p){ in_[p.id] = 1; });
+s.items.forEach(function(it){ if (in_[it.id]) { if (s.res[it.id] === "x") delete s.res[it.id]; } else if (!has(s, it.id)) s.res[it.id] = "x"; });
+if (JSON.stringify(s.res) !== was) { if (round(s).length) finishCheck(s); saveSet(s); }
+return s;
+}
 function finishCheck(s){
 if (firstOpen(s) >= 0) return;
 if (!s.done) { s.done = true; markDay(); }
@@ -2731,7 +2738,7 @@ if (!s.done) { s.done = true; markDay(); }
 window.shDrill = {
 set: function(cb){
 if (!H || !hook()) { cb(null); return; }
-var s = loadSet(); if (s) { cb(s); return; }
+var s = loadSet(); if (s) { cb(prune(s)); return; }
 function choose(){
 var s2 = loadSet();
 if (!s2) {
@@ -4478,11 +4485,11 @@ answerV2(d, isCorrect);
 var prevStreak = sessionCorrectStreak;
 if (isCorrect) {
 sessionCorrectStreak++;
-if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && extraOn("sh_pref_cheers")) {
+if (sessionCorrectStreak > 0 && sessionCorrectStreak % 5 === 0 && !d.quiet && extraOn("sh_pref_cheers")) {
 fireConfetti();
 showStreakToast(shGreet(sessionCorrectStreak + " in a row") + "!", ICON_FLAME, { kind: "streak", ms: 3200 });
 }
-if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && nukePref() !== "off") {
+if (sessionCorrectStreak >= NUKE_STREAK_THRESHOLD && !nukeReady && !d.quiet && nukePref() !== "off") {
 nukeReady = true;
 safeRpc("record_nuke_unlock", { p_hub: HUB, p_visitor: VISITOR_ID });
 showNukeBadge();
@@ -4491,7 +4498,7 @@ showStreakToast(shGreet("Tactical nuke ready"), '<span class="sh-nuke-icon sh-nu
 } else {
 sessionCorrectStreak = 0;
 }
-try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
+if (!d.quiet) try { document.dispatchEvent(new CustomEvent("sh:streak", { detail: { n: sessionCorrectStreak, prev: prevStreak } })); } catch (e) {}
 });
 var syncAnsweredNow = {}, lastSync = 0, syncBusy = false, bootstrapSyncPending = true;
 var qhHist = null;
