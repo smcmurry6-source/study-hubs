@@ -262,14 +262,16 @@ questions"). Nothing stops at 2,000.
 - [x] **QB-15 · Endodontics (+93).** Vary conflicting test results, imaging, pain localization, sequencing, trauma,
   prognosis, retreatment and referral. Include visual evidence and uncertainty about restorability.
   *Done December 31, 2026 (QB-15-01 to QB-15-08).* [Ninety-three added](reports/QB-15.md), one with an image: 151 of 151. **Next in this chain: QB-16-01**, [from here](reports/QB-15.md#for-the-next-session-qb-16-01).
-- [ ] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
+- [x] **QB-16 · Prosthodontics (+73).** Comprehensive planning (CC12), fixed and removable design, implant maintenance, occlusion,
   materials, lab communication (CC56), failures and patient preferences.
   - [x] 2026-12-31 · [QB-16-01](reports/QB-16.md#qb-16-01). Thirteen added. Now 85/145 standalones.
   - [x] 2026-12-31 · [QB-16-02](reports/QB-16.md#qb-16-02). Twelve added, one dropped. Now 97/145 standalones.
   - [x] 2026-12-31 · [QB-16-03](reports/QB-16.md#qb-16-03). Thirteen added, one dropped. Now 110/145 standalones.
   - [x] 2026-12-31 · [QB-16-04](reports/QB-16.md#qb-16-04). Twelve added. Now 122/145 standalones.
   - [x] 2026-12-31 · [QB-16-05](reports/QB-16.md#qb-16-05). Twelve added. Now 134/145 standalones.
-    QB-16-06 is next, from `b-pros-0283`, [from here](reports/QB-16.md#for-the-next-session-qb-16-06).
+  - [x] 2026-12-31 · [QB-16-06](reports/QB-16.md#qb-16-06). Twelve added. Now 146/145 standalones.
+
+  *Done December 31, 2026 (QB-16-01 to QB-16-06).* [Seventy-four added](reports/QB-16.md), none with an image. **Next in this chain: QB-17-01**, [from here](reports/QB-17.md#for-the-next-session-qb-17-01).
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)

@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, sixth and last batch (QB-16-06)
+
+Twelve new prosthodontics questions, TOTAL in all: an implant in soft bone, a bridge on a tooth and an implant, dentures that come loose only in chewing, a cracked and porous denture base, magnets for weak hands, denture visits with Parkinson disease, a crown that fits its die and not the tooth, a nickel allergy and an implant, a sugary antifungal with Sjogren disease, a drug that makes the tongue dart, a clasp with no room for an I-bar, and whether a sinus graft and an implant can share a day.
+No key was wrong and none was dropped. The check found five that could be guessed, and the audit two to fix. All twelve passed the last read. 4 helpers. **QB-16 is done:** 74 added, 146 of 145. Next in this chain is QB-17-01, operative and prevention. [Report](bank/reports/QB-16.md#qb-16-06).
+
 ### 2026-12-31 · Linked case E (QB-23-E)
 
 Four new questions about one patient, 2,318 in all: a smoker with a red and white patch on his tongue. They ask how to describe it from the photo, what to do when the surgeon can't see him for seven weeks, where and how to take the sample, and when his name can come off the referral list.

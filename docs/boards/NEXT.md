@@ -197,7 +197,7 @@ Second questions drafted (2026-12-26): 30 new standalones (`b-peds-0161` to `b-p
 - Sam's spot check is still due. Use `node tools/boards/item-sheet.js peds --sample 10`.
 
 **Pros is complete at 84** (2026-12-18). Nine cases cover 42 decisions. The new items are 0185–0188.
-Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 62 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0283`. See `verify/pros-r4` through `pros-r8`.
+Second questions drafted (2026-12-26): 30 new standalones (`b-pros-0189` to `b-pros-0218`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pros-second-r1/`). Those are published, and so are 74 more ([QB-16](bank/reports/QB-16.md)). The next free ID is `b-pros-0295`. See `verify/pros-r4` through `pros-r8`.
 - At the source review, keep 0141 about attachment design. IMP-27 does not give individual insert ratings.
   Keep 0188 away from the disputed boundary of 0.40. For 0127, distinguish the patient’s hypertension
   from drug interactions specific to nonselective beta blockers. Review 0129’s cognitive level with Sam.
