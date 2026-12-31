@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Complex patients, second batch (QB-12-02)
+
+Sixteen new questions on medically complex patients, 2,352 in all: tongue swelling from an ACE inhibitor and the drugs that would bring it back, hereditary angioedema before an extraction, faintness lying back in late pregnancy, possible and latent tuberculosis, a sore throat on methimazole, triazolam with an untreated thyroid, a dangerous blood pressure after a spinal cord injury, acute chest syndrome, angina that has changed, epinephrine with a controlled thyroid, overbreathing, high readings at one visit, a teen with Down syndrome who keeps tripping, and thyroid tests off methimazole. Complex patients is done at 109 of 108.
+No key was wrong and none was dropped. The check found three to fix and the audit six, all of which could be guessed, and all were rewritten. Seven older facts whose quotes no longer matched were repaired. 8 helpers. Next in the pharm chain is QB-14-01. [Report](bank/reports/QB-12.md#qb-12-02).
+
 ### 2026-12-31 · Linked case F (QB-23-F)
 
 Four new questions about one patient, 2,336 in all: a 7-year-old with two gaps beside her front teeth. They ask which gap needs more than waiting, from the radiograph, what to tell her grandmother about a missing lower premolar, which prevention plan fits her risk, and what to do three years later when the baby molar over that gap is sinking.

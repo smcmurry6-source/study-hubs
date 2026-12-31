@@ -87,7 +87,9 @@ function markupToText(s) {
     .replace(/[ \t ]+/g, ' ').replace(/\n\s*\n+/g, '\n').trim();
 }
 function pdfToText(file) {
-  try { return execFileSync('pdftotext', ['-enc', 'UTF-8', file, '-'], { maxBuffer: 64 << 20 }).toString('utf8'); } catch (e) { /* try python */ }
+  // Reading order first, then the page as laid out: a table's rows stay whole only in the second.
+  const run = extra => execFileSync('pdftotext', [...extra, '-enc', 'UTF-8', file, '-'], { maxBuffer: 64 << 20 }).toString('utf8');
+  try { return run([]) + '\n' + run(['-layout']); } catch (e) { /* try python */ }
   for (const py of ['python3', 'python']) {
     try {
       return execFileSync(py, ['-I', '-c', 'import sys,pypdf;r=pypdf.PdfReader(sys.argv[1]);print("\\n".join((p.extract_text() or "") for p in r.pages))', file], { maxBuffer: 64 << 20 }).toString('utf8');

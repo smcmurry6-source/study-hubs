@@ -1,0 +1,120 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Options A and B say 'Raise her legs as she lies', which reads awkwardly, and the explanation's last sentence ('so that blood couldn't get past easily') has an unclear 'that blood'.",
+    "suggestion": "Options: 'Raise her legs while she stays on her back: ...'. Explanation: 'The vein would still be squeezed, so the blood from her legs couldn't get past it easily.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Distractor A is ruled out partly by timing ('soon after a dose, not a fever days later'), but the box only says she 'took ibuprofen at home' for a crisis 3 days ago. She could still be taking it, with a dose today. The fever and pain on breathing still rule A out, so the key holds.",
+    "suggestion": "Give the timing in the box, e.g. 'took ibuprofen at home, last dose 2 days ago', or make the fever and pleuritic pain the main reason in why A and the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem names lisinopril and benazepril is the only option ending in -pril, so a student can match the suffix without knowing that ACE inhibitor angioedema is a class effect.",
+    "suggestion": "Acceptable at difficulty 1. To close it, have the chart say 'tongue swelled on her blood pressure drug, an ACE inhibitor' instead of naming lisinopril."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says low thyroid hormone 'can exaggerate the effect of any sedative'. END-8 supports CNS depressants (sedatives and narcotic analgesics) as a group, from one secondary review; 'any' overstates it.",
+    "suggestion": "'Untreated low thyroid hormone can exaggerate the effect of sedatives such as triazolam.'"
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'No change since intramuscular epinephrine and diphenhydramine' gives no elapsed time, yet why B counts 'no response' as evidence. A minute after the injection, no response would mean little. Lisinopril and the absence of hives still make B the best answer.",
+    "suggestion": "'No change 10 minutes after intramuscular epinephrine and diphenhydramine'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The item teaches a time limit its fact record says not to key: END-15's condition is 'The source gives no timing, so do not key one'. The stem asks which drug makes a count 'necessary today', why B says 'The count is needed the same day', and the memory cue says 'same-day white cell count'. The urgency is clinically sound and the keyed drug is right, but neither cited record supports a same-day deadline.",
+    "suggestion": "Stem: 'Which drug makes a white blood cell count most urgent?' Why B: 'Correct. The count is needed right away, because the neutrophils may be nearly gone.' Cue: 'Methimazole plus fever or sore throat: white cell count right away.' Or add a source that states same-day testing and update the record's condition."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation never says what the dentist does: the filling is put off and the patient's physician is contacted right away.",
+    "suggestion": "Add one sentence: 'Put off the filling and contact the prescribing physician right away.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says 'Both steps bring the pressure down', but looking for a kink doesn't lower the pressure; clearing it does. The explanation has this right.",
+    "suggestion": "'Correct. Sitting up lowers the pressure, and freeing a kinked catheter can remove the cause.'"
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The box says only 'Hereditary angioedema', while HAE-1 and the guideline limit this prevention to C1 inhibitor deficiency. A less common form has normal C1 inhibitor. The explanation hedges ('Most'), but why C says it 'replaces the missing protein' as a fact about her. C is still the best of the four.",
+    "suggestion": "Box: 'Hereditary angioedema, type 1; her father has it too' (avoids naming C1 inhibitor and giving away the key)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation doesn't say that an attack can still happen after prevention, so treatment for one should be on hand (HAE-1's condition).",
+    "suggestion": "Add: 'An attack is still possible, so her attack treatment should be on hand.'"
+   }
+  ]
+ }
+]
