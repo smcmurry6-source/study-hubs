@@ -30,7 +30,7 @@
      node tools/figures/site/build.mjs --check   fail if any is stale (CI-friendly)
 
    What goes in:
-   - the drawings in this folder: icons.mjs, emblems.mjs, mastheads.mjs, medals.mjs, rewards.mjs (all hand-drawn SVG in
+   - the drawings in this folder: icons.mjs, emblems.mjs, units.mjs (the boards hub's units), mastheads.mjs, medals.mjs, rewards.mjs (all hand-drawn SVG in
      Timmy's ink style, style.mjs);
    - Timmy's place (place.mjs, redesign phase 4 part C): a kit, not a picture, so its source goes into
      tools/preview/design/place.js (window.SH_PLACE) as is, after every combination it can draw is checked here;
@@ -53,6 +53,7 @@ async function load(f, empty){ try { return await import(f); } catch (e) { if (d
 const { INK, C, TINTS, HUBS } = await import("./style.mjs");
 const { ICONS } = await load("./icons.mjs", { ICONS: {} });
 const { EMBLEMS } = await load("./emblems.mjs", { EMBLEMS: {} });
+const { UNITS } = await load("./units.mjs", { UNITS: {} });
 const { MASTHEADS } = await load("./mastheads.mjs", { MASTHEADS: {} });
 const { medal, TROPHIES, silhouette, MEDAL_LEVELS } = await load("./medals.mjs", { medal: () => "", TROPHIES: {}, silhouette: () => "", MEDAL_LEVELS: ["Bronze", "Silver", "Gold", "Crown"] });
 const { FLAME, XP } = await import("./rewards.mjs");
@@ -154,6 +155,7 @@ const all = [], bad = [];
 const add = (where, s) => all.push([where, s]);
 for (const [k, v] of Object.entries(ICONS)) add("icon " + k, v.body);
 for (const [k, v] of Object.entries(EMBLEMS)) add("emblem " + k, v.body);
+for (const [k, v] of Object.entries(UNITS)) add("boards unit " + k, v);
 for (const [k, v] of Object.entries(MASTHEADS)) add("masthead " + k, v.body);
 for (const [h, ms] of Object.entries(medals)) ms.forEach((m, i) => add("medal " + h + " " + (i + 1), m));
 for (const [k, v] of Object.entries(trophies)) { add("trophy " + k, v.body); add("silhouette " + k, v.sil); }
@@ -360,7 +362,7 @@ const GONE = HUBS.filter((h) => !PAGED.includes(h)).map((h) => path.join(root, "
 for (const h of PAGED) {
   if (!EMBLEMS[h] || !MASTHEADS[h]) continue;
   outs.push([path.join(root, "widget/hub-art/" + h + ".js"), engineHead + "window.SH_HUB_ART_HUB = " +
-    JSON.stringify(Object.assign({ hub: h, tint: TINTS[h], emblem: EMBLEMS[h], masthead: MASTHEADS[h] }, arcades[h] ? { games: arcades[h], gamesViewBox: ARCADE_VIEWBOX.join(" ") } : {})) + ";\n"]);
+    JSON.stringify(Object.assign({ hub: h, tint: TINTS[h], emblem: EMBLEMS[h], masthead: MASTHEADS[h] }, h === "boards" ? { units: UNITS } : {}, arcades[h] ? { games: arcades[h], gamesViewBox: ARCADE_VIEWBOX.join(" ") } : {})) + ";\n"]);
 }
 /* the new dashboard (widget/dash.js, redesign phase 3) shows every hub at once, so it gets every tint and emblem in one
    file; a hub's masthead still comes from that hub's own file, loaded when its tab is opened */

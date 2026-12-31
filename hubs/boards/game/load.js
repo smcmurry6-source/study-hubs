@@ -96,6 +96,7 @@ def("load.js", function(module, require){
 'use strict';
 const AT = require("world/load.json"), { EDGE, crest } = require("ui/crest.js"), { seasonOn } = require("data/seasons.js"), WORDS = require("data/loading.js");
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, out = t => 1 - (1 - t) ** 3, rnd = n => { const x = Math.sin(n * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); };
+const LEAP = .42, LAND = 1.2, DUSK = 1.02, NIGHT = 1.72, OFF = 1.8;
 const LAMPS = 9, SHORTEST = 1500;
 const LANTERN = '<svg viewBox="0 0 11 16" shape-rendering="crispEdges" aria-hidden="true"><path fill="#2b1636" d="M4 0h3v2h2v2h1v9H9v2H2v-2H1V4h1V2h2z"/><path class="gl" d="M3 5h5v7H3z"/><path class="co" d="M5 7h1v1h1v3H4V8h1z"/><path fill="#d99a3f" d="M4 1h3v1h2v2H2V2h2zM2 12h7v2H2z"/><path fill="#ffdf8a" d="M4 2h2v1H4zM3 12h3v1H3z"/></svg>';
 const CSS = `
@@ -168,12 +169,14 @@ const CSS = `
 .dpl.is-trip .dpl-name{top:max(7vh,34px);font-size:min(12.5vw,17vh)}.dpl.is-trip .dpl-name b{animation-delay:calc(.42s + var(--i)*40ms)}.dpl-name small{display:block;margin-bottom:.12em;font-size:max(.27em,20px);line-height:1;color:#ffe9c0;text-shadow:0 2px #241235,0 4px #241235;animation:dpl-tip .5s .3s ease-out both}
 .dpl.is-trip.is-here :is(.dpl-name,.dpl-dim){opacity:0;transition:opacity .35s;animation:none}.dpl.is-up :is(.dpl-name,.dpl-dim,.dpl-low){opacity:0;transition:opacity .4s;animation:none}
 @keyframes dpl-fade{from{opacity:0}}
+.dpl.is-boarding{position:fixed;z-index:9950;background:#0a072000;animation:dpl-dusk 1s ease-in both;touch-action:none}.dpl.is-boarding>:not(canvas){display:none}.dpl.is-aboard>canvas{animation:none}.dpl.is-aboard .dpl-dim{animation:dpl-fade .5s ease-out both}.dpl.is-aboard .dpl-dim:before,.dpl.is-aboard .dpl-dim:after{animation-name:dpl-shut;transform-origin:50% var(--y,0)}@keyframes dpl-shut{from{transform:scaleY(0)}}
+@keyframes dpl-dusk{to{background:#0a0720a6}}
 @media(max-aspect-ratio:1/1){.dpl.is-trip .dpl-name{font-size:min(21vw,11vh)}.dpl.is-trip .dpl-row{flex-direction:column;align-items:stretch;gap:6px}.dpl.is-trip .dpl-tip{min-height:0;max-width:none}.dpl.is-trip .dpl-far{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;text-align:left}}
 @media(prefers-reduced-motion:reduce){.dpl *,.dpl :before,.dpl :after{animation:none!important;transition:none!important}}`;
 const AIR = { winter: [['#ffffff', '#cfdcff'], 17, 8, 1], spring: [['#ffc4d6', '#fff0f3'], 11, 16, .45], summer: [['#ffe58a', '#ffbe4d'], -5, 6, .4], fall: [['#f2994a', '#d9603b', '#ffc861'], 15, 20, .45] };
 function scene(cv, img, calm) {
 const ctx = cv.getContext('2d'), season = seasonOn(new Date(Date.now() - 6 * 3600e3).toISOString().slice(0, 10)), [tints, falls, drifts, many] = AIR[season];
-let W = 0, H = 0, S = 1, sky, sea, clouds, cliffs, far, back, waves, lamp = [0, 0], mouse = [0, 0], lean = [0, 0], low = false;
+let W = 0, H = 0, S = 1, sky, sea, clouds, cliffs, far, back, waves, lamp = [0, 0], mouse = [0, 0], lean = [0, 0], low = false, dusk, from = null;
 const make = (w, h, draw) => { const c = document.createElement('canvas'); c.width = Math.max(1, w | 0); c.height = Math.max(1, h | 0); draw(c.getContext('2d'), c.width, c.height); return c; };
 const grade = ([x, y, w, h], color, haze, k) => make(w, h, c => { const own = () => c.drawImage(img, x, y, w, h, 0, 0, w, h); own(); c.globalCompositeOperation = 'multiply'; c.fillStyle = color; c.fillRect(0, 0, w, h); if (haze) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = k; c.fillStyle = haze; c.fillRect(0, 0, w, h); c.globalAlpha = 1; } c.globalCompositeOperation = 'destination-in'; own(); });
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
@@ -189,18 +192,19 @@ const puff = (color, dx, dy, k) => { c.fillStyle = color; for (const [x, r0] of 
 puff(rim, 0, 2, 1); puff(top, 0, 0, 1); puff(dark, 2, 1, .82);
 });
 function size() {
-const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(3, devicePixelRatio || 1); if (!w || !h) return false; S = Math.max(1, Math.round(d * Math.min(h / 330, w / 300))) / d; const a = Math.ceil(w / S), b = Math.ceil(h / S); if (a === W && b === H) return true;
+const w = cv.clientWidth || cv.wide, h = cv.clientHeight || cv.high, d = Math.min(3, devicePixelRatio || 1); if (!w || !h) return false; S = Math.max(1, Math.round(d * Math.min(h / 330, w / 300))) / d; const a = Math.ceil(w / S), b = Math.ceil(h / S); if (a === W && b === H) return true;
 W = cv.width = a; H = cv.height = b; low = h < 480; back = Math.round(H * (low ? .55 : W > H ? .63 : .575));
 sky = bands(W, back + 30, [[0, '#0b0826'], [.3, '#1b1450'], [.55, '#43256f'], [.74, '#8c3a78'], [.88, '#df6a66'], [1, '#ffb968']]); sea = bands(W, H - back + 30, [[0, '#a4577f'], [.07, '#5b3a7e'], [.25, '#2d2563'], [.6, '#161341'], [1, '#080619']]);
 clouds = [[heap(620, 26, 4, 3, '#6a3478', '#f08a72', '#7d3d7e'), back - 62, 1.4], [heap(760, 34, 4, 90, '#412566', '#b0567c', '#54306f'), back - 104, 2.6], [heap(900, 44, 4, 170, '#251950', '#5f3672', '#33215c'), back - 170, 4.4]];
 cliffs = make(760, 60, (c, w, h) => { let x = 0, i = 0; while (x < w) { const b = 22 + rnd(i + 7) * 26 | 0, t = 12 + rnd(i + 70) * 26 | 0; c.fillStyle = i % 2 ? '#7d3a74' : '#743670'; c.fillRect(x, t + 5, b - 1, h); for (const q of [0, b / 2]) { c.fillRect(x + q + 2 | 0, t, b / 2 - 5, 6); c.fillRect(x + q + 1 | 0, t + 2, b / 2 - 3, 6); } x += b; i++; } });
-far = grade(AT.harbor[0], '#7a5f9e', '#7a3f78', .16); waves = [['#7a6fc4', '#4a3a86', .45], ['#5a62b4', '#2a2a70', .3], ['#434a98', '#1d1d58', .25], ['#2a2d6c', '#10103a', .3]].map(k => AT.sea.map(f => grade(f, ...k)));
+far = grade(AT.harbor[0], '#7a5f9e', '#7a3f78', .16); dusk = make(W, 40, (c, w) => { c.fillStyle = '#000'; for (let y = 0; y < 40; y++) for (let x = 0; x < w; x++) if ((40 - y) * .4 > BAYER[(y & 3) * 4 + (x & 3)]) c.fillRect(x, y, 1, 1); }); waves = [['#7a6fc4', '#4a3a86', .45], ['#5a62b4', '#2a2a70', .3], ['#434a98', '#1d1d58', .25], ['#2a2d6c', '#10103a', .3]].map(k => AT.sea.map(f => grade(f, ...k)));
 return true;
 }
 const spr = (n, f, x, y, flip) => { const [sx, sy, w, h, ox, oy] = AT[n][f]; if (flip) { ctx.save(); ctx.translate(Math.round(x), 0); ctx.scale(-1, 1); x = 0; } ctx.drawImage(img, sx, sy, w, h, Math.round(x) - ox, Math.round(y) - oy, w, h); if (flip) ctx.restore(); };
 function draw(t, p, here) {
-if (!size()) return; const tall = H > W, tilt = calm ? 0 : Math.round((1 - out(clamp(t / 2.4, 0, 1))) * 46), wind = calm ? 0 : t; for (const i of [0, 1]) lean[i] += (mouse[i] - lean[i]) * .06;
+if (!size()) return; const tall = H > W, s = from ? t - LAND : t, night = from ? clamp((t - DUSK) / (NIGHT - DUSK), 0, 1) : 1, tilt = calm ? 0 : Math.round((1 - out(clamp(s / 2.4, 0, 1))) * 46), wind = calm ? 0 : t; for (const i of [0, 1]) lean[i] += (mouse[i] - lean[i]) * .06;
 const drift = k => Math.round(-lean[0] * k), dy = k => Math.round(tilt * k - lean[1] * k * .35), wrap = (x, w) => ((x % w) + w) % w; ctx.imageSmoothingEnabled = false; ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+if (night < 1) ctx.clearRect(0, 0, W, H); if (night > 0) {
 const line = back + dy(.35); ctx.fillStyle = '#0b0826'; ctx.fillRect(0, 0, W, H); ctx.drawImage(sky, 0, line - sky.height + 4);
 for (let i = 0; i < 120; i++) { const y = rnd(i + 90) * back * .7 + dy(.12), big = rnd(i + 9) > .9, a = (.25 + .75 * Math.abs(Math.sin(wind * (.5 + rnd(i + 5)) + i))) * (1 - y / back); if (a < .06) continue; const x = rnd(i) * W | 0; ctx.globalAlpha = a; ctx.fillStyle = i % 5 ? '#fff' : '#ffd9a8'; ctx.fillRect(x, y | 0, 1, 1); if (big) { ctx.globalAlpha = a * .5; ctx.fillRect(x - 1, y | 0, 3, 1); ctx.fillRect(x, (y | 0) - 1, 1, 3); } }
 if (!calm && t % 7 > 3 && t % 7 < 3.7) { const k = (t % 7 - 3) / .7, n = t / 7 | 0, x = W * (.15 + rnd(n) * .5) + k * 90, y = back * .1 + rnd(n + 3) * 30 + k * 34; for (let i = 0; i < 16; i++) { ctx.globalAlpha = (1 - i / 16) * (1 - k); ctx.fillStyle = '#fff'; ctx.fillRect(x - i * 2 | 0, y - i * .76 | 0, 2, 1); } } ctx.globalAlpha = 1;
@@ -217,39 +221,49 @@ const a = calm ? 2.3 : here > 0 ? lerp(Math.PI / 2, Math.PI / 2 + .1, here) : t 
 for (const [k, wide] of [[1, .11], [.75, .07], [.5, .035]]) for (const to of [side, -side]) { const long = to * W * .95, w = Math.abs(long) * wide + 3, b = ctx.createLinearGradient(lx, 0, lx + long, 0); if (Math.abs(long) < 12) continue; b.addColorStop(0, '#ffe7ae'); b.addColorStop(.25, '#ffd48a66'); b.addColorStop(1, '#ffd48a00'); ctx.fillStyle = b; ctx.globalAlpha = (to === side ? .34 : .2) * k ** .5 * Math.abs(side) ** .4; ctx.beginPath(); ctx.moveTo(lx, ly - 2); ctx.lineTo(lx + long, ly - w - 8); ctx.lineTo(lx + long, ly + w - 8); ctx.lineTo(lx, ly + 2); ctx.fill(); }
 const sparkle = (x0, wide, tall, color, k, seed) => { ctx.fillStyle = color; for (let i = 0; i < 46; i++) { const v = rnd(i + seed), y = line + 3 + v * v * tall | 0, w = 2 + rnd(i + seed + 20) * (3 + v * 13) | 0, on = calm ? .5 : Math.sin(wind * (1.4 + rnd(i + seed + 40) * 2) + i * 2.1); if (on < 0) continue; ctx.globalAlpha = on * k; ctx.fillRect(x0 + (rnd(i + seed + 60) - .5) * (wide + v * wide * 1.6) - w / 2 | 0, y, w, 1); } ctx.globalAlpha = 1; };
 sparkle(mx, 26, H - line, '#cbb8ff', .7, 300); sparkle(lx, 14, H - line, '#ffd07a', .45 + .55 * ahead, 500); sparkle(W / 2, W * .8, 46, '#ff9d7a', .4, 700); ctx.globalCompositeOperation = 'source-over';
-const bob = calm ? 0 : Math.sin(t * 1.15) * 2.6, roll = calm ? 0 : Math.sin(t * 1.15 - .9) * .012, sail = calm || here < 0 ? 0 : here * here * 22, bx = Math.round(lerp(tall ? W * .34 : W * .3, tall ? W * .4 : W * .36, out(clamp(calm ? 1 : t / 3, 0, 1)))) + drift(16) + sail, foot = Math.round(H * (low ? .66 : tall ? .7 : .745)) + dy(.9), wave = (row, y, v, f) => { const n = calm ? row : Math.floor(t * 2.4 + row) % 4; for (let x = -wrap(wind * v + lean[0] * (8 + row * 6) + row * 97, 320); x < W; x += 320) ctx.drawImage(waves[f][n], Math.round(x), y - 16 + (calm ? 0 : Math.round(Math.sin(t * .9 + row * 1.7) * 1.5))); };
-wave(0, foot - 27, 7, 0); wave(1, foot - 11, 12, 1); ctx.save(); ctx.translate(bx, foot + bob); ctx.rotate(roll);
+if (night < 1) { const y = Math.round(lerp(line + 30, -44, night * night)); ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = '#000'; if (y > 0) ctx.fillRect(0, 0, W, y); ctx.drawImage(dusk, 0, y); ctx.globalCompositeOperation = 'source-over'; }
+}
+const bob = calm ? 0 : Math.sin(t * 1.15) * 2.6, roll = calm ? 0 : Math.sin(t * 1.15 - .9) * .012, sail = calm || here < 0 ? 0 : here * here * 22, dock = tall ? W * .34 : W * .3, bx = Math.round(s < 0 ? lerp(-190, dock, out(clamp((t - .08) / (LAND - .16), 0, 1))) : lerp(dock, tall ? W * .4 : W * .36, out(clamp(calm ? 1 : s / 3, 0, 1)))) + drift(16) + sail, rise = from ? Math.round((1 - out(clamp(t / .75, 0, 1))) * H * .5) : 0, dip = from && s > 0 ? Math.sin(s * 11) * 9 * Math.exp(-s * 3.4) : 0, foot = Math.round(H * (low ? .66 : tall ? .7 : .745)) + dy(.9) + rise, wave = (row, y, v, f) => { const n = calm ? row : Math.floor(t * 2.4 + row) % 4; for (let x = -wrap(wind * v + lean[0] * (8 + row * 6) + row * 97, 320); x < W; x += 320) ctx.drawImage(waves[f][n], Math.round(x), y - 16 + (calm ? 0 : Math.round(Math.sin(t * .9 + row * 1.7) * 1.5))); };
+wave(0, foot - 27, 7, 0); wave(1, foot - 11, 12, 1); ctx.save(); ctx.translate(bx, foot + bob + dip); ctx.rotate(roll + dip * .003);
 if (!calm) for (let k = 0; k < 9; k++) { const q = (t * .34 + k / 9) % 1, r = 3 + q * 13; ctx.globalAlpha = .34 * (1 - q); ctx.fillStyle = q < .25 ? '#e9a08a' : '#8a6a9c'; const x = -128 - q * 74 + Math.sin(q * 7 + k) * 4, y = -91 - q * 52; for (let j = -r | 0; j <= r; j++) { const s = Math.sqrt(r * r - j * j) | 0; ctx.fillRect(x - s | 0, y + j | 0, s * 2, 1); } } ctx.globalAlpha = 1;
-spr('ferry', 0, 0, 0); spr('juno', !calm && t % 6 > 4.2 && Math.floor(t * 6) % 2 ? 1 : 0, 26, -4, t % 6 < 3 || calm); spr('case', 0, 74, -4); spr('timmy', here >= 0 && !calm ? 2 : !calm && t % 3.4 < .14 ? 1 : 0, 104, -4 - (here >= 0 && !calm ? Math.abs(Math.sin(here * 9)) * 5 : 0)); spr('case', 1, 74, -26);
+spr('ferry', 0, 0, 0); spr('juno', !calm && (from && t < 2 ? t > .7 : t % 6 > 4.2) && Math.floor(t * 6) % 2 ? 1 : 0, 26, -4, t % 6 < 3 || calm); spr('case', 0, 74, -4); if (s >= 0) spr('timmy', from && s < .5 ? 2 : here >= 0 && !calm ? 2 : !calm && t % 3.4 < .14 ? 1 : 0, 104, -4 - (here >= 0 && !calm ? Math.abs(Math.sin(here * 9)) * 5 : 0)); spr('case', 1, 74, -26);
 ctx.globalCompositeOperation = 'lighter'; for (const [x, y, r, k] of [[-86, -61, 46, .5], [-104, -18, 40, .5], [-82, -18, 40, .5], [-30, -42, 50, .8], [-86, -114, 16, .8]]) glow(x, y, r, '#ffb35a', k * .62 * (calm ? 1 : 1 + .05 * Math.sin(t * 9 + x))); for (const x of [-112, -68, -24, 20]) glow(x, 20, 13, '#ffc25e', .6); ctx.restore(); ctx.globalCompositeOperation = 'source-over';
 wave(2, foot + 30, 24, 2); if (!calm) for (let i = 0; i < 26; i++) { const q = (t * (1 + rnd(i) * .7) + rnd(i + 30)) % 1, x = bx + 126 - q * 34 + rnd(i + 60) * 20, y = foot + 28 - Math.sin(q * Math.PI) * (6 + rnd(i + 90) * 12); ctx.globalAlpha = (1 - q) * .9; ctx.fillStyle = i % 3 ? '#e9e2ff' : '#ffd9b0'; ctx.fillRect(x | 0, y | 0, 1 + (i & 1), 1); } ctx.globalAlpha = 1;
 ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = '#ffb35a'; for (let i = 0; i < 40; i++) { const x = bx + [-112, -68, -24, 20, -90][i % 5] + (rnd(i) - .5) * 14, v = rnd(i + 200), on = calm ? .5 : Math.sin(wind * (2 + rnd(i + 20) * 2) + i); if (on > 0) { ctx.globalAlpha = on * .5 * (1 - v); ctx.fillRect(x - 3 | 0, foot + 34 + v * 46 | 0, 4 + rnd(i + 9) * 7 | 0, 1); } } ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
-wave(3, foot + 62, 42, 3);
+if (night < 1) { ctx.fillStyle = '#0c0c30'; ctx.fillRect(0, foot + 100, W, H); } wave(3, foot + 62, 42, 3);
+if (from && t < LAND) {
+const q = clamp((t - LEAP) / (LAND - LEAP), 0, 1), x0 = from.x / S, y0 = from.y / S, x1 = bx + 104, y1 = foot + bob - 4, k = lerp(from.k / S, 1, q) * (from.pop ? 1 - (1 - clamp(t / .18, 0, 1)) ** 3 : 1), duck = q > 0 ? 0 : Math.sin(clamp((t - .16) / (LEAP - .16), 0, 1) * Math.PI) * .24, up = Math.max(54, Math.min(H * .3, Math.min(y0, y1) - 60));
+ctx.save(); ctx.translate(Math.round(lerp(x0, x1, q)), Math.round(lerp(y0, y1, q) - 4 * up * q * (1 - q) - 20 * k * (1 - duck))); ctx.rotate(q * q * (3 - 2 * q) * TAU); ctx.scale(k * (1 + duck * .7), k * (1 - duck)); spr('timmy', q > .1 && q < .9 ? 2 : 0, 0, 20); ctx.restore();
+if (t < .4) for (let i = 0; i < 12; i++) { const a = i / 12 * TAU, r = (16 + 26 * out(t / .4)) * k; ctx.globalAlpha = 1 - t / .4; ctx.fillStyle = i % 2 ? '#ffe9a8' : '#fff'; ctx.fillRect(x0 + Math.cos(a) * r | 0, y0 - 22 * k + Math.sin(a) * r | 0, 2, 2); } ctx.globalAlpha = 1;
+}
+if (from && s > 0 && s < .8) for (let i = 0; i < 44; i++) { const a = s - rnd(i + 120) * .16, v = .6 + rnd(i) * .8, x = bx + 90 + (rnd(i + 40) - .5) * 130 + (rnd(i + 80) - .5) * 90 * a, y = foot + 26 + rnd(i + 160) * 12 - v * 170 * a + 260 * a * a; if (a < .03 || y > foot + 42) continue; ctx.globalAlpha = .95 - s; ctx.fillStyle = i % 3 ? '#e9f0ff' : '#9fb2f0'; const z = i % 4 ? 2 : 3; ctx.fillRect(x | 0, y | 0, z, z); } ctx.globalAlpha = 1;
 for (let i = 0, n = Math.round(W * H / 1500 * many); i < n; i++) { const v = .5 + rnd(i + 400) * (i % 17 ? 1 : 2.2), x = wrap(rnd(i) * W + wind * drifts * v + Math.sin(wind + i) * 5 - lean[0] * 14 * v, W), y = wrap(rnd(i + 200) * H + wind * falls * v + tilt * v, H), r = v > 1.9 ? 3 : v > 1.1 ? 2 : 1; ctx.globalAlpha = season === 'summer' ? .3 + .6 * Math.abs(Math.sin(wind * 1.3 + i)) : v > 1.9 ? .5 : v > 1 ? .85 : .5; ctx.fillStyle = tints[i % tints.length]; ctx.fillRect(x | 0, y | 0, r, r); } ctx.globalAlpha = 1;
 }
-return { draw, lean(x, y) { mouse = [x, y]; }, get lamp() { return lamp; } };
+return { draw, size, board(at) { from = at; }, lean(x, y) { mouse = [x, y]; }, get lamp() { return lamp; } };
 }
+const $c = (el, cv) => { cv.setAttribute('aria-hidden', 'true'); el.querySelector('canvas').replaceWith(cv); };
 module.exports = function load(el, url, o = {}) {
 const { STEPS, TIPS, HERE } = o.words || WORDS, say = o.say || 'Crown Harbor is loading', NAME = o.name || ['Crown', 'Harbor'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, letters = (w, n) => [...w].map((c, i) => `<b style="--i:${n + i}">${c}</b>`).join(''); let at = 0, shown = 0, told = -1, words = '', here = -1, over = false, tip = o.words ? -1 : Math.floor(Math.random() * TIPS.length), opened, next = 0, began = performance.now(), last = 0, seen = began;
 if (!document.getElementById('dpl-css')) { const s = document.createElement('style'); s.id = 'dpl-css'; s.textContent = CSS; document.head.append(s); }
-const opening = new Promise(f => { opened = f; }); el.className = 'dpl is-waiting ' + (o.cls || ''); el.removeAttribute('style'); el.removeAttribute('role');
+const opening = new Promise(f => { opened = f; }); el.className = 'dpl is-waiting ' + (o.cls || '') + (o.board ? 'is-aboard is-boarding' : ''); el.removeAttribute('style'); el.removeAttribute('role');
 el.innerHTML = `<canvas aria-hidden="true"></canvas><div class="dpl-dim"></div><p class="dpl-name" role="img" aria-label="${[o.over, ...NAME].filter(Boolean).join(' ')}">${o.over ? `<small aria-hidden="true">${o.over}</small>` : crest}${NAME.map((w, i) => `<span aria-hidden="true">${letters(w, i * 5)}</span>`).join(' ')}</p>
 <div class="dpl-low"><div class="dpl-row"><button type="button" class="dpl-tip" title="Another one"><b></b><span></span></button><div class="dpl-far" aria-hidden="true"><strong></strong><span class="dpl-now"></span></div></div>
 <div class="dpl-line" role="progressbar" aria-label="${say}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="dpl-lamps">${Array.from({ length: LAMPS }, (_, i) => `<i style="--i:${i}">${LANTERN}</i>`).join('')}</div><div class="dpl-bar"><i></i><u></u></div></div></div>
 <button type="button" class="dpl-back" data-back>Back</button><p class="dpl-say" role="status">${say}.</p>`;
+if (o.board) $c(el, o.board.cv);
 const $ = q => el.querySelector(q), bar = $('.dpl-bar i'), glint = $('.dpl-bar u'), num = $('.dpl-far strong'), now = $('.dpl-now'), line = $('.dpl-line'), lamps = [...el.querySelectorAll('.dpl-lamps i')], tipBox = $('.dpl-tip'), cv = $('canvas'), img = new Image(); let view = null;
 function another() { const [name, text] = TIPS[tip = (tip + 1) % TIPS.length]; tipBox.firstChild.textContent = name; tipBox.lastChild.textContent = text; tipBox.classList.remove('is-new'); void tipBox.offsetWidth; tipBox.classList.add('is-new'); next = performance.now() + 6500; }
 another(); tipBox.onclick = another; el.onpointermove = e => { if (view && !calm && e.pointerType === 'mouse') view.lean(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1); };
 Promise.race([document.fonts.load('30px "Pocket Pixel"', 'Crown'), new Promise(r => setTimeout(r, 1200))]).catch(() => {}).then(() => el.classList.remove('is-waiting'));
 const up = v => { if (!v || !el.isConnected) return; began = seen = performance.now(); view = v; if (calm) paint(); };
-if (o.scene) Promise.resolve(o.scene(cv, calm)).then(up); else { img.onload = () => up(scene(cv, img, calm)); img.src = url('load.webp'); }
+if (o.board) { o.board.view.board(o.board.at); up(o.board.view); paint(); } else if (o.scene) Promise.resolve(o.scene(cv, calm)).then(up); else { img.onload = () => up(scene(cv, img, calm)); img.src = url('load.webp'); }
 function paint() { try { view.draw(calm ? 9 : (performance.now() - began) / 1000, calm ? at : shown, here < 0 ? -1 : (performance.now() - here) / 1000); } catch (e) { view = null; cv.remove(); if (window.console) console.error(e); } }
 function show(v) {
 const n = Math.round(v * 100); if (n !== told) { told = n; num.innerHTML = `${n}<small>%</small>`; line.setAttribute('aria-valuenow', n); bar.style.transform = `scaleX(${v})`; glint.style.transform = `translateX(${(v - 1) * 100}%)`; lamps.forEach((l, i) => l.classList.toggle('on', v >= (i + (i === LAMPS - 1 ? 0 : .5)) / LAMPS + (i === LAMPS - 1 ? .1 : 0))); }
 }
 function frame(t) {
-if (over || !el.isConnected) return; requestAnimationFrame(frame); if (t - last < 30) return; const dt = Math.min(.6, (t - last) / 1000); last = t;
+if (over || !el.isConnected) return; requestAnimationFrame(frame); if (t - last < 30 && !(o.board && t - began < DUSK * 1000)) return; const dt = Math.min(.6, (t - last) / 1000); last = t;
 const goal = here >= 0 ? 1 : Math.max(at, Math.min(shown + dt * .03, at + (after(at) - at) * .7)); shown = Math.max(shown, Math.min(view && view.way ? view.way() : 1, shown + (goal - shown) * Math.min(1, dt * 7))); if (goal === 1 && shown > .995) shown = 1; show(shown);
 if (performance.now() > next && here < 0) another(); if (view && !calm) paint();
 }
@@ -266,8 +280,11 @@ if (same) { name.style.transition = 'transform .7s cubic-bezier(.5,0,.2,1)'; nam
 const [x, y] = view.lamp; el.style.setProperty('--x', x + 'px'); el.style.setProperty('--y', y + 'px'); el.style.setProperty('--far', Math.ceil(Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))) + 'px'); el.classList.add('is-open'); await wait(970); drop();
 }
 function drop() { over = true; opened(); el.remove(); }
-return { step, says: says, arrive, drop, opening, hurry() { if (view && view.hurry) view.hurry(); } };
+function aboard() { el.classList.remove('is-boarding'); seen = performance.now(); }
+return { step, says: says, aboard, arrive, drop, opening, hurry() { if (view && view.hurry) view.hurry(); } };
 };
+module.exports.dock = url => new Promise((ok, no) => { const img = new Image(); img.onerror = no; img.onload = () => { const cv = document.createElement('canvas'); cv.wide = document.documentElement.clientWidth; cv.high = innerHeight; const view = scene(cv, img, false); view.size(); ok({ cv, view }); }; img.src = url('load.webp'); });
+module.exports.OFF = OFF;
 });
 window.BoardsPocketLoad = require("load.js");
 window.BoardsPocketLoadParts = require;

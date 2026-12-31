@@ -43,6 +43,8 @@ export const TINTS = {
   "special-patient-care": { name: "Special Patient Care", ink: "#2e7d4f", mid: "#6DB58A", light: "#D7EEDF", dark: "#76CB98" },
   /* Review of Systems (2026-11-19): violet, a hue no other hub has */
   "review-of-systems":    { name: "Review of Systems",    ink: "#6b46a8", mid: "#A58AD6", light: "#E8E0F5", dark: "#B9A2EC" },
+  /* Boards (2026-12-31): the blue of a license's border (it was a lit window's amber for a day: Sam, no harbor in the regular hub) */
+  "boards":               { name: "Boards",               ink: "#1d5c92", mid: "#6BA1D6", light: "#DCEAF7", dark: "#8CBDEB" },
   "generic":              { name: "A new hub",            ink: "#6B5A68", mid: "#A897A4", light: "#ECE6EA", dark: "#C4B3C0" }
 };
 export const HUBS = Object.keys(TINTS);

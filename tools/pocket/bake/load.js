@@ -11,7 +11,7 @@ const LIST = [['harbor', 'harbor', [0], { amb: .16 }], ['sea', 'sea', [0, 1, 2, 
   await ctx.route('**/*', r => { const u = new URL(r.request().url()); if (u.hostname !== '127.0.0.1') return r.fulfill({ json: [] }); const f = path.join(root, decodeURIComponent(u.pathname), u.pathname.endsWith('/') ? 'index.html' : ''); return fs.existsSync(f) ? r.fulfill({ path: f }) : r.fulfill({ status: 404 }); });
   const p = await ctx.newPage(); p.on('pageerror', e => { console.error(e.message); process.exitCode = 1; });
   await p.addInitScript(() => { let m; Object.defineProperty(window, 'BoardsPocket', { get: () => m && ((r, e, u) => window.game = m(r, e, u)), set: f => { m = f; } }); });
-  await p.goto('http://127.0.0.1/hubs/boards/#more/arcade/deep-pocket'); await p.waitForSelector('#dp-new', { timeout: 60000 });
+  await p.goto('http://127.0.0.1/hubs/boards/#harbor/play'); await p.waitForSelector('#dp-new', { timeout: 60000 });
   const got = await p.evaluate(async ([list, sheet]) => { const W = window.game.world; await W.sheet('opening', sheet); return list.map(([name, from, frames, o]) => [name, frames.map(f => W.still(from, f, { ...o, tag: 'load' }))]); }, [LIST, sheet]);
   fs.mkdirSync(out, { recursive: true }); const at = {};
   for (const [name, from, frames] of LIST) at[name] = frames.map(f => sheet.s[from].f[f].slice(2, 6));

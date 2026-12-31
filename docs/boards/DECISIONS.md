@@ -82,6 +82,7 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
   formats, any other type and fewer than 3 or more than 5 options (on `main`).
 - **The exam window:** UAB's 2026-27 calendar has D4s take the INBDE from August 3 to October 11, so the note reads
   **"INBDE · Aug–Oct 2028 (expected)"** (`config.EXAM_NOTE`) and the page stays up through October 2028.
+  **Since 2026-12-31 it reads "INBDE" with no date** (Sam: "lets just take out the estimated date").
 - **Order:** no longer matters to students; units whose facts exist are built first (`tasks/T-21.md`). (The first
   answer moved U17-U19 up to the spring of 2027; the single launch replaced it.)
 - **Pipeline: Claude-only is the standing mode** (`PLAN_V2.md`): code checks first, fresh-context checker agents with the

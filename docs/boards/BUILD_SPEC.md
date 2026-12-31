@@ -1007,7 +1007,7 @@ that way, in 5-hour windows, then re-date the launch: the parts left times windo
 | Later | What | When |
 |---|---|---|
 | Yearly | outline re-check by `ov`; JCNDE update list | every Aug + on changes |
-| Exam | the window (expected): Aug 3 - Oct 11, 2028; the page stays up through October 2028 | |
+| Exam | no date is shown until one is booked (Sam, 2026-12-31); the planning window is Aug 3 - Oct 11, 2028, and the page stays up through October 2028 | |
 
 Before each release: `LESSONS.md` refresh check (CLAUDE.md), read the boards Live signals, and route the drill toward
 the new unit for its first two weeks (lesson 18).

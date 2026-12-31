@@ -28,6 +28,6 @@ function receipt(r) {
   const xp = (r.xp || 0) + (r.game || 0);
   // Boosts multiply only the study XP. The day's first game is a prize, paid one for one.
   const crowns = (r.xp || 0) / (r.mult || 1) / 2 + (r.game || 0);
-  return xp ? 'Arcade bonus · +' + xp + ' XP · +' + crowns + ' crowns' : '';
+  return xp ? 'Night bonus · +' + xp + ' XP · +' + crowns + ' crowns' : '';
 }
 module.exports = { start, receipt };

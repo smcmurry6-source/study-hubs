@@ -176,7 +176,7 @@ async function askCheck(page, name, o){
   if (o.lec) {
     await page.click('.ska-m.is-tim .ska-cite'); await page.waitForTimeout(700);
     const h = await page.evaluate(() => location.hash);
-    if (h !== '#notes/' + o.lec) problems.push(`${name}: the answer's "From the notes" link opened ${h}, not #notes/${o.lec}`);
+    if (h !== '#notes/' + o.lec && !(h.startsWith('#notes/' + o.lec + '/') && await page.$('.reading.one'))) problems.push(`${name}: the answer's "From the notes" link opened ${h}, not #notes/${o.lec}`);
   }
   /* the dashboard's "What should I study tonight?" reads the student's own answers from the server (get_my_answers), so a
      new or linked device sees what was answered elsewhere: every question answered right there must reach the progress sent */
@@ -475,8 +475,10 @@ async function sectionCheck(page, name, lec, Q){
   r.got.forEach((id, i) => { if (!r.text[i].includes(`Practice this section (${secs[id]})`)) problems.push(`${name}: notes/${lec}'s button for ${id} reads "${r.text[i].trim()}", not "Practice this section (${secs[id]})"`); });
   if (!r.noread) problems.push(`${name}: a "Practice this section" button isn't inside data-sh-noread (Listen, Follow along and highlights would read it)`);
   if (!r.got.length) return 0;
-  const sec = r.got[0], ids = Q.filter(q => q.lec === lec && q.sec === sec).map(q => q.id).sort();
-  await page.click(`.reading-prose [data-secq="${sec}"]`);
+  /* a hub that shows its notes a section at a time (window.SH_HUB_EXT; boards) has the button at the foot of the section on screen */
+  const one = await page.evaluate(() => { const b = document.querySelector('.reading.one .sec-foot [data-psec]'); return b && b.getAttribute('data-psec'); });
+  const sec = one || r.got[0], ids = Q.filter(q => q.lec === lec && q.sec === sec).map(q => q.id).sort();
+  await page.click(one ? '.reading.one .sec-foot [data-psec]' : `.reading-prose [data-secq="${sec}"]`);
   await page.waitForSelector('#qlist .qcard', { timeout: 10000 }).catch(() => {}); await page.waitForTimeout(400);
   const bank = () => page.evaluate(() => ({ hash: location.hash, ids: [...document.querySelectorAll('#qlist .qcard')].map(c => c.getAttribute('data-qid')).sort(), tag: (document.querySelector('.qsum [data-tagoff="sec"]') || {}).textContent || '' }));
   const b = await bank();
@@ -932,7 +934,8 @@ function lintBoards(A){
       const askedFiles = [], outside = [], askedFonts = []; page.on('request', r => { const w = widgetFile(r.url()); if (w) askedFiles.push(w); if (GOOGLE_FONTS.test(r.url())) outside.push(r.url().slice(0, 80)); if (/\.woff2?(\?|$)/.test(r.url())) askedFonts.push(r.url()); });
       await page.goto(BASE() + `hubs/${hub}/index.html`); await page.waitForTimeout(1500);
       const modes = await page.$$eval('#modeSwitch [data-mode]', bs => bs.map(b => b.getAttribute('data-mode')));
-      if (modes.join() !== 'home,notes,questions,more') problems.push(`${name} (${label}): the views are ${modes.join(', ') || 'missing'}, not Home, Notes, Questions and More`);
+      const tabs = hub === 'boards' ? 'home,notes,questions,harbor,more' : 'home,notes,questions,more';   /* boards has its game on a tab of its own (window.SH_HUB_EXT) */
+      if (modes.join() !== tabs) problems.push(`${name} (${label}): the views are ${modes.join(', ') || 'missing'}, not ${tabs}`);
       const n = await page.evaluate(() => window.SH_EXPORT && window.SH_EXPORT.questions ? window.SH_EXPORT.questions.length : 0);
       const nq = qCount(hub);   /* a hub with none published yet (boards) has none to export */
       if (nq && !n) problems.push(`${name} (${label}): window.SH_EXPORT has no questions (the widget's search, stats and question health read it)`);
@@ -1037,9 +1040,10 @@ function lintBoards(A){
          notes, at the level they open on (sectionCheck) */
       {
         let Q = []; try { Q = JSON.parse(fs.readFileSync(content(hub, 'questions.json'), 'utf8')); } catch (e) {}
-        const lec = (Q.find(q => q.sec) || {}).lec;
+        const { lec, sec } = Q.find(q => q.sec) || {};
         if (lec) {
           await page.evaluate(h => { location.hash = h; }, 'notes/' + lec); await page.waitForTimeout(800); screens++;
+          if (await page.$('.unitp')) { await page.evaluate(h => { location.hash = h; }, 'notes/' + lec + '/' + sec); await page.waitForTimeout(800); screens++; }   /* a unit's page, then one of its sections */
           const k = await sectionCheck(page, `${name} (${label})`, lec, Q);
           notes.push(`${name} (${label}): notes/${lec} has ${k} "Practice this section" button${k === 1 ? '' : 's'}`);
         }
@@ -1186,7 +1190,7 @@ function lintBoards(A){
       const h = await page.evaluate(() => {
         const c = document.querySelector('#hxCount'), home = document.querySelector('.hx-page.home'), t = home ? home.textContent : '';
         return { count: c ? c.textContent.replace(/\s+/g, ' ').trim() : '', timer: !!document.querySelector('#hxCount [role="timer"]'), when: !!document.querySelector('.examcard .exam-when'),
-          timeline: !!document.querySelector('#htH'), wide: !!document.querySelector('.home .lecs.is-wide'), odd: (t.match(/NaN|Invalid Date|undefined/) || [''])[0],
+          timeline: !!document.querySelector('#htH'), wide: !!document.querySelector('.home .lecs.is-wide, .home .dist'), odd: (t.match(/NaN|Invalid Date|undefined/) || [''])[0],
           checkin: /Check in/.test(t), w: document.documentElement.scrollWidth - innerWidth, dated: ((window.SH_EXPORT || {}).exams || []).filter(x => x && x.date).length };
       });
       if (!h.count.includes(NOTE) || !/Dates aren't announced yet/.test(h.count)) problems.push(`${name} (${label}): Home's exam card should read "${NOTE}" and "Dates aren't announced yet", not "${h.count}"`);
@@ -1953,7 +1957,7 @@ function lintBoards(A){
         const step = await page.$('#qlist [data-setstep="1"]:not(:disabled), .bank-main [data-setstep="1"]:not(:disabled)');
         if (step) { await step.click(); await page.waitForTimeout(500); }
         const place0 = await place();
-        const chip = await page.$('[data-set="cases"]');
+        const chip = await page.$('.bl a[href="#questions/cases"], [data-set="cases"]');   /* boards has its sets in a row of its own */
         if (!chip) problems.push(`${name} (${label}): a hub with cases shows no Cases chip among the bank's sets`);
         else {
           await chip.click();
@@ -2766,4 +2770,4 @@ function lintBoards(A){
   notes.forEach(n => console.log('  ' + n));
   if (problems.length) { console.error('\n✗ ' + problems.length + ' problem(s):\n' + problems.map(p => '  - ' + p).join('\n')); process.exit(1); }
   console.log(`\n✓ smoke test${PART === 'phone' ? '' : ' and question lint'} passed: ${hubsWhy}${PART ? `, the ${PART} half` : ''}`);
-})().catch(e => { console.error(e); process.exit(1); });
+})().catch(e => { console.error(e); if (problems.length) console.error('Found before it stopped:\n' + problems.map(p => '  - ' + p).join('\n')); process.exit(1); });

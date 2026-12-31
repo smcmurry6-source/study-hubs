@@ -74,6 +74,51 @@ and [handoff](../../docs/boards/NEXT.md) for the clinical limits and image assig
 Only the Boards shelf gets the 15 extra trophies. At launch, wait for the site art on main before applying v112.
 The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step.
 
+## Its pages are its own (the redesign, 2026-12-31)
+
+Sam: "the whole boards hub can kind of have a full redesign"; Crown Harbor shouldn't be "so hidden away, it's a big part of it"; and
+with so much content, show it "in a way that is more digestible, and so you can see your progress". The engine still does the work
+(answers, XP, the bank, the mock, Listen, highlights, search); the hub draws its own pages over it through one hook,
+`window.SH_HUB_EXT` (documented where `EXT` is declared in `widget/hub.js`; a hub without it is drawn as before).
+
+- **Crown Harbor's look stays in Crown Harbor** (Sam, 2026-12-31: "I dont want the crown harbor theme to be everywhere in the regular
+  hub"). Pixel art, its typeface, its night colors and harbor words are only on the game's card on Home and its own tab. Every other
+  page uses the design system and the drawings below.
+- **Written by hand, not built:** `hubs/boards/pages.js` (every page below), `boards.css` (their look) and `index.html` (the
+  settings). `content/` is still built from `src/boards/`; never edit it.
+- **Progress is by section of the notes** (197 of them): not started, started (read or tried), or mastered, at 80% of the section's
+  questions right on the latest try (`secStat` in `pages.js`). A unit is one bar with a piece for each section; a section is a
+  ring that is empty, half full or full with a check. Every page draws the same three.
+- **The build says which section a question is in:** `core.json`'s `secs` (each unit's sections: id, title, words) and `secOf` (one
+  character a question, in the index's order), from `sectionsOf()` in `tools/build-boards.js`. A new section needs nothing more. A
+  new unit needs its short name in `NAME` (`pages.js`) and its picture in `tools/figures/site/units.mjs`.
+- **No exam date, expected or otherwise,** until one is booked (Sam, 2026-12-31): `EXAM_NOTE` in `src/boards/config.js` is "INBDE".
+  Home shows the engine's countdown (or its undated note) under the title only once an exam in `core.json` has a `date` or
+  the note says more than "INBDE".
+- **Tabs:** Home, Notes, Questions, Crown Harbor, More. The bar says "Harbor" below 1380 px, and on a phone Settings is in More.
+- **Notes:** `#notes` is every unit, `#notes/<unit>` its sections, `#notes/<unit>/<section>` one section. Read marks are kept by
+  section (`STATE.secs`). Search and "Find this in the notes" open the section a passage is in (`reveal`).
+- **Questions** starts with the six sets; the filter panel is folded behind "Choose units and filters", with the tags always shown.
+- **More** has no arcade, hints or side by side: the high-yield lists are at `#more/cram`, and the old addresses lead there.
+- **Art:** the emblem (a dental license with a gold seal), masthead (a clinic wall), medals, blue tint and the 19 unit pictures are
+  drawn in Timmy's ink in `tools/figures/site/`, like every hub's. The harbor page's pictures are the game's own
+  (`game/trip-<region>.webp`, `places.webp`), so they change with it.
+- **The game's card on Home moves** (Sam, 2026-12-31): `hubs/boards/card.js` (by hand; `scene()` in `pages.js` fetches it after
+  the page is up) is one unbroken shot on a plain canvas, not the game's engine. The practice, down in the lift, through three
+  places on foot, back up, and round again with the next three, starting at the player's own place. In each, Timmy beats its germ
+  and the lights come on. It keeps two places' pictures loading at a time, stops off screen, on a hidden tab and on leaving Home, and has a
+  pause button, kept on the device (`boards-card-paused`). Paused, with motion off, on Save-Data, or if it fails, the card is a still
+  (`game/trip-<region>.webp`). On a phone its words are above the scene, so the tab bar and Timmy's button don't cover them.
+- **Opening the game is Timmy catching the ferry** (Sam, 2026-12-31): Play on the card, or on the Harbor page, brings the harbor's water up
+  over the page, Captain Juno's ferry comes in, Timmy jumps off the card onto its deck, night falls, and that same boat is the game's
+  loading screen, which sails on to Crown Harbor. About 2 seconds. `load.js` draws all of it (`dock()`, `o.board`, its `LEAP`, `LAND`,
+  `DUSK`, `NIGHT`, `OFF`), `window.SH_ARCADE.ferry` in `src/boards/pocket/arcade.js` readies and starts it, and `sail()` in `pages.js` ties it
+  to the button. A tap or a key goes straight to the game; the browser's Back calls it off. It doesn't play with motion off, before it's
+  ready, or for a link straight to `#harbor/play`. **The first version, a lift rocketing Timmy through the clouds to fireworks, "makes no
+  sense" (Sam):** whatever opens the game should show why Timmy ends up on that boat.
+- The card's pictures are photographed from the built game, so rebake them when a region or the practice changes its look: `card.js`,
+  `cardhome.js` and `card.py` in `tools/pocket/bake/` ([README](../../tools/pocket/bake/README.md)).
+
 ## Before you work on it
 
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
@@ -145,7 +190,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   physio, micro, gpath; Sam, 2026-11-26: "Group name is okay"; `GROUPS` in `src/boards/config.js`); pharm and medcx are listed as
   coming, since the engine draws Home and Notes only with a lecture, and nothing is published until a unit's items are
   checked. Its narration is off (`"audio": "off"`). **The exam card without dates is on `main`** (T-09, 2026-11-30): an
-  exam in `core.json` without `date` (boards' `inbde`) and `examNote` ("INBDE ~Aug 2028" until 2026-12-05, then "INBDE · Aug–Oct 2028 (expected)", which the converter already
+  exam in `core.json` without `date` (boards' `inbde`) and `examNote` ("INBDE ~Aug 2028" until 2026-12-05, then an expected window until 2026-12-31, now just "INBDE", which the converter already
   writes) show the note and "Dates aren't announced yet" in place of the countdown, with no check-in, no exam-eve cap and
   no Course timeline, and `hubs.js`'s `"exams": []` with `examNote` reads the note on the dashboard and never archives
   (`widget/hub.js`, `widget/dash.js`, `tools/ci/archive.js`, the smoke test's "an exam with no date yet"). Once `main` is
@@ -176,8 +221,8 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
   drawn by `widget/mock-exam.js`, with
   Mini (250) and Micro (125) at the same pace and proportions (Sam, 2026-12-23). The build leaves it out unless every unit is taught. A paper uses 500 of the 1,203 questions
   and about 109 of the 175 in Practice and Profession, so a second exam repeats some of those; more there helps most.
-- **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. More → Arcade → Crown Harbor, or
-  `#more/arcade/deep-pocket`. Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
+- **Crown Harbor is in the hub** (DP-01, 2026-12-23), in place of Chairside. It has its own tab, `#harbor`, a card on Home, and
+  `#harbor/play` opens it (since 2026-12-31; the old `#more/arcade/deep-pocket` still leads there). Its source is `src/boards/pocket/`, small files that `node tools/build-boards.js` puts into one
   script (`tools/boards/bundle.cjs`), fetched only when the game opens with its picture sheets (two files each since DP-05), the small pictures (`icons.webp`) and two fonts in
   `hubs/boards/game/`. Its loading screens are `load.js` (opening the game) and `trip.js` (the ride to and from each region; #806, and with `onward.js` in it, the walk between two stops), each a script of its own:
 

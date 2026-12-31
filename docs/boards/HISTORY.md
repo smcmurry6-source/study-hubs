@@ -3,6 +3,16 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Crown Harbor's card on Home moves
+
+Sam asked for the card to be "way cooler and animated", going seamlessly between the arenas and the practice. It's one unbroken shot now: the practice at night, down in the lantern lift, through three
+arenas and the tunnels between them, and back up, with the next three on the next round. Then Sam asked for "a super cool animation for when you click to open crown harbor". The first one, a lift up through the clouds, "makes no sense", so it was redone: the ferry comes in over the page, Timmy jumps aboard from the card, night falls, and that boat is the loading screen.
+
+### 2026-12-31 · The hub is redesigned
+
+Sam asked for a full redesign, since this hub is used for years. Home shows every unit with its picture and a bar for its sections, Crown Harbor has its own tab, notes are read a section at a time, and
+the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it. The first version drew Home as a harbor town; Sam took the harbor look out of the regular hub, and the expected exam date out everywhere, before it merged.
+
 ### 2026-12-31 · Professionalism complete (QB-13-07)
 
 [One new question](bank/reports/QB-13.md#qb-13-07) asks how logging procedures changes which visits enter a chart audit. The independent check and audit both passed without revisions. Prof has 143 standalones and 21 case questions. The bank has 2,493 questions. The Codex chain is finished.
