@@ -1,21 +1,19 @@
 /* The boards hub's own pages, over the engine's (widget/hub.js, window.SH_HUB_EXT: what each part here is for is written there).
-   Home is a town: a house for each unit and a window for each section of its notes (hubs/boards/town.js draws it). A window
-   is dark until you start its section, a candle once you've read it or answered from it, and lit when you've got 80% of its
-   questions right on the latest try. The same windows are the progress marks everywhere else: the notes' library, a unit's
-   page, the list beside a section and Crown Harbor's page, the hub's game, which has a tab of its own.
+   Progress is kept by section of the notes, the same three steps everywhere (Home, the notes' library, a unit's page, the
+   list beside a section, Crown Harbor's page): not started; started, once you've read it or answered from it; mastered, at
+   80% of its questions right on the latest try. A unit shows them as one bar, a piece for each section. The look is the
+   regular hubs' (Sam, 2026-12-31: "I dont want the crown harbor theme to be everywhere in the regular hub"): pixel art and
+   harbor words stay on the game's card and its tab. Each unit's picture is widget/hub-art/boards.js's (units).
    The notes are read a section at a time (#notes, #notes/<unit>, #notes/<unit>/<section>): the engine draws the whole unit
    (so search, Ask Timmy, highlights and Listen find every paragraph where they expect it) and this shows one section of it.
    core.json gives the sections, their lengths and each question's (secs, secOf) and the game's map (harbor), so Home needs
    nothing but core.json. What's read is STATE.secs, on this device like the notes' own marks. */
 window.SH_HUB_EXT = function(HX){
   "use strict";
-  var $ = HX.$, $$ = HX.$$, esc = HX.esc, icon = HX.icon, pl = HX.pl, fmt = HX.fmt, STATE = HX.STATE, LBY = HX.LBY, TOWN = window.SH_TOWN, doc = document, root = doc.documentElement;
-  var HY = "high-yield", LIT = .8, WORDS = 200, reduced = false;
-  try { reduced = matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-  function still(){ try { return reduced || localStorage.getItem("sh_pref_fx") === "off"; } catch (e) { return reduced; } }
-  function night(){ var t = root.getAttribute("data-theme"); if (t) return t === "dark"; try { return matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) { return false; } }
+  var $ = HX.$, $$ = HX.$$, esc = HX.esc, icon = HX.icon, pl = HX.pl, fmt = HX.fmt, STATE = HX.STATE, LBY = HX.LBY, ART = window.SH_HUB_ART_HUB || {}, doc = document;
+  var HY = "high-yield", PASS = .8, WORDS = 200;
 
-  /* ---------- what each window shows ---------- */
+  /* ---------- how each section stands ---------- */
   var SECS = null, UNITS = null, OF = {};
   /* the units' names where there's little room; their full titles are on the notes' library and on their own pages */
   var NAME = { anat: "Head and neck anatomy", physio: "Physiology", micro: "Microbiology", gpath: "General pathology", opath: "Oral pathology", rad: "Radiology", medcx: "Medically complex patients", perio: "Periodontics", endo: "Endodontics", oper: "Operative dentistry", pros: "Prosthodontics", ortho: "Orthodontics and TMD", peds: "Pediatric dentistry", oms: "Oral surgery", anes: "Anesthesia and pain control", pharm: "Pharmacology", infect: "Infection control", prof: "Ethics and behavior", pubh: "Research and public health" };
@@ -33,30 +31,24 @@ window.SH_HUB_EXT = function(HX){
   function secStat(u, i){
     var ids = OF[u][i], o = { n: ids.length, tried: 0, right: 0, read: isSecRead(u, SECS[u][i][0]) };
     ids.forEach(function(id){ var a = HX.ansOf(id); if (a) { o.tried++; if (a.last) o.right++; } });
-    o.s = o.n ? (o.right >= o.n * LIT ? 2 : o.tried || o.read ? 1 : 0) : o.read ? 2 : 0;
+    o.s = o.n ? (o.right >= o.n * PASS ? 2 : o.tried || o.read ? 1 : 0) : o.read ? 2 : 0;
     return o;
   }
   function unitStat(id){
-    var o = { n: 0, tried: 0, right: 0, lit: 0, read: 0, wins: [], secs: SECS[id].length };
-    SECS[id].forEach(function(x, i){ var s = secStat(id, i); o.n += s.n; o.tried += s.tried; o.right += s.right; o.read += s.read ? 1 : 0; o.lit += s.s === 2 ? 1 : 0; o.wins.push(s.s); });
-    o.s = o.lit === o.secs ? 2 : o.wins.some(Boolean) ? 1 : 0;
+    var o = { n: 0, tried: 0, right: 0, done: 0, read: 0, steps: [], secs: SECS[id].length };
+    SECS[id].forEach(function(x, i){ var s = secStat(id, i); o.n += s.n; o.tried += s.tried; o.right += s.right; o.read += s.read ? 1 : 0; o.done += s.s === 2 ? 1 : 0; o.steps.push(s.s); });
+    o.s = o.done === o.secs ? 2 : o.steps.some(Boolean) ? 1 : 0;
     return o;
   }
-  function all(){ setup(); var o = { by: {}, lit: 0, secs: 0, wins: {} }; UNITS.forEach(function(u){ var s = o.by[u.id] = unitStat(u.id); o.lit += s.lit; o.secs += s.secs; o.wins[u.id] = s.wins; }); return o; }
+  function all(){ setup(); var o = { by: {}, done: 0, begun: 0, secs: 0 }; UNITS.forEach(function(u){ var s = o.by[u.id] = unitStat(u.id); o.done += s.done; o.secs += s.secs; o.begun += s.steps.filter(function(x){ return x === 1; }).length; }); return o; }
   function deep(){ return STATE.ui.level === "full"; }
   function mins(w){ return Math.max(1, Math.round(w / WORDS)); }
   function secMin(x){ return mins(deep() ? x[3] : x[2]); }
   function unitMin(id){ return SECS[id].reduce(function(n, x){ return n + secMin(x); }, 0); }
-  var SAY = ["not started", "started", "lit"];
-  function win(s){ return '<i class="wn w' + s + '" aria-hidden="true"></i>'; }
-  function strip(ws){ return '<span class="wins" aria-hidden="true">' + ws.map(win).join("") + "</span>"; }
-  /* the lighthouse is lit by finishing an INBDE mock, every section of it, and stays lit when a new one is started
-     (widget/mock-exam.js keeps only the latest of each size, in STATE.exams) */
-  function hasExam(){
-    var X = STATE.exams || {};
-    if (!STATE.ui.light && Object.keys(X).some(function(k){ var x = X[k]; return x && x.done && x.secs && x.secs.length && x.done.length >= x.secs.length; })) { STATE.ui.light = 1; HX.saveNow(); }
-    return !!STATE.ui.light;
-  }
+  var SAY = ["not started", "started", "mastered"];
+  function mark3(s, cls){ return '<i class="mk k' + s + (cls ? " " + cls : "") + '" aria-hidden="true">' + (s === 2 ? icon("check", 12) : "") + "</i>"; }
+  function strip(ws){ return '<span class="sbar" aria-hidden="true">' + ws.map(function(x){ return '<i class="k' + x + '"></i>'; }).join("") + "</span>"; }
+  function pic(id, cls){ return '<span class="upic' + (cls ? " " + cls : "") + '" aria-hidden="true"><svg viewBox="-2 -2 68 68" focusable="false">' + ((ART.units || {})[id] || (ART.emblem || {}).body || "") + "</svg></span>"; }
 
   /* where to read next: the section you left if it isn't read, else the next one in its unit, else the first unread after it */
   function upNext(){
@@ -91,50 +83,40 @@ window.SH_HUB_EXT = function(HX){
   function trip(r){ return "game/trip-" + r + ".webp"; }
 
   /* ======================= Home ======================= */
-  var scene = null, townPlan = null;
-  var TAG = { anat: "Anat", physio: "Physio", micro: "Micro", gpath: "G path", opath: "O path", rad: "Rad", medcx: "Med cx", perio: "Perio", endo: "Endo", oper: "Oper", pros: "Pros", ortho: "Ortho", peds: "Peds", oms: "OMS", anes: "Anes", pharm: "Pharm", infect: "Infect", prof: "Prof", pubh: "Pub h" };
-  function stopScene(){ if (scene) { scene.stop(); scene = null; } }
   function home(el){
-    setup(); stopScene();
-    var A = all(), today = HX.todayPanel(), up = upNext(), G = save(), rows = HX.LECS.map(HX.lecProgress), missed = rows.reduce(function(n, r){ return n + r.missed; }, 0), daily = (HX.CORE.plan || {}).daily || 12;
-    var P = townPlan = TOWN.plan(UNITS, Math.min(1180, (el.clientWidth || innerWidth) - 48) / 2), here = STATE.ui.lec;
-    var houses = P.houses.map(function(h){ var u = unit(h.id), s = A.by[h.id];
-      return '<a class="hs' + (h.id === here ? " is-here" : "") + '" href="#notes/' + h.id + '" style="left:' + h.x * 2 + "px;top:" + (h.y - 6) * 2 + "px;height:" + (h.h + 6 + 26) * 2 + 'px" data-hs="' + h.id + '" aria-label="' + esc(u.name) + ", " + s.lit + " of " + s.secs + ' windows lit"><span class="hs-n">' + esc(TAG[h.id] || u.name) + '</span><span class="hs-t"><b>' + esc(u.name) + "</b><small>" + s.lit + " of " + s.secs + " lit</small></span></a>"; }).join("");
-    var act = function(href, ic, b, small, cls, more){ return '<a class="ha ' + cls + '" href="' + href + '"' + (more || "") + ">" + icon(ic, 26) + "<span><b>" + esc(b) + "</b><small>" + esc(small) + "</small></span></a>"; };
+    setup();
+    var A = all(), today = HX.todayPanel(), up = upNext(), G = save(), rows = HX.LECS.map(HX.lecProgress), missed = rows.reduce(function(n, r){ return n + r.missed; }, 0), daily = (HX.CORE.plan || {}).daily || 12, M = ART.masthead || { body: "", label: "" };
+    var act = function(href, ic, b, small, cls){ return '<a class="ha ' + cls + '" href="' + href + '">' + icon(ic, 26) + "<span><b>" + esc(b) + "</b><small>" + esc(small) + "</small></span></a>"; };
     var set = function(href, ic, b, n){ return '<a class="btn" href="' + href + '">' + icon(ic, 18) + esc(b) + (n ? ' <span class="n num">' + n + "</span>" : "") + "</a>"; };
-    var due = HX.cardsDue();
+    var due = HX.cardsDue(), dated = (HX.CORE.exams || []).some(function(x){ return x.date; }), pc = function(n){ return n / A.secs * 100; };
     el.innerHTML = '<div class="hx-page home bh">' +
-      '<section class="town" aria-labelledby="twH"><div class="tw-sky"><div class="examcard"><h1 id="twH">INBDE</h1><div id="hxCount">' + HX.countHTML().replace("INBDE · ", "") + '</div></div><p class="tw-lit"><b class="num">' + A.lit + '</b> of <span class="num">' + A.secs + "</span> windows lit</p></div>" +
-        '<div class="tw-scroll" tabindex="-1"><div class="tw-in" style="width:' + P.w * 2 + "px;height:" + P.h * 2 + 'px"><canvas aria-hidden="true" style="width:' + P.w * 2 + "px;height:" + P.h * 2 + 'px"></canvas><nav aria-label="Units">' + houses + "</nav></div></div></section>" +
-      '<div class="tw-key"><p><span class="tw-k">' + win(0) + "Not started</span><span class=\"tw-k\">" + win(1) + 'Started</span><span class="tw-k">' + win(2) + 'Lit</span> <span>Each house is a unit and each window a section of its notes. Get 80% of a section’s questions right to light it, and finish an INBDE mock to light the lighthouse.</span></p><p class="live-line" data-liveline></p></div>' +
+      '<div class="home-top"><figure class="mast"><svg viewBox="0 0 600 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="' + esc(M.label) + '">' + M.body + "</svg></figure>" +
+        '<div class="examcard"><h1>INBDE</h1>' + (dated ? '<div id="hxCount">' + HX.countHTML() + "</div>" : "") +
+          '<div class="pg"><p><b class="num">' + A.done + '</b> <span>of <span class="num">' + A.secs + '</span> sections mastered</span></p><span class="bar" role="img" aria-label="' + A.done + " sections mastered and " + A.begun + " started, of " + A.secs + '"><i class="tried" style="width:' + pc(A.done + A.begun) + '%"></i><i class="right" style="width:' + pc(A.done) + '%"></i></span></div>' +
+          '<p class="live-line" data-liveline></p></div></div>' +
       '<div class="hgo quick" aria-label="Start studying" role="group">' +
         act("#questions/drill", "drill", "Today’s " + daily, "Reviews first, then something new", "is-primary") +
-        act("#notes/" + up.u.id + "/" + up.x[0], "notes", (A.lit || STATE.ui.sec || Object.keys(STATE.secs || {}).length ? "Keep reading: " : "Start reading: ") + up.x[1], up.u.name + ", " + secMin(up.x) + " min", "is-read") +
+        act("#notes/" + up.u.id + "/" + up.x[0], "notes", (A.done || STATE.ui.sec || Object.keys(STATE.secs || {}).length ? "Keep reading: " : "Start reading: ") + up.x[1], up.u.name + ", " + secMin(up.x) + " min", "is-read") +
         '<a class="ha hb" href="#harbor/play" style="background-image:url(' + trip(G.at.id) + ')"><span class="hb-in"><b>Crown Harbor</b><small>' + esc(G.on ? "Level " + G.level + ". Next: " + G.at.name : "Run a clinic by day. By night, take Timmy underground and answer your way through.") + '</small><span class="hb-go">' + icon("play", 18) + (G.on ? "Continue" : "Play") + "</span></span></a>" +
       "</div>" +
       '<nav class="hsets" aria-label="More ways to practice">' + set("#questions", "questions", "All questions") + (missed ? set("#questions/missed", "misses", "Missed", missed) : "") + (due ? '<a class="btn" href="#questions" data-cardsdue>' + icon("cards", 18) + 'Flashcards due <span class="n num">' + due + "</span></a>" : "") + set("#questions/weak", "weak", "Weak spots") + set("#questions/cases", "notes", "Cases") + set("#questions/mock", "mock", "INBDE mock") + "</nav>" +
       '<div class="eve-slot" data-eveslot hidden></div>' +
-      '<div class="home-grid"><section class="panel dist" aria-labelledby="dsH"><h2 id="dsH">Your progress</h2>' + districts(A) + '<p class="dist-all"><a class="btn" href="#notes">' + icon("notes", 18) + "All 19 units".replace("19", UNITS.length) + "</a></p></section>" + today + "</div>" +
+      '<div class="home-grid"><section class="panel dist" aria-labelledby="dsH"><h2 id="dsH">Your progress</h2>' + key() + progress(A) + "</section>" + today + "</div>" +
       '<p class="note aff">This hub isn’t affiliated with or endorsed by the ADA or the JCNDE; INBDE is their registered trademark. The notes and questions are original, written with AI from public sources and checked against them.</p></div>';
     var tp = $("[data-today]", el); if (tp) tp._hxH = today;
     $$("[data-cardsdue]", el).forEach(function(a){ a.addEventListener("click", function(){ HX.bankReset(); HX.bankSearch = ""; STATE.ui.qview = "cards"; HX.saveState(); HX.track("home:cards-due"); }); });
-    scene = TOWN.scene($("canvas", el), P, { wins: A.wins, light: hasExam() }, { night: night(), still: still() });
-    /* a phone shows part of the street: start at the house you were in */
-    var sc = $(".tw-scroll", el), h = P.houses.filter(function(x){ return x.id === here; })[0];
-    if (sc.scrollWidth > sc.clientWidth && h) sc.scrollLeft = Math.max(0, h.x * 2 + 24 - sc.clientWidth / 2);
     HX.paintLive();
     if (window.shEggs && window.shEggs.eveSlot) window.shEggs.eveSlot();
   }
-  function districts(A){
-    return '<ul class="ds-list">' + HX.lecGroups(HX.LECS).map(function(x){
-      var ids = x.lecs.filter(function(l){ return SECS[l.id]; }).map(function(l){ return l.id; }), n = 0, lit = 0, q = 0, tried = 0, right = 0;
-      ids.forEach(function(id){ var s = A.by[id]; n += s.secs; lit += s.lit; q += s.n; tried += s.tried; right += s.right; });
-      return '<li class="' + HX.lc(ids[0]).trim() + '"><p><b>' + esc(x.g.title) + '</b><span class="num">' + lit + " of " + n + ' lit</span></p><span class="bar" role="img" aria-label="' + tried + " of " + q + " questions tried, " + right + ' right"><i class="tried" style="width:' + tried / q * 100 + '%"></i><i class="right" style="width:' + right / q * 100 + '%"></i></span><p class="note num">' + fmt(right) + " of " + fmt(q) + " questions right" + (tried > right ? ", " + fmt(tried - right) + " to retry" : "") + "</p></li>";
-    }).join("") + "</ul>";
+  function key(){ return '<p class="pkey"><span>' + mark3(0) + "Not started</span><span>" + mark3(1) + "Started</span><span>" + mark3(2) + "Mastered: 80% of its questions right</span></p>"; }
+  /* every unit under its part of the exam: its picture, its bar (a piece for each section) and how many are mastered */
+  function progress(A){
+    return HX.lecGroups(HX.LECS).map(function(x, gi){
+      var us = UNITS.filter(function(u){ return u.g === gi; }), n = 0, done = 0; us.forEach(function(u){ n += A.by[u.id].secs; done += A.by[u.id].done; });
+      return '<div class="pgp"><h3><span>' + esc(x.g.title) + '</span><span class="num">' + done + " of " + n + "</span></h3><ul>" + us.map(function(u){ var s = A.by[u.id];
+        return '<li><a class="pu' + HX.lc(u.id) + '" href="#notes/' + u.id + '">' + pic(u.id) + '<span class="pu-t"><b>' + esc(u.name) + "</b>" + strip(s.steps) + '</span><span class="num" aria-label="' + s.done + " of " + s.secs + ' sections mastered">' + s.done + "/" + s.secs + "</span></a></li>"; }).join("") + "</ul></div>";
+    }).join("");
   }
-  var themeT = 0;
-  function dressTown(){ clearTimeout(themeT); themeT = setTimeout(function(){ if (scene) scene.dress(night()); }, 60); }
-  try { new MutationObserver(dressTown).observe(root, { attributes: true, attributeFilter: ["data-theme"] }); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", dressTown); } catch (e) {}
 
   /* ======================= Notes: the library ======================= */
   function levelSeg(){ return '<span class="seg" role="group" aria-label="Reading level">' + [["plain", "Core"], ["full", "Deep dive"]].map(function(k){ return '<button type="button" data-lv="' + k[0] + '" aria-pressed="' + ((k[0] === "full") === deep()) + '">' + k[1] + "</button>"; }).join("") + "</span>"; }
@@ -142,13 +124,12 @@ window.SH_HUB_EXT = function(HX){
   function library(el){
     setup(); var A = all(), up = upNext();
     el.innerHTML = '<div class="hx-page lib"><div class="lib-head"><h1>Notes</h1>' + levelSeg() + '<button class="btn" type="button" data-find>' + icon("search", 18) + "Search the notes</button></div>" +
-      '<a class="lib-next" href="#notes/' + up.u.id + "/" + up.x[0] + '">' + win(secStat(up.u.id, SECS[up.u.id].indexOf(up.x)).s) + "<span><small>Up next in " + esc(up.u.name) + "</small><b>" + esc(up.x[1]) + '</b></span><span class="num">' + secMin(up.x) + " min</span>" + icon("chevron", 20) + "</a>" +
+      '<a class="lib-next" href="#notes/' + up.u.id + "/" + up.x[0] + '">' + pic(up.u.id) + "<span><small>Up next in " + esc(up.u.name) + "</small><b>" + esc(up.x[1]) + '</b></span><span class="num">' + secMin(up.x) + " min</span>" + icon("chevron", 20) + "</a>" +
       HX.lecGroups(HX.LECS).map(function(x, gi){
-        var us = UNITS.filter(function(u){ return u.g === gi; }), n = us.reduce(function(a, u){ return a + A.by[u.id].secs; }, 0), lit = us.reduce(function(a, u){ return a + A.by[u.id].lit; }, 0);
-        return '<section class="lib-g" aria-labelledby="lg' + gi + '"><div class="lib-gh"><h2 id="lg' + gi + '">' + esc(x.g.title) + '</h2><span class="note num">' + lit + " of " + n + " windows lit</span></div><ul>" + us.map(function(u){ var s = A.by[u.id];
-          return '<li><a class="un" href="#notes/' + u.id + '"><canvas data-house="' + u.id + '" aria-hidden="true"></canvas><span class="un-t"><b>' + esc(u.full) + '</b><small class="num">' + pl(s.secs, "section") + ", " + unitMin(u.id) + " min</small>" + strip(s.wins) + '<small class="num">' + (s.s ? s.lit + " lit, " + s.right + " of " + s.n + " questions right" : pl(s.n, "question") + ", not started") + "</small></span></a></li>"; }).join("") + "</ul></section>";
+        var us = UNITS.filter(function(u){ return u.g === gi; }), n = us.reduce(function(a, u){ return a + A.by[u.id].secs; }, 0), done = us.reduce(function(a, u){ return a + A.by[u.id].done; }, 0);
+        return '<section class="lib-g" aria-labelledby="lg' + gi + '"><div class="lib-gh"><h2 id="lg' + gi + '">' + esc(x.g.title) + '</h2><span class="note num">' + done + " of " + n + " mastered</span></div><ul>" + us.map(function(u){ var s = A.by[u.id];
+          return '<li><a class="un' + HX.lc(u.id) + '" href="#notes/' + u.id + '">' + pic(u.id) + '<span class="un-t"><b>' + esc(u.full) + '</b><small class="num">' + pl(s.secs, "section") + ", " + unitMin(u.id) + " min</small>" + strip(s.steps) + '<small class="num">' + (s.s ? s.done + " mastered, " + s.right + " of " + s.n + " questions right" : pl(s.n, "question") + ", not started") + "</small></span></a></li>"; }).join("") + "</ul></section>";
       }).join("") + "</div>";
-    $$("[data-house]", el).forEach(function(c){ var u = unit(c.getAttribute("data-house")), z = TOWN.house(c, u, A.wins[u.id]); c.style.width = z.w + "px"; c.style.height = z.h + "px"; });
     wireLevel(el, function(){ library(el); });
     $("[data-find]", el).addEventListener("click", function(){ HX.track("notes:search"); if (window.shWidgetPanel) window.shWidgetPanel("search"); });
   }
@@ -157,14 +138,13 @@ window.SH_HUB_EXT = function(HX){
   function unitPage(el, id){
     setup(); var u = unit(id), s = unitStat(id), L = SECS[id], first = L.filter(function(x){ return !isSecRead(id, x[0]); })[0] || L[0], begun = s.read > 0;
     var row = function(href, w, t, sub, rd){ return '<li><a href="' + href + '">' + w + "<span><b>" + esc(t) + '</b><small class="num">' + esc(sub) + "</small></span>" + (rd ? '<span class="sx-read">' + icon("check", 16) + "Read</span>" : "") + icon("chevron", 18) + "</a></li>"; };
-    el.innerHTML = '<div class="hx-page unitp' + HX.lc(id) + '"><a class="btn btn-text back" href="#notes">' + icon("chevron", 18, "flip") + 'All units</a><div class="up"><div class="up-l"><div class="up-house"><canvas aria-hidden="true"></canvas></div><h1>' + esc(u.name) + "</h1>" + (u.full !== u.name ? '<p class="up-full">' + esc(u.full) + "</p>" : "") +
-        '<p class="num">' + s.lit + " of " + s.secs + " windows lit. " + s.read + " read, " + s.right + " of " + s.n + " questions right.</p>" +
+    el.innerHTML = '<div class="hx-page unitp' + HX.lc(id) + '"><a class="btn btn-text back" href="#notes">' + icon("chevron", 18, "flip") + 'All units</a><div class="up"><div class="up-l">' + pic(id, "is-big") + "<h1>" + esc(u.name) + "</h1>" + (u.full !== u.name ? '<p class="up-full">' + esc(u.full) + "</p>" : "") +
+        '' + strip(s.steps) + '<p class="num">' + s.done + " of " + s.secs + " sections mastered. " + s.read + " read, " + s.right + " of " + s.n + " questions right.</p>" +
         '<div class="up-acts"><a class="btn btn-primary" href="#notes/' + id + "/" + first[0] + '">' + icon("notes", 18) + (begun && s.read < s.secs ? "Keep reading" : begun ? "Read again" : "Start reading") + '</a><button class="btn" type="button" data-prac="' + id + '">' + icon("questions", 18) + "Practice (" + s.n + ")</button></div>" +
         '<div class="up-lv">' + levelSeg() + '<p class="note">' + (deep() ? "Deep dive has the whole story: " : "Core is what you need to know: ") + unitMin(id) + " min for the unit.</p></div></div>" +
       '<section class="up-r" aria-labelledby="upH"><h2 id="upH" class="sr">Sections</h2><ol class="sx">' +
         row("#notes/" + id + "/" + HY, '<span class="sx-hy">' + icon("cram", 20) + "</span>", "High-yield list", "The facts to know cold, in a minute", isSecRead(id, HY)) +
-        L.map(function(x, i){ var t = secStat(id, i); return row("#notes/" + id + "/" + x[0], '<i class="wn wl w' + t.s + '" role="img" aria-label="Window ' + SAY[t.s] + '"></i>', x[1], secMin(x) + " min" + (t.n ? ", " + (t.tried ? t.right + " of " + t.n + " right" : pl(t.n, "question")) : ""), t.read); }).join("") + "</ol></section></div></div>";
-    var c = $(".up-house canvas", el), z = TOWN.house(c, u, s.wins); c.style.width = z.w * 3 + "px"; c.style.height = z.h * 3 + "px";
+        L.map(function(x, i){ var t = secStat(id, i); return row("#notes/" + id + "/" + x[0], '<span class="mkw">' + mark3(t.s, "is-l") + '<span class="sr">' + SAY[t.s] + "</span></span>", x[1], secMin(x) + " min" + (t.n ? ", " + (t.tried ? t.right + " of " + t.n + " right" : pl(t.n, "question")) : ""), t.read); }).join("") + "</ol></section></div></div>";
     wireLevel(el, function(){ unitPage(el, id); }); wirePractice(el);
   }
 
@@ -175,8 +155,8 @@ window.SH_HUB_EXT = function(HX){
     var id = lec.id, L = SECS[id], at = cur && cur.id === id ? cur.sec : "", s = unitStat(id);
     var item = function(sec, w, t, rd){ return '<li><a class="lt' + (rd ? " is-read" : "") + '" href="#notes/' + id + "/" + sec + '"' + (sec === at ? ' aria-current="page"' : "") + ">" + w + "<span>" + esc(t) + "</span>" + (rd ? '<span class="lt-ck">' + icon("check", 14) + '<span class="sr">read</span></span>' : "") + "</a></li>"; };
     return '<nav class="lec-list secs' + HX.lc(id) + '" aria-label="Sections of ' + esc(unit(lec.id).name) + '"><button class="lec-pick btn" type="button" aria-expanded="false" data-lecpick><span class="lp-t"><b>' + esc(unit(lec.id).name) + "</b><small>" + s.read + " of " + s.secs + " read. Change section</small></span>" + icon("chevron", 18, "rot") + "</button><ul>" +
-      '<li class="grp"><a href="#notes/' + id + '"><b>' + esc(unit(lec.id).name) + '</b></a><span class="num">' + s.lit + " of " + s.secs + " windows lit</span></li>" +
-      item(HY, '<span class="sx-hy">' + icon("cram", 16) + "</span>", "High-yield list", isSecRead(id, HY)) + L.map(function(x, i){ return item(x[0], win(s.wins[i]), x[1], isSecRead(id, x[0])); }).join("") + "</ul></nav>";
+      '<li class="grp"><a href="#notes/' + id + '"><b>' + esc(unit(lec.id).name) + '</b></a><span class="num">' + s.done + " of " + s.secs + " mastered</span></li>" +
+      item(HY, '<span class="sx-hy">' + icon("cram", 16) + "</span>", "High-yield list", isSecRead(id, HY)) + L.map(function(x, i){ return item(x[0], mark3(s.steps[i]), x[1], isSecRead(id, x[0])); }).join("") + "</ul></nav>";
   }
   function partOf(prose, sec){ return sec === HY ? $("aside.hy", prose) : $$("section[id]", prose).filter(function(x){ return x.id === sec; })[0]; }
   function redrawList(el, lec){ var nav = $(".lec-list", el); if (nav) { nav.outerHTML = noteList(lec); HX.wireLecPick(el); } }
@@ -211,7 +191,7 @@ window.SH_HUB_EXT = function(HX){
     /* a line under the section's title: how long it is and how its questions stand */
     $$(".sec-line", prose).forEach(function(n){ n.remove(); });
     var hd = $("h2, h3", part);
-    if (hd) hd.insertAdjacentHTML("afterend", '<p class="sec-line num" data-sh-noread>' + (x ? win(st.s) + "<span>" + secMin(x) + " min" + (st.n ? ", " + (st.tried ? st.right + " of " + pl(st.n, "question") + " right" + (st.s === 2 ? ": this window is lit" : ". " + (Math.ceil(st.n * LIT) - st.right) + " more to light the window") : pl(st.n, "question")) : "") + "</span>" : "<span>Know these cold. Each one is explained in the sections.</span>") + "</p>");
+    if (hd) hd.insertAdjacentHTML("afterend", '<p class="sec-line num" data-sh-noread>' + (x ? mark3(st.s) + "<span>" + secMin(x) + " min" + (st.n ? ", " + (st.tried ? st.right + " of " + pl(st.n, "question") + " right" + (st.s === 2 ? ": mastered" : ". " + (Math.ceil(st.n * PASS) - st.right) + " more to master it") : pl(st.n, "question")) : "") + "</span>" : "<span>Know these cold. Each one is explained in the sections.</span>") + "</p>");
     /* done with it */
     var read = isSecRead(id, sec), to = nx ? id + "/" + nx[0] : nu ? nu.id : "", f = $(".sec-foot", el);
     f.innerHTML = '<nav class="foot-acts" aria-label="Next">' +
@@ -275,8 +255,8 @@ window.SH_HUB_EXT = function(HX){
     setup(); var G = save(), n = HX.IDX.length, st = { 0: "Not open yet", 1: "Open", 2: "Healed" };
     el.innerHTML = '<div class="hx-page hbp"><section class="hb-hero" style="background-image:url(' + trip(G.at.id) + ')" aria-labelledby="hbH"><div><h1 id="hbH">Crown Harbor</h1><p>' + esc(G.on ? "Level " + G.level + ", with " + G.well + " of " + G.list.length + " places healed. Next stop: " + G.at.name + "." : "A clinic in a harbor town, and something living under the gums. Treat patients by day, take Timmy underground at night, and answer boards questions to win.") + '</p><button class="hb-go" type="button" data-game="deep-pocket">' + icon("play", 22) + (G.on ? "Continue" : "Play") + "</button></div></section>" +
       '<section class="hb-map" aria-labelledby="hmH"><h2 id="hmH">Where the questions come from</h2><p class="note">Each place asks about its own units, so going there is studying them.</p><ol>' + G.list.map(function(r, i){
-        return '<li class="pl s' + r.s + '"><span class="pl-pic" style="background-position:' + (i % 3) * 50 + "% " + Math.floor(i / 3) * 50 + '%" aria-hidden="true"></span><h3>' + esc(r.name) + "</h3><p class=\"pl-s\">" + (r.s === 2 ? icon("check", 16) : "") + (r.s === 1 && r.far ? r.far + " of 3 nights won" : st[r.s]) + "</p><ul>" + r.units.map(function(id){ var u = unit(id), t = unitStat(id); return '<li><a href="#notes/' + id + '">' + win(t.s) + esc(u.name) + '<span class="num">' + t.lit + " of " + t.secs + "</span></a></li>"; }).join("") + "</ul></li>"; }).join("") + "</ol></section>" +
-      '<section class="hb-how" aria-labelledby="hhH"><h2 id="hhH">It’s the same studying</h2><p>The game asks from the hub’s ' + fmt(n) + " questions, picked the way Today’s " + ((HX.CORE.plan || {}).daily || 12) + " are: reviews first, then something new. A right answer there lights windows here, keeps your streak and earns the same XP. There’s no clock.</p></section></div>" +
+        return '<li class="pl s' + r.s + '"><span class="pl-pic" style="background-position:' + (i % 3) * 50 + "% " + Math.floor(i / 3) * 50 + '%" aria-hidden="true"></span><h3>' + esc(r.name) + "</h3><p class=\"pl-s\">" + (r.s === 2 ? icon("check", 16) : "") + (r.s === 1 && r.far ? r.far + " of 3 nights won" : st[r.s]) + "</p><ul>" + r.units.map(function(id){ var u = unit(id), t = unitStat(id); return '<li><a href="#notes/' + id + '">' + mark3(t.s) + "<span>" + esc(u.name) + '</span><span class="num">' + t.done + " of " + t.secs + "</span></a></li>"; }).join("") + "</ul></li>"; }).join("") + "</ol></section>" +
+      '<section class="hb-how" aria-labelledby="hhH"><h2 id="hhH">It’s the same studying</h2><p>The game asks from the hub’s ' + fmt(n) + " questions, picked the way Today’s " + ((HX.CORE.plan || {}).daily || 12) + " are: reviews first, then something new. A right answer there counts toward each section here, keeps your streak and earns the same XP. There’s no clock.</p></section></div>" +
       '<div id="panel-arcade" class="arcade-stage" hidden></div>';
     var stage = $("#panel-arcade", el), btn = $("[data-game]", el);
     btn.addEventListener("click", function(){ if (HX.sub === "play") start(el); else HX.go("harbor/play"); });
@@ -326,14 +306,14 @@ window.SH_HUB_EXT = function(HX){
     }).catch(function(){ body.innerHTML = "<p>Couldn’t load the lists. Check your connection, then reload.</p>"; });
   }
 
-  /* ---------- a window lights: say so, wherever the answer came from ---------- */
+  /* ---------- a section is mastered: say so, wherever the answer came from ---------- */
   var lastT = 0;
   doc.addEventListener(HX.EVT, function(e){
     var d = e.detail || {}; if (!d.correct || !d.qid || !HX.CORE) return; setup();
     var u = d.lec, i = -1; (OF[u] || []).some(function(ids, k){ if (ids.indexOf(d.qid) > -1) { i = k; return true; } return false; }); if (i < 0) return;
     setTimeout(function(){
-      var s = secStat(u, i), need = Math.ceil(s.n * LIT), x = SECS[u][i], W = STATE.litWins = STATE.litWins || {};
-      if (s.s === 2 && s.right === need && !W[x[0]]) { W[x[0]] = HX.day(0); HX.saveState(); if (d.ctx !== "mock" && Date.now() - lastT > 3000 && !$(".dp-stage")) { lastT = Date.now(); HX.toast(x[1] + ", in " + unit(u).name + ".", { kind: "goal", title: "A window is lit" }); } }
+      var s = secStat(u, i), need = Math.ceil(s.n * PASS), x = SECS[u][i], W = STATE.litWins = STATE.litWins || {};
+      if (s.s === 2 && s.right === need && !W[x[0]]) { W[x[0]] = HX.day(0); HX.saveState(); if (d.ctx !== "mock" && Date.now() - lastT > 3000 && !$(".dp-stage")) { lastT = Date.now(); HX.toast(x[1] + ", in " + unit(u).name + ".", { kind: "goal", title: "Section mastered" }); } }
       if (HX.view === "notes" && cur && cur.id === u && $(".reading.one")) redrawList($('.hx-view[data-view="notes"]'), LBY[u]);
     }, 0);
   });
@@ -343,14 +323,14 @@ window.SH_HUB_EXT = function(HX){
     tabs: [["home", "Home"], ["notes", "Notes"], ["questions", "Questions"], ["harbor", "Crown Harbor", "Harbor"], ["more", "More"]],
     pages: { home: home, notes: notes, harbor: harbor },
     alias: function(p){ if (p[0] === "more" && p[1] === "arcade") return "harbor" + (p[2] ? "/play" : ""); if (p[0] === "more" && (p[1] === "hints" || p[1] === "side")) return "more/cram"; return ""; },
-    leave: function(v, s, to){ if (v === "home" && to !== "home") stopScene(); if (v === "harbor" && s === "play" && HX.ARC) { try { HX.ARC.arcade.stopAll(); } catch (e) {} } },
+    leave: function(v, s, to){ if (v === "harbor" && s === "play" && HX.ARC) { try { HX.ARC.arcade.stopAll(); } catch (e) {} } },
     section: function(v){ return v === "harbor" ? "arcade/" + (HX.ARC && HX.ARC.arcade.current() || "lobby") : ""; },
     sections: true, noteList: noteList, notes: notesDrawn, reveal: reveal, bank: bank,
     more: { hide: ["hints", "side", "arcade"], pages: { cram: highYield }, words: { cram: ["High-yield lists", "The facts to know cold, unit by unit", "19 units"] }, lede: "Timmy’s place and shop, the high-yield lists, your stats and your settings." },
     tour: function(o, press){ return [
       { title: "Welcome to the Boards Hub", body: "<p>A quick look at where everything is, on the real buttons. It switches pages for you and takes about a minute.</p>" },
-      { before: press("home"), wait: 500, el: ".town", title: "Your town", body: "<p>Each house is a unit and each window is a section of its notes. A window lights when you’ve got 80% of its questions right. Tap a house to go in.</p>" },
-      { el: ".hgo", title: "Start here", body: "<p>Today’s set brings back what you’re about to forget and adds something new. Keep reading opens the next section of the notes.</p>" },
+      { before: press("home"), wait: 500, el: ".hgo", title: "Start here", body: "<p>Today’s set brings back what you’re about to forget and adds something new. Keep reading opens the next section of the notes.</p>" },
+      { el: ".dist", title: "Your progress", body: "<p>Each bar is a unit and each piece of it a section of the notes. A piece fills in when you’ve got 80% of that section’s questions right. Tap a unit to open it.</p>" },
       { el: "#modeSwitch", title: "Five pages", body: "<ul><li><b>Notes</b>: 19 units, a section at a time.</li><li><b>Questions</b>: the bank, missed ones, weak spots, cases and the INBDE mock.</li><li><b>Crown Harbor</b>: the game. Its answers count here too.</li><li><b>More</b>: high-yield lists, Timmy’s place, stats and settings.</li></ul>" },
       { el: function(){ return [].slice.call(doc.querySelectorAll("[data-goalm]")).filter(o.visible)[0]; }, title: "Your daily goal", body: "<p>The ring fills toward " + HX.goal() + " questions a day, and the flame counts the days in a row you study.</p>" },
       { el: function(){ return [doc.querySelector(".shpet-home"), doc.querySelector(".ska-fab")].filter(o.visible)[0]; }, title: "Ask Timmy", body: "<p>Tap Timmy to ask about the notes: he answers from this hub’s notes and links each point to where it came from.</p>", last: true }

@@ -34,7 +34,7 @@ Sam's rule, 2026-10-27, as the engine draws it since the redesign's release (202
   into saved state, so a flag there is always set and the move never runs.
 
 **The boards hub draws its own Home, Notes and game pages** (Sam, 2026-12-31: "it's okay that it doesn't follow the exact same
-formula", because it is used for years): five tabs, a town for the masthead, the game on its own tab. It does so through
+formula", because it is used for years): five tabs, its progress by section of the notes, the game on its own tab. It does so through
 `window.SH_HUB_EXT` ([boards](../hubs/boards.md)); every other hub follows this note.
 
 The single-file hubs archived before the release keep the Home they shipped with (`renderHome()` in their own page).

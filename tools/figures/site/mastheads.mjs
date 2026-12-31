@@ -512,51 +512,65 @@ function ros(){
   return s;
 }
 
-/* ======================= Boards: the harbor front ======================= */
-/* a house for each unit and a window for each section (hubs/boards/town.js draws the living one): here a row of gabled
-   houses at dusk, a molar among them, the lighthouse on its rock and the tug coming in */
+/* ======================= Boards: the license on the clinic's wall ======================= */
 function boards(){
-  const t = T["boards"];
+  const t = T["boards"], dk = "#123F66";
   let s = ground(t);
-  s += F("M-4 118 C60 92 120 104 180 112 C250 84 340 92 400 112 C470 96 540 98 604 114 V160 H-4 Z", t.mid, .45);
-  const cloud = (x, y, k) => G(`translate(${x} ${y}) scale(${k})`, F("M0 12 C-2 4 8 0 14 4 C18 -4 32 -4 36 4 C44 0 54 4 52 12 Z", C.paper, .8));
-  s += cloud(40, 26, 1) + cloud(250, 14, .8) + cloud(398, 34, 1.1);
-  const pane = (x, y, lit) => P(rr(x, y, 9, 12, 1.5), lit ? C.yellow : "#5B6B94", 2) + L(`M${x + 4.5} ${y + 1} V${y + 11} M${x + 1} ${y + 6} H${x + 8}`, 1.3);
-  const house = (x, h, wall, shade, roof, roofShade, step, lit) => {
-    const y = 160 - h, w = 48; let o = "";
-    o += box(x + 33, y - 26, 8, 20, 1.5, "#B9524A", "#8C3645", 3, "r", 2.4);
-    o += S(`M${x} ${y} H${x + w} V160 H${x} Z`, wall, `M${x + w - 7} ${y} H${x + w} V160 H${x + w - 7} Z`, shade);
-    o += step
-      ? S(`M${x} ${y} V${y - 8} H${x + 8} V${y - 16} H${x + 16} V${y - 25} H${x + 32} V${y - 16} H${x + 40} V${y - 8} H${x + w} V${y} Z`, wall, `M${x + 40} ${y - 8} H${x + w} V${y} H${x + 40} Z M${x + 32} ${y - 16} H${x + 40} V${y} H${x + 36} Z`, shade) + L(`M${x - 1} ${y - 8} H${x + 9} M${x + 8} ${y - 16} H${x + 17} M${x + 15} ${y - 25} H${x + 33} M${x + 31} ${y - 16} H${x + 40} M${x + 39} ${y - 8} H${x + w + 1}`, 4.4, roof)
-      : S(`M${x - 4} ${y + 1} L${x + w / 2} ${y - 27} L${x + w + 4} ${y + 1} Z`, roof, `M${x + w / 2 + 4} ${y - 24} L${x + w + 3} ${y} H${x + w - 9} Z`, roofShade);
-    let k = 0; for (let yy = y + 7; yy < 160 - 30; yy += 18) for (let i = 0; i < 3; i++) o += pane(x + 5 + i * 13, yy, lit[k++ % lit.length]);
-    o += pane(x + 19.5, y - 14, lit[1]);
-    o += P(rr(x + 6, 141, 11, 19, 2), C.woodShade, 2.2) + P(rr(x + 22, 143, 19, 11, 1.5), "#5B6B94", 2.2) + L(`M${x + 21} 142.5 H${x + 42}`, 4.6, roof);
-    return o;
-  };
-  const Y = 1, N = 0;
-  s += house(14, 66, "#E9D3AC", "#C9A57F", C.blue, "#2B7EAE", false, [Y, Y, Y, Y, N, Y]);
-  s += house(64, 84, "#D9775F", "#B4564E", C.blue, "#2B7EAE", true, [Y, Y, N, Y, Y, Y]);
-  s += house(122, 66, "#A9C491", "#7FA07A", C.orange, "#C56F08", false, [Y, N, Y, Y, Y, N]);
-  s += house(172, 84, "#F0EAF0", "#C9BDD0", C.orange, "#C56F08", true, [N, Y, Y, N, Y, Y]);
-  /* the molar in the row, with a door between its roots and windows of its own */
-  s += molar(.62, 262, 44, 3) + pane(243, 74, Y) + pane(258, 74, Y) + pane(273, 74, Y) + P("M255 160 V140 C255 133 269 133 269 140 V160 Z", C.woodShade, 2.4);
-  s += house(306, 84, "#8FA6CF", "#6B80B0", "#2F9C8F", "#1F6E69", true, [Y, N, N, Y, Y, N]);
-  s += house(356, 66, "#E8B45C", "#C98C3E", "#2F9C8F", "#1F6E69", false, [N, N, Y, N, Y, N]);
-  s += house(406, 84, "#E2A09A", "#BE7480", "#C04C86", "#8C2F62", false, [N, N, N, Y, N, N]);
-  /* the quay and the water */
-  s += S("M-4 160 H604 V170 H-4 Z", "#B79A86", "M-4 166 H604 V170 H-4 Z", "#8A7384") + S("M-4 170 H604 V204 H-4 Z", "#4F8FC0", "M-4 188 H604 V204 H-4 Z", "#3A74A6");
-  s += L("M30 178 H60 M96 184 H132 M160 177 H184 M214 190 H246 M286 180 H318 M352 188 H380 M560 180 H588 M60 194 H84 M420 196 H446", 2.6, C.paper, .55);
-  s += L("M44 175 V184 M84 175 V186 M150 175 V183 M262 175 V187", 5, C.yellow, .5);
-  /* the lighthouse on its rock, its beam out to the left and right */
-  s += F("M520 48 L440 26 L440 74 L520 58 Z M548 48 L604 32 V70 L548 58 Z", C.yellow, .75);
-  s += S("M494 170 L502 154 L514 149 L526 141 L548 143 L558 151 L572 156 L580 170 Z", C.metalShade, "M546 143 L558 151 L572 156 L580 170 L552 170 Z", "#6E7A86");
-  s += S("M522 62 H546 L552 146 H516 Z", C.paper, "M539 62 H546 L552 146 H541 Z", C.paperShade);
-  s += F("M521 76 H547 L548.4 95 H519.6 Z M518.4 113 H549.6 L551 131 H517 Z", C.red) + F("M540 76 H547 L548.4 95 H540.6 Z M541 113 H549.6 L551 131 H541 Z", "#A92F3B");
-  s += L("M521 76 H547 M519.6 95 H548.4 M518.4 113 H549.6 M517 131 H551", 2) + O("M522 62 H546 L552 146 H516 Z");
-  s += P("M524 44 H544 V58 H524 Z", C.yellow, 2.6) + L("M534 45 V57", 2) + P("M516 57 H552 V63 H516 Z", t.mid, 2.6) + P("M520 45 C524 35 530 31 534 29 C538 31 544 35 548 45 Z", C.red, 2.6) + L("M534 22 V28", 3);
-  /* the tug */
-  s += G("translate(440 158)", box(20, -8, 11, 18, 1.5, C.red, "#A92F3B", 4, "r", 2.4) + box(10, 6, 34, 18, 3, C.paper, C.paperShade, 5, "b", 2.6) + [16, 26, 36].map((x) => CIRC(x, 14, 3.4, C.yellow, 2)).join("") + S("M-4 23 H66 L56 41 H6 Z", "#1F8A78", "M1 32 H61 L56 41 H6 Z", "#A92F3B"));
+  /* the wall's panels */
+  s += L("M206 0 V146 M392 0 V146", 2, t.mid, .35);
+
+  /* a lightbox with a panoramic film: both arches in their jaws */
+  const film0 = s; s = "";
+  s += box(16, 20, 172, 92, 8, "#3A4653", "#26303A", 9) + P(rr(26, 29, 152, 68, 4), "#1B2631", 2.4);
+  s += F("M34 54 C42 38 70 36 102 36 C134 36 162 38 170 54 C172 74 156 90 102 90 C48 90 32 74 34 54 Z", "#53687C");
+  s += F("M36 34 H168 C166 46 140 42 102 43 C64 42 38 46 36 34 Z", "#1B2631");
+  let teeth = "";
+  for (let i = -6; i <= 6; i++) {
+    const x = 102 + i * 9.6, d = Math.abs(i), w = d > 3 ? 8 : 6.2, up = 60 - d * d * .22, lo = 63.5 - d * d * .22, h = d > 3 ? 12 : 14.5;
+    teeth += `M${(x - w / 2).toFixed(1)} ${(up - 6).toFixed(1)} Q${(x - w / 2 + .6).toFixed(1)} ${(up - h).toFixed(1)} ${x.toFixed(1)} ${(up - h).toFixed(1)} Q${(x + w / 2 - .6).toFixed(1)} ${(up - h).toFixed(1)} ${(x + w / 2).toFixed(1)} ${(up - 6).toFixed(1)} Q${(x + w / 2).toFixed(1)} ${up.toFixed(1)} ${x.toFixed(1)} ${up.toFixed(1)} Q${(x - w / 2).toFixed(1)} ${up.toFixed(1)} ${(x - w / 2).toFixed(1)} ${(up - 6).toFixed(1)} Z `;
+    teeth += `M${(x - w / 2).toFixed(1)} ${(lo + 6).toFixed(1)} Q${(x - w / 2).toFixed(1)} ${lo.toFixed(1)} ${x.toFixed(1)} ${lo.toFixed(1)} Q${(x + w / 2).toFixed(1)} ${lo.toFixed(1)} ${(x + w / 2).toFixed(1)} ${(lo + 6).toFixed(1)} Q${(x + w / 2 - .6).toFixed(1)} ${(lo + h).toFixed(1)} ${x.toFixed(1)} ${(lo + h).toFixed(1)} Q${(x - w / 2 + .6).toFixed(1)} ${(lo + h).toFixed(1)} ${(x - w / 2).toFixed(1)} ${(lo + 6).toFixed(1)} Z `;
+  }
+  s += F(teeth, "#E6EDF3") + H("M32 34 L44 34", 2.4);
+  s = film0 + G("translate(0 -9)", s);
+
+  /* the license: a wooden frame, the sheet with its border, a molar for its crest, a gold seal and its ribbons */
+  const wall = s; s = "";
+  s += L("M262 14 L299 3 L336 14", 2.2) + CIRC(299, 4, 3, C.metal, 2);
+  s += box(222, 13, 154, 110, 4, C.wood, C.woodShade, 8) + P("M233 24 H365 V111 H233 Z", C.paper, 2.4) + L("M239 30 H359 V105 H239 Z", 2.4, t.mid);
+  s += molar(.165, 299, 34, 2.4) + L("M262 40 C254 46 254 58 264 64 M336 40 C344 46 344 58 334 64", 2.4, t.ink) + L("M258 45 L252 42 M256 52 L249 52 M259 59 L253 63 M340 45 L346 42 M342 52 L349 52 M339 59 L345 63", 2.4, t.ink);
+  s += L("M258 76 H340 M270 84 H328", 3, INK, .75) + L("M248 98 C254 92 258 101 264 95 C268 92 270 98 276 96", 2, t.ink);
+  let seal = ""; for (let i = 0; i < 24; i++) { const a = Math.PI * i / 12, r = i % 2 ? 11.5 : 9.4; seal += (i ? "L" : "M") + (340 + r * Math.cos(a)).toFixed(1) + " " + (93 + r * Math.sin(a)).toFixed(1); }
+  s += P("M334 100 L329 117 L335.4 114.4 L340 119 L342 103 Z", t.ink, 2.2) + P("M346 100 L351 117 L344.6 114.4 L340 119 L338 103 Z", t.mid, 2.2) + P(seal + "Z", C.gold, 2.4) + CIRC(340, 93, 5.2, C.goldLight, 1.8);
+  s = wall + G("translate(29.9 -1) scale(.9)", s);
+
+  /* a shelf of books, a plant at the end */
+  const low = s; s = "";
+  s += S("M408 96 H592 V105 H408 Z", C.wood, "M408 101.6 H592 V105 H408 Z", C.woodShade) + P("M424 105 H432 V116 Z M568 105 H576 V116 Z", C.woodShade, 2.2);
+  const book = (x, w, h, c, d) => box(x, 96 - h, w, h, 2, c, d, 4, "r", 2.6) + L(`M${x + 2} ${96 - h + 9} H${x + w - 2} M${x + 2} ${96 - 9} H${x + w - 2}`, 2.4, C.paper);
+  s += book(418, 17, 62, "#3F66B8", "#2B4A8E") + book(435, 14, 54, C.orange, "#C56F08") + book(449, 19, 68, "#1F8A78", "#14665A") + book(468, 15, 58, "#7B57B2", "#573B85");
+  s += G("rotate(14 500 96)", box(487, 38, 15, 58, 2, C.red, "#A92F3B", 4, "r", 2.6) + L("M489 47 H500 M489 87 H500", 2.4, C.paper));
+  s += P("M556 74 C548 60 538 56 528 58 C532 68 544 74 554 78 Z", C.grass, 2.4) + P("M560 74 C562 60 572 50 586 50 C584 62 574 72 562 78 Z", C.grassShade, 2.4) + P("M558 76 C550 62 552 46 560 36 C568 48 568 62 561 76 Z", C.grass, 2.4);
+  s += S("M542 74 H576 L572 96 H546 Z", t.mid, "M566 74 H576 L572 96 H563 Z", t.ink);
+
+  s = low + G("translate(0 -13)", s);
+
+  /* the counter */
+  s += bench(146, t);
+
+  /* a chart on its clipboard, leaning */
+  s += G("rotate(-7 74 130)", box(40, 118, 74, 26, 3, C.wood, C.woodShade, 5) + P("M46 115 H108 V138 H46 Z", C.paper, 2.2) + L("M52 122 H84 M52 128 H98 M52 133 H76", 2, INK, .5) + P(rr(68, 110, 18, 8, 3), C.metal, 2.2));
+  /* a tray: a mirror, an explorer and a probe */
+  s += box(134, 138, 96, 9, 4, C.metal, C.metalShade, 4);
+  s += ROD("M160 134 L214 128", 3.4, C.metal) + CIRC(153, 134, 7, C.sky, 2.4) + H("M150 132 L153 130", 2) + L("M146 126 L198 119", 3.4, C.metalShade) + L("M146 126 C140 127 138 122 141 119", 2.4);
+
+  /* the model in the middle of the counter: two arches of teeth in their gums, open on a hinge */
+  s += S("M262 128 H346 C352 128 354 146 348 146 H258 C252 146 256 128 262 128 Z", C.gum, "M256 139 H351 C351 143 350 146 348 146 H258 C255 146 255 142 256 139 Z", C.gumShade);
+  for (let i = 0; i < 7; i++) s += P(`M${262 + i * 12} 130 C${261 + i * 12} 119 ${264 + i * 12} 117 ${268 + i * 12} 119 C${272 + i * 12} 117 ${275 + i * 12} 119 ${274 + i * 12} 130 Z`, C.enamel, 2.2);
+
+  /* a box of gloves with one coming out, and a syringe on its side */
+  s += P("M508 118 C504 104 508 98 512 100 L516 110 L517 94 C518 90 523 90 523 94 L524 108 L528 92 C529 88 534 89 533 93 L531 109 L538 97 C540 94 544 96 543 100 L536 118 Z", "#8CCBEB", 2.4);
+  s += box(486, 116, 78, 30, 3, C.paper, C.paperShade, 7) + P("M502 119 H548 C548 126 502 126 502 119 Z", t.ink, 2) + P(rr(512, 130, 26, 9, 2), t.mid, 2);
+  s += ROD("M396 141 H374", 2.4, C.metal) + P(rr(396, 134, 44, 13, 3), C.metal, 2.4) + P(rr(402, 137, 28, 7, 2), "#9FD8F2", 2) + P(rr(440, 131, 5, 19, 2), C.metalShade, 2.2) + L("M446 140.5 H458", 3.4) + CIRC(465, 140.5, 6, "none", 3);
   return s;
 }
 
@@ -568,6 +582,6 @@ export const MASTHEADS = {
   "heme-endo-exam3":      { label: "A chart of the thyroid on the trachea, an insulin pen and vial, a glucose meter with a drop on its strip, a rack of blood tubes and red cells drifting by", body: hemeEndo() },   // Exam 2's, reused (Sam, 2026-11-15)
   "special-patient-care": { label: "A calm operatory corner: the chair under a soft blanket, a picture schedule on the wall, the light turned low, tinted sunglasses and a foam-grip toothbrush on the tray", body: spc() },
   "review-of-systems":    { label: "A board-review desk: a lightbox with a periapical film of two premolars, wall charts of the heart with an ECG strip and of the lungs, a stack of course books, a molar model, a stethoscope, a pill bottle and an hourglass", body: ros() },
-  "boards":               { label: "A harbor front at dusk: a row of gabled houses with lit windows and a molar among them, a striped lighthouse on its rock with its beam out, and a tugboat coming in", body: boards() },
+  "boards":               { label: "A clinic wall: a framed dental license with a molar crest and a gold seal, a panoramic X-ray on a lightbox and a shelf of books, over a counter with a model of the lower teeth, an instrument tray, a syringe and a box of gloves", body: boards() },
   "generic":              { label: "A study desk: a lamp, a stack of books in the hubs' colors, a molar model, a mug, an open notebook and an exam calendar with a day circled", body: generic() }
 };

@@ -21,7 +21,7 @@ function scaled(d, s, cx, top){
   const n = d.match(/-?\d+(\.\d+)?/g).map(Number); let i = 0;
   return d.replace(/-?\d+(\.\d+)?/g, () => { const v = n[i], isX = i % 2 === 0; i++; return (isX ? (v - 100) * s + cx : (v - 34) * s + top).toFixed(2).replace(/\.?0+$/, ""); });
 }
-function molar(s, cx, top){
+export function molar(s, cx, top){
   const d = scaled(TOOTH, s, cx, top), k = (x, y) => `${((x - 100) * s + cx).toFixed(1)} ${((y - 34) * s + top).toFixed(1)}`;
   /* shade: the right flank of the crown and the right root, away from the light */
   const shade = `M${k(132, 40)} C${k(146, 46)} ${k(154, 62)} ${k(152, 86)} C${k(149, 106)} ${k(146, 122)} ${k(144, 140)} C${k(142, 166)} ${k(138, 192)} ${k(130, 210)} C${k(126, 218)} ${k(118, 216)} ${k(116, 206)} C${k(130, 180)} ${k(136, 140)} ${k(138, 104)} C${k(140, 76)} ${k(138, 54)} ${k(132, 40)} Z`;
@@ -191,26 +191,19 @@ function ros(){
   ].join("");
 }
 
-/* ---------------- Boards: the harbor's lighthouse, standing on a molar in the water ---------------- */
+/* ---------------- Boards: the license it ends in, a molar for its crest and a gold seal ---------------- */
 function boards(){
-  const t = T["boards"], red = C.red, dk = "#A92F3B";
+  const t = T["boards"], x = 46.4, y = 43.4, r = 9.6;
+  let seal = ""; for (let i = 0; i < 20; i++) { const a = Math.PI * i / 10, q = i % 2 ? r : r - 2; seal += (i ? "L" : "M") + (x + q * Math.cos(a)).toFixed(1) + " " + (y + q * Math.sin(a)).toFixed(1); }
   return [
-    /* its beam, both ways */
-    F("M25 13.4 L3 7.4 L3 21.6 L25 17 Z M39 13.4 L61 7.4 L61 21.6 L39 17 Z", t.mid),
-    /* the molar: its crown, wide enough to stand on, with the water at its neck */
-    S("M13.6 47 C12.4 40.6 16 36 21.4 36.4 C25 36.7 27.6 39.4 32 39.4 C36.4 39.4 39 36.7 42.6 36.4 C48 36 51.6 40.6 50.4 47 C49.6 51.6 48.6 55 48 60 H16 C15.4 55 14.4 51.6 13.6 47 Z", C.enamel, "M45.4 37 C49.6 38.4 51.4 42.4 50.4 47 C49.6 51.6 48.6 55 48 60 H42.6 C45.4 53 47 44.6 45.4 37 Z", C.enamelShade), H("M17.4 45.6 C17.2 42.4 18.6 40.4 21 40.2", 2),
-    /* the tower: white with two red bands */
-    S("M26.6 21 L37.4 21 L39.4 41.4 Q32 44 24.6 41.4 Z", C.paper, "M34.6 21 L37.2 21 L39.2 41.2 L36 42.2 Z", C.paperShade),
-    F("M26 27.2 L38 27.2 L38.6 33 L25.4 33 Z", red) + F("M35.2 27.2 L38 27.2 L38.6 33 L35.7 33 Z", dk),
-    O("M26 27.2 L38 27.2 M25.4 33 L38.6 33", 1.6), O("M26.6 21 L37.4 21 L39.4 41.4 Q32 44 24.6 41.4 Z"),
-    /* the lamp room, its gallery and its cap */
-    P("M27.6 11.6 H36.4 V19 H27.6 Z", C.yellow, 2.2) + L("M32 11.8 V18.8", 1.4),
-    P("M24.2 18.4 H39.8 V21.6 H24.2 Z", t.mid, 2.2),
-    S("M25.6 12 C27 7.6 29.6 5.4 32 4.4 C34.4 5.4 37 7.6 38.4 12 Z", red, "M33.6 5.4 C35.4 6.8 37 8.8 38 11.4 L35.4 11.4 C35.2 9 34.6 7 33.6 5.4 Z", dk, 2.2),
-    P("M32 1.9 V4.2", C.metal, 2),
-    /* the water it stands in */
-    P("M5 57.4 C8.6 53.4 12.4 53.4 16 56.4 C19.6 59.4 23.4 59.4 27 56.4 C30.6 53.4 34.4 53.4 38 56.4 C41.6 59.4 45.4 59.4 49 56.4 C52.4 53.6 55.8 53.6 59 57.4 C57.4 60.4 55 62 52 62 H12 C9 62 6.6 60.4 5 57.4 Z", C.blue, 2.3),
-    H("M12 59 C14 58.4 15 59 17 60 M41 60 C44 60.6 46 60 48.4 58.6", 1.6)
+    /* the sheet, its colored border and what's written on it */
+    S("M4 11 Q4 8 7 8 H57 Q60 8 60 11 V45 Q60 48 57 48 H7 Q4 48 4 45 Z", t.mid, "M4 42 H60 V45 Q60 48 57 48 H7 Q4 48 4 45 Z", t.ink),
+    P("M9.4 13.4 H54.6 V42.6 H9.4 Z", C.paper, 2),
+    molar(.115, 21, 17),
+    L("M32.6 20.4 H49 M32.6 26.6 H49 M32.6 32.8 H38", 2.6),
+    /* the seal and its ribbons */
+    P("M41 49 L37.4 61 L42.6 58.8 L46 62 L47.6 52 Z", t.ink, 2.2), P("M51.6 49 L55.4 61 L50.4 58.8 L46.6 62 L45.4 52 Z", t.mid, 2.2),
+    P(seal + "Z", C.gold, 2.3), P(`M${x - 4.4} ${y} a4.4 4.4 0 1 0 8.8 0 a4.4 4.4 0 1 0 -8.8 0 Z`, C.goldLight, 1.8)
   ].join("");
 }
 
@@ -222,6 +215,6 @@ export const EMBLEMS = {
   "heme-endo-exam3":      { label: "The thyroid gland on the trachea, with a drop of blood", body: hemeEndo() },   // Exam 2's, reused (Sam, 2026-11-15)
   "special-patient-care": { label: "A molar cradled in a gloved hand", body: spc() },
   "review-of-systems":    { label: "A checklist on a clipboard with a molar standing in front", body: ros() },
-  "boards":               { label: "A striped lighthouse standing on a molar in the water", body: boards() },
+  "boards":               { label: "A dental license with a molar for its crest and a gold seal", body: boards() },
   "generic":              { label: "A molar standing on an open book", body: generic() }
 };

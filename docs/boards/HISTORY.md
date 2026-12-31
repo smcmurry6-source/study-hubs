@@ -5,8 +5,8 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · The hub is redesigned
 
-Sam asked for a full redesign, since this hub is used for years. Home is a town that lights up with your progress, Crown Harbor has its own tab, notes are read a section at a time, and
-the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it.
+Sam asked for a full redesign, since this hub is used for years. Home shows every unit with its picture and a bar for its sections, Crown Harbor has its own tab, notes are read a section at a time, and
+the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it. The first version drew Home as a harbor town; Sam took the harbor look out of the regular hub, and the expected exam date out everywhere, before it merged.
 
 ### 2026-12-31 · The last four cases that need their picture (QB-24-05)
 

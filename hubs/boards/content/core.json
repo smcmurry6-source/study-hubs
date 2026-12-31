@@ -9,7 +9,7 @@
  "exams": [
   {"id":"inbde","label":"INBDE"}
  ],
- "examNote": "INBDE · Aug–Oct 2028 (expected)",
+ "examNote": "INBDE",
  "groups": [
   {"id":"fnd","title":"Foundation knowledge","code":"FK"},
   {"id":"dtp","title":"Diagnosis and Treatment Planning","code":"D&TP"},
