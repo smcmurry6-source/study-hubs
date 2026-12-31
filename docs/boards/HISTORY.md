@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Operative and prevention, first batch (QB-17-01)
+
+Twelve new operative questions, 2,419 in all: a scratched neighbor tooth, where to look while curing, amalgam or composite, all-day mints with a dry mouth, morning sickness and brushing, a cracked cusp without a full crown, charcoal toothpaste, silent reflux, added sugar on a label, who can't use a milk-protein paste, a filling for a HEMA allergy, and a weaker or stronger whitening gel.
+
+No key was wrong and none was dropped. The check found three to fix, and the audit found the same three easy to guess after their fixes. All twelve passed the last read. 4 helpers. Next in this chain is QB-17-02. [Report](bank/reports/QB-17.md#qb-17-01).
+
 ### 2026-12-31 · Professionalism, fourth batch (QB-13-04)
 
 Ten new questions bring professionalism to 127 standalones and 21 questions in cases. The HIPAA notes now explain what accompanies a disputed chart entry in a referral. The [report](bank/reports/QB-13.md) covers the audit, checks and next 16 standalones.
