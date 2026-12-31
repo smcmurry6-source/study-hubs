@@ -9164,7 +9164,7 @@
    "status": "verified",
    "risk": "low",
    "claim": "In a bar chart the reader compares the lengths of the bars, so each length should be in proportion to its value: the axis starts at zero and has no break. A y-axis that starts above zero exaggerates the difference, and the exaggeration remains even when a break mark or another visual cue shows that the axis was cut.",
-   "conditions": "The experiments judged how large a difference looked, in an online sample, not clinical decisions. Line graphs are more debated; key bar charts only.",
+   "conditions": "The experiments judged how large a difference looked, in an online sample, not clinical decisions. Line graphs are more debated; key bar charts only. That printing the values on the bars isn't enough is our inference.",
    "cites": [
     {
      "src": "cdc-ss1978-l4-4",
