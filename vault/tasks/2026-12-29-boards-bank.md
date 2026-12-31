@@ -123,7 +123,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code did QB-15-08 in [#838](https://github.com/smcmurry6-source/study-hubs/pull/838) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-08)): ten endodontics questions, one dropped, 2,150 in all. **QB-15 is done.** Next in that chain is QB-16-01.
 - 2026-12-31. Claude Code (the gpath chain) did QB-21-01 in [#840](https://github.com/smcmurry6-source/study-hubs/pull/840) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-01)): sixteen anatomy questions, 2,166 in all. Next is QB-21-02.
 - 2026-12-31. The pharm chain did QB-08-07 in [#837](https://github.com/smcmurry6-source/study-hubs/pull/837) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-07)): sixteen pharmacology questions, 2,182 in all. QB-08 is done, and next in its row is QB-09-01.
-- 2026-12-31. Claude Code (the gpath chain) did QB-21-02 in #PRNUM ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-02)): fifteen anatomy questions, 2,197 in all. Anatomy is done. Next is QB-21-03, physiology.
+- 2026-12-31. Claude Code (the gpath chain) did QB-21-02 in [#842](https://github.com/smcmurry6-source/study-hubs/pull/842) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-02)): fifteen anatomy questions, 2,197 in all. Anatomy is done. Next is QB-21-03, physiology.
 
 ## Outcome
 
