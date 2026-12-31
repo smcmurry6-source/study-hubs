@@ -1828,6 +1828,85 @@ const items = [
    added: "2026-12-26",
    checked: QB03R6
  },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-ortho-0180', phase: 'tx',
+    stem: "A 34-year-old has aching jaw muscles on both sides. Six weeks of soft food, heat and jaw exercises have helped, but only partly. Tooth 2 touches slightly before her other teeth. She has a deep bite, and her right jaw joint clicks without pain. What should be tried next?",
+    choices: [
+      "Grinding tooth 2 until all the teeth meet together",
+      "Braces to open the deep bite",
+      "A hard splint over all the upper teeth",
+      "A steroid injection into the right jaw joint"
+    ],
+    answer: 2,
+    fixed: false,
+    ex: "The pain comes from her muscles, and home care has only partly worked. The next step should be one that can be undone. A splint comes out whenever she likes and doesn't change the teeth or the bite, and there is some evidence that it eases the pain. Grinding tooth 2 is tempting because the early contact is easy to see. But grinding can't be undone, and reviews have found no sign that it helps. A painless click needs no treatment.",
+    why: [
+      "Reviews found no benefit from grinding the bite for jaw pain, and the enamel doesn't grow back.",
+      "Braces change the bite for good, so they aren't an early treatment for jaw muscle pain.",
+      "Correct. It is removable and leaves her bite as it is. If it hurts, she can stop wearing it.",
+      "The joint clicks but doesn't hurt. Her pain is in the muscles."
+    ],
+    cue: "Jaw muscle pain after home care: a splint, not a new bite.",
+    refs: ["TMD-11", "TMD-14", "TMD-15"],
+    cc: "CC35",
+    fk: "FK1",
+    cog: 2,
+    diff: 2,
+    concept: "splint-before-bite-change",
+    sec: "ortho-tmd"
+  },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 1 }, id: 'b-ortho-0181', phase: 'plan',
+    stem: "An 11-year-old girl has a firm tooth H. The bulge of the permanent canine can be felt above tooth C but is missing above tooth H. Radiographs show the crown of tooth 11 on the palatal side, overlapping a third of the width of tooth 10's fully formed root. The upper arch has room for it. What is the best plan?",
+    choices: [
+      "Keep tooth H, and take a new radiograph within a year",
+      "Take out tooth H, and take a new radiograph within a year",
+      "Keep tooth H, and uncover tooth 11 surgically",
+      "Take out tooth H, and uncover tooth 11 surgically"
+    ],
+    answer: 1,
+    fixed: false,
+    ex: "Tooth 11 is off course: its bulge is missing, and its crown overlaps the root of tooth 10. She is young, the overlap is small, and there is room. In such cases, taking out tooth H may let tooth 11 turn and come in without surgery. AAPD gives success of 67% to 69%, against about 40% if tooth H stays. The evidence is weak, so check again within a year. Waiting is tempting at age 11, but it gives up the best time for this.",
+    why: [
+      "Some of these canines do come in without help, but fewer than when the baby tooth is taken out.",
+      "Correct. This gives tooth 11 a chance to come in without surgery. If it hasn't improved by then, surgery and braces are next.",
+      "Surgery is for a canine that is far off course or hasn't improved. Hers still has a good chance without it.",
+      "Taking out tooth H is right. Whether she needs surgery too can wait until tooth 11 has had up to a year to move."
+    ],
+    cue: "Canine drifting to the palate at 10 to 13, with room: take out the baby canine.",
+    refs: ["OSC-19"],
+    cc: "CC34",
+    fk: "FK4",
+    fk2: ["FK1"],
+    cog: 3,
+    diff: 3,
+    concept: "palatal-canine-interception",
+    sec: "ortho-development"
+  },
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-ortho-0182', phase: 'tx',
+    stem: "A 48-year-old finished treatment for periodontitis last year. Four months ago, he got braces to close the spaces between his upper front teeth. Today those teeth have new 6 mm pockets that bleed. The dentist will treat the gums again. What should be done about the braces?",
+    choices: [
+      "Keep the teeth moving, but with a lighter force",
+      "Take the braces off until the gums are healthy",
+      "Close the last spaces first, and then treat the gums",
+      "Stop the force, but leave the braces on"
+    ],
+    answer: 3,
+    fixed: false,
+    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The European guideline, in its UK version, says to stop the active force, hold the teeth where they are, treat the gums, and go over home care again. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
+    why: [
+      "A lighter force still moves the teeth while the disease is active.",
+      "This stops the force, but it also lets go of the teeth. They need to be held where they are for now.",
+      "This keeps moving the teeth, and it leaves deep, bleeding pockets untreated for longer.",
+      "Correct. The teeth rest where they are while the gums are treated. Then they can start moving again."
+    ],
+    cue: "Pockets return during braces: stop the force, hold the teeth, treat the gums.",
+    refs: ["OTM-12"],
+    cc: "CC12",
+    fk: "FK6",
+    cog: 3,
+    diff: 2,
+    concept: "periodontitis-returns-during-braces",
+    sec: "ortho-movement"
+  },
 ];
 
 const cases = [

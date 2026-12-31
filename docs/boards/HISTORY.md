@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Perio, pediatrics and ortho (QB-18-02), the endo chain's last batch
+
+Ten new questions, 2,492 in all. Perio: a brush or floss for open spaces, a grade from old records, an HIV test for a stressed student with dead papillae, and which finding makes stage III. Pediatrics: a mouthguard over new braces, a baby incisor pushed in, and a double row at 6. Ortho: jaw muscle pain after home care, a canine drifting to the palate, and deep pockets that come back during braces.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found three that could be guessed. All of them passed the last read after their rewrites. Every unit in QB-18 has reached its goal, so **QB-18 is done and the endo chain stops**. 3 helpers. [Report](bank/reports/QB-18.md#qb-18-02).
+
 ### 2026-12-31 · Professionalism (QB-13-06)
 
 [Five standalones](bank/reports/QB-13.md#qb-13-06) bring professionalism to 142 plus 21 questions in cases. Four of the five are in Practice and Profession. The final read found multiple defensible answers in 0268. That ID is retired and QB-13 remains one short. All 28 new excerpts matched. The bank has 2,482 questions. The Codex chain stops here.

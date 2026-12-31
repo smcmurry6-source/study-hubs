@@ -2457,6 +2457,186 @@
    ],
    "topic": "Screening and referral",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "At about 10 to 13, take out the primary canine when the permanent canine's bulge can't be felt, its crown overlaps the lateral incisor's formed root on the radiograph, and the arch has room. This may let the permanent canine come in without surgery. If it hasn't improved within 12 months, move to other treatment.",
+   "conditions": "AAPD gives success of 67% to 69% against 39% to 42% without the extraction. A Cochrane review (2021) calls the evidence very uncertain and found no proof that it leads to less surgery. It works less well the closer the crown is to the midline. Say that the arch has room and that the overlap is small.",
+   "cites": [
+    {
+     "src": "ortho-aapd",
+     "loc": "Ectopic eruption, canines",
+     "quote": "Extraction of the primary canine may stimulate eruption of the permanent canine and is indicated when the canine bulge cannot be palpated in the alveolar process and the canine radiographically overlaps the formed root of the lateral during the mixed dentition"
+    },
+    {
+     "src": "ortho-aapd",
+     "loc": "Ectopic eruption, canines",
+     "quote": "67%-69% of cases compared to 39%-42%"
+    },
+    {
+     "src": "bdj-anomalies-2025",
+     "loc": "Impacted canines, treatment",
+     "quote": "interceptive extraction can improve the position of palatally displaced canines in carefully selected patients when the canine is not severely displaced and has other favourable criteria, such as an uncrowded arch and age range of 10–13 years old"
+    },
+    {
+     "src": "bdj-anomalies-2025",
+     "loc": "Impacted canines, treatment",
+     "quote": "Alternative treatment should be sought if there is no improvement by 12 months following the intervention."
+    },
+    {
+     "src": "canine-cochrane-2021",
+     "loc": "Abstract, Authors' conclusions",
+     "quote": "may increase the proportion of erupted PDCs, without surgical intervention, is very uncertain"
+    }
+   ],
+   "see": [
+    "OSC-4"
+   ],
+   "units": [
+    "ortho",
+    "peds",
+    "rad"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Permanent lower incisors that come in behind the primary ones can usually be left alone at first. In one two-year study of children aged 5 to 7.5, about 70% lost the primary incisors with no help and about 15% needed one taken out.",
+   "conditions": "One study of 105 children (2009, abstract); the figures are for its three main space groups together, and children with less space did somewhat worse. It does not explain why the teeth move, so do not credit the tongue.",
+   "cites": [
+    {
+     "src": "lingual-incisors-2009",
+     "loc": "Abstract, Results",
+     "quote": "70.45% of children lost their primary incisors without any intervention and 14.8% needed primary incisor extraction"
+    },
+    {
+     "src": "lingual-incisors-2009",
+     "loc": "Abstract, Conclusion",
+     "quote": "the wait-and-see policy versus early extraction can be considered for lingually erupting permanent mandibular incisors"
+    }
+   ],
+   "see": [],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OAP-5",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Order a custom mouthguard for a child with braces with room left over the brackets and for the teeth that will move. Without it, the guard may soon stop fitting. It should cover all the teeth of one arch, usually the upper.",
+   "conditions": "A guard still needs checking and replacing as teeth move; no source gives an interval. AAPD says that a guard made with room for the changes may last several seasons. AAPD says that a stock guard may be the only option for some patients with braces, so do not key one as wrong.",
+   "cites": [
+    {
+     "src": "aapd-sports-2023",
+     "loc": "Mouthguards",
+     "quote": "Due to the continual shifting of teeth in orthodontic therapy, the exfoliation of primary teeth"
+    },
+    {
+     "src": "aapd-sports-2023",
+     "loc": "Mouthguards",
+     "quote": "may incorporate space to accommodate for future tooth movement"
+    },
+    {
+     "src": "aapd-sports-2023",
+     "loc": "Mouthguards",
+     "quote": "By anticipating required space changes, a custom fabricated mouthguard may be made to endure several sports seasons."
+    },
+    {
+     "src": "ada-mouthguards",
+     "loc": "Ideal mouthguard",
+     "quote": "cover all remaining teeth on one arch, customarily the maxillary"
+    }
+   ],
+   "see": [],
+   "units": [
+    "ortho",
+    "peds"
+   ],
+   "topic": "Appliances",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TMD-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When home care is not enough for jaw muscle pain, a removable splint is a reasonable next try, because it does not change the teeth or the bite. Reviews find some evidence that splints ease the pain, and none that grinding the bite does.",
+   "conditions": "The evidence for splints is limited, and NIDCR says so: key the splint for being reversible, not for working well. Stop it if it causes pain, and avoid one designed to change the bite for good. Braces for TMD pain are covered by TMD-11 and TMD-14.",
+   "cites": [
+    {
+     "src": "ortho-nidcr",
+     "loc": "Intraoral Appliances",
+     "quote": "They do not change the teeth or bite."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Intraoral Appliances",
+     "quote": "There is not a lot of evidence on whether they improve TMD pain."
+    },
+    {
+     "src": "ortho-nidcr",
+     "loc": "Intraoral Appliances",
+     "quote": "Make sure it is not designed to permanently change your bite"
+    },
+    {
+     "src": "tmd-reviews-2010",
+     "loc": "Abstract",
+     "quote": "There is some evidence that the following can be effective in alleviating TMD pain: occlusal appliances, acupuncture, behavioural therapy, jaw exercises"
+    },
+    {
+     "src": "tmd-reviews-2010",
+     "loc": "Abstract",
+     "quote": "occlusal adjustment seems to have no effect"
+    }
+   ],
+   "see": [
+    "TMD-11",
+    "TMD-14"
+   ],
+   "units": [
+    "ortho"
+   ],
+   "topic": "ortho-tmd",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OTM-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "If periodontitis comes back while teeth are being moved, stop the active force, hold the affected teeth where they are, and treat the gums. Start moving them again once the gums are healthy and stable. Braces should not start until there are no bleeding 5 mm pockets and none of 6 mm or more.",
+   "conditions": "From the UK version (2026) of the EFP guideline for stage IV periodontitis. It says active orthodontic treatment is interrupted and the affected teeth are held; it does not settle whether other teeth may keep moving, so do not offer that as a wrong choice.",
+   "cites": [
+    {
+     "src": "stage4-uk-2026",
+     "loc": "Orthodontic therapy, monitoring",
+     "quote": "If signs of periodontitis recurrence are detected, active OT should be interrupted, and the affected teeth should be maintained passively, while rendering proper periodontal treatment and oral hygiene reinforcement."
+    },
+    {
+     "src": "stage4-uk-2026",
+     "loc": "Orthodontic therapy, monitoring",
+     "quote": "Once periodontal health/stability has been re-established, OT can be re-instituted"
+    },
+    {
+     "src": "stage4-uk-2026",
+     "loc": "Orthodontic therapy, timing",
+     "quote": "we recommend starting OT once the endpoints of periodontal therapy have been achieved"
+    }
+   ],
+   "see": [],
+   "units": [
+    "ortho",
+    "perio"
+   ],
+   "topic": "Orthodontic biology",
+   "recorded": "2026-12-31"
   }
  ]
 }

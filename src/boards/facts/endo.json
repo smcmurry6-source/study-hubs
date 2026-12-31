@@ -5696,6 +5696,49 @@
    "see": [],
    "status": "verified",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "EN-208",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Leave an intruded primary tooth to come back down by itself, even when its root tip has been pushed toward the permanent tooth. The older advice to take such a tooth out at once no longer stands: the tooth usually comes down, and taking it out can hurt the permanent tooth bud further. It needs no root canal treatment in advance.",
+   "conditions": "Primary teeth only; EN-174 covers permanent ones. Tell the parents that the permanent tooth may be affected, and follow the child. A primary tooth that later becomes infected is a different case.",
+   "cites": [
+    {
+     "src": "iadt-primary-2020",
+     "loc": "1.8, Impact on the permanent dentition",
+     "quote": "previous Guidelines have recommended the immediate extraction of the traumatized primary tooth if the direction of displacement of the root is toward the permanent tooth germ"
+    },
+    {
+     "src": "iadt-primary-2020",
+     "loc": "1.8, Impact on the permanent dentition",
+     "quote": "This action is no longer advised due to (a) evidence of spontaneous reeruption for intruded primary teeth"
+    },
+    {
+     "src": "iadt-primary-2020",
+     "loc": "1.8, Impact on the permanent dentition",
+     "quote": "damage may be inflicted on the tooth germ during extraction"
+    },
+    {
+     "src": "primary-trauma-2025",
+     "loc": "Intrusion",
+     "quote": "now recommends that all intruded primary teeth be monitored over time, regardless of the extent of intrusion"
+    },
+    {
+     "src": "primary-trauma-2025",
+     "loc": "Intrusion",
+     "quote": "intruded primary teeth will re‐emerge over time, and elective pulp therapy is not required"
+    }
+   ],
+   "see": [
+    "EN-174"
+   ],
+   "units": [
+    "endo",
+    "peds"
+   ],
+   "topic": "endo-trauma-iadt",
+   "recorded": "2026-12-31"
   }
  ]
 }
