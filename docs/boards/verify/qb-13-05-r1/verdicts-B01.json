@@ -1,0 +1,20 @@
+[
+  {"id":"R01","verdict":"pass","issues":[]},
+  {"id":"R02","verdict":"fix","issues":[
+    {"check":"giveaway","severity":"medium","detail":"A through D all give the correct Form 106 deadline. The stem asks about both deadlines, yet a student who believes the filing period starts with Friday’s count can select B solely from the initial notice requirement.","suggestion":"Keep B. Give C written notice Tuesday with filing 45 days after the final count, and revise its rationale to explain why discovery starts the filing period. This tests both deadlines and preserves A and D as challenges to the initial notice."}
+  ]},
+  {"id":"R03","verdict":"pass","issues":[
+    {"check":"ambiguity","severity":"low","detail":"B uses ‘once’ to imply that accepting an alternative is necessary. Taken literally, the dentist must also honor the refusal when the patient does accept an alternative. D still gives the more complete rule.","suggestion":"Make the intended condition explicit in B with ‘The refusal only if the patient accepts an alternative.’"}
+  ]},
+  {"id":"R04","verdict":"pass","issues":[]},
+  {"id":"R05","verdict":"pass","issues":[
+    {"check":"rationale","severity":"low","detail":"D’s rationale assumes the first examination occurred in a different state from the video visit. The stem places the original clinic and hotel in different states but never explicitly locates either encounter.","suggestion":"Explain that the location of a prior examination does not establish where the patient receives the video consultation."}
+  ]},
+  {"id":"R06","verdict":"pass","issues":[
+    {"check":"giveaway","severity":"low","detail":"C alone repeats ‘at the second site’ from the stem. This makes it easier to spot the answer by matching the location instead of deciding which exercise demonstrates chart access.","suggestion":"Make the second site the setting for the entire exercise in the question and shorten C to ‘Retrieve and open a sample of charts from backup.’"}
+  ]},
+  {"id":"R07","verdict":"pass","issues":[]},
+  {"id":"R08","verdict":"pass","issues":[]},
+  {"id":"R09","verdict":"pass","issues":[]},
+  {"id":"R10","verdict":"pass","issues":[]}
+]
