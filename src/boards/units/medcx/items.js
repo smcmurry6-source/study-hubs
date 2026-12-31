@@ -14,6 +14,7 @@ const BASE = {
 
 const BASE12 = { ...BASE, added: '2026-12-31' };
 const QB12_1 = { on: '2026-12-31', by: 'verify', round: 1 };
+const QB12_2 = { on: '2026-12-31', by: 'verify', round: 1 };
 
 const items = [
   { ...BASE, id: 'b-medcx-0101', case: 'c-medcx-0001', phase: 'clear',
@@ -4240,7 +4241,7 @@ const items = [
     concept: 'irradiated-unrestorable-root', sec: 'medcx-cancer-mronj' },
 
   // QB-12-02
-  { ...BASE12, id: 'b-medcx-0248', phase: 'dx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0248', phase: 'dx',
     pbox: { patient: 'Male, 62 years old', cc: '"My tongue feels huge."',
       hx: ['High blood pressure; lisinopril daily for 5 years', 'Type 2 diabetes; metformin', 'No known allergies'],
       findings: ['Tongue swollen, voice muffled; no hives or wheeze', 'BP 148/88, SpO2 97%', 'No change 10 minutes after intramuscular epinephrine and diphenhydramine', 'Ambulance on its way'] },
@@ -4258,10 +4259,10 @@ const items = [
     refs: ['ACE-2', 'ACE-1'], cc: 'CC16', fk: 'FK8', cog: 3, diff: 2,
     concept: 'ace-inhibitor-angioedema-mechanism', sec: 'medcx-emergencies' },
 
-  { ...BASE12, id: 'b-medcx-0249', phase: 'clear',
-    stem: 'A 58-year-old woman\'s old dental chart says, "2024: tongue swelled on an ACE inhibitor. Drug stopped." She has since moved, and last month a new physician started her on one blood pressure drug. Which drug should the dentist call that physician about today?',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0249', phase: 'clear',
+    stem: 'A 58-year-old woman\'s old dental chart says, "2024: tongue swelled on an ACE inhibitor. Drug stopped." She has since moved, and last month a new physician started her on one blood pressure drug. Which new drug would be a reason to call that physician today?',
     choices: ['Amlodipine', 'Benazepril', 'Chlorthalidone', 'Metoprolol'], answer: 1,
-    ex: 'Benazepril is an ACE inhibitor, like the drug that made her tongue swell. The swelling is an effect of the whole class, so someone who has had it should never take another one, and the next swelling could close the airway. The physician can stop it before her next dose. Metoprolol is the tempting wrong answer because beta-blockers can weaken the response to epinephrine, but they don\'t cause this swelling.',
+    ex: 'Benazepril is an ACE inhibitor, like the drug that made her tongue swell. The swelling is an effect of the whole class, so someone who has had it should never take another one, and the next swelling could close the airway. The physician can stop it before her next dose. Metoprolol is the tempting wrong answer because some beta-blockers can weaken the response to epinephrine, but they don\'t cause this swelling.',
     why: ['Amlodipine is a calcium channel blocker and doesn\'t raise bradykinin. The ankle swelling it can cause is a different problem.',
       'Correct. It is another ACE inhibitor, so its label rules it out for her.',
       'Chlorthalidone is a diuretic and doesn\'t act on bradykinin.',
@@ -4270,9 +4271,9 @@ const items = [
     refs: ['ACE-2'], cc: 'CC11', fk: 'FK8', cog: 2, diff: 1,
     concept: 'ace-inhibitor-angioedema-class', sec: 'medcx-history-asa' },
 
-  { ...BASE12, id: 'b-medcx-0250', phase: 'plan',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0250', phase: 'plan',
     pbox: { patient: 'Female, 29 years old', cc: '"My lip blew up the day after my last filling."',
-      hx: ['Hereditary angioedema, type 1; her father has it too', 'No other conditions; no drug allergies'],
+      hx: ['Hereditary angioedema, type 1; her father has it too', 'No other conditions; no daily medicines; no drug allergies'],
       findings: ['Tooth 17 partly erupted, with a third bout of pericoronitis', 'No swelling or fever today'] },
     stem: 'Tooth 17 will be extracted. What should be arranged with her allergist to help prevent an attack?',
     choices: ['Prednisone by mouth, starting 3 days before',
@@ -4288,7 +4289,7 @@ const items = [
     refs: ['HAE-1', 'GGD-12'], cc: 'CC8', fk: 'FK4', fk2: ['FK8'], cog: 2, diff: 2,
     concept: 'hereditary-angioedema-prophylaxis', sec: 'medcx-history-asa' },
 
-  { ...BASE12, id: 'b-medcx-0251', phase: 'tx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0251', phase: 'tx',
     pbox: { patient: 'Female, 31 years old', cc: '"I feel awful. I think I\'m going to pass out."',
       hx: ['34 weeks pregnant, no problems so far', 'Ate lunch an hour ago'],
       findings: ['Reclined 12 minutes; no injection yet', 'Pale, sweaty', 'BP 84/50, pulse 112 (118/72 and 84 on arrival)'] },
@@ -4306,25 +4307,25 @@ const items = [
     refs: ['PG-2'], cc: 'CC16', fk: 'FK1', cog: 3, diff: 1,
     concept: 'supine-hypotension-pregnancy', sec: 'medcx-pregnancy' },
 
-  { ...BASE12, id: 'b-medcx-0252', phase: 'plan',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0252', phase: 'plan',
     pbox: { patient: 'Male, 44 years old', cc: '"I just need my teeth cleaned."',
       hx: ['Cough for 2 months', 'Lost 15 lb without trying; wakes up soaked in sweat', 'Has no physician; works in a bakery'],
       findings: ['Heavy calculus; no dental pain or swelling', 'Temperature 99.8°F', 'Everyone on the team has a fit-tested N95 respirator'] },
     stem: 'Which plan is best today?',
     choices: ['Mask him, stop here, and send him for medical care today',
-      'Mask him, stop here, and rebook him after 2 weeks of an antibiotic',
+      'Mask him, stop here, and rebook him after 2 weeks of amoxicillin',
       'Clean his teeth in a closed room in N95s, then send him for medical care',
       'Clean his teeth by hand with no spray, then send him for medical care'], answer: 0,
     ex: 'A cough lasting over 3 weeks with weight loss and night sweats could be active tuberculosis. He wears a surgical mask, moves away from others and is sent promptly for medical care. The cleaning waits until a physician says he isn\'t infectious. The tempting wrong answer is a closed room and N95s, but airborne germs also call for a special isolation room, which a dental office rarely has.',
     why: ['Correct. The cleaning can wait. Finding out whether he has tuberculosis can\'t.',
-      'An ordinary antibiotic wouldn\'t cure tuberculosis, and he could go on infecting others for those 2 weeks.',
+      'Amoxicillin wouldn\'t cure tuberculosis, and he could go on infecting others for those 2 weeks.',
       'N95s protect the team, but an ordinary closed room can still let the germs reach others. A cleaning isn\'t worth that risk.',
       'Hand scaling makes less spray, but if this is tuberculosis, he spreads it by coughing and talking.'],
     cue: 'Long cough, weight loss and night sweats: mask, no elective care, medical care now.',
     refs: ['TB-3', 'TB-1'], cc: 'CC8', fk: 'FK7', cog: 3, diff: 2,
     concept: 'suspected-active-tuberculosis', sec: 'medcx-infectious' },
 
-  { ...BASE12, id: 'b-medcx-0253', phase: 'plan',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0253', phase: 'plan',
     stem: 'A 35-year-old man needs a crown on tooth 14. A tuberculosis blood test last month was positive. His chest radiograph was normal, and he has no cough or other symptoms. He started isoniazid yesterday. What does the crown visit need beyond standard precautions?',
     choices: ['N95 respirators for the team',
       'Nothing extra',
@@ -4339,7 +4340,7 @@ const items = [
     refs: ['TB-2', 'TB-1'], cc: 'CC51', fk: 'FK7', cog: 3, diff: 2,
     concept: 'latent-tuberculosis-precautions', sec: 'medcx-infectious' },
 
-  { ...BASE12, id: 'b-medcx-0254', phase: 'dx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0254', phase: 'dx',
     stem: 'Four adults due for fillings today each report a fever of 101°F and a sore throat since last night. Each takes one drug. Which drug makes a white blood cell count urgent?',
     choices: ['Levothyroxine', 'Metformin', 'Methimazole', 'Atorvastatin'], answer: 2,
     ex: 'Methimazole, taken for an overactive thyroid, can rarely wipe out the neutrophils. Fever and a sore throat may be the first sign, and the infection that follows can kill. A white blood cell count with a differential shows whether it has happened, so the filling waits and the dentist calls the prescribing physician now. Levothyroxine is the tempting wrong answer because it is also a thyroid drug, but it only replaces the hormone and doesn\'t lower white cells.',
@@ -4351,7 +4352,7 @@ const items = [
     refs: ['END-15', 'END-6'], cc: 'CC6', fk: 'FK8', cog: 2, diff: 2,
     concept: 'methimazole-agranulocytosis', sec: 'medcx-kidney-liver-endocrine' },
 
-  { ...BASE12, id: 'b-medcx-0255', phase: 'plan',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0255', phase: 'plan',
     pbox: { patient: 'Female, 52 years old', cc: '"I\'m so nervous. Can I have a pill first?"',
       hx: ['Underactive thyroid; ran out of levothyroxine 8 months ago', 'Always cold and tired; has gained 20 lb', 'No other drugs or conditions'],
       findings: ['Voice hoarse, speech slow', 'BP 128/84, pulse 52, SpO2 97%'] },
@@ -4366,7 +4367,7 @@ const items = [
     refs: ['END-8'], cc: 'CC8', fk: 'FK8', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'hypothyroid-sedative-sensitivity', sec: 'medcx-kidney-liver-endocrine' },
 
-  { ...BASE12, id: 'b-medcx-0256', phase: 'tx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0256', phase: 'tx',
     pbox: { patient: 'Male, 36 years old', cc: '"My head is pounding."',
       hx: ['Spinal cord injury at T4, 6 years ago; uses a wheelchair', 'Bladder drains through a catheter to a leg bag', 'Usual BP 98/60'],
       findings: ['20 minutes into a filling: BP 212/118, pulse 48', 'Face flushed and sweating', 'An assistant is calling 911'] },
@@ -4384,7 +4385,7 @@ const items = [
     refs: ['SCI-1'], cc: 'CC16', fk: 'FK1', cog: 3, diff: 3,
     concept: 'autonomic-dysreflexia', sec: 'medcx-emergencies' },
 
-  { ...BASE12, id: 'b-medcx-0257', phase: 'dx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0257', phase: 'dx',
     pbox: { patient: 'Female, 24 years old', cc: '"It hurts to breathe."',
       hx: ['Sickle cell disease', 'Pain crisis in both legs 3 days ago; took ibuprofen that day only', 'Folic acid daily; no allergies'],
       findings: ['Coughing since yesterday; no wheeze', 'Temperature 101.5°F, 26 breaths/min', 'SpO2 89% (97% at her last visit)'] },
@@ -4393,7 +4394,7 @@ const items = [
       'Small blood vessels in her lungs are becoming blocked',
       'Her bone marrow has stopped making red blood cells',
       'Her heart is failing after years of low hemoglobin'], answer: 1,
-    ex: 'Chest pain, fever, cough and low oxygen in someone with sickle cell disease suggest acute chest syndrome. It often follows a pain crisis by days. Sickled cells, fat from bone marrow and infection block and inflame the lung. It can worsen fast, so call 911. Airway tightening from ibuprofen is the tempting wrong answer, but it would have started within hours of the dose and wouldn\'t cause a fever.',
+    ex: 'Chest pain, fever, cough and low oxygen in someone with sickle cell disease suggest acute chest syndrome. It often follows a pain crisis by days. Sickled cells, fat from bone marrow and infection block and inflame the lung. It can worsen fast, so give oxygen and call 911. Airway tightening from ibuprofen is the tempting wrong answer, but it would have started within hours of the dose and wouldn\'t cause a fever.',
     why: ['That reaction brings wheezing soon after a dose, not a fever days later.',
       'Correct. This is acute chest syndrome until a hospital shows otherwise.',
       'That would make her pale, weak and breathless. It wouldn\'t explain the chest pain and cough.',
@@ -4402,12 +4403,12 @@ const items = [
     refs: ['SCD-10', 'SCD-8'], cc: 'CC16', fk: 'FK1', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'acute-chest-syndrome', sec: 'medcx-sickle-transplant' },
 
-  { ...BASE12, id: 'b-medcx-0258', phase: 'clear',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0258', phase: 'clear',
     stem: 'Four patients with coronary artery disease are here for fillings. None has chest pain now. Each describes how the pain has been. Who needs medical care today instead of a filling?',
     choices: ['"Every day for two years now, on the big hill to work. A tablet stops it."',
       '"Since my heart attack two years ago, every time I mow. Rest ends it."',
-      '"A few times a week for years, always on the second flight of stairs."',
-      '"It used to take a hill. Now my walk to the mailbox does it. A tablet stops it."'], answer: 3,
+      '"A few times a week for years, on the second flight of stairs. Rest ends it."',
+      '"Last month it took a hill. Now my walk to the mailbox does it. A tablet stops it."'], answer: 3,
     ex: 'Angina that starts with less effort than before is unstable, even if a tablet still ends it. It warns that a heart attack may be close, so the filling is put off and medical care is needed right away. The tempting wrong answer is the patient with pain every day. That sounds worse, but the same hill has brought the same pain for two years, which is stable angina.',
     why: ['Daily pain at the same effort for two years, with the same relief, is a stable pattern.',
       'The past heart attack is a warning, but this pain comes with the same effort each time and hasn\'t changed in two years.',
@@ -4417,7 +4418,7 @@ const items = [
     refs: ['EM-14'], cc: 'CC8', fk: 'FK6', cog: 3, diff: 2,
     concept: 'unstable-angina-pattern', sec: 'medcx-cardio-ie' },
 
-  { ...BASE12, id: 'b-medcx-0259', phase: 'plan',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0259', phase: 'plan',
     pbox: { patient: 'Female, 41 years old', cc: '"Half my back tooth is gone."',
       hx: ['Graves disease; methimazole daily for 14 months', 'No other drugs or conditions'],
       findings: ['TSH and free T4 normal 3 weeks ago', 'BP 118/74, pulse 72, weight steady', 'Tooth 30 needs a crown under a nerve block'] },
@@ -4435,7 +4436,7 @@ const items = [
     refs: ['END-1'], cc: 'CC8', fk: 'FK8', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'controlled-hyperthyroid-epinephrine', sec: 'medcx-kidney-liver-endocrine' },
 
-  { ...BASE12, id: 'b-medcx-0260', phase: 'tx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0260', phase: 'tx',
     pbox: { patient: 'Female, 22 years old', cc: '"I can\'t get enough air. My fingers are tingling."',
       hx: ['Healthy; very afraid of needles', 'No asthma, no drugs'],
       findings: ['No injection yet', '30 deep breaths/min; lungs clear', 'Fingers cramping', 'SpO2 100%, pulse 104, BP 132/80'] },
@@ -4453,7 +4454,7 @@ const items = [
     refs: ['SYN-11', 'SYN-12'], cc: 'CC16', fk: 'FK1', fk2: ['FK2'], cog: 3, diff: 1,
     concept: 'hyperventilation-carbon-dioxide', sec: 'medcx-emergencies' },
 
-  { ...BASE12, id: 'b-medcx-0261', phase: 'clear',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0261', phase: 'clear',
     pbox: { patient: 'Male, 45 years old', cc: '"Do I have high blood pressure?"',
       hx: ['New patient; last physical 4 years ago', 'No drugs or conditions that he knows of', 'Says dental visits scare him'],
       findings: ['BP 146/92, then 144/90 five minutes later', 'No symptoms'] },
@@ -4471,7 +4472,7 @@ const items = [
     refs: ['BP-5', 'BP-1'], cc: 'CC13', fk: 'FK6', fk2: ['FK1'], cog: 2, diff: 2,
     concept: 'single-visit-high-blood-pressure', sec: 'medcx-vitals-bp' },
 
-  { ...BASE12, id: 'b-medcx-0262', phase: 'clear',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0262', phase: 'clear',
     pbox: { patient: 'Male, 15 years old', cc: '"He keeps tripping lately." (his mother)',
       hx: ['Down syndrome', 'Heart defect repaired at 5 months; no trouble since', 'Underactive thyroid; levothyroxine, tests normal last month'],
       findings: ['Walk has become unsteady over 2 months; hands clumsy', 'Neck sore, head held to one side', 'Here for a cleaning'] },
@@ -4480,7 +4481,7 @@ const items = [
       'A neck muscle strained in one of his falls',
       'A blood clot in the brain from his heart repair',
       'An ear infection that is upsetting his balance'], answer: 0,
-    ex: 'In some people with Down syndrome, the joint between the first two neck bones is loose, and a few develop pressure on the spinal cord. A sore, tilted neck with new clumsiness in the hands and walking fits that. He needs to be seen promptly, with his neck kept neutral until then. The ear infection is the tempting wrong answer, because these are common in Down syndrome, but it wouldn\'t make his hands clumsy.',
+    ex: 'In some people with Down syndrome, the joint between the first two neck bones is loose, and a few develop pressure on the spinal cord. A sore, tilted neck with new clumsiness in the hands and walking fits that. He needs to be seen today, with his neck kept neutral until then. The ear infection is the tempting wrong answer, because these are common in Down syndrome, but it wouldn\'t make his hands clumsy.',
     why: ['Correct. New signs in the neck, hands and legs together point to the cord.',
       'It could make his neck sore and tilted, but it wouldn\'t make his hands clumsy or his walk unsteady.',
       'A clot usually strikes suddenly and on one side. This has come on over 2 months.',
@@ -4489,7 +4490,7 @@ const items = [
     refs: ['AAI-1'], cc: 'CC14', fk: 'FK4', fk2: ['FK6'], cog: 3, diff: 2,
     concept: 'down-syndrome-neck-instability', sec: 'medcx-history-asa' },
 
-  { ...BASE12, id: 'b-medcx-0263', phase: 'dx',
+  { ...BASE12, checked: QB12_2, id: 'b-medcx-0263', phase: 'dx',
     pbox: { patient: 'Female, 33 years old', cc: '"I want this wisdom tooth out before my trip."',
       hx: ['Graves disease; stopped methimazole 3 months ago', 'Has lost 14 lb since then, though she eats more', 'Feels hot when others don\'t'],
       findings: ['Fine tremor in both hands', 'BP 142/62, pulse 118', 'Tooth 32 partly erupted, no pain today'] },
@@ -4497,8 +4498,8 @@ const items = [
     choices: ['High TSH, high free T4', 'High TSH, low free T4', 'Low TSH, high free T4', 'Low TSH, low free T4'], answer: 2,
     ex: 'Weight loss, heat, tremor and a fast pulse after stopping methimazole mean her thyroid is overactive again. It makes too much T4, and the pituitary answers by cutting back TSH. Elective surgery waits until her physician has the thyroid under control, because surgery can set off a thyroid storm. High TSH with high T4 is the tempting wrong answer, since "overactive" suggests that everything is high.',
     why: ['The pituitary normally cuts TSH when T4 is high.',
-      'This is an underactive thyroid: cold, tired, gaining weight, with a slow pulse.',
-      'Correct. The thyroid is making too much on its own, so the pituitary goes quiet.',
+      'This is the pattern of an underactive thyroid. It doesn\'t fit her weight loss, heat and fast pulse.',
+      'Correct. In Graves disease, antibodies drive the thyroid to make too much, so the pituitary cuts back TSH.',
       'Low levels of both suggest a pituitary problem. Low T4 wouldn\'t cause weight loss, tremor and a fast pulse.'],
     cue: 'Overactive thyroid: T4 up, TSH down. Elective surgery waits.',
     refs: ['GBC-11', 'END-4', 'END-3'], cc: 'CC6', fk: 'FK6', fk2: ['FK1'], cog: 3, diff: 2,
