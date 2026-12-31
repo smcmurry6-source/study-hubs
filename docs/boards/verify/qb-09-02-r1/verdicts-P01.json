@@ -1,0 +1,131 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Option C says 'the usual dose'. Read literally that could mean the usual full dose given at once; the titration that makes C safe appears only in the explanation.",
+    "suggestion": "C: 'Start with the usual first dose and titrate; he may need more in total'. Reword A to 'half the usual first dose' to match."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem asks which step 'best lowers the chance that the tip is in a vessel after all'. Turning the needle and aspirating again (D) doesn't move the tip out of a vessel; it lowers the chance of MISSING that it is in one (a false-negative aspiration), which is what LA-99 says. Read literally, the only option that changes where the tip lies is C.",
+    "suggestion": "Ask: 'Which next step would best show whether the tip is in a vessel after all?'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The stem turns on a doubtful aspiration, and only B and D aspirate again; A and C inject straight away, so two options fall without knowing about the bevel and the vessel wall.",
+    "suggestion": "End A with 'then aspirate again' or 'and hold it longer' so that three options repeat the test."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B says a thinner needle makes a missed vessel more likely. LA-37 names too small a gauge as a cause of a false negative but warns that the review doesn't compare gauges.",
+    "suggestion": "Soften: 'A thin needle is itself a possible cause of a false negative, so changing to one doesn't help.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable from the wording alone. The stem calls one gel 'FDA-approved' and the other 'from a compounding pharmacy', and D is the only option that pairs the approved product with following its label, while A says 'as often as needed'. A student needs neither the percent-to-mg conversion nor the five-cartridge limit. The arithmetic itself is right (24% = 240 mg/mL, 5% = 50 mg/mL, half volume = 120/50 = 2.4 times), but nothing makes the student do it.",
+    "suggestion": "Drop 'FDA-approved' and 'approved' (say 'a commercial periodontal gel') and take 'on its label' out of the key. Make the choices need the content, for example: commercial gel, up to five 1.7-mL cartridges / commercial gel, no set limit because it stays in the pockets / compounded gel, same volume / compounded gel, half the volume."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "Option D also satisfies the ADA rule. If an anesthesiologist or a second qualified dentist comes to give the sedation, the room holds the operating dentist, that person and the BLS-certified assistant: three people, with someone other than the operator watching the patient. The why line says only that this 'isn't required', which doesn't make it wrong when the stem asks for the 'best plan'.",
+    "suggestion": "Ask for the minimum: 'Under the ADA guidelines, what is the least that must change before the dentist can go ahead?' Or replace D with a noncompliant plan, such as 'Go ahead, with the dentist watching the monitors while operating'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "'Current ... BLS certification' in the stem is repeated only in the key, and the note that the receptionist's card has expired points at the test point.",
+    "suggestion": "A: 'Wait until another certified person can join them in the room'."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The two quotes support three people and a designated monitor, but neither one shows that both helpers need current BLS certification, the fact that rules out C.",
+    "suggestion": "Add the guideline's line on the two additional individuals' current BLS certification to LA-102's quotes."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and C's why line say the arterial oxygen tension 'stays normal' or 'is normal' here. She is on high-flow oxygen by mask, so it would be expected to be above normal. The conclusion (falsely reassuring) stands.",
+    "suggestion": "Say 'which is normal or high here'."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A says only 'Wait until 10:00', which can read as giving the second tablet automatically at 10:00. The explanation says the dentist then judges whether she needs it.",
+    "suggestion": "A: 'Wait until 10:00 and then reassess, since the first tablet may still be building'; trim to keep the length even."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B's reason doesn't match its time: onset within 30 minutes of 8:00 is 8:30, not 8:45.",
+    "suggestion": "Use 8:30 in B, its why line and the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the longest option and plainly the most cautious one, so a test-wise student can lean to it.",
+    "suggestion": "Shorten D: 'Keep her under watch for up to 2 hours, in case sedation returns', and lengthen C slightly."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ }
+]

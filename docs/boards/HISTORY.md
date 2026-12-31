@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Physiology (QB-21-03)
 
-Sixteen new physiology questions, 2,250 in all, which leaves physiology at 54 of 56: cramping hands before an injection, a saturation that hides carbon dioxide, severe anemia at 99%, carbon monoxide by a heater, ketoacidosis breathing, a blood gas in COPD, low potassium with worn teeth, aches after a dive, 90% on a mountain, a diver's crown, how long an oxygen cylinder lasts, yogurt against juice, pellagra, B12 after bowel surgery, lost lamina dura on dialysis and who gains from chewing gum.
+Sixteen new physiology questions, 2,264 in all, which leaves physiology at 54 of 56: cramping hands before an injection, a saturation that hides carbon dioxide, severe anemia at 99%, carbon monoxide by a heater, ketoacidosis breathing, a blood gas in COPD, low potassium with worn teeth, aches after a dive, 90% on a mountain, a diver's crown, how long an oxygen cylinder lasts, yogurt against juice, pellagra, B12 after bowel surgery, lost lamina dura on dialysis and who gains from chewing gum.
 The last read found a second answer in the nitrous gauge question and a shaky one in the plaque pH graph, so both were dropped. The audit also caught an unsafe "call for help only if" line, which was fixed. 6 helpers. Next in this chain is QB-22, research. [Report](bank/reports/QB-21.md#qb-21-03).
+
+### 2026-12-31 · Anesthesia, last batch (QB-09-02)
+
+Fourteen new anesthesia and sedation questions, 2,248 in all: when a sedative pill has peaked, a daily cannabis user, a reflex jerk to pain, a missed vessel, blue lips after benzocaine, a racing heart called an allergy, the team for deep sedation, a strong compounded gel, going home after flumazenil, nitrous oxide flows, lipid emulsion, sulfa and sulfite, side-effect reports and an eye that won't close. Anesthesia is at its goal of 80, so QB-09 is done.
+No key was wrong and none was dropped. The check found six to fix and the audit five that could be guessed, and all were rewritten. 4 helpers. Next in the pharm chain is QB-12-01. [Report](bank/reports/QB-09.md#qb-09-02).
 
 ### 2026-12-31 · Prosthodontics, second batch (QB-16-02)
 
