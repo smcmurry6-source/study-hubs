@@ -7732,6 +7732,376 @@
    ],
    "topic": "proximal-restore-threshold-adults",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The FDA's Daily Value for added sugars is 50 g a day on a 2,000-calorie diet, which is 10% of calories. WHO's limit for free sugars is the same amount: less than 10% of energy, equal to 50 g (about 12 level teaspoons) at 2,000 calories, with 5% or less suggested for further benefit. To compare a package, multiply the grams per serving by the servings in it.",
+   "conditions": "Free sugars (WHO) also count honey, syrups and fruit juice. The FDA counts added sugars only. AAPD sets a lower goal for children (CAR-7).",
+   "data": {
+    "daily_value_g": 50,
+    "diet_kcal": 2000
+   },
+   "cites": [
+    {
+     "src": "fda-added-sugars-label",
+     "loc": "Daily Value",
+     "quote": "The Daily Value for added sugars is 50 grams per day based on a 2,000 calorie daily diet."
+    },
+    {
+     "src": "who-healthy-diet",
+     "loc": "Sugars",
+     "quote": "The consumption of free sugars should be limited to less than 10% of total daily energy intake, which is equivalent to 50 g (or about 12 level teaspoons) for a person of healthy body weight consuming about 2000 calories per day."
+    }
+   ],
+   "see": [
+    "CAR-7",
+    "CAR-5"
+   ],
+   "units": [
+    "oper",
+    "pubh"
+   ],
+   "topic": "added-sugar-limit",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After vomiting or an acidic drink, rinse and don't brush right away. The ADA says to rinse with water, a sodium bicarbonate rinse or milk after vomiting, and to wait an hour before brushing after acidic foods, so that saliva can wash away the acid and harden the enamel again.",
+   "conditions": "The hour comes from the ADA's patient page on acidic foods and a review (CAR-14, 'suggested'). The ADA's vomiting advice says not to brush immediately and gives no time, so write 'about an hour' and don't key an exact number of minutes.",
+   "cites": [
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Bulimia",
+     "quote": "should be cautioned against brushing their teeth immediately after vomiting."
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Bulimia",
+     "quote": "After vomiting, patients should rinse with water, a sodium bicarbonate rinse, or milk."
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Prevention",
+     "quote": "Rinse with water rather than brushing teeth immediately after consuming acidic beverages."
+    },
+    {
+     "src": "ada-mouthhealthy-dietary-acids",
+     "loc": "Tips for Protecting Your Teeth",
+     "quote": "Wait an hour before you brush after eating acidic foods to give your saliva a chance to naturally wash away acids and re-harden your enamel."
+    }
+   ],
+   "see": [
+    "CAR-14",
+    "CAR-13"
+   ],
+   "units": [
+    "oper",
+    "medcx"
+   ],
+   "topic": "brushing-after-acid",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Stomach acid can erode teeth in a person with no heartburn (silent reflux). Erosion of the palatal surfaces of the upper front teeth and the biting surfaces of the back teeth may be its first sign. When diet, vomiting, grinding and brushing don't explain the wear, refer to a physician, and control the reflux before the teeth are rebuilt.",
+   "conditions": "JADA case report and discussion, 2002, with the ADA's page on erosion. Soft drinks can wear the palatal surfaces too (Johansson 2012), so the place of the wear doesn't settle the cause by itself: the item has to deal with diet and vomiting. Eroded surfaces look silky, glossy or melted, and molar cusps are cupped.",
+   "cites": [
+    {
+     "src": "ali-silent-gerd-2002",
+     "loc": "Case description",
+     "quote": "He reported no history of gastrointestinal disease or heartburn."
+    },
+    {
+     "src": "ali-silent-gerd-2002",
+     "loc": "Clinical implications",
+     "quote": "Enamel erosion may be a clinical sign of silent GERD that allows the dentist to make the initial diagnosis."
+    },
+    {
+     "src": "ali-silent-gerd-2002",
+     "loc": "Clinical implications",
+     "quote": "Referral to a physician or gastroenterologist is necessary to define the diagnosis"
+    },
+    {
+     "src": "ali-silent-gerd-2002",
+     "loc": "Clinical implications",
+     "quote": "Successful treatment of this medical condition is necessary before dental rehabilitation can be initiated successfully."
+    },
+    {
+     "src": "ada-dental-erosion",
+     "loc": "Diagnosis",
+     "quote": "silky, glossy or"
+    },
+    {
+     "src": "johansson-erosion-2012",
+     "loc": "Figure 6",
+     "quote": "Note the relatively intact amalgam fillings"
+    }
+   ],
+   "see": [
+    "CAR-13",
+    "CAR-14"
+   ],
+   "units": [
+    "oper",
+    "medcx"
+   ],
+   "topic": "silent-reflux-erosion",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A 2017 JADA review found too little clinical and laboratory data to support the safety or efficacy claims made for charcoal toothpaste. Most have no fluoride. In those that do, the fluoride stays available and stable. Their dentin abrasivity ranges widely (RDA 24 to 166) and as a group doesn't differ significantly from other toothpastes.",
+   "conditions": "Lab data for abrasivity and fluoride. A few charcoal pastes with pyrophosphate wore eroded teeth more, so don't key 'charcoal is safe for worn teeth' or 'charcoal is always too abrasive'.",
+   "cites": [
+    {
+     "src": "brooks-charcoal-2017",
+     "loc": "Conclusions",
+     "quote": "showed insufficient clinical and laboratory data to substantiate the safety and efficacy claims of charcoal and charcoal-based dentifrices"
+    },
+    {
+     "src": "zoller-charcoal-abrasivity-2023",
+     "loc": "Results",
+     "quote": "The RDA and REA values of the charcoal toothpastes have a broad range of 24-166 and 0-14, respectively."
+    },
+    {
+     "src": "zoller-charcoal-abrasivity-2023",
+     "loc": "Conclusions",
+     "quote": "the lack of fluoride compounds in many of the investigated charcoal toothpastes"
+    },
+    {
+     "src": "charcoal-fluoride-availability-2025",
+     "loc": "Introduction",
+     "quote": "Although most are fluoride free, others incorporate fluoride into their formulations"
+    },
+    {
+     "src": "charcoal-fluoride-availability-2025",
+     "loc": "Conclusion",
+     "quote": "The silica-based toothpastes formulated with activated charcoal present fluoride potentially bioavailable and chemically stable to control caries."
+    }
+   ],
+   "see": [
+    "NRT-6"
+   ],
+   "units": [
+    "oper",
+    "pubh"
+   ],
+   "topic": "charcoal-toothpaste",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-17",
+   "status": "verified",
+   "risk": "high",
+   "claim": "CPP-ACP (Recaldent, in MI Paste) is made from casein, a milk protein. The maker says not to use it in anyone with an allergy to milk protein or to hydroxybenzoates (parabens). Lactose intolerance is trouble digesting milk sugar, not a protein allergy, and isn't on that warning. A rosin (colophony) allergy is a caution for some fluoride varnishes.",
+   "conditions": "Maker's product page. That lactose is a sugar and that lactose-free milk still has milk protein is general knowledge.",
+   "cites": [
+    {
+     "src": "gc-mi-paste",
+     "loc": "Warning",
+     "quote": "is derived from milk casein. Do not use on patients with a milk protein or hydroxybenzoates allergy."
+    },
+    {
+     "src": "colophony-dentistry-2025",
+     "loc": "Abstract",
+     "quote": "allergic contact stomatitis arising after dental interventions in which colophony-containing dressings or fluoride varnishes were used"
+    }
+   ],
+   "see": [
+    "NRT-6"
+   ],
+   "units": [
+    "oper",
+    "ortho",
+    "peds"
+   ],
+   "topic": "cpp-acp-milk-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRP-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A vital posterior tooth with a painful crack does better when its cusps are covered. In a 2024 meta-analysis, direct fillings that left the cusps uncovered had more pulp problems (risk ratio 3.2) and more extractions (8.1) than full crowns. In a seven-year study of painful cracked teeth, composites without cusp coverage failed at about 6% a year and those with it had no failures.",
+   "conditions": "The seven-year study had 40 teeth and found no significant difference in tooth or pulp survival. A 1999 review also accepts bonded ceramic inlays, so don't make a bonded ceramic inlay the wrong answer to an onlay. Inlays cover no cusps (PRP-8).",
+   "cites": [
+    {
+     "src": "cracked-teeth-outcomes-2024",
+     "loc": "Data",
+     "quote": "Direct restorations without cuspal coverage for CT-VDP increased the risk ratio (RR) of pulpal complications (RR=3.2, 95 % CI: 1.51-6.82, p = 0.002) and tooth extraction (RR=8.1, 95 % CI: 1.05-62.5, p = 0.045) compared with full-crown restorations."
+    },
+    {
+     "src": "opdam-cracked-composite-2008",
+     "loc": "Abstract",
+     "quote": "Mean annual failure rate of restorations without cuspal coverage was 6%; no failures in restorations with cuspal coverage occurred"
+    }
+   ],
+   "see": [
+    "PRP-8"
+   ],
+   "units": [
+    "oper",
+    "endo",
+    "pros"
+   ],
+   "topic": "cusp-coverage-cracked",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PRP-10",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Cutting a Class II preparation often nicks the next tooth, and a nicked surface needs treatment more often later. In a seven-year study of children and teenagers, 15% of damaged neighboring surfaces in permanent teeth were treated, against 6% of undamaged ones. Most damaged surfaces were never treated.",
+   "conditions": "Patients were 4 to 17 years old when the filling was done, in a public dental service in Denmark; the rates in adults aren't known. Preparation damage was found on 69% of the permanent surfaces.",
+   "data": {
+    "treated_damaged_pct": 15,
+    "treated_undamaged_pct": 6,
+    "years": 7
+   },
+   "cites": [
+    {
+     "src": "qvist-iatrogenic-damage-1992",
+     "loc": "Abstract",
+     "quote": "The corresponding figures for test surfaces in permanent teeth were 6% and 15%"
+    },
+    {
+     "src": "qvist-iatrogenic-damage-1992",
+     "loc": "Abstract",
+     "quote": "the damage increases caries progression and the perceived need for restorative therapy of the adjacent teeth"
+    }
+   ],
+   "see": [
+    "ETH-7"
+   ],
+   "units": [
+    "oper",
+    "prof"
+   ],
+   "topic": "adjacent-tooth-damage",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CMP-16",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Watch the tip of the curing light through an orange (blue-blocking) filter. Looking away without protection isn't recommended: the person can't see where the light is pointing, so the tip can drift off the filling. Orange glasses let the operator look at the light in use, which makes for better curing.",
+   "conditions": "Reviews and a survey. Blue-light risk to the retina: CMP-11.",
+   "cites": [
+    {
+     "src": "curing-light-output-brazil-2026",
+     "loc": "Clinical factors for use of LCUs",
+     "quote": "Watch what you are doing through protective orange glasses or a shield"
+    },
+    {
+     "src": "curing-light-output-brazil-2026",
+     "loc": "Clinical factors for use of LCUs",
+     "quote": "If you look away, you cannot see what you are doing with the LCU."
+    },
+    {
+     "src": "light-cure-units-review-2021",
+     "loc": "Eye protection",
+     "quote": "When orange (amber) glasses are used, a clinician may actually look at the light cure while it is in use, thus ensuring a better light curing procedure during their restorations"
+    },
+    {
+     "src": "light-cure-units-review-2021",
+     "loc": "Eye protection",
+     "quote": "results in a 99% reduction in the transmission of light with wavelengths less than 500 nm"
+    },
+    {
+     "src": "curing-light-survey-2021",
+     "loc": "Discussion",
+     "quote": "Looking away from the light and from the material to be cured is not recommended"
+    }
+   ],
+   "see": [
+    "CMP-11",
+    "CMP-9"
+   ],
+   "units": [
+    "oper",
+    "prof"
+   ],
+   "topic": "curing-light-watch",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "MAT-12",
+   "status": "verified",
+   "risk": "high",
+   "claim": "HEMA, a methacrylate in gel and acrylic nail products, is also in many dental adhesives and in resin-modified glass ionomer. A person who became allergic from nails can react to dental resin. In one case, a patient with nail-fold inflammation from gel polish had facial swelling after resin treatment, tested positive to HEMA, and had no more trouble once non-resin materials were used.",
+   "conditions": "One case report, two mucosal cases in a patch-test series, and a review. Some adhesives are HEMA-free, so an item has to say what the office's adhesive contains. RMGI and its HEMA: GIC-8.",
+   "cites": [
+    {
+     "src": "obayashi-resin-allergy-2023",
+     "loc": "Abstract",
+     "quote": "A 55-year-old woman with a history of periungual inflammation when using gel nail polish had repeated episodes of facial swelling after dental treatment with resin material."
+    },
+    {
+     "src": "obayashi-resin-allergy-2023",
+     "loc": "Abstract",
+     "quote": "no similar symptoms have been observed in subsequent dental treatment with non-resin materials"
+    },
+    {
+     "src": "lazarov-artificial-nails-2007",
+     "loc": "Results",
+     "quote": "Mucosal erythema and oedema developed in two patients with ACD due to MAAN, after application of dental crowns with an acrylate-based cement."
+    },
+    {
+     "src": "bishop-methacrylate-dental-2020",
+     "loc": "Overview",
+     "quote": "dental adhesives contain potent sensitizers that may also cross-sensitize individuals to other methacrylates not experienced"
+    }
+   ],
+   "see": [
+    "MAT-10",
+    "GIC-8"
+   ],
+   "units": [
+    "oper",
+    "prof",
+    "pros"
+   ],
+   "topic": "hema-nail-allergy",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EST-11",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For whitening in the office, a weaker hydrogen peroxide gel (6% to 20%) causes less sensitivity than a 35% gel and lightens the teeth at least as well: measured color change was better with the weaker gel, and people saw no difference.",
+   "conditions": "ADA Oral Health Topics, citing a 2020 meta-analysis of seven trials. The trials varied a good deal. It covers in-office gels only.",
+   "stem_names": [
+    "ADA"
+   ],
+   "cites": [
+    {
+     "src": "ada-whitening",
+     "loc": "Adverse effects",
+     "quote": "a recent systematic review of in-office whitening found use of lower concentrations of hydrogen peroxide resulted in less tooth sensitivity and greater objective color change"
+    },
+    {
+     "src": "pontes-bleaching-concentration-2020",
+     "loc": "Conclusions",
+     "quote": "a lower concentration of hydrogen peroxide causes less tooth sensitivity and better effectiveness in objective color change"
+    }
+   ],
+   "see": [
+    "EST-4",
+    "EST-2"
+   ],
+   "units": [
+    "oper"
+   ],
+   "topic": "bleaching-concentration",
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -3083,6 +3083,129 @@ const items = [
     why: ["Reacts to the new risk too fast. At raised risk the interval starts at 6 months, and nothing on the exam calls for images sooner.", "Correct. Dry mouth and sugar all day have raised her risk, and 12 months is inside the 6 to 18 months for an adult at raised risk.", "Keeps the start of the low-risk interval. Dry mouth and sugar all day have raised her risk since the last set.", "Keeps the end of the low-risk interval, which could leave new decay between the teeth unseen for much of 3 years."],
     cue: "In an adult, new dry mouth or new sugar all day: bitewings every 6 to 18 months.",
     refs: ["RXS-31", "RXS-21", "XE-2", "CAR-7", "CAR-9"], cc: "CC12", fk: "FK9", cog: 3, diff: 2, concept: "bitewing-interval-risk-rises", sec: "oper-detection"
+  },
+  // QB-17-01
+  { // b-oper-0232
+    id: "b-oper-0232", lec: "oper", type: "mcq", phase: "fu", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "While preparing the mesial of tooth 30 in a 15-year-old, the dentist scratches the enamel on the distal of tooth 29, which has no decay. The dentist smooths the scratch and tells the parent. The parent asks, \"What does that mean for that tooth?\" Which answer best fits the evidence?",
+    choices: ["\"It is smooth now, so its chance of decay is the same as it was before.\"","\"It is more likely to need a filling someday, but the odds are still against it.\"","\"It will probably need a filling within the next seven years.\"","\"A small filling today would be safer than waiting for decay to start.\""],
+    answer: 1, fixed: false,
+    ex: "In a study of children and teenagers, about 15% of nicked neighboring surfaces in permanent teeth were treated within seven years, against 6% of surfaces that weren't nicked. So the risk goes up, but most nicked surfaces never need a filling. The tempting mistake is to say that smoothing puts things back as they were. The ADA's ethics code asks for the truth, and that means the size of the risk as well as the nick.",
+    why: ["Smoothing helps, but nicked surfaces were still treated more often than untouched ones.","Correct. The risk was more than doubled, yet about 85% of nicked surfaces went seven years without treatment.","This overstates it. About 15% needed treatment in seven years, not most of them.","A filling removes sound tooth to prevent something that usually doesn't happen. The surface can be watched."],
+    cue: "Nicked neighbor: tell the patient, smooth it and watch it. The risk is about double, but still low.",
+    refs: ["PRP-10","ETH-7"], cc: "CC45", fk: "FK9", cog: 2, diff: 2, concept: "adjacent-tooth-nick", sec: "oper-prep"
+  },
+  { // b-oper-0233
+    id: "b-oper-0233", lec: "oper", type: "mcq", phase: "tx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "An assistant light-cures a composite filling in tooth 3. The assistant wears clear safety glasses and looks away whenever the light is on. Given the ADA's warning about these lights, which change is best?",
+    choices: ["Watch the light tip, still through clear glasses","Watch the light tip, through an orange filter","Keep looking away, and switch to orange glasses","Keep looking away, and switch to dark gray glasses"],
+    answer: 1, fixed: false,
+    ex: "Curing lights give off strong blue light that can injure the retina, and an orange filter blocks it. With the filter, the assistant can watch the tip and keep it on the filling. Looking away in orange glasses is tempting because the eyes are safe, but the tip can drift, and the composite may be left undercured.",
+    why: ["The aim would be better, but clear glasses aren't made to block blue light.","Correct. The filter protects the eyes, and watching keeps the light on the filling.","The eyes are protected, but nobody is watching where the light is pointing.","The light still goes unwatched, and gray lenses dim everything without being made to block blue."],
+    cue: "Curing light: look at the tip, through orange.",
+    refs: ["CMP-16","CMP-11"], cc: "CC47", fk: "FK3", cog: 2, diff: 1, concept: "curing-light-eye-protection", sec: "oper-composite"
+  },
+  { // b-oper-0234
+    id: "b-oper-0234", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "An adult who gets new decay every year needs a large filling in tooth 19. Nothing in the health history rules out amalgam or composite. The patient asks which one lasts longer. Which answer matches the 2021 Cochrane review of the two materials?",
+    choices: ["In trials amalgam lasted longer, and the review had high certainty","In trials they lasted about the same, and the review had high certainty","In trials they lasted about the same, but the review had low certainty","In trials amalgam lasted longer, but the review had low certainty"],
+    answer: 3, fixed: false,
+    ex: "Composite fillings failed almost twice as often as amalgam in the review's main trials, and much more often from new decay. That matters for someone who gets new decay every year. But the certainty was low: the trials were old and done in children, and composites have improved since. So amalgam can be suggested, but not promised to be better.",
+    why: ["The direction is right, but two older trials in children can't give high certainty for an adult today.","The trials did find a difference. Composite failed almost twice as often.","The low certainty is right, but the trials didn't find the two equal. What was about the same was the risk of the filling breaking.","Correct. Composite had almost double the risk of failure, on low-certainty evidence."],
+    cue: "Amalgam or composite in back teeth: amalgam lasted longer in trials, with low certainty.",
+    refs: ["AMG-16"], cc: "CC41", fk: "FK10", cog: 2, diff: 2, concept: "amalgam-composite-certainty", sec: "oper-amalgam"
+  },
+  { // b-oper-0235
+    id: "b-oper-0235", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Male, 67 years old","cc":"\"My mouth is always dry, so I suck on mints.\" (8 months)","hx":["Takes amitriptyline for depression","Sucks on 20 mints a day, one after another, from breakfast to bedtime (40 g of sugar)","Drinks one can of cola with lunch (39 g of sugar)","Brushes twice a day with fluoride toothpaste"],"findings":["BP 128/78 mm Hg","Low saliva flow","New root decay on teeth 20, 21 and 28"]},
+    stem: "He is willing to change one habit. Which change should do the most to slow the decay?",
+    choices: ["Drink water with lunch in place of the cola","Rinse with water after each mint","Switch to sugar-free mints","Drink the cola through a straw"],
+    answer: 2, fixed: false,
+    ex: "The mints and the cola hold about the same amount of sugar. The cola comes once, with a meal, and plaque can recover afterward. The mints feed plaque all day, so its pH stays low, and with so little saliva it recovers even more slowly. Cutting the cola is tempting because it is known for its sugar, but the all-day acid would go on.",
+    why: ["This removes as much sugar, but only one short exposure a day. The mints would go on all day.","A quick rinse clears some sugar, but the next mint brings it straight back.","Correct. It ends an acid attack that lasts from breakfast to bedtime, and he still has something to suck on.","A straw may keep some of the drink off the front teeth. It does nothing about the mints."],
+    cue: "Same sugar, different damage: all day beats once with a meal, and a dry mouth makes it worse.",
+    refs: ["CAR-5","CAR-6"], cc: "CC21", fk: "FK2", cog: 3, diff: 2, concept: "sugar-frequency-stephan", sec: "oper-caries"
+  },
+  { // b-oper-0236
+    id: "b-oper-0236", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient with morning sickness vomits at about 7 most mornings and brushes right afterward with fluoride toothpaste. Which routine would protect the enamel best?",
+    choices: ["Brush right away with a soft brush, then rinse with water","Rinse with water right away, then brush at once","Leave the mouth alone, then brush in about an hour","Rinse with water right away, then brush in about an hour"],
+    answer: 3, fixed: false,
+    ex: "Stomach acid softens enamel, and brushing can wear the softened layer away. The ADA advises rinsing after vomiting with water, a baking soda rinse or milk, and not brushing right away. About an hour gives saliva time to clear the acid and harden the surface again. Rinsing and then brushing at once is tempting, but rinsing doesn't make the enamel hard again.",
+    why: ["Even a soft brush can wear away enamel that acid has just softened.","The rinse helps, but the enamel is still soft a minute later.","The wait is right, but the acid stays on the teeth longer than it has to.","Correct. The rinse clears acid now, and the wait lets saliva harden the surface before brushing."],
+    cue: "After vomiting: rinse now, brush in about an hour.",
+    refs: ["CAR-16","CAR-14"], cc: "CC52", fk: "FK2", cog: 2, diff: 1, concept: "brushing-after-acid", sec: "oper-prevention"
+  },
+  { // b-oper-0237
+    id: "b-oper-0237", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Tooth 19 hurts when the patient bites on nuts and lets go. When the old MOD amalgam is taken out, a crack runs under the mesiolingual cusp. The pulp tests normal, and the tooth can be saved. The patient doesn't want a full crown. Which restoration is best?",
+    choices: ["Gold onlay","Gold inlay","MOD composite within the old outline","MOD amalgam within the old outline"],
+    answer: 0, fixed: false,
+    ex: "Biting pushes on the cracked cusp and spreads the crack, so the cusps need to be covered. An onlay covers them and takes away less tooth than a full crown. An inlay is the tempting mistake because it is also made in a laboratory, but it sits between the cusps and covers none. In studies of cracked teeth with living pulps, fillings that left the cusps uncovered did worse.",
+    why: ["Correct. It covers the weak cusps without the full reduction of a crown.","It fits between the cusps and covers none of them, so biting can still push them apart.","Bonding helps, but in one long study of painful cracked teeth, composites without cusp coverage failed about 6% a year. Those with coverage didn't fail.","It holds itself in with the walls of the cavity and leaves the cracked cusp to take the load, as the old one did."],
+    cue: "Crack under a cusp, living pulp: cover the cusps. Onlay covers, inlay doesn't.",
+    refs: ["PRP-9","PRP-8"], cc: "CC30", fk: "FK2", cog: 2, diff: 2, concept: "cusp-coverage-vital-crack", sec: "oper-restore"
+  },
+  { // b-oper-0238
+    id: "b-oper-0238", lec: "oper", type: "mcq", phase: "prof", fmt: "EXCEPT", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "An office is writing a handout about charcoal toothpaste. Each of the following statements is supported by research EXCEPT one. Which is the EXCEPTION?",
+    choices: ["Most charcoal toothpastes contain no fluoride","How much they wear dentin varies widely from brand to brand","Charcoal ties up the fluoride in the pastes that contain it","Good clinical evidence for their safety claims is lacking"],
+    answer: 2, fixed: false,
+    ex: "Charcoal is known for holding on to chemicals, so it is easy to assume that it ties up fluoride. When the pastes that contain fluoride were tested, the fluoride was available and stayed stable. The real problem is that most have none. How abrasive they are varies widely, and a 2017 review found too little evidence to back their claims. Tell patients to look for fluoride on the label.",
+    why: ["Supported. Most of these pastes are fluoride free, which matters most for people who get decay.","Supported. In one laboratory study their dentin abrasivity ran from 24 to 166, about the range of other toothpastes.","Correct. This is the exception. Tests of charcoal pastes with fluoride found the fluoride available and stable.","Supported. A review in the ADA's journal found too little data to back the safety and whitening claims."],
+    cue: "Charcoal toothpaste: check the label for fluoride. Most have none.",
+    refs: ["NRT-16"], cc: "CC39", fk: "FK10", cog: 2, diff: 2, concept: "charcoal-toothpaste-claims", sec: "oper-prevention"
+  },
+  { // b-oper-0239
+    id: "b-oper-0239", lec: "oper", type: "mcq", phase: "dx", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    pbox: {"patient":"Male, 30 years old","cc":"\"My teeth look thin, and cold drinks bother them.\" (1 year)","hx":["Takes no medicines","No vomiting and no heartburn","Drinks mostly water and milk; rarely has soda, juice or citrus","Brushes twice a day with a soft brush"],"findings":["BP 118/72 mm Hg; saliva flow normal","Smooth, glossy wear on the palatal surfaces of the upper front teeth","Cupped cusp tips on the lower molars; the amalgam in tooth 30 stands higher than the tooth around it"]},
+    stem: "He asks to have the worn teeth built up. What should happen first?",
+    choices: ["He should cut back on acidic foods and drinks","A night guard should be made for tooth grinding","A physician should check him for acid reflux","He should switch to a less abrasive toothpaste"],
+    answer: 2, fixed: false,
+    ex: "Glossy, cupped wear with an amalgam left standing means that acid dissolved the tooth. Grinding would have worn the filling and the tooth together. His diet holds little acid and he doesn't vomit, so stomach acid from reflux is the likely source. Reflux can be silent, so having no heartburn doesn't rule it out. It should be found and treated before the teeth are built up.",
+    why: ["This is right for wear from the diet, but he has very little acid to cut.","Tooth-to-tooth wear would have flattened the amalgam along with the tooth.","Correct. Worn teeth can be the first sign of reflux in a person with no heartburn.","Glossy palatal surfaces and cupped cusps, with the amalgam standing higher, point to acid and not to a brush and paste."],
+    cue: "Acid wear, no acid in the diet, no vomiting: think silent reflux, even without heartburn.",
+    refs: ["CAR-17","CAR-13","CAR-14"], cc: "CC9", fk: "FK2", cog: 3, diff: 2, concept: "silent-reflux-erosion", sec: "oper-caries"
+  },
+  { // b-oper-0240
+    id: "b-oper-0240", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient with new decay drinks one bottle of sweet tea a day. The label says 24 g of added sugars per serving and 2.5 servings per bottle. On a 2,000-calorie diet, how much of the FDA's Daily Value for added sugars is in the bottle?",
+    choices: ["48%","60%","96%","120%"],
+    answer: 3, fixed: true,
+    ex: "The Daily Value for added sugars is 50 g on a 2,000-calorie diet. The bottle has 24 g × 2.5 = 60 g, and 60 ÷ 50 is 120%. One bottle is already over the limit before anything else is eaten. Reading the label's 24 g as the whole bottle gives 48%, which looks safe and isn't.",
+    why: ["This counts one serving (24 ÷ 50). The bottle holds 2.5.","This divides 60 g by 100 g, which is twice the Daily Value.","This counts two servings (48 ÷ 50) and leaves out the last half.","Correct. 60 g in the bottle against a Daily Value of 50 g."],
+    cue: "Added sugar limit: 50 g a day. Multiply by the servings in the bottle first.",
+    refs: ["CAR-15"], cc: "CC13", fk: "FK10", cog: 2, diff: 1, concept: "added-sugar-label", sec: "oper-prevention"
+  },
+  { // b-oper-0241
+    id: "b-oper-0241", lec: "oper", type: "mcq", phase: "prev", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Four patients have white spots after braces. The office is thinking of sending each one home with a CPP-ACP (casein phosphopeptide-amorphous calcium phosphate) paste. Whose history rules the paste out?",
+    choices: ["The one who gets a rash from pine rosin in bandages","The one who gets bloated from milk but not from lactose-free milk","The one who gets hives from lactose-free milk","The one who got an itchy rash from nickel in the brackets"],
+    answer: 2, fixed: false,
+    ex: "CPP-ACP is made from casein, a milk protein, and the maker says not to use it in anyone allergic to milk protein. Lactose-free milk still has all of its protein, so hives from it point to a protein allergy. Bloating from ordinary milk alone is lactose intolerance: trouble with milk sugar, not an allergy, and no reason to avoid the paste.",
+    why: ["Pine rosin is in many fluoride varnishes, so this matters for varnish. The paste is made from milk protein.","Lactose is a sugar. If lactose-free milk is fine, the milk protein isn't the trouble.","Correct. With the lactose gone, the protein is what is left to react to, and the paste is made from it.","A nickel allergy matters for brackets and some crowns. The paste has no nickel."],
+    cue: "CPP-ACP comes from milk protein: milk allergy rules it out, lactose intolerance doesn't.",
+    refs: ["NRT-17"], cc: "CC8", fk: "FK5", cog: 2, diff: 2, concept: "cpp-acp-milk-allergy", sec: "oper-prevention"
+  },
+  { // b-oper-0242
+    id: "b-oper-0242", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "Gel nail polish gave a patient a rash around the nails, and a patch test was positive for HEMA. The patient now needs a small filling at the gumline of tooth 28. All of the office's adhesives contain HEMA. Which filling avoids it?",
+    choices: ["Conventional glass ionomer, after a polyacrylic acid conditioner","Resin-modified glass ionomer, after a polyacrylic acid conditioner","Composite, bonded with an adhesive over a glass ionomer base","Resin-modified glass ionomer, covered with a varnish"],
+    answer: 0, fixed: false,
+    ex: "HEMA is a small resin molecule found in gel nail products, many dental adhesives and resin-modified glass ionomer. Conventional glass ionomer has no resin and bonds to the tooth without an adhesive. Resin-modified glass ionomer is the tempting mistake because it shares the name, but HEMA is the resin that was added, and some of it leaks out after curing.",
+    why: ["Correct. It sets by an acid-base reaction and bonds to the tooth with no resin and no adhesive.","The conditioner is fine, but HEMA is the resin in this material.","The base has no HEMA, but the adhesive that bonds the composite does.","A varnish on top doesn't take away the HEMA in the material or on the tooth side."],
+    cue: "HEMA allergy from gel nails: conventional glass ionomer is fine, resin-modified isn't.",
+    refs: ["MAT-12","GIC-8","GIC-1"], cc: "CC8", fk: "FK5", cog: 3, diff: 2, concept: "hema-allergy-filling-choice", sec: "oper-materials"
+  },
+  { // b-oper-0243
+    id: "b-oper-0243", lec: "oper", type: "mcq", phase: "plan", added: "2026-12-31", checked: null, ov: { inbde: "DoD2018/CG2026" },
+    stem: "A patient whose teeth are often sensitive to cold wants them whitened in the office. The dentist can use a 35% or a 15% hydrogen peroxide gel. According to the ADA's review of the evidence, how is the 15% gel likely to compare with the 35% gel?",
+    choices: ["Less sensitivity, with at least as much whitening","Less sensitivity, but clearly less whitening","About the same sensitivity, with as much whitening","About the same sensitivity, but clearly less whitening"],
+    answer: 0, fixed: false,
+    ex: "Sensitivity rises with the strength of the peroxide. It seems natural that a weaker gel would also whiten less, but a review of in-office trials that the ADA cites found otherwise. Gels of 6% to 20% gave less sensitivity than 35%, measured color changed at least as much, and people saw no difference. For this patient the weaker gel is the better choice.",
+    why: ["Correct. In trials of in-office gels, going weaker cost nothing in color and hurt less.","The first half is right. The loss of whitening is what most people expect, and the trials didn't find it.","The color is right, but sensitivity was higher with the 35% gels.","Both halves are wrong. The 35% gels caused more sensitivity and didn't whiten better."],
+    cue: "In-office whitening: a weaker gel hurts less and whitens as well.",
+    refs: ["EST-11","EST-4"], cc: "CC38", fk: "FK3", cog: 2, diff: 2, concept: "whitening-gel-strength", sec: "oper-esthetics"
   }
 ];
 
