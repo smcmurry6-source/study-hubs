@@ -2192,10 +2192,10 @@ const items = [
    checked: SECOND2
  },
   // ---------- c-endo-0009: QB-07 pilot, case A (a child points to the tooth next door) ----------
-  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0201', case: 'c-endo-0009', phase: 'dx',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-endo-0201', case: 'c-endo-0009', phase: 'dx',
     stem: 'Asked what sets it off, she says biting into an apple. The box lists every test done so far. What should the dentist do next?',
     choices: [
-      'Tap tooth 9 first, because she points to it, then the teeth beside it',
+      'Tap tooth 9 first, then the teeth beside it',
       'Repeat cold on tooth 10 first, then compare it with tooth 9',
       'Tap a sound front tooth first, then teeth 9 and 10',
       'Numb tooth 9 first, then see whether biting still hurts'],
@@ -2209,10 +2209,10 @@ const items = [
     cue: 'Match the test to what sets the pain off, and start on a sound tooth.',
     refs: ['EN-23', 'EN-9', 'EN-22'], cc: 'CC2', cc2: ['CC10'], fk: 'FK1', cog: 2, diff: 2, concept: 'reproduce-chief-complaint', sec: 'endo-tests' },
 
-  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0202', case: 'c-endo-0009', phase: 'plan',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-endo-0202', case: 'c-endo-0009', phase: 'plan',
     stem: 'Look at how far the dark area on the image spreads. What should the dentist conclude about teeth 8 and 9?',
     choices: [
-      "It reaches tooth 9's root: leave that pulp alone and retest it later.",
+      "Of the two, it reaches only tooth 9: leave that pulp alone and retest it later.",
       'It reaches neither tooth: retest both only because of the fall.',
       'It reaches both roots: leave both pulps alone and retest them later.',
       "It surrounds tooth 9's root end: doubt its cold test and start a root canal."],
@@ -2243,7 +2243,7 @@ const items = [
     cue: 'No cavity and no response: look inside the crown for another way in.',
     refs: ['EN-121', 'EN-122', 'EN-81', 'EN-82', 'EN-26'], cc: 'CC4', fk: 'FK7', cog: 3, diff: 3, concept: 'infolded-tooth-necrosis', sec: 'endo-pulpal-dx' },
 
-  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 }, id: 'b-endo-0204', case: 'c-endo-0009', phase: 'plan',
+  { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 }, id: 'b-endo-0204', case: 'c-endo-0009', phase: 'plan',
     stem: 'The dentist does root canals in front teeth and has made her comfortable for today. Look at the whole root of tooth 10. What is the best plan, and why?',
     choices: [
       'Treat it here: the canal is single and the root end is closed.',
@@ -2251,9 +2251,9 @@ const items = [
       'Refer her: the root bends sharply near its end, so files could go off course.',
       'Wait and recheck: the root end is open and will close as she grows.'],
     answer: 1,
-    ex: "The root end is wide open, so there is nothing to hold a standard root filling in place. The fold inside also makes the canal complex. The usual options for a tooth like this, an apical plug or a revitalization procedure, are beyond a routine root canal. Waiting is tempting because roots are still finishing at age 10, but a root stops growing once its pulp has died.",
+    ex: "Follow the two walls of the root upward: they never meet at a tip. The root end is wide open, so there is nothing to hold a standard root filling in place. The fold inside also makes the canal complex. The usual options for a tooth like this, an apical plug or a revitalization procedure, are beyond a routine root canal. Waiting is tempting because roots are still finishing at age 10, but a root stops growing once its pulp has died.",
     why: [
-      'The root end is wide open, and the fold inside means this is not one simple canal.',
+      'The two walls of the root never meet at a tip, so the end is wide open, and the fold inside means this is not one simple canal.',
       'Correct. An open root end needs a different procedure, so refer her now that she is comfortable.',
       'The root is short and fairly straight. The open end and the fold inside are what make it hard to treat.',
       'The tooth has not responded to cold and has a large dark area. A dead pulp cannot finish the root.'],
@@ -3786,9 +3786,9 @@ const cases = [
     box: { patient: 'Female, 10 years old; her mother is with her', cc: '"My big front tooth hurts." (5 days)',
       hx: ['Mild asthma; albuterol inhaler as needed', 'No known drug allergies', 'Fell off her bike two years ago; tooth 10 was loose for two weeks and she saw no dentist', 'Plays the recorder at school'],
       findings: ['BP 102/64, pulse 82, temperature 98.4 F', 'She points to tooth 9',
-        'Teeth 8, 9 and 10: no cavities, fillings or cracks; probing depths 2-3 mm', 'The gum above the upper left front teeth is sore to touch; no swelling',
+        'Adult teeth 8, 9 and 10: no cavities, fillings or cracks; probing depths 2-3 mm', 'The gum above the upper left front teeth is sore to touch; no swelling',
         'Teeth 7, 8 and 9 respond normally to cold; tooth 10 gives no response, tested twice', 'Tooth 10 looks slightly darker than tooth 9'] },
-    stim: ['img-endo-0001'], items: ['b-endo-0201', 'b-endo-0202', 'b-endo-0203', 'b-endo-0204'], beats: {}, added: '2026-12-30', checked: { on: '2026-12-30', by: 'verify', round: 7 } },
+    stim: ['img-endo-0001'], items: ['b-endo-0201', 'b-endo-0202', 'b-endo-0203', 'b-endo-0204'], beats: {}, added: '2026-12-30', checked: { on: '2026-12-31', by: 'verify', round: 3 } },
 ];
 
 module.exports = { items, cases };

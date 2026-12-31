@@ -1,0 +1,87 @@
+[
+ {
+  "id": "b-perio-0120",
+  "key": "B",
+  "sure": [
+   31,
+   24
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Both implants bleed and probe deeper, but being told to compare each implant and which end of the film tooth 25 is on hints that the two sites differ; the words don't say which one lost bone.",
+   "Both implants bleed and probe deeper, and being told to compare each implant separately suggests the two differ; site 24 sits next to tooth 25 with its severe attachment loss, so it seems slightly likelier to be the one with bone loss."
+  ]
+ },
+ {
+  "id": "b-opath-0125",
+  "key": "C",
+  "sure": [
+   50,
+   51
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "The slow, painless, rubbery palatal swelling fits pleomorphic adenoma, but 'look at how the tumor cells are arranged' hints at the cribriform pattern of adenoid cystic carcinoma.",
+   "Being told to look at how the tumor cells are arranged hints at a cribriform pattern, though a slow, painless, rubbery palatal lump over 2 years also fits pleomorphic adenoma."
+  ]
+ },
+ {
+  "id": "b-rad-0156",
+  "key": "A",
+  "sure": [
+   58,
+   57
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "A 36-year-old man with a painless lower right jaw lesion and a loosened first molar is the classic setting for a multilocular posterior ameloblastoma.",
+   "A 36-year-old man with a slightly loose lower first molar and an otherwise silent lower right jaw lesion fits the classic age and posterior mandible site of ameloblastoma."
+  ]
+ },
+ {
+  "id": "b-endo-0202",
+  "key": "A",
+  "sure": [
+   43,
+   44
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "She points to tooth 9 and is sore over the upper left front teeth, yet 8 and 9 respond to cold, so the lesion from tooth 10 probably reaches tooth 9's root and that pulp should be left alone.",
+   "Teeth 8 and 9 both respond normally to cold, so their pulps should be left alone, and she points to tooth 9, the neighbor of nonvital tooth 10, so the area probably reaches at least that root."
+  ]
+ },
+ {
+  "id": "b-endo-0204",
+  "key": "B",
+  "sure": [
+   52,
+   53
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": true,
+  "clues": [
+   "The injury at age 8 with a now nonresponsive lateral incisor suggests root growth stopped with an open apex, though 'look at the whole root' leaves room for a sharp bend.",
+   "She is 10 and tooth 10 was injured at about age 8, so the pulp probably died before the root end closed, though 'look at the whole root' could hint at a bend."
+  ]
+ }
+]

@@ -1,0 +1,168 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem and explanation name 'the ADA/FDA radiograph selection guide' without a year, although the cited record rests on the 2012 edition. A student cannot tell which edition is meant if newer ADA advice is in circulation. The key (no fixed interval) is not affected.",
+    "suggestion": "Write 'the 2012 ADA/FDA radiograph selection guide' in the stem or explanation."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option with a schedule in it; A, C and D are all targeted images, so the odd one out is visible without knowing the guide.",
+    "suggestion": "Optional: give one consistent option a timing element too, e.g. 'New images when her periodontal exam changes'."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The box already says the patch is white, flat, does not rub off, does not fade on stretching, that nothing touches it and that the smear was negative. Each distractor is excluded by a box line, so the item can be answered without the photograph.",
+    "suggestion": "Acceptable, since a photo cannot show wiping or stretching. To make the photo count, drop 'flat' from the box and let the image carry the surface and the lack of red areas."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says only that 'agents' have been tried without a lasting effect free of side effects. It never names vitamin A or says that high doses are toxic, so it does not directly answer the option.",
+    "suggestion": "Reword: 'Vitamin A-type drugs and other agents have been tried, but none has given a lasting effect without side effects.'"
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "C is the longest option and the only one with a 'but with...' qualifier.",
+    "suggestion": "Trim to 'New speckled red areas within the white patch, with the same outline'."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls the swelling a 'firm, painless lump', but the shared box never says whether it hurts or is tender.",
+    "suggestion": "Add 'not tender' to the palate finding in the box, or delete 'painless' from the explanation."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem ('suspected to be a minor salivary gland tumor') states the keyed answer to R09. That matters only if students can go back or see the items together.",
+    "suggestion": "Keep the set locked to forward order, or open with 'Suppose a salivary gland tumor is on the differential.'"
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of one percentage, so cognitive level 2 is high.",
+    "suggestion": "Tag cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for A says necrotizing sialometaplasia 'heals in weeks'; the cited records give weeks to about 3 months.",
+    "suggestion": "Write 'heals by itself within weeks to about 3 months'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem says the image is the biopsy of her palatal swelling, but the source specimen came from the parotid. The pattern is the same, so the key holds.",
+    "suggestion": "Optional: 'The biopsy of her swelling looks like this image.'"
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem names adenoid cystic carcinoma, the keyed answer to R11. It is needed here, but it gives R11 away if students can go back within the set.",
+    "suggestion": "Keep the set locked to forward order."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for D says spread to the neck nodes is uncommon. That is right, but the cited record (SGL-11) does not say it.",
+    "suggestion": "Add a source for the low rate of nodal spread, or limit the line to the late danger being distant spread."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "B reads 'It reaches only tooth 9's root', but the dark area is mainly around tooth 10's root. The stem limits the question to teeth 8 and 9, yet read alone the keyed option is literally untrue.",
+    "suggestion": "Reword B: 'Of the two, it reaches only tooth 9: leave that pulp alone and retest it later.'"
+   }
+  ]
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ }
+]

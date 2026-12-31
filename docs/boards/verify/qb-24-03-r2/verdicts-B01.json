@@ -1,0 +1,171 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem gives no age. The explanation counts unerupted teeth as a syndrome clue, and that reading depends on the patient being old enough for those teeth to have erupted. The image (wisdom teeth well formed, a lower premolar lying deep) still carries the key.",
+    "suggestion": "Add an adult or late-teen age to the stem, if the source gives one."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "This is recall of one percentage, so cognitive level 2 is generous.",
+    "suggestion": "Tag it cognitive level 1."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for B says the pattern is 'not its usual look' but never says what a pleomorphic adenoma does look like, so it teaches less than the other lines.",
+    "suggestion": "Add a short contrast, for example a mix of duct-like epithelium and myxoid or cartilage-like tissue, if a cited record supports it."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation, the why line for C ('a clear palate is not enough to reassure her') and the cue refer to 5 good years and a clear palate, which the stem no longer mentions. The cue 'slow to come back' also drops half of the key: return at the first site is frequent.",
+    "suggestion": "Reword the cue to 'Comes back often at the first site, spreads late', and introduce the 5-year point as an example ('even if she is clear at 5 years')."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R14",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R15",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The keyed choice does not mention the new barrier for the next patient, and only the explanation says that CDC asks for both. A student could think the barrier is optional after high-level disinfection.",
+    "suggestion": "Add 'then fit a new barrier' to the sensor half of choices B and C, or say in the why line for C that a new barrier still goes on."
+   }
+  ]
+ },
+ {
+  "id": "R16",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R17",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The stem names 'the ADA/FDA radiograph selection guide' with no year. The cited record is the 2012 edition, and I recall (not checked here) that the ADA has since published newer radiograph selection recommendations. The key holds either way, because imaging chosen from the exam and not from the calendar is unchanged.",
+    "suggestion": "Write 'the 2012 ADA/FDA radiograph selection guide' in the stem and explanation, and check whether a newer ADA document should be cited beside it."
+   }
+  ]
+ },
+ {
+  "id": "R18",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R19",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Shoulders that seem normal do not rule it out, because the signs vary' goes past the record, which says that findings vary within a family and that a normal parent does not rule it out. The quotes printed for RXD-24 also stop before the shoulders meeting in front; only the claim says it. Both statements are clinically correct.",
+    "suggestion": "Add the source's sentence on the shoulders to RXD-24, and either cite support for the 'normal shoulders' line or cut it."
+   }
+  ]
+ },
+ {
+  "id": "R20",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R21",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R22",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R23",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R24",
+  "verdict": "pass",
+  "issues": []
+ }
+]
