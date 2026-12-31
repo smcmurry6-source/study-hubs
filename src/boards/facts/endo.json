@@ -3486,6 +3486,11 @@
      "src": "evans-e-faecalis-caoh-2002",
      "loc": "Abstract",
      "quote": "E. faecalis was resistant to calcium hydroxide at a pH of 11.1, but not pH 11.5"
+    },
+    {
+     "src": "evans-e-faecalis-caoh-2002",
+     "loc": "Abstract",
+     "quote": "addition of a proton pump inhibitor resulted in a dramatic reduction of cell viability of E. faecalis in calcium hydroxide"
     }
    ],
    "units": [
@@ -4016,8 +4021,8 @@
   {
    "id": "EN-161",
    "topic": "endo-access-anatomy",
-   "claim": "When a lower incisor has two canals, one lies toward the lip and the other toward the tongue. The lip-side canal is usually the one found and cleaned, and the tongue-side canal, below the cingulum, is the one missed. Extending the access opening toward the cingulum helps find it.",
-   "conditions": "A 2026 anatomic study and a 2024 case report describe the location and access; both repeat what is widely taught. How often a second canal occurs varies by population (EN-65).",
+   "claim": "When a lower incisor has two canals, one lies toward the lip and the other toward the tongue. The lip-side canal is usually the one found and cleaned, and the tongue-side canal, below the cingulum, is the one missed. Extending the access opening toward the cingulum helps find it. A radiograph taken 20 to 30 degrees from the mesial or distal separates the two canals, which a straight-on view does not.",
+   "conditions": "A 2026 anatomic study and a 2024 case report describe the location and access; both repeat what is widely taught. How often a second canal occurs varies by population (EN-65). Which way each canal shifts rests on RXI-27.",
    "risk": "medium",
    "cites": [
     {
@@ -4034,6 +4039,11 @@
      "src": "incisor-lingual-access-case-2024",
      "loc": "Case Presentation",
      "quote": "a lingual extension of the access cavity in the cingulum area was made to locate the extra lingual canal"
+    },
+    {
+     "src": "incisor-lingual-access-case-2024",
+     "loc": "Discussion",
+     "quote": "Additional radiographs with different horizontal angulations (20°-30° mesial or distal) are needed to see the extra canals in the tooth separately, as regular angulation does not reveal them"
     }
    ],
    "units": [
@@ -4042,7 +4052,8 @@
    ],
    "see": [
     "EN-65",
-    "MRP-9"
+    "MRP-9",
+    "RXI-27"
    ],
    "status": "verified",
    "recorded": "2026-12-31"
@@ -4166,7 +4177,7 @@
   {
    "id": "EN-165",
    "topic": "endo-nonodontogenic",
-   "claim": "Barodontalgia is tooth pain set off by a change in air pressure. When pressure falls on the way up, air trapped in a tooth, for example under a leaking filling, expands and can hurt. Faulty restorations and caries that has not reached the pulp were the most common causes in flight (29.2%), just ahead of a dead pulp or disease at the root tip (27.8%).",
+   "claim": "Barodontalgia is tooth pain set off by a change in air pressure. When pressure falls on the way up, air trapped in a tooth, for example under a leaking filling, expands and can hurt. Faulty restorations and caries that has not reached the pulp were the most common causes in flight (29.2%), just ahead of a dead pulp or disease at the root tip (27.8%). In a diver, air under pressure can enter through the leak on the way down and expand on the way up.",
    "conditions": "A 2024 review of divers and a 2010 review of fliers, the second read as an abstract. In one common classification, pain on the way up points to a living, inflamed pulp and dull pain on the way down to a dead one; treat that as a guide only. The mechanism is described for diving, and the same gas law applies in flight.",
    "risk": "low",
    "cites": [
@@ -4174,6 +4185,11 @@
      "src": "barodontalgia-divers-2024",
      "loc": "Etiology",
      "quote": "when air trapped expands because the external pressure decreases"
+    },
+    {
+     "src": "barodontalgia-divers-2024",
+     "loc": "Mechanisms",
+     "quote": "during the descent the air breathed can penetrate the tooth"
     },
     {
      "src": "barodontalgia-divers-2024",
