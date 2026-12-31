@@ -47,11 +47,15 @@ function check(save, hub) {
 }
 
 /* ---------- the notice board ---------- */
-const uses = n => Object.entries(n.tally || {}).map(([u, k]) => [(n.bag.find(c => c.u === +u) || {}).id, k]).filter(x => x[0]), kinds = n => n.trail.map((k, i) => n.path.stops[i][k].kind);
+const uses = n => Object.entries(n.tally || {}).map(([u, k]) => [(n.bag.find(c => c.u === +u) || {}).id || (n.knew || {})[u], k]).filter(x => x[0]), kinds = n => n.trail.map((k, i) => n.path.stops[i][k].kind);
 /* what a night did for a job: n is the night, over; x: what the job is about; right: { unit: how many } */
 const NIGHT = {
-  use: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (id === x ? k : 0), 0) >= 2, family: (n, x) => n.won && uses(n).reduce((a, [id, k]) => a + (DEF[id][0].family === x ? k : 0), 0) >= 8, kit: (n, x) => n.won && n.kit === x, charms: n => n.won && n.charms.length > 2, healthy: n => n.won && n.hp * 2 >= n.max,
-  tough: n => kinds(n).some((k, i) => k === 'tough' && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => !!n.bought, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
+  use: (n, x) => n.won && FAR.use[1](n, x) >= 2, family: (n, x) => n.won && FAR.family[1](n, x) >= 8, kit: (n, x) => n.won && n.kit === x, charms: n => n.won && n.charms.length > 2, healthy: n => n.won && n.hp * 2 >= n.max,
+  tough: n => kinds(n).some((k, i) => (k === 'tough' || k === 'boss' && (n.story === 1 || n.story === 2)) && (n.won || i < n.at)), meet: n => kinds(n).includes('encounter'), buy: n => !!n.bought, pal: (n, x) => n.won && !!n.helper && n.helper.id === x, befriend: n => n.friends.length > 0, deep: n => n.won && n.depth > 0, read: n => n.won && !!n.read, streak: n => n.best > 4, right: (n, x, right) => right[x] || 0,
+};
+/* how near a night came to one of those that's done in a single night: out of how many, and how many it was. The best of them is kept on the board, so it never looks as if nothing was counted */
+const FAR = {
+  use: [2, (n, x) => uses(n).reduce((a, [id, k]) => a + (id === x ? k : 0), 0)], family: [8, (n, x) => uses(n).reduce((a, [id, k]) => a + (DEF[id][0].family === x ? k : 0), 0)], charms: [3, n => n.charms.length], streak: [5, n => n.best],
 };
 /* and a patient. units: what they were about; ok: how many were right, of how many */
 const DAY = { see: (v, x) => v.units.includes(x), whole: v => v.ok === v.of, right: (v, x) => v.right[x] || 0 };
@@ -78,13 +82,17 @@ function board(save, hub, rnd = Math.random) {
 const about = (id, x, hub) => ({ tools: () => (DEF[x] || [{}])[0].name, families: () => FAMILIES[x], kits: () => (KITS[x] || { name: '' }).name.toLowerCase(), pals: () => (GERMS[x] || {}).name })[JOBS[id].each] || (() => hub.name(x));
 /* a job as it stands: { id, what, text, says, pay, n, of, done } */
 function job(save, hub, j) {
-  const [id, x] = split(j.id), J = JOBS[id], n = Math.max(0, J.of ? COUNT[J.of](save, hub) - (j.b || 0) : j.n || 0); return { id: j.id, art: [id, x], text: J.text.replace('{x}', J.each ? about(id, x, hub)() || '' : ''), says: J.says, pay: J.pay, n: Math.min(J.n, n), of: J.n, done: n >= J.n };
+  const [id, x] = split(j.id), J = JOBS[id], n = Math.max(0, J.of ? COUNT[J.of](save, hub) - (j.b || 0) : j.n || 0); return { id: j.id, art: [id, x], text: J.text.replace('{x}', J.each ? about(id, x, hub)() || '' : ''), says: J.says, pay: J.pay, n: Math.min(J.n, n), of: J.n, done: n >= J.n, what: J.what, best: FAR[id] ? [Math.min(FAR[id][0], j.m || 0), FAR[id][0]] : null, tried: j.t || 0, clear: /^Clear a night|then clear/.test(J.text) };
 }
 /* how many are done and waiting to be taken down */
 const pinned = save => { const b = save.board; return b && Array.isArray(b.jobs) ? b.jobs : []; }, ready = (save, hub) => pinned(save).filter(j => real(j) && job(save, hub, j).done).length;
 function add(save, f) { const b = save.board; if (!b || !Array.isArray(b.jobs)) return; for (const j of b.jobs) if (real(j)) { const [id, x] = split(j.id); if (JOBS[id].of) continue; const n = +f(id, x) || 0; if (n) j.n = (j.n || 0) + n; } save.setBoard(b); }
 /* a night is over. right: how many were right in each unit */
-const night = (save, n, right) => add(save, (id, x) => NIGHT[id] && NIGHT[id](n, x, right)), visit = (save, v) => add(save, (id, x) => DAY[id] && DAY[id](v, x));
+function night(save, n, right) {
+  const b = save.board; if (b && Array.isArray(b.jobs)) { for (const j of b.jobs) if (real(j)) { const [id, x] = split(j.id); if (JOBS[id].what === 'day') continue; j.t = (j.t || 0) + 1; if (FAR[id]) j.m = Math.max(j.m || 0, FAR[id][1](n, x)); } save.setBoard(b); }
+  add(save, (id, x) => NIGHT[id] && NIGHT[id](n, x, right));
+}
+const visit = (save, v) => add(save, (id, x) => DAY[id] && DAY[id](v, x));
 /* where one sits on the board now, by its id: another tab may have taken it down */
 function find(save, id) { save.reread(); const b = save.board; return b && Array.isArray(b.jobs) ? [b, b.jobs.findIndex(j => real(j) && j.id === id)] : [null, -1]; }
 const down = (b, i) => ({ ...b, jobs: b.jobs.map((j, k) => k === i ? null : j), was: [split(b.jobs[i].id)[0], ...(b.was || [])].slice(0, LATELY) });

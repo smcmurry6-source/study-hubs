@@ -9,7 +9,7 @@
      sets   (its kit's has(key) asks the save: which wrappers were found) a picture of the seconds since the beat began, for each scene, with film.js's own tools. x is right and y is up. In the practice, look() and at() turn a place in its rooms into that
    A picture is only ever a number of seconds. Nothing carries over from the last one */
 'use strict';
-const { PI, clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, looks = require('./looks.js'), { STORY } = require('../data/story.js'), { STAFF, REGULARS } = require('../data/town.js'), { WORDS } = require('../data/almanac.js'), PLACES = require('./places.js');
+const { PI, clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, flood = require('./flood.js'), looks = require('./looks.js'), { STORY } = require('../data/story.js'), { STAFF, REGULARS } = require('../data/town.js'), { WORDS } = require('../data/almanac.js'), PLACES = require('./places.js');
 const said = (r, i, ms, more) => { const [who, , say] = STORY[r].nights[2].after[i]; return { s: 'chair', who: who === 'you' ? 'Timmy' : STORY[r].name, say, ms, ...more }; };
 const R2 = Math.SQRT1_2, look = (x, y, z) => [(x - z) * R2, y * .866 - (x + z) * R2 * .5];      // a place in the practice, as the camera has it
 
@@ -70,13 +70,14 @@ const gumwood = {
     const bowl = (x, y, z) => { const [a, b] = look(x, y, z), at = (dx, dy, hw, hh, c, n) => E.fx(0, Math.round(X(a)) + dx, Math.round(Y(b)) - dy, 900 + n, hw, hh, 0, 0, c, 1, false); at(0, 3, 5, .5, [.8, .86, .92], 1); at(0, 2, 5, .5, [.46, .6, .76], 1); at(0, 1, 4, .5, [.38, .5, .68], 1); at(0, 0, 3, .5, [.3, .4, .58], 1); at(0, 3, 3.5, .5, [.36, .2, .2], 2); at(-4, 4, .5, 1, [1, .62, .28], 3); at(3, 4, .5, 1.5, [1, .7, .36], 3); at(4, 5, 1, .5, [.95, .55, .22], 3); };
     return {
       raft(t, i) {
-        w.raft = null; const gum = w.land('gumwood'); gum.reset(); gum.well(3, 24); gum.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick }); put('pool', k.still ? 0 : Math.floor(w.time * 3) % 4, 66, -14, 76);
+        w.raft = null; const gum = w.land('gumwood'); gum.reset(); gum.well(3, 24); gum.draw({ X, Y, dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick, wet: true }); flood(w, { X, Y, z: 76, still: k.still, lamps: [[110, 1]] }); flood.ring(w, X(60), Y(-13), 66, 79, k.still);
         const wave = i === 2 && t > 1.7; crew(60, -11, 80, 1, i === 2 && t < 1.8 ? 'redcomplex' : null); k.timmy(wave ? 'timC' : 'timA', wave ? 13 + (k.still ? 1 : Math.floor(t * 7) % 4) : k.still ? 0 : Math.floor(t * 5) % 3, -54, 0, 84); light(-38, 46, 96, 120, .3, [1.25, 1.1, .85], .04);
         const to = i === 2 ? ease(0, 1, t) : 0; return { who: i ? lerp(-54, 60, to) : lerp(-40, 60, ease(.4, 2.6, t)), cam: [i ? lerp(-30, 34, to) : lerp(20, 34, ease(0, 3, t)), 50, i ? 164 : lerp(204, 168, ease(0, 3, t))], env: BELOW };
       },
       away(t) {
         const x = -24 + 14 * t + 7 * t * t;      // slowly, then with the tide
-         put('far', 0, 0, -8, -400, { map: looks.HEALED }, .35); water(null); crew(x, -14, 20, 1, 'redtan'); light(x + 40, -20, 90, 90, .5 * flick(5), C.warm, .1);
+        /* the last bank of the village, a long way back, with its houses standing on it */
+        const gum = w.land('gumwood'); gum.reset(); gum.well(3, 24); gum.draw({ X: (v, p = 1) => X(v, p * .5), Y: (v, p = 1) => Y(v + 26, p), dt: k.still ? 0 : 1 / 60, heal: 0, fl: flick, wet: true }); flood(w, { X, Y, z: 90, shore: -420, top: 6, still: k.still, lamps: [[x + 50, 1]] }); flood.ring(w, X(x), Y(-16), 66, 93, k.still); crew(x, -14, 96, 1, 'redtan'); light(x + 40, -20, 90, 90, .5 * flick(5), C.warm, .1);
         return { who: Math.min(x, 90), cam: [lerp(0, 70, ease(0, 4.6, t)), 40, lerp(168, 196, ease(0, 4.6, t))], env: { ...BELOW, vig: .5 } };
       },
       chair(t, i) {

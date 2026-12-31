@@ -1,0 +1,282 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0293",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Only C and D say what the metal-dense speck is ('root filling material'), and the stem already rules out A (normal bone at the root tips) and B (two failed courses). The diagnosis can be reached by matching words, so the question really rests on surgery versus an antifungal, which does need knowledge.",
+          "suggestion": "Drop 'root filling material' from C and D: 'A fungus ball has formed in the sinus; refer for sinus surgery' / '...; prescribe an antifungal'. The explanation then makes the link to the speck."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "D is wrong only because the fungus is not invading tissue, but the stem never says so; 'healthy' is the only hint.",
+          "suggestion": "Add to the CT sentence: 'and its bony walls are intact'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0299",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem announces the answer. It says the surgeon 'works with the unaided eye and shapes the root end with a bur', and B says the 94% 'comes from surgery with a microscope and ultrasonic tips', the exact opposite. Anyone can see that a figure from high-tech surgery will not fit a low-tech surgeon. 'It heals 94% of the time' also rules out C, which says the figure counts unhealed teeth.",
+          "suggestion": "Take the method out of the options and make the student supply the size of the gap: ask what success rate pooled studies suggest for this surgeon's method, with choices such as 'About the same, 94%', 'Slightly lower, near 85%', 'Much lower, near 60%' and 'Unknown; the older way was never studied' (key: near 60%)."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "In the explanation, 'But both of these count success. They come from separate studies' follows a sentence about tooth-survival figures, so 'both of these' is unclear.",
+          "suggestion": "'But the 94% and the 59% both count success, not survival. They come from separate studies, so the true gap may be smaller.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0295",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D describes a harm, not a reason to wait: nobody would leave a gap so that the lower teeth hit the cusp again. A is ruled out by first-year knowledge that enamel does not regrow. The real choice is B or C.",
+          "suggestion": "Replace D with a reason to wait that tempts, such as 'The pulp horn's nerve endings die back, so it stops hurting' or 'Fluoride varnish hardens the ground surface'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0291",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "'Theirs' in A and B has nothing to refer to: the stem speaks only of tooth 10 and never mentions the other teeth. A is read first and says 'Leave it out; its root is more likely to shorten than theirs'.",
+          "suggestion": "Use 'than the other teeth's roots' in both, or 'than a living tooth's root'."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is close to part of the evidence: the cited meta-analysis found significantly less shortening in root-filled teeth. It is wrong only because 'protected' is absolute, and its why line does not say that these teeth often shorten less.",
+          "suggestion": "Make D plainly wrong ('its root cannot shorten'), or add to its why line: 'It may shorten a little less, but it is not protected.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0297",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A can be picked by common sense. The stem describes a tip held on the post 'for several minutes' and A says 'pausing often', the direct reverse. The stem also cancels D ('no sodium hypochlorite has been used yet') and B ('probes normally all around'), and B and C could not have prevented an injury from the ultrasonic step anyway. A is the only choice that changes what the dentist did.",
+          "suggestion": "Make the wrong choices changes to the same step: 'Turning up the power to finish sooner', 'Moving the tip around the post without stopping', 'Placing a dental dam before starting'. Key: 'Spraying water on the post and pausing often'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not say whether water was running. If it was, half of the key would not have been a change.",
+          "suggestion": "Say 'holds a dry ultrasonic tip' once the wrong choices are stronger, or keep it out and say in the explanation that the tip was run dry."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0290",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A can be picked with no knowledge of transient apical breakdown. At six months every finding is moving the right way (cold response back 'again', dark area no larger, nothing hurts), and A is the only moderate choice. C jumps to a cyst and surgery, and D ends all checks while the stem still reports a dark area. Only B has any pull, and the stem has already contradicted 'the pulp is dying'.",
+          "suggestion": "Give the rivals believable readings of the same facts: B 'The cold response is false, because nerves outlast blood flow; start a root canal', C 'The pulp is alive but the bone is infected; start a root canal', D 'The pulp is recovering; do a pulpotomy to help it'. Keep A."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0296",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The answer comes from position alone, with nothing known about jaw necrosis or the drug. The stem puts the bare bone 'next to the neck of the tooth', names the dental dam and says the bone at the root tips is normal. That last line removes A and C together, since both act 'past the root tip', and B would affect the whole jaw. D is the only choice that touches the neck of the tooth.",
+          "suggestion": "Replace A or C with something else that acts at the neck, such as 'A high temporary filling overloading the tooth' or 'Bleach leaking under the dam onto the gum' with a stem detail that rules it out, and replace 'under a dental dam' with 'under routine isolation' so the stem does not name the culprit."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The clamp link rests on one case report. The explanation says so, but the cue and D's why line read as settled.",
+          "suggestion": "In D's why line: 'If it pinches the gum, it can uncover bone, as in one reported case.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0294",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "B and C are dead choices. Both buy an apex locator, which finds no canals, so they would tie at no gain and neither can be 'the most'. A student who only knows what an apex locator does is left with a coin flip between A and D, and 'unaided eye' in D points to the bigger room for improvement.",
+          "suggestion": "Ask it directly: 'A dentist who already uses loupes buys a microscope to find more second mesiobuccal canals in upper first molars. What should she expect?' Choices: 'About four times as many', 'A few more; most of the gain came with the loupes' (key), 'Fewer, because the field is narrower', 'The same number, but each found sooner'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem asks about general dentists, but the figures come from one nonrandomized study of endodontists. The explanation names endodontists but does not say the result is being stretched.",
+          "suggestion": "Add: 'General dentists may find fewer, but the pattern should be similar', or drop 'general' from the stem."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0298",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C and D carry the names of the two diagnoses in the stem ('air has entered the tissues' and an 'air syringe'; an 'allergic reaction' and 'hives', 'itches'), so both are plainly useful clues and the search narrows to A or B. A student who believes that fast swelling means allergy will still miss it, so it does test something.",
+          "suggestion": "Reword C so it does not repeat 'air': 'The canals were being dried with the three-way syringe when it began'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0292",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "D's why line says 'A normal cold response is what this damage needs'. The damage needs living tissue; the cold response is only a sign of it.",
+          "suggestion": "'A normal cold response only shows that living tissue is still there to feed the damage, not that the pulp is healthy.'"
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation says 'the root can break through'. It is the damage that breaks through the root.",
+          "suggestion": "'and the damage can break through the root.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0300",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "key",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem hands over both halves of the key. 'Sharply curved' and 'breaks at the bend' match 'Bending at the curve' in B and D, and 'spins freely' contradicts 'the tip caught' in A and C. Between B and D, 'run the file faster' sounds reckless, and the file spinning 'there' for several seconds points to 'keep the file moving'. No knowledge of file fatigue is needed.",
+          "suggestion": "Give clues that need interpreting: 'The motor never reaches its torque limit' in place of 'spins freely', and 'It breaks partway along its length' in place of 'at the bend'. Change B's action to one that tempts: 'Bending at the curve with every turn; set a lower torque limit' (which guards against twisting, not bending)."
+        },
+        {
+          "check": "key",
+          "severity": "medium",
+          "detail": "The keyed fix is not the best one for this case. The file had already reached full length and was left spinning there, so the first change is to take it out at once. The explanation says so ('Once it reaches length, take it out'), but D and the cue tell the student only to keep it moving up and down, which could be read as pumping a rotary file at full length and over-cutting the root end.",
+          "suggestion": "Either have the file stop and spin at the bend before it reaches length, so D is the right fix, or change D to 'Bending at the curve with every turn; keep the file moving and take it out once it reaches length'. If D gets longer, lengthen the others to match. Add 'take it out at length' to the cue."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "A's why line ('a stiffer file does worse in a curve, because each turn strains it more') is true, but nothing in the cited record covers stiffness.",
+          "suggestion": "Add a source on file size or taper and fatigue to EN-207, or say only that the tip was not caught."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

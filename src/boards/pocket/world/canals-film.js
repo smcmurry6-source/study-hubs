@@ -1,7 +1,9 @@
 /* How the story ends there. The Canals, and the end of Act 1: the last boat out, Juno's last visit, the arrow in the wall, a question Rosa doesn't answer, and somebody who whistles.
    ending.js says what a film is, and lends this one its tools; it's in the region's own script (regions/canals.js), so the second one isn't full of films */
 'use strict';
-const { PI, clamp, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, looks = require('./looks.js'), { STAFF, REGULARS } = require('../data/town.js');
+const { PI, clamp, hex, lerp, C } = require('./kit.js'), M = require('./atlas.js').mat, looks = require('./looks.js'), { STAFF, REGULARS } = require('../data/town.js');
+/* the captain asleep, two of her a breath apart, a row at a time: how many squares, and what color (tools/pocket/bake/nap.py) */
+const NAP = require('./nap.json'), ASLEEP = NAP.frames.map(f => f.split('|').map(r => [...r.matchAll(/(\d*)(\D)/g)].map(m => [+m[1] || 1, m[2] === '.' ? null : hex(NAP.inks[m[2]]).map(v => v * .88)])));
 module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
   const CREW = [['lodger', -52, 0], ['fourthcanal', -26, 2], ['wisp', 0, 1], ['faecalis', 28, 3], ['rafter', 56, 1]], CARVED = [-24, -26];
   return {
@@ -18,7 +20,7 @@ module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
       { s: 'wall', who: 'Timmy', say: 'Somebody’s been down here before me.', ms: 3800 },
       { s: 'desk', who: 'Timmy', say: 'Rosa, who’s A.L.?', ms: 3200, alt: 'The front desk, late. Rosa is doing the books.' },
       { s: 'desk', who: 'Rosa', say: 'It’s late, Doctor. You’ve left your lamp on.', ms: 4600, fx: [[.4, 'page']] },
-      { s: 'ferry', ms: 8600, still: 4.6, fx: [[.5, 'oar'], [2.2, 'whistled']], alt: 'The ferry is tied up, with a sign on it: Back soon. Captain Juno is flat on her back on the deck, asleep. A little boat goes by with a lamp and nobody in it, and somebody whistles five notes. It isn’t her.' },
+      { s: 'ferry', ms: 8600, still: 4.6, fx: [[.5, 'oar'], [2.2, 'whistled']], alt: 'The ferry is tied up, with a sign on it: Back soon. Captain Juno is asleep on the deck under a blanket, her eyes shut and her cap slipped down. A little boat goes by with a lamp and nobody in it, and somebody whistles five notes. It isn’t her.' },
     ],
     sets(k) {
       const { w, E, put, light, shade, X, Y, ease, now, stars, falling, sky, lamp, NIGHT, WARM, MOON } = k, inside = (folk, cat) => w.practice(0, { folk, cat }), flick = i => 1 + (k.still ? 0 : .07 * Math.sin(w.time * 9 + i * 7) * Math.sin(w.time * 5.3 + i * 3)), bob = p => k.still ? 0 : Math.round(Math.sin(w.time * 1.2 + p) * 1.3);
@@ -53,8 +55,8 @@ module.exports = ({ said, look, person, tim, BED, word, ROSA, SEA }) => {
           const s = sky(), f = k.still ? 0 : Math.floor(w.time * 2.4) % 4, b = bob(0), SEA = [[M.WATER, M.ASPH]]; stars(s.clear ? 1 : .6); put('harbor', 0, 90, -6, -300, { bias: -.08 }, .3); lamp(266, 79, .3, 1);
           for (let i = -2; i < 3; i++) { put('sea', (f + 1) % 4, i * 320 + 60 - (now() * 4) % 320, -18, -200, { map: SEA, bias: -.14 }, .5); put('sea', f, i * 320 - (now() * 6) % 320, -34, 70, { map: SEA }); } for (const [y, a] of [[-46, .5], [-54, .6], [-64, 1]]) k.box(w.V.x, y - 140, 125, E.vw, 140, [.055, .05, .14], a);
           put('ferry', 0, 0, b, 0); light(-52, 72, 50, 70, .5, WARM, .14); light(-28, 42, 50, 78, .7, WARM, .22); light(60, 50, 90, 110, .4, MOON);
-          /* she's flat on her back. In the whole game she never was */
-          const breath = k.still ? 0 : Math.round(Math.sin(t * 1.5) * .6); put('juno', 0, 70, 15 + b + breath, 30, { rot: -PI / 2, bias: .1 }); shade(34, 3 + b, 30, 34); if (!k.still) for (let j = 0; j < 3; j++) { const a = (t * .28 + j / 3) % 1, x = -4 - a * 12 + Math.sin(a * 7) * 3, y = 24 + b + a * 30, z = 1 + a * 1.2; for (const [dx, dy, p, q, r] of [[0, 2, 1.6, .5, 0], [0, 0, 1.9, .5, -.9], [0, -2, 1.6, .5, 0]]) E.fx(0, X(x) + dx * z, Y(y) - dy * z, 60, p * z, q * z, r, 0, [.8, .86, 1], .8 * Math.sin(a * PI), false); }
+          /* she's fast asleep. In the whole game she never was */
+          shade(28, 3 + b, 44, 34); ASLEEP[k.still || Math.sin(t * 1.7) < 0 ? 0 : 1].forEach((row, r) => { let x = Math.round(X(-18)); const y = Math.round(Y(46 + b)) + r; for (const [n, ink] of row) { if (ink) E.fx(0, x + n / 2, y + .5, 34, n / 2, .5, 0, 0, ink, 1, false); x += n; } }); light(20, 34, 60, 60, .3, WARM); if (!k.still) for (let j = 0; j < 3; j++) { const a = (t * .28 + j / 3) % 1, x = 12 + a * 14 + Math.sin(a * 7) * 3, y = 36 + b + a * 30, z = 1 + a * 1.2; for (const [dx, dy, p, q, r] of [[0, 2, 1.6, .5, 0], [0, 0, 1.9, .5, -.9], [0, -2, 1.6, .5, 0]]) E.fx(0, X(x) + dx * z, Y(y) - dy * z, 60, p * z, q * z, r, 0, [.8, .86, 1], .8 * Math.sin(a * PI), false); }
           /* BACK SOON, on a string */
           { const x = 98, y = 35 + b; k.box(x, y, 40, 11.5, 8, [.36, .22, .16], 1); k.box(x, y, 41, 10.5, 7, [.9, .82, .66], 1); for (const d of [-8, 8]) k.box(x + d, y + 10, 40, .5, 3, [.5, .4, .34], 1); ['BACK', 'SOON'].forEach((l, r) => word(k, l, x - 7.5, y + 5.5 - r * 7, 42, [.3, .16, .2])); }
           /* the boat, its lamp, and no one */

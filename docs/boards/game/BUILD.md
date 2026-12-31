@@ -174,7 +174,7 @@ recipe is made once. **Each brief is one session and one PR into `claude/boards-
 
 ## Part 3: the world
 
-Each region: its look, five germs, five encounters, its own rule, its person's three nights, its healed version, its two songs
+Each region: its look, five germs (six since 2026-12-30), five encounters, its own rule, its person's three nights, its healed version, its two songs
 with the parts that react ([ART_AND_SOUND.md](ART_AND_SOUND.md), "Fresh, and listening to you") and its sounds, and its share of [LORE.md](LORE.md): threads, legend, postcard, staged ending, callbacks and ten small details. Each ends with a contact sheet and a short recording for Sam, who can say "change this" while the next one
 is being built.
 

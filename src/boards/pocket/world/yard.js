@@ -9,8 +9,8 @@ const LAWN = { winter: [M.SNOW, M.SNOW, 95], spring: [81, 80, 81], summer: [83, 
 /* a tree's two greens: spring's are in blossom at first, fall's each have their own */
 const LEAVES = { bloom: [[86, 87], [87, 86], [86, 86]], spring: [81, 80], summer: [92, 93], fall: [[88, 90], [89, 88], [90, 93], [91, 88], [88, 89]] };
 const { TREES, BUSHES, POSTS } = require('./lawn.js');
-/* light for each season's day, and what the edge of the world fades to */
-const DAY = { winter: { bg: [.75, .82, .93], warm: [.97, 1, 1.05] }, spring: { bg: [.72, .87, .88], warm: [1.01, 1.01, .99] }, summer: { bg: [.6, .83, .87], warm: [1.05, 1.01, .94] }, fall: { bg: [.88, .81, .72], warm: [1.07, .98, .9] } }, NIGHT = [.1, .12, .27], DUSK = [.82, .52, .54];
+/* light for each season's day, and what the edge of the world fades to. Held well under white: snow at noon was a glare, with nothing in it easy to look at */
+const DAY = { winter: { bg: [.5, .6, .8], warm: [.89, .89, .92] }, spring: { bg: [.58, .76, .79], warm: [.94, .93, .9] }, summer: { bg: [.48, .71, .77], warm: [.97, .92, .85] }, fall: { bg: [.74, .66, .58], warm: [.98, .9, .82] } }, NIGHT = [.1, .12, .27], DUSK = [.82, .52, .54];
 
 module.exports = function yard(w) {
   const { V, calm } = w, FALL = Array.from({ length: 170 }, (_, i) => [rnd(i), rnd(i + 200), .5 + rnd(i + 400), rnd(i + 600) * TAU]);
@@ -86,7 +86,7 @@ module.exports = function yard(w) {
   /* what falls, drifts and glows. On top of everything, in the picture's own pixels. None of it when motion is off */
   function weather(dt, P) {
     if (calm) return; const E = w.E, { wet, s } = look(), t = w.time, gone = (k, i) => i / FALL.length > k, X = V.ax - V.x, Y = V.ay + V.y;
-    if (wet.snow > .04) FALL.forEach((f, i) => { if (gone(wet.snow, i)) return; const x = (f[0] * E.vw + t * 7 * f[2] + Math.sin(t + f[3]) * 5 + X + 4000) % E.vw, y = (f[1] * E.vh + t * 17 * f[2] + Y + 4000) % E.vh; E.fx(0, x, y, 900, f[2] > 1.15 ? 1 : .5, f[2] > 1.15 ? 1 : .5, 0, 0, C.white, f[2] > 1 ? .8 : .5, false); });
+    if (wet.snow > .04) FALL.forEach((f, i) => { if (gone(wet.snow * (1 - sky.light * .45), i)) return; const x = (f[0] * E.vw + t * 7 * f[2] + Math.sin(t + f[3]) * 5 + X + 4000) % E.vw, y = (f[1] * E.vh + t * 17 * f[2] + Y + 4000) % E.vh; E.fx(0, x, y, 900, f[2] > 1.15 ? 1 : .5, f[2] > 1.15 ? 1 : .5, 0, 0, C.white, (f[2] > 1 ? .8 : .5) * (1 - sky.light * .35), false); });
     if (wet.rain > .06) { const c = sky.light > .4 ? [.86, .94, 1] : [.5, .62, .9]; FALL.forEach((f, i) => { if (gone(wet.rain * 1.1, i)) return; const v = 250 * (.8 + f[2] * .4), x = (f[0] * E.vw - t * v * .22 + X + 9e5) % E.vw, y = (f[1] * E.vh + t * v + Y + 4000) % E.vh; E.fx(0, x, y, 900, .5, 3 + f[2] * 2, .22, 0, c, .42, false); }); for (let i = 0; i < 7; i++) { const k = (t * 1.7 + rnd(i)) % 1, n = Math.floor(t * 1.7 + rnd(i)), x = -180 + rnd(n + i * 31) * 740, p = P(x, 0, (x > 112 ? 340 : 232) + rnd(n + i * 57) * (x > 112 ? 80 : 190)); E.fx(3, p[0], p[1], p[2] + 1, 5 * k + 1, 2.4 * k + .5, 0, k, c, .5 * (1 - k), false); } }
     // banks of it: over the harbor, along the street and the front lawn, and out behind the trees
     if (wet.fog > .1) for (let i = 0; i < 26; i++) { const back = i % 5 === 4, x = ((rnd(i) * 1080 + t * (3 + rnd(i + 9) * 4)) % 1080) - 340, p = P(x, back ? 14 : rnd(i + 5) * 12, back ? -60 - rnd(i + 20) * 120 : 280 + rnd(i + 20) * 350); E.fx(1, p[0], p[1], back ? p[2] : 880, 100 + rnd(i + 2) * 70, 17 + rnd(i + 3) * 14, 0, 0, mix([.2, .23, .4], [.95, .93, .9], sky.light), Math.min(.62, wet.fog * .7), false); }
@@ -98,8 +98,8 @@ module.exports = function yard(w) {
   function light(c, far) {
     const { light: k, gold, dull, dir, s, high } = look(), day = DAY[s.name], was = DAY[s.was], tone = f => mix(was[f], day[f], s.turned), v = [(dir[0] - dir[2]) * Math.SQRT1_2, dir[1] * .866 - (dir[0] + dir[2]) * .3536, (dir[0] + dir[2]) * .6124 + dir[1] * .5], sunny = .47 * step(-4, 11, high) * (1 - .62 * dull), byDay = sunny > .12;
     const bg = mix(mix(NIGHT, tone('bg'), k), DUSK, gold * .55), warm = mix([1, 1, 1], tone('warm'), k), grade = mix(warm, [1.17, .97, .84], gold * .8), gray = dull * k * .5;
-    return { practice: true, up: [0, .866, .5], amb: [lerp(.13, .25 + gray * .16, k) + gold * .035, .07, 0, 0], moon: byDay ? [...v, sunny] : [-.45, .72, .53, .13 + .06 * gold], moonC: byDay ? [...mix([1.1, 1.02, .86], [1.6, .92, .5], gold), 1] : [...mix([.6, .8, 1.35], [1.3, .75, .8], gold), 1], sun: byDay ? [.72 * (1 - dull * .8), 70, 0, 0] : [0, 0, 0, 0],
-      fog: [-1000, 1, 0, 0], fogC: [0, 0, 0, 1], bg0: bg, bg1: bg, edge: [c[0] + 8, w.E.vh - c[1] + 4, far, 1], warm: mix(grade, [.93, .97, 1.02], gray), vig: lerp(.42, .16, k), bloom: lerp(.55, .3, k) };
+    return { practice: true, up: [0, .866, .5], amb: [lerp(.13, .19 + gray * .1, k) + gold * .035, .07, 0, 0], moon: byDay ? [...v, sunny] : [-.45, .72, .53, .13 + .06 * gold], moonC: byDay ? [...mix([1.1, 1.02, .86], [1.6, .92, .5], gold), 1] : [...mix([.6, .8, 1.35], [1.3, .75, .8], gold), 1], sun: byDay ? [.72 * (1 - dull * .8), 70, 0, 0] : [0, 0, 0, 0],
+      fog: [-1000, 1, 0, 0], fogC: [0, 0, 0, 1], bg0: bg, bg1: bg, edge: [c[0] + 8, w.E.vh - c[1] + 4, far, 1], warm: mix(grade, [.93, .97, 1.02], gray), vig: lerp(.42, .26, k), bloom: lerp(.55, .22, k) };
   }
   return { look, greens, draw, weather, light, dressed, brolly, ground };
 };

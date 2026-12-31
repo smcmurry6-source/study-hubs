@@ -7,7 +7,7 @@ const beats = JSON.parse(fs.readFileSync(path.join(dir, 'rush/beats.json'), 'utf
 const css = read('src/boards/pocket/ui/pocket.css').replace(/url\("([\w-]+\.woff2)"\)/g, (_, name) =>
   'url(data:font/woff2;base64,' + fs.readFileSync(path.join(__dirname, '../../../hubs/boards/game', name)).toString('base64') + ')');
 const opening = read('src/boards/pocket/ui/opening.js');
-const band = opening.slice(opening.indexOf('.dp-game .dp-band{'), opening.indexOf('.dp-game .dp-dip{'));
+const band = opening.slice(opening.indexOf('.dp-game .dp-band{'), opening.indexOf('@media(max-aspect-ratio:1/1){.dp-game .dp-band{'));
 fs.mkdirSync(out, {recursive:true});
 
 async function shoot() {

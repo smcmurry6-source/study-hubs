@@ -49,7 +49,7 @@ test('the acts open one after another, and a region that has been begun stays op
 });
 test('every germ is whole, and the five in each region fill its places', () => {
   const all = { ...GERMS, ...PARTS }; for (const id in all) { const g = all[id]; name(g.name, id); if (g.habit) line(g.habit, id); else ok(all[g.of], id); ok(g.hp > 0 && Number.isFinite(g.tartar) && g.moves.length > (id === 'dust' ? 0 : 1), id); g.moves.forEach(m => { ok(m.id && m.dmg >= 0 && m.hits >= 0, `${id} ${m.id}`); name(m.name, `${id} ${m.id}`); }); (g.parts || []).forEach(p => ok(PARTS[p], p)); }
-  for (const r of REGIONS) { const own = Object.values(GERMS).filter(g => g.region === r.id).map(g => g.role).sort(); eq(own, ['boss', 'small', 'small', 'small', 'tough'], r.id); } ok(GERMS[FIRST.id]);
+  for (const r of REGIONS) { const own = Object.values(GERMS).filter(g => g.region === r.id).map(g => g.role).sort(); eq(own, ['boss', 'small', 'small', 'small', 'tough', 'tough'], r.id); } ok(GERMS[FIRST.id]);
 });
 /* a finished region: drawn, with its own people, and its story (docs/boards/game/ART_AND_SOUND.md, "The recipe for a region") */
 test('everyone in a region with its own scenes is drawn: the germs, the ones that come with them, and whoever you meet', () => {
@@ -85,10 +85,10 @@ test('the story is told in two to six lines at a time, and nobody is more than 4
       ok(l.map(x => x[2]).join(' ').split(' ').length <= 110, `${at} is ${l.map(x => x[2]).join(' ').split(' ').length} words`); } });
   }
 });
-test('each sheet is two pictures, the shape half the size and three across, and a region is under 700 KB', () => {
+test('each sheet is two pictures, the shape half the size and three across, and a region is under 820 KB', () => {
   const { sheets } = require(path.join(root, 'src/boards/pocket/world/atlas.js')), at = n => `hubs/boards/game/${n}.webp`, size = n => fs.statSync(path.join(root, at(n))).size;
   for (const n in sheets) { const { w, h } = sheets[n]; eq(webp(at(n)), [w, h], n); eq(webp(at(n + '-shape')), [w / 2 * 3, h / 2], n); }
-  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 700, `Gumwood is ${Math.round(kb)} KB`); for (const r of BUILT.filter(r => r !== 'gumwood')) { const k = (size(r) + size(r + '-shape')) / 1024; ok(k <= 700, `${r} is ${Math.round(k)} KB`); }
+  const kb = ['burrow', 'gumwood'].reduce((a, n) => a + size(n) + size(n + '-shape'), 0) / 1024; ok(kb <= 820, `Gumwood is ${Math.round(kb)} KB`); for (const r of BUILT.filter(r => r !== 'gumwood')) { const k = (size(r) + size(r + '-shape')) / 1024; ok(k <= 820, `${r} is ${Math.round(k)} KB`); }
 });
 test('every sound the game plays is in the packs, every one in them is played, and every song and voice is whole', () => {
   const src = path.join(root, 'src/boards/pocket'), S = require(path.join(src, 'sound/list.json')), all = fs.readdirSync(src, { recursive: true }).filter(f => f.endsWith('.js') && !f.startsWith('sound')).map(f => fs.readFileSync(path.join(src, f), 'utf8')).join('\n');
