@@ -3837,8 +3837,8 @@
   {
    "id": "EN-157",
    "topic": "endo-planning",
-   "claim": "Triple antibiotic paste, a dressing used in revitalization, is a mix of ciprofloxacin, metronidazole and minocycline, a tetracycline. Double antibiotic paste leaves the minocycline out, and other versions put clindamycin or cefaclor in its place. For a patient allergic to one of the antibiotics, use a different antibiotic or calcium hydroxide.",
-   "conditions": "A 2022 consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document could not be opened. Minocycline as a tetracycline rests on LD-1. Do not key one dressing as better than another.",
+   "claim": "Triple antibiotic paste, a dressing used in revitalization, is a mix of ciprofloxacin, metronidazole and minocycline, a tetracycline. Double antibiotic paste leaves the minocycline out, and other versions put clindamycin or cefaclor in its place. For a patient allergic to one of the antibiotics, use a different antibiotic or calcium hydroxide. Of the three drugs, minocycline is the one that can darken the crown.",
+   "conditions": "A 2022 consensus of Chinese experts that sets out the AAE and ESE recommendations; the AAE document could not be opened. Minocycline as a tetracycline rests on LD-1. Do not key one dressing as better than another. The darkening rests on one case and a small test on extracted teeth, read as an abstract.",
    "risk": "high",
    "cites": [
     {
@@ -3855,6 +3855,11 @@
      "src": "regen-endo-consensus-2022",
      "loc": "General health assessment",
      "quote": "If the patient is allergic to specific antibiotic, alternative antibiotics or Ca (OH) 2 should be selected for intracanal medication"
+    },
+    {
+     "src": "tap-discoloration-2010",
+     "loc": "Abstract",
+     "quote": "Among the components of the triple antibiotic paste, only minocycline caused the tooth discoloration"
     }
    ],
    "units": [
@@ -3915,8 +3920,8 @@
   {
    "id": "EN-159",
    "topic": "endo-irrigation-obturation",
-   "claim": "True hypersensitivity to sodium hypochlorite is rare but reported, with both local and body-wide reactions during a root canal. Ask about reactions to household bleach before using it. When the history suggests an allergy, have it tested and use an irrigant without hypochlorite. Hives are usually an allergic sign, while dry, sore skin only where bleach touched is irritation.",
-   "conditions": "Case reports from 1989 and 1994, read as abstracts. Irritant dermatitis rests on LX-1. Hives have other causes too, so the history raises suspicion and testing settles it. An irrigant without hypochlorite does not dissolve pulp tissue (EN-76).",
+   "claim": "True hypersensitivity to sodium hypochlorite is rare but reported, with both local and body-wide reactions during a root canal. Ask about reactions to household bleach before using it. When the history suggests an allergy, have it tested and use an irrigant without hypochlorite. Hives are usually an allergic sign, while dry, sore skin only where bleach touched is irritation. Strong or long contact with bleach can burn skin without any allergy.",
+   "conditions": "Case reports from 1989 and 1994 and a 2019 toxicology review, all read as abstracts. Irritant dermatitis rests on LX-1. Hives have other causes too, so the history raises suspicion and testing settles it. An irrigant without hypochlorite does not dissolve pulp tissue (EN-76).",
    "risk": "high",
    "cites": [
     {
@@ -3938,6 +3943,16 @@
      "src": "medlineplus-hives",
      "loc": "Summary",
      "quote": "An allergic reaction to a drug or food usually causes them"
+    },
+    {
+     "src": "naocl-toxicology-2019",
+     "loc": "Abstract",
+     "quote": "Prolonged or extensive exposure may cause skin irritation and damage to the skin or dermal hypersensitivity"
+    },
+    {
+     "src": "naocl-toxicology-2019",
+     "loc": "Abstract",
+     "quote": "High concentration solutions have caused severe chemical skin burns"
     }
    ],
    "units": [
@@ -4077,6 +4092,11 @@
      "src": "molar-chamber-landmarks-2004",
      "loc": "Abstract",
      "quote": "The pulp chamber ceiling was at the level of the cementoenamel junction in maxillary, 98%, and mandibular, 97% of the specimens"
+    },
+    {
+     "src": "molar-chamber-landmarks-2004",
+     "loc": "Abstract",
+     "quote": "pulp chamber height, maxillary = 1.88 +/- 0.69, mandibular = 1.57 +/- 0.68"
     },
     {
      "src": "molar-chamber-landmarks-2004",

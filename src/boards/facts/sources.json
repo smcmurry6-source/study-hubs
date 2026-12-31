@@ -11849,5 +11849,23 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20303049&retmode=xml",
     "kind": "xml",
     "date": "2010"
+  },
+  "tap-discoloration-2010": {
+    "title": "Tooth discoloration of immature permanent incisor associated with triple antibiotic therapy: a case report",
+    "org": "Journal of Endodontics",
+    "citation": "J Endod 2010; PMID 20478471",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20478471/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=20478471&retmode=xml",
+    "kind": "xml",
+    "date": "2010"
+  },
+  "naocl-toxicology-2019": {
+    "title": "The clinical toxicology of sodium hypochlorite",
+    "org": "Clinical Toxicology",
+    "citation": "Clin Toxicol (Phila) 2019; PMID 30689457",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30689457/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30689457&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
   }
 }
