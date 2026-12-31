@@ -1,0 +1,87 @@
+[
+ {
+  "id": "b-oms-0121",
+  "key": "C",
+  "sure": [
+   52,
+   48
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Firm, vital teeth with no periapical lesion are kept, which rules out B and D; left body swelling with a numb lip fits either site, and the lack of retromolar ecchymosis leans slightly toward the premolars.",
+   "Intact, firm, vital teeth with no periapical lesion are kept, which rules out extraction; the site is close to a guess, with left body swelling and lip numbness fitting either pair and the premolar region slightly favored."
+  ]
+ },
+ {
+  "id": "b-opath-0132",
+  "key": "C",
+  "sure": [
+   60,
+   54
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "Vital lower incisors in a 45-year-old Black woman mean periapical cemento-osseous dysplasia, which grows more opaque over time; asking how it will look many years from now hints that it is still at the early radiolucent stage.",
+   "Vital lower front teeth in a 45-year-old Black woman mean periapical cemento-osseous dysplasia, which grows more opaque with time; the stress on normal cold tests hints at a still radiolucent stage that mimics periapical disease."
+  ]
+ },
+ {
+  "id": "b-opath-0318",
+  "key": "C",
+  "sure": [
+   59,
+   62
+  ],
+  "picked": [
+   "C",
+   "C"
+  ],
+  "pass": true,
+  "clues": [
+   "A non-wiping white patch in a heavy smoker at a high-risk site is usually sampled before any full removal, and asking how far it extends suggests that it is large and crosses the midline.",
+   "A patch described across the underside of the tongue and floor of the mouth sounds large, so an incisional biopsy fits, and asking how far it extends hints that it crosses the midline."
+  ]
+ },
+ {
+  "id": "b-opath-0174",
+  "key": "A",
+  "sure": [
+   52,
+   53
+  ],
+  "picked": [
+   "A",
+   "A"
+  ],
+  "pass": true,
+  "clues": [
+   "Unerupted 20 and 21 under decayed primary molars, with a firm swelling and a vital tooth 19, point to a dentigerous cyst on a premolar; tooth 20 is slightly more likely because it is the later to erupt and the more often involved.",
+   "Unerupted teeth 20 and 21 under decayed primary molars, with a firm swelling beside them and a vital tooth 19, point to a dentigerous cyst around a premolar, and tooth 20 is the slightly more usual one."
+  ]
+ },
+ {
+  "id": "b-ortho-0105",
+  "key": "B",
+  "sure": [
+   74,
+   61
+  ],
+  "picked": [
+   "B",
+   "B"
+  ],
+  "pass": false,
+  "clues": [
+   "Telling palatal from facial needs a tube shift (SLOB rule), and an unerupted tooth 8 with a retained E suggests a mesiodens blocking the path over its crown.",
+   "Finding the palatal or facial side needs a tube shift, and tooth 8 being blocked with tooth E retained suggests the extra tooth lies over the crown of tooth 8."
+  ]
+ }
+]

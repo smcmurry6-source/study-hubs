@@ -1,0 +1,370 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 18,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0118",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Choice C is the only one that looks for a threat to life; A, B and D are all neck or jaw examination steps. Anyone who knows the lay rule 'bleeding and breathing first' picks C without knowing the ATLS order or the neck precaution. A is also ruled out by common sense, because the box already reports neck soreness. Nothing tests the two taught points (heavy bleeding ahead of the airway, no head tilt).",
+          "suggestion": "Swap A, and ideally B, for wrong versions of the primary survey, e.g. A 'Tilt his head back to open the airway, then check for heavy bleeding' and B 'Check his alertness and pupils, then his airway, as he was drinking'. Keep D as the 'go straight to the jaw' error and rewrite the why lines to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0119",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for A calls bruising behind the last molar 'the usual sign of an angle fracture', and A and C both lean on its absence. The cited review says only that retromolar ecchymosis 'can signify' an angle fracture, so its absence is weak evidence.",
+          "suggestion": "Say 'a sign that can point to an angle fracture' and let the chin swinging to the right carry the argument in A and C."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue says the panoramic is 'only the fallback when there is no CT'. The cited fact says it stays useful when CT isn't available, and this case itself began with one in the dental office, so 'only' is a little strong.",
+          "suggestion": "Cue: 'Face hit hard: CT is the first choice; a panoramic helps when there is no CT.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "MFX-1 (primary survey) is cited, but nothing in the stem, explanation or why lines uses it.",
+          "suggestion": "Remove MFX-1 from this item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem lists nearly every reason for removal as absent (intact, firm, no drainage, no periapical radiolucency), so the 'keep both' half is close to announced. The item still works because the tooth numbers must be read from the image.",
+          "suggestion": "Optional: move these findings into the patient box as plain findings and leave the stem with the two questions only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "Choices C and D are plural ('Radicular cysts', 'Lateral periodontal cysts') while the stem asks about one 'area' and A and B are singular. The mismatch in number is a small test-taking clue against C and D.",
+          "suggestion": "Make C 'Radicular cyst' and D 'Lateral periodontal cyst'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says surgery would add risk, 'infection included'. The cited support is one case report on florid disease, whose reasoning is about densely mineralized tissue. This area is still fully radiolucent, so that reason does not carry over directly.",
+          "suggestion": "Say 'so surgery would add risk for no benefit' and drop 'infection included', or tie the infection risk to the later, dense stage."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The explanation never names the condition ('a harmless process', 'the area'), so a student reviewing this item cannot tell what is being left alone.",
+          "suggestion": "Name cemento-osseous dysplasia in the explanation, as R07 does."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for C says fusion separates this tumor 'from other lesions at the apex'. The source names cemento-osseous dysplasia and condensing osteitis as examples; hypercementosis is also continuous with the root, so the blanket wording is slightly too broad.",
+          "suggestion": "Write 'separates this tumor from cemento-osseous dysplasia and condensing osteitis'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0105",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The second half of the stem is hard to parse: 'how would it move against tooth 8 on a second view, with the tube shifted to one side, if it is palatal?' 'Move against' can be read as 'move in the opposite direction', which is one of the answers, and the why lines for A and D then use 'moving against the tube' in exactly that sense.",
+          "suggestion": "Split it: 'Which way does its tip point? If it is palatal, which way will it appear to move, relative to tooth 8, when a second view is taken with the tube shifted to one side?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'Alone' in A and B marks them as the incomplete choices, so the real decision is only three months versus six.",
+          "suggestion": "Drop 'alone' from A and B ('Clinical examination at three months')."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 3 looks high: the stem says a year has passed and space is adequate, which removes A and B, leaving only C versus D.",
+          "suggestion": "Set difficulty 2."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue lists what to check but never says what to do, so it does not help a student recall the answer.",
+          "suggestion": "Cue: 'Room to erupt but no movement 6 to 12 months after removal: think exposure plus traction.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The patient box rules out two choices by name alone: nothing touches the area (frictional keratosis), and a negative Candida smear with no change on nystatin (candidiasis). Only the leukoedema stretch test needs real knowledge. This is partly unavoidable for a diagnosis of exclusion.",
+          "suggestion": "Optional: replace B with a white lesion that the box does not dismiss by its name, such as plaque-type lichen planus, with a finding that argues against it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the most open-ended choice ('No set microscopic finding', 'even ... is possible'), while A and B make firm 'would have made' claims, so a test-wise student leans to C. D is a strong enough misconception to keep the item working.",
+          "suggestion": "Soften A and B, e.g. A 'Dysplasia is possible; early invasion is unlikely in a soft patch' and B 'Extra keratin is expected; dysplasia is unlikely without red areas'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem announces the answer: 'He will accept any test that is advised, and an oral surgeon practices in the same building' has no purpose except to point to 'refer him for one now' in D. B and C also both end in 'take tissue if', so three of the four choices converge on tissue. A student who has never read the ADA guidance picks D.",
+          "suggestion": "Cut the oral surgeon and the consent line from the stem. If the cytology exceptions must be closed, put one neutral line in the patient box ('Lives in town; can come back for visits any weekday') and ask only 'According to ADA guidance, what is the most appropriate next step at this visit?' Reword B and C so they do not end in tissue, e.g. 'Stain the patch with toluidine blue to decide whether it needs a biopsy'. Update the explanation, which mentions the surgeon close by."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0318",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'An oral surgeon will take the biopsy this week' gives away the answer to R15 (biopsy or referral now) to anyone who sees this item before settling that one in the shared case.",
+          "suggestion": "If the case lets students go back, lock R15 first or word this stem as 'Suppose a biopsy is planned.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense alone. Everyone knows a smoker with a mouth lesion should quit, which removes B (cut down) and C (switch to smokeless tobacco), and between A and D the cautious 'keep the follow-up visits' is plainly the safer advice. No knowledge of leukoplakia is needed.",
+          "suggestion": "Test the fact that is actually taught: that removal does not end the risk. For example: 'He quits smoking and the whole patch is later removed by laser, with no dysplasia found. What should he be told?' with choices such as 'Close follow-up goes on, because these patches often come back', 'Follow-up can stop once the site heals', 'Follow-up is needed only if he smokes again' and 'Follow-up would be needed only after scalpel removal'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says 'Stopping the cause comes first', while the explanation says quitting does not replace or delay the biopsy. Read quickly, the why line suggests quitting before the biopsy.",
+          "suggestion": "Change it to 'Stopping the cause is his part of treatment, alongside the biopsy, and close follow-up goes on whatever the treatment.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation ranks a growing patch below red specks using meta-analysis figures for patch size (larger versus smaller lesions), not for growth over time. The key still stands because C is only 'slightly wider', but the evidence does not directly address growth.",
+          "suggestion": "Add that the study compared larger with smaller patches, and that growth is also a reason to re-examine and consider another biopsy."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only choice with a color other than white, and the stem stresses that the patch is 'evenly white today', which sets up the contrast.",
+          "suggestion": "Drop 'The patch is evenly white today' from the stem; the photograph and the choices already show it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
