@@ -12479,7 +12479,8 @@
     "BX-11"
    ],
    "units": [
-    "opath"
+    "opath",
+    "anat"
    ],
    "topic": "adult-neck-mass-workup",
    "recorded": "2026-12-30"

@@ -1,0 +1,24 @@
+[
+  {"id": "R01", "verdict": "pass", "issues": []},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The why line for C says a second branchial anomaly 'sits lower'. Second branchial cysts often lie at or just below the angle of the jaw, in front of the sternocleidomastoid, so position alone does not rule C out here. The opening in the ear canal does.", "suggestion": "Reword C: 'This is far more common, but it usually sits along the front edge of the large neck muscle, and it does not open into the ear canal. The opening in the ear canal is what rules it out.'"}
+  ]},
+  {"id": "R03", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation makes the radiograph depend on a missing or uneven canine bulge. The cited AAPD line lists a peg lateral as a reason to suspect impaction by itself, alongside those two signs.", "suggestion": "Say that the peg lateral alone is enough to suspect an off-course canine: feel for the bulge now, and keep a low threshold for a radiograph, above all if the bulge is missing or uneven."}
+  ]},
+  {"id": "R04", "verdict": "pass", "issues": [
+    {"check": "ambiguity", "severity": "low", "detail": "With 100 people per group, 40% against 33% could be chance (p is about 0.3), so 'show' overstates what C can claim. C is still the only defensible option, because the likelihood ratio is about 1.2.", "suggestion": "Change the stem to 'What do these results suggest about a click?' or add to the explanation that a gap this small could even be chance."}
+  ]},
+  {"id": "R05", "verdict": "pass", "issues": []},
+  {"id": "R06", "verdict": "pass", "issues": []},
+  {"id": "R07", "verdict": "pass", "issues": []},
+  {"id": "R08", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The explanation gives week 8 for the lip and week 10 for much of the palate without saying how weeks are counted, or that the palate keeps closing until about week 12. The cited record warns that sources differ on the weeks. The key ('much of the palate') still holds.", "suggestion": "Soften to 'The lip forms by about week 8, and the palate is mostly formed over the next few weeks (it finishes by about week 12), so much of it happens before the first visit.'"}
+  ]},
+  {"id": "R09", "verdict": "pass", "issues": []},
+  {"id": "R10", "verdict": "fix", "issues": [
+    {"check": "rationale", "severity": "medium", "detail": "The explanation says D tempts 'because every classmate seems to have the teeth', but the box and stem never mention classmates. The only comparison given is the sister, who had her teeth by 6. The rationale relies on a fact the student was not given.", "suggestion": "Replace with: 'The most tempting wrong answer calls him outside the range because his sister had these teeth by 6 and most boys his age have them too. Girls get most teeth earlier than boys, so his sister is a poor comparison.'"},
+    {"check": "ambiguity", "severity": "low", "detail": "A and D turn on 'the usual range', but the table line does not define it. The student must assume it means the 5% to 95% ages.", "suggestion": "Add to the table line: '(usual range: the 5% to 95% ages)', or name the range in the explanation."},
+    {"check": "ambiguity", "severity": "low", "detail": "'Radiograph: all permanent teeth forming' is loose at age 7, when third molars often cannot be seen yet.", "suggestion": "Use 'Radiograph: no missing permanent teeth (too early to judge third molars)'."}
+  ]}
+]

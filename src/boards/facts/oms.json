@@ -3543,6 +3543,11 @@
      "src": "aapd-frenulum",
      "loc": "Lingual frenulum",
      "quote": "The tongue’s ability to elevate rather than protrude is the most important quality for nursing, feeding, speech, and development of the dental arches."
+    },
+    {
+     "src": "aapd-frenulum",
+     "loc": "Management of the frenulum",
+     "quote": "further evidence is needed to determine the benefit of surgical correction of ankyloglossia and its relation to speech pathology"
     }
    ],
    "see": [
@@ -3550,7 +3555,8 @@
    ],
    "units": [
     "oms",
-    "peds"
+    "peds",
+    "anat"
    ],
    "topic": "frenectomy",
    "recorded": "2026-12-16"

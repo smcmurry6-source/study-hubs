@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Pharmacology, seventh and last batch (QB-08-07)
 
-Sixteen new pharmacology questions, 2,166 in all, which finishes pharmacology at 148 of the 149 planned: what a Class III recall means, thrush at 10 weeks pregnant, "ants on the wall" after a cold sore drug, a monitoring report that misses methadone, why a cancer drug causes a rash like acne, and when a normal phenytoin level isn't.
+Sixteen new pharmacology questions, 2,182 in all, which finishes pharmacology at 148 of the 149 planned: what a Class III recall means, thrush at 10 weeks pregnant, "ants on the wall" after a cold sore drug, a monitoring report that misses methadone, why a cancer drug causes a rash like acne, and when a normal phenytoin level isn't.
 No key was wrong. The audit found four that could be guessed, and all were rewritten. A seventeenth, on what turned a tongue black, was dropped because a second choice could be argued. 4 helpers. Next in the pharm chain is QB-09-01, anesthesia. [Report](bank/reports/QB-08.md#qb-08-07).
+
+### 2026-12-31 · Anatomy, first batch (QB-21-01)
+
+Sixteen new anatomy questions, 2,166 in all: a sinking baby molar, a clicking jaw, a boy of 7 with no adult teeth, molars renumbered by an old extraction, what has formed by the first prenatal visit, a peg lateral, a node behind the chin, ears after a cleft repair, bleeding under the tongue during implant drilling, a lump that drains through the ear, braces after leukemia, a consent form that leaves out the tongue, a tongue-tie ad, a neck "cyst" at 52, a split uvula and grooves that date an illness.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 5 helpers. Next in this chain is QB-21-02, the last 15 in anatomy. [Report](bank/reports/QB-21.md#qb-21-01).
 
 ### 2026-12-31 · Endodontics, eighth and last batch (QB-15-08)
 
