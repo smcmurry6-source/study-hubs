@@ -1,0 +1,19 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The key, composite for the new cavity and leave the sound old amalgam, is what many dentists would do for any patient, and naming FDA's advice hints at a caution about new amalgam. A student could reach A without linking the GFR of 28 to FDA's list.",
+    "suggestion": "Consider asking which finding makes FDA's advice favor another material for tooth 30 (GFR 28, HbA1c 7.1%, lisinopril, the old amalgam in tooth 19), so the kidney finding has to be used."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ }
+]

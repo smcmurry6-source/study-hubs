@@ -1,0 +1,258 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oper",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oper-0247",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem settles the question before any knowledge is needed: seven of the eight failures come from room 2, everything else is ruled out, and room 2's light has lost half its output. Common sense says to stop using it. That cancels C, the real trap (700 is above the often-quoted 400), because the student has already been told that fillings cured with this light fail. D denies the change the stem has just shown.",
+          "suggestion": "Drop the failure cluster and ask what the two readings mean, e.g. 'What do the readings show?' Key: the light has lost output, even if neither number is its true output. Keep 'still adequate, since 700 is above 400' and 'nothing until a second brand of meter agrees' as distractors, and replace D with a plausible one, such as 'normal aging, corrected by using the maker's original curing time'. Rewrite the explanation to match."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0253",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem does the reasoning. 'After the polish, every surface is clean and shiny, so the dentist can't tell whether the spot is active' is the insight being tested, and it contradicts A outright, although the explanation calls A the tempting mistake. 'But no fluoride' also points at the only choice that gives fluoride. With B out (a filling for an unbroken spot), C is the safe, complete-sounding choice against D.",
+          "suggestion": "End the finding at 'Today the spot is shiny and has no plaque on it' and delete 'so the dentist can't tell whether the spot is active'. Keep the morning's polish as a plain history detail, so the student has to see that it spoils those signs. Move 'no fluoride' to a neutral history line."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "D's why line says fluoride varnish 'costs little and carries little risk'. None of the cited facts says so.",
+          "suggestion": "Replace it with the supported reason: an unbroken lesion of uncertain activity is managed as active until it is rechecked."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0249",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A and B are both more of the peroxide that has just failed on this tooth, and a covering would hide a stain of any cause, so D can be reached partly by elimination. The amalgam history still matters, because longer single-tooth bleaching would otherwise be reasonable.",
+          "suggestion": "Consider asking why tooth 12 didn't lighten, or replacing B with something other than peroxide, such as replacing the composite with a lighter shade."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0245",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK7 is the biology of microorganisms. This item is about an FDA labeling rule and a toothpaste ingredient, with no microbiology in it.",
+          "suggestion": "Retag to FK9 (behavioral science, ethics and jurisprudence), or to FK8 if the bank files fluoride products there."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue asks the reader to look for fluoride when 'anticavity' is missing, which is when it is least likely to be there. The cited rule also lets a product be labeled 'fluoride' instead of 'anticavity'.",
+          "suggestion": "'\"Anticavity\" on a toothpaste means fluoride is the active ingredient.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0251",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'They hold no later image' leaves open that the old office has an image from the day of the filling. If so, the first step is to compare today's image with it, and today's isn't the baseline as the explanation says.",
+          "suggestion": "'They hold no radiograph taken after the filling was placed.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives only the good result of the 40-month study. The fact record notes that one pulp died and one was exposed among 32 teeth, which is why follow-up matters.",
+          "suggestion": "Add a short clause: 'though one pulp died, so keep testing it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0244",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem prints the mismatch: an 810 nm laser, and goggles whose 'only marking reads OD 7 at 2,940 nm'. Matching the two numbers gives A with no knowledge of laser safety, and A simply restates the stem. The rest are weak: C says a surgical laser is too weak to hurt an eye, and B claims to block 'any wavelength'.",
+          "suggestion": "Ask for the rule instead of showing the mismatch, e.g. 'The office has several pairs of laser goggles. What decides whether a pair is safe for the new diode laser?' Key: its marked wavelength covers the laser's, with enough optical density there. Distractors: the highest optical density in the office; a dark lens tint; a label saying it is for dental lasers. Keep the 2,940 and 810 nm example for the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0250",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names the complication and asks how to 'watch for' it, but B and C are ways of not watching ('no more images unless', 'only if the tooth starts to hurt') and D is a yearly cone-beam scan of a healthy-looking tooth in a 22-year-old. A is the only moderate choice, so a test-wise student picks it without knowing that this resorption is painless or can appear years later.",
+          "suggestion": "Use distractors that also follow the tooth and turn on what is taught, e.g. B 'Take a periapical radiograph now, and stop if it is clear, since six years have passed' and C 'Test it with percussion and probing each year, and take a radiograph if a finding changes'. Update their why lines (resorption was found 1 to 19 years later, and usually by chance on a radiograph)."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "D's why line, 'Radiographs find many of these lesions with less radiation', has no direct support on radiation dose in the cited facts.",
+          "suggestion": "'Cone-beam imaging is considered when a regular radiograph doesn't give enough information.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0248",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem faults the old chart for having 'no word on how it looked then', and B is the only choice that says how the groove looks. A, C and D give an opinion, a treatment, a bitewing result or a recall date. A reader can match B to the stem without knowing which signs show activity, the point being tested.",
+          "suggestion": "Delete 'with no word on how it looked then' and make every choice describe the groove, e.g. A 'Brown groove, dark, 3 mm long, no pain', C 'Brown groove, explorer doesn't stick, same color as tooth 30', D 'Brown groove, narrow, bitewing clear'. The student then has to know that surface luster, texture and plaque are what count."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C both blot and then bond over blood, so they fall together to common sense, and the choice is really between B and D. The mistake students are most likely to make, rinsing and bonding without a second etch, isn't offered.",
+          "suggestion": "Replace C with 'Rinse off the blood, blot the dentin until moist, and apply the adhesive', and put 'in laboratory studies' in the question line so D stays the single best answer. C's why line can say that in one study rinsing alone left the bond weaker."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0246",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "A and C are a matched pair ('taking out an old composite', 'taking out an old amalgam'), which narrows an EXCEPT question to those two, and the metal one is the natural guess.",
+          "suggestion": "Consider replacing A with 'cutting enamel' or 'trimming gum', and keep the composite point in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key, composite for the new cavity and leave the sound old amalgam, is what many dentists would do for any patient, and naming FDA's advice hints at a caution about new amalgam. A student could reach A without linking the GFR of 28 to FDA's list.",
+          "suggestion": "Consider asking which finding makes FDA's advice favor another material for tooth 30 (GFR 28, HbA1c 7.1%, lisinopril, the old amalgam in tooth 19), so the kidney finding has to be used."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oper-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

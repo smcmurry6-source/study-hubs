@@ -67,7 +67,9 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-16-05](../../docs/boards/bank/reports/QB-16.md#qb-16-05). Twelve more, text only. None was dropped.
 - [x] [QB-16-06](../../docs/boards/bank/reports/QB-16.md#qb-16-06). Twelve more, text only. None was dropped. **QB-16 is done.**
 - [x] [QB-17-01](../../docs/boards/bank/reports/QB-17.md#qb-17-01). Twelve operative and prevention questions, text only. None was dropped.
-- [ ] QB-17-02 (operative and prevention, 29 to go, [from here](../../docs/boards/bank/reports/QB-17.md#for-the-next-session-qb-17-02)), then the rest of QB-17 and QB-18. Clinical dentistry.
+- [x] [QB-17-02](../../docs/boards/bank/reports/QB-17.md#qb-17-02). Eleven more, text only. One was dropped.
+- [ ] QB-17-03 (operative and prevention, 18 to go, [from here](../../docs/boards/bank/reports/QB-17.md#for-the-next-session-qb-17-03)), then the rest of QB-17 and QB-18. Clinical dentistry.
+- [ ] Make `tools/boards/lint-core.cjs` fail a question whose `fmt` isn't exactly `except`, `not` or `least`. One was saved as `EXCEPT`, and the question bank's EXCEPT filter missed it (fixed in QB-17-02).
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
 - [x] Sam's two calls from QB-05 ("Go with your recommendation on answer order. Near repeats can be removed"): 17 near-repeats
@@ -160,6 +162,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-03 in [#863](https://github.com/smcmurry6-source/study-hubs/pull/863) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-03)): two more published cases and one standalone need their image, fifteen questions changed, 2,407 in all. Case C is next, then QB-24-04.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-01 in [#865](https://github.com/smcmurry6-source/study-hubs/pull/865) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-01)): twelve operative and prevention questions, none dropped, 2,419 in all. Next in that chain is QB-17-02.
 - 2026-12-31. Claude Code (the gpath chain) did case C of QB-23 in [#867](https://github.com/smcmurry6-source/study-hubs/pull/867) ([report](../../docs/boards/bank/reports/QB-23.md#qb-23-c)): four linked questions about the teeth that would hold a bridge, 2,433 in all. **QB-23 is done.** Next in that chain is QB-24-04.
+- 2026-12-31. Claude Code (the endo chain) did QB-17-02 in [#868](https://github.com/smcmurry6-source/study-hubs/pull/868) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-02)): eleven operative and prevention questions, one dropped, 2,444 in all. Next in that chain is QB-17-03.
 
 ## Outcome
 

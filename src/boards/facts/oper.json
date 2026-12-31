@@ -8112,6 +8112,372 @@
    ],
    "topic": "bleaching-concentration",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "LAS-1",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Laser eyewear is made for particular wavelengths. It protects only when its filter matches the wavelength of the laser in use and its optical density is high enough for that laser's energy. Everyone in the room wears it, the patient included. Eyewear made for one laser can't be assumed safe with another.",
+   "conditions": "OSHA's rule quoted here is the construction-industry one (29 CFR 1926.102); the dental source is a 2026 overview based on the FDI's policy statement. Some eyewear covers several wavelengths, so an item has to say what is marked on it. The consensus standard (ANSI Z136.3) is sold and wasn't read.",
+   "cites": [
+    {
+     "src": "osha-laser-eyewear-1926-102",
+     "loc": "(c)(2)(i)",
+     "quote": "suitable laser safety goggles which will protect for the specific wavelength of the laser and be of optical density (O.D.) adequate for the energy involved"
+    },
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Safety",
+     "quote": "Protective eyewear is mandatory for all individuals in the operatory, with filters specific to the wavelength of the laser in use."
+    },
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Table, Er:YAG",
+     "quote": "Er:YAG 2940 nm"
+    },
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Table, diode",
+     "quote": "810-980 nm Soft-tissue surgery"
+    },
+    {
+     "src": "laser-safety-dentistry-2008",
+     "loc": "Abstract",
+     "quote": "failing to wear available eye protection is one of the most frequent contributing factors to laser injuries"
+    }
+   ],
+   "see": [
+    "LAS-2",
+    "CMP-11"
+   ],
+   "units": [
+    "oper",
+    "prof"
+   ],
+   "topic": "laser-eyewear",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LAS-2",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A dental laser is chosen by the tissue. Erbium lasers (Er:YAG, 2,940 nm) are absorbed by water and tooth mineral, so they cut enamel, dentin and decay, and also soft tissue and bone. Diode lasers (810-980 nm) are for soft tissue. An erbium laser can take out some old fillings but not amalgam or metal, so those still need a bur.",
+   "conditions": "Overview based on the FDI's policy statement (2026), a review (2004) and one clinical study (1998) for the fillings. A 9,300 nm CO2 laser also cuts hard tissue; the 10,600 nm one is for soft tissue. Don't key 'a laser can never touch metal': metal brackets have been debonded with Er:YAG.",
+   "cites": [
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Caries treatment",
+     "quote": "is particularly effective for ablating enamel, dentin, and carious tissues due to strong absorption in water and hydroxyapatite"
+    },
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Safety",
+     "quote": "Er:YAG for hard tissues, Nd:YAG or diode lasers for pigmented soft tissues"
+    },
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Soft tissue surgery",
+     "quote": "precise and minimally invasive tools for crown lengthening, open flap surgery, bone remodelling, and dentoalveolar procedures"
+    },
+    {
+     "src": "eryag-periodontics-2004",
+     "loc": "Results",
+     "quote": "Contouring and cutting of bone with minimal damage and even or faster healing can also be performed with this laser."
+    },
+    {
+     "src": "eryag-ablation-clinical-1998",
+     "loc": "Results",
+     "quote": "It was possible to remove the old insufficient fillings, except for amalgam or metal alloys."
+    }
+   ],
+   "see": [
+    "LAS-1"
+   ],
+   "units": [
+    "oper",
+    "perio"
+   ],
+   "topic": "laser-choice",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "FDA's rule for nonprescription anticavity products lists its active ingredients, and in toothpaste they are all fluoride compounds: sodium fluoride, sodium monofluorophosphate and stannous fluoride. The products on that list are the ones labeled 'anticavity' or 'fluoride'. Hydroxyapatite isn't on it. The ADA Seal for cavity protection also requires fluoride.",
+   "conditions": "21 CFR Part 355 as in force in 2026, and the ADA's toothpaste page. A maker could still seek separate FDA approval of a new drug. Reviews report that hydroxyapatite paste did about as well as fluoride in some trials, but the 2021 review was partly paid for by a maker, whose scientists wrote it with others. Don't key that hydroxyapatite fails to prevent decay. The rule doesn't mention hydroxyapatite: it is absent from the list.",
+   "cites": [
+    {
+     "src": "fda-anticaries-355",
+     "loc": "355.10",
+     "quote": "The active ingredient of the product consists of any of the following when used in the concentration and dosage form established for each ingredient"
+    },
+    {
+     "src": "fda-anticaries-355",
+     "loc": "355.50(a)",
+     "quote": "identifies the product as: (select one or both of the following: ‘anticavity’ or ‘fluoride’)"
+    },
+    {
+     "src": "ada-fluoride-toothpaste",
+     "loc": "Ingredients",
+     "quote": "Fluoride-containing compounds in the form of sodium monofluorophosphate, sodium fluoride and stannous fluoride are used as anticaries agents in toothpastes. These are the only compounds to prevent caries compounds mentioned in the FDA monograph."
+    },
+    {
+     "src": "ada-fluoride-toothpaste",
+     "loc": "ADA Seal",
+     "quote": "All toothpastes with a claim of cavity protection with the ADA Seal of Acceptance must contain fluoride."
+    },
+    {
+     "src": "hap-caries-sr-2021",
+     "loc": "Results",
+     "quote": "Some trials showed non-inferior performance of HAP products compared to those with fluoride."
+    }
+   ],
+   "see": [
+    "NRT-17"
+   ],
+   "units": [
+    "oper",
+    "pubh",
+    "peds"
+   ],
+   "topic": "anticavity-ingredients",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CMP-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Check a curing light's output regularly with a dental radiometer and compare the reading with earlier ones from the same meter. A handheld meter's number may not be the true output, but it shows change over time. When output has dropped by more than 20%, consider replacing the unit. A damaged tip, or one with resin stuck to it, also lowers output, so clean and inspect it.",
+   "conditions": "A 2026 survey's recommendations, the ADA's topic page and a UK survey. The 20% figure is one paper's advice, so a question needs a drop well past it. A drop of up to 20% may be made up with longer exposure.",
+   "cites": [
+    {
+     "src": "curing-light-output-brazil-2026",
+     "loc": "Clinical recommendations",
+     "quote": "While most dental radiometers do not provide absolute measurements, they monitor changes in irradiance over time"
+    },
+    {
+     "src": "curing-light-output-brazil-2026",
+     "loc": "Clinical recommendations",
+     "quote": "If the light output has decreased by more than 20%, replacement of the unit should be considered"
+    },
+    {
+     "src": "ada-curing-lights",
+     "loc": "Use of a handheld radiometer",
+     "quote": "Radiometers are not always accurate to match the manufacturer’s stated output, but they are consistent enough to compare one light to another."
+    },
+    {
+     "src": "led-curing-uk-2021",
+     "loc": "Results",
+     "quote": "The irradiance output was significantly reduced in contaminated (62%) and chipped (50%) light curing tips"
+    }
+   ],
+   "see": [
+    "CMP-8",
+    "CMP-9"
+   ],
+   "units": [
+    "oper"
+   ],
+   "topic": "curing-light-output-check",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDX-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When a lesion is charted, record whether it looks active or inactive, not only that it is there. That matters most for a lesion being managed without a filling, because later visits are compared with the record. If the teeth have just been professionally cleaned, plaque is gone and activity can be hard to judge.",
+   "conditions": "ORCA/EFCD consensus 2024 (general recommendation 7, 80% agreement). It asks for a stage recorded with a quantitative system as well. It doesn't mention photographs.",
+   "cites": [
+    {
+     "src": "orca-efcd-diagnosis-2024",
+     "loc": "General recommendation 7",
+     "quote": "During lesion charting, lesion activity status should be documented. This is especially true for lesions that have been/or will be treated using nonoperative preventive regimes, in order to monitor the treatment outcome."
+    },
+    {
+     "src": "orca-efcd-diagnosis-2024",
+     "loc": "Introduction",
+     "quote": "the best validation of lesion activity is the repeated lesion assessment over time"
+    },
+    {
+     "src": "orca-efcd-diagnosis-2024",
+     "loc": "Monitoring",
+     "quote": "lesion progression should be documented in the patient’s record using a quantitative caries lesion detection system"
+    },
+    {
+     "src": "orca-efcd-diagnosis-2024",
+     "loc": "General recommendations",
+     "quote": "if professional mechanical tooth cleaning has been performed in advance and all surfaces are subsequently plaque-free and polished"
+    }
+   ],
+   "see": [
+    "CDX-6",
+    "CDX-5"
+   ],
+   "units": [
+    "oper"
+   ],
+   "topic": "charting-activity",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RST-15",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After selective caries removal, the softened dentin left under the filling still shows as a dark area on a radiograph. The image alone can't tell it from missed or new decay, so a dentist who doesn't know the tooth's history might replace a good filling. In a study of teeth with some decayed dentin left in, followed for about 40 months, the lesions stopped progressing.",
+   "conditions": "The introduction of a laboratory study (2016) for the image, and a 32-tooth study (2007) for the follow-up. In that study one pulp died and one was exposed, so the tooth still needs follow-up. Its abstract doesn't say whether the teeth were reopened after a temporary filling, so don't call them the same as one-visit fillings. An item has to say what the old record shows.",
+   "cites": [
+    {
+     "src": "caries-tagging-2016",
+     "loc": "Introduction",
+     "quote": "residual lesions sealed beneath restorations remain radiographically detectable as translucency"
+    },
+    {
+     "src": "caries-tagging-2016",
+     "loc": "Introduction",
+     "quote": "might be misinterpreted by other dentists, who are not familiar with selective excavation and the specific history of the tooth"
+    },
+    {
+     "src": "caries-tagging-2016",
+     "loc": "Introduction",
+     "quote": "could be seen as indication for a faulty restoration and trigger replacement, which would thwart the originally minimal-invasive treatment concept"
+    },
+    {
+     "src": "maltz-incomplete-removal-2007",
+     "loc": "Abstract",
+     "quote": "indirect pulp capping arrests lesion progression, suggesting that complete dentine caries removal is not essential for caries control"
+    }
+   ],
+   "see": [
+    "RST-3",
+    "RST-8"
+   ],
+   "units": [
+    "oper",
+    "rad",
+    "endo"
+   ],
+   "topic": "residual-lesion-radiograph",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "ISO-7",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "If blood reaches etched dentin before the adhesive, stop the bleeding, rinse, etch again and then apply the adhesive. In a laboratory study, rinsing alone left the bond weaker, and etching again brought most of it back. A hemostatic agent isn't recommended for cleaning blood off dentin. Prevention is still better: full recovery isn't reliable.",
+   "conditions": "Laboratory studies only, and etch-and-rinse adhesives only for the second etch. One review (2023) found that water spray and new adhesive could restore the bond, so don't key 'rinsing never helps'. A hemostatic agent may still be used on the gum to stop the bleeding.",
+   "cites": [
+    {
+     "src": "blood-decontamination-sr-2026",
+     "loc": "Discussion",
+     "quote": "In etch-and-rinse systems, phosphoric acid re-etching may be beneficial in selected contamination scenarios, particularly after contamination following acid etching."
+    },
+    {
+     "src": "blood-decontamination-sr-2026",
+     "loc": "Conclusion",
+     "quote": "full recovery to uncontaminated levels is not reliably achieved"
+    },
+    {
+     "src": "post-etch-contamination-2019",
+     "loc": "Abstract",
+     "quote": "Re-etching with 37.5% H3Po4 resulted in a recovery of bonding potential"
+    },
+    {
+     "src": "post-etch-contamination-2019",
+     "loc": "Abstract",
+     "quote": "Water-rinsed contaminated dentin surfaces showed substantially reduced μSBS in the total etch from 25.93 to 20.29 Mpa"
+    },
+    {
+     "src": "contamination-dentin-sr-2023",
+     "loc": "Conclusion",
+     "quote": "The use of hemostatic agents as a method of blood decontamination is not recommended."
+    }
+   ],
+   "see": [
+    "ISO-6"
+   ],
+   "units": [
+    "oper"
+   ],
+   "topic": "blood-on-etched-dentin",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EST-12",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Amalgam can leave dentin dark gray long after the filling is gone, because metals from its corrosion (mostly tin, with zinc and copper) go into softened dentin. Peroxide lightens metal stains poorly, so a covering such as bonded composite or a veneer is the better cosmetic option.",
+   "conditions": "A 2009 literature review and Carey 2014. The dark dentin can also show through thin enamel. Rule out decay and a dead pulp before calling a gray tooth an amalgam stain.",
+   "cites": [
+    {
+     "src": "amalgam-dentin-penetration-2009",
+     "loc": "Conclusions",
+     "quote": "Darkly discolored dentine as found underneath amalgam restorations contains amalgam corrosion products and is demineralised."
+    },
+    {
+     "src": "amalgam-dentin-penetration-2009",
+     "loc": "Results",
+     "quote": "Sn is the main element, followed by Zn and Cu, that is consistently found in dentine underneath amalgam"
+    },
+    {
+     "src": "pmc-whitening-carey-2014",
+     "loc": "Chemistry",
+     "quote": "Bleaching of the metallic compounds is much more difficult; better esthetic options may be veneers, bonding, or crowns."
+    }
+   ],
+   "see": [
+    "EST-2",
+    "EST-10"
+   ],
+   "units": [
+    "oper"
+   ],
+   "topic": "amalgam-stain-whitening",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EST-13",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After a root-filled tooth is bleached from the inside, take a radiograph and repeat it at intervals. External cervical resorption can follow, mostly in teeth with a history of injury, and it is usually found by chance on a radiograph in a tooth with no symptoms. In 204 teeth bleached with heat and 30% hydrogen peroxide with no sealing cement, about 2% had it within 1 to 19 years.",
+   "conditions": "The European Society of Endodontology's advice as given in Kahler 2022, a 1994 incidence study, a 1994 review of case reports and a 2023 series of 215 resorption lesions of any cause. No source gives an exact interval. The link with bleaching itself is still debated.",
+   "cites": [
+    {
+     "src": "pmc-walking-bleach-2022",
+     "loc": "Step 9",
+     "quote": "A post‐operative radiograph after bleaching and regular follow‐up radiographs is advised by the European Society of Endodontology"
+    },
+    {
+     "src": "bleached-teeth-resorption-1994",
+     "loc": "Abstract",
+     "quote": "a total of four teeth from the sample group (1.96 per cent) had developed invasive cervical resorption during the review period"
+    },
+    {
+     "src": "bleached-teeth-resorption-1994",
+     "loc": "Abstract",
+     "quote": "All of these teeth had a history of traumatic injury"
+    },
+    {
+     "src": "intracoronal-bleaching-concerns-1994",
+     "loc": "Abstract",
+     "quote": "100 per cent of the affected teeth had no intermediate dental base placed, 84 per cent were treated with a thermocatalytic technique"
+    },
+    {
+     "src": "ecr-features-2023",
+     "loc": "Results",
+     "quote": "ECR was most commonly detected as an incidental radiographic finding in 58.1%"
+    }
+   ],
+   "see": [
+    "EST-8",
+    "EN-196"
+   ],
+   "units": [
+    "oper",
+    "endo"
+   ],
+   "topic": "bleached-tooth-follow-up",
+   "recorded": "2026-12-31"
   }
  ]
 }
