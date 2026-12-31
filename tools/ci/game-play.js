@@ -696,13 +696,13 @@ async function entrance(browser, width) {
     assert.ok(await link.evaluate(el => el.getBoundingClientRect().right <= innerWidth));
     await link.evaluate(el => Promise.all(el.getAnimations({ subtree: true }).map(a => a.finished)));
     if (shots) await link.screenshot({ path: path.join(shots, 'entrance-' + width + '.png') });
-    // the hub's own opening (hubs/boards/card.js), only with motion on: the browser's Back in the middle of it lands on Home, and a key goes straight on to the game
-    const dive = () => p.locator('.hb-dive').count(), clean = () => p.evaluate(() => !document.querySelector('.hb-dive') && !document.documentElement.classList.contains('hb-diving'));
+    // the opening (the ferry comes for Timmy: sail() in hubs/boards/pages.js), only with motion on: the browser's Back in the middle of it stays on Home, and a key goes straight on to the game
+    const ferry = () => p.locator('.is-boarding').count(), clean = () => p.evaluate(() => !document.querySelector('.is-boarding') && !document.documentElement.classList.contains('hb-boarding')), ready = () => p.waitForFunction(() => window.BoardsPocketLoad && document.querySelector('.hb-cv.on')).then(() => p.waitForTimeout(600));
     if (width > 320) {
-      await p.waitForSelector('.hb-cv.on'); await link.press('Enter'); await p.waitForFunction(() => location.hash === '#harbor/play'); assert.equal(await dive(), 1, 'the opening plays');
-      await p.goBack(); await p.waitForSelector('.hb-cv.on'); assert.ok(await clean(), 'Back ends it'); assert.equal(await p.locator('.dp-stage').count(), 0, 'and no game opens');
-      await link.press('Enter'); await p.waitForSelector('.hb-dive'); await p.keyboard.press('Escape'); assert.ok(await clean(), 'a key skips it');
-    } else { await link.press('Enter'); assert.equal(await dive(), 0, 'no opening with motion off'); }
+      await ready(); await link.press('Enter'); assert.equal(await ferry(), 1, 'the opening plays'); assert.equal(await p.evaluate(() => location.hash), '#harbor/play');
+      await p.goBack(); await p.waitForFunction(() => !document.querySelector('.is-boarding')); await p.waitForSelector('.hb-cv.on'); assert.ok(await clean(), 'Back ends it'); await p.waitForTimeout(2200); assert.equal(await p.locator('.dp-stage').count(), 0, 'and no game opens');
+      await ready(); await link.press('Enter'); await p.waitForSelector('.is-boarding'); await p.keyboard.press('Escape'); await p.waitForSelector('.dp-stage .dpl'); assert.ok(await clean(), 'a key skips it');
+    } else { await link.press('Enter'); assert.equal(await ferry(), 0, 'no opening with motion off'); }
     await p.waitForSelector('#dp-new', { timeout: 60000 }).catch(async e => { console.error(errors, await p.locator('body').innerText().then(s => s.slice(-350))); throw e; });
     assert.deepEqual(errors, []);
   } finally { await ctx.close(); }

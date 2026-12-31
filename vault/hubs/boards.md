@@ -109,12 +109,13 @@ with so much content, show it "in a way that is more digestible, and so you can 
   and the lights come on. It keeps two places' pictures loading at a time, stops off screen, on a hidden tab and on leaving Home, and has a
   pause button, kept on the device (`boards-card-paused`). Paused, with motion off, on Save-Data, or if it fails, the card is a still
   (`game/trip-<region>.webp`). On a phone its words are above the scene, so the tab bar and Timmy's button don't cover them.
-- **Opening the game is one shot too** (Sam, 2026-12-31): Play on the card, or on the Harbor page, grows the scene to the whole screen;
-  the lift comes down for Timmy, goes up out of the ground, over the practice and the clouds, and the view comes down onto the game's
-  loading screen (`open()` in `card.js`, `lifted()` in `pages.js`; about 3 seconds). A tap or a key skips it. It plays only when its
-  pictures are already in, never with motion off, and never for a link straight to `#harbor/play`. The game's files download meanwhile
-  (`warm()` in `src/boards/pocket/arcade.js`), and its script waits for the end so nothing stutters. The sky's colors match
-  `src/boards/pocket/load.js`: change them together.
+- **Opening the game is Timmy catching the ferry** (Sam, 2026-12-31): Play on the card, or on the Harbor page, brings the harbor's water up
+  over the page, Captain Juno's ferry comes in, Timmy jumps off the card onto its deck, night falls, and that same boat is the game's
+  loading screen, which sails on to Crown Harbor. About 2 seconds. `load.js` draws all of it (`dock()`, `o.board`, its `LEAP`, `LAND`,
+  `DUSK`, `NIGHT`, `OFF`), `window.SH_ARCADE.ferry` in `src/boards/pocket/arcade.js` readies and starts it, and `sail()` in `pages.js` ties it
+  to the button. A tap or a key goes straight to the game; the browser's Back calls it off. It doesn't play with motion off, before it's
+  ready, or for a link straight to `#harbor/play`. **The first version, a lift rocketing Timmy through the clouds to fireworks, "makes no
+  sense" (Sam):** whatever opens the game should show why Timmy ends up on that boat.
 - The card's pictures are photographed from the built game, so rebake them when a region or the practice changes its look: `card.js`,
   `cardhome.js` and `card.py` in `tools/pocket/bake/` ([README](../../tools/pocket/bake/README.md)).
 

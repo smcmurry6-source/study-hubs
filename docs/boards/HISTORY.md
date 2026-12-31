@@ -6,7 +6,7 @@ session adds its entry at the top. Grep it; don't read it whole.
 ### 2026-12-31 · Crown Harbor's card on Home moves
 
 Sam asked for the card to be "way cooler and animated", going seamlessly between the arenas and the practice. It's one unbroken shot now: the practice at night, down in the lantern lift, through three
-arenas and the tunnels between them, and back up, with the next three on the next round. Then Sam asked for "a super cool animation for when you click to open crown harbor": the scene fills the screen and Timmy's lift flies up over the practice and the clouds, onto the loading screen. `hubs/boards/card.js`; its pictures are photographed from the game (`tools/pocket/bake/card.js`, `cardhome.js`, `card.py`).
+arenas and the tunnels between them, and back up, with the next three on the next round. Then Sam asked for "a super cool animation for when you click to open crown harbor". The first one, a lift up through the clouds, "makes no sense", so it was redone: the ferry comes in over the page, Timmy jumps aboard from the card, night falls, and that boat is the loading screen.
 
 ### 2026-12-31 · The hub is redesigned
 

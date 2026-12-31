@@ -90,26 +90,28 @@ window.SH_HUB_EXT = function(HX){
   function backdrop(r){ return "background-image:url(" + trip(r) + ")"; }
   function stopIcon(){ return paused() ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'; }
   function stopName(){ return paused() ? "Play the scene" : "Pause the scene"; }
-  function cardJs(){ return coming = coming || new Promise(function(ok, no){ var s = doc.createElement("script"); s.src = "card.js"; s.onload = ok; s.onerror = no; doc.head.appendChild(s); }); }
   var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
-  /* opening the game: the scene fills the screen and Timmy's lift goes up through the clouds, onto the game's loading screen (open() in card.js).
-     It's only there when its pictures already are, never with motion off, and a tap or a key goes straight on. go(): what the tap would have done */
-  var air = null;
-  function lifted(from, at, go){
-    var A = window.shHarborCard, root = doc.documentElement, shown, after; if (motionOff() || !A || air) return false;
-    var left = function(){ if (location.hash !== "#harbor/play") A.skip(); }, me = { shown: new Promise(function(f){ shown = f; }), after: new Promise(function(f){ after = f; }) }, key = function(e){ if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); A.skip(); };
-    var on = A.open(from, { at: at, under: function(){ air = me; go(); }, show: shown, ready: function(){ return !!$(".dp-stage .dpl canvas") || HX.view !== "harbor"; }, wipe: function(){ setTimeout(function(){ root.classList.remove("hb-diving"); }, 400); },
-      done: function(){ air = null; root.classList.remove("hb-diving"); doc.removeEventListener("keydown", key, true); window.removeEventListener("hashchange", left); shown(); after(); } });
-    if (!on) return false;
-    root.classList.add("hb-diving"); doc.addEventListener("keydown", key, true); window.addEventListener("hashchange", left); HX.needArcade().then(function(){ var a = HX.ARC.arcade; if (a.warm) a.warm(); }).catch(function(){}); return true;
+  /* opening the game: the ferry comes in over the page, Timmy jumps aboard from the card, and that crossing is the game's loading screen (window.SH_ARCADE.ferry, src/boards/pocket/arcade.js).
+     Only once it's drawn and with motion on; a tap or a key goes straight on, and the browser's Back calls it off */
+  var ferry = null;
+  function ferryReady(){ if (!motionOff()) idle(function(){ HX.loadScript(HX.BASE + "arcade.js").then(function(){ return window.SH_ARCADE.ferry.ready(HX.loadScript); }).catch(function(){}); }, { timeout: 2500 }); }
+  function sail(el){
+    var F = window.SH_ARCADE && window.SH_ARCADE.ferry, root = doc.documentElement; if (ferry) return true; if (motionOff() || !F || !el) return false;
+    var small = innerWidth <= 540, b = ($("[data-scene]", el) || el).getBoundingClientRect(), hero = !$("[data-scene]", el), at = window.shHarborCard && $(".hb-cv", el) && window.shHarborCard.leave() || { x: b.left + b.width * (small ? .5 : .74), y: Math.min(small && hero ? b.top + 185 : b.top + b.height * .8, innerHeight - 90), k: small ? 2 : 3, pop: true };
+    var key = function(e){ if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); ferry.over(); }, tap = function(e){ if (e.timeStamp - t0 < 250) return; e.preventDefault(); e.stopPropagation(); ferry.over(); }, t0 = performance.now();
+    var clear = function(){ doc.removeEventListener("keydown", key, true); doc.removeEventListener("click", tap, true); root.classList.remove("hb-boarding"); }, left = function(){ if (location.hash !== "#harbor/play") { clear(); if (ferry) ferry.drop(); } window.removeEventListener("hashchange", left); ferry = null; };
+    ferry = F.board(at, function(){ clear(); HX.go("harbor/play"); }); if (!ferry) return false;
+    root.classList.add("hb-boarding"); doc.addEventListener("keydown", key, true); doc.addEventListener("click", tap, true); if (location.hash !== "#harbor/play") history.pushState(null, "", "#harbor/play"); window.addEventListener("hashchange", left); HX.needArcade().catch(function(){}); return true;
   }
   function scene(el, G){
-    var link = $("a.hb", el); if (link) link.addEventListener("click", function(e){ if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; if (lifted($("[data-scene]", el), G.at.id, function(){ HX.go("harbor/play"); })) e.preventDefault(); });
+    var link = $("a.hb", el); if (link) link.addEventListener("click", function(e){ if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; if (sail($(".hbw", el))) e.preventDefault(); });
+    ferryReady();
     var w = $(".hbw", el), b = $("[data-scenestop]", el); if (!w) return;
     var still = function(){ w.classList.remove("is-moving"); w.style.cssText = backdrop(G.at.id); }, names = {}; G.list.forEach(function(r){ names[r.id] = r.name; });
     var start = function(){
       if (sceneOff() || !w.isConnected) return; if (window.shHarborCard) { window.shHarborCard.put(w, { at: G.at.id, names: names, fail: still }); return; }
-      cardJs().then(start, function(){ coming = null; still(); });
+      coming = coming || new Promise(function(ok, no){ var s = doc.createElement("script"); s.src = "card.js"; s.onload = ok; s.onerror = no; doc.head.appendChild(s); });
+      coming.then(start, function(){ coming = null; still(); });
     };
     if (b) b.addEventListener("click", function(){
       try { if (paused()) localStorage.removeItem(PAUSE); else localStorage.setItem(PAUSE, "1"); } catch (e) {}
@@ -300,17 +302,17 @@ window.SH_HUB_EXT = function(HX){
       '<div id="panel-arcade" class="arcade-stage" hidden></div>';
     var stage = $("#panel-arcade", el), btn = $("[data-game]", el);
     var play = function(){ if (HX.sub === "play") start(el); else HX.go("harbor/play"); };
-    btn.addEventListener("click", function(){ if (!lifted($(".hb-hero", el), G.at.id, play)) play(); });
-    if (s !== "play" && !motionOff()) idle(function(){ cardJs().then(function(){ window.shHarborCard.warm({ at: G.at.id }); }, function(){ coming = null; }); }, { timeout: 1500 });
+    btn.addEventListener("click", function(){ if (!sail($(".hb-hero", el))) play(); });
+    if (s !== "play") ferryReady();
     stage.addEventListener("click", function(e){ if (e.target.closest("[data-back]")) { e.stopPropagation(); e.preventDefault(); shut(el); } }, true);
     if (s === "play") start(el);
   }
   function start(el){
-    var stage = $("#panel-arcade", el), btn = $("[data-game]", el), up = air; btn.setAttribute("aria-busy", "true");
-    Promise.all([HX.needArcade(), up && up.shown]).then(function(){
-      if (!stage.isConnected || HX.view !== "harbor" || HX.sub !== "play") return;
-      btn.removeAttribute("aria-busy"); stage.hidden = false; HX.track("arcade:open=deep-pocket"); HX.ARC.arcade.startGame("deep-pocket", up && up.after);
-    }).catch(function(e){ btn.removeAttribute("aria-busy"); HX.toast("Couldn’t open the game. Check your connection and try again.", "wait"); if (window.console) console.error(e); });
+    var stage = $("#panel-arcade", el), btn = $("[data-game]", el); btn.setAttribute("aria-busy", "true");
+    HX.needArcade().then(function(){
+      ferry = null; if (!stage.isConnected || HX.view !== "harbor" || HX.sub !== "play") return;
+      btn.removeAttribute("aria-busy"); stage.hidden = false; HX.track("arcade:open=deep-pocket"); HX.ARC.arcade.startGame("deep-pocket");
+    }).catch(function(e){ if (ferry) ferry.drop(); ferry = null; btn.removeAttribute("aria-busy"); HX.toast("Couldn’t open the game. Check your connection and try again.", "wait"); if (window.console) console.error(e); });
   }
   /* out of the game: its page again, with what the night changed */
   function shut(el){
