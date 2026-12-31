@@ -11979,6 +11979,130 @@
     "url": "https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021",
     "kind": "html"
   },
+  "medlineplus-pche": {
+    "title": "Pseudocholinesterase deficiency",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/pseudocholinesterase-deficiency/",
+    "kind": "html"
+  },
+  "dm-anectine": {
+    "title": "Anectine (succinylcholine chloride) injection, Sandoz",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=04a4e6f5-6fa1-42e1-a3f9-21fca7786b15",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/04a4e6f5-6fa1-42e1-a3f9-21fca7786b15.xml",
+    "kind": "spl",
+    "date": "2026-08-03"
+  },
+  "dm-provayblue": {
+    "title": "ProvayBlue (methylene blue) injection, American Regent",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4f6848e5-35ed-4046-b13c-3032b5ba3232.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "medlineplus-g6pd": {
+    "title": "Glucose-6-phosphate dehydrogenase deficiency",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/",
+    "kind": "html"
+  },
+  "medlineplus-desmopressin": {
+    "title": "Desmopressin",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a608010.html",
+    "kind": "html"
+  },
+  "medlineplus-hydroxychloroquine": {
+    "title": "Hydroxychloroquine",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/druginfo/meds/a601240.html",
+    "kind": "html"
+  },
+  "dm-droxia": {
+    "title": "Droxia (hydroxyurea) capsules, Waylis Therapeutics",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=4ad13dc6-a2ab-4308-96b3-7c642c92cc23",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/4ad13dc6-a2ab-4308-96b3-7c642c92cc23.xml",
+    "kind": "spl",
+    "date": "2025-09-15"
+  },
+  "hematolrep-child-neutropenia-2024": {
+    "title": "Neutropenia in Childhood: A Narrative Review and Practical Diagnostic Approach",
+    "org": "Hematology Reports",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11203312/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11203312&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "niddk-lupus-nephritis": {
+    "title": "Lupus and Kidney Disease (Lupus Nephritis)",
+    "org": "NIDDK, National Institutes of Health",
+    "url": "https://www.niddk.nih.gov/health-information/kidney-disease/lupus-nephritis",
+    "kind": "html"
+  },
+  "medlineplus-allergy-skin-test": {
+    "title": "Allergy testing - skin",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003519.htm",
+    "kind": "html"
+  },
+  "dm-clopidogrel-apotex": {
+    "title": "Clopidogrel tablets, Apotex",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=edae8df1-caf9-ff72-1304-5ae8b355f8e7",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/edae8df1-caf9-ff72-1304-5ae8b355f8e7.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "medlineplus-clopidogrel-resistance": {
+    "title": "Clopidogrel resistance",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/clopidogrel-resistance/",
+    "kind": "html"
+  },
+  "acr-ana-2025": {
+    "title": "Antinuclear Antibodies (ANA)",
+    "org": "American College of Rheumatology",
+    "url": "https://rheumatology.org/patients/antinuclear-antibodies-ana",
+    "kind": "html",
+    "date": "2025-02"
+  },
+  "medlineplus-ana-panel": {
+    "title": "Antinuclear antibody panel",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003535.htm",
+    "kind": "html"
+  },
+  "medlineplus-jaundice": {
+    "title": "Jaundice",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000210.htm",
+    "kind": "html"
+  },
+  "cureus-carotenemia-2019": {
+    "title": "Carotenemia: A Case Report",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6758952/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6758952&rettype=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "medlineplus-wbc": {
+    "title": "WBC count",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003643.htm",
+    "kind": "html",
+    "date": "2025-02-03"
+  },
+  "jhm-steroid-wbc-2025": {
+    "title": "Elevation in white blood cell count after corticosteroid use in noninfected hospitalized patients",
+    "org": "Journal of Hospital Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12318454/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12318454&rettype=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
   "neutropenia-oral-cavity-2019": {
     "title": "The impact of the oral cavity in febrile neutropenia and infectious complications in patients treated with myelosuppressive chemotherapy",
     "org": "Supportive Care in Cancer",
@@ -12175,5 +12299,164 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30689457&retmode=xml",
     "kind": "xml",
     "date": "2019"
+  },
+  "aafp-drug-cost-2019": {
+    "title": "Addressing patients' prescription drug cost concerns (FPM, May-June 2019)",
+    "org": "American Academy of Family Physicians",
+    "url": "https://www.aafp.org/pubs/fpm/issues/2019/0500/p5.html",
+    "kind": "html",
+    "date": "2019-05"
+  },
+  "dailymed-about": {
+    "title": "About DailyMed",
+    "org": "National Library of Medicine",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/about-dailymed.cfm",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cfr-21-201-57": {
+    "title": "21 CFR 201.57, Specific requirements on content and format of labeling for human prescription drug and biological products",
+    "org": "Food and Drug Administration (Cornell LII copy)",
+    "url": "https://www.law.cornell.edu/cfr/text/21/201.57",
+    "kind": "html",
+    "date": "2026"
+  },
+  "medlineplus-drug-allergies": {
+    "title": "Drug allergies (Medical Encyclopedia)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000819.htm",
+    "kind": "html",
+    "date": "2025"
+  },
+  "dm-truvada": {
+    "title": "Truvada (emtricitabine and tenofovir disoproxil fumarate) tablets, prescribing information (Gilead)",
+    "org": "DailyMed",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=54e82b13-a037-49ed-b4b3-030b37c0ecdd",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/54e82b13-a037-49ed-b4b3-030b37c0ecdd.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "hivinfo-prep": {
+    "title": "Pre-Exposure Prophylaxis (PrEP) fact sheet",
+    "org": "HIVinfo, National Institutes of Health",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/pre-exposure-prophylaxis-prep",
+    "kind": "html",
+    "date": "2026-07-10"
+  },
+  "nccih-st-johns-wort": {
+    "title": "St. John's Wort: Usefulness and Safety",
+    "org": "National Center for Complementary and Integrative Health",
+    "url": "https://www.nccih.nih.gov/health/st-johns-wort",
+    "kind": "html",
+    "date": "2025"
+  },
+  "fda-form-3500": {
+    "title": "Instructions for Completing Form FDA 3500",
+    "org": "Food and Drug Administration, MedWatch",
+    "url": "https://www.fda.gov/safety/medwatch-forms-fda-safety-reporting/instructions-completing-form-fda-3500",
+    "kind": "html",
+    "date": "2025"
+  },
+  "fda-serious-event": {
+    "title": "What is a Serious Adverse Event?",
+    "org": "Food and Drug Administration, MedWatch",
+    "url": "https://www.fda.gov/safety/reporting-serious-problems-fda/what-serious-adverse-event",
+    "kind": "html",
+    "date": "2023"
+  },
+  "nzdj-sugar-medicines-1997": {
+    "title": "Dental caries and sugar-containing liquid medicines for children in New Zealand (abstract)",
+    "org": "New Zealand Dental Journal",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9470445/",
+    "kind": "xml",
+    "date": "1997-12",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9470445&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "plm-sugar-ph-2024": {
+    "title": "An Analysis of pH and Sugar Content of Commonly Prescribed Pediatric Liquid Medications: The Current Indian Scenario",
+    "org": "PubMed Central",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11321808/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11321808",
+    "kind": "xml",
+    "date": "2024",
+    "note": "Quotes are from the abstract."
+  },
+  "apap-triage-2025": {
+    "title": "Out-of-hospital assessment and triage of paracetamol (acetaminophen) exposure in the United States and Canada: a consensus guideline (abstract)",
+    "org": "Clinical Toxicology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/40047505/",
+    "kind": "xml",
+    "date": "2025-03-06",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=40047505&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "medlineplus-apap-overdose": {
+    "title": "Acetaminophen overdose (Medical Encyclopedia)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/002598.htm",
+    "kind": "html",
+    "date": "2025"
+  },
+  "cfr-21-1306-04": {
+    "title": "21 CFR 1306.04, Purpose of issue of prescription",
+    "org": "Drug Enforcement Administration (Cornell LII copy)",
+    "url": "https://www.law.cornell.edu/cfr/text/21/1306.04",
+    "kind": "html",
+    "date": "2026"
+  },
+  "fda-orange-book-preface": {
+    "title": "Orange Book Preface",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/drugs/development-approval-process-drugs/orange-book-preface",
+    "kind": "html",
+    "date": "2026"
+  },
+  "davit-generics-2009": {
+    "title": "Comparing generic and innovator drugs: a review of 12 years of bioequivalence data from the FDA (abstract)",
+    "org": "Annals of Pharmacotherapy",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19776300/",
+    "kind": "xml",
+    "date": "2009-10",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19776300&rettype=xml",
+    "note": "Quotes are from the abstract (PubMed)."
+  },
+  "fda-cannabis-cbd": {
+    "title": "FDA Regulation of Cannabis and Cannabis-Derived Products, Including Cannabidiol (CBD)",
+    "org": "Food and Drug Administration",
+    "url": "https://www.fda.gov/news-events/public-health-focus/fda-regulation-cannabis-and-cannabis-derived-products-including-cannabidiol-cbd",
+    "kind": "html",
+    "date": "2024"
+  },
+  "amox-clav-tmic-1999": {
+    "title": "Two Pharmacodynamic Models for Assessing the Efficacy of Amoxicillin-Clavulanate against Experimental Respiratory Tract Infections Caused by Strains of Streptococcus pneumoniae",
+    "org": "Antimicrobial Agents and Chemotherapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC89016/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=89016",
+    "kind": "xml",
+    "date": "1999",
+    "note": "Quotes are from the abstract."
+  },
+  "fda-be-statistics-2001": {
+    "title": "Guidance for Industry: Statistical Approaches to Establishing Bioequivalence",
+    "org": "Food and Drug Administration (HHS guidance portal copy)",
+    "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/FDA/Statistical-Approaches-to-Establishing-Bioequivalence.pdf",
+    "kind": "pdf",
+    "date": "2001-01"
+  },
+  "hivinfo-pep": {
+    "title": "Post-Exposure Prophylaxis (PEP) fact sheet",
+    "org": "HIVinfo, National Institutes of Health",
+    "url": "https://hivinfo.nih.gov/understanding-hiv/fact-sheets/post-exposure-prophylaxis-pep",
+    "kind": "html",
+    "date": "2026-07-10"
+  },
+  "sjw-cyp3a-recovery-2008": {
+    "title": "The recovery time-course of CYP3A after induction by St John's wort administration (abstract)",
+    "org": "British Journal of Clinical Pharmacology",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/18294328/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18294328&rettype=xml",
+    "kind": "xml",
+    "date": "2008-05"
   }
 }

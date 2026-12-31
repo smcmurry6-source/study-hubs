@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,002 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,028 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md) and [general pathology](bank/reports/QB-10.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -123,8 +123,8 @@ a sharper alternative to `img-rad-0001`. The original remains available. Opath h
 `img-opath-0002` is still small (374 px; no sharper one found). Images in notes are not supported.
 T-15 writes the About page's `#image-credits` list.
 
-**Gpath Parts A and B complete** (U4, 2026-12-19). The unit has 78 standalones and 11 case questions, all checked ([QB-10-03](bank/reports/QB-10.md#qb-10-03) is the latest batch).
-Next free ID is `b-gpath-0193`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
+**Gpath Parts A and B complete** (U4, 2026-12-19). The unit has 91 standalones and 11 case questions, all checked ([QB-10-04](bank/reports/QB-10.md#qb-10-04) is the latest batch).
+Next free ID is `b-gpath-0206`. Keep the [source limits](verify/gpath-notes/review.md) for Sam's sample.
 Keep assay questions in their monitoring contexts. Avoid drug changes, clearance thresholds and
 diagnoses from isolated oral signs. Separate grade from spread and use TNM components without assigning a stage group.
 For coagulation, distinguish factor II (prothrombin) from IIa (thrombin). One excerpt in GHE-4
@@ -282,7 +282,7 @@ have five and four questions respectively. Second questions drafted (2026-12-27)
   terms, the eta phase, shrinkage figures, adhesive generations, peroxide strengths, alloy types, impression materials).
 
 **Pharm Part B complete** (2026-12-21). All 84 checked, 38 in ten cases. Second questions drafted (2026-12-26): 7 new standalones (`b-pharm-0181` to `b-pharm-0187`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/pharm-second-r1/`). Next ID is
-`b-pharm-0229` (0188 to 0228 went to [QB-08](bank/reports/QB-08.md)). RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
+`b-pharm-0243` (0188 to 0242 went to [QB-08](bank/reports/QB-08.md)). RX-5 now has both missing quotes. DI-4 covers repeated acetaminophen
 doses with warfarin. For Sam’s spot check, compare the adult cephalexin dose in 0158
 with the AHA table (IE-5) and review 0163 on naloxone with concurrent lorazepam.
 The [history](HISTORY.md) links all rounds.
