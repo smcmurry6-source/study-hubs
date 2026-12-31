@@ -3161,6 +3161,463 @@
    ],
    "topic": "anxiety-and-pain-control",
    "recorded": "2026-12-08"
+  },
+  {
+   "id": "LA-86",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Loud snoring and daytime sleepiness are hallmark symptoms of obstructive sleep apnea; obesity and a large neck add to the suspicion. It is often undiagnosed. A dentist who finds a high risk may refer the patient to a physician or sleep specialist, who makes the diagnosis. The airway of a patient with sleep apnea can close even with a minimal dose of a sedative, so oral sedation is approached with caution.",
+   "conditions": "The ADA says \"may be referred\". A 2016 anesthesia guideline doesn't ask for surgery to be put off just to test for suspected sleep apnea: it lets such patients go ahead with precautions, or be referred for evaluation. So never key that all care must wait, or that sedation is forbidden. Key only that an elective oral sedative in a dental office isn't given as if the risk weren't there, that a smaller dose doesn't remove it, and that the dentist doesn't diagnose or treat it alone.",
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "ada-sleep-apnea",
+     "loc": "Symptoms",
+     "quote": "excessive daytime sleepiness and loud or irregular snoring are considered two hallmark symptoms of OSA"
+    },
+    {
+     "src": "ada-sleep-apnea",
+     "loc": "Dental considerations",
+     "quote": "may be referred to a physician or sleep specialist for further evaluation"
+    },
+    {
+     "src": "ada-sleep-apnea",
+     "loc": "Diagnosis",
+     "quote": "Diagnosis of OSA is made by a physician or trained sleep specialist"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Patients with OSA",
+     "quote": "are extremely sensitive to CNS depressants and are at risk for upper airway obstruction even with minimal doses of these drugs"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.1 Patient History and Evaluation",
+     "quote": "Patients with elevated BMI may be at increased risk for airway associated morbidity, particularly if in association with other factors such as obstructive sleep apnea"
+    },
+    {
+     "src": "sasm-osa-screening-2016",
+     "loc": "Recommendation 3.3.3",
+     "quote": "Alternatively, They May Be Referred for Further Evaluation and Treatment"
+    }
+   ],
+   "see": [
+    "LA-48",
+    "OPI-28"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-87",
+   "status": "verified",
+   "risk": "high",
+   "claim": "After an oral sedative, an adult shouldn't drive, make important decisions or drink alcohol for 24 hours, and shouldn't leave the office alone: a responsible adult has to take the patient home. The office confirms the escort before giving the drug. Triazolam can cause amnesia, and its label warns against driving.",
+   "conditions": "The escort rule comes from a dental sedation review. The ADA guideline has the instructions given to the patient and an escort, guardian or caregiver but doesn't spell the rule out, and state dental boards set their own. Medicare requires a responsible adult for surgery centers and lets the physician exempt a patient. Don't say that a law requires it everywhere. It isn't about nitrous oxide alone.",
+   "units": [
+    "anes"
+   ],
+   "cites": [
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Appointment",
+     "quote": "the patient should be advised not to drive, make important decisions, or consume alcohol for a period of 24 hours after the appointment"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Appointment",
+     "quote": "This requires the patient to have an escort who must be a responsible adult"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Appointment",
+     "quote": "It would be ill-advised to allow a patient to leave the office unaccompanied"
+    },
+    {
+     "src": "dm-triazolam",
+     "loc": "5.6",
+     "quote": "Anterograde amnesia of varying severity and paradoxical reactions have been reported following recommended dosages of triazolam"
+    },
+    {
+     "src": "cfr-42-416-52",
+     "loc": "(c)(3)",
+     "quote": "Ensure all patients are discharged in the company of a responsible adult, except those patients exempted by the attending physician"
+    }
+   ],
+   "see": [
+    "LA-81"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-88",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Consent for the dental work and for the sedation is settled before the sedative is given. Any change to the planned work is also confirmed before the drug. After an oral sedative the patient shouldn't make important decisions for 24 hours, so an elective change of treatment waits for another day.",
+   "conditions": "A premedicated patient isn't automatically unable to consent (a UK anesthesia guideline says so), so a stem should show that the patient is drowsy or confused, and the new treatment must be elective. An emergency is different.",
+   "units": [
+    "anes",
+    "prof"
+   ],
+   "cites": [
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Appointment",
+     "quote": "Any change or confirmation of dental work that is or is not to be completed during the appointment can be confirmed prior to the administration of the sedative"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Appointment",
+     "quote": "the patient should be advised not to drive, make important decisions, or consume alcohol for a period of 24 hours after the appointment"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.A.2 Pre-Operative Evaluation and Preparation",
+     "quote": "informed consent for the proposed sedation must be obtained"
+    }
+   ],
+   "see": [
+    "ICR-4",
+    "ICR-9"
+   ],
+   "topic": "informed-consent",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-89",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A sedative meant for a child's procedure is given under the direct supervision of trained medical or dental staff, never at home. Children have died after being sedated at home, and the risk is greatest for infants and preschoolers riding in car safety seats, where a head that falls forward can close the airway. An adult watching isn't a substitute.",
+   "conditions": "AAPD and AAP guideline (2019). It covers drugs given to sedate a child for a procedure, by prescription or not. It isn't about medicine a child takes every day.",
+   "units": [
+    "anes",
+    "peds"
+   ],
+   "cites": [
+    {
+     "src": "aapd-aap-sedation-2019",
+     "loc": "Documentation before sedation",
+     "quote": "Prescription medications intended to accomplish procedural sedation must not be administered without the safety net of direct supervision by trained medical/dental personnel"
+    },
+    {
+     "src": "aapd-aap-sedation-2019",
+     "loc": "Documentation before sedation",
+     "quote": "The administration of sedating medications at home poses an unacceptable risk, particularly for infants and preschool-aged children traveling in car safety seats because deaths as a result of this practice have been reported"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "I. Introduction",
+     "quote": "For children, the American Dental Association supports the use of the American Academy of Pediatrics/American Academy of Pediatric Dentistry Guidelines for Monitoring and Management of Pediatric Patients"
+    }
+   ],
+   "see": [
+    "LA-82"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-90",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A capnograph shows each exhaled breath as a wave of carbon dioxide, so it shows at once whether air is moving. A pulse oximeter shows only how much oxygen the blood carries. When a sedated patient is breathing extra oxygen, the oximeter can stay normal for several minutes after breathing stops or the airway closes. A flat wave is treated as no airflow until the airway and chest have been checked.",
+   "conditions": "AAPD and AAP guideline on children, citing trials in children and adults. The delay depends on extra oxygen: on room air, one trial of adult dental sedation found that capnography didn't reduce low oxygen. A flat wave can also come from a loose sampling line, so check the patient first and the line second.",
+   "units": [
+    "anes",
+    "medcx",
+    "physio"
+   ],
+   "cites": [
+    {
+     "src": "aapd-aap-sedation-2019",
+     "loc": "Capnography",
+     "quote": "valuable to diagnose the simple presence or absence of respirations, airway obstruction, or respiratory depression"
+    },
+    {
+     "src": "aapd-aap-sedation-2019",
+     "loc": "Capnography",
+     "quote": "facilitates the recognition of apnea or airway obstruction several minutes before the situation would be detected just by pulse oximetry"
+    },
+    {
+     "src": "aapd-aap-sedation-2019",
+     "loc": "Capnography",
+     "quote": "In this situation, desaturation would be delayed due to increased oxygen reserves"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.B.4 Monitoring and Documentation",
+     "quote": "The dentist must monitor ventilation and/or breathing by monitoring end-tidal CO2 unless precluded or invalidated"
+    }
+   ],
+   "see": [
+    "LA-49"
+   ],
+   "topic": "sedation-monitoring",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-91",
+   "status": "verified",
+   "risk": "high",
+   "claim": "When a sedated patient's oxygen falls, the airway comes first: stop the procedure, clear the mouth, tilt the head back and lift the chin, adding a jaw thrust if needed. Then check breathing, and ventilate with a bag-valve-mask if it isn't adequate. More oxygen can't help until it can get past the tongue, and a reversal drug doesn't replace opening the airway. Pushing the lower jaw down during treatment can itself block the airway.",
+   "conditions": "For a sedated patient with no neck injury. The flumazenil label says the same of reversal: secure the airway and breathing first. The review was written for moderate and deep sedation.",
+   "units": [
+    "anes",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "anesthprog-sedation-resp-2011",
+     "loc": "Primary assessment",
+     "quote": "airway patency must be given initial priority"
+    },
+    {
+     "src": "anesthprog-sedation-resp-2011",
+     "loc": "Primary assessment",
+     "quote": "The head should be tilted back while the chin is lifted, and the mouth and throat examined for any foreign material"
+    },
+    {
+     "src": "anesthprog-sedation-resp-2011",
+     "loc": "Primary assessment",
+     "quote": "There is little purpose for assessing ventilation first if any degree of obstruction is present"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Airway",
+     "quote": "may become obstructed by depressing the mandible during treatment"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Use in Overdosage",
+     "quote": "Necessary measures should be instituted to secure airway, ventilation and intravenous access prior to administering flumazenil"
+    }
+   ],
+   "see": [
+    "LA-49",
+    "LA-50"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-92",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Flumazenil reverses benzodiazepines such as midazolam, but it can set off withdrawal seizures in someone whose body depends on a benzodiazepine, such as a patient who has taken one daily for a long time. In that patient it is used only when the benefit outweighs the seizure risk. It is an addition to opening the airway and helping the patient breathe, never a substitute.",
+   "conditions": "The label says \"extreme caution\" in physical dependence, not \"never\". Key holding it back only when breathing is well supported. It doesn't reverse opioids.",
+   "units": [
+    "anes",
+    "pharm",
+    "medcx"
+   ],
+   "cites": [
+    {
+     "src": "dm-flumazenil",
+     "loc": "Patients Physically Dependent on Benzodiazepines",
+     "quote": "Flumazenil is known to precipitate withdrawal seizures in patients who are physically dependent on benzodiazepines"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Patients Physically Dependent on Benzodiazepines",
+     "quote": "only if the potential benefits of using the drug outweigh the risks of precipitated seizures"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Boxed warning",
+     "quote": "THESE ARE MOST FREQUENT IN PATIENTS WHO HAVE BEEN ON BENZODIAZEPINES FOR LONG-TERM SEDATION"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Use in Overdosage",
+     "quote": "Flumazenil is intended as an adjunct to, not as a substitute for, proper management of airway, assisted breathing"
+    },
+    {
+     "src": "dm-flumazenil",
+     "loc": "Clinical Pharmacology",
+     "quote": "does not reverse the effects of opioids"
+    }
+   ],
+   "see": [
+    "LA-81",
+    "LA-91"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-93",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Oral triazolam usually starts to work within 30 minutes, but its blood level peaks at about 75 minutes, and may take up to 2 hours. A second dose given before the first has peaked can add up to deeper sedation than planned, even when the total is within the labeled maximum of 0.5 mg.",
+   "conditions": "Onset and the 75-minute peak come from a dental review; the label says the peak is reached within 2 hours. The ADA allows divided doses for minimal sedation, up to the labeled maximum for home use, so never key that a second dose is forbidden: key the timing.",
+   "units": [
+    "anes",
+    "pharm"
+   ],
+   "cites": [
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Triazolam",
+     "quote": "with an onset of activity usually within 30 minutes, and with peak blood levels occurring after approximately 75 minutes"
+    },
+    {
+     "src": "dm-triazolam",
+     "loc": "12.3 Pharmacokinetics",
+     "quote": "Peak plasma levels of triazolam are reached within 2 hours following oral administration"
+    },
+    {
+     "src": "dm-triazolam",
+     "loc": "2.1 Dosing Information",
+     "quote": "Maximum recommended dosage is 0.5 mg once daily"
+    },
+    {
+     "src": "anesthprog-oral-sedation-2007",
+     "loc": "Oral route",
+     "quote": "adequate time is given to allow the drug to reach its peak effect"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "II. Definitions / Titration",
+     "quote": "one must know whether the previous dose has taken full effect before administering an additional drug increment"
+    }
+   ],
+   "see": [
+    "LA-59",
+    "LA-61"
+   ],
+   "topic": "sedation-safety",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-94",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "To keep nitrous oxide out of the staff's air, catch it at the patient's nose: a mask that fits snugly, a scavenging vacuum of about 45 liters a minute, and little talking or mouth breathing. Room ventilation only thins the gas after it has leaked. Surgical masks and particle filters don't stop a gas.",
+   "conditions": "OSHA's guidance (2000) and the ADA's page. The 45 liters a minute is the recommended optimum, so a stem that calls the vacuum correct gives this number. NIOSH recommends no more than 25 ppm during use; OSHA has no legal limit.",
+   "units": [
+    "anes",
+    "infect"
+   ],
+   "cites": [
+    {
+     "src": "osha-waste-anesthetic-gases",
+     "loc": "Dental Operatory, Engineering Controls",
+     "quote": "The nasal mask should fit over the patient's nose as snugly as possible"
+    },
+    {
+     "src": "osha-waste-anesthetic-gases",
+     "loc": "Dental Operatory, Engineering Controls",
+     "quote": "A flow rate of approximately 45 L/min has been recommended as the optimum rate to prevent significant"
+    },
+    {
+     "src": "osha-waste-anesthetic-gases",
+     "loc": "Dental Operatory, Engineering Controls",
+     "quote": "Gases exhaled orally are not captured by the nasal mask"
+    },
+    {
+     "src": "osha-waste-anesthetic-gases",
+     "loc": "Personal Protective Equipment",
+     "quote": "used for infection control is also not appropriate to protect workers from waste gases"
+    },
+    {
+     "src": "ada-nitrous-oxide",
+     "loc": "Recommendations",
+     "quote": "The mask should be properly fitted to each patient"
+    },
+    {
+     "src": "ada-nitrous-oxide",
+     "loc": "Recommendations",
+     "quote": "Ask the patient to limit talking during administration of the nitrous"
+    }
+   ],
+   "see": [
+    "LA-77",
+    "PG-5"
+   ],
+   "topic": "nitrous-oxide",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-95",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Lying back under someone in authority, the smell of gloves and other ordinary parts of a dental visit can bring back past trauma. The team makes the visit safer by asking what would make the patient comfortable, asking permission before each step, saying what comes next, and giving the patient a way to stop. Patients often don't tell, and don't have to: this care is the same whether or not they do.",
+   "conditions": "Two reviews in the British Dental Journal (2025, 2026). Both say that no wording has been tested in trials. Asking gently whether anything would help is fine; the point is not to ask for the story.",
+   "units": [
+    "anes",
+    "prof"
+   ],
+   "cites": [
+    {
+     "src": "bdj-trauma-informed-2025",
+     "loc": "Trauma in oral health",
+     "quote": "can trigger flashbacks of past traumatic events, such as sexual abuse"
+    },
+    {
+     "src": "bdj-trauma-informed-2025",
+     "loc": "Trauma-informed care",
+     "quote": "informing the patient what will happen next"
+    },
+    {
+     "src": "bdj-trauma-informed-2025",
+     "loc": "Trauma-informed care",
+     "quote": "asking for permission to touch or examine"
+    },
+    {
+     "src": "bdj-trauma-informed-2025",
+     "loc": "Safe haven",
+     "quote": "many patients do not feel the need to share their trauma history with oral health practitioners"
+    },
+    {
+     "src": "bdj-trauma-phrases-2026",
+     "loc": "Before the treatment",
+     "quote": "obtaining explicit consent for any actions, explaining steps involved in the treatment, providing control to stop the procedure when needed"
+    }
+   ],
+   "see": [
+    "LA-84"
+   ],
+   "topic": "anxiety-and-pain-control",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LA-96",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A chart entry for local anesthesia gives, at a minimum, the drug and the dose, best written in milligrams with the strength and the vasoconstrictor. \"Two cartridges\" isn't a dose: a 1.7 mL mepivacaine cartridge holds 51 mg as the 3% plain solution and 34 mg as the 2% solution with levonordefrin, and both count toward the same 400 mg limit for one sitting.",
+   "conditions": "AAPD's minimum is the type and dosage; its example gives milligrams, percent and vasoconstrictor. The limit is per sitting, so for one visit the time between injections doesn't change it.",
+   "units": [
+    "anes",
+    "prof"
+   ],
+   "cites": [
+    {
+     "src": "aapd-la",
+     "loc": "p. 409, documentation",
+     "quote": "This would include, at a minimum, the type and dosage of local anesthetic administered"
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Dosage and Administration",
+     "quote": "Each cartridge contains 1.7 mL (34 mg of 2% or 51 mg of 3%)."
+    },
+    {
+     "src": "dm-carbocaine",
+     "loc": "Dosage and Administration",
+     "quote": "At any single dental sitting the total dose for all injected sites should not exceed 400 mg in adults"
+    }
+   ],
+   "see": [
+    "LA-1",
+    "LA-25",
+    "REC-1"
+   ],
+   "topic": "local-anesthetics",
+   "recorded": "2026-12-31"
   }
  ]
 }
