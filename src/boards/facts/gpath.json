@@ -4008,7 +4008,7 @@
   {
    "id": "GIM-19",
    "topic": "Rheumatoid arthritis and an unstable upper neck",
-   "claim": "Rheumatoid arthritis can loosen the joint between the first two neck bones (atlantoaxial subluxation) and press on the spinal cord. An electric shock down the back when the neck bends forward (Lhermitte sign) is a warning. The slip widens when the neck bends forward. It may cause no symptoms or only neck pain, and severe cases can be fatal. Side-view radiographs in neutral and flexed positions look for it.",
+   "claim": "Rheumatoid arthritis can loosen the joint between the first two neck bones (atlantoaxial subluxation) and press on the spinal cord. An electric shock down the back when the neck bends forward (Lhermitte sign) is a warning. The slip widens when the neck bends forward. It may cause no symptoms or only neck pain, and severe cases can be fatal. Side-view radiographs in neutral and flexed positions look for it. It is the most common neck complication of the disease.",
    "conditions": "Lhermitte sign has other causes, such as a worn or injured neck and multiple sclerosis; all need a physician.",
    "risk": "high",
    "cites": [
@@ -4041,6 +4041,11 @@
      "src": "ra-aas-death-2023",
      "loc": "Diagnosis",
      "quote": "it is elevated by flexion and can be lowered by extension"
+    },
+    {
+     "src": "ra-cervical-2023",
+     "loc": "Introduction",
+     "quote": "The most common complication of the inflammatory cascade that affects the cervical region is atlantoaxial subluxation"
     }
    ],
    "units": [
@@ -4052,7 +4057,7 @@
   {
    "id": "GGD-19",
    "topic": "Periodontal disease in Down syndrome",
-   "claim": "In Down syndrome gum disease starts early and is more common and more severe than in others of the same age. A main reason is weak immune defense: neutrophils move toward and swallow bacteria poorly, and T cells and antibody responses are reduced. Starting periodontal care early, frequent visits and help from parents or caregivers improve the results.",
+   "claim": "In Down syndrome gum disease starts early and is more common and more severe than in others of the same age. A main reason is weak immune defense: neutrophils move toward and swallow bacteria poorly, and T cells and antibody responses are reduced. Starting periodontal care early, frequent visits and help from parents or caregivers improve the results. About 15% of people with Down syndrome have an underactive thyroid.",
    "conditions": "Mouth shape and early colonization by gum bacteria also contribute.",
    "risk": "medium",
    "cites": [
@@ -4075,6 +4080,11 @@
      "src": "ds-perio-prevention-2016",
      "loc": "Abstract",
      "quote": "early introduction in periodontal care, participation of parents/caregivers/institutional attendants, frequency of attendance"
+    },
+    {
+     "src": "medlineplus-down-syndrome",
+     "loc": "Description",
+     "quote": "About 15 percent of people with Down syndrome have an underactive thyroid gland"
     }
    ],
    "units": [
@@ -4208,8 +4218,8 @@
   {
    "id": "GBC-19",
    "topic": "CLIA and waived tests in the office",
-   "claim": "A facility that performs even one test on human samples for diagnosis, prevention or treatment, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed. The American Diabetes Association cautions against point-of-care A1C devices for screening or diagnosis, so a waived A1C test is for following known diabetes.",
-   "conditions": "New York and Washington run their own programs, and state rules can be stricter.",
+   "claim": "A facility that performs even one test on human samples for diagnosis, prevention or treatment, a waived test included, generally needs a CLIA certificate. An office that does only waived tests applies for a certificate of waiver. Waived means simple with little risk of a wrong result, not exempt. Certificates of compliance and accreditation are for labs doing more complex tests. CLIA applies whether or not Medicare is billed. The American Diabetes Association cautions against point-of-care A1C devices for screening or diagnosis, so a waived A1C test is for following known diabetes. Sites with a certificate of waiver are not subject to routine surveys (inspections).",
+   "conditions": "New York and Washington run their own programs, and state rules can be stricter. A complaint can still bring an unannounced survey.",
    "risk": "medium",
    "cites": [
     {
@@ -4246,6 +4256,11 @@
      "src": "a1c-poct-2025",
      "loc": "POCT accuracy",
      "quote": "the ADA cautions against using POCT devices for diagnosis of or screening for diabetes"
+    },
+    {
+     "src": "cms-clia-certificate",
+     "loc": "Will my laboratory receive a CMS survey?",
+     "quote": "Laboratories that have a COW or PPM certificate are not subject to routine surveys"
     }
    ],
    "units": [

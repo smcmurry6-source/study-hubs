@@ -1,0 +1,161 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line B and the explanation say gelatin sponge \"has no blood in it\" with no limit. That is true of a plain sponge, but gelatin is often used with thrombin, and the cited table puts thrombin sealants in the personal-decision group.",
+    "suggestion": "In why line B write \"A plain gelatin sponge is made from animal collagen and has no blood in it\", and add \"Ask again if human thrombin is added to it.\""
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "Answerable by caution alone. The chief complaint is an alarming new nerve symptom set off by moving the neck, and D is the only choice that gets a physician to look at the neck promptly. A and B treat her anyway (A even parks the symptom until \"her next arthritis visit\"), and C blames the wrists for a shock down the back. A student who knows nothing about loosening of the upper neck joint in rheumatoid arthritis still picks D.",
+    "suggestion": "Test the knowledge instead: ask \"What most likely causes the shocks?\" with parallel causes (slipping of the top two neck bones onto the spinal cord / a nerve pinched at the wrist / a methotrexate effect on nerves / a worn disc in the lower back), and keep the postpone-and-refer plan in the explanation. If the plan question stays, make every choice a postponement with a different prompt referral or test."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "B says lying flat brings on the shocks, but the chief complaint says looking down does, so the stem itself rules B out.",
+    "suggestion": "Use a reason that fits the stem, such as \"Treat her today with the chair upright and a soft collar to keep her neck from bending.\""
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "A condemns itself with \"without telling either of them why\": secrecy marks it as wrong before any ethics is applied, so it is close to a wasted choice.",
+    "suggestion": "Make A something a well-meaning dentist would do, such as \"Tell his surgeon about her result, and leave his plan to the surgeon\". Its why line: that also shares her result without her consent."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R07",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D is the odd one out and states the cause of periodontitis. A, B and C are local mouth features; D is the only immune one and the only one that mentions gum bacteria. Anyone who knows that periodontitis is bacteria plus the body's response picks it without knowing anything about Down syndrome, and the stem (little plaque, molars affected too) removes the rest.",
+    "suggestion": "Take \"to gum bacteria\" out of D (\"Neutrophils move and swallow bacteria poorly\") and replace at least one local choice with another whole-body feature of Down syndrome, such as an underactive thyroid, so D no longer stands alone. Keep the tongue choice, which is the good distractor."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The cue teaches \"few cavities\" as a feature of Down syndrome, but the cited fact says nothing about caries; only this patient's history does.",
+    "suggestion": "Change the cue to \"Down syndrome: early bone loss from weak immune defense, even with little plaque. See them often\", or cite a caries fact."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "\"Her oncologist will choose other treatment\" can be read as cetuximab never being used in a RAS-mutant colon cancer. For one RAS mutation (KRAS G12C), an EGFR antibody is now given together with a drug that blocks the mutant RAS. The stem's \"by itself\" is right, but the explanation drops that limit.",
+    "suggestion": "Write \"Her oncologist will choose a treatment that does not rely on blocking the receptor alone.\""
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says to call her hematologist today and, separately, that a physician should rule out stroke, but it does not say how soon. Sudden one-sided numbness of the face in someone with sickle cell disease needs same-day assessment, and a student could read the last sentence as routine follow-up.",
+    "suggestion": "Join them: \"Call her hematologist now and have her seen today: care is aimed at the crisis, and infection, tumor and stroke still have to be ruled out. Weakness, trouble speaking or spreading numbness is an emergency.\""
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D is the only choice with an explanation in parentheses. \"(antibody)\" makes the key look different and hints at why the factor stopped working.",
+    "suggestion": "Write \"Factor VIII inhibitor level\" and leave the word antibody to the explanation."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D-dimer has no link to a hemophilia patient whose factor stopped working, so few students will choose it.",
+    "suggestion": "Replace it with a test a student might really reach for, such as \"Prothrombin time (INR)\", with a why line saying it does not measure factor VIII."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem echoes the answer. It says the test is \"CLIA-waived\" and asks what the office \"needs\", and D is \"A certificate of waiver\". \"Needs\" argues against B (\"Nothing\"), and matching waived to waiver then picks D over C with no knowledge of CLIA.",
+    "suggestion": "Name the certificate in the stem or leave it to the explanation, and ask about the duty. For example: \"The box says 'CLIA-waived'. What does that mean for the office?\" with choices such as \"It must hold a CLIA certificate before testing, but is not routinely inspected\", \"It needs no certificate, because the test is exempt\", \"It must pass an inspection before testing\" and \"It needs a certificate only if it bills Medicare\". Cite the inspection point if it is used."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem asks for the test that explains \"both the lumps and the family history\", and LDL cholesterol is the only choice tied to an early sudden death. A student who has never heard of tendon xanthomas gets it from \"cholesterol causes heart attacks\". \"No joint pain, stiffness or swelling, now or before\" also rules out rheumatoid factor and uric acid in one line.",
+    "suggestion": "Ask about the finding itself: \"What are the lumps most likely made of?\" with cholesterol, urate crystals, calcium salts and inflamed fibrous tissue, and drop \"both the lumps and the family history\". The father's death can stay in the history as a quiet clue."
+   },
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "Difficulty 3 is too high while the family history points to the answer.",
+    "suggestion": "Re-rate it after the rewrite; as written it is a 1 or 2."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "\"Late in the day\" gives B the same worse-with-use pattern as the stem, and no other choice has it, so pattern matching helps.",
+    "suggestion": "Shorten B to \"Drooping eyelids\" and explain the timing in the explanation."
+   }
+  ]
+ }
+]

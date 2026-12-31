@@ -12618,5 +12618,11 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12019004&rettype=xml",
     "kind": "xml",
     "date": "2025"
+  },
+  "medlineplus-down-syndrome": {
+    "title": "Down syndrome",
+    "org": "MedlinePlus Genetics",
+    "url": "https://medlineplus.gov/genetics/condition/down-syndrome/",
+    "kind": "html"
   }
 }
