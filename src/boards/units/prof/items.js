@@ -3853,6 +3853,25 @@ const items = [
     sec: "prof-communication",
     added: "2026-12-31",
     checked: { on: '2026-12-31', by: 'verify', round: 2 } },
+
+  { ...BASE,
+    id: "b-prof-0274",
+    stem: "A dental practice audits whether the medical history was updated at each completed visit. The auditor draws one row by simple random sampling from a log with one row per procedure and reviews the corresponding visit. Maya had six visits, with two procedures at the first visit. Leo had two visits, with one procedure at the first visit. Compared with Leo’s first visit, how likely is Maya’s first visit to be selected on the first draw?",
+    choices: ["Half as likely", "Equally likely", "Twice as likely", "Three times as likely"],
+    answer: 2,
+    fixed: true,
+    ex: "Two rows lead to Maya’s first visit and one leads to Leo’s first visit. That makes Maya’s first visit twice as likely to be selected. The visits would be equally likely if the auditor drew from a list with one entry per completed visit.",
+    why: ["Dividing one row by two gives the chance for Leo’s first visit relative to Maya’s. The question asks for Maya’s relative to Leo’s.", "Each row has an equal chance, but Maya’s first visit appears in two rows and Leo’s in only one.", "Correct. Either of two rows selects Maya’s first visit, while only one row selects Leo’s first visit.", "Six visits divided by two compares total visits per patient. Rows from later visits cannot select either first visit."],
+    cue: "Count the rows that lead to the specific visit.",
+    refs: ["QI-9"],
+    cc: "CC55",
+    fk: "FK10",
+    cog: 3,
+    diff: 2,
+    concept: "audit-sample",
+    sec: "prof-practice",
+    added: "2026-12-31",
+    checked: { on: '2026-12-31', by: 'verify', round: 1 } },
 ];
 
 const cases = [
