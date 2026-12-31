@@ -24,7 +24,7 @@ for the first run and the size issue for QB-02.
 
 Crown Harbor (DP-21). Review desktop pictures first at 1366 × 768, 1920 × 1080 and 2560 × 1080. See the [desktop checks](../../docs/boards/verify/dp-21/README.md#desktop-layout). Check the four clinic shortcuts on desktop and the swiping hand on short and tall phones. Sam finished playtesting and reported no issues. An [independent review](../tasks/2026-12-23-boards-game-deep-pocket.md) on 2026-12-30 went through all of it at desktop sizes. A region that has to wait for others in its act is in `AFTER` (`data/regions.js`); player-facing words say "click" or "pick", not "tap"; `tools/ci/game-play.js` fails if the whole game ever scrolls. Its late money goes to the harbor fund (`data/fund.js`, a fourth side of Build), whoever Timmy goes down for by name stays in the chair (`floor()` in `day.js`), and `pocket.js` is within 2 KB of its 180 KB limit, so new code goes in `more.js`. The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks hardware and accessibility checks.
 
-**Professionalism** (2026-12-30). [QB-13-02](../../docs/boards/bank/reports/QB-13.md) brings prof to 107 standalones and 21 in cases. Keep 0128 and 0223 retired. QB-13-03 starts at 0238 with 36 standalones remaining.
+**Professionalism** (2026-12-31). [QB-13-03](../../docs/boards/bank/reports/QB-13.md) brings prof to 117 standalones and 21 in cases. Keep 0128, 0223 and 0233 retired. QB-13-04 starts at 0248 with 26 standalones remaining.
 
 **Endodontics, Anesthesia and Professionalism** (T-21 Part B, 2026-12-22) have
 72, 36 and 72 checked questions respectively. The restored facial pain case uses
@@ -77,7 +77,7 @@ The [game task](../tasks/2026-12-23-boards-game-deep-pocket.md) tracks that step
 - **The game is Crown Harbor** (named 2026-12-28; it replaced Chairside, whose files came out in DP-01), and the hub launches with it. The plan and the build order:
   [docs/boards/game](../../docs/boards/game/README.md). Adding questions needs
   nothing extra for the game ([LEARNING.md](../../docs/boards/game/LEARNING.md)).
-- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,117
+- **The questions were audited and the second questions checked on 2026-12-29**, and the last drafts finished on 2026-12-30: **2,127
   published, none waiting** ([QB-03](../../docs/boards/bank/reports/QB-03.md), less [17 near-repeats](../../docs/boards/bank/reports/near-repeats.md), plus the [14 pilot questions](../../docs/boards/bank/reports/QB-07.md) [47 radiology ones](../../docs/boards/bank/reports/QB-19.md) and [64 in oral pathology](../../docs/boards/bank/reports/QB-20.md) and [linked case B](../../docs/boards/bank/reports/QB-23.md), [professionalism](../../docs/boards/bank/reports/QB-13.md), [pharmacology](../../docs/boards/bank/reports/QB-08.md), [endodontics](../../docs/boards/bank/reports/QB-15.md) and [general pathology](../../docs/boards/bank/reports/QB-10.md)). **The topic map is built**
   ([QB-04](../../docs/boards/bank/reports/QB-04.md)): `node tools/boards/topic-map.mjs --unit <unit>` lists what to write next, and CI
   fails when a published question isn't on it. **The audit's leftovers are closed** ([QB-05](../../docs/boards/bank/reports/QB-05.md)). **The images are
