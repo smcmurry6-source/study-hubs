@@ -2066,7 +2066,7 @@ const items = [
     refs: ['GIM-27'], cc: 'CC9', fk: 'FK5', fk2: ['FK1', 'FK8'], cog: 3, diff: 3, concept: 'scleroderma-renal-crisis', sec: 'gpath-inflammation' },
 
   { ...QB1007, id: 'b-gpath-0244', phase: 'dx',
-    stem: 'Amelogenesis imperfecta affects a grandmother, her son and her daughter, and the son\'s own son and daughter. No one who married into the family has it, and none of their relatives do. Which passage best shows that the altered gene is not on the X chromosome?',
+    stem: 'Amelogenesis imperfecta affects a grandmother, her son and her daughter, and the son\'s own son and daughter. No one who married into the family has it, and none of their relatives do. Which passage rules out a gene on the X chromosome?',
     choices: ['From the grandmother to her son', 'From the grandmother to her daughter', 'From the father to his son', 'From the father to his daughter'],
     answer: 2,
     ex: "A father gives a son his Y chromosome, not his X. If the disease passes from father to son, the gene must be on another chromosome. With disease in every generation, this family's pattern is most likely dominant, so each child of an affected person has a 50% chance. Father to daughter is the most tempting wrong answer, but a father gives every daughter his X, so that passage fits either pattern. Amelogenesis imperfecta can be dominant, recessive or X-linked, and the family tree helps the geneticist choose the right test.",
