@@ -76,6 +76,10 @@
 "b-opath-0292":{"image":"img-opath-0029","reads":"decides","why":"That there is a lump, not only puffy gums, is only in the photo","hidden":"2 of 2 right without the image, at most 61% sure, after one rewrite (66% before)"},
 "b-opath-0308":{"image":"img-opath-0030","reads":"decides","why":"The thick, yellow soles are only in the photo","hidden":"1 of 2 right without the image, at most 48% sure of the right answer, after rewrites (82% at first)"},
 "b-opath-0313":{"image":"img-opath-0032","reads":"decides","why":"That the coat is black and matted is only in the photo","hidden":"2 of 2 right without the image, at most 50% sure, after rewrites (87% at first)"},
+"b-opath-0314":{"image":"img-opath-0033","reads":"decides","why":"The color and surface of the patch are only in the photo","hidden":"2 of 2 right without the image, at most 52% sure, on the first draft"},
+"b-opath-0315":{"image":"img-opath-0033","reads":"helps","why":"Asks what to do about a seven-week wait. The photo shows that the patch is suspicious, and the text says it is firm and three months old","hidden":"not tested"},
+"b-opath-0316":{"image":"img-opath-0033","reads":"decides","why":"Which part of the picture is the patch and which is ordinary coating is only in the photo","hidden":"2 of 2 right without the image, at most 48% sure, on the first draft"},
+"b-opath-0317":{"image":"img-opath-0033","reads":"no","why":"Asks when a referral for a biopsy is finished","hidden":"not tested"},
 "b-medcx-0230": {"image":"img-medcx-0001","reads":"no","why":"Asks what a blood test can show; the text gives all of it","hidden":"2 of 2 right without the image, at most 90% sure"},
 "b-medcx-0231": {"image":"img-medcx-0001","reads":"decides","why":"That the gums have grown over the teeth is only in the photo","hidden":"2 of 2 right without the image, at most 58% sure, after one rewrite (67% before)"},
 "b-medcx-0232": {"image":"img-medcx-0001","reads":"no","why":"Asks what to write to the clinic","hidden":"2 of 2 right without the image, at most 93% sure, on the first draft"},
@@ -107,8 +111,6 @@
 {"row":"t-oper-090","slots":1,"brief":"QB-17","kind":"photo","instead":"Cupped cusps without the raised filling"},
 {"row":"t-oper-103","slots":1,"brief":"QB-17","kind":"photo","instead":"A molar and incisor photo pair from the same child"},
 {"row":"t-opath-089","slots":1,"brief":"QB-20","kind":"photo","instead":"A shed incisor with its whole root"},
-{"row":"t-opath-134","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E. One photo has to carry both decisions; no oral cancer or red patch photo has passed yet, so a mixed red and white patch is the fallback"},
-{"row":"t-opath-135","slots":1,"brief":"QB-23","kind":"photo","instead":"Case E, the same photo"},
 {"row":"t-pros-155","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case C. A periapical of an abutment tooth with bone loss, and a chart written to match"},
 {"row":"t-peds-064","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case F. A panoramic with one tooth late or blocked; img-rad-0020 and 0022 show missing ones"},
 {"row":"t-peds-065","slots":1,"brief":"QB-23","kind":"radiograph","instead":"Case F, the same film if several teeth are missing; otherwise text only"},
@@ -405,6 +407,11 @@
 {"row":"t-opath-114","source":"PMC9420175 FIG2; PMC4690344 Fig1 and Fig3","why":"Coated tongue; small photos with faces"},
 {"row":"t-opath-097","source":"PMC13408192 f002; PMC2913535 fig1","why":"Printed arrows and small panels"},
 {"row":"t-opath-114","source":"PMC13559775 FIG2","why":"Read as a fissured tongue (92%), but the surface also looks pebbly, which suggests Crohn disease. Its question was dropped"},
-{"row":"t-medcx-129","source":"PMC10859659 FIG1","why":"Amlodipine gum overgrowth, CC BY 4.0 and clear, but a fresh reader said the swollen red gums could also mean leukemia. The photo in use was read more surely"}
+{"row":"t-medcx-129","source":"PMC10859659 FIG1","why":"Amlodipine gum overgrowth, CC BY 4.0 and clear, but a fresh reader said the swollen red gums could also mean leukemia. The photo in use was read more surely"},
+{"row":"t-opath-134","source":"PMC4670248 F4; PMC6901141 F4 and F5","why":"F4 is the clearest red and white patch seen, but neither article gives its biopsy result. A spare if a question ever needs only the look"},
+{"row":"t-opath-134","source":"PMC10340032 f0A9","why":"A carcinoma with a granular surface. Glare and a smooth dome: a fresh reader thought only 55% of students would see it"},
+{"row":"t-opath-134","source":"PMC9450733 fig2","why":"Speckled patch, but in grayscale with a printed arrow"},
+{"row":"t-opath-134","source":"PMC10340032 and PMC9562013 A15, A17; PMC10644603 Fig2; PMC11249374 F1; PMC5852874 fig1; PMC8141311 F1; PMC11988088 f001","why":"Small panels with printed letters"},
+{"row":"t-opath-134","source":"PMC12706595; PMC10104264 F3","why":"Printed arrows in the first. The second has a green cast and no biopsy"}
 ]
 }

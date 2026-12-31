@@ -1,0 +1,108 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0314",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation opens with 'The patch covers the back half of the side of his tongue', but the tip of the tongue is out of the frame, so the image can't confirm 'half'. The colors and the ridge (upper right of the patch, running down toward the center) are clearly visible, also at 360 px wide, so the key holds.",
+          "suggestion": "Say 'The patch covers much of the side of his tongue, toward the back.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0315",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The key (B) assumes that this dentist can do an incisional biopsy, which neither the box nor the stem says. ADA guidance accepts a prompt referral equally, and many general dentists would refer a 3 cm lesion this suspicious. No option offers an earlier referral, so B is still the single best answer, and the explanation covers the dentist who doesn't do biopsies.",
+          "suggestion": "Add a few words to the stem, such as 'The dentist does biopsies in the office, and the nearest oral surgeon has no opening for seven weeks.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0316",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Most likely to show the worst change' doesn't name what separates A from B. A brush on the same red area could also pick up very abnormal cells; A is wrong because loose cells can't show invasion or tissue architecture, which only the why line says. B is still clearly better.",
+          "suggestion": "Ask 'which would be most likely to show whether this is cancer, and whether it has grown into the tissue below?', or a shorter form of it."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "The brush half of A and D repeats the point tested by option D of R02 in the same set, so a student who knows that a brush can't replace a biopsy is left with only a choice between two places (B or C).",
+          "suggestion": "Acceptable as it is. If it is revised, use two more places on the tongue in the image instead of the brush options."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0317",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The story doesn't follow from R02. There the keyed action is a sample taken in this office because the surgeon is seven weeks away; here 'A specialist biopsies the patch'. A student may think the R02 answer was wrong.",
+          "suggestion": "Open with 'Suppose instead that he is sent to a specialist, who biopsies the patch.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key combines the shared parts of the other options: 'the biopsy result is in his chart' is also in B, and being told the result is also in C. A test-wise student can pick A as the overlap. The lengths are balanced and D is the longest, so the cue is mild.",
+          "suggestion": "Acceptable. To soften it, reword B so that it doesn't repeat A's opening, e.g. 'When the specialist's report shows no cancer'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for B says that 'no cancer can still mean cell changes that need treatment or regular checks'. That is correct, but the cited OPM-3 gives only the range from hyperkeratosis to early invasive carcinoma, with nothing on dysplasia needing treatment or follow-up.",
+          "suggestion": "Also cite OPM-6 (dysplasia raises the risk of malignant transformation, RR 2.75) or a record on managing dysplasia."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

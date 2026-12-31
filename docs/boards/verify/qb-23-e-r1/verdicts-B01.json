@@ -1,0 +1,80 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Shared box: it says no tooth or filling rubs the patch, but in the image the lower edge of the patch lies right against the lower teeth, one of them dark gray. A student who trusts the picture may suspect trauma and doubt the box.",
+    "suggestion": "Say it as an exam finding, e.g. 'No sharp tooth or filling where the patch sits when the tongue is at rest'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says 'evenly white, and flat' could describe the coating on top of the tongue. In the image that coating is cream to tan with dark specks, and the explanation itself calls it cream.",
+    "suggestion": "Change to 'The coating on top of the tongue is flat and pale, but it is not the patch. The patch is on the side, with red areas and a raised ridge.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D sits close to the ADA 2017 exception in BX-1 (cytology may start the process where access to care is limited, until a biopsy can be done), and a seven-week wait hints at limited access. B is still best, because a biopsy can be done here and D uses the brush to decide whether he can wait, which is triage. Neither the why line nor the explanation says that the exception does not apply to him.",
+    "suggestion": "Add to why D: 'He can have a biopsy here or elsewhere, so that exception does not fit him.'"
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option that offers two routes ('or'), and the only one without a purpose clause or a kept appointment, so it stands out as the flexible, safe choice.",
+    "suggestion": "Trim the purpose clause from A ('Cut out the whole patch here this week, with a rim of normal tissue') or give one distractor an 'or' as well."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation and cue teach sampling the red or raised part instead of the white part, but the options only contrast the patch with the coating. 'Right side of the image' also takes in white parts of the patch, so the main teaching point is not what the item tests.",
+    "suggestion": "Name the spot in A and B, e.g. 'The raised ridge at the right of the image', or have the cue also say 'Sample the patch, not the coating'."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The brush-versus-tissue half repeats R02 option D. A student who has rejected the brush there can drop A and D here and is left with two options.",
+    "suggestion": "Acceptable in a set. To avoid it, replace the brush options with a second site or a different tissue-sampling choice."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "'Its red areas and its raised ridge are the best places to sample, because they are the most likely to show severe change or cancer' treats both alike. OPM-23 supports the red areas only; its conditions say the raised part is inferred from OPM-4, OPM-6 and BX-6.",
+    "suggestion": "Split the claim: red areas are the most likely to show severe change; a raised, lumpy area is also a higher-risk feature worth sampling."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C, 'the specialist confirms the biopsy and takes over his care', can be read two ways. If 'confirms the biopsy' means confirms the biopsy result, the diagnosis is definite and a specialist is managing him, so C becomes a defensible point to close the referral. The why line ('This shows that he went. The result can still get lost') only works if it means the biopsy was done.",
+    "suggestion": "Reword C: 'When the specialist confirms that the biopsy was done and books his next visit'. Keep the why line."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "OBR-9 says no source defines when a name leaves an office's own list and that the closed loop comes from a guide for medical referrals. The stem and explanation present it as a settled rule.",
+    "suggestion": "Ask for the best time: 'When is it safest to take his name off the list?'"
+   }
+  ]
+ }
+]
