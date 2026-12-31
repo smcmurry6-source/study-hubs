@@ -9,6 +9,11 @@ Twelve new operative questions, 2,419 in all: a scratched neighbor tooth, where 
 
 No key was wrong and none was dropped. The check found three to fix, and the audit found the same three easy to guess after their fixes. All twelve passed the last read. 4 helpers. Next in this chain is QB-17-02. [Report](bank/reports/QB-17.md#qb-17-01).
 
+### 2026-12-31 · Pictures for two more patients, and the loose ends (QB-24-03)
+
+No new questions, 2,407 as before. Two published cases got a picture that one of their questions needs: bleeding implants under a bridge, and a biopsy of a lump on the palate. A question about a loose molar now has to be read from its radiograph. Twelve more were made clearer or harder to guess, including the pilot's small notes and three places where the words and the image didn't match.
+No published answer was wrong. 16 of the 25 cases we want now need their image, and 49 of 50 standalones. 8 helpers. Next in this chain is case C, now that pros is free, then QB-24-04. [Report](bank/reports/QB-24.md#qb-24-03).
+
 ### 2026-12-31 · Professionalism, fourth batch (QB-13-04)
 
 Ten new questions bring professionalism to 127 standalones and 21 questions in cases. The HIPAA notes now explain what accompanies a disputed chart entry in a referral. The [report](bank/reports/QB-13.md) covers the audit, checks and next 16 standalones.

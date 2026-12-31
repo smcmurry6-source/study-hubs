@@ -204,7 +204,8 @@ and move answers off the middle of its number scales.
   Explain any shortfall and assign follow-up. No credit for decorative pictures.
   Also settle the [pilot's small notes](reports/QB-07.md#the-review), with two fresh passes for each changed question.
   *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25.
-  *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50. Next in this chain: case C if pros is free, otherwise QB-24-03, [from here](reports/QB-24.md#for-the-next-session-case-c-or-qb-24-03).
+  *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50.
+  *December 31, 2026 (QB-24-03).* [Two more cases and one more standalone need their image](reports/QB-24.md#qb-24-03), and the pilot's small notes are done. Cases 16 of 25, standalones 49 of 50. Next in this chain: case C, now that pros is free, then QB-24-04, [from here](reports/QB-24.md#for-the-next-session-case-c-then-qb-24-04).
 
 ## Part 4 · The rest of the subjects
 

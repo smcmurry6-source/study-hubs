@@ -1,0 +1,22 @@
+{
+  "id": "img-opath-0034",
+  "file": "img-opath-0034.webp",
+  "kind": "photomicrograph",
+  "label": "Photomicrograph of a biopsy, H&E stain",
+  "alt": "Photomicrograph of a tumor stained with hematoxylin and eosin. Groups of cells lie in pink tissue. The size and color of the cells, and how they are arranged, can be made out.",
+  "shows": "Adenoid cystic carcinoma, cribriform pattern: nests of small dark cells with scant cytoplasm, broken up by round and oval spaces. The specimen came from the parotid gland, not the palate. No nerve is in view.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC509249/",
+  "figure": "Figure 1: \"small darkly stained cells with scanty cytoplasm arranged in nests fenestrated by round or oval spaces - cribriform pattern, H & E (x 100)\"",
+  "title": "Adenoid cystic carcinoma of the parotid metastasizing to liver: case report",
+  "author": "Harish K, Mangala Gouri S",
+  "date": "2004",
+  "license": {
+    "name": "CC BY 2.0",
+    "url": "https://creativecommons.org/licenses/by/2.0/"
+  },
+  "changes": "Converted to WebP.",
+  "credit": "Harish K et al., CC BY 2.0",
+  "sha256": "fe1d54e45583416c08d973e35270ba5af926cd411cca12eec0f5e12a4c46692e",
+  "width": 600,
+  "height": 441
+}
