@@ -245,7 +245,8 @@ questions"). Nothing stops at 2,000.
 - [ ] **QB-21 · Anatomy (+31) and physiology (+18).** Tooth morphology, occlusion, embryology, cranial nerves; blood gases, acid-base,
   fluids and pressure change (2.2). Separate the two units.
   - [x] 2026-12-31 · [QB-21-01](reports/QB-21.md#qb-21-01), anatomy. Sixteen added. Now 97/112 standalones.
-    QB-21-02 is the last 15 in anatomy, from `b-anat-0218`, [from here](reports/QB-21.md#for-the-next-session-qb-21-02). Physiology follows in its own batches.
+  - [x] 2026-12-31 · [QB-21-02](reports/QB-21.md#qb-21-02), anatomy. Fifteen added. Now 112/112 standalones. Anatomy is done.
+    QB-21-03 is physiology (+18), from `b-physio-0152`, [from here](reports/QB-21.md#for-the-next-session-qb-21-03).
 - [ ] **QB-22 · Research (+8).** Health informatics (10.4), searching (10.3) and misleading charts. Other research decisions (FK10) are written in clinical units,
   where the evidence is about a treatment. Verify all calculations.
 

@@ -7016,6 +7016,413 @@
    ],
    "topic": "tooth-node-drainage",
    "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "TDV-12",
+   "claim": "When a single adult premolar is pitted and discolored and the other teeth are sound (Turner's tooth), the most likely cause is an old infection of the baby molar that stood above or below it. The adult premolar's crown forms between that baby molar's roots. Causes that affect the whole body mark every tooth that was forming at the time.",
+   "conditions": "The strongest cohort study looked only at upper front teeth: a decayed baby incisor made a defect in its adult successor about twice as likely (adjusted odds ratio 2.2). The premolar statement is from a case report's review of the literature.",
+   "cites": [
+    {
+     "src": "anat-turner-2010",
+     "loc": "Discussion",
+     "quote": "the most likely cause is an infection that was present when the primary tooth was still in the mouth"
+    },
+    {
+     "src": "anat-turner-2010",
+     "loc": "Introduction",
+     "quote": "Turner's hypoplasia usually affects only one tooth in the mouth"
+    },
+    {
+     "src": "anat-primary-caries-enamel-2005",
+     "loc": "Abstract",
+     "quote": "Where a primary tooth had been carious, the permanent successor was more likely"
+    }
+   ],
+   "see": [
+    "ERP-10",
+    "EDP-1"
+   ],
+   "units": [
+    "anat",
+    "peds",
+    "oper"
+   ],
+   "topic": "turner-tooth",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "EMB-18",
+   "claim": "The timing of a bone graft for a cleft through the upper gum ridge follows tooth development, not birthdays, and the orthodontist helps set it. It is usually done before the adult teeth next to the cleft come in, most often before the canine erupts. A graft placed after that can leave the teeth beside the cleft with too little bone.",
+   "conditions": "A patient who comes late can still be grafted. ACPA 2024 parameters (version 2.0, 2026). RXD-34 has the root lengths.",
+   "cites": [
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Alveolar Bone Grafting",
+     "quote": "Timing of bone grafting of the alveolar cleft should be determined by the stage of dental development"
+    },
+    {
+     "src": "acpa-parameters-2024",
+     "loc": "Alveolar Bone Grafting",
+     "quote": "can be associated with insufficient bone support, leading to decreased survival of teeth adjacent to the cleft"
+    }
+   ],
+   "see": [
+    "RXD-34",
+    "EMB-9"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "oms",
+    "peds"
+   ],
+   "topic": "cleft-graft-timing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "EMB-19",
+   "claim": "Children with 22q11.2 deletion often have a small thymus, so about two thirds to four fifths of them have fewer T cells than normal. Everyone with the diagnosis should have an immune workup, starting with T, B and natural killer cell counts, and it is repeated when infections keep coming back or are unusual.",
+   "conditions": "Infections from low T cells such as thrush are not typical of the usual mild loss; they raise concern for a more serious one. Antibody problems also occur and often show up later. Do not claim that thrush is common in this syndrome.",
+   "cites": [
+    {
+     "src": "anat-22q-immune-2023",
+     "loc": "Introduction",
+     "quote": "a small thymus can result in a quantitative T cell deficiency"
+    },
+    {
+     "src": "anat-22q-immune-2023",
+     "loc": "Immune evaluation",
+     "quote": "any person diagnosed with 22q11.2del, CHARGE syndrome, or other condition associated with DTD should undergo an immune evaluation"
+    },
+    {
+     "src": "anat-22q-immune-2023",
+     "loc": "Immune evaluation",
+     "quote": "between 67 and 80% of patients with 22q11.2del"
+    }
+   ],
+   "see": [
+    "EMB-6",
+    "EMB-10"
+   ],
+   "units": [
+    "anat",
+    "gpath",
+    "medcx",
+    "peds"
+   ],
+   "topic": "22q11-t-cells",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-14",
+   "claim": "The upper first premolar usually has a hollow running down its root, most often on the mesial side, starting near the neck of the tooth. Fewer upper second premolars have one. A flat band or a straight instrument can miss the bottom of the hollow.",
+   "conditions": "Studies differ: in 200 upper premolars called first premolars all had a mesial hollow; a larger CT study found a hollow somewhere in about 80% of first and a third of second premolars, mesial most often (about 60% of the hollows, distal about 35%). The band and instrument sentence is inference from the shape.",
+   "cites": [
+    {
+     "src": "anat-premolar-concavity-2024",
+     "loc": "Results",
+     "quote": "All the teeth in the study presented mesial root concavity (100%, n = 200)."
+    },
+    {
+     "src": "anat-premolar-concavity-2024",
+     "loc": "Results",
+     "quote": "The starting point of concavity was mostly on the cervical third of the root (58.5%)."
+    },
+    {
+     "src": "anat-premolar-concavity-2026",
+     "loc": "Abstract",
+     "quote": "Mesial concavities were the most prevalent"
+    }
+   ],
+   "see": [
+    "MRP-13"
+   ],
+   "units": [
+    "anat",
+    "oper",
+    "perio"
+   ],
+   "topic": "premolar-root-concavity",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-15",
+   "claim": "Baby molars are wider than the premolars that replace them, and the second baby molar has the most to give. The spare room (leeway space) is larger in the lower jaw, about 2 to 2.5 mm a side, than in the upper, about 1 to 1.5 mm. If nothing holds the first molars, they drift forward into it. A lingual arch placed before the second baby molar is lost can save it for mildly crowded front teeth.",
+   "conditions": "Averages; some children have little or none. The review defines the space from the second baby molar alone; most define it from the canine and both molars.",
+   "cites": [
+    {
+     "src": "anat-leeway-2021",
+     "loc": "Introduction",
+     "quote": "Primary molars have greater mesiodistal crown widths than the permanent premolars that replace them, especially the primary second molar"
+    },
+    {
+     "src": "anat-leeway-arch-2025",
+     "loc": "Introduction",
+     "quote": "averaging 2.5 mm per hemiarch in the lower arch and 1.5 mm in the upper arch"
+    },
+    {
+     "src": "anat-leeway-arch-2025",
+     "loc": "Abstract",
+     "quote": "proves to be advantageous for correcting mild anterior crowding"
+    }
+   ],
+   "see": [
+    "ERP-4",
+    "ERP-5"
+   ],
+   "units": [
+    "anat",
+    "ortho",
+    "peds"
+   ],
+   "topic": "leeway-space",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-16",
+   "claim": "In a sideways slide, several back teeth touching together on the working side (group function) is common in healthy natural teeth and gets more common with age. By itself it is not a reason to grind teeth. A new crown is made to fit the pattern the patient already has.",
+   "conditions": "One group of Chinese adults: group function rose from 61% (ages 18 to 29) to 86% (45 and older) and went with more tooth wear. Leaving it alone and fitting a new crown to it is usual practice for a common pattern with no symptoms; no quote here tests it.",
+   "cites": [
+    {
+     "src": "anat-group-function-2025",
+     "loc": "Results",
+     "quote": "while GFO prevalence increased from 60.9% (18–29 years) to 85.5% (≥ 45 years)"
+    },
+    {
+     "src": "anat-group-function-2025",
+     "loc": "Introduction",
+     "quote": "whereas GFO distributes forces across"
+    }
+   ],
+   "see": [
+    "OCC-12",
+    "OCC-10",
+    "OCC-11"
+   ],
+   "units": [
+    "anat",
+    "pros",
+    "ortho",
+    "oper"
+   ],
+   "topic": "group-function-normal",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "MRP-17",
+   "claim": "In a posterior crossbite the usual fit is reversed: the outer (buccal) cusps of the upper teeth sit in the central fossae of the lower teeth. Those buccal cusps then hold the bite, the job the lingual cusps do in a normal arrangement.",
+   "conditions": "That the seated cusp is the one that holds the bite is inference from the definition of a supporting cusp. A scissor bite is different.",
+   "cites": [
+    {
+     "src": "anat-crossbite-2012",
+     "loc": "Introduction",
+     "quote": "the buccal cusps of the maxillary teeth are in contact with the central fossae of the mandibular teeth"
+    }
+   ],
+   "see": [
+    "OCC-12"
+   ],
+   "units": [
+    "anat",
+    "pros",
+    "ortho",
+    "oper"
+   ],
+   "topic": "crossbite-supporting-cusps",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "ERP-13",
+   "claim": "When a lower molar is lost, the upper molar with nothing to bite on usually moves down. In one study 78% did, by about 0.9 mm on average, during the months of implant treatment. The space for a crown shrinks: an implant crown needs about 8 mm from the bone crest to the opposing tooth.",
+   "conditions": "65 patients, all with an implant planned; none moved 2 mm or more. Measured over months, so do not multiply the rate over years.",
+   "cites": [
+    {
+     "src": "anat-supraeruption-2020",
+     "loc": "Results",
+     "quote": "Supraeruption occurred in 51 (78%) of the patients."
+    },
+    {
+     "src": "anat-supraeruption-2020",
+     "loc": "Introduction",
+     "quote": "Excessive supraeruption of opposing teeth reduces the height available for a crown restoration."
+    },
+    {
+     "src": "anat-supraeruption-2020",
+     "loc": "Introduction",
+     "quote": "Implant restorations require an interocclusal space of at least 8 mm from the alveolar bone crest"
+    }
+   ],
+   "see": [
+    "PDX-15"
+   ],
+   "units": [
+    "anat",
+    "pros",
+    "ortho",
+    "oms"
+   ],
+   "topic": "unopposed-molar",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "ERP-14",
+   "claim": "A sore under a baby's tongue from a natal tooth (Riga-Fede disease) is treated by keeping the tooth when it is not very loose: smooth or cover its sharp edge, then recheck. Take the tooth out if it is very loose (more than 1 mm), because it could be swallowed or breathed in, or if the sore does not heal.",
+   "conditions": "If extraction is needed, it is often put off until the baby is 10 days old unless vitamin K was given. Numbing gels with benzocaine are not for children under 2 (FDA warning, as AAPD reports it). Case reports and reviews, not trials.",
+   "cites": [
+    {
+     "src": "anat-riga-fede-2015",
+     "loc": "Discussion",
+     "quote": "The first option for RFD treatment should always be conservative"
+    },
+    {
+     "src": "anat-natal-teeth-2025",
+     "loc": "Discussion",
+     "quote": "sharp edges of natal and neonatal teeth that are not excessively mobile should be trimmed"
+    },
+    {
+     "src": "anat-natal-teeth-2025",
+     "loc": "Discussion",
+     "quote": "Mobility of more than 1 mm is an indication for extraction of natal/neonatal teeth"
+    },
+    {
+     "src": "aapd-la",
+     "loc": "Recommendations",
+     "quote": "Use of benzocaine is contraindicated in patients with a history of methemoglobinemia and in children younger than 2 years of age."
+    }
+   ],
+   "see": [
+    "ERP-7"
+   ],
+   "units": [
+    "anat",
+    "peds",
+    "oms"
+   ],
+   "topic": "natal-tooth-ulcer",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "PDL-12",
+   "claim": "A tight contact does not rule out food packing. If floss snaps through and food still packs, look at the biting surface: uneven marginal ridges, a tooth standing above its neighbors, wear, or a pointed opposing cusp that drives food between the teeth.",
+   "conditions": "A narrative review.",
+   "cites": [
+    {
+     "src": "anat-food-impaction-2023",
+     "loc": "Causes",
+     "quote": "Tight, well-positioned contacts do not always assure that teeth or restorations will be free of food impaction."
+    },
+    {
+     "src": "anat-food-impaction-2023",
+     "loc": "Causes",
+     "quote": "uneven marginal ridges, extrusion beyond the occlusal plane"
+    }
+   ],
+   "see": [
+    "MRP-14"
+   ],
+   "units": [
+    "anat",
+    "perio",
+    "oper"
+   ],
+   "topic": "food-impaction-tight-contact",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "low",
+   "id": "VAS-9",
+   "claim": "Quick swelling of the cheek after a posterior superior alveolar block is usually a hematoma: the needle has gone too far back and nicked a vessel there, such as the pterygoid plexus of veins. Press at once. The bruise turns greenish and fades over about 2 to 3 weeks. Without signs of infection it needs no antibiotic.",
+   "conditions": "From a case report with a short review. Hives, wheeze, or swelling on both sides or of the tongue points to allergy instead and needs emergency care.",
+   "cites": [
+    {
+     "src": "anat-psa-hematoma-2022",
+     "loc": "Discussion",
+     "quote": "when the needle is positioned more posteriorly and reaches the pterygoid plexus"
+    },
+    {
+     "src": "anat-psa-hematoma-2022",
+     "loc": "Discussion",
+     "quote": "without antibiotics, if there are no signs of infection"
+    },
+    {
+     "src": "anat-psa-hematoma-2022",
+     "loc": "Case report",
+     "quote": "After 3 weeks, the edema resolved completely"
+    }
+   ],
+   "see": [
+    "LA-38",
+    "LA-39"
+   ],
+   "units": [
+    "anat",
+    "anes",
+    "oms"
+   ],
+   "topic": "psa-hematoma",
+   "recorded": "2026-12-31"
+  },
+  {
+   "status": "verified",
+   "risk": "high",
+   "id": "FAC-10",
+   "claim": "Sudden weakness of one whole side of the face with blisters in the ear or mouth and ear pain is Ramsay Hunt syndrome: the chickenpox virus waking up in the facial nerve's ganglion. Usual treatment is an antiviral together with a steroid, started as early as possible. Bell palsy has no blisters.",
+   "conditions": "The evidence is thin: Merck says these are the only possibly useful treatments, and no good trial proves them. Patients treated within 3 days recovered fully more often in one series of 80. Do not key the antiviral as proven.",
+   "cites": [
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Treatment",
+     "quote": "they are the only possibly useful treatments"
+    },
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Overview",
+     "quote": "Treatment is with glucocorticoids, antivirals, and supportive medications for symptomatic relief."
+    },
+    {
+     "src": "merck-zoster-oticus",
+     "loc": "Treatment",
+     "quote": "Either oral acyclovir 5 times a day or valacyclovir 2 times a day for 10 days may shorten the clinical course"
+    },
+    {
+     "src": "anat-ramsay-hunt-2018",
+     "loc": "Introduction",
+     "quote": "reactivation of the varicella-zoster virus in the geniculate ganglion"
+    }
+   ],
+   "see": [
+    "FAC-7",
+    "FAC-6"
+   ],
+   "units": [
+    "anat",
+    "opath",
+    "pharm",
+    "medcx"
+   ],
+   "topic": "ramsay-hunt",
+   "recorded": "2026-12-31"
   }
  ]
 }

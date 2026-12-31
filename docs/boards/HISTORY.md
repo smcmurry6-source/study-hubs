@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Anesthesia, first batch (QB-09-01)
 
-Twelve new anesthesia and sedation questions, 2,207 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.
+Twelve new anesthesia and sedation questions, 2,222 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.
 No key was wrong. The check and the audit found five that could be guessed, argued or misread, and all were rewritten. One of them, on when to give a second sedative tablet, was dropped because its time was too early for some patients. 4 helpers. Next in the pharm chain is QB-09-02. [Report](bank/reports/QB-09.md#qb-09-01).
+
+### 2026-12-31 · Anatomy, second and last batch (QB-21-02)
+
+Fifteen new anatomy questions, 2,210 in all, which finishes anatomy at 112 of 112 standalones: one pitted premolar, when a cleft gets its bone graft, what happened while the palate was closing, braces that Medicaid turned down, a cheek that swelled after a block, thrush in 22q11.2 deletion, a flat band on a grooved root, an implant after three empty years, when a lingual arch goes in, a crown in group function, the cusps that hold a crossbite, food that packs past tight floss, a newborn's tooth and a sore tongue, ear blisters with a weak face, and a droop after a mandibular block.
+No key was wrong and none was dropped. The audit found four that could be guessed, and they were rewritten. 4 helpers. Next in this chain is QB-21-03, physiology. [Report](bank/reports/QB-21.md#qb-21-02).
 
 ### 2026-12-31 · Prosthodontics, first batch (QB-16-01)
 
