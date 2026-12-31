@@ -3420,7 +3420,7 @@ const items = [
       'Raise a small flap and seal the end of the root'
     ],
     answer: 2,
-    ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT can miss a thin crack beside metal. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That works when the pulp was dead and untreated. This canal is already well filled.",
+    ex: "A root-filled tooth with a post, one deep narrow pocket and a dark area running up the root probably has a vertical crack. CBCT can miss a thin crack beside metal. Look at the root before doing anything else, because a cracked root cannot be saved by the other plans. Redoing the root canal is tempting, since a narrow pocket can close once the canal is clean. That is most likely when the pulp was dead and untreated, or the old filling was poor. This canal is already well filled.",
     why: [
       'The filling is already dense and full length, and a new one would not close a crack. Look first.',
       'One narrow, deep spot with healthy gum around it is unlikely to be gum disease, so cleaning the root would only delay the answer.',

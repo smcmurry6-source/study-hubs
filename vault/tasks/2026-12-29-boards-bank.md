@@ -111,6 +111,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code did QB-15-05 in [#828](https://github.com/smcmurry6-source/study-hubs/pull/828) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-05)): eleven endodontics questions, one dropped, 2,039 in all. Next in that chain is QB-15-06.
 - 2026-12-31. The pharm chain did QB-08-05 in [#829](https://github.com/smcmurry6-source/study-hubs/pull/829) ([report](../../docs/boards/bank/reports/QB-08.md#qb-08-05)): fourteen pharmacology questions, 2,066 in all. Next in its row is QB-08-06.
 - 2026-12-31. Claude Code did QB-15-06 in [#831](https://github.com/smcmurry6-source/study-hubs/pull/831) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-06)): twelve endodontics questions, 2,078 in all. Next in that chain is QB-15-07.
+- 2026-12-31. Claude Code (the gpath chain) did QB-10-06 in [#832](https://github.com/smcmurry6-source/study-hubs/pull/832) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-06)): twelve general pathology questions, 2,090 in all. Next is QB-10-07.
 
 ## Outcome
 

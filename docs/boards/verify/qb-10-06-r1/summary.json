@@ -1,0 +1,316 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "gpath",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 13,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-gpath-0223",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Option B is dismissed with 'a level low enough to stretch the aPTT this far usually bleeds into joints'. None of the cited facts says this, and BLD-1 points the other way: factor VIII at 5 to under 40% bleeds after surgery and only rarely spontaneously, and a level near the bottom of that range can give an aPTT in the 50s. Two sisters who are low-level hemophilia A carriers (or have type 2N von Willebrand disease, where routine von Willebrand tests can be normal) could also bleed only after surgery. The real clues against B, two affected sisters with a father and brothers who had surgery safely, are in the box but the explanation never uses them.",
+          "suggestion": "Replace the sentence with the family argument, e.g. 'Factor VIII is the most tempting wrong answer, but hemophilia A mostly affects males, and here two sisters bleed while their father and brothers do not.' To firm up the single best answer, add a box line such as 'No one on her mother's side has a bleeding disorder'. Change why B to match."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation names factor IX as a candidate and then never rules it out.",
+          "suggestion": "Add that factor IX deficiency is X-linked too, so the same argument excludes it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0220",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why line A says folic acid only 'hides the problem', but GBC-20 says the nerve damage may even speed up on folic acid. A student who chose A for that reason is not answered.",
+          "suggestion": "Add to A: 'It may even speed the damage, but the cause is the missing B12.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0226",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "Why A says of fractures 'she has had none', but the box and stem say nothing about fractures. The line that rules out type I collagen rests on a fact the student was never given.",
+          "suggestion": "Add 'Never broken a bone' to the history, or change why A to 'It causes fractures, not torn bowel and arteries.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why line A says of fractures 'she has had none', but the box never mentions fractures. The line rules out type I collagen on a fact the student was not given. The key (B) still stands on the bowel tear, arterial death, bruising and see-through skin.",
+          "suggestion": "Add 'No broken bones' to the history, or rewrite A: 'That is brittle bone disease. It causes repeated fractures, not a torn bowel and see-through skin.'"
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0231",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Takes a blood thinner' does not name the drug, although the item is about bleeding control in the socket.",
+          "suggestion": "Name a generic drug, e.g. 'Takes apixaban, so the socket needs help to clot'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Takes a blood thinner, so the socket needs help to clot' leaves the drug unnamed and puts the item writer's reasoning in the findings; a medication also belongs in the history.",
+          "suggestion": "Move it to the history as a named drug, for example 'Apixaban for atrial fibrillation', and let the student infer the need for a local hemostatic."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box says the tooth 'needs extraction today', while the explanation says 'If the tooth can wait, have the allergy tested first'.",
+          "suggestion": "Change the finding to 'Tooth 19 needs extraction', or drop the sentence about waiting."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Gelatin sponges are made from pig skin' is stated for all of them, but GIM-25 supports this only for Gelfoam.",
+          "suggestion": "Write 'The common gelatin sponge is made from pig skin'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0224",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem 'Which factor IX gene will his daughter get from him?' presupposes she gets one, which weakens option B ('Neither...').",
+          "suggestion": "Optional: 'What will his daughter inherit from him at the factor IX gene?'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation calls 'equal chances' (B) the most tempting wrong answer, but the chief complaint sets up D: he thinks he is cured, so his daughter gets the working gene. D is the misconception the item targets.",
+          "suggestion": "Name D as the most tempting wrong answer and say why (his level is up, but only his liver cells changed); keep the carrier-mother remark in why line B."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'His daughter is due in March' is history, not a current finding, and the box gives no dental reason for the visit although the explanation ends with advice about an extraction.",
+          "suggestion": "Move the due date to the history and add a dental finding, such as a tooth that will need extraction."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0227",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0221",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0230",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The box does not say whether he has factor VIII inhibitors, but the explanation suggests asking about 'extra factor'. With inhibitors, factor VIII would not work and the choice of bypassing agent matters with emicizumab. This does not affect the key.",
+          "suggestion": "Add 'No inhibitors' to the history."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0219",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The feedback contradicts itself on false positives. The explanation correctly says an isolated core antibody 'may be a false alarm', but the memory cue says 'Core antibody means the real virus was once there' and why C says someone never exposed 'would have a negative core antibody too'. A false positive is exactly a never-exposed person with a positive core antibody (GIM-22).",
+          "suggestion": "Cue: 'Core antibody never comes from the vaccine. Even alone, it is checked before rituximab, which can wake hidden virus.' Why C: 'Someone never exposed should have a negative core antibody. His is positive, so hidden virus must be ruled out first.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives only two readings (false alarm or hidden virus). GIM-22's conditions add a common third: an old infection whose surface antibody has faded.",
+          "suggestion": "Add 'or an old infection whose surface antibody has faded'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "HBsAg negative, anti-HBs negative and total anti-HBc positive is also the window period of a recent acute infection, when the patient can still be infectious. The box gives no IgM anti-HBc result, symptoms or liver enzymes, so option C ('an active infection that could spread to others') is not fully excluded. Why line C only says active infection 'usually' shows surface antigen. A remains the better answer to the rituximab question, but a strong student can argue for C.",
+          "suggestion": "Add 'IgM core antibody: negative' (and, if wanted, 'Liver enzymes: normal') to the findings, and use it in why line C."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The memory cue says 'Core antibody means the real virus was once there', and the explanation opens 'Core antibody comes only from infection'. The next sentence and GIM-22 say an isolated core antibody can be a false positive. The cue teaches an absolute that the item's own text and fact contradict for exactly this pattern.",
+          "suggestion": "Change the cue to 'Core antibody never comes from the vaccine. Alone, it can mean hidden virus that rituximab can wake.' Open the explanation with 'The vaccine never produces core antibody.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation gives only two readings of an isolated core antibody (false alarm or hidden virus). It leaves out an old infection whose surface antibody has faded, which GIM-22's conditions list.",
+          "suggestion": "Add 'or an old infection whose surface antibody has faded'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0228",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Who will decide about antibiotics' undersells usual care: preventive antibiotics are generally recommended after a dog bite in a person without a spleen, even when the wound looks clean.",
+          "suggestion": "Say 'who will usually start preventive antibiotics', if a fact is added to support it."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "GIM-8 (fever in sickle cell disease) supports the general point about a missing spleen but nothing specific in this item; GIM-24 carries the key by itself.",
+          "suggestion": "Drop GIM-8, or keep it only as background for poor clearance of bacteria without a working spleen."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-gpath-0225",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "high",
+          "detail": "The explanation says 'The first choice describes an oncogene', but the first choice is A, the keyed answer (a cell that also loses its good copy). The oncogene option is B. As written, the explanation tells the student that the correct answer is the oncogene mechanism, contradicting the key, why A and why B.",
+          "suggestion": "Name the option by its content, not its position: '\"The faulty copy switches on\" is the most tempting wrong answer, but it describes an oncogene, which can drive growth with a single faulty copy.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'This result' is vague: the box lists three results.",
+          "suggestion": "Stem: 'What does the positive lupus anticoagulant make more likely, and why?'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-gpath-0222",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
