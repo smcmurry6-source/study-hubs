@@ -1,0 +1,164 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "Five options (A-E); the format is a single best answer with four. A (lunch the next day, about 15 hours) is the weakest distractor.",
+    "suggestion": "Drop A and keep Saturday, Sunday brunch, Monday and the next Thursday, so the key is not simply the latest choice. Update the letters and why lines."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Saturday dinner is about 46 hours after the last tablet, nearly six half-lives, not \"about five\"; and why B says two days \"have passed\" when that is not true until 9 pm.",
+    "suggestion": "Say \"nearly six half-lives later\" and \"not even two full days have passed\"."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "A, B and D each give a \"because\" reason; only the key C has none, so it stands out by form. C also reads awkwardly after \"What do these results show?\"",
+    "suggestion": "Reword C, e.g. \"Both drugs beat placebo, but which one is stronger is not known\", and drop a \"because\" from one or two distractors."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The printed quotes cover overlapping intervals and the need for a direct comparison; none supports the claim that a smaller P value does not mean a stronger drug (why A).",
+    "suggestion": "Add a quote on P values and effect size to EV-7."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says M1 would rise \"if the enzyme were sped up\". CYP2D6 is not meaningfully inducible by drugs, so this suggests an interaction that does not happen in practice.",
+    "suggestion": "End the line at \"someone born with an unusually fast CYP2D6\"."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation gives acetaminophen 1,000 mg, but the RX-2 quote printed covers only the NSAID starting doses.",
+    "suggestion": "Add the guideline quote for acetaminophen alone when NSAIDs are contraindicated."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"See or call him first\" is unclear about who contacts whom, after the key tells the mother to call.",
+    "suggestion": "Say \"If she calls, talk with them or see him before prescribing\"."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B: \"Its target has changed shape\" reads as the streptococcus's or clavulanate's target; it is amoxicillin's target.",
+    "suggestion": "Say \"Amoxicillin's target in the streptococcus has changed shape.\""
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem states that all four \"had a reaction to a medicine\" and that each choice gives \"the likely cause\". That contradicts D, where the cause may be the shrimp, and it settles the very uncertainty the item tests.",
+    "suggestion": "Use \"Four patients had a bad reaction last month. Each choice gives the reaction, then the suspected cause.\""
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "\"A night in the hospital\" could be an emergency room stay; the cited criterion is admission to the hospital.",
+    "suggestion": "Say \"admitted to the hospital overnight\" in D, and match A."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "D is hard to defend: nothing in it gives a reason to halve methadone when the antifungal is nystatin, so it mainly completes the 2 x 2 pattern.",
+    "suggestion": "Could be replaced with another plausible plan, such as clotrimazole troches with no contact with the clinic, only if a fact supports ruling it out; otherwise leave."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A and C put local drugs in \"the deep pocket\", but no probing depths are given; the chip is labeled for pockets of 5 mm or more.",
+    "suggestion": "Add depths for teeth 3 and 14 (e.g. 6 mm) to the findings, so depth cannot be a reason to drop either."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A gives 18% against 27% with no P value or interval, so a careful student can object that the difference may be chance. It is still the best of the four.",
+    "suggestion": "Add \"(P = 0.01)\" or similar to A, and to D so the key is not the only one with it."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not say what made the comparison fair.",
+    "suggestion": "Mention that chance decided who got which rinse."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Why A says she needs another method \"while she takes it\". Enzyme induction outlasts rifampin; pill labeling advises backup contraception for 28 days after an enzyme inducer is stopped. As written, she could stop backup too early.",
+    "suggestion": "Say \"while she takes it and for about four weeks after the last dose\", with a cited fact, or say \"ask her prescriber when it is safe to stop the other method\"."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "\"Which antibiotic makes her pill less reliable\" is singular and assumes there is one, which argues against \"Neither\" and \"Both\".",
+    "suggestion": "Ask \"which of her antibiotics, if any, makes her pill less reliable?\""
+   },
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "\"Call the clinician who prescribes her pill today\" can be read as prescribing today.",
+    "suggestion": "Say \"call today the clinician who prescribes her pill\"."
+   }
+  ]
+ }
+]

@@ -1,0 +1,141 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Gastric bypass: skip the NSAID, even years later' reads as an absolute rule, while the explanation says 'avoid if possible' and calls the evidence mixed, and RX-20 says never to present it as an absolute contraindication.",
+          "suggestion": "Soften the cue: 'Gastric bypass, even years ago: acetaminophen 1,000 mg first, and avoid the NSAID if you can.'"
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The guideline quoted is the 2013 bariatric update, which was itself updated in 2019. The advice to avoid NSAIDs if possible was kept, so the key is unaffected.",
+          "suggestion": "Check the 2019 update and cite it in place of, or beside, the 2013 one."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the only choice with a single drug, so it stands out from three two-drug choices.",
+          "suggestion": "Optional: make one distractor a single drug, such as 'Naproxen sodium 440 mg' in place of B."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0249",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The history points at not rinsing after the fluticasone, but no choice corrects it. D says only 'continuing her ... inhaler', so the keyed plan seems to leave the cause in place until the explanation adds the rinse.",
+          "suggestion": "Add to the stem that she'll start rinsing and spitting after each dose, whichever plan is chosen, instead of lengthening D."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The heart rhythm risk is explained only by the rise in methadone. Fluconazole also prolongs the QT interval itself, which strengthens the case against A and C.",
+          "suggestion": "Optional, once a fact record supports it: add that fluconazole can prolong the QT interval by itself."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0246",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The why line for D says the label 'asks for only three days', but the label says 'at least three days'.",
+          "suggestion": "Change to: 'Waiting a week does no harm, but the label's minimum is three days, so Monday comes first.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0245",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The box says rifampin 'since last month', which could be only days or weeks, but the explanation says she 'has already had a month of rifampin'.",
+          "suggestion": "Make them agree: 'for the past month' in the box, or 'She has been on rifampin since last month' in the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The 28-day backup advice comes from the pill's label, but it follows the CDC sentences with no source named, so it reads as the CDC's.",
+          "suggestion": "Say 'the pill's label calls for a backup method now and for 28 days after the rifampin ends.'"
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'Being prescribed today: amoxicillin' is listed under Current Findings, though it is treatment and not a finding.",
+          "suggestion": "Move it to the stem: 'You prescribe amoxicillin 500 mg three times a day.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

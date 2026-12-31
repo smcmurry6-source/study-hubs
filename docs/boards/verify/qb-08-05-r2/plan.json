@@ -1,0 +1,26 @@
+{
+  "kind": "unit",
+  "unit": "pharm",
+  "itemsFile": "src/boards/units/pharm/items.js",
+  "highRisk": [
+    "b-pharm-0245",
+    "b-pharm-0246",
+    "b-pharm-0249",
+    "b-pharm-0256"
+  ],
+  "batches": [
+    {
+      "name": "B01",
+      "pass": 1,
+      "batch": "batch-B01.md",
+      "key": "key-B01.json",
+      "prompt": "prompt-B01.md",
+      "verdicts": "verdicts-B01.json",
+      "items": 6,
+      "targets": null
+    }
+  ],
+  "passes": 1,
+  "batchSize": 10,
+  "prepared": "2026-12-31"
+}
