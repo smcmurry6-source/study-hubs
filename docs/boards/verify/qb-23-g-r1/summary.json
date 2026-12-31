@@ -1,0 +1,148 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0184",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The only contrast between A and C is hedged 'may not be' against absolute 'must be'. Once the image rules out B and D, a test-wise student picks A on wording alone.",
+          "suggestion": "Soften C, e.g. 'They reach the canal, which shows that they are touching the nerve'."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A and C say the roots 'reach the canal' as a plain fact, while the explanation says they may lie to the cheek or tongue side of it with bone between. Read in three dimensions, A's first half contradicts its own rationale.",
+          "suggestion": "Say 'On this image they reach the canal, but ...' in A and C (or put 'on this image' in the stem: 'Judging from this image, what do the root ends tell you about the nerve?')."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "B's why says the risk is low when bone separates root and canal and there is no other warning sign. That is clinically sound, but none of the cited records (TMX-18, TMX-9, NVI-3) states it.",
+          "suggestion": "Cite a record that supports it, or cut the line to 'No bone shows between them here.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0185",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B's why says a yearly check needs 'an exam, and an ordinary image when something changes'. No cited fact supports this, and it is questionable teaching for this tooth: a partly erupted, nearly horizontal third molar against tooth 31 can cause distal caries, bone loss or root resorption on tooth 31 that gives no symptoms and is hidden from a clinical exam. Surveillance of retained third molars is usually clinical plus periodic radiographic review, not images only after a change is noticed.",
+          "suggestion": "Change to: 'Yearly checks use an exam, with ordinary radiographs when the dentist judges they are needed. They don't need a 3D scan to compare with.' Add a supporting record on surveillance if a schedule is to be stated."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The cue 'No plan to operate, no CBCT' is broader than the cited recommendation, which allows CBCT when it will affect 'treatment decision making or risk assessment'. A patient still deciding between keeping and removing the tooth has no plan to operate, yet a scan could be justified. The item works only because she has already decided.",
+          "suggestion": "Keep only the second half: 'Scan when the answer will change the plan', or write 'Decision made to keep it and nothing to plan: no CBCT now.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "Why B teaches that a yearly check needs 'an exam, and an ordinary image when something changes'. No cited fact supports this, and it conflicts with AAOMS guidance that retained third molars be followed with periodic clinical and radiographic examination. This tooth lies against the back of tooth 31, where decay, root resorption, bone loss or a cyst can develop with nothing to see or feel, so waiting for a change before taking any image could miss disease.",
+          "suggestion": "Change why B to: 'Follow-up means regular exams, with ordinary dental images at intervals set by her risk. It doesn't need a 3D scan to compare with.' Cite a record on follow-up of retained third molars."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Option D ('The panoramic image can't show whether the roots touch the nerve') states the answer to R01. If a student can see or return to R01 before submitting the set, it gives that item away.",
+          "suggestion": "Make D less explicit, e.g. 'Yes. The roots look close to the nerve, so we need to know exactly how close', and adjust its why line."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0186",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R04 opens with 'An oral surgeon removes tooth 32'. If the set's questions are visible together, that rules out B and D here before the student has reasoned about the tooth.",
+          "suggestion": "Show the items one at a time, or make sure R03 is answered before R04 appears."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A's why says tooth 1 'sits in healthy gum', but the box and stem say only that tooth 1 is fully erupted and sound.",
+          "suggestion": "Add 'with healthy gum around it' to the stem's sentence on tooth 1, or drop the phrase from the why."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "R04 opens with 'An oral surgeon removes tooth 32', which tells a student who can see both items that this dentist did not take out tooth 32. That eliminates A and C here.",
+          "suggestion": "Start R04 with 'Tooth 32 is later removed' and refer to 'the dentist who follows her' or use the passive for the testing."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "Why B relies on 'Tooth 1 sits in healthy gum', but the box and stem say only that tooth 1 is erupted and sound with short, fused roots. The state of the gum around it is never given.",
+          "suggestion": "Add to the stem that the gum around tooth 1 is healthy, or change why B to 'Tooth 1 is not the infected site'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-oms-0187",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The 12-week findings conflict. The stem says that at every visit, 12 weeks included, she can't feel a light brush or a pinprick, then says that touching her chin now burns. A burning response to touch is a felt response, so the key's reason, 'because no feeling has come back', is not strictly true, and a careful student can defend C by arguing that a new response to touch is the first returning sensation. The explanation ('three tests in a row show no change') has the same conflict.",
+          "suggestion": "Make the pain spontaneous: 'At 12 weeks, the numb area has also started to burn on its own.' Then change 'New burning on touch' in C's why and 'touch now burns' in B's why to match. Or keep burning on touch and reword B's reason to 'because nothing has improved and pain has begun', with C's reason unchanged."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The findings pull against each other and against the key's reason. She can't feel a light brush or a pinprick in the numb area at any visit, including 12 weeks, yet at 12 weeks 'touching her chin has also started to burn'. If touch now causes burning, touch is producing a sensation, so a student can fairly dispute 'no feeling has come back' in A and argue that a new response supports C. The intended point (new dysesthesia plus no recovery) doesn't need the burning to be touch-evoked.",
+          "suggestion": "Make the burning spontaneous: 'At 12 weeks, the numb area has also started to burn on its own.' Then change 'touch now burns' in why A to 'the area now burns' and 'New burning on touch' in why C to 'New burning'. Alternatively keep the touch-evoked burning and reword A's reason to 'because normal feeling isn't returning'."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    }
+  ]
+}

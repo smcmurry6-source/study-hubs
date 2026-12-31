@@ -1,0 +1,68 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "Why A says that when bone separates roots and canal and there is no other warning sign, 'the risk to the nerve is low'. None of the cited records (TMX-18, TMX-9, NVI-3) states this directly; they list what raises the risk. The statement is clinically sound.",
+        "suggestion": "Cite a record that says separation on the panoramic image means low risk, or soften to 'the risk to the nerve is lower'."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Between the two options that read the image correctly, B says 'must be touching' and C says 'may not be touching'. The absolute wording against the hedged wording points a test-wise student to C.",
+        "suggestion": "Reword B without the absolute, e.g. 'They reach the canal, which shows that they are touching the nerve'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "Why B teaches that a yearly check needs 'an exam, and an ordinary image when something changes'. No cited fact supports this, and it conflicts with AAOMS guidance that retained third molars be followed with periodic clinical and radiographic examination. This tooth lies against the back of tooth 31, where decay, root resorption, bone loss or a cyst can develop with nothing to see or feel, so waiting for a change before taking any image could miss disease.",
+        "suggestion": "Change why B to: 'Follow-up means regular exams, with ordinary dental images at intervals set by her risk. It doesn't need a 3D scan to compare with.' Cite a record on follow-up of retained third molars."
+      },
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Option D ('The panoramic image can't show whether the roots touch the nerve') states the answer to R01. If a student can see or return to R01 before submitting the set, it gives that item away.",
+        "suggestion": "Make D less explicit, e.g. 'Yes. The roots look close to the nerve, so we need to know exactly how close', and adjust its why line."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R04 opens with 'An oral surgeon removes tooth 32', which tells a student who can see both items that this dentist did not take out tooth 32. That eliminates A and C here.",
+        "suggestion": "Start R04 with 'Tooth 32 is later removed' and refer to 'the dentist who follows her' or use the passive for the testing."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "Why B relies on 'Tooth 1 sits in healthy gum', but the box and stem say only that tooth 1 is erupted and sound with short, fused roots. The state of the gum around it is never given.",
+        "suggestion": "Add to the stem that the gum around tooth 1 is healthy, or change why B to 'Tooth 1 is not the infected site'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The findings pull against each other and against the key's reason. She can't feel a light brush or a pinprick in the numb area at any visit, including 12 weeks, yet at 12 weeks 'touching her chin has also started to burn'. If touch now causes burning, touch is producing a sensation, so a student can fairly dispute 'no feeling has come back' in A and argue that a new response supports C. The intended point (new dysesthesia plus no recovery) doesn't need the burning to be touch-evoked.",
+        "suggestion": "Make the burning spontaneous: 'At 12 weeks, the numb area has also started to burn on its own.' Then change 'touch now burns' in why A to 'the area now burns' and 'New burning on touch' in why C to 'New burning'. Alternatively keep the touch-evoked burning and reword A's reason to 'because normal feeling isn't returning'."
+      }
+    ]
+  }
+]
