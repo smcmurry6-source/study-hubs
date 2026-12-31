@@ -9332,6 +9332,389 @@
    ],
    "topic": "ssri-and-implant-failure",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMR-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A scan of an arch with several implants and no teeth can carry errors, and the finished bridge may not fit if nothing checks the scan. A verification jig is that check: in a retrospective study of one-piece full-arch implant dentures, all 16 frameworks made with a jig fit passively, against 2 of 14 made without one.",
+   "conditions": "The jig study used conventional pickup impressions, not scans; the scan source is a laboratory study that says the same check is needed. A model printed from a scan has the scan's errors in it, so a fit on that model doesn't prove a fit in the mouth (our inference). Two scans that match show precision, not trueness (IMR-13).",
+   "cites": [
+    {
+     "src": "fullarch-scan-gauge-2025",
+     "loc": "Abstract",
+     "quote": "Intraoral scanning of an edentulous full arch with implants is subject to scanning errors"
+    },
+    {
+     "src": "fullarch-scan-gauge-2025",
+     "loc": "Abstract",
+     "quote": "These errors may lead to a misfit of the final implant-supported restoration if a verification procedure is not employed"
+    },
+    {
+     "src": "verification-jig-fit-2012",
+     "loc": "Abstract",
+     "quote": "When a verification jig was used (group J, n = 16), all frameworks exhibited clinically passive fit, while when a verification jig was not used (group NJ, n = 14), only two frameworks fit"
+    }
+   ],
+   "see": [
+    "IMR-13",
+    "LAB-8",
+    "IMP-25"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "full-arch-scan-verification",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "OCC-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Clenching or grinding that starts within weeks of an antidepressant can be a side effect of it. Fluoxetine, sertraline and venlafaxine are named most often. In case reports it eased within 3 to 4 weeks of adding buspirone, changing the dose, switching to another drug or stopping. In one series, four patients who had recently started sertraline all improved when buspirone was added.",
+   "conditions": "Case reports only, no trial, and how often it happens isn't known. The prescriber decides about the drug. Don't key a switch as wrong in itself: a switch to another drug also helped in case reports, but fluoxetine and venlafaxine are drugs that cause the problem.",
+   "cites": [
+    {
+     "src": "ssri-bruxism-sr-2018",
+     "loc": "Abstract",
+     "quote": "Fluoxetine, sertraline, and venlafaxine were the most commonly reported offending agents"
+    },
+    {
+     "src": "ssri-bruxism-sr-2018",
+     "loc": "Abstract",
+     "quote": "Symptoms may begin within 3-4 weeks of medication initiation and may resolve within 3-4 weeks of drug discontinuation, addition of buspirone, or substitution with another pharmacologic agent"
+    },
+    {
+     "src": "buspirone-ssri-bruxism-1999",
+     "loc": "Abstract",
+     "quote": "Four patients, recently started on treatment with the SSRI sertraline, presented with new-onset complaints attributable to SSRI-induced bruxism"
+    },
+    {
+     "src": "buspirone-ssri-bruxism-1999",
+     "loc": "Abstract",
+     "quote": "All 4 responded to adjunctive buspirone"
+    }
+   ],
+   "see": [
+    "IMP-33"
+   ],
+   "units": [
+    "pros",
+    "pharm"
+   ],
+   "topic": "ssri-bruxism",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-36",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Saliva helps hold an upper complete denture: retention tracks the flow of the palatal glands, not the parotid. In 60 patients with dry mouth, upper dentures held poorly without adhesive and much better with it.",
+   "conditions": "Weak evidence: a 2008 systematic review found no randomized trial and drew no conclusion about treating dry mouth to improve retention. Adhesive helps a denture that fits; it isn't a fix for one that doesn't. The ACP lists needing adhesive more than once a day as a reason to evaluate a denture for replacement (CDN-19), so say that this one still fits.",
+   "cites": [
+    {
+     "src": "adhesive-xerostomia-2018",
+     "loc": "Abstract",
+     "quote": "All patients had poor retention of maxillary dentures without DAs. Maxillary denture retention was much better when DAs were used"
+    },
+    {
+     "src": "saliva-denture-retention-1992",
+     "loc": "Abstract",
+     "quote": "showed a narrow correlation between the secretion of palatal glands and the retention of maxillary dentures"
+    },
+    {
+     "src": "saliva-denture-retention-1992",
+     "loc": "Abstract",
+     "quote": "there is no correlation between the flow rate of parotid saliva and the retention of either denture"
+    },
+    {
+     "src": "hyposalivation-denture-sr-2008",
+     "loc": "Abstract",
+     "quote": "they could make no conclusions regarding the treatment effects of hyposalivation on denture retention"
+    }
+   ],
+   "see": [
+    "CDN-1",
+    "XE-1",
+    "XE-2"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "dry-mouth-denture-retention",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-34",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sjogren disease doesn't rule out implants. In a prospective study of implant overdentures, 18-month implant survival was 100% in 12 patients with Sjogren disease and 98% in 12 without it. Quality of life improved, but chewing tough and hard food stayed harder for the patients with Sjogren disease.",
+   "conditions": "Small and short: 51 and 50 implants, 18 months. No radiation or antiresorptive drug in the case; those are separate risks.",
+   "cites": [
+    {
+     "src": "sjogren-overdenture-2023",
+     "loc": "Abstract",
+     "quote": "Implant survival at T18 was 100% in the patients with SjD and 98% in the non-SS group"
+    },
+    {
+     "src": "sjogren-overdenture-2023",
+     "loc": "Abstract",
+     "quote": "ability to chew tough and hard food was significantly better for non-SjD patients at all timepoints after placement of an implant supported overdenture"
+    },
+    {
+     "src": "sjogren-overdenture-2023",
+     "loc": "Abstract",
+     "quote": "dental implants can be successfully applied in edentulous patients with SjD with nearly similar outcomes as in non-SjD subjects"
+    }
+   ],
+   "see": [
+    "IMP-17"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "sjogren-implant-overdenture",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RPD-28",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For long-term oral health, an open partial denture design that is easy to keep clean matters more than its mechanical refinements. The remaining teeth stay healthy when the design is simple, the main connector is rigid, the base fits, plaque control is good and recall visits are frequent.",
+   "conditions": "From a consensus paper (2002) and a literature review (2001). The review says little is known about teeth that already have bone loss.",
+   "cites": [
+    {
+     "src": "rpd-hygienic-design-2002",
+     "loc": "Abstract",
+     "quote": "there is evidence that an open/hygienic design is more important than biomechanical aspects for long-term oral health"
+    },
+    {
+     "src": "rpd-perio-review-2001",
+     "loc": "Abstract",
+     "quote": "if basic principles of RPD design are followed (rigid major connectors, simple design, proper base adaptation), periodontal health of the remaining dentition can be maintained"
+    },
+    {
+     "src": "rpd-perio-review-2001",
+     "loc": "Abstract",
+     "quote": "Frequent hygiene recalls and prosthetic maintenance are essential tools to achieve a good long-term prognosis"
+    }
+   ],
+   "see": [
+    "RPD-22",
+    "RPD-23"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "open-partial-denture-design",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-24",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "After a cleft palate repair, the appliance follows the defect. A soft palate too short to reach the throat wall (insufficiency) gets a speech bulb, which fills the space. One that is long enough but moves poorly (incompetence) is traditionally managed with a palatal lift, which holds it up against the throat wall. A hole left between mouth and nose can be covered with an obturator when it can't be repaired by surgery.",
+   "conditions": "For patients who can't have or don't want more surgery. Speech bulbs have also been used for incompetence, so describe a soft palate that rises but falls short.",
+   "cites": [
+    {
+     "src": "speech-bulb-2016",
+     "loc": "Abstract",
+     "quote": "Speech aid prosthesis or speech bulbs are best choice in cases where surgically repaired soft palate is too short to contact pharyngeal walls during function"
+    },
+    {
+     "src": "speech-aid-neurogenic-2000",
+     "loc": "Abstract",
+     "quote": "prosthetic management of velopharyngeal insufficiency is carried out by means of a speech-aid prosthesis, whereas velopharyngeal incompetence is traditionally managed by a palatal lift prosthesis"
+    },
+    {
+     "src": "palatal-lift-2013",
+     "loc": "Abstract",
+     "quote": "reduces hypernasality by approximating the incompetent soft palate to the posterior pharyngeal wall"
+    },
+    {
+     "src": "fistula-obturator-2022",
+     "loc": "Abstract",
+     "quote": "When some patients with ONF are unsuitable for secondary surgical repair, the obturator treatment becomes a potential method"
+    }
+   ],
+   "see": [
+    "PDX-23"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "cleft-speech-appliance",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-25",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A child with ectodermal dysplasia and few teeth should start prosthetic care in early childhood, not wait for growth to end. Removable partial or full dentures, or overdentures over the teeth that are there, are the standard treatment from age 2 to 17, and they are revised as the child grows. Fixed work on several implants per jaw is for adults.",
+   "conditions": "Two implants in the front of the lower jaw under a removable denture are a described alternative even in young children, so don't key that as wrong. Case reports and series.",
+   "cites": [
+    {
+     "src": "hed-prostho-sr-2018",
+     "loc": "Abstract",
+     "quote": "In children aged 2-17 years, removable full or partial (over)dentures represented standard treatment"
+    },
+    {
+     "src": "hed-prostho-sr-2018",
+     "loc": "Abstract",
+     "quote": "Prosthodontic rehabilitation should start in early childhood and needs to be revised in accordance with the patients' growth"
+    },
+    {
+     "src": "hed-prostho-sr-2018",
+     "loc": "Abstract",
+     "quote": "In adults, fixed or removable reconstructions with the help of up to eight implants per jaw, usually placed after bone augmentation procedures, were standard"
+    }
+   ],
+   "see": [],
+   "units": [
+    "pros",
+    "peds"
+   ],
+   "topic": "ectodermal-dysplasia-dentures",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-26",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In dentinogenesis imperfecta, permanent molars that are wearing are protected with cast onlays made with as little drilling as possible, which keeps the bite height. Full rehabilitation is considered in adulthood. Teeth with short, thin roots and marked narrowing at the neck are often poor candidates for crowns.",
+   "conditions": "One review. It advises stepping in only if wear makes it necessary. It doesn't say outright that these teeth can't hold a bridge or partial denture.",
+   "cites": [
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Management",
+     "quote": "Cast occlusal onlays on the first permanent molars and eventually the premolars, help to minimise tooth wear and maintain the occlusal vertical dimension"
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Management",
+     "quote": "The emphasis should be on minimal tooth preparation until the child reaches adulthood. At this point, if clinically indicated, a full mouth rehabilitation may be considered"
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Management",
+     "quote": "Teeth with short thin roots and marked cervical constrictions however are often unfavourable for crowns"
+    },
+    {
+     "src": "dentin-disorders-2008",
+     "loc": "Management",
+     "quote": "it should be closely monitored in relation to the rate of tooth wear with intervention only if necessary"
+    }
+   ],
+   "see": [],
+   "units": [
+    "pros",
+    "peds"
+   ],
+   "topic": "dentinogenesis-molar-onlays",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CDN-37",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "An epulis fissuratum that is large or fibrous and stays after its cause is removed is cut out and sent to the laboratory. The new denture is started after the tissue has healed.",
+   "conditions": "A case report with a short review; it waited 3 months after a second graft operation. Another published case made the denture first on a trimmed cast, so describe the order as the usual one. Small or early folds may settle once the denture is relieved.",
+   "cites": [
+    {
+     "src": "epulis-case-2025",
+     "loc": "Introduction",
+     "quote": "Conservative management involves eliminating the causative factor, while various surgical management methods are considered in cases of extensive or fibrous hyperplasia"
+    },
+    {
+     "src": "epulis-case-2025",
+     "loc": "Discussion",
+     "quote": "After proper healing, a new prosthesis is fabricated"
+    },
+    {
+     "src": "epulis-case-2025",
+     "loc": "Abstract",
+     "quote": "The diagnosis of epulis fissuratum was confirmed through histopathological analysis"
+    }
+   ],
+   "see": [
+    "PPS-10",
+    "CDN-24"
+   ],
+   "units": [
+    "pros",
+    "oms"
+   ],
+   "topic": "epulis-before-impressions",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-27",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Someone who is distressed by a flaw that others can barely see may have body dysmorphic disorder. They often ask for several cosmetic treatments and stay unhappy with the results, and cosmetic treatment typically doesn't help. NICE says that people with suspected or diagnosed body dysmorphic disorder who want cosmetic surgery should be assessed by a mental health professional with expertise in it. Medication and cognitive behavioral therapy appear to help.",
+   "conditions": "NICE's wording covers cosmetic surgery and skin treatment, not dentistry by name. A dentist can suspect the condition but doesn't diagnose it.",
+   "cites": [
+    {
+     "src": "nice-cg31",
+     "loc": "Recommendations 1.4.2",
+     "quote": "People with suspected or diagnosed BDD seeking cosmetic surgery or dermatological treatment should be assessed by a mental health professional with specific expertise in the management of BDD"
+    },
+    {
+     "src": "bdd-cosmetic-surgery-2006",
+     "loc": "Abstract",
+     "quote": "persons with body dysmorphic disorder typically do not benefit from cosmetic procedures"
+    },
+    {
+     "src": "bdd-cosmetic-surgery-2006",
+     "loc": "Abstract",
+     "quote": "Pharmacotherapy and cognitive-behavioral psychotherapy, in contrast, appear to be effective treatments for body dysmorphic disorder"
+    },
+    {
+     "src": "bdd-dental-2017",
+     "loc": "Abstract",
+     "quote": "BDD patients often request multiple aesthetic procedures, but remain unsatisfied with their treatment results"
+    }
+   ],
+   "see": [],
+   "units": [
+    "pros",
+    "prof"
+   ],
+   "topic": "body-dysmorphic-requests",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "IMP-35",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Implants in one mouth share that patient's risks, so their failures aren't independent. A study that counts every implant as a separate case makes its result look more precise than it is: the confidence interval comes out too narrow. In a study of 2,286 implants in 660 patients, the standard error for smokers was 4.0% when implants were treated as independent and 5.6% when the overlap was allowed for.",
+   "conditions": "The estimate itself changes little; the precision does.",
+   "cites": [
+    {
+     "src": "cochrane-hb-ch06",
+     "loc": "6.2",
+     "quote": "Failure to account for clustering is likely to overestimate the precision of the study, that is, to give it confidence intervals that are too narrow"
+    },
+    {
+     "src": "implant-survival-clustered-2001",
+     "loc": "Abstract",
+     "quote": "manifested greater variation in the standard error estimates among the three models, 8.2%, 4.0%, and 5.6%, respectively"
+    },
+    {
+     "src": "implant-survival-clustered-2001",
+     "loc": "Abstract",
+     "quote": "we recommend adjusting for dependence when there are multiple observations within the same subject"
+    }
+   ],
+   "see": [
+    "PDX-16"
+   ],
+   "units": [
+    "pros",
+    "pubh"
+   ],
+   "topic": "clustered-implant-data",
+   "recorded": "2026-12-31"
   }
  ]
 }
