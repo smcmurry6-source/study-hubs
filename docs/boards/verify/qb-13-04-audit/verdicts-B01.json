@@ -1,0 +1,94 @@
+[
+  {
+    "id": "R01",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem announces that either choice was reasonable. That makes escalation in A and criticism in D look unwarranted on their face. B sends the patient away for the current findings, leaving C as the only ordinary, responsive answer.",
+        "suggestion": "Ask what the second dentist should do before commenting on the first dentist's care. Make the first dentist available and the patient willing to authorize contact. Have all four options explain the present findings, then vary the evidence the dentist would seek before judging the prior work."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem supplies three category names. A describes the unauthorized party, B describes the information and D describes mitigation. C is the only choice outside the supplied categories, so a student can solve this by sorting examples without knowing HIPAA's fourth factor.",
+        "suggestion": "Keep the recovery scenario and ask which finding HIPAA expressly lists for assessing the presumption of breach. Pair C with plausible security review findings outside the four listed factors, such as whether access controls were tested, whether a recovery plan existed and whether the practice had previously identified the threat."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "A is the only observation with repeated forceful strokes and the only one that sounds strenuous on every dimension. B, C and D each remove two of the three hand or wrist exposures. A student can pick the most taxing description without identifying the NIOSH combination.",
+        "suggestion": "Have each distractor omit just one factor. Include repeated forceful strokes with a neutral wrist and sustained shoulder elevation, repeated light strokes with a bent wrist, and occasional forceful strokes with a bent wrist. Balance other postural demands across choices."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "In A, C and D, 'notify HHS with the individual notices' could suggest forwarding copies of patient letters to HHS. HPA-18 specifies timing.",
+        "suggestion": "Use 'Notify HHS when the letters go out' in all three options and clarify the timing in the explanation."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The stem names unexpected shifts and delayed care, then asks for a plan addressing both. A waits a month for incident counts, B waits for another near miss and D keeps mandatory short-notice shifts. Only C plainly tackles both problems, even without the NIOSH or ADA guidance.",
+        "suggestion": "Give all four plans immediate relief and a prompt medical assessment. Add a finding of impairment that may endanger patients and test how the dentist should set and reassess limits. Contrast ongoing monitoring on qualified advice with a fixed period of restrictions, automatic suspension of all duties or reassessment triggered only by a new incident."
+      }
+    ]
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The actual date directly rules out A and equal fees directly rule out B. D paraphrases the stated act and purpose, leaving only C's claim that equal fees excuse a false description. The question tests reading the claim rather than distinguishing ADA billing violations.",
+        "suggestion": "Ask which of four short claim discrepancies illustrates the coverage provision of Advisory Opinion 5.B.5. Describe a date change, a higher-paying code for an already covered service, an equal-fee substitution for an excluded service and an accurate claim followed by a denial. Leave the classifications out of the choices."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": []
+  }
+]

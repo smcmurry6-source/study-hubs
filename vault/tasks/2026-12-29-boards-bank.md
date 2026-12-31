@@ -38,7 +38,8 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-13-01](../../docs/boards/bank/reports/QB-13.md). Nine new professionalism standalones, one duplicate retired and the remaining prof pairs settled.
 - [x] [QB-13-02](../../docs/boards/bank/reports/QB-13.md) ([#817](https://github.com/smcmurry6-source/study-hubs/pull/817)). 9 new professionalism standalones, 7 in Practice and Profession.
 - [x] [QB-13-03](../../docs/boards/bank/reports/QB-13.md) ([#835](https://github.com/smcmurry6-source/study-hubs/pull/835)). Ten new professionalism standalones, nine in Practice and Profession.
-- [ ] QB-13-04 onward. Add 26 more prof standalones, at least 23 in Practice and Profession.
+- [x] [QB-13-04](../../docs/boards/bank/reports/QB-13.md) ([#839](https://github.com/smcmurry6-source/study-hubs/pull/839)). Ten new professionalism standalones, nine in Practice and Profession.
+- [ ] QB-13-05 onward. Add 16 more prof standalones, at least 14 in Practice and Profession, ideally 15.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [ ] QB-23, QB-24. Cases and images. (Done so far: cases A, B, D, E, F, G and H of QB-23; case C is left. QB-24 so far: [QB-24-01](../../docs/boards/bank/reports/QB-24.md), six more questions that need their image, [QB-24-02](../../docs/boards/bank/reports/QB-24.md#qb-24-02), three more cases, and [QB-24-03](../../docs/boards/bank/reports/QB-24.md#qb-24-03), two more cases and the loose ends. [Next](../../docs/boards/bank/reports/QB-24.md#for-the-next-session-case-c-then-qb-24-04): case C, then QB-24-04.)
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.
@@ -153,7 +154,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-02 in [#862](https://github.com/smcmurry6-source/study-hubs/pull/862) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-02)): three published cases got a picture that one of their questions needs, ten questions changed, 2,369 in all. Case C or QB-24-03 is next.
 - 2026-12-31. The pharm chain did QB-11-01 in [#860](https://github.com/smcmurry6-source/study-hubs/pull/860) ([report](../../docs/boards/bank/reports/QB-11.md)): sixteen questions on microbiology and immunity, 2,385 in all. QB-11 is done, and with it the whole pharm row (QB-08, QB-09, QB-12, QB-14, QB-11).
 - 2026-12-31. Claude Code (the endo chain) did QB-16-06 in [#855](https://github.com/smcmurry6-source/study-hubs/pull/855) ([report](../../docs/boards/bank/reports/QB-16.md#qb-16-06)): twelve prosthodontics questions, none dropped, 2,397 in all. **QB-16 is done.** Next in that chain is QB-17-01.
-- 2026-12-31. Claude Code (the gpath chain) did QB-24-03 in [#863](https://github.com/smcmurry6-source/study-hubs/pull/863) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-03)): two more published cases and one standalone need their image, fifteen questions changed, 2,397 in all. Case C is next, then QB-24-04.
+- 2026-12-31. Claude Code (the gpath chain) did QB-24-03 in [#863](https://github.com/smcmurry6-source/study-hubs/pull/863) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-03)): two more published cases and one standalone need their image, fifteen questions changed, 2,407 in all. Case C is next, then QB-24-04.
 
 ## Outcome
 

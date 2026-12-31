@@ -1,0 +1,179 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 2,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0251",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "C alone echoes the conclusion “either choice was reasonable” with “a different approach was also reasonable.” This flags C before the student considers disclosure or reporting under 4.C.",
+          "suggestion": "Keep the clinical judgment in the stem. Reword C as “Describe the present findings and discuss the tradeoffs between repair and replacement.”"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0257",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0253",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The stem supplies three of the four required factors and C is the only option about exposure to the attacker. The task is closer to recognition than level 3 analysis.",
+          "suggestion": "Consider cognitive level 2 and difficulty 2, or use competing privacy considerations as distractors."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "B refers to a generic recovery target, but its explanation assumes a time target. A backup target could also refer to the amount of data loss tolerated.",
+          "suggestion": "Specify “Whether the practice met its recovery time objective” in B and explain that meeting a restoration deadline does not establish whether the attacker acquired or viewed the information."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0249",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "high",
+          "detail": "A can be reconstructed from the options alone. “Repeated” appears in A/B/D, “forceful” in A/B/C and “bent wrist” in A/C/D. Choosing the most frequent wording in each position gives A exactly. A also has the only relaxed posture in the final clause.",
+          "suggestion": "Balance the three features across options. For instance, retain A’s hand and wrist findings and use occasional forceful strokes with a straight wrist, repeated light strokes with a straight wrist, and occasional light strokes with a bent wrist. Give all four a comparable shoulder or trunk detail and update the reasons."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0248",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0254",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "D’s “offering a second opinion” could sound as though the treating dentist would supply that opinion.",
+          "suggestion": "Use “recommend a second opinion” to match the explanation and ICR-10."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0256",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "B answers the narrow question about the statement, but the explanation can leave students thinking that forwarding just that statement or its summary satisfies the entire disclosure duty. The quoted portion of § 164.526(d)(5)(i) stops at “the material appended.” Paragraph (d)(4) also covers the amendment request, denial and any rebuttal.",
+          "suggestion": "Keep B and clarify that the statement travels as part of the linked amendment materials or an accurate summary of those materials. Extend HPA-14 to include § 164.526(d)(4) and the rest of (d)(5)(i)."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "C is best for the narrow question about the statement, but the explanation can leave students thinking the statement alone or a summary of just that statement satisfies the disclosure duty. Under 45 CFR 164.526(d)(4) and (d)(5)(i), the duty covers the appended dispute material, including the amendment request, denial, disagreement and any rebuttal. A fails because it omits the disagreement, even though the request and denial are part of that material.",
+          "suggestion": "Clarify in the explanation that the practice includes the appended dispute material or an accurate summary of that material with the entry. C could read “Include it as part of the dispute record or its accurate summary.”"
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "HPA-14's quotation of 164.526(d)(5)(i) stops at “include the material appended,” before the cross-reference defining that material, the summary alternative in C and the rule for subsequent disclosures.",
+          "suggestion": "Add the text of (d)(4) and complete (d)(5)(i). Revise HPA-14's summary to identify the full scope of the material."
+        }
+      ],
+      "passes": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "b-prof-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
