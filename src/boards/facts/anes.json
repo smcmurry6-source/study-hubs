@@ -1013,8 +1013,13 @@
    "cites": [
     {
      "src": "aapd-la",
-     "loc": "p. 408, Topical anesthetics",
-     "quote": "the US Food and Drug Administration (FDA) warns against use of topical anesthetics (including over-the-counter teething products) containing benzocaine for children younger than 2 years"
+     "loc": "Recommendations",
+     "quote": "Use of benzocaine is contraindicated in patients with a history of methemoglobinemia and in children younger than 2 years of age."
+    },
+    {
+     "src": "aapd-la",
+     "loc": "References, no. 17",
+     "quote": "Risk of serious and potentially fatal blood disorder prompts FDA action on oral over-the-counter benzocaine products used for teething and mouth pain"
     }
    ],
    "units": [
@@ -3751,7 +3756,7 @@
    "id": "LA-100",
    "status": "verified",
    "risk": "high",
-   "claim": "In methemoglobinemia a pulse oximeter tends to settle near 85% whatever the true oxygenation, oxygen doesn't raise it or help the color, and the dissolved oxygen tension (PaO2) stays normal. Co-oximetry of a blood sample measures methemoglobin and confirms the diagnosis.",
+   "claim": "In methemoglobinemia a pulse oximeter tends to settle near 85% whatever the true oxygenation, oxygen doesn't raise it or help the color, and the dissolved oxygen tension (PaO2) isn't lowered: it is normal, or high on added oxygen. Co-oximetry of a blood sample measures methemoglobin and confirms the diagnosis.",
    "conditions": "Near 85% is typical at higher methemoglobin levels, not exact. Testing doesn't delay emergency help. G6PD status matters before methylene blue but doesn't make the diagnosis.",
    "units": [
     "anes",
@@ -3767,6 +3772,11 @@
      "src": "afzal-methemoglobinemia-2014",
      "loc": "Discussion",
      "quote": "No symptomatic improvement is seen with oxygen administration"
+    },
+    {
+     "src": "veltri-methemoglobinemia-2016",
+     "loc": "Diagnosis",
+     "quote": "the measurement of PO 2 is not affected by the presence of methemoglobin"
     },
     {
      "src": "veltri-methemoglobinemia-2016",
@@ -3812,7 +3822,7 @@
    "status": "verified",
    "risk": "high",
    "claim": "When one dentist both gives deep sedation or general anesthesia and does the dental work, at least three people must be in the room: the dentist and two others with current Basic Life Support certification, one of whom is designated to monitor the patient. For moderate sedation, one additional BLS-certified person is the minimum.",
-   "conditions": "ADA guidelines; state rules may ask for more. The reason is that the operating dentist can't watch the patient all the time.",
+   "conditions": "ADA guidelines; state rules may ask for more. The reason is that the operating dentist can't watch the patient all the time. A separate person to give the sedation also meets the rule but isn't required, so ask for the least that is needed.",
    "units": [
     "anes"
    ],
@@ -3821,6 +3831,11 @@
      "src": "ada-sedation-2025",
      "loc": "IV.C Deep sedation or general anesthesia, personnel",
      "quote": "A minimum of three (3) individuals must be present"
+    },
+    {
+     "src": "ada-sedation-2025",
+     "loc": "IV.C Deep sedation or general anesthesia, personnel",
+     "quote": "Two additional individuals who have current certification in Basic Life Support (BLS)"
     },
     {
      "src": "ada-sedation-2025",
@@ -4045,8 +4060,8 @@
    "id": "LA-109",
    "status": "verified",
    "risk": "high",
-   "claim": "After an inferior alveolar block that reaches the facial nerve, the eye on that side may not close until the drug wears off, usually within hours. The open cornea dries quickly, so it is protected: lubricating ointment, closing the lid by hand often, and taping the lid shut sideways; a pad isn't advised, because the open eye can rub against it. Weakness that outlasts the anesthetic needs medical review.",
-   "conditions": "Applies when it starts soon after a block, the entire side of the face is weak and the limbs and speech are normal (b-anat-0232 covers telling it from a stroke). The published case advised review if weakness lasted past 7 hours.",
+   "claim": "After an inferior alveolar block that reaches the facial nerve, the eye on that side may not close until the drug wears off, usually within hours. The open cornea dries quickly, so it is protected: lubricating ointment, closing the lid by hand often, and taping the lid shut sideways for sleep. Weakness that outlasts the anesthetic needs medical review.",
+   "conditions": "Applies when it starts soon after a block, the entire side of the face is weak and the limbs and speech are normal (b-anat-0232 covers telling it from a stroke). The published case tapes the lid at night and closes it by hand by day, and advised review if weakness lasted past 7 hours. It advises against a pad, but common dental teaching is an eye patch, so never key a pad or patch as wrong.",
    "units": [
     "anes",
     "anat"
@@ -4060,12 +4075,12 @@
     {
      "src": "facial-palsy-dental",
      "loc": "Treatment",
-     "quote": "to manually close the eyelids regularly and to tape the lids closed horizontally at night"
+     "quote": "four times per day to lubricate and protect the cornea"
     },
     {
      "src": "facial-palsy-dental",
      "loc": "Treatment",
-     "quote": "vertical lid taping and/or padding is not advised"
+     "quote": "to manually close the eyelids regularly and to tape the lids closed horizontally at night"
     },
     {
      "src": "facial-palsy-dental",

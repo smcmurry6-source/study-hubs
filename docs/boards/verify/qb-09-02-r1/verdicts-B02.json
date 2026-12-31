@@ -1,0 +1,73 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The key tapes the lid now, in the daytime. The quoted source says 'to manually close the eyelids regularly and to tape the lids closed horizontally at night'. LA-109's claim leaves out 'at night', so the source doesn't support taping as the immediate step; its daytime measure is closing the lid by hand.",
+    "suggestion": "Key what the source supports: 'Put lubricating ointment in the eye, and have him close the lid often with a finger', with sideways taping for sleep. Otherwise cite a source for daytime taping, and correct the LA-109 claim."
+   },
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C is close to common dental teaching: standard local anesthesia texts advise an eye patch until muscle tone returns, or closing the lid by hand. A well-taught student can defend C, and the case against it rests on one case report ('padding is not advised').",
+    "suggestion": "Replace C with a clearly wrong choice (for example, 'Give eye drops that numb the cornea, and let him go home'). If a pad stays, say in the explanation that some texts advise a patch, and that the lid must be fully closed under it."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Contact lenses aren't mentioned, and they should come out before ointment goes in or the lid is taped.",
+    "suggestion": "Add 'He doesn't wear contact lenses' to the stem, or a line on removing them to the explanation."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "B, 'Any with either one', comes before C and D and has nothing to refer to. 'Either one' only makes sense after reading the two options below it, and the student has to guess that it means epinephrine or articaine.",
+    "suggestion": "Write it out ('Any with epinephrine or articaine') and put it last, or drop it for a stand-alone option."
+   },
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "B, C and D overlap. Articaine dental cartridges in the US all contain epinephrine (both strengths cited here do), so 'any with epinephrine' already includes articaine, and B rules out the same cartridges as C. Two options with the same meaning can both be crossed out.",
+    "suggestion": "Use separate choices, for example: which solution to choose, with 'lidocaine 2% with epinephrine 1:100,000, as planned' as the key and different avoidance plans as distractors."
+   },
+   {
+    "check": "style",
+    "severity": "medium",
+    "detail": "A, 'None of the usual ones', works as 'none of the above', and B as 'both of the below', formats the style rules exclude. 'Usual' is also undefined.",
+    "suggestion": "Ask 'What should the dentist do about the cartridges?' and key an action: 'Put the epinephrine cartridges back; her history doesn't rule them out.'"
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "B is the only option with a concentration ('20%'), so it looks the most specific.",
+    "suggestion": "Drop '20%' from the option and keep it in the explanation and memory cue."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says 'a large dose of bupivacaine', but the stem says only 'several cartridges'. For a 70-kg man several can be within the maximum, and an injection into a vessel can also cause this.",
+    "suggestion": "Say 'after several cartridges of bupivacaine', and note that a vessel injection can do it at a normal dose."
+   }
+  ]
+ }
+]
