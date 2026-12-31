@@ -287,7 +287,8 @@ questions"). Nothing stops at 2,000.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
   - [x] 2026-12-31 · [QB-17-01](reports/QB-17.md#qb-17-01). Twelve added. Now 96/125 standalones.
-  - [ ] QB-17-02 onward, 29 to go, [from here](reports/QB-17.md#for-the-next-session-qb-17-02).
+  - [x] 2026-12-31 · [QB-17-02](reports/QB-17.md#qb-17-02). Eleven added. Now 107/125 standalones.
+  - [ ] QB-17-03 onward, 18 to go, [from here](reports/QB-17.md#for-the-next-session-qb-17-03).
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
 

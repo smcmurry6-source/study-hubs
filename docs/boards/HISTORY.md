@@ -3,6 +3,12 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Operative and prevention, second batch (QB-17-02)
+
+Eleven new operative questions, 2,440 in all: another laser's goggles, why a hydroxyapatite toothpaste can't say "anticavity", what an erbium laser can't do, a curing light at half its output, what to write instead of "watch", a tooth still gray after whitening, a dark area where soft dentin was left on purpose, blood on etched dentin, a white spot after a polish, what points to decay beside an old amalgam, and FDA's amalgam advice with weak kidneys.
+
+No key was wrong. The check found three to fix and the audit five that could be guessed, mostly because the stem did the reasoning. One was dropped after the last read, because its rewrite let in a second answer. 4 helpers. Next in this chain is QB-17-03. [Report](bank/reports/QB-17.md#qb-17-02).
+
 ### 2026-12-31 · Professionalism, fifth batch (QB-13-05)
 
 Ten new Practice and Profession questions bring the bank to 2,429. They cover disaster recovery, arm position, clinician reactions, error disclosure, transfer help, informed refusal, causation, teledentistry, identification of a decedent and reporting controlled substance theft. [Review and handoff](bank/reports/QB-13.md). Six standalones remain for QB-13-06.

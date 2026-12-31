@@ -3147,7 +3147,7 @@ const items = [
     refs: ["PRP-9","PRP-8"], cc: "CC30", fk: "FK2", cog: 2, diff: 2, concept: "cusp-coverage-vital-crack", sec: "oper-restore"
   },
   { // b-oper-0238
-    id: "b-oper-0238", lec: "oper", type: "mcq", phase: "prof", fmt: "EXCEPT", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
+    id: "b-oper-0238", lec: "oper", type: "mcq", phase: "prof", fmt: "except", added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 }, ov: { inbde: "DoD2018/CG2026" },
     stem: "An office is writing a handout about charcoal toothpaste. Each of the following statements is supported by research EXCEPT one. Which is the EXCEPTION?",
     choices: ["Most charcoal toothpastes contain no fluoride","How much the pastes wear dentin varies widely from brand to brand","Charcoal ties up the fluoride in the pastes that contain it","Good clinical evidence for the safety claims is lacking"],
     answer: 2, fixed: false,
