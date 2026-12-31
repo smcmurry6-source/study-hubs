@@ -1,0 +1,38 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The explanation and why C say a dry mouth loosens dentures, and this patient's problem is a lower denture. The cited record (CDN-36) supports that only for the upper denture, and calls the evidence weak. No cited fact says that oxybutynin dries the mouth. C is still wrong as written, because the stem says the mouth is moist.",
+        "suggestion": "Say 'a dry mouth can make a denture harder to keep in place', and cite a record for oxybutynin and dry mouth."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C and D are both more of the drug the stem says has been followed by relapse three times, so a test-wise student drops both together. That leaves A against B, and B is the only swallowed drug among three that sit in the mouth. The habit 'a topical keeps failing, so go systemic' then reaches B without knowing that nystatin suspension and troches contain sugar, which is the point of the item. 'Can safely take any of the usual antifungals' nudges the same way, since fluconazole is the option students worry about.",
+        "suggestion": "Keep one nystatin suspension option (C) and replace D with a different treatment that fails for its own reason. For example, 'Nystatin ointment inside the denture only', with the stem adding that the thrush is also on the tongue and cheeks: it puts no sugar on the teeth but misses the thrush away from the denture. Check that the replacement isn't a sugar-free topical that would treat the whole mouth, which would be a second right answer."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation covers only sugar. It doesn't say that fluconazole is an accepted treatment for oral thrush (AF-2 is cited for this), or that the dry mouth remains, so the thrush and decay can return after the tablets too. A student could take away that the tablet solves the relapses.",
+        "suggestion": "Add a short sentence: 'Fluconazole is a standard treatment for thrush, but the dry mouth still needs care or the thrush can return.'"
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation, why A and the memory cue state the sugar content as true of every product. The cited record (CDN-44) says ingredients differ by maker and to check the label.",
+        "suggestion": "Say 'Nystatin suspension is often a third to a half sugar', and add 'check the label' to the explanation or the cue."
+      }
+    ]
+  }
+]

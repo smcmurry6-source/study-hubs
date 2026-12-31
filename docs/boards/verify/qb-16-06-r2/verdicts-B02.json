@@ -1,0 +1,19 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says the usual arm would 'press on the tooth and stop the turn' but doesn't say what that does to the tooth, which is the clinical reason for the design.",
+        "suggestion": "Add that the tooth would be levered (torqued) each time the base sinks."
+      }
+    ]
+  }
+]

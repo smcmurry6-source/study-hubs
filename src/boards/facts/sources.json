@@ -16419,5 +16419,155 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42447308&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2026-08-20"
+  },
+  "cochrane-implant-loading-2009": {
+    "title": "Interventions for replacing missing teeth: different times for loading dental implants (2009 version)",
+    "org": "Cochrane",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19160225/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19160225&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "progressive-loading-maxilla-2018": {
+    "title": "Using Resonance Frequency Analysis to Compare Delayed and Immediate Progressive Loading for Implants Placed in the Posterior Maxilla: A Pilot Study",
+    "org": "The Open Dentistry Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6198410/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6198410",
+    "kind": "xml",
+    "date": "2018"
+  },
+  "tooth-implant-connection-2017": {
+    "title": "The effect of rigid and non-rigid connections between implants and teeth on biological and technical complications: a systematic review and a meta-analysis",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/27350419/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=27350419&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "tooth-implant-fdp-2004": {
+    "title": "A systematic review of the survival and complication rates of fixed partial dentures after an observation period of at least 5 years. II. Combined tooth-implant-supported FPDs",
+    "org": "Clinical Oral Implants Research",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15533125/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15533125&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "overdenture-attachments-2026": {
+    "title": "Advances in Implant-Supported Overdentures: A Review of Recent Attachment Systems",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13091684/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13091684",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "sinus-rbh3-2020": {
+    "title": "Comparison of 4 sinus augmentation techniques for implant placement with residual alveolar bone height ≤3 mm",
+    "org": "Medicine",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7668509/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7668509",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "rpa-clasp-1983": {
+    "title": "RPA clasp design for distal-extension removable partial dentures",
+    "org": "The Journal of Prosthetic Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/6337247/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=6337247&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1983"
+  },
+  "distal-extension-rpa-2020": {
+    "title": "Distal Extension Denture: Case Report and Overview",
+    "org": "Clinical, Cosmetic and Investigational Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7666987/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7666987",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "clinical-remount-2022": {
+    "title": "Hypothetical Model of How a Clinical Remount Procedure Benefits Patients with Existing Dentures: A Narrative Literature Review",
+    "org": "Healthcare (Basel)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222819/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9222819",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "reline-rebase-2011": {
+    "title": "Improvement of a removable complete denture by relining or rebasing",
+    "org": "Nederlands Tijdschrift voor Tandheelkunde",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/22235517/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=22235517&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2011"
+  },
+  "parkinson-dental-factsheet": {
+    "title": "Dental Health in PD (fact sheet)",
+    "org": "Parkinson's Foundation",
+    "url": "https://www.parkinson.org/library/fact-sheets/dental-health",
+    "kind": "html",
+    "date": "2026"
+  },
+  "parkinson-denture-2015": {
+    "title": "Clinical Strategies for Complete Denture Rehabilitation in a Patient with Parkinson Disease and Reduced Neuromuscular Control",
+    "org": "Case Reports in Dentistry",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4337048/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4337048",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "dm-metoclopramide": {
+    "title": "Metoclopramide tablets, Ipca",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c143e210-4ce7-44e5-b1e2-bf0e6bfde485",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/c143e210-4ce7-44e5-b1e2-bf0e6bfde485.xml",
+    "kind": "spl",
+    "date": "2026-07-15"
+  },
+  "dm-nystatin-padagis": {
+    "title": "Nystatin oral suspension, Padagis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=591b010a-1197-4f55-b110-08139cb88f15",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/591b010a-1197-4f55-b110-08139cb88f15.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "dm-nystatin-leading": {
+    "title": "Nystatin oral suspension, Leading Pharma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=954205d8-47ba-4c89-95cd-f0066a514cf9",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/954205d8-47ba-4c89-95cd-f0066a514cf9.xml",
+    "kind": "spl",
+    "date": "2024-12-02"
+  },
+  "dm-clotrimazole-padagis": {
+    "title": "Clotrimazole lozenges, Padagis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3f57ef51-8202-4d0b-95a8-d2df468b8d9a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/3f57ef51-8202-4d0b-95a8-d2df468b8d9a.xml",
+    "kind": "spl",
+    "date": "2023-12-04"
+  },
+  "dm-clotrimazole-hikma": {
+    "title": "Clotrimazole troche, Hikma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0bc4b876-ddee-4f03-b44f-544348739a26",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/0bc4b876-ddee-4f03-b44f-544348739a26.xml",
+    "kind": "spl",
+    "date": "2024-05-15"
+  },
+  "implant-allergy-2017": {
+    "title": "Implant allergy",
+    "org": "Allergologie Select",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30402603/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=30402603&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2017"
+  },
+  "fda-metal-implants-2019": {
+    "title": "Biological Responses to Metal Implants",
+    "org": "FDA",
+    "url": "https://www.fda.gov/media/131150/download",
+    "kind": "pdf",
+    "date": "2019-09"
   }
 }
