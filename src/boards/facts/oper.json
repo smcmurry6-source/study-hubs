@@ -8478,6 +8478,384 @@
    ],
    "topic": "bleached-tooth-follow-up",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "LAS-3",
+   "status": "verified",
+   "risk": "high",
+   "claim": "A laser can start a fire in the mouth. Nitrous oxide and oxygen both feed one, and alcohol and dry gauze or sponges are fuel. Keep alcohol away from the beam: wipe a laser fiber with gauze and water, never an alcohol wipe. Keep sponges and gauze at the site wet.",
+   "conditions": "Dental article (2018, written by an employee of a dental company), FDA's 2012 webinar slides from hospital teams, and a 2019 review. Nitrous oxide may be used with a dental laser when it is scavenged, so don't key that it must be stopped. The recommendations rest on case reports and expert opinion.",
+   "cites": [
+    {
+     "src": "lasers-hygiene-2018",
+     "loc": "Laser safety",
+     "quote": "Alcohol wipes may never be used to remove debris or coagulum from the fiber of the laser; instead, using a 2 x 2 gauze with water is recommended."
+    },
+    {
+     "src": "lasers-hygiene-2018",
+     "loc": "Laser safety",
+     "quote": "Nitrous oxide may be used, but it requires the correct scavenging devices."
+    },
+    {
+     "src": "fda-surgical-fires-2012",
+     "loc": "slide 58",
+     "quote": "Use wet sponges & towels on the"
+    },
+    {
+     "src": "fda-surgical-fires-2012",
+     "loc": "slide 59",
+     "quote": "Nitrous oxide also acts as an oxidizer."
+    },
+    {
+     "src": "fda-surgical-fires-2012",
+     "loc": "Incident 1",
+     "quote": "A stray spark made contact with a dry sponge and"
+    },
+    {
+     "src": "operating-room-fires-2019",
+     "loc": "Abstract",
+     "quote": "an oxidizer (oxygen, nitrous oxide), an ignition source (i.e., laser, \"Bovie\"), and a fuel"
+    }
+   ],
+   "see": [
+    "LAS-1",
+    "LAS-2",
+    "LAS-4"
+   ],
+   "units": [
+    "oper",
+    "prof",
+    "anes"
+   ],
+   "topic": "laser-fire",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "LAS-4",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Smoke from a laser or electrosurgery can carry papillomavirus and irritants. The most effective protection is to take the smoke away with a smoke evacuator. Filtering masks and room ventilation give some protection. A standard surgical mask isn't enough on its own, and a well-fitted N95 is advised.",
+   "conditions": "A 2020 review ranks the evacuator first. A 2021 systematic review found HPV DNA in smoke and more warts in the airways of CO2 laser users, but infection from smoke was shown only in animals. The 2026 European consensus agreed on the masks but only nearly agreed on routine evacuators. Don't key an N95 as useless, or that smoke is proven to infect people.",
+   "cites": [
+    {
+     "src": "surgical-smoke-anesthesia-2020",
+     "loc": "Abstract",
+     "quote": "the most effective method of safeguarding against surgical smoke involves its removal with a dedicated smoke evacuation device"
+    },
+    {
+     "src": "surgical-smoke-anesthesia-2020",
+     "loc": "Abstract",
+     "quote": "adequate operating room ventilation and use of high filtration-efficiency masks offer some protection"
+    },
+    {
+     "src": "hpv-ablation-smoke-2021",
+     "loc": "Abstract",
+     "quote": "evidence for infectivity of papillomavirus in ablation smoke (n = 3, animal models only)"
+    },
+    {
+     "src": "hpv-smoke-consensus-2026",
+     "loc": "Statement 5",
+     "quote": "Standard three-ply surgical masks provide inadequate protection against aerosolised HPV in surgical smoke; higher-filtration, well-fitted masks (e.g., N95) are recommended."
+    },
+    {
+     "src": "fdi-lasers-overview-2026",
+     "loc": "Safety",
+     "quote": "Smoke evacuation systems are recommended to reduce inhalation of laser plume, which may contain viral or bacterial particles."
+    }
+   ],
+   "see": [
+    "LAS-1",
+    "LAS-3"
+   ],
+   "units": [
+    "oper",
+    "infect",
+    "prof"
+   ],
+   "topic": "laser-smoke",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "How much a caregiver does depends on what the person can do. Someone who can brush may need only reminders, a guided hand or an easier brush. When the person can't brush, the caregiver brushes for them, twice a day with fluoride toothpaste. People with dementia may need this every day, so teach the caregiver as well as the patient.",
+   "conditions": "NIDCR and ADA caregiver pages, ADA's aging page and a 2017 systematic review of nine mostly uncontrolled studies. No study compares caregiver brushing with more office visits.",
+   "cites": [
+    {
+     "src": "nidcr-brushing-caregivers",
+     "loc": "p. 1",
+     "quote": "he or she might need reminders"
+    },
+    {
+     "src": "nidcr-brushing-caregivers",
+     "loc": "p. 2",
+     "quote": "If the person you care for is unable to brush, you"
+    },
+    {
+     "src": "mouthhealthy-caregivers-60",
+     "loc": "How much help",
+     "quote": "People with dementia may need someone to clean their teeth each day and take them to a dentist."
+    },
+    {
+     "src": "mouthhealthy-caregivers-60",
+     "loc": "Basics",
+     "quote": "Brush teeth twice a day for two minutes using a fluoride toothpaste."
+    },
+    {
+     "src": "ada-aging",
+     "loc": "Cognitive impairment",
+     "quote": "Education of the caregiver, as well as the patient, is an important part of the prevention and disease management phase of dental care."
+    },
+    {
+     "src": "cognitive-impairment-dental-2017",
+     "loc": "Abstract",
+     "quote": "results were more pronounced when patients required assistance while performing oral hygiene tasks or had poor oral health at baseline"
+    }
+   ],
+   "see": [
+    "NRT-5"
+   ],
+   "units": [
+    "oper",
+    "pros",
+    "perio",
+    "prof"
+   ],
+   "topic": "caregiver-brushing",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "In Sjogren disease with a dry mouth, topical fluoride is recommended for every patient (a strong recommendation of the Sjogren's Foundation guideline). Raising saliva, with gum or drugs such as pilocarpine, may be considered too, but that is a weak recommendation: no study had linked better flow to less decay.",
+   "conditions": "2016 guideline (Zero et al.), repeated on the ADA's page. It names no product, strength or schedule in the abstract. Chlorhexidine is a weak recommendation and nonfluoride remineralizing agents a moderate one, as an addition.",
+   "cites": [
+    {
+     "src": "sjogren-caries-guideline-2016",
+     "loc": "Abstract",
+     "quote": "topical fluoride should be used in all patients (strong)"
+    },
+    {
+     "src": "sjogren-caries-guideline-2016",
+     "loc": "Abstract",
+     "quote": "although no study results link improved salivary flow to caries prevention"
+    },
+    {
+     "src": "ada-sjogren",
+     "loc": "Table",
+     "quote": "so increasing saliva through gustatory, masticatory, or pharmaceutical stimulation may be considered"
+    }
+   ],
+   "see": [
+    "SGL-4",
+    "CAR-6"
+   ],
+   "units": [
+    "oper",
+    "opath",
+    "pharm"
+   ],
+   "topic": "sjogren-fluoride",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-19",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Chewing sugar-free gum after meals raises saliva, and in trials 20 minutes after meals meant less decay. Its sweeteners (sorbitol, xylitol, mannitol, maltitol) can't feed decay bacteria. Gum with sugar (sucrose, glucose, fructose and others) raises saliva too, but the bacteria turn that sugar into acid. Gum adds to brushing with fluoride and doesn't replace it.",
+   "conditions": "ADA Oral Health Topics page. Glucose is also sold as dextrose. No trial cited there compares chewing times, so don't key that a shorter chew fails.",
+   "cites": [
+    {
+     "src": "ada-chewing-gum",
+     "loc": "Sugar-free gum",
+     "quote": "Clinical trials have found decreased caries incidence in subjects who chewed sugar-free gum for 20 minutes after meals."
+    },
+    {
+     "src": "ada-chewing-gum",
+     "loc": "Types",
+     "quote": "Sugar-containing chewing gums contain monosaccharides (e.g., glucose, fructose, galactose) or disaccharides (e.g., sucrose, maltose, lactose)."
+    },
+    {
+     "src": "ada-chewing-gum",
+     "loc": "Types",
+     "quote": "Sugar-free gums are sweetened with polyols such as xylitol, sorbitol, mannitol or maltitol, which are noncariogenic."
+    },
+    {
+     "src": "ada-chewing-gum",
+     "loc": "Sugar-containing gum",
+     "quote": "These fermentable carbohydrates can be metabolized by oral bacteria."
+    },
+    {
+     "src": "ada-chewing-gum",
+     "loc": "Introduction",
+     "quote": "the gum is not to be used as a substitute for a regular oral hygiene routine"
+    }
+   ],
+   "see": [
+    "CAR-8",
+    "CAR-6"
+   ],
+   "units": [
+    "oper",
+    "pubh",
+    "peds"
+   ],
+   "topic": "sugar-free-gum",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "CAR-20",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Sports drinks and soft drinks are the main outside cause of dental erosion, because their pH is low. A sugar-free version is still acidic, so it can still wear enamel. Players who are dehydrated have less saliva to protect them. Water avoids both the sugar and the acid.",
+   "conditions": "ADA pages. That a sugar-free drink causes less decay follows from CAR-7 (sugar feeds decay); no trial of sugar-free sports drinks is cited.",
+   "cites": [
+    {
+     "src": "ada-mouthhealthy-dietary-acids",
+     "loc": "Drinks",
+     "quote": "Still, the major erosion culprit is soft drinks, especially soda and sports drinks. Even if they are sugar-free, they are more likely to be acidic"
+    },
+    {
+     "src": "ada-erosion",
+     "loc": "Beverages",
+     "quote": "frequent consumption of soft drinks, sports drinks and fruit juices with low pH values (2.0-3.5)"
+    },
+    {
+     "src": "ada-erosion",
+     "loc": "Lifestyle",
+     "quote": "in combination with decreased salivary flow and dehydration from athletic or strenuous activity, may increase erosion risk"
+    }
+   ],
+   "see": [
+    "CAR-14",
+    "CAR-7"
+   ],
+   "units": [
+    "oper",
+    "pubh",
+    "peds"
+   ],
+   "topic": "sports-drinks",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-20",
+   "status": "verified",
+   "risk": "high",
+   "claim": "Nonprescription fluoride toothpaste has about 850 to 1,150 ppm fluoride, so about 1 mg in each gram. Its label says to get medical help or call a Poison Control Center when more than a brushing's worth is swallowed.",
+   "conditions": "21 CFR 355. A ppm is 1 mg per kg, so 1,100 ppm is 1.1 mg per gram (our arithmetic). Some pastes sold under a separate approval hold more, up to 1,500 ppm. How a dose is managed is NRT-15.",
+   "data": {
+    "otc_ppm": [
+     850,
+     1150
+    ],
+    "formula": "mg F = grams of paste x ppm / 1000"
+   },
+   "cites": [
+    {
+     "src": "fda-anticaries-355",
+     "loc": "355.10(a)(1)",
+     "quote": "Dentifrices containing 850 to 1,150 ppm theoretical total fluorine in a gel or paste dosage form."
+    },
+    {
+     "src": "fda-anticaries-355",
+     "loc": "355.50(c)(1)",
+     "quote": "If more than used for brushing is accidentally swallowed, get medical help or contact a Poison Control Center right away."
+    }
+   ],
+   "see": [
+    "NRT-15",
+    "NRT-7"
+   ],
+   "units": [
+    "oper",
+    "peds",
+    "pharm"
+   ],
+   "topic": "toothpaste-fluoride-content",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "EST-14",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "For mild to moderate fluorosis, start with treatments that keep the enamel: resin infiltration, bleaching and microabrasion, alone or together. Resin infiltration hides the white marks best of the treatments used alone. Microabrasion with in-office bleaching ranked first among combinations.",
+   "conditions": "Two meta-analyses (2025, six trials; 2026, seven studies) with follow-up of six months or less in the ranking. Don't make bleaching or microabrasion a wrong answer to resin infiltration unless the stem asks which hides best by itself. Pitted, severe fluorosis isn't covered.",
+   "cites": [
+    {
+     "src": "fluorosis-resin-sr-2025",
+     "loc": "Abstract",
+     "quote": "RI demonstrates superior color masking efficacy compared to other minimally invasive techniques for mild to moderate dental fluorosis."
+    },
+    {
+     "src": "fluorosis-mi-nma-2026",
+     "loc": "Abstract",
+     "quote": "Resin infiltration remains the strongest single-modality option."
+    },
+    {
+     "src": "fluorosis-mi-nma-2026",
+     "loc": "Abstract",
+     "quote": "maximize esthetic outcomes while preserving enamel, supporting their use as first-line approaches for mild-to-moderate fluorosis"
+    },
+    {
+     "src": "resin-infiltration-sr-2021",
+     "loc": "Abstract",
+     "quote": "Resin infiltration has a significantly higher masking effect than natural remineralization or regular application of fluoride varnishes."
+    }
+   ],
+   "see": [
+    "EST-9",
+    "EST-10",
+    "FLU-9"
+   ],
+   "units": [
+    "oper",
+    "peds"
+   ],
+   "topic": "fluorosis-esthetics",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "NRT-21",
+   "status": "verified",
+   "risk": "low",
+   "claim": "When a parent turns down fluoride for a child, first ask an open, respectful question about their reasons, and listen. Leave out the sales pitch. Then explain the child's own risk, and if the answer is still no, talk about other fluoride sources, sugar and later visits. Don't dismiss the family.",
+   "conditions": "One expert's strategies (Chi, 2017). The article says no tested approach exists yet.",
+   "cites": [
+    {
+     "src": "fluoride-refusal-2017",
+     "loc": "Box 1, strategy 4",
+     "quote": "pro-fluoride sales pitches should be avoided"
+    },
+    {
+     "src": "fluoride-refusal-2017",
+     "loc": "Box 1, strategy 4",
+     "quote": "parents should be asked open-ended, respectful questions about the reasons that motivated the parent’s decision to opt out of fluoride"
+    },
+    {
+     "src": "fluoride-refusal-2017",
+     "loc": "Box 1, strategy 6",
+     "quote": "If a parent continues to refuse fluoride, discuss alternative fluoride sources and behavioral strategies."
+    },
+    {
+     "src": "fluoride-refusal-2017",
+     "loc": "Box 1, strategy 8",
+     "quote": "fluoride-refusing families should not be dismissed"
+    }
+   ],
+   "see": [
+    "NRT-4"
+   ],
+   "units": [
+    "oper",
+    "peds",
+    "pubh",
+    "prof"
+   ],
+   "topic": "fluoride-refusal",
+   "recorded": "2026-12-31"
   }
  ]
 }
