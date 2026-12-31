@@ -2083,7 +2083,8 @@ try {
     const linked0 = linked();
     const s0 = snap(), r0 = rebuilt();
     // the admin page: the Insights tab, the retries report, the drift check, the check-ins against each person's answers
-    const admin = () => json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_insight_retries(), sh_data_quality()->'stats_drift', sh_exam_debriefs())`);
+    // (the retries report lists hubs by first tries, and two with as many can come back either way round, so its hubs are put in order of their name before they're compared: BUG-227)
+    const admin = () => { const a = json(`json_build_array(sh_insights('{}'::jsonb) - 'generated_at', sh_insight_retries(), sh_data_quality()->'stats_drift', sh_exam_debriefs())`); a[1].by_hub.sort((x, y) => x.hub < y.hub ? -1 : 1); return a; };
     sql(`insert into exam_debriefs (hub, exam, visitor_id, answers) select hub, '2030-03-01', visitor_id, '{}'::jsonb from (select distinct hub, visitor_id from personal_answers order by 1, 2 limit 6) x`);
     const a0 = admin();
     sql(`insert into hubs_down (hub, day) select h, '2000-01-01' from unnest(array[${hubs.map(q).join(',')}]::text[]) h on conflict (hub) do nothing`);
