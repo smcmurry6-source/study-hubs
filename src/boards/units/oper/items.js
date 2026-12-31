@@ -26,6 +26,7 @@ const BASE = {
   ov: { inbde: 'DoD2018/CG2026' },
   added: ADDED, checked: null
 };
+const QB23H = { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -3040,6 +3041,49 @@ const items = [
    added: '2026-12-27',
    checked: SECOND2
  },
+  // QB-23, case H: a bitewing that hides one early lesion and shows the next (docs/boards/bank/reports/QB-23.md).
+  { ...QB23H,
+    id: "b-oper-0228", case: "c-oper-0009", phase: "dx",
+    stem: "This bitewing was taken to check the two spots in the transfer note. From left to right, it shows part of tooth 30, then tooth 29, then part of tooth 28. What should you do about the two spots?",
+    choices: ["Judge tooth 28 on this image, and retake it for tooth 30", "Judge tooth 30 on this image, and retake it for tooth 28", "Judge both spots on this image", "Retake the image before you judge either spot"],
+    answer: 0, fixed: false,
+    ex: "Look at each contact on its own. The enamel of teeth 30 and 29 overlaps as a bright white band, right where early decay on the mesial of tooth 30 would be. That surface can't be read. (The gray area lower down, at the neck of tooth 30, is below the contact and isn't the spot in the note.) A thin dark line separates teeth 29 and 28, so the distal of tooth 28 can be. The overlap covers a surface that matters to her care, so the image is retaken for tooth 30, with the beam at a different horizontal angle so it passes between the two teeth. This question asks only which contact can be read, not what is on it.",
+    why: ["Correct. The contact at tooth 28 is open and can be read. The contact at tooth 30 is overlapped, so it needs a new image.", "Swaps the two contacts. The bright white band is between teeth 30 and 29, and the dark line is between teeth 29 and 28.", "Trusts the whole image because one contact is open. The mesial of tooth 30 is hidden under the enamel of tooth 29.", "Throws out a contact that can be read. The distal of tooth 28 is clear of tooth 29, so it can be judged today."],
+    cue: "Judge a bitewing one contact at a time: a white band hides, a dark line shows.",
+    refs: ["CDX-14", "CDX-12", "RXQ-14", "RXS-3"], cc: "CC55", fk: "FK3", cog: 3, diff: 2, concept: "bitewing-contact-by-contact", sec: "oper-detection"
+  },
+  { ...QB23H,
+    id: "b-oper-0229", case: "c-oper-0009", phase: "plan",
+    stem: "Today's images, with a new one that isn't shown here, show a dark area at tooth 30 that crosses the enamel and stops in the outer third of the dentin. The gum there is healthy, and floss passes without catching. There are no older images to compare. What is the best reading of tooth 30, and the best plan?",
+    choices: ["Probably a cavity: place a filling now", "Probably a cavity: use varnish now, and add resin infiltration", "Probably still unbroken: place a filling before it breaks", "Probably still unbroken: use varnish now, and add resin infiltration"],
+    answer: 3, fixed: false,
+    ex: "A radiograph shows how deep decay goes, not whether the surface has broken. Between the teeth, depth is used to judge how likely a cavity is. Experts judge a cavity unlikely in the outer third of dentin, so the decay is managed as unbroken unless something else points to a cavity. Nothing does here: the gum is healthy and floss doesn't catch. Unbroken decay is treated without drilling. The American Dental Association (ADA) ranks fluoride varnish alone first, and its list includes varnish with resin infiltration. The reason to add infiltration here is European expert advice for decay that has reached dentin or a patient at high risk, and she has both. Most decay in the middle or inner third of dentin is taken to be a cavity and filled.",
+    why: ["Treats any decay in dentin as a cavity. That holds for most decay in the middle or inner third, not the outer third.", "Picks a good plan for the wrong reason. Infiltration is for decay under an unbroken surface, so it wouldn't suit a real cavity.", "Reads the surface correctly but drills anyway. High risk is a reason to add infiltration, not to drill decay that is probably unbroken.", "Correct. A cavity is unlikely at this depth, and varnish with resin infiltration treats the decay without drilling."],
+    cue: "Between the teeth: outer third of dentin, probably unbroken; middle third or deeper, probably a cavity.",
+    refs: ["CDX-13", "RST-14", "NRT-4"],
+    unnamed: {"NRT-4":"The other source cited (RST-14) also gives fluoride plus sealing or infiltration, and the item keys no interval or ranking."}, cc: "CC7", fk: "FK2", cog: 3, diff: 3, concept: "proximal-outer-dentin-unbroken", sec: "oper-prevention"
+  },
+  { ...QB23H,
+    id: "b-oper-0230", case: "c-oper-0009", phase: "prev",
+    stem: "At tooth 28, the decay stays in the enamel, so you take the surface to be unbroken. You plan fluoride varnish. A sales rep says to use silver diamine fluoride there instead and hands you a randomized trial. It enrolled 240 adults at high risk of decay, and treated one back tooth in each, where decay had left soft dentin exposed. After 12 months, decay had stopped in 70% of the teeth treated with silver diamine fluoride and 45% of those treated with fluoride varnish. Which feature of the trial best explains why its result doesn't settle the choice for tooth 28?",
+    choices: ["The patients it enrolled", "The treatment it compared against", "The lesions it treated", "The outcome it measured"],
+    answer: 2, fixed: false,
+    ex: "A trial's result applies to cases like the ones it studied. Exposed soft dentin means that this one treated open cavities, and tooth 28 has early decay under an unbroken surface. The better result in cavities may not hold there. The rest of the trial fits her: adults at high risk, a comparison with the varnish you plan to use, and an outcome she would care about. (The trial is made up for this question.) The American Dental Association (ADA) guideline draws the same line. It puts silver diamine fluoride first for stopping open cavities, and it lists varnish, resin infiltration and sealants for unbroken decay between the teeth.",
+    why: ["The trial enrolled adults at high risk of decay, and she is one.", "Fluoride varnish is what you plan to use, so this is the comparison you need.", "Correct. The trial treated open cavities, with dentin exposed. The decay at tooth 28 is still in enamel under an unbroken surface.", "Whether decay stops is the goal of treating tooth 28, so this outcome matters to her."],
+    cue: "Before you use a trial, match its patients, lesions, comparison and outcome to the tooth in front of you.",
+    refs: ["BIA-16", "NRT-2", "NRT-4"],
+    unnamed: {"NRT-2":"The item keys a mismatch between the trial and the tooth, not the guideline. The explanation names the ADA.","NRT-4":"The item keys a mismatch between the trial and the tooth, not the guideline. The explanation names the ADA."}, cc: "CC41", fk: "FK10", cog: 3, diff: 2, concept: "caries-trial-lesion-mismatch", sec: "oper-prevention"
+  },
+  { ...QB23H,
+    id: "b-oper-0231", case: "c-oper-0009", phase: "fu",
+    stem: "Four years later, she has given up sweetened coffee and has had no new decay. At her last bitewings, 4 months ago, nothing was new and her decay risk was low. Three months ago she started oxybutynin, and since then she has sucked on sugary lemon drops all day for her dry mouth. Today's exam finds no new decay. If nothing else changes, when are her next bitewings due under the 2026 American Dental Association (ADA) guidance?",
+    choices: ["Today, 4 months after the last set", "In 8 months, 12 months after the last set", "In 20 months, 24 months after the last set", "In 32 months, 36 months after the last set"],
+    answer: 1, fixed: false,
+    ex: "The time between bitewings follows her risk now, not her risk at the last set. Oxybutynin dries the mouth, and sugar between meals all day is a high-risk habit on the ADA's caries risk form. For an adult at raised risk, the next set is due 6 to 18 months after the last one, so 12 months fits. Images today would be too soon: the last set is 4 months old, and the exam found nothing. The longer interval, 24 to 36 months, is for an adult at low risk. The guidance is shared with the American Academy of Oral and Maxillofacial Radiology.",
+    why: ["Reacts to the new risk too fast. At raised risk the interval starts at 6 months, and nothing on the exam calls for images sooner.", "Correct. Dry mouth and sugar all day have raised her risk, and 12 months is inside the 6 to 18 months for an adult at raised risk.", "Keeps the start of the low-risk interval. Dry mouth and sugar all day have raised her risk since the last set.", "Keeps the end of the low-risk interval, which could leave new decay between the teeth unseen for much of 3 years."],
+    cue: "In an adult, new dry mouth or new sugar all day: bitewings every 6 to 18 months.",
+    refs: ["RXS-31", "RXS-21", "XE-2", "CAR-7", "CAR-9"], cc: "CC12", fk: "FK9", cog: 3, diff: 2, concept: "bitewing-interval-risk-rises", sec: "oper-detection"
+  }
 ];
 
 const cases = [
@@ -3073,7 +3117,10 @@ const cases = [
 
   { id: "c-oper-0008", units: ["oper"],
     box: {"patient":"Female, 47 years old","cc":"\"I want my front tooth to look better and my back tooth fixed properly.\" (6 months)","hx":["Hypothyroidism","Levothyroxine 75 micrograms daily","Clenches at night; wears an occlusal guard occasionally; tooth 9 has had an irregular, pitted facial surface since childhood; MOD amalgam on tooth 30 placed 12 years ago","No known drug allergies","Teacher; drinks two glasses of wine a week; nonsmoker"],"findings":["BP 122/76 mm Hg","Tooth 9: vital; enamel hypoplasia with pits on the facial surface; no caries","Tooth 30: lingual cusp fractured at the gingival third under the amalgam; tooth vital, no caries on radiograph","Wear facets on the canines and molars; masseters firm on palpation","Plan agreed today: lithium disilicate veneer for tooth 9 and monolithic zirconia crown for tooth 30, both cemented with resin cement; provisional restorations for 2 weeks"]},
-    stim: [], items: ["b-oper-0131","b-oper-0132","b-oper-0133","b-oper-0134"], beats: {}, added: ADDED, checked: R1x2 }
+    stim: [], items: ["b-oper-0131","b-oper-0132","b-oper-0133","b-oper-0134"], beats: {}, added: ADDED, checked: R1x2 },
+  { id: "c-oper-0009", units: ["oper"],
+    box: {"patient":"Female, 34 years old","cc":"“My last dentist was watching two spots. Do I need fillings?”","hx":["Healthy; takes no medicines","No known drug allergies","Three new cavities filled in the last 3 years","Sips sweetened coffee through the workday","Brushes twice a day with fluoride toothpaste"],"findings":["BP 118/74 mm Hg","Gums healthy","No decay seen on the exam","Decay risk: high","Transfer note: “Early decay, distal of 28 and mesial of 30. Watch.” No images were sent"]},
+    stim: ["img-oper-0001"], items: ["b-oper-0228","b-oper-0229","b-oper-0230","b-oper-0231"], beats: {}, added: "2026-12-31", checked: { on: "2026-12-31", by: "verify", round: 2 } }
 ];
 
 module.exports = { items, cases };

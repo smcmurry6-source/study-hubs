@@ -4239,6 +4239,30 @@
    ],
    "topic": "img-peds-0001",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "RXS-31",
+   "status": "verified",
+   "risk": "high",
+   "claim": "For an adult with decay or a raised risk of decay, recall bitewings are due 6 to 18 months after the last ones. Risk is judged again at each recall, so a change in risk changes the interval.",
+   "conditions": "ADA and AAOMR, 2026 (Table 2). The low-risk adult interval, 24 to 36 months, is RXS-21. That a change in risk changes the interval follows from the two rows of the table.",
+   "cites": [
+    {
+     "src": "ada-aaomr-imaging-2026",
+     "loc": "Table 2, recall visit, caries or increased risk, adult",
+     "quote": "Posterior bite-wing examination at 6- to 18-mo intervals."
+    }
+   ],
+   "see": [
+    "RXS-21",
+    "CAR-10"
+   ],
+   "units": [
+    "rad",
+    "oper"
+   ],
+   "topic": "bitewing-interval-raised-risk",
+   "recorded": "2026-12-31"
   }
  ]
 }

@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Linked case H (QB-23-H)
+
+Four new questions about one patient, 2,360 in all: a 34-year-old whose last dentist was watching two spots of early decay. They ask which spot the new bitewing can answer and which needs a retake, what decay in the outer third of dentin calls for, why a trial of open cavities doesn't settle the choice for an unbroken spot, and when bitewings are due once a drying medicine and lemon drops raise her risk.
+No key was wrong. The check found one question that gave another away and one wrong choice that could be defended, and the audit found one that caution alone could answer. All were fixed. 7 helpers. Next in this chain is case C, once pros is free, then QB-24. [Report](bank/reports/QB-23.md#qb-23-h).
+
 ### 2026-12-31 · Linked case G (QB-23-G)
 
 Four new questions about one patient, 2,356 in all: a 26-year-old with a lower wisdom tooth lying on its side. They ask what the radiograph can and can't say about the nerve, whether to scan a tooth she is keeping, which wisdom tooth a dentist who refers surgical extractions should take out, and what to do about a lip that is still numb at 12 weeks.
