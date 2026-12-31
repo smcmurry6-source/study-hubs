@@ -9371,7 +9371,7 @@
    "id": "OCC-29",
    "status": "verified",
    "risk": "medium",
-   "claim": "Clenching or grinding that starts within weeks of an antidepressant can be a side effect of it. Fluoxetine, sertraline and venlafaxine are named most often. In case reports it eased within 3 to 4 weeks of adding buspirone, changing the dose, switching to another drug or stopping. In one series, four patients who had recently started sertraline all improved when buspirone was added.",
+   "claim": "Clenching or grinding that starts within weeks of an antidepressant can be a side effect of it. Fluoxetine, sertraline and venlafaxine are named most often. In case reports it eased within 3 to 4 weeks of adding buspirone, changing the dose, switching to another drug or stopping. In one series, four patients who had recently started sertraline all improved when buspirone was added. Sertraline's label lists buspirone among the drugs that raise the risk of serotonin syndrome when combined with it.",
    "conditions": "Case reports only, no trial, and how often it happens isn't known. The prescriber decides about the drug. Don't key a switch as wrong in itself: a switch to another drug also helped in case reports, but fluoxetine and venlafaxine are drugs that cause the problem.",
    "cites": [
     {
@@ -9393,6 +9393,11 @@
      "src": "buspirone-ssri-bruxism-1999",
      "loc": "Abstract",
      "quote": "All 4 responded to adjunctive buspirone"
+    },
+    {
+     "src": "dm-zoloft",
+     "loc": "Section 5.2",
+     "quote": "The risk is increased with concomitant use of other serotonergic drugs"
     }
    ],
    "see": [
@@ -9550,7 +9555,7 @@
    "id": "PDX-25",
    "status": "verified",
    "risk": "medium",
-   "claim": "A child with ectodermal dysplasia and few teeth should start prosthetic care in early childhood, not wait for growth to end. Removable partial or full dentures, or overdentures over the teeth that are there, are the standard treatment from age 2 to 17, and they are revised as the child grows. Fixed work on several implants per jaw is for adults.",
+   "claim": "A child with ectodermal dysplasia and few teeth should start prosthetic care in early childhood, not wait for growth to end. Removable partial or full dentures, or overdentures over the teeth that are there, are the standard treatment from age 2 to 17, and they are revised as the child grows. Fixed work on several implants per jaw is for adults. In children, fixed bridges were used when a jaw had more than six teeth.",
    "conditions": "Two implants in the front of the lower jaw under a removable denture are a described alternative even in young children, so don't key that as wrong. Case reports and series.",
    "cites": [
     {
@@ -9567,6 +9572,11 @@
      "src": "hed-prostho-sr-2018",
      "loc": "Abstract",
      "quote": "In adults, fixed or removable reconstructions with the help of up to eight implants per jaw, usually placed after bone augmentation procedures, were standard"
+    },
+    {
+     "src": "hed-prostho-sr-2018",
+     "loc": "Abstract",
+     "quote": "In cases with more than six teeth per jaw, also fixed (resin) bridges were used"
     }
    ],
    "see": [],
@@ -9581,8 +9591,8 @@
    "id": "PDX-26",
    "status": "verified",
    "risk": "medium",
-   "claim": "In dentinogenesis imperfecta, permanent molars that are wearing are protected with cast onlays made with as little drilling as possible, which keeps the bite height. Full rehabilitation is considered in adulthood. Teeth with short, thin roots and marked narrowing at the neck are often poor candidates for crowns.",
-   "conditions": "One review. It advises stepping in only if wear makes it necessary. It doesn't say outright that these teeth can't hold a bridge or partial denture.",
+   "claim": "In dentinogenesis imperfecta, permanent molars that are wearing are protected with cast onlays made with as little drilling as possible, which keeps the bite height. Full rehabilitation is considered in adulthood. Teeth with short, thin roots and marked narrowing at the neck are often poor candidates for crowns. Metal crowns made with minimal preparation have also been used on first permanent molars (one case report).",
+   "conditions": "One review. It advises stepping in only if wear makes it necessary. It doesn't say outright that these teeth can't hold a bridge or partial denture. Sources differ on crowns: a 2010 case report says that complete-coverage crowns are usually preferred. So don't key onlays against every crown, only against a full ceramic preparation.",
    "cites": [
     {
      "src": "dentin-disorders-2008",
@@ -9603,6 +9613,16 @@
      "src": "dentin-disorders-2008",
      "loc": "Management",
      "quote": "it should be closely monitored in relation to the rate of tooth wear with intervention only if necessary"
+    },
+    {
+     "src": "di-cadcam-crowns-2020",
+     "loc": "Abstract",
+     "quote": "Crowns for the first permanent molars were milled from titanium"
+    },
+    {
+     "src": "di-cadcam-crowns-2020",
+     "loc": "Abstract",
+     "quote": "minimal teeth preparation"
     }
    ],
    "see": [],

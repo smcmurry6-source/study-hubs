@@ -1,0 +1,26 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "copy",
+    "severity": "low",
+    "detail": "B's why line says \"the true interval should be wider.\" There is no \"true\" interval, only a correctly calculated one.",
+    "suggestion": "Write \"a correct interval would be wider.\""
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem announces the answer: hours a day at a mirror, no more seeing friends, and a flaw that nobody else can see. B is the only choice that mentions mental health; the other three are all dental steps. Anyone would pick B without having heard of body dysmorphic disorder.",
+    "suggestion": "Make every choice respond to the suspicion, so the student must know how to act on it: make the crowns once the patient signs a consent form that notes the concern; hold off and suggest a mental health assessment; tell the patient that they have body dysmorphic disorder and end treatment; make temporary crowns while the patient waits for the assessment. Also cut one of the two behavioral clues."
+   }
+  ]
+ }
+]

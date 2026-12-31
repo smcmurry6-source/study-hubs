@@ -1,0 +1,321 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pros",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pros-0262",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation",
+        "copy",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The lead-in asks what will \"help the denture hold,\" and D is \"a denture adhesive,\" a product anyone knows from TV ads. D is also the odd one out: A, B and C all alter the base, and the stem has just said that contact, borders and bite are right. A student who knows nothing about oxybutynin or saliva still picks D.",
+          "suggestion": "Ask \"What should the dentist do first?\" and mix the kinds of choice, for example: reline the base; remake the denture from a new impression; have the patient leave the denture out until the drug is stopped; use adhesive on a moistened base. Don't repeat \"hold\" in the lead-in."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "\"Many adhesives need water to grip\" is true but neither cited record supports it.",
+          "suggestion": "Add a source for it, or cut the sentence."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue gives the cause (saliva, not fit) but never names the answer.",
+          "suggestion": "End it with \"try adhesive before a reline.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "CC11 appears to be a diagnosis and information-gathering area, while the item is about managing a denture and carries phase tx. The batch has no tag legend, so this is from memory.",
+          "suggestion": "Check against the legend; the edentulous-patient area (CC29, used elsewhere in this batch) looks closer."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0268",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense is enough. The stem says the fold \"hasn't changed\" in 6 weeks with nothing touching it, which rules out C. D takes an impression of a fresh wound, and B takes one of tissue that is about to be cut off. \"Remove, heal, then impressions\" is left without knowing anything about epulis fissuratum.",
+          "suggestion": "Use wrong choices that need knowledge. C: \"Line the old denture with a soft liner for 3 months; then final impressions\" (PPS-10: conditioning alone suits small lesions, not fibrous ones). D: \"Remove the fold and send it to pathology; final impressions 1 week later.\""
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "CDN-37 says to describe this order as the usual one, because a published case made the denture first on a trimmed cast (close to B). The explanation presents it as the only way.",
+          "suggestion": "Write \"The usual order is to wait for healing before final impressions.\""
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "In a denture question, \"send it to the laboratory\" can be read as the dental laboratory.",
+          "suggestion": "Write \"send it to pathology\" or \"send it for microscopic examination\" in A, D, the explanation and the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0264",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"Main connector\" isn't the term students will meet on the exam or in the cited sources, which say \"major connector.\"",
+          "suggestion": "Use \"major connector\" in D, its why line and the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0260",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "C is the only choice that checks the scan against the mouth, so careful reasoning alone can reach it. D is a good trap that keeps the item working.",
+          "suggestion": "Optional: have A or B also involve the mouth, for example \"Scan again with a different scanner and compare the two scans.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 (research methods, statistics, informatics) fits loosely. The item is about how accurate a technology is and how to check it.",
+          "suggestion": "Consider FK3 (technologies and materials)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0266",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem answers both halves of the choices. \"Sound\" teeth means don't remove them (out go B and C), and \"Eating is hard\" means don't wait 7 years (out goes A). D follows with no knowledge of ectodermal dysplasia.",
+          "suggestion": "Drop \"Eating is hard,\" and don't pair the wrong choices with removing sound teeth. For example: build up the two teeth now and make dentures when growth ends; a fixed bridge on the two teeth now and a lower denture later; an upper denture over the two teeth and a lower full denture now; implant bridges in both jaws as soon as bone allows."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation argues against waiting until growth ends, but A waits only until about age 12, when growth isn't over. The rebuttal doesn't match the choice.",
+          "suggestion": "Change A to \"make dentures when growth ends,\" and drop \"7 more years\" from its why line."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0259",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0265",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The choices describe how each appliance works, so the item is solved by geometry. The stem says the soft palate \"stops well short of the throat wall,\" and B puts a bulb \"behind the soft palate.\" \"Rises normally\" removes A, \"no holes\" removes C, and an arch-widening screw (D) has nothing to do with speech. The student never needs to know which appliance treats which defect.",
+          "suggestion": "Use the names: palatal lift; pharyngeal obturator (not \"speech bulb,\" which would echo the speech problem); palatal obturator; palatal expander. Keep the plain descriptions in the why lines. The explanation then needs the pharyngeal obturator and speech bulb named as the same thing up front."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "CC29 covers patients with missing teeth; this patient has none described.",
+          "suggestion": "Check the legend for the area on modifying oral tissues for form and function."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0263",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "\"What did a small study find at 18 months?\" tests recall of one 24-patient study instead of what to tell the patient.",
+          "suggestion": "Ask \"What is the most accurate thing to tell this patient?\" and keep the study details in the explanation."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "The cue says that tough food \"stays hard to chew.\" The study found it harder than for people without the disease.",
+          "suggestion": "Write \"tough food stays harder to chew than for people without it.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0267",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "high",
+          "detail": "B can be defended. The stem's picture, enamel loss with fast wear and bite height still normal, is the one for which pediatric dentistry guidance (AAPD, on inherited dental anomalies; recalled, not in the batch) recommends full-coverage restorations, placed before bite height is lost. \"Full crowns\" also includes preformed stainless steel crowns, a common choice for a child's molars that needs little drilling. The key rests on one review (PDX-26).",
+          "suggestion": "Make B clearly the worse choice: \"Porcelain or cast crowns now, with a full crown preparation.\" Add the marked narrowing at the neck that PDX-26 names. Check the AAPD guidance and add it as a source before release, and mention in the explanation that preformed crowns are also used."
+        },
+        {
+          "check": "rationale",
+          "severity": "medium",
+          "detail": "The explanation and B's why line say that full crowns \"remove much more tooth.\" TPR-2 supports this for ceramic and metal-ceramic crown preparations, not for preformed metal crowns, so as written it is too broad.",
+          "suggestion": "Limit the statement to conventional crown preparations."
+        },
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "D advertises itself with \"minimal drilling\" and a \"full treatment plan.\" A undercuts itself by waiting until \"the bite height drops,\" and C extracts teeth that nothing in the stem calls hopeless.",
+          "suggestion": "Shorten D to \"Cast onlays now; decide on full rehabilitation in adulthood.\" Reword A as \"Fluoride and a night guard now, with a wear check every 6 months.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0261",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style",
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The lead-in is tangled: \"which change, going by published case reports, has the best chance...\" is followed by a second question, \"Which is the best answer?\"",
+          "suggestion": "End with one question: \"Based on published case reports, which change is most likely to ease the clenching?\""
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The serotonin syndrome warning is correct and worth keeping, but OCC-29 doesn't support it. \"Lowering the dose\" is also narrower than the record, which says \"changing the dose.\"",
+          "suggestion": "Cite a source for the interaction, and write \"changing the dose.\""
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "CC2 (chief complaint and contributing factors) sits oddly with phase tx; the item is about managing a drug side effect.",
+          "suggestion": "Check the legend for the area on managing complications of drugs."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0270",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "B's why line says \"the true interval should be wider.\" There is no \"true\" interval, only a correctly calculated one.",
+          "suggestion": "Write \"a correct interval would be wider.\""
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pros-0269",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem announces the answer: hours a day at a mirror, no more seeing friends, and a flaw that nobody else can see. B is the only choice that mentions mental health; the other three are all dental steps. Anyone would pick B without having heard of body dysmorphic disorder.",
+          "suggestion": "Make every choice respond to the suspicion, so the student must know how to act on it: make the crowns once the patient signs a consent form that notes the concern; hold off and suggest a mental health assessment; tell the patient that they have body dysmorphic disorder and end treatment; make temporary crowns while the patient waits for the assessment. Also cut one of the two behavioral clues."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
