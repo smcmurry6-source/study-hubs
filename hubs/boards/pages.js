@@ -372,7 +372,7 @@ window.SH_HUB_EXT = function(HX){
     sections: true, noteList: noteList, notes: notesDrawn, reveal: reveal, bank: bank,
     more: { hide: ["hints", "side", "arcade"], pages: { cram: highYield }, words: { cram: ["High-yield lists", "The facts to know cold, unit by unit", "19 units"] }, lede: "Timmy’s place and shop, the high-yield lists, your stats and your settings." },
     tour: function(o, press){ return [
-      { title: "Welcome to the Boards Hub", body: "<p>A quick look at where everything is, on the real buttons. It switches pages for you and takes about a minute.</p>" },
+      { title: "Welcome to the INBDE Hub", body: "<p>A quick look at where everything is, on the real buttons. It switches pages for you and takes about a minute.</p>" },
       { before: press("home"), wait: 500, el: ".hgo", title: "Start here", body: "<p>Today’s set brings back what you’re about to forget and adds something new. Keep reading opens the next section of the notes.</p>" },
       { el: ".dist", title: "Your progress", body: "<p>Each bar is a unit and each piece of it a section of the notes. A piece fills in when you’ve got 80% of that section’s questions right. Tap a unit to open it.</p>" },
       { el: "#modeSwitch", title: "Five pages", body: "<ul><li><b>Notes</b>: 19 units, a section at a time.</li><li><b>Questions</b>: the bank, missed ones, weak spots, cases and the INBDE mock.</li><li><b>Crown Harbor</b>: the game. Its answers count here too.</li><li><b>More</b>: high-yield lists, Timmy’s place, stats and settings.</li></ul>" },

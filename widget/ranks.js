@@ -384,7 +384,7 @@
     { k: "dp-bottom", hub: "boards", n: "Rock Bottom", d: "Clear a night at Depth 12", ic: "M4 4l8 6 8-6M4 10l8 6 8-6M4 20h16" },
     { k: "dp-regular", hub: "boards", n: "Regular", d: "Finish 10 weekly challenges in any weeks", ic: "M4 6h16v14H4zM4 10h16M8 3v5M16 3v5" },
     { k: "dp-full", hub: "boards", n: "Full Length", d: "Finish all six sections of the full-length INBDE at any score", ic: "M5 3h14v18H5zM9 8h6M9 12h6M9 16h4" },
-    { k: "dp-round", hub: "boards", n: "All-Rounder", d: "Have a strong unit in each of the four Boards groups", ic: "M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" },
+    { k: "dp-round", hub: "boards", n: "All-Rounder", d: "Have a strong unit in each of the four INBDE groups", ic: "M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" },
     { k: "dp-clean", hub: "boards", n: "Not a Scratch", d: "Beat a boss without losing any health", ic: "M4 5l8-2 8 2v6q0 6-8 10-8-4-8-10z", secret: true, clue: "Leave the boss room just as you entered it." },
     { k: "dp-cat", hub: "boards", n: "Cat Person", d: "Pet Mason 25 times", ic: "M4 12V4l5 4h6l5-4v8a8 8 0 1 1-16 0zM9 13h.1M15 13h.1", secret: true, clue: "Someone at the practice likes a little attention." },
     { k: "dp-again", hub: "boards", n: "Same Time Tomorrow", d: "Lose a night and clear the same patient on the very next night", ic: "M12 6v6l4 2M3 12a9 9 0 1 0 9-9H5l4 4M5 3l4-3", secret: true, clue: "A familiar face returns after a tough night." },
@@ -422,7 +422,7 @@
      The metal is the tier; the emblem in the middle and the ribbon colors are the hub's (HUB_MEDAL), so a Gold in
      Perio and a Gold in Occlusion look different. A board row shows one medal (this hub's, else your best) and "+N";
      tapping it opens the full set. */
-  var HUB_NAMES = { "boards": "Boards", "perio": "Perio", "msk-exam3": "MSK Exam 3", "gi-exam1": "GI Exam 1", "gi-exam2": "GI Exam 2",
+  var HUB_NAMES = { "boards": "INBDE", "perio": "Perio", "msk-exam3": "MSK Exam 3", "gi-exam1": "GI Exam 1", "gi-exam2": "GI Exam 2",
     "hepatobiliary": "Hepatobiliary", "genetics": "Genetics", "fixed-pros": "Fixed Pros",
     "msk-exam4": "MSK Exam 4", "occlusion": "Occlusion", "pcd-exam3": "PCD Exam 3", "heme-endo-exam1": "Heme & Endo 1", "heme-endo-exam2": "Heme & Endo 2", "heme-endo-exam3": "Heme & Endo 3", "review-of-systems": "Review of Systems", "special-patient-care": "Special Patient Care", "pcd-implants-exam1": "PCD Implants 1" };
   function hubName(h){ return (window.SH_HUB_NAMES && window.SH_HUB_NAMES[h]) || HUB_NAMES[h] || String(h).replace(/-/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); }); }

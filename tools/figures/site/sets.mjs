@@ -237,7 +237,7 @@ export function allSetItems(){
 const harbor = (slug, n, kind, rarity, group, goal, how) =>
   ({ id: "ch-" + slug, n, kind, rarity, group, goal, how, price: 0 });
 export const CROWN_HARBOR = {
-  k: "crownharbor", n: "Crown Harbor", note: "Earned in the Boards Hub",
+  k: "crownharbor", n: "Crown Harbor", note: "Earned in the INBDE Hub",
   groups: ["Regions", "The practice", "Studying boards"],
   items: [
     ...[

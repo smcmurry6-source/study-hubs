@@ -83,7 +83,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] The other 57 near-repeats, and answers in the middle of number scales: each writing brief settles its unit's. (Radiology's four pairs stay.)
 - [x] Sam's calls: the size limit is 2.2 MB (2026-12-29), and no dentist or faculty reader is available, so the work goes on without one (2026-12-30).
 - [x] The pilot's [small notes](../../docs/boards/bank/reports/QB-07.md#the-review), with QB-24. (#863; `b-rad-0199` stays as it is, right at the 65% limit.)
-- [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions. Update it to match the 2,500 goal.
+- [ ] On `main`, the dashboard's Coming soon tab (`hubs.js`, `soon`) says about 1,200 questions and "Boards (INBDE)". Update it to the 2,500 goal and "INBDE Hub" (this branch's `hubs.js` has the name).
 
 ## Log
 

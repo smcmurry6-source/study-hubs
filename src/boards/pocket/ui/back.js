@@ -6,5 +6,5 @@ module.exports = function back(id, refsHTML, words) {
   if (!words || !words.backs) return '';
   const backs = words.backs;
   const { text, ref } = backs[id];
-  return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>Boards · ${esc(ref)}</small>${refsHTML ? refsHTML([ref], 'card') : ''}</details>`;
+  return `<details class="dp-study"><summary>In the clinic</summary>${esc(text)} <small>INBDE · ${esc(ref)}</small>${refsHTML ? refsHTML([ref], 'card') : ''}</details>`;
 };

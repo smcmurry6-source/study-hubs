@@ -829,7 +829,7 @@
      (get_my_collections) and pays a finished collection's (claim_collections_v2: 1,000 XP and 1,000 crowns, once). A
      collection's drawings are fetched only when its card comes near the screen (its set's file, as the customizer
      does). A collection whose every piece is a gift (Halloween 2026's) is finished for everyone and pays nothing. ---------- */
-  var COLL_KINDS = [["boards", "Boards rewards", ""], ["season", "Holidays and seasons", "Each set is in the shop in its own season, and now and then on a throwback day."],
+  var COLL_KINDS = [["boards", "INBDE rewards", ""], ["season", "Holidays and seasons", "Each set is in the shop in its own season, and now and then on a throwback day."],
     ["collection", "Year-round collections", "In the shop’s daily and weekly picks all year."], ["costumes", "Rare costumes", ""]];
   function collPays(){ var G = W.shGame, n = G && G.prizes && G.prizes.collection; return S.collPays || n || 1000; }
   function collList(){
@@ -891,7 +891,7 @@
   function boardsPieces(c){
     return c.groups.map(function(name, i){
       var items = c.items.filter(function(it){ return it.group === i; });
-      var note = ["Each finished region needs 30 Boards answers on record.", "Finish the story to light every window.", "A strong unit has at least 80% of its questions right on your latest try."][i];
+      var note = ["Each finished region needs 30 INBDE answers on record.", "Finish the story to light every window.", "A strong unit has at least 80% of its questions right on your latest try."][i];
       return '<details class="tco-group"><summary>' + esc(name) + ' <span class="num">' + items.filter(function(it){ return S.own[it.id]; }).length + ' of ' + items.length + '</span></summary>' +
         '<p class="tco-gn">' + note + '</p><ul class="tco-pieces">' +
         items.map(function(it){
@@ -923,7 +923,7 @@
   function collHTML(){
     var list = collList(), sale = function(c){ return c.kind === "season" && S.seasons.indexOf(c.k) >= 0 ? 0 : 1; }, i = 0;
     V.collList = list;
-    return '<div class="tpv-mhead"><h3 id="tpvO">Your collections</h3><p>Boards rewards, holiday sets, year-round collections and rare costumes</p></div>' +
+    return '<div class="tpv-mhead"><h3 id="tpvO">Your collections</h3><p>INBDE rewards, holiday sets, year-round collections and rare costumes</p></div>' +
       '<div class="tco-headin">' + collHead(list) + "</div>" +
       COLL_KINDS.map(function(g){
         var cs = list.filter(function(c){ return c.kind === g[0]; }).map(function(c, j){ return [c, j]; }).sort(function(a, b){ return sale(a[0]) - sale(b[0]) || a[1] - b[1]; }).map(function(x){ return x[0]; });

@@ -5,7 +5,7 @@
 
 module.exports = {
   HUB: 'boards',                                   // core.json's hub, RPC p_hub, the widget's data-hub (BUILD_SPEC 1.1)
-  TITLE: 'Boards Hub',                             // core.json's title
+  TITLE: 'INBDE Hub',                              // core.json's title
   EXAM_NOTE: 'INBDE',                              // core.json's examNote: the exam's name and no date, expected or otherwise,
                                                    // until the class books it (Sam, 2026-12-31: "take out the estimated date")
                                                    // INBDE only since 2026-11-26 (Sam: "Lets do inbde only"; DECISIONS.md)

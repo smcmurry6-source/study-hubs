@@ -1443,7 +1443,7 @@ function lintBoards(A){
                   desert: d ? d.querySelector('.tco-prog').textContent : '', own: d ? d.querySelectorAll('.tco-p.is-own').length : 0, claim: !!(d && d.querySelector('[data-tp="coll-claim"]')),
                   art: !!(d && d.querySelector('.tco-pic img')), w: box.scrollWidth - box.clientWidth, x: (document.querySelector('[data-tp="over-close"]') || {}).getAttribute && document.querySelector('[data-tp="over-close"]').getAttribute('aria-label'),
                   names: [...ov.querySelectorAll('button')].filter(b => !(b.getAttribute('aria-label') || b.textContent || '').trim()).length }; });
-              if (cv.n !== 36 || cv.harbor !== 26 || cv.progress !== "186 of 250" || !cv.link || cv.kinds.join('|') !== 'Boards rewards|Holidays and seasons|Year-round collections|Rare costumes') problems.push(`${name} (${label}): Collections should list 36 (Crown Harbor, 14 sets, 20 year-round, the costumes) under four headings (${JSON.stringify(cv)})`);
+              if (cv.n !== 36 || cv.harbor !== 26 || cv.progress !== "186 of 250" || !cv.link || cv.kinds.join('|') !== 'INBDE rewards|Holidays and seasons|Year-round collections|Rare costumes') problems.push(`${name} (${label}): Collections should list 36 (Crown Harbor, 14 sets, 20 year-round, the costumes) under four headings (${JSON.stringify(cv)})`);
               if (!/8 of 8/.test(cv.desert) || cv.own !== 8 || !cv.claim) problems.push(`${name} (${label}): a finished collection should show 8 of 8 and offer its bonus (${JSON.stringify(cv)})`);
               if (cv.w > 1) problems.push(`${name} (${label}): Collections scrolls sideways by ${cv.w}px`);
               if (cv.names) problems.push(`${name} (${label}): ${cv.names} button(s) in Collections have no name`);

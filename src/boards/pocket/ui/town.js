@@ -22,7 +22,7 @@ function town({ save, sync, world, fetched }) {
       <div class="dp-life"><div style="width:${100 * hp / b.hp}%"></div></div>
       ${b.fell_at ? b.statue ? 'Down! You earned a statue.' : 'The class won!' : hp.toLocaleString('en-US') + ' of ' + b.hp.toLocaleString('en-US') + ' health left'}</div>
       <div class="dp-score"><b>Class · ${b.hits.toLocaleString('en-US')}</b><span></span><b>You · ${b.mine}</b></div>
-      <p class="dp-lead">Every right answer in Boards takes off one health, here or in the bank. The count updates every few minutes. Bring it down this month and everyone who helped gets a statue.</p>
+      <p class="dp-lead">Every right answer in the INBDE Hub takes off one health, here or in the bank. The count updates every few minutes. Bring it down this month and everyone who helped gets a statue.</p>
       ${last ? '<p class="dp-lead">Last month · ' + (last.statue ? 'You earned a statue!' : last.fell_at ? 'The class won!' : 'It wandered off. It’ll be back.') + '</p>' : ''}
       <h2>Your statues · ${owned.length}/12</h2><div class="dp-statues">${owned.map(k => `<div><img data-face="${k}" alt="">${esc(GERMS[k].name)}</div>`).join('')}</div>`, menu, 'Classmates');
     for (const img of p.querySelectorAll('[data-face]')) {
