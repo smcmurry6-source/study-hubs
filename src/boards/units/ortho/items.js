@@ -1828,7 +1828,7 @@ const items = [
    added: "2026-12-26",
    checked: QB03R6
  },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-ortho-0180', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-ortho-0180', phase: 'tx',
     stem: "A 34-year-old has aching jaw muscles on both sides. Six weeks of soft food, heat and jaw exercises have helped, but only partly. Tooth 2 touches slightly before her other teeth. She has a deep bite, and her right jaw joint clicks without pain. What should be tried next?",
     choices: [
       "Grinding tooth 2 until all the teeth meet together",
@@ -1841,7 +1841,7 @@ const items = [
     ex: "The pain comes from her muscles, and home care has only partly worked. The next step should be one that can be undone. A splint comes out whenever she likes and doesn't change the teeth or the bite, and there is some evidence that it eases the pain. Grinding tooth 2 is tempting because the early contact is easy to see. But grinding can't be undone, and reviews have found no sign that it helps. A painless click needs no treatment.",
     why: [
       "Reviews found no benefit from grinding the bite for jaw pain, and the enamel doesn't grow back.",
-      "There is little evidence that braces ease this pain, and they change the bite for good.",
+      "Braces change the bite for good, so they aren't an early treatment for jaw muscle pain.",
       "Correct. It is removable and leaves her bite as it is. If it hurts, she can stop wearing it.",
       "The joint clicks but doesn't hurt. Her pain is in the muscles."
     ],
@@ -1854,7 +1854,7 @@ const items = [
     concept: "splint-before-bite-change",
     sec: "ortho-tmd"
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-ortho-0181', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 1 }, id: 'b-ortho-0181', phase: 'plan',
     stem: "An 11-year-old girl has a firm tooth H. The bulge of the permanent canine can be felt above tooth C but is missing above tooth H. Radiographs show the crown of tooth 11 on the palatal side, overlapping a third of the width of tooth 10's fully formed root. The upper arch has room for it. What is the best plan?",
     choices: [
       "Keep tooth H, and take a new radiograph within a year",
@@ -1881,7 +1881,7 @@ const items = [
     concept: "palatal-canine-interception",
     sec: "ortho-development"
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-ortho-0182', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-ortho-0182', phase: 'tx',
     stem: "A 48-year-old finished treatment for periodontitis last year. Four months ago, he got braces to close the spaces between his upper front teeth. Today those teeth have new 6 mm pockets that bleed. The dentist will treat the gums again. What should be done about the braces?",
     choices: [
       "Keep the teeth moving, but with a lighter force",
@@ -1891,7 +1891,7 @@ const items = [
     ],
     answer: 3,
     fixed: false,
-    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The European guideline, in its UK version, says to stop the active force, hold the teeth where they are, and treat the gums. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
+    ex: "His periodontitis is back, and moving teeth through inflamed tissue risks more bone loss. The European guideline, in its UK version, says to stop the active force, hold the teeth where they are, treat the gums, and go over home care again. The teeth can move again once the gums are healthy and stable. Taking the braces off is tempting because they trap plaque. But these teeth have weak support, and with nothing to hold them, they could drift apart again.",
     why: [
       "A lighter force still moves the teeth while the disease is active.",
       "This stops the force, but it also lets go of the teeth. They need to be held where they are for now.",

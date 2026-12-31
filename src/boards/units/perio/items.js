@@ -2295,7 +2295,7 @@ const items = [
     cue: 'Over 4 mm and bleeding, or 6 mm and up: keep treating, even if it improved. A 1 mm change can be probing error.',
     refs: ['PT-3', 'PT-4', 'MG-6', 'PH-5'],
     cc: 'CC37', cc2: ['CC22'], fk: 'FK10', fk2: ['FK7'], cog: 3, diff: 3, concept: 'reevaluation-change-vs-goal', sec: 'perio-maintenance' },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0204', phase: 'prev',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-perio-0204', phase: 'prev',
     stem: 'A 58-year-old\'s periodontitis is under control. His gums have receded, and there are open dark triangles between his lower front teeth. He flosses there every day with good technique, but plaque and bleeding remain. What should he change in those spaces?',
     choices: [
       'Floss twice a day instead of once',
@@ -2305,7 +2305,7 @@ const items = [
     ],
     answer: 2,
     fixed: false,
-    ex: 'In an open space, floss touches only part of the root surface. An interdental brush fills the space, and studies found that it cleans better than floss. So it comes first wherever it fits. Floss is still right where the papilla fills the space and a brush won\'t go through. The water flosser is the tempting choice. It can calm the gums, but it hasn\'t clearly been shown to remove more plaque.',
+    ex: 'In an open space, floss touches only part of the root surface. An interdental brush of the right size fills the space, and studies found that it cleans better than floss. So it comes first wherever it fits. Floss is still right where the papilla fills the space and a brush won\'t go through. The water flosser is the tempting choice. It can calm the gums, but it hasn\'t clearly been shown to remove more plaque.',
     why: [
       'His technique is good already. The trouble is the tool, because floss cleans an open space poorly.',
       'A rinse doesn\'t take the place of removing plaque, and floss is still leaving plaque there.',
@@ -2322,7 +2322,7 @@ const items = [
     concept: 'interdental-brush-or-floss',
     sec: 'perio-maintenance'
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0205', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-perio-0205', phase: 'dx',
     pbox: { patient: 'Female, 35 years old', cc: '"My last dentist said I have gum disease." (never treated)', hx: ['No diabetes; no medications', 'Never smoked'], findings: ['Worst site, tooth 14 mesial: bone loss 40% of the root length', 'The same site on a radiograph from 5 years ago: 1 mm less bone loss', 'No other site has lost bone since then', 'Light plaque'] },
     stem: 'Which grade fits her periodontitis, and why?',
     choices: [
@@ -2349,7 +2349,7 @@ const items = [
     concept: 'direct-evidence-over-age-ratio',
     sec: 'perio-staging-grading'
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0206', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-perio-0206', phase: 'dx',
     stem: 'A 24-year-old student has had painful, bleeding gums for four days. The tips of several papillae are dead and covered by a gray layer. It is finals week, and she smokes and sleeps about four hours a night. She has no fever and no known medical problems. The dentist gently cleans the area and will see her again in two days. What else, if anything, should the dentist do now?',
     choices: [
       'Nothing more unless it comes back',
@@ -2375,7 +2375,7 @@ const items = [
     concept: 'hiv-test-with-necrotizing-gingivitis',
     sec: 'perio-acute'
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-perio-0207', phase: 'dx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 1 }, id: 'b-perio-0207', phase: 'dx',
     stem: 'Four patients have periodontitis. In each, the worst interdental attachment loss is 4 mm, the deepest pocket is 5 mm, and no teeth have been lost. Each has one more finding. Which patient has stage III?',
     choices: [
       'Class I furcation involvement at two molars',

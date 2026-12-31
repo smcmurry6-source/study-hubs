@@ -2524,7 +2524,7 @@ const items = [
     concept: "sinking-molar-no-premolar",
     sec: "peds-space"
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0195', phase: 'prev',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-peds-0195', phase: 'prev',
     stem: "An 11-year-old basketball player got braces on her upper teeth this week. Her upper front teeth stick out, and she still has a few baby teeth. The dentist orders a custom mouthguard. What should the lab be told?",
     choices: [
       "Make it for the lower teeth instead of the upper",
@@ -2534,7 +2534,7 @@ const items = [
     ],
     answer: 3,
     fixed: false,
-    ex: "Her teeth are about to move, her last baby teeth will fall out, and new teeth will come in. A guard made to today's exact shape may soon stop fitting. The lab can build in space for the brackets and for those changes. A close fit is the tempting choice, because it is what makes a custom guard good for a child without braces. Hers still needs checking as her teeth move, and she needs a new one when it no longer fits.",
+    ex: "Her teeth are about to move, her last baby teeth will fall out, and new teeth will come in. A guard made to today's exact shape may soon stop fitting. The lab can build in space for the brackets and for those changes, and the guard should still hold in place. A close fit is the tempting choice, because it is what makes a custom guard good for a child without braces. Hers still needs checking as her teeth move, and she needs a new one when it no longer fits.",
     why: [
       "Upper front teeth take most of the blows, and hers stick out. A guard usually covers the upper arch.",
       "A guard should cover all the teeth in the arch.",
@@ -2551,7 +2551,7 @@ const items = [
     concept: "mouthguard-with-braces",
     sec: "peds-prevention"
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0196', phase: 'tx',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 1 }, id: 'b-peds-0196', phase: 'tx',
     stem: "A 2-year-old fell an hour ago, and tooth E has been pushed all the way into the gum. On the radiograph, its root tip points toward the developing tooth 8. He is calm, and nothing else is hurt. What should the dentist do with tooth E?",
     choices: [
       "Leave it alone and watch for it to come back down",
@@ -2577,7 +2577,7 @@ const items = [
     concept: "intruded-primary-incisor",
     sec: "peds-trauma"
   },
-  { ...BASE, added: '2026-12-31', checked: null, id: 'b-peds-0197', phase: 'plan',
+  { ...BASE, added: '2026-12-31', checked: { on: '2026-12-31', by: 'verify', round: 2 }, id: 'b-peds-0197', phase: 'plan',
     stem: "A 6-year-old's father is worried about \"two rows of teeth.\" Teeth 24 and 25 have come in behind teeth O and P. Teeth O and P are slightly loose, and her lower arch has about enough room. What should the dentist do?",
     choices: [
       "Take out teeth O and P today",
