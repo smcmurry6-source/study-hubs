@@ -4468,6 +4468,15 @@
     "kind": "html",
     "date": "2026-09"
   },
+  "bdj-anomalies-2025": {
+    "title": "What to spot and what not to miss: key anomalies during the developing dentition",
+    "org": "British Dental Journal",
+    "citation": "Elsherif N, Murthy VE, Moseley H. Br Dent J. 2025;239(12):836-842. doi:10.1038/s41415-025-9114-4",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12716986/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12716986/fullTextXML",
+    "kind": "xml",
+    "date": "2025-12"
+  },
   "ortho-dc2": {
     "title": "Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for Clinical and Research Applications",
     "org": "Journal of Oral & Facial Pain and Headache",
@@ -6024,6 +6033,14 @@
     "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
     "citation": "Rai A. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 52.",
     "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_52.pdf",
+    "kind": "pdf",
+    "date": "2021"
+  },
+  "omfs-clin-53": {
+    "title": "Fracture of the Mandibular Condyle",
+    "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+    "citation": "Dhupar V. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 53.",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_53.pdf",
     "kind": "pdf",
     "date": "2021"
   },

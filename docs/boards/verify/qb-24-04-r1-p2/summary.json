@@ -1,0 +1,449 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "opath",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-opath-0101",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The photograph is not needed. The box already says the patch is white, under the tongue, does not rub off, does not fade on stretching and touches nothing, which rules out A, C and D one by one, so the item can be answered from text alone.",
+          "suggestion": "Acceptable as the opening item of the set, since R04 does need the photograph; do not count this one as an image-reading item."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0102",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0103",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'An oral surgeon practices in the same building' points straight at the 'refer him' half of C. The access and consent facts are needed to rule out the ADA's exception for cytology, but this wording is stronger than it has to be.",
+          "suggestion": "Use 'He will accept any test that is advised and can get to a specialist this week'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why D says the ADA guideline 'recommends against' vital staining without saying that this is a conditional recommendation on very low certainty evidence, as BX-3 states.",
+          "suggestion": "Write 'conditionally recommends against'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0318",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's opening, 'An oral surgeon will take the biopsy this week', gives the answer to the earlier item R03 (biopsy or referral now) if a student can see or go back to it before answering.",
+          "suggestion": "Keep the order and make sure R03 is locked before this item shows, or accept it as the case moving on."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Leave the rest' in the key can be read as leaving the remaining patch untreated for good.",
+          "suggestion": "Write 'leave the rest until the result is known' in A and C."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "'The tongue's central fold' is a vague name for the structure used as the midline landmark.",
+          "suggestion": "Use 'lingual frenum'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0104",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem asks 'how long it will need follow-up', but no option gives a length of time; they only say whether visits can stop if the patch fades.",
+          "suggestion": "Ask 'and whether he can stop the follow-up visits if it fades'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key combines the two halves that each appear twice ('Quit smoking' in A and C, 'keep the follow-up visits' in B and C), so a test-wise student can pick C by overlap.",
+          "suggestion": "Acceptable for a two-part item; to balance it, give B or D a half that is also right."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0105",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue ('stop and take a new look') and why B ('growth needs a new look') stop short of the action. New red areas in a leukoplakia call for a new biopsy, and the AHNS quote under OPM-6 lists erythroplakia and large surface area as reasons to repeat it. A student could take 'look' to mean only an inspection.",
+          "suggestion": "Change the cue to 'Red in the white: take a new biopsy', and add that sentence to the explanation."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Option A's 'denser white color' can be read as the patch getting thicker, and a thickened leukoplakia is traditionally held to carry more risk than a thin one.",
+          "suggestion": "Add 'with the same thickness and flat surface' to A."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0118",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A is the only option that is not an examination of the jaw, and the only one that names the airway, so it stands out. The item is easier than its difficulty tag of 2.",
+          "suggestion": "Set difficulty to 1, or replace one jaw option with a competing general step, such as a full neurologic examination for head injury."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "ATLS is never spelled out in the options or the explanation, and the memory cue adds 'C-spine'.",
+          "suggestion": "Write 'Advanced Trauma Life Support (ATLS)' at first use and 'cervical spine' in the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0119",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Option C (right mandibular angle) is defended too weakly. A body fracture with a fracture of the opposite angle is also a well-known double pattern, and an angle fracture also limits opening. The box rules it out only by a negative sign (no retromolar ecchymosis), which does not exclude an angle fracture, and it gives no positive finding at the right condyle. The whole choice of D over C therefore rests on the deviation and on the word 'classical'.",
+          "suggestion": "Add one positive finding to the box, such as 'Tender just in front of the right ear, more so on opening', and use it in the explanation and in why C and why D."
+        },
+        {
+          "check": "citation",
+          "severity": "medium",
+          "detail": "The explanation and the why lines for B and D use 'the chin deviates to the right' as the finding that settles the side, but no printed fact says that the jaw deviates toward the fractured condyle on opening (MFX-6 covers malocclusion, ecchymosis, numbness and trismus only). The rule is also never stated, so a student who picked B is not told why a deviation to the right means the right condyle.",
+          "suggestion": "Cite a fact record for deviation toward the injured side, and state the rule: 'On opening, the chin swings toward the broken condyle, because that side cannot glide forward.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0120",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The stem's 'his face and jaw' is echoed in full only by option B ('of the face and jaws'); the other options name only teeth, jaws or face.",
+          "suggestion": "End the stem with 'to assess this injury', or shorten B to 'Computed tomography of the facial bones'."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The explanation is one long sentence with a clause about the neck in the middle, which does not bear on the choice of study as written.",
+          "suggestion": "Split it into two or three sentences, and drop the neck clause or say why it matters (CT can be done with him lying flat and his neck protected)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0121",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The line runs along the front of tooth 20's root down to its apex. Older oral surgery teaching lists a root surface exposed in the fracture, or an exposed apex, as a relative reason to extract, so a well-read student can defend taking out tooth 20 (option B). B still fails on its stated reason (infection risk), but the explanation says only that neither tooth meets a reason for removal.",
+          "suggestion": "Add a sentence: a line running along a root is not by itself a reason to remove a firm, vital tooth."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Monitor' / 'rechecked' in the key and in why A is sound care, but MFX-8 as quoted supports only keeping the tooth, not follow-up of its vitality.",
+          "suggestion": "Add a source for follow-up pulp testing of teeth in the fracture line, or leave the wording as uncited general care."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0105",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor",
+        "rationale",
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "Options B and D offer 'a view from the same beam angle' as the second view. The stem asks for a second view that would add depth information, so repeating the identical projection rules itself out by logic, with no knowledge of parallax. That leaves A and C, which differ only in whether the tip points up or down, plainly visible on the image. The localization half of the item tests nothing, and the explanation's claim that the same angle is 'the tempting error' is not believable.",
+          "suggestion": "Test the rule itself. For example: 'Which way does its tip point, and how would it move relative to tooth 8 on a second view if it is palatal?' with pairs of down/up and 'the same way as the tube' / 'opposite to the tube' (key: down, the same way as the tube). Add a cited fact for the direction of movement, because OSC-4 only names the parallax rule."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and memory cue say to compare how the two teeth move but never say which movement means palatal and which means facial, although the stem asks how to tell them apart.",
+          "suggestion": "Add one sentence: the tooth that moves the same way as the tube is the palatal one; the one that moves the opposite way is facial (with a supporting citation)."
+        },
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "Shared box: '(Parent, eight months)' can be misread, since it does not say what the eight months refers to. 'Plays soccer.' also has a period that the other bullets lack.",
+          "suggestion": "Put the duration in the quote or history, e.g. 'Tooth 9 came in eight months ago', if that is what is meant, and drop the period."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0106",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Tagged cognitive level 2, but the item is direct recall of one AAPD sentence (six months, clinical plus radiographic). Nothing in the box has to be interpreted.",
+          "suggestion": "Tag it cognitive level 1, or have the student apply the interval to a dated visit."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The stem does not say what happened to retained tooth E when the extra tooth was removed; R03 later says it exfoliated.",
+          "suggestion": "Optional: 'After the extra tooth is removed and tooth E is left to exfoliate, ...', if that is the intended plan."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0107",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Remains in its original position' does not say how this was established. An unerupted tooth's position can only be judged on a radiograph.",
+          "suggestion": "Write 'a radiograph shows tooth 8 still in its original position a year after the extra tooth was removed'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0174",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The screen-reader text says the dark area is around an unerupted premolar's crown and 'attached at the neck of the tooth', which states the defining feature of a dentigerous cyst. The alt text of the other images in this batch stays neutral.",
+          "suggestion": "Describe the position only: an unerupted tooth low in the bone, a large round well-defined dark area, and the neighboring teeth. Drop 'attached at the neck of the tooth'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue 'Find the crown inside the dark area: that tooth names the cyst' can be read as meaning that any lucency around a crown is a dentigerous cyst. The explanation says the image is not proof but names only a cyst from a primary molar as a mimic; an odontogenic keratocyst or unicystic ameloblastoma can also surround a crown.",
+          "suggestion": "Limit the cue to finding the tooth, e.g. 'Find whose crown is inside the dark area; the microscope confirms the cyst', and mention the other pericoronal mimics if a cited fact supports it."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Difficulty 1 looks too easy: the student must identify a displaced premolar on a blurred cropped panoramic image and tell tooth 20 from tooth 21.",
+          "suggestion": "Tag it difficulty 2."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0131",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The stem and explanation speak of 'areas', and the explanation calls radicular cysts 'round lucencies', but the image shows one joined, shallow W-shaped radiolucency. The explanation never describes what is on the radiograph.",
+          "suggestion": "Add a sentence such as 'The radiograph shows a shallow radiolucency running across the apices of teeth 24 and 25', and use 'area' or 'joined areas' throughout the set."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0133",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says root canal treatment would 'leave the areas unchanged'. R07 teaches that these areas do change, maturing to radiopaque.",
+          "suggestion": "Write 'and would not treat the areas' or 'and would not alter their course'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Why line D's infection risk rests on one case report of florid disease, where the risk was tied to densely mineralized tissue. Her lesion is still radiolucent, so this reason fits weakly. The first reason (the diagnosis is already clear) is enough for the key.",
+          "suggestion": "Lead with the diagnosis being clear without tissue, and soften the rest to 'surgery would add risk for no benefit'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0132",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation and why line B say normal bone fills in after an infected pulp is treated. That is correct, but none of the cited facts supports it.",
+          "suggestion": "Add a cited fact on periapical healing after root canal treatment."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-opath-0134",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The memory cue capitalizes BLAST, which has no link to fusion with the root, so the emphasis does not help recall.",
+          "suggestion": "Tie the cue to the contrast, e.g. 'Cementoblastoma: cemented to the root. Cemento-osseous dysplasia: separate from it.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
