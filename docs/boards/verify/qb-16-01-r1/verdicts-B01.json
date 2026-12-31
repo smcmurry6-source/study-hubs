@@ -1,0 +1,210 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why line for C says flatly that the splint \"protects the teeth from wear\", while the explanation and OCC-27 (Cochrane: \"it may be that there is some benefit with regard to tooth wear\") only support \"may\".",
+    "suggestion": "Soften the why line: \"It is meant to take the wear, and it has not been shown to stop the grinding.\""
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The patient coughs when drinking, a possible sign of aspiration, but the rationale uses it only for the statistics and never says that it needs its own follow-up.",
+    "suggestion": "Add one sentence to the explanation: coughing when drinking should also be reported to the physician for a swallowing evaluation."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The memory cue rounds a hazard ratio of 2.38 to \"about twice the pneumonia\".",
+    "suggestion": "Use \"more than twice the rate of pneumonia\"."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The why line for A (\"Many cobalt-chromium alloys meet the limit\") is true, but no printed record says so; RPD-22 gives the composition without a nickel content.",
+    "suggestion": "Cite a source for nickel-free cobalt-chromium alloys, or reword: \"Cobalt-chromium is not defined by nickel, and an alloy can be made within the limit. This batch is not.\""
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "key",
+    "severity": "low",
+    "detail": "Option B says that absorbed epinephrine \"would raise the blood pressure sharply\". The labels in VC-3 say \"may\", and the response depends on the dose absorbed.",
+    "suggestion": "Change B to \"absorbed epinephrine could raise the blood pressure sharply\"."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "\"A crown impression is next, and the tray holds cord...\" can be misread as the impression tray.",
+    "suggestion": "Write \"the instrument tray holds\" or \"the assistant has set out\"."
+   }
+  ]
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Keyed option D never says that the decay on teeth 19 and 21 is treated: \"Temporary partial denture now; bridge once recalls show no new decay.\" Option B is the only one that mentions filling the teeth. Read literally, D leaves two active root lesions unrestored while the patient waits, so a careful student can defend B as the more complete plan. The intended contrast (wait for proof of control, or go straight ahead after the fillings) is blurred.",
+    "suggestion": "Make the fillings common to both. B: \"Fill both teeth and fit a temporary partial denture; make the bridge as soon as they are filled\". D: \"Fill both teeth and fit a temporary partial denture; make the bridge once recalls show no new decay\". Or put the fillings in the stem."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation does not name the disease-control steps (hygiene, high-fluoride toothpaste, diet), and the 18% and 4% figures show an association in one clinic, with hygiene graded at follow-up (PDX-19 conditions).",
+    "suggestion": "Name the control steps in one phrase and call the figures an association."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The rationale gives only 1.5 to 2 mm and calls 0.8 mm \"half the usual\". From general knowledge, manufacturer guidance for some lithium disilicate products now allows about 1 mm occlusally when the crown is adhesively bonded, which is the argument a student would make for C. The key still holds, because 0.8 mm is below that too.",
+    "suggestion": "In the why line for C, add that even the thinner minimum allowed for bonded crowns (about 1 mm) is not met, once a source for it is on record."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "Going from 0.8 mm to the full 2 mm removes 1.2 mm and leaves a 5 mm preparation at 3.8 mm, under the 4 mm molar minimum in TPR-6. Only the 1.5 mm end of the quoted range keeps it above 4 mm.",
+    "suggestion": "Make the preparation 6 mm tall, or say in the explanation that reducing to 1.5 mm leaves 4.3 mm."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "TPR-9's conditions ask that the 2021 Dent J paper be named when 1.5 to 2 mm is used. The explanation says \"usually given\" and adds \"on a molar's biting surface\", which the quote does not say.",
+    "suggestion": "Attribute the range: \"A 2021 Dent J paper gives a suggested reduction of 1.5 to 2 mm\"."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The 1.44 mm is an overall deviation of the tip, which can be in any direction, not a depth error toward the canal. The explanation compares it with the 1.6 mm gap as if every miss were downward.",
+    "suggestion": "Add: \"The error can be in any direction, and the plan has to allow for one that goes toward the canal.\""
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The reason in B (one implant can miss by more) applies to 2 mm as well, so a student may wonder why 2 mm is enough. The explanation does not say that 2 mm is a conventional minimum rather than a guarantee.",
+    "suggestion": "Add that 2 mm is the customary minimum margin, not a promise that no implant misses by more."
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "\"Which plan makes the room?\" is literally met by C as well: 3 mm plus 4 mm is 7 mm. C is wrong because of what it does to a sound tooth, not because it fails to make room.",
+    "suggestion": "Ask \"Which plan is best?\" or \"Which plan makes the room and keeps tooth 3 intact?\""
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The key depends on months of orthodontic treatment, but the stem does not say whether the patient would accept it.",
+    "suggestion": "Add \"and is willing to wait several months\" or \"is open to orthodontic treatment\"."
+   }
+  ]
+ },
+ {
+  "id": "R11",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The fold is smaller but not gone after a month. The rationale says nothing about following it, or about removing and biopsying tissue that persists, so a student could take trim-and-evaluate as the whole of the care.",
+    "suggestion": "Add one sentence: keep checking the fold, and remove what remains and send it for biopsy if it does not resolve."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Option C (\"a trimmed edge leaves a denture too weak to use\") is not a belief that many students hold, so it does little work.",
+    "suggestion": "Use a more plausible wrong reason, such as \"a denture should be remade every 3 years\"."
+   }
+  ]
+ },
+ {
+  "id": "R12",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "style",
+    "severity": "low",
+    "detail": "Neither the options nor the explanation gives the name used on the exam for the keyed treatment.",
+    "suggestion": "In the explanation, name it once: a cantilever resin-bonded bridge (resin-bonded fixed dental prosthesis)."
+   }
+  ]
+ },
+ {
+  "id": "R13",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "medium",
+    "detail": "The printed evidence does not support the keyed pair and partly contradicts it. PCR-5 claims that full zirconia can take resin-modified glass ionomer, but its Table 3 quote lists RMGIC for \"1,3,9,10\", without 12 (\"full zirconia and zirconia-based ceramic restorations\"), and adds \"Avoid with ceramic restorations\". Only glass ionomer (\"1,3,6,9,10,12\") and resin cement (\"5-12\") include 12. The key is right in current practice, but a student who opens the source finds it advising against the answer.",
+    "suggestion": "Correct the PCR-5 claim and cite a source that states that zirconia crowns with good retention can be cemented with resin-modified glass ionomer. If none can be found, key conventional glass ionomer in C, and change B to match."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A margin 2 mm under the gum, with no probing depth given, raises possible invasion of the supracrestal attached tissues, so a student may think that the margin should be exposed or the crown lengthened first.",
+    "suggestion": "Say \"1 mm under the gum\", or add a probing depth and bone level showing that the margin is clear of the attachment."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The statements that zirconia is strong without a bond and that leucite ceramic is weak and relies on bonding are correct, but no printed quote carries them (IND-1 only classifies the ceramics).",
+    "suggestion": "Add a strength or indication record for zirconia and leucite ceramics."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Seepage weakens every cement (PCR-8), and the stem says that fluid keeps coming. The explanation could be read as permission to cement into a wet margin.",
+    "suggestion": "Add that the seepage is still controlled as far as possible before cementing."
+   }
+  ]
+ }
+]
