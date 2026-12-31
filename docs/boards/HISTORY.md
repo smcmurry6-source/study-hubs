@@ -13,6 +13,16 @@ arenas and the tunnels between them, and back up, with the next three on the nex
 Sam asked for a full redesign, since this hub is used for years. Home shows every unit with its picture and a bar for its sections, Crown Harbor has its own tab, notes are read a section at a time, and
 the bank opens on what to practice. How it's built: [the hub note](../../vault/hubs/boards.md). T-15's art (emblem, masthead, medals, tint) and Home's non-affiliation line came with it. The first version drew Home as a harbor town; Sam took the harbor look out of the regular hub, and the expected exam date out everywhere, before it merged.
 
+### 2026-12-31 · Professionalism (QB-13-06)
+
+[Five standalones](bank/reports/QB-13.md#qb-13-06) bring professionalism to 142 plus 21 questions in cases. Four of the five are in Practice and Profession. The final read found multiple defensible answers in 0268. That ID is retired and QB-13 remains one short. All 28 new excerpts matched. The bank has 2,482 questions. The Codex chain stops here.
+
+### 2026-12-31 · Oral surgery (QB-18-01)
+
+Eleven new oral surgery questions, 2,477 in all: gum over a wisdom tooth that has room, a molar with spread roots that won't move, a socket that bleeds from the bone, a healthy wisdom tooth under a planned denture, an implant on alendronate, a jaw broken on both sides that blocks the airway, a transplant patient's swelling with no fever, which piece of broken root may stay, a lost acrylic denture that a chest radiograph can't show, an extraction order that names two teeth, and a biopsy report that never came.
+
+No key was wrong and none was dropped. The check found one to fix, and the audit found four that could be guessed. All of them passed the last read after their rewrites. Oral surgery is at 66 of 65 standalones. 4 helpers. Next in this chain is QB-18-02, perio. [Report](bank/reports/QB-18.md#qb-18-01).
+
 ### 2026-12-31 · Operative and prevention, fourth and last batch (QB-17-04)
 
 Eight new operative questions, 2,466 in all: whose reason for replacing sound amalgams is unethical, palatal wear in a teen who came with her mother, when to remove a hopeless lower first molar, a crumbling new molar in a 6-year-old, crowns in a teen with amelogenesis imperfecta, severe wear that doesn't bother the patient, what a chlorhexidine rinse does for decay, and gum-line notches beside wear facets.

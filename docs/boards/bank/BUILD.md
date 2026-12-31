@@ -45,7 +45,7 @@ sessions are taking forever"; "Yes, set up both").
 | Claude, pharm | QB-08, QB-09, QB-12, QB-14, QB-11 | 176 |
 | Claude, endo | QB-15, QB-16, QB-17, QB-18 | 224 |
 | Claude, gpath | QB-10, QB-21, QB-22, then QB-23's cases and QB-24 | 175 and QB-24 |
-| Codex | QB-13 only, one batch and one PR at a time | 45 |
+| Codex | QB-13 only. Stopped after QB-13-06 with one standalone open. | 1 |
 
 - **This table replaces [the order](#the-order)** for who takes what. A chain's "next brief" is the next one in its own
   row. When its row is done it stops and tells Sam; it never takes another chain's.
@@ -225,7 +225,7 @@ and move answers off the middle of its number scales.
   - [x] 2026-12-31 · [QB-13-03](reports/QB-13.md). Ten added (nine CC39–56). Now 117/143 standalones.
   - [x] 2026-12-31 · [QB-13-04](reports/QB-13.md). Ten added (nine CC39–56). Now 127/143 standalones.
   - [x] 2026-12-31 · [QB-13-05](reports/QB-13.md). Ten added, all CC39–56. Now 137/143 standalones.
-    QB-13-06 starts at `b-prof-0268`. Rerun the prof map. At least four of the final six should be Practice and Profession, ideally five.
+  - [x] 2026-12-31 · [QB-13-06](reports/QB-13.md#qb-13-06). Five added, four in Practice and Profession. Retired 0268. **142/143 standalones. The Codex chain stops here.** One future CC39–56 decision would fill the gap. Start at 0274 after checking the registry and open PRs.
 - [x] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   *December 31, 2026 (QB-14-01).* [Nine added](reports/QB-14.md): 56 of 55. **QB-14 is done. Next in this chain: QB-11-01**, [from here](reports/QB-14.md#for-the-next-session-qb-11-01).
   Verify the source date and scope of each rule.
@@ -294,10 +294,11 @@ questions"). Nothing stops at 2,000.
   - [x] 2026-12-31 · [QB-17-03](reports/QB-17.md#qb-17-03). Eleven added. Now 118/125 standalones.
   - [x] 2026-12-31 · [QB-17-04](reports/QB-17.md#qb-17-04). Eight added. Now 126/125 standalones.
 
-  *Done December 31, 2026 (QB-17-01 to QB-17-04).* [Forty-two added](reports/QB-17.md), none with an image. Next is [QB-18-01](reports/QB-18.md#for-the-next-session-qb-18-01).
+  *Done December 31, 2026 (QB-17-01 to QB-17-04).* [Forty-two added](reports/QB-17.md), none with an image. Next was [QB-18-01](reports/QB-18.md#qb-18-01).
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
-  - [ ] QB-18-01, oral surgery, 10 to go, [from here](reports/QB-18.md#for-the-next-session-qb-18-01).
+  - [x] 2026-12-31 · [QB-18-01](reports/QB-18.md#qb-18-01), oral surgery. Eleven added. Now 66/65 standalones.
+  - [ ] QB-18-02, perio, 3 to go, [from here](reports/QB-18.md#for-the-next-session-qb-18-02). Then pediatrics (2) and ortho (2).
 
 ## Part 5 · Test, hand off, keep it current
 

@@ -1,0 +1,65 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "D alone mentions follow-up, echoing the patient's scheduling request. This gives a cue separate from the decision about disclosure.",
+        "suggestion": "State that follow-up is already arranged and have all options address who receives the diagnosis today."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The laptop labels A, B and C double as answer letters. In particular, option C includes group C while D refers to two other letters.",
+        "suggestion": "Number the laptops and corresponding patient groups 1 through 3, retaining letters for the answer choices."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "high",
+        "detail": "C assumes pressure at the inner elbow or sustained elbow flexion. The stem describes forearm support and wrist extension without establishing either elbow exposure. The digit pattern identifies the ulnar distribution but cannot distinguish cubital tunnel compression from ulnar compression at the wrist. D remains defensible.",
+        "suggestion": "Add that symptoms recur when holding a phone to the ear with the elbow bent and resolve when the arm is straightened, even with the wrist neutral. This supports C while preserving the competing workstation exposures."
+      },
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "The explanation and D's rationale use median nerve territory to dismiss all wrist involvement. ERGO-4 describes carpal tunnel syndrome and does not exclude ulnar nerve compression in Guyon's canal.",
+        "suggestion": "Explain that wrist-level ulnar compression can also affect these digits. Cite a source for this distinction and use the added elbow-dependent symptoms to explain why C is the better intervention."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "B assumes lowering the screen will lower the shoulders, although the high work surface is the stated exposure. Its rationale discusses overhead work without explaining the proposed screen adjustment.",
+        "suggestion": "Offer a direct shoulder intervention such as supporting the upper arms to relax the shoulders, then explain why this leaves the elbow trigger unaddressed."
+      }
+    ]
+  }
+]

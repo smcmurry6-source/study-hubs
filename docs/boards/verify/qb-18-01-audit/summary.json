@@ -1,0 +1,244 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "oms",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-oms-0191",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0197",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0193",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'A helper is holding his neck still' already signals that A (head tilt) is unsafe and makes C (a collar) redundant, so the real contest is only B against D. The student still has to know why the front piece matters, so this is minor.",
+          "suggestion": "Optional: move the neck detail earlier and state it as a finding, for example 'His neck has not been cleared.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The decision rests on anatomy (the tongue muscles attach to the inside of the front of the jaw), which fits FK1 (structure and function) better than FK2 (physics and chemistry).",
+          "suggestion": "Consider FK1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0189",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense. The stem asks about 'cutting its roots apart', and C and D have roots 'fused into one cone', so there is nothing to cut apart and both drop out on wording. Between A and B, one tooth is 'firm in dense bone' and the other is 'loose, with bone loss to the root tips', and anyone can see that a loose tooth needs no extra help. The two-by-two grid puts both difficult features in A alone, so no knowledge of exodontia is needed.",
+          "suggestion": "Test the technique instead. For example: 'Tooth 3 has a sound crown, three widely spread roots and dense bone, and it has not moved with an elevator or steady forceps pressure. What should be done next?' with choices such as cut the buccal roots from the rest at the furcation (key), rotate it with the forceps, use heavier buccal force, and cut the crown off and elevate the roots as one piece. EXO-14 and EXO-3 support the key and the first two distractors."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0195",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense. The stem already concedes that a tip may be left. A and B are 'loose, in plain view', and no one would leave a loose piece that can be picked out, so both are implausible. C and D then differ only in 'normal bone' against 'a dark area', and the healthy-looking one is the obvious one to leave. The size criterion, the part a student would have to know, is given away as 2 mm for all four.",
+          "suggestion": "Replace the two loose, visible tips with ones that each miss a single criterion, and let size vary. For example: a 2 mm tip beside the canal with normal bone (key); a 2 mm tip beside the canal with a dark area; a 6 mm root piece beside the canal with normal bone; a 2 mm tip well clear of the canal and reachable with a root tip pick, with normal bone. Take '2 mm' out of the stem."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK9 (behavioral science, ethics, law) fits the telling and charting, but the question asked is a clinical judgment from infection and anatomy.",
+          "suggestion": "Consider FK6 or FK1."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0188",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Choice C carries the reasoning the student should supply ('because it is what holds tooth 32 back'), and the stem adds that the patient hopes to keep the tooth, which leans against B. Choice A's reason ('may press on the lower gum') is weak, since the stem gives no sign of trauma from tooth 1.",
+          "suggestion": "Drop the 'because' clauses from all four choices: 'Take out tooth 1', 'Take out tooth 32', 'Cut back the gum over tooth 32', 'Leave everything alone for now'. Keep the patient's wish in the stem: it is needed to make C better than B after two flare-ups."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The decision turns on tooth position, space and eruption, not on microorganisms (FK7).",
+          "suggestion": "Consider FK1 or FK4."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0194",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why lines for A (well-controlled diabetes raises infection risk 'only a little') and D (an inhaled steroid doesn't weaken defenses the way transplant drugs do) are reasonable, but none of the cited records supports them.",
+          "suggestion": "Add a supporting fact record for each, or keep them as they are and note them as general teaching."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0192",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'AAOMS accepts implants' is a little firmer than the source, which says that data in osteoporosis are lacking and conflicting and sets conditions 'if dental implants are placed'.",
+          "suggestion": "Say 'AAOMS doesn't rule out implants, but wants a talk first about that risk and about implant failure, early or late.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0196",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "Choice A defeats itself: it says that the denture can't show on this kind of image and then asks for the same image in a week. No one who accepts the first half would choose it, so a student who knows that acrylic doesn't show has only C left.",
+          "suggestion": "Give A a plausible second half, for example 'It wouldn't show on that image, so watch him, and scan only if the cough gets worse.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The point tested is how a dental material behaves on a radiograph, which fits FK3 (technologies and materials) at least as well as FK2.",
+          "suggestion": "Consider FK3."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0190",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem and the choices hand over the answer. The stem does the diagnostic step ('blood welling up from the bone deep in the socket. The gum edges are dry'), and B is the only choice that puts anything into the socket. A announces its own flaw ('with nothing in the socket') and by contrast points at the packing in B. C builds in a mistake ('send the patient home when it slows'), and D repeats, as 'a third 20 minutes', what the stem says failed twice. A student who knows nothing about hemostatic dressings would still pick B.",
+          "suggestion": "Make the wrong choices stand on their own: A 'Stitch the gum edges tightly together across the socket'; C 'Inject lidocaine with epinephrine around the socket, and recheck in 20 minutes'; D 'Order clotting tests before treating the socket' (wrong because local measures haven't been tried in full). Update the why lines to match, and consider dropping 'The gum edges are dry'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "PXB-3, the record that carries the key, is marked partial. Its quotes do support finding the source, a dressing in the socket and suturing, so the key stands.",
+          "suggestion": "No change to the key. Keep the epinephrine statements to its short-lived narrowing of vessels, as now."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-oms-0198",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense and arithmetic. The stem says that the lab 'usually reports within a week', so D ('Sent 4 weeks ago: no report yet') is plainly overdue, and B at 3 days plainly isn't. A and C both have a harmless diagnosis in hand. D is the only chart with an unknown result that is late, so no knowledge of following up biopsies is needed.",
+          "suggestion": "Take the lab's usual time out of the stem and make the competition real. For example, ask what to do about the one overdue chart: 'A biopsy of a harmless-looking lump was sent 4 weeks ago. The chart holds no report, and the patient hasn't called. What should the office do first?' with choices such as call the lab today and tell the patient that the result isn't back (key), wait for the lab since it calls about serious results, check the site at the next recall visit, and take a second biopsy now."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK10 (research methods and informatics) is a loose fit for a duty to follow up and tell the patient.",
+          "suggestion": "Consider FK9."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

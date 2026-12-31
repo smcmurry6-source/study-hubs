@@ -17285,5 +17285,173 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8637500&rettype=xml",
     "kind": "xml",
     "date": "2021"
+  },
+  "omfs-clin-13": {
+    "title": "Principles and Techniques of Exodontia",
+    "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+    "citation": "Jain A. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 13.",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_13.pdf",
+    "kind": "pdf",
+    "date": "2021"
+  },
+  "omfs-clin-14": {
+    "title": "Management of Impacted Third Molars",
+    "org": "Association of Oral and Maxillofacial Surgeons of India (Springer open-access textbook)",
+    "citation": "Varghese G. In: Bonanthaya K, Panneerselvam E, Manuel S, Kumar VV, Rai A, eds. Oral and Maxillofacial Surgery for the Clinician. Singapore: Springer; 2021 (open access). Chapter 14.",
+    "url": "https://link.springer.com/content/pdf/10.1007/978-981-15-1346-6_14.pdf",
+    "kind": "pdf",
+    "date": "2021"
+  },
+  "rcs-locssip-extraction": {
+    "title": "Toolkit for Local Safety Standards for Invasive Procedures (LocSSIPs) for wrong site extraction in dentistry",
+    "org": "Faculty of Dental Surgery, Royal College of Surgeons of England",
+    "citation": "Faculty of Dental Surgery, RCS England. LocSSIPs toolkit: dental extraction.",
+    "url": "https://www.rcseng.ac.uk/-/media/Files/RCS/FDS/Publications/LocSSIPs-Toolkit-Dental-extraction.pdf",
+    "kind": "pdf",
+    "date": "2017"
+  },
+  "aerodigestive-foreign-bodies-2021": {
+    "title": "Clinical presentation, diagnosis and management of aerodigestive tract foreign bodies in the adult population: Part 1",
+    "org": "SA Journal of Radiology",
+    "citation": "Mathew RP, Sarasamma S, Jose M, et al. SA J Radiol. 2021;25(1):2022. doi:10.4102/sajr.v25i1.2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8063768/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8063768/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "sot-infections-pcp-2013": {
+    "title": "Infections in transplant patients",
+    "org": "Medical Clinics of North America",
+    "citation": "Pagalilauan GL, Limaye AP. Med Clin North Am. 2013;97(4):581-600. doi:10.1016/j.mcna.2013.03.002",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7127445/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7127445/fullTextXML",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "transplant-pneumonia-2024": {
+    "title": "Pneumonia in Transplant Recipients: A Comprehensive Review of Diagnosis and Management",
+    "org": "Cureus",
+    "citation": "Pata R, Kristeva J, Kosuru B. Cureus. 2024;16(11):e73669. doi:10.7759/cureus.73669",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11562015/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11562015/fullTextXML",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "casalino-results-2009": {
+    "title": "Frequency of failure to inform patients of clinically significant outpatient test results (abstract)",
+    "org": "Archives of Internal Medicine, via PubMed",
+    "citation": "Casalino LP, Dunham D, Chin MH, et al. Arch Intern Med. 2009;169(12):1123-1129. PMID 19546413",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19546413/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19546413&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2009-06-22"
+  },
+  "results-monitoring-2023": {
+    "title": "Implementing a safer and more reliable system to monitor test results at a teaching university-affiliated facility in a family medicine group",
+    "org": "BMJ Open Quality",
+    "citation": "Dorimain MV, Plouffe-Malette M, Paquette M, Bériault K. BMJ Open Qual. 2023;12(4):e002291. doi:10.1136/bmjoq-2023-002291",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10582889/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10582889/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "maxfac-airway-2021": {
+    "title": "Airway management in maxillofacial trauma",
+    "org": "Journal of Anaesthesiology Clinical Pharmacology",
+    "citation": "Saini S, Singhal S, Prakash S. J Anaesthesiol Clin Pharmacol. 2021;37(3):319-327. doi:10.4103/joacp.joacp_315_19",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8562439/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8562439/fullTextXML",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "maxfac-airway-2015": {
+    "title": "Airway Management of the Patient with Maxillofacial Trauma: Review of the Literature and Suggested Clinical Approach",
+    "org": "BioMed Research International",
+    "citation": "Barak M, Bahouth H, Leiser Y, Abu El-Naaj I. Biomed Res Int. 2015;2015:724032. doi:10.1155/2015/724032",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4486512/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4486512/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "maxfac-damage-control-2015": {
+    "title": "Maxillofacial and neck trauma: a damage control approach",
+    "org": "World Journal of Emergency Surgery",
+    "citation": "Krausz AA, Krausz MM, Picetti E. World J Emerg Surg. 2015;10:31. doi:10.1186/s13017-015-0022-9",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4495937/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4495937/fullTextXML",
+    "kind": "xml",
+    "date": "2015"
+  },
+  "maxfac-emergency-2016": {
+    "title": "Management of maxillofacial trauma in emergency: An update of challenges and controversies",
+    "org": "Journal of Emergencies, Trauma, and Shock",
+    "citation": "Jose A, Nagori SA, Agarwal B, Bhutia O, Roychoudhury A. J Emerg Trauma Shock. 2016;9(2):73-80. doi:10.4103/0974-2700.179456",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4843570/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4843570/fullTextXML",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "statcan-srs": {
+    "title": "Probability sampling",
+    "org": "Statistics Canada",
+    "url": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+    "fetch": "https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm",
+    "kind": "html",
+    "date": "2021-09-02",
+    "citation": "Statistics: Power from Data! 3.2.2, Simple random sampling."
+  },
+  "aaos-cubital": {
+    "title": "Ulnar Nerve Entrapment at the Elbow (Cubital Tunnel Syndrome)",
+    "org": "American Academy of Orthopaedic Surgeons",
+    "url": "https://orthoinfo.aaos.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow/",
+    "fetch": "https://orthoinfo.aaos.org/en/diseases--conditions/ulnar-nerve-entrapment-at-the-elbow/",
+    "kind": "html",
+    "date": "2024-04-04",
+    "citation": "OrthoInfo, Cubital Tunnel Syndrome."
+  },
+  "hhs-phi-secure": {
+    "title": "Guidance to Render Unsecured Protected Health Information Unusable, Unreadable, or Indecipherable to Unauthorized Individuals",
+    "org": "HHS",
+    "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/guidance/index.html",
+    "fetch": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/guidance/index.html",
+    "kind": "html",
+    "date": "2013-07-26",
+    "citation": "HHS HIPAA breach notification guidance, electronic PHI."
+  },
+  "hhs-breach-rule": {
+    "title": "Breach Notification Rule",
+    "org": "HHS",
+    "url": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+    "fetch": "https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html",
+    "kind": "html",
+    "date": "2013-07-26",
+    "citation": "HHS overview of 45 CFR 164.400–414."
+  },
+  "oig-exclusion": {
+    "title": "Updated Special Advisory Bulletin on the Effect of Exclusion from Participation in Federal Health Care Programs",
+    "org": "HHS Office of Inspector General",
+    "url": "https://oig.hhs.gov/exclusions/files/sab-05092013.pdf",
+    "fetch": "https://oig.hhs.gov/exclusions/files/sab-05092013.pdf",
+    "kind": "pdf",
+    "date": "2013-05-08",
+    "citation": "OIG special advisory bulletin, May 8, 2013, pp. 6 and 15."
+  },
+  "plos-run-chart": {
+    "title": "Diagnostic Value of Run Chart Analysis: Using Likelihood Ratios to Compare Run Chart Rules on Simulated Data Series",
+    "org": "PLOS ONE",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121349",
+    "fetch": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0121349",
+    "kind": "html",
+    "date": "2015",
+    "citation": "Anhøj J. PLoS ONE 2015;10:e0121349. doi:10.1371/journal.pone.0121349."
+  },
+  "ama-withholding": {
+    "title": "Withholding Information from Patients",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/withholding-information-patients",
+    "fetch": "https://code-medical-ethics.ama-assn.org/ethics-opinions/withholding-information-patients",
+    "kind": "html",
+    "date": "2024-12-17",
+    "citation": "AMA Code of Medical Ethics, Opinion 2.1.3."
   }
 }
