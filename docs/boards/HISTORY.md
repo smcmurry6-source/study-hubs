@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Pharmacology, fifth batch (QB-08-05)
+
+Fourteen new pharmacology questions, 2,042 in all, which takes pharmacology to 118 of the 149 planned: which reaction goes to MedWatch, "something strong, just in case" for a teenager, rifampin and birth control, thrush on methadone, one abscess with two histories and two different antibiotics, and an ad that says "stronger than ibuprofen".
+No key was wrong and none was dropped. The audit found one to fix, a right answer that didn't fit its explanation, and the last read passed all six it saw. 4 helpers. Next in the pharm chain is QB-08-06. [Report](bank/reports/QB-08.md#qb-08-05).
+
 ### 2026-12-31 · General pathology, fourth batch (QB-10-04)
 
 Thirteen new general pathology questions, 2,028 in all: a brother who couldn't move after surgery, methylene blue and G6PD deficiency, a nickel rash that a prick test misses, a gene report on clopidogrel, a low-positive lupus test, and yellow skin from carrot juice.
