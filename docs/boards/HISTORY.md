@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Endodontics, eighth and last batch (QB-15-08)
+
+Ten new endodontics questions, 2,137 in all, which takes endodontics to its goal of 151: a loosened tooth whose cold response comes back, braces on a root-filled tooth, a bulge growing inside a canal, a fungus ball around old filling material, what loupes add, a talon cusp ground down over months, bare bone from a dam clamp, a post removed too hot, air or allergy, and a 94% that belongs to another surgeon's method.
+No key was wrong. An eleventh, on why a file broke, was dropped because a second answer could be defended. The audit found six to rewrite. 4 helpers. It also fixed a Crown Harbor bug that let a fifth question in a row come from one unit. Next in this chain is QB-16-01, prosthodontics. [Report](bank/reports/QB-15.md#qb-15-08).
+
 ### 2026-12-31 · Professionalism, third batch (QB-13-03)
 
 Ten new standalones cover downtime recovery, communication, hand symptoms, limits of training, self-assessment, near misses, workspace design, marketing, emergency plans and remote care. Nine count toward Practice and Profession. The [report](bank/reports/QB-13.md) records the review and the next 26 standalones.
