@@ -6630,7 +6630,7 @@
    "status": "verified",
    "risk": "medium",
    "id": "ERP-12",
-   "claim": "Children treated for cancer before about age 6 can grow up with missing or small teeth and with short, blunted roots. AAPD: braces can start after all therapy is finished and the child has been free of disease for at least 2 years. The plan then uses appliances that put little stress on the roots, lighter forces, an earlier finish than usual and the simplest method that meets the need, and it leaves the lower jaw untreated.",
+   "claim": "Children treated for cancer before about age 6 can grow up with missing or small teeth and with short, blunted roots. AAPD: braces can start after all therapy is finished and the child has been free of disease for at least 2 years. Moving teeth can shorten roots (root resorption), so the plan uses appliances that keep that risk low, lighter forces, an earlier finish than usual and the simplest method that meets the need, and it leaves the lower jaw untreated.",
    "conditions": "AAPD says these strategies may be considered and that specific guidelines are lacking. Bone drugs such as bisphosphonates raise separate questions.",
    "cites": [
     {
@@ -6641,7 +6641,7 @@
     {
      "src": "aapd-immunosupp-2022",
      "loc": "Orthodontic treatment",
-     "quote": "(2) use lighter forces, (3) terminate treatment earlier than normal, (4) choose the simplest method for the treatment needs, and (5) do not treat the lower jaw."
+     "quote": "(1) use appliances that minimize the risk of root resorption, (2) use lighter forces, (3) terminate treatment earlier than normal, (4) choose the simplest method for the treatment needs, and (5) do not treat the lower jaw."
     },
     {
      "src": "aapd-immunosupp-2022",
