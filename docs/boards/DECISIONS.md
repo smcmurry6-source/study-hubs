@@ -187,4 +187,5 @@ then, the same afternoon: **"merge, and push the boards work to a second branch.
 - **No person reads the questions** (Sam, 2026-12-30): the checkpoint at 2,000 and the ten-per-unit spot check are both
   dropped ("Drop it too"). This replaces the spot check above. The automated checks are the whole review.
 - **Students see it as the INBDE Hub** (Sam, 2026-12-31: "Lets change boards hub to INBDE Hub"; "INDBE" in the message, read as a typo). "INBDE" is the short form. The id, folder, address, branch and
-  saved progress stay `boards`, and so does "boards hub" in notes for agents.
+  saved progress stay `boards`, and so does "boards hub" in notes for agents. The live dashboard's Coming soon card keeps
+  its old name and count until the launch (Sam, 2026-12-31: "Leave it for the launch").
