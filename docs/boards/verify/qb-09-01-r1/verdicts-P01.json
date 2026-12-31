@@ -1,0 +1,106 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "Option D says triazolam under the tongue 'works faster', and its why line accepts that as true ('A faster route makes it more likely that both doses peak together'). No cited record supports it. From reviewer knowledge, the pharmacokinetic comparison of the two routes found a higher blood level under the tongue (less first-pass loss) but about the same time to peak (roughly 1.2 hours either way). The reason given for rejecting D therefore teaches a wrong or unsupported fact.",
+    "suggestion": "Change D to 'Give another 0.25 mg under the tongue, which acts at once' (a plainly false claim), and its why to: 'Under the tongue it still takes time to peak, and more of the drug reaches the blood. It would add to a first dose that is still building.' Or replace D and add a source for any claim about the sublingual route."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why for C says he can be judged 'only after the peak, at about 75 minutes', while the explanation says the peak can take up to 2 hours. A student could take 75 minutes as a fixed time for a second dose.",
+    "suggestion": "Write 'after the peak, usually about 75 minutes but up to 2 hours'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation calls the airway 'partly blocked' and then says more oxygen 'can't get past the tongue'; the why for C says 'Her airway is blocked'. Snoring means some air is still passing, so the absolute wording doesn't fit.",
+    "suggestion": "Say 'too little of it can get past the tongue' and 'Her airway is partly blocked, so little of it would reach the lungs'."
+   }
+  ]
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "Keyed option C says he stays with trained staff 'until it starts to work'. Read literally, supervision ends at the onset of sedation, when the risk to the airway begins. The pediatric guideline calls for monitoring during and after sedation, until discharge criteria are met. The why for C ('from the dose onward') is right, but the keyed text itself is incomplete and could teach an unsafe endpoint.",
+    "suggestion": "Reword C: 'At the office, with trained staff watching him from the dose until he is ready to go home'. Reword D to match, such as 'At the office, with his father watching him in the car until it starts to work', and keep the lengths similar."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem stresses a 90-minute drive and the explanation warns about a sleepy child in a car seat, but nothing addresses the same risk on the drive home after sedation.",
+    "suggestion": "Add one sentence: he goes home only once he meets the discharge criteria, with an adult free to watch his head position on the long drive."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation supports bag-mask breaths while the midazolam wears off but never says to call for emergency help. A dental patient who needs continued assisted breaths, with reversal held back, needs that step, and its absence could suggest that the office simply waits. It also doesn't say when the decision would change.",
+    "suggestion": "Add: 'Call for emergency help and keep supporting her breathing. If she can't be ventilated well, the balance changes and flumazenil may be worth the risk.'"
+   }
+  ]
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "The stem doesn't say where carbon dioxide is sampled. With the usual nasal sampling cannula, a dental patient who switches to breathing through an open mouth can lose the wave while moving air well, even with the line attached and clear. That leaves option A (breathing well, false alarm) partly defensible with a strong pulse and 98%. The explanation's 'No wave, with a working line, means that no air is coming out' is also too absolute.",
+    "suggestion": "Close the gap in the stem: 'The sampling line, which collects from both his nose and mouth, is attached and clear.' Soften the explanation to 'is treated as no airflow until his airway and chest have been checked', which is what LA-90 supports, and mention mouth breathing as a cause of a false flat tracing with nose-only sampling."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The stem asks what is needed to work out how many more milligrams he may have, but the explanation stops at the amount given and never states the limit or what is left. By hand: 6.6 mg/kg x 75 kg = 495 mg, so the 400-mg sitting cap applies, leaving 298 mg if plain (400 - 102) or 332 mg with levonordefrin (400 - 68).",
+    "suggestion": "Add: 'His limit is 400 mg for the sitting, so he has 298 mg left if it was plain or 332 mg if it had levonordefrin.'"
+   }
+  ]
+ }
+]

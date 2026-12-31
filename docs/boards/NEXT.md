@@ -9,8 +9,8 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,210 are published and none wait
-([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) in). The original launch checklist still applies.
+The 19 original units are built and every drafted question is settled: 2,222 are published and none wait
+([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [anesthesia](bank/reports/QB-09.md), [endodontics](bank/reports/QB-15.md), [prosthodontics](bank/reports/QB-16.md) [general pathology](bank/reports/QB-10.md) and [anatomy](bank/reports/QB-21.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
 written and tested, so read [REVIEW](bank/REVIEW.md#images-and-cases) first. `node tools/boards/image-inventory.mjs`
@@ -222,7 +222,7 @@ of keys. Use EN-2, EN-28, EN-70, EN-86 to EN-88 and EN-93 within their condition
 a proposal. Name ADA for AB-3 and AB-5 and Ng for EN-109.
 
 **Anesthesia Part B complete** (2026-12-22). All 36 checked, 13 across three cases.
-Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0171`. For Sam's spot check, review the low-dose tricyclic caveat in
+Second questions drafted (2026-12-26): 32 new standalones (`b-anes-0139` to `b-anes-0170`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anes-second-r1/`). Next ID is `b-anes-0184` (0171 to 0183 went to [QB-09](bank/reports/QB-09.md)). For Sam's spot check, review the low-dose tricyclic caveat in
 0111, the two palatal distractors in 0112 and the 220 mg starting calculation in 0136.
 Do not use 220 mg as the adjusted maximum. Keep LA-37, LA-40 and VC-4 within their partial
 records. At source review recheck LA-29 through LA-31 and LA-40 online and use pypdf for
