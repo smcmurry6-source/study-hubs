@@ -1,0 +1,136 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "distractor",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Options B and C both say the liver turns these drugs into a stronger form, which hands over part of the tested fact (that they need activation). B also rules itself out by logic: more of a stronger form can't explain no relief. A student still has to choose between C and the intuitive D, so the item works, but really as a three-choice question.",
+          "suggestion": "If the item is edited again, replace B with a wrong reason that doesn't mention activation, e.g. 'His gut absorbs too little codeine or tramadol', and update its why line."
+        },
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D is wrong as the best explanation, but its why line ('The liver step switches these drugs on') treats liver metabolism as one step. Most of a codeine dose is inactivated in the liver by other routes (CYP3A4, glucuronidation) in everyone, including people with little CYP2D6. A strong student could object to the reason given, though not to the key.",
+          "suggestion": "Reword D's why, e.g. 'Fast breakdown isn't the usual reason both fail. Unchanged, both are weak: they need the CYP2D6 step, and he has too little of it.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'People born with little of that enzyme' understates it: poor metabolizers have little or no working CYP2D6.",
+          "suggestion": "Say 'little or no working enzyme'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0265",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "D is the longest option, and a student who only knows the habit 'amoxicillin fails, go to amoxicillin/clavulanate' can reach it without using the lithium. C is a real guideline option, so it still separates students who know there are two.",
+          "suggestion": "No change needed. To even the lengths, the doses could come out of all four options."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "The metronidazole-lithium interaction is a label caution (check levels), not a contraindication, so C with lithium monitoring is possible. 'Fits her best' and the high dose (1,800 mg a day) keep D the single best answer, but the explanation never says C could be used with monitoring.",
+          "suggestion": "Add a short clause: 'It isn't banned, but it would need blood tests, and she has an equal option that doesn't.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The guideline's 7-day course for either move is in the cited fact but not in the options or the explanation.",
+          "suggestion": "Mention 'for 7 days' in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0266",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "tags",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Sore, tender muscles plus cola-colored urine are enough to pick creatine kinase, so a student can answer without noticing the simvastatin-clarithromycin interaction that the drug-interaction tag points to. The interaction is taught only in the explanation.",
+          "suggestion": "Acceptable as an item on recognizing rhabdomyolysis. If the interaction is the objective, let another item test it directly."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The why line for A (muscle holds some alanine aminotransferase, but creatine kinase climbs much farther) is correct, but none of the cited facts covers it.",
+          "suggestion": "Add a source line on aminotransferases rising in rhabdomyolysis."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0262",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Common sense removes the two injections (C and D) for a warning about teeth, which leaves A or B. The sweetened liquid in B is a strong pull for a student who doesn't know the warning, so guessing doesn't favor the key.",
+          "suggestion": "No change needed."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "A and D are the same drug, so 'a medicine whose label' could be read as buprenorphine in general. The labels belong to different products, and the why line for D explains this.",
+          "suggestion": "Change 'a medicine whose label' to 'a product whose label'."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says to swish with water once it dissolves, but the label says to take a sip of water, swish gently and swallow.",
+          "suggestion": "Say 'swishing gently with water and swallowing once it dissolves'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

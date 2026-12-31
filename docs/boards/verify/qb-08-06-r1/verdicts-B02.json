@@ -1,0 +1,56 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why line C says plaque 'is what makes the gums bleed'. She takes warfarin, which can make inflamed gums bleed more easily, and nothing in the rationale mentions it although it is in the box.",
+    "suggestion": "Say 'plaque is the main reason the gums bleed', and add that warfarin at INR 2.6 can add to the bleeding but is no reason to stop brushing."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "tags",
+    "severity": "low",
+    "detail": "The primary tag is FK8 (pharmacology), but the item is about what a device clearance proves and how to judge a marketing claim, which belongs with research and evidence (FK10).",
+    "suggestion": "Make FK10 the primary tag, with FK8 secondary or dropped."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "A real drug approved for psoriasis, apremilast, is also FDA approved for the mouth ulcers of Behçet disease. A well-read student may think of it and question the premise that FDA hasn't judged the drug for mouth ulcers. The key still holds as the stem is written.",
+    "suggestion": "Change psoriasis to a condition without that overlap, or write 'approved only for psoriasis' and 'canker sores' in place of 'mouth ulcers'."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "In option A, 'each drug' could be read to include the morphine in the box, which doesn't need activating.",
+    "suggestion": "Write 'His liver turns too little codeine or tramadol into the stronger form'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation treats the cause as settled. The cited fact says the story only suggests it, and that a genetic test (or ruling out a CYP2D6 inhibitor) settles it. 'Almost no relief from either' is also a little strong for tramadol, which the source says 'more often' fails.",
+    "suggestion": "Add 'His story suggests this; a genetic test would confirm it', and say 'often get little or no relief'."
+   }
+  ]
+ }
+]
