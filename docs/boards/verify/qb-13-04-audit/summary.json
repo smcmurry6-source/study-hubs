@@ -1,0 +1,165 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0251",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem announces that either choice was reasonable. That makes escalation in A and criticism in D look unwarranted on their face. B sends the patient away for the current findings, leaving C as the only ordinary, responsive answer.",
+          "suggestion": "Ask what the second dentist should do before commenting on the first dentist's care. Make the first dentist available and the patient willing to authorize contact. Have all four options explain the present findings, then vary the evidence the dentist would seek before judging the prior work."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0257",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0253",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem supplies three category names. A describes the unauthorized party, B describes the information and D describes mitigation. C is the only choice outside the supplied categories, so a student can solve this by sorting examples without knowing HIPAA's fourth factor.",
+          "suggestion": "Keep the recovery scenario and ask which finding HIPAA explicitly requires the practice to assess. Offer C alongside plausible incident findings outside the required four factors, such as the duration of the outage, the age of the restored backup and the number of canceled appointments."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0249",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A is the only observation with repeated forceful strokes and the only one that sounds strenuous on every dimension. B, C and D each remove two of the three hand or wrist exposures. A student can pick the most taxing description without identifying the NIOSH combination.",
+          "suggestion": "Have each distractor omit just one factor. Include repeated forceful strokes with a neutral wrist and sustained shoulder elevation, repeated light strokes with a bent wrist, and occasional forceful strokes with a bent wrist. Balance other postural demands across choices."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "In A, C and D, 'notify HHS with the individual notices' could suggest forwarding copies of patient letters to HHS. HPA-18 specifies timing.",
+          "suggestion": "Use 'Notify HHS when the letters go out' in all three options and clarify the timing in the explanation."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0248",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem names unexpected shifts and delayed care, then asks for a plan addressing both. A waits a month for incident counts, B waits for another near miss and D keeps mandatory short-notice shifts. Only C plainly tackles both problems, even without the NIOSH or ADA guidance.",
+          "suggestion": "Give each plan an immediate schedule change and an immediate safety review. Vary who sets practice limits, such as the dentist alone, a scheduling supervisor or a qualified physician advising the dentist, and whether the dentist gains control over extra shifts. Replace B's wait for another near miss."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0254",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The actual date directly rules out A and equal fees directly rule out B. D paraphrases the stated act and purpose, leaving only C's claim that equal fees excuse a false description. The question tests reading the claim rather than distinguishing ADA billing violations.",
+          "suggestion": "Ask which of four short claim discrepancies illustrates the coverage provision of Advisory Opinion 5.B.5. Describe a date change, a higher-paying code for an already covered service, an equal-fee substitution for an excluded service and an accurate claim followed by a denial. Leave the classifications out of the choices."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
