@@ -2809,7 +2809,7 @@ const items = [
       'When the fit changes, since looseness is the first sign of bone loss'
     ],
     answer: 1,
-    ex: "The ACP advises a yearly visit for everyone who wears dentures. The visit checks the fit, the bone and the mouth lining, where an early cancer often causes no pain. Waiting for the 5-year mark is the tempting answer. That age is one reason to evaluate a denture for replacement, not a recall interval for the patient.",
+    ex: "The ACP advises a yearly visit for everyone who wears dentures. The visit checks the fit, the bone and the mouth lining. People without teeth often stop coming, which delays the diagnosis of mouth cancer. Waiting for the 5-year mark is the tempting answer. That age is one reason to evaluate a denture for replacement, not a recall interval for the patient.",
     why: [
       'The interval is right, but a reline is done when the denture no longer fits the ridge, not on a yearly schedule.',
       'Correct. The yearly visit looks for lesions and bone loss as well as fit, even when nothing hurts.',
@@ -2827,35 +2827,35 @@ const items = [
       'Leaving them in is fine; an interval this wide shows no link'
     ],
     answer: 0,
-    ex: "The interval stays above 1, so the link holds even with swallowing taken into account. The study watched what people did and assigned nothing, so it can't prove cause. Taking dentures out at night costs little and also helps prevent denture stomatitis, so the advice is sound without proof. The proof claim is tempting because adjusting removes some other explanations, but never all of them.",
+    ex: "The interval stays above 1, so the link holds even with swallowing taken into account. The study watched what people did and assigned nothing, so it can't prove cause. Taking dentures out at night costs little and also helps prevent denture stomatitis, so the advice is sound without proof. The cough when drinking should go to the physician too. The proof claim is tempting because adjusting removes some other explanations, but never all of them.",
     why: [
       'Correct. An observational study shows a link, and the advice is easy and low in risk.',
       'Adjusting for one factor leaves others, such as general frailty. Only a trial could come close to proof.',
       'Swallowing was already in the model, and the link remained.',
       'The interval is wide, but all of it is above 1, so it does show a link.'
     ],
-    cue: 'Frail and sleeping in dentures: take them out at night; about twice the pneumonia, a link and not proof',
+    cue: 'Frail and sleeping in dentures: take them out at night; more than twice the pneumonia risk, a link and not proof',
     refs: ['CDN-29', 'CDN-23'], cc: 'CC9', fk: 'FK7', fk2: ['FK10'], cog: 3, diff: 2, concept: 'denture-night-wear-pneumonia', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0221', phase: 'tx',
-    stem: "The laboratory calls about a monolithic lithium disilicate crown for tooth 30. The scan shows 0.8 mm between the preparation and the opposing tooth. The preparation is 5 mm tall, and the tooth has a healthy pulp. What should the dentist do?",
+    stem: "The laboratory calls about a monolithic lithium disilicate crown for tooth 30. It needs 1.5 mm of ceramic over the biting surface, and the scan shows 0.6 mm of room. The preparation is 6 mm tall, and the pulp is healthy. What should the dentist do?",
     choices: [
-      'Have it made 0.8 mm thick and bond it with resin cement',
-      'Have it made at full thickness and adjust its biting surface when it is seated',
+      'Have it made 0.6 mm thick and bond it with resin cement',
+      'Have it made 1.5 mm thick and adjust its biting surface at the seating visit',
       'Change the order to layered zirconia on the same preparation',
       'Reduce the tooth further and send a new scan'
     ],
     answer: 3,
-    ex: "Lithium disilicate is usually given 1.5 to 2 mm on a molar's biting surface, and there is only half of that. This preparation is tall enough to lose some height and still hold a crown, so the fix belongs on the tooth. Adjusting the crown in the mouth is tempting, but it would grind the ceramic back to the same 0.8 mm.",
+    ex: "The crown is 0.9 mm short of room. Taking that off a 6 mm preparation leaves about 5 mm, still above the 4 mm advised to hold a molar crown, so the fix belongs on the tooth. Bonding a thin crown is the tempting answer. It does strengthen the ceramic, but thin crowns still break at lower loads than thick ones in laboratory tests.",
     why: [
-      'Bonding helps a glass ceramic, but this is about half the usual thickness on a molar.',
-      'The crown would be too high by the missing amount, and grinding it down leaves it thin again.',
+      'Bonding helps, but this is less than half of what the laboratory asks for, and the tooth has height to spare.',
+      'The crown would be 0.9 mm too high, and grinding it down leaves it thin again.',
       'A layered crown needs 1.0 to 1.5 mm in all. Only full-contour zirconia works at 0.5 mm or so.',
       'Correct. More reduction gives the material its thickness, and the new scan lets the laboratory use it.'
     ],
     cue: 'Too little room for the ceramic: reduce the tooth and rescan, not a thinner crown',
-    refs: ['TPR-9', 'IND-5', 'TPR-6', 'LAB-2'], cc: 'CC56', fk: 'FK3', cog: 2, diff: 2, concept: 'lab-reports-low-clearance', sec: 'pros-lab' },
+    refs: ['TPR-17', 'IND-5', 'TPR-6', 'LAB-2'], cc: 'CC56', fk: 'FK3', cog: 2, diff: 2, concept: 'lab-reports-low-clearance', sec: 'pros-lab' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0222', phase: 'plan',
-    stem: "The distal margin for a crown on tooth 18 lies 2 mm under the gum. After cord and a hemostatic agent the bleeding stops, but fluid keeps seeping over the margin. The preparation is tall with little taper. Which crown and cement suit it best?",
+    stem: "The distal margin for a crown on tooth 18 lies 1 mm under the gum. After cord and a hemostatic agent the bleeding stops, but fluid keeps seeping over the margin. The preparation is tall with little taper. Which crown and cement suit it best?",
     choices: [
       'Leucite glass ceramic with resin-modified glass ionomer cement',
       'Lithium disilicate with adhesive resin cement',
@@ -2863,15 +2863,15 @@ const items = [
       'Monolithic zirconia with adhesive resin cement'
     ],
     answer: 2,
-    ex: "Bonding needs a dry field, and this margin can't be kept dry. The preparation holds the crown by its shape, so a cement that tolerates some moisture is enough. That calls for a crown strong enough not to depend on a bond. Bonded lithium disilicate is the tempting choice, but the bond would be weakest at the wet margin, where excess resin is also hard to remove.",
+    ex: "Bonding needs a dry field, and this margin can't be kept dry. The preparation holds the crown by its shape, so a cement that tolerates some moisture is enough. That calls for a crown strong enough not to depend on a bond. The seepage still has to be held back as far as it can be, because moisture weakens every cement. Bonded lithium disilicate is the tempting choice, but the bond would be weakest at the wet margin, where excess resin is also hard to remove.",
     why: [
-      'The cement copes with moisture, but a leucite ceramic is weak and relies on bonding for support.',
+      'The cement copes with moisture, but a leucite crown is weak unless it is bonded.',
       'A strong pair in a dry field. Here the seepage would spoil the bond at the margin.',
-      'Correct. Zirconia is strong without a bond, and this cement tolerates some moisture.',
+      'Correct. Zirconia does well with this cement in clinical studies, and the cement tolerates some moisture.',
       'The crown is suitable, but resin needs a dry margin, and this preparation does not need the extra hold.'
     ],
     cue: 'Deep, damp margin with good retention: strong crown, moisture-tolerant cement',
-    refs: ['PCR-8', 'PCR-5', 'PCR-6', 'IND-1', 'IND-8'], cc: 'CC30', fk: 'FK3', cog: 3, diff: 2, concept: 'deep-margin-crown-and-cement', sec: 'pros-fixed-clinical' },
+    refs: ['PCR-8', 'PCR-9', 'PCR-6', 'IND-1', 'IND-8'], cc: 'CC30', fk: 'FK3', cog: 3, diff: 2, concept: 'deep-margin-crown-and-cement', sec: 'pros-fixed-clinical' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0223', phase: 'prev',
     stem: "A patient who grinds at night has just had ceramic crowns placed on several molars. Offered a night splint, the patient asks, \"Will this stop my grinding?\" Which reply is best?",
     choices: [
@@ -2886,20 +2886,20 @@ const items = [
       'The teeth no longer touch each other, but the jaw can still grind on the splint.',
       'No good evidence shows that a splint retrains the jaw or that the habit ends.',
       'Natural teeth still meet the crowns and each other, and they can wear.',
-      'Correct. It protects the teeth from wear and has not been shown to stop the grinding.'
+      'Correct. It is there to take the wear, and it has not been shown to stop the grinding.'
     ],
     cue: 'Night splint: a shield against wear, not a cure for grinding',
     refs: ['OCC-27'], cc: 'CC13', fk: 'FK2', cog: 2, diff: 1, concept: 'night-splint-expectations', sec: 'pros-occlusion' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0224', phase: 'plan',
-    stem: "A patient takes propranolol for migraine. Blood pressure is 118/74, and there is no heart disease. A crown impression is next, and the tray holds cord soaked in epinephrine and cord soaked in aluminum chloride. Which cord should be used, and why?",
+    stem: "A patient takes propranolol for migraine. Blood pressure is 118/74, and there is no heart disease. A crown impression is next, and the assistant has set out cord soaked in epinephrine and cord soaked in aluminum chloride. Which cord should be used, and why?",
     choices: [
-      'Aluminum chloride; absorbed epinephrine would raise the blood pressure sharply',
-      'Aluminum chloride; epinephrine would not shrink the gum in someone on propranolol',
+      'Aluminum chloride; absorbed epinephrine could raise the blood pressure sharply',
+      'Aluminum chloride; epinephrine might not shrink the gum in someone on propranolol',
       'Epinephrine; the blood pressure is normal, so the usual warning does not apply',
       'Epinephrine; the propranolol would shield the heart from any that is absorbed'
     ],
     answer: 0,
-    ex: "Propranolol blocks beta receptors throughout the body, including those that widen blood vessels. Epinephrine absorbed from the cord then only narrows them, so the pressure climbs and the heart slows. A soaked cord can hold more epinephrine than several cartridges of anesthetic. The normal reading is the tempting reason to go ahead, but the risk comes from the drug, not from today's pressure.",
+    ex: "Propranolol blocks beta receptors throughout the body, including those that widen blood vessels. Epinephrine absorbed from the cord then only narrows them, so the pressure can climb and the heart can slow. A soaked cord can hold more epinephrine than several cartridges of anesthetic. The normal reading is the tempting reason to go ahead, but the risk comes from the drug, not from today's pressure.",
     why: [
       'Correct. With a nonselective beta-blocker, absorbed epinephrine narrows vessels with nothing to oppose it.',
       'The cord is right, but the reason is not. Vessels still narrow, because propranolol leaves alpha receptors open.',
@@ -2909,20 +2909,20 @@ const items = [
     cue: 'Nonselective beta-blocker: no epinephrine cord, even with a normal reading',
     refs: ['IMR-11', 'IMR-10', 'VC-3'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2, concept: 'epinephrine-cord-beta-blocker', sec: 'pros-fixed-clinical' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0225', phase: 'fu',
-    stem: "A firm, painless fold of gum lies along the front edge of a lower denture made 3 years ago. The dentist trims the edge, and a month later the fold is much smaller. The patient says that the denture has always fit well. By the American College of Prosthodontists (ACP) red flags, what should happen to the denture?",
+    stem: "A firm, painless fold of gum lies along the front edge of a lower denture made 3 years ago. The dentist trims the edge, and a month later the fold is much smaller. The patient says that the denture has always fit well. By American College of Prosthodontists (ACP) guidance, what should happen to the denture?",
     choices: [
       'Keep it as it is; trimming the edge settled the problem',
       'Keep it as it is; a denture is first judged at 5 years',
-      'Evaluate it for replacement; a fold like this is a red flag by itself',
-      'Evaluate it for replacement; a trimmed edge leaves a denture too weak to use'
+      'Evaluate it for replacement; long-standing irritation is reason enough',
+      'Evaluate it for replacement; a denture is due for that every 3 years'
     ],
     answer: 2,
-    ex: "The fold is epulis fissuratum, extra tissue that grows where a denture keeps irritating the gum. The ACP lists chronic irritation like this as a reason to evaluate the denture, whatever its age and whatever the patient feels. Stopping at the trim is tempting because the fold shrank, but no one has yet asked whether the base still fits the ridge. The result may be a reline or a new denture.",
+    ex: "The fold is epulis fissuratum, extra tissue that grows where a denture keeps irritating the gum. The ACP lists chronic irritation like this as a reason to evaluate the denture, whatever its age and whatever the patient feels. Stopping at the trim is tempting because the fold shrank, but no one has yet asked whether the base still fits the ridge. The result may be a reline or a new denture. If part of the fold stays, it is removed and sent for biopsy.",
     why: [
-      'Trimming treats the spot. It does not show whether the rest of the base still fits.',
+      'Trimming treats the spot. The fold took months of irritation to grow, so the whole base still needs a check.',
       'Being over 5 years old is one red flag. Any other one counts sooner.',
       'Correct. Chronic irritation under a denture calls for an evaluation, even if the patient is happy with the fit.',
-      'Edges are trimmed routinely, and that does not make a denture unusable.'
+      'The evaluation is right, but the age is not the reason. The ACP uses 5 years.'
     ],
     cue: 'Fold of gum at a denture edge: trim it, then evaluate the denture itself',
     refs: ['CDN-19', 'CDN-24'], cc: 'CC37', fk: 'FK3', cog: 3, diff: 2, concept: 'denture-red-flag-epulis', sec: 'pros-complete' },
@@ -2932,30 +2932,30 @@ const items = [
       'Try it in; an alloy with under 1% nickel counts as nickel-free',
       'Send it back; an alloy with this much nickel does not count as nickel-free',
       'Try it in; the chromium keeps the nickel from reaching the gum',
-      'Send it back; cobalt-chromium alloys always contain too much nickel'
+      'Send it back; cobalt-chromium as a group has too much nickel for this patient'
     ],
     answer: 1,
     unnamed: { 'MAT-9': 'The FDA figure is only in a wrong choice, and the reasons name the FDA.' },
-    ex: "An alloy may be labeled nickel-free only if it has less than 0.1% nickel, and this one has five times that. The certificate caught it before the metal touched the patient. The 1% cutoff is tempting because it is a real number: above it, the FDA wants a caution about nickel. That is a different rule, and being below it does not make an alloy nickel-free.",
+    ex: "An alloy may be labeled nickel-free only if it has less than 0.1% nickel, and this one has five times that. The certificate caught it before the metal touched the patient. The 1% cutoff is tempting because it is a real number: above it, the FDA recommends a caution about nickel on the label. That is a different rule, and being below it does not make an alloy nickel-free.",
     why: [
-      'One percent is the level above which the FDA wants a caution. Nickel-free means less than 0.1%.',
+      'One percent is the level above which the FDA recommends a caution. Nickel-free means less than 0.1%.',
       'Correct. The limit for that label is under 0.1%, and the order was not met.',
       'Chromium slows corrosion, but it does not make an alloy safe for someone with a proven allergy.',
-      'Many cobalt-chromium alloys meet the limit, so the material is fine. This batch is not.'
+      'Nickel is not one of the metals that define this alloy, so it can be made within the limit. This batch was not.'
     ],
     cue: 'Nickel-free means under 0.1%: read the certificate before the try-in',
     refs: ['ALY-3', 'LAB-2', 'RPD-22', 'MAT-9'], cc: 'CC56', fk: 'FK5', cog: 2, diff: 2, concept: 'nickel-allergy-lab-certificate', sec: 'pros-lab' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0227', phase: 'plan',
-    stem: "Tooth 20 is missing, and a patient wants a bridge from tooth 19 to tooth 21 before a wedding in 6 weeks. Both teeth have new root decay that can be restored, and plaque is heavy. Which plan is best?",
+    stem: "Tooth 20 is missing, and a patient wants a bridge from tooth 19 to tooth 21 before a wedding in 6 weeks. Both teeth have new root decay, which will be filled this week, and plaque is heavy. Which plan is best?",
     choices: [
-      'Bridge now; its crowns will cover the decayed root surfaces',
+      'Bridge now; its crowns will cover the filled root surfaces',
       'Bridge now; start a high-fluoride toothpaste the day it is placed',
-      'Temporary partial denture now; bridge once both teeth are filled',
+      'Temporary partial denture now; bridge as soon as the fillings are done',
       'Temporary partial denture now; bridge once recalls show no new decay'
     ],
     answer: 3,
     unnamed: { 'NRT-5': 'No figure from the record is used, only that high-fluoride toothpaste is used for root decay.' },
-    ex: "The decay is a sign of a disease that is still active. Treatment goes in phases: control the disease, check that the control holds, then do the definitive work. A temporary partial denture fills the gap for the wedding. Going ahead as soon as the teeth are filled is tempting, but fillings repair the damage and leave the cause. In one long study, new decay was found at 18% of fixed bridges and crowns in patients with poor hygiene and 4% in those with good hygiene.",
+    ex: "The decay is a sign of a disease that is still active. Treatment goes in phases: control the disease with fillings, better cleaning and high-fluoride toothpaste, check that the control holds, then do the definitive work. A temporary partial denture fills the gap for the wedding, and it needs daily cleaning because it holds plaque too. Going ahead as soon as the teeth are filled is tempting, but fillings repair the damage and leave the cause. At one clinic, decay was found at 18% of bridges and crowns in patients with poor hygiene and 4% in those with good hygiene.",
     why: [
       'Decay comes back at the edge of a crown when plaque stays heavy.',
       'The toothpaste helps, but it needs time to work, and nobody has yet seen whether home care will improve.',
@@ -2965,7 +2965,7 @@ const items = [
     cue: 'Active decay: fill the gap for now, and make the bridge when control has held',
     refs: ['PDX-19', 'RPD-23', 'NRT-5'], cc: 'CC12', fk: 'FK7', cog: 3, diff: 2, concept: 'disease-control-before-bridge', sec: 'pros-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0228', phase: 'plan',
-    stem: "An implant crown is planned at tooth 30. Tooth 3 has dropped 4 mm into the space, which leaves 3 mm above the planned implant. The laboratory needs at least 6 mm. Tooth 3 is sound, and the patient doesn't want it crowned. Which plan makes the room?",
+    stem: "An implant crown is planned at tooth 30. Tooth 3 has dropped 4 mm into the space, which leaves 3 mm above the planned implant. The laboratory needs at least 6 mm. Tooth 3 is sound. The patient doesn't want it crowned and is in no hurry. Which plan is best?",
     choices: [
       'Move tooth 3 back up with braces and miniscrews, then restore',
       'Reshape the enamel of tooth 3 by 4 mm, then restore',
@@ -2992,7 +2992,7 @@ const items = [
     ],
     answer: 2,
     unnamed: { 'IMP-6': 'The minimum beside a tooth is 1.5 to 2 mm in the record, and 1 mm falls short of either figure.', 'FXP-10': 'No survival figure is used, only that this bridge is recommended for a missing upper lateral incisor.' },
-    ex: "An implant needs at least 1.5 mm of bone between it and each neighboring tooth, so a 3.5 mm implant needs a gap of about 6.5 mm. Here it would have 1 mm on each side. Without braces the gap can't be widened, so a bridge bonded to one neighbor fits, and it removes little or no tooth. Doubting implants at this site in general is tempting, but they work well there when there is room.",
+    ex: "An implant needs at least 1.5 mm of bone between it and each neighboring tooth, so a 3.5 mm implant needs a gap of about 6.5 mm. Here it would have 1 mm on each side. Without braces the gap can't be widened, so a bridge bonded to one neighbor (a resin-bonded cantilever bridge) fits, and it removes little or no tooth. Doubting implants at this site in general is tempting, but they work well there when there is room.",
     why: [
       'The usual minimum beside a tooth is 1.5 mm.',
       'Two implants need 3 mm between them, but an implant beside a tooth has its own minimum, 1.5 mm.',
@@ -3010,7 +3010,7 @@ const items = [
       'Yes; the mean is the most that a guided implant should miss by'
     ],
     answer: 0,
-    ex: "A confidence interval says how precisely the average is known. It doesn't say how far single implants strayed. With a mean of 1.44 mm, many were off by more than that, and some by more than 1.6 mm. A guide is a reason to expect a closer result, not to give up the usual 2 mm above the canal. Reading the interval as the range for 95% of implants is the common mistake, even when it leads to the same advice.",
+    ex: "A confidence interval says how precisely the average is known. It doesn't say how far single implants strayed. With a mean of 1.44 mm, many were off by more than that, and some very likely by more than 1.6 mm. A miss can go in any direction, and the plan has to allow for one toward the canal. The usual 2 mm is a customary minimum, not a promise. Reading the interval as the range for 95% of implants is the common mistake, even when it leads to the same advice.",
     why: [
       'Correct. The interval describes the average, so it can\'t promise anything about one patient.',
       'The advice is right, but the interval doesn\'t describe single implants. Far more than 1 in 20 can fall above 1.54 mm.',

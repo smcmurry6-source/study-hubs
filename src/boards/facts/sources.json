@@ -14309,5 +14309,45 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34656658&rettype=abstract&retmode=xml",
     "kind": "xml",
     "date": "2022"
+  },
+  "zirconia-rmgi-sac-2023": {
+    "title": "Comparison of the clinical outcomes of resin-modified glass ionomer and self-adhesive resin cementations for full-coverage zirconia restorations",
+    "org": "Journal of Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37230241/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37230241&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "zirconia-gi-rct-2025": {
+    "title": "Influence of Glass Ionomer-based Luting Cements on the Clinical Success of Zirconia Crowns: Randomized Clinical Trial",
+    "org": "Operative Dentistry",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39905803/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=39905803&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2025"
+  },
+  "cadcam-crown-strength-2006": {
+    "title": "Strength and fracture pattern of monolithic CAD/CAM-generated posterior crowns",
+    "org": "Dental Materials",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16040113/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=16040113&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2006"
+  },
+  "ld-occlusal-thickness-2024": {
+    "title": "Evaluating fatigue resistance in occlusal veneers: a comparative study of processing techniques and material thickness of lithium disilicate (IPS e.max Press vs. IPS e.max CAD)",
+    "org": "BMC Oral Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11665127/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11665127&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "thin-ceramic-crowns-2026": {
+    "title": "Mechanical behavior and laboratory survival of thin and ultrathin ceramic crowns: A systematic review and meta-analysis",
+    "org": "Journal of Prosthodontics",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/41084098/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=41084098&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2026"
   }
 }

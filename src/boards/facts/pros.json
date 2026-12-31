@@ -4314,7 +4314,7 @@
    "id": "PCR-5",
    "status": "verified",
    "risk": "medium",
-   "claim": "Choosing a luting agent for a fixed restoration depends on the preparation and the restoration material (cement chemistry: IND-10 to IND-16). Conventional cements (zinc phosphate, glass ionomer, RMGI) suit full metal and metal-ceramic crowns and bridges and cast posts; resin cement is the only listed choice for ceramic inlays, onlays and veneers, resin-bonded bridges and crowns with poor retention, and the main choice for etchable glass ceramics; full zirconia can take glass ionomer, RMGI or resin cement. RMGI is avoided under fragile all-ceramic restorations because it absorbs water and expands. Zinc polycarboxylate is an option for a patient with a history of postoperative sensitivity.",
+   "claim": "Choosing a luting agent for a fixed restoration depends on the preparation and the restoration material (cement chemistry: IND-10 to IND-16). Conventional cements (zinc phosphate, glass ionomer, RMGI) suit full metal and metal-ceramic crowns and bridges and cast posts; resin cement is the only listed choice for ceramic inlays, onlays and veneers, resin-bonded bridges and crowns with poor retention, and the main choice for etchable glass ceramics; full zirconia can take glass ionomer or resin cement (this table leaves RMGI off its zirconia list; PCR-9 has the clinical studies that support it). RMGI is avoided under fragile all-ceramic restorations because it absorbs water and expands. Zinc polycarboxylate is an option for a patient with a history of postoperative sensitivity.",
    "conditions": "From one review's indications table (Heboyan 2023), which lists general indications, not mandates; surface treatment of the ceramic (IND-8, IND-9) decides whether a bond is durable.",
    "cites": [
     {
@@ -8396,6 +8396,79 @@
     "oper"
    ],
    "topic": "margin-defect-in-impression-or-scan",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PCR-9",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Zirconia crowns can be cemented with resin-modified glass ionomer: over about four years it held full-coverage zirconia as well as self-adhesive resin cement did, and in a two-year trial it did as well as conventional glass ionomer. Leucite glass-ceramic and feldspathic crowns are weak unless they are bonded; in the laboratory, adhesive cementation raised their strength near that of lithium disilicate, and zinc phosphate was feasible only for lithium disilicate.",
+   "conditions": "One retrospective study of 288 zirconia restorations and one randomized trial of 30 people; the trial's crowns were veneered. The leucite result is from a laboratory test with 1.5 mm crowns. Lithium disilicate crowns with good retention can also take a conventional cement, so don't call that wrong.",
+   "cites": [
+    {
+     "src": "zirconia-rmgi-sac-2023",
+     "loc": "Abstract",
+     "quote": "RMGIC is non-inferior to SAC in terms of cementation success"
+    },
+    {
+     "src": "zirconia-gi-rct-2025",
+     "loc": "Abstract",
+     "quote": "the crowns cemented with either conventional glass ionomer cement or resin-modified glass ionomer presented acceptable and similar clinical performance"
+    },
+    {
+     "src": "cadcam-crown-strength-2006",
+     "loc": "Abstract",
+     "quote": "Adhesive cementation balanced the strength of weak ceramics with that of strong ceramic and recommended itself for leucite glass ceramic and feldspathic ceramic crowns"
+    },
+    {
+     "src": "cadcam-crown-strength-2006",
+     "loc": "Abstract",
+     "quote": "Zinc-phosphate cementation appeared feasible for lithium disilicate crowns"
+    }
+   ],
+   "see": [
+    "PCR-5",
+    "PCR-8"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "zirconia-crown-cement",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "TPR-17",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Manufacturers typically advise at least 1.5 mm of lithium disilicate over the biting surface of a back tooth. In laboratory tests, thin ceramic crowns (0.6 to 0.9 mm) had less fracture resistance than thick ones, and bonding with resin cement made crowns stronger than conventional cement did.",
+   "conditions": "The 1.5 mm figure is one 2024 laboratory paper's account of manufacturers' advice, not a manufacturer's own instructions, and some products allow less when the crown is bonded. The thin-crown review pools bench tests, and its authors read them as favorable to thin crowns: don't key that a thin bonded crown will fail, only that it is below what the laboratory asks for and weaker.",
+   "cites": [
+    {
+     "src": "ld-occlusal-thickness-2024",
+     "loc": "Discussion",
+     "quote": "manufacturers typically advise a minimum thickness of 1.5 mm in posterior restorations"
+    },
+    {
+     "src": "thin-ceramic-crowns-2026",
+     "loc": "Abstract",
+     "quote": "the fracture resistance of thin and ultrathin crowns was found to be statistically significantly lower than that of thick ceramic crowns"
+    },
+    {
+     "src": "thin-ceramic-crowns-2026",
+     "loc": "Abstract",
+     "quote": "all crowns cemented with conventional cement exhibited statistically significant weakness compared to those bonded with resin cement"
+    }
+   ],
+   "see": [
+    "TPR-9",
+    "TPR-6"
+   ],
+   "units": [
+    "pros",
+    "oper"
+   ],
+   "topic": "lithium-disilicate-thickness",
    "recorded": "2026-12-31"
   }
  ]
