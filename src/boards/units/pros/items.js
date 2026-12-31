@@ -2822,7 +2822,7 @@ const items = [
     stem: "An 87-year-old coughs when drinking and sleeps in both dentures. A 3-year study followed people aged 85 and older. After adjusting for trouble swallowing, sleeping in dentures had a hazard ratio for pneumonia of 2.38 (95% CI, 1.25 to 4.56). What should the caregiver be told?",
     choices: [
       'Take them out at night; they are linked with pneumonia, though not proven to cause it',
-      'Take them out at night; adjusting for swallowing proves that the dentures cause pneumonia',
+      'Take them out at night; with swallowing adjusted for, the dentures are the cause',
       'Leaving them in is fine; the trouble swallowing explains the link',
       'Leaving them in is fine; an interval this wide shows no link'
     ],
@@ -2835,7 +2835,7 @@ const items = [
       'The interval is wide, but all of it is above 1, so it does show a link.'
     ],
     cue: 'Frail and sleeping in dentures: take them out at night; more than twice the pneumonia risk, a link and not proof',
-    refs: ['CDN-29', 'CDN-23'], cc: 'CC9', fk: 'FK7', fk2: ['FK10'], cog: 3, diff: 2, concept: 'denture-night-wear-pneumonia', sec: 'pros-complete' },
+    refs: ['CDN-29', 'CDN-23'], cc: 'CC9', fk: 'FK10', fk2: ['FK7'], cog: 3, diff: 2, concept: 'denture-night-wear-pneumonia', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0221', phase: 'tx',
     stem: "The laboratory calls about a monolithic lithium disilicate crown for tooth 30. It needs 1.5 mm of ceramic over the biting surface, and the scan shows 0.6 mm of room. The preparation is 6 mm tall, and the pulp is healthy. What should the dentist do?",
     choices: [
@@ -2877,15 +2877,15 @@ const items = [
     choices: [
       '"Yes, on the nights you wear it, because it keeps your teeth apart."',
       '"Yes, over time. It retrains your jaw, and then you can stop wearing it."',
-      '"Probably not, and it adds little now, because the crowns are harder than teeth."',
-      '"Probably not, but it takes the wear that your teeth would get."'
+      '"Probably not, until your bite is adjusted so that the teeth meet evenly."',
+      '"Probably not, but it can take some of the wear that your teeth would get."'
     ],
     answer: 3,
     ex: "A night splint is a shield, not a cure. A Cochrane review found too little evidence that splints treat sleep bruxism, though they may reduce tooth wear. The brain drives the grinding, so it can go on against the splint. The idea that keeping the teeth apart stops it is tempting, but the muscles still work, and the splint is what wears.",
     why: [
       'The teeth no longer touch each other, but the jaw can still grind on the splint.',
       'No good evidence shows that a splint retrains the jaw or that the habit ends.',
-      'Natural teeth still meet the crowns and each other, and they can wear.',
+      'The brain drives the grinding, not an uneven bite, and permanent adjustment for it has no evidence behind it.',
       'Correct. It is there to take the wear, and it has not been shown to stop the grinding.'
     ],
     cue: 'Night splint: a shield against wear, not a cure for grinding',
@@ -2893,7 +2893,7 @@ const items = [
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0224', phase: 'plan',
     stem: "A patient takes propranolol for migraine. Blood pressure is 118/74, and there is no heart disease. A crown impression is next, and the assistant has set out cord soaked in epinephrine and cord soaked in aluminum chloride. Which cord should be used, and why?",
     choices: [
-      'Aluminum chloride; absorbed epinephrine can raise the blood pressure sharply',
+      'Aluminum chloride; absorbed epinephrine risks a sharp rise in blood pressure',
       'Aluminum chloride; epinephrine would not shrink the gum in someone on propranolol',
       'Epinephrine; the blood pressure is normal, so the usual warning does not apply',
       'Epinephrine; the propranolol would shield the heart from any that is absorbed'
@@ -2909,7 +2909,7 @@ const items = [
     cue: 'Nonselective beta-blocker: no epinephrine cord, even with a normal reading',
     refs: ['IMR-11', 'IMR-10', 'VC-3'], cc: 'CC27', fk: 'FK8', cog: 2, diff: 2, concept: 'epinephrine-cord-beta-blocker', sec: 'pros-fixed-clinical' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0225', phase: 'fu',
-    stem: "A firm, painless fold of gum lies along the front edge of a lower denture made 3 years ago. The dentist trims the edge, and a month later the fold is much smaller. The patient says that the denture has always fit well. By American College of Prosthodontists (ACP) guidance, what should happen to the denture?",
+    stem: "A firm, painless fold of gum lies along the front edge of a lower denture made 3 years ago. The dentist trims the edge, and a month later the fold is smaller but still there. The patient says that the denture has always fit well. By American College of Prosthodontists (ACP) guidance, what should happen to the denture?",
     choices: [
       'Keep it as it is; trimming the edge settled the problem',
       'Keep it as it is; a denture is first judged at 5 years',
@@ -2917,7 +2917,7 @@ const items = [
       'Evaluate it for replacement; a denture is due for that every 3 years'
     ],
     answer: 2,
-    ex: "The fold is epulis fissuratum, extra tissue that grows where a denture keeps irritating the gum. The ACP lists chronic irritation like this as a reason to evaluate the denture, whatever its age and whatever the patient feels. Stopping at the trim is tempting because the fold shrank, but no one has yet asked whether the base still fits the ridge. The result may be a reline or a new denture. If part of the fold stays, it is removed and sent for biopsy.",
+    ex: "The fold is epulis fissuratum, extra tissue that grows where a denture keeps irritating the gum. The ACP lists chronic irritation like this as a reason to evaluate the denture, whatever its age and whatever the patient feels. Stopping at the trim is tempting because the fold shrank, but no one has yet asked whether the base still fits the ridge. The result may be a reline or a new denture. The fold is also watched until it is gone.",
     why: [
       'Trimming treats the spot. The fold took months of irritation to grow, so the whole base still needs a check.',
       'Being over 5 years old is one red flag. Any other one counts sooner.',
@@ -2925,23 +2925,23 @@ const items = [
       'The evaluation is right, but the age is not the reason. The ACP uses 5 years.'
     ],
     cue: 'Fold of gum at a denture edge: trim it, then evaluate the denture itself',
-    refs: ['CDN-19', 'CDN-24'], cc: 'CC37', fk: 'FK3', cog: 3, diff: 2, concept: 'denture-red-flag-epulis', sec: 'pros-complete' },
+    refs: ['CDN-19', 'CDN-24'], cc: 'CC37', fk: 'FK6', fk2: ['FK3'], cog: 3, diff: 2, concept: 'denture-red-flag-epulis', sec: 'pros-complete' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0226', phase: 'tx',
-    stem: "A patient with a nickel allergy proven by patch test needs a partial denture. The dentist orders a \"nickel-free\" framework. It arrives with a certificate: cobalt 64%, chromium 29%, molybdenum 5%, nickel 0.5%, other 1.5%. By the standard that the American Dental Association (ADA) cites, what should be done?",
+    stem: "A patient with a nickel allergy proven by patch test needs a partial denture. The dentist orders a nickel-free framework. It arrives with a certificate: cobalt 64%, chromium 29%, molybdenum 5%, nickel 0.5%, other 1.5%. By the standard that the American Dental Association (ADA) cites, what should be done?",
     choices: [
-      'Try it in; an alloy with under 1% nickel counts as nickel-free',
-      'Send it back; an alloy with this much nickel does not count as nickel-free',
+      'Try it in; nickel-free means under 1% nickel',
+      'Send it back; nickel-free means under 0.1% nickel',
       'Try it in; the chromium keeps the nickel from reaching the gum',
-      'Send it back; cobalt-chromium as a group has too much nickel for this patient'
+      'Send it back; nickel-free means no nickel can be detected'
     ],
     answer: 1,
     unnamed: { 'MAT-9': 'The FDA figure is only in a wrong choice, and the reasons name the FDA.' },
     ex: "An alloy may be labeled nickel-free only if it has less than 0.1% nickel, and this one has five times that. The certificate caught it before the metal touched the patient. The 1% cutoff is tempting because it is a real number: above it, the FDA recommends a caution about nickel on the label. That is a different rule, and being below it does not make an alloy nickel-free.",
     why: [
       'One percent is the level above which the FDA recommends a caution. Nickel-free means less than 0.1%.',
-      'Correct. The limit for that label is under 0.1%, and the order was not met.',
+      'Correct. At 0.5%, this alloy is five times over the limit for that label.',
       'Chromium slows corrosion, but it does not make an alloy safe for someone with a proven allergy.',
-      'Nickel is not one of the metals that define this alloy, so it can be made within the limit. This batch was not.'
+      'The label allows a trace, as long as it is under 0.1%.'
     ],
     cue: 'Nickel-free means under 0.1%: read the certificate before the try-in',
     refs: ['ALY-3', 'LAB-2', 'RPD-22', 'MAT-9'], cc: 'CC56', fk: 'FK5', cog: 2, diff: 2, concept: 'nickel-allergy-lab-certificate', sec: 'pros-lab' },
@@ -2957,7 +2957,7 @@ const items = [
     unnamed: { 'NRT-5': 'No figure from the record is used, only that high-fluoride toothpaste is used for root decay.' },
     ex: "The decay is a sign of a disease that is still active. Treatment goes in phases: control the disease with fillings, better cleaning and high-fluoride toothpaste, check that the control holds, then do the definitive work. A temporary partial denture fills the gap for the wedding, and it needs daily cleaning because it holds plaque too. Going ahead as soon as the teeth are filled is tempting, but fillings repair the damage and leave the cause. At one clinic, decay was found at 18% of bridges and crowns in patients with poor hygiene and 4% in those with good hygiene.",
     why: [
-      'Decay comes back at the edge of a crown when plaque stays heavy.',
+      'Decay can come back at the edge of a crown, and does so more often when plaque stays heavy.',
       'The toothpaste helps, but it needs time to work, and nobody has yet seen whether home care will improve.',
       'Filling the teeth repairs them. It does not show that new decay has stopped.',
       'Correct. The gap is filled for the wedding, and the bridge waits until the disease is under control.'
@@ -2965,22 +2965,22 @@ const items = [
     cue: 'Active decay: fill the gap for now, and make the bridge when control has held',
     refs: ['PDX-19', 'RPD-23', 'NRT-5'], cc: 'CC12', fk: 'FK7', cog: 3, diff: 2, concept: 'disease-control-before-bridge', sec: 'pros-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0228', phase: 'plan',
-    stem: "An implant crown is planned at tooth 30. Tooth 3 has dropped 4 mm into the space, which leaves 3 mm above the planned implant. The laboratory needs at least 6 mm. Tooth 3 is sound. The patient doesn't want it crowned and is in no hurry. Which plan is best?",
+    stem: "An implant crown is planned at tooth 30. Tooth 3 has dropped 4 mm into the space, which leaves 3 mm between it and the top of the planned implant. Tooth 3 is sound, and the patient doesn't want it crowned. Which plan is best?",
     choices: [
       'Move tooth 3 back up with braces and miniscrews, then restore',
-      'Reshape the enamel of tooth 3 by 4 mm, then restore',
-      'Reshape tooth 3 by 2 mm and make the implant crown 2 mm shorter',
-      'Leave tooth 3 alone and make the implant crown 3 mm tall'
+      'Reshape the enamel of tooth 3 by 4 mm to level the bite, then restore',
+      'Reshape the enamel of tooth 3 by 3 mm to make just enough room, then restore',
+      'Leave tooth 3 alone; an implant crown can be made shorter than one on a tooth'
     ],
     answer: 0,
-    ex: "The enamel on a biting surface is only 1 to 1.5 mm thick. Reshaping can correct about that much and no more. Taking off 2 or 4 mm would expose dentin or the pulp, and the tooth would need the crown that the patient doesn't want. Moving the tooth back regains the full 4 mm with the tooth intact. The cost is several months in braces.",
+    ex: "An implant crown needs about 6 mm of height, so 3 mm is missing. The enamel on a biting surface is only 1 to 1.5 mm thick, and some of it has to stay. Taking off 3 or 4 mm would go deep into dentin or reach the pulp, and the tooth would need the crown that the patient doesn't want. Moving the tooth back regains the full 4 mm with the tooth intact. The cost is several months in braces.",
     why: [
       'Correct. Intrusion regains the space without cutting into a sound tooth.',
       'That is far deeper than the enamel, so the tooth would need a crown and perhaps a root canal.',
-      'Two millimeters still goes through the enamel, and the space reaches only 5 mm.',
-      'Three millimeters is half of what the parts need, and tooth 3 stays below its neighbors.'
+      'That reaches 6 mm of room, but 3 mm is still at least twice the thickness of the enamel.',
+      'The parts of an implant crown need about 6 mm, and there is only half of that.'
     ],
-    cue: 'Opposing tooth dropped more than 1 to 1.5 mm: enamel alone cannot fix it; think intrusion or a crown',
+    cue: 'Opposing tooth dropped farther than its enamel is thick (1 to 1.5 mm): think intrusion or a crown',
     refs: ['PDX-18', 'PDX-15'], cc: 'CC12', fk: 'FK1', cog: 3, diff: 2, concept: 'supraerupted-opposing-tooth', sec: 'pros-planning' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0229', phase: 'plan',
     stem: "An adult was born without tooth 7. The gap is 5.5 mm wide between the crowns and between the roots. Both neighbors are sound, and the patient won't wear braces. The narrowest implant available is 3.5 mm. Which replacement fits best, and why?",
@@ -2992,15 +2992,15 @@ const items = [
     ],
     answer: 2,
     unnamed: { 'IMP-6': 'The minimum beside a tooth is 1.5 to 2 mm in the record, and 1 mm falls short of either figure.', 'FXP-10': 'No survival figure is used, only that this bridge is recommended for a missing upper lateral incisor.' },
-    ex: "An implant needs at least 1.5 mm of bone between it and each neighboring tooth, so a 3.5 mm implant needs a gap of about 6.5 mm. Here it would have 1 mm on each side. Without braces the gap can't be widened, so a bridge bonded to one neighbor (a resin-bonded cantilever bridge) fits, and it removes little or no tooth. Doubting implants at this site in general is tempting, but they work well there when there is room.",
+    ex: "An implant needs at least 1.5 mm of bone between it and each neighboring tooth, so a 3.5 mm implant needs a gap of about 6.5 mm. Here it would have 1 mm on each side. Without braces the gap can't be widened, so a bridge bonded to one neighbor (a resin-bonded cantilever bridge) fits. It holds mainly to etched enamel, so neither tooth is cut down for a crown. Doubting implants at this site in general is tempting, but they work well there when there is room.",
     why: [
       'The usual minimum beside a tooth is 1.5 mm.',
       'Two implants need 3 mm between them, but an implant beside a tooth has its own minimum, 1.5 mm.',
-      'Correct. The space is about 1 mm short, and this bridge spares both sound teeth.',
+      'Correct. The space is about 1 mm short, and this bridge needs no crown on either sound tooth.',
       'The site is not the problem. With about 6.5 mm between the teeth, an implant would be a good choice.'
     ],
     cue: 'Implant width plus 1.5 mm on each side: 3.5 mm needs a gap of about 6.5 mm',
-    refs: ['IMP-6', 'IMP-28', 'FXP-10'], cc: 'CC29', fk: 'FK4', cog: 2, diff: 2, concept: 'lateral-incisor-implant-space', sec: 'pros-implants' },
+    refs: ['IMP-6', 'IMP-28', 'FXP-10', 'FXP-8'], cc: 'CC29', fk: 'FK4', cog: 2, diff: 2, concept: 'lateral-incisor-implant-space', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0230', phase: 'plan',
     stem: "A printed guide will be used to place an implant with its tip 1.6 mm above the mandibular canal. In a meta-analysis of such guides, tips were off by a mean of 1.44 mm (95% CI, 1.34 to 1.54). Is 1.6 mm enough?",
     choices: [
@@ -3015,28 +3015,28 @@ const items = [
       'Correct. The interval describes the average, so it can\'t promise anything about one patient.',
       'The advice is right, but the interval doesn\'t describe single implants. Far more than 1 in 20 can fall above 1.54 mm.',
       'The interval is narrow because many implants were pooled, not because each one was close.',
-      'A mean is a middle value, so many errors are larger.'
+      'A mean is an average, so many single errors are larger.'
     ],
     cue: 'A confidence interval is about the average, not the next patient: keep the 2 mm above the canal',
     refs: ['IMP-5', 'IMP-9'], cc: 'CC32', fk: 'FK10', cog: 3, diff: 3, concept: 'guided-implant-error-margin', sec: 'pros-implants' },
   { ...BASE, added: '2026-12-31', checked: null, id: 'b-pros-0231', phase: 'tx',
-    stem: "The scan for a crown on tooth 3 shows a 1 mm hole at the distal margin, where the gum has slumped back over the edge. The rest of the margin is sharp. The software offers to close the hole. What should the dentist do before sending the scan?",
+    stem: "The scan for a crown on tooth 3 shows a 1 mm hole at the distal margin, which lies just under the gum. The rest of the margin is sharp, and the software offers to close the hole. What should the dentist do next?",
     choices: [
-      'Let the software close it; a hole this small will follow the edges around it',
+      'Let the software close the hole, then check it from every side',
       'Move the gum aside, dry the margin and rescan that spot',
-      'Send it as it is, and ask the technician to mark the margin there',
-      'Send it with the hole closed and a close-up photograph of the margin'
+      'Send the scan, and ask the technician to mark the margin there',
+      'Delete the scan and record the whole arch again without stopping'
     ],
     answer: 1,
-    ex: "The camera records only what it can see, and here the gum hid the margin. When software closes a hole, it guesses the surface from what lies around it, and the crown is then made to fit the guess. Uncovering the margin and rescanning one small spot costs very little accuracy. Letting the software do it is tempting because the hole is tiny, but the margin is where the crown has to fit best.",
+    ex: "The camera records only what it can see, and here the gum most likely hid the margin. When software closes a hole, it guesses the surface from what lies around it, and the crown is then made to fit the guess. Uncovering the margin and rescanning one small spot costs very little accuracy. Letting the software do it is tempting because the hole is tiny, but the margin is where the crown has to fit best.",
     why: [
-      'The filled surface is an estimate. The real edge may be higher, lower or farther out.',
+      'The filled surface is an estimate. It can look smooth from every side and still miss the real edge.',
       'Correct. The margin has to be seen to be recorded, and a small rescan changes the rest very little.',
       'The technician has the same missing data and would have to guess too.',
-      'A photograph shows where the margin runs but gives no measurements to build on.'
+      'The gum would hide the same spot again, and the rest of the scan was already good.'
     ],
     cue: 'Hole at the margin: uncover, dry and rescan it; never let anyone guess the edge',
-    refs: ['LAB-10', 'IMR-9', 'LAB-2'], cc: 'CC56', fk: 'FK10', fk2: ['FK3'], cog: 2, diff: 1, concept: 'scan-void-at-margin', sec: 'pros-lab' }
+    refs: ['LAB-10', 'IMR-9', 'LAB-2'], cc: 'CC56', fk: 'FK3', fk2: ['FK10'], cog: 2, diff: 1, concept: 'scan-void-at-margin', sec: 'pros-lab' }
 ];
 
 const cases = [
