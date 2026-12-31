@@ -7,6 +7,11 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 Everything on Sam's two lists: going down from an operatory and the end of a night in the arena it was won in, a walk between stops in each region, a second tough germ in each, an ending film for each, a flooded pocket under the Red Complex, music that fades, and the bugs. What each was: [the task](../../vault/tasks/2026-12-23-boards-game-deep-pocket.md).
 
+### 2026-12-30 · Endodontics, third batch (QB-15-03)
+
+Eleven new endodontics questions, 1,963 in all: a canal that doesn't show, a deep pit in a child's new tooth, bleach in an eye, diabetes and healing, single-use files, and paying for the crown.
+A twelfth, on a stubborn bacterium, was dropped because the last read found a second answer that could be defended. 4 helpers. Next in this chain is QB-15-04. [Report](bank/reports/QB-15.md#qb-15-03).
+
 ### 2026-12-30 · General pathology, second batch (QB-10-02)
 
 Thirteen new general pathology questions, 1,952 in all: a blue tongue against blue fingers, a "fainter" who passed out while swimming, a crusted lip years after a transplant, a shared fingerstick pen, and topiramate in early pregnancy.

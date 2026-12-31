@@ -1,0 +1,277 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "endo",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 12,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-endo-0232",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation and why C are absolute ('it doesn't respond to cold'); the cited record (EN-35) says such teeth 'typically' do not respond.",
+          "suggestion": "Write 'so it normally doesn't respond to cold'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Regular exams and bitewings find decay at a crown's edge sooner' and the cue's recall advice have no cited fact behind them.",
+          "suggestion": "Attach a recall or bitewing record."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0230",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "key"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem announces the key and rules out the rest. 'They were kept narrow near the root tip' is the only fault mentioned and choice A undoes it in nearly the same words ('Enlarge the canals more near the root tip'). 'Dressed twice with calcium hydroxide' removes B, 'no swelling or fever' removes C and 'they still drain' removes D. A reader who knows nothing about E. faecalis lands on A.",
+          "suggestion": "Take 'kept narrow near the root tip' out of the stem (or say only 'shaped and rinsed with sodium hypochlorite'), and make at least one wrong choice a real change of local treatment, such as a final EDTA rinse alone or a stronger calcium hydroxide mix, so the choice turns on knowing how this species survives."
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Dressed twice with calcium hydroxide for two weeks' can mean two weeks each time or two weeks in all.",
+          "suggestion": "Write 'dressed twice with calcium hydroxide, two weeks each time'."
+        },
+        {
+          "check": "key",
+          "severity": "low",
+          "detail": "Choice A bundles two changes, so a student can't tell which one is being tested; support for the pair is a 2006, mostly laboratory review (the explanation does say so).",
+          "suggestion": "Keep the hedge in the explanation; consider keying one change only."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0238",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "C (removing the canal fillings on day 1) will attract almost no one, and D is weakened by 'Stop the ibuprofen' when the stem says ibuprofen is helping.",
+          "suggestion": "Change D to 'Keep taking ibuprofen, and add hydrocodone with acetaminophen', and C to something plausible such as 'Keep taking ibuprofen alone, and wait a week for it to settle'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0233",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable from the form of the choices. C and D open with the same sentence, which marks it as true; C then removes a tooth the stem says can be restored. A sets a rigid cutoff, and B ('Nothing, really') dismisses the patient's question. D is the only moderate, reassuring reply ('check it for longer. It's still worth doing'), and most lay readers know diabetes slows healing.",
+          "suggestion": "Break the C/D pair and give each choice an equally measured tone. For example, B: 'It mostly affects your gums. Healing at the root tip depends on how well the canals are cleaned and sealed.' A: 'It makes healing less certain, so I'd get your A1C down first and start after that.' C: 'It raises the risk of a flare-up, but not the odds that the bone heals.'"
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Why B ('diabetes still lowers the odds of healing') and the cue state cause, while the evidence is mostly cross-sectional; the explanation correctly says 'linked to'.",
+          "suggestion": "Write 'diabetes is still linked to less healing'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0236",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "low",
+          "detail": "D argues against itself: 'one day of saliva does little harm' points the reader to the harm.",
+          "suggestion": "End D after the reason: 'Yes, until tomorrow. A day of drainage lowers the chance of a flare-up.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0240",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0234",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem states the answer. It says the hand files have instructions for cleaning and heat sterilization and the rotary files are labeled for single use; A just restates both ('Discard the rotary files, and clean and heat-sterilize the hand files'). B and D plainly break the label and C ignores the instructions, so no knowledge of the CDC guideline is needed.",
+          "suggestion": "Ask about the point students get wrong. For example: 'An office cleans its single-use rotary files, checks them under magnification and autoclaves them in a sterilizer that passes its spore tests. According to the CDC, on how many patients may each file be used?' or ask which reason settles the matter, with cleaning quality, wear and spore-test results as the competing reasons."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'The maker hasn't shown that it can be cleaned reliably or that it stays strong' is not in the cited claims or quotes, which only say single-use devices are not to be reprocessed.",
+          "suggestion": "Cite it or cut it."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0229",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "Several clues lean toward B: 'he wants to keep it' removes D, 'does a few front-tooth root canals a year' removes A, and B is the only choice with a hedge ('probably') while C and D share the flat 'with no canal'. B against C still needs the knowledge.",
+          "suggestion": "Drop 'and he wants to keep it', and soften C: 'Refer him for surgery at the root tip, because a canal this narrow can't be reached from the crown'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0237",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation has the lens stay in for the full 15 minutes ('If the lens hasn't washed out by then'). That matches the cited MedlinePlus page, but other first-aid advice is to remove a lens as soon as it comes out easily while the flushing goes on, since it can hold the chemical against the eye. The key (water first) holds either way.",
+          "suggestion": "Check a second source; if it agrees, write 'If the lens doesn't wash out, take it out without a long break in the flushing'."
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "'for now' in C is a careful hedge that no other choice has.",
+          "suggestion": "Write C as 'Flush the eye with tap water, with the contact lens still in'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0235",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "ambiguity",
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem asks what to say before starting, and C is the only reply that warns the patient of a risk; it also echoes the stem ('cusps', 'until next year'). B is a strawman: with two cusps gone, 'a crown would mostly be for looks' is not believable. A leaves a dead tooth untreated for a year. A test-wise reader picks C without knowing anything about cuspal coverage.",
+          "suggestion": "Give the wrong choices a stated risk too and make B believable. For example, B: 'A bonded filling can hold until next year. The main risk of waiting is that it stains or wears.' D: 'I can put in a post now to strengthen the root. The main risk of waiting is that the core comes loose.'"
+        },
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'Not for a crown until next year' could mean a few weeks or 12 months, yet the explanation uses a four-month threshold and why A assumes a full year.",
+          "suggestion": "Write 'but not for a crown for another 12 months', and match the choices."
+        },
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "C's 'Let's plan for that' is vague: it could mean planning to lose the tooth.",
+          "suggestion": "Write 'Let's plan how to cover them sooner'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0239",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Common sense alone answers it. Paraformaldehyde contains the word 'formaldehyde', a widely known toxic preservative, beside three harmless-sounding names (barium sulfate, zinc oxide, eugenol). It is the obvious odd one out in a question that asks which ingredient is unacceptable.",
+          "suggestion": "Name the ingredient in the stem and test what matters: 'The label lists paraformaldehyde. What is the main concern if the paste goes past the root tip of a lower molar?' with choices such as lasting numbness and dead bone, a later resin core that won't set, a paste that can't be seen on the radiograph, and slow resorption that leaves a gap."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-endo-0231",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
