@@ -1,0 +1,212 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "pharm",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-pharm-0246",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "copy"
+      ],
+      "issues": [
+        {
+          "check": "copy",
+          "severity": "low",
+          "detail": "Explanation, last sentence doubles up: 'also covers products with propylene glycol too.'",
+          "suggestion": "Rewrite the sentence as: 'The label's rule covers products with propylene glycol too.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0252",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0248",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0244",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0250",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "citation",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Explanation, last sentence: 'needs a higher dose or a different drug' is standard teaching, but no cited fact mentions a higher dose; AB-13 only says clavulanate does nothing for this kind of resistance.",
+          "suggestion": "Either cite a source for the higher dose, or write: 'A resistant streptococcus needs a different plan, guided by the culture's test results.'"
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "Phase is 'dx', but the culture result is already given and the student is deciding what a drug would do, which is a treatment decision.",
+          "suggestion": "Change phase dx to tx."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0243",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation tells the reader to record B and C and warn those patients, but says nothing about protecting patient D, who had the dangerous reaction and may have reacted to the pain reliever.",
+          "suggestion": "Add after 'no reason to hold back': 'Until an allergist sorts out the cause, the patient should avoid both the pain reliever and shrimp.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0249",
+      "highRisk": true,
+      "verdict": "fix",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "medium",
+          "detail": "The history makes a point that she doesn't rinse after her inhaler, yet keyed choice A continues the 'inhaler as usual', which read literally keeps the habit that helped cause the thrush. The explanation and the why for D then say she must start rinsing and spitting, so the key and the explanation disagree, and a careful student could reject A for that reason and pick D. B has the same wording.",
+          "suggestion": "Drop 'as usual' and make the choices parallel: A 'Nystatin suspension, with her methadone and inhaler both continued'; B 'Fluconazole tablets, with her methadone and inhaler both continued'; C and D unchanged. Keep the explanation's 'she keeps using it and starts to rinse and spit after each dose.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0247",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0251",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0245",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "Explanation: 'most broad-spectrum antibiotics, amoxicillin included' credits the CDC with naming amoxicillin. The cited quote says only 'Most broad-spectrum antibiotics', so the named drug is an inference (the why for D has the same problem).",
+          "suggestion": "Write: 'The CDC reviewed the evidence and found that most broad-spectrum antibiotics, the group amoxicillin belongs to, don't weaken it.' In D: 'Rifampin does. Amoxicillin belongs to the broad-spectrum group that the CDC found mostly doesn't matter to the pill.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0256",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "Explanation: 'that guideline asks patients to stay off NSAIDs, not to take them with an acid blocker' (and the why for B) reads as if the guideline rejected acid-blocker cover. The cited quote says only to avoid NSAIDs 'if possible' and doesn't mention acid blockers.",
+          "suggestion": "Write: 'The most tempting wrong answer adds omeprazole, but the guideline's advice is to avoid the NSAID if possible, and here acetaminophen makes that possible.' In B: 'An acid blocker doesn't change the bariatric guideline's advice to avoid the NSAID if possible.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0254",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0255",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-pharm-0253",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

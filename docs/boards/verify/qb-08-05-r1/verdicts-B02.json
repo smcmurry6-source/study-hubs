@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The key is acetaminophen 1,000 mg, but the RX-2 quote printed supports only the NSAID starting doses; the acetaminophen dose rests on the claim alone.",
+    "suggestion": "Add the ADA guideline quote for full-dose acetaminophen when NSAIDs are contraindicated."
+   },
+   {
+    "check": "current",
+    "severity": "low",
+    "detail": "The explanation says \"the guideline\" without naming it, and the source is the 2013 bariatric guideline, which has a 2019 update with the same advice.",
+    "suggestion": "Name the bariatric surgery guideline and cite the 2019 update."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"Acetaminophen gives relief without the question\" is unclear.",
+    "suggestion": "Say \"acetaminophen relieves pain without that possible ulcer risk\"."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why D says anaphylaxis to penicillin \"rules out a cephalosporin\". That is the ADA rule, but current allergy guidance allows cephalosporins with a different side chain; cephalexin shares one with ampicillin.",
+    "suggestion": "Say \"Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin\"."
+   },
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "\"A normal ECG last month\" is an odd detail in a dental history and hints at the QT drug as the key.",
+    "suggestion": "Fold it in naturally, e.g. \"High blood pressure; lisinopril. Heart checkup last month, ECG normal\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation omits the main drawback of azithromycin in AB-5: higher bacterial resistance.",
+    "suggestion": "Add that resistance is more common, so recheck her in a few days."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Why B says anaphylaxis to penicillin \"rules out a cephalosporin\", which is broader than current allergy guidance (side-chain based).",
+    "suggestion": "Say \"Under the ADA guideline, anaphylaxis to penicillin rules out cephalexin\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"His is already long\": in congenital long QT syndrome the resting QT can be normal, and no ECG value is given.",
+    "suggestion": "Say \"He was born with a tendency to it\"."
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "The everyday meanings of \"strong\" and \"conditional\" point to A without knowing the grading system.",
+    "suggestion": "Acceptable for level 2; D already tests the competing pull of certainty."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The stem does not name the grading system, and other systems use these words differently.",
+    "suggestion": "Say \"A dental guideline that uses GRADE makes...\"."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "\"Strong means nearly every patient should get it\" does not fit the example given, a strong recommendation against a treatment. The cited table also says \"most\", not \"nearly every\".",
+    "suggestion": "Say \"Strong means follow it for most patients, whether it is for or against a treatment\", and use \"most\" in the options too."
+   }
+  ]
+ }
+]

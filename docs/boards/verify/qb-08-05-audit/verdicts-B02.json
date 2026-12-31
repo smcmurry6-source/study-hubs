@@ -1,0 +1,29 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Explanation: 'that guideline asks patients to stay off NSAIDs, not to take them with an acid blocker' (and the why for B) reads as if the guideline rejected acid-blocker cover. The cited quote says only to avoid NSAIDs 'if possible' and doesn't mention acid blockers.",
+    "suggestion": "Write: 'The most tempting wrong answer adds omeprazole, but the guideline's advice is to avoid the NSAID if possible, and here acetaminophen makes that possible.' In B: 'An acid blocker doesn't change the bariatric guideline's advice to avoid the NSAID if possible.'"
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ }
+]

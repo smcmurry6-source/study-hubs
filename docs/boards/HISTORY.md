@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Endodontics, sixth batch (QB-15-06)
 
-Twelve new endodontics questions, 2,064 in all: what an office may say about a laser, a tooth's length from a squashed image, root canals to beat a wedding date, a replanted tooth that fused and fell behind, a file that vanished, a lip still numb the next day, and burning that outlasts a healed root canal.
+Twelve new endodontics questions, 2,078 in all: what an office may say about a laser, a tooth's length from a squashed image, root canals to beat a wedding date, a replanted tooth that fused and fell behind, a file that vanished, a lip still numb the next day, and burning that outlasts a healed root canal.
 No key was wrong and none was dropped. The audit found six that could be guessed, and all were rewritten. The last read passed all twelve. 5 helpers. Next in this chain is QB-15-07. [Report](bank/reports/QB-15.md#qb-15-06).
+
+### 2026-12-31 · Pharmacology, fifth batch (QB-08-05)
+
+Fourteen new pharmacology questions, 2,066 in all, which takes pharmacology to 118 of the 149 planned: which reaction goes to MedWatch, "something strong, just in case" for a teenager, rifampin and birth control, thrush on methadone, one abscess with two histories and two different antibiotics, and an ad that says "stronger than ibuprofen".
+No key was wrong and none was dropped. The audit found one to fix, a right answer that didn't fit its explanation, and the last read passed all six it saw. 4 helpers. Next in the pharm chain is QB-08-06. [Report](bank/reports/QB-08.md#qb-08-05).
 
 ### 2026-12-31 · General pathology, fifth batch (QB-10-05)
 
