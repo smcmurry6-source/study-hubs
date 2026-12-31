@@ -2534,6 +2534,14 @@ b-oper-0263
 b-oper-0264
 b-oper-0265
 b-oper-0266
+b-oper-0267
+b-oper-0268
+b-oper-0269
+b-oper-0270
+b-oper-0271
+b-oper-0272
+b-oper-0273
+b-oper-0274
 b-micro-0189
 b-micro-0190
 b-micro-0191
