@@ -1659,17 +1659,32 @@
     {
      "src": "cdc-stroke",
      "loc": "Signs and symptoms",
-     "quote": "Sudden numbness or weakness in the face, arm, or leg, especially on one side of the body. Sudden confusion, trouble speaking, or difficulty understanding speech."
+     "quote": "The signs and symptoms of a stroke are sudden"
     },
     {
      "src": "cdc-stroke",
      "loc": "Signs and symptoms",
-     "quote": "Call 9-1-1 right away if you or someone else has any of these symptoms."
+     "quote": "Numbness or weakness in the face, arm, or leg, especially on one side of the body"
     },
     {
      "src": "cdc-stroke",
-     "loc": "B.E. F.A.S.T.",
-     "quote": "F—Face: Ask the person to smile. Does one side of the face droop? A—Arms: Ask the person to raise both arms. Does one arm drift downward?"
+     "loc": "Signs and symptoms",
+     "quote": "Confusion, trouble speaking, or difficulty understanding speech"
+    },
+    {
+     "src": "cdc-stroke",
+     "loc": "Signs and symptoms",
+     "quote": "Severe headache with no known cause"
+    },
+    {
+     "src": "cdc-stroke",
+     "loc": "Signs and symptoms",
+     "quote": "BE FAST to help recognize the signs and symptoms of stroke"
+    },
+    {
+     "src": "cdc-stroke",
+     "loc": "Key points",
+     "quote": "If you think you or someone else is having a stroke, call 9-1-1 right away"
     }
    ],
    "units": [
