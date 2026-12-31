@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Prosthodontics, second batch (QB-16-02)
+
+Twelve new prosthodontics questions, 2,222 in all: "no pork" and a collagen membrane, a missing front tooth at 15, an implant crown that ended up short, stomatitis that came back, brushing roots under a denture, a first lower denture at five weeks, worn teeth with normal rest space, sore mouth corners and a short bite, bleach on a metal frame, a crown that matches under only one light, a margin the laboratory can't read, and final crowns four weeks after crown lengthening.
+No key was wrong. A thirteenth, on whether the crown or the partial denture comes first, was dropped because its sources didn't state the order. The check and the audit found four that could be guessed or argued, and all were fixed. 3 helpers. Next in this chain is QB-16-03. [Report](bank/reports/QB-16.md#qb-16-02).
+
 ### 2026-12-31 · Anatomy, second and last batch (QB-21-02)
 
 Fifteen new anatomy questions, 2,210 in all, which finishes anatomy at 112 of 112 standalones: one pitted premolar, when a cleft gets its bone graft, what happened while the palate was closing, braces that Medicaid turned down, a cheek that swelled after a block, thrush in 22q11.2 deletion, a flat band on a grooved root, an implant after three empty years, when a lingual arch goes in, a crown in group function, the cusps that hold a crossbite, food that packs past tight floss, a newborn's tooth and a sore tongue, ear blisters with a weak face, and a droop after a mandibular block.
