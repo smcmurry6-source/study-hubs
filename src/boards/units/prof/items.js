@@ -3871,7 +3871,7 @@ const items = [
     concept: "audit-sample",
     sec: "prof-practice",
     added: "2026-12-31",
-    checked: null },
+    checked: { on: '2026-12-31', by: 'verify', round: 1 } },
 ];
 
 const cases = [

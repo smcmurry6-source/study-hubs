@@ -2245,6 +2245,7 @@
   "QI-6": ["sb9","s1c7"],
   "QI-7": ["s3b","scm"],
   "QI-8": ["s1du"],
+  "QI-9": ["s1l3"],
   "RAD-1": ["sc4"],
   "RAD-2": ["srs"],
   "RCL-1": ["skf"],
@@ -4958,6 +4959,7 @@
   "s1kz": {"name":"Healthy diet (fact sheet)","org":"WHO","url":"https://www.who.int/news-room/fact-sheets/detail/healthy-diet","date":"2026"},
   "s1l0": {"name":"Factors to Keep in Mind When Seeking a Medical Recommendation","org":"UT Health San Antonio (dental ECHO teaching slides)","url":"https://wp.uthscsa.edu/echo/wp-content/uploads/sites/59/2024/01/Factors-to-keep-in-mind-when-seeking-a-medical-consul.pdf","date":"2024-01"},
   "s1l1": {"name":"Nursing Management and Professional Concepts, 2e, 7.6 Teams and Teamwork","org":"Open RN, WisTech Open","url":"https://wtcs.pressbooks.pub/nursingmpc/chapter/7-6-teams-and-teamwork/","date":"2024-08-31"},
-  "s1l2": {"name":"WFH Guidelines for the Management of Hemophilia, 3rd edition","org":"World Federation of Hemophilia","url":"https://www1.wfh.org/publications/files/pdf-1863.pdf","date":"2020-08"}
+  "s1l2": {"name":"WFH Guidelines for the Management of Hemophilia, 3rd edition","org":"World Federation of Hemophilia","url":"https://www1.wfh.org/publications/files/pdf-1863.pdf","date":"2020-08"},
+  "s1l3": {"name":"Probability sampling","org":"Statistics Canada","url":"https://www150.statcan.gc.ca/n1/edu/power-pouvoir/ch13/prob/5214899-eng.htm","date":"2021-09-02"}
  }
 }
