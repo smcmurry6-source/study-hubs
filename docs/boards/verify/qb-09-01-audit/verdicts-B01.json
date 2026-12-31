@@ -1,0 +1,112 @@
+[
+ {
+  "id": "R01",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "C states the principle itself (wait for the peak, then judge) and is the only choice that doesn't give another dose. A student who has no idea when oral triazolam peaks still picks it, so the fact the question teaches (onset about 30 minutes, peak about 75 minutes to 2 hours) is never tested. B is also wrong twice over (too early, and 0.75 mg in all), so it falls easily.",
+    "suggestion": "Make the choices turn on the time. For example: 'When is the earliest sensible time to judge the first dose and decide about a second?' with 'Now', 'About 35 minutes after the first dose', 'About 75 minutes to 2 hours after the first dose' and 'Not until tomorrow'. Or keep the stem, make C 'Reassess him in about an hour, then decide about more', and make B 'Wait 10 minutes, then give 0.25 mg if he is still anxious', so that only the timing separates them; update B's why line."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "D can be picked with no knowledge. It is the only choice with 'trained staff' and the only one where a professional watches the boy. A and B have a parent managing a sedated 4-year-old on a 90-minute drive, and C sends a just-sedated child back to a car, which no office would do. Choosing the most careful option is enough.",
+    "suggestion": "Make C a mistake offices really make: 'At the office, and his father then watches him in the waiting room until the drug takes effect'. Shorten D so it doesn't sound like the policy: 'At the office, with staff watching him directly from the dose on'. Consider swapping A for a common request, such as an over-the-counter sedating antihistamine at home. Rewrite the matching why lines."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "C's why line says 'A car in the parking lot is no safer than a car on the road.' That is overstated and not in the cited record, which is about unsupervised sedation and car safety seats.",
+    "suggestion": "'In the parked car he is still sedated with no trained person watching. He needs staff from the moment he takes the dose.' (Goes away if C is replaced.)"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R05",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R06",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "D's reason, 'since that little won't affect his airway', is an absolute claim that sounds wrong, and it also tells the student that the airway is the issue.",
+    "suggestion": "Use a neutral reason: 'Give half the dose, and watch his oxygen level closely'. Update D's why line to match."
+   },
+   {
+    "check": "citation",
+    "severity": "low",
+    "detail": "The explanation counts high blood pressure among the signs that point to sleep apnea. That is true, but the cited record (LA-86) names only snoring, daytime sleepiness, obesity and a large neck.",
+    "suggestion": "Add a source for high blood pressure (a STOP-Bang item) to the record, or leave it out of that sentence."
+   }
+  ]
+ },
+ {
+  "id": "R07",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "low",
+    "detail": "With 'nods off between questions' in the stem, B ('since he has asked for it out loud') and C ('once his wife has signed for him') are easy to drop, and the 24-hour rule in the explanation isn't needed to choose D over A.",
+    "suggestion": "Make A test the rule: 'Cover the tooth, and have him sign for extraction from home this evening'. Update A's why line: the advice is no important decisions for 24 hours after the sedative."
+   }
+  ]
+ },
+ {
+  "id": "R08",
+  "verdict": "pass",
+  "issues": []
+ },
+ {
+  "id": "R09",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem solves the question. It clears the hoses, the vacuum and mouth breathing one by one, then says the hood 'reaches past his nose onto both cheeks', and C is 'a smaller nasal hood'. A reader who knows nothing about nitrous oxide scavenging matches the last clue to C.",
+    "suggestion": "Don't describe the misfit. Replace that sentence with a fact the student has to interpret, such as 'The office uses one standard hood for all its patients', and make C 'Switch to a hood that seals around his nose'. The vacuum figure should stay, since D depends on knowing that 45 L/min is the recommended flow."
+   }
+  ]
+ },
+ {
+  "id": "R10",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "ambiguity",
+    "severity": "medium",
+    "detail": "B is too defensible as worded. Asking a fearful patient about the source of the fear before changing the plan is ordinary advice, and 'What happened to you?' is a widely taught slogan of trauma-informed care, so a student who has studied the topic may choose B for a good reason. 'So the team can plan around it' makes it sound better still. The record itself says that asking gently is fine and that the error is asking for the story, but B doesn't make that error plain.",
+    "suggestion": "Make B clearly the demand for the story: 'Ask her to describe the past event before going any further'. Keep the why line's contrast with asking what would make her comfortable. It would also help to have A ask as well as offer: 'Ask if sitting up with no mask would help, and agree on a stop signal'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation moves from her reaction to past trauma, but the stem doesn't establish it: claustrophobia or panic could look the same.",
+    "suggestion": "Add a short clause: 'Whatever the cause, the same steps help, and she doesn't have to explain it.'"
+   }
+  ]
+ }
+]

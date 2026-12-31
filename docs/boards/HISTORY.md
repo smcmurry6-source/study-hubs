@@ -5,8 +5,13 @@ session adds its entry at the top. Grep it; don't read it whole.
 
 ### 2026-12-31 · Prosthodontics, second batch (QB-16-02)
 
-Twelve new prosthodontics questions, 2,222 in all: "no pork" and a collagen membrane, a missing front tooth at 15, an implant crown that ended up short, stomatitis that came back, brushing roots under a denture, a first lower denture at five weeks, worn teeth with normal rest space, sore mouth corners and a short bite, bleach on a metal frame, a crown that matches under only one light, a margin the laboratory can't read, and final crowns four weeks after crown lengthening.
+Twelve new prosthodontics questions, 2,234 in all: "no pork" and a collagen membrane, a missing front tooth at 15, an implant crown that ended up short, stomatitis that came back, brushing roots under a denture, a first lower denture at five weeks, worn teeth with normal rest space, sore mouth corners and a short bite, bleach on a metal frame, a crown that matches under only one light, a margin the laboratory can't read, and final crowns four weeks after crown lengthening.
 No key was wrong. A thirteenth, on whether the crown or the partial denture comes first, was dropped because its sources didn't state the order. The check and the audit found four that could be guessed or argued, and all were fixed. 3 helpers. Next in this chain is QB-16-03. [Report](bank/reports/QB-16.md#qb-16-02).
+
+### 2026-12-31 · Anesthesia, first batch (QB-09-01)
+
+Twelve new anesthesia and sedation questions, 2,222 in all: a snorer who wants a strong pill, how many cartridges are left at 45 kg, panic at the chair and mask, a chart that says only "two cartridges", no ride home, a dose for the car, "just pull it, doc" after the pill, snoring at 88%, nitrous oxide near the assistant, flumazenil with nightly clonazepam, a flat carbon dioxide tracing, and whom to sedate.
+No key was wrong. The check and the audit found five that could be guessed, argued or misread, and all were rewritten. One of them, on when to give a second sedative tablet, was dropped because its time was too early for some patients. 4 helpers. Next in the pharm chain is QB-09-02. [Report](bank/reports/QB-09.md#qb-09-01).
 
 ### 2026-12-31 · Anatomy, second and last batch (QB-21-02)
 

@@ -135,12 +135,13 @@ ok(!/class="spoil"/.test(siteText), "no spoiler markup in the site help");
 
 /* ====================================================================== 3. one turn, with fakes */
 /* a hub with published notes and questions, the one with the most questions: Boards published its first unit on 2026-12-06
-   (T-18, pharm) and comes first by name, but it has one course of questions, and the course tests below need two. A hub with
-   cram sheets goes first: those tests read them, and Boards, which has none, passed Review of Systems' question count on 2026-12-31 */
+   (T-18, pharm) and comes first by name, but it has one course of questions, and the course tests below need two.
+   A hub with a cram sheet goes ahead of one without: the course tests read one, and Boards, which has none, passed Review of
+   Systems in questions on 2026-12-31 (2,222 to 2,219) */
 const qn = h => { const q = read(h, "questions"); return (Array.isArray(q) ? q : q.questions).length; };
 const published = h => { const c = corpora.find(x => x.hub === h);
   return [...c.units.values()].some(u => u.kind === "notes" && u.text.split(" ").length > 30) && qn(h) > 0; };
-const crams = h => [...corpora.find(x => x.hub === h).units.values()].some(u => u.kind === "cram");
+const crams = h => [...corpora.find(x => x.hub === h).units.values()].some(u => u.kind === "cram") ? 1 : 0;
 const HUB = HUBS.includes("perio") ? "perio" : HUBS.filter(published).sort((a, b) => crams(b) - crams(a) || qn(b) - qn(a))[0];
 const C = corpora.find(c => c.hub === HUB);
 const realUnit = [...C.units.values()].find(u => u.kind === "notes" && u.text.split(" ").length > 30);
