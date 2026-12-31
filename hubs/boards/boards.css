@@ -72,6 +72,12 @@
 .hb-stop:hover { background: #2b1f52; }
 .hb-stop:focus-visible { outline-color: #ffc861; }
 .hb-stop svg { width: 16px; height: 16px; fill: currentColor; }
+/* opening the game: the scene grows from its card to the whole screen, then the view comes down onto the game's loading screen, whose name waits for it */
+.hb-dive { position: fixed; inset: 0; z-index: 9950; overflow: hidden; transition: clip-path 480ms cubic-bezier(.3, 0, .15, 1); touch-action: none; }
+.hb-dive.is-off { -webkit-mask: linear-gradient(#000 0 42%, transparent 66%) 0 0 / 100% 300% no-repeat; mask: linear-gradient(#000 0 42%, transparent 66%) 0 0 / 100% 300% no-repeat; animation: hb-down 740ms cubic-bezier(.5, 0, .4, 1) both; pointer-events: none; }
+@keyframes hb-down { to { -webkit-mask-position: 0 100%; mask-position: 0 100%; } }
+.hb-diving :is(.ska-fab, .shpet-home, .shpet-say, .sh-egg-parade, .hx-toast) { display: none !important; }
+.hb-diving .dpl-name * { animation-play-state: paused; }
 .hb-in b, .hb-hero h1, .hb-go { font-family: "Jersey 10", var(--font); font-weight: 400; }
 .hb-in b { font-size: 58px; line-height: .95; color: #ffc861; }
 .hb-in i { font-style: normal; }

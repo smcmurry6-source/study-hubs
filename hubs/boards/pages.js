@@ -90,19 +90,32 @@ window.SH_HUB_EXT = function(HX){
   function backdrop(r){ return "background-image:url(" + trip(r) + ")"; }
   function stopIcon(){ return paused() ? '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>' : '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg>'; }
   function stopName(){ return paused() ? "Play the scene" : "Pause the scene"; }
+  function cardJs(){ return coming = coming || new Promise(function(ok, no){ var s = doc.createElement("script"); s.src = "card.js"; s.onload = ok; s.onerror = no; doc.head.appendChild(s); }); }
+  var idle = window.requestIdleCallback || function(f){ setTimeout(f, 300); };
+  /* opening the game: the scene fills the screen and Timmy's lift goes up through the clouds, onto the game's loading screen (open() in card.js).
+     It's only there when its pictures already are, never with motion off, and a tap or a key goes straight on. go(): what the tap would have done */
+  var air = null;
+  function lifted(from, at, go){
+    var A = window.shHarborCard, root = doc.documentElement, shown, after; if (motionOff() || !A || air) return false;
+    var left = function(){ if (location.hash !== "#harbor/play") A.skip(); }, me = { shown: new Promise(function(f){ shown = f; }), after: new Promise(function(f){ after = f; }) }, key = function(e){ if (e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey) return; e.preventDefault(); e.stopPropagation(); A.skip(); };
+    var on = A.open(from, { at: at, under: function(){ air = me; go(); }, show: shown, ready: function(){ return !!$(".dp-stage .dpl canvas") || HX.view !== "harbor"; }, wipe: function(){ setTimeout(function(){ root.classList.remove("hb-diving"); }, 400); },
+      done: function(){ air = null; root.classList.remove("hb-diving"); doc.removeEventListener("keydown", key, true); window.removeEventListener("hashchange", left); shown(); after(); } });
+    if (!on) return false;
+    root.classList.add("hb-diving"); doc.addEventListener("keydown", key, true); window.addEventListener("hashchange", left); HX.needArcade().then(function(){ var a = HX.ARC.arcade; if (a.warm) a.warm(); }).catch(function(){}); return true;
+  }
   function scene(el, G){
+    var link = $("a.hb", el); if (link) link.addEventListener("click", function(e){ if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; if (lifted($("[data-scene]", el), G.at.id, function(){ HX.go("harbor/play"); })) e.preventDefault(); });
     var w = $(".hbw", el), b = $("[data-scenestop]", el); if (!w) return;
     var still = function(){ w.classList.remove("is-moving"); w.style.cssText = backdrop(G.at.id); }, names = {}; G.list.forEach(function(r){ names[r.id] = r.name; });
     var start = function(){
       if (sceneOff() || !w.isConnected) return; if (window.shHarborCard) { window.shHarborCard.put(w, { at: G.at.id, names: names, fail: still }); return; }
-      coming = coming || new Promise(function(ok, no){ var s = doc.createElement("script"); s.src = "card.js"; s.onload = ok; s.onerror = no; doc.head.appendChild(s); });
-      coming.then(start, function(){ coming = null; still(); });
+      cardJs().then(start, function(){ coming = null; still(); });
     };
     if (b) b.addEventListener("click", function(){
       try { if (paused()) localStorage.removeItem(PAUSE); else localStorage.setItem(PAUSE, "1"); } catch (e) {}
       b.innerHTML = stopIcon(); b.setAttribute("aria-label", stopName()); if (paused()) { if (window.shHarborCard) window.shHarborCard.stop(); still(); } else { w.classList.add("is-moving"); w.style.cssText = ""; start(); }
     });
-    if (!sceneOff()) { if (window.shHarborCard) start(); else (window.requestIdleCallback || function(f){ setTimeout(f, 300); })(start, { timeout: 1500 }); }
+    if (!sceneOff()) { if (window.shHarborCard) start(); else idle(start, { timeout: 1500 }); }
   }
 
   /* ======================= Home ======================= */
@@ -286,15 +299,17 @@ window.SH_HUB_EXT = function(HX){
       '<section class="hb-how" aria-labelledby="hhH"><h2 id="hhH">It’s the same studying</h2><p>The game asks from the hub’s ' + fmt(n) + " questions, picked the way Today’s " + ((HX.CORE.plan || {}).daily || 12) + " are: reviews first, then something new. A right answer there counts toward each section here, keeps your streak and earns the same XP. There’s no clock.</p></section></div>" +
       '<div id="panel-arcade" class="arcade-stage" hidden></div>';
     var stage = $("#panel-arcade", el), btn = $("[data-game]", el);
-    btn.addEventListener("click", function(){ if (HX.sub === "play") start(el); else HX.go("harbor/play"); });
+    var play = function(){ if (HX.sub === "play") start(el); else HX.go("harbor/play"); };
+    btn.addEventListener("click", function(){ if (!lifted($(".hb-hero", el), G.at.id, play)) play(); });
+    if (s !== "play" && !motionOff()) idle(function(){ cardJs().then(function(){ window.shHarborCard.warm({ at: G.at.id }); }, function(){ coming = null; }); }, { timeout: 1500 });
     stage.addEventListener("click", function(e){ if (e.target.closest("[data-back]")) { e.stopPropagation(); e.preventDefault(); shut(el); } }, true);
     if (s === "play") start(el);
   }
   function start(el){
-    var stage = $("#panel-arcade", el), btn = $("[data-game]", el); btn.setAttribute("aria-busy", "true");
-    HX.needArcade().then(function(){
+    var stage = $("#panel-arcade", el), btn = $("[data-game]", el), up = air; btn.setAttribute("aria-busy", "true");
+    Promise.all([HX.needArcade(), up && up.shown]).then(function(){
       if (!stage.isConnected || HX.view !== "harbor" || HX.sub !== "play") return;
-      btn.removeAttribute("aria-busy"); stage.hidden = false; HX.track("arcade:open=deep-pocket"); HX.ARC.arcade.startGame("deep-pocket");
+      btn.removeAttribute("aria-busy"); stage.hidden = false; HX.track("arcade:open=deep-pocket"); HX.ARC.arcade.startGame("deep-pocket", up && up.after);
     }).catch(function(e){ btn.removeAttribute("aria-busy"); HX.toast("Couldn’t open the game. Check your connection and try again.", "wait"); if (window.console) console.error(e); });
   }
   /* out of the game: its page again, with what the night changed */

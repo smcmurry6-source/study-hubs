@@ -109,7 +109,13 @@ with so much content, show it "in a way that is more digestible, and so you can 
   and the lights come on. It keeps two places' pictures loading at a time, stops off screen, on a hidden tab and on leaving Home, and has a
   pause button, kept on the device (`boards-card-paused`). Paused, with motion off, on Save-Data, or if it fails, the card is a still
   (`game/trip-<region>.webp`). On a phone its words are above the scene, so the tab bar and Timmy's button don't cover them.
-  Its pictures are photographed from the built game, so rebake them when a region or the practice changes its look: `card.js`,
+- **Opening the game is one shot too** (Sam, 2026-12-31): Play on the card, or on the Harbor page, grows the scene to the whole screen;
+  the lift comes down for Timmy, goes up out of the ground, over the practice and the clouds, and the view comes down onto the game's
+  loading screen (`open()` in `card.js`, `lifted()` in `pages.js`; about 3 seconds). A tap or a key skips it. It plays only when its
+  pictures are already in, never with motion off, and never for a link straight to `#harbor/play`. The game's files download meanwhile
+  (`warm()` in `src/boards/pocket/arcade.js`), and its script waits for the end so nothing stutters. The sky's colors match
+  `src/boards/pocket/load.js`: change them together.
+- The card's pictures are photographed from the built game, so rebake them when a region or the practice changes its look: `card.js`,
   `cardhome.js` and `card.py` in `tools/pocket/bake/` ([README](../../tools/pocket/bake/README.md)).
 
 ## Before you work on it

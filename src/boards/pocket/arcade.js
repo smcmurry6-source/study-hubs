@@ -26,7 +26,15 @@ window.SH_ARCADE = function(engine){
     a.root.classList.remove('dp-stage'); a.root.innerHTML = '';
     requestAnimationFrame(function(){ var b = document.querySelector('[data-game="deep-pocket"]'); if (!active && b) b.focus({ preventScroll: true }); });
   }
-  function startGame(){
+  // What opens first, on its way while the hub's own opening plays (hubs/boards/card.js)
+  function warm(){
+    ['load.js', 'pocket.js', 'pocket.css', 'load.webp'].forEach(function(f){
+      if (document.querySelector('link[data-dp="' + f + '"]')) return;
+      var l = document.createElement('link'); l.rel = 'preload'; l.as = /js$/.test(f) ? 'script' : /css$/.test(f) ? 'style' : 'image'; l.href = url(f); l.setAttribute('data-dp', f); document.head.appendChild(l);
+    });
+  }
+  // after: a promise the game itself waits for, so starting it doesn't make what's still moving stutter
+  function startGame(id, after){
     stopAll();
     var a = active = { root: document.getElementById('panel-arcade'), game: null };
     a.root.classList.add('dp-stage');
@@ -40,12 +48,12 @@ window.SH_ARCADE = function(engine){
     };
     engine.loadScript(url('load.js')).then(function(){ if (active === a && plain.isConnected) { loader = window.BoardsPocketLoad(plain, url); loader.step(step); } }).catch(function(){});
     var styled = css().then(function(){ if (step === 'start') url.loader.step('css'); });
-    Promise.all([styled, engine.loadScript(url('pocket.js'))]).then(function(){
+    Promise.all([styled, Promise.resolve(after).then(function(){ return engine.loadScript(url('pocket.js')); })]).then(function(){
       if (active === a) a.game = window.BoardsPocket(a.root, engine, url);
     }).catch(function(e){
       if (window.console) console.error(e);
       if (active === a) a.root.innerHTML = '<div style="display:grid;place-content:center;gap:16px;height:100%;padding:20px;color:#fff1d6;text-align:center"><p>Couldn’t open the game. Check your connection and try again.</p><button class="btn" type="button" data-back>Back to Crown Harbor</button></div>';
     });
   }
-  return { arcade: { startGame: startGame, stopAll: stopAll, current: function(){ return active ? 'deep-pocket/' + (active.game ? active.game.phase : 'load') : null; }, game: function(){ return active && active.game; } } };
+  return { arcade: { warm: warm, startGame: startGame, stopAll: stopAll, current: function(){ return active ? 'deep-pocket/' + (active.game ? active.game.phase : 'load') : null; }, game: function(){ return active && active.game; } } };
 };
