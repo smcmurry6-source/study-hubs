@@ -1,0 +1,59 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "prof",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 10,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-prof-0267",
+      "highRisk": true,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0262",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "A and B both require the patient to supply a transfer helper. Calling that person a companion or a replacement aide makes no difference to the duty being tested. Students can eliminate both together.",
+          "suggestion": "Keep A. Replace B with “Allow extra time for the patient to transfer independently.” Explain that extra time and accessible equipment alone do not meet this patient’s stated need for physical assistance."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-prof-0258",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "style"
+      ],
+      "issues": [
+        {
+          "check": "style",
+          "severity": "low",
+          "detail": "The stem uses “ADA” for the American Dental Association immediately after an item on the Americans with Disabilities Act. Both can be abbreviated ADA.",
+          "suggestion": "Use “Under American Dental Association guidance” in the stem to identify the source unambiguously."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}
