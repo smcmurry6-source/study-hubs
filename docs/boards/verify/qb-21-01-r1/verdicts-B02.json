@@ -1,0 +1,26 @@
+[
+{"id":"R01","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"The history says he was in the hospital \"as a young child\", but the keyed age is 7 months, when he was a baby. The wording nudges readers toward options A, C and D.","suggestion":"Say \"In the hospital once when he was very little, for a severe infection; the family is unsure when\"."},
+ {"check":"style","severity":"low","detail":"The ages are out of order and mix units (\"2 and a half years\", \"18 months\"), which slows reading without testing anything.","suggestion":"If the order is not shuffled at display, list them in rising order: 7 months, 18 months, 2 and a half years, 4 years."}
+]},
+{"id":"R02","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"\"Lighter\" appears in C and D and \"shorter\" in B and C, so C is the only option that holds both repeated features. A test-wise student can lean to C from the pattern.","suggestion":"Consider changing B to \"Usual forces for the usual time\", with its why line rewritten to say both parts strain short roots; then \"shorter\" is no longer repeated."},
+ {"check":"citation","severity":"low","detail":"The explanation says moving teeth can shorten roots further, and D's why line depends on it, but ERP-12 does not state it. ERP-12 also notes that AAPD says these strategies may be considered and that specific guidelines are lacking.","suggestion":"Add a fact record on root resorption with orthodontic force and duration, and keep the wording at \"AAPD suggests\"."}
+]},
+{"id":"R03","verdict":"fix","issues":[
+ {"check":"distractor","severity":"medium","detail":"The box itself rules out A and B. A says a needle sample may be too risky here, but one has already been taken, and the risk would not explain why cancer is still possible. B says ultrasound does not show whether a lump holds fluid, but the ultrasound finding is \"fluid-filled\". That leaves C against D, too easy for an item rated difficulty 3.","suggestion":"Replace both with misreadings the box does not contradict, for example A \"A needle sample can find lymphoma but not cancer spread from the throat\" and B \"Clear fluid from a neck cyst is itself an early sign of cancer\", and rewrite their why lines."},
+ {"check":"giveaway","severity":"low","detail":"C repeats the needle result from the box (\"fluid\", \"few cells\") almost word for word; no other option echoes \"few cells\".","suggestion":"Reword C, for example \"Cancer spread to a node can turn it into a cyst that a needle misses\"."},
+ {"check":"rationale","severity":"low","detail":"The memory cue says \"a throat cancer until shown otherwise\", which is narrower than the explanation and LYM-7 (\"possible cancer\"). The explanation also says \"even in a nonsmoker\" without giving the reason, HPV-related throat cancer.","suggestion":"Cue: \"New neck cyst in an adult: cancer until shown otherwise.\" Add a short clause that HPV-related throat cancer often occurs in people who never smoked."}
+]},
+{"id":"R04","verdict":"pass","issues":[
+ {"check":"ambiguity","severity":"low","detail":"Option A does not say that the comparison children had the same therapy over the same three months; the explanation has to supply it.","suggestion":"A: \"Similar children with tongue-tie who had the same therapy only\", or put the equal follow-up time in the stem."},
+ {"check":"tags","severity":"low","detail":"Phase \"dx\" does not fit an item on study design and choosing a comparison group.","suggestion":"Use the phase the hub gives to evidence or research items, if it has one."}
+]},
+{"id":"R05","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"A and B are opposites (blocked nose sound against air leaking through the nose), which hints that the key is one of the two. C and D are weaker.","suggestion":"Acceptable as is, since telling the two apart is the point of the item. A stronger D could be \"Trouble swallowing that lasts for months\"."}
+]},
+{"id":"R06","verdict":"pass","issues":[
+ {"check":"giveaway","severity":"low","detail":"C combines the features the other options share: tongue (A, B), taste (A) and \"lasting numbness\" (D and the stem). It is also the only option with two parts.","suggestion":"Shorten C to \"Lasting numbness at the front of the tongue\" and leave the taste change to the explanation."},
+ {"check":"rationale","severity":"low","detail":"The explanation does not say that most of these nerve injuries recover, a condition listed in CNV-16 and something a patient should hear during consent.","suggestion":"Add \"Most cases recover, but either can be lasting.\""}
+]}
+]

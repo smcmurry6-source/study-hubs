@@ -9,7 +9,7 @@ below (checker agents, helper agents, effort, usage windows, branch names) work 
 ## Question bank expansion (2026-12-29)
 
 For bank work, start with [the plan](bank/README.md) and take the next available [QB brief](bank/BUILD.md).
-The 19 original units are built and every drafted question is settled: 2,150 are published and none wait
+The 19 original units are built and every drafted question is settled: 2,166 are published and none wait
 ([QB-03](bank/reports/QB-03.md), then [17 near-repeats out](bank/reports/near-repeats.md) and [the 14 pilot questions](bank/reports/QB-07.md) and [47 more](bank/reports/QB-19.md) and [64 in oral pathology](bank/reports/QB-20.md) and [case B](bank/reports/QB-23.md), [professionalism](bank/reports/QB-13.md), [pharmacology](bank/reports/QB-08.md), [endodontics](bank/reports/QB-15.md) and [general pathology](bank/reports/QB-10.md) in). The original launch checklist still applies.
 
 **Radiology and oral pathology are done. Three Claude chains and Codex write at once:** find your next brief in [your chain's row](bank/BUILD.md#one-chain-per-subject). [The pilot](bank/reports/QB-07.md) changed how an image question is
@@ -145,7 +145,7 @@ The third case uses 0137 in place of retired 0111. Second questions drafted (202
   0126 requires level 3 reasoning and check the clinical context for 0107 (FAD) and 0114 (proton leak).
 
 **Anat Parts A and B complete** (U1, 2026-12-22), the last of the 19 units. All 60 checked, 18 in five cases, levels 6/39/15, eight
-negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Second questions drafted (2026-12-27): 40 new standalones (`b-anat-0162` to `b-anat-0201`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anat-second-r1/`). Next free ID is `b-anat-0202`.
+negatives, nothing short ([history](HISTORY.md); `verify/anat-r1` to `anat-r7`). 0161 replaces the retired 0136. Second questions drafted (2026-12-27): 40 new standalones (`b-anat-0162` to `b-anat-0201`, `checked: null`, stage 4 not run, prompts in `docs/boards/verify/anat-second-r1/`). Those are published, and so are 16 more ([QB-21-01](bank/reports/QB-21.md#qb-21-01)): 97 standalones of 112. Next free ID is `b-anat-0218`.
 - **For Sam's spot check:** `node tools/boards/item-sheet.js anat --sample 10`. Look at 0147 (that electric testing stimulates A-delta fibers
   directly is standard physiology, but no record says it in so many words), 0145 (EMB-10's quotes don't tie the 22q11.2 deletion to the
   thymus and low calcium) and 0153 (the implant half rests largely on animal and histological studies, PDL-4).

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable by common sense. The history says the clinic first sees patients at about week 10, and C is the only choice that uses that visit ('form before that visit'), so the stem and key match each other. B (quitting is riskier than smoking) is absurd, A is an 'only' statement, and D does not bear on timing at all.",
+        "suggestion": "Make the wrong choices give plausible timing reasons too, e.g. replace B with 'Nicotine takes about 3 months to clear from the body' and D with 'The lip and palate form in the last weeks before birth'; drop 'before that visit' from C ('The lip and much of the palate form in the first weeks')."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "C says 'much of the palate' forms before week 10, while its why line says only that the palate is 'well on its way', and EMB-9 has palate development running to week 12. The two parts give different strengths.",
+        "suggestion": "Use one wording throughout, e.g. 'The lip forms, and the palate starts to form, before that visit'."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The choices converge on A. 'Lighter forces' appears in A and C, 'a shorter time' appears in A and D, and A is the only choice with both. With 'roots short and blunt' in the findings, the gentlest, briefest option can be picked without knowing the AAPD advice.",
+        "suggestion": "Balance the grid so neither feature is favored: replace B with 'Usual forces for longer than usual'. Or offer whole plans, e.g. ideal alignment at usual forces, both arches with light forces, upper front teeth only with light forces and an early finish, and waiting for longer roots."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "'AAPD suggests lighter forces, an earlier finish...' is a little firm: ERP-12 notes that AAPD says these strategies may be considered and that specific guidelines are lacking.",
+        "suggestion": "Write 'AAPD says to consider lighter forces, an earlier finish and the simplest plan'."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "'Permanent teeth forming under the baby teeth' does not cover the tooth asked about: a permanent first molar forms behind the baby molars, not under one. As written, nothing shows that his first molars exist, yet the explanation reassures the mother.",
+        "suggestion": "Write 'Radiograph: all permanent teeth forming, including the lower first molars'."
+      }
+    ]
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "Answerable by closeness alone, without knowing lymph drainage. The node is in the midline behind the chin, and C (tooth 25) is the only front tooth; A, B and D are all molars, and A and D are mirror-image lower first molars that cancel out. The hockey injury and the dark tooth also single out tooth 25.",
+        "suggestion": "Replace tooth 3 with another front tooth that the same injury could explain, e.g. tooth 8, dark and sore to biting, and replace tooth 30 with a lower right premolar or drop its symmetry with tooth 19. Check a source that upper incisors drain first to the submandibular nodes before using tooth 8."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The ages are out of order (18, 7, 48, 30 months), which slows reading.",
+        "suggestion": "List them in ascending order if the page does not shuffle the choices."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The explanation says 'most sunken baby molars still fall out on time' without saying how thin the evidence is; ERP-8 rests on a study of 15 children.",
+        "suggestion": "Add 'in a small study that followed children' or similar."
+      }
+    ]
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R14",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R15",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The chief complaint 'They told me it's just a cyst' hints that the reassurance is wrong, which leans against C.",
+        "suggestion": "Use a neutral complaint, e.g. 'I have a lump in my neck.' (6 weeks)"
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "C is the odd one out. A, B and D each only repeat the number 31, while C is the only choice that adds information, is the longest, and restates the story in the stem (gap closed, surgeon counted back from tooth 29). It also hands over the deduction the item is meant to test, that the tooth lost at age 8 was tooth 30.",
+        "suggestion": "Make the wrong choices add plausible information that would not have helped, e.g. 'A note that the tooth to remove has a crown' (both molars are crowned) and 'A note that the patient's wisdom teeth never hurt'. Shorten C to 'A note that the tooth to remove is right behind tooth 29'."
+      },
+      {
+        "check": "copy",
+        "severity": "low",
+        "detail": "Why line C says 'the first molar in line is tooth 31', which can be misread as 'the first molar', the very tooth that is missing.",
+        "suggestion": "Write 'the molar right behind tooth 29 is tooth 31'."
+      }
+    ]
+  }
+]

@@ -44,7 +44,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [ ] QB-12, QB-13, QB-14, QB-08, QB-09. The practice, patients and drugs. (QB-08 so far: [82 of 97](../../docs/boards/bank/reports/QB-08.md).)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
-- [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31.)
+- [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31. QB-21 so far: [16 of 31 in anatomy](../../docs/boards/bank/reports/QB-21.md).)
 - [x] [QB-15-01](../../docs/boards/bank/reports/QB-15.md). Twelve endodontics questions, text only.
 - [x] [QB-15-02](../../docs/boards/bank/reports/QB-15.md#qb-15-02). Twelve more, one of them needing its image.
 - [x] [QB-15-03](../../docs/boards/bank/reports/QB-15.md#qb-15-03). Eleven more, text only. One was dropped.
@@ -119,6 +119,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code did QB-15-07 in [#834](https://github.com/smcmurry6-source/study-hubs/pull/834) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-07)): thirteen endodontics questions, 2,117 in all. Next in that chain is QB-15-08.
 - 2026-12-31. Claude Code (the gpath chain) did QB-10-07 in [#836](https://github.com/smcmurry6-source/study-hubs/pull/836) ([report](../../docs/boards/bank/reports/QB-10.md#qb-10-07)): thirteen general pathology questions, 2,140 in all. General pathology is done. Next is QB-21-01, anatomy.
 - 2026-12-31. Claude Code did QB-15-08 in [#838](https://github.com/smcmurry6-source/study-hubs/pull/838) ([report](../../docs/boards/bank/reports/QB-15.md#qb-15-08)): ten endodontics questions, one dropped, 2,150 in all. **QB-15 is done.** Next in that chain is QB-16-01.
+- 2026-12-31. Claude Code (the gpath chain) did QB-21-01 in [#840](https://github.com/smcmurry6-source/study-hubs/pull/840) ([report](../../docs/boards/bank/reports/QB-21.md#qb-21-01)): sixteen anatomy questions, 2,166 in all. Next is QB-21-02.
 
 ## Outcome
 
