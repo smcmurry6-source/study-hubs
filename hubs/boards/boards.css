@@ -191,6 +191,7 @@
 .pl.s0 .pl-pic { filter: grayscale(1) brightness(.62); }
 .pl ul { margin-top: 6px; }
 .pl li a { display: flex; align-items: center; gap: 8px; min-height: 32px; font-size: var(--fs-label); text-decoration: none; }
+.pl li a > span:not(.num) { min-width: 0; overflow-wrap: anywhere; }
 .pl li a:hover { text-decoration: underline; }
 .pl li .num { flex: none; margin-left: auto; color: var(--muted); }
 .hb-how { margin-top: 32px; max-width: 72ch; }
@@ -243,6 +244,7 @@
   .hb-hero { flex-direction: column; justify-content: flex-end; min-height: 0; background-size: auto 210px; background-position: center top; padding-top: 190px; }
   .hb-hero > div { width: 100%; padding: 28px 20px 22px; clip-path: polygon(0 18px, 100% 0, 100% 100%, 0 100%); }
   .hx .hb-hero h1 { font-size: 54px; }
+  .hx .hb-map ol { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); }   /* one across at the largest text */
   .hx .one .reading-prose section > h2, .hx .one .reading-prose aside.hy > h3 { font-size: 25px; }
   .bl { gap: 6px; }
   .bl a { padding: 10px 12px; }

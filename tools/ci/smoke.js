@@ -176,7 +176,7 @@ async function askCheck(page, name, o){
   if (o.lec) {
     await page.click('.ska-m.is-tim .ska-cite'); await page.waitForTimeout(700);
     const h = await page.evaluate(() => location.hash);
-    if (h !== '#notes/' + o.lec) problems.push(`${name}: the answer's "From the notes" link opened ${h}, not #notes/${o.lec}`);
+    if (h !== '#notes/' + o.lec && !(h.startsWith('#notes/' + o.lec + '/') && await page.$('.reading.one'))) problems.push(`${name}: the answer's "From the notes" link opened ${h}, not #notes/${o.lec}`);
   }
   /* the dashboard's "What should I study tonight?" reads the student's own answers from the server (get_my_answers), so a
      new or linked device sees what was answered elsewhere: every question answered right there must reach the progress sent */
@@ -934,7 +934,8 @@ function lintBoards(A){
       const askedFiles = [], outside = [], askedFonts = []; page.on('request', r => { const w = widgetFile(r.url()); if (w) askedFiles.push(w); if (GOOGLE_FONTS.test(r.url())) outside.push(r.url().slice(0, 80)); if (/\.woff2?(\?|$)/.test(r.url())) askedFonts.push(r.url()); });
       await page.goto(BASE() + `hubs/${hub}/index.html`); await page.waitForTimeout(1500);
       const modes = await page.$$eval('#modeSwitch [data-mode]', bs => bs.map(b => b.getAttribute('data-mode')));
-      if (modes.join() !== 'home,notes,questions,more') problems.push(`${name} (${label}): the views are ${modes.join(', ') || 'missing'}, not Home, Notes, Questions and More`);
+      const tabs = hub === 'boards' ? 'home,notes,questions,harbor,more' : 'home,notes,questions,more';   /* boards has its game on a tab of its own (window.SH_HUB_EXT) */
+      if (modes.join() !== tabs) problems.push(`${name} (${label}): the views are ${modes.join(', ') || 'missing'}, not ${tabs}`);
       const n = await page.evaluate(() => window.SH_EXPORT && window.SH_EXPORT.questions ? window.SH_EXPORT.questions.length : 0);
       const nq = qCount(hub);   /* a hub with none published yet (boards) has none to export */
       if (nq && !n) problems.push(`${name} (${label}): window.SH_EXPORT has no questions (the widget's search, stats and question health read it)`);
