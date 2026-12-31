@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "The only contrast between A and C is hedged 'may not be' against absolute 'must be'. Once the image rules out B and D, a test-wise student picks A on wording alone.",
+        "suggestion": "Soften C, e.g. 'They reach the canal, which shows that they are touching the nerve'."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A and C say the roots 'reach the canal' as a plain fact, while the explanation says they may lie to the cheek or tongue side of it with bone between. Read in three dimensions, A's first half contradicts its own rationale.",
+        "suggestion": "Say 'On this image they reach the canal, but ...' in A and C (or put 'on this image' in the stem: 'Judging from this image, what do the root ends tell you about the nerve?')."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "B's why says the risk is low when bone separates root and canal and there is no other warning sign. That is clinically sound, but none of the cited records (TMX-18, TMX-9, NVI-3) states it.",
+        "suggestion": "Cite a record that supports it, or cut the line to 'No bone shows between them here.'"
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "medium",
+        "detail": "B's why says a yearly check needs 'an exam, and an ordinary image when something changes'. No cited fact supports this, and it is questionable teaching for this tooth: a partly erupted, nearly horizontal third molar against tooth 31 can cause distal caries, bone loss or root resorption on tooth 31 that gives no symptoms and is hidden from a clinical exam. Surveillance of retained third molars is usually clinical plus periodic radiographic review, not images only after a change is noticed.",
+        "suggestion": "Change to: 'Yearly checks use an exam, with ordinary radiographs when the dentist judges they are needed. They don't need a 3D scan to compare with.' Add a supporting record on surveillance if a schedule is to be stated."
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The cue 'No plan to operate, no CBCT' is broader than the cited recommendation, which allows CBCT when it will affect 'treatment decision making or risk assessment'. A patient still deciding between keeping and removing the tooth has no plan to operate, yet a scan could be justified. The item works only because she has already decided.",
+        "suggestion": "Keep only the second half: 'Scan when the answer will change the plan', or write 'Decision made to keep it and nothing to plan: no CBCT now.'"
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "R04 opens with 'An oral surgeon removes tooth 32'. If the set's questions are visible together, that rules out B and D here before the student has reasoned about the tooth.",
+        "suggestion": "Show the items one at a time, or make sure R03 is answered before R04 appears."
+      },
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "A's why says tooth 1 'sits in healthy gum', but the box and stem say only that tooth 1 is fully erupted and sound.",
+        "suggestion": "Add 'with healthy gum around it' to the stem's sentence on tooth 1, or drop the phrase from the why."
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "medium",
+        "detail": "The 12-week findings conflict. The stem says that at every visit, 12 weeks included, she can't feel a light brush or a pinprick, then says that touching her chin now burns. A burning response to touch is a felt response, so the key's reason, 'because no feeling has come back', is not strictly true, and a careful student can defend C by arguing that a new response to touch is the first returning sensation. The explanation ('three tests in a row show no change') has the same conflict.",
+        "suggestion": "Make the pain spontaneous: 'At 12 weeks, the numb area has also started to burn on its own.' Then change 'New burning on touch' in C's why and 'touch now burns' in B's why to match. Or keep burning on touch and reword B's reason to 'because nothing has improved and pain has begun', with C's reason unchanged."
+      }
+    ]
+  }
+]

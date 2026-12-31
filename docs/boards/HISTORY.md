@@ -3,6 +3,11 @@
 Moved out of `NEXT.md` unchanged on 2026-12-09, to keep the handoff short (Sam, 2026-12-09: "Make those changes"). A
 session adds its entry at the top. Grep it; don't read it whole.
 
+### 2026-12-31 · Linked case G (QB-23-G)
+
+Four new questions about one patient, 2,340 in all: a 26-year-old with a lower wisdom tooth lying on its side. They ask what the radiograph can and can't say about the nerve, whether to scan a tooth she is keeping, which wisdom tooth a dentist who refers surgical extractions should take out, and what to do about a lip that is still numb at 12 weeks.
+No key was wrong. The audit found one question that its own wording answered and one explanation that left out the referral at 4 to 6 weeks. Both were fixed. 10 helpers. Next in this chain are cases C and H, once the endo chain is done in pros or oper, then QB-24. [Report](bank/reports/QB-23.md#qb-23-g).
+
 ### 2026-12-31 · Linked case F (QB-23-F)
 
 Four new questions about one patient, 2,336 in all: a 7-year-old with two gaps beside her front teeth. They ask which gap needs more than waiting, from the radiograph, what to tell her grandmother about a missing lower premolar, which prevention plan fits her risk, and what to do three years later when the baby molar over that gap is sinking.
