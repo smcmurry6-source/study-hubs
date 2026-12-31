@@ -12,7 +12,7 @@ const R7 = { on: '2026-12-19', by: 'verify', round: 7 };
 const QB05A = { on: '2026-12-30', by: 'claude checker x2, stage 4b (verify/qb-05-r1, r2)', round: 2 };
 const QB1001 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'claude checker, batch audit and fresh read (verify/qb-10-01-r1, audit, r2)', round: 2 } };
 const QB1002 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-30', by: 'claude checker, batch audit and fresh read (verify/qb-10-02-r1, audit, r2)', round: 2 } };
-const QB1003 = { ...BASE, added: '2026-12-30', checked: null };
+const QB1003 = { ...BASE, added: '2026-12-30', checked: { on: '2026-12-31', by: 'claude checker, batch audit and fresh read (verify/qb-10-03-r1, audit, r2)', round: 2 } };
 
 const items = [
   { ...BASE,
@@ -1338,7 +1338,7 @@ const items = [
     stem: 'Which test matters most before her surgery?',
     choices: ['Gene test to show whether she carries hemophilia', 'Factor VIII level', 'Von Willebrand factor level', 'Repeat aPTT on the morning of surgery'],
     answer: 1,
-    ex: "Every daughter of a man with hemophilia carries the gene, so that is already known. What isn't known is how much factor VIII she makes. About 30% of carriers have a level under 40% of normal, and they can bleed after an extraction like someone with mild hemophilia. Her normal aPTT is the most tempting reason to go ahead, but it can miss a mildly low level.",
+    ex: "Every biological daughter of a man with hemophilia carries the gene, so that is already known. What isn't known is how much factor VIII she makes. About 30% of carriers have a level under 40% of normal, and they can bleed after an extraction like someone with mild hemophilia. Her normal aPTT is the most tempting reason to go ahead, but it can miss a mildly low level.",
     why: ['Her father has only one X chromosome to give, so she carries his gene. The test would confirm what is known and would not give her factor level.', 'Correct. Carriers range from normal to low, and only the level shows whether she needs a bleeding plan.', 'This finds von Willebrand disease. Her family history points to factor VIII, and nothing yet suggests a second disorder.', 'The aPTT can stay normal when factor VIII is only mildly low, so repeating it would not settle the question.'],
     cue: 'Hemophilia carrier + surgery = measure her factor level.',
     refs: ['GGD-10', 'GBC-2', 'BLD-1'], cc: 'CC10', fk: 'FK4', fk2: ['FK6'], cog: 3, diff: 2, concept: 'hemophilia-carrier-level', sec: 'gpath-hemostasis' },
@@ -1350,7 +1350,7 @@ const items = [
     stem: 'Which new medicine most likely made her weaker?',
     choices: ['Acetaminophen with codeine', 'Chlorhexidine rinse', 'Azithromycin', 'Ibuprofen'],
     answer: 2,
-    ex: "Drooping lids and a jaw that tires with use mean her myasthenia gravis is worse. Azithromycin and other macrolides can make it worse, and the label warns about it. The infection can also set off a flare, but hers is clearing. Codeine is the most tempting wrong answer because it can slow breathing. It does that by acting on the brain, and it doesn't make eyelids droop or a jaw tire. Call her neurologist today, before her next dose of azithromycin, and send her to the emergency department if she has trouble breathing or swallowing.",
+    ex: "Drooping lids and a jaw that tires with use mean her myasthenia gravis is worse. Azithromycin and other macrolides can make it worse, and the label warns about it. Fluoroquinolones, such as ciprofloxacin, can do the same. The infection can also set off a flare, but hers is clearing. Codeine is the most tempting wrong answer because it can slow breathing. It does that by acting on the brain, and it doesn't make eyelids droop or a jaw tire. Call her neurologist today, before her next dose of azithromycin, and send her to the emergency department if she has trouble breathing or swallowing.",
     why: ['Codeine can cause sleepiness and slow breathing. She is alert and breathing normally, and drooping lids and a jaw that tires are not opioid effects at usual doses.', 'Very little of the rinse is absorbed, so almost none reaches the muscles.', 'Correct. Macrolides can make myasthenia gravis worse, so they are used with caution, if at all.', 'Ibuprofen can harm the stomach and kidneys, but it is not known for weakening muscles in myasthenia gravis.'],
     cue: 'Myasthenia gravis: be wary of macrolides and fluoroquinolones.',
     refs: ['GIM-12', 'OPI-17', 'RX-7', 'CKD-3'], cc: 'CC26', fk: 'FK5', fk2: ['FK8'], cog: 3, diff: 3, concept: 'myasthenia-macrolide', sec: 'gpath-systemic' },
@@ -1402,7 +1402,7 @@ const items = [
 
   { ...QB1003, id: 'b-gpath-0187', phase: 'dx',
     pbox: { patient: 'Female, 45 years old', cc: '"My doctor checked my thyroid last week. What does this report mean?"',
-      hx: ['Underactive thyroid for six years', 'Takes levothyroxine every morning', 'No other medications'],
+      hx: ['Underactive thyroid for six years', 'Takes levothyroxine every morning', 'No history of thyroid cancer'],
       findings: ['TSH 0.05 mIU/L (normal 0.4 to 4.5)', 'Blood pressure 128/76 mm Hg, pulse 88', 'Tooth 14 needs a crown'] },
     stem: 'What does her TSH most likely mean?',
     choices: ['Her dose is too high', 'Her dose is too low', 'Her dose is about right', 'Her pituitary gland is failing'],
@@ -1419,7 +1419,7 @@ const items = [
     stem: 'Which blood test best screens for the likely cause?',
     choices: ['Latex IgE', 'Complement C4', 'Tryptase', 'Complement C3'],
     answer: 1,
-    ex: "Repeated swelling without hives, belly attacks and no response to allergy drugs suggest hereditary angioedema. In this disease there is too little working C1 inhibitor, so bradykinin makes the vessels leak. C4 is usually low, which makes it a good first screen, but a normal C4 does not rule the disease out. Latex allergy is the most tempting answer because a filling came first. But an allergy that strong would usually bring hives or itching, and epinephrine would usually help. He needs an answer before his next dental work, because swelling can reach the airway.",
+    ex: "Repeated swelling without hives, belly attacks and no response to allergy drugs suggest hereditary angioedema. In this disease there is too little working C1 inhibitor, so bradykinin makes the vessels leak. C4 is usually low, which makes it a good first screen, but a normal C4 does not rule the disease out. Latex allergy is the most tempting answer because a filling came first. But an allergy that strong would usually bring hives or itching, and epinephrine would usually help. He needs an answer before his next dental work, because swelling can reach the airway. If a reaction threatens the airway and the cause isn't certain, still give epinephrine and call 911.",
     why: ['Latex allergy usually brings hives, itching or wheezing within minutes, and it does not explain the belly attacks.', 'Correct. A low C4 points to hereditary angioedema, and a C1 inhibitor test then confirms it.', 'Mast cells release tryptase in an allergic attack, and it helps only in the first hours. This swelling does not come from mast cells.', 'C3 is a complement protein too, but it stays normal in hereditary angioedema.'],
     cue: 'Swelling without hives that ignores epinephrine: check C4.',
     refs: ['GGD-12', 'HYS-3'], cc: 'CC4', fk: 'FK4', fk2: ['FK5'], cog: 2, diff: 3, concept: 'hereditary-angioedema-c4', sec: 'gpath-inflammation' },
@@ -1458,13 +1458,13 @@ const items = [
     refs: ['GBC-12'], cc: 'CC7', fk: 'FK10', cog: 2, diff: 2, concept: 'reference-range-chance', sec: 'gpath-systemic' },
 
   { ...QB1003, id: 'b-gpath-0192', phase: 'plan',
-    pbox: { patient: 'Male, 63 years old', cc: '"My report has two kidney numbers. Which one is mine?"',
-      hx: ['High blood pressure', 'Black', 'Needs three teeth removed'],
+    pbox: { patient: 'Male, 63 years old, Black', cc: '"My report has two kidney numbers. Which one is mine?"',
+      hx: ['High blood pressure', 'Needs three teeth removed'],
       findings: ['Lab report from last month: eGFR 53', 'Same report, "if African American": eGFR 61', 'Creatinine 1.41 mg/dL, steady for a year'] },
     stem: 'Which estimate of his kidney function should be used?',
     choices: ['The 61, which is adjusted to fit him', 'The 53, which leaves race out', 'Neither number: rework it with the 2021 equation', 'Neither number: go by his creatinine alone'],
     answer: 2,
-    ex: "The report used an older equation that multiplies the result by a race factor. In Black patients that made the kidneys look better than they were. The 53 is the most tempting answer, but it comes from the same old equation, which was built with race in it, so it reads a little low. The 2021 equation was worked out again without race and is now used for everyone. With his creatinine it gives about 56, which is under 60, so the 61 would have hidden a loss of kidney function. Some drug labels still go by creatinine clearance, so check the label for the dose.",
+    ex: "The report used an older equation that multiplies the result by a race factor. In Black patients that made the kidneys look better than they were. The 53 is the most tempting answer, but it comes from the same old equation, which was built with race in it, so it reads a little low. The 2021 equation was worked out again without race and is now recommended for all adults. With his creatinine it gives about 56, which is under 60, so the 61 would have hidden a loss of kidney function. Some drug labels still go by creatinine clearance, so check the label for the dose.",
     why: ['The race factor raised this number. It tends to overstate kidney function in Black patients.', 'Ignoring the race factor does not fix the old equation, which was built to be used with it. The 2021 version was refitted without race.', 'Correct. One equation for everyone, using the creatinine already on file.', 'The same creatinine can mean different kidney function at different ages and with different amounts of muscle. An equation takes age and sex into account.'],
     cue: 'Two eGFRs by race on a report? Use the 2021 equation.',
     refs: ['GBC-13', 'GBC-5', 'CKD-1', 'CKD-2'], cc: 'CC40', fk: 'FK10', fk2: ['FK2'], cog: 3, diff: 3, concept: 'egfr-without-race', sec: 'gpath-systemic' },
