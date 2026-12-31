@@ -12458,5 +12458,157 @@
     "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=18294328&rettype=xml",
     "kind": "xml",
     "date": "2008-05"
+  },
+  "scd-numb-chin-2022": {
+    "title": "Numb Chin Syndrome in Sickle Cell Disease: A Systematic Review and Recommendations for Investigation and Management",
+    "org": "Diagnostics",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9776680/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9776680&rettype=xml",
+    "kind": "xml",
+    "date": "2022"
+  },
+  "ra-cervical-2023": {
+    "title": "Radiological assessment and surgical management of cervical spine involvement in patients with rheumatoid arthritis",
+    "org": "Rheumatology International",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9898347/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=9898347&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ra-aas-death-2023": {
+    "title": "Diagnosis and Prevalence (1975-2010) of Sudden Death due to Atlantoaxial Subluxation in Cervical Rheumatoid Arthritis: A Literature Review",
+    "org": "The Scientific World Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10569890/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10569890&rettype=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "ds-perio-2024": {
+    "title": "Periodontal disease in down syndrome: Predisposing factors and potential non-surgical therapeutic approaches",
+    "org": "Journal of Clinical Laboratory Analysis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10829694/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10829694&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "ds-perio-prevention-2016": {
+    "title": "Prevention and Periodontal Treatment in Down Syndrome Patients: A Systematic Review",
+    "org": "PLoS One",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4927059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4927059&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "medlineplus-mg-ency": {
+    "title": "Myasthenia gravis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000712.htm",
+    "kind": "html"
+  },
+  "medlineplus-mg-genetics": {
+    "title": "Myasthenia gravis (Genetics)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/myasthenia-gravis/",
+    "kind": "html"
+  },
+  "medlineplus-gca": {
+    "title": "Giant cell arteritis",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000448.htm",
+    "kind": "html"
+  },
+  "medlineplus-als": {
+    "title": "Amyotrophic lateral sclerosis (ALS)",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000688.htm",
+    "kind": "html"
+  },
+  "wses-bloodless-2024": {
+    "title": "Strategies to prevent blood loss and reduce transfusion in emergency general surgery, WSES-AAST consensus paper",
+    "org": "World Journal of Emergency Surgery",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11251377/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11251377&rettype=xml",
+    "kind": "xml",
+    "date": "2024"
+  },
+  "dm-tisseel": {
+    "title": "Tisseel fibrin sealant, Baxter Healthcare",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b3f69e25-1b87-4507-81fa-582ea084673d",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/b3f69e25-1b87-4507-81fa-582ea084673d.xml",
+    "kind": "spl",
+    "date": "2026-11-06"
+  },
+  "ama-4-1-1": {
+    "title": "Code of Medical Ethics Opinion 4.1.1: Genetic Testing & Counseling",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/genetic-testing-counseling",
+    "kind": "html"
+  },
+  "ama-3-2-1": {
+    "title": "Code of Medical Ethics Opinion 3.2.1: Confidentiality",
+    "org": "American Medical Association",
+    "url": "https://code-medical-ethics.ama-assn.org/ethics-opinions/confidentiality",
+    "kind": "html"
+  },
+  "cms-clia-certificate": {
+    "title": "Clinical Laboratory Improvement Amendments (CLIA): How to obtain a CLIA certificate",
+    "org": "Centers for Medicare & Medicaid Services",
+    "url": "https://www.cms.gov/regulations-and-guidance/legislation/clia/downloads/howobtaincertificateofwaiver.pdf",
+    "kind": "pdf"
+  },
+  "medlineplus-tcs": {
+    "title": "Treacher Collins syndrome",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/treacher-collins-syndrome/",
+    "kind": "html"
+  },
+  "merck-neutropenia": {
+    "title": "Neutropenia",
+    "org": "Merck Manual Professional",
+    "url": "https://www.merckmanuals.com/professional/hematology-and-oncology/leukopenias/neutropenia",
+    "kind": "html"
+  },
+  "medlineplus-blood-diff": {
+    "title": "Blood differential test",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/003657.htm",
+    "kind": "html"
+  },
+  "medlineplus-fh": {
+    "title": "Familial hypercholesterolemia",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/genetics/condition/familial-hypercholesterolemia/",
+    "kind": "html"
+  },
+  "eas-fh-2013": {
+    "title": "Familial hypercholesterolaemia is underdiagnosed and undertreated in the general population: guidance for clinicians to prevent coronary heart disease",
+    "org": "European Heart Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3844152/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3844152&rettype=xml",
+    "kind": "xml",
+    "date": "2013"
+  },
+  "medlineplus-gout": {
+    "title": "Gout",
+    "org": "MedlinePlus, National Library of Medicine",
+    "url": "https://medlineplus.gov/ency/article/000422.htm",
+    "kind": "html"
+  },
+  "dm-erbitux": {
+    "title": "Erbitux (cetuximab) solution, ImClone",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=8bc6397e-4bd8-4d37-a007-a327e4da34d9",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/8bc6397e-4bd8-4d37-a007-a327e4da34d9.xml",
+    "kind": "spl",
+    "date": "2026-04-30"
+  },
+  "mono-return-play-2014": {
+    "title": "Return to play after infectious mononucleosis",
+    "org": "Sports Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4000473/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4000473&rettype=xml",
+    "kind": "xml",
+    "date": "2014"
   }
 }
