@@ -8,7 +8,7 @@ const { REGIONS } = require('../data/regions.js'), { lesson, plain, go, each } =
 const CSS = `${FRAMES}${CARDS}
 .dp-game:has(.dp-way) #dp-panel#dp-panel{inset:0;width:100%;height:100%;max-height:none!important;animation:none;z-index:5}
 .dp-game:has(#dp-panel:not([hidden]) .dp-way) :is(#dp-look,#dp-class){visibility:hidden}
-.dp-game .dp-sheet.dp-sheet:has(>.dp-way){--ink:#fff1d6;--soft:#cbbfe4;--plum:#ffd98a;--line:#57509a;--paper2:#2c2a5e;--teal:#6fe0c2;position:relative;height:100%;max-height:none;padding:0;border:0;border-image:none;background:none;box-shadow:none;filter:none;color:var(--ink);overflow:hidden}
+.dp-game .dp-sheet.dp-sheet:has(>.dp-way){--ink:#fff1d6;--soft:#cbbfe4;--plum:#ffd98a;--line:#57509a;--paper2:#2c2a5e;--teal:#6fe0c2;position:relative;height:100%;max-height:none;padding:0;border:0;border-image:none;background:none;box-shadow:none;filter:none;color:var(--ink);overflow:hidden;overflow:clip}
 .dp-game .dp-stage{position:absolute;left:0;top:0;image-rendering:pixelated;touch-action:manipulation}
 .dp-game .dp-way{position:absolute;inset:0;display:grid;grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr);padding-top:env(safe-area-inset-top)}
 .dp-game .dp-wayh{min-height:64px;padding:13px 170px 0 16px;pointer-events:none}
