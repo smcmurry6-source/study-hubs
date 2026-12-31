@@ -16758,6 +16758,44 @@
     "kind": "xml",
     "date": "1999"
   },
+  "ada-aging": {
+    "title": "Aging and Dental Health (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/aging-and-dental-health",
+    "kind": "html",
+    "date": "2023-08-24"
+  },
+  "ada-home-care": {
+    "title": "Home Oral Care (Oral Health Topics)",
+    "org": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/home-care",
+    "kind": "html",
+    "date": "2024-08-08"
+  },
+  "aplastic-anemia-perio-2021": {
+    "title": "Proposed protocol for treatment of severe periodontitis without platelet transfusion in patients with aplastic anemia: a case report",
+    "org": "Journal of Medical Case Reports",
+    "citation": "Morikawa S, Watanabe K, Usuda S, et al. J Med Case Rep 2021. doi:10.1186/s13256-021-03170-0",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8665541/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8665541&rettype=xml",
+    "kind": "xml",
+    "date": "2021-12-10"
+  },
+  "uob-rpd-intro-2021": {
+    "title": "Introduction to Removable Partial Dentures (lecture notes)",
+    "org": "University of Baghdad College of Dentistry",
+    "url": "https://codental.uobaghdad.edu.iq/wp-content/uploads/sites/14/2021/01/Lec.1-Introduction-to-Removable-Partial-Dentures.pdf",
+    "kind": "pdf",
+    "date": "2021-01"
+  },
+  "worn-dentition-rpd-2023": {
+    "title": "Rehabilitating a severely worn dentition with removable prosthodontics",
+    "org": "British Dental Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10038800/",
+    "fetch": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10038800/fullTextXML",
+    "kind": "xml",
+    "date": "2023"
+  },
   "aaos-tos": {
     "title": "Thoracic Outlet Syndrome",
     "org": "AAOS OrthoInfo",
@@ -16797,5 +16835,141 @@
     "kind": "html",
     "date": "2023-06-22",
     "citation": "DEA via Cornell LII, 21 CFR 1301.76, Other security controls for practitioners"
+  },
+  "osha-laser-eyewear-1926-102": {
+    "title": "Eye and face protection, 29 CFR 1926.102",
+    "org": "OSHA (Code of Federal Regulations)",
+    "url": "https://www.ecfr.gov/current/title-29/section-1926.102",
+    "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-29.xml?part=1926&section=1926.102",
+    "kind": "xml",
+    "date": "2016-03-25"
+  },
+  "fdi-lasers-overview-2026": {
+    "title": "Lasers in Dentistry - Overview Based on FDI Policy Statement",
+    "org": "International Dental Journal",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12808961/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12808961&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "laser-safety-dentistry-2008": {
+    "title": "Laser safety in dentistry",
+    "org": "Gen Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19014025/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19014025&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2008"
+  },
+  "eryag-ablation-clinical-1998": {
+    "title": "Noncontact Er:YAG laser ablation: clinical evaluation",
+    "org": "J Clin Laser Med Surg",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9893509/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=9893509&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1998"
+  },
+  "eryag-periodontics-2004": {
+    "title": "Potential applications of Erbium:YAG laser in periodontics",
+    "org": "J Periodontal Res",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15206922/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=15206922&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2004"
+  },
+  "fda-anticaries-355": {
+    "title": "Anticaries Drug Products for Over-the-Counter Human Use, 21 CFR Part 355",
+    "org": "FDA (Code of Federal Regulations)",
+    "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-D/part-355",
+    "fetch": "https://www.ecfr.gov/api/versioner/v1/full/2026-01-01/title-21.xml?part=355",
+    "kind": "xml",
+    "date": "1996-10-07"
+  },
+  "hap-caries-sr-2021": {
+    "title": "Biomimetic hydroxyapatite and caries prevention: a systematic review and meta-analysis",
+    "org": "Can J Dent Hyg",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34925515/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34925515&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "led-curing-uk-2021": {
+    "title": "An Evaluation of the Efficacy of LED Light Curing Units in Primary and Secondary Dental Settings in the United Kingdom",
+    "org": "Oper Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34370026/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=34370026&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2021"
+  },
+  "caries-tagging-2016": {
+    "title": "Radiographic, antibacterial and bond-strength effects of radiopaque caries tagging",
+    "org": "Sci Rep",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4890289/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4890289&rettype=xml",
+    "kind": "xml",
+    "date": "2016"
+  },
+  "maltz-incomplete-removal-2007": {
+    "title": "Deep caries lesions after incomplete dentine caries removal: 40-month follow-up study",
+    "org": "Caries Res",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/17921671/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=17921671&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2007"
+  },
+  "blood-decontamination-sr-2026": {
+    "title": "Effect of blood decontamination methods on dentin bond strength across adhesive systems: a systematic review",
+    "org": "BMC Oral Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13501853/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13501853&rettype=xml",
+    "kind": "xml",
+    "date": "2026"
+  },
+  "post-etch-contamination-2019": {
+    "title": "Effect of Decontamination Treatments on Micro-Shear Bond Strength between Blood-Saliva-Contaminated Post-Etched Dentin Substrate and Composite Resin",
+    "org": "Healthcare (Basel)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31683858/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=31683858&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2019"
+  },
+  "contamination-dentin-sr-2023": {
+    "title": "Effect of contamination and decontamination methods on the bond strength of adhesive systems to dentin: A systematic review",
+    "org": "J Esthet Restor Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37395344/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37395344&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
+  },
+  "amalgam-dentin-penetration-2009": {
+    "title": "Penetration of amalgam constituents into dentine",
+    "org": "J Dent",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19231059/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=19231059&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2009"
+  },
+  "bleached-teeth-resorption-1994": {
+    "title": "Incidence of invasive cervical resorption in bleached root-filled teeth",
+    "org": "Aust Dent J",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8018064/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8018064&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "intracoronal-bleaching-concerns-1994": {
+    "title": "Intracoronal bleaching: concerns and considerations",
+    "org": "J Can Dent Assoc",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/8293361/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=8293361&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "1994"
+  },
+  "ecr-features-2023": {
+    "title": "Clinical and radiographic features of external cervical resorption - An observational study",
+    "org": "Int Endod J",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37801348/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=37801348&rettype=abstract&retmode=xml",
+    "kind": "xml",
+    "date": "2023"
   }
 }

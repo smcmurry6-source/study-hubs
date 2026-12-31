@@ -1,0 +1,9 @@
+[
+  {"id": "R01", "verdict": "fix", "issues": [
+    {"check": "distractor", "severity": "medium", "detail": "The stem asks for a plan for teeth 30 and 19, but D covers only tooth 30. It doesn't answer the question asked and breaks the pattern of A, B and C, so it can be struck without knowing FDA's advice.", "suggestion": "Give D both teeth, e.g. 'Test his blood mercury to choose for tooth 30, and leave the amalgam in tooth 19'."},
+    {"check": "ambiguity", "severity": "low", "detail": "The history lists type 2 diabetes and severely reduced kidney function but no medicines, which is unlikely and may look like an omission.", "suggestion": "Add a medicine line that fits an estimated GFR of 28, or say that his medicines were reviewed."}
+  ]},
+  {"id": "R02", "verdict": "pass", "issues": [
+    {"check": "rationale", "severity": "low", "detail": "The memory cue 'Color, gaps and catches don't [count]' is too broad. CDX-6 lists a matte, chalky white look as a sign of active decay, and CDX-9 calls a gap a risk factor.", "suggestion": "Use 'soft dentin counts. A gray stain, a gap or a catch alone doesn't.'"}
+  ]}
+]

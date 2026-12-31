@@ -10612,6 +10612,133 @@
    ],
    "topic": "nickel-allergy-implant-plan",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-29",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "The radiograph img-pros-0001 shows an upper right molar (tooth 2) and premolar (tooth 4) at the ends of an old bridge that replaces tooth 3. Beside the gap, bone reaches only the end of the premolar's root and covers much more of the molar's, so the premolar has less support.",
+   "conditions": "This image only. The source calls the bone loss severe and doesn't compare the two teeth: the comparison and the tooth numbers are our reading, and they fit its report of residual pockets over 6 mm at tooth 15 (tooth 4). The far side of the premolar and the root tips are hard to read, so never ask for a percentage. The dark spot in the molar is its pulp chamber.",
+   "cites": [
+    {
+     "src": "aplastic-anemia-perio-2021",
+     "loc": "Investigations",
+     "quote": "to assess the degree of alveolar bone loss, which was severe"
+    },
+    {
+     "src": "aplastic-anemia-perio-2021",
+     "loc": "Treatment",
+     "quote": "Scheduled sites for periodontal surgery were 15, 23, 26, 27, and 37"
+    },
+    {
+     "src": "aplastic-anemia-perio-2021",
+     "loc": "Treatment",
+     "quote": "with more than 6 mm of residual PPD after nonsurgical periodontal therapy"
+    }
+   ],
+   "see": [
+    "PDX-10",
+    "PDX-11"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "img-pros-0001",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "RPD-32",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "A removable partial denture is indicated when no back tooth is left behind the gap (a free-end gap), or when the remaining teeth are doubtful or have too little periodontal support for a fixed prosthesis. With a metal framework designed for it, an acrylic tooth can be added later if a doubtful tooth is lost.",
+   "conditions": "Teaching notes and one clinical review, not trials; a 2005 review says evidence-based indications are lacking. Adding a tooth depends on the design. Some teeth with reduced support do carry bridges for years when treatment and maintenance are good (PDX-12), so don't key a bridge as always wrong: the stem or box needs another reason too, such as no back tooth or missed visits.",
+   "cites": [
+    {
+     "src": "uob-rpd-intro-2021",
+     "loc": "Indications of removable partial dentures",
+     "quote": "Distal extension situations (free end situation)"
+    },
+    {
+     "src": "uob-rpd-intro-2021",
+     "loc": "Indications of removable partial dentures",
+     "quote": "If the prognosis of remaining teeth is questionable or reduced periodontal support of remaining teeth (these teeth cannot support fixed prostheses)"
+    },
+    {
+     "src": "worn-dentition-rpd-2023",
+     "loc": "General design features",
+     "quote": "Dentures should be designed to account for loss of further teeth in the future"
+    },
+    {
+     "src": "worn-dentition-rpd-2023",
+     "loc": "General design features",
+     "quote": "replacement acrylic teeth can be added to the existing framework"
+    }
+   ],
+   "see": [
+    "PDX-11",
+    "PDX-12",
+    "PDX-16"
+   ],
+   "units": [
+    "pros"
+   ],
+   "topic": "partial-denture-weak-abutments",
+   "recorded": "2026-12-31"
+  },
+  {
+   "id": "PDX-30",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "When arthritis limits the hands, the ADA suggests a manual toothbrush with a built-up handle or an electric one with a wide handle, floss holders or interdental brushes to clean between the teeth, and more frequent cleanings and exams.",
+   "conditions": "The ADA gives no set interval. For periodontal maintenance, the European guideline recommends interdental brushes where they fit and doesn't suggest floss as the first choice. Its supporting text gives 2 to 4 visits a year.",
+   "cites": [
+    {
+     "src": "ada-aging",
+     "loc": "Patients with Physical Limitations/Loss of Mobility",
+     "quote": "Modification of manual toothbrush handles (e.g., with Velcro® straps or attaching a bicycle handlebar grip) or use of an electronic toothbrush with a wide, grippable handle can help accommodate for lost mobility"
+    },
+    {
+     "src": "ada-aging",
+     "loc": "Patients with Physical Limitations/Loss of Mobility",
+     "quote": "Floss holders or interdental cleaners/brushes can aid in cleaning between teeth"
+    },
+    {
+     "src": "ada-aging",
+     "loc": "Patients with Physical Limitations/Loss of Mobility",
+     "quote": "Increasing the frequency of dental cleanings and examinations can help promote optimal maintenance of oral hygiene"
+    },
+    {
+     "src": "ada-home-care",
+     "loc": "Powered Toothbrushes",
+     "quote": "those with manual dexterity deficit, consider a powered toothbrush"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.6",
+     "quote": "we recommend that tooth brushing should be supplemented by the use of interdental brushes"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.7",
+     "quote": "We do not suggest flossing as the first choice for interdental cleaning in periodontal maintenance patients"
+    },
+    {
+     "src": "efp-s3-2020",
+     "loc": "R4.1, background",
+     "quote": "the recommended interval ranges 2–4 times per year"
+    }
+   ],
+   "see": [
+    "PT-5",
+    "PT-8",
+    "PT-11"
+   ],
+   "units": [
+    "pros",
+    "perio"
+   ],
+   "topic": "home-care-limited-dexterity",
+   "recorded": "2026-12-31"
   }
  ]
 }

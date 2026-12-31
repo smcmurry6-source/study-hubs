@@ -1,0 +1,92 @@
+[
+ {
+  "id": "R01",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "medium",
+    "detail": "The key holds: on the gap side bone reaches only the end of the premolar's root and clearly more of the molar's. But the explanation applies the 'root in bone at least as long as the rest of the tooth' rule to tooth 4 only ('tooth 4 falls short of that beside the gap'), which implies tooth 2 meets it. On the image it doesn't on the same side: the bone meets the molar's gap side well up the root, and the part outside bone (including the crown) is roughly twice the part inside. A student who measures will find the contradiction, or will leave thinking tooth 2 is a sound abutment.",
+    "suggestion": "Say the rule is a rule of thumb and that tooth 2 is only the better of the two, e.g. 'Beside the gap, tooth 4 falls far short of that. Tooth 2 has more support, but it has lost bone too.' Or drop the ratio sentence, since the item only needs the comparison."
+   },
+   {
+    "check": "distractor",
+    "severity": "low",
+    "detail": "Options A and C put a proportion on the root in bone ('most of each root', 'half of each root'), though the fact record warns that the root tips and the far side of the premolar are hard to read and says not to ask for a percentage. 'Half' is close to right for the gap side of tooth 2, so C is wrong only because of 'equally'.",
+    "suggestion": "Drop the proportions: A 'Neither end is weak: bone covers both roots well'; C 'Both ends are equally weak: the bone is at the same level on each root'."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "The key says 'less of its root is in bone' for the whole tooth, but the explanation and the why lines limit the finding to 'beside the gap'. On its front side the premolar has noticeably more bone, and a student may judge that side.",
+    "suggestion": "Add 'beside the gap' to the stem ('What does the radiograph show about their support beside the gap?')."
+   }
+  ]
+ },
+ {
+  "id": "R02",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "distractor",
+    "severity": "medium",
+    "detail": "C can be crossed out without judging the study. The stem says she 'wants both gaps filled' and C fills only the right one. C is the only option that uses the 90% figure, so the skill the item is tagged for (does the study's population match this patient?) is never needed: A falls to 'Can't pay for implants' in the box, B to the missing back teeth on the left, C to the unfilled gap.",
+    "suggestion": "Make C fill both gaps so it must be rejected on the study and the end teeth, e.g. 'A new bridge on the right and a partial denture on the left, since 9 in 10 bridges last 10 years', and rewrite its why line: the figure is from patients seen twice a year, her end teeth move and have lost bone, and she stayed away 6 years."
+   },
+   {
+    "check": "ambiguity",
+    "severity": "low",
+    "detail": "'Wants both gaps filled for good' can be read as asking for something permanent or fixed, which pulls against a key whose stated merit is that 'it can be changed later'.",
+    "suggestion": "Use 'wants a final replacement for both gaps'."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The explanation says one partial denture fills both gaps but never says the old, moving bridge has to come out first. Today the space at tooth 3 is filled by it.",
+    "suggestion": "Add a few words: 'Once the old bridge is out, one partial denture fills both gaps.'"
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "Her stiff hands (the box's first history item) bear on taking a partial denture in and out, and the explanation doesn't mention it. A student may use it to argue for a fixed option.",
+    "suggestion": "Add one sentence: her grip should be checked and the clasps designed so she can take it out."
+   }
+  ]
+ },
+ {
+  "id": "R03",
+  "verdict": "pass",
+  "issues": [
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The key says 'treat the pocket further' and the explanation says 'often with surgery to reach the root'. That fits the cited guideline (access flap surgery suggested for residual pockets of 6 mm or more in stage III), but the reader isn't told that the depth is what points to surgery rather than repeat cleaning.",
+    "suggestion": "Optional: 'At 6 mm or more, surgery to reach the root is usually suggested; at 4 to 5 mm, cleaning below the gums again.'"
+   }
+  ]
+ },
+ {
+  "id": "R04",
+  "verdict": "fix",
+  "issues": [
+   {
+    "check": "giveaway",
+    "severity": "medium",
+    "detail": "The stem hands over the tools. 'Can close around a wide handle' is echoed by 'in a wide holder' in A and B only; 'can't pinch a thin one or wind floss' strikes C by name and D by its handle. What is left is 3 against 18 months, and 3 months is also in three of the four options. A student who knows nothing about interdental brushes or maintenance intervals still lands on A.",
+    "suggestion": "Describe function instead of the tool, e.g. 'She can hold a hairbrush but can't button a blouse', drop 'wind floss', and balance the options so no part repeats three times, e.g. D 'Powered toothbrush and a daily mouth rinse; visits every 3 months' and C 'Soft manual toothbrush and floss, taught again at each visit; visits every 18 months' (update the why lines)."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The why lines for C and D fault a 'thin handle', but those options say only 'soft manual toothbrush'. The cited ADA page accepts a manual brush with a built-up handle, so the handle isn't wrong unless the option says it is thin. The key also doesn't say the powered brush has a wide handle, though the explanation does.",
+    "suggestion": "Write 'standard manual toothbrush' in C and D, or 'wide-handled powered toothbrush' in A and B if the stem no longer mentions a wide handle."
+   },
+   {
+    "check": "rationale",
+    "severity": "low",
+    "detail": "The final replacement is a partial denture (R02), but neither the plan nor the explanation mentions cleaning it or leaving it out at night.",
+    "suggestion": "Add a sentence to the explanation: she also needs to clean the partial denture daily and take it out at night."
+   }
+  ]
+ }
+]

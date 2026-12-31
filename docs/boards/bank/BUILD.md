@@ -187,16 +187,17 @@ and move answers off the middle of its number scales.
   *December 30, 2026 (QB-20-04).* [Twelve added](reports/QB-20.md#qb-20-04), three needing their image: 143 of 165, and 10 of the 15 image questions.
   *December 30, 2026 (QB-20-05).* [Eleven added](reports/QB-20.md#qb-20-05), four needing their image: 154 of 165, and 14 of the 15 image questions.
   *December 30, 2026 (QB-20-06).* [Twelve added](reports/QB-20.md#qb-20-06), two needing their image: 166 of 165, and 16 of the 15 image questions. **QB-20 is done. Next: QB-23, case B**, [from here](reports/QB-20.md#for-the-next-session-qb-23-case-b).
-- [ ] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
+- [x] **QB-23 · Eight linked cases (+32 questions including the pilot).** Use the [case list](REVIEW.md#images-and-cases).
   One patient per batch, each built around an image. Track A–H with case IDs, evidence and counts in the report.
   *Done when* each linked set passes intact and contributes once to the checked case total.
   *December 30, 2026 (the pilot).* Case A is done: [`c-endo-0009`](reports/QB-07.md), four questions. Seven cases to go, starting with B.
-  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go, starting with C, [from here](reports/QB-23.md#case-c-when-pros-is-free).
+  *December 30, 2026 (QB-23-B).* Case B is done: [`c-medcx-0012`](reports/QB-23.md#qb-23-b), four questions, one needing its photo. Six cases to go.
   *December 31, 2026 (QB-23-D).* Case D is done: [`c-perio-0013`](reports/QB-23.md#qb-23-d), four questions, one needing its radiograph. Five cases to go. C and H wait until the endo chain is done in `pros` and `oper`.
   *December 31, 2026 (QB-23-E).* Case E is done: [`c-opath-0011`](reports/QB-23.md#qb-23-e), four questions, two needing their photo. Four cases to go.
   *December 31, 2026 (QB-23-F).* Case F is done: [`c-peds-0007`](reports/QB-23.md#qb-23-f), four questions, one needing its radiograph. Three cases to go.
   *December 31, 2026 (QB-23-G).* Case G is done: [`c-oms-0008`](reports/QB-23.md#qb-23-g), four questions, one needing its radiograph. Two cases to go, C (pros) and H (oper), each once the endo chain has no batch open on that unit.
-  *December 31, 2026 (QB-23-H).* Case H is done: [`c-oper-0009`](reports/QB-23.md#qb-23-h), four questions, one needing its bitewing. Only case C (pros) is left, then QB-24, [from here](reports/QB-23.md#for-the-next-session-case-c-or-qb-24).
+  *December 31, 2026 (QB-23-H).* Case H is done: [`c-oper-0009`](reports/QB-23.md#qb-23-h), four questions, one needing its bitewing. Only case C (pros) is left.
+  *December 31, 2026 (QB-23-C).* Case C is done: [`c-pros-0010`](reports/QB-23.md#qb-23-c), four questions, one needing its radiograph. **All eight cases and 32 questions are in.**
 - [ ] **QB-24 · Improve existing visual practice.** Start with the [image questions the text gives away](reports/QB-06.md#for-qb-24): rewording them is quicker than finding new images. Add images to existing text cases where reading one is the real task, until the
   [image goals](COVERAGE.md#cases-and-images) are met. The ten visual standalones outside rad and opath come from
   Part 4. Recheck altered cases as complete sets.
@@ -205,7 +206,7 @@ and move answers off the middle of its number scales.
   Also settle the [pilot's small notes](reports/QB-07.md#the-review), with two fresh passes for each changed question.
   *December 31, 2026 (QB-24-01).* [Six more questions need their image](reports/QB-24.md#qb-24-01), by rewording. Standalones 48 of 50, cases 11 of 25.
   *December 31, 2026 (QB-24-02).* [Three published cases got a picture they need](reports/QB-24.md#qb-24-02). Cases 14 of 25, standalones still 48 of 50.
-  *December 31, 2026 (QB-24-03).* [Two more cases and one more standalone need their image](reports/QB-24.md#qb-24-03), and the pilot's small notes are done. Cases 16 of 25, standalones 49 of 50. Next in this chain: case C, now that pros is free, then QB-24-04, [from here](reports/QB-24.md#for-the-next-session-case-c-then-qb-24-04).
+  *December 31, 2026 (QB-24-03).* [Two more cases and one more standalone need their image](reports/QB-24.md#qb-24-03), and the pilot's small notes are done. Cases 16 of 25, standalones 49 of 50. With case C of QB-23 in, cases are 17 of 25. Next in this chain: QB-24-04, [from here](reports/QB-24.md#for-the-next-session-qb-24-04).
 
 ## Part 4 · The rest of the subjects
 
@@ -287,7 +288,8 @@ questions"). Nothing stops at 2,000.
 - [ ] **QB-17 · Operative and prevention (+41).** Caries risk, prevention (CC52), erosion and wear (2.3), repair or
   replacement, isolation, lasers (3.3) and material failure. Share prevention with pediatrics and public health.
   - [x] 2026-12-31 · [QB-17-01](reports/QB-17.md#qb-17-01). Twelve added. Now 96/125 standalones.
-  - [ ] QB-17-02 onward, 29 to go, [from here](reports/QB-17.md#for-the-next-session-qb-17-02).
+  - [x] 2026-12-31 · [QB-17-02](reports/QB-17.md#qb-17-02). Eleven added. Now 107/125 standalones.
+  - [ ] QB-17-03 onward, 18 to go, [from here](reports/QB-17.md#for-the-next-session-qb-17-03).
 - [ ] **QB-18 · Smaller gaps (+17).** Separate batches for surgery (+10), ortho (+2, TMD or growth), perio (+3, charting)
   and pediatrics (+2, development and prevention). Check for repeated concepts across units.
 

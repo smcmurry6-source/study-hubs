@@ -1,0 +1,22 @@
+{
+  "id": "img-pros-0001",
+  "file": "img-pros-0001.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, upper right back teeth",
+  "alt": "Periapical radiograph of the upper right back teeth. From left to right: a molar, a gap crossed by a bright metal bridge, a premolar and part of the next tooth.",
+  "shows": "Upper right molar (tooth 2, FDI 17) and premolar (tooth 4, FDI 15) at the ends of an old bridge that replaces tooth 3. Beside the gap, bone reaches only the end of the premolar's root and covers much more of the molar's. The source calls the bone loss severe and reports residual pockets over 6 mm at tooth 15. The far side of the premolar and the root tips are hard to read. The dark spot in the molar is its pulp chamber.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8665541/",
+  "figure": "Fig. 2, upper right molar and premolar image",
+  "title": "Proposed protocol for treatment of severe periodontitis without platelet transfusion in patients with aplastic anemia: a case report",
+  "author": "Morikawa S, Watanabe K, Usuda S, et al.",
+  "date": "2021",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to one image of the full-mouth set; enlarged three times; converted to WebP.",
+  "credit": "Morikawa S et al., CC BY 4.0",
+  "sha256": "f7b12161695d083db002340d62f4a53d621e6e8711c9cdfba026c427c882c94c",
+  "width": 894,
+  "height": 624
+}
