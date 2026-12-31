@@ -14191,6 +14191,170 @@
     "kind": "xml",
     "date": "2023-10"
   },
+  "dm-afinitor": {
+    "title": "Afinitor (everolimus) tablets, Novartis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2150f73a-179b-4afc-b8ce-67c85cc72f04",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/2150f73a-179b-4afc-b8ce-67c85cc72f04.xml",
+    "kind": "spl",
+    "date": "2026-06-11"
+  },
+  "dm-humira": {
+    "title": "Humira (adalimumab) injection, AbbVie",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=608d4f0d-b19f-46d3-749a-7159aa5f933d",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/608d4f0d-b19f-46d3-749a-7159aa5f933d.xml",
+    "kind": "spl",
+    "date": "2026-12-17"
+  },
+  "dm-sutent": {
+    "title": "Sutent (sunitinib malate) capsules, Pfizer",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/43a4d7f8-48ae-4a63-9108-2fa8e3ea9d9c.xml",
+    "kind": "spl",
+    "date": "2026-02-23"
+  },
+  "dm-dilantin": {
+    "title": "Dilantin (extended phenytoin sodium) capsules",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db8c69b0-4697-433e-98c7-b0b2d2c52a83",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/db8c69b0-4697-433e-98c7-b0b2d2c52a83.xml",
+    "kind": "spl",
+    "date": "2026-12-07"
+  },
+  "dm-cosentyx": {
+    "title": "Cosentyx (secukinumab) injection, Novartis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=77c4b13e-7df3-42d4-81db-3d0cddb7f67a",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/77c4b13e-7df3-42d4-81db-3d0cddb7f67a.xml",
+    "kind": "spl",
+    "date": "2026-11-23"
+  },
+  "dm-dupixent": {
+    "title": "Dupixent (dupilumab) injection, Sanofi-Aventis",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=595f437d-2729-40bb-9c62-c8ece1f82780",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/595f437d-2729-40bb-9c62-c8ece1f82780.xml",
+    "kind": "spl",
+    "date": "2026-08-07"
+  },
+  "dm-nemluvio": {
+    "title": "Nemluvio (nemolizumab-ilto) injection, Galderma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9229ef1-ac60-4c24-afb6-009d3c781687",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/e9229ef1-ac60-4c24-afb6-009d3c781687.xml",
+    "kind": "spl",
+    "date": "2025-12-16"
+  },
+  "dm-adbry": {
+    "title": "Adbry (tralokinumab-ldrm) injection, LEO Pharma",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8020b69-3001-44e2-9b5d-5f93d9aaf6e1",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/d8020b69-3001-44e2-9b5d-5f93d9aaf6e1.xml",
+    "kind": "spl",
+    "date": "2025-12-19"
+  },
+  "il17-candida-2022": {
+    "title": "A Practical Guide to the Management of Oral Candidiasis in Patients with Plaque Psoriasis Receiving Treatments That Target Interleukin-17",
+    "org": "Dermatology and Therapy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8941045/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=8941045&rettype=xml",
+    "kind": "xml",
+    "date": "2022-03"
+  },
+  "dm-bismuth": {
+    "title": "Bismuth subsalicylate suspension 525 mg per 30 mL",
+    "org": "FDA label (DailyMed)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=609b5203-cd98-8a25-e063-6394a90aedf8",
+    "fetch": "https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/609b5203-cd98-8a25-e063-6394a90aedf8.xml",
+    "kind": "spl",
+    "date": "2026-12-23"
+  },
+  "bmj-rule-of-three-1995": {
+    "title": "Probability of adverse events that have not yet occurred: a statistical reminder",
+    "org": "BMJ",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2550668/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2550668&rettype=xml",
+    "kind": "xml",
+    "date": "1995-09-02"
+  },
+  "cfr-42-2-36": {
+    "title": "42 CFR 2.36, Disclosures to prescription drug monitoring programs",
+    "org": "HHS (Code of Federal Regulations)",
+    "url": "https://www.ecfr.gov/current/title-42/section-2.36",
+    "fetch": "https://www.govinfo.gov/content/pkg/CFR-2024-title42-vol1/xml/CFR-2024-title42-vol1-sec2-36.xml",
+    "kind": "xml",
+    "date": "2024-10-01"
+  },
+  "ky-pdmp-otp-2023": {
+    "title": "Drugs involved in Kentucky drug poisoning deaths and relation with antecedent controlled substance prescription dispensing",
+    "org": "Substance Abuse Treatment, Prevention, and Policy",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10474700/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=10474700&rettype=xml",
+    "kind": "xml",
+    "date": "2023-09-01"
+  },
+  "vacv-neuro-2025": {
+    "title": "Valacyclovir-induced neurotoxicity and nephrotoxicity in an elderly patient with a history of nephrectomy: a case report",
+    "org": "BMC Nephrology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123862/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12123862&rettype=xml",
+    "kind": "xml",
+    "date": "2025-05-30"
+  },
+  "merck-anaerobes": {
+    "title": "Overview of Anaerobic Bacteria",
+    "org": "Merck Manual, Professional Edition",
+    "url": "https://www.merckmanuals.com/professional/infectious-diseases/anaerobic-bacteria/overview-of-anaerobic-bacteria",
+    "kind": "html",
+    "date": "2026"
+  },
+  "cureus-dental-labs-2024": {
+    "title": "Role of Laboratory Tests in Enhancing Diagnosis and Treatment Planning for Dentists: A Review of Evidence-Based Practices",
+    "org": "Cureus",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11563189/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=11563189&rettype=xml",
+    "kind": "xml",
+    "date": "2024-11"
+  },
+  "idsa-candidiasis-2016": {
+    "title": "Clinical Practice Guideline for the Management of Candidiasis: 2016 Update by IDSA",
+    "org": "Infectious Diseases Society of America",
+    "url": "https://www.idsociety.org/practice-guideline/candidiasis/",
+    "kind": "html",
+    "date": "2015-12-16"
+  },
+  "ici-sicca-2019": {
+    "title": "Sicca Syndrome Associated with Immune Checkpoint Inhibitor Therapy",
+    "org": "The Oncologist",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6738284/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6738284&rettype=xml",
+    "kind": "xml",
+    "date": "2019-09"
+  },
+  "krusei-2020": {
+    "title": "Current Aspects in the Biology, Pathogeny, and Treatment of Candida krusei, a Neglected Fungal Pathogen",
+    "org": "Infection and Drug Resistance",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7293913/",
+    "fetch": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=7293913&rettype=xml",
+    "kind": "xml",
+    "date": "2020"
+  },
+  "fda-recall-defs": {
+    "title": "Recalls Background and Definitions",
+    "org": "FDA",
+    "url": "https://www.fda.gov/safety/industry-guidance-recalls/recalls-background-and-definitions",
+    "kind": "html",
+    "date": "2014-07-31"
+  },
+  "cfr-21-7-49": {
+    "title": "21 CFR 7.49, Recall communications",
+    "org": "Cornell Legal Information Institute",
+    "url": "https://www.law.cornell.edu/cfr/text/21/7.49",
+    "kind": "html",
+    "date": "2026"
+  },
   "elf-acp-dentures-2011": {
     "title": "Guidelines for the care and maintenance of complete dentures (summary of the ACP 2011 guideline)",
     "org": "National Elf Service (The Dental Elf)",

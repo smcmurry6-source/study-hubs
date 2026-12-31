@@ -213,14 +213,15 @@ and move answers off the middle of its number scales.
     QB-13-04 starts at `b-prof-0248`. Rerun the prof map. At least 23 of the remaining 26 should be Practice and Profession.
 - [ ] **QB-14 · Infection control (+8).** Disaster planning (CC48), equipment failures, exposure management.
   Verify the source date and scope of each rule.
-- [ ] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
+- [x] **QB-08 · Pharmacology (+97).** Systemic drug classes, interactions, adverse effects, stewardship, medication
   histories, and judging drug claims and approvals (8.2, CC41). Check overlap with anesthesia and medcx.
   *December 30, 2026 (QB-08-01).* [Thirteen added](reports/QB-08.md): 65 of 149.
   *December 30, 2026 (QB-08-02).* [Fourteen added, two repeats retired](reports/QB-08.md#qb-08-02): 77 of 149.
   *December 30, 2026 (QB-08-03).* [Fourteen added](reports/QB-08.md#qb-08-03): 91 of 149.
   *December 31, 2026 (QB-08-04).* [Thirteen added, one draft dropped](reports/QB-08.md#qb-08-04): 104 of 149.
   *December 31, 2026 (QB-08-05).* [Fourteen added](reports/QB-08.md#qb-08-05): 118 of 149.
-  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149. **Next: QB-08-07**, [from here](reports/QB-08.md#for-the-next-session-qb-08-07).
+  *December 31, 2026 (QB-08-06).* [Fourteen added](reports/QB-08.md#qb-08-06): 132 of 149.
+  *December 31, 2026 (QB-08-07).* [Sixteen added, one draft dropped](reports/QB-08.md#qb-08-07): 148 of 149. The last rows repeat published questions in other units. **QB-08 is done. Next in this chain: QB-09-01**, [from here](reports/QB-08.md#for-the-next-session-qb-09-01).
 - [ ] **QB-09 · Anesthesia and pain (+26).** Technique, dose, risk, complications and emergencies.
   Independently recompute every numeric answer and check units, assumptions and rounding.
 
