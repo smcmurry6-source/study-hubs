@@ -1,0 +1,42 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "The secondary tag FK8 (pharmacology) doesn't fit: the item is about device clearance and evidence, with no drug in it.",
+        "suggestion": "Keep FK10 alone."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R04",
+    "verdict": "fix",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "medium",
+        "detail": "The keyed answer falls out by elimination, with no knowledge of CYP2D6. C and D both say 'every opioid', and the history says the usual dose of morphine worked well, so both are contradicted outright. B (tolerance) is contradicted by 'no relief, even from the first dose' and by 5 years with no opioid prescriptions. A is the only choice that names just the two drugs that failed.",
+        "suggestion": "Keep A and B, and rewrite C and D so they fit morphine working but are wrong on the pharmacology. For example C: 'His liver turns codeine and tramadol into a stronger form too fast, so they wear off early' (fast change gives a stronger effect, not none); D: 'His stomach and bowel absorb too little codeine or tramadol' (both are absorbed well; the missing step is activation in the liver). Then rewrite their why lines."
+      },
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "Phase is 'plan', but the stem asks what explains the history, not what to do.",
+        "suggestion": "Tag the phase as dx."
+      }
+    ]
+  }
+]
