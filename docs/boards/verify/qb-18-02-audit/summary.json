@@ -1,0 +1,227 @@
+{
+  "model": "checker agents (--prepare)",
+  "unit": "perio",
+  "benchmark": false,
+  "passesRequested": 1,
+  "batchSize": 14,
+  "complete": true,
+  "stopReason": null,
+  "items": [
+    {
+      "id": "b-peds-0195",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale",
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation says the guard 'needs checking at each visit'. OAP-5 says it needs checking and replacing as teeth move, but that no source gives an interval.",
+          "suggestion": "Say 'Hers still needs checking as her teeth move, and a new one when it no longer fits.'"
+        },
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "A, B and C each end with a selling reason ('which have no brackets', 'so it is easy to breathe', 'so it stays in'); only the key, D, has none, so it is the odd one out.",
+          "suggestion": "Drop the reasons from A to C, or give D one of the same kind."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0207",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [],
+      "issues": [],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0197",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "Answerable by common sense. The stem says that the baby teeth are already loose and that there is room, then asks what happens if the dentist does nothing. Anyone knows that loose baby teeth fall out, so A needs no knowledge of lingually erupting incisors. C (the new teeth stop coming in) is implausible, and 'does nothing now' already hints that waiting is fine.",
+          "suggestion": "Ask for the decision instead: 'What should the dentist do about teeth O and P?' with choices such as: watch them and look again in a few months; take them out today; take out O, P, N and Q to make room; place a lower lingual arch first. Consider dropping 'which are a little loose' or making the looseness slight and incidental. Keep the 70% and 15% figures in the explanation."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "'Have her wiggle the teeth, and look again in a few months' and D's why line (new incisors can push out N and Q when the arch is short of room) are reasonable, but nothing in OSC-20 supports them.",
+          "suggestion": "Add a source for them, or cut the wiggling advice and the interval."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0181",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "The secondary tag FK7 (biology of microorganisms in the JCNDE list) has nothing to do with an ectopic canine.",
+          "suggestion": "Drop FK7 and keep FK4, or use FK1 (development and structure) as the secondary tag."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0205",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "ambiguity"
+      ],
+      "issues": [
+        {
+          "check": "ambiguity",
+          "severity": "low",
+          "detail": "'No other site has lost more bone since then' can be read as 'no other site has lost any' or as 'none has lost more than 1 mm'. The answer is grade B either way, but a student may stop on it.",
+          "suggestion": "Write 'No other site has lost bone since then.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0180",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "rationale",
+        "tags"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the only choice called 'removable', and each wrong choice pairs with one stem finding (tooth 2 with B, the deep bite with C, the click with D) while the key pairs with none. D is also ruled out by the stem's own words, 'clicks without pain'.",
+          "suggestion": "Drop 'removable' from A ('A hard splint over all the upper teeth') and leave the reversible point to the explanation."
+        },
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "'Reviews found that it doesn't help' is firmer than the cited source, which says that occlusal adjustment 'seems to have no effect'.",
+          "suggestion": "Say 'reviews have found no sign that it helps', in line with B's why line."
+        },
+        {
+          "check": "tags",
+          "severity": "low",
+          "detail": "FK7 (biology of microorganisms in the JCNDE list) does not fit a splint for jaw muscle pain.",
+          "suggestion": "Use FK1 (structure and function) or FK6 (pathology)."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0204",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "giveaway"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "medium",
+          "detail": "The stem hands over the answer. It contrasts open front spaces with tight back ones, and names the interdental brush as the thing that won't go through in back. That tells the student that the answer differs front to back and that a brush belongs where it fits. Only A and B split the mouth, and B (a toothbrush alone in back, for a man who already flosses there) is not credible. A student who doesn't know that brushes clean better than floss still picks A.",
+          "suggestion": "Ask only about the open front spaces and take the back teeth and the brush out of the stem: 'His gums have receded at the lower front teeth, leaving open dark triangles. What should he use to clean those spaces?' Choices: an interdental brush that fits snugly; floss, as he does now; a water flosser; a soft toothbrush angled into the spaces. Keep the rule about floss in tight back spaces for the explanation and the cue."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-peds-0196",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "rationale"
+      ],
+      "issues": [
+        {
+          "check": "rationale",
+          "severity": "low",
+          "detail": "The explanation tells the student to follow tooth E but not what would change the plan. EN-208 notes that a primary tooth that later becomes infected is a different case.",
+          "suggestion": "Add a short line: 'If it becomes infected later, that is a different case and needs treatment.'"
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-perio-0206",
+      "highRisk": false,
+      "verdict": "fix",
+      "flags": [
+        "distractor"
+      ],
+      "issues": [
+        {
+          "check": "distractor",
+          "severity": "medium",
+          "detail": "The lead-in, 'Which test should the dentist also recommend?', says that a test is needed, so B ('No test unless it comes back') doesn't answer it and can be crossed out unread. B is the choice that the explanation calls tempting, so the item loses its main distractor. 'Hasn't seen a doctor in years' then nudges toward a medical test over a biopsy or culture.",
+          "suggestion": "Use a neutral lead-in, such as 'What should the dentist do about testing?' or 'What else should be done now?', and reword B to fit: 'Nothing more unless it comes back, since stress and smoking explain it'. Replace 'hasn't seen a doctor in years' with a neutral 'takes no medications and has no known medical problems'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    },
+    {
+      "id": "b-ortho-0182",
+      "highRisk": false,
+      "verdict": "pass",
+      "flags": [
+        "giveaway",
+        "citation"
+      ],
+      "issues": [
+        {
+          "check": "giveaway",
+          "severity": "low",
+          "detail": "The key is the longest choice and the only one that carries its own reason ('to hold the teeth'), which is the point being tested.",
+          "suggestion": "Shorten C to 'Stop the force, but leave the braces on'."
+        },
+        {
+          "check": "citation",
+          "severity": "low",
+          "detail": "The explanation credits 'the European guideline', but the cited quotes come from the UK version (2026) of it.",
+          "suggestion": "Say 'The UK version of the European guideline says to stop the active force...'. This also fixes the awkward 'The European guideline is to stop'."
+        }
+      ],
+      "passes": [
+        1
+      ]
+    }
+  ]
+}

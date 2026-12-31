@@ -41,13 +41,13 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-13-04](../../docs/boards/bank/reports/QB-13.md) ([#839](https://github.com/smcmurry6-source/study-hubs/pull/839)). Ten new professionalism standalones, nine in Practice and Profession.
 - [x] [QB-13-05](../../docs/boards/bank/reports/QB-13.md). Ten more professionalism standalones, all in Practice and Profession.
 - [x] [QB-13-06](../../docs/boards/bank/reports/QB-13.md#qb-13-06). Five new professionalism standalones, four in Practice and Profession. Retired 0268.
-- [ ] QB-13 has one standalone left. Prefer CC39–56. Use a new decision and ID (0274 after checking the registry and PRs). The Codex chain stopped after QB-13-06.
+- [x] [QB-13-07](../../docs/boards/bank/reports/QB-13.md#qb-13-07). Added the final professionalism standalone in Practice and Profession.
 - [x] QB-20. [Oral pathology](../../docs/boards/bank/reports/QB-20.md): 67 added and three repeats retired, 16 of them needing their image.
 - [x] QB-23. [Eight linked cases](../../docs/boards/bank/reports/QB-23.md), 32 questions with the pilot. ([#867](https://github.com/smcmurry6-source/study-hubs/pull/867) was the last.)
 - [x] QB-24. Images for the questions and cases we have: all 25 cases and all 50 standalones need theirs. (So far: [QB-24-01](../../docs/boards/bank/reports/QB-24.md), six more questions that need their image, [QB-24-02](../../docs/boards/bank/reports/QB-24.md#qb-24-02), three more cases, and [QB-24-03](../../docs/boards/bank/reports/QB-24.md#qb-24-03), two more cases and the loose ends, and [QB-24-04](../../docs/boards/bank/reports/QB-24.md#qb-24-04), four more cases and the last standalone, and [QB-24-05](../../docs/boards/bank/reports/QB-24.md#qb-24-05), the last four cases.)
 - [ ] Physiology's last two questions, `t-physio-043` (why a nitrous oxide gauge can't be trusted) and `t-physio-046` (reading a plaque pH curve). Both drafts failed their last read ([QB-21-03](../../docs/boards/bank/reports/QB-21.md#qb-21-03)), so each needs a new idea. No chain has them now.
 - [x] QB-08. [Pharmacology](../../docs/boards/bank/reports/QB-08.md): 98 added in seven batches, 148 of 149 planned.
-- [ ] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. ([QB-09](../../docs/boards/bank/reports/QB-09.md) is done: 26 of 26. [QB-12](../../docs/boards/bank/reports/QB-12.md) is done: 30, one over its 29. [QB-14](../../docs/boards/bank/reports/QB-14.md) is done: 9, one over its 8. [QB-13](../../docs/boards/bank/reports/QB-13.md#qb-13-06) has gained 52 of 53, including a net 46 in Practice and Profession.)
+- [x] QB-12, QB-13, QB-14, QB-09. The practice, patients and drugs. ([QB-09](../../docs/boards/bank/reports/QB-09.md) is done: 26 of 26. [QB-12](../../docs/boards/bank/reports/QB-12.md) is done: 30, one over its 29. [QB-14](../../docs/boards/bank/reports/QB-14.md) is done: 9, one over its 8. [QB-13](../../docs/boards/bank/reports/QB-13.md#qb-13-07) gained all 53, including a net 47 in Practice and Profession.)
 - [x] Trial the leaner review on the next batch and tell Sam its cost, rounds and helpers against earlier batches ([how it compares](../../docs/boards/bank/reports/QB-19.md#the-trial)).
 - QB-28, the checkpoint at 2,000: **dropped** (Sam, 2026-12-30: Sam is not going to read the questions).
 - [ ] QB-10, QB-11, QB-21, QB-22. Foundations and evidence. (QB-10 is done, 2026-12-31. [QB-11](../../docs/boards/bank/reports/QB-11.md) is done: 16. QB-21 so far: [all 31 in anatomy](../../docs/boards/bank/reports/QB-21.md); physiology has 16 of its 18, [QB-21-03](../../docs/boards/bank/reports/QB-21.md#qb-21-03); QB-22 is done: [nine in research](../../docs/boards/bank/reports/QB-22.md).)
@@ -73,7 +73,7 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - [x] [QB-17-03](../../docs/boards/bank/reports/QB-17.md#qb-17-03). Eleven more, text only. None was dropped.
 - [x] [QB-17-04](../../docs/boards/bank/reports/QB-17.md#qb-17-04). Eight more, text only. None was dropped. **QB-17 is done.**
 - [x] [QB-18-01](../../docs/boards/bank/reports/QB-18.md#qb-18-01). Eleven oral surgery questions, text only. None was dropped.
-- [ ] QB-18-02 (perio, 3 to go, [from here](../../docs/boards/bank/reports/QB-18.md#for-the-next-session-qb-18-02)), then pediatrics (2) and ortho (2). Clinical dentistry.
+- [x] [QB-18-02](../../docs/boards/bank/reports/QB-18.md#qb-18-02). Four perio, three pediatrics and three ortho questions, text only. None was dropped. **QB-18 is done, and the endo chain with it.**
 - [ ] Make `tools/boards/lint-core.cjs` fail a question whose `fmt` isn't exactly `except`, `not` or `least`. One was saved as `EXCEPT`, and the question bank's EXCEPT filter missed it (fixed in QB-17-02).
 - [ ] QB-25–26. Repeated exams, study and game checks, clinical review packet and launch handoff.
 - [ ] QB-27. First aggregate review and dated follow-up.
@@ -173,9 +173,11 @@ The [launch checklist](2026-12-05-boards-audit.md) stays separate.
 - 2026-12-31. Claude Code (the gpath chain) did QB-24-05 in [#873](https://github.com/smcmurry6-source/study-hubs/pull/873) ([report](../../docs/boards/bank/reports/QB-24.md#qb-24-05)): the last four cases need their image, two questions added and nine changed, 2,458 in all. **QB-24 is done, and the gpath row with it,** except two physiology questions.
 - 2026-12-31. Claude Code (the endo chain) did QB-17-04 in [#874](https://github.com/smcmurry6-source/study-hubs/pull/874) ([report](../../docs/boards/bank/reports/QB-17.md#qb-17-04)): eight operative and prevention questions, none dropped, 2,466 in all. **QB-17 is done.** Next in that chain is QB-18-01.
 - 2026-12-31. Claude Code (the endo chain) did QB-18-01 in [#875](https://github.com/smcmurry6-source/study-hubs/pull/875) ([report](../../docs/boards/bank/reports/QB-18.md#qb-18-01)): eleven oral surgery questions, none dropped, 2,477 in all. Next in that chain is QB-18-02, perio.
+- 2026-12-31. Claude Code (the endo chain) did QB-18-02 in [#877](https://github.com/smcmurry6-source/study-hubs/pull/877) ([report](../../docs/boards/bank/reports/QB-18.md#qb-18-02)): ten perio, pediatrics and ortho questions, none dropped, 2,492 in all. **QB-18 is done.** The endo chain stops here.
 
 ## Outcome
 
 The plan, inventory, room, drafts, topic map, image inventory and pilot are done. Follow BUILD for the rest.
 - 2026-12-31. Codex completed [QB-13-05](../../docs/boards/bank/reports/QB-13.md). Professionalism reached 137 of 143 standalones. The next free ID is b-prof-0268.
-- 2026-12-31. Codex finished QB-13-06 with 142 standalones and 21 case questions. The Codex chain ends with QB-13-06.
+- 2026-12-31. Codex finished QB-13-06 with 142 standalones and 21 case questions. One standalone remained.
+- 2026-12-31. Sam reopened the last slot. Codex completed QB-13-07 at 143 standalones and 21 case questions. The Codex chain stops here.
