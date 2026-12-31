@@ -19,7 +19,8 @@ const BASE = {
   ov: { inbde: 'DoD2018/CG2026' },
   added: ADDED, checked: null
 };
-const BASE14 = { ...BASE, added: '2026-12-31' };
+const QB14 = { on: '2026-12-31', by: 'verify', round: 1 };
+const BASE14 = { ...BASE, added: '2026-12-31', checked: QB14 };
 
 const items = [
   { ...BASE,
@@ -1487,7 +1488,7 @@ const items = [
    checked: SECOND1
  },
   { ...BASE14, id: 'b-infect-0157', phase: 'tx',
-    stem: 'A dentist has given the first of two injections with a reusable aspirating syringe and will give the second in 10 minutes. Under CDC guidance, what should be done with the needle until then?',
+    stem: 'A dentist has given a patient the first of two injections with a reusable aspirating syringe and will give the second in 10 minutes. Under CDC guidance, what should be done with the needle until then?',
     choices: ['Leave it uncapped on the tray, pointing away from the team',
       'Slide it into the cap lying on the tray, then set it down',
       'Pick up the cap by its closed end and ease it over the needle',
@@ -1506,7 +1507,7 @@ const items = [
       'Use it once the spore test from this load comes back negative',
       'Reprocess it all through one complete new cycle',
       'Leave it sealed and run a 2-minute hold to finish the cycle'], answer: 2,
-    ex: 'The load never got its full time at temperature, so it can\'t be counted as sterile and has to be reprocessed through a complete cycle. CDC says not to use packs when either the mechanical readings or the chemical indicators show inadequate processing, and one good result doesn\'t cancel a bad one. Waiting for the spore test is the tempting wrong answer, but the cycle record has already failed this load.',
+    ex: 'The load never got its full time at temperature, so it can\'t be counted as sterile and has to be reprocessed through a complete cycle. CDC says not to use packs when either the mechanical readings or the chemical indicators show inadequate processing, and one good result doesn\'t cancel a bad one. Use new pouches and strips, because strips that have already changed color can\'t check the new cycle. Waiting for the spore test is the tempting wrong answer, but the cycle record has already failed this load.',
     why: ['Indicator strips react to conditions in the chamber. They don\'t prove sterility, and the cycle record shows a failure.',
       'A spore test doesn\'t rescue a load whose time at temperature fell short. The failed cycle settles it.',
       'Correct. An unfinished hold means the load is treated as nonsterile, so it starts over with a full cycle.',
@@ -1580,7 +1581,7 @@ const items = [
     why: ['The vaccine doesn\'t have to wait. Both can be given at one visit in different sites.',
       'The vaccine takes time to work. HBIG covers the gap after this exposure.',
       'Two doses of HBIG are for a known nonresponder. This assistant hasn\'t finished a first series.',
-      'Correct. HBIG protects now, and the vaccine series carries on.'],
+      'Correct. HBIG protects now, and dose 2 keeps the series going. Dose 3 is still due.'],
     cue: 'Series unfinished, source positive: one HBIG plus a vaccine dose, same visit.',
     refs: ['BE-3'], cc: 'CC47', fk: 'FK5', fk2: ['FK7'], cog: 2, diff: 2,
     concept: 'hbv-pep-by-response', sec: 'infect-exposure' },
@@ -1604,7 +1605,7 @@ const items = [
       'Run them unwrapped at 8 a.m., then seal them in new pouches',
       'Pouch them, then use the unwrapped cycle just before 2 p.m.',
       'Run them unwrapped just before 2 p.m., with no pouches'], answer: 3,
-    ex: 'An unwrapped cycle is only for instruments that will be used right away, so the timing decides it. CDC says to carry them straight from the sterilizer to the patient with aseptic technique, and never to store surgical instruments unwrapped. Sealing them in pouches afterward is the tempting wrong answer, but handling them once they are bare can contaminate them.',
+    ex: 'An unwrapped cycle is only for instruments that will be used right away, so the timing decides it. CDC says to carry them straight from the sterilizer to the patient with aseptic technique, and never to store surgical instruments unwrapped. Sealing them in pouches afterward is the tempting wrong answer, but handling them once they are bare can contaminate them. CDC doesn\'t want this cycle used just for convenience. Here the wrapped cycle is down and the biopsy can\'t wait.',
     why: ['Six hours in a tray is storage. CDC says never to store critical instruments unwrapped.',
       'Moving bare instruments into pouches can contaminate them, and nothing sterilizes them afterward.',
       'This cycle is set for bare instruments. The sterilizer\'s maker sets a separate cycle for pouches.',
