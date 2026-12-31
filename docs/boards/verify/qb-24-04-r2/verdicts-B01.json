@@ -1,0 +1,199 @@
+[
+  {
+    "id": "R01",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The box already reports him awake, talking in full sentences, with normal pulse, respirations and oxygen saturation, so a student can defend B by arguing that the primary survey is effectively done and the jaw exam is next. The rewind in the stem removes only the radiograph, not these findings.",
+        "suggestion": "Say in the stem that nothing has been checked yet, e.g. '...and nothing has been examined or measured yet. Which step comes first?'"
+      },
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for D opens with 'The airway is not first when there is heavy outside bleeding', but the explanation says he has no heavy bleeding, and the cited record says the airway then comes first. The decisive error in D is the head tilt.",
+        "suggestion": "Lead with the head tilt: 'Tilting the head back moves a neck that may be injured. The airway is opened with a jaw thrust, and a quick look for heavy bleeding comes before it.'"
+      },
+      {
+        "check": "current",
+        "severity": "low",
+        "detail": "Bleeding-first is the ATLS 11 order (xABCDE); the two textbook quotes shown give ABCDE. The explanation says only 'ATLS', so a student taught ABCDE may think the item is wrong.",
+        "suggestion": "Add one clause: 'the current (11th) edition puts heavy outside bleeding ahead of the airway'."
+      }
+    ]
+  },
+  {
+    "id": "R02",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The two quotes meant to support the opposite-condyle pairing are cut before the words that matter ('...body of the mandible on one side'; '...at the site of impact and at the'), so as printed they do not show 'contralateral condyle'. The teaching itself is correct.",
+        "suggestion": "Extend one quote so it includes the contralateral condyle."
+      }
+    ]
+  },
+  {
+    "id": "R03",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B is hard to parse: 'the fallback when CT is not available, which it is here' can be read as saying CT is unavailable here, the opposite of the stem.",
+        "suggestion": "Write: 'A panoramic radiograph is the fallback when there is no CT, but this hospital has CT.'"
+      }
+    ]
+  },
+  {
+    "id": "R04",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "ambiguity",
+        "severity": "low",
+        "detail": "The explanation rules out blocked reduction with 'nothing suggests that they block reduction', but neither the box nor the stem gives that fact, although it is one of the cited reasons for removal.",
+        "suggestion": "Add to the stem that the teeth do not get in the way of bringing the bone ends together."
+      },
+      {
+        "check": "distractor",
+        "severity": "low",
+        "detail": "The line runs along the whole mesial root of tooth 20 to its apex. Some older surgical criteria list a root exposed from gingival margin to apex as a reason for extraction, so a well-read student may defend B. The cited 2021 review and the reason written into B ('raises the infection risk') still make D best.",
+        "suggestion": "Optional: add that older teaching removed more of these teeth and that current reviews keep a firm, healthy one."
+      },
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "The stem asks two questions at once (where the line starts and what to do); either half alone removes two options.",
+        "suggestion": "Acceptable for an image-dependent item; no change needed if the format is intended."
+      }
+    ]
+  },
+  {
+    "id": "R05",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R06",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R07",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Two questions in one stem with a 2 x 2 option grid, so knowing either half removes two options.",
+        "suggestion": "Acceptable, because the first half makes the image necessary."
+      }
+    ]
+  },
+  {
+    "id": "R08",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R09",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Two unrelated questions in one stem (tip direction on the image, then the tube-shift rule); it is long to hold in mind on a phone.",
+        "suggestion": "Optional: shorten to 'Which way does its tip point, and if it is palatal, which way will it seem to move when the tube is shifted to one side?'"
+      }
+    ]
+  },
+  {
+    "id": "R10",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "tags",
+        "severity": "low",
+        "detail": "This is recall of one guideline interval plus 'with a radiograph'; nothing in the case is needed to answer it. Cognitive level 2 is generous.",
+        "suggestion": "Tag it cognitive level 1."
+      }
+    ]
+  },
+  {
+    "id": "R11",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R12",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R13",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R14",
+    "verdict": "pass",
+    "issues": []
+  },
+  {
+    "id": "R15",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "rationale",
+        "severity": "low",
+        "detail": "The why line for B says the ADA living guideline 'recommends against' vital staining without saying that the recommendation is conditional, on very low certainty evidence.",
+        "suggestion": "Write 'conditionally recommends against'."
+      }
+    ]
+  },
+  {
+    "id": "R16",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "style",
+        "severity": "low",
+        "detail": "Two questions in one stem with a 2 x 2 option grid; the photograph settles one half at once.",
+        "suggestion": "Acceptable, because it makes the photograph necessary."
+      }
+    ]
+  },
+  {
+    "id": "R17",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why lines for B and C state that a fading edge and a denser white are 'not one of the known higher-risk features'. The cited records only list the features that do raise risk; they do not name these two as neutral.",
+        "suggestion": "Soften to 'is not among the higher-risk features listed in the cited reviews'."
+      }
+    ]
+  },
+  {
+    "id": "R18",
+    "verdict": "pass",
+    "issues": [
+      {
+        "check": "giveaway",
+        "severity": "low",
+        "detail": "Three options let the visits stop (A, B, C) and only D keeps them going, so a test-wise student can choose the cautious odd one out.",
+        "suggestion": "Change one distractor to a continuing but wrong plan, e.g. 'They go on for one year, then stop if the site stays clear'."
+      },
+      {
+        "check": "citation",
+        "severity": "low",
+        "detail": "The why line for B says patches can also come back in people who have quit; no cited record states recurrence after quitting.",
+        "suggestion": "Use the supported point: the need for follow-up holds whatever the treatment, and quitting lowers the cancer risk only over years."
+      }
+    ]
+  }
+]

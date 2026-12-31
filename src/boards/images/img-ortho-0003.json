@@ -1,0 +1,22 @@
+{
+  "id": "img-ortho-0003",
+  "file": "img-ortho-0003.webp",
+  "kind": "radiograph",
+  "label": "Periapical radiograph, upper front teeth",
+  "alt": "Periapical radiograph of a child's upper front teeth. Erupted teeth stand along the bottom of the image, and unerupted teeth lie in the bone above them. The outlines of the teeth and the way they point can be made out.",
+  "shows": "An unerupted tooth 8 above a retained tooth E, with a smaller cone-shaped extra tooth lying over its crown, its own crown pointing down. Teeth 7 and 9 are erupted. The source confirmed the extra tooth was palatal with a second view. At phone size the two overlapping teeth are hard to separate, so the text must say that an extra tooth is there.",
+  "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12716986/",
+  "figure": "Fig. 3, panel B: \"(A, B) Ten-year-old child referred for an impacted central incisor with a retained primary central incisor with an associated tuberculate supernumerary. Using parallax with two periapical radiographs the supernumerary was confirmed to be palatal\"",
+  "title": "What to spot and what not to miss: key anomalies during the developing dentition",
+  "author": "Elsherif N, Murthy VE, Moseley H",
+  "date": "2025",
+  "license": {
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "changes": "Cropped to one of the two panels without its letter, enlarged 2 times and converted to WebP.",
+  "credit": "Elsherif N et al., CC BY 4.0",
+  "sha256": "b2b6a2057d015bccae433fb2fe79a7f1f01b95b52c6c7b2b43631417029906fe",
+  "width": 708,
+  "height": 1004
+}

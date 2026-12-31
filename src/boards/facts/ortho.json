@@ -2433,6 +2433,30 @@
    ],
    "topic": "ankylosis-signs",
    "recorded": "2026-12-31"
+  },
+  {
+   "id": "OSC-18",
+   "status": "verified",
+   "risk": "medium",
+   "claim": "Reading two views by the parallax (buccal object) rule: when the tube is shifted to one side, an object on the palatal side appears to move the same way as the tube, and one on the facial side the opposite way.",
+   "conditions": "The source states the palatal half; the facial half is the same rule turned around.",
+   "cites": [
+    {
+     "src": "bdj-anomalies-2025",
+     "loc": "Unerupted central incisor, radiographs",
+     "quote": "Clark's buccal object rule with palatally positioned objects moving in the same direction of the beam."
+    }
+   ],
+   "see": [
+    "OSC-4",
+    "OSC-3"
+   ],
+   "units": [
+    "ortho",
+    "rad"
+   ],
+   "topic": "Screening and referral",
+   "recorded": "2026-12-31"
   }
  ]
 }
