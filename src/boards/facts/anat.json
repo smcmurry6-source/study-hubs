@@ -6550,7 +6550,7 @@
    "status": "verified",
    "risk": "medium",
    "id": "ERP-10",
-   "claim": "On the AAPD growth chart, hard tissue starts forming at birth in the permanent first molars, at 3 to 4 months in the central incisors and lower lateral incisors, at 4 to 5 months in the canines, at 10 to 12 months in the upper lateral incisors, at 18 to 24 months in the first premolars, at 24 to 30 months in the second premolars and at 30 to 36 months in the second molars. A thin band of enamel that marks the central incisors, canines and first molars but spares the upper lateral incisors therefore dates to about 5 to 10 months of age. First molars erupt at 5.5 to 7 years and second molars at 12 to 14 years, so at age 8 the first molar is the only permanent molar in the mouth.",
+   "claim": "On the AAPD growth chart, hard tissue starts forming at birth in the permanent first molars, at 3 to 4 months in the central incisors and lower lateral incisors, at 4 to 5 months in the canines, at 10 to 12 months in the upper lateral incisors, at 18 to 24 months in the first premolars, at 24 to 30 months in the second premolars and at 30 to 36 months in the second molars. A thin band of enamel that marks the central incisors, canines and first molars but spares the upper lateral incisors therefore dates to about 5 to 10 months of age. First molars erupt at 5.5 to 7 years and second molars at 12 to 14 years, so at age 8 the first molar is the only permanent molar in the mouth. The crowns of the baby incisors start in the fourth month of pregnancy and are complete at 18 to 24 months.",
    "conditions": "The ages are averages from a 1933 chart, adapted in 2003. Canine enamel starts later in some newer studies. Many normal children fall outside the chart, so do not separate ages that are only a month or two apart.",
    "cites": [
     {
@@ -6572,6 +6572,11 @@
      "src": "aapd-dental-growth",
      "loc": "Footnote",
      "quote": "Many otherwise normal infants do not conform strictly to the stated schedule."
+    },
+    {
+     "src": "aapd-dental-growth",
+     "loc": "Primary dentition",
+     "quote": "Central incisors 4th fetal mo 18-24 mo"
     }
    ],
    "see": [
@@ -6986,13 +6991,13 @@
    "status": "verified",
    "risk": "low",
    "id": "LYM-8",
-   "claim": "Lymph from the gums and tooth-bearing ridge of both jaws goes first to the submandibular nodes, under the side of the jaw, and then to the upper deep neck nodes. The incisors are the exception: they also drain to the submental nodes, in the midline behind the chin.",
+   "claim": "Lymph from the cheek lining and from the gums and tooth-bearing ridge of both jaws goes first to the submandibular nodes, under the side of the jaw, and then to the upper deep neck nodes. The incisors are the exception: they also drain to the submental nodes, in the midline behind the chin.",
    "conditions": "Lymph routes overlap, so a node suggests where to look and does not prove the source.",
    "cites": [
     {
      "src": "anat-node-drainage-2011",
      "loc": "Table 1",
-     "quote": "outer part of alveolar ridge LN submandibulares 3 LN ventrales jugulares superiores inner part of alveolar ridge LN submandibulares"
+     "quote": "buccal mucosa, outer part of alveolar ridge LN submandibulares 3 LN ventrales jugulares superiores inner part of alveolar ridge LN submandibulares"
     },
     {
      "src": "anat-neck-triangles-2019",
